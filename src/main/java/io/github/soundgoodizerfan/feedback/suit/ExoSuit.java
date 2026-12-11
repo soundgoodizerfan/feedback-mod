@@ -180,24 +180,21 @@ public final class ExoSuit {
     static io.github.soundgoodizerfan.feedback.process.Circuit controller(List<ItemStack> pieces) {
         var best = io.github.soundgoodizerfan.feedback.process.Circuit.NONE;
         for (ItemStack piece : pieces) {
-            var design = piece.isEmpty() ? null : ModularStacks.design(piece);
-            var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
-            if (type == null)
+            var design = piece.isEmpty() ? null : ModularStacks.build(piece);
+            if (design == null)
                 continue;
-            for (var slot : design.parts()) {
-                var slotRole = type.roles().get(slot.role());
-                if (slotRole == null || !slotRole.name().startsWith("upgrade") || slot.sub().isEmpty())
+            for (var socket : design.sockets().entrySet()) {
+                if (!socket.getKey().startsWith("upgrade"))
                     continue;
-                // the module is a nested item: its own design holds the circuit in its controller role
-                var inner = ModularStacks.design(slot.sub());
-                var innerType = inner == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(inner.type());
-                if (innerType == null)
-                    continue;
-                for (var part : inner.parts()) {
-                    var role = innerType.roles().get(part.role());
-                    if (role == null || !role.name().equals("controller") || part.sub().isEmpty())
+                for (var slot : socket.getValue()) {
+                    if (slot.held().isEmpty())
                         continue;
-                    var c = io.github.soundgoodizerfan.feedback.process.Circuit.of(part.sub());
+                    // the module is a nested item: its own build holds the circuit in its controller socket
+                    var inner = ModularStacks.build(slot.held());
+                    var part = inner == null ? null : inner.fill("controller");
+                    if (part == null || part.held().isEmpty())
+                        continue;
+                    var c = io.github.soundgoodizerfan.feedback.process.Circuit.of(part.held());
                     if (c.live() && (!best.live() || c.gain() > best.gain()))
                         best = c;
                 }

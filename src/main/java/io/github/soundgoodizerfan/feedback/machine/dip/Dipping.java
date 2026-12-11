@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.dip;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalShock;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
@@ -16,7 +18,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm;
 import io.github.soundgoodizerfan.feedback.process.Dip;
 import io.github.soundgoodizerfan.feedback.process.ThermalProcessTable;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.Plating;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -68,9 +70,9 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * a little dangerous, exactly what "possible but not economical" should feel like.
  *
  * <h2>An item that cannot stand the bath is scorched</h2>
- * A made part or workpiece ({@code MadeOf}) dipped past its material's service temperature takes a
+ * A made part or workpiece ({@code GearBuild.Fill}) dipped past its material's service temperature takes a
  * flaw for every {@link VesselTuning#DIP_FLAW_TU} of overshoot, up to the flaw cap (user ruling,
- * 2026-10-23): worse the further past, never destroyed. Plain stacks with no {@code MadeOf} are
+ * 2026-10-23): worse the further past, never destroyed. Plain stacks with no {@code GearBuild.Fill} are
  * only made hot. Electroplating, the other reason this table exists, is not built -- only named as
  * the reason the table is shaped the way it is.
  */
@@ -147,17 +149,16 @@ public class Dipping {
      * material's shock limit it takes a flaw for each time the limit was overshot, up to the flaw cap (thermal shock, {@link ThermalShock}).
      */
     private static void shock(ItemStack stack, float jump) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         Material m = made == null ? null : MaterialTable.get().materials().get(made.material());
         int flaw = Math.min(ForgeRhythm.MAX_FLAW, made == null ? 0 : made.flaw() + (int) Math.ceil(ThermalShock.overshoot(m, jump)));
         if (made != null && flaw > made.flaw())
-            stack.set(FDataComponents.MADE_OF.get(), new MadeOf(made.material(), made.stock(), made.cells(),
-                    made.variant(), flaw, made.measures()));
+            stack.set(FModular.FILL.get(), made.withFlaw(flaw));
     }
 
     /** A made part held past its material's service temperature takes flaws by the overshoot. */
     private static void scorch(ItemStack stack, Tu bath) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         Material m = made == null ? null : MaterialTable.get().materials().get(made.material());
         if (m == null || m.thermal().serviceTemperature().isEmpty())
             return;
@@ -166,8 +167,7 @@ public class Dipping {
             return;
         int flaw = Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + (int) Math.ceil(over / VesselTuning.DIP_FLAW_TU));
         if (flaw > made.flaw())
-            stack.set(FDataComponents.MADE_OF.get(), new MadeOf(made.material(), made.stock(), made.cells(),
-                    made.variant(), flaw, made.measures()));
+            stack.set(FModular.FILL.get(), made.withFlaw(flaw));
     }
 
     /**

@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "dish_side"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "raw",
+        "cooked"
+      ],
+      "needs": [
+        "vegetal"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw",
+      "cooked"
+    ],
+    "count": 1
+  },
+  "litres": 0.15
+}

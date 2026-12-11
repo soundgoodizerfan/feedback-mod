@@ -1,0 +1,71 @@
+{
+  "answers": [
+    "grip",
+    "gun_grip",
+    "mount"
+  ],
+  "item": "feedback:gun_grip",
+  "cells": 1,
+  "litres": 0.12,
+  "materials": {
+    "core": {
+      "takes": [
+        "grip"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "wrap": {
+      "takes": [
+        "grip"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "straight",
+      "params": {
+        "friction_mult": 1.0
+      }
+    },
+    {
+      "name": "pistol_grip",
+      "cells": 2,
+      "params": {
+        "friction_mult": 1.1
+      }
+    },
+    {
+      "name": "finger_groove",
+      "cells": 2,
+      "params": {
+        "friction_mult": 1.2
+      }
+    },
+    {
+      "name": "palm_swell",
+      "cells": 4,
+      "params": {
+        "friction_mult": 1.4
+      }
+    },
+    {
+      "name": "mount",
+      "cells": 3,
+      "params": {
+        "friction_mult": 0.9,
+        "mount": 1
+      }
+    }
+  ],
+  "quantities": {
+    "grip_strength": {
+      "curve": "fn",
+      "fn": "grip_hold"
+    }
+  }
+}

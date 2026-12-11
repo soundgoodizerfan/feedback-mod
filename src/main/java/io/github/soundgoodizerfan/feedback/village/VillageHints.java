@@ -10,8 +10,6 @@ import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.modular.prep.DishProfile;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
@@ -29,10 +27,7 @@ public final class VillageHints {
 
     public static List<Component> of(Order order) {
         List<Component> out = new ArrayList<>();
-        ModularType type = ModularTypes.known(order.type());
-        if (type == null)
-            return out;
-        if (type.family() == ModularType.Family.DISH) {
+        if (io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().dishes().containsKey(order.type())) {
             for (Order.Term t : order.terms()) {
                 out.add(Component.translatable("village.feedback.hint.line", noun(t.fig()), Component.translatable("village.feedback.hint.fig." + name(t.fig()))));
                 List<Component> foods = foodsFor(t);

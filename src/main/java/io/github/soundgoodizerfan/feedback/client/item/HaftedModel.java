@@ -9,10 +9,7 @@ import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.type.HaftedLayers;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -39,6 +36,9 @@ import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.geometry.UnbakedGeometryHelper;
 
 import org.joml.Vector3f;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The hafted tool drawn as a stack of layers (haft, parts, heads) the {@link HaftedLayers} layout places, each a 16x16 grey sprite from
@@ -106,7 +106,7 @@ public final class HaftedModel {
         final Map<List<HaftedLayers.Placement>, BakedModel> built = new HashMap<>();
         final Map<List<BakedModel>, BakedModel> bySize = new HashMap<>();
         // The finished model per design, so a hotbar of tools costs one hash lookup each per frame, not a re-plan and re-flatten. Empty = no layer files, use the whole-tool fallback.
-        private final Map<ModularDesign, java.util.Optional<BakedModel>> byDesign = new HashMap<>();
+        private final Map<GearBuild, java.util.Optional<BakedModel>> byDesign = new HashMap<>();
 
         Resolver(BakedModel base) {
             this.base = base;
@@ -152,11 +152,11 @@ public final class HaftedModel {
 
         @Override
         public BakedModel resolve(BakedModel model, ItemStack stack, ClientLevel level, LivingEntity entity, int seed) {
-            ModularDesign design = ModularStacks.design(stack);
-            ModularType type = design == null ? null : ModularTypes.known(design.type());
+            GearBuild design = ModularStacks.build(stack);
+            GearType type = design == null ? null : GearData.known().types().get(design.type());
             if (type != null) {
                 var cached = byDesign.computeIfAbsent(design, d -> {
-                    List<HaftedLayers.Placement> icon = HaftedLayers.of(d, type, known);
+                    List<HaftedLayers.Placement> icon = HaftedLayers.of(HaftedLayers.plan(d, type), known);
                     if (icon.isEmpty())
                         return java.util.Optional.empty();
                     BakedModel slot = built.computeIfAbsent(icon, l -> bake(l, type));
@@ -171,9 +171,10 @@ public final class HaftedModel {
 
         private static final int PAD = HaftedLayers.PAD, GRID = HaftedLayers.GRID;
 
-        BakedModel bake(List<HaftedLayers.Placement> layers, ModularType type) {
-            List<String> order = type.order();
-            return bake(layers, role -> Math.max(0, order.indexOf(role)));
+        BakedModel bake(List<HaftedLayers.Placement> layers, GearType type) {
+            List<String> order = List.copyOf(type.sockets().keySet());
+            // Layer roles are the old mount letters (H, S, B...): the tint index is the place of the socket a letter names.
+            return bake(layers, role -> Math.max(0, order.indexOf(HaftedLayers.socketOf(type, role))));
         }
 
         /** The layers as one model; {@code tintOf} gives a role's tint index. */

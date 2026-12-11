@@ -42,7 +42,7 @@ feedback:waist_belt
 ```
 
 - **Waist band** (hide, mat or cord): Plain Band, Wide Band, Double Band or Knotted Sash. Measures: **width** (3 to 15 cm) and, on the Knotted Sash only, **tail** (0 to 40 cm).
-- **Belt buckle** (ingot, plate, gem or board): Frame Buckle, Plate Buckle, Ring Buckle or Toggle. A Knotted Sash needs none.
+- **Belt buckle** (ingot, plate, gem or board): Frame Buckle, Plate Buckle, Ring Buckle or Toggle. A Knotted Sash needs none: on the Blueprint Table a belt with no buckle is drawn as a Knotted Sash, and the band shape you picked returns when a buckle is added.
 
 | Effect | Maximum | What raises it |
 | --- | --- | --- |

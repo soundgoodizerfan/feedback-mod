@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "dish_base"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "raw",
+        "cooked"
+      ],
+      "needs": [
+        "starchy"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw",
+      "cooked"
+    ],
+    "count": 1
+  },
+  "litres": 0.15
+}

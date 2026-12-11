@@ -1,0 +1,110 @@
+{
+  "behaviour": "jewel",
+  "sockets": {
+    "strand_clasp": {
+      "wants": "strand_clasp",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "strand_cord": {
+      "wants": "strand_cord",
+      "on": "strand_clasp",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "bead_1": {
+      "wants": "bead_1",
+      "on": "strand_clasp",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "bead_2": {
+      "wants": "bead_2",
+      "on": "strand_clasp",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "bead_3": {
+      "wants": "bead_3",
+      "on": "strand_clasp",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "bead_4": {
+      "wants": "bead_4",
+      "on": "strand_clasp",
+      "optional": true,
+      "carry": {
+        "layer": 5
+      }
+    },
+    "bead_5": {
+      "wants": "bead_5",
+      "on": "strand_clasp",
+      "optional": true,
+      "carry": {
+        "layer": 6
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "strand_clasp": [
+          "durability",
+          "mass"
+        ],
+        "strand_cord": [
+          "mass"
+        ],
+        "bead_1": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ],
+        "bead_2": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ],
+        "bead_3": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ],
+        "bead_4": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ],
+        "bead_5": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "strand_clasp",
+    "defaults": {
+      "strand_clasp": "feedback:gold",
+      "strand_cord": "feedback:leather",
+      "bead_1": "feedback:amethyst"
+    }
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "answers": [
+    "blade",
+    "head",
+    "working_face"
+  ],
+  "item": "feedback:blade",
+  "cells": 2,
+  "litres": 0.125,
+  "materials": {
+    "body": {
+      "takes": [
+        "@lump",
+        "@gem",
+        "@board",
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "curved",
+      "features": [
+        "draw_cut"
+      ],
+      "params": {
+        "stab": 0.7,
+        "swing": 1.2,
+        "per_speed": 0.1,
+        "max": 0.5
+      },
+      "carry": {
+        "rhythm": "hh..t.t.hh.t",
+        "reach": -0.03,
+        "centre": 0.0,
+        "section": 0.9,
+        "strike": 1.1,
+        "mass": 0.9,
+        "adjective": true
+      }
+    },
+    {
+      "name": "tapered",
+      "features": [
+        "flex"
+      ],
+      "params": {
+        "stab": 1.8,
+        "swing": 0.5,
+        "share": 0.5,
+        "square": 0.25,
+        "ref_yield": 20
+      },
+      "carry": {
+        "rhythm": "t.t.t.t.t.t.",
+        "reach": 0.08,
+        "centre": -0.06,
+        "section": 0.7,
+        "strike": 0.7,
+        "mass": 0.65,
+        "adjective": true
+      }
+    },
+    {
+      "name": "serrated",
+      "features": [
+        "hack"
+      ],
+      "params": {
+        "stab": 0.8,
+        "swing": 1.0,
+        "unarmoured_mult": 1.4,
+        "armoured_mult": 0.8,
+        "sweep": 2,
+        "wear_per_block": 0.333
+      },
+      "carry": {
+        "rhythm": "h..h..h..hh.",
+        "reach": 0.0,
+        "centre": 0.02,
+        "section": 0.9,
+        "strike": 1.2,
+        "mass": 0.95,
+        "mines": [
+          {
+            "tag": "minecraft:mineable/hoe",
+            "factor": 0.5
+          }
+        ],
+        "adjective": true
+      }
+    },
+    {
+      "name": "fullered",
+      "carry": {
+        "rhythm": "t.h.t.h.t.h.",
+        "reach": 0.0,
+        "centre": -0.02,
+        "section": 0.95,
+        "strike": 1.0,
+        "mass": 0.85,
+        "adjective": true
+      }
+    },
+    {
+      "name": "leaf",
+      "features": [
+        "belly"
+      ],
+      "params": {
+        "stab": 1.1,
+        "swing": 1.1,
+        "at": 0.7,
+        "width": 0.35,
+        "mult": 1.35
+      },
+      "carry": {
+        "rhythm": "t.tt.tt.t.tt",
+        "reach": -0.02,
+        "centre": 0.05,
+        "section": 1.05,
+        "strike": 1.15,
+        "mass": 1.0,
+        "adjective": true
+      }
+    },
+    {
+      "name": "skinning",
+      "features": [
+        "butcher"
+      ],
+      "params": {
+        "animal_mult": 1.3,
+        "extra_chance": 0.35,
+        "monster_mult": 0.9
+      },
+      "carry": {
+        "rhythm": "t.tt.t.tt.t.",
+        "reach": 0.0,
+        "centre": 0.0,
+        "section": 0.85,
+        "strike": 1.0,
+        "mass": 0.9,
+        "adjective": true,
+        "nominal": {
+          "length": 15,
+          "width": 3,
+          "thickness": 3
+        }
+      }
+    },
+    {
+      "name": "utility",
+      "features": [
+        "cord_cutter"
+      ],
+      "params": {
+        "wear": 1
+      },
+      "carry": {
+        "rhythm": "t.t.t..t.t.t",
+        "reach": 0.04,
+        "centre": -0.05,
+        "section": 0.7,
+        "strike": 0.7,
+        "mass": 0.6,
+        "adjective": true,
+        "nominal": {
+          "length": 15,
+          "width": 2.5,
+          "thickness": 2
+        }
+      }
+    },
+    {
+      "name": "tanto",
+      "features": [
+        "pierce"
+      ],
+      "params": {
+        "stab": 1.3,
+        "swing": 1.0,
+        "share": 0.3,
+        "dent_seconds": 3
+      },
+      "carry": {
+        "rhythm": "h..t.h..t.h.",
+        "reach": -0.03,
+        "centre": 0.03,
+        "section": 1.1,
+        "strike": 1.1,
+        "mass": 1.1,
+        "adjective": true,
+        "nominal": {
+          "length": 25,
+          "width": 3,
+          "thickness": 5
+        }
+      }
+    },
+    {
+      "name": "bowie",
+      "features": [
+        "line_cut"
+      ],
+      "params": {
+        "stab": 1.0,
+        "swing": 1.1,
+        "line_mult": 0.6,
+        "main_mult": 0.9,
+        "wear": 1,
+        "line_length": 2
+      },
+      "carry": {
+        "rhythm": "t.t.h..t.t.h",
+        "reach": 0.05,
+        "centre": 0.03,
+        "section": 1.0,
+        "strike": 1.0,
+        "mass": 1.0,
+        "adjective": true,
+        "nominal": {
+          "length": 30,
+          "width": 4.5,
+          "thickness": 4
+        }
+      }
+    }
+  ],
+  "axes": {
+    "length": {
+      "min": 10,
+      "max": 130,
+      "unit": "cm",
+      "default": 90,
+      "step": 1,
+      "scales": true,
+      "reach": 0.003,
+      "centre": 0.003,
+      "bands": [
+        {
+          "name": "tiny",
+          "max": 35
+        },
+        {
+          "name": "short",
+          "max": 65
+        },
+        {
+          "name": "normal",
+          "max": 105
+        },
+        {
+          "name": "long",
+          "trait": "overhead",
+          "params": {
+            "sweep_mult": 0.6,
+            "radius": 2.5,
+            "weak_mult": 0.6,
+            "wear": 2
+          }
+        }
+      ]
+    },
+    "thickness": {
+      "min": 1.5,
+      "max": 10,
+      "unit": "mm",
+      "default": 5,
+      "step": 0.5,
+      "scales": true,
+      "bands": [
+        {
+          "name": "thin",
+          "max": 3.5
+        },
+        {
+          "name": "normal",
+          "max": 6.5
+        },
+        {
+          "name": "thick"
+        }
+      ]
+    },
+    "width": {
+      "min": 1,
+      "max": 10,
+      "unit": "cm",
+      "default": 4,
+      "step": 0.5,
+      "scales": true,
+      "bands": [
+        {
+          "name": "narrow",
+          "max": 3
+        },
+        {
+          "name": "normal",
+          "max": 5.5
+        },
+        {
+          "name": "wide"
+        }
+      ]
+    },
+    "tines": {
+      "min": 1,
+      "max": 5,
+      "unit": "",
+      "default": 1,
+      "step": 1,
+      "bands": [
+        {
+          "name": "single",
+          "max": 1
+        },
+        {
+          "name": "forked",
+          "max": 2
+        },
+        {
+          "name": "trident",
+          "max": 3
+        },
+        {
+          "name": "pitchfork"
+        }
+      ]
+    },
+    "barb": {
+      "min": 0,
+      "max": 3,
+      "unit": "",
+      "default": 0,
+      "step": 1,
+      "bands": [
+        {
+          "name": "unbarbed",
+          "max": 0.5
+        },
+        {
+          "name": "barbed",
+          "max": 2
+        },
+        {
+          "name": "hooked"
+        }
+      ]
+    }
+  },
+  "carry": {
+    "face": {
+      "family": "blade",
+      "strike": 1.0,
+      "wear_litres": 0.25,
+      "measures": {
+        "show": [
+          "damage",
+          "impact",
+          "bite",
+          "attack_speed",
+          "reach",
+          "hardness",
+          "chip.limit",
+          "durability",
+          "balance",
+          "stab_fit",
+          "swing_fit",
+          "joint",
+          "mass",
+          "corrosion",
+          "parry.window",
+          "parry.recover",
+          "parry.cone",
+          "parry.rating",
+          "axis.length",
+          "axis.width",
+          "throw.speed",
+          "axis.tines",
+          "axis.barb",
+          "edge_toughness",
+          "knife.cut",
+          "axis.thickness"
+        ],
+        "roles": {
+          "H": [
+            "damage",
+            "impact",
+            "bite",
+            "hardness",
+            "chip.limit",
+            "durability",
+            "corrosion",
+            "edge_toughness"
+          ],
+          "S": [
+            "mass",
+            "joint"
+          ]
+        }
+      },
+      "vanilla": {
+        "sword": "ingot",
+        "trident": "shard"
+      },
+      "vanilla_haft": {
+        "trident": 2
+      },
+      "defaults": {
+        "haft": "feedback:wood",
+        "pommel": "feedback:wrought_iron",
+        "trident:pommel": "feedback:lead",
+        "guard": "feedback:wrought_iron",
+        "sword:guard": "feedback:same",
+        "sword:pommel": "feedback:same",
+        "binding": "feedback:leather"
+      },
+      "board": {
+        "layout": {
+          "T": [
+            1,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "quantities": {
+    "edge_hardness": {
+      "curve": "fn",
+      "fn": "edge_hardness"
+    },
+    "edge_toughness": {
+      "curve": "fn",
+      "fn": "edge_toughness"
+    },
+    "seat": {
+      "k": 0.0
+    }
+  }
+}

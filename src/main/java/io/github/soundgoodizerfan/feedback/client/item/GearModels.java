@@ -17,10 +17,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.client.model.HumanoidModel;
@@ -35,6 +32,13 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 
 /**
  * Worn modular armour on vanilla's own armour cubes (the same humanoid mesh, so it moves, sneaks and swings as vanilla's
@@ -130,21 +134,19 @@ public final class GearModels {
 
         void set(ItemStack stack, EquipmentSlot slot, LivingEntity wearer) {
             String slotName = slotName(slot);
-            ModularDesign design = ModularStacks.design(stack);
-            ModularDesign.Part plate = design == null ? null : design.part("P");
-            var type = design == null ? null : ModularTypes.known(design.type());
+            GearBuild design = ModularStacks.build(stack);
+            var type = design == null ? null : GearData.known().types().get(design.type());
+            // the wearing socket: "plate" on plain armour, "frame" on an exo piece
+            GearBuild.Fill plate = design == null || type == null ? null : design.fill(type.wearing());
             // a plate made in its type's first shape records no variant: it wears the base variant's look
             String variant = plate == null ? "" : plate.variant();
-            if (variant.isEmpty() && type != null && type.roles().get("P") != null)
-                variant = type.roles().get("P").part().map(p -> p.base()).orElse("");
+            if (variant.isEmpty() && plate != null)
+                variant = base(plate);
             on = GearGeo.wears(slotName, variant);
             // a fitted view's glass rides the profile's own sheet: one look per profile and shape (eyes on a full helm, a visor on a trapezoid)
             if (design != null && type != null)
-                for (ModularDesign.Part part : design.parts()) {
-                    var r = type.roles().get(part.role());
-                    if (r == null || !r.name().equals(VIEW))
-                        continue;
-                    String shape = part.variant().isEmpty() ? r.part().map(ModularType.Shaping::base).orElse("") : part.variant();
+                for (GearBuild.Fill part : design.sockets().getOrDefault(VIEW, List.of())) {
+                    String shape = part.variant().isEmpty() ? base(part) : part.variant();
                     List<String> view = GearGeo.views(slotName, variant, shape);
                     if (!view.isEmpty()) {
                         on = new ArrayList<>(on);
@@ -181,26 +183,24 @@ public final class GearModels {
             int suitColour = DEFAULT_SUIT;
             fit(type, plate, slot);
             stretch(type, design, slotName);
-            for (ModularDesign.Part part : design.parts()) {
-                var role = type.roles().get(part.role());
-                if (role == null)
-                    continue;
+            for (var entry : design.sockets().entrySet()) for (GearBuild.Fill part : entry.getValue()) {
+                String name = entry.getKey();
                 int colour = 0xFF000000 | MaterialColors.of(part);
-                if (role.name().equals(STUDS) && !bare)
+                if (name.equals(STUDS) && !bare)
                     studs = colour;
-                if (role.name().equals(ACCENT)) {
+                if (name.equals(ACCENT)) {
                     accent = colour;
                     pattern = part.variant();
                 }
-                if (role.name().equals(UNDERLAYER))
+                if (name.equals(UNDERLAYER))
                     suitColour = colour;
-                if (role.name().equals(VIEW))
+                if (name.equals(VIEW))
                     glassTint = (colour & 0xFFFFFF) | 0x66000000;
                 // a chest's glass (the reactor core) shows the battery bay's metal, stronger than a pane so the colour reads (user 2026-12-08)
-                if (role.name().equals("battery_bay") && slot == EquipmentSlot.CHEST)
+                if (name.equals("battery_bay") && slot == EquipmentSlot.CHEST)
                     glassTint = (colour & 0xFFFFFF) | 0xAA000000;
-                for (String name : GearGeo.fitted(slotName, role.name()))
-                    fitted.put(name, colour);
+                for (String fit : GearGeo.fitted(slotName, name))
+                    fitted.put(fit, colour);
             }
             if (on.stream().anyMatch(n -> n.startsWith(SUIT)))
                 suit = suitColour;
@@ -218,52 +218,49 @@ public final class GearModels {
          * mount's kind and its other filled roles, a program's card) in its casing's colour, a second module of one mechanism its offset copy;
          * the piece's own plain parts and battery bay draw theirs in their material's. A glowing look is lit while its switch is on.
          */
-        private void looks(ModularDesign design, ModularType type, String slotName, LivingEntity wearer) {
+        private void looks(GearBuild design, GearType type, String slotName, LivingEntity wearer) {
             Map<String, Integer> seen = new HashMap<>();
-            for (ModularDesign.Part part : design.parts()) {
-                var role = type.roles().get(part.role());
-                if (role == null)
-                    continue;
-                if (!role.name().startsWith("upgrade")) {
+            for (var entry : design.sockets().entrySet()) for (GearBuild.Fill part : entry.getValue()) {
+                String roleName = entry.getKey();
+                if (!roleName.startsWith("upgrade")) {
                     // an exo bracer steps aside under a shown bracer curio, as the frame's vambraces do
-                    if (role.name().equals(EXO_BRACER) && bracerShown(wearer))
+                    if (roleName.equals(EXO_BRACER) && bracerShown(wearer))
                         continue;
                     // a plain part or addon draws under its role, a shaped one also under its shape, a banded axis under its band (a crest's height)
                     int colour = 0xFF000000 | MaterialColors.of(part);
-                    plainLook(slotName, role.name(), colour);
+                    plainLook(slotName, roleName, colour);
                     // a part in its base shape records no variant: it draws as the base (a round pauldron)
-                    String shape = part.variant().isEmpty() ? role.part().map(ModularType.Shaping::base).orElse("") : part.variant();
+                    String shape = part.variant().isEmpty() ? base(part) : part.variant();
                     if (!shape.isEmpty())
-                        plainLook(slotName, role.name() + "." + shape, colour);
-                    for (var a : role.axesFor(part).entrySet()) {
-                        ModularType.Band band = a.getValue().band(part.axis(a.getKey(), a.getValue().def()));
-                        if (band != null)
-                            plainLook(slotName, role.name() + "." + band.name(), colour);
-                    }
+                        plainLook(slotName, roleName + "." + shape, colour);
+                    var view = GearBake.View.of(part, GearData.known());
+                    if (view != null)
+                        for (var a : view.axes().entrySet()) {
+                            GearAxis.Band band = a.getValue().band(view.axis(a.getKey()));
+                            if (band != null)
+                                plainLook(slotName, roleName + "." + band.name(), colour);
+                        }
                     continue;
                 }
-                if (part.sub().isEmpty())
+                if (part.held().isEmpty())
                     continue;
-                ModularDesign md = ModularStacks.design(part.sub());
-                ModularType mt = md == null ? null : ModularTypes.known(md.type());
-                if (mt == null)
+                GearBuild md = ModularStacks.build(part.held());
+                if (md == null)
                     continue;
                 String mech = null;
                 int casing = DEFAULT_SUIT;
                 List<String> keys = new ArrayList<>();
-                for (ModularDesign.Part mp : md.parts()) {
-                    var mr = mt.roles().get(mp.role());
-                    if (mr == null)
-                        continue;
-                    if (mr.name().equals("module_casing"))
+                for (var mentry : md.sockets().entrySet()) for (GearBuild.Fill mp : mentry.getValue()) {
+                    String mrName = mentry.getKey();
+                    if (mrName.equals("module_casing"))
                         casing = 0xFF000000 | MaterialColors.of(mp);
-                    else if (mr.name().startsWith("module_") && !GearGeo.looks(slotName, mr.name(), false).isEmpty()) {
-                        mech = mr.name();
-                        String shape = mp.variant().isEmpty() ? mr.part().map(ModularType.Shaping::base).orElse("") : mp.variant();
+                    else if (mrName.startsWith("module_") && !GearGeo.looks(slotName, mrName, false).isEmpty()) {
+                        mech = mrName;
+                        String shape = mp.variant().isEmpty() ? base(mp) : mp.variant();
                         if (!shape.isEmpty())
                             keys.add(mech + "." + shape);
-                    } else if (!mr.name().equals("wiring"))
-                        keys.add("." + mr.name());
+                    } else if (!mrName.equals("wiring"))
+                        keys.add("." + mrName);
                 }
                 if (mech == null)
                     continue;
@@ -309,10 +306,11 @@ public final class GearModels {
          * (its extras ride along), and a closed face opening or a high boot shaft adds the visor or the cuff. The lower
          * bounds keep the shell outside the wearer's skin, the upper ones keep legs out of the floor.
          */
-        private void fit(ModularType type, ModularDesign.Part plate, EquipmentSlot slot) {
-            var role = type.roles().get("P");
+        private void fit(GearType type, GearBuild.Fill fill, EquipmentSlot slot) {
+            var role = GearBake.View.of(fill, GearData.known());
             if (role == null)
                 return;
+            var plate = role;
             switch (slot) {
                 case HEAD -> {
                     float[] crown = {1f, scale(role, plate, "crown", 0.96f, 1.25f), 1f};
@@ -347,24 +345,22 @@ public final class GearModels {
         }
 
         /** The plate's axes stretch the bones of the extras it wears (a thicker sole), each along its own dimension. */
-        private void stretch(ModularType type, ModularDesign design, String slotName) {
+        private void stretch(GearType type, GearBuild design, String slotName) {
             for (GearGeo.Stretch s : GearGeo.stretches()) {
                 // the axis is the plate's (a boot's sole), else another part's (a helm view's glass area)
-                ModularType.Role role = null;
-                ModularDesign.Part plate = null;
-                for (ModularDesign.Part p : design.parts()) {
-                    var r = type.roles().get(p.role());
-                    if (r != null && r.axes().containsKey(s.axis()) && (role == null || p.role().equals("P"))) {
-                        role = r;
-                        plate = p;
+                GearBake.View role = null;
+                for (var entry : design.sockets().entrySet())
+                    for (GearBuild.Fill p : entry.getValue()) {
+                        var r = GearBake.View.of(p, GearData.known());
+                        if (r != null && r.axes().containsKey(s.axis()) && (role == null || entry.getKey().equals(type.wearing())))
+                            role = r;
                     }
-                }
                 if (role == null)
                     continue;
-                ModularType.Axis a = role.axes().get(s.axis());
+                GearAxis a = role.axes().get(s.axis());
                 if (!s.slot().equals(slotName) || !on.contains(s.extra()) || a == null || a.max() <= a.min())
                     continue;
-                float k = Mth.lerp(Mth.clamp((axisValue(role, plate, s.axis()) - a.min()) / (a.max() - a.min()), 0f, 1f), s.from(), s.to());
+                float k = Mth.lerp(Mth.clamp((axisValue(role, s.axis()) - a.min()) / (a.max() - a.min()), 0f, 1f), s.from(), s.to());
                 for (ModelPart part : extra.getOrDefault(s.extra(), List.of()))
                     if (part.hasChild(s.bone())) {
                         ModelPart bone = part.getChild(s.bone());
@@ -395,20 +391,26 @@ public final class GearModels {
             };
         }
 
-        private static float axisValue(ModularType.Role role, ModularDesign.Part plate, String name) {
-            ModularType.Axis a = role.axes().get(name);
-            return a == null ? 0f : plate.measures().axes().getOrDefault(name, a.def());
+        private static float axisValue(GearBake.View role, String name) {
+            GearAxis a = role.axes().get(name);
+            return a == null ? 0f : role.fill().axes().getOrDefault(name, a.def());
+        }
+
+        /** The name of the first (standard) shape of a part: what a part made in it, recording no variant, wears. */
+        private static String base(GearBuild.Fill fill) {
+            GearPart part = GearData.known().parts().get(fill.part());
+            return part == null || part.variants().isEmpty() ? "" : part.variants().getFirst().name();
         }
 
         /** 1 at the axis's default, a little over or under at its ends, within the given bounds. */
-        private static float scale(ModularType.Role role, ModularDesign.Part plate, String name, float least, float most) {
-            ModularType.Axis a = role.axes().get(name);
-            return a == null || a.def() <= 0f ? 1f : Mth.clamp(1f + 0.5f * (axisValue(role, plate, name) - a.def()) / a.def(), least, most);
+        private static float scale(GearBake.View role, GearBake.View plate, String name, float least, float most) {
+            GearAxis a = role.axes().get(name);
+            return a == null || a.def() <= 0f ? 1f : Mth.clamp(1f + 0.5f * (axisValue(role, name) - a.def()) / a.def(), least, most);
         }
 
-        private static String band(ModularType.Role role, ModularDesign.Part plate, String name) {
-            ModularType.Axis a = role.axes().get(name);
-            ModularType.Band b = a == null ? null : a.band(axisValue(role, plate, name));
+        private static String band(GearBake.View role, GearBake.View plate, String name) {
+            GearAxis a = role.axes().get(name);
+            GearAxis.Band b = a == null ? null : a.band(axisValue(role, name));
             return b == null ? "" : b.name();
         }
 

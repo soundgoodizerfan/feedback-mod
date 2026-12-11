@@ -1,0 +1,27 @@
+{
+  "answers": [
+    "zoom_coil"
+  ],
+  "item": "feedback:zoom_coil",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "winding": {
+      "takes": [
+        "wire",
+        "rod"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ],
+      "share": 3
+    },
+    "core": {
+      "takes": [
+        "rod"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  }
+}

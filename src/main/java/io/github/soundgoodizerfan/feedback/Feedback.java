@@ -213,7 +213,7 @@ public class Feedback {
         event.addListener(io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.worldgen.OreDimensionTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.geology.BasinTable.get());
-        event.addListener(io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.get());
+        event.addListener(io.github.soundgoodizerfan.feedback.modular.schema.GearData.get());
         event.addListener(io.github.soundgoodizerfan.feedback.weapon.GunOptions.get());
         event.addListener(io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get());
         event.addListener(io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get());
@@ -306,9 +306,9 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.ModularTypeSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.ModularTypeSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.ModularTypeSyncPayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.StoreViewPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.StoreViewPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.StoreViewPayload::handle)
@@ -621,8 +621,8 @@ public class Feedback {
                 io.github.soundgoodizerfan.feedback.process.CompoundTable.get().all()));
         send(event, new io.github.soundgoodizerfan.feedback.net.AttunementSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.ModularTypeSyncPayload(
-                io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.get().types()));
+        send(event, new io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload(
+                io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().raw()));
         send(event, new io.github.soundgoodizerfan.feedback.net.MixtureSyncPayload(io.github.soundgoodizerfan.feedback.process.MixtureTable.get().entries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GoodsSyncPayload(io.github.soundgoodizerfan.feedback.village.GoodsTable.get().entries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().listings()));

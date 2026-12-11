@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.cable;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
@@ -32,13 +34,13 @@ public class FenceRecipe extends CustomRecipe {
         super(category);
     }
 
-    private static MadeOf read(CraftingInput input) {
+    private static GearBuild.Fill read(CraftingInput input) {
         if (input.width() != 1 || input.height() != 3)
             return null;
         ItemStack cable = input.getItem(0, 0);
         if (!cable.is(FItems.CABLE.get()) || !ROD.test(input.getItem(0, 1)) || !ROD.test(input.getItem(0, 2)))
             return null;
-        return cable.get(FDataComponents.MADE_OF.get());
+        return cable.get(FModular.FILL.get());
     }
 
     @Override
@@ -48,11 +50,11 @@ public class FenceRecipe extends CustomRecipe {
 
     @Override
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
-        MadeOf made = read(input);
+        GearBuild.Fill made = read(input);
         if (made == null)
             return ItemStack.EMPTY;
         ItemStack out = new ItemStack(FItems.FENCE.get(), 2);
-        out.set(FDataComponents.MADE_OF.get(), made);
+        out.set(FModular.FILL.get(), made);
         CableGauge gauge = input.getItem(0, 0).get(FDataComponents.CABLE_GAUGE.get());
         if (gauge != null)
             out.set(FDataComponents.CABLE_GAUGE.get(), gauge);

@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.combat;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.Optional;
 
@@ -17,9 +20,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularShield;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -81,14 +82,14 @@ public final class ShieldHeat {
 
     /** The material of the part in {@code role} of a designed shield, or null. */
     private static ResourceLocation partMaterial(ItemStack shield, boolean grip) {
-        ModularDesign design = ModularStacks.design(shield);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(shield);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         if (type == null)
             return null;
-        ModularDesign.Part part = grip ? design.part("G") : null;
+        GearBuild.Fill part = grip ? design.fill("grip") : null;
         if (part == null)
-            part = design.part(type.primary());
-        return part == null ? null : part.material();
+            part = design.fill(type.primary());
+        return part == null ? null : GearBake.main(part, GearData.known());
     }
 
     /** The temperature the face softens at, if its material says. */

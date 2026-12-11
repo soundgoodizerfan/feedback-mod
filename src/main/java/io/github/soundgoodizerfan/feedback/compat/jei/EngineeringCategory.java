@@ -31,7 +31,7 @@ public class EngineeringCategory extends ViewCategory<EngineeringCard> {
         return EngineeringCard.of(id, recipe);
     }
 
-    static List<EngineeringCard> generated(java.util.Map<ResourceLocation, io.github.soundgoodizerfan.feedback.modular.type.ModularType> types) {
+    static List<EngineeringCard> generated(java.util.Map<ResourceLocation, io.github.soundgoodizerfan.feedback.modular.schema.GearType> types) {
         return EngineeringCard.generated(types);
     }
 

@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "piston_set",
+    "working_face"
+  ],
+  "item": "feedback:piston_set",
+  "cells": 4,
+  "litres": 0.125,
+  "materials": {
+    "crown": {
+      "takes": [
+        "ingot"
+      ],
+      "needs": [
+        "load_bearing"
+      ],
+      "share": 3
+    },
+    "rings": {
+      "takes": [
+        "ingot"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "axes": {
+    "bore": {
+      "min": 40,
+      "max": 120,
+      "unit": "mm",
+      "default": 80,
+      "step": 5
+    },
+    "cylinders": {
+      "min": 1,
+      "max": 8,
+      "default": 4,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

@@ -2,6 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.engineering;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -12,8 +17,6 @@ import java.util.function.BiConsumer;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularFit;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
@@ -89,13 +92,8 @@ public final class EngineeringAssembly {
     }
 
     /** The types the Crafting tab assembles: all but dishes, which are made at the Prep Table. */
-    public static Map<ResourceLocation, ModularType> types(Level level) {
-        Map<ResourceLocation, ModularType> out = new TreeMap<>();
-        ModularTypes.on(level).forEach((id, t) -> {
-            if (t.family() != ModularType.Family.DISH)
-                out.put(id, t);
-        });
-        return out;
+    public static Map<ResourceLocation, GearType> types(Level level) {
+        return new TreeMap<>(GearData.on(level).types());
     }
 
     /**
@@ -187,21 +185,21 @@ public final class EngineeringAssembly {
     private static Plan modular(Level level, EngineeringInput input, ItemStack blueprint, float score, boolean floor) {
         List<ItemStack> grid = input.grid();
         Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
-        Map<ResourceLocation, ModularType> types = types(level);
+        Map<ResourceLocation, GearType> types = types(level);
         int mask = input.known() | Treatises.mask(input.binder());
         Optional<ModularAssembly.Match> found = ModularAssembly.infer(grid, blueprint, materials, types, Treatises.assembles(mask), null);
         if (found.isEmpty() && grid.stream().anyMatch(s -> !s.isEmpty()))
             io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("Engineering table: no type takes {}; school-free infer: {}",
                     grid.stream().filter(s -> !s.isEmpty()).map(s -> s.getItem() + " " + Material.find(materials, s)
-                            .map(l -> l.id() + "/" + l.form()).orElse("no material") + " made=" + s.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get())).toList(),
+                            .map(l -> l.id() + "/" + l.form()).orElse("no material") + " made=" + s.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get())).toList(),
                     ModularAssembly.infer(grid, blueprint, materials, types).map(m -> m.type().toString()).orElse("none"));
         if (found.isEmpty())
             return ModularAssembly.infer(grid, blueprint, materials, types).isPresent()
                     ? new Plan(SCHOOL, ItemStack.EMPTY, Plan.NONE.take()) : Plan.NONE;
         ResourceLocation id = found.get().type();
-        ModularType type = types.get(id);
+        GearType type = types.get(id);
         // Knowledge makes the maker better at using it: good notes of the volume that gates the build add start levels (never a gate).
-        String gate = type.family() == ModularType.Family.HAFTED ? io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.school(ModularStacks.design(found.get().tool()), type) : type.school();
+        String gate = gateOf(ModularStacks.build(found.get().tool()), type, GearData.on(level));
         io.github.soundgoodizerfan.feedback.modular.treatise.School gated = io.github.soundgoodizerfan.feedback.modular.treatise.School.of(gate);
         int notesLevels = gated == null ? 0 : Math.round(input.notes().getOrDefault(Treatises.key(gated, io.github.soundgoodizerfan.feedback.modular.treatise.School.volumeOf(gate)), 0f) * ModularTuning.NOTES_MAX_LEVELS);
         Fasteners.Supply supply = Fasteners.supply(input.fasteners(), type.fasteners());
@@ -209,7 +207,7 @@ public final class EngineeringAssembly {
             return new Plan(NO_FASTENERS, ItemStack.EMPTY, Plan.NONE.take());
         // The type's own game, else torque for a type that spends fasteners; a blueprint in the slot skips it.
         // What the plain crafting table builds with no knowledge, tool or fastener is built here without a game: the game is for work the plain table cannot do.
-        boolean plainTable = !type.blueprint() && gate.isEmpty() && type.family() != ModularType.Family.DISH && supply.wanted() <= 0;
+        boolean plainTable = !type.needsBlueprint() && gate.isEmpty() && supply.wanted() <= 0;
         String game = plainTable ? "" : EngineeringMinigames.forType(type, supply.wanted());
         int pieces = 0;
         for (String r : found.get().role())
@@ -218,10 +216,12 @@ public final class EngineeringAssembly {
         int rounds = blueprint.isEmpty() && !floor ? EngineeringMinigames.rounds(game, supply.wanted(), pieces) : 0;
         List<ItemStack> tools = input.tools();
         int driver = -1;
-        int[] slot = new int[type.tools().size()];
+        // No type names tools any more: the maker's tools are the recipe's and the driver's alone.
+        List<String> toolNames = List.of();
+        int[] slot = new int[toolNames.size()];
         boolean[] used = new boolean[tools.size()];
         for (int t = 0; t < slot.length; t++) {
-            ItemAbility ability = ToolAbilities.byName(type.tools().get(t));
+            ItemAbility ability = ToolAbilities.byName(toolNames.get(t));
             int found1 = -1, broken = -1;
             for (int i = 0; i < tools.size() && ability != null; i++) {
                 if (used[i] || !ToolAbilities.can(tools.get(i), ability))
@@ -282,6 +282,22 @@ public final class EngineeringAssembly {
         }, rounds > 0 ? game : "", rounds, quality, data);
     }
 
+    /** The treatise a build needs: the first gated head's (its shape's, else its part's, else its socket's), else the type's own; empty for none. */
+    public static String gateOf(GearBuild build, GearType type, GearData data) {
+        if (build != null)
+            for (String socket : type.heads()) {
+                GearBuild.Fill f = build.fill(socket);
+                GearPart part = f == null ? null : data.parts().get(f.part());
+                if (part == null)
+                    continue;
+                String school = GearBake.variant(part, f.variant()).map(GearPart.Variant::school).filter(x -> !x.isEmpty())
+                        .orElse(!part.school().isEmpty() ? part.school() : type.sockets().get(socket).school());
+                if (!school.isEmpty())
+                    return school;
+            }
+        return type.school();
+    }
+
     /** The fitting order of a recipe's grid: its pieces ranked by the recipe's {@code fit_order} item ids, the rest in reading order. */
     private static String recipeOrder(EngineeringInput input, List<String> order) {
         List<Integer> slots = new ArrayList<>();
@@ -302,12 +318,13 @@ public final class EngineeringAssembly {
      * {@link ModularFit#fit} with no flaw, then rebaked. A plain item is returned untouched; a poor score has no effect on it.
      */
     private static ItemStack started(ItemStack result, ModularFit.Start start, boolean blueprint) {
-        if (ModularStacks.design(result) == null)
+        GearBuild build = ModularStacks.build(result);
+        if (build == null)
             return result;
         ModularFit.Fit fit = ModularFit.fit(new ModularFit.Result(true, false, 0f, 0, 0, blueprint, Optional.empty()), start);
         result.set(FModular.FIT.get(), fit);
         ModularFit.start(result, fit);
-        ModularType type = ModularTypes.known(ModularStacks.design(result).type());
+        GearType type = GearData.known().types().get(build.type());
         if (type != null)
             ModularFit.machineStart(result, type, start);
         ModularStacks.rebake(result);

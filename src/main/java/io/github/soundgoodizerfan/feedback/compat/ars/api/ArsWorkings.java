@@ -69,6 +69,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /** What Feedback's own glyphs do. Spells conjure; the physics they conjure obeys the world's rules. All figures invented. */
 final class ArsWorkings {
@@ -434,7 +436,7 @@ final class ArsWorkings {
             return 0f;
         var materials = MaterialTable.get().materials();
         float tu = ItemHeat.get(stack, c.level()).value();
-        var design = ModularStacks.design(stack);
+        var design = ModularStacks.build(stack);
         if (design == null) {
             var found = Material.find(materials, stack);
             if (found.isPresent() && past(found.get().material(), tu))
@@ -443,8 +445,8 @@ final class ArsWorkings {
         }
         float sum = 0f;
         int count = 0;
-        for (var part : design.parts()) {
-            Material material = materials.get(part.material());
+        for (var part : design.fills()) {
+            Material material = materials.get(GearBake.main(part, GearData.known()));
             count += Math.max(1, part.count());
             if (material != null && !past(material, tu))
                 sum += material.separation().magnetism() * Math.max(1, part.count());
@@ -456,15 +458,15 @@ final class ArsWorkings {
     private static float diamagnetism(ItemStack stack) {
         if (stack.isEmpty())
             return 0f;
-        var design = ModularStacks.design(stack);
+        var design = ModularStacks.build(stack);
         if (design == null)
             return Diamagnetism.of(stack);
         var materials = MaterialTable.get().materials();
         float sum = 0f;
         int count = 0;
-        for (var part : design.parts()) {
+        for (var part : design.fills()) {
             count += Math.max(1, part.count());
-            sum += Diamagnetism.of(materials.get(part.material())) * Math.max(1, part.count());
+            sum += Diamagnetism.of(materials.get(GearBake.main(part, GearData.known()))) * Math.max(1, part.count());
         }
         return count == 0 ? 0f : sum / count;
     }

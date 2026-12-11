@@ -3,13 +3,13 @@
 package io.github.soundgoodizerfan.feedback.compat.occultism;
 
 import io.github.soundgoodizerfan.feedback.compat.HostMaterials;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
  * Makes a modular digging tool with an iesnium (or other Occultism-material) part count as Occultism's own otherworld tool, so it uncovers
@@ -30,13 +30,13 @@ public final class OccultismGear {
 
     /** Sets or clears the otherworld tier on {@code stack} from the materials of {@code design}; {@code digs} is whether the bake gave it a tool. */
     @SuppressWarnings("unchecked")
-    public static void apply(ItemStack stack, ModularDesign design, boolean digs) {
+    public static void apply(ItemStack stack, GearBuild design, boolean digs) {
         if (!ModList.get().isLoaded("occultism"))
             return;
         DataComponentType<?> type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(TIER);
         if (type == null)
             return;
-        boolean host = digs && design.parts().stream().anyMatch(p -> HostMaterials.of(p, "occultism"));
+        boolean host = digs && design.fills().stream().anyMatch(p -> HostMaterials.of(p, "occultism"));
         if (host)
             stack.set((DataComponentType<Integer>) type, DIGGING_TIER);
         else

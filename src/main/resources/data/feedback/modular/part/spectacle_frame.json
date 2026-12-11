@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "spectacle_frame"
+  ],
+  "item": "feedback:spectacle_frame",
+  "cells": 2,
+  "litres": 0.015,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "@cord",
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "pair_frame"
+    },
+    {
+      "name": "monocle",
+      "cells": 1,
+      "params": {
+        "zoom": 0.85
+      }
+    },
+    {
+      "name": "pince_nez",
+      "cells": 1
+    },
+    {
+      "name": "visor_band",
+      "cells": 3,
+      "params": {
+        "zoom": 0.9
+      }
+    }
+  ]
+}

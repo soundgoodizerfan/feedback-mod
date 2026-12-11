@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "lashing"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@long"
+      ],
+      "needs": [
+        "toughness>=tough",
+        "strength>=fair"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@long"
+    ],
+    "count": 2
+  },
+  "litres": 0.01
+}

@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "housing",
+    "spellbook_cover"
+  ],
+  "item": "feedback:spellbook_cover",
+  "cells": 3,
+  "litres": 0.2,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "@sheet",
+        "@skin",
+        "block"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "bound_boards"
+    },
+    {
+      "name": "limp_wrap",
+      "cells": 2,
+      "params": {
+        "movespeed": 0.2,
+        "resist": -0.08
+      }
+    },
+    {
+      "name": "box_case",
+      "cells": 4,
+      "params": {
+        "resist": 0.1,
+        "movespeed": -0.15
+      }
+    }
+  ]
+}

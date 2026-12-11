@@ -1,0 +1,22 @@
+{
+  "answers": [
+    "ceramic_plate",
+    "dish_container",
+    "housing"
+  ],
+  "item": "feedback:ceramic_plate",
+  "cells": 4,
+  "litres": 0.2,
+  "materials": {
+    "main": {
+      "takes": [
+        "brick",
+        "ball",
+        "shard"
+      ],
+      "needs": [
+        "heat_limit>=moderate"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "housing",
+    "underglove"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@mat",
+        "@fabric"
+      ],
+      "needs": [
+        "fabric"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@skin",
+      "@mat",
+      "@fabric"
+    ],
+    "count": 1
+  },
+  "litres": 0.1
+}

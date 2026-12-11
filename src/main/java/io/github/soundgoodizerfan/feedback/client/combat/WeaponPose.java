@@ -17,8 +17,6 @@ import io.github.soundgoodizerfan.feedback.combat.hit.Wielding;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.registry.FCombat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -32,6 +30,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
 
 /**
  * How a player holds a weapon at rest: a two-handed blade or mace, a spear, a bow, a crossbow. Better
@@ -131,24 +133,37 @@ public final class WeaponPose {
         }
     }
 
+    /**
+     * What the weapon is swung or drawn as: its first live head's family ({@code blade}, {@code hammer}, {@code dig}) for a swung tool,
+     * else its behaviour ({@code bow}, {@code staff}...). With {@code shape}, a digging head that strips counts as a blade.
+     */
+    public static String kind(GearBuild build, GearType type, boolean shape) {
+        if (!type.behaviour().equals("swung"))
+            return type.behaviour();
+        for (GearHead head : GearHead.of(build, GearData.known()))
+            if (!head.spent())
+                return shape && head.family().equals("dig") && head.actions().contains("strip") ? "blade" : head.family();
+        return "dig";
+    }
+
     /** The {@code bettercombat:pose_*} clip for what {@code player} holds and does, or null for none. */
     private static ResourceLocation poseFor(Player player) {
         if (player.swinging || player.isSwimming() || player.isUsingItem() || player.onClimbable() || player.isFallFlying()
                 || (player.hasData(FCombat.STATE) && CombatState.of(player).phase() != CombatPhase.IDLE))
             return null;
         ItemStack held = player.getMainHandItem();
-        var design = ModularStacks.design(held);
+        var design = ModularStacks.build(held);
         if (design == null || ModularStacks.broken(held))
             return null;
-        ModularType type = ModularTypes.known(design.type());
+        GearType type = GearData.known().types().get(design.type());
         if (type == null)
             return null;
-        String pose = switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(design, type)) {
-            case BLADE -> !Wielding.isTwoHanded(player, held) ? null
+        String pose = switch (kind(design, type, false)) {
+            case "blade" -> !Wielding.isTwoHanded(player, held) ? null
                     : io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, held) ? "pose_two_handed_polearm" : "pose_two_handed_sword";
-            case HAMMER -> Wielding.isTwoHanded(player, held) ? "pose_two_handed_heavy" : null;
-            case BOW -> "pose_two_handed_bow";
-            case CROSSBOW -> "pose_two_handed_crossbow";
+            case "hammer" -> Wielding.isTwoHanded(player, held) ? "pose_two_handed_heavy" : null;
+            case "bow" -> "pose_two_handed_bow";
+            case "crossbow" -> "pose_two_handed_crossbow";
             default -> null;
         };
         return pose == null ? null : ResourceLocation.fromNamespaceAndPath("bettercombat", pose);

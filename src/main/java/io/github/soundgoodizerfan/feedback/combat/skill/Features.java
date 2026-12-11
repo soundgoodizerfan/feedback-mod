@@ -3,10 +3,11 @@
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import io.github.soundgoodizerfan.feedback.weapon.GunLayout;
 import io.github.soundgoodizerfan.feedback.weapon.GunSpec;
@@ -31,7 +32,7 @@ public final class Features {
         return switch (feature) {
             case "revolver" -> revolver(main);
             case "hook" -> hook(main);
-            case "blade" -> ModularFaces.shape(main) == ModularType.Family.BLADE && !ModularStacks.broken(main);
+            case "blade" -> "blade".equals(io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.shape(main)) && !ModularStacks.broken(main);
             case "shield" -> shield(main) || shield(who.getOffhandItem());
             case "staff" -> staff(main);
             default -> false;
@@ -39,18 +40,16 @@ public final class Features {
     }
 
     public static boolean staff(ItemStack stack) {
-        ModularDesign d = ModularStacks.design(stack);
-        ModularType type = d == null ? null : ModularTypes.known(d.type());
-        return type != null && type.family() == ModularType.Family.STAFF && !ModularStacks.broken(stack);
+        GearBuild d = ModularStacks.build(stack);
+        GearType type = d == null ? null : GearData.known().types().get(d.type());
+        return type != null && type.behaviour().equals("staff") && !ModularStacks.broken(stack);
     }
 
     /** A staff with a focus head on it. */
     public static boolean focused(ItemStack stack) {
         if (!staff(stack))
             return false;
-        ModularDesign d = ModularStacks.design(stack);
-        return ModularTypes.known(d.type()).roles().entrySet().stream()
-                .anyMatch(r -> r.getValue().name().equals("focus") && d.part(r.getKey()) != null);
+        return ModularStacks.build(stack).fill("focus") != null;
     }
 
     /** A hammer and a cylinder: what can be fanned. */
@@ -65,14 +64,15 @@ public final class Features {
     }
 
     public static boolean shield(ItemStack stack) {
-        ModularDesign d = ModularStacks.design(stack);
-        ModularType type = d == null ? null : ModularTypes.known(d.type());
-        return type != null && type.family() == ModularType.Family.SHIELD && !ModularStacks.broken(stack);
+        GearBuild d = ModularStacks.build(stack);
+        GearType type = d == null ? null : GearData.known().types().get(d.type());
+        return type != null && type.behaviour().equals("shield") && !ModularStacks.broken(stack);
     }
 
-    private static boolean face(ItemStack weapon, Predicate<ModularDesign.Part> test) {
-        ModularDesign d = ModularStacks.design(weapon);
-        return d != null && ModularFaces.hafted(d) && !ModularStacks.broken(weapon)
-                && ModularFaces.faces(d).stream().anyMatch(p -> !ModularFaces.spent(p) && test.test(p));
+    private static boolean face(ItemStack weapon, Predicate<GearBuild.Fill> test) {
+        GearBuild d = ModularStacks.build(weapon);
+        GearType type = d == null ? null : GearData.known().types().get(d.type());
+        return type != null && !type.heads().isEmpty() && !ModularStacks.broken(weapon)
+                && type.heads().stream().map(d::fill).anyMatch(p -> p != null && p.state(GearHead.SPENT, 0f) <= 0f && test.test(p));
     }
 }

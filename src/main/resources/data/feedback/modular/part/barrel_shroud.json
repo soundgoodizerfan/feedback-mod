@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "barrel_shroud",
+    "housing"
+  ],
+  "item": "feedback:barrel_shroud",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "drilled_plate"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  }
+}

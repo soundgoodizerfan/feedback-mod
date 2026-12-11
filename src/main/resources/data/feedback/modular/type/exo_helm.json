@@ -1,0 +1,376 @@
+{
+  "behaviour": "armour",
+  "equip": "head",
+  "school": "robotics:1",
+  "sockets": {
+    "frame": {
+      "wants": "exo_helm_frame",
+      "wears": true,
+      "carry": {
+        "layer": 0,
+        "factor": {
+          "chain": 0.75
+        }
+      }
+    },
+    "underlayer": {
+      "wants": "lining",
+      "on": "frame",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "gauge": {
+      "wants": "gauge",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 6
+      }
+    },
+    "upgrade": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 9
+      }
+    },
+    "accent": {
+      "wants": "trim",
+      "on": "frame",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "module_plating": {
+      "wants": "module_plating",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 14
+      }
+    },
+    "upgrade_2": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 32
+      }
+    },
+    "upgrade_3": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 33
+      }
+    },
+    "upgrade_4": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 34
+      }
+    },
+    "filter": {
+      "wants": "filter_cartridge",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 6
+      }
+    },
+    "cylinder": {
+      "wants": "air_cylinder",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 6
+      }
+    },
+    "view": {
+      "wants": "exo_view",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "visor_frame": {
+      "wants": "visor_frame",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
+    "ear_pods": {
+      "wants": "ear_pods",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
+    "chin_guard": {
+      "wants": "chin_guard",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
+    "crown_vents": {
+      "wants": "crown_vents",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
+    "cheek_plates": {
+      "wants": "cheek_plates",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
+    "exo_faceplate": {
+      "wants": "exo_faceplate",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
+    "brow_band": {
+      "wants": "brow_band",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
+    "side_lamp": {
+      "wants": "side_lamp",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
+    "grille": {
+      "wants": "grille",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
+    "exo_crest": {
+      "wants": "exo_crest",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "armour",
+        "armour_toughness",
+        "pierce_resist",
+        "seal",
+        "durability",
+        "slow",
+        "knockback_resistance",
+        "mass",
+        "corrosion",
+        "fire_conduct"
+      ],
+      "roles": {
+        "frame": [
+          "armour",
+          "armour_toughness",
+          "pierce_resist",
+          "knockback_resistance",
+          "slow",
+          "mass",
+          "durability",
+          "corrosion",
+          "fire_conduct",
+          "seal"
+        ],
+        "underlayer": [
+          "armour",
+          "mass"
+        ],
+        "accent": [
+          "mass"
+        ],
+        "module_plating": [
+          "mass"
+        ],
+        "upgrade_2": [],
+        "upgrade_3": [],
+        "upgrade_4": [],
+        "view": [
+          "armour",
+          "pierce_resist",
+          "mass"
+        ],
+        "visor_frame": [
+          "armour",
+          "mass"
+        ],
+        "ear_pods": [
+          "mass"
+        ],
+        "chin_guard": [
+          "pierce_resist",
+          "mass"
+        ],
+        "crown_vents": [
+          "mass"
+        ],
+        "cheek_plates": [
+          "armour",
+          "mass"
+        ],
+        "exo_faceplate": [
+          "armour",
+          "mass"
+        ],
+        "brow_band": [
+          "armour",
+          "mass"
+        ],
+        "side_lamp": [
+          "mass"
+        ],
+        "grille": [
+          "mass"
+        ],
+        "exo_crest": [
+          "mass"
+        ]
+      },
+      "addons": {
+        "G": [
+          "suit_gauge"
+        ],
+        "F": [
+          "breath_floor",
+          "breath_drag"
+        ],
+        "T": [
+          "air_capacity"
+        ]
+      }
+    },
+    "minigame": "feedback:fitting",
+    "fit_order": [
+      "underlayer",
+      "U"
+    ],
+    "armour_max": 3,
+    "wear_litres": 0.2,
+    "primary": "frame",
+    "defaults": {
+      "frame": "feedback:wrought_iron",
+      "underlayer": "feedback:carbon_fibre"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "exo_helm_mecha",
+          "is": {
+            "variant": "exo_helm_full",
+            "exo_faceplate": "fitted",
+            "cheek_plates": "fitted",
+            "module_optic": "fitted",
+            "module_program": "fitted"
+          }
+        },
+        {
+          "name": "exo_helm_stark",
+          "is": {
+            "variant": "exo_helm_full",
+            "view": "eyes",
+            "module_optic": "fitted",
+            "module_program": "fitted"
+          }
+        },
+        {
+          "name": "exo_helm_marine",
+          "is": {
+            "variant": "exo_helm_full",
+            "view": "visor",
+            "chin_guard": "fitted",
+            "module_plating": "fitted"
+          }
+        },
+        {
+          "name": "exo_helm_bounty",
+          "is": {
+            "variant": "exo_helm_full",
+            "view": "t_visor",
+            "module_optic": "fitted"
+          }
+        },
+        {
+          "name": "exo_helm_stalker",
+          "is": {
+            "variant": "exo_helm_half",
+            "view": "eyes",
+            "module_optic": "fitted"
+          }
+        },
+        {
+          "name": "exo_helm_gapnaut",
+          "is": {
+            "variant": "exo_helm_fishbowl",
+            "filter": "fitted",
+            "module_optic": "fitted"
+          }
+        },
+        {
+          "name": "exo_helm_wastelander",
+          "is": {
+            "variant": "exo_helm_trapezoid",
+            "module_optic": "fitted",
+            "filter": "fitted"
+          }
+        },
+        {
+          "name": "exo_helm_full",
+          "is": {
+            "variant": "exo_helm_full"
+          }
+        },
+        {
+          "name": "exo_helm_half",
+          "is": {
+            "variant": "exo_helm_half"
+          }
+        },
+        {
+          "name": "exo_helm_fishbowl",
+          "is": {
+            "variant": "exo_helm_fishbowl"
+          }
+        },
+        {
+          "name": "exo_helm_trapezoid",
+          "is": {
+            "variant": "exo_helm_trapezoid"
+          }
+        }
+      ]
+    }
+  }
+}

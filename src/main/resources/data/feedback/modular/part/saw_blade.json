@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "saw_blade",
+    "working_face"
+  ],
+  "item": "feedback:saw_blade",
+  "cells": 2,
+  "litres": 0.25,
+  "materials": {
+    "body": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "axes": {
+    "thickness": {
+      "min": 0.75,
+      "max": 1.35,
+      "default": 1.0,
+      "step": 0.05,
+      "scales": true
+    }
+  }
+}

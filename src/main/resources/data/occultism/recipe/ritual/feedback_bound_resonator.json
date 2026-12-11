@@ -29,10 +29,13 @@
     "count": 1,
     "id": "feedback:resonator_crystal",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:bound_resonator_crystal",
-        "stock": "crystal",
-        "cells": 2
+      "feedback:gear_fill": {
+        "part": "feedback:crystal",
+        "materials": {
+          "body": "feedback:bound_resonator_crystal"
+        },
+        "form": "crystal",
+        "count": 2
       }
     }
   },

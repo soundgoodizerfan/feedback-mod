@@ -54,7 +54,7 @@ public final class ApparatusBooks {
      */
     public static ItemStack clean(Object input, ItemStack result) {
         ItemStack catalystStack = catalystOf(input);
-        if (catalystStack == null || result.isEmpty() || io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(catalystStack) == null
+        if (catalystStack == null || result.isEmpty() || io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(catalystStack) == null
                 || "feedback".equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(result.getItem()).getNamespace()))
             return result;
         ItemStack out = result.copy();

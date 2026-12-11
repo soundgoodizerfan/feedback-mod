@@ -1,0 +1,40 @@
+{
+  "answers": [
+    "belt_band",
+    "housing"
+  ],
+  "item": "feedback:belt_band",
+  "cells": 3,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@sheet"
+      ],
+      "needs": [
+        "toughness>=tough"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "textured",
+      "cells": 6,
+      "params": {
+        "grip": 1.25
+      }
+    },
+    {
+      "name": "link",
+      "cells": 4,
+      "params": {
+        "grip": 0.85,
+        "heat": 1.6
+      }
+    }
+  ]
+}

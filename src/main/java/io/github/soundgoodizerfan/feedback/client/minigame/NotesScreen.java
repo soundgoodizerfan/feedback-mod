@@ -6,8 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -31,6 +29,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The Treatise tab's learning game: the specimen's parts lie on a blotter one after another and a pair of calipers measures each. Hold the
@@ -73,16 +75,23 @@ final class NotesScreen extends Screen {
         this.containerId = session.container();
         ItemStack specimen = menu.getSlot(EngineeringTableMenu.slot(EngineeringTableBlockEntity.SPECIMEN)).getItem();
         var level = Minecraft.getInstance().level;
-        if (level != null && ModularStacks.design(specimen) != null)
-            parts.addAll(ModularRework.dismantle(specimen, ClientMaterials.on(level), io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.on(level), 0f));
-        var design = ModularStacks.design(specimen);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        if (level != null && ModularStacks.build(specimen) != null)
+            parts.addAll(ModularRework.dismantle(specimen, ClientMaterials.on(level), GearData.on(level), 0f));
+        var design = ModularStacks.build(specimen);
+        GearData data = GearData.known();
+        GearType type = design == null ? null : data.types().get(design.type());
         if (type != null)
-            for (var part : design.parts()) {
-                ModularType.Role role = type.roles().get(part.role());
-                if (role != null)
-                    pieces.add(new Piece(role.at(), role.length() > 0f ? role.length() : (float) Math.sqrt(role.litres()), role.layer(),
-                            0xFF000000 | MaterialColors.of(part.material())));
+            for (var socket : design.sockets().entrySet()) {
+                GearType.Socket role = type.sockets().get(socket.getKey());
+                var carry = role == null ? null : role.carry().filter(com.google.gson.JsonElement::isJsonObject).map(com.google.gson.JsonElement::getAsJsonObject).orElse(null);
+                for (GearBuild.Fill part : socket.getValue()) {
+                    GearPart def = data.parts().get(part.part());
+                    float length = carry != null && carry.has("length") ? carry.get("length").getAsFloat() : 0f;
+                    float litres = def == null ? 1f : def.litres() * def.cells();
+                    pieces.add(new Piece(carry != null && carry.has("at") ? carry.get("at").getAsFloat() : 0f,
+                            length > 0f ? length : (float) Math.sqrt(litres), carry != null && carry.has("layer") ? carry.get("layer").getAsInt() : 9,
+                            0xFF000000 | MaterialColors.of(part)));
+                }
             }
         this.rounds = Math.max(1, Math.min(Math.min(ModularTuning.NOTES_MAX_PARTS, Math.max(1, parts.size())), session.rounds()));
         this.scores = new float[rounds];
@@ -100,13 +109,13 @@ final class NotesScreen extends Screen {
      * any, else its cells of stock (6 fills them). The reading's error is the player's; the part is what it is.
      */
     private static float spanOf(ItemStack part) {
-        var made = part.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        var made = part.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
         if (made == null)
             return 44f;
         float biggest = 0f;
-        for (float v : made.measures().axes().values())
+        for (float v : made.axes().values())
             biggest = Math.max(biggest, v);
-        float share = biggest > 0f ? biggest / 300f : made.cells() / 6f;
+        float share = biggest > 0f ? biggest / 300f : made.count() / 6f;
         return 44f + 71f * Math.max(0f, Math.min(1f, share));
     }
 
@@ -342,8 +351,8 @@ final class NotesScreen extends Screen {
 
     /** The colour of a part: its material's. */
     private static int colour(ItemStack stack) {
-        var made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
-        return made != null ? MaterialColors.of(made.material()) : 0xB8BEC6;
+        var made = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
+        return made != null ? MaterialColors.of(made) : 0xB8BEC6;
     }
 
     /** Five diamonds, lit by the final grade (one to five). */

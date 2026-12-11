@@ -79,8 +79,8 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         int w = shape.width(), h = shape.height(), t = shape.wall();
         // The shell's own material; a pot built from nothing takes FigureTint's fallback, as its item does.
         var design = crucible.figures().design();
-        var part = design == null ? null : design.part("S");
-        int clay = SkilletRenderer.lerp(MaterialColors.of(part == null ? Feedback.id("copper") : part.material()), tint, mix);
+        var part = design == null ? null : design.fill("crucible_shell");
+        int clay = SkilletRenderer.lerp(part == null ? MaterialColors.of(Feedback.id("copper")) : MaterialColors.of(part), tint, mix);
 
         // Mirrors scripts/crucible_model.py: a square box, straight walls, flat rim, floor slab the full width.
         int ow = w + 2;

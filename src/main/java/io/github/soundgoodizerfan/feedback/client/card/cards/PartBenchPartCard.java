@@ -11,14 +11,12 @@ import io.github.soundgoodizerfan.feedback.client.card.CardView;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
+import io.github.soundgoodizerfan.feedback.process.FormShape;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -31,6 +29,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.ItemAbilities;
+import net.minecraft.resources.ResourceLocation;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 /**
  * The Tool Table's part card: one per part shape. The stock slot cycles every material the shape can be made of, with the stock's
  * count on it; the tool slot cycles in step (a hammer for metal, an axe for wood, a saw for stone) and the part slot beside it. A flame
@@ -52,8 +53,7 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
 
     /** Whether the part belongs to a dish, which is shaped at the Prep Table: a knife where the other tables take a hammer. */
     private static boolean kitchen(PartBenchShaping.Option option) {
-        var type = ModularTypes.known().get(option.type());
-        return type != null && type.family() == ModularType.Family.DISH;
+        return io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().dishes().containsKey(option.type());
     }
 
     private static ItemStack first(List<ItemStack> list) {
@@ -77,11 +77,12 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
             if (!option.admits(m))
                 return;
             m.stockForms(id).stream()
-                    .filter(f -> ModularType.fits(option.stock(), f))
+                    .filter(f -> option.stock().stream().anyMatch(s -> FormShape.fits(s, f)))
                     .filter(f -> option.stockMb(1f) % FormItems.volume(f) == 0)
                     .findFirst().ifPresent(f -> m.stockStack(id, f, option.stockMb(1f) / FormItems.volume(f)).ifPresent(stock -> {
-                        ItemStack part = new ItemStack(BuiltInRegistries.ITEM.get(option.shaping().item()));
-                        part.set(FDataComponents.MADE_OF.get(), new MadeOf(id, f, option.cells(), option.variant().name()));
+                        ItemStack part = new ItemStack(BuiltInRegistries.ITEM.get(option.item()));
+                        part.set(FModular.FILL.get(), new GearBuild.Fill(option.partId(), option.variant().name(),
+                                Map.of(option.part().materials().keySet().iterator().next(), id), f, 1, Map.of(), 1f, 0));
                         boolean metal = m.kind().filter(k -> k == Material.Kind.METAL).isPresent() || m.minTemperature().value() > 0f;
                         boolean organic = m.kind().filter(k -> k == Material.Kind.ORGANIC).isPresent();
                         ItemStack tool = kitchen(option) ? knife : metal ? hammer : organic ? axe : saw;
@@ -125,9 +126,9 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
         builder.addSlot(CardSlot.Role.CATALYST, TOOL_X, STOCK_Y).setStandardSlotBackground().addItemStacks(entries.stream().map(Entry::tool).toList());
         builder.addSlot(CardSlot.Role.CATALYST, STATION_X, STOCK_Y).setStandardSlotBackground().addItemStacks(entries.stream().map(Entry::station).toList());
         var out = builder.addOutputSlot(PART_X, STOCK_Y).setOutputSlotBackground().addItemStacks(entries.stream().map(Entry::part).toList());
-        if (!option.shaping().choices().isEmpty())
-            out.addTooltip(Component.translatable("feedback.jei.tool_table_part.slots", java.util.stream.Stream.concat(java.util.stream.Stream.of(option.shaping().slots().get(0)), option.shaping().choices().stream())
-                    .map(sl -> Component.translatable("modular.feedback.slot." + sl.name()).getString()).collect(java.util.stream.Collectors.joining(", "))));
+        if (!option.choices().isEmpty())
+            out.addTooltip(Component.translatable("feedback.jei.tool_table_part.slots", java.util.stream.Stream.concat(java.util.stream.Stream.of(option.part().materials().keySet().iterator().next()), option.choices().stream().map(java.util.Map.Entry::getKey))
+                    .map(sl -> Component.translatable("modular.feedback.slot." + sl).getString()).collect(java.util.stream.Collectors.joining(", "))));
         return builder.slots();
     }
 

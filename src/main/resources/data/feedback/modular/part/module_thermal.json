@@ -1,0 +1,42 @@
+{
+  "answers": [
+    "module_thermal"
+  ],
+  "item": "feedback:module_thermal",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "heat_conduction>=good"
+      ]
+    }
+  },
+  "axes": {
+    "thickness": {
+      "min": 1,
+      "max": 10,
+      "unit": "mm",
+      "default": 3,
+      "step": 1,
+      "bands": [
+        {
+          "name": "thin",
+          "max": 3
+        },
+        {
+          "name": "thick"
+        }
+      ]
+    }
+  },
+  "params": {
+    "module": 6.0,
+    "thermal": 0.08
+  }
+}

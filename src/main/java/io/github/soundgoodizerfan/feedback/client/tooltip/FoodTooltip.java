@@ -34,11 +34,13 @@ public class FoodTooltip {
                 io.github.soundgoodizerfan.feedback.process.ClientMaterials.get(), event.getItemStack().getItem());
         if (located.isPresent()) {
             java.util.Set<String> roles = new java.util.LinkedHashSet<>();
-            for (var type : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().values())
-                if (type.family() == io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.DISH)
-                    for (var role : type.roles().values())
-                        if (!role.name().equals("container") && role.accepts(located.get()))
-                            roles.add(role.name());
+            var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+            for (var type : data.dishes().values())
+                type.sockets().forEach((name, socket) -> {
+                    if (!name.equals(type.primary()) && io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly.fillFor(socket, data,
+                            event.getItemStack(), located.get(), true, false, new int[1]) != null)
+                        roles.add(name);
+                });
             if (!roles.isEmpty())
                 event.getToolTip().add(Component.translatable("tooltip.feedback.food.dish_part", roles.stream()
                         .map(r -> Component.translatable("modular.feedback.role." + r)).reduce((a, b) -> a.copy().append(", ").append(b)).orElse(Component.empty()))

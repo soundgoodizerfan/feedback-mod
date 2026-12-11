@@ -1,0 +1,42 @@
+{
+  "answers": [
+    "module_plating"
+  ],
+  "item": "feedback:module_plating",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "axes": {
+    "thickness": {
+      "min": 1,
+      "max": 10,
+      "unit": "mm",
+      "default": 3,
+      "step": 1,
+      "bands": [
+        {
+          "name": "thin",
+          "max": 3
+        },
+        {
+          "name": "thick"
+        }
+      ]
+    }
+  },
+  "params": {
+    "module": 8.0,
+    "competence": 4.0
+  }
+}

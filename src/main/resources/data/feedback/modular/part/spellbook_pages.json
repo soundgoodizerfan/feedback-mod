@@ -1,0 +1,69 @@
+{
+  "answers": [
+    "spellbook_pages"
+  ],
+  "item": "feedback:spellbook_pages",
+  "cells": 3,
+  "litres": 0.3,
+  "materials": {
+    "main": {
+      "takes": [
+        "@sheet",
+        "@skin"
+      ],
+      "needs": [
+        "woven"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "codex"
+    },
+    {
+      "name": "grimoire",
+      "params": {
+        "spell_power": 0.1,
+        "cast_time": -0.1
+      }
+    },
+    {
+      "name": "primer",
+      "params": {
+        "cast_time": 0.12,
+        "spell_power": -0.08
+      }
+    },
+    {
+      "name": "concordance",
+      "params": {
+        "cooldown": 0.1,
+        "mana": -30
+      }
+    },
+    {
+      "name": "breviary",
+      "params": {
+        "mana_regen": 0.15,
+        "cooldown": -0.08
+      }
+    },
+    {
+      "name": "bestiary",
+      "params": {
+        "summon": 0.2,
+        "spell_power": -0.08
+      }
+    }
+  ],
+  "axes": {
+    "spell_slots": {
+      "min": 1,
+      "max": 12,
+      "default": 6,
+      "step": 1,
+      "scales": true,
+      "max_by": "page_slots"
+    }
+  }
+}

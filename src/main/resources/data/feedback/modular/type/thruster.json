@@ -1,0 +1,37 @@
+{
+  "behaviour": "block",
+  "school": "aerospace:2",
+  "sockets": {
+    "thruster_nozzle": {
+      "wants": "thruster_nozzle",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "regen_jacket": {
+      "wants": "regen_jacket",
+      "on": "thruster_nozzle",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Force",
+        "block.Burn",
+        "block.Economy",
+        "block.Eaten"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "thruster_nozzle",
+    "blueprint": true,
+    "defaults": {
+      "thruster_nozzle": "feedback:iron"
+    }
+  }
+}

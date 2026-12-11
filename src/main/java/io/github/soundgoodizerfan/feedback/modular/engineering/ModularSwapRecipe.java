@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.engineering;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -12,9 +15,6 @@ import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 import io.github.soundgoodizerfan.feedback.registry.FRecipes;
 
@@ -42,10 +42,10 @@ public class ModularSwapRecipe extends CustomRecipe {
         super(category);
     }
 
-    private static Map<ResourceLocation, ModularType> simple() {
-        Map<ResourceLocation, ModularType> out = new TreeMap<>();
-        ModularTypes.known().forEach((id, t) -> {
-            if (!t.blueprint() && t.school().isEmpty() && t.family() != ModularType.Family.DISH)
+    private static Map<ResourceLocation, GearType> simple() {
+        Map<ResourceLocation, GearType> out = new TreeMap<>();
+        GearData.known().types().forEach((id, t) -> {
+            if (!t.needsBlueprint())
                 out.put(id, t);
         });
         return out;
@@ -55,7 +55,7 @@ public class ModularSwapRecipe extends CustomRecipe {
     private record Grid(int toolSlot, ItemStack tool, List<Integer> stockSlots, List<ItemStack> stock) {
     }
 
-    private static Optional<Grid> read(CraftingInput input, Map<ResourceLocation, ModularType> types) {
+    private static Optional<Grid> read(CraftingInput input, Map<ResourceLocation, GearType> types) {
         int toolSlot = -1;
         List<Integer> slots = new ArrayList<>();
         List<ItemStack> stock = new ArrayList<>();
@@ -63,7 +63,7 @@ public class ModularSwapRecipe extends CustomRecipe {
             ItemStack s = input.getItem(i);
             if (s.isEmpty())
                 continue;
-            ModularDesign d = ModularStacks.design(s);
+            GearBuild d = ModularStacks.build(s);
             if (d != null && types.containsKey(d.type())) {
                 if (toolSlot >= 0)
                     return Optional.empty();
@@ -117,21 +117,26 @@ public class ModularSwapRecipe extends CustomRecipe {
             return rest;
         Grid g = grid.get();
         Optional<ItemStack> made = make(g);
-        ModularDesign before = ModularStacks.design(g.tool());
-        ModularDesign now = made.map(ModularStacks::design).orElse(null);
-        ModularType type = before == null ? null : types.get(before.type());
+        GearBuild before = ModularStacks.build(g.tool());
+        GearBuild now = made.map(ModularStacks::build).orElse(null);
+        GearType type = before == null ? null : types.get(before.type());
         if (now == null || type == null)
             return rest;
         var materials = MaterialIngredient.materialsNow();
         List<ItemStack> back = new ArrayList<>();
-        for (ModularDesign.Part old : before.parts()) {
-            ModularType.Role role = type.roles().get(old.role());
-            if (role == null || old.equals(now.part(old.role())))
+        for (Map.Entry<String, List<GearBuild.Fill>> e : before.sockets().entrySet()) {
+            GearType.Socket socket = type.sockets().get(e.getKey());
+            if (socket == null)
                 continue;
-            int count = old.role().equals(type.wearRole()) ? (int) Math.floor(old.count() * ModularRework.kept(g.tool(), 0f)) : old.count();
-            var parts = ToolDesigns.items(old, role, materials, count);
-            io.github.soundgoodizerfan.feedback.weapon.GunHazard.leaveWith(g.tool(), old.role(), type, parts);
-            back.addAll(parts);
+            List<GearBuild.Fill> kept = now.sockets().getOrDefault(e.getKey(), List.of());
+            for (GearBuild.Fill old : e.getValue()) {
+                if (kept.contains(old))
+                    continue;
+                int count = e.getKey().equals(type.wearing()) ? (int) Math.floor(old.count() * ModularRework.kept(g.tool(), 0f)) : old.count();
+                var parts = ToolDesigns.items(old, socket, materials, count);
+                io.github.soundgoodizerfan.feedback.weapon.GunHazard.leaveWith(g.tool(), e.getKey(), type, parts);
+                back.addAll(parts);
+            }
         }
         List<Integer> room = new ArrayList<>();
         room.add(g.toolSlot());

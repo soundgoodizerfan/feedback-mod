@@ -1,15 +1,40 @@
 {
   "type": "feedback:engineering",
-  "key": { "T": { "item": "feedback:tungsten_plate" }, "C": { "item": "feedback:ceramic" } },
-  "pattern": [ " T ", "TCT" ],
+  "key": {
+    "T": {
+      "item": "feedback:tungsten_plate"
+    },
+    "C": {
+      "item": "feedback:ceramic"
+    }
+  },
+  "pattern": [
+    " T ",
+    "TCT"
+  ],
   "result": {
     "count": 1,
     "id": "feedback:plasma_head",
-    "components": { "feedback:made_of": { "material": "feedback:tungsten", "stock": "plate", "cells": 1 } }
+    "components": {
+      "feedback:gear_fill": {
+        "part": "feedback:plate",
+        "materials": {
+          "body": "feedback:tungsten"
+        },
+        "form": "plate",
+        "count": 1
+      }
+    }
   },
   "tool": [
-    { "ability": "feedback:file", "wear": 1 }
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
   ],
-  "fasteners": { "count": 0, "floor": 1 },
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  },
   "school": "materials:1"
 }

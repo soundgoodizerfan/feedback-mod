@@ -1,0 +1,184 @@
+{
+  "behaviour": "glove",
+  "school": "robotics:1",
+  "sockets": {
+    "frame": {
+      "wants": "exo_gloves_frame",
+      "wears": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "underglove": {
+      "wants": "underglove",
+      "on": "frame",
+      "carry": {
+        "layer": 0
+      }
+    },
+    "lining": {
+      "wants": "lining",
+      "on": "frame",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "wrist_cuff": {
+      "wants": "wrist_cuff",
+      "on": "underglove",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "glove_accent": {
+      "wants": "trim",
+      "on": "frame",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "upgrade": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 10
+      }
+    },
+    "upgrade_2": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 11
+      }
+    },
+    "knuckle_plates": {
+      "wants": "knuckle_plates",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 4
+      }
+    },
+    "finger_plates": {
+      "wants": "finger_plates",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 5
+      }
+    },
+    "palm_boss": {
+      "wants": "palm_boss",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 6
+      }
+    },
+    "forearm_spike": {
+      "wants": "forearm_spike",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 7
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "fist",
+        "armour",
+        "grip",
+        "pad",
+        "swing_drag",
+        "durability",
+        "mass",
+        "corrosion",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "frame": [
+          "fist",
+          "attune",
+          "armour",
+          "swing_drag",
+          "mass",
+          "corrosion"
+        ],
+        "underglove": [
+          "grip",
+          "mass"
+        ],
+        "lining": [
+          "armour",
+          "grip",
+          "pad",
+          "mass"
+        ],
+        "wrist_cuff": [
+          "armour",
+          "swing_drag",
+          "mass"
+        ],
+        "glove_accent": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ],
+        "upgrade": [
+          "mass"
+        ],
+        "upgrade_2": [
+          "mass"
+        ],
+        "knuckle_plates": [
+          "fist",
+          "mass"
+        ],
+        "finger_plates": [
+          "armour",
+          "grip",
+          "mass"
+        ],
+        "palm_boss": [
+          "armour",
+          "mass"
+        ],
+        "forearm_spike": [
+          "fist",
+          "mass"
+        ]
+      }
+    },
+    "minigame": "feedback:fitting",
+    "fit_order": [
+      "underglove",
+      "upgrade"
+    ],
+    "wear_litres": 0.3,
+    "primary": "frame",
+    "defaults": {
+      "frame": "feedback:steel",
+      "underglove": "feedback:leather"
+    }
+  }
+}

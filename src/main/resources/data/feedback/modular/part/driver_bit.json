@@ -1,0 +1,123 @@
+{
+  "answers": [
+    "driver_bit",
+    "head",
+    "working_face"
+  ],
+  "item": "feedback:driver_bit",
+  "cells": 1,
+  "litres": 0.06,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "ingot"
+      ],
+      "needs": [
+        "hard_edge"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "flat_tip",
+      "params": {
+        "screw": 0,
+        "machine_bolt": -1,
+        "rivet": 0
+      }
+    },
+    {
+      "name": "cross_tip",
+      "params": {
+        "screw": 1,
+        "machine_bolt": -2,
+        "rivet": 0
+      },
+      "carry": {
+        "adjective": true
+      }
+    },
+    {
+      "name": "hex_tip",
+      "params": {
+        "screw": -2,
+        "machine_bolt": 1,
+        "rivet": 0
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ],
+  "axes": {
+    "shank": {
+      "min": 3,
+      "max": 20,
+      "unit": "cm",
+      "default": 8,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "short",
+          "max": 5
+        },
+        {
+          "name": "normal",
+          "max": 12
+        },
+        {
+          "name": "long"
+        }
+      ]
+    }
+  },
+  "carry": {
+    "face": {
+      "family": "hand",
+      "strike": 0.0,
+      "wear_litres": 0.4,
+      "measures": {
+        "show": [
+          "hardness",
+          "edge_toughness",
+          "durability",
+          "joint",
+          "mass",
+          "corrosion",
+          "driver.fit",
+          "driver.ratchet",
+          "axis.shank"
+        ],
+        "roles": {
+          "H": [
+            "hardness",
+            "edge_toughness",
+            "durability",
+            "corrosion"
+          ],
+          "S": [
+            "mass",
+            "joint"
+          ]
+        }
+      },
+      "defaults": {
+        "H": "feedback:wrought_iron",
+        "S": "feedback:wood",
+        "B": "feedback:leather"
+      }
+    }
+  },
+  "quantities": {
+    "edge_hardness": {
+      "curve": "fn",
+      "fn": "edge_hardness"
+    },
+    "edge_toughness": {
+      "curve": "fn",
+      "fn": "edge_toughness"
+    }
+  }
+}

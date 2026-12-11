@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "mount",
+    "shield_grip"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@long",
+        "@skin"
+      ],
+      "needs": [
+        "toughness>=tough"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@long",
+      "@skin"
+    ],
+    "count": 1
+  },
+  "litres": 0.03
+}

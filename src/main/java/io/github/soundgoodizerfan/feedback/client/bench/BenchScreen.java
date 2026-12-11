@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.bench.Station;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
@@ -35,6 +34,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The bench: the smithing table, the anvil, the woodworking table, the stonecutter and the Prep Table are this one screen, each a skin, a hand
@@ -316,9 +317,9 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         super.containerTick();
         if (level() == null)
             return;
-        if (optionsGeneration != ModularTypes.generation()) {
+        if (optionsGeneration != GearData.generation()) {
             options = PartBenchShaping.options(menu.shapes(level()));
-            optionsGeneration = ModularTypes.generation();
+            optionsGeneration = GearData.generation();
             readKey = Integer.MIN_VALUE;
         }
         read();
@@ -370,7 +371,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         for (int i = 0; i < menu.slots.size(); i++)
             all.add(menu.getSlot(i).getItem());
         int key = java.util.Objects.hash(menu.mode(), menu.picked(), menu.cutPicked(), menu.typePicked(level()), menu.tab(), PartBenchMenu.contentsHash(all),
-                ModularTypes.generation(), ClientMaterials.get().size(), search, menu.treatiseMask(level()));
+                GearData.generation(), ClientMaterials.get().size(), search, menu.treatiseMask(level()));
         if (key == readKey)
             return;
         readKey = key;
@@ -425,10 +426,10 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
 
     /** The shape's icon, drawn as the stock in the centre would make it: the part item carries what it is made of, so it is tinted. */
     private static ItemStack partIcon(PartBenchShaping.Option o, Material.Located stuff) {
-        ItemStack icon = new ItemStack(BuiltInRegistries.ITEM.get(o.shaping().item()));
+        ItemStack icon = new ItemStack(BuiltInRegistries.ITEM.get(o.item()));
         if (icon.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem)
-            icon.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                    new io.github.soundgoodizerfan.feedback.process.MadeOf(stuff.id(), stuff.form(), o.cells()));
+            icon.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(),
+                    GearBuild.Fill.stock(stuff.id(), stuff.form(), o.cells()));
         return icon;
     }
 

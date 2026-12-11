@@ -7,13 +7,15 @@ import java.util.List;
 import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.MaterialNeeds;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * What a slot takes, as words: the shape classes and forms of its stock, then the needs a material must meet. Words are free; the
@@ -27,14 +29,16 @@ final class RoleNeeds {
      * The lines for a role's tooltip, narrowed by the drawn {@code shape} (null for a role with none): what it takes, what it needs,
      * and with Shift the thresholds. Empty for a role that takes a finished component.
      */
-    static List<Component> lines(ModularType.Role role, PartBenchShaping.Option shape) {
-        if (role.component())
+    static List<Component> lines(GearType.Socket role, PartBenchShaping.Option shape) {
+        if (role.wants().held())
             return List.of();
-        List<String> forms = shape != null ? shape.stock() : role.part().map(p -> p.stock()).orElse(role.forms());
-        List<String> needs = new ArrayList<>(role.part().map(p -> p.traits()).orElse(role.traits()));
-        if (shape != null)
-            needs.addAll(shape.variant().takes().traits());
-        List<String> any = role.part().isPresent() ? List.of() : role.anyTraits();
+        // shortcut: a socket with no drawn shape reads the first part that answers its word, when the caller passes the part.
+        GearPart part = shape != null ? shape.part()
+                : GearData.known().parts().values().stream().filter(p -> p.answers().contains(role.wants().word())).findFirst().orElse(null);
+        GearPart.Material m = part == null || part.materials().isEmpty() ? null : part.materials().values().iterator().next();
+        List<String> forms = shape != null ? shape.stock() : m == null ? List.of() : m.takes();
+        List<String> needs = new ArrayList<>(m == null ? List.of() : m.needs());
+        List<String> any = m == null ? List.of() : m.anyNeeds();
         List<Component> out = new ArrayList<>();
         if (!forms.isEmpty())
             out.add(Component.translatable("modular.feedback.takes", join(forms.stream().map(RoleNeeds::form).toList())).withStyle(ChatFormatting.GRAY));

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.hearth;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
@@ -166,7 +167,7 @@ public class HearthBlockEntity extends BlockEntity implements ThermalBody, HeatS
 
     /** Raw stock held over its oxidation temperature loses a piece now and then (a shaped part is left alone). */
     private void scale(ItemStack stock, Material material) {
-        if (stock.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get()))
+        if (stock.has(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get()))
             return;
         var oxidises = material.thermal().oxidationTemperature();
         if (oxidises.isEmpty() || oxidises.get().value() <= 0f)

@@ -1,0 +1,54 @@
+{
+  "behaviour": "telescope",
+  "sockets": {
+    "objective_lens": {
+      "wants": "objective_lens",
+      "on": "body_tube",
+      "carry": {
+        "layer": 0
+      }
+    },
+    "eyepiece_lens": {
+      "wants": "eyepiece_lens",
+      "on": "body_tube",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "body_tube": {
+      "wants": "telescope_tube",
+      "wears": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "magnification",
+        "telescope_blur",
+        "mass"
+      ],
+      "roles": {
+        "objective_lens": [
+          "magnification",
+          "telescope_blur"
+        ],
+        "eyepiece_lens": [
+          "magnification"
+        ],
+        "body_tube": [
+          "mass"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "body_tube",
+    "defaults": {
+      "objective_lens": "feedback:glass",
+      "eyepiece_lens": "feedback:glass",
+      "body_tube": "feedback:brass"
+    }
+  }
+}

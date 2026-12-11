@@ -10,7 +10,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -25,6 +24,7 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The load-bearing parts of the modular core: a pattern
@@ -49,7 +49,7 @@ public class ModularGameTests {
         }
         while (slots.size() < ModularAssembly.GRID_SLOTS)
             slots.add(ItemStack.EMPTY);
-        return ModularAssembly.infer(slots, ItemStack.EMPTY, ClientMaterials.on(helper.getLevel()), ModularTypes.on(helper.getLevel()))
+        return ModularAssembly.infer(slots, ItemStack.EMPTY, ClientMaterials.on(helper.getLevel()), GearData.on(helper.getLevel()))
                 .map(ModularAssembly.Match::tool).orElseGet(() -> {
                     helper.fail("the slots should have made a modular item");
                     return ItemStack.EMPTY;
@@ -63,8 +63,8 @@ public class ModularGameTests {
         if (located.isEmpty())
             helper.fail(stock + " is in no material file");
         ItemStack out = new ItemStack(item.get());
-        out.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                new io.github.soundgoodizerfan.feedback.process.MadeOf(located.get().id(), located.get().form(), cells));
+        out.set(FModular.FILL.get(),
+                io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(located.get().id(), located.get().form(), cells));
         return out;
     }
 
@@ -90,29 +90,29 @@ public class ModularGameTests {
         ItemStack band = partOf(helper, "ring_band", Items.GOLD_INGOT, 1);
         for (Item gem : List.of(Items.DIAMOND, Items.AMETHYST_SHARD, Items.EMERALD)) {
             ItemStack ring = craft(helper, List.of(band, new ItemStack(gem)));
-            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(ring);
+            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(ring);
             helper.assertTrue(design != null && design.type().getPath().equals("ring"), gem + " with a band made " + ring);
-            helper.assertTrue(design.part("G") != null && design.part("A") == null, gem + " should be the ring's stone, got " + design.parts());
+            helper.assertTrue(design.fill("ring_stone") != null && design.fill("ring_accent") == null, gem + " should be the ring's stone, got " + design.fills());
         }
         // an attuned gem carries MADE_OF for what is written on it, and is still the ring's stone
         var found = io.github.soundgoodizerfan.feedback.process.Material.find(
                 io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), Items.DIAMOND).orElseThrow();
         ItemStack attuned = new ItemStack(Items.DIAMOND);
-        attuned.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(), new io.github.soundgoodizerfan.feedback.process.MadeOf(
-                found.id(), found.form(), 1, "", 0, new io.github.soundgoodizerfan.feedback.process.Measures(java.util.Map.of(), 1f, java.util.Map.of("fulgur", 1f), java.util.Map.of())));
-        var withAttuned = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(craft(helper, List.of(band, attuned)));
-        helper.assertTrue(withAttuned != null && withAttuned.part("G") != null, "an attuned gem should still be the ring's stone, got " + withAttuned);
+        attuned.set(FModular.FILL.get(), io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill
+                .stock(found.id(), found.form(), 1).withAttuned("fulgur", 1f));
+        var withAttuned = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(craft(helper, List.of(band, attuned)));
+        helper.assertTrue(withAttuned != null && withAttuned.fill("ring_stone") != null, "an attuned gem should still be the ring's stone, got " + withAttuned);
         // the same band in ceramic steel, through the Engineering Table's second pass (a start, one type)
         for (String form : List.of("plate", "ingot", "sheet")) {
             ItemStack ceramic = new ItemStack(FModular.PARTS.stream().filter(pt -> pt.getId().getPath().equals("ring_band")).findFirst().orElseThrow().get());
-            ceramic.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                    new io.github.soundgoodizerfan.feedback.process.MadeOf(io.github.soundgoodizerfan.feedback.Feedback.id("ceramic_steel_armour"), form, 1));
+            ceramic.set(FModular.FILL.get(),
+                    io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(io.github.soundgoodizerfan.feedback.Feedback.id("ceramic_steel_armour"), form, 1));
             List<ItemStack> grid = new ArrayList<>(List.of(ceramic, new ItemStack(Items.DIAMOND)));
             while (grid.size() < ModularAssembly.GRID_SLOTS)
                 grid.add(ItemStack.EMPTY);
-            var types = ModularTypes.on(helper.getLevel());
+            var types = GearData.on(helper.getLevel());
             var made = ModularAssembly.infer(grid, ItemStack.EMPTY, ClientMaterials.on(helper.getLevel()),
-                    java.util.Map.of(io.github.soundgoodizerfan.feedback.Feedback.id("ring"), types.get(io.github.soundgoodizerfan.feedback.Feedback.id("ring"))),
+                    types,
                     t -> true, new io.github.soundgoodizerfan.feedback.modular.type.ModularFit.Start(0, -1f));
             helper.assertTrue(made.isPresent(), "a ceramic steel band (" + form + ") with a gem should make a ring through the engineering pass");
         }
@@ -122,12 +122,13 @@ public class ModularGameTests {
     /** The blueprint board's tree layout gives every part of every type its own cell, so no two nodes can overlap. */
     @GameTest(template = "empty")
     public static void boardLayoutNeverOverlaps(GameTestHelper helper) {
-        ModularTypes.on(helper.getLevel()).forEach((id, type) -> {
-            List<String> roles = new ArrayList<>(type.roles().keySet());
+        GearData.on(helper.getLevel()).types().forEach((id, type) -> {
+            List<String> roles = new ArrayList<>(type.sockets().keySet());
             List<int[]> edges = new ArrayList<>();
-            for (List<String> j : type.board().joins())
-                if (j.size() == 2 && roles.contains(j.get(0)) && roles.contains(j.get(1)))
-                    edges.add(new int[]{roles.indexOf(j.get(0)), roles.indexOf(j.get(1))});
+            type.sockets().forEach((name, s) -> {
+                if (!s.on().isEmpty() && roles.contains(s.on()))
+                    edges.add(new int[]{roles.indexOf(name), roles.indexOf(s.on())});
+            });
             int n = roles.size();
             int[] hint = new int[n];
             java.util.Arrays.fill(hint, -1);
@@ -171,11 +172,11 @@ public class ModularGameTests {
     public static void mendingAndBreaking(GameTestHelper helper) {
         ItemStack pick = pickaxe(helper, Items.IRON_INGOT);
         // A hafted tool is broken when every face is spent: wear the one face right out.
-        io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.wear(pick, pick.getMaxDamage() * 2);
+        io.github.soundgoodizerfan.feedback.modular.schema.GearFaces.wear(pick, pick.getMaxDamage() * 2);
         helper.assertTrue(ModularStacks.broken(pick), "one point from the limit is broken");
         helper.assertTrue(ModularStacks.cap(pick, 5) == 0, "a broken item takes no further damage");
         ItemStack ingot = new ItemStack(Items.IRON_INGOT);
-        ItemStack mended = ModularRework.rework(pick, List.of(ingot), ClientMaterials.on(helper.getLevel()), ModularTypes.on(helper.getLevel()))
+        ItemStack mended = ModularRework.rework(pick, List.of(ingot), ClientMaterials.on(helper.getLevel()), GearData.on(helper.getLevel()))
                 .orElseThrow();
         helper.assertTrue(mended.getDamageValue() < pick.getDamageValue(), "an iron ingot mends an iron head");
         helper.succeed();

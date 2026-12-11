@@ -29,7 +29,11 @@ import net.minecraft.network.codec.StreamCodec;
  * @param step how worn the item was last baked: the figures degrade in steps on the way down
  *             ({@link ModularBake#wearStep}), so a worn tool is visibly worse before it stops.
  */
-public record ModularFigures(List<Float> values, int step) {
+public record ModularFigures(Map<String, Float> stats, int step) {
+
+    public ModularFigures {
+        stats = Map.copyOf(stats);
+    }
 
     /** One figure. Units noted where there is one; the rest are ratios or plain counts. */
     public enum Fig {
@@ -365,24 +369,33 @@ public record ModularFigures(List<Float> values, int step) {
     }
 
     public static final Codec<ModularFigures> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.FLOAT.listOf().fieldOf("values").forGetter(ModularFigures::values),
+            Codec.unboundedMap(Codec.STRING, Codec.FLOAT).fieldOf("stats").forGetter(ModularFigures::stats),
             Codec.INT.optionalFieldOf("step", 0).forGetter(ModularFigures::step)
     ).apply(instance, ModularFigures::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ModularFigures> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.FLOAT.apply(ByteBufCodecs.list()), ModularFigures::values,
+            ByteBufCodecs.map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.FLOAT), r -> new java.util.HashMap<>(r.stats()),
             ByteBufCodecs.VAR_INT, ModularFigures::step,
             ModularFigures::new);
 
+    /** The stat a {@link Fig} names: its name in lower case. */
+    public static String key(Fig fig) {
+        return fig.name().toLowerCase(java.util.Locale.ROOT);
+    }
+
     public static ModularFigures of(Map<Fig, Float> figures, int step) {
-        List<Float> out = new ArrayList<>();
-        for (Fig f : Fig.values())
-            out.add(figures.getOrDefault(f, 0f));
-        return new ModularFigures(List.copyOf(out), step);
+        Map<String, Float> out = new java.util.HashMap<>();
+        figures.forEach((f, v) -> out.put(key(f), v));
+        return new ModularFigures(out, step);
     }
 
     public float get(Fig fig) {
-        return fig.ordinal() < values.size() ? values.get(fig.ordinal()) : 0f;
+        return stats.getOrDefault(key(fig), 0f);
+    }
+
+    /** The stat {@code name}, 0 when the build has none. */
+    public float get(String name) {
+        return stats.getOrDefault(name, 0f);
     }
 
     public Mu mass() {
@@ -390,7 +403,7 @@ public record ModularFigures(List<Float> values, int step) {
     }
 
     public ModularFigures withStep(int step) {
-        return new ModularFigures(values, step);
+        return new ModularFigures(stats, step);
     }
 
     public Map<Fig, Float> map() {

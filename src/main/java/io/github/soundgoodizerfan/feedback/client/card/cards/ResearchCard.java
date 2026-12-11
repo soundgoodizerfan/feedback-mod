@@ -11,7 +11,6 @@ import io.github.soundgoodizerfan.feedback.client.card.CardView;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import java.util.ArrayList;

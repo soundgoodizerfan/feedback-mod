@@ -1,0 +1,68 @@
+{
+  "answers": [
+    "mask_shell"
+  ],
+  "item": "feedback:mask_shell",
+  "cells": 3,
+  "litres": 0.06,
+  "materials": {
+    "main": {
+      "takes": [
+        "@board",
+        "@sheet",
+        "@skin"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "half_mask"
+    },
+    {
+      "name": "full_mask",
+      "cells": 5
+    },
+    {
+      "name": "beaked_mask",
+      "cells": 5
+    },
+    {
+      "name": "horned_mask",
+      "cells": 5
+    },
+    {
+      "name": "blank_mask",
+      "cells": 4
+    },
+    {
+      "name": "bandana",
+      "cells": 2,
+      "carry": {
+        "takes": {
+          "stock": [
+            "@fabric",
+            "@mat",
+            "@skin",
+            "@cord"
+          ],
+          "traits": [
+            "fibrous"
+          ]
+        }
+      }
+    }
+  ],
+  "axes": {
+    "coverage": {
+      "min": 40,
+      "max": 100,
+      "unit": "%",
+      "default": 60,
+      "step": 5,
+      "scales": true
+    }
+  }
+}

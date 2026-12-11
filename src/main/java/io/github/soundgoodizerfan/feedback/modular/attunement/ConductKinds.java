@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -128,11 +130,11 @@ public final class ConductKinds {
 
     /** Whatever the holder's handle is made of insulates, by the same rule as the shock hazard. */
     static boolean insulated(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         if (design == null)
             return false;
-        ModularDesign.Part grip = design.part("handle") != null ? design.part("handle") : design.part("grip");
-        Material m = grip == null ? null : MaterialTable.get().materials().get(grip.material());
+        GearBuild.Fill grip = design.fill("handle") != null ? design.fill("handle") : design.fill("grip");
+        Material m = grip == null ? null : MaterialTable.get().materials().get(GearBake.main(grip, GearData.known()));
         return m != null && Exposure.conduction(m) == Exposure.Conduction.INSULATES;
     }
 

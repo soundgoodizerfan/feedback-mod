@@ -2,6 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
 import java.util.EnumMap;
 import java.util.Map;
@@ -21,9 +26,6 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.modular.combat.ThrownWeapon;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -67,13 +69,17 @@ public final class MaterialPerks {
     /** The perks {@code stack}'s parts give, each at the highest level any part gives it. */
     public static Map<Perk, Integer> of(ItemStack stack) {
         Map<Perk, Integer> out = new EnumMap<>(Perk.class);
-        ModularDesign design = ModularStacks.design(stack);
-        if (design != null)
-            for (ModularDesign.Part part : design.parts()) {
-                Material m = MaterialTable.get().materials().get(part.material());
+        GearBuild design = ModularStacks.build(stack);
+        if (design != null) {
+            GearData data = GearData.known();
+            for (GearBuild.Fill part : design.fills()) {
+                if (!part.held().isEmpty())
+                    continue;
+                Material m = MaterialTable.get().materials().get(GearBake.main(part, data));
                 if (m != null)
                     m.perks().forEach((perk, level) -> out.merge(perk, level, Math::max));
             }
+        }
         return out;
     }
 
@@ -89,21 +95,21 @@ public final class MaterialPerks {
         // A saw or plasma head is a single stamped part with attunements of its own, in the role of a working face.
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem) {
             java.util.List<Attunement> out = new java.util.ArrayList<>();
-            io.github.soundgoodizerfan.feedback.process.MadeOf made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+            GearBuild.Fill made = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
             var materials = MaterialIngredient.materialsNow();
-            Material m = made == null ? null : materials.get(made.material());
+            Material m = made == null ? null : materials.get(GearBake.main(made, GearData.known()));
             if (m != null)
-                add(out, AttunementField.single(made.measures().attuned(), m, materials),
+                add(out, AttunementField.single(made.attuned(), m, materials),
                         io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem.ROLE, "working_face", m);
             return out;
         }
         // A blueprint's design is a drawing: it has no made parts to attune.
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprintItem)
             return java.util.List.of();
-        java.util.List<Attunement> all = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicVirtual.addTo(stack, attunements(ModularStacks.design(stack)));
+        java.util.List<Attunement> all = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicVirtual.addTo(stack, attunements(ModularStacks.build(stack)));
         if (!(stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCurio))
             return all;
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         if (design == null || !CurioTuning.PASSIVE_JEWELS.contains(design.type().getPath()))
             return all;
         // Jewellery is no second armour set: a pendant, circlet or mask acts at half a level, rounded up so a single level still does something.
@@ -111,27 +117,30 @@ public final class MaterialPerks {
     }
 
     /** The same for a bare design: a placed machine keeps the design it was built from, not the stack. */
-    public static java.util.List<Attunement> attunements(ModularDesign design) {
+    public static java.util.List<Attunement> attunements(GearBuild design) {
         java.util.List<Attunement> out = new java.util.ArrayList<>();
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearData data = GearData.known();
+        GearType type = design == null ? null : data.types().get(design.type());
         if (type == null)
             return out;
         AttunementField.Field field = AttunementField.of(design);
-        for (int i = 0; i < design.parts().size(); i++) {
-            ModularDesign.Part part = design.parts().get(i);
-            // A suit module fitted in an armour piece acts as a part of that piece: its parts read like worn armour parts.
-            if (!part.sub().isEmpty()) {
-                ModularDesign held = ModularStacks.design(part.sub());
-                ModularType heldType = held == null ? null : ModularTypes.known(held.type());
-                if (heldType != null && heldType.family() == ModularType.Family.SUIT_MODULE)
-                    out.addAll(attunements(held));
-                continue;
+        int i = -1;
+        for (Map.Entry<String, java.util.List<GearBuild.Fill>> e : design.sockets().entrySet())
+            for (GearBuild.Fill part : e.getValue()) {
+                i++;
+                // A suit module fitted in an armour piece acts as a part of that piece: its parts read like worn armour parts.
+                if (!part.held().isEmpty()) {
+                    GearBuild held = ModularStacks.build(part.held());
+                    GearType heldType = held == null ? null : data.types().get(held.type());
+                    if (heldType != null && heldType.behaviour().equals("held_module"))
+                        out.addAll(attunements(held));
+                    continue;
+                }
+                GearPart gp = data.parts().get(part.part());
+                Material m = MaterialIngredient.materialsNow().get(GearBake.main(part, data));
+                if (gp != null && m != null)
+                    add(out, field.part(i), e.getKey(), Attunements.classOf(gp), m);
             }
-            ModularType.Role role = type.roles().get(part.role());
-            Material m = MaterialIngredient.materialsNow().get(part.material());
-            if (role != null && m != null)
-                add(out, field.part(i), role.name(), role.cls(), m);
-        }
         return out;
     }
 
@@ -146,11 +155,13 @@ public final class MaterialPerks {
     /** The hottest flame among the parts of {@code stack} that give fire aspect, or null. */
     private static Tu flame(ItemStack stack) {
         // A blueprint (or any non-modular stack) carries a design as a drawing, not as parts: its ignitium is paper, not a flame.
-        ModularDesign design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular ? ModularStacks.design(stack) : null;
+        GearBuild design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular ? ModularStacks.build(stack) : null;
         Tu hottest = null;
         if (design != null)
-            for (ModularDesign.Part part : design.parts()) {
-                Material m = MaterialTable.get().materials().get(part.material());
+            for (GearBuild.Fill part : design.fills()) {
+                if (!part.held().isEmpty())
+                    continue;
+                Material m = MaterialTable.get().materials().get(GearBake.main(part, GearData.known()));
                 if (m == null || !m.perks().containsKey(Perk.FIRE_ASPECT))
                     continue;
                 Tu t = m.combustion().flatMap(Material.Combustion::flameTemperature).orElse(null);
@@ -201,21 +212,27 @@ public final class MaterialPerks {
      */
     private static void punch(LivingIncomingDamageEvent event, Player puncher) {
         ItemStack glove = io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.platedGlove(puncher);
-        ModularDesign design = glove.isEmpty() ? null : ModularStacks.design(glove);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = glove.isEmpty() ? null : ModularStacks.build(glove);
+        GearData data = GearData.known();
+        GearType type = design == null ? null : data.types().get(design.type());
         ModularFigures figures = glove.isEmpty() ? null : ModularStacks.figures(glove);
         if (type == null || figures == null || figures.get(ModularFigures.Fig.ATTUNE) <= 0f)
             return;
         float share = figures.get(ModularFigures.Fig.ATTUNE);
         AttunementField.Field field = AttunementField.of(design);
-        for (int i = 0; i < design.parts().size(); i++) {
-            ModularDesign.Part part = design.parts().get(i);
-            ModularType.Role role = type.roles().get(part.role());
-            Material m = MaterialIngredient.materialsNow().get(part.material());
-            if (role == null || m == null || !part.role().equals(io.github.soundgoodizerfan.feedback.modular.item.ModularGlove.PLATE))
+        int i = -1;
+        for (GearBuild.Fill part : design.fills()) {
+            i++;
+            String socket = null;
+            for (Map.Entry<String, java.util.List<GearBuild.Fill>> e : design.sockets().entrySet())
+                if (e.getValue().contains(part))
+                    socket = e.getKey();
+            GearPart gp = data.parts().get(part.part());
+            Material m = part.held().isEmpty() ? MaterialIngredient.materialsNow().get(GearBake.main(part, data)) : null;
+            if (gp == null || m == null || !io.github.soundgoodizerfan.feedback.modular.item.ModularGlove.PLATE.equals(socket))
                 continue;
             java.util.List<Attunement> written = new java.util.ArrayList<>();
-            add(written, field.part(i), role.name(), role.cls(), m);
+            add(written, field.part(i), socket, Attunements.classOf(gp), m);
             for (Attunement a : written)
                 AttunementKinds.strike(event, new Attunement(a.kind(), (int) Math.ceil(a.level() * share), a.material()));
             Map<Perk, Integer> perks = new EnumMap<>(Perk.class);

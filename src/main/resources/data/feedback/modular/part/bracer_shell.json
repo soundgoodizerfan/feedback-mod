@@ -1,0 +1,84 @@
+{
+  "answers": [
+    "bracer_shell"
+  ],
+  "item": "feedback:bracer_shell",
+  "cells": 3,
+  "litres": 0.12,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@sheet",
+        "@skin",
+        "@board"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "cuff",
+      "params": {
+        "window": 1,
+        "joint": 1,
+        "armour": 0
+      }
+    },
+    {
+      "name": "vambrace",
+      "cells": 5,
+      "features": [
+        "vambrace"
+      ],
+      "params": {
+        "window": 0.5,
+        "joint": 1,
+        "armour": 1,
+        "parry_mult": 0.6,
+        "stagger_mult": 0.5,
+        "light_damage": 4
+      }
+    },
+    {
+      "name": "splinted",
+      "cells": 4,
+      "params": {
+        "window": 0.7,
+        "joint": 1.5,
+        "armour": 0.4
+      }
+    },
+    {
+      "name": "deflector",
+      "cells": 4,
+      "params": {
+        "window": 0,
+        "joint": 0.3,
+        "armour": 0,
+        "deflect": 1
+      }
+    }
+  ],
+  "axes": {
+    "bracer_length": {
+      "min": 8,
+      "max": 28,
+      "unit": "cm",
+      "default": 16,
+      "step": 1,
+      "scales": true
+    },
+    "flare": {
+      "min": 0,
+      "max": 4,
+      "unit": "cm",
+      "default": 1,
+      "step": 0.5,
+      "scales": true
+    }
+  }
+}

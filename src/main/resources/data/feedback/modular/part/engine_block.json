@@ -1,0 +1,55 @@
+{
+  "answers": [
+    "engine_block",
+    "housing"
+  ],
+  "item": "feedback:engine_block",
+  "cells": 4,
+  "litres": 0.125,
+  "materials": {
+    "block": {
+      "takes": [
+        "@lump"
+      ],
+      "needs": [
+        "load_bearing"
+      ],
+      "share": 3
+    },
+    "liner": {
+      "takes": [
+        "@lump"
+      ],
+      "share": 1,
+      "fixed": "feedback:cast_iron"
+    }
+  },
+  "variants": [
+    {
+      "name": "inline_block",
+      "params": {
+        "torque": 1.0,
+        "rev": 1.0,
+        "mass": 1.0
+      }
+    },
+    {
+      "name": "v_block",
+      "cells": 3,
+      "params": {
+        "torque": 1.0,
+        "rev": 0.93,
+        "mass": 0.85
+      }
+    },
+    {
+      "name": "boxer_block",
+      "cells": 5,
+      "params": {
+        "torque": 0.97,
+        "rev": 1.08,
+        "mass": 1.1
+      }
+    }
+  ]
+}

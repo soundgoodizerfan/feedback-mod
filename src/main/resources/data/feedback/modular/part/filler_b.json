@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "filler_b"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "dust"
+      ],
+      "needs": [
+        "propellant"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "dust"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

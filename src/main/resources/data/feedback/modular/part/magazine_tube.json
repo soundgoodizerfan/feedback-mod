@@ -1,0 +1,20 @@
+{
+  "answers": [
+    "feed",
+    "housing",
+    "magazine_tube"
+  ],
+  "item": "feedback:magazine_tube",
+  "cells": 1,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

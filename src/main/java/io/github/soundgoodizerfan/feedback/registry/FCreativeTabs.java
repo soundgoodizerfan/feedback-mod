@@ -7,7 +7,6 @@ import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableGauge;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableItem;
 import io.github.soundgoodizerfan.feedback.process.Cut;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.Cartridge;
 import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
@@ -220,7 +219,7 @@ public class FCreativeTabs {
     /** Joints: fixed, then free to move. */
     private static final List<DeferredItem<?>> JOINTS = of(FItems.LOCKED_JOINT, FItems.BALL_JOINT,
             FItems.SLIDER_JOINT, FItems.PISTON_JOINT, FItems.CRANK_LINKAGE, FItems.JOINT_LINK,
-            FItems.WELD_TOOL, FItems.SPRING_MOUNT, FItems.PHYSICS_WAND);
+            FItems.WELD_TOOL, FItems.SPRING_MOUNT, FItems.DRIVE_JOINT, FItems.PHYSICS_WAND);
 
     /** Machine tooling and linings: what wears or shields inside a machine. */
     private static final List<DeferredItem<?>> TOOLING = of(FItems.GRINDING_WHEEL,
@@ -328,7 +327,7 @@ public class FCreativeTabs {
 
     private static ItemStack madeOf(DeferredItem<?> item, net.minecraft.resources.ResourceLocation id, String form) {
         ItemStack stack = new ItemStack(item.get());
-        stack.set(FDataComponents.MADE_OF.get(), new MadeOf(id, form, 1));
+        stack.set(FModular.FILL.get(), io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(id, form, 1));
         return stack;
     }
 
@@ -530,11 +529,11 @@ public class FCreativeTabs {
                 .forEach(b -> out.accept(io.github.soundgoodizerfan.feedback.vehicle.micro.MoteItem.of(b, 1)));
         // A fine build of every type a cell hosts, as its starter design: the machine finespace takes from a quarter of the parts.
         var materials = FormItems.materials();
-        var types = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known();
-        types.keySet().stream().filter(io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts::hostableType).sorted().forEach(id ->
-                io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.starter(id, types, materials).ifPresent(design -> {
+        var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        data.types().keySet().stream().filter(io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts::hostableType).sorted().forEach(id ->
+                io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.starter(id, data, materials).ifPresent(design -> {
                     ItemStack stack = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id));
-                    if (io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.assemble(stack, design.withFine(true), materials, types))
+                    if (io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.assemble(stack, design.withFine(true), materials))
                         out.accept(stack);
                 }));
     }

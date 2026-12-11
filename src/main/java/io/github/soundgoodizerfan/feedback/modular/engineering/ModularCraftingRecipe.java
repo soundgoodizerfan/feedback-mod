@@ -9,8 +9,8 @@ import java.util.Optional;
 import java.util.TreeMap;
 
 import io.github.soundgoodizerfan.feedback.modular.type.ModularFit;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 import io.github.soundgoodizerfan.feedback.registry.FRecipes;
@@ -35,11 +35,11 @@ public class ModularCraftingRecipe extends CustomRecipe {
         super(category);
     }
 
-    private static Map<ResourceLocation, ModularType> simple() {
-        Map<ResourceLocation, ModularType> out = new TreeMap<>();
-        ModularTypes.known().forEach((id, t) -> {
+    private static Map<ResourceLocation, GearType> simple() {
+        Map<ResourceLocation, GearType> out = new TreeMap<>();
+        GearData.known().types().forEach((id, t) -> {
             // A gated type (one with a school) is complex: only the Engineering Table, which checks the treatise, assembles it.
-            if (!t.blueprint() && t.school().isEmpty() && t.family() != ModularType.Family.DISH)
+            if (!t.needsBlueprint())
                 out.put(id, t);
         });
         return out;

@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -9,9 +12,6 @@ import org.jetbrains.annotations.Nullable;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.HeatCycle;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -54,47 +54,44 @@ public final class BondStrain {
     }
 
     /** The worst mismatch among a design's bonded pairs and linings. */
-    public static float mismatch(@Nullable ModularDesign design) {
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+    public static float mismatch(@Nullable GearBuild design) {
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         if (type == null)
             return 0f;
         float worst = 0f;
-        for (var a : type.roles().entrySet()) {
-            Material under = materialAt(design, a.getKey());
+        for (String a : type.sockets().keySet()) {
+            Material under = materialAt(design, a);
             if (under == null)
                 continue;
-            for (var b : type.roles().entrySet()) {
-                String an = a.getValue().name(), bn = b.getValue().name();
-                boolean bonded = PAIRS.stream().anyMatch(p -> p[0].equals(an) && p[1].equals(bn))
+            for (String b : type.sockets().keySet()) {
+                boolean bonded = PAIRS.stream().anyMatch(p -> p[0].equals(a) && p[1].equals(b))
                         // A lining sits against the type's wearing part.
-                        || a.getKey().equals(type.wearRole()) && bn.endsWith("lining");
+                        || a.equals(type.wearing()) && b.endsWith("lining");
                 if (bonded)
-                    worst = Math.max(worst, difference(under, materialAt(design, b.getKey())));
+                    worst = Math.max(worst, difference(under, materialAt(design, b)));
             }
         }
         // A shell's lining is a slot of the one part, bonded to the shell's own metal.
-        for (var part : design.parts()) {
-            var role = type.roles().get(part.role());
-            if (role != null)
-                worst = Math.max(worst, difference(materialAt(design, part.role()),
-                        ModularBake.slotMaterial(role, part, "lining", ClientMaterials.known())));
-        }
+        for (var e : design.sockets().entrySet())
+            if (!e.getValue().isEmpty())
+                worst = Math.max(worst, difference(materialAt(design, e.getKey()),
+                        ModularBake.slotMaterial(e.getKey(), e.getValue().get(0), "lining", ClientMaterials.known())));
         return worst;
     }
 
     @Nullable
-    private static Material materialAt(ModularDesign design, String role) {
-        var part = design.part(role);
+    private static Material materialAt(GearBuild design, String socket) {
+        var part = design.fill(socket);
         return part == null ? null : ClientMaterials.known().get(part.material());
     }
 
     private static float platingMismatch(ItemStack stack) {
         Plating coat = stack.get(FDataComponents.PLATING.get());
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         if (coat == null || coat.intact() <= 0f || type == null)
             return 0f;
-        return difference(ClientMaterials.known().get(coat.metal()), materialAt(design, type.wearRole()));
+        return difference(ClientMaterials.known().get(coat.metal()), materialAt(design, type.wearing()));
     }
 
     /** What a swing of {@code swing} Tu costs a join of {@code difference}, as a share of condition. */
@@ -118,9 +115,9 @@ public final class BondStrain {
 
     /** A modular item is brought from {@code before} to {@code now} Tu. */
     public static void heated(ItemStack stack, float before, float now) {
-        if (ModularStacks.design(stack) == null)
+        if (ModularStacks.build(stack) == null)
             return;
-        float parts = mismatch(ModularStacks.design(stack));
+        float parts = mismatch(ModularStacks.build(stack));
         float coat = platingMismatch(stack);
         float worst = Math.max(parts, coat);
         if (worst <= 0f)
@@ -142,8 +139,8 @@ public final class BondStrain {
 
     /** Take {@code share} of condition off a modular item, never the last of it. */
     private static void wear(ItemStack stack, float share) {
-        ModularType type = ModularTypes.known(ModularStacks.design(stack).type());
-        if (stack.has(FWeapons.GUN_WEAR.get()) || type.family() == ModularType.Family.GUN) {
+        GearType type = GearData.known().types().get(ModularStacks.build(stack).type());
+        if (stack.has(FWeapons.GUN_WEAR.get()) || type != null && type.behaviour().equals("ranged")) {
             GunCondition.misuse(stack, share);
         } else if (stack.isDamageableItem()) {
             float exact = share * stack.getMaxDamage();

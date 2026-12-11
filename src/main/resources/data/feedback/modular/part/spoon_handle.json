@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "mount",
+    "spoon_handle"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@long"
+      ],
+      "needs": [
+        "toughness>=tough",
+        "strength>=fair"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@long"
+    ],
+    "count": 1
+  },
+  "litres": 0.03
+}

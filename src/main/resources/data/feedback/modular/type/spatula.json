@@ -1,0 +1,47 @@
+{
+  "behaviour": "hand",
+  "sockets": {
+    "blade": {
+      "wants": "spatula_blade",
+      "wears": true,
+      "carry": {
+        "at": 0.05,
+        "rides": true,
+        "layer": 0
+      }
+    },
+    "handle": {
+      "wants": "spatula_handle",
+      "on": "blade",
+      "carry": {
+        "length": 0.12,
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "durability",
+        "corrosion",
+        "spatula.drain"
+      ],
+      "roles": {
+        "blade": [
+          "durability",
+          "spatula.drain"
+        ],
+        "handle": [
+          "durability"
+        ]
+      }
+    },
+    "strike": 0.0,
+    "wear_litres": 0.3,
+    "primary": "blade",
+    "defaults": {
+      "blade": "feedback:wrought_iron",
+      "handle": "feedback:wood"
+    }
+  }
+}

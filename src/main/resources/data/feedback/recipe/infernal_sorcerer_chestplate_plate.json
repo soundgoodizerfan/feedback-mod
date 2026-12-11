@@ -26,10 +26,13 @@
     "count": 1,
     "id": "feedback:chestplate_plate",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:infernal_sorcerer",
-        "stock": "ingot",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:infernal_sorcerer"
+        },
+        "form": "ingot",
+        "count": 1
       }
     }
   },

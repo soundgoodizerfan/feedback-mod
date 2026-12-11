@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.part;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,7 +20,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularItem;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -62,16 +62,16 @@ import top.theillusivec4.curios.api.event.CurioChangeEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public class ModularBackpack extends ModularItem {
 
-    /** The shell role's letter in the type file. */
-    public static final String SHELL = "S";
-    /** The strap role's letter in the type file. */
-    public static final String STRAP = "T";
+    /** The shell socket's name in the type file. */
+    public static final String SHELL = "shell";
+    /** The strap socket's name in the type file. */
+    public static final String STRAP = "strap";
     /** Fitting roles (raw stock added by rework): frame, side holster, bottle loops, bedroll lashing, bandolier, padded panel, hip belt, crafting pad. */
-    public static final String FRAME = "F", HOLSTER = "H", LOOPS = "B", LASHING = "R", BANDOLIER = "A", PANEL = "P", BELT = "W", PAD = "C";
+    public static final String FRAME = "pack_frame", HOLSTER = "holster", LOOPS = "bottle_loops", LASHING = "lashing", BANDOLIER = "bandolier", PANEL = "panel", BELT = "hip_belt", PAD = "pad";
     /** More fittings: hard liner, fire patch, oiled coat, warm liner, quick-release buckle, lamp bracket. */
-    public static final String LINER = "L", PATCH = "X", COAT = "O", WARM = "I", BUCKLE = "Q", LAMP = "K";
+    public static final String LINER = "hard_liner", PATCH = "fire_patch", COAT = "oiled_coat", WARM = "warm_liner", BUCKLE = "buckle", LAMP = "lamp_bracket";
     /** The battery fitting: one slot that takes only a battery, which a tethered pulse gun draws from. */
-    public static final String BAY = "V";
+    public static final String BAY = "battery_fitting";
     /** Roles that carry load, and so are down to the carry rating. */
     public static final List<String> CARRY_ROLES = List.of(STRAP, FRAME, PANEL, BELT);
     /** The store roles in the order their slots sit in the extra row, each with how many slots it adds. */
@@ -121,14 +121,14 @@ public class ModularBackpack extends ModularItem {
 
     /** Store kind of each slot of the extra row of {@code bag}, in a row of nine: 0 is never used there, a positive kind is a store, -1 a slot no fitting gives. Empty when there is no store. */
     public static int[] extraRow(ItemStack bag) {
-        ModularDesign d = ModularStacks.design(bag);
+        GearBuild d = ModularStacks.build(bag);
         int[] row = new int[9];
         java.util.Arrays.fill(row, -1);
         if (d == null)
             return new int[0];
         int at = 0;
         for (int k = 0; k < STORE_ROLES.size(); k++)
-            if (d.part(STORE_ROLES.get(k)) != null)
+            if (d.fill(STORE_ROLES.get(k)) != null)
                 for (int i = 0; i < STORES.get(STORE_ROLES.get(k)) && at < row.length; i++)
                     row[at++] = k + 1;
         return at == 0 ? new int[0] : row;
@@ -171,8 +171,8 @@ public class ModularBackpack extends ModularItem {
     /** Opens the 3x3 crafting grid from a fold-out pad, on firm ground. */
     public static void openPad(ServerPlayer player) {
         SlotResult r = worn(player);
-        if (r == null || ModularStacks.broken(r.stack()) || ModularStacks.design(r.stack()) == null
-                || ModularStacks.design(r.stack()).part(PAD) == null)
+        if (r == null || ModularStacks.broken(r.stack()) || ModularStacks.build(r.stack()) == null
+                || ModularStacks.build(r.stack()).fill(PAD) == null)
             return;
         if (!player.onGround() || player.isInWater()) {
             player.displayClientMessage(Component.translatable("message.feedback.pack_pad_ground"), true);
@@ -182,7 +182,7 @@ public class ModularBackpack extends ModularItem {
             @Override
             public boolean stillValid(Player who) {
                 SlotResult w = worn(who);
-                return w != null && who.onGround() && ModularStacks.design(w.stack()) != null && ModularStacks.design(w.stack()).part(PAD) != null;
+                return w != null && who.onGround() && ModularStacks.build(w.stack()) != null && ModularStacks.build(w.stack()).fill(PAD) != null;
             }
         }, Component.translatable("container.crafting")));
     }
@@ -262,8 +262,8 @@ public class ModularBackpack extends ModularItem {
 
     /** Whether {@code bag} carries the fitting {@code role}. */
     public static boolean fitted(ItemStack bag, String role) {
-        ModularDesign d = ModularStacks.design(bag);
-        return d != null && d.part(role) != null;
+        GearBuild d = ModularStacks.build(bag);
+        return d != null && d.fill(role) != null;
     }
 
     /** The battery in {@code bag}'s battery fitting, or empty. */
@@ -310,8 +310,8 @@ public class ModularBackpack extends ModularItem {
 
     /** Whether the shell is made of a material with {@code trait}. */
     private static boolean shellIs(ItemStack bag, Material.Trait trait) {
-        ModularDesign d = ModularStacks.design(bag);
-        ModularDesign.Part shell = d == null ? null : d.part(SHELL);
+        GearBuild d = ModularStacks.build(bag);
+        GearBuild.Fill shell = d == null ? null : d.fill(SHELL);
         Material m = shell == null ? null : MaterialTable.get().materials().get(shell.material());
         return m != null && m.traits().contains(trait);
     }

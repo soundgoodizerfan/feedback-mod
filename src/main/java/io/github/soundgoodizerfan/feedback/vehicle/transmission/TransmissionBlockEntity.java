@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.vehicle.transmission;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 import io.github.soundgoodizerfan.feedback.control.Analog;
 import io.github.soundgoodizerfan.feedback.control.data.DataNode;
@@ -59,7 +61,7 @@ public class TransmissionBlockEntity extends BlockEntity implements Analog, Data
 
     /** The modular build this was made from, kept so its parts' attunements act while it is placed and it can be reworked after it is picked up. */
     @Nullable
-    private io.github.soundgoodizerfan.feedback.modular.type.ModularDesign build;
+    private io.github.soundgoodizerfan.feedback.modular.schema.GearBuild build;
     @Nullable
     private TransmissionDesign design;
     private final io.github.soundgoodizerfan.feedback.vehicle.CarriedMass carried = new io.github.soundgoodizerfan.feedback.vehicle.CarriedMass();
@@ -248,7 +250,7 @@ public class TransmissionBlockEntity extends BlockEntity implements Analog, Data
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
         design = input.get(FVehicles.TRANSMISSION_DESIGN.get());
-        build = input.get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get());
+        build = input.get(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get());
         condition = input.getOrDefault(FDataComponents.TOOL_CONDITION.get(), 1f);
     }
 
@@ -258,7 +260,7 @@ public class TransmissionBlockEntity extends BlockEntity implements Analog, Data
         if (design != null)
             components.set(FVehicles.TRANSMISSION_DESIGN.get(), design);
         if (build != null)
-            components.set(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get(), build);
+            components.set(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get(), build);
         if (condition < 1f)
             components.set(FDataComponents.TOOL_CONDITION.get(), condition);
     }
@@ -277,7 +279,7 @@ public class TransmissionBlockEntity extends BlockEntity implements Analog, Data
         if (design != null)
             TransmissionDesign.CODEC.encodeStart(NbtOps.INSTANCE, design).ifSuccess(t -> tag.put("Design", t));
         if (build != null)
-            io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.CODEC.encodeStart(NbtOps.INSTANCE, build).ifSuccess(t -> tag.put("Build", t));
+            io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.CODEC.encodeStart(NbtOps.INSTANCE, build).ifSuccess(t -> tag.put("Build", t));
         tag.putInt("Position", position);
         fittings.save(tag);
         tag.putFloat("Condition", condition);
@@ -287,7 +289,7 @@ public class TransmissionBlockEntity extends BlockEntity implements Analog, Data
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         design = tag.contains("Design") ? TransmissionDesign.CODEC.parse(NbtOps.INSTANCE, tag.get("Design")).result().orElse(null) : null;
-        build = tag.contains("Build") ? io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.CODEC.parse(NbtOps.INSTANCE, tag.get("Build")).result().orElse(null) : null;
+        build = tag.contains("Build") ? io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.CODEC.parse(NbtOps.INSTANCE, tag.get("Build")).result().orElse(null) : null;
         position = tag.getInt("Position");
         fittings.load(tag, this);
         condition = tag.contains("Condition") ? tag.getFloat("Condition") : 1f;

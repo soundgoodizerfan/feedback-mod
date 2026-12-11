@@ -1,0 +1,55 @@
+{
+  "behaviour": "respirator",
+  "sockets": {
+    "face_piece": {
+      "wants": "respirator_face",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "strap": {
+      "wants": "strap",
+      "on": "face_piece",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "filter_or_cylinder": {
+      "wants": "filter_or_cylinder",
+      "on": "face_piece",
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "breath_floor",
+        "resp.filtertime",
+        "breath_drag",
+        "resp.airtime",
+        "air_capacity",
+        "mass"
+      ],
+      "roles": {
+        "filter_or_cylinder": [
+          "air_capacity",
+          "resp.airtime"
+        ],
+        "face_piece": [
+          "mass"
+        ],
+        "strap": [
+          "mass"
+        ]
+      }
+    },
+    "wear_litres": 0.3,
+    "primary": "face_piece",
+    "defaults": {
+      "face_piece": "feedback:leather"
+    }
+  }
+}

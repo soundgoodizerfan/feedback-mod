@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "housing",
+    "vial_body"
+  ],
+  "item": "feedback:vial_body",
+  "cells": 1,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@gem",
+        "@sheet"
+      ]
+    }
+  },
+  "axes": {
+    "volume": {
+      "min": 1,
+      "max": 9,
+      "default": 1,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "behaviour": "block",
+  "sockets": {
+    "rack_frame": {
+      "wants": "rack_frame",
+      "carry": {
+        "layer": 0
+      }
+    },
+    "rack_shelf": {
+      "wants": "rack_shelf",
+      "on": "rack_frame",
+      "wears": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Rating",
+        "block.ServiceTu"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "rack_frame",
+    "blueprint": true,
+    "defaults": {
+      "rack_frame": "feedback:iron",
+      "rack_shelf": "feedback:iron"
+    }
+  }
+}

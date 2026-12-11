@@ -1,0 +1,159 @@
+{
+  "answers": [
+    "chestplate_plate",
+    "housing"
+  ],
+  "item": "feedback:chestplate_plate",
+  "cells": 8,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@sheet",
+        "@skin",
+        "chain",
+        "string",
+        "@gem",
+        "@board"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "brigandine",
+      "cells": 7
+    },
+    {
+      "name": "breastplate",
+      "cells": 9,
+      "features": [
+        "rigid"
+      ],
+      "params": {
+        "absorb_mult": 0.7,
+        "pierce": 1.2
+      }
+    },
+    {
+      "name": "hauberk",
+      "features": [
+        "mail"
+      ],
+      "params": {
+        "slash_mult": 0.75,
+        "blunt_mult": 1.3,
+        "pierce": 0.6
+      },
+      "carry": {
+        "rhythm": "tttt.tttt.tt"
+      }
+    },
+    {
+      "name": "scale",
+      "params": {
+        "pierce": 0.8
+      },
+      "carry": {
+        "rhythm": "tt.t.tt.t.tt",
+        "mass": 0.9,
+        "section": 0.8
+      }
+    },
+    {
+      "name": "lamellar",
+      "params": {
+        "pierce": 0.9
+      },
+      "carry": {
+        "rhythm": "ttt.ttt.ttt.",
+        "mass": 1.0,
+        "section": 0.9
+      }
+    },
+    {
+      "name": "segmented",
+      "params": {
+        "pierce": 1.1
+      },
+      "carry": {
+        "rhythm": "h.t.h.t.h.t.",
+        "mass": 1.15,
+        "section": 1.1
+      }
+    },
+    {
+      "name": "robe",
+      "carry": {
+        "takes": {
+          "stock": [
+            "@fabric",
+            "@mat",
+            "@skin",
+            "@cord"
+          ],
+          "traits": [
+            "fibrous"
+          ]
+        },
+        "rhythm": "t..t..tt..t.",
+        "mass": 0.8,
+        "section": 0.75
+      }
+    }
+  ],
+  "axes": {
+    "width": {
+      "min": 30,
+      "max": 60,
+      "unit": "cm",
+      "default": 42,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "narrow",
+          "max": 36
+        },
+        {
+          "name": "normal",
+          "max": 48
+        },
+        {
+          "name": "wide"
+        }
+      ]
+    },
+    "torso_length": {
+      "min": 40,
+      "max": 80,
+      "unit": "cm",
+      "default": 56,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "short",
+          "max": 48
+        },
+        {
+          "name": "normal",
+          "max": 64
+        },
+        {
+          "name": "long",
+          "trait": "cramped",
+          "params": {
+            "sneak_mult": 0.8
+          }
+        }
+      ]
+    }
+  }
+}

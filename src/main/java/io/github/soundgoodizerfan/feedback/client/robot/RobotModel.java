@@ -9,13 +9,13 @@ import com.mojang.math.Axis;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.robot.RobotSpec;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
  * A robot built from boxes, one set per part, each tinted by its own part's material on the shared grey storage-block sprite
@@ -38,7 +38,7 @@ public final class RobotModel {
 
     /** Draws the design held in {@code stack} at the pose's origin; {@code spin} turns a rotor, degrees. Nothing for a stack without a design. */
     public static void draw(ItemStack stack, PoseStack pose, MultiBufferSource buffers, int light, int overlay, float spin) {
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         if (design == null)
             return;
         VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(SPRITE));
@@ -46,10 +46,10 @@ public final class RobotModel {
         pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
         Brush b = new Brush(out, pose, light, overlay);
 
-        int chassis = colour(design, "C"), head = colour(design, "T");
-        ModularDesign.Part driveGear = design.part("D");
+        int chassis = colour(design, "robot_chassis"), head = colour(design, "robot_head");
+        GearBuild.Fill driveGear = design.fill("robot_drive");
         String drive = driveGear == null || driveGear.variant().isEmpty() ? RobotSpec.WHEELS : driveGear.variant();
-        int driveColour = colour(design, "D");
+        int driveColour = colour(design, "robot_drive");
 
         // chassis: the body, a lip round its top and a belly plate
         // (the body stops where the lip starts: two tops in one plane would fight)
@@ -113,9 +113,9 @@ public final class RobotModel {
         b.box(head, -2.5f, 10.5f, -6, -1.5f, 11.5f, -4);
         b.box(head, 1.5f, 10.5f, -6, 2.5f, 11.5f, -4);
 
-        ModularDesign.Part sensor = design.part("S");
+        GearBuild.Fill sensor = design.fill("robot_sensor");
         if (sensor != null) {
-            int c = colour(design, "S");
+            int c = colour(design, "robot_sensor");
             switch (sensor.variant()) {
                 case RobotSpec.RANGEFINDER -> {
                     b.box(c, -2.5f, 12.5f, -3.75f, -0.5f, 14.5f, -3f);
@@ -133,21 +133,21 @@ public final class RobotModel {
                 }
             }
         }
-        if (design.part("L") != null) {
-            int c = colour(design, "L");
+        if (design.fill("robot_loader") != null) {
+            int c = colour(design, "robot_loader");
             b.box(c, -3.5f, 10, 5, 3.5f, 13, 7);
             b.box(c, -2.5f, 13, 5.25f, 2.5f, 14, 6.75f);
         }
-        if (design.part("R") != null) {
-            int c = colour(design, "R");
+        if (design.fill("robot_radio") != null) {
+            int c = colour(design, "robot_radio");
             b.box(c, 3, 10, 2.5f, 4.5f, 17, 4);
             b.box(c, 2.5f, 17, 2, 5, 19, 4.5f);
         }
         pose.popPose();
     }
 
-    private static int colour(ModularDesign design, String role) {
-        ModularDesign.Part part = design.part(role);
+    private static int colour(GearBuild design, String role) {
+        GearBuild.Fill part = design.fill(role);
         return part == null ? UNTINTED : 0xFF000000 | MaterialColors.of(part);
     }
 

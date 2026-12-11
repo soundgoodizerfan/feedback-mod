@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "buckle",
+    "mount"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget"
+      ],
+      "needs": [
+        "trim",
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "nugget"
+    ],
+    "count": 1
+  },
+  "litres": 0.005
+}

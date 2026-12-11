@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "collar",
+    "housing"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "@sheet",
+        "@skin",
+        "@cord"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "@sheet",
+      "@skin",
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.02,
+  "features": [
+    "collar"
+  ],
+  "params": {
+    "stiff_share": 0.5,
+    "flex_share": 0.2
+  }
+}

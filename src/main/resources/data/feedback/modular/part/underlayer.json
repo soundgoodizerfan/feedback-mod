@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "housing",
+    "underlayer"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@cord"
+      ],
+      "needs": [
+        "strength>=strong"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.02
+}

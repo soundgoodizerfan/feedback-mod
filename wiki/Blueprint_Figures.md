@@ -14,6 +14,7 @@ The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows 
 | Blade or axe | Thrown speed in blocks a tick. |
 | Hafted head | Its own figures, and **Cuts clean to**: the hardest block the edge cuts without chipping. A brittle edge cuts clean only to softer blocks. |
 | Digging tool | What it harvests: soft blocks only, or stone, iron or diamond class. |
+| Drill tip | **Drill bite**: the hand drill's strength times the tip's bite, in St. |
 | File | Coarse, medium or fine cut; marks or a polish. |
 | Screwdriver bit | Screws, bolts or rivets; whether it ratchets. |
 | Knife | Whether the blade slides or grains. |

@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "mechanism",
+    "module_thruster",
+    "working_face"
+  ],
+  "item": "feedback:module_thruster",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "axes": {
+    "bore": {
+      "min": 8,
+      "max": 40,
+      "unit": "mm",
+      "default": 24,
+      "step": 2,
+      "bands": [
+        {
+          "name": "narrow_bore",
+          "max": 16
+        },
+        {
+          "name": "wide_bore"
+        }
+      ]
+    }
+  },
+  "params": {
+    "nozzle": 1300.0
+  }
+}

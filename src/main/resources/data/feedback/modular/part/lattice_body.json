@@ -1,0 +1,34 @@
+{
+  "answers": [
+    "lattice_body",
+    "working_face"
+  ],
+  "item": "feedback:lattice_body",
+  "cells": 2,
+  "litres": 0.03125,
+  "materials": {
+    "main": {
+      "takes": [
+        "vein",
+        "shard",
+        "block"
+      ]
+    }
+  },
+  "axes": {
+    "cells": {
+      "min": 1,
+      "max": 8,
+      "default": 4,
+      "step": 1,
+      "scales": true
+    },
+    "mesh": {
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "default": 50,
+      "step": 10
+    }
+  }
+}

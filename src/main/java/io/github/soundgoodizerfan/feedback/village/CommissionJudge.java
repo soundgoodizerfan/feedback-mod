@@ -4,12 +4,18 @@ package io.github.soundgoodizerfan.feedback.village;
 
 import java.util.Map;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 
 /**
  * Grades a delivered item against an {@link Order}, on the item's true figures. A pure function:
@@ -70,15 +76,39 @@ public final class CommissionJudge {
         return a <= 0f || b <= 0f ? (a == b ? 0f : (float) Math.log(4)) : (float) Math.abs(Math.log(a / b));
     }
 
-    public static Result judge(Order order, ModularFigures figures, ModularDesign design, Map<ResourceLocation, Material> materials) {
+    /**
+     * The build of {@code build} as an order for {@code orderType} sees it (a commission for a sword, a cleaver): the build itself when it
+     * is of that type, or a hafted build whose live head is of that kind (and of {@code variant}, when the order names a shape); else null.
+     * shortcut: the order's type id is matched to the head part's id path, since the face types are gone; fix when commissions name head parts.
+     */
+    public static GearBuild forOrder(GearBuild build, ResourceLocation orderType, String variant) {
+        if (build == null)
+            return null;
+        if (build.type().equals(orderType))
+            return build;
+        for (GearHead h : GearHead.of(build, GearData.known())) {
+            GearBuild.Fill fill = build.fill(h.socket());
+            if (!h.spent() && h.kind().equals(orderType.getPath()) && (variant.isEmpty() || fill.variant().equals(variant)))
+                return build;
+        }
+        return null;
+    }
+
+    /** Whether {@code item} answers an order for {@code type}: a build {@link #forOrder} takes (a dish of that type among them). */
+    public static boolean answers(ItemStack item, ResourceLocation type, String variant) {
+        return forOrder(ModularStacks.build(item), type, variant) != null;
+    }
+
+    public static Result judge(Order order, ModularFigures figures, GearBuild design, Map<ResourceLocation, Material> materials) {
         float sum = 0, weights = 0, worstMiss = 0;
         boolean mustFailed = false, worstHigh = false;
         Fig worst = null;
         int worstAsk = -1;
         for (int i = 0; i < order.asks().size(); i++) {
             Order.Ask a = order.asks().get(i);
-            ModularDesign.Part part = design == null ? null : design.part(a.role());
-            float score = score(a, part == null ? null : materials.get(part.material()), part == null ? null : part.material(),
+            GearBuild.Fill part = design == null ? null : design.fill(a.role());
+            ResourceLocation partMaterial = part == null ? null : GearBake.main(part, GearData.known());
+            float score = score(a, partMaterial == null ? null : materials.get(partMaterial), partMaterial,
                     a.material() == null ? null : materials.get(a.material()));
             float d = (1f - score) * VillageTuning.ASK_MISS_JNDS;
             sum += d * d;

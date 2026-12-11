@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,9 +17,6 @@ import net.minecraft.world.item.component.CustomData;
 import io.github.soundgoodizerfan.feedback.modular.bake.LauncherMechanism;
 import io.github.soundgoodizerfan.feedback.modular.bake.LauncherSpec;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.weapon.GunAmmo;
 import io.github.soundgoodizerfan.feedback.weapon.GunCondition;
@@ -135,8 +135,8 @@ public class ModularLauncher extends GunItem {
     }
 
     public static Optional<LauncherSpec> spec(ItemStack gun) {
-        ModularDesign design = ModularStacks.design(gun);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(gun);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         return type == null ? Optional.empty() : LauncherSpec.of(design, type, MaterialTable.get().materials());
     }
 }

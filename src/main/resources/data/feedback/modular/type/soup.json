@@ -1,0 +1,74 @@
+{
+  "behaviour": "dish",
+  "sockets": {
+    "container": {
+      "wants": "ceramic_bowl",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "base": {
+      "wants": "soup_base",
+      "on": "container",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "finish": {
+      "wants": "dish_finish",
+      "on": "container",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "hunger",
+        "saturation",
+        "fat",
+        "fibre",
+        "charred",
+        "toxin",
+        "pathogen",
+        "litres",
+        "dish.buffs",
+        "dish.eat",
+        "dish.seal"
+      ],
+      "sort": [
+        "hunger",
+        "saturation",
+        "fat",
+        "fibre",
+        "charred",
+        "toxin",
+        "pathogen",
+        "litres",
+        "dish.eat",
+        "dish.seal"
+      ],
+      "roles": {
+        "container": [
+          "litres",
+          "dish.seal"
+        ],
+        "base": [
+          "hunger",
+          "saturation"
+        ],
+        "finish": [
+          "dish.buffs"
+        ]
+      }
+    },
+    "primary": "container",
+    "defaults": {
+      "container": "feedback:brick",
+      "base": "feedback:serving"
+    }
+  }
+}

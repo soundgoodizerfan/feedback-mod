@@ -1,0 +1,27 @@
+{
+  "answers": [
+    "bead_3"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@gem",
+        "@board",
+        "nugget"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@gem",
+      "@board",
+      "nugget"
+    ],
+    "count": 1
+  },
+  "litres": 0.004
+}

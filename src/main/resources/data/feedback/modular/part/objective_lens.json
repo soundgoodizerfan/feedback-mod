@@ -1,0 +1,36 @@
+{
+  "answers": [
+    "objective_lens",
+    "working_face"
+  ],
+  "item": "feedback:objective_lens",
+  "cells": 2,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "lens",
+        "gem"
+      ],
+      "needs": [
+        "transparent"
+      ]
+    }
+  },
+  "axes": {
+    "focal": {
+      "min": 100,
+      "max": 600,
+      "unit": "mm",
+      "default": 300,
+      "step": 20
+    },
+    "lens_diameter": {
+      "min": 20,
+      "max": 80,
+      "unit": "mm",
+      "default": 40,
+      "step": 5
+    }
+  }
+}

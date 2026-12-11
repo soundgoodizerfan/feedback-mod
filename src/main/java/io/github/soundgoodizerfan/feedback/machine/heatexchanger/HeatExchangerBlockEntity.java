@@ -78,7 +78,7 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.DESIGN.get()), input.get(FModular.FIGURES.get()));
+        figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.BUILD.get()), input.get(FModular.FIGURES.get()));
         joint.set(null, input.get(FDataComponents.HEAT_CYCLE.get()));
     }
 

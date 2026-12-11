@@ -1,0 +1,32 @@
+{
+  "answers": [
+    "spurs"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@lump",
+      "@gem"
+    ],
+    "count": 2
+  },
+  "litres": 0.01,
+  "features": [
+    "rowel"
+  ],
+  "params": {
+    "urge": 0.3,
+    "visibility_mult": 1.15
+  }
+}

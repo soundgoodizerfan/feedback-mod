@@ -44,8 +44,8 @@ public final class Ping implements ModularTrait {
         if (!(player instanceof ServerPlayer sp) || player.getCooldowns().isOnCooldown(weapon.getItem()))
             return InteractionResultHolder.pass(weapon);
         // A longer haft is a longer sounding rod: the range is so many blocks for each stick of it.
-        var design = ModularStacks.design(weapon);
-        var haft = design == null ? null : design.part("S");
+        var design = ModularStacks.build(weapon);
+        var haft = design == null ? null : design.fill("haft");
         int range = (int) (params.get("range_per_stick", 4) * (haft == null ? 1 : Math.max(1, haft.count())));
         BlockPos centre = player.blockPosition();
         List<BlockPos> ores = new ArrayList<>();

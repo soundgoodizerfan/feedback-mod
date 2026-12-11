@@ -1,0 +1,34 @@
+{
+  "answers": [
+    "housing",
+    "note_body"
+  ],
+  "item": "feedback:note_body",
+  "cells": 4,
+  "litres": 0.3,
+  "materials": {
+    "main": {
+      "takes": [
+        "@board",
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "body_plain"
+    }
+  ],
+  "axes": {
+    "pitch": {
+      "min": 0,
+      "max": 24,
+      "unit": "semitones",
+      "default": 12,
+      "step": 1
+    }
+  }
+}

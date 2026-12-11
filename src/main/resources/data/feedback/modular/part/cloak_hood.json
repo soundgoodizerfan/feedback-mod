@@ -1,0 +1,35 @@
+{
+  "answers": [
+    "cloak_hood"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@fabric",
+        "@skin",
+        "@mat",
+        "@cord"
+      ],
+      "needs": [
+        "woven"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@fabric",
+      "@skin",
+      "@mat",
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.06,
+  "features": [
+    "cowl"
+  ],
+  "params": {
+    "visibility_mult": 0.9
+  }
+}

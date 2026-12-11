@@ -37,7 +37,7 @@ public class FishWheelRecipe extends CustomRecipe {
         ItemStack wheel = input.getItem(1);
         ItemStack out = new ItemStack(FAutomation.FISH_WHEEL_ITEM.get());
         carry(wheel, out, FDataComponents.BLOCK_FIGURES.get());
-        carry(wheel, out, FModular.DESIGN.get());
+        carry(wheel, out, FModular.BUILD.get());
         carry(wheel, out, FModular.FIGURES.get());
         return out;
     }

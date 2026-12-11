@@ -1,0 +1,152 @@
+{
+  "answers": [
+    "housing",
+    "pulse_seat"
+  ],
+  "item": "feedback:pulse_seat",
+  "cells": 2,
+  "litres": 0.15,
+  "materials": {
+    "conductor": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ],
+      "share": 3
+    },
+    "dielectric": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "cylinder",
+      "cells": 3,
+      "params": {
+        "flux": 0
+      }
+    },
+    {
+      "name": "flux_cycler",
+      "params": {
+        "flux": 1
+      }
+    },
+    {
+      "name": "capacitor_bank",
+      "cells": 4,
+      "params": {
+        "bank": 1,
+        "big": 1
+      }
+    },
+    {
+      "name": "burst_bank",
+      "cells": 4,
+      "params": {
+        "bank": 1,
+        "big": 1,
+        "burst": 1
+      }
+    },
+    {
+      "name": "core_breech",
+      "cells": 4,
+      "params": {
+        "core": 1,
+        "big": 1
+      }
+    },
+    {
+      "name": "flywheel",
+      "cells": 3,
+      "params": {
+        "wheel": 1,
+        "big": 1
+      }
+    },
+    {
+      "name": "recoil_dynamo",
+      "params": {
+        "dynamo": 1
+      }
+    },
+    {
+      "name": "thermopile",
+      "cells": 4,
+      "params": {
+        "pile": 1,
+        "big": 1
+      }
+    }
+  ],
+  "axes": {
+    "tier": {
+      "min": 1,
+      "max": 3,
+      "unit": "",
+      "default": 2,
+      "step": 1,
+      "bands": [
+        {
+          "name": "light",
+          "max": 1.5
+        },
+        {
+          "name": "standard",
+          "max": 2.5
+        },
+        {
+          "name": "heavy"
+        }
+      ]
+    },
+    "chambers": {
+      "min": 3,
+      "max": 12,
+      "unit": "",
+      "default": 6,
+      "step": 1,
+      "variants": [
+        "cylinder"
+      ]
+    },
+    "capacitance": {
+      "min": 2,
+      "max": 6,
+      "unit": "x",
+      "default": 3,
+      "step": 0.5,
+      "variants": [
+        "capacitor_bank",
+        "burst_bank"
+      ]
+    },
+    "flywheel_mass": {
+      "min": 50,
+      "max": 200,
+      "unit": "%",
+      "default": 100,
+      "step": 10,
+      "variants": [
+        "flywheel"
+      ]
+    }
+  },
+  "quantities": {
+    "shot_energy": {
+      "curve": "fn",
+      "fn": "pulse_seat_energy"
+    }
+  }
+}

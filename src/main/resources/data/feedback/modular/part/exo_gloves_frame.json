@@ -1,0 +1,60 @@
+{
+  "answers": [
+    "exo_gloves_frame"
+  ],
+  "item": "feedback:exo_gloves_frame",
+  "cells": 4,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "exo_gloves_slim",
+      "params": {
+        "armour": 0.4,
+        "attune": 0.6,
+        "upgrades": 2
+      },
+      "carry": {
+        "strike": 1.1
+      }
+    },
+    {
+      "name": "exo_gloves_gauntlet",
+      "cells": 10,
+      "params": {
+        "armour": 1.0,
+        "attune": 1,
+        "upgrades": 1
+      },
+      "carry": {
+        "strike": 1.1,
+        "mass": 1.2
+      }
+    },
+    {
+      "name": "exo_gloves_claw",
+      "cells": 6,
+      "params": {
+        "armour": 0.25,
+        "attune": 0.6,
+        "bleed_damage": 1,
+        "bleed_seconds": 5,
+        "upgrades": 1
+      },
+      "carry": {
+        "strike": 1.0,
+        "mass": 0.7
+      }
+    }
+  ]
+}

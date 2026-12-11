@@ -13,6 +13,7 @@ A vehicle is a build of [finespace](Finespace.md) and full-size blocks that a [L
 | **[Joints](#joints)** | [Rotary Bearing](Rotary_Bearing.md), [Ring Gear](Ring_Gear.md), [Large Ring Gear](Ring_Gear.md#large-ring-gear), [Ball Joint](Joints.md#ball-joint), [Locked Joint](Joints.md#locked-joint), [Slider Joint](Joints.md#slider-joint) and [Piston Joint](Joints.md#piston-joint), each placed against a block or as a voxel of finespace. |
 | **[Weld Tool](Weld_Tool.md)** | Welds blocks into groups that joints and the lift move by, and joins two bodies. |
 | **[Spring Mount](Spring_Mount.md)** | Ends of a metal suspension spring. |
+| **[Drive Joint](Drive_Joint.md)** | Ends of a drive shaft that carries rotation between bodies. |
 | **[Engine](Engine.md)** | Power. Drawn at the Blueprint Table, built at the [Engineering Table](Engineering_Table.md). |
 | **[Transmission](Transmission.md)** | Gears and a clutch. Drawn at the Blueprint Table, built at the [Engineering Table](Engineering_Table.md). |
 | **[Clutch](Clutch.md)** | Can be a voxel of finespace that a program switches. |

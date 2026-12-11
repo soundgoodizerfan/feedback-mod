@@ -72,13 +72,13 @@ public final class Whipping {
             return;
         }
         LAST.put(player.getUUID(), now);
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(arm);
-        var strap = design == null ? null : design.part(WhipTuning.LINE_ROLE);
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(arm);
+        var strap = design == null ? null : design == null ? null : design.fill("bracer_strap");
         GrappleHook hook = new GrappleHook(level, player);
         hook.setFittings(GrappleHook.WHIP | GrappleHook.BARB | GrappleHook.WINCH);
         // The whip's line is its bracer's strap.
         if (strap != null)
-            hook.setLine(strap.material());
+            hook.setLine(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(strap, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
         hook.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, ModularTuning.GRAPPLE_SPEED, 0f);
         level.addFreshEntity(hook);
         player.swing(Punching.hand(player), true);

@@ -1,0 +1,28 @@
+{
+  "behaviour": "block",
+  "sockets": {
+    "crucible_shell": {
+      "wants": "crucible_shell",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Slots",
+        "block.Tank",
+        "block.ServiceTu",
+        "block.Mass"
+      ]
+    },
+    "wear_litres": 1.0,
+    "primary": "crucible_shell",
+    "blueprint": false,
+    "defaults": {
+      "crucible_shell": "feedback:brick"
+    }
+  }
+}

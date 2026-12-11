@@ -13,7 +13,6 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import io.github.soundgoodizerfan.feedback.weapon.GunShots;
@@ -117,7 +116,7 @@ public final class MeleeStances {
 
     private static String kind(ItemStack stack) {
         var family = io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.family(stack);
-        return family == null ? null : family.name() + Strike.preferred(stack).name();
+        return family == null ? null : family + Strike.preferred(stack).name();
     }
 
     private static io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures figures(LivingEntity who) {

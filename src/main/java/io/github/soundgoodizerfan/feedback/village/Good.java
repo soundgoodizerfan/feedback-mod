@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
  * One line of a profession's shop: what is sold, from which trade level, for how many emeralds,
@@ -81,8 +82,8 @@ public record Good(ResourceLocation profession, int level, Item item, int count,
 
     public ItemStack stack() {
         ItemStack s = new ItemStack(item, count);
-        material.ifPresent(m -> s.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                new io.github.soundgoodizerfan.feedback.process.MadeOf(m, form, 1)));
+        material.ifPresent(m -> s.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(),
+                GearBuild.Fill.stock(m, form, 1)));
         if (calibrated)
             s.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CALIBRATED.get(), true);
         return s;

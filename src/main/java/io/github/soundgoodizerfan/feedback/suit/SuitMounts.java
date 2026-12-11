@@ -11,9 +11,9 @@ import java.util.UUID;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.weapon.GunAmmo;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
@@ -44,15 +44,17 @@ public final class SuitMounts {
     private static final String[] KINDS = {"", "back", "arm", "shoulder", "chest", "hip", "palm"};
 
     /** Kind index of a mount variant name ({@code back_mount} and so on), 0 for none. */
-    /** The shape a part is cut to: its variant, or the role's base shape when it is cut to that (a base part stores no variant name). */
-    public static String shape(ModularType.Role role, ModularDesign.Part part) {
-        return role.variant(part).map(ModularType.Variant::name).filter(n -> !n.isEmpty())
-                .orElseGet(() -> role.part().map(ModularType.Shaping::base).orElse(""));
+    /** The shape a part is cut to: its variant name, else the part's first (standard) variant. */
+    public static String shape(GearBuild.Fill part) {
+        if (!part.variant().isEmpty())
+            return part.variant();
+        var def = GearData.known().parts().get(part.part());
+        return def == null || def.variants().isEmpty() ? "" : def.variants().get(0).name();
     }
 
-    /** The mount kind of a mount part, base shape included. */
-    public static int kindOf(ModularType.Role role, ModularDesign.Part part) {
-        return kindOf(shape(role, part));
+    /** The mount kind of a mount part. */
+    public static int kindOf(GearBuild.Fill part) {
+        return kindOf(shape(part));
     }
 
     public static int kindOf(String variant) {
@@ -91,44 +93,32 @@ public final class SuitMounts {
 
     /** Whether {@code gun} was built with a mount grip: it cannot be fired by hand. */
     public static boolean gripped(ItemStack gun) {
-        ModularDesign d = gun.isEmpty() ? null : ModularStacks.design(gun);
-        ModularType t = d == null ? null : ModularTypes.known(d.type());
-        if (t == null)
-            return false;
-        for (ModularDesign.Part p : d.parts()) {
-            var role = t.roles().get(p.role());
-            if (role != null && role.name().equals("grip") && p.variant().endsWith("mount"))
-                return true;
-        }
-        return false;
+        GearBuild d = gun.isEmpty() ? null : ModularStacks.build(gun);
+        GearBuild.Fill grip = d == null ? null : d.fill("grip");
+        return grip != null && grip.variant().endsWith("mount");
     }
 
     /** The receiver variant of {@code gun}: its receiver part's variant, or {@code launcher} for the one-receiver launcher, empty for none. */
     public static String receiver(ItemStack gun) {
-        ModularDesign d = ModularStacks.design(gun);
-        ModularType t = d == null ? null : ModularTypes.known(d.type());
+        GearBuild d = ModularStacks.build(gun);
+        GearType t = d == null ? null : GearData.known().types().get(d.type());
         if (t == null)
             return "";
-        if (t.family() == ModularType.Family.AIR_GUN)
+        if (t.sockets().containsKey("piston"))
             return "launcher";
-        for (ModularDesign.Part p : d.parts()) {
-            var role = t.roles().get(p.role());
-            // a receiver cut to the role's base shape stores no variant name: it is the base (a handgun)
-            if (role != null && role.name().equals("receiver"))
-                return shape(role, p);
-        }
-        return "";
+        GearBuild.Fill receiver = d.fill("receiver");
+        return receiver == null ? "" : shape(receiver);
     }
 
     /** Whether {@code gun} is electric (the beam mounts take only these). */
     public static boolean electric(ItemStack gun) {
-        ModularDesign d = ModularStacks.design(gun);
-        ModularType t = d == null ? null : ModularTypes.known(d.type());
-        return t != null && t.family() == ModularType.Family.ELECTRIC_GUN;
+        GearBuild d = ModularStacks.build(gun);
+        GearType t = d == null ? null : GearData.known().types().get(d.type());
+        return t != null && t.sockets().containsKey("seat") && t.behaviour().equals("ranged");
     }
 
     /** One mounted gun: where it sits, and where to write it back. */
-    private record Mount(ItemStack piece, int slotPart, int kind, int pieceIndex, ItemStack module, ItemStack gun) {
+    private record Mount(ItemStack piece, String slotSocket, int slotPart, int kind, int pieceIndex, ItemStack module, ItemStack gun) {
     }
 
     /** The worn exo glove, or empty. */
@@ -146,34 +136,28 @@ public final class SuitMounts {
                 p.getItemBySlot(EquipmentSlot.FEET), glove(p)};
         for (int k = 0; k < pieces.length; k++) {
             ItemStack piece = pieces[k];
-            ModularDesign d = piece.isEmpty() ? null : ModularStacks.design(piece);
-            ModularType t = d == null ? null : ModularTypes.known(d.type());
-            if (t == null)
+            GearBuild d = piece.isEmpty() ? null : ModularStacks.build(piece);
+            if (d == null)
                 continue;
-            List<ModularDesign.Part> parts = d.parts();
-            for (int i = 0; i < parts.size(); i++) {
-                ModularDesign.Part slot = parts.get(i);
-                var role = t.roles().get(slot.role());
-                if (role == null || !role.name().startsWith("upgrade") || slot.sub().isEmpty() || ModularStacks.broken(slot.sub()))
+            for (var socket : d.sockets().entrySet()) {
+                if (!socket.getKey().startsWith("upgrade"))
                     continue;
-                ModularDesign md = ModularStacks.design(slot.sub());
-                ModularType mt = md == null ? null : ModularTypes.known(md.type());
-                if (mt == null)
-                    continue;
-                int kind = 0;
-                ItemStack gun = ItemStack.EMPTY;
-                for (ModularDesign.Part mp : md.parts()) {
-                    var mr = mt.roles().get(mp.role());
-                    if (mr == null)
+                List<GearBuild.Fill> slots = socket.getValue();
+                for (int i = 0; i < slots.size(); i++) {
+                    GearBuild.Fill slot = slots.get(i);
+                    if (slot.held().isEmpty() || ModularStacks.broken(slot.held()))
                         continue;
-                    if (mr.name().equals("module_mount"))
-                        kind = kindOf(mr, mp);
-                    else if (mr.name().equals("mounted_gun"))
-                        gun = mp.sub();
+                    GearBuild md = ModularStacks.build(slot.held());
+                    if (md == null)
+                        continue;
+                    GearBuild.Fill mount = md.fill("mechanism");
+                    GearBuild.Fill held = md.fill("mounted_gun");
+                    int kind = mount == null ? 0 : kindOf(mount);
+                    ItemStack gun = held == null ? ItemStack.EMPTY : held.held();
+                    if (kind == 0 || gun.isEmpty() || pieceOf(kind) != k)
+                        continue;
+                    out.add(new Mount(piece, socket.getKey(), i, kind, k, slot.held(), gun));
                 }
-                if (kind == 0 || gun.isEmpty() || pieceOf(kind) != k)
-                    continue;
-                out.add(new Mount(piece, i, kind, k, slot.sub(), gun));
             }
         }
         return out;
@@ -307,34 +291,19 @@ public final class SuitMounts {
 
     /** Whether the glove {@code piece} carries a palm boss addon. */
     private static boolean palmBoss(ItemStack piece) {
-        ModularDesign d = ModularStacks.design(piece);
-        ModularType t = d == null ? null : ModularTypes.known(d.type());
-        if (t == null)
-            return false;
-        for (ModularDesign.Part p : d.parts()) {
-            var role = t.roles().get(p.role());
-            if (role != null && role.name().equals("palm_boss"))
-                return true;
-        }
-        return false;
+        GearBuild d = ModularStacks.build(piece);
+        return d != null && d.fill("palm_boss") != null;
     }
 
     /** Puts the fired gun back in its module and the module back in its piece, so what it spent stays spent. */
     private static void writeBack(Mount m, ItemStack gun) {
-        ModularDesign md = ModularStacks.design(m.module);
-        ModularType mt = ModularTypes.known(md.type());
-        List<ModularDesign.Part> mparts = new ArrayList<>(md.parts());
-        for (int i = 0; i < mparts.size(); i++) {
-            var mp = mparts.get(i);
-            if (mt.roles().get(mp.role()).name().equals("mounted_gun"))
-                mparts.set(i, new ModularDesign.Part(mp.role(), mp.material(), mp.form(), mp.count(), mp.kind(), mp.variant(), mp.flaw(), mp.measures(), gun.copyWithCount(1)));
-        }
+        GearBuild md = ModularStacks.build(m.module);
         ItemStack module = m.module.copy();
-        module.set(FModular.DESIGN.get(), md.withParts(mparts));
-        ModularDesign pd = ModularStacks.design(m.piece);
-        List<ModularDesign.Part> pparts = new ArrayList<>(pd.parts());
-        var slot = pparts.get(m.slotPart);
-        pparts.set(m.slotPart, new ModularDesign.Part(slot.role(), slot.material(), slot.form(), slot.count(), slot.kind(), slot.variant(), slot.flaw(), slot.measures(), module));
-        m.piece.set(FModular.DESIGN.get(), pd.withParts(pparts));
+        GearBuild.Fill held = md.fill("mounted_gun");
+        module.set(FModular.BUILD.get(), md.with("mounted_gun", List.of(held.withHeld(gun.copyWithCount(1)))));
+        GearBuild pd = ModularStacks.build(m.piece);
+        List<GearBuild.Fill> slots = new ArrayList<>(pd.sockets().get(m.slotSocket));
+        slots.set(m.slotPart, slots.get(m.slotPart).withHeld(module));
+        m.piece.set(FModular.BUILD.get(), pd.with(m.slotSocket, slots));
     }
 }

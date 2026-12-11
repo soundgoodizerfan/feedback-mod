@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "housing",
+    "regen_jacket"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "heat_conduction>=good"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "plate"
+    ],
+    "count": 2
+  },
+  "litres": 0.01
+}

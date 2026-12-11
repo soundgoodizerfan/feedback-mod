@@ -30,10 +30,13 @@
     "count": 1,
     "id": "feedback:helmet_plate",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:tarnished_crown",
-        "stock": "ingot",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:tarnished_crown"
+        },
+        "form": "ingot",
+        "count": 1
       }
     }
   },

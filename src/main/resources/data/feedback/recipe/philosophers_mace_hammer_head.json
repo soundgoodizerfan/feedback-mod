@@ -27,10 +27,13 @@
     "count": 1,
     "id": "feedback:hammer_head",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:philosophers_mace",
-        "stock": "ingot",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:philosophers_mace"
+        },
+        "form": "ingot",
+        "count": 1
       }
     }
   },

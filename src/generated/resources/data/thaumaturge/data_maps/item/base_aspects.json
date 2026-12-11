@@ -4880,20 +4880,6 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
-    "feedback:electronic_circuit": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:potentia"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:machina"
-      }
-    ],
     "feedback:battery": [
       {
         "amount": 7,
@@ -19074,6 +19060,20 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:electronic_circuit": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
       }
     ],
     "feedback:electrum_birdshot": [
@@ -34860,6 +34860,20 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:module_blade": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
     "feedback:module_casing": [
       {
         "amount": 4,
@@ -34944,6 +34958,20 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:module_mount": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
     "feedback:module_optic": [
       {
         "amount": 6,
@@ -34965,6 +34993,20 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:module_program": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:instrumentum"
       },
       {

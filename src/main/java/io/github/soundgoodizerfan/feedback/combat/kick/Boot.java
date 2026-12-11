@@ -2,13 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.kick;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularConvert;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
@@ -46,7 +45,7 @@ public record Boot(float mass, float hardness) {
 
     /** {@code stack} as a modular piece: itself, or what a convertible vanilla piece becomes. */
     private static ItemStack modular(ItemStack stack) {
-        return ModularStacks.design(stack) != null ? stack : ModularConvert.convert(stack.copy(), 0L, false);
+        return ModularStacks.build(stack) != null ? stack : ModularConvert.convert(stack.copy(), 0L, false);
     }
 
     /**
@@ -54,10 +53,11 @@ public record Boot(float mass, float hardness) {
      * design, the stand-in by its armour points; 0 for anything else.
      */
     private static float plate(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        ModularDesign.Part part = type == null ? null : design.part(type.wearRole());
-        Material material = part == null ? null : MaterialIngredient.materialsNow().get(part.material());
+        var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : data.types().get(design.type());
+        GearBuild.Fill part = type == null ? null : design.fill(type.wearing());
+        Material material = part == null ? null : MaterialIngredient.materialsNow().get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, data));
         if (material != null)
             return material.hardness().value();
         return stack.getItem() instanceof ArmorItem armour ? armour.getDefense() * KickTuning.UNKNOWN_HARDNESS_PER_ARMOUR : 0f;

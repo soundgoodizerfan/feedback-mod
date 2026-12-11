@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "loading_coil",
+    "working_face"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "wire",
+        "fine_wire"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "wire",
+      "fine_wire"
+    ],
+    "count": 3
+  },
+  "litres": 0.01
+}

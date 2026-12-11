@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularItem;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -10,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * A gun in hand: a modular item of the gun type like a pick or a sword, so its name, parts, adjectives, traits and the Shift glosses are the core's. It carries a
- * {@link io.github.soundgoodizerfan.feedback.modular.type.ModularDesign} and the figures baked from it
+ * {@link io.github.soundgoodizerfan.feedback.modular.schema.GearBuild} and the figures baked from it
  * ({@link GunFigures#of} is the shot logic's view of them); firing is driven from the client (prediction,
  * guns spec 7) and resolved on the server ({@link GunShots}), so the item itself does nothing on use.
  *

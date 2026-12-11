@@ -6,10 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
 import io.github.soundgoodizerfan.feedback.weapon.BarrelGeometry;
 import io.github.soundgoodizerfan.feedback.weapon.GunAmmo;
@@ -26,6 +23,11 @@ import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * What a gun stack looks like, read off its design: the receiver type, the action, the barrel's
@@ -60,12 +62,12 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
     record Optic(float tubeMm, float reliefMm, float zoom) {
         static final Optic REST = new Optic(32f, GunTuning.GUN_SCOPE_RELIEF_REF_MM, 2.5f);
 
-        static Optic of(ModularDesign design, ModularType type) {
-            ModularDesign.Part part = design.part("S");
-            ModularType.Role role = type.roles().get("S");
-            if (part == null || role == null || !role.variant(part).map(v -> v.name().equals("scope")).orElse(false))
+        static Optic of(GearBuild design, GearType type) {
+            GearBuild.Fill part = design.fill("sight");
+            GearBake.View view = part == null ? null : GearBake.View.of(part, GearData.known());
+            if (view == null || !view.variant().map(v -> v.name().equals("scope")).orElse(false))
                 return REST;
-            return new Optic(role.axis(part, "tube_diameter"), role.axis(part, "eye_relief"), role.axis(part, "zoom"));
+            return new Optic(view.axis("tube_diameter"), view.axis("eye_relief"), view.axis("zoom"));
         }
     }
 
@@ -123,9 +125,44 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
     /** The barrel and what sits on it: the parts that take the bore's heat and glow with it. */
     private static final java.util.Set<String> HOT = java.util.Set.of("B", "D", "M", "N", "Q", "Z", "P", "V", "H", "J", "k");
 
+    /** The role letters of the types whose data names none ({@code carry.letters}): the drawing's layers are keyed by them. */
+    private static final Map<String, Map<String, String>> OLD_LETTERS = Map.of(
+            "launcher", Map.of("B", "barrel", "S", "receiver", "P", "piston", "W", "seat", "F", "fuse_control", "x", "spell_core", "G", "grip"),
+            "caster", Map.of("T", "tank", "N", "nozzle", "S", "receiver", "V", "valve", "D", "drive", "F", "pilot", "G", "grip"),
+            "flintlock", Map.of("R", "receiver", "B", "barrel", "T", "trigger", "G", "grip", "K", "action", "i", "stock", "x", "spell_core"));
+
+    /**
+     * The layer letter of the part in {@code socket}: the type's letter for the socket, told apart by the part where one socket holds
+     * several old roles (a slide or a bolt in the action, a cylinder, tube, belt or box in the feed).
+     */
+    static String letter(GearBuild design, GearType type, String socket, GearBuild.Fill fill) {
+        String part = fill.part().getPath();
+        if (socket.equals("action") || socket.equals("feed")) {
+            switch (part) {
+                case "slide": return "A";
+                case "bolt": return "K";
+                case "cylinder": return "F";
+                case "magazine_tube": return "E";
+                case "belt_feed": return "Y";
+                case "box_feed": return "b";
+                default: break;
+            }
+        }
+        var carried = type.carried();
+        if (carried.has("letters"))
+            for (var e : carried.getAsJsonObject("letters").entrySet())
+                if (e.getValue().getAsString().equals(socket))
+                    return e.getKey();
+        for (var e : OLD_LETTERS.getOrDefault(design.type().getPath(), Map.of()).entrySet())
+            if (e.getValue().equals(socket))
+                return e.getKey();
+        return socket;
+    }
+
     static GunView of(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        GearType type = design == null ? null : data.types().get(design.type());
         Map<String, Integer> colours = new HashMap<>();
         Map<String, String> variants = new HashMap<>();
         MagazineSize mag = stack.get(FWeapons.MAGAZINE_SIZE.get());
@@ -139,57 +176,59 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         float tu = level == null ? 0f : GunCondition.temperature(stack, level).value();
         int glow = Incandescence.light(tu);
         // A part cut from a generic form (a grip) names no tree: it takes the species of the gun's planks (the stock).
-        String species = design.parts().stream().map(ModularDesign.Part::form).filter(f -> f.endsWith("_planks")).findFirst().orElse(null);
-        for (ModularDesign.Part p : design.parts()) {
-            Material material = materials.get(p.material());
+        String species = design.fills().stream().map(GearBuild.Fill::form).filter(f -> f.endsWith("_planks")).findFirst().orElse(null);
+        for (var entry : design.sockets().entrySet()) for (GearBuild.Fill p : entry.getValue()) {
+            String role = letter(design, type, entry.getKey(), p);
+            Material material = materials.get(GearBake.main(p, data));
             Surface surface = Surface.of(material);
-            surfaces.put(p.role(), surface);
+            surfaces.put(role, surface);
             if (surface == Surface.WOOD) {
                 ResourceLocation bark = GunWood.texture(material, species != null && !p.form().endsWith("_planks") ? species : p.form());
                 if (bark != null)
-                    woods.put(p.role(), bark);
+                    woods.put(role, bark);
             }
             int rgb = MaterialColors.of(p);
-            if (glow > 0 && HOT.contains(p.role()) && material != null && Incandescence.glows(material))
+            if (glow > 0 && HOT.contains(role) && material != null && Incandescence.glows(material))
                 rgb = GlowColours.heated(rgb, tu);
-            colours.put(p.role(), 0xFF000000 | rgb);
-            ModularType.Role role = type.roles().get(p.role());
+            colours.put(role, 0xFF000000 | rgb);
+            GearPart def = data.parts().get(p.part());
             String variant = p.variant();
-            if (variant.isEmpty() && role != null)
-                variant = role.part().map(s -> s.base()).orElse("");
+            if (variant.isEmpty() && def != null && !def.variants().isEmpty())
+                variant = def.variants().getFirst().name();
             // The resonance weight has no variants: its place along the barrel (axis position, percent) rides in the variant slot.
-            if (p.role().equals("P"))
+            if (role.equals("P"))
                 variant = Integer.toString(Math.round(p.axis("position", 50f)));
-            variants.put(p.role(), variant);
+            variants.put(role, variant);
         }
         // A barrel's jacket is a slot of the barrel, drawn as the jacket layer (letter J) in the jacket's own material.
-        ModularDesign.Part jacketed = design.part("B");
-        if (jacketed != null)
-            jacketed.measures().slot("jacket").ifPresent(sl -> {
-                colours.put("J", 0xFF000000 | MaterialColors.of(sl.material()));
-                surfaces.put("J", Surface.of(materials.get(sl.material())));
-            });
+        GearBuild.Fill jacketed = design.fill("barrel");
+        if (jacketed != null && jacketed.materials().get("jacket") != null) {
+            ResourceLocation jacket = jacketed.materials().get("jacket");
+            colours.put("J", 0xFF000000 | MaterialColors.of(jacket));
+            surfaces.put("J", Surface.of(materials.get(jacket)));
+        }
         // A grip's wrap is a slot of the grip, drawn as the sleeve layer (letter Gw) in the wrap's own material.
-        ModularDesign.Part gripPart = design.part("G");
-        if (gripPart != null)
-            gripPart.measures().slot("wrap").ifPresent(sl -> {
-                colours.put("Gw", 0xFF000000 | MaterialColors.of(sl.material()));
-                surfaces.put("Gw", Surface.of(materials.get(sl.material())));
-            });
+        GearBuild.Fill gripPart = design.fill("grip");
+        if (gripPart != null && gripPart.materials().get("wrap") != null) {
+            ResourceLocation wrap = gripPart.materials().get("wrap");
+            colours.put("Gw", 0xFF000000 | MaterialColors.of(wrap));
+            surfaces.put("Gw", Surface.of(materials.get(wrap)));
+        }
         // A beam lens is its lens material (glass or a crystal, see-through) in a standard steel housing (letter lh).
-        if (design.part("l") != null) {
-            colours.put("lh", design.part("l").measures().slot("housing").map(sl -> 0xFF000000 | MaterialColors.of(sl.material())).orElse(0xFF8A8F96));
+        if (design.fill("beam_lens") != null) {
+            var housing = design.fill("beam_lens").materials().get("housing");
+            colours.put("lh", housing == null ? 0xFF8A8F96 : 0xFF000000 | MaterialColors.of(housing));
             surfaces.put("lh", Surface.METAL);
         }
-        String tool = type.family() == ModularType.Family.AIR_GUN ? "launcher" : type.family() == ModularType.Family.CASTER ? "caster" : null;
+        String tool = type.sockets().containsKey("piston") ? "launcher" : type.sockets().containsKey("tank") ? "caster" : null;
         GunLayout.Type kind = tool != null ? GunLayout.Type.LONG_GUN : GunLayout.Type.of(variants.getOrDefault("R", ""));
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularElectricGun) {
             // A pulse gun has no action and no slide: a frame, a cell bay, a seat, and a pulse barrel.
-            ModularType.Role role = type.roles().get("B");
-            ModularDesign.Part barrelPart = design.part("B");
+            GearBuild.Fill barrelPart = design.fill("barrel");
+            GearBake.View barrelView = barrelPart == null ? null : GearBake.View.of(barrelPart, data);
             float[] eb = new float[3];
-            if (role != null && barrelPart != null) {
-                float metres = role.axis(barrelPart, "barrel_length"), boreMm = role.axis(barrelPart, "bore");
+            if (barrelView != null) {
+                float metres = barrelView.axis("barrel_length"), boreMm = barrelView.axis("bore");
                 eb[0] = snap(Math.max(1.5f, Math.min(metres * 20f, 16f)), 0.25f);
                 eb[1] = snap(Math.max(0.75f, Math.min(0.5f + boreMm * 0.04f, 1.5f)), 0.125f);
                 eb[2] = snap(Math.max(0.125f, Math.min(boreMm * 0.04f, eb[1] - 0.125f)), 0.125f);
@@ -217,14 +256,14 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         if (tool != null) {
             // A launcher is drawn from its barrel; a caster from its tank (length: centimetres) and nozzle (bore: millimetres).
             if (tool.equals("launcher")) {
-                float[] lb = barrel(type, "B", design.part("B"));
+                float[] lb = barrel(design.fill("barrel"));
                 return new GunView(kind, tool, false, lb[0], lb[1], lb[2], 0, 0, colours, variants, surfaces, woods, glow, null, rounds, false, null, -1f);
             }
-            ModularDesign.Part tank = design.part("T"), nozzle = design.part("N");
-            ModularType.Role tr = type.roles().get("T"), nr = type.roles().get("N");
-            float tankLen = tank != null && tr != null ? snap(Math.max(5f, Math.min(tr.axis(tank, "length") * 0.5f, 20f)), 0.25f) : 10f;
-            float tankR = tank != null && tr != null ? snap(1f + tr.axis(tank, "wall") * 0.0625f, 0.125f) : 1.25f;
-            float outR = nozzle != null && nr != null ? snap(0.25f + nr.axis(nozzle, "bore") * 0.0625f, 0.125f) : 0.5f;
+            GearBake.View tr = design.fill("tank") == null ? null : GearBake.View.of(design.fill("tank"), data);
+            GearBake.View nr = design.fill("nozzle") == null ? null : GearBake.View.of(design.fill("nozzle"), data);
+            float tankLen = tr != null ? snap(Math.max(5f, Math.min(tr.axis("length") * 0.5f, 20f)), 0.25f) : 10f;
+            float tankR = tr != null ? snap(1f + tr.axis("wall") * 0.0625f, 0.125f) : 1.25f;
+            float outR = nr != null ? snap(0.25f + nr.axis("bore") * 0.0625f, 0.125f) : 0.5f;
             // The frame decides how the tank and pipe sit: a lance's pipe is long and the tank hangs under it, a pack's wand is short and the tank is behind.
             String frame = variants.getOrDefault("S", "squirt_frame");
             float tip = frame.equals("lance_frame") ? Math.max(14f, tankLen - 1f) : frame.equals("backpack_frame") ? 7f : Math.max(tankLen - 6f, 1f) + 4f;
@@ -234,13 +273,13 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         boolean slide = colours.containsKey("A");
         String action = slide ? variants.getOrDefault("A", "self_loading")
                 : colours.containsKey("K") ? variants.getOrDefault("K", "bolt") : "none";
-        float[] b = barrel(type, "B", design.part("B"));
+        float[] b = barrel(design.fill("barrel"));
         // A pistol barrel sits inside the slide (half 0.875 wide, 0.75 tall); wider than 0.625 it shares or pokes through the slide's faces.
         if (kind == GunLayout.Type.HANDGUN && slide && b[0] > 0) {
             b[1] = Math.min(b[1], 0.625f);
             b[2] = Math.min(b[2], b[1] - 0.125f);
         }
-        float[] d = barrel(type, "D", design.part("D"));
+        float[] d = barrel(design.fill("second_barrel"));
         return new GunView(kind, action, slide, b[0], b[1], b[2], d[0], d[1], colours, variants, surfaces, woods, glow, mag, rounds, false, null, -1f)
                 .with(Optic.of(design, type));
     }
@@ -288,12 +327,12 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
      * and a rifle 25 to 30 (numbers taken from Scorched Guns' models, GPL-3.0, read for proportions
      * only). Radii snap to an eighth of a pixel so every face lands on the half-pixel texel grid.
      */
-    private static float[] barrel(ModularType type, String letter, ModularDesign.Part part) {
-        ModularType.Role role = type.roles().get(letter);
-        if (part == null || role == null)
+    private static float[] barrel(GearBuild.Fill part) {
+        GearBake.View role = part == null ? null : GearBake.View.of(part, GearData.known());
+        if (role == null)
             return new float[3];
-        float metres = role.axis(part, BarrelGeometry.LENGTH);
-        float outerMm = role.axis(part, BarrelGeometry.OUTER), boreMm = role.axis(part, BarrelGeometry.BORE);
+        float metres = role.axis(BarrelGeometry.LENGTH);
+        float outerMm = role.axis(BarrelGeometry.OUTER), boreMm = role.axis(BarrelGeometry.BORE);
         float length = snap(Math.max(1.5f, Math.min(metres * 20f, 16f)), 0.25f);
         float r = snap(Math.max(0.5f, Math.min(0.25f + outerMm * 0.025f, 1.25f)), 0.125f);
         float bore = snap(Math.max(0.125f, Math.min(boreMm * 0.04f, r - 0.125f)), 0.125f);

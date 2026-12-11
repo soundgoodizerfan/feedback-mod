@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import java.util.Map;
 import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Board;
 import io.github.soundgoodizerfan.feedback.process.Circuit;
 import io.github.soundgoodizerfan.feedback.process.Element;
@@ -57,33 +57,29 @@ public final class ElementDesign {
         };
     }
 
-    /** The element a design is, or empty if a part is missing or made of something its role cannot use. */
-    public static Optional<Element> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
-        Part crystal = partNamed(design, type, CRYSTAL), body = partNamed(design, type, BODY);
+    private static Material mat(GearBuild.Fill f, GearData data, Map<ResourceLocation, Material> materials) {
+        ResourceLocation id = f == null ? null : GearBake.main(f, data);
+        return id == null ? null : materials.get(id);
+    }
+
+    /** The element a build is, or empty if a part is missing or made of something its socket cannot use. */
+    public static Optional<Element> of(GearBuild build, GearData data, Map<ResourceLocation, Material> materials) {
+        GearBuild.Fill crystal = build.fill(CRYSTAL), body = build.fill(BODY);
         if (crystal != null)
-            return resonator(design, type, materials, crystal);
+            return resonator(build, data, materials, crystal);
         if (body != null)
-            return lattice(design, type, materials, body);
+            return lattice(build, data, materials, body);
         return Optional.empty();
     }
 
-    private static Part partNamed(ModularDesign design, ModularType type, String name) {
-        for (Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            if (role != null && role.name().equals(name))
-                return p;
-        }
-        return null;
-    }
-
-    private static Optional<Element> resonator(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials, Part crystal) {
-        Part electrode = partNamed(design, type, ELECTRODE);
-        Material cm = materials.get(crystal.material()), em = electrode == null ? null : materials.get(electrode.material());
+    private static Optional<Element> resonator(GearBuild build, GearData data, Map<ResourceLocation, Material> materials, GearBuild.Fill crystal) {
+        GearBuild.Fill electrode = build.fill(ELECTRODE);
+        Material cm = mat(crystal, data, materials), em = mat(electrode, data, materials);
         if (cm == null || em == null || !suits(CRYSTAL, cm) || !suits(ELECTRODE, em))
             return Optional.empty();
         float piezo = Math.max(0f, Math.min(1f, cm.electrical().piezoCoupling().get()));
-        ModularType.Role role = type.roles().get(crystal.role());
-        float size = role.axis(crystal, "size"), cut = role.axis(crystal, "cut") / 100f;
+        GearBake.View view = GearBake.View.of(crystal, data);
+        float size = view.axis("size"), cut = view.axis("cut") / 100f;
         float coupling = 0.5f + 0.5f * Math.min(1f, em.electrical().conductivity().get());
         float stability = piezo * size / (size + ProcessTuning.RESONATOR_STABLE_HALF_MM);
         int channels = 1 + Math.round(piezo * cut * ProcessTuning.RESONATOR_SELECT_MAX);
@@ -93,14 +89,14 @@ public final class ElementDesign {
         return Optional.of(new Element(Board.Kind.RESONATOR, c, new Circuit.Line(stability, channels, bandwidth, 0, 0f, 0f)));
     }
 
-    private static Optional<Element> lattice(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials, Part body) {
-        Part frame = partNamed(design, type, FRAME);
-        Material bm = materials.get(body.material()), fm = frame == null ? null : materials.get(frame.material());
+    private static Optional<Element> lattice(GearBuild build, GearData data, Map<ResourceLocation, Material> materials, GearBuild.Fill body) {
+        GearBuild.Fill frame = build.fill(FRAME);
+        Material bm = mat(body, data, materials), fm = mat(frame, data, materials);
         if (bm == null || fm == null || !suits(BODY, bm) || !suits(FRAME, fm))
             return Optional.empty();
         Material.XpCapacity xp = bm.xpStore().get();
-        ModularType.Role role = type.roles().get(body.role());
-        float cells = role.axis(body, "cells"), mesh = role.axis(body, "mesh") / 100f;
+        GearBake.View view = GearBake.View.of(body, data);
+        float cells = view.axis("cells"), mesh = view.axis("mesh") / 100f;
         int memory = Math.min(ProcessTuning.CIRCUIT_MEMORY_MAX, Math.round(cells
                 * (ProcessTuning.LATTICE_MESH_FLOOR + (1f - ProcessTuning.LATTICE_MESH_FLOOR) * mesh) * xp.capacitance() / ProcessTuning.LATTICE_CAPACITANCE_REF));
         float adaptation = (1f - ProcessTuning.LATTICE_FINE * mesh) * Math.min(1f, xp.conductance() / ProcessTuning.LATTICE_CONDUCTANCE_REF);

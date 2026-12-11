@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "ear_pods",
+    "housing"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "plate",
+      "@sheet"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

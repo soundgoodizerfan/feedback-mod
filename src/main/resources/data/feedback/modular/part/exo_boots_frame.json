@@ -1,0 +1,64 @@
+{
+  "answers": [
+    "exo_boots_frame",
+    "housing"
+  ],
+  "item": "feedback:exo_boots_frame",
+  "cells": 4,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@sheet",
+        "@skin",
+        "chain",
+        "string",
+        "@gem",
+        "@board"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "exo_boots_boot",
+      "params": {
+        "pierce": 0.8,
+        "upgrades": 2
+      },
+      "carry": {
+        "mass": 0.7,
+        "section": 0.7
+      }
+    },
+    {
+      "name": "exo_boots_sealed",
+      "cells": 7,
+      "params": {
+        "pierce": 1.0,
+        "seal": 1,
+        "upgrades": 1
+      },
+      "carry": {
+        "mass": 1.3,
+        "section": 1.2
+      }
+    },
+    {
+      "name": "exo_boots_heavy",
+      "cells": 7,
+      "params": {
+        "pierce": 1.3,
+        "armour_mult": 1.5,
+        "upgrades": 1
+      },
+      "carry": {
+        "mass": 1.6,
+        "section": 1.4
+      }
+    }
+  ]
+}

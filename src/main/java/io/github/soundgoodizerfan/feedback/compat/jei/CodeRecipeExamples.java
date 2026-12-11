@@ -95,7 +95,7 @@ final class CodeRecipeExamples {
                 ItemStack cable = CableItem.of(found.id(), 1);
                 cables.add(cable);
                 ItemStack fence = new ItemStack(FItems.FENCE.get(), 2);
-                fence.set(FDataComponents.MADE_OF.get(), cable.get(FDataComponents.MADE_OF.get()));
+                fence.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(), cable.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get()));
                 fences.add(fence);
             });
         if (!cables.isEmpty() && !rods.isEmpty()) {
@@ -313,14 +313,19 @@ final class CodeRecipeExamples {
      * the type's default build. A type whose items would not fit the grid is left to its Tools card.
      */
     private static void modular(Map<ResourceLocation, Material> materials, List<RecipeHolder<CraftingRecipe>> out) {
-        var types = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known();
-        types.forEach((id, type) -> {
-            if (type.face() || type.blueprint() || type.family() == io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.DISH || type.patterns().isEmpty())
+        var types = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        types.types().forEach((id, type) -> {
+            if (type.carried().has("blueprint") && type.carried().get("blueprint").getAsBoolean() || type.sockets().isEmpty())
                 return;
-            var counts = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.counts(type, 0, java.util.Set.of());
+            // shortcut: one of each required socket (a ranged socket at its smallest), as the old first form had.
+            Map<String, Integer> counts = new java.util.LinkedHashMap<>();
+            type.sockets().forEach((name, s) -> {
+                if (!s.optional() && !s.wants().held())
+                    counts.put(name, Math.max(1, s.min()));
+            });
             List<List<ItemStack>> in = new ArrayList<>();
             for (Map.Entry<String, Integer> r : counts.entrySet()) {
-                List<ItemStack> choices = io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard.stacks(type.roles().get(r.getKey()), 1, materials);
+                List<ItemStack> choices = io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard.stacks(type, r.getKey(), 1, materials);
                 if (choices.isEmpty())
                     return;
                 for (int i = 0; i < r.getValue(); i++)
@@ -338,15 +343,15 @@ final class CodeRecipeExamples {
     }
 
     /** The crafting table's part swap ({@code ModularSwapRecipe}): the type's starter build and stock of another material for its wearing part, giving the reworked item. */
-    private static void swap(ResourceLocation id, io.github.soundgoodizerfan.feedback.modular.type.ModularType type, ItemStack made, Map<ResourceLocation, Material> materials,
-                             Map<ResourceLocation, io.github.soundgoodizerfan.feedback.modular.type.ModularType> types, List<RecipeHolder<CraftingRecipe>> out) {
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(made);
-        var role = type.roles().get(type.wearRole());
-        var old = design == null ? null : design.part(type.wearRole());
-        if (role == null || old == null || type.blueprint() || !type.school().isEmpty())
+    private static void swap(ResourceLocation id, io.github.soundgoodizerfan.feedback.modular.schema.GearType type, ItemStack made, Map<ResourceLocation, Material> materials,
+                             io.github.soundgoodizerfan.feedback.modular.schema.GearData types, List<RecipeHolder<CraftingRecipe>> out) {
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(made);
+        var role = type.wearing();
+        var old = design == null ? null : design.fill(type.wearing());
+        if (old == null || type.carried().has("blueprint") || !type.school().isEmpty())
             return;
-        for (ItemStack choice : io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard.stacks(role, old.count(), materials)) {
-            var m = choice.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        for (ItemStack choice : io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard.stacks(type, role, old.count(), materials)) {
+            var m = choice.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
             if (m != null ? m.material().equals(old.material()) : materials.get(old.material()) == null)
                 continue;
             List<ItemStack> stock = new ArrayList<>();
@@ -370,16 +375,16 @@ final class CodeRecipeExamples {
     }
 
     /** The same table's repair: a worn item and stock of what its wearing part is made of, giving the item with its life put back. */
-    private static void mend(ResourceLocation id, io.github.soundgoodizerfan.feedback.modular.type.ModularType type, ItemStack made,
-                             io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part old, io.github.soundgoodizerfan.feedback.modular.type.ModularType.Role role,
-                             Map<ResourceLocation, Material> materials, Map<ResourceLocation, io.github.soundgoodizerfan.feedback.modular.type.ModularType> types,
+    private static void mend(ResourceLocation id, io.github.soundgoodizerfan.feedback.modular.schema.GearType type, ItemStack made,
+                             io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill old, String role,
+                             Map<ResourceLocation, Material> materials, io.github.soundgoodizerfan.feedback.modular.schema.GearData types,
                              List<RecipeHolder<CraftingRecipe>> out) {
         if (!made.isDamageableItem())
             return;
         ItemStack worn = made.copy();
         worn.setDamageValue(worn.getMaxDamage() / 2);
-        for (ItemStack choice : io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard.stacks(role, old.count(), materials)) {
-            var m = choice.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        for (ItemStack choice : io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard.stacks(type, role, old.count(), materials)) {
+            var m = choice.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
             if (m != null ? !m.material().equals(old.material()) : materials.get(old.material()) == null)
                 continue;
             ItemStack one = choice.copyWithCount(1);

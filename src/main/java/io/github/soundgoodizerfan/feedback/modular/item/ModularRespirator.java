@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.space.BreathingGear;
 
 import net.minecraft.resources.ResourceLocation;
@@ -33,9 +33,9 @@ import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public class ModularRespirator extends ModularItem implements BreathingGear {
 
-    public static final String FACE = "B";
-    public static final String FILTER = "F";
-    public static final String CYLINDER = "T";
+    public static final String FACE = "face_piece", SOCKET = "filter_or_cylinder";
+    public static final String FILTER = "filter_cartridge";
+    public static final String CYLINDER = "air_cylinder";
 
     public ModularRespirator(Properties properties) {
         super(properties);
@@ -46,22 +46,28 @@ public class ModularRespirator extends ModularItem implements BreathingGear {
         return give(worn, wearer, breathable);
     }
 
+    /** Whether the filter-or-cylinder socket holds the part {@code part}. */
+    private static boolean holds(GearBuild d, String part) {
+        GearBuild.Fill f = d.fill(SOCKET);
+        return f != null && f.part().getPath().equals(part);
+    }
+
     /** What a filter bed or an air cylinder on {@code worn} (a respirator, or an exosuit frame that carries one) gives the wearer this tick. */
     public static boolean give(ItemStack worn, ServerPlayer wearer, float breathable) {
         if (ModularStacks.broken(worn))
             return false;
         ModularFigures f = ModularStacks.figures(worn);
-        ModularDesign d = ModularStacks.design(worn);
+        GearBuild d = ModularStacks.build(worn);
         if (f == null || d == null)
             return false;
-        if (d.part(FILTER) != null) {
+        if (holds(d, FILTER)) {
             if (breathable < f.get(Fig.BREATH_FLOOR))
                 return false;
             if (wearer.tickCount % 20 == 0)
                 worn.hurtAndBreak(1, wearer.serverLevel(), wearer, item -> { });
             return true;
         }
-        if (d.part(CYLINDER) == null)
+        if (!holds(d, CYLINDER))
             return false;
         IFluidHandler tank = worn.getCapability(Capabilities.FluidHandler.ITEM);
         return tank != null && tank.drain(ModularTuning.RESPIRATOR_DRAW_MB_PER_TICK, IFluidHandler.FluidAction.EXECUTE).getAmount() > 0;
@@ -72,8 +78,8 @@ public class ModularRespirator extends ModularItem implements BreathingGear {
         return CuriosApi.getCuriosInventory(who).flatMap(inv -> inv.findFirstCurio(s -> {
             if (!(s.getItem() instanceof ModularRespirator) || ModularStacks.broken(s))
                 return false;
-            ModularDesign d = ModularStacks.design(s);
-            return d != null && d.part(FILTER) != null;
+            GearBuild d = ModularStacks.build(s);
+            return d != null && holds(d, FILTER);
         })).isPresent();
     }
 

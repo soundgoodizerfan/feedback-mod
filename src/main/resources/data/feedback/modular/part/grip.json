@@ -1,0 +1,30 @@
+{
+  "answers": [
+    "grip",
+    "mount"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "grip"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "grip"
+    ],
+    "count": 1
+  },
+  "litres": 0.12,
+  "quantities": {
+    "grip_strength": {
+      "curve": "fn",
+      "fn": "grip_hold"
+    }
+  }
+}

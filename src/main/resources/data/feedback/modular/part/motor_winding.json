@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "motor_winding",
+    "working_face"
+  ],
+  "item": "feedback:motor_winding",
+  "cells": 3,
+  "litres": 0.3,
+  "materials": {
+    "main": {
+      "takes": [
+        "wire",
+        "fine_wire"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ]
+    }
+  },
+  "axes": {
+    "turns": {
+      "min": 1,
+      "max": 8,
+      "unit": "",
+      "default": 4,
+      "step": 1,
+      "scales": true
+    },
+    "gauge": {
+      "min": 20,
+      "max": 100,
+      "unit": "%",
+      "default": 50,
+      "step": 5
+    }
+  }
+}

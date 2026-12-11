@@ -509,12 +509,6 @@ public class FDataComponents {
                     .networkSynchronized(ByteBufCodecs.FLOAT)
                     .build());
 
-    /** What a shaped part is made of -- see {@code process/MadeOf}. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.MadeOf>> MADE_OF =
-            COMPONENTS.register("made_of", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.MadeOf>builder()
-                    .persistent(io.github.soundgoodizerfan.feedback.process.MadeOf.CODEC)
-                    .networkSynchronized(io.github.soundgoodizerfan.feedback.process.MadeOf.STREAM_CODEC)
-                    .build());
 
     /** The two metals a bimetallic strip is bonded from. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.control.bimetallic.Bimetal>> BIMETAL =

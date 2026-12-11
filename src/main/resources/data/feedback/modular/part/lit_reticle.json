@@ -1,0 +1,62 @@
+{
+  "answers": [
+    "lit_reticle"
+  ],
+  "item": "feedback:lit_reticle",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "mineral": {
+      "takes": [
+        "@loose",
+        "@lump",
+        "rod"
+      ],
+      "needs": [
+        "luminous"
+      ],
+      "share": 3
+    },
+    "frame": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "variants": [
+    {
+      "name": "dot_reticle",
+      "features": [
+        "gun_reticle"
+      ],
+      "params": {
+        "dark_at": 7.0,
+        "spread_cut": 0.2
+      }
+    },
+    {
+      "name": "ring_reticle",
+      "cells": 2,
+      "features": [
+        "gun_reticle"
+      ],
+      "params": {
+        "dark_at": 11.0,
+        "spread_cut": 0.12
+      }
+    },
+    {
+      "name": "cross_reticle",
+      "cells": 3,
+      "features": [
+        "gun_reticle"
+      ],
+      "params": {
+        "dark_at": 4.0,
+        "spread_cut": 0.3
+      }
+    }
+  ]
+}

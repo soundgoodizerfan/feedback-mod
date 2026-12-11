@@ -1,0 +1,72 @@
+{
+  "behaviour": "accessory",
+  "sockets": {
+    "waist_band": {
+      "wants": "waist_band",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "waist_buckle": {
+      "wants": "belt_buckle",
+      "on": "waist_band",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "belt_accent": {
+      "wants": "trim",
+      "on": "waist_band",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "roll_distance",
+        "roll_recovery",
+        "roll_dodge",
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "waist_band": [
+          "roll_distance",
+          "roll_recovery",
+          "sneak_slow",
+          "mass",
+          "durability"
+        ],
+        "waist_buckle": [
+          "roll_distance",
+          "roll_dodge",
+          "mass"
+        ],
+        "belt_accent": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "waist_band",
+    "defaults": {
+      "waist_band": "feedback:leather",
+      "waist_buckle": "feedback:wrought_iron"
+    },
+    "without": {
+      "waist_buckle": {
+        "waist_band": "knotted_sash"
+      }
+    }
+  }
+}

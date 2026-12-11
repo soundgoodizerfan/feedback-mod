@@ -1,0 +1,53 @@
+{
+  "answers": [
+    "heat_governor"
+  ],
+  "item": "feedback:heat_governor",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "housing": {
+      "takes": [
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "element": {
+      "takes": [
+        "plate",
+        "wire",
+        "rod"
+      ],
+      "share": 1,
+      "optional": true
+    },
+    "contacts": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:copper"
+    }
+  },
+  "variants": [
+    {
+      "name": "fire_rate_throttle"
+    },
+    {
+      "name": "forced_vent",
+      "cells": 2
+    },
+    {
+      "name": "dead_man_cutoff",
+      "cells": 3
+    },
+    {
+      "name": "surge_shunt",
+      "cells": 2
+    }
+  ]
+}

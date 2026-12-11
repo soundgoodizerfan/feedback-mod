@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import java.util.Map;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 import io.github.soundgoodizerfan.feedback.process.Tube;
@@ -44,8 +44,8 @@ public final class TubeDesign {
     private TubeDesign() {
     }
 
-    /** The role letters of a tube's parts. */
-    public static final String ENVELOPE = "E", CATHODE = "C", GRID = "G", PLATE = "P";
+    /** The socket names of a tube's parts. */
+    public static final String ENVELOPE = "tube_envelope", CATHODE = "tube_cathode", GRID = "tube_grid", PLATE = "tube_plate";
 
     /**
      * A tube before it is sealed.
@@ -76,13 +76,18 @@ public final class TubeDesign {
         };
     }
 
-    /** The tube a design is before its seal, or empty if a part is missing or made of something its role cannot use. */
-    public static Optional<Build> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
-        Part envelope = design.part(ENVELOPE), cathode = design.part(CATHODE), plate = design.part(PLATE), grid = design.part(GRID);
+    private static Material mat(GearBuild.Fill f, GearData data, Map<ResourceLocation, Material> materials) {
+        ResourceLocation id = f == null ? null : GearBake.main(f, data);
+        return id == null ? null : materials.get(id);
+    }
+
+    /** The tube a build is before its seal, or empty if a part is missing or made of something its socket cannot use. */
+    public static Optional<Build> of(GearBuild build, GearData data, Map<ResourceLocation, Material> materials) {
+        GearBuild.Fill envelope = build.fill(ENVELOPE), cathode = build.fill(CATHODE), plate = build.fill(PLATE), grid = build.fill(GRID);
         if (envelope == null || cathode == null || plate == null)
             return Optional.empty();
-        Material em = materials.get(envelope.material()), cm = materials.get(cathode.material()), pm = materials.get(plate.material());
-        Material gm = grid == null ? null : materials.get(grid.material());
+        Material em = mat(envelope, data, materials), cm = mat(cathode, data, materials), pm = mat(plate, data, materials);
+        Material gm = mat(grid, data, materials);
         if (em == null || cm == null || pm == null || (grid != null && gm == null))
             return Optional.empty();
         if (!suits(ENVELOPE, em) || !suits(CATHODE, cm) || !suits(PLATE, pm) || (gm != null && !suits(GRID, gm)))
@@ -96,7 +101,7 @@ public final class TubeDesign {
         float meltK = cm.thermal().meltingPoint().get().value() + ProcessTuning.TUBE_KELVIN;
         float heldK = Math.min(neededK, ProcessTuning.TUBE_MELT_SHARE * meltK);
         float emission = (float) Math.min(1.0, Math.exp(ProcessTuning.TUBE_EMISSION_SLOPE * (1f - neededK / heldK)));
-        float emitterMm = type.roles().get(CATHODE).axis(cathode, "emitter");
+        float emitterMm = GearBake.View.of(cathode, data).axis("emitter");
         float emitter = emitterMm / ProcessTuning.TUBE_EMITTER_REF_MM;
         float power = ProcessTuning.TUBE_HEATER_EU * emitter * (heldK / ProcessTuning.TUBE_CATHODE_REF_K) * (heldK / ProcessTuning.TUBE_CATHODE_REF_K);
 
@@ -107,7 +112,7 @@ public final class TubeDesign {
         float stiff = Math.max(0f, Math.min(1f, (float) Math.log10(Math.max(1f, visc)) / ProcessTuning.TUBE_TIGHT_VISC_LOG));
         float tightness = Math.max(0f, Math.min(1f, em.corrosionResistance().get()))
                 * (ProcessTuning.TUBE_TIGHT_FLOOR + (1f - ProcessTuning.TUBE_TIGHT_FLOOR) * stiff);
-        float bulbMm = type.roles().get(ENVELOPE).axis(envelope, "bulb");
+        float bulbMm = GearBake.View.of(envelope, data).axis("bulb");
         float bulb = bulbMm / ProcessTuning.TUBE_BULB_REF_MM;
         float ambient = ThermalTuning.AMBIENT_TU.value();
         float warmTu = Math.max(ProcessTuning.TUBE_MIN_WARM_TU,
@@ -116,17 +121,17 @@ public final class TubeDesign {
         float warmRate = ProcessTuning.TUBE_WARM_TU_PER_EU / Math.max(0.1f, bulb);
 
         // --- grids and plate: gain and speed ---
-        int grids = grid == null ? 0 : Math.max(0, Math.min(3, Math.round(type.roles().get(GRID).axis(grid, "grids"))));
+        int grids = grid == null ? 0 : Math.max(0, Math.min(3, Math.round(GearBake.View.of(grid, data).axis("grids"))));
         float gain = 0f;
         if (grids > 0) {
-            float pitch = type.roles().get(GRID).axis(grid, "pitch") / 100f;
+            float pitch = GearBake.View.of(grid, data).axis("pitch") / 100f;
             // finest pitch (20 per cent) gives full gain, the coarsest (100 per cent) TUBE_COARSE_GAIN of it
             float fine = 1f - (1f - ProcessTuning.TUBE_COARSE_GAIN) * Math.max(0f, Math.min(1f, (pitch - 0.2f) / 0.8f));
             float hold = 1f - ProcessTuning.TUBE_GRID_COND_LOSS * (1f - Math.min(1f, gm.electrical().conductivity().get()));
             // gain follows the current the emitter can give: a longer emitter, a better cathode
             gain = ProcessTuning.TUBE_GRID_GAIN[grids] * fine * hold * emission * Math.min(1.5f, emitter);
         }
-        float area = type.roles().get(PLATE).axis(plate, "area") / 100f;
+        float area = GearBake.View.of(plate, data).axis("area") / 100f;
         float sheds = Math.min(1f, pm.thermal().conductivity().get().raw() / ProcessTuning.TUBE_PLATE_COND_REF);
         float speed = Math.max(0f, 1f - ProcessTuning.TUBE_PLATE_SLOW * area - ProcessTuning.TUBE_GRID_SLOW * grids
                 - ProcessTuning.TUBE_HOT_PLATE_SLOW * (1f - sheds) * area);

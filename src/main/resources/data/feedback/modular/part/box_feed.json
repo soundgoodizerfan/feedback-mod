@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "box_feed",
+    "feed",
+    "housing"
+  ],
+  "item": "feedback:box_feed",
+  "cells": 1,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "requires": [
+    "bolt"
+  ]
+}

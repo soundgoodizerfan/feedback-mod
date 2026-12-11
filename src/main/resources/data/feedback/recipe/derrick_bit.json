@@ -1,11 +1,28 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "key": { "S": { "item": "feedback:steel_ingot" } },
-  "pattern": [ " S ", "SSS", " S " ],
+  "key": {
+    "S": {
+      "item": "feedback:steel_ingot"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SSS",
+    " S "
+  ],
   "result": {
     "count": 1,
     "id": "feedback:derrick_bit",
-    "components": { "feedback:made_of": { "material": "feedback:steel", "stock": "ingot", "cells": 1 } }
+    "components": {
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:steel"
+        },
+        "form": "ingot",
+        "count": 1
+      }
+    }
   }
 }

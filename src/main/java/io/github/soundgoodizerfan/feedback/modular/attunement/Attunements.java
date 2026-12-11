@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -14,8 +16,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -33,7 +36,7 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
     public static final String DIRECTORY = "attunement";
     /** The key an attuned effect has in a part's {@code measures.attuned}: {@code attuned.<path of the effect id>}, the level as its value (negative when it took on the mirror side). */
     public static final String PREFIX = "attuned.";
-    /** A row key naming a role class instead of a role: {@code class:working_face} acts on every role that declares that class ({@code ModularType.Role#cls}), tool or machine. */
+    /** A row key naming a role class instead of a role: {@code class:working_face} acts on every socket whose part answers that word, tool or machine. */
     public static final String CLASS_KEY = "class:";
     /** The role classes: what a part does, whatever it is part of. Working face (blade, head, saw, impeller), housing (plate, lining, shell, casing), mount (grip, handle, shaft, bearing). */
     public static final java.util.List<String> CLASSES = java.util.List.of("working_face", "housing", "mount");
@@ -179,8 +182,16 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
      * Flaws the attunements acting on {@code design}'s part {@code part} add to it when baked in a role called {@code roleName}:
      * overload and each behaviour's own, from what the part holds and what leaks into it ({@link AttunementField}). Read at bake.
      */
-    public static int flawShift(ModularDesign design, ModularDesign.Part part, String roleName, String cls) {
-        return AttunementField.of(design).part(design.parts().indexOf(part)).flaw(roleName, cls);
+    public static int flawShift(GearBuild design, GearBuild.Fill part, String roleName, String cls) {
+        return AttunementField.of(design).part(design.fills().indexOf(part)).flaw(roleName, cls);
+    }
+
+    /** The class of a part: the first of {@link #CLASSES} it answers to (a word, as parts answer to words), empty for none. */
+    public static String classOf(GearPart part) {
+        for (String c : CLASSES)
+            if (part.answers().contains(c))
+                return c;
+        return "";
     }
 
     /**
@@ -190,38 +201,44 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
      */
     public static void eraseIfOverheated(net.minecraft.world.item.ItemStack stack,
             io.github.soundgoodizerfan.feedback.core.unit.Tu tu, net.minecraft.world.level.Level level) {
-        ModularDesign design = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get());
+        GearBuild design = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get());
         if (design != null) {
             eraseInTool(stack, design, tu, level);
             return;
         }
-        io.github.soundgoodizerfan.feedback.process.MadeOf made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
-        if (made == null || made.measures().attuned().isEmpty())
+        GearBuild.Fill made = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
+        if (made == null || made.attuned().isEmpty())
             return;
         io.github.soundgoodizerfan.feedback.process.Material m =
                 io.github.soundgoodizerfan.feedback.process.ClientMaterials.on(level).get(made.material());
         if (m == null || tu.value() <= m.attuning().temperature().value())
             return;
-        stack.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(), new io.github.soundgoodizerfan.feedback.process.MadeOf(
-                made.material(), made.stock(), made.cells(), made.variant(), made.flaw(), made.measures().withoutAttuned()));
+        stack.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(), made.withAttuned(Map.of()));
     }
 
     /** The same erasure for an assembled tool: each part stamped past its own material's attuning point loses its attunements, and the tool is rebaked. */
-    private static void eraseInTool(net.minecraft.world.item.ItemStack stack, ModularDesign design,
+    private static void eraseInTool(net.minecraft.world.item.ItemStack stack, GearBuild design,
             io.github.soundgoodizerfan.feedback.core.unit.Tu tu, net.minecraft.world.level.Level level) {
         Map<net.minecraft.resources.ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material> materials =
                 io.github.soundgoodizerfan.feedback.process.ClientMaterials.on(level);
-        ModularDesign out = design;
-        for (ModularDesign.Part p : design.parts()) {
-            if (p.measures().attuned().isEmpty())
-                continue;
-            io.github.soundgoodizerfan.feedback.process.Material m = materials.get(p.material());
-            if (m == null || tu.value() <= m.attuning().temperature().value())
-                continue;
-            out = out.withPart(p.withMeasures(p.measures().withoutAttuned()));
+        GearBuild out = design;
+        GearData data = GearData.on(level);
+        for (Map.Entry<String, java.util.List<GearBuild.Fill>> socket : design.sockets().entrySet()) {
+            java.util.List<GearBuild.Fill> wiped = new java.util.ArrayList<>();
+            boolean changed = false;
+            for (GearBuild.Fill p : socket.getValue()) {
+                io.github.soundgoodizerfan.feedback.process.Material m = p.attuned().isEmpty() ? null : materials.get(GearBake.main(p, data));
+                if (m != null && tu.value() > m.attuning().temperature().value()) {
+                    wiped.add(p.withAttuned(Map.of()));
+                    changed = true;
+                } else
+                    wiped.add(p);
+            }
+            if (changed)
+                out = out.with(socket.getKey(), wiped);
         }
         if (out != design)
-            ModularStacks.assemble(stack, out, materials, ModularTypes.get().types());
+            ModularStacks.assemble(stack, out, materials);
     }
 
     @Override

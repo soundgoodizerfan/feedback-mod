@@ -10,9 +10,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
@@ -31,6 +28,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * Feedback's modular staff as an Iron's casting staff: a rod, a focus head on it, a grip and an optional butt. What it is worth is
@@ -55,12 +54,12 @@ public final class IronsStaff extends StaffItem implements Modular {
         ItemStack stack = event.getItemStack();
         if (!(stack.getItem() instanceof IronsStaff))
             return;
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null || ModularStacks.broken(stack))
+        GearBuild build = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        if (build == null || !data.types().containsKey(build.type()) || ModularStacks.broken(stack))
             return;
         var figures = ModularStacks.figures(stack);
-        MagicGear.Stats stats = MagicGear.staff(design, type, ClientMaterials.known(), figures == null ? 0 : figures.get(ModularFigures.Fig.MASS));
+        MagicGear.Stats stats = MagicGear.staff(build, data, ClientMaterials.known(), figures == null ? 0 : figures.get(ModularFigures.Fig.MASS));
         IronsFigures.each(stats.shares(), (attribute, amount) -> add(event, attribute, Feedback.id("staff"), amount,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         if (stats.mana() != 0)

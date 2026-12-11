@@ -20,8 +20,6 @@ import io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners;
 import io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities;
 import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
@@ -34,6 +32,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.ItemAbility;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The Engineering Table's cards: the 3x3 grid and what it makes, the hand tools the work needs (a chip on each says its wear and, for a
@@ -118,19 +118,24 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
     }
 
     /** The cards of every complex type with a build, from the client's copy of the types. */
-    public static List<EngineeringCard> generated(Map<ResourceLocation, ModularType> types) {
+    public static List<EngineeringCard> generated(Map<ResourceLocation, GearType> types) {
         List<EngineeringCard> out = new ArrayList<>();
         types.forEach((id, type) -> {
-            if (type.face() || !type.blueprint() || type.family() == ModularType.Family.DISH || type.patterns().isEmpty())
+            var carried = type.carried();
+            if (!carried.has("blueprint") || !carried.get("blueprint").getAsBoolean())
                 return;
+            // shortcut: the new type carries no hand-tool list; the card shows no tools until types name them.
             List<EngineeringRecipe.Tool> tools = new ArrayList<>();
-            for (String t : type.tools())
-                tools.add(new EngineeringRecipe.Tool(t, 1, 0f));
-            out.add(new EngineeringCard(id, true, List.of(), ItemStack.EMPTY, tools, type.fasteners(), type.school(),
-                    EngineeringMinigames.forType(type, type.fasteners().count()), false));
+            Fasteners.Need need = carried.has("fasteners")
+                    ? Fasteners.Need.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, carried.get("fasteners")).result().orElse(NO_FASTENERS)
+                    : NO_FASTENERS;
+            out.add(new EngineeringCard(id, true, List.of(), ItemStack.EMPTY, tools, need, type.school(),
+                    EngineeringMinigames.forType(type, need.count()), false));
         });
         return out;
     }
+
+    private static final Fasteners.Need NO_FASTENERS = new Fasteners.Need(0, 1, List.of(), List.of());
 
     /** One build of a complex type: its core parts, one to a cell (the grid holds nine), and the item they make. */
     private record Build(List<ItemStack> cells, ItemStack output) {
@@ -138,16 +143,16 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
 
     /** The builds of a type in step, one per fitting material (the first is the type's own default): grid cell {@code i} cycles the {@code i}th part of each. */
     private static List<Build> builds(ResourceLocation typeId) {
-        var types = ModularTypes.known();
-        ModularType type = types.get(typeId);
+        GearData types = GearData.known();
+        GearType type = types.types().get(typeId);
         Map<ResourceLocation, Material> materials = ClientMaterials.get();
         List<Build> out = new ArrayList<>();
         if (type == null)
             return out;
         Set<ResourceLocation> ids = new LinkedHashSet<>();
         ids.add(null);
-        for (String role : type.order())
-            for (Material.Located l : ToolDesigns.materials(type, role, ToolDesigns.shaped(type.roles().get(role)) ? ToolDesigns.standard(type.roles().get(role), types) : null, materials))
+        for (String role : type.sockets().keySet())
+            for (Material.Located l : ToolDesigns.materials(type, role, types, materials))
                 if (ids.size() <= BUILDS)
                     ids.add(l.id());
         int size = -1;

@@ -1,0 +1,115 @@
+{
+  "answers": [
+    "barrel",
+    "gun_barrel",
+    "working_face"
+  ],
+  "item": "feedback:gun_barrel",
+  "cells": 1,
+  "litres": 0.3,
+  "materials": {
+    "liner": {
+      "takes": [
+        "turned_rod",
+        "rod",
+        "ingot",
+        "wire"
+      ],
+      "needs": [
+        "load_bearing"
+      ],
+      "share": 3
+    },
+    "jacket": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "smoothbore",
+      "params": {
+        "bore": 9,
+        "outer": 14,
+        "length": 0.2
+      }
+    },
+    {
+      "name": "rifled",
+      "cells": 2,
+      "features": [
+        "gun_rifling"
+      ],
+      "params": {
+        "bore": 9,
+        "outer": 14,
+        "length": 0.2,
+        "spread_mult": 0.6
+      }
+    }
+  ],
+  "axes": {
+    "bore": {
+      "min": 6.25,
+      "max": 18.75,
+      "step": 3.125,
+      "unit": "mm",
+      "default": 9.375,
+      "bands": [
+        {
+          "name": "narrow",
+          "max": 8
+        },
+        {
+          "name": "normal",
+          "max": 14
+        },
+        {
+          "name": "wide"
+        }
+      ]
+    },
+    "outer": {
+      "min": 5,
+      "max": 40,
+      "unit": "mm",
+      "default": 15
+    },
+    "length": {
+      "min": 0.05,
+      "max": 1.2,
+      "unit": "m",
+      "default": 0.2,
+      "step": 0.01,
+      "bands": [
+        {
+          "name": "short",
+          "max": 0.25
+        },
+        {
+          "name": "normal",
+          "max": 0.6
+        },
+        {
+          "name": "long"
+        }
+      ]
+    }
+  },
+  "quantities": {
+    "burst_pressure": {
+      "curve": "fn",
+      "fn": "barrel_rating"
+    },
+    "conductive_loss": {
+      "curve": "fn",
+      "fn": "barrel_conductive_loss"
+    }
+  },
+  "carry": {
+    "review": "merged with electric_gun_barrel (2026-12-10): the pulse gun had length 0.1-1.2 m, default 0.4, scaling volume, 2 cells"
+  }
+}

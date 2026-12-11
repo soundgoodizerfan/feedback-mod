@@ -10,17 +10,19 @@ import java.util.Map;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.bake.MagicGear;
-import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * A spellbook's and a staff's numbers on the Blueprint Table ({@link BenchUses}): the caster's figures {@link MagicGear} reads, the same
@@ -34,11 +36,11 @@ final class MagicUses {
     private MagicUses() {
     }
 
-    static List<BenchUses.Use> of(ModularDesign d, ModularType t) {
+    static List<BenchUses.Use> of(GearBuild d, GearType t) {
         Map<ResourceLocation, Material> mats = ClientMaterials.get();
         List<BenchUses.Use> out = new ArrayList<>();
-        if (t.family() == ModularType.Family.SPELLBOOK) {
-            MagicGear.Stats s = MagicGear.book(d, t, mats, 0);
+        if (t.behaviour().equals("spellbook")) {
+            MagicGear.Stats s = MagicGear.book(d, GearData.known(), mats, 0);
             out.add(use("magic.slots", s.slots()));
             out.add(use("magic.most", s.most()));
             casting(s, out);
@@ -49,29 +51,30 @@ final class MagicUses {
             if (s.focus() != null)
                 out.add(use("magic.focus", MagicGear.SCHOOLS.indexOf(s.focus())));
             schools(s, out);
-        } else if (t.family() == ModularType.Family.STAFF) {
-            float mass = ModularBake.bake(d, t, mats, 0).map(f -> f.get(Fig.MASS)).orElse(0f);
-            MagicGear.Stats s = MagicGear.staff(d, t, mats, mass);
+        } else if (t.behaviour().equals("staff")) {
+            float mass = BenchUses.bake(d, GearData.known(), mats, false).map(f -> f.get(Fig.MASS)).orElse(0f);
+            MagicGear.Stats s = MagicGear.staff(d, GearData.known(), mats, mass);
             casting(s, out);
             out.add(use("magic.damage", (float) s.damage()));
             out.add(use("magic.swing", (float) s.swing()));
             out.add(use("magic.reach", (float) s.reach()));
             schools(s, out);
         }
-        else if (t.family() == ModularType.Family.JEWEL || t.family() == ModularType.Family.ACCESSORY || t.family() == ModularType.Family.ORNAMENT || t.family() == ModularType.Family.GLOVE)
+        else if (List.of("jewel", "accessory", "ornament", "glove").contains(t.behaviour()))
             gems(d, t, mats, out);
         pairs(d, t, mats, out);
         return out;
     }
 
     /** A curio's stones: what the gem parts hold of mana (summed) and how fast they pass it (the mean). */
-    private static void gems(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats, List<BenchUses.Use> out) {
+    private static void gems(GearBuild d, GearType t, Map<ResourceLocation, Material> mats, List<BenchUses.Use> out) {
         float capacity = 0, flow = 0;
         int stones = 0;
-        for (ModularDesign.Part p : d.parts()) {
-            ModularType.Role r = t.roles().get(p.role());
-            Material m = mats.get(p.material());
-            if (r == null || m == null || !r.stockForms().contains("@gem"))  // a trim plate cut from a gem still holds the stone
+        GearData data = GearData.known();
+        for (GearBuild.Fill p : d.fills()) {
+            GearPart part = data.parts().get(p.part());
+            Material m = mats.get(GearBake.main(p, data));
+            if (part == null || m == null || part.materials().values().stream().noneMatch(x -> x.takes().contains("@gem")))  // a trim plate cut from a gem still holds the stone
                 continue;
             capacity += AttunementField.manaCapacity(m, mats);
             flow += AttunementField.manaFlow(m, mats);
@@ -84,19 +87,20 @@ final class MagicUses {
     }
 
     /** Where the enchantable parts of any type lean on each element pair: the mean over those parts, a pair every one of them takes no part in left out. */
-    private static void pairs(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats, List<BenchUses.Use> out) {
+    private static void pairs(GearBuild d, GearType t, Map<ResourceLocation, Material> mats, List<BenchUses.Use> out) {
         float[] lean = new float[AttunementElement.values().length];
         int[] voices = new int[lean.length];
-        for (ModularDesign.Part p : d.parts()) {
-            Material m = mats.get(p.material());
-            if (m == null || !ModularMeasures.attunable(t, p.role()))
+        for (var socket : d.sockets().entrySet())
+          for (GearBuild.Fill p : socket.getValue()) {
+            Material m = mats.get(GearBake.main(p, GearData.known()));
+            if (m == null || !ModularMeasures.attunable(t, socket.getKey()))
                 continue;
             for (AttunementElement e : AttunementElement.values())
                 if (!AttunementField.isNull(m, e, mats)) {
                     lean[e.ordinal()] += AttunementField.lean(m, e, mats);
                     voices[e.ordinal()]++;
                 }
-        }
+          }
         for (AttunementElement e : AttunementElement.values())
             if (voices[e.ordinal()] > 0)
                 out.add(use(PAIR + e.getSerializedName(), PAIR_SCALE * lean[e.ordinal()] / voices[e.ordinal()]));

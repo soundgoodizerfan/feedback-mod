@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.coil;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
@@ -76,7 +77,7 @@ public class CoilBlockEntity extends ElectricNode implements ThermalBody, HeatSo
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
         figures.set(input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.BLOCK_FIGURES.get()),
-                input.get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get()), input.get(io.github.soundgoodizerfan.feedback.registry.FModular.FIGURES.get()));
+                input.get(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get()), input.get(io.github.soundgoodizerfan.feedback.registry.FModular.FIGURES.get()));
     }
 
     @Override

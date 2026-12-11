@@ -7,7 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
@@ -131,7 +131,7 @@ public final class Treatises {
     }
 
     /** Whether {@code mask} lets a player draw {@code type}: it has no school, or every volume its school field names is held. */
-    public static boolean draws(int mask, ModularType type) {
+    public static boolean draws(int mask, GearType type) {
         return School.met(mask, type.school());
     }
 
@@ -140,7 +140,7 @@ public final class Treatises {
      * in {@code mask}, plus every type with no school. A bench ORs the masks of every place it looks (inventory and shelf by
      * {@link #mask(Player, ContainerLevelAccess)}, its binder slot by {@link #mask(ItemStack)}).
      */
-    public static java.util.function.Predicate<ModularType> assembles(int mask) {
+    public static java.util.function.Predicate<GearType> assembles(int mask) {
         return type -> draws(mask, type);
     }
 

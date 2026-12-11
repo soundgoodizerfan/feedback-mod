@@ -1,0 +1,49 @@
+{
+  "answers": [
+    "bangle_band"
+  ],
+  "item": "feedback:bangle_band",
+  "cells": 2,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "smooth_bangle"
+    },
+    {
+      "name": "twisted_bangle",
+      "cells": 3
+    },
+    {
+      "name": "hinged_cuff",
+      "cells": 4
+    },
+    {
+      "name": "open_bangle",
+      "carry": {
+        "mass": 0.85
+      }
+    }
+  ],
+  "axes": {
+    "thickness": {
+      "min": 2,
+      "max": 15,
+      "unit": "mm",
+      "default": 5,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

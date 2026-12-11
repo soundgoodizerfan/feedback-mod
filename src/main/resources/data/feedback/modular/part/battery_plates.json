@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "battery_plates",
+    "working_face"
+  ],
+  "item": "feedback:battery_plates",
+  "cells": 2,
+  "litres": 0.125,
+  "materials": {
+    "anode": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ],
+      "share": 1
+    },
+    "cathode": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "axes": {
+    "cell_size": {
+      "min": 1,
+      "max": 4,
+      "default": 2,
+      "step": 1,
+      "scales": true
+    },
+    "cell_count": {
+      "min": 1,
+      "max": 12,
+      "default": 1,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

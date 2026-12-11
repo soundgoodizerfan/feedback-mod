@@ -7,8 +7,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -16,6 +14,8 @@ import io.github.soundgoodizerfan.feedback.village.CommissionProfile.Axis;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * Works out a villager's orders for a day from nothing but who they are, what they do, how far
@@ -38,7 +38,7 @@ public final class OrderGen {
 
     public static List<Order> orders(UUID villager, ResourceLocation profession, String villagerType, int level, long day) {
         List<CommissionProfile.Entry> pool = CommissionTable.get().forProfession(profession).stream()
-                .filter(e -> e.level() <= level && ModularTypes.known().containsKey(e.type()) && (!e.axes().isEmpty() || !dish(e.type()))).toList();
+                .filter(e -> e.level() <= level && (GearData.known().types().containsKey(e.type()) || dish(e.type())) && (!e.axes().isEmpty() || !dish(e.type()))).toList();
         List<Order> out = new ArrayList<>();
         if (pool.isEmpty())
             return out;
@@ -50,8 +50,7 @@ public final class OrderGen {
     }
 
     private static boolean dish(ResourceLocation type) {
-        ModularType t = ModularTypes.known(type);
-        return t != null && t.family() == ModularType.Family.DISH;
+        return io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().dishes().containsKey(type);
     }
 
     /**
@@ -60,8 +59,8 @@ public final class OrderGen {
      * materials come before hard ones as the villager rises.
      */
     private static Order tool(CommissionProfile.Entry e, int level, RandomSource rnd) {
-        ModularType type = ModularTypes.known(e.type());
-        List<String> roles = new ArrayList<>(type.roles().keySet());
+        GearType type = GearData.known().types().get(e.type());
+        List<String> roles = new ArrayList<>(type.sockets().keySet());
         roles.removeIf(r -> choices(type, r, level).isEmpty());
         boolean primary = roles.remove(type.primary());
         java.util.Collections.shuffle(roles, new java.util.Random(rnd.nextLong()));
@@ -78,9 +77,9 @@ public final class OrderGen {
     }
 
     /** What a villager of this level may ask of a part: the materials it can be made of, no harder than the level's cap, in id order. */
-    private static List<Material.Located> choices(ModularType type, String role, int level) {
+    private static List<Material.Located> choices(GearType type, String role, int level) {
         float cap = VillageTuning.ASK_HARDNESS_CAP[Math.min(level, VillageTuning.ASK_HARDNESS_CAP.length) - 1];
-        List<Material.Located> out = new ArrayList<>(ToolDesigns.materials(type, role, ToolDesigns.standard(type.roles().get(role), ModularTypes.known()),
+        List<Material.Located> out = new ArrayList<>(ToolDesigns.materials(type, role, GearData.known(),
                 MaterialTable.get().materials()));
         out.removeIf(l -> l.material().hardness().value() > cap);
         out.sort(Comparator.comparing(l -> l.id().toString()));

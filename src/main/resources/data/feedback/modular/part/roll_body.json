@@ -1,0 +1,53 @@
+{
+  "answers": [
+    "roll_body",
+    "working_face"
+  ],
+  "item": "feedback:roll_body",
+  "cells": 6,
+  "litres": 0.5,
+  "materials": {
+    "body": {
+      "takes": [
+        "@lump"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "broad_roll",
+      "cells": 8
+    },
+    {
+      "name": "narrow_roll",
+      "cells": 4,
+      "carry": {
+        "strike": 1.5
+      }
+    }
+  ],
+  "axes": {
+    "diameter": {
+      "min": 30,
+      "max": 100,
+      "unit": "%",
+      "default": 60,
+      "step": 5
+    }
+  },
+  "params": {
+    "axis_exp": 1.0
+  }
+}

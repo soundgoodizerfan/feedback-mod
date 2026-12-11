@@ -2,16 +2,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import net.minecraft.resources.ResourceLocation;
+import java.util.Map;
 import java.util.List;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintCredit;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -42,7 +44,7 @@ public final class ModularTooltip {
     public static final float SOFT_HARDNESS = 1f;
 
     public static void add(ItemStack stack, List<Component> tooltip) {
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         if (design == null) {
             tooltip.add(Component.translatable("tooltip.feedback.modular.undesigned").withStyle(ChatFormatting.GRAY));
             return;
@@ -66,27 +68,35 @@ public final class ModularTooltip {
     }
 
     /** The written effects at their acting level, then what leaks between the parts; a fitted suit module's after the piece's own. */
-    private static void attuned(ModularDesign design, List<Component> tooltip) {
-        ModularType type = ModularTypes.known(design.type());
+    private static void attuned(GearBuild design, List<Component> tooltip) {
+        GearData data = GearData.known();
+        GearType type = data.types().get(design.type());
         if (type == null)
             return;
         AttunementField.Field field = AttunementField.of(design);
-        for (int i = 0; i < design.parts().size(); i++) {
-            Part part = design.parts().get(i);
-            if (!part.sub().isEmpty()) {
-                ModularDesign held = ModularStacks.design(part.sub());
-                ModularType heldType = held == null ? null : ModularTypes.known(held.type());
-                if (heldType != null && heldType.family() == ModularType.Family.SUIT_MODULE)
+        List<String> sockets = new java.util.ArrayList<>();
+        List<GearBuild.Fill> all = new java.util.ArrayList<>();
+        design.sockets().forEach((socket, fills) -> fills.forEach(f -> {
+            sockets.add(socket);
+            all.add(f);
+        }));
+        for (int i = 0; i < all.size(); i++) {
+            GearBuild.Fill part = all.get(i);
+            if (!part.held().isEmpty()) {
+                GearBuild held = ModularStacks.build(part.held());
+                GearType heldType = held == null ? null : data.types().get(held.type());
+                if (heldType != null && heldType.behaviour().equals("held_module"))
                     attuned(held, tooltip);
                 continue;
             }
-            ModularType.Role role = type.roles().get(part.role());
-            if (role == null)
+            GearPart gp = data.parts().get(part.part());
+            if (gp == null)
                 continue;
+            String socket = sockets.get(i), cls = Attunements.classOf(gp);
             AttunementField.Resolved resolved = field.part(i);
             resolved.acting().forEach((effect, level) -> {
-                Attunements.Behaviour b = effect.on(role.name(), role.cls(), level < 0);
-                if (part.measures().attuned().containsKey(effect.key()) && b != null && !b.kind().isEmpty()) {
+                Attunements.Behaviour b = effect.on(socket, cls, level < 0);
+                if (part.attuned().containsKey(effect.key()) && b != null && !b.kind().isEmpty()) {
                     MutableComponent line = Component.translatable("tooltip.feedback.attuned." + b.kind(), Math.abs(level)).withStyle(ChatFormatting.LIGHT_PURPLE);
                     int way = resolved.grain().getOrDefault(effect, 0);
                     if (way != 0)
@@ -98,46 +108,51 @@ public final class ModularTooltip {
         // One line per source, effect and level, however many parts receive it.
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (AttunementField.Leak leak : field.leaks()) {
-            ModularType.Role from = type.roles().get(design.parts().get(leak.source()).role());
-            if (from == null || !seen.add(from.name() + "|" + leak.effect().id() + "|" + leak.level()))
+            String from = sockets.get(leak.source());
+            if (!seen.add(from + "|" + leak.effect().id() + "|" + leak.level()))
                 continue;
-            tooltip.add(Component.translatable("tooltip.feedback.attuned.leaked", Component.translatable("modular.feedback.role." + from.name()),
+            tooltip.add(Component.translatable("tooltip.feedback.attuned.leaked", Component.translatable("modular.feedback.role." + from),
                     Component.translatable("attunement.feedback." + leak.effect().id().getPath() + (leak.level() < 0 ? ".mirror" : "")),
                     Math.abs(leak.level())).withStyle(ChatFormatting.DARK_PURPLE));
         }
     }
 
     /** One "contains Leather Binding (1)" line per part but the wearing one, whose material the item's name already gives. */
-    public static List<MutableComponent> contents(ModularDesign design, ModularType type) {
+    public static List<MutableComponent> contents(GearBuild design, GearType type) {
         List<MutableComponent> out = new java.util.ArrayList<>();
-        for (Part p : design.parts()) {
-            if (p.role().equals(type.wearRole()) || type.roles().get(p.role()) == null)
+        for (Map.Entry<String, List<GearBuild.Fill>> e : design.sockets().entrySet()) {
+            if (e.getKey().equals(type.wearing()))
                 continue;
-            out.add(Component.translatable("tooltip.feedback.modular.contains", parts(List.of(p), type), p.count()));
+            for (GearBuild.Fill p : e.getValue())
+                out.add(Component.translatable("tooltip.feedback.modular.contains", parts(List.of(p), design, type), p.count()));
         }
         return out;
     }
 
     /** "Iron head, Wood handle". */
-    public static MutableComponent parts(ModularDesign design, ModularType type) {
-        return parts(design.parts(), type);
+    public static MutableComponent parts(GearBuild design, GearType type) {
+        return parts(design.fills(), design, type);
     }
 
-    /** The named parts as "Iron head, Wood handle". */
-    public static MutableComponent parts(List<Part> parts, ModularType type) {
+    /** The named parts (fills of {@code design}) as "Iron head, Wood handle". */
+    public static MutableComponent parts(List<GearBuild.Fill> parts, GearBuild design, GearType type) {
         MutableComponent out = Component.empty();
-        for (Part p : parts) {
-            ModularType.Role role = type.roles().get(p.role());
-            if (role == null)
+        for (GearBuild.Fill p : parts) {
+            String socket = null;
+            for (Map.Entry<String, List<GearBuild.Fill>> e : design.sockets().entrySet())
+                if (e.getValue().contains(p))
+                    socket = e.getKey();
+            if (socket == null || !type.sockets().containsKey(socket))
                 continue;
             if (!out.getSiblings().isEmpty())
                 out.append(", ");
-            Component named = p.variant().isEmpty() ? Component.translatable("modular.feedback.role." + role.name())
+            Component named = p.variant().isEmpty() ? Component.translatable("modular.feedback.role." + socket)
                     : Component.translatable("modular.feedback.variant." + p.variant());
             if (p.flaw() > 0)
                 named = Component.translatable("modular.feedback.flaw." + p.flaw(), named);
+            ResourceLocation material = p.material();
             out.append(Component.translatable("tooltip.feedback.modular.part",
-                    Component.translatable("material." + p.material().getNamespace() + "." + p.material().getPath()), named));
+                    Component.translatable("material." + material.getNamespace() + "." + material.getPath()), named));
         }
         return out;
     }

@@ -29,8 +29,7 @@ import io.github.soundgoodizerfan.feedback.modular.combat.Throwing;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTrait;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearFaces;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -63,7 +62,7 @@ import net.neoforged.neoforge.common.ItemAbility;
 
 /**
  * Every tool you hold by a haft: a pick, an axe, a hoe, a sword, a spear, a maul, a hammer, a file. It is one item because it is one
- * thing (spec 2): a haft with one to three faces, and what it does is the union of what its live faces do ({@link ModularFaces}), never
+ * thing (spec 2): a haft with one to three faces, and what it does is the union of what its live faces do ({@link GearFaces}), never
  * a class chosen per type. It is vanilla's {@link MaceItem} so a heavy head's smash is the mace's, and it answers NeoForge's item
  * abilities from its faces so vanilla and other mods see a pick, an axe or a sword where there is one.
  *
@@ -130,27 +129,27 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         // Vanilla asks the item before it checks for creative, and wear here is written into the stack.
         if (entity != null && entity.hasInfiniteMaterials())
             return 0;
-        return ModularFaces.wear(stack, amount);
+        return GearFaces.wear(stack, amount);
     }
 
     // --- what it does to blocks -----------------------------------------------------------------
 
     @Override
     public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
-        ModularFaces.use(stack, state);
+        GearFaces.use(stack, state);
         try {
             boolean result = super.mineBlock(stack, level, state, pos, miner);
             ModularStacks.mined(stack, level, state, pos, miner);
             sweep(stack, level, state, pos, miner);
             return result;
         } finally {
-            ModularFaces.done();
+            GearFaces.done();
         }
     }
 
     /** A sickle face reaps a crop or a leaf's neighbours on the same level too: one extra point of wear per four taken. */
     private static void sweep(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
-        if (level.isClientSide || !reapable(state) || ModularStacks.broken(stack) || !ModularFaces.has(stack, "sickle_head")
+        if (level.isClientSide || !reapable(state) || ModularStacks.broken(stack) || !GearFaces.has(stack, "sickle_head")
                 || ModularTraits.of(stack).map(a -> a.params().get("sweep", 1f)).orElse(1f) == 0)
             return;
         int taken = 0;
@@ -178,7 +177,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         InteractionResult traited = ModularTraits.useOn(context);
         if (traited != InteractionResult.PASS)
             return traited;
-        Set<String> acts = ModularFaces.actions(stack);
+        Set<String> acts = GearFaces.actions(stack);
         if (acts.isEmpty())
             return InteractionResult.PASS;
         if (acts.contains("strip") || acts.contains("scrape") || acts.contains("wax_off")) {
@@ -241,20 +240,20 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
 
     @Override
     public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        ModularFaces.use(stack, null);
+        GearFaces.use(stack, null);
         try {
             if (smashes(stack, attacker)) {
                 Hammer.paySmash(attacker, stack);
                 super.postHurtEnemy(stack, target, attacker);
                 return;
             }
-            ModularType.Family combat = ModularFaces.combat(stack);
+            String combat = GearFaces.combat(stack);
             if (Hammer.is(stack))
                 Hammer.stagger(target, attacker, stack);
-            stack.hurtAndBreak(combat == ModularType.Family.DIG || combat == ModularType.Family.HAMMER ? 2 : 1, attacker, EquipmentSlot.MAINHAND);
+            stack.hurtAndBreak(combat.equals("dig") || combat.equals("hammer") ? 2 : 1, attacker, EquipmentSlot.MAINHAND);
             ModularStacks.wetUse(stack, attacker);
         } finally {
-            ModularFaces.done();
+            GearFaces.done();
         }
     }
 
@@ -346,7 +345,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
             return false;
         if (ability == ItemAbilities.SHIELD_BLOCK)
             return ModularTraits.find(stack, io.github.soundgoodizerfan.feedback.modular.trait.Blocking.class).isPresent();
-        Set<String> acts = ModularFaces.actions(stack);
+        Set<String> acts = GearFaces.actions(stack);
         if (ability == ItemAbilities.AXE_STRIP)
             return acts.contains("strip");
         if (ability == ItemAbilities.AXE_SCRAPE)
@@ -358,11 +357,11 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         if (ability == ItemAbilities.SHOVEL_FLATTEN || ability == ItemAbilities.SHOVEL_DOUSE)
             return acts.contains("flatten");
         if (ability == ItemAbilities.SWORD_SWEEP)
-            return ModularFaces.combat(stack) == ModularType.Family.BLADE;
+            return GearFaces.combat(stack).equals("blade");
         if (ability == ItemAbilities.PICKAXE_DIG || ability == ItemAbilities.AXE_DIG || ability == ItemAbilities.SHOVEL_DIG
                 || ability == ItemAbilities.HOE_DIG)
-            return ModularFaces.digs(stack, ability.name().substring(0, ability.name().indexOf('_')));
-        return ModularFaces.toolAbility(stack, ability);
+            return GearFaces.digs(stack, ability.name().substring(0, ability.name().indexOf('_')));
+        return GearFaces.toolAbility(stack, ability);
     }
 
     // --- the hand tool a hammer face is ---------------------------------------------------------

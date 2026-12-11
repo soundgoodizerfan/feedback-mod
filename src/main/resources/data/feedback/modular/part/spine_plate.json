@@ -1,0 +1,31 @@
+{
+  "answers": [
+    "housing",
+    "spine_plate"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "plate",
+      "@sheet"
+    ],
+    "count": 1
+  },
+  "litres": 0.02,
+  "params": {
+    "armour_share": 0.04
+  }
+}

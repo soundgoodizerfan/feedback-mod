@@ -149,11 +149,11 @@ public final class GunClient {
      * the shooter only.
      */
     private static void deployCue(Minecraft mc, net.minecraft.world.entity.player.Player player, net.minecraft.world.item.ItemStack gun) {
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(gun);
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(gun);
         if (design == null)
             return;
-        var stock = design.part("i");
-        var event = design.part("I") != null && player.isCrouching() ? io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_BIPOD_DEPLOY
+        var stock = design.fill("stock");
+        var event = design.fill("bipod") != null && player.isCrouching() ? io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_BIPOD_DEPLOY
                 : stock != null && "folding".equals(stock.variant()) ? io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_STOCK_OPEN : null;
         if (event != null)
             mc.level.playLocalSound(player.getX(), player.getEyeY(), player.getZ(), event.get(), SoundSource.PLAYERS, 0.6f,

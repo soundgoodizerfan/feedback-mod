@@ -116,6 +116,7 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(FBlockEntities.BOILER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.COMPRESSOR.get(), io.github.soundgoodizerfan.feedback.client.render.MachinePartsRenderer.Renderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.SPRING_MOUNT.get(), io.github.soundgoodizerfan.feedback.client.render.SpringRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.DRIVE_JOINT.get(), io.github.soundgoodizerfan.feedback.client.render.DriveShaftRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.ROTARY_BEARING.get(), io.github.soundgoodizerfan.feedback.client.render.BearingCaps.Renderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.CONTROLLER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.ELECTRIC_CONTROLLER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);

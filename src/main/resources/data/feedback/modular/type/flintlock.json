@@ -1,0 +1,181 @@
+{
+  "behaviour": "ranged",
+  "sockets": {
+    "receiver": {
+      "wants": "receiver",
+      "variants": [
+        "handgun",
+        "long_gun"
+      ],
+      "carry": {
+        "layer": 1
+      }
+    },
+    "barrel": {
+      "wants": "barrel",
+      "on": "receiver",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      },
+      "variants": [
+        "smoothbore"
+      ],
+      "reads": {
+        "burst_pressure": 0
+      }
+    },
+    "trigger": {
+      "wants": "trigger_group",
+      "on": "receiver",
+      "carry": {
+        "layer": 3
+      }
+    },
+    "grip": {
+      "wants": "grip",
+      "on": "receiver",
+      "carry": {
+        "layer": 4
+      },
+      "reads": {
+        "grip_strength": 0
+      }
+    },
+    "action": {
+      "wants": "action",
+      "on": "receiver",
+      "carry": {
+        "layer": 2
+      },
+      "variants": [
+        "flintlock"
+      ]
+    },
+    "stock": {
+      "wants": "gun_stock",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      },
+      "reads": {
+        "brace": 0
+      }
+    },
+    "spell_core": {
+      "wants": {
+        "item": "spell_core"
+      },
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 5
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "muzzle_energy",
+        "muzzle_speed",
+        "cycle",
+        "spread",
+        "kick",
+        "overpressure",
+        "chamber_rating",
+        "mass",
+        "axis.bore",
+        "axis.length"
+      ],
+      "roles": {
+        "receiver": [
+          "chamber_rating",
+          "overpressure",
+          "spread",
+          "mass"
+        ],
+        "barrel": [
+          "overpressure",
+          "chamber_rating",
+          "mass"
+        ],
+        "trigger": [
+          "spread",
+          "mass"
+        ],
+        "grip": [
+          "kick",
+          "mass"
+        ],
+        "action": [
+          "cycle",
+          "mass"
+        ],
+        "stock": [
+          "brace_kick",
+          "brace_spread"
+        ]
+      },
+      "addons": {
+        "i": [
+          "brace_kick",
+          "brace_spread"
+        ]
+      }
+    },
+    "primary": "receiver",
+    "blueprint": false,
+    "defaults": {
+      "receiver": "feedback:wrought_iron",
+      "barrel": "feedback:wrought_iron",
+      "trigger": "feedback:wrought_iron",
+      "grip": "feedback:wood",
+      "action": "feedback:wrought_iron"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "fowling_piece",
+          "is": {
+            "variant": "long_gun",
+            "barrel": "long"
+          }
+        },
+        {
+          "name": "duelling_pistol",
+          "is": {
+            "variant": "handgun",
+            "barrel": "long"
+          }
+        },
+        {
+          "name": "horse_pistol",
+          "is": {
+            "variant": "handgun",
+            "gauge": "wide"
+          }
+        },
+        {
+          "name": "blunderbuss",
+          "is": {
+            "variant": "long_gun",
+            "gauge": "wide"
+          }
+        },
+        {
+          "name": "flintlock_pistol",
+          "is": {
+            "variant": "handgun"
+          }
+        },
+        {
+          "name": "flintlock_musket",
+          "is": {
+            "variant": "long_gun"
+          }
+        }
+      ]
+    }
+  }
+}

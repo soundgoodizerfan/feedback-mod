@@ -11,8 +11,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.Pierce;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -43,7 +41,7 @@ public final class Hammer {
 
     /** Whether {@code stack}'s front live face is a hammer. */
     public static boolean is(ItemStack stack) {
-        return !ModularStacks.broken(stack) && ModularFaces.combat(stack) == ModularType.Family.HAMMER;
+        return !ModularStacks.broken(stack) && "hammer".equals(io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.combat(stack));
     }
 
     /** The head's mass against the reference heavy head: what a smash and a slam are scaled by. */

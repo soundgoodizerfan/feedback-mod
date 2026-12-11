@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "bandolier"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@cord"
+      ],
+      "needs": [
+        "cordage",
+        "fabric"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@cord"
+    ],
+    "count": 2
+  },
+  "litres": 0.02
+}

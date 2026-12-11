@@ -1,0 +1,35 @@
+{
+  "answers": [
+    "pendant_chain"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@cord",
+        "@skin"
+      ],
+      "needs": [
+        "cordage"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@cord",
+      "@skin"
+    ],
+    "count": 1
+  },
+  "litres": 0.012,
+  "axes": {
+    "chain_length": {
+      "min": 20,
+      "max": 90,
+      "unit": "cm",
+      "default": 50,
+      "step": 5,
+      "scales": true
+    }
+  }
+}

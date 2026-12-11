@@ -108,6 +108,11 @@ public class FBlockEntities {
                     .of(io.github.soundgoodizerfan.feedback.vehicle.spring.SpringMountBlockEntity::new, FBlocks.SPRING_MOUNT.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity>> DRIVE_JOINT =
+            BLOCK_ENTITIES.register("drive_joint", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity::new, FBlocks.DRIVE_JOINT.get())
+                    .build(null));
+
     /** The ball, locked, slider and piston joints placed in coarsespace; in finespace they are voxels and need none. */
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.bearing.JointBlockEntity>> JOINT =
             BLOCK_ENTITIES.register("joint", () -> BlockEntityType.Builder

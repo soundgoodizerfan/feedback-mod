@@ -37,7 +37,7 @@ public class CreeperSacItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack sac = player.getItemInHand(hand);
         ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-        if (!io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.benchKnife(other))
+        if (!io.github.soundgoodizerfan.feedback.modular.schema.GearFaces.benchKnife(other))
             return InteractionResultHolder.pass(sac);
         int count = (int) (charge(sac) / PetrochemTuning.CREEPER_CHARGE_PER_ITEM);
         if (count <= 0) {

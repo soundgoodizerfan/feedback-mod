@@ -4,6 +4,9 @@ package io.github.soundgoodizerfan.feedback.modular.blueprint;
 
 import java.util.ArrayList;
 import java.util.List;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import java.util.Locale;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
@@ -11,9 +14,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularModifiers;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -39,18 +39,16 @@ public class ModularBlueprintItem extends Item {
     /** A blueprint that holds food is a recipe, in every word the player reads. */
     @Override
     public Component getName(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        return type != null && type.family() == ModularType.Family.DISH ? Component.translatable("item.feedback.recipe") : super.getName(stack);
+        return io.github.soundgoodizerfan.feedback.modular.prep.DishBake.buildOf(stack) != null ? Component.translatable("item.feedback.recipe") : super.getName(stack);
     }
 
     /** What the tooltip draws turning: the design, as it would look built. */
-    public record Preview(ModularDesign design) implements net.minecraft.world.inventory.tooltip.TooltipComponent {
+    public record Preview(GearBuild design) implements net.minecraft.world.inventory.tooltip.TooltipComponent {
     }
 
     @Override
     public java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent> getTooltipImage(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         return design == null ? java.util.Optional.empty() : java.util.Optional.of(new Preview(design));
     }
 
@@ -59,7 +57,7 @@ public class ModularBlueprintItem extends Item {
     public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player,
                                                                        net.minecraft.world.InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (ModularStacks.design(stack) == null)
+        if (ModularStacks.build(stack) == null)
             return net.minecraft.world.InteractionResultHolder.pass(stack);
         if (level.isClientSide)
             io.github.soundgoodizerfan.feedback.client.bench.BlueprintCardScreen.open(stack);
@@ -68,12 +66,13 @@ public class ModularBlueprintItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         if (design == null)
             return;
-        ModularType named = ModularTypes.known(design.type());
+        GearData data = GearData.known();
+        GearType type = data.types().get(design.type());
         Component typeName = Component.translatable("item." + design.type().getNamespace() + "." + design.type().getPath());
-        tooltip.add((named != null && named.family() == ModularType.Family.HAFTED ? ModularStacks.haftedName(design, named, typeName) : typeName)
+        tooltip.add((type != null && !type.heads().isEmpty() ? ModularStacks.headedName(design, type, data, typeName) : typeName)
                 .copy().withStyle(ChatFormatting.WHITE));
         if (design.fine())
             tooltip.add(Component.translatable("tooltip.feedback.blueprint.fine").withStyle(ChatFormatting.AQUA));
@@ -82,7 +81,6 @@ public class ModularBlueprintItem extends Item {
             tooltip.add(credit.titleLine());
         if (credit != null)
             tooltip.add(credit.line());
-        ModularType type = ModularTypes.known(design.type());
         ModularFigures figures = ModularStacks.figures(stack);
         if (figures != null) {
             net.minecraft.network.chat.MutableComponent mods = ModularModifiers.line(ModularModifiers.of(design, type, figures));
@@ -114,7 +112,7 @@ public class ModularBlueprintItem extends Item {
     }
 
     /** As {@link #figures(ModularFigures)} but only the figures {@code type}'s measures name for this design, in that order. */
-    public static List<Component> figures(ModularFigures figures, ModularType type, ModularDesign design, boolean brief) {
+    public static List<Component> figures(ModularFigures figures, GearType type, GearBuild design, boolean brief) {
         return figures(figures, io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures.figs(type, null, design, figures), brief);
     }
 

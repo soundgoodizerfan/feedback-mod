@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "piston",
+    "working_face"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "ingot"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "rod",
+      "ingot"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

@@ -1,0 +1,41 @@
+{
+  "answers": [
+    "exo_pauldron",
+    "housing"
+  ],
+  "item": "feedback:exo_pauldron",
+  "cells": 2,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "@sheet",
+        "ingot"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "round"
+    },
+    {
+      "name": "winged",
+      "cells": 3
+    },
+    {
+      "name": "slab",
+      "cells": 4
+    }
+  ],
+  "features": [
+    "pauldron"
+  ],
+  "params": {
+    "overhead_mult": 0.7,
+    "falling_mult": 0.6
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "answers": [
+    "belt_feed",
+    "feed",
+    "housing"
+  ],
+  "item": "feedback:belt_feed",
+  "cells": 1,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "belt",
+      "features": [
+        "belt_fed"
+      ],
+      "params": {
+        "reload_mult": 2.0
+      }
+    }
+  ]
+}

@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -49,13 +48,12 @@ public final class OrderWords {
 
     /** "blade: bronze" or "blade: any metal": the part by the type's own name, then the material or its class. */
     public static Component ask(ResourceLocation type, Order.Ask a) {
-        var t = ModularTypes.known(type);
-        var role = t == null ? null : t.roles().get(a.role());
+        var role = a.role();
         Component what = a.material() != null
                 ? Component.translatable("material." + a.material().getNamespace() + "." + a.material().getPath())
                 : Component.translatable("village.feedback.ask.class",
                         Component.translatable("feedback.jei.kind." + a.kind().name().toLowerCase(Locale.ROOT)).getString().toLowerCase(Locale.ROOT));
-        return Component.translatable("village.feedback.ask", role == null ? a.role() : role.name(), what);
+        return Component.translatable("village.feedback.ask", role, what);
     }
 
     /** What an order asks, as lines: the parts of a tool order, or the stated terms of a dish. */

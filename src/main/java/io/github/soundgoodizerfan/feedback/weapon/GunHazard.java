@@ -82,9 +82,9 @@ public final class GunHazard {
     // role is a gun's barrel). Only a barrel that never took any clears it.
 
     /** Puts {@code gun}'s damage on the parts given back for {@code role}, if that role is its barrel. */
-    public static void leaveWith(ItemStack gun, String role, io.github.soundgoodizerfan.feedback.modular.type.ModularType type,
+    public static void leaveWith(ItemStack gun, String role, io.github.soundgoodizerfan.feedback.modular.schema.GearType type,
                                  Iterable<ItemStack> parts) {
-        if (type.family() != io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.GUN || !role.equals(type.wearRole())
+        if (!type.behaviour().equals("ranged") || !role.equals(type.wearing())
                 || damage(gun) <= 0f)
             return;
         for (ItemStack part : parts)

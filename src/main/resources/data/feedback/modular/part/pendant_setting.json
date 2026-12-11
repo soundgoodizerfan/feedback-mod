@@ -1,0 +1,39 @@
+{
+  "answers": [
+    "pendant_setting"
+  ],
+  "item": "feedback:pendant_setting",
+  "cells": 2,
+  "litres": 0.015,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "nugget",
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "drop_setting"
+    },
+    {
+      "name": "medallion",
+      "cells": 3
+    },
+    {
+      "name": "torc",
+      "cells": 4
+    },
+    {
+      "name": "cage_setting",
+      "carry": {
+        "mass": 1.2
+      }
+    }
+  ]
+}

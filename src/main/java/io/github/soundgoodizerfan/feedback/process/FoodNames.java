@@ -16,11 +16,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType.Designation;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.prep.PrepWork;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
@@ -32,6 +31,8 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
+import io.github.soundgoodizerfan.feedback.modular.type.Naming;
+import io.github.soundgoodizerfan.feedback.modular.type.Naming.Designation;
 
 /**
  * What a food is called: a rule over its facts, the way
@@ -124,29 +125,30 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
      * (a tie lets every leader's rules try, in file order); a rule's {@code args} are the roles whose material names fill its pattern.
      */
     private static Optional<Named> dish(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = DishBake.buildOf(stack);
+        GearData data = GearData.known();
+        GearType type = design == null ? null : data.dishes().get(design.type());
         if (type == null)
             return Optional.empty();
+        String finish = DishBake.finish(type);
         Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
         String container = "", shapeLaid = "";
         int kneadGrade = -1;
         boolean silky = false;
         Map<String, List<Piece>> roles = new java.util.HashMap<>();
         Map<Material.Trait, Integer> votes = new java.util.EnumMap<>(Material.Trait.class);
-        for (ModularDesign.Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
+        for (Map.Entry<String, List<GearBuild.Fill>> socket : design.sockets().entrySet())
+        for (GearBuild.Fill p : socket.getValue()) {
+            String role = socket.getKey();
             Material m = materials.get(p.material());
-            if (role == null)
-                continue;
             List<Material.Trait> traits = m == null ? List.of() : m.traits();
             Component pieceName = Component.translatable("material." + p.material().getNamespace() + "." + p.material().getPath());
             // A serving carries its pot's ingredient shares: the big ones lend their traits and cuisine, the biggest names it.
-            if (p.measures().state().keySet().stream().anyMatch(k -> k.startsWith(DishBake.ING))) {
+            if (p.state().keySet().stream().anyMatch(k -> k.startsWith(DishBake.ING))) {
                 traits = new ArrayList<>(traits);
                 String top = "";
                 float topShare = 0f;
-                for (Map.Entry<String, Float> e : p.measures().state().entrySet()) {
+                for (Map.Entry<String, Float> e : p.state().entrySet()) {
                     if (!e.getKey().startsWith(DishBake.ING))
                         continue;
                     String path = e.getKey().substring(DishBake.ING.length());
@@ -168,19 +170,19 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             for (Material.Trait t : CUISINES)
                 if (m != null && m.traits().contains(t))
                     votes.merge(t, 1, Integer::sum);
-            if (role.after()) {
+            if (role.equals(finish)) {
                 // A runny finish poured to the line is silky (a shaken or placed one has no pour to judge).
                 if (m != null && p.state("pour", -1f) >= 0f && PrepWork.mode(m) == PrepWork.POUR && Math.abs(p.state("pour", 0f) - 1f) <= FTuning.POUR_CLEAN)
                     silky = true;
                 continue;
             }
-            if (role.name().equals("container")) {
-                container = p.kind().isEmpty() ? p.material().getPath() : p.kind();
+            if (role.equals(type.primary())) {
+                container = DishBake.containerKind(type, p, data);
                 shapeLaid = p.variant();
                 kneadGrade = Math.round(p.state(DishBake.KNEAD, -1f));
                 continue;
             }
-            roles.computeIfAbsent(role.name(), k -> new ArrayList<>()).add(new Piece(traits,
+            roles.computeIfAbsent(role, k -> new ArrayList<>()).add(new Piece(traits,
                     pieceName, Math.round(p.state("cut", 0f)),
                     p.state("cut", 0f) > 0f && Math.round(p.state("evenness", 0f)) == FoodCut.RAGGED, p.form()));
         }

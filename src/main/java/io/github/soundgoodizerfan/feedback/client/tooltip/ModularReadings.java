@@ -9,14 +9,11 @@ import java.util.Locale;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularCause;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularModifiers;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 
 import net.minecraft.ChatFormatting;
@@ -28,6 +25,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The figures an instrument has printed on a modular item ({@link io.github.soundgoodizerfan.feedback.modular.bench.Measured}). Nothing
@@ -67,12 +67,12 @@ public final class ModularReadings {
 
     /** The parts {@code fig} comes from on this item, or null when it is not down to any. */
     private static Component cause(ItemStack stack, ModularFigures.Fig fig) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         if (type == null)
             return null;
-        List<ModularDesign.Part> parts = ModularCause.of(fig, design, type, ClientMaterials.get());
-        return parts.isEmpty() ? null : ModularTooltip.parts(parts, type);
+        List<GearBuild.Fill> parts = ModularCause.of(fig, design, type, ClientMaterials.get());
+        return parts.isEmpty() ? null : ModularTooltip.parts(parts, design, type);
     }
 
     /** How many reading lines a tooltip lists at once; more than this scroll with the wheel. */
@@ -124,8 +124,8 @@ public final class ModularReadings {
     /** Every baked figure, exact, one per line. */
     private static void truthFigures(ItemStack stack, ModularFigures f, List<Component> out) {
         // The truth tier prints every baked figure; the ones the type's measures name come first, in its order.
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         java.util.LinkedHashSet<ModularFigures.Fig> order = new java.util.LinkedHashSet<>(
                 io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures.figs(type, null, design, f));
         order.addAll(java.util.Arrays.asList(ModularFigures.Fig.values()));
@@ -162,8 +162,8 @@ public final class ModularReadings {
     private static void glossary(ItemStack stack, ModularFigures f, List<Component> tooltip) {
         List<ModularModifiers.Modifier> mods = ModularModifiers.of(stack);
         int step = ModularStacks.broken(stack) ? 0 : Math.min(f.step(), ModularTuning.WEAR_STEPS.length);
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         if (mods.isEmpty() && step == 0 && type == null)
             return;
         if (!Readout.glossing()) {

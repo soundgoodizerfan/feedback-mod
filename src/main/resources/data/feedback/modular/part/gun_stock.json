@@ -1,0 +1,66 @@
+{
+  "answers": [
+    "gun_stock",
+    "mount"
+  ],
+  "item": "feedback:gun_stock",
+  "cells": 2,
+  "litres": 0.15,
+  "materials": {
+    "core": {
+      "takes": [
+        "plate",
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "pad": {
+      "takes": [
+        "plate",
+        "@board"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "fixed",
+      "features": [
+        "gun_braced"
+      ],
+      "params": {
+        "length": 1.0
+      }
+    },
+    {
+      "name": "skeleton",
+      "cells": 1,
+      "features": [
+        "gun_braced"
+      ],
+      "params": {
+        "length": 0.6
+      }
+    },
+    {
+      "name": "folding",
+      "cells": 1,
+      "features": [
+        "gun_braced"
+      ],
+      "params": {
+        "length": 0.45
+      }
+    }
+  ],
+  "quantities": {
+    "brace": {
+      "curve": "fn",
+      "fn": "stock_brace"
+    }
+  }
+}

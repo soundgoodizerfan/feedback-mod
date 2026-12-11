@@ -1,0 +1,20 @@
+{
+  "answers": [
+    "spellbook_clasp"
+  ],
+  "item": "feedback:spellbook_clasp",
+  "cells": 1,
+  "litres": 0.02,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "wire",
+        "@gem"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  }
+}

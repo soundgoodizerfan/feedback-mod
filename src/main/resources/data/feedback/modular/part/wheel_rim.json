@@ -1,0 +1,45 @@
+{
+  "answers": [
+    "wheel_rim",
+    "working_face"
+  ],
+  "item": "feedback:wheel_rim",
+  "cells": 6,
+  "litres": 0.5,
+  "materials": {
+    "core": {
+      "takes": [
+        "@board",
+        "@sheet"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "@board",
+        "@sheet"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "axes": {
+    "diameter": {
+      "min": 100,
+      "max": 400,
+      "unit": "cm",
+      "default": 200,
+      "step": 20
+    },
+    "buckets": {
+      "min": 4,
+      "max": 16,
+      "unit": "",
+      "default": 8,
+      "step": 1
+    }
+  }
+}

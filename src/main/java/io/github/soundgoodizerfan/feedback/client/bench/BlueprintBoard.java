@@ -21,15 +21,12 @@ import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprintItem;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularModifiers;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
@@ -57,6 +54,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 
 /**
  * The Blueprint Table: a drafting board. The design is drawn as an exploded assembly of its own parts in a
@@ -118,7 +121,7 @@ public final class BlueprintBoard {
     private int ox, oy;
     private final List<AbstractWidget> widgets = new ArrayList<>();
     /** The drawing's cosmetic colour (a pulse gun's beam), set by the picker, printed with the design. */
-    private int colour = ModularDesign.DEFAULT_COLOUR;
+    private int colour = GearBuild.DEFAULT_COLOUR;
     /** The drawing is a fine build: a quarter of the parts, a machine for finespace (only types a cell hosts). */
     private boolean fine;
     private ColourPicker picker;
@@ -135,7 +138,7 @@ public final class BlueprintBoard {
     /** Nothing picked and no fault to read out: the part and figure panels have nothing to say, so the canvas takes their room. */
     private boolean panelsHidden;
     private Layout.Rect canvas = new Layout.Rect(8, 24, 344, 116), call = new Layout.Rect(8, 144, 204, 128), res = new Layout.Rect(216, 144, 136, 128);
-    private Layout.Rect searchBtn = new Layout.Rect(228, 4, 16, 16), rigBtn = new Layout.Rect(244, 4, 32, 16),
+    private Layout.Rect searchBtn = new Layout.Rect(228, 4, 16, 16),
             pinsArea = new Layout.Rect(278, 4, 48, 16), pinBtn = new Layout.Rect(326, 4, 26, 16);
     /** A node's size and the distance between nodes, in drawing units. */
     private static final float NODE = 26, PITCH = 40;
@@ -144,8 +147,6 @@ public final class BlueprintBoard {
     private static final float MIN_ZOOM = 0.4f, MAX_ZOOM = 2.2f;
     private static final int MAX_PINS = 3;
     /** A design of more drawn parts than this folds the type's groups into clusters. */
-    /** Height of the test rig at the top of the figures panel. */
-    private static final int RIG_H = 58;
     /** The series colours of the pinned drafts: data marks on the bars, not text. */
     private static final int[] PIN_COLOURS = {0xFFF2C14E, 0xFF7FE0B0, 0xFFE08FE8};
 
@@ -169,7 +170,7 @@ public final class BlueprintBoard {
                          Map<String, ResourceLocation> material, Edge edge, String selected, Map<String, Float> axes, boolean fine) {
     }
 
-    private record Pin(Draft draft, ModularFigures figures, ModularDesign design) {
+    private record Pin(Draft draft, ModularFigures figures, GearBuild design) {
     }
 
     /** One row of the figure panel: a figure ({@code fig}) or a number a family gives ({@code use}); {@code id} is its measure id. */
@@ -208,21 +209,17 @@ public final class BlueprintBoard {
     }
 
     /** The slots of the part drawn for {@code role}, none when it is of one material. */
-    private List<ModularType.PartSlot> slotsOf(String role) {
+    private List<String> slotsOf(String role) {
         PartBenchShaping.Option o = role == null ? null : shapeOf(role);
-        if (o == null || o.shaping().choices().isEmpty())
-            return List.of();
-        List<ModularType.PartSlot> out = new ArrayList<>();
-        out.add(o.shaping().slots().get(0));
-        out.addAll(o.shaping().choices());
-        return out;
+        GearPart part = o == null ? null : o.part();
+        return part == null || part.materials().size() < 2 ? List.of() : List.copyOf(part.materials().keySet());
     }
 
     /** The key the swatches act on for the selected part: the part's own, or its chosen slot's. */
     private String matKey(String role) {
-        List<ModularType.PartSlot> slots = slotsOf(role);
+        List<String> slots = slotsOf(role);
         int i = Math.min(slotSel.getOrDefault(role, 0), slots.size() - 1);
-        return i <= 0 ? role : slotKey(role, slots.get(i).name());
+        return i <= 0 ? role : slotKey(role, slots.get(i));
     }
     /** The scalar the drawing sets on a part, keyed {@code role:name} (an engine's bore, a gear's ratio); absent is the role's default. */
     private final Map<String, Float> axisVals = new HashMap<>();
@@ -232,7 +229,7 @@ public final class BlueprintBoard {
     private ItemStack lastPaper = ItemStack.EMPTY;
 
     // --- worked out by refresh() -----------------------------------------------------------------
-    private Optional<ModularDesign> baked = Optional.empty();
+    private Optional<GearBuild> baked = Optional.empty();
     private Optional<ModularFigures> figures = Optional.empty();
     private List<Fig> shown = List.of();
     private List<ModularModifiers.Modifier> modifiers = List.of();
@@ -272,12 +269,11 @@ public final class BlueprintBoard {
     private Set<String> fannable = Set.of();
     /** Whether the pointer moved the canvas since the button went down: a click that did not closes the fan. */
     private boolean dragged;
-    private boolean rig;
     private float boundsX0, boundsY0, boundsX1, boundsY1;
     private boolean refit = true;
     /** The first drawing of this type or blueprint, which later swaps are compared with. */
     private Optional<ModularFigures> reference = Optional.empty();
-    private Optional<ModularDesign> referenceDesign = Optional.empty();
+    private Optional<GearBuild> referenceDesign = Optional.empty();
     private boolean fresh = true;
     /** Per figure, what a full bar is: set from the first drawing and grown when a figure outruns it. */
     private final float[] tops = new float[Fig.values().length];
@@ -343,8 +339,8 @@ public final class BlueprintBoard {
     private void cutTypes() {
         schoolsSeen = host.schools();
         shapeLists.clear();
-        types = (host.foodOnly() ? ToolDesigns.drawableDishes(ModularTypes.known()) : ToolDesigns.drawable(ModularTypes.known())).stream()
-                .filter(id -> io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.draws(schoolsSeen, ModularTypes.known(id))).toList();
+        types = host.foodOnly() ? ToolDesigns.drawable(GearData.known().dishes()) : ToolDesigns.drawable(GearData.known()).stream()
+                .filter(id -> io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.draws(schoolsSeen, GearData.known().types().get(id))).toList();
         typeIcons.clear();
         for (ResourceLocation id : types)
             typeIcons.add(new ItemStack(BuiltInRegistries.ITEM.get(id)));
@@ -404,14 +400,13 @@ public final class BlueprintBoard {
 
     private void arrange() {
         Layout.Rect all = new Layout.Rect(0, 0, width, height);
-        // the toolbar runs from the right edge: pin, the pinned drafts, the rig toggle; the drawer takes what is left
+        // the toolbar runs from the right edge: pin, the pinned drafts; the drawer takes what is left
         Layout.Rect bar = all.top(BAR_H + 4).inset(MARGIN, 4, MARGIN, 0).top(BAR_H);
         Layout.Flow right = Layout.Flow.rowFromRight(bar, 0);
         pinBtn = right.next(26, BAR_H);
         pinsArea = new Layout.Rect(pinBtn.x() - MAX_PINS * 16, bar.y(), MAX_PINS * 16, BAR_H);
         right.next(MAX_PINS * 16, BAR_H);
-        rigBtn = right.next(32, BAR_H);
-        drawerSlots = Math.max(MIN_DRAWER, Math.min(Math.max(12, types.size()), (rigBtn.x() - DRAWER_X - 4 - 16) / DRAWER_PITCH));
+        drawerSlots = Math.max(MIN_DRAWER, Math.min(Math.max(12, types.size()), (pinsArea.x() - DRAWER_X - 4 - 16) / DRAWER_PITCH));
         searchBtn = new Layout.Rect(DRAWER_X + drawerSlots * DRAWER_PITCH + 4, bar.y(), 16, BAR_H);
         Layout.Rect body = all.inset(MARGIN, 24, MARGIN, 4);
         Layout.Rect panels = body.bottom(PANEL_H);
@@ -424,29 +419,58 @@ public final class BlueprintBoard {
         drawerScroll = Mth.clamp(drawerScroll, 0, Math.max(0, types.size() - drawerSlots));
     }
 
-    private ModularType current() {
-        return types.isEmpty() ? null : ModularTypes.known(types.get(type));
+    private GearType current() {
+        return types.isEmpty() ? null : GearData.known().any(types.get(type));
     }
 
     private boolean edged() {
-        ModularType t = current();
+        GearType t = current();
         return t != null && t.edged();
     }
 
     // --- what is on the sheet ---------------------------------------------------------------------
 
+    /** What is drawn and how many of each: every socket that is not optional, the optional ones the sheet has on, a ranged one at its chosen size. */
     private Map<String, Integer> counts() {
-        return ToolDesigns.counts(current(), form, extras, sizes);
+        GearType t = current();
+        Map<String, Integer> out = new java.util.LinkedHashMap<>();
+        if (t == null)
+            return out;
+        t.sockets().forEach((name, s) -> {
+            if (s.wants().held() || s.optional() && !extras.contains(name))
+                return;
+            out.put(name, ranged(s) ? Math.max(s.min(), Math.min(s.max(), sizes.getOrDefault(name, Math.max(1, s.min())))) : Math.max(1, s.min()));
+        });
+        return out;
+    }
+
+    /** The old GUN family: a ranged type with no tank, piston or seat. */
+    private static boolean isGun(GearType t) {
+        return t.behaviour().equals("ranged") && !t.sockets().containsKey("tank") && !t.sockets().containsKey("piston") && !t.sockets().containsKey("seat");
+    }
+
+    private static boolean isElectricGun(GearType t) {
+        return t.behaviour().equals("ranged") && t.sockets().containsKey("seat");
+    }
+
+    /** The material the type draws a role in unless told otherwise: its {@code carry.defaults}, else none. */
+    private ResourceLocation defaultOf(String role) {
+        var defaults = current().carried().has("defaults") ? current().carried().getAsJsonObject("defaults") : null;
+        return defaults != null && defaults.has(role) ? ResourceLocation.parse(defaults.get(role).getAsString()) : null;
+    }
+
+    private static boolean ranged(GearType.Socket s) {
+        return s.min() != s.max();
     }
 
     /** The roles drawn, in the type's order. */
     private List<String> rows() {
-        ModularType t = current();
+        GearType t = current();
         if (t == null)
             return List.of();
         if (rowsCache == null) {
             Map<String, Integer> counts = counts();
-            rowsCache = t.order().stream().filter(counts::containsKey).toList();
+            rowsCache = t.sockets().keySet().stream().filter(counts::containsKey).toList();
         }
         return rowsCache;
     }
@@ -472,17 +496,17 @@ public final class BlueprintBoard {
     }
 
     private Component roleName(String role) {
-        return Component.translatable("modular.feedback.role." + current().roles().get(role).name());
+        return Component.translatable("modular.feedback.role." + role);
     }
 
     /** What a part is for: its own line in the lang file, if it has one. */
     private List<Component> roleTip(String role) {
-        String name = current().roles().get(role).name();
+        String name = role;
         List<Component> out = new ArrayList<>();
         out.add(roleName(role));
         if (I18n.exists("modular.feedback.role." + name + ".tip"))
             out.add(Component.translatable("modular.feedback.role." + name + ".tip"));
-        out.addAll(RoleNeeds.lines(current().roles().get(role), shapeOf(role)));
+        out.addAll(RoleNeeds.lines(current().sockets().get(role), shapeOf(role)));
         return out;
     }
 
@@ -499,32 +523,21 @@ public final class BlueprintBoard {
         return pair(key) ? key.substring(0, key.indexOf(':')) : key;
     }
 
-    private ModularType derivedFor;
+    private GearType derivedFor;
     private List<Map<String, Integer>> forms = List.of();
     private List<Set<String>> varied = List.of();
     private List<String> keys = List.of();
 
     /** The type's forms and what varies in each, worked out once per type: the sheet asks every frame, and a charge has seventy-two forms. */
     private void derive() {
-        ModularType t = current();
+        GearType t = current();
         if (t == derivedFor)
             return;
         derivedFor = t;
-        forms = t == null ? List.of() : t.baseForms();
-        varied = new ArrayList<>();
-        Set<String> all = new LinkedHashSet<>();
-        for (Map<String, Integer> f : forms) {
-            Set<String> out = new LinkedHashSet<>();
-            f.forEach((r, n) -> {
-                if (!t.ranged(r) && !forms.stream().allMatch(o -> Objects.equals(o.get(r), n)))
-                    out.add(r + ":" + n);
-            });
-            varied.add(out);
-            all.addAll(out);
-        }
-        if (t != null)
-            all.addAll(t.optionals());
-        keys = List.copyOf(all);
+        // shortcut: a type has one form now (sockets are required, optional or ranged); the alternate-form swaps are gone, restore if a type needs them.
+        forms = t == null ? List.of() : List.of(Map.of());
+        varied = new ArrayList<>(List.of(new LinkedHashSet<String>()));
+        keys = t == null ? List.of() : t.sockets().entrySet().stream().filter(e -> e.getValue().optional()).map(Map.Entry::getKey).toList();
     }
 
     private Set<String> varying(int i) {
@@ -575,10 +588,10 @@ public final class BlueprintBoard {
         return io.github.soundgoodizerfan.feedback.modular.treatise.School.met(schoolsSeen, gate);
     }
 
-    /** Whether the treatise volume a role asks for ({@link ModularType.Role#school}) is held; a role with none is always offered. */
+    /** Whether the treatise volume a role asks for ({@link GearType.Socket#school}) is held; a role with none is always offered. */
     private boolean roleHeld(String role) {
-        ModularType t = current();
-        ModularType.Role r = t == null ? null : t.roles().get(role);
+        GearType t = current();
+        GearType.Socket r = t == null ? null : t.sockets().get(role);
         return r == null || io.github.soundgoodizerfan.feedback.modular.treatise.School.met(schoolsSeen, r.school());
     }
 
@@ -602,6 +615,9 @@ public final class BlueprintBoard {
 
     /** The options that could stand in for {@code role} as it is now: each makes a sheet some form has (a gun's slide for a bolt). Empty for a part every build has. */
     private List<String> swaps(String role) {
+        // shortcut: no alternate forms to swap between, so no swaps.
+        if (true)
+            return List.of();
         String key = role == null ? null : keyOf(role);
         if (key == null || !hasMaterials(role))
             return List.of();
@@ -664,7 +680,7 @@ public final class BlueprintBoard {
         matId.clear();
         slotSel.clear();
         axisVals.clear();
-        colour = ModularDesign.DEFAULT_COLOUR;
+        colour = GearBuild.DEFAULT_COLOUR;
         fine = false;
         clearLists();
         flashes.clear();
@@ -672,43 +688,70 @@ public final class BlueprintBoard {
     }
 
     /** Open a blueprint: its type, form and extras, and each part's shape and material where it is a choice. */
-    private void open(ModularDesign design) {
+    private void open(GearBuild design) {
         int index = types.indexOf(design.type());
-        ModularType t = index < 0 ? null : ModularTypes.known(design.type());
-        Optional<ToolDesigns.Opened> opened = t == null ? Optional.empty() : ToolDesigns.open(design, t);
-        if (opened.isEmpty())
+        GearType t = index < 0 ? null : GearData.known().any(design.type());
+        if (t == null)
             return;
         selectType(index);
-        form = opened.get().form();
-        extras.addAll(opened.get().extras());
-        sizes.putAll(opened.get().sizes());
+        design.sockets().forEach((socket, fills) -> {
+            if (t.sockets().get(socket) != null && t.sockets().get(socket).optional())
+                extras.add(socket);
+            if (!fills.isEmpty() && ranged(t.sockets().get(socket)))
+                sizes.put(socket, fills.size() == 1 ? fills.get(0).count() : fills.size());
+        });
         edge = design.edge();
         colour = design.colour();
         fine = design.fine();
-        design.parts().forEach(p -> {
-            List<PartBenchShaping.Option> options = shapes(p.role());
+        design.sockets().forEach((role, fills) -> {
+            if (fills.isEmpty())
+                return;
+            GearBuild.Fill p = fills.get(0);
+            List<PartBenchShaping.Option> options = shapes(role);
             for (int i = 0; i < options.size(); i++)
-                if (options.get(i).variant().name().equals(p.variant())
-                        && (p.kind().isEmpty() || options.get(i).shaping().item().getPath().equals(p.kind())))
-                    shape.put(p.role(), i);
-            matId.put(p.role(), p.material());
-            p.measures().slots().forEach((n, sl) -> matId.put(slotKey(p.role(), n), sl.material()));
-            p.measures().axes().forEach((k, v) -> axisVals.put(p.role() + ":" + k, v));
-        });        dirty();
+                if (options.get(i).variant().name().equals(p.variant()) && options.get(i).partId().equals(p.part()))
+                    shape.put(role, i);
+            matId.put(role, GearBake.main(p, GearData.known()));
+            p.materials().forEach((n, id) -> matId.put(slotKey(role, n), id));
+            p.axes().forEach((k, v) -> axisVals.put(role + ":" + k, v));
+        });
+        dirty();
     }
 
     /** Per role: its shapes, worked out once (the list walks every type, and every node asks several times a frame). */
     private final Map<String, List<PartBenchShaping.Option>> shapeLists = new HashMap<>();
 
     private List<PartBenchShaping.Option> shapes(String role) {
-        ModularType t = current();
-        return t == null ? List.of() : shapeLists.computeIfAbsent(baseOf(role), r -> ToolDesigns.shapes(t.roles().get(r), ModularTypes.known()).stream()
+        GearType t = current();
+        return t == null ? List.of() : shapeLists.computeIfAbsent(baseOf(role), r -> ToolDesigns.shapes(t.sockets().get(r), GearData.known()).stream()
                 .filter(o -> schoolHeld(o.variant().school())).toList());
     }
 
     private int shapeIndex(String role) {
         int n = shapes(role).size();
-        return n == 0 ? 0 : Math.floorMod(shape.getOrDefault(baseOf(role), 0), n);
+        int forced = forcedShape(baseOf(role));
+        return n == 0 ? 0 : forced >= 0 ? forced : Math.floorMod(shape.getOrDefault(baseOf(role), 0), n);
+    }
+
+    /**
+     * The shape a part must take while an optional socket is off, from the type's {@code carry.without} ({@code socket: {role: variant}}): a belt with no
+     * buckle is a knotted sash, as only that holds itself shut. -1 when none applies. The player's own pick comes back when the socket is on again.
+     */
+    private int forcedShape(String role) {
+        GearType t = current();
+        if (t == null || !t.carried().has("without"))
+            return -1;
+        Set<String> on = now();
+        for (var e : t.carried().getAsJsonObject("without").entrySet()) {
+            if (on.contains(e.getKey()) || !e.getValue().getAsJsonObject().has(role))
+                continue;
+            String variant = e.getValue().getAsJsonObject().get(role).getAsString();
+            List<PartBenchShaping.Option> all = shapes(role);
+            for (int i = 0; i < all.size(); i++)
+                if (all.get(i).variant().name().equals(variant))
+                    return i;
+        }
+        return -1;
     }
 
     private PartBenchShaping.Option shapeAt(String role, int index) {
@@ -718,7 +761,7 @@ public final class BlueprintBoard {
 
     /** The kinds of part a role's shapes are of (an axe head, a pickaxe head...), in shape order; one entry means no kind to choose. */
     private List<net.minecraft.resources.ResourceLocation> kinds(String role) {
-        return kindLists.computeIfAbsent(role, r -> shapes(r).stream().map(o -> o.shaping().item()).distinct().toList());
+        return kindLists.computeIfAbsent(role, r -> shapes(r).stream().map(o -> o.item()).distinct().toList());
     }
 
     private final Map<String, List<net.minecraft.resources.ResourceLocation>> kindLists = new HashMap<>();
@@ -730,7 +773,7 @@ public final class BlueprintBoard {
     /** The kind the drawn shape is of. */
     private int kindIndex(String role) {
         List<PartBenchShaping.Option> all = shapes(role);
-        return all.isEmpty() ? 0 : Math.max(0, kinds(role).indexOf(all.get(shapeIndex(role)).shaping().item()));
+        return all.isEmpty() ? 0 : Math.max(0, kinds(role).indexOf(all.get(shapeIndex(role)).item()));
     }
 
     /** The shapes (indices into {@link #shapes}) the variant rows show: those of the drawn kind, or all when there is no kind to choose. */
@@ -739,7 +782,7 @@ public final class BlueprintBoard {
         List<Integer> out = new ArrayList<>();
         net.minecraft.resources.ResourceLocation kind = kindRow(role) ? kinds(role).get(kindIndex(role)) : null;
         for (int i = 0; i < all.size(); i++)
-            if (kind == null || all.get(i).shaping().item().equals(kind))
+            if (kind == null || all.get(i).item().equals(kind))
                 out.add(i);
         return out;
     }
@@ -749,12 +792,13 @@ public final class BlueprintBoard {
     }
 
     private PartBenchShaping.Option shapeOf(String role) {
-        return shapeAt(role, shape.getOrDefault(role, 0));
+        int forced = forcedShape(baseOf(role));
+        return shapeAt(role, forced >= 0 ? forced : shape.getOrDefault(role, 0));
     }
 
     /** The materials a role can be drawn in with shape {@code shapeIdx}, grouped by kind: worked out once per type and shape. */
     private List<Material.Located> materials(String role, int shapeIdx) {
-        ModularType t = current();
+        GearType t = current();
         if (t == null)
             return List.of();
         Map<ResourceLocation, Material> all = ClientMaterials.get();
@@ -766,10 +810,11 @@ public final class BlueprintBoard {
             String base = baseOf(role);
             PartBenchShaping.Option at = shapeAt(base, shapeIdx);
             // A slot after the first is drawn in what its own stock forms and traits take, not the part's role.
-            List<Material.Located> slotted = base.equals(role) || at == null ? null
-                    : at.shaping().slot(role.substring(base.length() + 1)).filter(ModularType.PartSlot::chosen).map(sl -> ToolDesigns.slotMaterials(sl, at.shaping(), all).stream()
+            GearPart atPart = at == null ? null : at.part();
+            List<Material.Located> slotted = base.equals(role) || atPart == null ? null
+                    : java.util.Optional.ofNullable(atPart.materials().get(role.substring(base.length() + 1))).map(sl -> ToolDesigns.slotMaterials(sl, all).stream()
                             // A battery's electrode is one that states a potential or cell figures; the rest would only fail to print.
-                            .filter(l -> t.family() != ModularType.Family.CELL || ModularBake.isElectrode(l.material())).toList()).orElse(List.of());
+                            .filter(l -> !t.behaviour().equals("cell") || ModularBake.isElectrode(l.material())).toList()).orElse(List.of());
             List<Material.Located> out = new ArrayList<>(slotted != null ? slotted : ToolDesigns.materials(t, role, at, all));
             out.sort(java.util.Comparator.<Material.Located>comparingInt(l -> l.material().kind().map(Enum::ordinal).orElse(99))
                     .thenComparing(l -> l.id().toString()));
@@ -841,7 +886,7 @@ public final class BlueprintBoard {
         List<Material.Located> c = materials(role, shapeIdx);
         ResourceLocation wanted = matId.get(role);
         if (wanted == null)
-            wanted = role.contains("#") ? choice(baseOf(role)).map(Material.Located::id).orElse(null) : current().defaults().get(role);
+            wanted = role.contains("#") ? choice(baseOf(role)).map(Material.Located::id).orElse(null) : defaultOf(role);
         ResourceLocation w = wanted;
         return c.stream().filter(l -> l.id().equals(w)).findFirst().or(() -> c.stream().findFirst());
     }
@@ -870,23 +915,27 @@ public final class BlueprintBoard {
 
     /** Which heading a type is listed under: 0 tools, 1 weapons, 2 wearables, 3 technology, 4 food. */
     private static int categoryOf(ResourceLocation id) {
-        ModularType t = ModularTypes.known(id);
+        GearType t = GearData.known().any(id);
         if (t == null)
             return 0;
-        return switch (t.family()) {
-            case BLADE, HAMMER, BOW, CROSSBOW, SHIELD, GUN, AIR_GUN, ELECTRIC_GUN, CASTER -> 1;
-            case ARMOUR, GLOVE, RESPIRATOR, BACKPACK, BED, ACCESSORY, JEWEL, ORNAMENT -> 2;
-            case CELL, MACHINE, BELT, ENGINE, GEARBOX, PROPELLER, PRESSURE, BLOCK, TUBE, ELEMENT, HEAD, VESSEL, CHARGE -> 3;
-            case DISH -> 4;
+        return switch (t.behaviour()) {
+            case "bow", "crossbow", "shield", "ranged" -> 1;
+            case "armour", "glove", "respirator", "backpack", "bed", "accessory", "jewel", "ornament" -> 2;
+            case "cell", "machine", "belt", "engine", "gearbox", "propeller", "pressure", "block", "tube", "element", "head", "vessel", "charge" -> 3;
             default -> 0;
         };
     }
 
+    /** The part {@code role} gets from a material and a shape, as the bench would make it. */
+    private GearBuild.Fill partOf(String role, Material.Located material, PartBenchShaping.Option shape, int count) {
+        return ToolDesigns.part(role, current().sockets().get(role), material, shape, count);
+    }
+
     /** The drawing's title: the type's name, or for the hafted plan what the drawn build is called (a pulaski, a steel hatchet). */
     private Component titleBlock(int type) {
-        ModularType t = current();
-        if (t != null && t.family() == ModularType.Family.HAFTED && baked != null && baked.isPresent())
-            return ModularStacks.haftedName(baked.get(), t, typeName(type));
+        GearType t = current();
+        if (t != null && t.behaviour().equals("swung") && baked != null && baked.isPresent())
+            return ModularStacks.headedName(baked.get(), t, GearData.known(), typeName(type));
         return typeName(type);
     }
 
@@ -904,13 +953,13 @@ public final class BlueprintBoard {
     }
 
     /** What is drawn, as a design, with {@code ovRole} taken in the given material and shape instead; empty while a role has no material that fits it. */
-    private Optional<ModularDesign> design(String ovRole, ResourceLocation ovMat, int ovShape) {
-        ModularType t = current();
+    private Optional<GearBuild> design(String ovRole, ResourceLocation ovMat, int ovShape) {
+        GearType t = current();
         if (t == null)
             return Optional.empty();
         Map<String, Integer> counts = counts();
-        List<ModularDesign.Part> parts = new ArrayList<>();
-        for (String role : t.order()) {
+        Map<String, List<GearBuild.Fill>> sockets = new java.util.LinkedHashMap<>();
+        for (String role : t.sockets().keySet()) {
             if (!counts.containsKey(role))
                 continue;
             boolean ov = role.equals(ovRole);
@@ -922,36 +971,38 @@ public final class BlueprintBoard {
                 c = choice(role, si);
             if (c.isEmpty())
                 return Optional.empty();
-            ModularDesign.Part made = ToolDesigns.part(role, c.get(), shapeAt(role, si), counts.get(role));
+            GearBuild.Fill made = partOf(role,c.get(), shapeAt(role, si), counts.get(role));
             Map<String, Float> axes = new HashMap<>();
-            for (String name : t.roles().get(role).axesFor(made).keySet())
+            for (String name : GearBake.View.of(made, GearData.known()).axes().keySet())
                 axes.put(name, axisValue(role, name, made));
-            ModularDesign.Part full = axes.isEmpty() ? made : made.withMeasures(made.measures().withAxes(axes));
+            GearBuild.Fill full = axes.isEmpty() ? made : new GearBuild.Fill(made.part(), made.variant(), made.materials(), made.form(), made.count(), axes,
+                    made.aimed(), made.work(), made.flaw(), made.attuned(), made.state(), made.dye(), made.held());
             // A drawing pins every slot's material: the ones after the first that differ from the part's own ride on the part.
-            Map<String, io.github.soundgoodizerfan.feedback.process.Measures.Slot> slots = new HashMap<>();
-            List<ModularType.PartSlot> picks = shapeAt(role, si) == null ? List.of() : shapeAt(role, si).shaping().choices();
-            for (int i = 0; i < picks.size(); i++) {
-                String name = picks.get(i).name();
+            Map<String, ResourceLocation> slots = new HashMap<>(full.materials());
+            GearPart part = shapeAt(role, si) == null ? null : shapeAt(role, si).part();
+            List<String> picks = part == null ? List.of() : List.copyOf(part.materials().keySet());
+            for (int i = 1; i < picks.size(); i++) {
+                String name = picks.get(i);
                 String sk = slotKey(role, name);
                 (sk.equals(ovRole) && ovMat != null ? materials(sk, si).stream().filter(l -> l.id().equals(ovMat)).findFirst() : choice(sk, si))
-                        .filter(l -> !l.id().equals(c.get().id()))
-                        .ifPresent(l -> slots.put(name, new io.github.soundgoodizerfan.feedback.process.Measures.Slot(l.id(), l.form())));
+                        .ifPresent(l -> slots.put(name, l.id()));
             }
-            parts.add(slots.isEmpty() ? full : full.withMeasures(full.measures().withSlots(slots)));
+            sockets.put(role, List.of(full.withMaterials(slots)));
         }
-        return Optional.of(new ModularDesign(types.get(type), parts, edged() ? edge : Edge.STANDARD, colour));
+        return Optional.of(new GearBuild(types.get(type), sockets, edged() ? edge : Edge.STANDARD, colour, fine));
     }
 
     /** The scalars of {@code role} the sheet shows now: those whose {@code when} the shape in use meets, in name order. */
-    private List<Map.Entry<String, ModularType.Axis>> axesOf(String role) {
-        ModularType t = current();
-        if (t == null || role == null || t.roles().get(role) == null)
+    private List<Map.Entry<String, GearAxis>> axesOf(String role) {
+        GearType t = current();
+        if (t == null || role == null || t.sockets().get(role) == null)
             return List.of();
-        ModularType.Role r = t.roles().get(role);
         PartBenchShaping.Option o = shapeOf(role);
+        GearPart part = o == null ? null : o.part();
+        if (part == null)
+            return List.of();
         // A hafted face carries the axes of the head kind drawn (edge length, head size), not the plan role's own.
-        Map<String, ModularType.Axis> axes = o == null ? r.axesFor("")
-                : r.axesFor(new ModularDesign.Part(role, null, "", 1, o.shaping().item().getPath(), o.variant().name(), 0));
+        Map<String, GearAxis> axes = GearBake.axes(part, java.util.Optional.ofNullable(o.variant()).filter(v -> !v.name().isEmpty()), null);
         return axes.entrySet().stream().sorted(Map.Entry.comparingByKey())
                 .filter(e -> e.getValue().when().isEmpty() || gateValue(role, o, e.getValue().when()) >= e.getValue().atLeast())
                 .toList();
@@ -962,22 +1013,20 @@ public final class BlueprintBoard {
         if (o != null && o.variant().params().containsKey(name))
             return o.variant().params().get(name);
         // The standard shape is the base variant: it has the base's params (a beam lens's splitter) though it is listed without a name.
-        if (o != null && o.variant().name().isEmpty()) {
-            Float baseParam = o.shaping().variant(o.shaping().base()).map(v -> v.params().get(name)).orElse(null);
-            if (baseParam != null)
-                return baseParam;
-        }
-        ModularType.Axis a = current().roles().get(role).axesFor(o == null ? "" : o.variant().name()).get(name);
+        GearPart part = o == null ? null : o.part();
+        if (part != null && part.params().containsKey(name))
+            return part.params().get(name);
+        GearAxis a = part == null ? null : part.axes().get(name);
         Optional<Material.Located> c = choice(role);
-        return a == null || c.isEmpty() ? 0f : axisValue(role, name, ToolDesigns.part(role, c.get(), o, 1));
+        return a == null || c.isEmpty() ? 0f : axisValue(role, name, partOf(role,c.get(), o, 1));
     }
 
     /** What the drawing has {@code name} of {@code role} at: the sheet's own setting, else the shape's nominal, else the role's default. */
-    private float axisValue(String role, String name, ModularDesign.Part made) {
-        ModularType.Role r = current().roles().get(role);
+    private float axisValue(String role, String name, GearBuild.Fill made) {
         Float set = axisVals.get(role + ":" + name);
-        return r.axis(set == null ? made : new ModularDesign.Part(made.role(), made.material(), made.form(), made.count(), made.kind(),
-                made.variant(), made.flaw(), io.github.soundgoodizerfan.feedback.process.Measures.ofAxes(Map.of(name, set))), name);
+        if (set != null)
+            return set;
+        return GearBake.View.of(made, GearData.known()).axis(name);
     }
 
     /**
@@ -985,11 +1034,11 @@ public final class BlueprintBoard {
      * to what that part moves. Worked out on an edit and when the picked part changes.
      */
     private void relist() {
-        ModularType t = current();
+        GearType t = current();
         String picked = sel();
         String role = picked == null ? null : baseOf(picked);
         listedRole = picked;
-        ModularDesign d = baked.orElse(null);
+        GearBuild d = baked.orElse(null);
         shown = figures.map(f -> ModularMeasures.figs(t, role, d, f)).orElse(List.of());
         List<String> ids = ModularMeasures.show(t, role, d);
         if (ids.isEmpty())
@@ -1030,7 +1079,7 @@ public final class BlueprintBoard {
 
     /** Lay the drawing out, bake it, and work out everything the frame draws from it. */
     private void refresh() {
-        ModularType t = current();
+        GearType t = current();
         ghosts.clear();
         ghostUses.clear();
         swatchLists.clear(); // a sorted list follows the other parts' figures
@@ -1049,9 +1098,9 @@ public final class BlueprintBoard {
         dirty();
         shapeLists.clear(); // roles differ per type
         layout();
-        Optional<ModularDesign> design = design(null, null, 0);
+        Optional<GearBuild> design = design(null, null, 0);
         baked = design;
-        designation = design.flatMap(d -> t != null && t.family() == ModularType.Family.GUN
+        designation = design.flatMap(d -> t != null && isGun(t)
                         ? GunSpec.of(d, t, ClientMaterials.get()).flatMap(spec -> GunDesignation.of(t, spec,
                                 ModularTraits.allOf(d, t).stream().map(ModularTraits.Active::id).collect(java.util.stream.Collectors.toSet())))
                                 .<Component>map(n -> Component.translatable("gun.feedback.designation." + n))
@@ -1061,16 +1110,17 @@ public final class BlueprintBoard {
                         : Optional.<Component>empty())
                 .orElse(Component.empty());
         measureLinks();
-        figures = design.flatMap(d -> ToolDesigns.predict(d, ModularTypes.known(), ClientMaterials.get()));
+        figures = design.flatMap(d -> ToolDesigns.predict(d, GearData.known(), ClientMaterials.get()));
         allUses = design.map(d -> BenchUses.of(d, t)).orElse(List.of());
         modifiers = design.isPresent() && figures.isPresent() ? ModularModifiers.of(design.get(), t, figures.get()) : List.of();
         chipText = modifiers.stream().map(m -> m.name().getString()).toList();
         relist();
         if (design.isPresent())
-            for (ModularDesign.Part p : design.get().parts()) {
-                List<ItemStack> made = ToolDesigns.items(p, t.roles().get(p.role()), ClientMaterials.get(), cost(p));
+            for (var socket : design.get().sockets().entrySet()) {
+                GearBuild.Fill p = socket.getValue().get(0);
+                List<ItemStack> made = ToolDesigns.items(p, t.sockets().get(socket.getKey()), ClientMaterials.get(), cost(p));
                 if (!made.isEmpty())
-                    icons.put(p.role(), made.get(0));
+                    icons.put(socket.getKey(), made.get(0));
             }
         if (fresh && figures.isPresent()) {
             reference = figures;
@@ -1096,8 +1146,8 @@ public final class BlueprintBoard {
         }
     }
 
-    private List<Fault> faultsOf(Optional<ModularDesign> design) {
-        ModularType t = current();
+    private List<Fault> faultsOf(Optional<GearBuild> design) {
+        GearType t = current();
         List<Fault> out = new ArrayList<>();
         if (t == null)
             return out;
@@ -1109,7 +1159,8 @@ public final class BlueprintBoard {
         }
         if (figures.isPresent())
             return out;
-        List<String> lacking = t.missing(design.get().parts().stream().map(ModularDesign.Part::role).toList());
+        List<String> lacking = t.sockets().entrySet().stream().filter(e -> !e.getValue().optional() && !e.getValue().wants().held()
+                && design.get().fill(e.getKey()) == null).map(Map.Entry::getKey).toList();
         if (!lacking.isEmpty()) {
             out.add(new Fault(lacking, Component.translatable("gui.feedback.blueprint_table.missing_required")));
             return out;
@@ -1118,25 +1169,25 @@ public final class BlueprintBoard {
             out.add(new Fault(List.of("S"), Component.translatable("gui.feedback.blueprint_table.needs_haft")));
             return out;
         }
-        if (t.family() == ModularType.Family.ELECTRIC_GUN) {
+        if (isElectricGun(t)) {
             // A big seat on a handgun frame, or a hold or pump charge on a seat that fires more than one shot a pull.
             String why = io.github.soundgoodizerfan.feedback.modular.bake.ElectricGunSpec.fault(design.get(), t);
             if (why != null) {
-                List<String> parts = new ArrayList<>(List.of("s"));
-                parts.add(why.equals("pulse_seat_frame") ? "R" : "h");
+                List<String> parts = new ArrayList<>(List.of("seat"));
+                parts.add(why.equals("pulse_seat_frame") ? "receiver" : "fire_control");
                 if (why.equals("pulse_charge_seat"))
-                    parts.add("p");
-                parts.removeIf(r -> design.get().part(r) == null);
+                    parts.add("pump");
+                parts.removeIf(r -> design.get().fill(r) == null);
                 out.add(new Fault(parts, Component.translatable("message.feedback.blueprint_table.fault." + why)));
                 return out;
             }
         }
-        if (t.family() == ModularType.Family.CASTER) {
+        if (t.behaviour().equals("ranged") && t.sockets().containsKey("tank")) {
             // The parts are all there but the tank's metal states no yield strength, so its walls hold no pressure.
-            out.add(new Fault(List.of("T"), Component.translatable("message.feedback.blueprint_table.fault.caster_tank")));
+            out.add(new Fault(List.of("tank"), Component.translatable("message.feedback.blueprint_table.fault.caster_tank")));
             return out;
         }
-        if (t.family() == ModularType.Family.GUN) {
+        if (isGun(t)) {
             List<GunSpec.Fault> found = GunSpec.faults(design.get(), t, ClientMaterials.get());
             for (GunSpec.Fault f : found)
                 out.add(new Fault(f.roles(), Component.translatable("message.feedback.blueprint_table.fault." + f.reason())));
@@ -1144,13 +1195,13 @@ public final class BlueprintBoard {
                 return out;
             // The physics accepts the parts but the print still fails: say whether the table would not read them back or the bake has no figures.
             if (GunSpec.of(design.get(), t, ClientMaterials.get()).isPresent()) {
-                boolean read = ToolDesigns.make(design.get(), ModularTypes.known(), ClientMaterials.get()).isPresent();
+                boolean read = ToolDesigns.make(design.get(), GearData.known(), ClientMaterials.get()).isPresent();
                 out.add(new Fault(List.of(), Component.translatable(read ? "message.feedback.blueprint_table.cannot_print_gun_bake"
                         : "message.feedback.blueprint_table.cannot_print_gun_read")));
                 return out;
             }
         }
-        out.add(new Fault(List.of(), Component.translatable(t.family() == ModularType.Family.GUN
+        out.add(new Fault(List.of(), Component.translatable(isGun(t)
                 ? "message.feedback.blueprint_table.cannot_print_gun" : "message.feedback.blueprint_table.cannot_print")));
         return out;
     }
@@ -1162,46 +1213,29 @@ public final class BlueprintBoard {
      * type's groups into one cluster node that a click opens.
      */
     private void layout() {
-        ModularType t = current();
+        GearType t = current();
         nodeOf.clear();
         if (t == null) {
             nodes = List.of();
             links = List.of();
             return;
         }
-        List<List<String>> patterns = t.patterns();
-        List<String> pat = patterns.get(Math.floorMod(form, patterns.size()));
-        int cols = 1;
-        for (String row : pat)
-            cols = Math.max(cols, row.length());
-        int prow = pat.size();
+        // shortcut: the type's pattern picture is gone, so the root sits at the origin and every other socket hangs off the socket it is on.
+        int cols = 1, prow = 1;
         Map<String, float[]> at = new LinkedHashMap<>();
-        for (int r = 0; r < pat.size(); r++)
-            for (int c = 0; c < pat.get(r).length(); c++) {
-                char ch = pat.get(r).charAt(c);
-                if (ch == ' ')
-                    continue;
-                float[] a = at.computeIfAbsent(String.valueOf(ch), k -> new float[3]);
-                a[0] += c;
-                a[1] += r;
-                a[2]++;
-            }
-        ModularType.Board board = t.board();
-        Set<String> inPattern = new java.util.HashSet<>(at.keySet());
         // A type whose board says what each part fits on hangs those parts off their parent instead of laying them flat.
         Map<String, List<String>> kidsOf = new LinkedHashMap<>();
         Map<String, String> parents = new HashMap<>();
-        for (List<String> j : board.joins())
-            if (j.size() == 2 && !inPattern.contains(j.get(0)) && !parents.containsKey(j.get(0))) {
-                parents.put(j.get(0), j.get(1));
-                kidsOf.computeIfAbsent(j.get(1), k -> new ArrayList<>()).add(j.get(0));
+        t.sockets().forEach((name, s) -> {
+            if (s.on().isEmpty())
+                at.put(name, new float[]{0, 0, 1});
+            else {
+                parents.put(name, s.on());
+                kidsOf.computeIfAbsent(s.on(), k -> new ArrayList<>()).add(name);
             }
+        });
         parentOf = parents;
         boolean attach = !parents.isEmpty();
-        board.layout().forEach((letter, xy) -> {
-            if (xy.size() == 2 && !parents.containsKey(letter))
-                at.putIfAbsent(letter, new float[]{xy.get(0), xy.get(1), 1});
-        });
         List<String> rows = rows();
         Set<String> cur = now();
         fannable = attach ? allKeys().stream().filter(k -> !cur.contains(k)).map(k -> parents.get(roleOf(k))).filter(java.util.Objects::nonNull)
@@ -1256,8 +1290,8 @@ public final class BlueprintBoard {
                     }
                     placed++;
                 }
-                ModularType.Role r = t.roles().get(role);
-                ItemStack icon = pass == 1 && r.part().isPresent() ? new ItemStack(BuiltInRegistries.ITEM.get(r.part().get().item())) : ItemStack.EMPTY;
+                List<PartBenchShaping.Option> offers = pass == 1 ? shapes(role) : List.of();
+                ItemStack icon = offers.isEmpty() ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(offers.get(0).item()));
                 if (pass == 0)
                     nodeOf.put(role, out.size());
                 boolean faint = pass == 1 && attach && parents.containsKey(role) && (!feasibleWith(k));
@@ -1266,19 +1300,7 @@ public final class BlueprintBoard {
         }
         nodes = List.copyOf(out);
         List<Link> ls = new ArrayList<>();
-        for (int r = 0; r < pat.size(); r++)
-            for (int c = 0; c < pat.get(r).length(); c++) {
-                char ch = pat.get(r).charAt(c);
-                if (ch == ' ')
-                    continue;
-                if (c + 1 < pat.get(r).length())
-                    link(ls, String.valueOf(ch), String.valueOf(pat.get(r).charAt(c + 1)));
-                if (r + 1 < pat.size() && c < pat.get(r + 1).length())
-                    link(ls, String.valueOf(ch), String.valueOf(pat.get(r + 1).charAt(c)));
-            }
-        for (List<String> j : board.joins())
-            if (j.size() == 2 && (!attach || parents.containsKey(j.get(0)))) // a part the pattern lays is joined by the pattern, not by a line across it
-                link(ls, j.get(0), j.get(1));
+        parents.forEach((child, parent) -> link(ls, child, parent));
         links = List.copyOf(ls);
         nodes = tidy(nodes, links, parents);
         boundsX0 = boundsY0 = Float.MAX_VALUE;
@@ -1422,7 +1444,7 @@ public final class BlueprintBoard {
     private void measureLinks() {
         linkValue = new float[links.size()];
         linkWorst = new String[links.size()][];
-        ModularType t = current();
+        GearType t = current();
         if (t == null || baked.isEmpty())
             return;
         List<String[]> flat = new ArrayList<>();
@@ -1541,14 +1563,14 @@ public final class BlueprintBoard {
     }
 
     /** A scalar's row: its name and figure, in its unit. */
-    private String axisLabel(String role, String name, ModularType.Axis dim) {
+    private String axisLabel(String role, String name, GearAxis dim) {
         Optional<Material.Located> c = choice(role);
-        float v = c.isEmpty() ? dim.def() : axisValue(role, name, ToolDesigns.part(role, c.get(), shapeOf(role), 1));
+        float v = c.isEmpty() ? dim.def() : axisValue(role, name, partOf(role,c.get(), shapeOf(role), 1));
         String unit = dim.unit().isEmpty() ? "" : " " + (I18n.exists("modular.feedback.unit." + dim.unit())
                 ? I18n.get("modular.feedback.unit." + dim.unit()) : dim.unit());
         String figure = (dim.grain() < 1f ? String.format(java.util.Locale.ROOT, "%.2f", v) : String.valueOf(Math.round(v))) + unit;
         // A banded axis leads with the band's word, the figure in brackets: the word is what the player reads the part by.
-        ModularType.Band band = dim.band(v);
+        GearAxis.Band band = dim.band(v);
         String word = band == null || !I18n.exists("modular.feedback.band." + band.name()) ? "" : I18n.get("modular.feedback.band." + band.name());
         return I18n.get("modular.feedback.axis." + name) + ": " + (word.isEmpty() ? figure : word + " (" + figure + ")");
     }
@@ -1556,8 +1578,8 @@ public final class BlueprintBoard {
     private static final int SEARCH_H = 14, TABS_W = 96;
     /** The stepper rows of the drawn variant: a count row, the edge, then the part's scalars. */
     private int stepperRows(String role) {
-        ModularType t = current();
-        return (t.ranged(role) ? 1 : 0) + (edged() && role.equals(t.wearRole()) ? 1 : 0) + axesOf(role).size();
+        GearType t = current();
+        return (ranged(t.sockets().get(role)) ? 1 : 0) + (edged() && role.equals(t.wearing()) ? 1 : 0) + axesOf(role).size();
     }
 
     private int swatchTop(String role) {
@@ -1742,11 +1764,11 @@ public final class BlueprintBoard {
 
     /** The part in material {@code l} (its drawn shape) as its item, for a swatch; empty for a slot's material, which has no item of its own. */
     private ItemStack materialIcon(String role, Material.Located l) {
-        if (role.contains("#") || current() == null || !current().roles().containsKey(role))
+        if (role.contains("#") || current() == null || !current().sockets().containsKey(role))
             return ItemStack.EMPTY;
         return materialIcons.computeIfAbsent(role + "|" + shapeIndex(role) + "|" + l.id(), k -> {
-            ModularDesign.Part part = ToolDesigns.part(role, l, shapeOf(role), counts().getOrDefault(role, 1));
-            List<ItemStack> made = ToolDesigns.items(part, current().roles().get(role), ClientMaterials.get(), part.count());
+            GearBuild.Fill part = partOf(role,l, shapeOf(role), counts().getOrDefault(role, 1));
+            List<ItemStack> made = ToolDesigns.items(part, current().sockets().get(role), ClientMaterials.get(), part.count());
             return made.isEmpty() ? ItemStack.EMPTY : made.get(0);
         });
     }
@@ -1757,9 +1779,9 @@ public final class BlueprintBoard {
         if (c.isEmpty())
             return ItemStack.EMPTY;
         return variantIcons.computeIfAbsent(role + "|" + idx + "|" + c.get().id(), k -> {
-            ModularType t = current();
-            ModularDesign.Part part = ToolDesigns.part(role, c.get(), idx < 0 ? shapeOf(role) : shapeAt(role, idx), counts().getOrDefault(role, 1));
-            List<ItemStack> made = ToolDesigns.items(part, t.roles().get(role), ClientMaterials.get(), part.count());
+            GearType t = current();
+            GearBuild.Fill part = partOf(role,c.get(), idx < 0 ? shapeOf(role) : shapeAt(role, idx), counts().getOrDefault(role, 1));
+            List<ItemStack> made = ToolDesigns.items(part, t.sockets().get(role), ClientMaterials.get(), part.count());
             return made.isEmpty() ? ItemStack.EMPTY : made.get(0);
         });
     }
@@ -1785,13 +1807,10 @@ public final class BlueprintBoard {
         widgetAt.clear();
         searchBox = null;
         picker = null;
-        ModularType t = current();
+        GearType t = current();
         widgetAdd(GuiStyle.button(skin, Component.literal("..."), b -> typePopup.open(
                 typeEntries(),
                 i -> change(() -> selectType(i))), ox + searchBtn.x(), oy + searchBtn.y(), searchBtn.w(), searchBtn.h()));
-        if (rigged())
-            widgetAdd(GuiStyle.toggle(skin, Component.translatable("gui.feedback.blueprint_table.rig"), () -> rig, b -> rig = !rig,
-                    ox + rigBtn.x(), oy + rigBtn.y(), rigBtn.w()));
         for (int i = 0; i < pins.size(); i++) {
             int pin = i;
             widgetAdd(GuiStyle.button(skin, Component.literal(String.valueOf(i + 1)), b -> {
@@ -1814,7 +1833,7 @@ public final class BlueprintBoard {
             build();
         }, ox + pinBtn.x(), oy + pinBtn.y(), pinBtn.w(), pinBtn.h()));
         // A pulse gun's beam colour: a swatch and a hex entry at the canvas's top right.
-        if (t != null && t.family() == ModularType.Family.ELECTRIC_GUN)
+        if (t != null && isElectricGun(t))
             picker = widgetAdd(new ColourPicker(skin, font, ox + canvas.x() + canvas.w() - 82, oy + canvas.y() + 4, 78,
                     Component.translatable("gui.feedback.blueprint_table.beam_colour"), () -> colour, v -> {
                     colour = v;
@@ -1859,26 +1878,25 @@ public final class BlueprintBoard {
         if (!rowOpen(role, shapeIndex(role)) && !(shapes(role).isEmpty() && !shapeShut))
             return;
         int y2 = 0, w = rowW();
-        if (t.ranged(role)) {
-            List<Integer> range = t.ranges().get(role);
-            int lo = Math.max(1, range.get(0)), hi = range.get(1);
+        if (ranged(t.sockets().get(role))) {
+            int lo = Math.max(1, t.sockets().get(role).min()), hi = t.sockets().get(role).max();
             rowSteppers.add(widgetAdd(GuiStyle.stepper(skin, x, y2, w, 14, "<", ">",
                     () -> roleName(role).getString() + " x" + counts().getOrDefault(role, lo),
                     dir -> change(() -> sizes.put(role, lo + Math.floorMod(counts().get(role) - lo + dir, hi - lo + 1))), false, null)));
             y2 += 15;
         }
-        if (edged() && role.equals(t.wearRole())) {
+        if (edged() && role.equals(t.wearing())) {
             rowSteppers.add(widgetAdd(GuiStyle.stepper(skin, x, y2, w, 14, "<", ">",
                     () -> Component.translatable("tooltip.feedback.modular.edge." + edge.getSerializedName()).getString(),
                     dir -> change(() -> edge = edge.step(dir)), false, null)));
             y2 += 15;
         }
-        for (Map.Entry<String, ModularType.Axis> d : axesOf(role)) {
+        for (Map.Entry<String, GearAxis> d : axesOf(role)) {
             String name = d.getKey();
-            ModularType.Axis dim = d.getValue();
+            GearAxis dim = d.getValue();
             rowSteppers.add(widgetAdd(GuiStyle.stepper(skin, x, y2, w, 14, "<", ">", () -> axisLabel(role, name, dim),
                     dir -> change(() -> {
-                        float now = axisValue(role, name, ToolDesigns.part(role, choice(role).orElseThrow(), shapeOf(role), 1));
+                        float now = axisValue(role, name, partOf(role,choice(role).orElseThrow(), shapeOf(role), 1));
                         float next = Math.round((now + dir * dim.grain()) / dim.grain()) * dim.grain();
                         // An axis whose most is the material's ends where the picked one's does.
                         axisVals.put(role + ":" + name, dim.limit(choice(role).map(Material.Located::id).orElse(null)).clamp(next));
@@ -1889,11 +1907,11 @@ public final class BlueprintBoard {
 
     /** The material page's controls: the slot picker when the part has several, and the search box over the swatches. */
     private void buildMaterials(String role, int x, int y) {
-        List<ModularType.PartSlot> slots = slotsOf(role);
+        List<String> slots = slotsOf(role);
         if (slots.size() > 1) {
             // One picker per slot: the stepper picks which slot the swatches below paint.
             widgetAdd(GuiStyle.stepper(skin, x, y, call.w() - 8, 14, "<", ">",
-                    () -> I18n.get("modular.feedback.slot." + slots.get(Math.min(slotSel.getOrDefault(role, 0), slots.size() - 1)).name()),
+                    () -> I18n.get("modular.feedback.slot." + slots.get(Math.min(slotSel.getOrDefault(role, 0), slots.size() - 1))),
                     dir -> change(() -> {
                         slotSel.put(role, Math.floorMod(slotSel.getOrDefault(role, 0) + dir, slots.size()));
                         swatchScroll.snap(0);
@@ -1969,7 +1987,7 @@ public final class BlueprintBoard {
         }
         ListTag list = new ListTag();
         for (Pin pin : pins)
-            ModularDesign.CODEC.encodeStart(ops(), pin.design()).resultOrPartial(Feedback.LOGGER::warn).ifPresent(design -> {
+            GearBuild.CODEC.encodeStart(ops(), pin.design()).resultOrPartial(Feedback.LOGGER::warn).ifPresent(design -> {
                 CompoundTag t = save(pin.draft());
                 t.put("design", design);
                 list.add(t);
@@ -1989,8 +2007,8 @@ public final class BlueprintBoard {
             Draft draft = load(t);
             if (draft == null || pins.size() >= MAX_PINS)
                 continue;
-            ModularDesign.CODEC.parse(ops(), t.get("design")).resultOrPartial(Feedback.LOGGER::warn)
-                    .ifPresent(design -> ToolDesigns.predict(design, ModularTypes.known(), ClientMaterials.get())
+            GearBuild.CODEC.parse(ops(), t.get("design")).resultOrPartial(Feedback.LOGGER::warn)
+                    .ifPresent(design -> ToolDesigns.predict(design, GearData.known(), ClientMaterials.get())
                             .ifPresent(f -> pins.add(new Pin(draft, f, design))));
         }
         if (board.contains("paper"))
@@ -2167,7 +2185,7 @@ public final class BlueprintBoard {
                 String keep = shapeOf(role) == null ? "" : shapeOf(role).variant().name();
                 int pick = -1;
                 for (int i = 0; i < all.size(); i++)
-                    if (all.get(i).shaping().item().equals(kind) && (pick < 0 || all.get(i).variant().name().equals(keep) && !all.get(pick).variant().name().equals(keep)))
+                    if (all.get(i).item().equals(kind) && (pick < 0 || all.get(i).variant().name().equals(keep) && !all.get(pick).variant().name().equals(keep)))
                         pick = i;
                 if (pick >= 0)
                     pickShape(role, pick);
@@ -2286,13 +2304,14 @@ public final class BlueprintBoard {
     private void pickShape(String role, int pick) {
         GuiSkin.play(skin.click(), 1f);
         change(() -> {
-            shape.put(role, pick);
+            if (forcedShape(baseOf(role)) < 0)
+                shape.put(role, pick);
             // A long or machine gun frame takes a stock, so fit one as the frame is picked.
-            ModularType gt = current();
+            GearType gt = current();
             PartBenchShaping.Option o = shapeAt(role, pick);
-            if (gt != null && gt.family() == ModularType.Family.GUN && role.equals("R") && o != null
-                    && !o.variant().name().equals("handgun") && gt.optionals().contains("i"))
-                extras.add("i");
+            if (gt != null && isGun(gt) && role.equals("receiver") && o != null
+                    && !o.variant().name().equals("handgun") && gt.sockets().containsKey("stock"))
+                extras.add("stock");
         });
     }
 
@@ -2358,15 +2377,15 @@ public final class BlueprintBoard {
     void openPaper(ItemStack paper) {
         if (ItemStack.isSameItemSameComponents(paper, lastPaper))
             return;
-        ModularDesign design = ModularStacks.design(paper);
+        GearBuild design = ModularStacks.build(paper);
         lastPaper = paper.copy();
         if (design != null) {
-            List<ModularDesign> variants = paper.getOrDefault(FModular.VARIANTS.get(), List.of());
+            List<GearBuild> variants = paper.getOrDefault(FModular.VARIANTS.get(), List.of());
             change(() -> {
                 pins.clear();
-                for (ModularDesign v : variants) { // each pinned draft is opened on the sheet to be captured, then the paper's own is
+                for (GearBuild v : variants) { // each pinned draft is opened on the sheet to be captured, then the paper's own is
                     open(v);
-                    Optional<ModularFigures> f = ToolDesigns.predict(v, ModularTypes.known(), ClientMaterials.get());
+                    Optional<ModularFigures> f = ToolDesigns.predict(v, GearData.known(), ClientMaterials.get());
                     if (f.isPresent() && pins.size() < MAX_PINS)
                         pins.add(new Pin(capture(), f.get(), v));
                 }
@@ -2455,8 +2474,8 @@ public final class BlueprintBoard {
     }
 
     /** What would be printed: the drawing, if it can be made, and the pinned drafts of the same type. */
-    Optional<ModularDesign> drawing() {
-        return baked.isPresent() && figures.isPresent() ? baked.map(d -> d.withColour(colour).withFine(fine && finable())) : Optional.empty();
+    Optional<GearBuild> drawing() {
+        return baked.isPresent() && figures.isPresent() ? baked.map(d -> new GearBuild(d.type(), d.sockets(), d.edge(), colour, fine && finable())) : Optional.empty();
     }
 
     /** Whether the type on the board is one a cell hosts, so its drawing may be a fine build. */
@@ -2465,11 +2484,11 @@ public final class BlueprintBoard {
     }
 
     /** What a part costs on the bench: its count, or a quarter of it (up to one) for a fine build. */
-    private int cost(ModularDesign.Part p) {
+    private int cost(GearBuild.Fill p) {
         return fine && finable() ? Math.max(1, (p.count() + 3) / 4) : p.count();
     }
 
-    List<ModularDesign> pinnedDesigns() {
+    List<GearBuild> pinnedDesigns() {
         return baked.isEmpty() ? List.of() : pins.stream().filter(p -> p.design().type().equals(baked.get().type()))
                 .map(p -> p.design().withFine(p.draft().fine() && finable())).toList();
     }
@@ -2494,37 +2513,7 @@ public final class BlueprintBoard {
     }
 
     private int figRows() {
-        return Math.max(1, (panelH - 10 - rigH()) / ROW_H);
-    }
-
-    /** Whether the type has a test rig, and the height it takes off the top of the figures panel while it is on. */
-    private boolean rigged() {
-        ModularType t = current();
-        return t != null && BlueprintRig.has(t.family());
-    }
-
-    private int rigH() {
-        return rig && rigged() && figures.isPresent() ? RIG_H : 0;
-    }
-
-    /** What the rig is run by: the drawn item's own figures, each against a full bar. */
-    private BlueprintRig.Inputs rigInputs() {
-        ModularType t = current();
-        ModularFigures f = figures.get();
-        int head = choice(t.wearRole()).map(l -> MaterialColors.of(l.id())).orElse(0x808080);
-        int body = rows().stream().filter(r -> t.roles().get(r).rod()).findFirst().flatMap(r -> choice(r)).map(l -> MaterialColors.of(l.id())).orElse(head);
-        float capacity = 0;
-        float charge = 0;
-        int cells = 1;
-        if (t.family() == ModularType.Family.CELL && baked.isPresent()) {
-            Optional<ModularBake.CellSpec> c = ModularBake.cell(baked.get(), t, ClientMaterials.get());
-            cells = c.map(ModularBake.CellSpec::cells).orElse(1);
-            charge = c.map(x -> Mth.clamp((float) Math.log10(1 + x.capacity()) / 7f, 0f, 1f)).orElse(0f);
-        } else
-            capacity = f.get(Fig.CAPACITY);
-        return new BlueprintRig.Inputs(t.family(), fill(Fig.SWING, f.get(Fig.SWING)), fill(Fig.REACH, f.get(Fig.REACH)),
-                fill(Fig.IMPACT, f.get(Fig.IMPACT)), fill(Fig.DIG_SPEED, f.get(Fig.DIG_SPEED)), f.get(Fig.DAMAGE), f.get(Fig.JOINT),
-                fill(Fig.DRAW, f.get(Fig.DRAW)) , fill(Fig.VELOCITY, f.get(Fig.VELOCITY)), capacity, charge, cells, head, body);
+        return Math.max(1, (panelH - 10) / ROW_H);
     }
 
     /** Which things the pointer is over; set once per frame, read by the drawing and the tooltips. */
@@ -2584,8 +2573,8 @@ public final class BlueprintBoard {
                             hoverShape = b.idx();
             }
         }
-        if (in(mx, my, ox + res.x() + 2, oy + panelY + 5 + rigH(), res.w() - 4, figRows() * ROW_H)) {
-            int i = figScroll + (my - oy - panelY - 5 - rigH()) / ROW_H;
+        if (in(mx, my, ox + res.x() + 2, oy + panelY + 5, res.w() - 4, figRows() * ROW_H)) {
+            int i = figScroll + (my - oy - panelY - 5) / ROW_H;
             hoverRow = i < listed.size() ? i : -1;
         }
         updateGhost();
@@ -2637,13 +2626,13 @@ public final class BlueprintBoard {
     /** The figures {@code role} in material {@code mat} and shape {@code shape} would give the drawing, worked out once per edit. */
     private Optional<ModularFigures> ghostOf(String role, ResourceLocation mat, int shape) {
         return ghosts.computeIfAbsent(role + "|" + mat + "|" + shape, k -> design(role, mat, shape)
-                .flatMap(d -> ToolDesigns.predict(d, ModularTypes.known(), ClientMaterials.get())));
+                .flatMap(d -> ToolDesigns.predict(d, GearData.known(), ClientMaterials.get())));
     }
 
     /** Draws the board and its controls; the host has drawn whatever it stands on. */
     public void drawBoard(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         syncSchools();
-        ModularType t = current();
+        GearType t = current();
         if (t == null)
             return;
         String role = sel();
@@ -2878,7 +2867,7 @@ public final class BlueprintBoard {
             g.drawWordWrap(font, Component.translatable("gui.feedback.blueprint_table.pick_part"), x + 5, y + 4, call.w() - 10, skin.dim());
             return;
         }
-        ModularType t = current();
+        GearType t = current();
         String mk = matKey(role);
         List<Material.Located> mats = swatches(mk);
         Optional<Material.Located> now = choice(mk);
@@ -2964,7 +2953,7 @@ public final class BlueprintBoard {
                 skin.plaqueTab(g, px, ty, THUMB, TAB_H, k == sel, k == hoverKind);
                 if (!headIcon(g, ks.get(k), "", px + THUMB / 2, ty + TAB_H / 2 + (k == sel ? 0 : 1), rgb))
                     for (PartBenchShaping.Option o : options)
-                        if (o.shaping().item().equals(ks.get(k))) {
+                        if (o.item().equals(ks.get(k))) {
                             thumb(g, o, px, ty - 1, rgb);
                             break;
                         }
@@ -3059,8 +3048,8 @@ public final class BlueprintBoard {
     /** What a figure is; a family with its own line (key {@code .tip.<family>}) reads that instead of the generic tip. */
     private List<Component> figureTip(Fig f) {
         List<Component> out = new ArrayList<>(ModularBlueprintItem.explain(f));
-        ModularType t = current();
-        String key = "modular.feedback.fig." + f.name().toLowerCase(java.util.Locale.ROOT) + ".tip." + (t == null ? "" : t.family().name().toLowerCase(java.util.Locale.ROOT));
+        GearType t = current();
+        String key = "modular.feedback.fig." + f.name().toLowerCase(java.util.Locale.ROOT) + ".tip." + (t == null ? "" : t.behaviour());
         if (t != null && I18n.exists(key))
             out.set(1, Component.translatable(key).withStyle(net.minecraft.ChatFormatting.GRAY));
         return out;
@@ -3091,11 +3080,7 @@ public final class BlueprintBoard {
         if (sel() == null)
             return;
         ModularFigures cur = figures.get();
-        int top = y + 5 + rigH();
-        if (rigH() > 0) {
-            BlueprintRig.draw(g, skin, rigInputs(), x + 2, y + 2, res.w() - 4, RIG_H - 4, GuiStyle.time(), ClientSettings.reduceMotion());
-            g.fill(x + 3, y + RIG_H - 1, x + res.w() - 3, y + RIG_H, alpha(skin.ink(), 0x40));
-        }
+        int top = y + 5;
         int count = listed.size();
         figScroll = Mth.clamp(figScroll, 0, Math.max(0, count - figRows()));
         boolean shift = net.minecraft.client.gui.screens.Screen.hasShiftDown();
@@ -3195,7 +3180,7 @@ public final class BlueprintBoard {
     /** What a pinned draft's lines were, worked out once per edit. */
     private Map<String, Float> pinUsesOf(Pin pin) {
         return pinUses.computeIfAbsent(pin, k -> {
-            ModularType pt = ModularTypes.known(pin.design().type());
+            GearType pt = GearData.known().any(pin.design().type());
             return pt == null ? Map.of() : useValues(BenchUses.of(pin.design(), pt));
         });
     }
@@ -3214,21 +3199,23 @@ public final class BlueprintBoard {
         if (fig != null && ablation == null) {
             ablation = new HashMap<>();
             int tried = 0;
-            for (ModularDesign.Part p : baked.get().parts()) {
-                ModularDesign.Part was = referenceDesign.get().part(p.role());
+            for (var socket : baked.get().sockets().entrySet()) {
+                GearBuild.Fill p = socket.getValue().get(0);
+                GearBuild.Fill was = referenceDesign.get().fill(socket.getKey());
                 if (was == null || was.equals(p) || ++tried > 6)
                     continue;
-                ToolDesigns.predict(baked.get().withPart(was), ModularTypes.known(), ClientMaterials.get()).ifPresent(f -> ablation.put(p.role(), f));
+                ToolDesigns.predict(baked.get().with(socket.getKey(), List.of(was)), GearData.known(), ClientMaterials.get()).ifPresent(f -> ablation.put(socket.getKey(), f));
             }
         }
         if (fig == null && ablationUses == null) {
             ablationUses = new HashMap<>();
             int tried = 0;
-            for (ModularDesign.Part p : baked.get().parts()) {
-                ModularDesign.Part was = referenceDesign.get().part(p.role());
+            for (var socket : baked.get().sockets().entrySet()) {
+                GearBuild.Fill p = socket.getValue().get(0);
+                GearBuild.Fill was = referenceDesign.get().fill(socket.getKey());
                 if (was == null || was.equals(p) || ++tried > 6)
                     continue;
-                ablationUses.put(p.role(), useValues(BenchUses.of(baked.get().withPart(was), current())));
+                ablationUses.put(socket.getKey(), useValues(BenchUses.of(baked.get().with(socket.getKey(), List.of(was)), current())));
             }
         }
         float now = 0;
@@ -3276,15 +3263,13 @@ public final class BlueprintBoard {
     }
 
     private List<Component> hoverLines(int mx, int my) {
-        ModularType t = current();
+        GearType t = current();
         if (t == null)
             return null;
         if (hoverDrawer >= 0)
             return List.of(typeName(hoverDrawer));
         if (in(mx, my, ox + searchBtn.x(), oy + searchBtn.y(), searchBtn.w(), searchBtn.h()))
             return List.of(Component.translatable("gui.feedback.blueprint_table.search"));
-        if (rigged() && in(mx, my, ox + rigBtn.x(), oy + rigBtn.y(), rigBtn.w(), rigBtn.h()))
-            return List.of(Component.translatable("gui.feedback.blueprint_table.rig.tip"));
         if (in(mx, my, ox + pinBtn.x(), oy + pinBtn.y(), pinBtn.w(), pinBtn.h()))
             return List.of(Component.translatable("gui.feedback.blueprint_table.pin.tip"));
         if (in(mx, my, ox + pinsArea.x(), oy + pinsArea.y(), pins.size() * 16, BAR_H))

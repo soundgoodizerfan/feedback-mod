@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "hydraulic_buffer"
+  ],
+  "item": "feedback:hydraulic_buffer",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "@loose"
+      ],
+      "needs": [
+        "sticky",
+        "sticky"
+      ]
+    }
+  }
+}

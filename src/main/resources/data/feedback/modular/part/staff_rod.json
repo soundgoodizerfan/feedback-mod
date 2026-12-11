@@ -1,0 +1,44 @@
+{
+  "answers": [
+    "staff_rod",
+    "working_face"
+  ],
+  "item": "feedback:staff_rod",
+  "cells": 3,
+  "litres": 0.35,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "rod",
+        "turned_rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "axes": {
+    "length": {
+      "min": 40,
+      "max": 180,
+      "unit": "cm",
+      "default": 120,
+      "step": 10,
+      "scales": true,
+      "bands": [
+        {
+          "name": "wand",
+          "max": 70
+        },
+        {
+          "name": "staff",
+          "max": 140
+        },
+        {
+          "name": "greatstaff"
+        }
+      ]
+    }
+  }
+}

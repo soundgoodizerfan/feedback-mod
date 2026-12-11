@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,8 +13,6 @@ import javax.annotation.Nullable;
 
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.spell.SchoolElements;
 
@@ -80,21 +81,23 @@ public final class MagicGear {
         }
     }
 
-    private record Held(ModularType.Role role, ModularDesign.Part part, Material material) {
+    private record Held(String socket, GearBuild.Fill part, GearBake.View view, Material material) {
         float param(String name, float fallback) {
-            return role.paramOf(part, name, role.params().getOrDefault(name, fallback));
+            return view.param(name, view.part().params().getOrDefault(name, fallback));
+        }
+
+        float axis(String name) {
+            return view.axis(name);
         }
     }
 
     @Nullable
-    private static Held held(ModularDesign design, ModularType type, String role, Map<ResourceLocation, Material> materials) {
-        for (ModularDesign.Part part : design.parts()) {
-            ModularType.Role r = type.roles().get(part.role());
-            Material m = materials.get(part.material());
-            if (r != null && m != null && r.name().equals(role))
-                return new Held(r, part, m);
-        }
-        return null;
+    private static Held held(GearBuild build, GearData data, String socket, Map<ResourceLocation, Material> materials) {
+        GearBuild.Fill part = build.fill(socket);
+        GearBake.View v = part == null ? null : GearBake.View.of(part, data);
+        ResourceLocation id = v == null ? null : GearBake.main(part, data);
+        Material m = id == null ? null : materials.get(id);
+        return m == null ? null : new Held(socket, part, v, m);
     }
 
     /** The most a material allows on the axis whose {@code max_by} is {@code figure}. */
@@ -109,9 +112,9 @@ public final class MagicGear {
     }
 
     /** The slots {@code design}'s pages are bound with; {@link #SLOTS_LOW} for a book without pages. */
-    public static int slots(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
-        Held pages = held(design, type, "pages", materials);
-        return pages == null ? SLOTS_LOW : Math.round(pages.role().axis(pages.part(), "spell_slots"));
+    public static int slots(GearBuild design, GearData data, Map<ResourceLocation, Material> materials) {
+        Held pages = held(design, data, "pages", materials);
+        return pages == null ? SLOTS_LOW : Math.round(pages.axis("spell_slots"));
     }
 
     private static int capacity(Material material, String school, Map<ResourceLocation, Material> materials) {
@@ -162,32 +165,32 @@ public final class MagicGear {
      *
      * @param held the slots the written book really has (never cut below a filled one), or 0 for what the design binds.
      */
-    public static Stats book(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials, int held) {
+    public static Stats book(GearBuild design, GearData data, Map<ResourceLocation, Material> materials, int held) {
         Map<String, Double> shares = new LinkedHashMap<>();
         double mana = 0, pool = 0;
-        int slots = held > 0 ? held : slots(design, type, materials), most = SLOTS_LOW;
-        Held cover = held(design, type, "cover", materials);
+        int slots = held > 0 ? held : slots(design, data, materials), most = SLOTS_LOW;
+        Held cover = held(design, data, "cover", materials);
         if (cover != null) {
             schools(cover.material(), 1, shares, materials);
             mana += MANA_BASE + MANA_PER_POINT * AttunementField.manaCapacity(cover.material(), materials);
             mana += trades(cover, shares);
         }
-        Held pages = held(design, type, "pages", materials);
+        Held pages = held(design, data, "pages", materials);
         if (pages != null) {
             most = mostSlots(pages.material(), materials);
             pool = Math.max(0, most - slots) * SLOT_POWER + pages.param("spell_power", 0);
             mana += trades(pages, shares);
         }
-        Held clasp = held(design, type, "clasp", materials);
+        Held clasp = held(design, data, "clasp", materials);
         if (clasp != null) {
             add(shares, MANA_REGEN, AttunementField.manaFlow(clasp.material(), materials) * REGEN_PER_FLOW);
             mana += trades(clasp, shares);
         }
-        Held ribbons = held(design, type, "ribbons", materials);
+        Held ribbons = held(design, data, "ribbons", materials);
         if (ribbons != null)
             mana += trades(ribbons, shares);
         String focus = null;
-        Held inlay = held(design, type, "inlay", materials);
+        Held inlay = held(design, data, "inlay", materials);
         if (inlay != null && pool > 0) {
             focus = bestSchool(inlay.material(), materials);
             for (String school : SCHOOLS)
@@ -199,12 +202,12 @@ public final class MagicGear {
     }
 
     /** A casting staff: rod, focus, grip and butt. {@code mass} is the whole staff's, which is its blow. */
-    public static Stats staff(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials, double mass) {
+    public static Stats staff(GearBuild design, GearData data, Map<ResourceLocation, Material> materials, double mass) {
         Map<String, Double> shares = new LinkedHashMap<>();
         double mana = 0, damage = Math.min(DAMAGE_MAX, DAMAGE_BASE + DAMAGE_PER_MU * mass), swing = SWING, reach = 0, length = LENGTH_NOMINAL;
-        Held rod = held(design, type, "rod", materials);
+        Held rod = held(design, data, "rod", materials);
         if (rod != null)
-            length = rod.role().axis(rod.part(), "length");
+            length = rod.axis("length");
         double over = length - LENGTH_NOMINAL;
         Map<String, Double> lent = new LinkedHashMap<>();
         if (rod != null) {
@@ -213,16 +216,16 @@ public final class MagicGear {
             add(shares, CAST_TIME, -over * CAST_PER_CM);
             reach = over * REACH_PER_CM;
         }
-        Held focus = held(design, type, "focus", materials);
+        Held focus = held(design, data, "focus", materials);
         if (focus != null) {
             // The core is what the school goes through; the frame only holds it.
-            Material core = ModularBake.slotMaterial(focus.role(), focus.part(), "core", materials);
+            Material core = ModularBake.slotMaterial(focus.socket(), focus.part(), "core", materials);
             schools(core != null ? core : focus.material(), focus.param("school_scale", 1), lent, materials);
             mana += trades(focus, shares);
             damage += focus.param("damage", 0);
         }
         lent.forEach((school, amount) -> add(shares, school, amount * (1 + over * POWER_PER_CM)));
-        Held butt = held(design, type, "butt", materials);
+        Held butt = held(design, data, "butt", materials);
         if (butt != null) {
             mana += trades(butt, shares);
             damage += butt.param("damage", 0);

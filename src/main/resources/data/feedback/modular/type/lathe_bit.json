@@ -1,0 +1,33 @@
+{
+  "behaviour": "head",
+  "school": "materials:1",
+  "sockets": {
+    "bit": {
+      "wants": "lathe_blank",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "strike_st",
+        "hardness",
+        "head.wear",
+        "edge_toughness",
+        "durability",
+        "mass",
+        "corrosion"
+      ]
+    },
+    "strike": 15.0,
+    "wear_litres": 0.05,
+    "primary": "bit",
+    "blueprint": true,
+    "defaults": {
+      "bit": "feedback:iron"
+    }
+  }
+}

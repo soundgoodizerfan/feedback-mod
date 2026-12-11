@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -82,7 +83,7 @@ public class ReloadingPressBlockEntity extends BlockEntity implements Container,
         // A fuse is a part made at the part bench: its kind and its delay are what the part was built as.
         if (slot == FUSE)
             return stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem
-                    && stack.has(FDataComponents.MADE_OF.get())
+                    && stack.has(FModular.FILL.get())
                     && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equals("charge_fuse");
         var found = located(materials, stack);
         if (found.isEmpty())
@@ -202,9 +203,9 @@ public class ReloadingPressBlockEntity extends BlockEntity implements Container,
                 : java.util.Optional.of(located(materials, slots.get(CORE)).get().id());
         java.util.Optional<Cartridge.Fuse> fuse = java.util.Optional.empty();
         if (!slots.get(FUSE).isEmpty()) {
-            var made = slots.get(FUSE).get(FDataComponents.MADE_OF.get());
+            var made = slots.get(FUSE).get(FModular.FILL.get());
             fuse = java.util.Optional.of(new Cartridge.Fuse(Cartridge.Kind.of(made.variant()),
-                    Math.round(made.measures().axes().getOrDefault("ticks", (float) GunTuning.DEMO_FUSE_TICKS))));
+                    Math.round(made.axis("ticks", (float) GunTuning.DEMO_FUSE_TICKS))));
         }
         Cartridge cartridge = new Cartridge(boreMm, rocket ? bullet.get().id() : cas.get().id(), charges, bullet.get().id(), payload, shot, shape, core, vial, seed, fuse, rocket);
         // No powder in either charge slot: a shell, for a launcher's seat to drive. The press seats what it is given and does not ask whether a gun will fire it.
