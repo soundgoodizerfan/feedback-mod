@@ -10,22 +10,27 @@ feedback:blueprint_table
 
 ## Drawing
 
-Right-click the table to open the board. The item is drawn as a **diagram**: a tree of part boxes that starts at the item's main part, each part hanging off the part it attaches to. Drag to pan and use the wheel to zoom. The tab on the board's left edge opens a turning preview of the item, which, like the picture in a blueprint's tooltip, shows armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) on a figure with your skin; for an accessory the view is framed on the part of the body that wears it.
+Right-click the table to open the board. The window is 496 by 338 pixels and has four areas:
+
+- The **spine** down the left lists the sockets of the drawing: the parts drawn, then the parts that could still be added as **+** rows.
+- The **canvas** in the centre shows the parts as an exploded drawing. Drag to pan and use the wheel to zoom.
+- The **focus card** at the right opens while a part is selected.
+- The **figures strip** under the drawing is always visible ([Reading the figures](#reading-the-figures)).
 
 ### Choosing a type
 
-Pick a type (pickaxe, chestplate, bow and so on) from the row of icons across the top. The wheel scrolls the row. The search button opens the full list under headings (Tools, Weapons, Wearables, Technology) with a search box. Some types need a [treatise](#treatises).
+A fresh sheet opens on the **type picker**, a grid over the whole window with a tile for every type you can draw (pickaxe, chestplate, bow and so on), under category headings (Tools, Weapons, Wearables, Technology). The search box narrows the grid by name. Click a tile to start that drawing. The **Types** button at the top left brings the picker back. Some types need a [treatise](#treatises).
 
 ### Adding parts
 
 - **Required parts.** A type prints only when every part it cannot be made without is drawn. A type lists its sockets: how many of each part it takes and which are optional. A gun needs a receiver, a barrel, a trigger and a grip; a hafted tool needs a head, a handle and a binding. A hammer head, which a machine takes, prints on its own. The list beside the figures names what is missing.
-- **Optional parts** are the dashed **+** slots (a tip, a guard). Click one to add the part, and use the **x** on a part's box to take it off. The parts drawn decide which others the type can take, and the number of handles sets how long the haft is ([Tools and Weapons](Tools_and_Weapons.md#what-the-parts-do)).
+- **Optional parts** (a tip, a guard) are **+** rows on the spine. Click one to add the part. The parts drawn decide which others the type can take, and the number of handles sets how long the haft is ([Tools and Weapons](Tools_and_Weapons.md#what-the-parts-do)).
 - **Gun attachments** hang on the part they fit. A part that can take one wears a **+**: click it to fan the attachments out round the part, and click empty canvas to close the fan. An attachment that clashes with a fitted one is grayed out. Attachments can hang on other attachments, such as a reticle on a sight.
-- **Swapping.** Where another part could stand in for the selected one, the part's title row has a **To** button naming that part (a gun's slide shows **To bolt**). A shape a slot does not allow is not offered: the flintlock's lock offers only the flintlock lock. The chosen material carries over if the new part accepts it.
+- **Swapping.** Where another part could stand in for the selected one, the focus card's title row has a **To** button naming that part (a gun's slide shows **To bolt**). A shape a slot does not allow is not offered: the flintlock's lock offers only the flintlock lock. The chosen material carries over if the new part accepts it.
 
-### Shape and material
+### Focus card
 
-Click a part to select it; click bare canvas to let go of it. Its panel has a **Shape** tab and a **Material** tab.
+Click a part on the canvas or a row on the spine to select it; click bare canvas to let go of it. The focus card has a **Shape** tab and a **Material** tab.
 
 **Shape**
 
@@ -33,15 +38,22 @@ Click a part to select it; click bare canvas to let go of it. Its panel has a **
 - The list has one row per variant (a rapier blade, a hatchet head). Click a row to draw it; hover one for its description and the figures it would give.
 - The drawn variant's row is open, with its description and the part's **< >** steppers: count, edge and measures such as length, head size or bore. A measure that has bands leads its row with the band word and the value, such as 'Crown: Tall (20 cm)'. A part with more than three measures shows three and scrolls the rest. A gun barrel's bore steps 1 mm at a time from 5 to 20 mm.
 - Right-click in the list to shut the open row; right-click again, or click a variant, to open one.
+- A **dimension line** above the selected part has a handle. Drag it to step the part's main axis (a blade's length, a barrel's bore).
 
 **Material**
 
 - The **search box** matches a material's name, kind and traits.
 - The grid lists only materials the part can be made from in the drawn variant. Hover a swatch for the material's name, kind and the six or fewer figures that change most (green arrow for a gain, red for a loss). A material the part cannot take says so in red.
-- Hovering a part's role in the diagram shows **Takes:** (the shapes) and **Needs:** (the properties); hold `Shift` for the thresholds. See [What a Part Slot Takes](What_a_Part_Slot_Takes.md).
+- Hovering a part's role on the canvas shows **Takes:** (the shapes) and **Needs:** (the properties); hold `Shift` for the thresholds. See [What a Part Slot Takes](What_a_Part_Slot_Takes.md).
 - A part made of several materials has a slot picker or **material stepper** for each slot you choose; see [Composed Parts](Composed_Parts.md).
 
 You can also click a part while carrying a material item to paint it, or put an item in the **sample slot** to set the selected part's material once.
+
+### Assemble
+
+The **Assemble** toggle at the top right of the canvas replaces the drawing with the finished item, spinning. Drag to turn it. Like the picture in a blueprint's tooltip, it shows armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) on a figure with your skin; for an accessory the view is framed on the part of the body that wears it. Turn it off to return to the drawing.
+
+Selecting, staging and rejecting a part play short sounds and small motions on the board.
 
 ### Links
 
@@ -49,7 +61,7 @@ Parts that touch are joined by a link colored by how tight the joint is: thick a
 
 ## Reading the figures
 
-The figures for the drawn type are one scrolling list of bars, with the selected part's own figures first. Words, ranks and yes/no figures are text rows at the end. Qualities the design earns sit along the bottom edge. [Blueprint Figures](Blueprint_Figures.md) lists what each type shows.
+The figures for the drawn type are a slim strip of bars under the drawing, laid out in columns, with the selected part's own figures first. Words, ranks and yes/no figures are text rows at the end. Qualities the design earns sit along the bottom edge. [Blueprint Figures](Blueprint_Figures.md) lists what each type shows.
 
 A name beside the type's name appears when the drawing is a recognized build, such as a cuirass, a rapier or a pump shotgun ([Designations](Designations.md)).
 
@@ -59,7 +71,7 @@ A name beside the type's name appears when the drawing is a recognized build, su
 | Hold `Shift` | Exact figures with units. |
 | Hover a row | The full line, with the parts that moved it lit. The **mass** bar also says what it counts. |
 | Hover a swatch, a variant, or a part while carrying a material | Preview of the change. A swatch also puts a ghost mark on each row. |
-| Click a row | Sorts the material swatches by that figure for the whole design: highest first, then lowest first, then off. Dimmed rows do not sort, and neither do part sizes. |
+| Click a row | Sorts the material swatches by that figure for the whole design: highest first, then lowest first, then off. The sort lists only the figures that the selected part changes; other rows are dimmed and do not sort, and neither do part sizes. |
 | **Pin** | Keeps the draft, up to three, each with its own colored mark on every row. Click a pinned draft to open it; `Shift`-click to drop it. |
 
 Drawn figures leave out heat and forging flaws and need no instrument. A finished piece's figures are [printed on it](Instruments.md#printing-a-reading) with instruments.
