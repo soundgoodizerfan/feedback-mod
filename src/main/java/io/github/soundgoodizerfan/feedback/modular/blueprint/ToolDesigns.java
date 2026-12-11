@@ -113,7 +113,8 @@ public final class ToolDesigns {
         if (!shaped(socket))
             return List.of();
         List<PartBenchShaping.Option> out = new ArrayList<>();
-        PartBenchShaping.options(types).stream().filter(o -> socket.wants().answeredBy(o.part())).forEach(out::add);
+        PartBenchShaping.options(types).stream().filter(o -> socket.wants().answeredBy(o.part())
+                && (socket.variants().isEmpty() || socket.variants().contains(o.variant().name()))).forEach(out::add);
         return out;
     }
 
@@ -273,7 +274,9 @@ public final class ToolDesigns {
             if (FormShape.fitsAny(p.getValue().stockFills().get().forms(), material.form())) {
                 GearPart part = p.getValue();
                 String variant = part.variants().isEmpty() ? "" : part.variants().get(0).name();
-                return new GearBuild.Fill(p.getKey(), variant, slots(part, material.id()), material.form(), count, Map.of(), 1f, 0);
+                // never less than one part's worth of stock, and whole parts' worth: what the table reads back as this part
+                int need = part.stockFills().get().count();
+                return new GearBuild.Fill(p.getKey(), variant, slots(part, material.id()), material.form(), need * Math.max(1, (count + need - 1) / need), Map.of(), 1f, 0);
             }
         return GearBuild.Fill.stock(material.id(), material.form(), count);
     }
@@ -559,12 +562,15 @@ public final class ToolDesigns {
                 // A type whose defaults do not cover its required sockets just has no starter (it is not handed out bare).
                 starter(id, data, materials).filter(d -> make(d, types, materials).isEmpty()).ifPresent(d ->
                         out.add(id + "'s starter build is not read back as " + id + " by the Tool Table: " + d.sockets().keySet()));
-                // shortcut: only the required sockets are drawn; the old audit also tried every combination of optional ones.
-                Optional<GearBuild> d = plain(id, types, counts(type, Set.of()), false, materials);
+                // shortcut: only the required sockets and the extras the type names a default for (a belt's buckle, which a plain band needs) are drawn;
+                // the old audit also tried every combination of optional ones.
+                Set<String> extras = type.carried().has("defaults") ? type.carried().getAsJsonObject("defaults").keySet() : Set.of();
+                Map<String, Integer> drawnCounts = counts(type, extras);
+                Optional<GearBuild> d = plain(id, types, drawnCounts, false, materials);
                 if (d.isEmpty())
-                    out.add(id + " " + counts(type, Set.of()) + " cannot be drawn: some socket has no material or no shape");
+                    out.add(id + " " + drawnCounts + " cannot be drawn: some socket has no material or no shape");
                 else if (make(d.get(), types, materials).isEmpty())
-                    out.add(id + " " + counts(type, Set.of()) + " is drawn but the Tool Table does not read it back as " + id);
+                    out.add(id + " " + drawnCounts + " is drawn but the Tool Table does not read it back as " + id);
             }
             return out;
         } finally {
