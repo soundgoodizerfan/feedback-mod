@@ -128,10 +128,10 @@ public record RobotSpec(float mass, float speed, float headSt, String sensor, St
 
     // --- what the brain decides ---------------------------------------------------------------------------
 
-    /** Cards its program may hold: a small base with no brain, more for each element on the circuit, never over the Controller ceiling. */
-    public int cards() {
-        return Math.min(io.github.soundgoodizerfan.feedback.control.program.ControllerLimits.MAX.nodes(),
-                RobotTuning.CARDS_BASE + RobotTuning.CARDS_PER_ELEMENT * Math.max(0, brain.elements()));
+    /** Instructions its program may hold: a small base with no brain, more for each element on the circuit, never over the Controller ceiling. */
+    public int programSize() {
+        return Math.min(io.github.soundgoodizerfan.feedback.control.controller.ControllerCore.MAX_PROGRAM_SIZE,
+                RobotTuning.PROGRAM_BASE + RobotTuning.PROGRAM_PER_ELEMENT * Math.max(0, brain.elements()));
     }
 
     /** A sense reach (blocks) lengthened by the brain's gain; the base with none. */

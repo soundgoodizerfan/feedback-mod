@@ -8,8 +8,9 @@ import io.github.soundgoodizerfan.feedback.registry.FItems;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * A toothed escape wheel fitted to a Controller: lets Delay cards run a typed tick count instead
- * of only the named lengths. One per Controller; stateless, the holder persists a flag.
+ * A toothed escape wheel fitted to a mechanical Controller: a steadier clock, so its program does
+ * {@code ControlTuning.ESCAPEMENT_OPS} instructions a tick instead of {@code MECHANICAL_OPS}. One per
+ * Controller; stateless, the holder persists a flag.
  */
 public class EscapementFitting implements UpgradeFitting {
 

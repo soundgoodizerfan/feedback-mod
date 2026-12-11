@@ -7,7 +7,6 @@ import java.util.Comparator;
 import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.control.ControlTuning;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramGraph;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -15,7 +14,7 @@ import net.minecraft.world.level.Level;
 /**
  * Endernet layer 3, addressable packets. A Computer with an endernet upgrade is a {@link Node}: it has a {@code channel} and an {@code address}
  * (both numbers tuned in the Network app; address 0 is none and a node with none neither sends nor is listed). A node sends a MESSAGE (short
- * text) or a FILE (a program, up to {@link ControlTuning#FILE_MAX_NODES} nodes) to one row of its directory: the live nodes on its channel in
+ * text) or a FILE (a program, up to {@link ControlTuning#FILE_TEXT_MAX} characters) to one row of its directory: the live nodes on its channel in
  * its dimension. Everything is checked here, on the server; a client names only a row and the row's key.
  *
  * <p>Cost, all deterministic: {@code signals = max(1, ceil(bytes / PACKET_BYTES_PER_SIGNAL))}, each taken from the channel's shared bandwidth
@@ -61,7 +60,7 @@ public final class Packets {
         boolean deliver(Mail mail);
 
         /** Lands {@code program} on a blank soft medium in a drive bay; false when there is none. */
-        boolean land(ProgramGraph program);
+        boolean land(String program);
 
         /** A line in this node's console. */
         void note(String key, String arg);
@@ -114,15 +113,15 @@ public final class Packets {
         return send(from, index, key, body, null);
     }
 
-    public static Result sendFile(Node from, int index, int key, ProgramGraph file) {
-        if (file == null || file.nodes().isEmpty())
+    public static Result sendFile(Node from, int index, int key, String file) {
+        if (file == null || file.isEmpty())
             return Result.EMPTY;
-        if (file.nodes().size() > ControlTuning.FILE_MAX_NODES)
+        if (file.length() > ControlTuning.FILE_TEXT_MAX)
             return Result.TOO_BIG;
         return send(from, index, key, "", file);
     }
 
-    private static Result send(Node from, int index, int key, String text, ProgramGraph file) {
+    private static Result send(Node from, int index, int key, String text, String file) {
         if (from.address() <= 0)
             return Result.NO_ADDRESS;
         Endernet.End far = Endernet.partner(from).orElse(null);
@@ -139,7 +138,7 @@ public final class Packets {
             }
         if (to == null)
             return Result.NO_ROW;
-        int bytes = file == null ? text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length : file.nodes().size() * ControlTuning.FILE_BYTES_PER_NODE;
+        int bytes = file == null ? text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length : file.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
         int signals = Math.max(1, (bytes + ControlTuning.PACKET_BYTES_PER_SIGNAL - 1) / ControlTuning.PACKET_BYTES_PER_SIGNAL);
         Level level = from.getNodeLevel();
         if (!EndernetBand.take(level, from.channel(), signals))
@@ -152,14 +151,14 @@ public final class Packets {
         if (file != null) {
             if (!to.land(file))
                 return Result.LOST_NO_ROOM;
-            String label = file.nodes().size() + "";
+            String label = file.lines().count() + "";
             if (!to.deliver(new Mail(now, from.address(), to.address(), false, true, label)))
                 return Result.LOST_FULL;
         } else if (!to.deliver(new Mail(now, from.address(), to.address(), false, false, text)))
             return Result.LOST_FULL;
         for (Node other : nodes(from))
             if (other != to)
-                other.deliver(new Mail(now, from.address(), to.address(), true, file != null, file == null ? text : String.valueOf(file.nodes().size())));
+                other.deliver(new Mail(now, from.address(), to.address(), true, file != null, file == null ? text : String.valueOf(file.lines().count())));
         return Result.SENT;
     }
 }

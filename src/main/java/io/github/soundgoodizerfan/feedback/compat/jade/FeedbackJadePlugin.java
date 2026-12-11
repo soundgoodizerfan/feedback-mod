@@ -40,6 +40,7 @@ public class FeedbackJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(FoodServerData.INSTANCE, net.minecraft.world.level.block.entity.BlockEntity.class);
         registration.registerBlockDataProvider(WearingServerData.INSTANCE, net.minecraft.world.level.block.entity.BlockEntity.class);
         registration.registerBlockDataProvider(XpServerData.INSTANCE, net.minecraft.world.level.block.entity.BlockEntity.class);
+        registration.registerBlockDataProvider(ProgramServerData.INSTANCE, net.minecraft.world.level.block.entity.BlockEntity.class);
         registration.registerBlockDataProvider(DowseServerData.INSTANCE, net.minecraft.world.level.block.entity.BlockEntity.class);
         registration.registerBlockDataProvider(ArcServerData.INSTANCE, io.github.soundgoodizerfan.feedback.machine.arc.ArcHeadBlockEntity.class);
         registration.registerBlockDataProvider(PreheatServerData.INSTANCE, io.github.soundgoodizerfan.feedback.machine.induction.PreheatCoilBlockEntity.class);
@@ -92,6 +93,7 @@ public class FeedbackJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(GlowGlassComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(ProbeComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(XpComponent.INSTANCE, Block.class);
+        registration.registerBlockComponent(ProgramComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(AirComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(AttuneComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(PenComponent.INSTANCE, Block.class);

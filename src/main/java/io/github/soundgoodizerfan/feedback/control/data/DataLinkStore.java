@@ -29,12 +29,17 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 public final class DataLinkStore extends SavedData {
 
-    private static final String NAME = "feedback_data_links", LINKS = "Links", NODE = "Node", TO = "To", COLORS = "Colors", COLOR = "C";
+    private static final String NAME = "feedback_data_links", LINKS = "Links", NODE = "Node", TO = "To", COLORS = "Colors", COLOR = "C",
+            NAMES = "Names", TAGGED = "Tagged", NAME_TEXT = "N", NAME_AUTO = "A";
 
     private final Map<DataNodeRef, Set<DataNodeRef>> links = new HashMap<>();
     private final Map<Long, Set<DataNodeRef>> byChunk = new HashMap<>();
     /** Link colors: a Controller's ref, then each node bound to it and the color it was given. */
     private final Map<DataNodeRef, Map<DataNodeRef, Integer>> colors = new HashMap<>();
+    /** Link names: a controller's ref, then each node it reaches and what it calls it. Server only. */
+    private final Map<DataNodeRef, Map<DataNodeRef, Named>> names = new HashMap<>();
+    /** Names Name Tags gave devices. Server only. */
+    private final Map<DataNodeRef, String> tagged = new HashMap<>();
 
     /** The client's mirror, filled by {@link DataLinksPayload}; one level at a time on a client. */
     private static final DataLinkStore CLIENT = new DataLinkStore();
@@ -125,6 +130,9 @@ public final class DataLinkStore extends SavedData {
     private void drop(DataNodeRef key) {
         links.remove(key);
         colors.remove(key);
+        names.remove(key);
+        tagged.remove(key);
+        names.values().forEach(m -> m.remove(key));
         Set<DataNodeRef> chunk = byChunk.get(new ChunkPos(key.pos()).toLong());
         if (chunk != null) {
             chunk.remove(key);
@@ -183,8 +191,22 @@ public final class DataLinkStore extends SavedData {
             any |= !key.equals(entry.getKey());
             recoloured.put(key, tints);
         }
+        Map<DataNodeRef, Map<DataNodeRef, Named>> renamed = new HashMap<>();
+        for (Map.Entry<DataNodeRef, Map<DataNodeRef, Named>> entry : store.names.entrySet()) {
+            Map<DataNodeRef, Named> mine = new HashMap<>();
+            entry.getValue().forEach((n, name) -> mine.put(follow(n, moves), name));
+            DataNodeRef key = follow(entry.getKey(), moves);
+            any |= !key.equals(entry.getKey());
+            renamed.put(key, mine);
+        }
+        Map<DataNodeRef, String> retagged = new HashMap<>();
+        store.tagged.forEach((n, name) -> retagged.put(follow(n, moves), name));
         if (!any)
             return;
+        store.names.clear();
+        store.names.putAll(renamed);
+        store.tagged.clear();
+        store.tagged.putAll(retagged);
         store.colors.clear();
         store.colors.putAll(recoloured);
         store.links.clear();
@@ -248,6 +270,61 @@ public final class DataLinkStore extends SavedData {
             changed(level, a);
             changed(level, b);
         }
+    }
+
+    // --- names (Feedtape's link("name"); spec §12) -------------------------------------------------
+
+    /** A controller's name for a node: given by the player ({@code auto} false) or made when first seen. */
+    private record Named(String text, boolean auto) {
+    }
+
+    /**
+     * What {@code controller} calls {@code node}: the player's name for it there, else the name a Name Tag gave the device, else
+     * the name made when the controller first saw it ({@code kind_N}, the node's first data kind or block, numbered from 1).
+     * Names belong to the controller: two controllers may call one damper differently. Server only.
+     */
+    public static String nameOf(ServerLevel level, DataNodeRef controller, DataNodeRef node, String kind) {
+        DataLinkStore store = of(level);
+        Map<DataNodeRef, Named> mine = store.names.computeIfAbsent(controller, c -> new HashMap<>());
+        Named named = mine.get(node);
+        if (named != null && !named.auto)
+            return named.text;
+        String tag = store.tagged.get(node);
+        if (tag != null)
+            return tag;
+        if (named != null)
+            return named.text;
+        java.util.Set<String> taken = new HashSet<>();
+        mine.values().forEach(n -> taken.add(n.text));
+        int i = 1;
+        while (taken.contains(kind + "_" + i))
+            i++;
+        mine.put(node, new Named(kind + "_" + i, true));
+        store.setDirty();
+        return kind + "_" + i;
+    }
+
+    /** The player renames {@code controller}'s link to {@code node}; a blank name gives back the made one. */
+    public static void rename(ServerLevel level, DataNodeRef controller, DataNodeRef node, String name) {
+        DataLinkStore store = of(level);
+        Map<DataNodeRef, Named> mine = store.names.computeIfAbsent(controller, c -> new HashMap<>());
+        if (name.isBlank())
+            mine.remove(node);
+        else
+            mine.put(node, new Named(name.strip(), false));
+        store.setDirty();
+        epoch++;
+    }
+
+    /** A Name Tag used on a device: every controller that has not named it itself calls it this. Blank clears it. */
+    public static void tag(ServerLevel level, DataNodeRef node, String name) {
+        DataLinkStore store = of(level);
+        if (name.isBlank())
+            store.tagged.remove(node);
+        else
+            store.tagged.put(node, name.strip());
+        store.setDirty();
+        epoch++;
     }
 
     /** Client: the color some Controller gave its link to {@code node} (for tinting the node), or -1. */
@@ -321,6 +398,25 @@ public final class DataLinkStore extends SavedData {
                 tinted.add(one);
             }
         tag.put(COLORS, tinted);
+        ListTag named = new ListTag();
+        for (Map.Entry<DataNodeRef, Map<DataNodeRef, Named>> entry : names.entrySet())
+            for (Map.Entry<DataNodeRef, Named> name : entry.getValue().entrySet()) {
+                CompoundTag one = new CompoundTag();
+                one.put(NODE, entry.getKey().toTag());
+                one.put(TO, name.getKey().toTag());
+                one.putString(NAME_TEXT, name.getValue().text);
+                one.putBoolean(NAME_AUTO, name.getValue().auto);
+                named.add(one);
+            }
+        tag.put(NAMES, named);
+        ListTag tags = new ListTag();
+        for (Map.Entry<DataNodeRef, String> entry : tagged.entrySet()) {
+            CompoundTag one = new CompoundTag();
+            one.put(NODE, entry.getKey().toTag());
+            one.putString(NAME_TEXT, entry.getValue());
+            tags.add(one);
+        }
+        tag.put(TAGGED, tags);
         return tag;
     }
 
@@ -339,6 +435,15 @@ public final class DataLinkStore extends SavedData {
             CompoundTag one = (CompoundTag) t;
             store.colors.computeIfAbsent(DataNodeRef.fromTag(one.getCompound(NODE)), c -> new HashMap<>())
                     .put(DataNodeRef.fromTag(one.getCompound(TO)), one.getInt(COLOR));
+        }
+        for (Tag t : tag.getList(NAMES, Tag.TAG_COMPOUND)) {
+            CompoundTag one = (CompoundTag) t;
+            store.names.computeIfAbsent(DataNodeRef.fromTag(one.getCompound(NODE)), c -> new HashMap<>())
+                    .put(DataNodeRef.fromTag(one.getCompound(TO)), new Named(one.getString(NAME_TEXT), one.getBoolean(NAME_AUTO)));
+        }
+        for (Tag t : tag.getList(TAGGED, Tag.TAG_COMPOUND)) {
+            CompoundTag one = (CompoundTag) t;
+            store.tagged.put(DataNodeRef.fromTag(one.getCompound(NODE)), one.getString(NAME_TEXT));
         }
         return store;
     }

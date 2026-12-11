@@ -46,12 +46,6 @@ public final class ControlTuning {
     /** A Controller's flat draw while turning -- reading and switching costs a little Su. */
     public static final Su CONTROLLER_LOAD_SU = new Su(2f);
 
-    /**
-     * A printed card's node cap. Not tuned to anything yet -- same honesty as
-     * {@code DataNode.getMaxNodeLinks()}'s own comment.
-     */
-    public static final int CONTROLLER_MAX_NODES = 16;
-
     /** Files a Computer's internal disk holds. Invented. */
     public static final int INTERNAL_DISK_FILES = 16;
 
@@ -70,35 +64,25 @@ public final class ControlTuning {
     /** Data nodes one Card Rack lets a Controller bind. Invented. */
     public static final int CARD_RACK_LINKS = 4;
 
-    /** Variables a bare Controller can declare. Invented; a Memory Drum adds {@link #MEMORY_DRUM_VARIABLES}. */
-    public static final int CONTROLLER_BASE_VARIABLES = 4;
+    // --- Feedtape capacity (spec §12, author 2026-12-10) ---------------------------------------
 
-    /** Variables one Memory Drum adds. Invented. */
-    public static final int MEMORY_DRUM_VARIABLES = 4;
+    /** Memory cells of a bare host, and what each Memory Drum adds; Memory Drums one host takes. */
+    public static final int MEMORY_BASE_CELLS = 64, MEMORY_DRUM_CELLS = 64, MEMORY_DRUM_MAX = 3;
 
-    /** Memory Drums one Controller takes. Invented. */
-    public static final int MEMORY_DRUM_MAX = 3;
+    /** Cells each point of a fitted circuit's memory figure adds (a sculk lattice, a memory board). */
+    public static final int CIRCUIT_MEMORY_CELLS = 32;
 
-    /** Cards one Card Rack adds to the node cap. Invented. */
-    public static final int CARD_RACK_NODES = 8;
+    /** Program size in IR instructions: a bare host, and what each Card Rack adds; Card Racks one host takes. */
+    public static final int PROGRAM_BASE_OPS = 256, CARD_RACK_OPS = 256, CARD_RACK_MAX = 3;
 
-    /** Card Racks one Controller takes. Invented. */
-    public static final int CARD_RACK_MAX = 3;
+    /** Work a tick on an electric host: its circuit's clock rate (steps a second) times this. */
+    public static final int OPS_PER_CLOCK_STEP = 5;
 
-    /** The named delay lengths in ticks: 1 s, 5 s, 30 s, 2 min, 10 min. Invented; any Controller offers these. */
-    public static final int[] DELAY_NAMED_TICKS = {20, 100, 600, 2400, 12000};
+    /** Work a tick on the mechanical Controller: bare, and with an Escapement keeping its time. */
+    public static final int MECHANICAL_OPS = 10, ESCAPEMENT_OPS = 20;
 
-    /** Shortest typed delay, in ticks (1 s); needs an Escapement. Invented. */
-    public static final int DELAY_TYPED_MIN_TICKS = 20;
-
-    /** Longest delay a card may carry, in ticks (1 h). Invented. */
-    public static final int DELAY_MAX_TICKS = 72000;
-
-    /** Change events a Delay card remembers; a fuller ring forgets the oldest. Invented. */
-    public static final int DELAY_HISTORY_EVENTS = 32;
-
-    /** Longest variable name, in characters. Invented. */
-    public static final int VARIABLE_NAME_MAX = 12;
+    /** How often a watched reading is published, in ticks: most quantities, electrical ones, temperature through a thermowell. */
+    public static final int PUBLISH_TICKS = 4, PUBLISH_TICKS_FAST = 1, PUBLISH_TICKS_SLOW = 10;
 
     /**
      * Placeholder. A host with a circuit slot reads its sensors through the circuit: a quantity (not a two-state reading) is multiplied by
@@ -110,11 +94,11 @@ public final class ControlTuning {
     public static final int CIRCUIT_HEAT_EVERY_TICKS = 5;
 
     /**
-     * Placeholder. A Controller or Computer riding in a vehicle (a Sable body) is an autopilot host: its program holds {@code VEHICLE_CARDS_BASE} cards
-     * with no circuit and {@code VEHICLE_CARDS_PER_ELEMENT} more for each element on the circuit seated in it, as a robot's brain does, never over the
-     * Controller ceiling; a Card Rack adds nothing there.
+     * Placeholder. A Controller or Computer riding in a vehicle (a Sable body) is an autopilot host: its program holds {@code VEHICLE_PROGRAM_BASE}
+     * instructions and {@code VEHICLE_PROGRAM_PER_ELEMENT} more for each element on the circuit seated in it, as a robot's brain does, never over a
+     * fully racked Controller; a Card Rack adds nothing there.
      */
-    public static final int VEHICLE_CARDS_BASE = 6, VEHICLE_CARDS_PER_ELEMENT = 5;
+    public static final int VEHICLE_PROGRAM_BASE = 256, VEHICLE_PROGRAM_PER_ELEMENT = 64;
 
     // --- endernet, layer 1 (entangled pairs); placeholders ---
 
@@ -132,12 +116,12 @@ public final class ControlTuning {
      * on the host's or port's circuit, never over {@code ENDERNET_MAX_CHANNELS}. A channel's bandwidth is one cap shared by everything on it:
      * {@code ENDERNET_CHANNEL_SIGNALS_PER_MIN} signals a minute. An address is a number from 1 to {@code ENDERNET_ADDRESS_MAX} (0 is none).
      * A packet costs one signal per {@code PACKET_BYTES_PER_SIGNAL} bytes (at least one), each paid as any crossing is. A message is cut to
-     * {@code MESSAGE_MAX} characters and a file may hold {@code FILE_MAX_NODES} nodes ({@code FILE_BYTES_PER_NODE} bytes each). An inbox holds
+     * {@code MESSAGE_MAX} characters and a file may hold {@code FILE_TEXT_MAX} characters of program text. An inbox holds
      * {@code INBOX_MAX} mails: a packet to a full one is lost. The directory lists {@code DIRECTORY_MAX} addresses. A bus slot value holds
      * {@code BUS_STALE_TICKS} and is rewritten when it is half that old.
      */
     public static final int ENDERNET_CHANNELS = 1, ENDERNET_MAX_CHANNELS = 16, ENDERNET_ADDRESS_MAX = 99, BUS_SLOTS = 4, BUS_STALE_TICKS = 1200,
-            PACKET_BYTES_PER_SIGNAL = 16, MESSAGE_MAX = 120, FILE_MAX_NODES = 64, FILE_BYTES_PER_NODE = 16, INBOX_MAX = 16, DIRECTORY_MAX = 12;
+            PACKET_BYTES_PER_SIGNAL = 16, MESSAGE_MAX = 120, FILE_TEXT_MAX = 4096, INBOX_MAX = 16, DIRECTORY_MAX = 12;
     public static final float ENDERNET_CHANNEL_SIGNALS_PER_MIN = 1200f;
 
     /** The Network app: hops walked past the far end and entries listed, and how often (ticks) a watching Computer re-lists. */

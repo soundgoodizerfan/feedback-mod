@@ -34,9 +34,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * Timer: a Clutch is a standalone block, not a sided fitting.
  * <p>
  * {@link #links} exists only because the interface requires a set to return -- nothing calls
- * {@code linkTo}/{@code unlink} on a Clutch through the controller feature. A Punch Card's
- * {@code Switch} card carries its own {@link DataNodeRef} directly (see
- * {@code control/program}), so this never needs to be the *other* end of a completed link.
+ * {@code linkTo}/{@code unlink} on a Clutch through the controller feature: the controller holds
+ * the link, so this never needs to be the *other* end of a completed link.
  */
 public class ClutchBlockEntity extends RotationNode implements Switchable, DataNode {
 

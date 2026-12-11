@@ -9,8 +9,8 @@ import io.github.soundgoodizerfan.feedback.registry.FItems;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * A drum of remanent magnetic coating fitted to a Controller: {@code ControlTuning.MEMORY_DRUM_VARIABLES}
- * more variables per drum, up to {@code ControlTuning.MEMORY_DRUM_MAX}. Stateless; the holder persists a count.
+ * A drum of remanent magnetic coating fitted to a Controller: {@code ControlTuning.MEMORY_DRUM_CELLS}
+ * more memory cells per drum, up to {@code ControlTuning.MEMORY_DRUM_MAX}. Stateless; the holder persists a count.
  */
 public class MemoryDrumFitting implements UpgradeFitting {
 

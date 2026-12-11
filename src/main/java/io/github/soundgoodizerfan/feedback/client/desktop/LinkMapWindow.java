@@ -3,9 +3,6 @@
 package io.github.soundgoodizerfan.feedback.client.desktop;
 
 import io.github.soundgoodizerfan.feedback.control.data.DataNodeRef;
-import io.github.soundgoodizerfan.feedback.control.program.ActuatorNode;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramNode;
-import io.github.soundgoodizerfan.feedback.control.program.SensorNode;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 
 import net.minecraft.client.Minecraft;

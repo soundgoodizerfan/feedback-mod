@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
 public record ComputerFile(Kind kind, String name, CompoundTag data) {
 
     public enum Kind {
-        /** What the Programmer makes and a Controller runs: a {@code ProgramGraph}. */
+        /** What the Programmer makes and a Controller runs: a {@code String}. */
         PROGRAM,
         /** An app the desktop runs: the id of a {@code ComputerApps} app. */
         APP,

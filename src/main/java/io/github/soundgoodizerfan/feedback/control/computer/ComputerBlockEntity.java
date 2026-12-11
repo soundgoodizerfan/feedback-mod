@@ -40,7 +40,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ComputerBlockEntity extends ElectricNode implements ControllerHost, ProgrammerProvider, net.minecraft.world.MenuProvider,
         io.github.soundgoodizerfan.feedback.control.endernet.Packets.Node {
 
-    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> takesMedium(stack) && !ComputerApps.isApp(stack)).withCircuitSlot(true).builtInCircuit().withEndernet().withUsb().cardCap(this::vehicleCap);
+    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> takesMedium(stack) && !ComputerApps.isApp(stack)).withCircuitSlot(true).builtInCircuit().withEndernet().withUsb().sizeCap(this::vehicleCap);
     private final EmbeddedProgrammer programmer = new EmbeddedProgrammer(this, this::takesMedium);
     private final ComputerBays bays = new ComputerBays(this::setChanged, this::takesMedium);
 
@@ -57,10 +57,11 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     private java.util.UUID editorOwner;
     /** Open desktops; the block entity pushes a fresh state to clients every half second while any is. */
     private int watchers;
-    /** The running program's last sensor readings, as the server sent them; for the monitor. */
-    private float[] readings = new float[0];
-    /** Per sensor card, as the server sent it: no bound node matches the card's request. */
-    private boolean[] unmatched = new boolean[0];
+    /** The running program's top-level variables as text, and its messages, as the server sent them; for the monitor. */
+    private java.util.Map<String, String> globals = java.util.Map.of();
+    private java.util.List<io.github.soundgoodizerfan.feedback.control.feedtape.Runtime.Line> lines = java.util.List.of();
+    /** What the program calls each link, as the server sent it; for the Links window. */
+    private java.util.Map<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef, String> linkNames = java.util.Map.of();
     /** Whether the cable was delivering at the last push; for the desktop's power lamp (the client does not simulate it). */
     private boolean poweredSeen;
     private ComputerSettings settings = ComputerSettings.DEFAULT;
@@ -195,8 +196,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     public void erase(int drive, ServerPlayer player) {
         if (drive < 0 || drive >= ComputerBays.SIZE || bays.getItem(drive).isEmpty() || ComputerApps.isApp(bays.getItem(drive)))
             return;
-        bays.getItem(drive).set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH,
-                io.github.soundgoodizerfan.feedback.control.program.ProgramGraph.EMPTY);
+        bays.getItem(drive).remove(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get());
         bays.setChanged();
         log("erase", String.valueOf((char) ('A' + drive)));
     }
@@ -204,22 +204,18 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     /** Whether bay {@code drive} holds a program medium with something written on it. */
     private boolean copyable(int drive) {
         return drive >= 0 && drive < ComputerBays.SIZE && !bays.getItem(drive).isEmpty() && !ComputerApps.isApp(bays.getItem(drive))
-                && !bays.getItem(drive).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH,
-                        io.github.soundgoodizerfan.feedback.control.program.ProgramGraph.EMPTY).nodes().isEmpty();
+                && !bays.getItem(drive).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "").isEmpty();
     }
 
     /** A lone Floppy or USB drive with nothing on it. */
     private static boolean blank(ItemStack target) {
-        return target.getCount() == 1 && target.is(FTags.SOFT_CARDS) && !ComputerApps.isApp(target) && target.getOrDefault(
-                io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH,
-                io.github.soundgoodizerfan.feedback.control.program.ProgramGraph.EMPTY).nodes().isEmpty();
+        return target.getCount() == 1 && target.is(FTags.SOFT_CARDS) && !ComputerApps.isApp(target) && target.getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "").isEmpty();
     }
 
     private void write(int source, int target) {
-        var graph = bays.getItem(source).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH,
-                io.github.soundgoodizerfan.feedback.control.program.ProgramGraph.EMPTY);
+        var graph = bays.getItem(source).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "");
         ItemStack medium = bays.getItem(target);
-        medium.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH, graph);
+        medium.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), graph);
         // as a printed card: one of a kind
         medium.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 1);
         bays.setChanged();
@@ -240,12 +236,16 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         return bays;
     }
 
-    public boolean[] unmatched() {
-        return unmatched;
+    public java.util.Map<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef, String> linkNames() {
+        return linkNames;
     }
 
-    public float[] readings() {
-        return readings;
+    public java.util.Map<String, String> globals() {
+        return globals;
+    }
+
+    public java.util.List<io.github.soundgoodizerfan.feedback.control.feedtape.Runtime.Line> lines() {
+        return lines;
     }
 
     /** A sensor data-linked to this Computer, read whether or not a program uses it: where it is, what it reads and its last figure. */
@@ -326,7 +326,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     }
 
     private int vehicleCap() {
-        return riding() ? core.vehicleCards() : -1;
+        return riding() ? core.vehicleSize() : -1;
     }
 
     // --- endernet: the Network app ------------------------------------------------------------------------------
@@ -414,7 +414,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     }
 
     @Override
-    public boolean land(io.github.soundgoodizerfan.feedback.control.program.ProgramGraph program) {
+    public boolean land(String program) {
         if (disk() != null && store().put(disk, ComputerFiles.program("received " + (internalInfo.size() + 1), program))) {
             log("net_file", "internal");
             changedFiles();
@@ -423,7 +423,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         for (int i = 0; i < ComputerBays.SIZE; i++)
             if (blank(bays.getItem(i))) {
                 ItemStack medium = bays.getItem(i);
-                medium.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH, program);
+                medium.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), program);
                 medium.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 1);
                 bays.setChanged();
                 log("net_file", String.valueOf((char) ('A' + i)));
@@ -447,8 +447,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             case NET_CLEAR_INBOX -> inbox.clear();
             case NET_SEND_MESSAGE -> report(io.github.soundgoodizerfan.feedback.control.endernet.Packets.sendMessage(this, a, b, text));
             case NET_SEND_FILE -> {
-                var graph = copyable(c) ? bays.getItem(c).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH,
-                        io.github.soundgoodizerfan.feedback.control.program.ProgramGraph.EMPTY) : null;
+                var graph = copyable(c) ? bays.getItem(c).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "") : null;
                 report(io.github.soundgoodizerfan.feedback.control.endernet.Packets.sendFile(this, a, b, graph));
             }
             default -> { }
@@ -595,10 +594,10 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     public void runInternal(int index, ServerPlayer player) {
         ComputerFile file = internal(index);
         var graph = file == null ? null : ComputerFiles.graphOf(file);
-        if (graph == null || graph.nodes().isEmpty() || !core.getItem(0).isEmpty())
+        if (graph == null || graph.isEmpty() || !core.getItem(0).isEmpty())
             return;
         ItemStack card = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.PUNCH_CARD.get());
-        card.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH, graph);
+        card.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), graph);
         var refusal = core.refusalFor(card);
         if (refusal.isPresent()) {
             notice(player, "feedback.controller.card_refused", Component.translatable("feedback.programmer.error." + refusal.get()));
@@ -614,10 +613,10 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     public void editInternal(int index, ServerPlayer player) {
         ComputerFile file = internal(index);
         var graph = file == null ? null : ComputerFiles.graphOf(file);
-        if (graph == null || graph.nodes().isEmpty() || !programmer.getItem(0).isEmpty())
+        if (graph == null || graph.isEmpty() || !programmer.getItem(0).isEmpty())
             return;
         ItemStack card = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.FLOPPY_DISK.get());
-        card.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH, graph);
+        card.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), graph);
         programmer.resetWorking();
         programmer.setItem(0, ComputerFiles.markTransient(card));
         editorDrive = EDIT_INTERNAL + index;
@@ -632,11 +631,11 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         int index = editorDrive - EDIT_INTERNAL;
         editorOwner = null;
         editorDrive = -1;
-        var graph = programmer.getDisplayedGraph();
+        var graph = programmer.getDisplayedSource();
         programmer.removeItemNoUpdate(0);
         programmer.resetWorking();
         ComputerFile old = internal(index);
-        if (old != null && !graph.nodes().isEmpty()) {
+        if (old != null && !graph.isEmpty()) {
             ComputerFile edited = ComputerFiles.program(old.name(), graph);
             if (edited.fits())
                 store().replace(disk, index, edited);
@@ -742,8 +741,9 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             }
         }
         if (watchers > 0 && level != null && level.getGameTime() % 5 == 0) {
-            readings = core.readings();
-            unmatched = core.unmatched();
+            globals = core.globals();
+            lines = core.lines();
+            linkNames = core.linkNames();
             attached = readAttached();
             poweredSeen = powered();
             packetSeen = getPacketEu();
@@ -900,14 +900,26 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         core.save(tag, registries);
         net.minecraft.world.ContainerHelper.saveAllItems(tag, bays.getItems(), true, registries);
         tag.putInt("EditorDrive", editorDrive);
-        net.minecraft.nbt.ListTag seen = new net.minecraft.nbt.ListTag();
-        for (float r : readings)
-            seen.add(net.minecraft.nbt.FloatTag.valueOf(r));
-        tag.put("Readings", seen);
-        byte[] none = new byte[unmatched.length];
-        for (int i = 0; i < none.length; i++)
-            none[i] = (byte) (unmatched[i] ? 1 : 0);
-        tag.putByteArray("Unmatched", none);
+        CompoundTag vars = new CompoundTag();
+        globals.forEach(vars::putString);
+        tag.put("Globals", vars);
+        net.minecraft.nbt.ListTag said = new net.minecraft.nbt.ListTag();
+        for (var l : lines) {
+            CompoundTag c = new CompoundTag();
+            c.putString("K", l.key() == null ? "" : l.key());
+            c.putString("X", l.text());
+            c.putInt("L", l.line());
+            said.add(c);
+        }
+        tag.put("Lines", said);
+        net.minecraft.nbt.ListTag named = new net.minecraft.nbt.ListTag();
+        linkNames.forEach((ref, name) -> {
+            CompoundTag c = new CompoundTag();
+            c.put("Ref", ref.toTag());
+            c.putString("N", name);
+            named.add(c);
+        });
+        tag.put("LinkNames", named);
         net.minecraft.nbt.ListTag att = new net.minecraft.nbt.ListTag();
         for (Attached a : attached) {
             CompoundTag c = new CompoundTag();
@@ -979,14 +991,23 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         bays.getItems().clear();
         net.minecraft.world.ContainerHelper.loadAllItems(tag, bays.getItems(), registries);
         editorDrive = tag.contains("EditorDrive") ? tag.getInt("EditorDrive") : -1;
-        net.minecraft.nbt.ListTag seen = tag.getList("Readings", net.minecraft.nbt.Tag.TAG_FLOAT);
-        readings = new float[seen.size()];
-        for (int i = 0; i < readings.length; i++)
-            readings[i] = seen.getFloat(i);
-        byte[] none = tag.getByteArray("Unmatched");
-        unmatched = new boolean[none.length];
-        for (int i = 0; i < none.length; i++)
-            unmatched[i] = none[i] != 0;
+        CompoundTag vars = tag.getCompound("Globals");
+        java.util.Map<String, String> g = new java.util.LinkedHashMap<>();
+        for (String k : vars.getAllKeys())
+            g.put(k, vars.getString(k));
+        globals = g;
+        java.util.List<io.github.soundgoodizerfan.feedback.control.feedtape.Runtime.Line> said = new java.util.ArrayList<>();
+        for (net.minecraft.nbt.Tag t : tag.getList("Lines", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) t;
+            said.add(new io.github.soundgoodizerfan.feedback.control.feedtape.Runtime.Line(c.getString("K"), c.getString("X"), c.getInt("L")));
+        }
+        lines = said;
+        java.util.Map<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef, String> names = new java.util.HashMap<>();
+        for (net.minecraft.nbt.Tag t : tag.getList("LinkNames", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) t;
+            names.put(io.github.soundgoodizerfan.feedback.control.data.DataNodeRef.fromTag(c.getCompound("Ref")), c.getString("N"));
+        }
+        linkNames = names;
         java.util.List<Attached> att = new java.util.ArrayList<>();
         for (net.minecraft.nbt.Tag t : tag.getList("Attached", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;

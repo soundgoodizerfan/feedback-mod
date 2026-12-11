@@ -7,7 +7,6 @@ import java.util.List;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerActionPayload;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerApps;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerBays;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramGraph;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
@@ -76,8 +75,8 @@ final class FilesWindow extends DesktopWindow {
         }
     }
 
-    private static ProgramGraph graphOf(ItemStack stack) {
-        return stack.getOrDefault(FDataComponents.PROGRAM_GRAPH, ProgramGraph.EMPTY);
+    private static String graphOf(ItemStack stack) {
+        return stack.getOrDefault(FDataComponents.PROGRAM.get(), "");
     }
 
     private int rowAt(double lx, double ly, int cw) {
@@ -96,7 +95,7 @@ final class FilesWindow extends DesktopWindow {
         if (drive < 0 || drive >= RUN)
             return false;
         ItemStack stack = ctx.menu().volume(drive);
-        return !stack.isEmpty() && !ComputerApps.isApp(stack) && !graphOf(stack).nodes().isEmpty();
+        return !stack.isEmpty() && !ComputerApps.isApp(stack) && !graphOf(stack).isEmpty();
     }
 
     @Override
@@ -125,7 +124,7 @@ final class FilesWindow extends DesktopWindow {
                 ui.clipped(textX, y + 4, rowW - textX - 2, stack.getHoverName().getString(), skin.accent());
                 continue;
             }
-            int size = graphOf(stack).nodes().size();
+            int size = (int) graphOf(stack).lines().count();
             String text = size == 0 ? Component.translatable("gui.feedback.computer.blank").getString()
                     : Component.translatable("gui.feedback.computer.cards", size).getString();
             ui.right(rowW - 3, y + 4, text, size == 0 ? skin.dim() : i == RUN ? skin.accent() : skin.ink());

@@ -212,7 +212,7 @@ final class MiscUses {
         // the brain decides the rest: a small program with none, more for each element, and what its figures add
         if (!spec.sensor().isEmpty())
             out.add(line("robot.sensor", spec.sensor().hashCode(), key("robot.sensor", Component.translatable("modular.feedback.variant." + spec.sensor())), List.of()));
-        out.add(line("robot.cards", spec.cards(), key("robot.cards", n(spec.cards())), List.of()));
+        out.add(line("robot.cards", spec.programSize(), key("robot.cards", n(spec.programSize())), List.of()));
         if (spec.brain().gain() > 0f)
             out.add(line("robot.sense", spec.senseReach(1), key("robot.sense", n(spec.senseReach(io.github.soundgoodizerfan.feedback.robot.RobotTuning.RANGE_MAX))), List.of()));
         if (spec.places() > 0)
