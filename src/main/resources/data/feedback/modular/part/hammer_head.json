@@ -182,14 +182,17 @@
       "vanilla": {
         "mace": "heavy_core"
       },
+      "vanilla_haft": {
+        "mace": 2
+      },
       "defaults": {
-        "H": "feedback:wrought_iron",
-        "S": "feedback:wood",
-        "B": "feedback:leather",
-        "P": "feedback:wrought_iron",
-        "mace:P": "feedback:same",
-        "mace:S": "feedback:breeze_rod",
-        "mace:B": "feedback:polypropylene"
+        "head": "feedback:wrought_iron",
+        "haft": "feedback:wood",
+        "binding": "feedback:leather",
+        "pommel": "feedback:wrought_iron",
+        "mace:pommel": "feedback:same",
+        "mace:haft": "feedback:breeze_rod",
+        "mace:binding": "feedback:polypropylene"
       }
     }
   },

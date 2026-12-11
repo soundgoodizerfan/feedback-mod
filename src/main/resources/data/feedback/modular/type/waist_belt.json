@@ -62,6 +62,11 @@
     "defaults": {
       "waist_band": "feedback:leather",
       "waist_buckle": "feedback:wrought_iron"
+    },
+    "without": {
+      "waist_buckle": {
+        "waist_band": "knotted_sash"
+      }
     }
   }
 }

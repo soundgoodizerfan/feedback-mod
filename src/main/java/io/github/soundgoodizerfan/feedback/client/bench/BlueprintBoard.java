@@ -729,7 +729,29 @@ public final class BlueprintBoard {
 
     private int shapeIndex(String role) {
         int n = shapes(role).size();
-        return n == 0 ? 0 : Math.floorMod(shape.getOrDefault(baseOf(role), 0), n);
+        int forced = forcedShape(baseOf(role));
+        return n == 0 ? 0 : forced >= 0 ? forced : Math.floorMod(shape.getOrDefault(baseOf(role), 0), n);
+    }
+
+    /**
+     * The shape a part must take while an optional socket is off, from the type's {@code carry.without} ({@code socket: {role: variant}}): a belt with no
+     * buckle is a knotted sash, as only that holds itself shut. -1 when none applies. The player's own pick comes back when the socket is on again.
+     */
+    private int forcedShape(String role) {
+        GearType t = current();
+        if (t == null || !t.carried().has("without"))
+            return -1;
+        Set<String> on = now();
+        for (var e : t.carried().getAsJsonObject("without").entrySet()) {
+            if (on.contains(e.getKey()) || !e.getValue().getAsJsonObject().has(role))
+                continue;
+            String variant = e.getValue().getAsJsonObject().get(role).getAsString();
+            List<PartBenchShaping.Option> all = shapes(role);
+            for (int i = 0; i < all.size(); i++)
+                if (all.get(i).variant().name().equals(variant))
+                    return i;
+        }
+        return -1;
     }
 
     private PartBenchShaping.Option shapeAt(String role, int index) {
@@ -770,7 +792,8 @@ public final class BlueprintBoard {
     }
 
     private PartBenchShaping.Option shapeOf(String role) {
-        return shapeAt(role, shape.getOrDefault(role, 0));
+        int forced = forcedShape(baseOf(role));
+        return shapeAt(role, forced >= 0 ? forced : shape.getOrDefault(role, 0));
     }
 
     /** The materials a role can be drawn in with shape {@code shapeIdx}, grouped by kind: worked out once per type and shape. */
@@ -2281,7 +2304,8 @@ public final class BlueprintBoard {
     private void pickShape(String role, int pick) {
         GuiSkin.play(skin.click(), 1f);
         change(() -> {
-            shape.put(role, pick);
+            if (forcedShape(baseOf(role)) < 0)
+                shape.put(role, pick);
             // A long or machine gun frame takes a stock, so fit one as the frame is picked.
             GearType gt = current();
             PartBenchShaping.Option o = shapeAt(role, pick);

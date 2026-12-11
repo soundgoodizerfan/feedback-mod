@@ -82,6 +82,9 @@ public final class PartModel {
 
         private Optional<BakedModel> build(GearBuild.Fill made) {
             List<HaftedLayers.Placement> slot, held;
+            // A stack whose fill names no part (raw stock on a part item) has no look of its own: the plain sprite stands.
+            if (GearData.known().parts().get(made.part()) == null)
+                return Optional.empty();
             var kind = HaftedLayers.kindFile(path);
             if (kind.isPresent()) {
                 int edge = HaftedLayers.edgeSteps(made, GearBake.axes(GearData.known().parts().get(made.part()), GearBake.variant(GearData.known().parts().get(made.part()), made.variant()), made));

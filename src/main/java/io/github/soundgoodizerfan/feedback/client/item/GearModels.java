@@ -135,8 +135,9 @@ public final class GearModels {
         void set(ItemStack stack, EquipmentSlot slot, LivingEntity wearer) {
             String slotName = slotName(slot);
             GearBuild design = ModularStacks.build(stack);
-            GearBuild.Fill plate = design == null ? null : design.fill("plate");
             var type = design == null ? null : GearData.known().types().get(design.type());
+            // the wearing socket: "plate" on plain armour, "frame" on an exo piece
+            GearBuild.Fill plate = design == null || type == null ? null : design.fill(type.wearing());
             // a plate made in its type's first shape records no variant: it wears the base variant's look
             String variant = plate == null ? "" : plate.variant();
             if (variant.isEmpty() && plate != null)
@@ -351,7 +352,7 @@ public final class GearModels {
                 for (var entry : design.sockets().entrySet())
                     for (GearBuild.Fill p : entry.getValue()) {
                         var r = GearBake.View.of(p, GearData.known());
-                        if (r != null && r.axes().containsKey(s.axis()) && (role == null || entry.getKey().equals("plate")))
+                        if (r != null && r.axes().containsKey(s.axis()) && (role == null || entry.getKey().equals(type.wearing())))
                             role = r;
                     }
                 if (role == null)

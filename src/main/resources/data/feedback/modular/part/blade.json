@@ -419,15 +419,17 @@
         "sword": "ingot",
         "trident": "shard"
       },
+      "vanilla_haft": {
+        "trident": 2
+      },
       "defaults": {
-        "S": "feedback:wood",
-        "P": "feedback:wrought_iron",
-        "trident:P": "feedback:lead",
-        "G": "feedback:wrought_iron",
-        "sword:G": "feedback:same",
-        "sword:P": "feedback:same",
-        "N": "feedback:leather",
-        "B": "feedback:wrought_iron"
+        "haft": "feedback:wood",
+        "pommel": "feedback:wrought_iron",
+        "trident:pommel": "feedback:lead",
+        "guard": "feedback:wrought_iron",
+        "sword:guard": "feedback:same",
+        "sword:pommel": "feedback:same",
+        "binding": "feedback:leather"
       },
       "board": {
         "layout": {

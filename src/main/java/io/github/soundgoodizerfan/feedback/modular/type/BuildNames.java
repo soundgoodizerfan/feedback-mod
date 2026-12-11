@@ -185,7 +185,9 @@ public final class BuildNames {
         boolean adjective = type.behaviour().equals("armour") || view != null && view.variant()
                 .map(v -> GearBake.carry(v.carry()).has("adjective") && GearBake.carry(v.carry()).get("adjective").getAsBoolean()).orElse(false);
         Component shape = null;
-        if (!plate.variant().isEmpty() && !dropped.contains(plate.variant())) {
+        // The part's base variant (its first, "standard") is no shape to name: a plate drawn in it says nothing, as one with no variant recorded.
+        boolean base = view != null && !view.part().variants().isEmpty() && plate.variant().equals(view.part().variants().getFirst().name());
+        if (!plate.variant().isEmpty() && !base && !dropped.contains(plate.variant())) {
             Component word = Component.translatable("modular.feedback.archetype." + plate.variant());
             if (adjective)
                 out.append(word).append(" ");

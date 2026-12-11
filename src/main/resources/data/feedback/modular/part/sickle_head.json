@@ -177,9 +177,9 @@
         "scythe": "ingot"
       },
       "defaults": {
-        "H": "feedback:wrought_iron",
-        "S": "feedback:wood",
-        "B": "feedback:leather"
+        "head": "feedback:wrought_iron",
+        "haft": "feedback:wood",
+        "binding": "feedback:leather"
       },
       "board": {
         "layout": {
