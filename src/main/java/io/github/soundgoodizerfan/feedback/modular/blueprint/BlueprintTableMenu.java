@@ -49,6 +49,8 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
     public static final int BTN_CLEAR = 1;
     /** Button: copy the blueprint in the source slot onto the blank paper. */
     public static final int BTN_COPY = 2;
+    /** The folded-out dock of the main inventory: three rows ending just above the hotbar. */
+    public static final int DOCK_Y = HOTBAR_Y - 58;
     public static final int SOURCE_X = 350, SOURCE_Y = 294;
     public static final int SAMPLE_X = 186, SAMPLE_Y = 294, SAMPLE_STEP = 0;
     /** The test round: a cartridge the drawn gun is read against on paper. */
@@ -67,6 +69,8 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
     private final Player player;
     /** Which role rows the screen draws a material for; the other sample slots are inactive. Client side only. */
     private List<Boolean> shown = List.of();
+    /** Whether the screen has the main inventory dock folded out (client side only). */
+    private boolean dockOpen;
     private final ContainerLevelAccess access;
 
     /** Client-side open. */
@@ -134,6 +138,15 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
         for (int column = 0; column < 9; column++)
             addSlot(new Slot(inventory, column, HOTBAR_X + column * 18, HOTBAR_Y));
         shelf.register(this::addSlot, this::addDataSlot);
+        // The rest of the inventory is a dock above the hotbar that the screen folds out; folded, its slots are inactive.
+        for (int row = 0; row < 3; row++)
+            for (int column = 0; column < 9; column++)
+                addSlot(new Slot(inventory, 9 + row * 9 + column, HOTBAR_X + column * 18, DOCK_Y + row * 18) {
+                    @Override
+                    public boolean isActive() {
+                        return dockOpen;
+                    }
+                });
         if (!player.level().isClientSide)
             shelf.refresh(access);
     }
@@ -165,6 +178,11 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
     /** The screen's role rows, each whether it is drawn: the drawn ones have an active sample slot. */
     public void shown(List<Boolean> shown) {
         this.shown = shown;
+    }
+
+    /** The screen folds the main inventory dock out or in. */
+    public void dock(boolean open) {
+        dockOpen = open;
     }
 
     /** The sample in role row {@code row}. */
@@ -311,11 +329,11 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
             return ItemStack.EMPTY;
         ItemStack held = slot.getItem();
         ItemStack moved = held.copy();
-        int hotbar = 3 + ROLE_SLOTS;
-        if (index >= hotbar + 9)
+        int hotbar = 3 + ROLE_SLOTS, main = hotbar + 9 + ShelfBlueprints.MAX;
+        if (index >= hotbar + 9 && index < main)
             return ItemStack.EMPTY; // a shelf mirror slot
         if (index < hotbar) {
-            if (!moveItemStackTo(held, hotbar, hotbar + 9, true))
+            if (!moveItemStackTo(held, hotbar, hotbar + 9, true) && !moveItemStackTo(held, main, main + 27, true))
                 return ItemStack.EMPTY;
         } else if (held.is(FTags.BLUEPRINT_PAPER)) {
             if (!moveItemStackTo(held, 0, 1, false))

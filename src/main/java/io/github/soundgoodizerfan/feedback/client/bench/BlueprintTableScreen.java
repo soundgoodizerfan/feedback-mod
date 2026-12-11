@@ -30,6 +30,9 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
     /** What the title field holds, kept across a resize. */
     private String title = "";
     private static final int POP_W = 44;
+    /** The main inventory dock: a tab beside the hotbar folds it out above the hotbar (on hover, on the tab key or by clicking the tab, which pins it). */
+    private boolean dockPinned, dockOpen;
+    private int dockLeftAt;
     private final ShelfStrip strip;
     private ItemStack titledPaper = ItemStack.EMPTY;
 
@@ -124,11 +127,54 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
         skin.slot(g, leftPos + BlueprintTableMenu.ROUND_X, topPos + BlueprintTableMenu.ROUND_Y);
         for (int i = 0; i < 9; i++)
             skin.slot(g, leftPos + BlueprintTableMenu.HOTBAR_X + i * 18, topPos + BlueprintTableMenu.HOTBAR_Y);
+        drawDockTab(g, mouseX, mouseY);
         if (board.hasSelection())
             skin.slot(g, leftPos + BlueprintTableMenu.SAMPLE_X, topPos + BlueprintTableMenu.SAMPLE_Y);
         skin.inset(g, leftPos + BlueprintTableMenu.TITLE_X, topPos + BlueprintTableMenu.TITLE_Y, BlueprintTableMenu.TITLE_W, 15);
         board.origin(leftPos, topPos);
-        board.drawBoard(g, mouseX, mouseY, partialTick);
+        board.drawBoard(g, dockOpen && overDock(mouseX, mouseY) ? -1000 : mouseX, dockOpen && overDock(mouseX, mouseY) ? -1000 : mouseY, partialTick);
+        if (dockOpen) {
+            int x = leftPos + BlueprintTableMenu.HOTBAR_X - 5, y = topPos + BlueprintTableMenu.DOCK_Y - 5;
+            skin.panel(g, x, y, 9 * 18 + 10, 3 * 18 + 8);
+            for (int r = 0; r < 3; r++)
+                for (int c = 0; c < 9; c++)
+                    skin.slot(g, leftPos + BlueprintTableMenu.HOTBAR_X + c * 18, topPos + BlueprintTableMenu.DOCK_Y + r * 18);
+        }
+    }
+
+    /** The tab to the right of the hotbar, and the strip of tab and folded-out dock together. */
+    private boolean overTab(double mx, double my) {
+        int x = leftPos + BlueprintTableMenu.HOTBAR_X + 9 * 18 + 3, y = topPos + BlueprintTableMenu.HOTBAR_Y;
+        return mx >= x && mx < x + 11 && my >= y && my < y + 18;
+    }
+
+    private boolean overDock(double mx, double my) {
+        int x = leftPos + BlueprintTableMenu.HOTBAR_X - 5, y = topPos + BlueprintTableMenu.DOCK_Y - 5;
+        return mx >= x && mx < x + 9 * 18 + 10 && my >= y && my < y + 3 * 18 + 8 + 4;
+    }
+
+    private void drawDockTab(GuiGraphics g, int mx, int my) {
+        int x = leftPos + BlueprintTableMenu.HOTBAR_X + 9 * 18 + 3, y = topPos + BlueprintTableMenu.HOTBAR_Y;
+        boolean hot = overTab(mx, my);
+        skin.plaque(g, x, y, 11, 18);
+        if (hot)
+            skin.row(g, x, y, 11, 18, dockOpen, true);
+        // an arrow that points up when the dock is folded in and down when it is out
+        int cx = x + 5, cy = y + 9, ink = 0xFF000000 | (dockOpen ? skin.accent() : skin.ink());
+        for (int i = 0; i < 3; i++)
+            g.fill(cx - i, dockOpen ? cy - 1 + i : cy + 1 - i, cx + i + 1, (dockOpen ? cy - 1 + i : cy + 1 - i) + 1, ink);
+        // fold out on hover of the tab; fold in a moment after the pointer leaves tab, hotbar and dock
+        boolean near = hot || dockOpen && overDock(mx, my);
+        boolean was = dockOpen;
+        if (near || dockPinned)
+            dockLeftAt = 0;
+        else if (dockOpen && ++dockLeftAt > 12)
+            dockOpen = false;
+        if (near && !dockOpen)
+            dockOpen = true;
+        if (dockOpen != was)
+            skin.cue(dockOpen ? GuiSkin.Cue.STAGE : GuiSkin.Cue.ABORT, null, dockOpen ? 1.05f : 0.95f);
+        menu.dock(dockOpen);
     }
 
     @Override
@@ -200,6 +246,13 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
             titleBox.keyPressed(key, scan, modifiers);
             return true;
         }
+        if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_TAB && !board.popupActive()) {
+            dockPinned = !dockPinned;
+            dockOpen = dockPinned;
+            menu.dock(dockOpen);
+            skin.cue(dockOpen ? GuiSkin.Cue.STAGE : GuiSkin.Cue.ABORT, null, dockOpen ? 1.05f : 0.95f);
+            return true;
+        }
         return board.keyPressed(key, scan, modifiers) || super.keyPressed(key, scan, modifiers);
     }
 
@@ -212,6 +265,14 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
     public boolean mouseClicked(double mx, double my, int button) {
         if (!settled())
             return true;
+        if (button == 0 && overTab(mx, my)) {
+            dockPinned = !dockPinned;
+            dockOpen = dockPinned;
+            menu.dock(dockOpen);
+            return true;
+        }
+        if (dockOpen && overDock(mx, my))
+            return super.mouseClicked(mx, my, button);
         int shelved = button == 0 && !board.popupActive() ? strip.at(mx, my) : -1;
         if (shelved >= 0) {
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, io.github.soundgoodizerfan.feedback.modular.blueprint.ShelfBlueprints.BTN_PICK + shelved);

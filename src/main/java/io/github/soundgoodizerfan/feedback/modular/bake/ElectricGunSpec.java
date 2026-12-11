@@ -169,7 +169,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
             switch (p.name()) {
                 case BARREL -> {
                     bore = p.axis("bore");
-                    length = p.axis("barrel_length");
+                    length = p.axis("length");
                     loss = Mth.clamp(m.ampacity().orElse(0f) * ModularTuning.EGUN_BARREL_LOSS_PER_AMPACITY, 0f, ModularTuning.EGUN_BARREL_LOSS_MAX);
                     mass = p.mass();
                     serviceTu = m.thermal().serviceTemperature().map(v -> v.value()).orElse(ModularTuning.EGUN_LIMIT_TU);

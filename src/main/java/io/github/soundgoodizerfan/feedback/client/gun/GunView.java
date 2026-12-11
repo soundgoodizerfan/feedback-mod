@@ -228,7 +228,7 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
             GearBake.View barrelView = barrelPart == null ? null : GearBake.View.of(barrelPart, data);
             float[] eb = new float[3];
             if (barrelView != null) {
-                float metres = barrelView.axis("barrel_length"), boreMm = barrelView.axis("bore");
+                float metres = barrelView.axis(BarrelGeometry.LENGTH), boreMm = barrelView.axis("bore");
                 eb[0] = snap(Math.max(1.5f, Math.min(metres * 20f, 16f)), 0.25f);
                 eb[1] = snap(Math.max(0.75f, Math.min(0.5f + boreMm * 0.04f, 1.5f)), 0.125f);
                 eb[2] = snap(Math.max(0.125f, Math.min(boreMm * 0.04f, eb[1] - 0.125f)), 0.125f);

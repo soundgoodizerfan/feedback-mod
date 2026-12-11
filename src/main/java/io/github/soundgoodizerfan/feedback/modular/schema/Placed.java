@@ -70,8 +70,7 @@ public record Placed(String name, GearType.Socket socket, GearBake.View view) {
             }
 
             public float axis(String name) {
-                // shortcut: the shared barrel calls its length `length`; the specs say `barrel_length` until the old model is gone
-                return view.axis(name.equals("barrel_length") && !view.axes().containsKey(name) ? "length" : name);
+                return view.axis(name);
             }
 
             public float param(String name, float fallback) {

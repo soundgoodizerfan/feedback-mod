@@ -82,7 +82,7 @@
         "joint",
         "mass",
         "spring.damage",
-        "axis.barrel_length",
+        "axis.length",
         "axis.bore"
       ],
       "sort": [

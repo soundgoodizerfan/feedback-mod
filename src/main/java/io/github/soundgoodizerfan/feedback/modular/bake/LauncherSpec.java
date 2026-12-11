@@ -91,7 +91,7 @@ public record LauncherSpec(float energy, float pistonMass, float boreMm, float l
                 }
                 case BARREL -> {
                     bore = p.axis("bore");
-                    length = p.axis("barrel_length");
+                    length = p.axis("length");
                     barrel = true;
                 }
                 case RECEIVER -> {
