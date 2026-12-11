@@ -44,6 +44,9 @@ final class TypeGrid {
     private float openedAt;
     /** Where the grid was last drawn, which input is tested against. */
     private int gx, gy, gw, gh, hover = -1;
+    /** The tiles as last drawn: {column, y, tile index}, with the top and left they were drawn from. */
+    private List<int[]> cellsLast = List.of();
+    private int leftLast, topLast, viewTop, viewBottom;
 
     TypeGrid(GuiSkin skin) {
         this.skin = skin;
@@ -140,6 +143,11 @@ final class TypeGrid {
         int left = x + (w - cols * TILE_W) / 2;
         float age = GuiStyle.time() - openedAt;
         hover = -1;
+        cellsLast = cells;
+        leftLast = left;
+        topLast = vy + 3 - px;
+        viewTop = vy;
+        viewBottom = vy + vh;
         g.enableScissor(x + PAD / 2 + 1, vy + 1, x + w - PAD / 2 - 1, vy + vh - 1);
         for (int[] c : cells) {
             int ty = vy + 3 + c[1] - px;
@@ -152,7 +160,7 @@ final class TypeGrid {
             }
             Tile t = shown.get(c[2]);
             int tx = left + c[0] * TILE_W;
-            boolean on = mx >= tx && mx < tx + TILE_W - 2 && my >= ty && my < ty + TILE_H - 2 && my >= vy && my < vy + vh;
+            boolean on = tileAt(mx, my) == c[2];
             if (on)
                 hover = c[2];
             skin.row(g, tx, ty, TILE_W - 2, TILE_H - 2, t.index() == current, on);
@@ -180,14 +188,29 @@ final class TypeGrid {
         g.pose().popPose();
     }
 
+    /** The index in the shown list of the tile under a point, or -1. */
+    private int tileAt(double mx, double my) {
+        if (my < viewTop || my >= viewBottom)
+            return -1;
+        for (int[] c : cellsLast) {
+            if (c[0] < 0)
+                continue;
+            int tx = leftLast + c[0] * TILE_W, ty = topLast + c[1];
+            if (mx >= tx && mx < tx + TILE_W - 2 && my >= ty && my < ty + TILE_H - 2)
+                return c[2];
+        }
+        return -1;
+    }
+
     boolean mouseClicked(double mx, double my, int button) {
         if (!open)
             return false;
         if (search != null)
             search.setFocused(search.isMouseOver(mx, my));
-        if (button == 0 && hover >= 0 && hover < shown.size()) {
+        int hit = tileAt(mx, my);
+        if (button == 0 && hit >= 0 && hit < shown.size()) {
             GuiSkin.play(skin.click(), 1f);
-            int index = shown.get(hover).index();
+            int index = shown.get(hit).index();
             open = false;
             onPick.accept(index);
         }

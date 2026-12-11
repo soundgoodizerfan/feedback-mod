@@ -27,7 +27,7 @@ final class BlueprintWindow extends DesktopWindow implements BlueprintBoard.Host
     private boolean draggingBar;
 
     BlueprintWindow(ComputerContext ctx) {
-        super(0, 0, 380, 180, 372, 120, true);
+        super(0, 0, 470, 200, 452, 120, true);
         this.ctx = ctx;
     }
 
