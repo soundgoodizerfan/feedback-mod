@@ -92,6 +92,7 @@ public interface Fittable {
             upgrade.onRemoved();
             holder.removeUpgrade(upgrade);
             Block.popResource(level, pos, upgrade.getPickItem());
+            upgrade.heldItems().forEach(held -> Block.popResource(level, pos, held));
         }
     }
 }

@@ -75,6 +75,9 @@ public final class ControlTuning {
     /** Program size in IR instructions: a bare host, and what each Card Rack adds; Card Racks one host takes. */
     public static final int PROGRAM_BASE_OPS = 256, CARD_RACK_OPS = 256, CARD_RACK_MAX = 3;
 
+    /** Function Cards one Library Rack holds; one rack per host (Feedtape spec §12). Invented: a rack of four guides, the size of a Card Rack. */
+    public static final int LIBRARY_RACK_CARDS = 4;
+
     /** Work a tick on an electric host: its circuit's clock rate (steps a second) times this. */
     public static final int OPS_PER_CLOCK_STEP = 5;
 

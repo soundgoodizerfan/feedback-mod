@@ -130,6 +130,40 @@ public final class Runtime {
         return out;
     }
 
+    /**
+     * Another program reads this one's top-level variable {@code name} (a linked controller's {@code get}): a copy, or
+     * false if there is no such variable or its value cannot cross ({@link Values#portable}).
+     */
+    public boolean readGlobal(String name, Host.Out out) {
+        int i = globalIndex(name);
+        if (i < 0 || !Values.portable(gr[i]))
+            return false;
+        if (gr[i] instanceof Dim d)
+            out.number(gn[i], d, gres[i]);
+        else
+            out.value(Values.copyOf(gr[i]));
+        return true;
+    }
+
+    /** Another program writes this one's top-level variable {@code name} (a linked controller's {@code set}); false if none. */
+    public boolean writeGlobal(String name, double n, Object tag, double res) {
+        int i = globalIndex(name);
+        if (i < 0 || !Values.portable(tag))
+            return false;
+        gn[i] = n;
+        gr[i] = Values.copyOf(tag);
+        gres[i] = res;
+        globalsWritten = true;
+        return true;
+    }
+
+    private int globalIndex(String name) {
+        for (int i = 0; i < prog.globals.length; i++)
+            if (prog.globals[i].equals(name))
+                return i;
+        return -1;
+    }
+
     // --- the tick -------------------------------------------------------------------------------
 
     public void tick() {

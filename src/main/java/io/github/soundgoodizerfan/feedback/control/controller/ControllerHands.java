@@ -30,6 +30,15 @@ public final class ControllerHands {
                 host.core().fitCircuit(stack.split(1));
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
+        // A saved Function Card goes into the Library Rack of a host that has one.
+        if (!player.isShiftKeyDown() && stack.is(io.github.soundgoodizerfan.feedback.registry.FItems.FUNCTION_CARD.get())
+                && level.getBlockEntity(pos) instanceof ControllerHost host && host.core().libraryRack() != null) {
+            if (!level.isClientSide && !host.core().addLibraryCard(stack.copyWithCount(1)))
+                player.displayClientMessage(Component.translatable("feedback.controller.library_refused"), true);
+            else if (!level.isClientSide)
+                stack.shrink(1);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!stack.is(FTags.PUNCH_CARDS) || player.isShiftKeyDown())
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level.getBlockEntity(pos) instanceof ControllerHost controller) || !controller.getItem(0).isEmpty())
@@ -57,6 +66,8 @@ public final class ControllerHands {
             return InteractionResult.PASS;
         if (!level.isClientSide) {
             ItemStack taken = controller.removeItemNoUpdate(0);
+            if (taken.isEmpty())
+                taken = controller.core().takeLibraryCard();
             if (taken.isEmpty() && !controller.core().circuit().isEmpty()) {
                 if (controller.core().canTakeCircuit())
                     taken = controller.core().takeCircuit();

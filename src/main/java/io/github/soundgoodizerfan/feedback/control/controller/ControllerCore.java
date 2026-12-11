@@ -53,6 +53,7 @@ public class ControllerCore implements Container, Fittable {
     private static final String CARD = "Card";
     private static final String DRUMS = "Drums";
     private static final String RACKS = "Racks";
+    private static final String LIBRARY = "Library";
     private static final String ESCAPEMENT = "Escapement";
     private static final String CIRCUIT = "Circuit";
     private static final String ENDERNET = "Endernet";
@@ -324,6 +325,63 @@ public class ControllerCore implements Container, Fittable {
 
     // --- capacity -------------------------------------------------------------------------------
 
+    /** The Library Rack fitted here, or null. */
+    @Nullable
+    public io.github.soundgoodizerfan.feedback.fitting.upgrade.LibraryRackFitting libraryRack() {
+        for (UpgradeFitting u : upgrades)
+            if (u instanceof io.github.soundgoodizerfan.feedback.fitting.upgrade.LibraryRackFitting rack)
+                return rack;
+        return null;
+    }
+
+    /** Puts a saved Function Card into the Library Rack; false with no rack, a full one, or a blank card. */
+    public boolean addLibraryCard(ItemStack card) {
+        var rack = libraryRack();
+        if (rack == null || rack.full() || card.getOrDefault(FDataComponents.PROGRAM.get(), "").isEmpty())
+            return false;
+        rack.cards().add(card);
+        library = null;
+        setChanged();
+        return true;
+    }
+
+    /** Takes the last Function Card out of the Library Rack, or empty. */
+    public ItemStack takeLibraryCard() {
+        var rack = libraryRack();
+        if (rack == null || rack.cards().isEmpty())
+            return ItemStack.EMPTY;
+        ItemStack taken = rack.cards().remove(rack.cards().size() - 1);
+        library = null;
+        setChanged();
+        return taken;
+    }
+
+    /** The library texts this host's program is compiled with, or null when they must be gathered again. */
+    @Nullable
+    private List<String> library;
+    private List<String> compiledLibrary = List.of();
+
+    /**
+     * Library texts (spec §12): the Function Cards in this host's Library Rack, then for each linked controller with a rack its
+     * cards and its program's {@code global function}s. Gathered when a card moves and at every rebind, not every tick.
+     */
+    private List<String> gatherLibrary() {
+        List<String> out = new ArrayList<>();
+        var own = libraryRack();
+        if (own != null)
+            own.cards().forEach(c -> out.add(c.getOrDefault(FDataComponents.PROGRAM.get(), "")));
+        for (DataRequest.Candidate c : bindings()) {
+            if (!(c.node() instanceof ControllerHost other) || other.core() == this)
+                continue;
+            var rack = other.core().libraryRack();
+            if (rack == null)
+                continue;
+            rack.cards().forEach(card -> out.add(card.getOrDefault(FDataComponents.PROGRAM.get(), "")));
+            out.addAll(Compiler.exports(other.core().programSource));
+        }
+        return out;
+    }
+
     private long count(Class<? extends UpgradeFitting> kind) {
         return upgrades.stream().filter(kind::isInstance).count();
     }
@@ -448,9 +506,20 @@ public class ControllerCore implements Container, Fittable {
     /** Compiles the medium's program when it changed, and starts it (resuming saved state after a load). */
     private void ensureRuntime() {
         String source = card.getOrDefault(FDataComponents.PROGRAM.get(), "");
+        if (library == null) {
+            library = gatherLibrary();
+            if (program != null && !library.equals(compiledLibrary)) {
+                // A library function changed under the program: it starts afresh (spec §12).
+                program = null;
+                pendingRun = null;
+                dropRuntime();
+            }
+        }
         if (program == null || !source.equals(programSource)) {
             programSource = source;
-            program = source.isEmpty() ? null : Compiler.compile(source, new Compiler.Limits(programSize()));
+            compiledLibrary = library;
+            program = source.isEmpty() ? null
+                    : Compiler.compile(source, new Compiler.Limits(programSize(), libraryRack() != null), library);
             dropRuntime();
         }
         if (runtime != null || program == null || !program.runnable())
@@ -481,6 +550,7 @@ public class ControllerCore implements Container, Fittable {
     }
 
     private void limitsChanged() {
+        library = null;
         // Program size may have changed: compile again; the run state is kept (it is the same program).
         if (runtime != null && pendingRun == null)
             pendingRun = saveRun();
@@ -541,6 +611,7 @@ public class ControllerCore implements Container, Fittable {
             boundEpoch = DataLinkStore.epoch();
             boundAt = now;
             feedtape.rebound();
+            library = null;
         }
         return bound;
     }
@@ -667,6 +738,8 @@ public class ControllerCore implements Container, Fittable {
             return same < ControlTuning.MEMORY_DRUM_MAX;
         if (upgrade instanceof CardRackFitting)
             return same < ControlTuning.CARD_RACK_MAX;
+        if (upgrade instanceof io.github.soundgoodizerfan.feedback.fitting.upgrade.LibraryRackFitting)
+            return same < 1;
         if (upgrade instanceof io.github.soundgoodizerfan.feedback.fitting.upgrade.EndernetFitting)
             return endernetCapable && same < 1;
         if (upgrade instanceof io.github.soundgoodizerfan.feedback.fitting.upgrade.UsbPortFitting)
@@ -728,6 +801,12 @@ public class ControllerCore implements Container, Fittable {
         tag.putInt(DRUMS, (int) count(MemoryDrumFitting.class));
         tag.putInt(RACKS, (int) count(CardRackFitting.class));
         tag.putBoolean(ESCAPEMENT, count(EscapementFitting.class) > 0);
+        var rack = libraryRack();
+        if (rack != null) {
+            net.minecraft.nbt.ListTag cards = new net.minecraft.nbt.ListTag();
+            rack.cards().forEach(c -> cards.add(c.save(registries, new CompoundTag())));
+            tag.put(LIBRARY, cards);
+        }
         tag.putBoolean(USB_PORT, usbPort());
         java.util.UUID pair = endernetPair();
         if (pair != null) {
@@ -753,6 +832,13 @@ public class ControllerCore implements Container, Fittable {
             upgrades.add(new CardRackFitting());
         if (tag.getBoolean(ESCAPEMENT))
             upgrades.add(new EscapementFitting());
+        if (tag.contains(LIBRARY)) {
+            var rack = new io.github.soundgoodizerfan.feedback.fitting.upgrade.LibraryRackFitting();
+            for (net.minecraft.nbt.Tag t : tag.getList(LIBRARY, net.minecraft.nbt.Tag.TAG_COMPOUND))
+                ItemStack.parse(registries, t).ifPresent(rack.cards()::add);
+            upgrades.add(rack);
+        }
+        library = null;
         if (usbCapable && tag.getBoolean(USB_PORT))
             upgrades.add(new io.github.soundgoodizerfan.feedback.fitting.upgrade.UsbPortFitting());
         if (endernetCapable && tag.hasUUID(ENDERNET)) {

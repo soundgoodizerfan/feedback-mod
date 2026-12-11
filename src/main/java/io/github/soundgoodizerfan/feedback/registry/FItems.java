@@ -873,6 +873,10 @@ public class FItems {
     public static final DeferredItem<Item> CARD_RACK =
             ITEMS.register("card_rack", () -> new io.github.soundgoodizerfan.feedback.item.ControllerUpgradeItem(
                     new Item.Properties().stacksTo(16), io.github.soundgoodizerfan.feedback.fitting.upgrade.CardRackFitting::new));
+    /** Holds Function Cards for a controller and its linked controllers. See {@code fitting.upgrade.LibraryRackFitting}. */
+    public static final DeferredItem<Item> LIBRARY_RACK =
+            ITEMS.register("library_rack", () -> new io.github.soundgoodizerfan.feedback.item.ControllerUpgradeItem(
+                    new Item.Properties().stacksTo(16), io.github.soundgoodizerfan.feedback.fitting.upgrade.LibraryRackFitting::new));
     /** One finespace voxel of a block, cut from it. See {@code vehicle.micro.MoteItem}. */
     public static final DeferredItem<Item> MOTE =
             ITEMS.register("mote", () -> new io.github.soundgoodizerfan.feedback.vehicle.micro.MoteItem(new Item.Properties()));

@@ -149,6 +149,8 @@ public final class FaceWork {
             fittable.removeUpgrade(last);
         }
         Block.popResource(level, context.getClickedPos().relative(side), removed.getPickItem());
+        if (removed instanceof io.github.soundgoodizerfan.feedback.fitting.UpgradeFitting upgrade)
+            upgrade.heldItems().forEach(held -> Block.popResource(level, context.getClickedPos().relative(side), held));
         level.playSound(null, context.getClickedPos(), SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.6f, 0.7f);
         hurt(stack, context.getPlayer(), context, 1);
         return InteractionResult.CONSUME;
