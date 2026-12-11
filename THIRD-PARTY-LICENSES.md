@@ -32,7 +32,7 @@ departs from all three of these deliberately.
 | **PneumaticCraft: Repressurized** | GPL-3.0 | **Yes** | Same licence as this project, code and assets both — the most direct route read all session. Assets still never used, per this project's own universal-no rule, not because the licence would forbid it |
 | **RetroSFM** | MIT | **Yes** | Permissive, same as Create. Preserve the notice, state the origin |
 | **Super Factory Manager** | MPL-2.0 | **Yes** | No per-file "Incompatible With Secondary Licenses" notice found, so combinable under GPL-3.0 per MPL §3.3/§10.4's default. Design taken for the program text form and for data binding (2026-11-17): pipeline shape, tolerant lexer, grammar-driven completion, canonical pretty-printer; a program naming a request that a separate binding resolves; no code copied — see below |
-| **CC: Tweaked** | MPL-2.0 | **Yes** | Design only (2026-11-17), for a Computer's internal disk: an id-keyed external store with only the id in the block, the id carried on the item, lazy allocation, one shared media abstraction. No code copied and its source was not read for this change (the design is as the computer-storage spec recorded it); see below |
+| **CC: Tweaked** (with its **Cobalt** VM, MIT) | MPL-2.0 | **Yes** | Design only (2026-12-10), for the Feedtape runtime: frames as data, pausing at any instruction, game-tick timers, a bounded event queue; threads, wall-clock slices and killing long code rejected. Design only (2026-11-17), for a Computer's internal disk: an id-keyed external store with only the id in the block, the id carried on the item, lazy allocation, one shared media abstraction. No code copied and its source was not read for this change (the design is as the computer-storage spec recorded it); see below |
 | **PowerGrid** | Apache-2.0 (`architectury-1.21.1/dev`, commit `0938be0`) | **Yes** | Permissive and GPL-3.0-compatible one way. Preserve the notice, state the origin if code is ever copied. Read for vacuum tubes (2026-11-16); design only, nothing copied. Assets never |
 | **Silent Gear** | MIT | **Yes** | Permissive. Preserve the notice, state the origin. Read for modular items; design taken. **Textures copied as placeholders (2026-10-21, user ruling)** -- the repo's MIT licence covers them; see *Textures* below |
 | **Tinkers' Construct** | MIT | **Yes** | Permissive. Only a 1.20.1 source exists, so any port is to 1.21 data components. Read for modular items; design taken, nothing copied |
@@ -1460,6 +1460,15 @@ The design is the one `docs/specs/computer_storage_spec.md` recorded; CC: Tweake
   lazily on first use, one media abstraction (contents, capacity, a default per item), and the store is cleaned of computers that are gone.
 - **Rejected:** an integer counter and an `ids.json`, directory-backed mounts, byte capacity and config capacity (capacity is a count of
   files, with a per-item override), alias-on-duplicate ids (a duplicate forks to a new id with a copy), Lua filesystem mounting, and the id in tooltips.
+
+Second use, design only, no code or assets copied (`control/feedtape/Vm`, `Runtime`, 2026-12-10): CC: Tweaked's computer runtime and its
+Cobalt Lua VM (Cobalt: MIT) were read on the 1.21.1 branch for how a scripted computer runs inside a server tick.
+
+- **Taken:** an interpreter that keeps call frames as data so it can pause at any instruction, one pause check in the dispatch loop, timers
+  counted in game ticks, a bounded event queue, a firm cap on recursion, and the reason for a stop shown on the host.
+- **Rejected:** worker threads and wall-clock time slices (work per tick is counted in IR operations, set by the circuit), killing code that
+  runs too long without yielding (a Feedtape program over budget pauses and resumes next tick), rebooting on chunk unload (the full run state
+  saves), silently dropping the newest event (the oldest is dropped and counted), and tables shared by reference with no memory accounting.
 
 ## Chisels & Bits (design only, 2026-11-19)
 
