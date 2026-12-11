@@ -151,6 +151,16 @@ final class ExplodedPlan {
                     if (a.size() == 3 && type.sockets().containsKey(e.getKey()))
                         spots.put(e.getKey(), new float[]{a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()});
                 });
+            // A worn piece's parts are layers of one body region: the type names the zone, and the parts it has no mark for share it in a small ring.
+            if (entry.has("zone") && data.has("_zones") && data.getAsJsonObject("_zones").has(entry.get("zone").getAsString())) {
+                var z = data.getAsJsonObject("_zones").getAsJsonArray(entry.get("zone").getAsString());
+                List<String> loose = type.sockets().keySet().stream().filter(k -> !spots.containsKey(k)).toList();
+                for (int i = 0; i < loose.size(); i++) {
+                    double a = Math.PI * 2 * i / Math.max(1, loose.size());
+                    float r = loose.size() == 1 ? 0f : 0.09f;
+                    spots.put(loose.get(i), new float[]{z.get(0).getAsFloat() + (float) Math.cos(a) * r, z.get(1).getAsFloat() + (float) Math.sin(a) * r, z.get(2).getAsFloat()});
+                }
+            }
             return new ExplodedPlan(Kind.MODEL, stack, spots, null, 0, !type.behaviour().equals("ranged"));
         }
         String[] owner = new String[256];
