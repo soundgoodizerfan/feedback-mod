@@ -15,14 +15,14 @@ The mast is a sink on an [electrical](Electricity.md) line and listens only whil
 1. Build a robot with a **Robot Radio** part (see [Robots](Robots.md#the-radio)).
 2. Right-click the mast with the [Data Connector](Data_Connector.md) to select it.
 3. Use the Data Connector on the robot. The bar says *"Mast paired with the robot"*. A robot with no radio says *"This robot has no radio"*.
-4. Select the mast with the Data Connector again and use it on the Controller, as for any other node. Cards then ask for kind *Mast*.
+4. Select the mast with the Data Connector again and use it on the Controller, as for any other node. The program then reaches it as `mast_N`.
 
 A mast pairs with one robot at a time.
 
 ## What a Controller does with it
 
-- An **Input** card of kind *Mast* reads one of the robot's senses. Click the card's channel row to pick which: *Blocked ahead*, *Breakable ahead*, *Items ahead*, *Cargo full*, *Battery charge*, *Distance ahead*, *Hardness ahead*, *Heading*, *Beacon near*, *Dock ahead*, *Position east*, *Position south*, *Height above start* and *Laser ahead: beam reach*. They mean what they do on the robot itself ([Robots](Robots.md#programming-a-robot)); a sense the robot's parts do not give reads zero.
-- A **Switch** card of kind *Mast* holds one of the robot's actions on while the card is on and lets it go while the card is off. Click the card's channel row to pick the action: roll forward, turn left, turn right, break, place, pick up, drop, put into or take from a container, use the held item, switch a machine, climb and descend.
+- A program reads one of the robot's senses through the mast's channels: *Blocked ahead*, *Breakable ahead*, *Items ahead*, *Cargo full*, *Battery charge*, *Distance ahead*, *Hardness ahead*, *Heading*, *Beacon near*, *Dock ahead*, *Position east*, *Position south*, *Height above start* and *Laser ahead: beam reach*. They mean what they do on the robot itself ([Robots](Robots.md#programming-a-robot)); a sense the robot's parts do not give reads zero.
+- A program holds one of the robot's actions on while it is switched on and lets it go while it is switched off. The actions are roll forward, turn left, turn right, break, place, pick up, drop, put into or take from a container, use the held item, switch a machine, climb and descend.
 
 The robot works its actions as a hand-programmed robot does, so one base Controller can drive a free robot.
 
@@ -38,6 +38,6 @@ A mast boxed in on four or more sides by lead-lined chests does not hear noise a
 
 ## Tips and automation
 
-Read *Battery charge* and have the card for *Roll forward* go off below a threshold, so the robot stops in range of a [Robot Dock](Robots.md#robot-dock) before its battery runs flat. Read *Distance ahead* to keep it from running into a wall.
+Read *Battery charge* and switch *Roll forward* off below a threshold, so the robot stops in range of a [Robot Dock](Robots.md#robot-dock) before its battery runs flat. Read *Distance ahead* to keep it from running into a wall.
 
 See [Controller](Controller.md#reading-another-controllers-variables) for how a second Controller reads the first one's variables, so several robots share state.

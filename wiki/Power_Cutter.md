@@ -42,7 +42,7 @@ The [circuit](Electronic_Circuit.md) the cutter was crafted with is built in and
 - **More accurate.** A quiet circuit lowers the odds of a jam, blade wear or scrap on stock the stick does not cover, and sometimes makes the cutter hold off from guessing at such stock at all.
 - **Longer links.** A circuit with gain lengthens a [Data Connector](Data_Connector.md#linking-nodes) link that ends at the cutter.
 - **Heater.** A circuit with a [tube](Vacuum_Tube.md) takes its heater's current from the cutter's line on top of the cutter's own, and runs slow and noisy until warm ([Warming up](Electronic_Circuit.md#warming-up)).
-- **Readable.** An Input card on a [Controller](Controller.md) can read the cutter's **Progress** (how far through the cut), **Condition** (the head's) and **Output fill**. Link the machine to the Controller with the [Data Connector](Data_Connector.md) and click the card's channel row to pick one (see [Programming](Programming.md#input-and-switch-cards)).
+- **Readable.** A program on a [Controller](Controller.md) can read the cutter's **Progress** (how far through the cut), **Condition** (the head's) and **Output fill**. Link the machine to the Controller with the [Data Connector](Data_Connector.md) and read them by name ([Devices](Feedtape_Language.md#devices)).
 
 ## How it cuts
 

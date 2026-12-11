@@ -43,7 +43,7 @@ With nothing in front of its face, but another body touching the cell in front o
 
 ### Staging
 
-Link a Locked Joint to a Controller with a [Data Connector](Data_Connector.md) and it has a **Release** channel. When a card sets the channel to one half or more, the joint lets go: a spring pushes the two bodies apart along the joint's front, an equal push on each, and the held body flies free as a body of its own. The joint is empty again and can be assembled anew. Put one between a [Thruster](Thruster.md) stage and the rest of a rocket to drop the spent stage in flight.
+Link a Locked Joint to a Controller with a [Data Connector](Data_Connector.md) and it has a **Release** channel. When a program sets the channel to one half or more, the joint lets go: a spring pushes the two bodies apart along the joint's front, an equal push on each, and the held body flies free as a body of its own. The joint is empty again and can be assembled anew. Put one between a [Thruster](Thruster.md) stage and the rest of a rocket to drop the spent stage in flight.
 
 ## Slider Joint
 
@@ -72,7 +72,7 @@ The tooltip shows the spring. When the slider is placed, the metal's yield stren
 
 ## Piston Joint
 
-Slides a body along its front axis to a level a [Controller](Controller.md) card sets. It is a linear actuator: a lift, a ram, a retracting leg.
+Slides a body along its front axis to a level a [Controller](Controller.md) program sets. It is a linear actuator: a lift, a ram, a retracting leg.
 
 ```recipe
 feedback:piston_joint
@@ -81,9 +81,9 @@ feedback:piston_joint
 1. Place it against a block, or put it in finespace, with its front along the line the body should slide on.
 2. **Use it with an empty hand** to assemble everything joined to its front face into a second body that slides.
 3. **Use it again** to put the body back.
-4. Link the piston to a Controller with a [Data Connector](Data_Connector.md) and add a *Switch* card on its **Piston level** channel. A number from -1 to 1 sets the level; the travel is 0.5 block in all.
+4. Link the piston to a Controller with a [Data Connector](Data_Connector.md) and set its **Piston level** channel with `level`. A number from -1 to 1 sets the level; the travel is 0.5 block in all.
 
-The piston holds the level the card sets against a load. It wears the joint if a load keeps it from reaching the level for 5 seconds or more ([Wear](Vehicles.md#wear)).
+The piston holds the level the program sets against a load. It wears the joint if a load keeps it from reaching the level for 5 seconds or more ([Wear](Vehicles.md#wear)).
 
 ## Joint Link
 

@@ -45,7 +45,7 @@ Every reading has a limit, shown in the last column. Sorted by what they measure
 | [Mass Probe](#mass-probe) | Metal the Electrolytic Cell plates onto it | Depends on the cut: 0.009 to 0.09 Qu |
 | [Flight Sensor](#flight-sensor) | Altitude, airspeed, pitch, roll, vertical speed and air density of a vehicle | Nearest block, 0.5 block/s, 2 degrees; forces 0.5 Fu, mass 10 Mu |
 
-The [Phosphor Screen](Phosphor_Screen.md) is a crafting part with its own sealing rules and has its own page. The [Instrument Bag](#instrument-bag) holds instruments in one slot. Instruments that send a Controller a share or a yes/no are listed on [Sensors](Sensors.md).
+The [Instrument Bag](#instrument-bag) holds instruments in one slot. Instruments that send a Controller a share or a yes/no are listed on [Sensors](Sensors.md).
 
 ## Mounting an instrument
 
@@ -59,7 +59,7 @@ What a mounted instrument reads depends on the block under it:
 
 **Reading it by hand.** With both hands empty, **right-click** the face on a Machine Casing or controller, or **sneak and right-click** it on any block. On a Flight Sensor or Bearing Sensor the sneaking click steps what it reads.
 
-**Reading it from a program.** Link the face to a Controller with the [Data Connector](Data_Connector.md) and read it with an *Input* card on the [Programmer](Programming.md). The card's signal is what the instrument reads, such as *Temperature* or *Current*, and its kind is that of the block the instrument is on. An instrument mounted on the Controller itself needs no wire. The Controller gets the figure in the instrument's own steps. Where there is nothing to read, or the figure is too faint, the card gets no reading.
+**Reading it from a program.** Link the face to a Controller with the [Data Connector](Data_Connector.md) and read it from a [Feedtape](Feedtape_Language.md#devices) program. The device is named after the block the instrument is on, and the reading is a call named for the signal, such as `meter.temperature()` or `meter.current()`. An instrument mounted on the Controller itself needs no wire. The Controller gets the figure in the instrument's own steps, at the instrument's own publish rate. Where there is nothing to read, or the figure is too faint, the reading is `none`.
 
 | Instrument | What it sends when mounted |
 | --- | --- |
@@ -516,7 +516,7 @@ An instrument that reads how its vehicle is flying and hands the figure to a [Co
 
 **Right-click** it with empty hands on a Machine Casing or controller to open the [Contraption Diagram](#contraption-diagram).
 
-To use it, link it to the Controller with a Data Connector and read it with an *Input* card on the [Programmer](Programming.md) whose signal is what the sensor reads, such as *Altitude* or *Airspeed*. The card carries that kind of reading, so the program cannot compare altitude with speed. Lifting the vehicle with the Lift keeps its wiring and link colors.
+To use it, link it to the Controller with a Data Connector and read it from a [Feedtape](Feedtape_Language.md#devices) program with a call named for the signal, such as `altitude()` or `airspeed()`. A reading carries its unit, so a program cannot add altitude to speed. Lifting the vehicle with the Lift keeps its wiring and link colors.
 
 ### Contraption Diagram
 

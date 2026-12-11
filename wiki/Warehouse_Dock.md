@@ -89,7 +89,7 @@ The four **watch slots** at the bottom right of the screen each hold one kind of
 
 The dock is a data node: link it with the [Data Connector](Data_Connector.md) to a [Controller](Controller.md) (see [Sensors](Sensors.md)). It offers five channels.
 
-| Channel | Input card reads | Switch card does |
+| Channel | A reading gives | Switching it does |
 | --- | --- | --- |
 | 0, the switch | Nothing | Off holds retrievals while storing goes on; on lets them run |
 | 1 to 4 | The count of the goods in that watch slot that the aisle holds, or 0 when the slot is empty | A rising edge (off to on) queues a retrieval of one stack of the watched item |

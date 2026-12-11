@@ -42,8 +42,8 @@ Before assembling, **sneak-use** the bearing with an empty hand to cycle its rol
 | Role | What the piece does |
 | --- | --- |
 | 0 | Turns at the shaft's speed. A card can brake it through the **Brake** channel. |
-| 1 | Steers: a card sets its angle through the **Angle** channel. |
-| 2, 3, 4 | Roll, pitch and yaw [control surface](Vehicles.md#control-surfaces): a card sets its angle. |
+| 1 | Steers: a program sets its angle through the **Angle** channel. |
+| 2, 3, 4 | Roll, pitch and yaw [control surface](Vehicles.md#control-surfaces): a program sets its angle. |
 
 A bearing that is stopped and undriven holds its angle and does not sag. With a [Coupling Sleeve](Coupling_Sleeve.md) fitted, an arm off the hinge's center is a load going up and a help coming down on the rotation run. Without one, the arm's weight puts no load on the shaft.
 

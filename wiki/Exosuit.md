@@ -229,7 +229,7 @@ Modules work whenever the suit is powered; some draw charge as they act.
 | Module Dispenser | none | **Chest:** Dose. Tuned by dose (50 to 500 mB): a small dose is gentle and frugal, a large one is strong and drains the vial. A metal that resists corrosion works better. It draws a little charge. |
 | Module Winch | Dynamotor in the motor slot | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
 | Module Gun Mount | Dynamotor in the motor slot | **Chest, legs, Exo Gloves:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
-| Module Program Host | circuit | **Helm:** runs a Punch Card on the suit; see [Program host](#program-host). |
+| Module Program Host | circuit | **Helm:** runs a [Feedtape](Feedtape_Language.md) program from a Punch Card on the suit; see [Program host](#program-host). |
 | Module Blade | Dynamotor in the motor slot | **Exo Gloves:** Blades; see [Blades](#blades). Blade length runs from 20 to 60 cm. |
 
 ### Gun mounts
@@ -251,11 +251,11 @@ The module refuses a gun its kind does not take. A mount in the wrong piece does
 
 ### Program host
 
-A **Module Program Host** in the helm holds one printed Punch Card (see [Controller](Controller.md)) whole in its program-card slot and needs a circuit in the module. The program runs on the wearer while the suit is powered. The circuit sets how fast it steps and how many cards the program may hold, as on a [Controller](Controller.md#memory-and-upgrades). A program that needs more than the circuit gives is refused. The module draws power and makes heat like any module. Program variables and delays are not kept across a relog; the program restarts when you log in.
+A **Module Program Host** in the helm holds one printed Punch Card (see [Controller](Controller.md)) whole in its program-card slot and needs a circuit in the module. The program runs on the wearer while the suit is powered. The circuit sets how fast it steps and how large the program may be ([Capacity](Programming.md#capacity)). A program larger than the circuit allows is refused. The module draws power and makes heat like any module. The program restarts when you log in.
 
-Write the card at the [Programmer](Programming.md); the editor's kind list has **Suit wearer** for these channels.
+Write the card at the [Programmer](Programming.md). The program reaches the wearer's channels through the `self` table, as `self.health()` or `self.switch_night()` ([Feedtape](Feedtape_Language.md#self)); a channel is named in lower case with underscores.
 
-Senses an Input card can read:
+Senses a program can read:
 
 - health, hunger and stamina, each as a share
 - the suit's heat (Tu) and charge (as a share)
@@ -264,7 +264,7 @@ Senses an Input card can read:
 - from the last [Scan](#switches-and-casts): the number of hostiles and the nearest one's distance
 - the state of each of the suit's switches
 
-Actions a Switch card can drive:
+Actions a program can drive:
 
 - each switch of the suit, on or off, if the suit can run it
 - the five cast keys. A signal turning on presses the key and fires whatever you have slotted there, a ring or bangle cast included, with every check a key press has (ready, rearm, stamina, charge). A held cast stays held while the signal stays on and is released when it turns off.

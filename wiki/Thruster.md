@@ -19,7 +19,7 @@ It works once the [Lift](Vehicles.md#the-lift) has made the vehicle into a movin
 - **Place it** so it faces the way you want to be pushed: set against a face, it pushes the body away from that face. It faces any of the six directions, and flame comes out of the back, the nozzle end.
 - **Fuel.** A bucket fills it, or a [Pipe](Pipe.md). It accepts any fluid and mixes whatever arrives **by mass**, like an [Engine](Engine.md)'s tank; a fluid that does not burn dilutes the flame. See [Fuels](Fuels.md).
 - **Right-click** to turn it on or off. The message tells you how much fuel is left.
-- **Automate it.** A redstone signal, a [Timer](Timer.md) or [Bimetallic Strip](Bimetallic_Strip.md) touching it, or a [Controller](Controller.md) *Switch* card linked to it with the [Data Connector](Data_Connector.md) starts and stops it. It is either on or off; the [Jet](Jet.md) runs at part throttle.
+- **Automate it.** A redstone signal, a [Timer](Timer.md) or [Bimetallic Strip](Bimetallic_Strip.md) touching it, or a [Controller](Controller.md) program, with it linked, with the [Data Connector](Data_Connector.md) starts and stops it. It is either on or off; the [Jet](Jet.md) runs at part throttle.
 
 ## What it pushes with
 

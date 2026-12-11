@@ -20,7 +20,7 @@ The jet is one full-size block. It pushes along its facing; place it against a f
 
 - **Fuel.** It takes fuel from a [Pipe](Pipe.md) or a bucket. Any burning fluid works ([Fuels](Fuels.md)); the hotter the flame, the more power.
 - **Right-click** to switch between full and idle. The chat line shows the mode and the fuel left in mB.
-- **Controller.** A [Controller](Controller.md) card sets an analog throttle (channel 0) and, with an afterburner, the afterburner level (channel 1).
+- **Controller.** A [Controller](Controller.md) program sets an analog throttle (channel 0) and, with an afterburner, the afterburner level (channel 1).
 
 With [Jade](https://modrinth.com/mod/jade) it reads **Off**, **Spooling**, **Running**, **Stalled**, **Flamed out**, **No air** or **Afterburner lit**, and a worn line when the liner, blades or compressor are worn.
 

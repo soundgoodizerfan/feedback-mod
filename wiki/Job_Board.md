@@ -37,7 +37,7 @@ It hears only as many robots as the current pays for: two per amp, nearest first
 
 A base Controller reads and posts slots without a robot:
 
-- An **Input** card on channels 0 to 15 reads each slot's state (0 free, 1 claimed, 2 done); channels 16 to 31 read each slot's figure.
-- A **Switch** card on channel *n* posts slot *n* while it is on and clears it when it goes off. A claimed slot keeps its claim.
+- A program reading channels 0 to 15 gets each slot's state (0 free, 1 claimed, 2 done); channels 16 to 31 read each slot's figure.
+- Switching channel *n* on posts slot *n*, and switching it off clears it. A claimed slot keeps its claim.
 
 See also [Robots](Robots.md#fleets) for programs that work a board.

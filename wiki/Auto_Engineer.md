@@ -38,7 +38,7 @@ The [circuit](Electronic_Circuit.md) the machine was crafted with is built in an
 - **Fewer improvised or scrapped results.** A quiet circuit makes the machine sometimes hold off from guessing at parts the stick does not cover: it waits.
 - **Longer links.** A circuit with gain lengthens a [Data Connector](Data_Connector.md#linking-nodes) link that ends at the machine.
 - **Heater.** A circuit with a [tube](Vacuum_Tube.md) takes its heater's current from the machine's line on top of the machine's own, and runs slow and noisy until warm ([Warming up](Electronic_Circuit.md#warming-up)).
-- **Readable.** An Input card on a [Controller](Controller.md) can read **Progress** (how far through the assembly), **Condition** (the machine's) and **Output fill**. Link the machine to the Controller with the [Data Connector](Data_Connector.md) and click the card's channel row to pick one (see [Programming](Programming.md#input-and-switch-cards)).
+- **Readable.** A program on a [Controller](Controller.md) can read **Progress** (how far through the assembly), **Condition** (the machine's) and **Output fill**. Link the machine to the Controller with the [Data Connector](Data_Connector.md) and read them by name ([Devices](Feedtape_Language.md#devices)).
 
 ## Wear
 

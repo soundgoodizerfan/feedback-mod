@@ -1,6 +1,6 @@
 # Robots
 
-A small battery-powered crawler you build from three parts. It rolls, digs, places blocks and moves items by itself, following a program you load from a Punch Card.
+A small battery-powered crawler you build from three parts. It rolls, digs, places blocks and moves items by itself, following a [Feedtape](Feedtape_Language.md) program you load from a Punch Card.
 
 ## Crafting
 
@@ -27,7 +27,7 @@ The [Blueprint Table](Blueprint_Table.md) shows a robot drawing's speed, the har
 - **Right-click a block** with the Robot item to set it down as a robot standing there.
 - **Sneak and right-click with an empty hand** to pick it up. It keeps its battery, program and cargo.
 - **Right-click with a [Battery](Battery.md) item** to fit one. Without a battery the robot has no power and does nothing.
-- **Right-click with a Punch Card** to load a program. It is an ordinary [Controller](Controller.md) program written at the [Programmer](Programming.md). A card already loaded comes back to you.
+- **Right-click with a Punch Card** to load a program. It is a program written at the [Programmer](Programming.md). A card already loaded comes back to you.
 - **Sneak and right-click with a Punch Card** to take the loaded program back out into your inventory.
 - **Right-click with an empty hand** to read its charge and whether a program is loaded.
 
@@ -73,7 +73,7 @@ A live [circuit](Electronic_Circuit.md) seated in a robot when it is assembled a
 
 ### Program size
 
-A robot with no brain runs a program of **6 cards**. Each element on its circuit adds **5**, up to 40. A Punch Card that needs more cards than the brain allows is refused, and the robot says why.
+A robot with no brain runs a program of up to **64** operations. Each element on its circuit adds **32**. A Punch Card whose program is larger than the brain allows is refused, and the robot says why. Capacity is described on [Programming](Programming.md#capacity).
 
 ### Senses
 
@@ -81,68 +81,68 @@ Gain stretches the reach of a rangefinder and of the beacon sense. The readings 
 
 ### Remembered places
 
-A [Lattice](Lattice.md) on the circuit gives the robot **places**: as many as the lattice has memory, up to 8. Turn *Remember this place* on and the robot stores where it is, by its own dead reckoning (see [Position](#position)), in the chosen place; *Choose next place* steps to the next place. Cards read the chosen place against where the robot stands: *East of* and *South of the chosen place*, *Blocks to the chosen place* and *At the chosen place*. A robot with no lattice remembers none.
+A [Lattice](Lattice.md) on the circuit gives the robot **places**: as many as the lattice has memory, up to 8. Turn *Remember this place* on and the robot stores where it is, by its own dead reckoning (see [Position](#position)), in the chosen place; *Choose next place* steps to the next place. A program reads the chosen place against where the robot stands: *East of* and *South of the chosen place*, *Blocks to the chosen place* and *At the chosen place*. A robot with no lattice remembers none.
 
 ### Endernet leash
 
-An [Endernet Upgrade](Endernet_Upgrade.md) **used on the robot** fits it. While the robot's brain is live and its battery has charge, the robot is **leashed** to the [Data Port](Data_Port.md) that holds the other end of the bond: a [Controller](Controller.md) whose cards are linked to that port reads the robot's senses and drives its actions from any distance, the way a [Radio Mast](Radio_Mast.md) would. The leash drains the robot's battery steadily, and each signal that crosses spends [Liquid Teleportant](Liquid_Teleportant.md) and bandwidth from the port. The port offers the robot's first senses and actions: 6 of each, times the channels the circuit's [Resonator](Resonator.md) can separate. The [Network app](Electric_Controller.md#disk-apps) lists the port as a robot, and its **Flip** holds the robot's first action. With no live brain, no battery charge, an unloaded robot or an unpowered port there is no leash.
+An [Endernet Upgrade](Endernet_Upgrade.md) **used on the robot** fits it. While the robot's brain is live and its battery has charge, the robot is **leashed** to the [Data Port](Data_Port.md) that holds the other end of the bond: a [Controller](Controller.md) whose program reaches that port reads the robot's senses and drives its actions from any distance, the way a [Radio Mast](Radio_Mast.md) would. The leash drains the robot's battery steadily, and each signal that crosses spends [Liquid Teleportant](Liquid_Teleportant.md) and bandwidth from the port. The port offers the robot's first senses and actions: 6 of each, times the channels the circuit's [Resonator](Resonator.md) can separate. The [Network app](Electric_Controller.md#disk-apps) lists the port as a robot, and its **Flip** holds the robot's first action. With no live brain, no battery charge, an unloaded robot or an unpowered port there is no leash.
 
 ## Programming a robot
 
-A robot's own program asks for its senses with an *Input* card, whose signal list holds them, and for its actions with a *Switch* card of kind *Robot*. The cards read and drive the robot that carries the program, with no linking. A Controller elsewhere reaches the robot through a [Radio Mast](Radio_Mast.md) or an [endernet leash](#endernet-leash).
+A robot's own program reaches its senses and actions through the `self` table ([Feedtape](Feedtape_Language.md#self)), with no linking. A Controller elsewhere reaches the robot through a [Radio Mast](Radio_Mast.md) or an [endernet leash](#endernet-leash).
 
-Switches (a *Switch* card turns them on and off):
+Actions a program drives with `self.name()` (on) and `self.name(false)` (off):
 
-| Channel | What it does |
-| --- | --- |
-| Roll forward | Drives forward |
-| Turn left | Turns the robot left |
-| Turn right | Turns the robot right |
-| Break ahead | Digs the block in front |
-| Place ahead | Sets a block from cargo in front |
-| Pick up ahead | Takes dropped items in front into cargo |
-| Drop ahead | Puts cargo out in front |
-| Put into container ahead | Moves the first stack of cargo into the container or machine in front |
-| Take from container ahead | Takes the first stack the container in front lets out |
-| Switch machine ahead | Holds a switchable machine in front engaged while on, released while off |
-| Use held item ahead | Uses the first stack of cargo on the block in front, as a hand does, through that block's own use |
-| Climb | Rises while on; only a flying robot (a rotor light enough to fly, or a gas cell) answers |
-| Descend | Sinks while on |
-| Remember this place | Stores where the robot is in the chosen place, as it comes on |
-| Choose next place | Steps the chosen place to the next one, as it comes on |
-| Claim chosen slot | Claims the chosen board slot and keeps the claim while on |
-| Mark my slot done | Marks the robot's claimed slot done, as it comes on |
-| Post a haul in chosen slot | Posts the chosen slot free, with the figure set to the cargo stacks carried, as it comes on |
-| Choose next slot | Steps the chosen board slot to the next one, as it comes on |
+| Channel | Name | What it does |
+| --- | --- | --- |
+| Roll forward | `walk` | Drives forward |
+| Turn left | `turn_left` | Turns the robot left |
+| Turn right | `turn_right` | Turns the robot right |
+| Break ahead | `mine` | Digs the block in front |
+| Place ahead | `place` | Sets a block from cargo in front |
+| Pick up ahead | `pick_up` | Takes dropped items in front into cargo |
+| Drop ahead | `drop` | Puts cargo out in front |
+| Put into container ahead | `give` | Moves the first stack of cargo into the container or machine in front |
+| Take from container ahead | `take` | Takes the first stack the container in front lets out |
+| Switch machine ahead | `switch` | Holds a switchable machine in front engaged while on, released while off |
+| Use held item ahead | `use` | Uses the first stack of cargo on the block in front, as a hand does, through that block's own use |
+| Climb | `ascend` | Rises while on; only a flying robot (a rotor light enough to fly, or a gas cell) answers |
+| Descend | `descend` | Sinks while on |
+| Remember this place | `remember` | Stores where the robot is in the chosen place, as it comes on |
+| Choose next place | `next_place` | Steps the chosen place to the next one, as it comes on |
+| Claim chosen slot | `claim` | Claims the chosen board slot and keeps the claim while on |
+| Mark my slot done | `done` | Marks the robot's claimed slot done, as it comes on |
+| Post a haul in chosen slot | `post` | Posts the chosen slot free, with the figure set to the cargo stacks carried, as it comes on |
+| Choose next slot | `next_slot` | Steps the chosen board slot to the next one, as it comes on |
 
-Readings (an *Input* card reads them):
+Readings a program takes with `self.name()`:
 
-| Channel | Reads |
-| --- | --- |
-| Blocked ahead | Whether a solid block is in front |
-| Breakable ahead | Whether the tool head can break the block in front |
-| Items ahead | Whether dropped items lie in front |
-| Cargo full | Whether all nine cargo slots are full |
-| Battery charge | The charge left, as a share |
-| Distance ahead | Blocks to the first solid thing in front (rangefinder) |
-| Hardness ahead | How hard the block in front is (probe) |
-| Heading | Which way it faces, in quarter turns from south (inertial unit) |
-| Beacon near | Whether a [Robot Beacon](#robot-beacon) is within reach |
-| Dock ahead | Whether a [Robot Dock](#robot-dock) or Tether Reel is the block in front |
-| Position east | Blocks east of where it was set down, by dead reckoning |
-| Position south | Blocks south of where it was set down, by dead reckoning |
-| Height above start | Blocks above the block it was set down on |
-| East of the chosen place | Blocks east of the chosen place, from where the robot stands |
-| South of the chosen place | Blocks south of the chosen place |
-| Blocks to the chosen place | Distance to the chosen place |
-| At the chosen place | Whether the robot is within a block or so of it |
-| Places remembered | How many places its brain can hold |
-| Chosen board slot | Which [Job Board](Job_Board.md) slot is chosen |
-| Chosen slot state | 0 free, 1 mine, 2 claimed by another, 3 done |
-| Chosen slot figure | The figure held in the chosen slot |
-| A job board hears me | Whether a board hears this robot |
-| Laser ahead: beam reach | Blocks the beam of a powered [Laser](Laser.md) in the block in front reaches; 0 with no Laser there or an unpowered one. Needs no sensor part |
-| Dock ahead is free | Whether a dock or reel in front has live current and no robot on it |
+| Channel | Name | Reads |
+| --- | --- | --- |
+| Blocked ahead | `solid_ahead` | Whether a solid block is in front |
+| Breakable ahead | `breakable_ahead` | Whether the tool head can break the block in front |
+| Items ahead | `item_ahead` | Whether dropped items lie in front |
+| Cargo full | `cargo_full` | Whether all nine cargo slots are full |
+| Battery charge | `charge` | The charge left, as a share |
+| Distance ahead | `range_ahead` | Blocks to the first solid thing in front (rangefinder) |
+| Hardness ahead | `hardness_ahead` | How hard the block in front is (probe) |
+| Heading | `heading` | Which way it faces, in quarter turns from south (inertial unit) |
+| Beacon near | `beacon_near` | Whether a [Robot Beacon](#robot-beacon) is within reach |
+| Dock ahead | `dock_ahead` | Whether a [Robot Dock](#robot-dock) or Tether Reel is the block in front |
+| Position east | `pos_x` | Blocks east of where it was set down, by dead reckoning |
+| Position south | `pos_z` | Blocks south of where it was set down, by dead reckoning |
+| Height above start | `altitude` | Blocks above the block it was set down on |
+| East of the chosen place | `place_dx` | Blocks east of the chosen place, from where the robot stands |
+| South of the chosen place | `place_dz` | Blocks south of the chosen place |
+| Blocks to the chosen place | `place_dist` | Distance to the chosen place |
+| At the chosen place | `at_place` | Whether the robot is within a block or so of it |
+| Places remembered | `places` | How many places its brain can hold |
+| Chosen board slot | `slot` | Which [Job Board](Job_Board.md) slot is chosen |
+| Chosen slot state | `slot_state` | 0 free, 1 mine, 2 claimed by another, 3 done |
+| Chosen slot figure | `slot_value` | The figure held in the chosen slot |
+| A job board hears me | `board_heard` | Whether a board hears this robot |
+| Laser ahead: beam reach | `laser_range` | Blocks the beam of a powered [Laser](Laser.md) in the block in front reaches; 0 with no Laser there or an unpowered one. Needs no sensor part |
+| Dock ahead is free | `dock_free` | Whether a dock or reel in front has live current and no robot on it |
 
 ### Fleets
 
@@ -226,7 +226,7 @@ It faces the way you looked when you placed it.
 - **Right-click with a Punch Card** to load a program.
 - **Sneak and right-click with a Punch Card** to take the loaded program back out into your inventory.
 - **Right-click with a circuit** to seat it as the arm's brain. It gives the arm dexterity and sets its program size as on a [robot](#the-brain); an arm with no circuit is clumsy and runs a short program. A circuit already seated comes back to you.
-- **Right-click with a [Data Connector](Data_Connector.md)** to link the arm to a Controller as a data node; the Programmer card then picks one of its channels.
+- **Right-click with a [Data Connector](Data_Connector.md)** to link the arm to a Controller as a data node; a program then picks one of its channels.
 - **Right-click with any other item** to put it in its cargo.
 - **Sneak and right-click with an empty hand** to take the last stack out.
 

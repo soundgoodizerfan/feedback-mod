@@ -16,7 +16,7 @@ feedback:redstone_emitter
 
 ## Redstone Receiver
 
-Turns redstone into a data reading. Redstone arriving at any face is read by an Input card on the control signal linked to it with the [Data Connector](Data_Connector.md), as a number from 0 (none) to 15 (full strength). The reading follows the signal as it changes, so a program can follow a vanilla lever, pressure plate or detector. See [Sensors](Sensors.md) for linking a reading to a [Controller](Controller.md).
+Turns redstone into a data reading. Redstone arriving at any face is read by a program through the control signal linked to it with the [Data Connector](Data_Connector.md), as a number from 0 (none) to 15 (full strength). The reading follows the signal as it changes, so a program can follow a vanilla lever, pressure plate or detector. See [Sensors](Sensors.md) for linking a reading to a [Controller](Controller.md).
 
 ```recipe
 feedback:redstone_receiver

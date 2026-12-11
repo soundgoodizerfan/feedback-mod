@@ -15,7 +15,7 @@ The Engineering Table makes a standard breaker. In a crafting grid, two [cables]
 Place it in a line like a [cable](Copper_Cable.md).
 
 - **Right-click** to open or close it: *"Breaker open"* / *"Breaker closed"*.
-- A [Controller](Controller.md) can switch it with a *Switch* card, the same as any other switchable block. A Controller with *Current* inputs from [meters mounted on cable](Instruments.md#mounted-on-a-cable) can open the Breakers on low-priority branches when supply sags: see [Substation](Substation.md).
+- A [Controller](Controller.md) can switch it from a program, the same as any other switchable block. A Controller with *Current* inputs from [meters mounted on cable](Instruments.md#mounted-on-a-cable) can open the Breakers on low-priority branches when supply sags: see [Substation](Substation.md).
 
 ## Tripping
 

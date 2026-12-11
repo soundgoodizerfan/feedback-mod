@@ -10,7 +10,7 @@ The shaped recipe takes a Thaumometer, 2 Brass Plates and 3 Fine Copper Wire.
 
 ## Using it
 
-[Mount](Instruments.md#mounting-an-instrument) it on a [Machine Casing](Machine_Casing.md) or a controller, link it to a Controller with the [Data Connector](Data_Connector.md) and read it with an Input card, as with the other [Sensors](Sensors.md). It reads the chunk of the space in front of the face.
+[Mount](Instruments.md#mounting-an-instrument) it on a [Machine Casing](Machine_Casing.md) or a controller, link it to a Controller with the [Data Connector](Data_Connector.md) and read it from a [Feedtape](Feedtape_Language.md#devices) program, as with the other [Sensors](Sensors.md). It reads the chunk of the space in front of the face.
 
 - Channel 0 is the chunk's vis as a share of its base aura, full at the top and staying full above it.
 - Channel 1 is how full of flux the chunk is, from empty to a chunk at its limit.

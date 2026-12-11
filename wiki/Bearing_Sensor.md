@@ -22,7 +22,7 @@ The glass is the lens at the front. The four [Photocells](Light_Meter.md#photoce
 
 Outside the Gap it reads zero.
 
-Link it to the Controller with a [Data Connector](Data_Connector.md) and read it with an *Input* card on the [Programmer](Programming.md). The card carries that kind of reading, so a program compares distance only with distance and angles only with angles. A fitted circuit or a poor wire changes how fine the reading is, as for the [Flight Sensor](Instruments.md#flight-sensor).
+Link it to the Controller with a [Data Connector](Data_Connector.md) and read it from a [Feedtape](Feedtape_Language.md#devices) program. A reading carries its unit, so a program compares distance only with distance and angles only with angles. A fitted circuit or a poor wire changes how fine the reading is, as for the [Flight Sensor](Instruments.md#flight-sensor).
 
 ## How it works
 

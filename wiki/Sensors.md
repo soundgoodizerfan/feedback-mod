@@ -24,7 +24,7 @@ The [Pyroelectric Plate](Pyroelectric_Plate.md), [Flight Sensor](Instruments.md#
 
 ## Using them
 
-Link the mounted sensor to a Controller with the [Data Connector](Data_Connector.md), which costs fine wire by distance, and read it with an *Input* card of signal *Control key*. Channel 0 is the reading unless the sensor's page lists other channels. The reading is cut into the steps the table lists: a Ripeness Probe reports a crop as unripe, a quarter, half, three quarters or ripe. Read [by hand](Instruments.md#mounting-an-instrument), it shows as a percentage.
+Link the mounted sensor to a Controller with the [Data Connector](Data_Connector.md), which costs fine wire by distance, and read it from a [Feedtape](Feedtape_Language.md#devices) program as its `control` signal. Channel 0 is the reading unless the sensor's page lists other channels. The reading is cut into the steps the table lists: a Ripeness Probe reports a crop as unripe, a quarter, half, three quarters or ripe. Read [by hand](Instruments.md#mounting-an-instrument), it shows as a percentage.
 
 A Ripeness Probe or Fill Gauge in hand reads a crop or container you right-click. A quiet circuit in a Fill Gauge, Ripeness Probe or Tension Gauge cuts the reading into up to about twice as many bands.
 
