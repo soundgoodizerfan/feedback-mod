@@ -27,6 +27,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularModifiers;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
+import io.github.soundgoodizerfan.feedback.modular.blueprint.FigureReach;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
@@ -1075,6 +1076,19 @@ public final class BlueprintBoard {
             uses = allUses.stream().filter(u -> !u.id().startsWith(ModularMeasures.AXIS)).toList();
         }
         sortKeys = ModularMeasures.sortKeys(t, role, d);
+        // what the part moves is read from the bake: its figures lead the list, and only they (with the numbers a family gives) sort the swatches
+        Set<Fig> reach = role == null ? Set.of() : FigureReach.touchedBy(types.get(type), role, GearData.known(), ClientMaterials.get());
+        if (!reach.isEmpty()) {
+            List<Fig> lead = new ArrayList<>(shown.stream().filter(reach::contains).toList());
+            lead.addAll(shown.stream().filter(f -> !reach.contains(f)).toList());
+            shown = lead;
+            if (sortKeys != null) {
+                Set<String> cut = new LinkedHashSet<>(sortKeys);
+                cut.removeIf(id -> ModularMeasures.fig(id).filter(f -> !reach.contains(f)).isPresent());
+                if (cut.stream().anyMatch(id -> ModularMeasures.fig(id).isPresent()) || !sortKeys.stream().anyMatch(id -> ModularMeasures.fig(id).isPresent()))
+                    sortKeys = cut;
+            }
+        }
         List<Row> all = new ArrayList<>();
         for (Fig f : shown)
             all.add(new Row(ModularMeasures.id(f), f, null));
@@ -2253,8 +2267,10 @@ public final class BlueprintBoard {
                 pickShape(role, hoverShape);
                 return true;
             }
-            if (button == 0 && hoverSpine >= 0 && hoverSpine < spineRows.size()) {
-                clickNode(spineRows.get(hoverSpine), false);
+            int row = spineAt(mx, my);
+            if (button == 0 && row >= 0) {
+                hoverCorner = !spineRows.get(row).ghost && mx >= ox + spine.right() - 14;
+                clickNode(spineRows.get(row), false);
                 return true;
             }
             if (button == 0 && handle != null && sel() != null && Math.abs(mx - handle[0]) <= 5 && Math.abs(my - handle[1]) <= 5) {
@@ -2608,13 +2624,9 @@ public final class BlueprintBoard {
         hoverSpine = -1;
         if (current() == null)
             return;
-        if (spine.contains(mx - ox, my - oy)) {
-            int i = spineScroll + (my - oy - spine.y() - 2) / SPINE_ROW;
-            if (i >= spineScroll && i < spineRows.size() && i < spineScroll + spineVisible()) {
-                hoverSpine = i;
-                hoverCorner = !spineRows.get(i).ghost && mx >= ox + spine.right() - 14;
-            }
-        }
+        hoverSpine = spineAt(mx, my);
+        if (hoverSpine >= 0)
+            hoverCorner = !spineRows.get(hoverSpine).ghost && mx >= ox + spine.right() - 14;
         if (overCanvas(mx, my)) {
             hoverNode = nodeAt(mx, my);
             if (hoverNode >= 0 && !nodes.get(hoverNode).ghost) {
@@ -2748,6 +2760,14 @@ public final class BlueprintBoard {
         return key != null && removable(key);
     }
 
+    /** The spine row under a point, or -1. */
+    private int spineAt(double mx, double my) {
+        if (!spine.contains(mx - ox, my - oy))
+            return -1;
+        int i = spineScroll + (int) (my - oy - spine.y() - 2) / SPINE_ROW;
+        return i >= spineScroll && i < spineRows.size() && i < spineScroll + spineVisible() ? i : -1;
+    }
+
     /** Rows the spine shows at once. */
     private int spineVisible() {
         return Math.max(1, (spine.h() - 4) / SPINE_ROW);
@@ -2816,7 +2836,7 @@ public final class BlueprintBoard {
             if (!spinning)
                 asmYaw += still ? 0f : (time - asmLast) * 1.4f;
             asmLast = time;
-            float size = Math.min(canvas.w(), canvas.h()) * 0.8f * GuiStyle.easeOut((asmEase - 0.5f) / 0.5f);
+            float size = Math.min(canvas.w(), canvas.h()) * 0.6f * GuiStyle.easeOut((asmEase - 0.5f) / 0.5f);
             io.github.soundgoodizerfan.feedback.client.gun.GunPreview.drawStack(g, io.github.soundgoodizerfan.feedback.client.gun.GunPreview.stackOf(baked.get()),
                     centreX(), centreY() + 4, size, asmYaw, asmPitch, 200f);
         } else
