@@ -86,9 +86,18 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
         Level level = cell.getLevel();
         if (level == null || cell.isEmpty())
             return;
-        for (var end : cell.springEnds().values()) {
+        for (var e : cell.springEnds().int2ObjectEntrySet()) {
+            var end = e.getValue();
             end.tick();
             SpringRenderer.draw(end, partialTick, poseStack, buffers, light, overlay);
+            // A drive shaft's rod: a shaft's width at a voxel's scale, turning with the voxel.
+            var joint = cell.get(e.getIntKey());
+            var rotor = cell.rotor(e.getIntKey());
+            if (joint != null && rotor != null && joint.getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlock block) {
+                var axis = block.getRotationAxis(joint);
+                DriveShaftRenderer.draw(end, 0.125 / N, new org.joml.Vector3d(axis == Direction.Axis.X ? 1 : 0, axis == Direction.Axis.Y ? 1 : 0, axis == Direction.Axis.Z ? 1 : 0),
+                        rotor.angle(level.getGameTime(), partialTick), partialTick, poseStack, buffers, light, overlay);
+            }
         }
         BlockColors colors = Minecraft.getInstance().getBlockColors();
         RandomSource random = RandomSource.create();
