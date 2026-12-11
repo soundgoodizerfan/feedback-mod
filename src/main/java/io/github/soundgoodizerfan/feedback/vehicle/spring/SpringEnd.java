@@ -74,6 +74,8 @@ public final class SpringEnd {
     private GenericConstraintHandle hold;
     @Nullable
     private UUID holdA, holdB;
+    @Nullable
+    private Runnable onUnload;
 
     public SpringEnd(Host host) {
         this.host = host;
@@ -276,6 +278,15 @@ public final class SpringEnd {
     public void unload() {
         (host.level() != null && host.level().isClientSide ? CLIENT : SERVER).remove(id, this);
         release();
+        if (onUnload != null) {
+            onUnload.run();
+            onUnload = null;
+        }
+    }
+
+    /** Something the host world must undo when this end goes (a drive shaft's rotation link); run once, by {@link #unload}. */
+    public void onUnload(@Nullable Runnable undo) {
+        onUnload = undo;
     }
 
     public void save(CompoundTag tag, HolderLookup.Provider registries) {

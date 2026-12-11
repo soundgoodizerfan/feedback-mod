@@ -339,11 +339,23 @@ public class RotationPropagator {
                     add(out, gearings, other, rotatable.meshRatioAt(state, offset, other.getBlockState()));
             }
         for (RotationNetworks.Link link : networks.linksAt(pos)) {
-            BlockPos far = link.other(pos);
-            if (level.isLoaded(far) && level.getBlockEntity(far) instanceof RotationNode other
-                    && other != node && !out.contains(other))
-                add(out, gearings, other, networks.linkRatio(pos, far));
+            if (!link.at(pos, -1))
+                continue;
+            RotationMember other = linked(level, link.farPos(pos, -1), link.farIndex(pos, -1));
+            if (other != null && other != node && !out.contains(other))
+                add(out, gearings, other, link.ratioFrom(pos, -1));
         }
+    }
+
+    /** The member a link ends at: the block's node (index -1), or that voxel of the micro cell there; null if it is not there. */
+    @Nullable
+    private static RotationMember linked(Level level, BlockPos pos, int index) {
+        if (!level.isLoaded(pos))
+            return null;
+        BlockEntity be = level.getBlockEntity(pos);
+        if (index < 0)
+            return be instanceof RotationNode node ? node : null;
+        return be instanceof MicroCellBlockEntity cell ? cell.member(index) : null;
     }
 
     /**
@@ -372,6 +384,14 @@ public class RotationPropagator {
                 if (other != null)
                     add(out, gearings, other, ratioBetween(level, pos, rotor.state(), next, other.state(), face));
             }
+        }
+        // A rod (a drive shaft) to a block or another voxel elsewhere.
+        for (RotationNetworks.Link link : RotationNetworks.of(level).linksAt(pos)) {
+            if (!link.at(pos, rotor.index()))
+                continue;
+            RotationMember other = linked(level, link.farPos(pos, rotor.index()), link.farIndex(pos, rotor.index()));
+            if (other != null && other != rotor && !out.contains(other))
+                add(out, gearings, other, link.ratioFrom(pos, rotor.index()));
         }
     }
 
