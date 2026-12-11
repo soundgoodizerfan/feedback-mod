@@ -24,7 +24,6 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialNeeds;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -32,6 +31,7 @@ import io.github.soundgoodizerfan.feedback.registry.FModular;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.process.FormShape;
 
 /**
  * What can be made, in one place (spec 4.2). The Tool Table's assemble tab, the Blueprint Table's screen, menu and printing,
@@ -64,13 +64,6 @@ public final class ToolDesigns {
 
     public static List<ResourceLocation> drawable(GearData data) {
         return drawable(data.types());
-    }
-
-    /** The dish types a cooking blueprint can be drawn of: the Prep Table's Blueprint tab draws these, and only these (dishes stay on the old schema). */
-    public static List<ResourceLocation> drawableDishes(Map<ResourceLocation, ModularType> types) {
-        return types.entrySet().stream()
-                .filter(e -> !e.getValue().face() && !e.getValue().patterns().isEmpty() && e.getValue().family() == ModularType.Family.DISH)
-                .map(Map.Entry::getKey).toList();
     }
 
     /** The sockets a drawing has with {@code extras} (optional sockets) on, in the type's order, each with how many fills it holds (at least one). */
@@ -125,7 +118,7 @@ public final class ToolDesigns {
     }
 
     public static List<PartBenchShaping.Option> shapes(GearType.Socket socket, GearData data) {
-        return shapes(socket, data.types());
+        return shapes(socket, data.all());
     }
 
     /**
@@ -152,11 +145,11 @@ public final class ToolDesigns {
             List<GearPart> stock = stockOf(socket).stream().map(Map.Entry::getValue).toList();
             List<String> forms = stock.stream().flatMap(p -> p.stockFills().get().forms().stream()).distinct().toList();
             // a stock part takes a material its form fits and its main slot's needs allow (a chain is cordage)
-            return scan(materials, form -> ModularType.fits(forms, form), l -> stock.stream().anyMatch(p -> ModularType.fits(p.stockFills().get().forms(), l.form())
+            return scan(materials, form -> FormShape.fitsAny(forms, form), l -> stock.stream().anyMatch(p -> FormShape.fitsAny(p.stockFills().get().forms(), l.form())
                     && stockAdmits(p, l.material())));
         }
         int stockMb = shape.stockMb(1f);
-        return scan(materials, form -> ModularType.fits(shape.stock(), form) && stockMb % io.github.soundgoodizerfan.feedback.registry.FormItems.volume(form) == 0,
+        return scan(materials, form -> FormShape.fitsAny(shape.stock(), form) && stockMb % io.github.soundgoodizerfan.feedback.registry.FormItems.volume(form) == 0,
                 l -> shape.admits(l.material())
                         && (shape.main().kinds().isEmpty() || l.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(shape.main().kinds()::contains).isPresent()));
     }
@@ -187,7 +180,7 @@ public final class ToolDesigns {
 
     /** The materials a part's {@code slot} can be drawn in: the smallest piece of each that the slot's forms and traits take. */
     public static List<Material.Located> slotMaterials(GearPart.Material slot, Map<ResourceLocation, Material> materials) {
-        return scan(materials, form -> ModularType.fits(slot.takes(), form), l -> MaterialNeeds.hasAll(l.material(), slot.needs())
+        return scan(materials, form -> FormShape.fitsAny(slot.takes(), form), l -> MaterialNeeds.hasAll(l.material(), slot.needs())
                 && (slot.kinds().isEmpty() || l.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(slot.kinds()::contains).isPresent()));
     }
 
@@ -257,7 +250,7 @@ public final class ToolDesigns {
     }
 
     public static List<Material.Located> materials(GearType type, String socket, GearData data, Map<ResourceLocation, Material> materials) {
-        return materials(type, socket, data.types(), materials);
+        return materials(type, socket, data.all(), materials);
     }
 
     // --- parts and builds -----------------------------------------------------------------------
@@ -277,7 +270,7 @@ public final class ToolDesigns {
         if (shape != null)
             return new GearBuild.Fill(shape.partId(), shape.variant().name(), slots(shape.part(), material.id()), material.form(), shape.cells(), Map.of(), 1f, 0);
         for (Map.Entry<ResourceLocation, GearPart> p : stockOf(socket))
-            if (ModularType.fits(p.getValue().stockFills().get().forms(), material.form())) {
+            if (FormShape.fitsAny(p.getValue().stockFills().get().forms(), material.form())) {
                 GearPart part = p.getValue();
                 String variant = part.variants().isEmpty() ? "" : part.variants().get(0).name();
                 return new GearBuild.Fill(p.getKey(), variant, slots(part, material.id()), material.form(), count, Map.of(), 1f, 0);
@@ -342,13 +335,13 @@ public final class ToolDesigns {
      * Its required sockets, no extras.
      */
     public static Optional<GearBuild> starter(ResourceLocation id, GearData data, Map<ResourceLocation, Material> materials) {
-        GearType type = data.types().get(id);
+        GearType type = data.any(id);
         if (type == null)
             return Optional.empty();
         // the starter fits the optional parts its type names a default for (a belt's buckle), as the old first pattern did
         com.google.gson.JsonObject carried = type.carried();
         Set<String> extras = carried.has("defaults") ? carried.getAsJsonObject("defaults").keySet() : Set.of();
-        Optional<GearBuild> built = plain(id, data.types(), counts(type, extras), true, materials);
+        Optional<GearBuild> built = plain(id, data.all(), counts(type, extras), true, materials);
         // The plain hammer is the hand's: a small head, which is what the bench and a machine head take.
         if (id.equals(io.github.soundgoodizerfan.feedback.Feedback.id("hammer")) && !type.heads().isEmpty()) {
             String head = type.heads().get(0);
@@ -500,7 +493,7 @@ public final class ToolDesigns {
     }
 
     public static Optional<ModularAssembly.Match> make(GearBuild design, GearData data, Map<ResourceLocation, Material> materials) {
-        return make(design, data.types(), materials);
+        return make(design, data.all(), materials);
     }
 
     /** The item {@code design} makes at the Tool Table, with the edge it was drawn with: what {@code /feedback build} hands out. */
@@ -517,11 +510,11 @@ public final class ToolDesigns {
     }
 
     public static Optional<ItemStack> build(GearBuild design, GearData data, Map<ResourceLocation, Material> materials) {
-        return build(design, data.types(), materials);
+        return build(design, data.all(), materials);
     }
 
     public static Optional<ModularFigures> predict(GearBuild design, GearData data, Map<ResourceLocation, Material> materials) {
-        return predict(design, data.types(), materials);
+        return predict(design, data.all(), materials);
     }
 
     /** What {@code design} bakes to, as drawn and new: the figures of the item the table would make. The blueprint's prediction. */

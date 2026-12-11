@@ -339,7 +339,7 @@ public final class BlueprintBoard {
     private void cutTypes() {
         schoolsSeen = host.schools();
         shapeLists.clear();
-        types = (host.foodOnly() ? List.<ResourceLocation>of() : ToolDesigns.drawable(GearData.known())).stream()
+        types = host.foodOnly() ? ToolDesigns.drawable(GearData.known().dishes()) : ToolDesigns.drawable(GearData.known()).stream()
                 .filter(id -> io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.draws(schoolsSeen, GearData.known().types().get(id))).toList();
         typeIcons.clear();
         for (ResourceLocation id : types)
@@ -420,7 +420,7 @@ public final class BlueprintBoard {
     }
 
     private GearType current() {
-        return types.isEmpty() ? null : GearData.known().types().get(types.get(type));
+        return types.isEmpty() ? null : GearData.known().any(types.get(type));
     }
 
     private boolean edged() {
@@ -690,7 +690,7 @@ public final class BlueprintBoard {
     /** Open a blueprint: its type, form and extras, and each part's shape and material where it is a choice. */
     private void open(GearBuild design) {
         int index = types.indexOf(design.type());
-        GearType t = index < 0 ? null : GearData.known().types().get(design.type());
+        GearType t = index < 0 ? null : GearData.known().any(design.type());
         if (t == null)
             return;
         selectType(index);
@@ -892,7 +892,7 @@ public final class BlueprintBoard {
 
     /** Which heading a type is listed under: 0 tools, 1 weapons, 2 wearables, 3 technology, 4 food. */
     private static int categoryOf(ResourceLocation id) {
-        GearType t = GearData.known().types().get(id);
+        GearType t = GearData.known().any(id);
         if (t == null)
             return 0;
         return switch (t.behaviour()) {
@@ -3156,7 +3156,7 @@ public final class BlueprintBoard {
     /** What a pinned draft's lines were, worked out once per edit. */
     private Map<String, Float> pinUsesOf(Pin pin) {
         return pinUses.computeIfAbsent(pin, k -> {
-            GearType pt = GearData.known().types().get(pin.design().type());
+            GearType pt = GearData.known().any(pin.design().type());
             return pt == null ? Map.of() : useValues(BenchUses.of(pin.design(), pt));
         });
     }

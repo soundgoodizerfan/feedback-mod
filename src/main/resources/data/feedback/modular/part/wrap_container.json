@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "housing",
+    "wrap_container"
+  ],
+  "item": "",
+  "litres": 0.5,
+  "materials": {
+    "main": {
+      "takes": [
+        "raw",
+        "cooked"
+      ],
+      "needs": [
+        "wrapper"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw",
+      "cooked"
+    ],
+    "count": 1
+  },
+  "variants": [
+    {
+      "name": "roll",
+      "params": {
+        "seal": 1,
+        "holds": 1.4
+      }
+    },
+    {
+      "name": "flat",
+      "cells": 1,
+      "params": {
+        "seal": 0,
+        "holds": 0.7
+      }
+    }
+  ]
+}

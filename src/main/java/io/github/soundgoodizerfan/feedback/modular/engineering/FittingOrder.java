@@ -19,7 +19,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
  * along it, the biggest first and, of equal size, the one further from the hand first (a blade before its guard before its pommel); then the
  * layered parts with no placement, by sprite layer, which is the order they stack from the bottom up (a liner under a cover seats before it);
  * then the small fixings placed on a part (a binding, a pivot pin), which lock what is already seated; last the hard pieces set into one
- * (a tip). A type's {@link ModularType#fitOrder} names letters that seat before all of that, for a type the derivation orders badly.
+ * (a tip). A type's {@link io.github.soundgoodizerfan.feedback.modular.schema.GearType#fitOrder} names letters that seat before all of that, for a type the derivation orders badly.
  * Parts of one role, and roles the derivation cannot tell apart, share a rank and seat in any order.
  *
  * <p>A wrong click is a mis-seat: it costs score and nothing else. The server never sees the order; it receives the score.

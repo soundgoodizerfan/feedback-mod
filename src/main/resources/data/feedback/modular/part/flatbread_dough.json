@@ -1,0 +1,36 @@
+{
+  "answers": [
+    "flatbread_dough",
+    "wrap_container"
+  ],
+  "item": "feedback:flatbread_dough",
+  "cells": 1,
+  "litres": 0.5,
+  "materials": {
+    "main": {
+      "takes": [
+        "raw"
+      ],
+      "needs": [
+        "kneadable"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "roll",
+      "params": {
+        "seal": 1,
+        "holds": 1.4
+      }
+    },
+    {
+      "name": "flat",
+      "cells": 1,
+      "params": {
+        "seal": 0,
+        "holds": 0.7
+      }
+    }
+  ]
+}

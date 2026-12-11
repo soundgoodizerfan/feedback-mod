@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "pie_top"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "raw",
+        "cooked"
+      ],
+      "needs": [
+        "pastry"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw",
+      "cooked"
+    ],
+    "count": 1
+  },
+  "litres": 0.2
+}

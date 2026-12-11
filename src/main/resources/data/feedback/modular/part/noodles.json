@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "dish_base",
+    "noodles"
+  ],
+  "item": "feedback:noodles",
+  "cells": 3,
+  "litres": 0.15,
+  "materials": {
+    "main": {
+      "takes": [
+        "raw"
+      ],
+      "needs": [
+        "kneadable"
+      ]
+    }
+  }
+}

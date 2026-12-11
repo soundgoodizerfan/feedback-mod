@@ -36,7 +36,7 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
     public static final String DIRECTORY = "attunement";
     /** The key an attuned effect has in a part's {@code measures.attuned}: {@code attuned.<path of the effect id>}, the level as its value (negative when it took on the mirror side). */
     public static final String PREFIX = "attuned.";
-    /** A row key naming a role class instead of a role: {@code class:working_face} acts on every role that declares that class ({@code ModularType.Role#cls}), tool or machine. */
+    /** A row key naming a role class instead of a role: {@code class:working_face} acts on every socket whose part answers that word, tool or machine. */
     public static final String CLASS_KEY = "class:";
     /** The role classes: what a part does, whatever it is part of. Working face (blade, head, saw, impeller), housing (plate, lining, shell, casing), mount (grip, handle, shaft, bearing). */
     public static final java.util.List<String> CLASSES = java.util.List.of("working_face", "housing", "mount");

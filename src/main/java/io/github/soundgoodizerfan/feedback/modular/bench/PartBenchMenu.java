@@ -36,9 +36,6 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
 import io.github.soundgoodizerfan.feedback.modular.prep.Kneading;
 import io.github.soundgoodizerfan.feedback.modular.prep.PrepWork;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -156,7 +153,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** The Prepare tab's minigame in play: which (0 cut, 1 pour, 2 knead, -1 none), the food it began on, and the tick it began. */
     private int prepKind = -1;
     private net.minecraft.world.item.Item prepItem = net.minecraft.world.item.Items.AIR, prepSeason = net.minecraft.world.item.Items.AIR;
-    private ModularDesign prepDesign;
+    private GearBuild prepDesign;
     private long prepStart;
     /** Hash of the table's contents when the output was last made, so a change by another viewer is noticed. */
     private int seen;
@@ -448,7 +445,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (c.isEmpty())
             return Centre.EMPTY;
         // Only the Prep Table works on a container or a dish; at the part benches a part or a tool is not stock to shape and nothing is done with it.
-        if (dish && DishBake.designOf(c) != null && !c.is(FModular.BLUEPRINT.get()) && ModularAssembly.kindOf(c) == kind)
+        if (dish && DishBake.buildOf(c) != null && !c.is(FModular.BLUEPRINT.get()))
             return Centre.TOOL;
         if (dish && c.getItem() instanceof ModularPartItem && c.has(FModular.FILL.get()))
             return Centre.PART;
@@ -618,14 +615,13 @@ public class PartBenchMenu extends AbstractContainerMenu {
     }
 
     /** The types this table's shapes come from: dishes at the Prep Table, every other type (guns included) at the part benches. */
-    public Map<ResourceLocation, ModularType> types(Level level) {
-        return dish ? ModularAssembly.ofKind(ModularTypes.on(level), kind) : Map.of();
+    public Map<ResourceLocation, GearType> types(Level level) {
+        return dish ? GearData.on(level).dishes() : Map.of();
     }
 
-    /** The types whose parts the shapes list makes: this table's own (the dish's containers are shaped at the Prep Table). */
+    /** The types whose parts the shapes list makes: this table's own (the dish's containers and laid doughs are shaped at the Prep Table). */
     public Map<ResourceLocation, GearType> shapes(Level level) {
-        // shortcut: the Prep Table shapes no dish containers while dish types sit outside GearData; fix when dishes get gear types.
-        return dish ? Map.of() : GearData.on(level).types();
+        return ModularAssembly.ofKind(GearData.on(level), kind);
     }
 
     /** The treatise volumes the player holds here (inventory, a binder in it, a shelf touching the table), one bit each: what the shapes list is gated by. */
@@ -668,8 +664,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
     }
 
     /** What fitting infers from: the picked dish type alone at the Prep Table, else every type of the table. */
-    public Map<ResourceLocation, ModularType> assemblyTypes(Level level) {
-        Map<ResourceLocation, ModularType> all = types(level);
+    public Map<ResourceLocation, GearType> assemblyTypes(Level level) {
+        Map<ResourceLocation, GearType> all = types(level);
         if (!dish || all.isEmpty())
             return all;
         ResourceLocation id = dishTypes(level).get(typePicked(level));
@@ -1083,7 +1079,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (centre(level) != Centre.PART)
             return out;
         Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
-        Map<ResourceLocation, ModularType> types = assemblyTypes(level);
+        Map<ResourceLocation, GearType> types = assemblyTypes(level);
         List<ItemStack> cur = parts();
         List<ItemStack> asm = assembly();
         for (int i = 0; i < asm.size(); i++)
@@ -1099,13 +1095,14 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** Whether {@code stack} put with {@code cur} is still on the way to some tool of this bench. */
     private boolean attaches(ItemStack stack, List<ItemStack> cur, Map<ResourceLocation, Material> materials,
-                                    Map<ResourceLocation, ModularType> types) {
-        // shortcut: dishes are not fitted piece by piece while dish types sit outside GearData; fix when dishes get gear types.
-        return false;
+                                    Map<ResourceLocation, GearType> types) {
+        List<ItemStack> all = new ArrayList<>(cur);
+        all.add(stack);
+        return !ModularAssembly.candidates(all, materials, GearData.on(player.level()), types).isEmpty();
     }
 
-    /** How many pieces fitting {@code stack} takes: one part, or what the roles it could fill ask of raw stock. */
-    private int piecesFor(ItemStack stack, List<ItemStack> cur, Map<ResourceLocation, Material> materials, Map<ResourceLocation, ModularType> types) {
+    /** How many pieces fitting {@code stack} takes. shortcut: always one, as every dish socket's stock takes one food; count the part's stock_fills if one takes more. */
+    private int piecesFor(ItemStack stack, List<ItemStack> cur, Map<ResourceLocation, Material> materials, Map<ResourceLocation, GearType> types) {
         return 1;
     }
 
@@ -1116,7 +1113,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
             return;
         ItemStack held = slots.get(s).getItem();
         Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
-        Map<ResourceLocation, ModularType> types = assemblyTypes(level);
+        Map<ResourceLocation, GearType> types = assemblyTypes(level);
         List<ItemStack> cur = parts();
         if (held.isEmpty() || !attaches(held, cur, materials, types))
             return;
@@ -1163,8 +1160,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** The centre and what is fitted to it make a dish: it becomes the centre. */
     private void assembled(ServerPlayer server) {
         Level level = server.level();
-        // shortcut: no dish is inferred from fitted parts while dish types sit outside GearData; fix when dishes get gear types.
-        Optional<ModularAssembly.Match> match = Optional.empty();
+        Optional<ModularAssembly.Match> match = ModularAssembly.infer(parts(), ItemStack.EMPTY, ClientMaterials.on(level), assemblyTypes(level));
         if (match.isPresent()) {
             clear(PartBenchBlockEntity.ASSEMBLY, ModularAssembly.DISH_SLOTS);
             table.setItem(PartBenchBlockEntity.TOOL, match.get().tool());
@@ -1301,7 +1297,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** Whether {@code stack} is a finished dish: a dish-family item with a design. */
     public static boolean isDish(ItemStack stack) {
-        return DishBake.designOf(stack) != null && ModularAssembly.kindOf(stack) == ModularAssembly.Kind.DISH;
+        return DishBake.buildOf(stack) != null;
     }
 
     /** Whether {@code stack} is a seasoning (poured or sprinkled, not cut), by its material's trait. */
@@ -1311,10 +1307,10 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** Whether the dish already has its one finish. */
     public static boolean finished(Level level, ItemStack dish) {
-        ModularDesign d = DishBake.designOf(dish);
-        ModularType type = d == null ? null : ModularTypes.on(level).get(d.type());
-        String after = type == null ? null : type.afterRole();
-        return after != null && d.part(after) != null;
+        GearBuild d = DishBake.buildOf(dish);
+        GearType type = d == null ? null : GearData.on(level).dishes().get(d.type());
+        String after = type == null ? null : DishBake.finish(type);
+        return after != null && d.fill(after) != null;
     }
 
     /**
@@ -1340,7 +1336,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         prepKind = kind;
         prepItem = work().getItem();
         prepSeason = season().getItem();
-        prepDesign = DishBake.designOf(work());
+        prepDesign = DishBake.buildOf(work());
         prepStart = server.level().getGameTime();
     }
 
@@ -1394,10 +1390,10 @@ public class PartBenchMenu extends AbstractContainerMenu {
             ItemStack seasoning = season();
             Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
             Optional<Material.Located> what = Material.find(materials, seasoning);
-            ModularDesign design = DishBake.designOf(work());
-            ModularType type = design == null ? null : ModularTypes.on(level).get(design.type());
-            if (seasoning.getItem() != prepSeason || design == null || !design.equals(prepDesign) || what.isEmpty() || type == null
-                    || type.afterRole() == null)
+            GearBuild design = DishBake.buildOf(work());
+            GearType type = design == null ? null : GearData.on(level).dishes().get(design.type());
+            String finish = type == null ? null : DishBake.finish(type);
+            if (seasoning.getItem() != prepSeason || design == null || !design.equals(prepDesign) || what.isEmpty() || finish == null)
                 return false;
             // Poured: held ticks. Shaken: heldTicks is the sweeps. Placed: the marks are the pieces. Each is bounded by the time it takes.
             int mode = PrepWork.mode(what.get().material());
@@ -1416,14 +1412,12 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 strength = PrepWork.strength(PrepWork.poured(heldTicks, PrepWork.flow(what.get().material())));
             }
             // The seasoning joins the design as its finish part, carrying its state and any cut, plus how it was poured.
-            ModularDesign.Part base = ModularAssembly.part(type.afterRole(), what.get(), seasoning, 1);
-            java.util.Map<String, Float> state = new java.util.HashMap<>(base.measures().state());
-            state.put("pour", strength);
-            List<ModularDesign.Part> parts = new ArrayList<>(design.parts());
-            parts.add(new ModularDesign.Part(base.role(), base.material(), base.form(), base.count(), base.kind(), base.variant(), base.flaw(), base.measures().withState(state)));
+            GearBuild.Fill base = ModularAssembly.fillFor(type.sockets().get(finish), GearData.on(level), seasoning.copyWithCount(1), what.get(), true, false, new int[1]);
+            if (base == null)
+                return false;
             ItemStack done = work().copy();
-            // shortcut: the dish figures are not rebaked here while dishes sit outside GearData; fix when dishes get gear types.
-            done.set(FModular.DISH_DESIGN.get(), design.withParts(parts));
+            if (!ModularStacks.assemble(done, design.with(finish, List.of(base.withState("pour", strength))), materials))
+                return false;
             table.setItem(PartBenchBlockEntity.PLAN, ItemStack.EMPTY);
             table.setItem(PartBenchBlockEntity.TOOL, done);
             said = pourName(strength);
@@ -2178,8 +2172,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
     public void printBlueprint(GearBuild design, List<GearBuild> variants, String title, Player player) {
         if (!blueprintTab())
             return;
-        // shortcut: a blueprint is not printed for a dish while dish types sit outside GearData; fix when dishes get gear types.
-        if (GearData.on(player.level()).types().get(design.type()) != null) {
+        if (GearData.on(player.level()).dishes().get(design.type()) == null) {
             BlueprintTableMenu.send(player, Component.translatable("message.feedback.blueprint_table.cannot_print"));
             return;
         }

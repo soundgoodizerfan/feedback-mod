@@ -1,0 +1,38 @@
+{
+  "answers": [
+    "ceramic_bowl",
+    "dish_container",
+    "housing"
+  ],
+  "item": "feedback:ceramic_bowl",
+  "cells": 3,
+  "litres": 0.2,
+  "materials": {
+    "main": {
+      "takes": [
+        "brick",
+        "ball",
+        "shard"
+      ],
+      "needs": [
+        "heat_limit>=moderate"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "crock",
+      "cells": 4,
+      "params": {
+        "holds": 1.4,
+        "seal": 1
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ]
+}

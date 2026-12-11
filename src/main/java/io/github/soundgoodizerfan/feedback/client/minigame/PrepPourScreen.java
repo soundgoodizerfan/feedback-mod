@@ -7,10 +7,11 @@ import java.util.List;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.prep.PrepWork;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -106,25 +107,26 @@ public class PrepPourScreen extends Screen {
     public static void open(Screen parent, PartBenchMenu menu) {
         var level = Minecraft.getInstance().level;
         ItemStack seasoning = menu.season().copyWithCount(1);
-        ModularDesign design = menu.work().get(io.github.soundgoodizerfan.feedback.registry.FModular.DISH_DESIGN.get());
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = DishBake.buildOf(menu.work());
+        GearData data = GearData.known();
+        GearType type = design == null ? null : data.dishes().get(design.type());
         Optional<Material.Located> what = Material.find(ClientMaterials.on(level), seasoning);
         if (what.isEmpty() || type == null)
             return;
         // The foods lie in the container in layer order; their icons are the items their materials come as.
         java.util.List<ItemStack> foods = new java.util.ArrayList<>();
-        for (String letter : type.placed()) {
-            ModularDesign.Part p = design.part(letter);
-            Material m = p == null || letter.equals(type.primary()) ? null : ClientMaterials.on(level).get(p.material());
-            ResourceLocation item = m == null ? null : m.forms().get(p.form());
-            if (item != null)
-                BuiltInRegistries.ITEM.getOptional(item).ifPresent(i -> foods.add(new ItemStack(i)));
-        }
-        ModularDesign.Part container = design.part(type.primary());
+        for (String socket : io.github.soundgoodizerfan.feedback.client.item.ModularClient.layered(type))
+            for (GearBuild.Fill p : design.sockets().getOrDefault(socket, java.util.List.of())) {
+                Material m = socket.equals(type.primary()) ? null : ClientMaterials.on(level).get(p.material());
+                ResourceLocation item = m == null ? null : m.forms().get(p.form());
+                if (item != null)
+                    BuiltInRegistries.ITEM.getOptional(item).ifPresent(i -> foods.add(new ItemStack(i)));
+            }
+        GearBuild.Fill container = design.fill(type.primary());
         PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, 1));
         Minecraft.getInstance().setScreen(new PrepPourScreen(parent, menu.containerId, seasoning, what.get().material(),
                 MaterialColors.of(what.get().id()), foods.toArray(new ItemStack[0]),
-                container == null ? "" : container.kind().isEmpty() ? "plate" : container.kind())); // a flatbread lies flat, like a plate
+                container == null ? "" : DishBake.shell(type, type.primary(), container, data) ? container.part().getPath() : "plate")); // a flatbread lies flat, like a plate
     }
 
     @Override

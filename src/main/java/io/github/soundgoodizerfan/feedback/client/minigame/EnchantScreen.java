@@ -16,8 +16,6 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.enchant.EnchantGame;
 import io.github.soundgoodizerfan.feedback.modular.enchant.EnchantMenu;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.enchant.SgaGlyphs;
 import io.github.soundgoodizerfan.feedback.modular.enchant.Sigil;
 import io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload;
@@ -380,10 +378,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
                     default -> "held";
                 });
             });
-            // dishes stay on the old schema: their roles are the meal's
-            if (io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().values().stream()
-                    .anyMatch(t -> t.family() == io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.DISH
-                            && t.roles().values().stream().anyMatch(x -> x.name().equals(r))))
+            // a dish's sockets are the meal's
+            if (GearData.known().dishes().values().stream().anyMatch(t -> t.sockets().containsKey(r)))
                 seen.add("meal");
             return BUCKETS.stream().filter(seen::contains).findFirst().orElse("held");
         });

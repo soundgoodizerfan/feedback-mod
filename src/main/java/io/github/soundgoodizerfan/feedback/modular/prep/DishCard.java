@@ -12,9 +12,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
@@ -66,19 +66,21 @@ public record DishCard(ResourceLocation type, List<Slot> slots, Map<String, Floa
      * the cuisine it leans to. Null when the stack is no dish or has no food part.
      */
     public static DishCard from(net.minecraft.world.item.ItemStack dish, Level level, String title) {
-        ModularDesign design = DishBake.designOf(dish);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = DishBake.buildOf(dish);
+        GearData data = GearData.known();
+        GearType type = design == null ? null : data.dishes().get(design.type());
         ModularFigures figures = DishProfile.read(dish, level);
         if (type == null || figures == null || !DishProfile.is(dish))
             return null;
         List<Slot> slots = new ArrayList<>();
-        for (ModularDesign.Part p : design.parts()) {
-            if (p.role().equals(type.primary()) && !p.kind().isEmpty())
-                continue;
-            Material m = MaterialTable.get().materials().get(p.material());
-            if (m != null && !m.food().isEmpty() && m.kind().isPresent())
-                slots.add(new Slot(p.role(), m.kind().get()));
-        }
+        for (Map.Entry<String, List<GearBuild.Fill>> socket : design.sockets().entrySet())
+            for (GearBuild.Fill p : socket.getValue()) {
+                if (DishBake.shell(type, socket.getKey(), p, data))
+                    continue;
+                Material m = MaterialTable.get().materials().get(p.material());
+                if (m != null && !m.food().isEmpty() && m.kind().isPresent())
+                    slots.add(new Slot(socket.getKey(), m.kind().get()));
+            }
         if (slots.isEmpty())
             return null;
         Map<String, Float> profile = new java.util.LinkedHashMap<>();

@@ -7,8 +7,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -52,8 +50,7 @@ public final class OrderGen {
     }
 
     private static boolean dish(ResourceLocation type) {
-        ModularType t = ModularTypes.known(type);
-        return t != null && t.family() == ModularType.Family.DISH;
+        return io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().dishes().containsKey(type);
     }
 
     /**

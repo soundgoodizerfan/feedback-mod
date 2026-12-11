@@ -24,7 +24,7 @@ import net.minecraft.network.chat.MutableComponent;
 
 /**
  * The retroactive name of a build (spec 3, naming), for every type but the gun (which has {@code GunDesignation}). A build has no fixed list
- * of kinds, so it is named after it is made: the first of the type's ordered {@code designations} ({@link ModularType.Designation}) whose
+ * of kinds, so it is named after it is made: the first of the type's ordered {@code designations} ({@link Naming.Designation}) whose
  * conditions hold of the wearing part's bands, its variant and the roles filled, else an automatic name in the grammar
  * <em>size, variant, material, designation or type</em> ("Long Scale Iron Chestplate", "Wide Serrated Iron Sword"). A word a designation's rule already requires is dropped from the automatic name (a designation that
  * needs the {@code long} band never says "long" twice), as is any a designation lists under {@code implies}. A name is a signpost, never a
@@ -42,11 +42,11 @@ public final class BuildNames {
     }
 
     /** The designations and combos of {@code type} ({@code carry.names}); none for a type with none. */
-    public static ModularType.Naming naming(GearType type) {
+    public static Naming naming(GearType type) {
         com.google.gson.JsonObject c = type.carried();
         if (!c.has("names"))
-            return ModularType.Naming.NONE;
-        return ModularType.Naming.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, c.get("names")).result().orElse(ModularType.Naming.NONE);
+            return Naming.NONE;
+        return Naming.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, c.get("names")).result().orElse(Naming.NONE);
     }
 
     /** Whether the type is a powder gun (named by {@code GunDesignation}). */
@@ -140,9 +140,9 @@ public final class BuildNames {
     }
 
     /** The designation of the build, if a rule of the type holds of it. */
-    public static Optional<ModularType.Designation> designation(GearBuild build, GearType type) {
+    public static Optional<Naming.Designation> designation(GearBuild build, GearType type) {
         Map<String, String> facts = facts(build, type);
-        for (ModularType.Designation d : naming(type).designations())
+        for (Naming.Designation d : naming(type).designations())
             if (d.isHolds(facts))
                 return Optional.of(d);
         return Optional.empty();
@@ -162,7 +162,7 @@ public final class BuildNames {
         ResourceLocation plateMaterial = GearBake.main(plate, data);
         if (plateMaterial == null)
             return Optional.empty();
-        Optional<ModularType.Designation> named = designation(build, type);
+        Optional<Naming.Designation> named = designation(build, type);
         Set<String> dropped = new HashSet<>();
         named.ifPresent(d -> {
             for (String v : d.is().values())

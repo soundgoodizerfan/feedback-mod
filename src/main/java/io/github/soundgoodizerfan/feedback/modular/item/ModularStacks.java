@@ -154,7 +154,7 @@ public final class ModularStacks {
      */
     public static boolean assemble(ItemStack stack, GearBuild build, Map<ResourceLocation, Material> materials) {
         GearData data = GearData.get();
-        GearType type = data.types().get(build.type());
+        GearType type = data.any(build.type());
         if (type == null)
             return false;
         int step = stepOf(stack);
@@ -365,7 +365,7 @@ public final class ModularStacks {
             return;
         if (build(stack) == null) {
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-            if (GearData.get().types().containsKey(id))
+            if (GearData.get().all().containsKey(id))
                 ToolDesigns.starter(id, GearData.get(), MaterialTable.get().materials()).ifPresent(b ->
                         assemble(stack, b, MaterialTable.get().materials()));
             return;

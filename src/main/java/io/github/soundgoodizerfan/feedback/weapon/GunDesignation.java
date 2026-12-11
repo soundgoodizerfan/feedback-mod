@@ -5,7 +5,6 @@ package io.github.soundgoodizerfan.feedback.weapon;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Locale;
@@ -13,10 +12,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import io.github.soundgoodizerfan.feedback.modular.type.Naming;
 
 /**
  * The real-world name of a gun (spec 8.4): the first of the type's ordered {@code designations}
- * ({@link ModularType.Designation}) whose conditions hold of the gun's variant, action, feed, sight, barrel,
+ * ({@link Naming.Designation}) whose conditions hold of the gun's variant, action, feed, sight, barrel,
  * calibre class and traits. A revolver is a handgun with a cylinder, a sawn-off a short double shotgun. Nothing in
  * play depends on it; it is how a player and the wiki call the thing, read by a rule exactly as an adjective is
  * read off a figure.

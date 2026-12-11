@@ -20,7 +20,7 @@ import net.minecraft.resources.ResourceLocation;
  * grab-bag map ({@code dims}), kept apart because each has its own reader and its own rule.
  *
  * @param axes     as-built measures of the part, by the names its role declares
- *                 ({@link io.github.soundgoodizerfan.feedback.modular.type.ModularType.Axis}): a barrel's bore, outside and
+ *                 ({@link io.github.soundgoodizerfan.feedback.modular.schema.GearAxis}): a barrel's bore, outside and
  *                 length. The item stores the as-built value only; the aim lives in a blueprint's drawn design.
  *                 Empty for a part whose role declares none, and a name left out reads the axis's default.
  * @param work     the work its forging delivered over the work the pattern asked
@@ -32,7 +32,7 @@ import net.minecraft.resources.ResourceLocation;
  * @param aimed    what the maker set the part's axes to by hand, the same names as {@code axes}: a person remembers what they cut it to, never how it came out
  *                 (the noise stays the as-built figure's). Set only by a bench; a machine's part has none and is read with an instrument.
  * @param slots    the materials of a composed part beyond its first slot (which is {@code MadeOf.material}), by slot name
- *                 ({@link io.github.soundgoodizerfan.feedback.modular.type.ModularType.PartSlot}): a scope's lens, a blade's edge. A slot left out is
+ *                 ({@link io.github.soundgoodizerfan.feedback.modular.schema.GearPart.Material}): a scope's lens, a blade's edge. A slot left out is
  *                 made of the main material.
  * @param dye      the RGB a dyeable (cloth) part was dyed, mixed as leather armour mixes ({@code Dyeing}); {@link #UNDYED} for the material's own colour.
  */

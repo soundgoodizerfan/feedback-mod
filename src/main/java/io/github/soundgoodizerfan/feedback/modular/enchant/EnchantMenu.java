@@ -38,6 +38,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.process.FormShape;
 
 /**
  * The Enchanting Table's menu ({@code docs/specs/feedback_enchanting_spec.md} 4): one slot for a hot shaped part, the
@@ -228,7 +229,7 @@ public class EnchantMenu extends AbstractContainerMenu {
     private static java.util.List<net.minecraft.resources.ResourceLocation> stockParts(String form) {
         java.util.List<net.minecraft.resources.ResourceLocation> out = new java.util.ArrayList<>();
         GearData.known().parts().forEach((id, part) -> {
-            if (part.stockFills().isPresent() && io.github.soundgoodizerfan.feedback.modular.type.ModularType.fits(part.stockFills().get().forms(), form))
+            if (part.stockFills().isPresent() && io.github.soundgoodizerfan.feedback.process.FormShape.fitsAny(part.stockFills().get().forms(), form))
                 out.add(id);
         });
         return out;

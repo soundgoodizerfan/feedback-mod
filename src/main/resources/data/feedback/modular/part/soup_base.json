@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "soup_base"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "raw"
+      ],
+      "needs": [
+        "broth"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw"
+    ],
+    "count": 1
+  },
+  "litres": 0.15
+}

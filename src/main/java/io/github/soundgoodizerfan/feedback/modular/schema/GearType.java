@@ -29,6 +29,9 @@ import net.minecraft.util.ExtraCodecs;
 public record GearType(String behaviour, String equip, String school, Map<String, Socket> sockets, Map<String, Stat> stats,
                        Optional<JsonElement> carry) {
 
+    /** The behaviour of a dish: made at the Prep Table, baked by {@code DishBake}, kept apart from gear ({@link GearData#dishes}). */
+    public static final String DISH = "dish";
+
     public static final Codec<GearType> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("behaviour").forGetter(GearType::behaviour),
             Codec.STRING.optionalFieldOf("equip", "").forGetter(GearType::equip),
