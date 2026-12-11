@@ -1,14 +1,43 @@
 {
   "type": "feedback:engineering",
   "key": {
-    "P": { "item": "feedback:steel_plate" },
-    "S": { "item": "feedback:phosphor_screen" },
-    "W": { "item": "feedback:copper_wire" },
-    "C": { "tag": "feedback:circuits" }
+    "P": {
+      "item": "feedback:steel_plate"
+    },
+    "W": {
+      "item": "feedback:copper_wire"
+    },
+    "C": {
+      "tag": "feedback:circuits"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "D": {
+      "item": "minecraft:glowstone_dust"
+    }
   },
-  "pattern": [ "PSP", "WCW" ],
-  "result": { "count": 1, "id": "feedback:oscilloscope" },
-  "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
-  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
+  "pattern": [
+    "PGP",
+    "WDW",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:oscilloscope"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
   "school": "electrical:3"
 }

@@ -230,7 +230,7 @@ public class FCreativeTabs {
     /** Coils, then electrical components, passive to active. */
     private static final List<DeferredItem<?>> ELECTRICAL = of(FModular.HEATING_COIL,
             FItems.INDUCTION_COIL, FItems.PREHEAT_COIL, FItems.FUSE, FItems.BREAKER, FItems.COHERER,
-            FItems.WHISKER, FItems.GALENA, FItems.PYRITE, FItems.RELAY, FItems.TRACE_BOARD, FItems.PHOSPHOR_SCREEN);
+            FItems.WHISKER, FItems.GALENA, FItems.PYRITE, FItems.RELAY, FItems.TRACE_BOARD, FItems.PHOSPHOR_DISPLAY);
 
     // ---- Materials ----
 

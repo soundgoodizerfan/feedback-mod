@@ -196,6 +196,11 @@ public final class Values {
     }
 
     /** The table a value names, through a share handle; null if it is not a table. */
+    /** An exact number as the language prints it ({@code 600 t (30 s)}, {@code 4 Tu}). */
+    public static String plain(double v, Dim d) {
+        return Vm.plain(v, d);
+    }
+
     public static Table table(Object v) {
         return v instanceof Table t ? t : v instanceof Shared s ? s.table : null;
     }

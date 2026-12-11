@@ -474,7 +474,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.RELAY.get(), "relay");
         info(registration, FItems.COMPONENT_TESTER.get(), "component_tester");
         info(registration, FItems.OSCILLOSCOPE.get(), "oscilloscope");
-        info(registration, FItems.PHOSPHOR_SCREEN.get(), "phosphor_screen");
+        info(registration, FItems.PHOSPHOR_DISPLAY.get(), "phosphor_display");
         info(registration, FItems.REFLOW_OVEN.get(), "reflow_oven");
         info(registration, FItems.SOLDERING_IRON.get(), "soldering_iron");
         info(registration, FItems.WICK.get(), "wick");

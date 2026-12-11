@@ -17,6 +17,16 @@ import io.github.soundgoodizerfan.feedback.control.feedtape.Lexer.Token;
  */
 public final class Parser {
 
+    /** {@code function name(...) ... end}, after the keyword; {@code exported} for {@code global function}, a library function. */
+    private FuncDecl funcDecl(At start, boolean exported) {
+        Expr target = new Name(at(), name());
+        while (accept("."))
+            target = new Field(target.at().to(last()), target, name());
+        String label = target instanceof Name n ? n.name() : ((Field) target).name();
+        FuncLit fn = function(start, label);
+        return new FuncDecl(start.to(last()), target, fn, exported);
+    }
+
     private final List<Token> toks;
     private final List<Diag> diags;
     private int p;
@@ -157,12 +167,7 @@ public final class Parser {
                 }
                 case "function" -> {
                     next();
-                    Expr target = new Name(at(), name());
-                    while (accept("."))
-                        target = new Field(target.at().to(last()), target, name());
-                    String label = target instanceof Name n ? n.name() : ((Field) target).name();
-                    FuncLit fn = function(start, label);
-                    return new FuncDecl(start.to(last()), target, fn);
+                    return funcDecl(start, false);
                 }
                 case "return" -> {
                     next();
@@ -198,6 +203,8 @@ public final class Parser {
                 }
                 case "global" -> {
                     next();
+                    if (accept("function"))
+                        return funcDecl(start, true);
                     List<String> names = new ArrayList<>();
                     names.add(name());
                     while (accept(","))

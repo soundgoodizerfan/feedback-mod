@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "feedback:block/computer_case",
+    "side": "feedback:block/computer_case",
+    "front": "feedback:block/ceramic_dark",
+    "particle": "feedback:block/computer_case"
+  }
+}

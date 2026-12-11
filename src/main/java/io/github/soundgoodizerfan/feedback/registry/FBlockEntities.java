@@ -489,9 +489,9 @@ public class FBlockEntities {
                     .of(io.github.soundgoodizerfan.feedback.machine.oven.ReflowOvenBlockEntity::new, FBlocks.REFLOW_OVEN.get())
                     .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.phosphor.PhosphorScreenBlockEntity>> PHOSPHOR_SCREEN =
-            BLOCK_ENTITIES.register("phosphor_screen", () -> BlockEntityType.Builder
-                    .of(io.github.soundgoodizerfan.feedback.machine.phosphor.PhosphorScreenBlockEntity::new, FBlocks.PHOSPHOR_SCREEN.get())
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.control.display.PhosphorDisplayBlockEntity>> PHOSPHOR_DISPLAY =
+            BLOCK_ENTITIES.register("phosphor_display", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.control.display.PhosphorDisplayBlockEntity::new, FBlocks.PHOSPHOR_DISPLAY.get())
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.phosphor.OscilloscopeBlockEntity>> OSCILLOSCOPE =

@@ -107,7 +107,7 @@ public final class Ast {
     public record ForIn(At at, String key, String value, Expr table, List<Stmt> body) implements Stmt {
     }
 
-    public record FuncDecl(At at, Expr target, FuncLit fn) implements Stmt {
+    public record FuncDecl(At at, Expr target, FuncLit fn, boolean exported) implements Stmt {
     }
 
     public record Return(At at, Expr value) implements Stmt {
