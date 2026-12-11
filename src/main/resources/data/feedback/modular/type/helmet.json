@@ -200,12 +200,6 @@
           }
         },
         {
-          "name": "hud_helm",
-          "is": {
-            "sensor_head": "fitted"
-          }
-        },
-        {
           "name": "bascinet",
           "is": {
             "variant": "pointed_face"

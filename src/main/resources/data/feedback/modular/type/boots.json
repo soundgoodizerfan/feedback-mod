@@ -231,13 +231,6 @@
           }
         },
         {
-          "name": "seven_league_boots",
-          "is": {
-            "servo": "fitted",
-            "shaft": "high"
-          }
-        },
-        {
           "name": "sabatons",
           "is": {
             "variant": "sabatons"
