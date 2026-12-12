@@ -307,6 +307,10 @@ public final class BlueprintBoard {
     private ExplodedPlan plan;
     private boolean hadPlan;
     private float viewYaw = 90f, viewPitch = 10f;
+    /** Where an arrow-key turn is heading; the view eases to it while {@link #turning}, and a drag or a new type cancels it. */
+    private float goalYaw, goalPitch;
+    private boolean turning;
+    private long turnNanos;
     /** The type whose plan the view was last started for. */
     private String shownType = "";
     /** Half the picture's side in drawing units, and the screen box of the picture and the point of each part last drawn (for hits). */
@@ -2338,9 +2342,12 @@ public final class BlueprintBoard {
             int dYaw = key == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT ? -90 : key == org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT ? 90 : 0;
             int dPitch = key == org.lwjgl.glfw.GLFW.GLFW_KEY_UP ? 90 : key == org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN ? -90 : 0;
             if (dYaw != 0 || dPitch != 0) {
-                viewYaw = Math.round(viewYaw / 90f) * 90f + dYaw;
-                viewPitch = Mth.clamp(Math.round(viewPitch / 90f) * 90f + dPitch, -90f, 90f);
-                Feedback.LOGGER.debug("blueprint view yaw {} pitch {}", viewYaw, viewPitch);
+                float fromYaw = turning ? goalYaw : viewYaw, fromPitch = turning ? goalPitch : viewPitch;
+                goalYaw = Math.round(fromYaw / 90f) * 90f + dYaw;
+                goalPitch = Mth.clamp(Math.round(fromPitch / 90f) * 90f + dPitch, -90f, 90f);
+                turning = true;
+                turnNanos = System.nanoTime();
+                Feedback.LOGGER.debug("blueprint view turn to yaw {} pitch {}", goalYaw, goalPitch);
                 return true;
             }
         }
@@ -2480,6 +2487,7 @@ public final class BlueprintBoard {
             boolean model = plan != null && plan.kind == ExplodedPlan.Kind.MODEL && asmEase <= 0.5f;
             float yaw = (model ? viewYaw : asmYaw) + (float) dx * 0.7f, pitch = Mth.clamp((model ? viewPitch : asmPitch) + (float) dy * 0.7f, -89f, 89f);
             if (model) {
+                turning = false;
                 viewYaw = yaw;
                 viewPitch = pitch;
             } else {
@@ -3151,6 +3159,20 @@ public final class BlueprintBoard {
                 if (!Float.isNaN(plan.yaw)) {
                     viewYaw = plan.yaw;
                     viewPitch = plan.pitch;
+                    turning = false;
+                }
+            }
+            if (turning) {
+                // Quick ease (most of the way in about a tenth of a second), by wall clock so frame rate does not change it.
+                long now = System.nanoTime();
+                float k = 1f - (float) Math.exp(-(now - turnNanos) / 1e9 * 22.0);
+                turnNanos = now;
+                viewYaw += (goalYaw - viewYaw) * k;
+                viewPitch += (goalPitch - viewPitch) * k;
+                if (Math.abs(goalYaw - viewYaw) < 0.2f && Math.abs(goalPitch - viewPitch) < 0.2f) {
+                    viewYaw = goalYaw;
+                    viewPitch = goalPitch;
+                    turning = false;
                 }
             }
             GunPreview.drawStack(g, plan.stack, cx, cy, side * plan.scale, viewYaw, viewPitch, 200f);
