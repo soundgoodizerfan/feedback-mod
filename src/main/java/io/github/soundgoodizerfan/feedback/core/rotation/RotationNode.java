@@ -148,10 +148,6 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
         return network != null && network.isOverstressed();
     }
 
-    public Su getNetworkCapacitySu() {
-        return new Su(networkCapacitySu);
-    }
-
     public Su getNetworkLoadSu() {
         return new Su(networkLoadSu);
     }

@@ -33,11 +33,6 @@ public record EngineeringInput(List<ItemStack> grid, List<ItemStack> tools, List
             throw new IllegalArgumentException("grid must be 3x3");
     }
 
-    /** A view of just a grid, for a plain craft with no tools, fasteners, binder or knowledge. */
-    public static EngineeringInput ofGrid(List<ItemStack> grid) {
-        return new EngineeringInput(grid, List.of(), List.of(), ItemStack.EMPTY, 0);
-    }
-
     /** The grid as vanilla's crafting input (3x3), which positions the shaped patterns trim. */
     public CraftingInput crafting() {
         return CraftingInput.of(3, 3, grid);

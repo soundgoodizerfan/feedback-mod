@@ -420,11 +420,6 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
         return total;
     }
 
-    /** Qu of each metal on the hung piece. A view; for instruments and tests. */
-    public Map<ResourceLocation, Float> getCoat() {
-        return Collections.unmodifiableMap(coat);
-    }
-
     // --- the player's side --------------------------------------------------------------------
 
     /** Whether {@code stack} can hang as an anode: a metal or an alloy of metals, in any form. */

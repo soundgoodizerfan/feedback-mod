@@ -12,9 +12,7 @@ import io.github.soundgoodizerfan.feedback.control.Switchable;
 import io.github.soundgoodizerfan.feedback.fitting.SensorFitting;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -68,16 +66,6 @@ public record DataSpec(Set<ResourceLocation> kinds, Set<ResourceLocation> reads,
         block.builtInRegistryHolder().tags().forEach(tag -> {
             if (tag.location().getPath().startsWith(KIND_PREFIX))
                 kinds.add(tag.location());
-        });
-        return kinds;
-    }
-
-    /** Every kind that exists, for the Programmer's list; read from the tags the client holds. */
-    public static Set<ResourceLocation> allKinds() {
-        Set<ResourceLocation> kinds = new java.util.TreeSet<>();
-        BuiltInRegistries.BLOCK.getTagNames().map(TagKey::location).forEach(id -> {
-            if (id.getPath().startsWith(KIND_PREFIX))
-                kinds.add(id);
         });
         return kinds;
     }

@@ -509,14 +509,4 @@ public final class ThermalCard {
                 : t("feedback.jei.reach.step", Readout.number(instrument.resolution(quantity)), unit, instrument.label().getString()),
                 VALUE_COLOUR));
     }
-
-    private static String dipBand(Dip d) {
-        boolean floor = d.minTemperature().value() > -Float.MAX_VALUE, ceiling = d.maxTemperature().value() < Float.MAX_VALUE;
-        String min = Readout.number(d.minTemperature().value()), max = Readout.number(d.maxTemperature().value());
-        if (floor && ceiling)
-            return min + "-" + max + " Tu";
-        if (floor)
-            return ">= " + min + " Tu";
-        return ceiling ? "<= " + max + " Tu" : t("feedback.jei.dip.any");
-    }
 }

@@ -76,11 +76,6 @@ public final class CardLayout {
             return this;
         }
 
-        public Slot setSlotName(String name) {
-            this.name = name;
-            return this;
-        }
-
         public Slot addItemStack(ItemStack stack) {
             items.add(stack);
             return this;

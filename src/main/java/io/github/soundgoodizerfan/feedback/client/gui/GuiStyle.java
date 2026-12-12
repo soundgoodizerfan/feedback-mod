@@ -242,25 +242,6 @@ public final class GuiStyle {
         }
     }
 
-    /**
-     * A drawing on a {@link GuiSkin#BLUEPRINT} sheet: framed, rulers along the top and left, and
-     * while {@code live} a T-square and set-square following the pointer, marked on the rulers.
-     */
-    public static void drawingBoard(GuiGraphics g, int x, int y, int w, int h, int mouseX, int mouseY, boolean live) {
-        int rule = 0x60E8F1FF, mark = GuiSkin.BLUEPRINT.accent();
-        g.renderOutline(x, y, w, h, 0x70E8F1FF);
-        for (int i = 6; i < w; i += 6)
-            g.fill(x + i, y + 1, x + i + 1, y + 1 + (i % 24 == 0 ? 4 : 2), rule);
-        for (int i = 6; i < h; i += 6)
-            g.fill(x + 1, y + i, x + 1 + (i % 24 == 0 ? 4 : 2), y + i + 1, rule);
-        if (live && mouseX > x && mouseX < x + w - 1 && mouseY > y && mouseY < y + h - 1) {
-            g.fill(x + 1, mouseY, x + w - 1, mouseY + 1, 0x22FFFFFF);
-            g.fill(mouseX, y + 1, mouseX + 1, y + h - 1, 0x22FFFFFF);
-            g.fill(mouseX, y + 1, mouseX + 1, y + 7, mark);
-            g.fill(x + 1, mouseY, x + 7, mouseY + 1, mark);
-        }
-    }
-
     /** A rubber stamp {@code age} ms after it came down at (cx, cy): lands big, settles, then fades. */
     public static void stamp(GuiGraphics g, Component text, float cx, float cy, long age, int rgb) {
         if (age < 0 || age > 1600)
@@ -496,10 +477,6 @@ public final class GuiStyle {
         /** The wheel moved by {@code dy} (vanilla's sign: positive is up): one row a notch. */
         public void wheel(double dy) {
             scroll.by(-(float) Math.signum(dy) * rowPx);
-        }
-
-        public void toRow(int row) {
-            scroll.to(row * rowPx);
         }
 
         public void snapTo(int row) {

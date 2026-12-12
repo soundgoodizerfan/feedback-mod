@@ -99,10 +99,6 @@ public class PivotMastBlockEntity extends RotationNode implements io.github.soun
         return tip.getItem() instanceof PivotTipItem t ? t.tip() : null;
     }
 
-    public boolean hasSensor() {
-        return !sensor.isEmpty();
-    }
-
     @Override
     public HeadSlot getHead() {
         return head;
@@ -486,14 +482,5 @@ public class PivotMastBlockEntity extends RotationNode implements io.github.soun
         engaged = !tag.contains("Engaged") || tag.getBoolean("Engaged");
         armDeg = tag.getFloat("ArmDeg");
         lastShaft = Float.NaN;
-    }
-
-    /** What the renderer needs; the tip's id picks the drawn shape. */
-    public ItemStack armStack() {
-        return arm;
-    }
-
-    public ItemStack tipStack() {
-        return tip;
     }
 }
