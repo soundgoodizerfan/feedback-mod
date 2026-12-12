@@ -330,8 +330,15 @@ public final class GunPreview {
                 return new float[]{cx + k * v.x, cy + k * v.y};
             };
         }
-        if (!type.behaviour().equals("ranged"))
-            return null;
+        if (!type.behaviour().equals("ranged")) {
+            // The item renderer's slab (drawStack's last branch): a point is in the model's own box, centred, y up, one unit the item's size.
+            float s = size * 0.85f;
+            var turn = new org.joml.Quaternionf().rotateX((float) Math.toRadians(pitch)).rotateY((float) Math.toRadians(yaw));
+            return p -> {
+                var v = turn.transform(new org.joml.Vector3f(p[0], p[1], p[2]));
+                return new float[]{cx + s * v.x, cy - s * v.y};
+            };
+        }
         GunView view = GunView.of(stack);
         float front = -(view.muzzle() + view.muzzleReach()), back = view.rear();
         float top = view.top() + (view.has("S") ? 1.75f : 0.5f), bottom = view.bottom();

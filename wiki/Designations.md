@@ -56,7 +56,6 @@ A piece is named from its plate shape, the bands of its axes and the fittings on
 |  | **Gorgeted Cuirass** | the breastplate shape, a collar fitted |
 |  | **O-yoroi** | the lamellar shape, a pauldron fitted |
 |  | **Plate Harness** | the breastplate shape, a collar fitted, a pauldron fitted |
-|  | **Power Armor** | a servo fitted, a battery bay fitted |
 |  | **Lorica Segmentata** | the segmented shape |
 |  | **Lamellar Cuirass** | the lamellar shape |
 |  | **Scale Hauberk** | the scale shape |
@@ -73,7 +72,6 @@ A piece is named from its plate shape, the bands of its axes and the fittings on
 |  | **Crusader Helm** | face opening closed, crown tall |
 |  | **Frog-Mouth Helm** | face opening closed, crown low |
 |  | **Armet** | face opening closed, a collar fitted |
-|  | **HUD Helm** | a sensor head fitted |
 |  | **Bascinet** | the pointed-face shape |
 |  | **Sallet** | the tailed shape |
 |  | **Morion** | the ridged shape |
@@ -100,7 +98,6 @@ A piece is named from its plate shape, the bands of its axes and the fittings on
 |  | **Jackboots** | shaft high, hobnails fitted |
 |  | **Hobnailed Boots** | hobnails fitted |
 |  | **Cowboy Boots** | the plain shape, spurs fitted, shaft high |
-|  | **Seven-League Boots** | a servo fitted, shaft high |
 |  | **Sabatons** | the sabatons shape |
 |  | **Riding Boots** | the plain shape, spurs fitted |
 |  | **Moccasins** | shaft ankle, sole thin |
