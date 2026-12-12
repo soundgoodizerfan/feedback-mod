@@ -1227,11 +1227,16 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     public Set<String> generated(Map<String, FormType> types) {
         Set<String> out = new TreeSet<>();
         types.forEach((form, type) -> {
-            if (type.appliesTo(this) && !forms.containsKey(form) && !exclude.contains(form)
-                    && type.needs().stream().allMatch(needed -> forms.containsKey(needed) || !exclude.contains(needed)))
+            if (generates(form, type))
                 out.add(form);
         });
         return out;
+    }
+
+    /** Whether {@link #generated} holds {@code form}: one form's check, without building and sorting the whole set (the JEI part-bench cards ask this per material per option). */
+    private boolean generates(String form, FormType type) {
+        return type.appliesTo(this) && !forms.containsKey(form) && !exclude.contains(form)
+                && type.needs().stream().allMatch(needed -> forms.containsKey(needed) || !exclude.contains(needed));
     }
 
     /** Every form another mod's item may be this material in by its common tag: the forms it has, and every whole-item form type that applies to it. */
@@ -1393,7 +1398,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         if (forms.containsKey(form))
             return BuiltInRegistries.ITEM.getOptional(forms.get(form));
         // A part form's item is shared by every material, so the registry alone says yes for air's cylinder: ask the form type too.
-        if (exclude.contains(form) || !generated(FormItems.types()).contains(form))
+        FormType type = FormItems.types().get(form);
+        if (exclude.contains(form) || type == null || !generates(form, type))
             return java.util.Optional.empty();
         return BuiltInRegistries.ITEM.getOptional(FormItems.itemId(id, form));
     }
