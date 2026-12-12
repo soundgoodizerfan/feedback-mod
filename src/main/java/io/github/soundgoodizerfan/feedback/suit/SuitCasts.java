@@ -37,6 +37,15 @@ public final class SuitCasts {
                 c.held() ? new Casts.Hold(0, p -> SuitServer.holding(p, c), p -> SuitServer.letGo(p, c)) : null));
     }
 
+    /** The suit technique ids a wearer's worn pieces grant, for the equip screen. */
+    public static List<String> owned(net.minecraft.world.entity.LivingEntity who) {
+        List<String> out = new java.util.ArrayList<>();
+        for (ResourceLocation g : io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.grants(who))
+            if (is(g.getPath()) && !out.contains(g.getPath()))
+                out.add(g.getPath());
+        return out;
+    }
+
     /** The cooldown {@code Casts} shows for {@code id} ({@link SuitServer#wait}): 0 when ready. */
     public static int wait(net.minecraft.server.level.ServerPlayer p, String id) {
         SuitCast c = SuitCast.of(id);
