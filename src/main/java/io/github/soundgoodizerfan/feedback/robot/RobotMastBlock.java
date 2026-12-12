@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.robot;
 
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -12,7 +13,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
@@ -24,15 +24,7 @@ public class RobotMastBlock extends Block implements EntityBlock {
     private static final int[][] BOXES = {
             {3, 0, 3, 13, 2, 13}, {4, 2, 4, 6, 12, 6}, {10, 2, 4, 12, 12, 6}, {4, 2, 10, 6, 12, 12}, {10, 2, 10, 12, 12, 12},
             {6, 2, 6, 10, 6, 10}, {3, 12, 3, 13, 14, 13}, {7, 14, 7, 9, 16, 9}};
-    private static final VoxelShape SHAPE = shape();
-
-    private static VoxelShape shape() {
-        VoxelShape s = Shapes.empty();
-        for (int[] b : BOXES) {
-            s = Shapes.or(s, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
-        }
-        return s;
-    }
+    private static final VoxelShape SHAPE = FacingShapes.boxes(BOXES);
 
     public RobotMastBlock(Properties properties) {
         super(properties);

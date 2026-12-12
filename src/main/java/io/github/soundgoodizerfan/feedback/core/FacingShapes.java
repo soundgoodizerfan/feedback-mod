@@ -16,6 +16,14 @@ public final class FacingShapes {
     private FacingShapes() {
     }
 
+    /** The union of {@code boxes} ({x1, y1, z1, x2, y2, z2} each, in sixteenths), unturned. */
+    public static VoxelShape boxes(int[][] boxes) {
+        VoxelShape s = Shapes.empty();
+        for (int[] b : boxes)
+            s = Shapes.or(s, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
+        return s;
+    }
+
     /** The shape of {@code boxes} ({x1, y1, z1, x2, y2, z2} each, facing north) for each horizontal facing. */
     public static VoxelShape[] horizontal(int[][] boxes) {
         VoxelShape[] out = new VoxelShape[4];

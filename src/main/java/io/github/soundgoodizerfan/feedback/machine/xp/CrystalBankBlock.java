@@ -4,9 +4,9 @@ package io.github.soundgoodizerfan.feedback.machine.xp;
 
 import org.jetbrains.annotations.Nullable;
 
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.InteractionHand;
@@ -30,14 +30,7 @@ public class CrystalBankBlock extends Block implements EntityBlock {
 
     /** The boxes of {@code models/block/crystal_bank.json} in sixteenths ({x1, y1, z1, x2, y2, z2}); keep the two in step. */
     private static final int[][] BOXES = {{0, 0, 0, 16, 4, 16}, {2, 4, 2, 7, 10, 7}, {9, 4, 2, 14, 10, 7}, {2, 4, 9, 7, 10, 14}, {9, 4, 9, 14, 10, 14}, {7, 5, 3, 9, 7, 6}, {7, 5, 10, 9, 7, 13}};
-    private static final VoxelShape SHAPE = box(BOXES);
-
-    private static VoxelShape box(int[][] boxes) {
-        VoxelShape s = Shapes.empty();
-        for (int[] b : boxes)
-            s = Shapes.or(s, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
-        return s;
-    }
+    private static final VoxelShape SHAPE = FacingShapes.boxes(BOXES);
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
