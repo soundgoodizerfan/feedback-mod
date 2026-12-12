@@ -163,6 +163,13 @@ final class ScreenTask implements DevTask {
                 throw new IllegalStateException("JEI has no category " + shot.get("jei"));
             return;
         }
+        if (!opened && "marks".equals(shot.get("task"))) {
+            // Not a block: a type's blueprint marks over its model (scripts/devtool.sh marks type=<id> [parts=all|a,b] [yaw=..] [pitch=..]).
+            opened = true;
+            mc.setScreen(io.github.soundgoodizerfan.feedback.client.bench.MarksShot.of(shot.get("type"), shot.getOrDefault("parts", ""),
+                    shot.containsKey("yaw") ? Float.parseFloat(shot.get("yaw")) : Float.NaN, shot.containsKey("pitch") ? Float.parseFloat(shot.get("pitch")) : Float.NaN));
+            return;
+        }
         if (!opened && "feedback:preferred_configs".equals(shot.get("task"))) {
             // Not a block: the first-launch popup, with every entry of the data file whatever is installed.
             opened = true;
