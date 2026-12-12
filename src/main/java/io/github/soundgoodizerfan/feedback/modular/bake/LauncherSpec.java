@@ -47,7 +47,7 @@ public record LauncherSpec(float energy, float pistonMass, float boreMm, float l
     /** Share of the stored energy a level of store adds to the mainspring; share of the cocking time a level of release cuts, and the least left. [OPEN] until played */
     private static final float STORE_PER_LEVEL = 0.12f, RELEASE_PER_LEVEL = 0.12f, COCK_FLOOR = 0.4f;
 
-    public static final String SPRING = "launcher_seat", PISTON = "piston", BARREL = "barrel", RECEIVER = "receiver";
+    public static final String SPRING = "seat", PISTON = "piston", BARREL = "barrel", RECEIVER = "receiver";
 
     /**
      * What one shot is.
