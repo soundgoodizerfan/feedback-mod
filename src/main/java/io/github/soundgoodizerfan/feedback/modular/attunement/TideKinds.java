@@ -116,6 +116,14 @@ public final class TideKinds {
         return ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, path);
     }
 
+    /** The summed level of {@code kind} across everything {@code wearer} wears. */
+    public static int worn(net.minecraft.world.entity.LivingEntity wearer, String kind) {
+        int n = 0;
+        for (ItemStack piece : GearKinds.worn(wearer))
+            n += level(piece, kind);
+        return n;
+    }
+
     /** The summed level of {@code kind} across the parts of {@code stack}. */
     public static int level(ItemStack stack, String kind) {
         int n = 0;

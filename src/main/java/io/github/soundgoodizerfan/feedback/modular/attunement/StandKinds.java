@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import static io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.worn;
+
 import io.github.soundgoodizerfan.feedback.Feedback;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -30,13 +32,6 @@ public final class StandKinds {
     private static final float PIVOT = 1.5f, SPEED_PER_LEVEL_POINT = 0.2f, SPEED_LEAST = 0.25f, SPEED_MOST = 3f;
 
     private StandKinds() {
-    }
-
-    private static int worn(LivingEntity wearer, String kind) {
-        int n = 0;
-        for (ItemStack piece : GearKinds.worn(wearer))
-            n += TideKinds.level(piece, kind);
-        return n;
     }
 
     @SubscribeEvent

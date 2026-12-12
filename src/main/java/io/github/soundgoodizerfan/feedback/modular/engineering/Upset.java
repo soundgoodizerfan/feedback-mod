@@ -72,7 +72,7 @@ public final class Upset {
         return FLAT;
     }
 
-    /** The mean of the first {@code n} strike scores, 0..1. */
+    /** The mean of the first {@code n} strike scores, 0..1 (the pull scores of {@link Torque} too). */
     public static float mean(float[] scores, int n) {
         if (n <= 0)
             return 0f;

@@ -149,7 +149,7 @@ public final class FixedLines {
             Vec3[] ends = ends(level, primary);
             if (ends == null)
                 continue;
-            double d = distance(body, ends[0], ends[1]);
+            double d = GrappleHook.distanceToSegment(body, ends[0], ends[1]);
             if (d < bestDistance || primary.equals(held) && d <= ModularTuning.FIXED_LINE_REACH * 1.5) {
                 best = primary;
                 bestDistance = d;
@@ -199,13 +199,6 @@ public final class FixedLines {
         player.setDeltaMovement(dir.scale(speed).add(pull));
         player.fallDistance = 0f;
         player.hurtMarked = true;
-    }
-
-    private static double distance(Vec3 p, Vec3 a, Vec3 b) {
-        Vec3 ab = b.subtract(a);
-        double len2 = ab.lengthSqr();
-        double t = len2 < 1.0e-9 ? 0 : Math.max(0, Math.min(1, p.subtract(a).dot(ab) / len2));
-        return p.distanceTo(a.add(ab.scale(t)));
     }
 
     /** Load turns to strain once a tick, after every player on a line has been counted. */

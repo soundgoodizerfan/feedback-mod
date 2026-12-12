@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
 import static io.github.soundgoodizerfan.feedback.modular.attunement.AttunementKinds.onStrike;
+import static io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.worn;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import java.util.ArrayList;
@@ -11,7 +12,6 @@ import java.util.List;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -60,13 +60,6 @@ public final class BlendKinds {
                 target.removeEffect(one.getEffect());
             }
         });
-    }
-
-    private static int worn(LivingEntity wearer, String kind) {
-        int n = 0;
-        for (ItemStack piece : GearKinds.worn(wearer))
-            n += TideKinds.level(piece, kind);
-        return n;
     }
 
     /** A blow taken from a creature under potion effects: a blend plate takes a share of each onto the wearer. */
