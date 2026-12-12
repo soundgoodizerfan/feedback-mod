@@ -19,7 +19,7 @@ Right-click the table to open the board. The window is 496 by 338 pixels and has
 
 ### Choosing a type
 
-A fresh sheet opens on the **type picker**, a grid over the whole window with a tile for every type you can draw (pickaxe, chestplate, bow and so on), under category headings (Tools, Weapons, Wearables, Technology). The search box narrows the grid by name. Click a tile to start that drawing. The **Types** button at the top left brings the picker back. Some types need a [treatise](#treatises).
+A fresh sheet opens on the **type picker**, a grid over the whole window with a tile for every type you can draw (pickaxe, chestplate, bow and so on), under category headings (Tools, Weapons, Wearables, Technology). The search box narrows the grid by name. The picker opens as an overlay above the board, so the drawing does not show through it. Click a tile to start that drawing. The **Types** button at the top left brings the picker back. Some types need a [treatise](#treatises).
 
 ### Adding parts
 
@@ -54,7 +54,7 @@ You can also click a part while carrying a material item to paint it, or put an 
 Once every required part is drawn, the centre shows a **callout drawing**: the finished item large in the middle, a ringed mark on each part, and a line from each mark to that part's box, with boxes on both sides.
 
 - Hafted tools and types whose item art is split by part show the item's sprite enlarged. Hover a part of the picture to light it and click it to select the part.
-- Guns (gun, flintlock) and worn pieces and curios show their 3D model. Drag to turn it and click a mark to select the part. Armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) appear on a figure with your skin.
+- Guns (gun, flintlock, electric gun, launcher, fluid caster) and worn pieces and curios show their 3D model. Drag to turn it and click a part on the model, or its mark, to select the part. A staff, shield or spellbook shows its item model with a mark on each part. A robot shows its model with lines from the part marks to the edge of the picture. Armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) appear on a figure with your skin.
 - Types whose art is not split by part, and drawings still missing a required part, show the parts as boxes joined by lines. Only this box view has the **Assemble** toggle at the top right of the canvas. It closes the boxes up into the finished item, spinning; drag to turn it.
 
 ### Joints and faults
@@ -65,11 +65,11 @@ A fault shows as a pulsing mark on the drawing. Its reason opens on hover, and s
 
 ### Inventory dock
 
-A tab beside the hotbar, or the `Tab` key, folds out the rest of the inventory above the hotbar. The dock folds in when the pointer leaves it. Clicking the tab or pressing `Tab` pins it open, and the same again unpins it.
+A tab beside the hotbar, or the `Tab` key, folds the main inventory out under the board and folds it in again. `Shift`-click moves paper and items between the hotbar and the dock.
 
 ### Motion and sound
 
-A rejected part shakes, a fitted part slides in and a changed shape folds. The pitch of the click when a part is placed follows the part's material.
+A rejected part shakes, a fitted part slides in and a changed shape folds. The pitch of the click when a part is placed follows the part's material. Fitting a part ends with a seat sound.
 
 ## Reading the figures
 

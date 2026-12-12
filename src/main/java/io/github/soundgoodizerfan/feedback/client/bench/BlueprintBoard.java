@@ -307,6 +307,8 @@ public final class BlueprintBoard {
     private ExplodedPlan plan;
     private boolean hadPlan;
     private float viewYaw = 90f, viewPitch = 10f;
+    /** The type whose plan the view was last started for. */
+    private String shownType = "";
     /** Half the picture's side in drawing units, and the screen box of the picture and the point of each part last drawn (for hits). */
     private static final float PIC = 56;
     private final Map<String, float[]> spotScreen = new HashMap<>();
@@ -3116,8 +3118,16 @@ public final class BlueprintBoard {
             for (var e : plan.spots.entrySet())
                 spotScreen.put(e.getKey(), new float[]{cx - side / 2 + e.getValue()[0] * side, cy - side / 2 + e.getValue()[1] * side});
         } else {
-            GunPreview.drawStack(g, plan.stack, cx, cy, side, viewYaw, viewPitch, 200f);
-            var proj = GunPreview.projector(plan.stack, cx, cy, side, viewYaw, viewPitch);
+            // A held item that reads face-on (a shield, a book) starts turned that way; turning it by hand is kept across edits of the same type.
+            if (!plan.type.equals(shownType)) {
+                shownType = plan.type;
+                if (!Float.isNaN(plan.yaw)) {
+                    viewYaw = plan.yaw;
+                    viewPitch = plan.pitch;
+                }
+            }
+            GunPreview.drawStack(g, plan.stack, cx, cy, side * plan.scale, viewYaw, viewPitch, 200f);
+            var proj = GunPreview.projector(plan.stack, cx, cy, side * plan.scale, viewYaw, viewPitch);
             if (proj != null)
                 for (var e : plan.spots.entrySet())
                     spotScreen.put(e.getKey(), proj.apply(e.getValue()));

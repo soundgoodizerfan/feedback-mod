@@ -58,6 +58,11 @@ final class ExplodedPlan {
     final int grid;
     /** MODEL: the piece is shown worn on the mannequin, so its marks are in blocks from the feet. */
     final boolean worn;
+    /** MODEL: how much of the picture's box the model fills (a staff's renderer draws it taller than one unit), from the entry's "scale". */
+    float scale = 1f;
+    /** MODEL: the type this plan is of, and the turn the board starts it at (NaN: leave the view as it is; a gun's side view is the board's default). */
+    String type = "";
+    float yaw = Float.NaN, pitch = 10f;
     private final Map<String, List<int[]>> cells = new HashMap<>();
 
     private ExplodedPlan(Kind kind, ItemStack stack, Map<String, float[]> spots, String[] owner, int grid, boolean worn) {
@@ -161,7 +166,17 @@ final class ExplodedPlan {
                     spots.put(loose.get(i), new float[]{z.get(0).getAsFloat() + (float) Math.cos(a) * r, z.get(1).getAsFloat() + (float) Math.sin(a) * r, z.get(2).getAsFloat()});
                 }
             }
-            return new ExplodedPlan(Kind.MODEL, stack, spots, null, 0, !type.behaviour().equals("ranged"));
+            // A held item the mannequin does not wear (a staff, a shield) says so with "worn": false; its marks are in the item model's own box, centred, y up.
+            boolean onMannequin = entry.has("worn") ? entry.get("worn").getAsBoolean() : !type.behaviour().equals("ranged");
+            ExplodedPlan plan = new ExplodedPlan(Kind.MODEL, stack, spots, null, 0, onMannequin);
+            plan.type = id;
+            if (entry.has("scale"))
+                plan.scale = entry.get("scale").getAsFloat();
+            if (entry.has("yaw"))
+                plan.yaw = entry.get("yaw").getAsFloat();
+            if (entry.has("pitch"))
+                plan.pitch = entry.get("pitch").getAsFloat();
+            return plan;
         }
         String[] owner = new String[256];
         if (!type.heads().isEmpty()) {
