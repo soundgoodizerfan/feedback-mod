@@ -491,6 +491,8 @@ public class SkillTreeScreen extends Screen {
         // what the worn rings and bangles grant: built from the attunement table
         io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.owned(minecraft.player).stream()
                 .filter(id -> Casts.find(id) != null).forEach(have::add);
+        // what the worn exo pieces grant: the casts of their modules
+        io.github.soundgoodizerfan.feedback.suit.SuitCasts.owned(minecraft.player).forEach(have::add);
         int cols = Math.max(1, Math.min(have.size(), (width - 40) / EQUIP_CELL));
         int rows = (have.size() + cols - 1) / cols;
         equipScroll.setMax(Math.max(0, top + 84 + (rows - 1) * 56 + R + 30 - (height - INFO_H)));
