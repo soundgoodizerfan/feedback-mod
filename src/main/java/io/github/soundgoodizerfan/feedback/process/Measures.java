@@ -79,23 +79,6 @@ public record Measures(Map<String, Float> axes, float work, Map<String, Float> a
         return Optional.ofNullable(slots.get(name));
     }
 
-    public Measures withSlots(Map<String, Slot> slots) {
-        return new Measures(axes, work, attuned, state, slots, aimed, dye);
-    }
-
-    public static Measures ofAxes(Map<String, Float> axes) {
-        return new Measures(axes, 1f, Map.of(), Map.of());
-    }
-
-    public static Measures ofState(Map<String, Float> state) {
-        return new Measures(Map.of(), 1f, Map.of(), state);
-    }
-
-    /** True when nothing is set: the part is exactly as its drawing and material say. */
-    public boolean isNone() {
-        return axes.isEmpty() && work == 1f && attuned.isEmpty() && state.isEmpty() && slots.isEmpty() && aimed.isEmpty() && dye == UNDYED;
-    }
-
     /** The as-built axis {@code name}, else {@code fallback}. */
     public float axis(String name, float fallback) {
         return axes.getOrDefault(name, fallback);
@@ -136,10 +119,6 @@ public record Measures(Map<String, Float> axes, float work, Map<String, Float> a
 
     public Measures withState(Map<String, Float> state) {
         return new Measures(axes, work, attuned, state, slots, aimed, dye);
-    }
-
-    public Measures withoutAttuned() {
-        return new Measures(axes, work, Map.of(), state, slots, aimed, dye);
     }
 
     private static Map<String, Float> with(Map<String, Float> in, String key, float value) {

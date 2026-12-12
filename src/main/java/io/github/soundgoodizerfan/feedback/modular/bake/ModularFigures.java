@@ -402,10 +402,6 @@ public record ModularFigures(Map<String, Float> stats, int step) {
         return new Mu(get(Fig.MASS));
     }
 
-    public ModularFigures withStep(int step) {
-        return new ModularFigures(stats, step);
-    }
-
     public Map<Fig, Float> map() {
         Map<Fig, Float> out = new EnumMap<>(Fig.class);
         for (Fig f : Fig.values())

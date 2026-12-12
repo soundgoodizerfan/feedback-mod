@@ -237,16 +237,6 @@ public final class ItemHeat {
     }
 
     /**
-     * Re-stamp a stack at its current temperature, which restarts the clock without changing the
-     * figure. Needed whenever a stack is split or copied across a tick boundary and the caller
-     * wants the two halves to go on agreeing.
-     */
-    public static void restamp(ItemStack stack, Level level) {
-        if (stack.has(FDataComponents.TEMPERATURE.get()))
-            set(stack, get(stack, level), level);
-    }
-
-    /**
      * Bring two stacks of one item to their count-weighted mean temperature, stamped on this tick,
      * so they carry identical components and merge. Ingots taken from a heater one click at a time
      * differ by the ticks between clicks (1.5 Tu each), and no rounding can make that go away; a

@@ -127,12 +127,6 @@ public final class MicroTool {
         return true;
     }
 
-    public static void clearPlanes(ItemStack core) {
-        CompoundTag t = tag(core);
-        t.remove(PLANES);
-        save(core, t);
-    }
-
     /** The voxels from {@code a} to {@code b}: a straight line along the longest axis, or the whole box. */
     public static Set<BlockPos> span(Mode mode, BlockPos a, BlockPos b) {
         Set<BlockPos> out = new LinkedHashSet<>();

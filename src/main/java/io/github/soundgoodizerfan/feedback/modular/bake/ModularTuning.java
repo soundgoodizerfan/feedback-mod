@@ -216,8 +216,6 @@ public final class ModularTuning {
     public static final float AIR_PISTON_SHARE = 0.3f;
     /** Placeholder [OPEN]. A pellet is a plug of its length in bores of the bore: its volume is this times the bore's disc area times the bore. */
     public static final float AIR_PELLET_LENGTHS = 1.5f;
-    /** Litres of metal in one nugget (1 Qu, 16 mB): how many pellets of a bore it is worth. */
-    public static final float AIR_NUGGET_LITRES = 0.016f;
     /** Placeholder [OPEN]. The share of a pellet's work that becomes damage (above 1: a pellet's own work is far too small to hurt at the shared rate, so its spring work wants raising and this lowering), and the fastest one leaves, in blocks per tick (a vanilla bow's arrow: 3). */
     public static final float AIR_DAMAGE_EFFICIENCY = 5f, AIR_SPEED_MAX = 4.5f, AIR_BOW_ARROW_SPEED = 3f;
     /** Placeholder [OPEN]. The reference pellet metal's density (iron, kg per litre) the baked velocity figure reads. */

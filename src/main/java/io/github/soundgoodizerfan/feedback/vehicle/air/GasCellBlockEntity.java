@@ -101,10 +101,6 @@ public class GasCellBlockEntity extends BlockEntity implements BlockEntitySubLev
         return burning;
     }
 
-    public int groupSize() {
-        return leader == null ? Math.max(1, members.size()) : 1;
-    }
-
     private void mirror() {
         FluidStack f = tank.getFluid();
         gas = new Gas(f.getAmount(), f.getAmount() * Gases.muPerMb(f));

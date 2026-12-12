@@ -93,10 +93,6 @@ public final class Layout {
             return new Rect(x, y, w, Math.min(n, h));
         }
 
-        public Rect afterTop(int n) {
-            return new Rect(x, y + Math.min(n, h), w, h - n);
-        }
-
         public Rect bottom(int n) {
             int m = Math.min(n, h);
             return new Rect(x, y + h - m, w, m);

@@ -115,15 +115,6 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
 
     // --- figures ------------------------------------------------------------------------------
 
-    public float getFrameSu() {
-        return frameSu;
-    }
-
-    /** The speed the winding is built for, RPM. */
-    public float getRatedRpm() {
-        return ratedRpm;
-    }
-
     /** The Su each amp costs the shaft at the rated speed (a motor's torque per amp, or a generator's load at that speed). */
     public float getSuPerAmp() {
         return suPerAmp(band, ratedRpm);
@@ -133,18 +124,8 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
         return ElectricRules.packetEu(band) / (ElectricTuning.EU_PER_SU_RPM * rpm);
     }
 
-    /** The current it carries before it is overdrawn, A. */
-    public float getRatedAmps() {
-        return ratedAmps;
-    }
-
     public boolean isJacketed() {
         return jacketed;
-    }
-
-    /** Whether the jacket is shedding heat right now: water in it and the body above ambient. */
-    public boolean isCooling() {
-        return cooling;
     }
 
     public int getWater() {

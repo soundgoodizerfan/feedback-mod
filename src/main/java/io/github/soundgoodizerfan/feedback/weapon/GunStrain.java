@@ -33,17 +33,6 @@ public final class GunStrain {
         return Math.max(0f, strain - GunTuning.GUN_STRAIN_DRAIN_DEG_PER_S * ticks / FTuning.TICKS_PER_SECOND) + kickDeg;
     }
 
-    /** The shots of a steady burst it takes to throw the gun: 1 for one hard shot, 0 if the hand holds it however long it fires. */
-    public static int shotsToThrow(float kickDeg, int cycleMs) {
-        long ticks = Math.max(1, cycleMs / 50);
-        float strain = 0f;
-        for (int shots = 1; shots <= 60; shots++) {
-            strain = add(strain, shots == 1 ? 1000 : ticks, kickDeg);
-            if (strain > GunTuning.GUN_STRAIN_LIMIT_DEG)
-                return shots;
-        }
-        return 0;
-    }
 
     /** One more shot from {@code shooter}'s {@code hand}; throws the gun or hurts them when it is too much. */
     public static void shot(ServerPlayer shooter, ItemStack gun, InteractionHand hand, float kickDeg, boolean aimed) {

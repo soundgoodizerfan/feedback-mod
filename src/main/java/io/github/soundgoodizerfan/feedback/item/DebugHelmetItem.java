@@ -57,11 +57,6 @@ public class DebugHelmetItem extends Item implements Equipable, Instrument {
         return swapWithEquipmentSlot(this, level, player, hand);
     }
 
-    /** Whether this player is currently reading exact figures instead of adjectives. */
-    public static boolean wornBy(Player player) {
-        return player != null && player.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof DebugHelmetItem;
-    }
-
     /**
      * Reads everything, exactly. That is what makes it a cheat rather than a tier: §8 says no
      * purchasable apparatus reaches zero variance, so perfect instrumentation is the one thing a

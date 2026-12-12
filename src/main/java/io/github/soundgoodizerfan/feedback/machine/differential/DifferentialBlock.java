@@ -96,11 +96,6 @@ public class DifferentialBlock extends Block implements EntityBlock, MicroRotati
         return face == state.getValue(FACING);
     }
 
-    /** The axles' faces, for the part that feeds them. */
-    public static boolean isAxle(BlockState state, Direction face) {
-        return state.getValue(OUT) == face.getAxis();
-    }
-
     /**
      * One step of the split for the differential {@code self} stands for: reads the two axles' loads,
      * moves the share toward what they ask, and drives them. Returns the share to keep (it is smoothed,

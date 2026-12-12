@@ -127,11 +127,6 @@ public record LauncherSpec(float energy, float pistonMass, float boreMm, float l
         return ModularTuning.AIR_PELLET_LENGTHS * (float) Math.PI * r * r * boreMm * 1e-6f;
     }
 
-    /** How many pellets of this bore one nugget is worth. */
-    public int perNugget() {
-        return Math.max(1, (int) (ModularTuning.AIR_NUGGET_LITRES / pelletLitres()));
-    }
-
     /** The shot of a pellet of {@code density} (kilograms per litre) from the spring with {@code set} of its energy lost. */
     public Shot shot(float density, float set) {
         float mass = pelletLitres() * density;

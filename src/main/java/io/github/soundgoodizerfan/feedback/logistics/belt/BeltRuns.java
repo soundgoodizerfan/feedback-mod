@@ -106,12 +106,6 @@ public final class BeltRuns {
             run.wake();
     }
 
-    public void slipChanged(BlockPos pos) {
-        BeltRun run = byBlock.get(pos);
-        if (run != null)
-            run.markSlipStale();
-    }
-
     List<ItemStack> stacksOver(BlockPos pos) {
         BeltRun run = byBlock.get(pos);
         return run == null ? List.of() : run.stacksOver(run.indexOf(pos));

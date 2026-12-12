@@ -52,13 +52,6 @@ public final class EnchantGame {
         return SESSIONS.remove(player);
     }
 
-    /** Ticks from a start at {@code temperature} until the part locks, capped at a session's length. */
-    public static int lockTick(Material material, Material.Attuning p, float temperature) {
-        // The part cools as its own material does, not at the stock rate.
-        float rate = material.looseCooling().tuPerTick();
-        return Math.min(ModularTuning.ENCHANT_MAX_TICKS, (int) Math.ceil(Math.max(0, temperature - p.lock().value()) / rate));
-    }
-
     /**
      * Whether a session at {@code temperature} is <em>held</em>: the window stays open for all of it and the part does not
      * cool. A cold-worked material is, and so is any part already at or under its lock: the session is slow and clean

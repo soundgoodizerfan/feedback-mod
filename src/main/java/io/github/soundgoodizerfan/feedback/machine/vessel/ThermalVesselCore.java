@@ -323,10 +323,6 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         return lastDelta * 20f;
     }
 
-    public float getCurrentTpu() {
-        return currentTpu;
-    }
-
     /**
      * The rate is the temperature's actual change since last tick, not {@code Heat.tick}'s own figure: a heat exchanger moves heat in
      * its own tick, and that cooling has to count toward the rate limit and toward a cooling-only process like any other.

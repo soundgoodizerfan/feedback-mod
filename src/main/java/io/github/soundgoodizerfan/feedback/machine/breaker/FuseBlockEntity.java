@@ -124,11 +124,6 @@ public class FuseBlockEntity extends ElectricNode implements ThermalBody {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    /** Whether the holder has a wire in it. */
-    public boolean isIntact() {
-        return wire != null;
-    }
-
     @Nullable
     public ResourceLocation getWire() {
         return wire;
