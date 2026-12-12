@@ -199,6 +199,8 @@ public final class BlueprintBoard {
     private final Map<String, ResourceLocation> matId = new HashMap<>();
     /** Per part, which of its slots the swatches paint (0 is the part's main material). A later slot's material is kept in {@link #matId} under {@code role#slot}. */
     private final Map<String, Integer> slotSel = new HashMap<>();
+    /** The {@code role#slot} keys of optional slots the sheet leaves empty (a barrel with no jacket). */
+    private final Set<String> slotOff = new java.util.HashSet<>();
 
     /** The key a slot of {@code role} is drawn under, in the material maps and the swatch lists. */
     private static String slotKey(String role, String slot) {
@@ -717,6 +719,7 @@ public final class BlueprintBoard {
         shape.clear();
         matId.clear();
         slotSel.clear();
+        slotOff.clear();
         axisVals.clear();
         colour = GearBuild.DEFAULT_COLOUR;
         fine = false;
@@ -748,6 +751,11 @@ public final class BlueprintBoard {
             for (int i = 0; i < options.size(); i++)
                 if (options.get(i).variant().name().equals(p.variant()) && options.get(i).partId().equals(p.part()))
                     shape.put(role, i);
+            if (shape.containsKey(role))
+                options.get(shape.get(role)).part().materials().forEach((n, sl) -> {
+                    if (sl.optional() && !p.materials().containsKey(n))
+                        slotOff.add(slotKey(role, n));
+                });
             matId.put(role, GearBake.main(p, GearData.known()));
             p.materials().forEach((n, id) -> matId.put(slotKey(role, n), id));
             p.axes().forEach((k, v) -> axisVals.put(role + ":" + k, v));
@@ -1028,6 +1036,10 @@ public final class BlueprintBoard {
             for (int i = 1; i < picks.size(); i++) {
                 String name = picks.get(i);
                 String sk = slotKey(role, name);
+                if (slotOff.contains(sk)) {
+                    slots.remove(name);
+                    continue;
+                }
                 (sk.equals(ovRole) && ovMat != null ? materials(sk, si).stream().filter(l -> l.id().equals(ovMat)).findFirst() : choice(sk, si))
                         .ifPresent(l -> slots.put(name, l.id()));
             }
@@ -2103,8 +2115,17 @@ public final class BlueprintBoard {
     private void buildMaterials(String role, int x, int y) {
         List<String> slots = slotsOf(role);
         if (slots.size() > 1) {
-            // One picker per slot: the stepper picks which slot the swatches below paint.
-            widgetAdd(GuiStyle.stepper(skin, x, y, call.w() - 8, 14, "<", ">",
+            // One picker per slot: the stepper picks which slot the swatches below paint; an optional slot also has a switch to leave it empty.
+            String shown = slots.get(Math.min(slotSel.getOrDefault(role, 0), slots.size() - 1));
+            GearPart sp = shapeOf(role) == null ? null : shapeOf(role).part();
+            boolean optional = sp != null && sp.materials().get(shown) != null && sp.materials().get(shown).optional() && !shown.equals(slots.get(0));
+            String offKey = slotKey(role, shown);
+            if (optional)
+                widgetAdd(GuiStyle.toggle(skin, Component.translatable("gui.feedback.blueprint_table.slot_off"), () -> slotOff.contains(offKey), b -> change(() -> {
+                    if (!slotOff.remove(offKey))
+                        slotOff.add(offKey);
+                }), x + call.w() - 8 - 44, y, 44));
+            widgetAdd(GuiStyle.stepper(skin, x, y, call.w() - 8 - (optional ? 46 : 0), 14, "<", ">",
                     () -> I18n.get("modular.feedback.slot." + slots.get(Math.min(slotSel.getOrDefault(role, 0), slots.size() - 1))),
                     dir -> change(() -> {
                         slotSel.put(role, Math.floorMod(slotSel.getOrDefault(role, 0) + dir, slots.size()));

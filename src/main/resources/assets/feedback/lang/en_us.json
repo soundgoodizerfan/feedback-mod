@@ -3257,6 +3257,7 @@
   "gui.feedback.blueprint_table.assemble": "Assemble",
   "gui.feedback.blueprint_table.pin": "Pin",
   "gui.feedback.blueprint_table.fine": "Finespace",
+  "gui.feedback.blueprint_table.slot_off": "None",
   "tooltip.feedback.blueprint.fine": "Fine: a quarter of the parts, for finespace",
   "tooltip.feedback.blueprint.open": "Use to read the sheet",
   "tooltip.feedback.fine_build": "Fine build: stands only in finespace",
