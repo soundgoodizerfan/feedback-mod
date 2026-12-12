@@ -112,6 +112,8 @@ A reading is the last value the instrument published, at that instrument's own r
 | `self.memory` | Memory cells still free. |
 | `self.dropped` | Events dropped from a full queue. |
 
+`argv` is a table of the words typed after the program's name when a Computer's Terminal started it (`run heat 400 fast` gives `argv[1]` as `"400"`); it is empty otherwise.
+
 On a [robot](Robots.md) or a suit's [program host](Exosuit.md#program-host), `self` also holds the body's channels, named in lower case with underscores: `self.walk()` or `self.turn_left(false)` act, and `self.solid_ahead()` or `self.charge()` read.
 
 ## Errors

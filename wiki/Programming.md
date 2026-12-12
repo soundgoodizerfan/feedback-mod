@@ -48,10 +48,10 @@ A card with no wire from **start** stays on the canvas but is not part of the pr
 
 Each host takes its own media. The mechanical Controller and Programmer take the Punch Card only. The [Electric Controller and Electric Programmer](Electric_Controller.md) take the Memory Board and the Floppy Disk. The [Computer's](Electric_Controller.md#computer) drive bays, running slot and editor take the Floppy Disk, and the USB Drive once a [USB Port](Electric_Controller.md#usb-port) is fitted. A Computer takes neither a Punch Card nor a Memory Board.
 
-- **Punch Card**: written once. Mechanical hosts only.
+- **Punch Card**: written once. Mechanical hosts only. Holds 1 entry.
 - **Memory Board**: rewritable. Press **Erase** at an electric Programmer to bring the program back into the editor, then print the next one onto the same board.
-- **Floppy Disk**: rewritable the same way.
-- **USB Drive**: rewritable the same way. The [circuit](Electronic_Circuit.md) it is crafted with is consumed into the drive. It goes only into a Computer fitted with a USB Port.
+- **Floppy Disk**: rewritable the same way. Holds 8 entries.
+- **USB Drive**: rewritable the same way. Holds 4 entries. The [circuit](Electronic_Circuit.md) it is crafted with is consumed into the drive. It goes only into a Computer fitted with a USB Port.
 
 ```recipe
 feedback:memory_board
