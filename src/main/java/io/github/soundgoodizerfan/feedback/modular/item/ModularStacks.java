@@ -153,7 +153,8 @@ public final class ModularStacks {
      * if the table does not know a part's material or the type.
      */
     public static boolean assemble(ItemStack stack, GearBuild build, Map<ResourceLocation, Material> materials) {
-        GearData data = GearData.get();
+        // known(), not get(): a client on a remote server has no data pack of its own, only the copy the server synced (the Blueprint Table reads designs back here).
+        GearData data = GearData.known();
         GearType type = data.any(build.type());
         if (type == null)
             return false;
