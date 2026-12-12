@@ -19,7 +19,8 @@ public final class Provinces {
 
     private Provinces() {}
 
-    private static long mix(long z) {
+    /** A 64-bit hash step (splitmix64's finaliser); the seed mixer for the world-generation features. */
+    public static long mix(long z) {
         z = (z ^ (z >>> 30)) * 0xbf58476d1ce4e5b9L;
         z = (z ^ (z >>> 27)) * 0x94d049bb133111ebL;
         return z ^ (z >>> 31);

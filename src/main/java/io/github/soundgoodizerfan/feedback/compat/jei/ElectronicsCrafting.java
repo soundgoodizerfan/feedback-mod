@@ -157,12 +157,6 @@ public final class ElectronicsCrafting {
         return stack;
     }
 
-    private static ItemStack board(Board board) {
-        ItemStack stack = new ItemStack(FItems.TRACE_BOARD.get());
-        stack.set(FDataComponents.BOARD.get(), board);
-        return stack;
-    }
-
     private static RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe> holder(String path, Example e) {
         return new RecipeHolder<>(Feedback.id("jei/" + path), e);
     }
@@ -246,9 +240,9 @@ public final class ElectronicsCrafting {
             String tag = substrates.size() > 1 ? "_" + substrate.getPath() : "";
             List<ItemStack> wireBoards = new ArrayList<>(), pasteBoards = new ArrayList<>();
             for (ResourceLocation w : wires)
-                wireBoards.add(board(new Board(Board.Trace.ETCHED, w, substrate, Optional.empty(), Board.Joint.NONE, List.of())));
+                wireBoards.add(new Board(Board.Trace.ETCHED, w, substrate, Optional.empty(), Board.Joint.NONE, List.of()).stack());
             for (ResourceLocation p : pastes)
-                pasteBoards.add(board(new Board(Board.Trace.PRINTED, p, substrate, Optional.empty(), Board.Joint.NONE, List.of())));
+                pasteBoards.add(new Board(Board.Trace.PRINTED, p, substrate, Optional.empty(), Board.Joint.NONE, List.of()).stack());
             if (!wires.isEmpty())
                 out.add(holder("board_etched" + tag, new Example(List.of(List.of(base), wireStacks, wireStacks), 3, 1, wireBoards)));
             if (!pastes.isEmpty())
@@ -265,17 +259,17 @@ public final class ElectronicsCrafting {
                 Board.Part kind = Circuit.part(part, Material.find(materials, part).orElse(null));
                 if (kind != null) {
                     parts.add(part);
-                    mounted.add(board(bare.mounted(kind)));
+                    mounted.add(bare.mounted(kind).stack());
                 }
             }
             if (!parts.isEmpty())
-                out.add(holder("board_mount" + tag, new Example(List.of(List.of(board(bare)), parts), 2, 1, mounted)));
+                out.add(holder("board_mount" + tag, new Example(List.of(List.of(bare.stack()), parts), 2, 1, mounted)));
             // Paste: a board and a solder ingot.
             List<ItemStack> pasted = new ArrayList<>();
             for (ResourceLocation sd : solders)
-                pasted.add(board(bare.pasted(sd)));
+                pasted.add(bare.pasted(sd).stack());
             if (!solders.isEmpty())
-                out.add(holder("board_paste" + tag, new Example(List.of(List.of(board(bare)), solderStacks), 2, 1, pasted)));
+                out.add(holder("board_paste" + tag, new Example(List.of(List.of(bare.stack()), solderStacks), 2, 1, pasted)));
         }
         return out;
     }

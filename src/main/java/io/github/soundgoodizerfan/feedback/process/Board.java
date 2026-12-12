@@ -33,6 +33,13 @@ import net.minecraft.world.item.ItemStack;
 public record Board(Trace trace, ResourceLocation traceMaterial, ResourceLocation substrate,
                     Optional<ResourceLocation> solder, Joint joint, List<Part> parts) {
 
+    /** A trace board item carrying this board. */
+    public ItemStack stack() {
+        ItemStack stack = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.TRACE_BOARD.get());
+        stack.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.BOARD.get(), this);
+        return stack;
+    }
+
     /** What a mounted part is to a circuit. */
     public enum Kind implements StringRepresentable {
         /** A rectifying crystal: fast, quiet in proportion to its figure. */

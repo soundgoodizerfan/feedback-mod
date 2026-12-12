@@ -10,7 +10,6 @@ import io.github.soundgoodizerfan.feedback.process.Board;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 import io.github.soundgoodizerfan.feedback.process.Soldering;
-import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -64,19 +63,13 @@ public record CircuitChainCard(ItemStack brick, ItemStack substrate, ItemStack d
         Board.Part part = new Board.Part(Board.Kind.COHERER, 1f);
         Board bare = new Board(Board.Trace.PRINTED, paste, substrate, Optional.empty(), Board.Joint.NONE, List.of());
         Board pasted = bare.mounted(part).pasted(solders.get(0));
-        ItemStack circuit = Soldering.finish(board(pasted), materials, alloy.liquidus() + alloy.window() / 2f, ProcessTuning.SOLDER_DWELL_TICKS);
+        ItemStack circuit = Soldering.finish(pasted.stack(), materials, alloy.liquidus() + alloy.window() / 2f, ProcessTuning.SOLDER_DWELL_TICKS);
         List<ItemStack> ingots = new ArrayList<>();
         for (ResourceLocation s : solders)
             ingots.add(materials.get(s).stack(s, "ingot").get());
         out.add(new CircuitChainCard(materials.get(substrate).stack(substrate, "brick").get(), materials.get(substrate).stack(substrate, "substrate").get(),
-                materials.get(paste).stack(paste, "dust").get(), board(bare), coherer, ingots, board(pasted), circuit));
+                materials.get(paste).stack(paste, "dust").get(), bare.stack(), coherer, ingots, pasted.stack(), circuit));
         return out;
-    }
-
-    private static ItemStack board(Board board) {
-        ItemStack stack = new ItemStack(FItems.TRACE_BOARD.get());
-        stack.set(FDataComponents.BOARD.get(), board);
-        return stack;
     }
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;

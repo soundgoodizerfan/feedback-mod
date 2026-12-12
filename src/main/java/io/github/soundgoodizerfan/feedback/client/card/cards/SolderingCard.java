@@ -15,7 +15,6 @@ import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 import io.github.soundgoodizerfan.feedback.process.Soldering;
-import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -86,7 +85,7 @@ public record SolderingCard(Board.Trace trace, List<Entry> entries) implements C
 
     private static Entry entry(Board pasted, ItemStack solder, Soldering.Alloy alloy, Map<ResourceLocation, Material> materials, Component traceName) {
         // A board with a part mounted comes out of the same joint as a circuit.
-        ItemStack circuit = Soldering.finish(board(pasted.mounted(new Board.Part(Board.Kind.RELAY, 1f))), materials,
+        ItemStack circuit = Soldering.finish(pasted.mounted(new Board.Part(Board.Kind.RELAY, 1f)).stack(), materials,
                 alloy.liquidus() + alloy.window() / 2f, ProcessTuning.SOLDER_DWELL_TICKS);
         Material substrate = materials.get(pasted.substrate());
         float substrateLimit = substrate == null ? Float.MAX_VALUE : substrate.thermal().serviceTemperature().map(t -> t.value()).orElse(Float.MAX_VALUE);
@@ -98,13 +97,7 @@ public record SolderingCard(Board.Trace trace, List<Entry> entries) implements C
             if (wire != null)
                 traceLimit = wire.thermal().serviceTemperature().map(t -> t.value()).orElse(traceLimit);
         }
-        return new Entry(board(pasted), solder, circuit, alloy.liquidus(), alloy.window(), traceLimit, substrateLimit, traceName);
-    }
-
-    private static ItemStack board(Board board) {
-        ItemStack stack = new ItemStack(FItems.TRACE_BOARD.get());
-        stack.set(FDataComponents.BOARD.get(), board);
-        return stack;
+        return new Entry(pasted.stack(), solder, circuit, alloy.liquidus(), alloy.window(), traceLimit, substrateLimit, traceName);
     }
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;

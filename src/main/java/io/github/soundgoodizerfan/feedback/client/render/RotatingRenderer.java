@@ -92,7 +92,7 @@ public class RotatingRenderer<T extends RotationNode> implements BlockEntityRend
         }
     }
 
-    private static Axis positiveAxis(Direction.Axis axis) {
+    static Axis positiveAxis(Direction.Axis axis) {
         return switch (axis) {
             case X -> Axis.XP;
             case Y -> Axis.YP;

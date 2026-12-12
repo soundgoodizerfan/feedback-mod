@@ -73,14 +73,4 @@ public final class Torque {
             return Math.abs(torque - centre) <= half * 0.4f ? PERFECT : SNUG;
         return OVER;
     }
-
-    /** The mean of the first {@code n} pull scores, 0..1. */
-    public static float mean(float[] scores, int n) {
-        if (n <= 0)
-            return 0f;
-        float sum = 0f;
-        for (int i = 0; i < n; i++)
-            sum += scores[i];
-        return Math.max(0f, Math.min(1f, sum / n));
-    }
 }
