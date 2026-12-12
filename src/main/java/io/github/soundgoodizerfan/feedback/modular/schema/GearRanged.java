@@ -80,8 +80,7 @@ final class GearRanged {
         List<SpecPart> parts = new ArrayList<>();
         float total = 0;
         for (Placed p : placed) {
-            // the launcher's seat is the spring role its spec knows by name
-            parts.add(p.spec(launcher && p.name().equals("seat") ? LauncherSpec.SPRING : p.name(), table));
+            parts.add(p.spec(p.name(), table));
             total += p.view().mass(p.socket(), table);
         }
         f.put("mass", total);
