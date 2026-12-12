@@ -487,7 +487,7 @@ public class ControllerCore implements Container, Fittable {
                 return; // a host that thinks through its built-in circuit does not run without a live one
         }
         ensureRuntime();
-        if (runtime == null)
+        if (runtime == null && jobs.isEmpty())
             return;
         Runtime.Limits limits = limits();
         if (circuitSlot) {
@@ -498,11 +498,145 @@ public class ControllerCore implements Container, Fittable {
                             * (1f - Circuit.of(circuit, level).stability());
             limits = new Runtime.Limits(Math.max(1, Math.round(limits.opsPerTick() * (1f + wobble))), limits.memory());
         }
-        runtime.limits(limits);
-        if (locals != null)
-            runtime.readingsChanged(); // a body's channels are not published: its conditions look every tick
-        runtime.tick();
+        // the tick's work is divided evenly among the programs running
+        int running = (running() ? 1 : 0) + (int) jobs.stream().filter(j -> !j.rt.finished()).count();
+        limits = new Runtime.Limits(Math.max(1, limits.opsPerTick() / Math.max(1, running)), limits.memory());
+        if (runtime != null) {
+            runtime.limits(limits);
+            if (locals != null)
+                runtime.readingsChanged(); // a body's channels are not published: its conditions look every tick
+            runtime.tick();
+        }
+        tickJobs(limits);
         setChanged();
+    }
+
+    // --- background programs (the Computer's shell) ----------------------------------------------
+
+    /** One program a shell started beside the running slot's: its own runtime and host (links, history), its own task. */
+    public static final class Job {
+        public final int id;
+        public final String name;
+        final Runtime rt;
+        final FeedtapeHost host;
+        /** Printed lines nobody has taken yet. */
+        final java.util.ArrayList<String> out = new java.util.ArrayList<>();
+        boolean reported;
+
+        Job(int id, String name, Runtime rt, FeedtapeHost host) {
+            this.id = id;
+            this.name = name;
+            this.rt = rt;
+            this.host = host;
+        }
+
+        public boolean finished() {
+            return rt.finished();
+        }
+
+        @Nullable
+        public Runtime.Line stopReason() {
+            return rt.stopReason();
+        }
+    }
+
+    private final List<Job> jobs = new java.util.ArrayList<>();
+    private int nextJob = 1;
+    private java.util.function.Consumer<net.minecraft.network.chat.Component> jobSay = c -> { };
+
+    /** Told each line a background program prints and why one stopped; the Computer puts them in its Terminal. */
+    public void jobSay(java.util.function.Consumer<net.minecraft.network.chat.Component> sink) {
+        this.jobSay = sink;
+    }
+
+    public List<Job> jobs() {
+        return jobs;
+    }
+
+    /** Programs running: the slot's and the jobs'. */
+    public int programsRunning() {
+        return (running() ? 1 : 0) + (int) jobs.stream().filter(j -> !j.rt.finished()).count();
+    }
+
+    /** The result of {@link #startJob}: the job, or a lang key tail (under {@code gui.feedback.stash.err.}) saying why not. */
+    public record Started(@Nullable Job job, @Nullable String error) {
+    }
+
+    /** Starts {@code source} as a job with {@code args} as its {@code argv}; every slot taken, a program that does not compile or is too big for this host fail. */
+    public Started startJob(String name, String source, List<String> args) {
+        jobs.removeIf(j -> j.finished() && j.reported);
+        if (source.isEmpty())
+            return new Started(null, "not_program");
+        if (programsRunning() >= ControlTuning.PROGRAM_SLOTS)
+            return new Started(null, "busy");
+        if (library == null)
+            library = gatherLibrary();
+        Program p = Compiler.compile(source, new Compiler.Limits(programSize(), libraryRack() != null), library);
+        if (!p.runnable())
+            return new Started(null, "refused");
+        FeedtapeHost h = new FeedtapeHost(this);
+        Runtime rt = new Runtime(p, h, limits());
+        h.own = rt;
+        rt.args(args);
+        Job job = new Job(nextJob++, name, rt, h);
+        rt.printSink(text -> {
+            for (String l : text.split("\n", -1))
+                job.out.add(l);
+        });
+        jobs.add(job);
+        return new Started(job, null);
+    }
+
+    /** Runs a job on its own, ahead of the clock, for up to {@code ticks} ticks or until it finishes: a shell waiting on a program in the foreground. */
+    public void runJobNow(Job job, int ticks) {
+        Runtime.Limits share = limits();
+        for (int i = 0; i < ticks && !job.rt.finished(); i++) {
+            job.host.skew++;
+            job.rt.limits(share);
+            job.rt.readingsChanged();
+            job.rt.tick();
+        }
+    }
+
+    /** The lines the job printed since last asked, taken out of it. */
+    public List<String> takeOutput(Job job) {
+        List<String> out = new java.util.ArrayList<>(job.out);
+        job.out.clear();
+        return out;
+    }
+
+    /** Ends a job; false if there is none by that number. */
+    public boolean stopJob(int id) {
+        for (Job j : jobs)
+            if (j.id == id) {
+                j.host.reset();
+                jobs.remove(j);
+                return true;
+            }
+        return false;
+    }
+
+    private void tickJobs(Runtime.Limits share) {
+        for (Job j : new java.util.ArrayList<>(jobs)) {
+            if (!j.rt.finished()) {
+                j.rt.limits(share);
+                if (locals != null)
+                    j.rt.readingsChanged();
+                j.rt.tick();
+            }
+            for (String l : takeOutput(j))
+                jobSay.accept(net.minecraft.network.chat.Component.literal("[" + j.id + "] " + l));
+            if (j.rt.finished() && !j.reported) {
+                j.reported = true;
+                j.host.reset();
+                var why = j.rt.stopReason();
+                jobSay.accept(why == null
+                        ? net.minecraft.network.chat.Component.translatable("gui.feedback.stash.job_done", j.id, j.name)
+                        : net.minecraft.network.chat.Component.translatable("gui.feedback.stash.job_stopped", j.id, j.name,
+                                net.minecraft.network.chat.Component.translatable(io.github.soundgoodizerfan.feedback.control.feedtape.Diag.PREFIX + why.key(), why.text())));
+            }
+        }
+        jobs.removeIf(j -> j.finished() && j.reported);
     }
 
     /** A circuit whose lattice does not hold unpowered forgets the program's state after a long dark. */
@@ -619,6 +753,7 @@ public class ControllerCore implements Container, Fittable {
             boundEpoch = DataLinkStore.epoch();
             boundAt = now;
             feedtape.rebound();
+            jobs.forEach(j -> j.host.rebound());
             library = null;
         }
         return bound;

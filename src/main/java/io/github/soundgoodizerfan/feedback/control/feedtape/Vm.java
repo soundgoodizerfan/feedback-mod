@@ -338,7 +338,10 @@ final class Vm implements Host.Args, Host.Out {
                     }
                 }
                 case Program.BUILTINV -> t.pushTag(new Builtin(code[pc++]));
-                case Program.HANDLE -> t.pushTag(Handle.values()[code[pc++]]);
+                case Program.HANDLE -> {
+                    Handle h = Handle.values()[code[pc++]];
+                    t.pushTag(h == Handle.ARGV ? rt.argv() : h);
+                }
                 case Program.HALT -> {
                     t.done = true;
                     return budget;

@@ -2311,7 +2311,11 @@ public final class BlueprintBoard {
 
     /** What goes over everything the table draws: the type picker, and the gun's turning drawer. */
     public void drawOverlay(GuiGraphics g, int mouseX, int mouseY) {
+        // Above the callout drawing's marks and leaders, which sit at z 400 to clear the item sprites.
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 450);
         typeGrid.render(g, font, ox, oy, width, height, mouseX, mouseY);
+        g.pose().popPose();
     }
 
     boolean popupActive() {

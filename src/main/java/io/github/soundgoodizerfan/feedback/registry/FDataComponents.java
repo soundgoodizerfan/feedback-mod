@@ -398,6 +398,16 @@ public class FDataComponents {
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
                     .build());
 
+    /**
+     * The files a medium holds beside its printed program or app: a list of {@code ComputerFile} saves (folders nest inside them), at most
+     * the medium's capacity ({@code ComputerFiles.capacity}). Absent when there are none.
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.List<net.minecraft.nbt.CompoundTag>>> MEDIUM_FILES =
+            COMPONENTS.register("medium_files", () -> DataComponentType.<java.util.List<net.minecraft.nbt.CompoundTag>>builder()
+                    .persistent(net.minecraft.nbt.CompoundTag.CODEC.listOf())
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.COMPOUND_TAG.apply(net.minecraft.network.codec.ByteBufCodecs.list()))
+                    .build());
+
     /** The internal disk a Computer carries as an item: only the id, never the files ({@code control/computer/ComputerStore}). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.UUID>> COMPUTER_DISK =
             COMPONENTS.register("computer_disk", () -> DataComponentType.<java.util.UUID>builder()

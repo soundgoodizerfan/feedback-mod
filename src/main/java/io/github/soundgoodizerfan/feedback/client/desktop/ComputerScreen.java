@@ -277,7 +277,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         desktop.render(g, mx, my, partial);
     }
 
-    /** The wallpaper: a sunken screen, dressed as the settings say, with the system's name watermarked large across it. */
+    /** The wallpaper: a sunken screen, dressed as the settings say. */
     private void drawWallpaper(GuiGraphics g) {
         int x = leftPos + 6, y = topPos + DESK_TOP, w = imageWidth - 12, h = DESK_BOTTOM - DESK_TOP;
         look.inset(g, x, y, w, h);
@@ -298,14 +298,6 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             case HORIZON -> drawHorizon(g, x, y, w, h);
             case BLANK -> {
             }
-        }
-        if (local.wallpaper() != ComputerSettings.Wallpaper.BLANK) {
-            var pose = g.pose();
-            pose.pushPose();
-            pose.translate(leftPos + imageWidth / 2f - 52, topPos + 118, 0);
-            pose.scale(2.5f, 2.5f, 1f);
-            g.drawString(font, "FEEDBACK", 0, 0, fade(look.ink(), 0x26), false);
-            pose.popPose();
         }
     }
 

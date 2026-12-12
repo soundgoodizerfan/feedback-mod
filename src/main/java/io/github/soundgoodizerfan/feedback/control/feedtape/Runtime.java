@@ -93,6 +93,11 @@ public final class Runtime {
         readingsChanged = true;
     }
 
+    /** Whether the program is over: stopped, or its main code ended with no {@code when} left to wait on. */
+    public boolean finished() {
+        return stopped != null || idle() && prog.whens.length == 0;
+    }
+
     public boolean stopped() {
         return stopped != null;
     }
@@ -236,6 +241,29 @@ public final class Runtime {
 
     void print(String text) {
         add(new Line(null, text, 0));
+        if (printSink != null)
+            printSink.accept(text);
+    }
+
+    private List<String> args = List.of();
+    private java.util.function.Consumer<String> printSink;
+
+    /** The words after the program's name when a shell started it: what {@code argv} holds. */
+    public void args(List<String> args) {
+        this.args = List.copyOf(args);
+    }
+
+    /** Told every {@code print} line as it is printed (a shell's stdout); null for none. */
+    public void printSink(java.util.function.Consumer<String> sink) {
+        this.printSink = sink;
+    }
+
+    /** A fresh {@code argv} table: a program may change its copy. */
+    Table argv() {
+        Table out = new Table();
+        for (String a : args)
+            out.add(a);
+        return out;
     }
 
     void message(String key, String arg, int line) {

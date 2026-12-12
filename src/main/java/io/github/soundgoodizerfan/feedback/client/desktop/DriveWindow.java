@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.client.desktop;
 
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerActionPayload;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerApps;
+import io.github.soundgoodizerfan.feedback.control.computer.ComputerFiles;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerBays;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
@@ -84,8 +85,11 @@ final class DriveWindow extends DesktopWindow {
             return;
         }
         String text = medium.getOrDefault(FDataComponents.PROGRAM.get(), "");
+        int cap = ComputerFiles.capacity(medium);
+        if (cap > 0)
+            ui.text(0, 14, Component.translatable("gui.feedback.computer.entries", ComputerFiles.entries(medium), cap), skin.dim());
         if (text.isEmpty()) {
-            ui.text(0, 24, Component.translatable("gui.feedback.computer.blank"), skin.dim());
+            ui.text(0, 24, Component.translatable(ComputerFiles.list(medium).isEmpty() ? "gui.feedback.computer.blank" : "gui.feedback.computer.files_only"), skin.dim());
             return;
         }
         ui.wrapped(0, 24, w, Component.translatable("gui.feedback.computer.program", text.lines().count(), text.length()), skin.ink());

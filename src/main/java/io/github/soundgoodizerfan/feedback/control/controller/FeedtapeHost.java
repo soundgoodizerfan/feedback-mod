@@ -71,6 +71,20 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
         this.core = core;
     }
 
+    /** The program this host serves when it is a background job's, else null (the core's own program). */
+    @Nullable
+    Runtime own;
+    /** Ticks a job's clock has been run ahead of the core's while a shell waited on it. */
+    long skew;
+
+    private Runtime rt() {
+        return own != null ? own : core.runtime();
+    }
+
+    private long clock() {
+        return core.clock + skew;
+    }
+
     // --- units --------------------------------------------------------------------------------
 
     private static final Map<Quantity, Dim> DIMS = new EnumMap<>(Quantity.class);
@@ -214,7 +228,7 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
 
     @Override
     public long now() {
-        return core.clock;
+        return clock();
     }
 
     @Override
@@ -395,10 +409,10 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
 
     @Override
     public void self(String method, Args args, Out out) {
-        Runtime rt = core.runtime();
+        Runtime rt = rt();
         switch (method) {
             case "clock" -> {
-                out.number(core.clock, Dim.unit("t").dim(), 0);
+                out.number(clock(), Dim.unit("t").dim(), 0);
                 return;
             }
             case "memory" -> {
@@ -462,9 +476,9 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
             return -1;
         if (!w.sites.contains(site))
             w.sites.add(site);
-        Runtime rt = core.runtime();
+        Runtime rt = rt();
         if (rt != null && !Double.isNaN(w.sub.value))
-            rt.sample(site, core.clock, w.sub.value, w.dim, resolution(c.node(), signal));
+            rt.sample(site, clock(), w.sub.value, w.dim, resolution(c.node(), signal));
         return w.sub.rate;
     }
 
@@ -541,7 +555,7 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
 
     @Override
     public void published(Publisher.Subscription sub) {
-        Runtime rt = core.runtime();
+        Runtime rt = rt();
         if (rt == null)
             return;
         rt.readingsChanged();
@@ -554,6 +568,6 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
                 c = b;
         double res = c == null ? 0 : resolution(c.node(), sub.signal);
         for (int site : w.sites)
-            rt.sample(site, core.clock, sub.value, w.dim, res);
+            rt.sample(site, clock(), sub.value, w.dim, res);
     }
 }
