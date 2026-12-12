@@ -3084,6 +3084,22 @@ public final class BlueprintBoard {
         g.disableScissor();
     }
 
+    private String loggedMarks = "";
+
+    /** Calibration aid (only while run/blueprint_marks.json exists): where the model's unit axes and each mark land on screen, in GUI pixels. */
+    private void markLog(ExplodedPlan plan, java.util.function.Function<float[], float[]> proj) {
+        if (!net.minecraft.client.Minecraft.getInstance().gameDirectory.toPath().resolve("blueprint_marks.json").toFile().isFile())
+            return;
+        StringBuilder sb = new StringBuilder("marks ").append(plan.type);
+        for (float[] a : new float[][]{{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}})
+            sb.append(String.format(" P%s=(%.1f,%.1f)", java.util.Arrays.toString(a).replace(" ", ""), proj.apply(a)[0], proj.apply(a)[1]));
+        plan.spots.forEach((k, v) -> sb.append(String.format(" %s=(%.1f,%.1f)", k, proj.apply(v)[0], proj.apply(v)[1])));
+        if (!sb.toString().equals(loggedMarks)) {
+            loggedMarks = sb.toString();
+            Feedback.LOGGER.info(loggedMarks);
+        }
+    }
+
     /** Joint pins' screen places, last drawn, by link; null where a link's two parts have no marks. */
     private float[][] pinScreen = new float[0][];
 
@@ -3128,9 +3144,11 @@ public final class BlueprintBoard {
             }
             GunPreview.drawStack(g, plan.stack, cx, cy, side * plan.scale, viewYaw, viewPitch, 200f);
             var proj = GunPreview.projector(plan.stack, cx, cy, side * plan.scale, viewYaw, viewPitch);
-            if (proj != null)
+            if (proj != null) {
                 for (var e : plan.spots.entrySet())
                     spotScreen.put(e.getKey(), proj.apply(e.getValue()));
+                markLog(plan, proj);
+            }
         }
         g.pose().pushPose();
         g.pose().translate(0, 0, 400);
