@@ -119,14 +119,29 @@ final class ExplodedPlan {
     /** The plan for {@code design}, or null when the type's art does not show each part (the schematic is drawn instead). */
     static ExplodedPlan of(GearType type, GearBuild design) {
         ResourceManager rm = Minecraft.getInstance().getResourceManager();
-        if (rm != cachedFor) {
+        // Calibration aid: a file run/blueprint_marks.json replaces the resource and is re-read whenever it changes, so marks are tuned with no restart.
+        java.nio.file.Path override = Minecraft.getInstance().gameDirectory.toPath().resolve("blueprint_marks.json");
+        long stamp = java.nio.file.Files.isRegularFile(override) ? override.toFile().lastModified() : 0;
+        if (rm != cachedFor || stamp != overrideStamp) {
             cachedFor = rm;
+            overrideStamp = stamp;
             CACHE.clear();
-            data = read(rm);
+            data = stamp == 0 ? read(rm) : readFile(override);
         }
         if (CACHE.size() > 24)
             CACHE.clear();
         return CACHE.computeIfAbsent(design, d -> java.util.Optional.ofNullable(build(type, d))).orElse(null);
+    }
+
+    private static long overrideStamp;
+
+    private static JsonObject readFile(java.nio.file.Path file) {
+        try (Reader r = java.nio.file.Files.newBufferedReader(file)) {
+            return JsonParser.parseReader(r).getAsJsonObject();
+        } catch (Exception e) {
+            Feedback.LOGGER.warn("blueprint marks override unreadable: {}", e.toString());
+            return new JsonObject();
+        }
     }
 
     private static JsonObject read(ResourceManager rm) {
