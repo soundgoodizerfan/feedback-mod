@@ -2333,6 +2333,17 @@ public final class BlueprintBoard {
             searchBox.keyPressed(key, scan, modifiers);
             return true;
         }
+        if (!typeGrid.active() && plan != null && plan.kind == ExplodedPlan.Kind.MODEL) {
+            // Arrow keys turn the model a quarter at a time, as the faces of a cube round it: left/right to the next side, up/down to top or underside.
+            int dYaw = key == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT ? -90 : key == org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT ? 90 : 0;
+            int dPitch = key == org.lwjgl.glfw.GLFW.GLFW_KEY_UP ? 90 : key == org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN ? -90 : 0;
+            if (dYaw != 0 || dPitch != 0) {
+                viewYaw = Math.round(viewYaw / 90f) * 90f + dYaw;
+                viewPitch = Mth.clamp(Math.round(viewPitch / 90f) * 90f + dPitch, -90f, 90f);
+                Feedback.LOGGER.debug("blueprint view yaw {} pitch {}", viewYaw, viewPitch);
+                return true;
+            }
+        }
         return typeGrid.keyPressed(key, scan, modifiers);
     }
 
