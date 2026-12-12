@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.breaker;
 
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -18,7 +19,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
@@ -33,15 +33,7 @@ public class FuseBlock extends Block implements EntityBlock {
     private static final int[][] BOXES = {
             {2, 0, 2, 14, 4, 14}, {5, 4, 5, 11, 6, 11}, {6, 6, 6, 10, 12, 10}, {5, 12, 5, 11, 14, 11},
             {3, 4, 6, 5, 14, 10}, {11, 4, 6, 13, 14, 10}};
-    private static final VoxelShape SHAPE = shape();
-
-    private static VoxelShape shape() {
-        VoxelShape s = Shapes.empty();
-        for (int[] b : BOXES) {
-            s = Shapes.or(s, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
-        }
-        return s;
-    }
+    private static final VoxelShape SHAPE = FacingShapes.boxes(BOXES);
 
     public FuseBlock(Properties properties) {
         super(properties);

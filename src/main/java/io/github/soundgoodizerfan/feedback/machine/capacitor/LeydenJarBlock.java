@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.capacitor;
 
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -12,7 +13,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
@@ -23,15 +23,7 @@ public class LeydenJarBlock extends Block implements EntityBlock {
     /** Mirrors models/block/leyden_jar.json (scripts/leyden_jar_model.py): foil skirt, glass above it, lid, rod, ball. */
     private static final int[][] BOXES = {
             {2, 0, 2, 14, 6, 14}, {4, 6, 4, 12, 12, 12}, {7, 12, 7, 9, 14, 9}, {6, 14, 6, 10, 16, 10}};
-    private static final VoxelShape SHAPE = shape();
-
-    private static VoxelShape shape() {
-        VoxelShape s = Shapes.empty();
-        for (int[] b : BOXES) {
-            s = Shapes.or(s, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
-        }
-        return s;
-    }
+    private static final VoxelShape SHAPE = FacingShapes.boxes(BOXES);
 
     public LeydenJarBlock(Properties properties) {
         super(properties);
