@@ -9,6 +9,7 @@ import java.util.Set;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -107,7 +108,21 @@ public final class GearWorn {
             // an upgrade slot past the frame's count is refused; a frame with no count (ordinary armour) has the one
             if (slots.indexOf(p.name()) + 1 > Math.round(upgrades))
                 return Map.of();
-            // shortcut: a held suit module's figures are not read until nested items are in a GearBuild (the stack data step).
+            // the module held in an upgrade slot: its mechanism, power, tuned axis, supports, wiring and second figure, under the slot's index
+            if (!p.view().fill().held().isEmpty() && slots.contains(p.name())) {
+                var module = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(p.view().fill().held());
+                int slot = slots.indexOf(p.name());
+                if (module != null && module.get(Fig.SUIT_ATT_1) > 0f && slot < Fig.ATTACHMENTS) {
+                    f.put(Fig.att(slot).name().toLowerCase(), module.get(Fig.SUIT_ATT_1));
+                    f.put(Fig.pow(slot).name().toLowerCase(), module.get(Fig.SUIT_POW_1));
+                    f.put(Fig.arg(slot).name().toLowerCase(), module.get(Fig.SUIT_ARG_1));
+                    f.put(Fig.sup(slot).name().toLowerCase(), module.get(Fig.SUIT_SUP_1));
+                    f.put(Fig.wir(slot).name().toLowerCase(), module.get(Fig.SUIT_WIR_1));
+                    f.put(Fig.xtr(slot).name().toLowerCase(), module.get(Fig.SUIT_XTR_1));
+                    f.merge("suit_sense", module.get(Fig.SUIT_SENSE), Math::max);
+                    f.merge("suit_loss", module.get(Fig.SUIT_LOSS), Math::max);
+                }
+            }
             if (p.name().startsWith("module_") || p.name().equals("filter"))
                 passive(f, p, pm, table);
         }
