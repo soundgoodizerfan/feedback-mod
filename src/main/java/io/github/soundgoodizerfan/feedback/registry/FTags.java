@@ -31,6 +31,10 @@ public final class FTags {
     public static final TagKey<Item> ELECTRIC_CARDS = TagKey.create(Registries.ITEM, Feedback.id("electric_cards"));
     /** The media a Computer's bays take as built: the Floppy Disk. */
     public static final TagKey<Item> COMPUTER_CARDS = TagKey.create(Registries.ITEM, Feedback.id("computer_cards"));
+    /** What a medium holds as files (a printed program or app counts one): one entry, four, eight. Capacity is read off these tags, never an item id. */
+    public static final TagKey<Item> MEDIUM_FILES_1 = TagKey.create(Registries.ITEM, Feedback.id("medium_files_1")),
+            MEDIUM_FILES_4 = TagKey.create(Registries.ITEM, Feedback.id("medium_files_4")),
+            MEDIUM_FILES_8 = TagKey.create(Registries.ITEM, Feedback.id("medium_files_8"));
     /** The media a Computer takes only with a fitted USB port. */
     public static final TagKey<Item> PORT_CARDS = TagKey.create(Registries.ITEM, Feedback.id("port_cards"));
     public static final TagKey<Item> PUNCH_CARDS =TagKey.create(Registries.ITEM, Feedback.id("punch_cards"));

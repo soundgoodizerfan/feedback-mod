@@ -29,15 +29,16 @@ public interface StashHost {
 
     boolean hasMedium(int bay);
 
-    /** The one file a medium holds, or null for a blank one. */
+    /** What a medium holds: its printed program or app (null for none), the files on it, how many entries it may hold and whether it can be written. */
+    record MediumFiles(@Nullable ComputerFile printed, List<ComputerFile> files, int capacity, boolean soft) {
+    }
+
+    /** The files of the medium in a bay, or null when there is none. */
     @Nullable
-    ComputerFile medium(int bay);
+    MediumFiles loadMedium(int bay);
 
-    /** Writes a file to a blank soft medium; false (nothing changed) if it will not take it. */
-    boolean writeMedium(int bay, ComputerFile file);
-
-    /** Wipes the medium's file, leaving a blank medium; false if there is nothing to wipe. */
-    boolean eraseMedium(int bay);
+    /** Writes a medium's files back: {@code printed} null erases the printed file (soft media only), an app is written to an empty medium. False (nothing changed) if it will not take it. */
+    boolean saveMedium(int bay, @Nullable ComputerFile printed, List<ComputerFile> files);
 
     /** The linked devices by name with their channels. */
     Map<String, List<ControllerCore.DeviceChannel>> devices();
@@ -49,9 +50,25 @@ public interface StashHost {
     @Nullable
     String write(String device, String channel, String value);
 
-    /** Starts a program file in the running slot; null when started, else a lang key tail saying why not. */
-    @Nullable
-    String run(String name, String graph);
+    /** One program a run started: the number it goes by and its name. */
+    record JobInfo(int id, String name) {
+    }
+
+    /**
+     * What a run came to: {@code error} is a lang key tail when nothing started; else the program is job {@code job}, the lines it printed
+     * while the shell waited are in {@code out}, {@code running} says it goes on in the background, {@code stop} is why it ended badly.
+     */
+    record RunResult(@Nullable String error, int job, List<String> out, boolean running, @Nullable net.minecraft.network.chat.Component stop) {
+    }
+
+    /** Starts a program file as a job with {@code args} for its {@code argv}; with {@code wait} the shell waits for its output a while first. */
+    RunResult run(String name, String graph, List<String> args, boolean wait);
+
+    /** The jobs still running. */
+    List<JobInfo> jobs();
+
+    /** Ends a job; false if there is none by that number. */
+    boolean kill(int id);
 
     /** The Computer's clock in ticks. */
     long clock();

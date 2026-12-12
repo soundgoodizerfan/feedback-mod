@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import io.github.soundgoodizerfan.feedback.control.ControlTuning;
 import io.github.soundgoodizerfan.feedback.control.computer.stash.StashHost;
 import io.github.soundgoodizerfan.feedback.control.controller.ControllerCore;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
-import io.github.soundgoodizerfan.feedback.registry.FItems;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
 
 import net.minecraft.world.item.ItemStack;
@@ -59,31 +59,32 @@ final class ComputerStashHost implements StashHost {
 
     @Override
     @Nullable
-    public ComputerFile medium(int bay) {
-        return hasMedium(bay) ? ComputerFiles.read(computer.bays().getItem(bay)) : null;
-    }
-
-    @Override
-    public boolean writeMedium(int bay, ComputerFile file) {
-        if (!hasMedium(bay) || !ComputerFiles.write(computer.bays().getItem(bay), file))
-            return false;
-        computer.bays().setChanged();
-        computer.log("copy", file.name());
-        return true;
-    }
-
-    @Override
-    public boolean eraseMedium(int bay) {
+    public MediumFiles loadMedium(int bay) {
+        if (!hasMedium(bay))
+            return null;
         ItemStack s = computer.bays().getItem(bay);
-        ComputerFile f = medium(bay);
-        if (f == null || !s.is(FTags.SOFT_CARDS))
+        return new MediumFiles(ComputerFiles.read(s), ComputerFiles.list(s), ComputerFiles.capacity(s), s.getCount() == 1 && s.is(FTags.SOFT_CARDS));
+    }
+
+    @Override
+    public boolean saveMedium(int bay, @Nullable ComputerFile printed, List<ComputerFile> files) {
+        MediumFiles now = loadMedium(bay);
+        ItemStack s = computer.bays().getItem(bay);
+        if (now == null || !now.soft() || files.size() > 0 && ComputerFiles.capacity(s) == 0)
             return false;
-        if (f.kind() == ComputerFile.Kind.APP)
-            computer.bays().setItem(bay, new ItemStack(FItems.FLOPPY_DISK.get()));
-        else
-            s.remove(FDataComponents.PROGRAM.get());
+        if (printed == null && now.printed() != null) {
+            if (now.printed().kind() == ComputerFile.Kind.APP) {
+                s.remove(FDataComponents.APP.get());
+                s.remove(net.minecraft.core.component.DataComponents.ITEM_NAME);
+            } else {
+                s.remove(FDataComponents.PROGRAM.get());
+            }
+            computer.log("erase", String.valueOf((char) ('A' + bay)));
+        }
+        ComputerFiles.setList(s, files);
+        if (printed != null && now.printed() == null && !ComputerFiles.write(s, printed))
+            return false;
         computer.bays().setChanged();
-        computer.log("erase", String.valueOf((char) ('A' + bay)));
         return true;
     }
 
@@ -105,9 +106,39 @@ final class ComputerStashHost implements StashHost {
     }
 
     @Override
-    @Nullable
-    public String run(String name, String graph) {
-        return computer.startProgram(name, graph, null);
+    public RunResult run(String name, String graph, List<String> args, boolean wait) {
+        if (!computer.powered())
+            return new RunResult("device_gone", 0, List.of(), false, null);
+        ControllerCore core = computer.core();
+        var started = core.startJob(name, graph, args);
+        if (started.error() != null)
+            return new RunResult(started.error(), 0, List.of(), false, null);
+        var job = started.job();
+        computer.log("run", name);
+        if (!wait)
+            return new RunResult(null, job.id, List.of(), true, null);
+        core.runJobNow(job, ControlTuning.STASH_RUN_TICKS);
+        List<String> out = core.takeOutput(job);
+        if (!job.finished())
+            return new RunResult(null, job.id, out, true, null);
+        var why = job.stopReason();
+        core.stopJob(job.id);
+        return new RunResult(null, job.id, out, false, why == null ? null
+                : net.minecraft.network.chat.Component.translatable(io.github.soundgoodizerfan.feedback.control.feedtape.Diag.PREFIX + why.key(), why.text()));
+    }
+
+    @Override
+    public List<JobInfo> jobs() {
+        List<JobInfo> out = new ArrayList<>();
+        for (var j : computer.core().jobs())
+            if (!j.finished())
+                out.add(new JobInfo(j.id, j.name));
+        return out;
+    }
+
+    @Override
+    public boolean kill(int id) {
+        return computer.core().stopJob(id);
     }
 
     @Override

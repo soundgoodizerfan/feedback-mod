@@ -29,7 +29,7 @@ public final class Stash {
     /** Every command, in the order {@code help} lists them. */
     public static final List<String> COMMANDS = List.of("ls", "cd", "pwd", "cat", "echo", "mv", "cp", "rm", "mkdir", "rmdir", "touch", "head", "tail",
             "wc", "grep", "find", "sort", "uniq", "cut", "tee", "xargs", "sed", "df", "du", "clear", "help", "man", "alias", "export", "watch",
-            "run", "every");
+            "run", "every", "jobs", "kill");
 
     /** What {@code watch} may follow: commands that only look. */
     private static final Set<String> LOOKING = Set.of("ls", "pwd", "cat", "echo", "head", "tail", "wc", "grep", "find", "sort", "uniq", "cut", "df", "du", "sed");
@@ -49,6 +49,8 @@ public final class Stash {
     private final Map<String, String> env = new LinkedHashMap<>();
     private final Map<String, String> aliases = new LinkedHashMap<>();
     private int status;
+    /** Whether the pipeline now running was ended with {@code &}; a shell that always detaches (the schedule) sets {@link #detach}. */
+    private boolean background, detach;
 
     // per line
     private List<Component> lines;
@@ -68,6 +70,11 @@ public final class Stash {
         env.put("PATH", "/bin:.");
         aliases.clear();
         status = 0;
+    }
+
+    /** A shell whose runs never wait on their program: its output goes to the Terminal as it comes. */
+    public void detach() {
+        detach = true;
     }
 
     public String cwd() {
@@ -117,6 +124,7 @@ public final class Stash {
             status = 1;
             return;
         }
+        background = item.background() || detach;
         List<String> in = null;
         for (int i = 0; i < item.pipe().size(); i++) {
             StashParser.Cmd cmd = item.pipe().get(i);
@@ -375,7 +383,7 @@ public final class Stash {
         ComputerFile exe = executable(name, fs);
         if (exe == null)
             throw new StashFs.Err("not_found", name);
-        return start(exe);
+        return start(exe, args, out);
     }
 
     @Nullable
@@ -399,11 +407,18 @@ public final class Stash {
         return ComputerFiles.program("", text).data();
     }
 
-    private int start(ComputerFile exe) {
-        String why = host.run(exe.name(), ComputerFiles.graphOf(exe));
-        if (why != null)
-            throw new StashFs.Err(why, exe.name());
-        lines.add(Component.translatable("gui.feedback.stash.started", exe.name()));
+    /** Runs a program file with {@code args} for its {@code argv}: waited on a while in the foreground (what it prints is {@code out}, so a pipe sees it), else a job. */
+    private int start(ComputerFile exe, List<String> args, List<String> out) {
+        var r = host.run(exe.name(), ComputerFiles.graphOf(exe), List.copyOf(args), !background);
+        if (r.error() != null)
+            throw new StashFs.Err(r.error(), exe.name());
+        out.addAll(r.out());
+        if (r.stop() != null) {
+            lines.add(r.stop());
+            return 1;
+        }
+        if (r.running())
+            lines.add(Component.translatable(background ? "gui.feedback.stash.started" : "gui.feedback.stash.still_running", r.job(), exe.name()));
         return 0;
     }
 
@@ -636,7 +651,23 @@ public final class Stash {
                 ComputerFile exe = executable(a.get(0), fs);
                 if (exe == null)
                     throw new StashFs.Err("not_found", a.get(0));
-                return start(exe);
+                return start(exe, a.subList(1, a.size()), out);
+            }
+            case "jobs" -> {
+                for (var j : host.jobs())
+                    out.add(j.id() + " " + j.name());
+            }
+            case "kill" -> {
+                if (a.size() != 1)
+                    throw new StashFs.Err("usage", cmd);
+                int id;
+                try {
+                    id = Integer.parseInt(a.get(0));
+                } catch (NumberFormatException e) {
+                    throw new StashFs.Err("usage", cmd);
+                }
+                if (!host.kill(id))
+                    throw new StashFs.Err("no_such_job", a.get(0));
             }
             case "every" -> every(a, out, fs);
             default -> throw new StashFs.Err("not_found", cmd);
@@ -751,8 +782,16 @@ public final class Stash {
         lines.add(Component.translatable("gui.feedback.stash.df_head"));
         out.add("/ " + fs.fileCount() + "/" + ControlTuning.INTERNAL_DISK_FILES + " " + fs.folderCount() + "/" + ControlTuning.INTERNAL_DISK_FOLDERS + " " + fs.totalBytes() + "b");
         for (int i = 0; i < host.bays(); i++)
-            if (host.hasMedium(i))
-                out.add("/mnt/" + (char) ('a' + i) + " " + (host.medium(i) == null ? 0 : 1) + "/1 - -");
+            if (host.hasMedium(i)) {
+                var m = host.loadMedium(i);
+                int files = m.printed() == null ? 0 : 1, folders = 0, bytes = m.printed() == null ? 0 : m.printed().bytes();
+                for (var f : m.files()) {
+                    files += f.fileCount();
+                    folders += f.folderCount();
+                    bytes += f.bytes();
+                }
+                out.add("/mnt/" + (char) ('a' + i) + " " + files + "/" + m.capacity() + " " + folders + " " + bytes + "b");
+            }
     }
 
     /** {@code every 30s run script} adds a crontab line; no words lists them; {@code -d n} deletes line n. */

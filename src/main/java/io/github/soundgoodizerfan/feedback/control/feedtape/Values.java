@@ -43,8 +43,8 @@ public final class Values {
     public record Device(String name) {
     }
 
-    /** {@code self} and {@code events}: the host's own figures. */
-    public enum Handle { SELF, EVENTS }
+    /** {@code self} and {@code events}: the host's own figures; {@code argv}: the words after the program's name when a shell started it. */
+    public enum Handle { SELF, EVENTS, ARGV }
 
     /** {@code share(t)}: a handle naming the same table; copying the handle names it still. */
     public record Shared(Table table) {

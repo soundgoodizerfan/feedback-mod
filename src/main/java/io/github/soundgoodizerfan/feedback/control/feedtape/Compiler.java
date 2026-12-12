@@ -576,7 +576,7 @@ public final class Compiler {
     private void assign(Assign a) {
         Expr target = a.target();
         if (target instanceof Name n) {
-            if (n.name().equals("self") || n.name().equals("events")) {
+            if (n.name().equals("self") || n.name().equals("events") || n.name().equals("argv")) {
                 error(n.at(), "reserved_name", n.name());
                 return;
             }
@@ -685,6 +685,10 @@ public final class Compiler {
         if (name.equals("events")) {
             emit(Program.HANDLE, Values.Handle.EVENTS.ordinal());
             return Ty.ANY;
+        }
+        if (name.equals("argv")) {
+            emit(Program.HANDLE, Values.Handle.ARGV.ordinal());
+            return Ty.TABLE;
         }
         int slot = scope.find(name);
         if (slot >= 0) {

@@ -88,6 +88,10 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     public ComputerBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.COMPUTER.get(), pos, state);
         core.events(this::log);
+        core.jobSay(line -> {
+            said(java.util.List.of(line));
+            termChanged();
+        });
     }
 
     // --- stash, the shell in the Terminal ----------------------------------------------------------
@@ -193,6 +197,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         cronLast.keySet().removeIf(k -> due.stream().noneMatch(d -> d.getValue().equals(k)));
         if (cronShell == null)
             cronShell = new io.github.soundgoodizerfan.feedback.control.computer.stash.Stash(stashHost);
+        cronShell.detach();
         int ran = 0;
         for (var line : due) {
             long last = cronLast.computeIfAbsent(line.getValue(), k -> now);

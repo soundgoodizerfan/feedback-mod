@@ -6,6 +6,7 @@ import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerActionPayload;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerApps;
+import io.github.soundgoodizerfan.feedback.control.computer.ComputerFiles;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerBays;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
@@ -127,7 +128,11 @@ final class FilesWindow extends DesktopWindow {
             int size = (int) graphOf(stack).lines().count();
             String text = size == 0 ? Component.translatable("gui.feedback.computer.blank").getString()
                     : Component.translatable("gui.feedback.computer.cards", size).getString();
-            ui.right(rowW - 3, y + 4, text, size == 0 ? skin.dim() : i == RUN ? skin.accent() : skin.ink());
+            int held = ComputerFiles.list(stack).size();
+            if (held > 0)
+                text = size == 0 ? Component.translatable("gui.feedback.computer.files_n", held).getString()
+                        : text + ", " + Component.translatable("gui.feedback.computer.files_n", held).getString();
+            ui.right(rowW - 3, y + 4, text, size == 0 && held == 0 ? skin.dim() : i == RUN ? skin.accent() : skin.ink());
         }
 
         int tx = cw - TRASH_W;

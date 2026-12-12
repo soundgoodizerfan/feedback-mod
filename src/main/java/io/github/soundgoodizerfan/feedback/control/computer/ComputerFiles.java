@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * How a removable medium and a {@link ComputerFile} turn into each other. A medium shows as the one file it holds: a printed program
- * ({@code PROGRAM}) is a PROGRAM file, an app disk ({@code APP}) an APP file named for the app. Copying and moving between the
+ * How a removable medium and a {@link ComputerFile} turn into each other. A medium shows its printed file first: a printed program
+ * ({@code PROGRAM}) is a PROGRAM file, an app disk ({@code APP}) an APP file named for the app; the rest of what it holds is a list of files ({@code MEDIUM_FILES}). Copying and moving between the
  * internal disk and a bay is a read of one and a write of the other, and a write that does not fit changes nothing.
  */
 public final class ComputerFiles {
@@ -63,6 +63,40 @@ public final class ComputerFiles {
         return graph.isEmpty() ? null : program(medium.getHoverName().getString(), graph);
     }
 
+    /** The files on a medium beside its printed program or app. */
+    public static java.util.List<ComputerFile> list(ItemStack medium) {
+        java.util.List<ComputerFile> out = new java.util.ArrayList<>();
+        for (CompoundTag t : medium.getOrDefault(FDataComponents.MEDIUM_FILES.get(), java.util.List.<CompoundTag>of())) {
+            ComputerFile f = ComputerFile.load(t, null);
+            if (f != null)
+                out.add(f);
+        }
+        return out;
+    }
+
+    /** How many entries a medium holds: files and folders, and the printed program or app. */
+    public static int entries(ItemStack medium) {
+        int n = read(medium) == null ? 0 : 1;
+        for (ComputerFile f : list(medium))
+            n += f.fileCount() + f.folderCount();
+        return n;
+    }
+
+    /** What a medium may hold, from its tag: 1, 4 or 8 entries; 0 for a thing that is no medium. */
+    public static int capacity(ItemStack medium) {
+        return medium.is(FTags.MEDIUM_FILES_8) ? 8 : medium.is(FTags.MEDIUM_FILES_4) ? 4 : medium.is(FTags.MEDIUM_FILES_1) ? 1 : 0;
+    }
+
+    /** Replaces the files on a medium; a medium with files is one of a kind (it cannot stack and be copied by the stack). */
+    public static void setList(ItemStack medium, java.util.List<ComputerFile> files) {
+        if (files.isEmpty()) {
+            medium.remove(FDataComponents.MEDIUM_FILES.get());
+            return;
+        }
+        medium.set(FDataComponents.MEDIUM_FILES.get(), files.stream().map(ComputerFile::save).toList());
+        medium.set(DataComponents.MAX_STACK_SIZE, 1);
+    }
+
     /** Whether {@code medium} is a lone soft medium with nothing on it: a Floppy Disk or USB Drive a file may be written to. */
     public static boolean blank(ItemStack medium) {
         return medium.getCount() == 1 && medium.is(FTags.SOFT_CARDS) && read(medium) == null;
@@ -70,7 +104,7 @@ public final class ComputerFiles {
 
     /** Writes {@code file} to a blank soft medium; false (nothing changed) if the medium is not blank or the file is of a kind it cannot take. */
     public static boolean write(ItemStack medium, ComputerFile file) {
-        if (!blank(medium) || !file.fits())
+        if (!blank(medium) || !file.fits() || entries(medium) >= capacity(medium))
             return false;
         switch (file.kind()) {
             case PROGRAM -> {
@@ -82,7 +116,8 @@ public final class ComputerFiles {
                 medium.set(DataComponents.MAX_STACK_SIZE, 1);
             }
             case APP -> {
-                if (!ComputerApps.DISK_APPS.contains(file.name()))
+                // an app disk holds the app and nothing else
+                if (!ComputerApps.DISK_APPS.contains(file.name()) || !list(medium).isEmpty())
                     return false;
                 medium.set(FDataComponents.APP.get(), file.name());
                 medium.set(DataComponents.ITEM_NAME, Component.translatable("item.feedback.app." + file.name()));

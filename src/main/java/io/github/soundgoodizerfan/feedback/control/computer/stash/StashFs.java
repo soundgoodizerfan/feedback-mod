@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.TreeSet;
 
 import io.github.soundgoodizerfan.feedback.control.ControlTuning;
+import io.github.soundgoodizerfan.feedback.control.computer.ComputerApps;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerFile;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerFiles;
 import io.github.soundgoodizerfan.feedback.control.controller.ControllerCore;
@@ -18,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * The shell's view of the Computer's files: the internal disk as a tree of {@link Node}s under {@code /}, the media in the bays under
- * {@code /mnt/<bay>} (each shows the one file it holds), and the linked devices under {@code /dev}. Edits are made to a copy of the
+ * {@code /mnt/<bay>} (each a folder of the files it holds, its printed program or app first), and the linked devices under {@code /dev}. Edits are made to a copy of the
  * disk and written back once, by {@link #commit}; a write that does not fit changes nothing.
  */
 public final class StashFs {
@@ -40,6 +41,8 @@ public final class StashFs {
         ComputerFile.Kind kind;
         CompoundTag data;
         List<Node> kids;
+        /** A medium's printed program or app: it stays the medium's component, and only comes off by being erased or moved out. */
+        boolean printed;
 
         Node(String name, ComputerFile.Kind kind, CompoundTag data) {
             this.name = name;
@@ -103,6 +106,10 @@ public final class StashFs {
     private final StashHost host;
     private final Node root = new Node("", ComputerFile.Kind.FOLDER, new CompoundTag());
     private boolean dirty;
+    /** The media looked at so far, by bay, as a folder each; the ones changed are written back by {@link #commit}. */
+    private final java.util.Map<Integer, Node> media = new java.util.HashMap<>();
+    private final java.util.Map<Integer, StashHost.MediumFiles> mediaMeta = new java.util.HashMap<>();
+    private final java.util.Set<Integer> mediaDirty = new java.util.HashSet<>();
 
     public StashFs(StashHost host) {
         this.host = host;
@@ -160,9 +167,40 @@ public final class StashFs {
 
     // --- looking -------------------------------------------------------------------------------------------------------
 
+    /** The medium in bay {@code b} as a folder of its files, loaded once. */
+    private Node medium(int b) {
+        return media.computeIfAbsent(b, k -> {
+            StashHost.MediumFiles m = host.loadMedium(k);
+            mediaMeta.put(k, m);
+            Node n = new Node("", ComputerFile.Kind.FOLDER, new CompoundTag());
+            if (m.printed() != null) {
+                Node p = Node.of(m.printed());
+                p.name = medium(m.printed().name());
+                p.printed = true;
+                n.kids.add(p);
+            }
+            for (ComputerFile f : m.files())
+                n.kids.add(Node.of(f));
+            return n;
+        });
+    }
+
+    /** The bay a path under {@code /mnt/<bay>} is on, or -1. */
+    private int bayOf(List<String> s) {
+        return s.size() >= 2 && s.get(0).equals("mnt") ? bay(s.get(1)) : -1;
+    }
+
+    /** The node at {@code segs} on the disk or in a medium (never {@code /mnt}, {@code /dev} or below {@code /dev}). */
     @Nullable
     private Node node(List<String> segs) {
         Node n = root;
+        if (!segs.isEmpty() && segs.get(0).equals("mnt")) {
+            int b = bayOf(segs);
+            if (b < 0)
+                return null;
+            n = medium(b);
+            segs = segs.subList(2, segs.size());
+        }
         for (String s : segs) {
             n = n.folder() ? n.kid(s) : null;
             if (n == null)
@@ -186,13 +224,10 @@ public final class StashFs {
         if (!s.isEmpty() && s.get(0).equals("mnt")) {
             if (s.size() == 1)
                 return new Stat('m', 0, "", false);
-            int b = bay(s.get(1));
-            if (b < 0)
+            if (bay(s.get(1)) < 0)
                 return null;
             if (s.size() == 2)
-                return new Stat('m', 0, "", false);
-            ComputerFile f = host.medium(b);
-            return s.size() == 3 && f != null && medium(f.name()).equals(s.get(2)) ? fileStat(f.kind(), f.bytes()) : null;
+                return new Stat('m', 0, "", true);
         }
         if (!s.isEmpty() && s.get(0).equals("dev")) {
             if (s.size() == 1)
@@ -230,16 +265,10 @@ public final class StashFs {
             throw new Err("not_folder", abs);
         List<String> s = segs(abs);
         TreeSet<String> out = new TreeSet<>();
-        if (!s.isEmpty() && s.get(0).equals("mnt")) {
-            if (s.size() == 1) {
-                for (int i = 0; i < host.bays(); i++)
-                    if (host.hasMedium(i))
-                        out.add(String.valueOf(bayLetter(i)));
-            } else {
-                ComputerFile f = host.medium(bay(s.get(1)));
-                if (f != null)
-                    out.add(medium(f.name()));
-            }
+        if (s.size() == 1 && s.get(0).equals("mnt")) {
+            for (int i = 0; i < host.bays(); i++)
+                if (host.hasMedium(i))
+                    out.add(String.valueOf(bayLetter(i)));
         } else if (!s.isEmpty() && s.get(0).equals("dev")) {
             if (s.size() == 1)
                 out.addAll(host.devices().keySet());
@@ -270,8 +299,7 @@ public final class StashFs {
                 throw new Err("device_gone", abs);
             return v;
         }
-        ComputerFile f = s.get(0).equals("mnt") ? host.medium(bay(s.get(1))) : node(s).file();
-        return textOf(f, abs);
+        return textOf(node(s).file(), abs);
     }
 
     private static String textOf(ComputerFile f, String abs) {
@@ -291,7 +319,7 @@ public final class StashFs {
 
     private Node folderNode(String abs) {
         List<String> s = segs(abs);
-        if (!s.isEmpty() && (s.get(0).equals("mnt") || s.get(0).equals("dev")))
+        if (!s.isEmpty() && s.get(0).equals("dev") || s.size() == 1 && s.get(0).equals("mnt"))
             throw new Err("read_only", abs);
         Node n = node(s);
         if (n == null)
@@ -311,10 +339,45 @@ public final class StashFs {
             throw new Err("folder_full", dir);
         if (segs(dir).size() + n.height() > ControlTuning.FOLDER_DEPTH_MAX)
             throw new Err("too_deep", n.name);
-        if (n.kind == ComputerFile.Kind.APP && parent != root)
+        int bay = bayOf(segs(dir));
+        if (bay >= 0)
+            insertIntoMedium(bay, parent, dir, n);
+        else if (n.kind == ComputerFile.Kind.APP && parent != root)
             throw new Err("app_root_only", n.name);
         parent.kids.add(n);
-        dirty = true;
+        touched(segs(dir));
+    }
+
+    /** Marks the disk, or the medium the path is on, as changed. */
+    private void touched(List<String> dir) {
+        int bay = bayOf(dir);
+        if (bay >= 0)
+            mediaDirty.add(bay);
+        else
+            dirty = true;
+    }
+
+    /** The checks a medium adds: it can be written, an app disk holds only its app, an app goes on an empty medium, and capacity. */
+    private void insertIntoMedium(int bay, Node parent, String dir, Node n) {
+        medium(bay);
+        StashHost.MediumFiles meta = mediaMeta.get(bay);
+        if (!meta.soft())
+            throw new Err("read_only", dir);
+        Node top = medium(bay);
+        if (n.kind == ComputerFile.Kind.APP) {
+            if (parent != top || !top.kids.isEmpty() || !ComputerApps.DISK_APPS.contains(n.name))
+                throw new Err("app_disk", n.name);
+            n.printed = true;
+        } else if (!top.kids.isEmpty() && top.kids.get(0).printed && top.kids.get(0).kind == ComputerFile.Kind.APP) {
+            throw new Err("app_disk", n.name);
+        }
+        if (!n.file().fits())
+            throw new Err("too_long", n.name);
+        int used = 0;
+        for (Node k : top.kids)
+            used += k.file().fileCount() + k.file().folderCount();
+        if (used + n.file().fileCount() + n.file().folderCount() > meta.capacity())
+            throw new Err("medium_full", dir);
     }
 
     public void mkdir(String abs) {
@@ -345,10 +408,8 @@ public final class StashFs {
         }
         if (st != null && st.folder())
             throw new Err("is_folder", abs);
-        if (!s.isEmpty() && s.get(0).equals("mnt")) {
-            writeMedium(abs, s, st, text, append);
-            return;
-        }
+        if (s.size() < 3 && s.get(0).equals("mnt"))
+            throw new Err("is_folder", abs);
         if (st == null) {
             checkName(base(abs));
             boolean program = base(abs).endsWith(".ft");
@@ -360,21 +421,11 @@ public final class StashFs {
         Node n = node(s);
         if (n.kind == ComputerFile.Kind.APP)
             throw new Err("not_text", abs);
+        int bay = bayOf(s);
+        if (n.printed || bay >= 0 && !mediaMeta.get(bay).soft())
+            throw new Err("read_only", abs);
         setText(n, append ? n.file().kind() == ComputerFile.Kind.PROGRAM ? ComputerFiles.graphOf(n.file()) + text : n.data.getString(TEXT) + text : text);
-        dirty = true;
-    }
-
-    private void writeMedium(String abs, List<String> s, @Nullable Stat st, String text, boolean append) {
-        if (s.size() != 3 || bay(s.get(1)) < 0)
-            throw new Err("no_such", abs);
-        // a medium's file is written once, on a blank medium
-        if (st != null)
-            throw new Err("no_blank", abs);
-        if (text.length() > ControlTuning.FILE_TEXT_MAX)
-            throw new Err("too_long", abs);
-        ComputerFile f = s.get(2).endsWith(".ft") ? ComputerFiles.program(s.get(2), text) : null;
-        if (f == null || !host.writeMedium(bay(s.get(1)), f))
-            throw new Err("no_blank", abs);
+        touched(s);
     }
 
     private static void setText(Node n, String text) {
@@ -393,18 +444,18 @@ public final class StashFs {
         Stat st = stat(abs);
         if (st == null)
             throw new Err("no_such", abs);
-        if (!s.isEmpty() && s.get(0).equals("mnt")) {
-            if (st.folder() || !host.eraseMedium(bay(s.get(1))))
-                throw new Err("read_only", abs);
-            return;
-        }
-        if (!s.isEmpty() && s.get(0).equals("dev") || s.isEmpty())
+        if (!s.isEmpty() && s.get(0).equals("dev") || s.isEmpty() || s.size() <= 2 && s.get(0).equals("mnt"))
+            throw new Err("read_only", abs);
+        int bay = bayOf(s);
+        if (bay >= 0)
+            medium(bay);
+        if (bay >= 0 && !mediaMeta.get(bay).soft())
             throw new Err("read_only", abs);
         Node n = node(s);
         if (n.folder() && !n.kids.isEmpty() && !recursive)
             throw new Err("not_empty", abs);
         node(s.subList(0, s.size() - 1)).kids.remove(n);
-        dirty = true;
+        touched(s);
     }
 
     public void rmdir(String abs) {
@@ -422,12 +473,11 @@ public final class StashFs {
             throw new Err("no_such", abs);
         if (st.type() == 'c' || !s.isEmpty() && s.get(0).equals("dev"))
             throw new Err("read_only", abs);
-        if (!s.isEmpty() && s.get(0).equals("mnt")) {
-            if (st.folder())
-                throw new Err("is_folder", abs);
-            return Node.of(host.medium(bay(s.get(1))));
-        }
-        return node(s).copy();
+        if (s.size() <= 2 && s.get(0).equals("mnt"))
+            throw new Err("is_folder", abs);
+        Node n = node(s).copy();
+        n.printed = false;
+        return n;
     }
 
     /** {@code from} to {@code to}; an existing folder at {@code to} takes it inside. */
@@ -446,17 +496,12 @@ public final class StashFs {
         n.name = base(to);
         if (n.kind == ComputerFile.Kind.APP && !move)
             throw new Err("app_move_only", from);
+        List<String> t = segs(to);
+        if (!t.isEmpty() && (t.size() <= 2 && t.get(0).equals("mnt") || t.get(0).equals("dev")))
+            throw new Err("read_only", to);
         if (n.kind == ComputerFile.Kind.APP && hasApp(root, n.name))
             throw new Err("already_installed", n.name);
-        List<String> t = segs(to);
-        if (!t.isEmpty() && t.get(0).equals("mnt")) {
-            if (n.folder() || t.size() != 3 || bay(t.get(1)) < 0)
-                throw new Err("no_folders_media", to);
-            if (!host.writeMedium(bay(t.get(1)), n.file()))
-                throw new Err("no_blank", to);
-        } else {
-            insert(parent(to), n);
-        }
+        insert(parent(to), n);
         if (move)
             rm(from, true);
     }
@@ -481,7 +526,7 @@ public final class StashFs {
         if (st.type() == 'c' || st.type() == 'm')
             return 0;
         List<String> s = segs(abs);
-        if (!s.isEmpty() && s.get(0).equals("mnt") || !s.isEmpty() && s.get(0).equals("dev"))
+        if (!s.isEmpty() && s.get(0).equals("dev"))
             return st.bytes();
         return node(s).file().bytes();
     }
@@ -511,15 +556,28 @@ public final class StashFs {
 
     /** Writes the edited disk back. False when nothing was edited or it did not fit (then {@code fit} says which). */
     public boolean commit() {
-        if (!dirty)
-            return true;
-        List<ComputerFile> out = new ArrayList<>();
-        for (Node k : root.kids)
-            out.add(k.file());
-        return host.saveRoot(out);
+        if (dirty) {
+            List<ComputerFile> out = new ArrayList<>();
+            for (Node k : root.kids)
+                out.add(k.file());
+            if (!host.saveRoot(out))
+                return false;
+        }
+        for (int b : mediaDirty) {
+            ComputerFile printed = null;
+            List<ComputerFile> files = new ArrayList<>();
+            for (Node k : media.get(b).kids)
+                if (k.printed)
+                    printed = k.file();
+                else
+                    files.add(k.file());
+            if (!host.saveMedium(b, printed, files))
+                return false;
+        }
+        return true;
     }
 
     public boolean dirty() {
-        return dirty;
+        return dirty || !mediaDirty.isEmpty();
     }
 }
