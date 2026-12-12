@@ -168,17 +168,8 @@ public final class VanillaVesselSwap {
     /** Time one tick may spend swapping; the rest of the queue waits for the next tick. */
     private static final long BUDGET_NANOS = 1_500_000L;
 
-    /**
-     * A swap writes a block, and the physics mod reads the blocks around it on every write; a neighbour in a chunk that is not loaded
-     * makes the server load or generate it on the spot and stall the tick. So a position waits until every chunk within two blocks of it is loaded.
-     */
-    private static boolean surroundingsLoaded(ServerLevel level, BlockPos pos) {
-        for (int dx = -2; dx <= 2; dx += 2)
-            for (int dz = -2; dz <= 2; dz += 2)
-                if (!level.hasChunk((pos.getX() + dx) >> 4, (pos.getZ() + dz) >> 4))
-                    return false;
-        return true;
-    }
+    /** A swap slower than this is logged with its position (a stalled chunk read shows as one long swap). */
+    private static final long SLOW_NANOS = 50_000_000L;
 
     public static void onServerTick(ServerTickEvent.Post event) {
         long deadline = System.nanoTime() + BUDGET_NANOS;
@@ -188,39 +179,50 @@ public final class VanillaVesselSwap {
             // Its own chunk is gone: it queues again when the chunk loads.
             if (!p.level().hasChunk(p.pos().getX() >> 4, p.pos().getZ() >> 4))
                 continue;
-            if (!surroundingsLoaded(p.level(), p.pos())) {
+            // A swap writes a block, and the physics mod reads the blocks around it on every write; a neighbour in a chunk that is not
+            // loaded makes the server load or generate it on the spot and stall the tick. An entity-ticking chunk has a player near
+            // it and loaded neighbours, so a position waits until one is; the swap is the same block at the same place, so waiting costs nothing.
+            if (!p.level().isPositionEntityTicking(p.pos())) {
                 QUEUE.add(p);
                 continue;
             }
-            var state = p.level().getBlockState(p.pos());
-            Fitted fitted = FITTED.get(state.getBlock());
-            if (fitted != null) {
-                swapFitted(p.level(), p.pos(), state, fitted);
-                continue;
-            }
-            Block ours = SWAP.get(state.getBlock());
-            if (ours == null)
-                continue;
-            if (ours instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularBedBlock && state.getBlock() instanceof net.minecraft.world.level.block.BedBlock vanilla) {
-                swapBed(p.level(), p.pos(), state, vanilla, ours);
-                continue;
-            }
-            if (ours instanceof io.github.soundgoodizerfan.feedback.machine.note.FeedbackNoteBlock) {
-                swapNote(p.level(), p.pos(), state);
-                continue;
-            }
-            if (ours instanceof io.github.soundgoodizerfan.feedback.machine.piston.ModularPistonBlock) {
-                swapPiston(p.level(), p.pos(), state);
-                continue;
-            }
-            var swapped = ours.defaultBlockState();
-            if (swapped.hasProperty(ThermalVesselBlock.FACING) && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING))
-                swapped = swapped.setValue(ThermalVesselBlock.FACING, state.getValue(BlockStateProperties.HORIZONTAL_FACING));
-            // Every property the two blocks share carries over (a campfire's lit and waterlogged, a piston's facing).
-            for (var prop : state.getProperties())
-                swapped = copy(swapped, state, prop);
-            p.level().setBlock(p.pos(), swapped, Block.UPDATE_ALL);
+            long began = System.nanoTime();
+            swap(p);
+            long took = System.nanoTime() - began;
+            if (took > SLOW_NANOS)
+                io.github.soundgoodizerfan.feedback.Feedback.LOGGER.warn("Vessel swap at {} in {} took {} ms", p.pos(), p.level().dimension().location(), took / 1_000_000L);
         }
+    }
+
+    private static void swap(Pending p) {
+        var state = p.level().getBlockState(p.pos());
+        Fitted fitted = FITTED.get(state.getBlock());
+        if (fitted != null) {
+            swapFitted(p.level(), p.pos(), state, fitted);
+            return;
+        }
+        Block ours = SWAP.get(state.getBlock());
+        if (ours == null)
+            return;
+        if (ours instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularBedBlock && state.getBlock() instanceof net.minecraft.world.level.block.BedBlock vanilla) {
+            swapBed(p.level(), p.pos(), state, vanilla, ours);
+            return;
+        }
+        if (ours instanceof io.github.soundgoodizerfan.feedback.machine.note.FeedbackNoteBlock) {
+            swapNote(p.level(), p.pos(), state);
+            return;
+        }
+        if (ours instanceof io.github.soundgoodizerfan.feedback.machine.piston.ModularPistonBlock) {
+            swapPiston(p.level(), p.pos(), state);
+            return;
+        }
+        var swapped = ours.defaultBlockState();
+        if (swapped.hasProperty(ThermalVesselBlock.FACING) && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING))
+            swapped = swapped.setValue(ThermalVesselBlock.FACING, state.getValue(BlockStateProperties.HORIZONTAL_FACING));
+        // Every property the two blocks share carries over (a campfire's lit and waterlogged, a piston's facing).
+        for (var prop : state.getProperties())
+            swapped = copy(swapped, state, prop);
+        p.level().setBlock(p.pos(), swapped, Block.UPDATE_ALL);
     }
 
     /** A vanilla note block keeps its note and plays its instrument through one noisemaker; its figures are the fixed block's (no design). */
