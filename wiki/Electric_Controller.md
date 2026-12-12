@@ -108,7 +108,7 @@ A Computer with power shows sensors linked straight to it (made with the [Data C
 - **Links**: the blocks linked to the Computer, with their names, positions and link colors. Click a name, type a new one and press Enter to rename the link; a program reaches the block by that name.
 - **Diagram**: the [Contraption Diagram](Instruments.md#contraption-diagram) of the vehicle a Flight Sensor is on, for any Flight Sensor linked straight to the Computer. **Next sensor** steps between linked sensors; the angle, merge and assembly controls are the same as on the sensor's own screen.
 - **Terminal**: a log of what the Computer did, newest at the bottom: programs started and stopped, things its program switched on and off, switches you flipped over an endernet pair (*flipped over the pair*), power lost and back, media ejected, edited or copied, and media it refused. Below the log is a prompt that runs [stash](Stash.md), a shell for the internal disk, the media and the linked devices.
-- **Files**: in the Menu. Lists drives A to D and RUN with what each holds. Click a row to pick it, double-click to open its Drive window. The buttons are **Open**, **Edit**, **Run** (**Stop** for the running medium) and **Eject**. Drag a written program onto another drive row, or use **Copy** in the right-click menu, to copy it onto a blank Floppy Disk or USB Drive sitting alone in that bay; the blank medium is used up as the cost. Drag it onto the **Trash** box to erase it: it asks first, and the medium is left blank and reusable.
+- **Files**: in the Menu. Lists drives A to D and RUN with what each holds, as a file count for a medium with several. Click a row to pick it, double-click to open its Drive window. The buttons are **Open**, **Edit**, **Run** (**Stop** for the running medium) and **Eject**. Drag a written program onto another drive row, or use **Copy** in the right-click menu, to copy it onto a blank Floppy Disk or USB Drive sitting alone in that bay; the blank medium is used up as the cost. Drag it onto the **Trash** box to erase it: it asks first, and the medium is left blank and reusable.
 - **Internal disk**: opened from the **INT** icon. See [Internal disk](#internal-disk).
 - **Settings**: see below.
 
@@ -134,7 +134,7 @@ Every Computer has an internal disk of **16 files**, each at most **16 KiB**. Th
 
 The Internal disk window lists the files, each with a **Run**, **Edit** and **Delete** button. **Edit** opens the program in an Editor window, and closing the Editor saves it back. A right-click menu offers **Copy to** and **Move to** a drive, which needs a blank Floppy Disk (or USB Drive, with a USB Port fitted) alone in that bay. Saving an app disk to the internal disk installs the app and leaves the disk blank, and an app can only be moved back onto a blank disk. A program or app disk goes onto the internal disk from its drive icon's menu (**Save to internal disk**, **Install on internal disk**). An app installed on the internal disk runs with no disk in a bay. A program received over the network is kept on the internal disk when there is room.
 
-Media have a capacity (Punch Card 1, USB Drive 4, Floppy Disk 8), but a medium still holds one program or one app.
+Media hold files and folders up to a capacity of 1 entry on a Punch Card, 4 on a USB Drive and 8 on a Floppy Disk; a file or a folder is one entry. The Drive window shows *x of y entries*, and the [stash](Stash.md#media) shell makes folders and files on a medium.
 
 ### Settings
 

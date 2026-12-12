@@ -51,9 +51,16 @@ public final class GearBake {
      */
     public record View(GearPart part, Optional<GearPart.Variant> variant, GearBuild.Fill fill, Map<String, GearAxis> axes, JsonObject shape) {
 
-        /** The view of {@code fill}; null when its part is unknown. */
+        /** The view of {@code fill}; null when its part is unknown and it holds no item. */
         public static View of(GearBuild.Fill fill, GearData data) {
             GearPart part = data.parts().get(fill.part());
+            if (part == null && !fill.held().isEmpty()) {
+                // A held finished item (a motor, a mounted gun) is no part: a massless stand-in carries its material, and the behaviour reads the item.
+                part = new GearPart(List.of(fill.part().getPath()), "", 0f, 0f,
+                        Map.of("body", new GearPart.Material(List.of(), List.of(), List.of(), List.of(), 1f, "", false, List.of())), List.of(), Map.of(),
+                        Map.of(), List.of(), Map.of(), List.of(), Optional.empty(), "", Optional.empty());
+                return new View(part, Optional.empty(), fill, Map.of(), carry(Optional.empty()));
+            }
             if (part == null)
                 return null;
             Optional<GearPart.Variant> v = GearBake.variant(part, fill.variant());

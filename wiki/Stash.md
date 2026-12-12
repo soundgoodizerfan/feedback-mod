@@ -21,7 +21,7 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 
 | Command | Does |
 | --- | --- |
-| `ls` `cd` `pwd` | List a folder (`-l` kind and size, `-a`), change folder, print the folder |
+| `ls` `cd` `pwd` | List a folder (`-l` a type letter and the size, `-a` also names starting with a dot), change folder, print the folder |
 | `cat` `head` `tail` | Print files, the first or last lines (`-n`); `tail -f` follows live |
 | `echo` `tee` | Print words; copy input into files and pass it on |
 | `touch` `mkdir` `rmdir` | Make an empty file, make folders (`-p`), remove empty folders |
@@ -29,10 +29,10 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 | `wc` `grep` `sort` `uniq` `cut` `sed` | Count, match lines (`-i` `-n` `-v`), sort (`-r` `-n` `-u`), collapse repeats (`-c`), pick columns, replace text |
 | `find` | Search by `-name`, `-type f` or `d`, and `-dimension` unit |
 | `xargs` | Run a command with the input lines as arguments |
-| `df` `du` | Space used on the disk and in the bays, and by a path |
+| `df` `du` | Files, folders and bytes on the disk, entries used of each medium in the bays, and bytes by a path |
 | `alias` `export` | Short names for commands; variables used as `$NAME` |
 | `watch` | Repeat a command that only reads and show it live |
-| `run` | Start a Feedtape program |
+| `run` `jobs` `kill` | Start a Feedtape program, list the running ones, stop one by number |
 | `every` | Schedule a line |
 | `clear` `help` `man` | Empty the Terminal, list commands, explain one |
 
@@ -49,7 +49,9 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 
 ## Media
 
-A drive bay appears as `/mnt/a` to `/mnt/d`, showing the file of the medium in it. A medium holds one file and no folders. `cp` or `mv` onto a bay writes the file to a blank Floppy Disk or USB Drive, and the name must end `.ft`. `rm` erases the medium, leaving it blank.
+A drive bay appears as `/mnt/a` to `/mnt/d`, showing what the medium in it holds. A medium holds files and folders up to its capacity: a Punch Card 1 entry, a USB Drive 4, a Floppy Disk 8, where a file or a folder is one entry each and a folder's contents count too. `mkdir`, `touch`, `cp`, `mv`, `rm` and `>` work inside a bay as on the disk, and `df` shows the entries used of each medium. A command that would pass the capacity says the medium is full, a name already taken says it exists, and a file too long for the medium says it is too long.
+
+A Punch Card is read only. A program copied onto a medium with the shell is a list file; a program is printed only from the [Files app](Electric_Controller.md#built-in-apps) copy or the [Programmer](Programming.md). An app disk holds its app and nothing else, and an app goes only onto an empty medium. `rm` on the printed program or app of a medium leaves it blank.
 
 ## Devices
 
@@ -57,8 +59,14 @@ Each device [linked](Data_Connector.md) to the Computer is a folder `/dev/<link 
 
 ## Programs
 
-Typing the name of a `.ft` file (searched in `/bin` and the current folder, or given by path), `run name`, or `name &` starts it in the Computer's running slot. The Computer runs one program at a time, so a second start says it is busy.
+Typing the name of a `.ft` file (searched in `/bin` and the current folder, or given by path), `run name`, or `name &` starts it as a job. The words after the name fill the program's `argv` (see [Feedtape](Feedtape_Language.md#self)).
+
+A Computer runs up to 4 jobs at once. Each has its own memory and the work each tick is split evenly between them. A fifth start says all four slots are busy. Jobs run apart from the Run drive and the Monitor, and end when the Computer is reloaded.
+
+- `name &` returns at once and the job prints into the Terminal as `[n] line`.
+- `name` or `run name` without `&` waits up to about 5 seconds and passes what the program prints on, so `run name | grep text` works; a program still going after that carries on as a job.
+- `jobs` lists the running jobs with their numbers and `kill N` stops one.
 
 ## Schedule
 
-`every 30s run name` adds the line `30s run name` to `/etc/crontab`. The period is `s` seconds, `m` minutes or `t` ticks, at least 20 ticks. The file holds 8 lines, and `every` alone lists them; `every -d N` deletes line N. Due lines run while the Computer has power, at most two per second, and a line that fails is written to the log.
+`every 30s run name` adds the line `30s run name` to `/etc/crontab`. The period is `s` seconds, `m` minutes or `t` ticks, at least 20 ticks. The file holds 8 lines, and `every` alone lists them; `every -d N` deletes line N. Due lines run as background jobs while the Computer has power, at most two per second, and a line that fails is written to the log.
