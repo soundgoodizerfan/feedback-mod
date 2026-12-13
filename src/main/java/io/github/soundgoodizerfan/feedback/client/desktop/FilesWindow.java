@@ -36,6 +36,9 @@ final class FilesWindow extends DesktopWindow {
     private int selected = -1, scroll, ticks, lastRow = -1;
     private long lastClick;
     private boolean shown;
+    /** The row armed by Copy or Move (a full path), and whether Paste moves it. */
+    private String clip;
+    private boolean clipMoves;
 
     FilesWindow(ComputerContext ctx) {
         super(14, 8, 220, 130, 180, 100, true);
@@ -98,6 +101,40 @@ final class FilesWindow extends DesktopWindow {
         scroll = 0;
         rows = List.of();
         ask();
+    }
+
+    /** Opens the window on {@code to}; used by the drive icons ({@code /mnt/a}). */
+    void browse(String to) {
+        go(to);
+    }
+
+    private void arm(boolean moves) {
+        clip = selectedPath();
+        clipMoves = moves;
+    }
+
+    private void paste() {
+        if (clip == null)
+            return;
+        String name = clip.substring(clip.lastIndexOf('/') + 1);
+        line((clipMoves ? "mv " : "cp -r ") + quoted(clip) + " " + quoted((path.equals("/") ? "" : path) + "/" + name));
+        if (clipMoves)
+            clip = null;
+    }
+
+    private void rowMenu() {
+        char t = type();
+        List<ContextMenu.Item> items = new ArrayList<>();
+        if (selected >= 0) {
+            if (folder(t) || t == 'p' || t == 'n')
+                items.add(new ContextMenu.Item(Component.translatable("gui.feedback.computer.open"), this::openSelected));
+            items.add(new ContextMenu.Item(Component.translatable("gui.feedback.computer.copy"), () -> arm(false)));
+            items.add(new ContextMenu.Item(Component.translatable("gui.feedback.computer.files.move"), () -> arm(true)));
+        }
+        items.add(new ContextMenu.Item(Component.translatable("gui.feedback.computer.files.paste"), this::paste, clip != null));
+        if (selected >= 0 && (t == 'n' || t == 'p' || t == 'a' || t == 'd'))
+            items.add(new ContextMenu.Item(Component.translatable("gui.feedback.computer.delete"), this::askDelete));
+        desktop().openMenuAtPointer(items);
     }
 
     private static String quoted(String p) {
@@ -212,6 +249,10 @@ final class FilesWindow extends DesktopWindow {
         if (ly < 12 || row < 0 || row >= visible || lx >= contentW() - 6 || scroll + row >= rows.size())
             return false;
         selected = scroll + row;
+        if (button == 1) {
+            rowMenu();
+            return true;
+        }
         long now = System.currentTimeMillis();
         if (selected == lastRow && now - lastClick < DOUBLE_CLICK_MS) {
             lastRow = -1;

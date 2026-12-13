@@ -524,7 +524,11 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         if (button == 0 && icon >= 0) {
             if (icon == INTERNAL)
                 desktop.open("files");
-            else {
+            else if (!menu.volume(icon).isEmpty() && !ComputerApps.isApp(menu.volume(icon))
+                    && desktop.window("files") instanceof FilesWindow files) {
+                desktop.open("files");
+                files.browse("/mnt/" + (char) ('a' + icon));
+            } else {
                 showDrive(icon);
                 desktop.open("drive");
             }

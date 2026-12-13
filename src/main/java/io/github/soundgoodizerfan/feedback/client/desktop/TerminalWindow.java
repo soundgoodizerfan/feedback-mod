@@ -94,6 +94,9 @@ final class TerminalWindow extends DesktopWindow {
             pendingOpen = null;
             zepto = new Zepto(open[0], open[1], pendingWritable,
                     text -> PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.control.computer.ComputerEditPayload(ctx.menu().getPos(), open[0], text)),
+                    line -> send(ComputerStashPayload.RUN, line),
+                    text -> PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.control.programmer.ProgrammerActionPayload(
+                            ctx.menu().getPos(), io.github.soundgoodizerfan.feedback.control.programmer.ProgrammerActionPayload.SAVE_FUNCTION, text)),
                     () -> zepto = null);
         }
         if (pendingSaved != null) {

@@ -35,7 +35,7 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 | `run` `jobs` `kill` | Start a Feedtape program, list the running ones, stop one by number |
 | `every` | Schedule a line |
 | `monitor` `links` | Print a job's variables and messages; list the linked blocks, or `links rename OLD NEW` |
-| `eject` `install` `print` `erase` | Hand the medium in a bay (`eject N`) to yourself; install the app on a bay's disk onto the internal disk, leaving the disk blank; print a program file onto a medium (`print FILE N`); erase a medium (`erase N`) |
+| `eject` `install` `print` `erase` | Hand the medium in a bay (`eject a`) to yourself; install the app on a bay's disk onto the internal disk, leaving the disk blank; print a program file onto a medium (`print FILE a`); erase a medium (`erase a`) |
 | `edit` `zepto` | Open a file in the zepto editor; a new name starts an empty file |
 | `set` | Show or change the screen settings |
 | `clear` `help` `man` | Empty the Terminal, list commands, explain one |
@@ -73,7 +73,7 @@ A Computer runs up to 4 jobs at once. Each has its own memory and the work each 
 
 ## Zepto
 
-`edit file` (or `zepto file`) opens the file in an editor like nano, typed at the prompt. **Ctrl+O** writes the file, **Ctrl+X** exits and asks first when something is unwritten, **Ctrl+K** cuts the line, **Ctrl+U** pastes it and **Ctrl+W** searches. The arrow keys, Home, End, Page Up and Page Down move the cursor.
+`edit file` (or `zepto file`) opens the file in an editor like nano, typed at the prompt. **Ctrl+O** writes the file, **Ctrl+X** exits and asks first when something is unwritten, **Ctrl+K** cuts the line, **Ctrl+U** pastes it and **Ctrl+W** searches. **Ctrl+P** and **Ctrl+E** ask for a bay letter and print the file onto, or erase, the medium there; **Ctrl+F** saves the text as a function onto a blank [Function Card](Programming.md#function-cards) in your hand. The arrow keys, Home, End, Page Up and Page Down move the cursor.
 
 ## Screen settings
 
