@@ -119,10 +119,33 @@ public final class HaftedModel {
         final Map<List<HaftedLayers.Placement>, BakedModel> built = new HashMap<>();
         final Map<List<BakedModel>, BakedModel> bySize = new HashMap<>();
         // The finished model per design, so a hotbar of tools costs one hash lookup each per frame, not a re-plan and re-flatten. Empty = no layer files, use the whole-tool fallback.
-        private final Map<GearBuild, java.util.Optional<BakedModel>> byDesign = new HashMap<>();
+        // Keyed by the design without its live state (the layer plan never reads wear, so a head wearing down is the same model), and held to the
+        // last BY_DESIGN_LIMIT used. A resource reload bakes new Resolvers, which drop the lot; a gear data reload empties it here.
+        private static final int BY_DESIGN_LIMIT = 256;
+        private final Map<GearBuild, java.util.Optional<BakedModel>> byDesign = new java.util.LinkedHashMap<>(64, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<GearBuild, java.util.Optional<BakedModel>> eldest) {
+                return size() > BY_DESIGN_LIMIT;
+            }
+        };
+        private int dataGeneration = -1;
+        private static final io.github.soundgoodizerfan.feedback.modular.schema.BuildMemo<GearBuild> UNWORN =
+                new io.github.soundgoodizerfan.feedback.modular.schema.BuildMemo<>("Hafted plan key");
 
         Resolver(BakedModel base) {
             this.base = base;
+        }
+
+        /** {@code design} with every fill's live state (wear, spent) cleared: what the layer plan is a function of. */
+        private static GearBuild unworn(GearBuild design) {
+            boolean stateful = design.sockets().values().stream().anyMatch(l -> l.stream().anyMatch(f -> !f.state().isEmpty()));
+            if (!stateful)
+                return design;
+            return UNWORN.get(design, 0L, null, null, d -> {
+                Map<String, List<GearBuild.Fill>> sockets = new java.util.LinkedHashMap<>();
+                d.sockets().forEach((socket, fills) -> sockets.put(socket, fills.stream().map(f -> f.state().isEmpty() ? f : f.withState(Map.of())).toList()));
+                return new GearBuild(d.type(), sockets, d.edge(), d.colour(), d.fine());
+            });
         }
 
         private TextureAtlasSprite sprite(String file) {
@@ -168,7 +191,11 @@ public final class HaftedModel {
             GearBuild design = ModularStacks.build(stack);
             GearType type = design == null ? null : GearData.known().types().get(design.type());
             if (type != null) {
-                var cached = byDesign.computeIfAbsent(design, d -> {
+                if (dataGeneration != GearData.generation()) {
+                    byDesign.clear();
+                    dataGeneration = GearData.generation();
+                }
+                var cached = byDesign.computeIfAbsent(unworn(design), d -> {
                     List<HaftedLayers.Placement> icon = HaftedLayers.of(HaftedLayers.plan(d, type), known);
                     if (icon.isEmpty())
                         return java.util.Optional.empty();
