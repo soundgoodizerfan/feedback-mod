@@ -52,7 +52,7 @@ record DesktopTheme(String id, boolean barTop, boolean gridMenu, boolean centred
 
     /** A top panel with an overview grid, flat, GNOME-blue accent; dark by default. */
     static final DesktopTheme KOBALD = new DesktopTheme("kobald", true, true, true, KOBALD_DARK, KOBALD_LIGHT, KOBALD_DARK,
-            false, false, false, false, 0, 0, 0, true, false);
+            false, false, false, false, 0, 0, 0, true, true);
 
     /** A translucent bottom panel with a compact Menu and a search line, Breeze blue; light by default. */
     static final DesktopTheme KED = new DesktopTheme("ked", false, false, false, KED_LIGHT, KED_LIGHT, KED_DARK,
