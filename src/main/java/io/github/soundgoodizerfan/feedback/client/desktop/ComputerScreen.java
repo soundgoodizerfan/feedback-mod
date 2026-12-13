@@ -56,6 +56,9 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     /** The scope's last readings of the running program's first sensor, oldest first (a ring). */
     private final float[] trace = new float[TRACE];
     private int traceAt, ticks;
+    /** When this screen opened, for the boot splash of a colour screen. */
+    private final long bornAt = System.currentTimeMillis();
+    private static final long SPLASH_MS = 1500, SPLASH_FADE = 300;
     private int[] circuit;
 
     /** What the notices last saw: whether each bay held a medium, the newest console line, and whether the first look is done. */
@@ -338,6 +341,109 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         drawIcons(g, mx, my);
         drawWidgets(g);
         desktop.render(g, mx, my, partial);
+        long age = System.currentTimeMillis() - bornAt;
+        if (look.colour() && age < SPLASH_MS) {
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 450);
+            drawSplash(g, age);
+            g.pose().popPose();
+        }
+    }
+
+    /** A second and a half of logo and one line, in the manner of the desktop the Computer runs; it fades out over the last moments. */
+    private void drawSplash(GuiGraphics g, long age) {
+        int x = leftPos + 4, y = topPos + 4, w = imageWidth - 8, h = imageHeight - 8, cx = x + w / 2, cy = y + h / 2 - 8;
+        float fade = age > SPLASH_MS - SPLASH_FADE ? (SPLASH_MS - age) / (float) SPLASH_FADE : 1f;
+        int a = Math.round(255 * fade);
+        float t = age / (float) SPLASH_MS;
+        var font = this.font;
+        String name = theme.id();
+        int bg, ink = 0xFFFFFFFF;
+        String title, line;
+        switch (name) {
+            case "kobald" -> {
+                bg = look.plate();
+                ink = look.ink();
+                title = "KOBALD";
+                line = "Starting the session...";
+            }
+            case "ked" -> {
+                bg = 0xFF1B6EB5;
+                title = "KED Plaster";
+                line = "Applying the plaster...";
+            }
+            case "honeycrisp" -> {
+                bg = 0xFF000000;
+                title = "Honeycrisp";
+                line = "";
+            }
+            case "portholez" -> {
+                bg = 0xFF000000;
+                title = "Portholez EXP";
+                line = "Starting Portholez...";
+            }
+            default -> {
+                bg = look.well();
+                ink = look.ink();
+                title = "Desktop";
+                line = "Starting up...";
+            }
+        }
+        g.fill(x, y, x + w, y + h, Gfx.alpha(bg, a));
+        int hue = look.accent();
+        switch (name) {
+            case "kobald" -> {
+                Gfx.roundRect(g, cx - 14, cy - 30, 28, 28, 8, Gfx.alpha(hue, a));
+                g.drawString(font, "K", cx - font.width("K") / 2, cy - 20, Gfx.alpha(0xFFFFFFFF, a), false);
+            }
+            case "ked" -> {
+                Gfx.roundRect(g, cx - 22, cy - 22, 44, 14, 7, Gfx.alpha(0xFFF2D9B0, a));
+                Gfx.roundRect(g, cx - 8, cy - 22, 16, 14, 2, Gfx.alpha(0xFFE6BF8A, a));
+                for (int i = 0; i < 3; i++)
+                    for (int j = 0; j < 2; j++) {
+                        g.fill(cx - 19 + i * 2, cy - 19 + j * 5, cx - 18 + i * 2, cy - 18 + j * 5, Gfx.alpha(0xFFC9A06C, a));
+                        g.fill(cx + 12 + i * 2, cy - 19 + j * 5, cx + 13 + i * 2, cy - 18 + j * 5, Gfx.alpha(0xFFC9A06C, a));
+                    }
+            }
+            case "honeycrisp" -> {
+                Gfx.disc(g, cx - 4, cy - 14, 9, Gfx.alpha(0xFFE8503A, a));
+                Gfx.disc(g, cx + 4, cy - 14, 9, Gfx.alpha(0xFFE8503A, a));
+                Gfx.disc(g, cx, cy - 11, 9, Gfx.alpha(0xFFD4402C, a));
+                g.fill(cx, cy - 30, cx + 1, cy - 24, Gfx.alpha(0xFF6B4A2B, a));
+                Gfx.roundRect(g, cx + 1, cy - 31, 7, 4, 2, Gfx.alpha(0xFF5FB04A, a));
+            }
+            case "portholez" -> {
+                int[] pane = {0xFFE8502A, 0xFF58B03A, 0xFF2A82E0, 0xFFF0C020};
+                for (int i = 0; i < 4; i++)
+                    Gfx.roundRect(g, cx - 17 + i % 2 * 18, cy - 34 + i / 2 * 17, 16, 15, 2, Gfx.alpha(pane[i], a));
+            }
+            default -> {
+                Gfx.disc(g, cx, cy - 16, 14, Gfx.alpha(hue, a));
+                Gfx.disc(g, cx, cy - 16, 9, Gfx.alpha(bg, a));
+                Gfx.disc(g, cx, cy - 16, 4, Gfx.alpha(hue, a));
+            }
+        }
+        g.drawString(font, title, cx - font.width(title) / 2, cy + 4, Gfx.alpha(ink, a), false);
+        if (!line.isEmpty())
+            g.drawString(font, line, cx - font.width(line) / 2, cy + 16, Gfx.alpha(ink, Math.round(a * 0.7f)), false);
+        int barW = 60, barX = cx - barW / 2, barY = cy + 28;
+        switch (name) {
+            case "honeycrisp" -> {
+                Gfx.roundRect(g, barX, barY - 4, barW, 3, 1, Gfx.alpha(0xFF555555, a));
+                Gfx.roundRect(g, barX, barY - 4, Math.max(2, (int) (barW * t)), 3, 1, Gfx.alpha(0xFFFFFFFF, a));
+            }
+            case "portholez" -> {
+                Gfx.roundOutline(g, barX, barY, barW, 6, 2, Gfx.alpha(0xFFB0B8D0, a));
+                for (int i = 0; i < 3; i++) {
+                    int bx = barX + 2 + (int) (((t * 2.2f + i * 0.09f) % 1f) * (barW - 12));
+                    g.fill(bx, barY + 2, bx + 5, barY + 4, Gfx.alpha(0xFF3C7AE8, a));
+                }
+            }
+            default -> {
+                g.fill(barX, barY, barX + barW, barY + 1, Gfx.alpha(ink, Math.round(a * 0.2f)));
+                g.fill(barX, barY, barX + Math.max(1, (int) (barW * t)), barY + 1, Gfx.alpha(name.equals("ked") ? 0xFFFFFFFF : hue, a));
+            }
+        }
     }
 
     /** The wallpaper: a sunken screen, dressed as the settings say. */
