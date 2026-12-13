@@ -1,0 +1,24 @@
+{
+  "title": "Two lists, one gesture",
+  "subject": "minecraft:lectern",
+  "eureka": {
+    "kind": "crafted",
+    "item": "minecraft:lectern",
+    "threshold": 2,
+    "ink": 2
+  },
+  "goal": "COMMANDER",
+  "words": [
+    "COMMANDER",
+    "LECTERN",
+    "FOLDERS",
+    "PANES",
+    "COPYING",
+    "MOVING",
+    "SIDES",
+    "FILES",
+    "DUSK",
+    "TWOFOLD",
+    "SELECT"
+  ]
+}

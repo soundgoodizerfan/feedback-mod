@@ -1,0 +1,24 @@
+{
+  "title": "Drill down a path",
+  "subject": "minecraft:lectern",
+  "eureka": {
+    "kind": "crafted",
+    "item": "minecraft:lectern",
+    "threshold": 2,
+    "ink": 2
+  },
+  "goal": "SEEKER",
+  "words": [
+    "SEEKER",
+    "LECTERN",
+    "COLUMNS",
+    "FOLDERS",
+    "PATH",
+    "DRILLING",
+    "SEARCHING",
+    "FILES",
+    "LEVELS",
+    "NESTED",
+    "BROWSE"
+  ]
+}
