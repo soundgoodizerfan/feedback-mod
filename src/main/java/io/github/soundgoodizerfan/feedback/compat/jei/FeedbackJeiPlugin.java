@@ -593,6 +593,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.VOXEL_CASE.get(), "voxel_case");
         info(registration, FItems.MEMORY_BOARD.get(), "memory_board");
         info(registration, FItems.USB_PORT.get(), "usb_port");
+        info(registration, FItems.COLOUR_SCREEN.get(), "colour_screen");
         info(registration, FItems.FLOPPY_DISK.get(), "floppy_disk");
         info(registration, FItems.USB_DRIVE.get(), "usb_drive");
         info(registration, FItems.FUNCTION_CARD.get(), "function_card");

@@ -57,7 +57,7 @@ public class ControllerCore implements Container, Fittable {
     private static final String ESCAPEMENT = "Escapement";
     private static final String CIRCUIT = "Circuit";
     private static final String ENDERNET = "Endernet";
-    private static final String USB_PORT = "UsbPort";
+    private static final String USB_PORT = "UsbPort", COLOUR_SCREEN = "ColourScreen";
     private static final String CLOCK = "Clock";
     private static final String RUN = "Run";
 
@@ -65,7 +65,7 @@ public class ControllerCore implements Container, Fittable {
 
     /** The circuit in this host's circuit slot (a host that has one: {@link #withCircuitSlot}). It sets the clock rate and the read noise. A built-in circuit ({@link #builtInCircuit}) is required: the host does not run without a live one; a hand-seated one is optional and none still runs, slower and noisier. */
     private ItemStack circuit = ItemStack.EMPTY;
-    private boolean circuitSlot, circuitHeater, endernetCapable, circuitBuiltIn, usbCapable;
+    private boolean circuitSlot, circuitHeater, endernetCapable, circuitBuiltIn, usbCapable, colourCapable;
     /** A host whose program size is something other than the upgrades' (a robot's brain, a vehicle): instructions it may hold. */
     @Nullable
     private java.util.function.IntSupplier sizeCap;
@@ -200,6 +200,16 @@ public class ControllerCore implements Container, Fittable {
     public ControllerCore withUsb() {
         usbCapable = true;
         return this;
+    }
+
+    public ControllerCore withColour() {
+        colourCapable = true;
+        return this;
+    }
+
+    /** Whether a colour screen is fitted. */
+    public boolean colourScreen() {
+        return upgrades.stream().anyMatch(io.github.soundgoodizerfan.feedback.fitting.upgrade.ColourScreenFitting.class::isInstance);
     }
 
     /** Whether a USB port is fitted. */
@@ -932,6 +942,8 @@ public class ControllerCore implements Container, Fittable {
             return endernetCapable && same < 1;
         if (upgrade instanceof io.github.soundgoodizerfan.feedback.fitting.upgrade.UsbPortFitting)
             return usbCapable && same < 1;
+        if (upgrade instanceof io.github.soundgoodizerfan.feedback.fitting.upgrade.ColourScreenFitting)
+            return colourCapable && same < 1;
         return upgrade instanceof EscapementFitting && same < 1;
     }
 
@@ -996,6 +1008,7 @@ public class ControllerCore implements Container, Fittable {
             tag.put(LIBRARY, cards);
         }
         tag.putBoolean(USB_PORT, usbPort());
+        tag.putBoolean(COLOUR_SCREEN, colourScreen());
         java.util.UUID pair = endernetPair();
         if (pair != null) {
             tag.putUUID(ENDERNET, pair);
@@ -1027,6 +1040,8 @@ public class ControllerCore implements Container, Fittable {
             upgrades.add(rack);
         }
         library = null;
+        if (colourCapable && tag.getBoolean(COLOUR_SCREEN))
+            upgrades.add(new io.github.soundgoodizerfan.feedback.fitting.upgrade.ColourScreenFitting());
         if (usbCapable && tag.getBoolean(USB_PORT))
             upgrades.add(new io.github.soundgoodizerfan.feedback.fitting.upgrade.UsbPortFitting());
         if (endernetCapable && tag.hasUUID(ENDERNET)) {

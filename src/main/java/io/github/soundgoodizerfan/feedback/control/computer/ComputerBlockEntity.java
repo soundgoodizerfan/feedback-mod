@@ -40,7 +40,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ComputerBlockEntity extends ElectricNode implements ControllerHost, ProgrammerProvider, net.minecraft.world.MenuProvider,
         io.github.soundgoodizerfan.feedback.control.endernet.Packets.Node {
 
-    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> false).withCircuitSlot(true).builtInCircuit().withEndernet().withUsb().sizeCap(this::vehicleCap);
+    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> false).withCircuitSlot(true).builtInCircuit().withEndernet().withUsb().withColour().sizeCap(this::vehicleCap);
     private final EmbeddedProgrammer programmer = new EmbeddedProgrammer(this, this::takesMedium);
     private final ComputerBays bays = new ComputerBays(this::setChanged, this::takesMedium);
 
@@ -350,6 +350,11 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             if (f.kind() == ComputerFile.Kind.APP && f.name().equals(id))
                 return true;
         return false;
+    }
+
+    /** Whether a colour screen is fitted: the Desktop draws in its theme's full palette. */
+    public boolean colourScreen() {
+        return core.colourScreen();
     }
 
     public java.util.List<LogEntry> logEntries() {

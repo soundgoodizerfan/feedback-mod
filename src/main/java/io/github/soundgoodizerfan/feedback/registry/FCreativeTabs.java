@@ -139,7 +139,7 @@ public class FCreativeTabs {
     private static final List<DeferredItem<?>> CONTROLLERS = of(FItems.TIMER, FItems.CONTROLLER, FItems.PROGRAMMER,
             FItems.ELECTRIC_CONTROLLER, FItems.ELECTRIC_PROGRAMMER, FItems.COMPUTER, FItems.PUNCH_CARD,
             FItems.MEMORY_BOARD, FItems.FLOPPY_DISK, FItems.USB_DRIVE, FItems.FUNCTION_CARD, FItems.LIBRARY_RACK, FItems.MEMORY_DRUM,
-            FItems.CARD_RACK, FItems.USB_PORT, FItems.ENDERNET_UPGRADE, FItems.DATA_STICK, FItems.DATA_CONNECTOR);
+            FItems.CARD_RACK, FItems.USB_PORT, FItems.COLOUR_SCREEN, FItems.ENDERNET_UPGRADE, FItems.DATA_STICK, FItems.DATA_CONNECTOR);
 
     /** Vehicle bodies: lift, gas cells (cloth to membrane), valves and tanks, seat, thrust, ground contact. */
     private static final List<DeferredItem<?>> VEHICLE_PARTS = of(FVehicles.LIFT_ITEM, FVehicles.GAS_CELL_CLOTH_ITEM,
