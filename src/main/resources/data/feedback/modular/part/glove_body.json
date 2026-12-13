@@ -19,27 +19,27 @@
   },
   "variants": [
     {
-      "name": "standard",
+      "name": "glove_standard",
       "params": {
         "leak": 1
       }
     },
     {
-      "name": "short",
+      "name": "glove_short",
       "cells": 3,
       "params": {
         "leak": 1.3
       }
     },
     {
-      "name": "cuffed",
+      "name": "glove_cuffed",
       "cells": 6,
       "params": {
         "leak": 0.8
       }
     },
     {
-      "name": "fingerless",
+      "name": "glove_fingerless",
       "cells": 3,
       "params": {
         "leak": 2

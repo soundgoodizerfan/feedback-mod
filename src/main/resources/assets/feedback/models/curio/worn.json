@@ -5225,7 +5225,7 @@
    "extra": "gl_body_standard_l",
    "role": "B",
    "variant": [
-    "standard"
+    "glove_standard"
    ],
    "variant_of": "B"
   },
@@ -5233,7 +5233,7 @@
    "extra": "gl_body_standard_r",
    "role": "B",
    "variant": [
-    "standard"
+    "glove_standard"
    ],
    "variant_of": "B"
   },
@@ -5241,7 +5241,7 @@
    "extra": "gl_body_short_l",
    "role": "B",
    "variant": [
-    "short"
+    "glove_short"
    ],
    "variant_of": "B"
   },
@@ -5249,7 +5249,7 @@
    "extra": "gl_body_short_r",
    "role": "B",
    "variant": [
-    "short"
+    "glove_short"
    ],
    "variant_of": "B"
   },
@@ -5257,7 +5257,7 @@
    "extra": "gl_body_cuffed_l",
    "role": "B",
    "variant": [
-    "cuffed"
+    "glove_cuffed"
    ],
    "variant_of": "B"
   },
@@ -5265,7 +5265,7 @@
    "extra": "gl_body_cuffed_r",
    "role": "B",
    "variant": [
-    "cuffed"
+    "glove_cuffed"
    ],
    "variant_of": "B"
   },
@@ -5273,7 +5273,7 @@
    "extra": "gl_body_fingerless_l",
    "role": "B",
    "variant": [
-    "fingerless"
+    "glove_fingerless"
    ],
    "variant_of": "B"
   },
@@ -5281,7 +5281,7 @@
    "extra": "gl_body_fingerless_r",
    "role": "B",
    "variant": [
-    "fingerless"
+    "glove_fingerless"
    ],
    "variant_of": "B"
   },

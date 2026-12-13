@@ -151,6 +151,13 @@ public final class Weakness {
         return out;
     }
 
+    /** The share of a blow a Soft spot on {@code t}'s worn piece at {@code part} (0 head, 1 chest, 2 legs, 3 feet) ignores; a bare slot gives 0. */
+    public static float spotShare(LivingEntity t, int part) {
+        EquipmentSlot slot = part == 0 ? EquipmentSlot.HEAD : part == 1 ? EquipmentSlot.CHEST : part == 2 ? EquipmentSlot.LEGS : EquipmentSlot.FEET;
+        float[] a = pieceArmour(t.getItemBySlot(slot), slot);
+        return Math.min(SPOT_CAP, (a[0] + a[1]) * SPOT_PER_POINT);
+    }
+
     private static float pieceHardness(ItemStack piece, EquipmentSlot slot) {
         ModularFigures f = ModularStacks.figures(piece);
         if (f != null && f.get(ModularFigures.Fig.HARDNESS) > 0f)

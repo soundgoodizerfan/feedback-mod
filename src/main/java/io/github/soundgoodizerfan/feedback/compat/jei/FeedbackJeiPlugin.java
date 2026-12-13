@@ -849,6 +849,28 @@ public class FeedbackJeiPlugin implements IModPlugin {
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
         showPartIngredients(materials);
         showTemplateTools(materials);
+        showBootstrapOutputs();
+    }
+
+    /**
+     * The bootstrap recipes' modular results (six tools, the first hammer, the glove) are in no creative tab, so JEI had no
+     * ingredient for them and a lookup found nothing; each is added once (those the list already holds are skipped).
+     */
+    private static void showBootstrapOutputs() {
+        if (runtime == null)
+            return;
+        List<ItemStack> outs = new ArrayList<>();
+        for (var layout : io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.tools())
+            outs.add(io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.tool(layout));
+        outs.add(io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.hammer());
+        outs.add(io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.glove());
+        var manager = runtime.getIngredientManager();
+        var have = manager.getAllIngredients(mezz.jei.api.constants.VanillaTypes.ITEM_STACK);
+        List<ItemStack> fresh = outs.stream().filter(s -> !s.isEmpty()
+                && !net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("minecraft")
+                && have.stream().noneMatch(h -> ItemStack.isSameItemSameComponents(h, s))).toList();
+        if (!fresh.isEmpty())
+            manager.addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, fresh);
     }
 
     /**

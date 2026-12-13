@@ -98,7 +98,11 @@ public final class SizeUpHud {
     }
 
     /** Screen position of a world point, or null behind the camera. */
-    private static float[] project(Vec3 world, Vec3 cam, int w, int h) {
+    static boolean viewReady() {
+        return haveView;
+    }
+
+    static float[] project(Vec3 world, Vec3 cam, int w, int h) {
         Vector4f v = new Vector4f((float) (world.x - cam.x), (float) (world.y - cam.y), (float) (world.z - cam.z), 1f);
         VIEW.transform(v);
         if (v.w <= 0.05f)
