@@ -38,7 +38,7 @@ Ward's entry takes two kinds of offering. One that meets its toughness bar write
 
 ### Apps
 
-The Apps tab lists every app a [Computer](Electric_Controller.md#apps) can run from a disk. An app has a slot for a **disk**, a blank [Floppy Disk](Programming.md#media) with no program and no app on it, and a slot for **About**, the thing the app is about: a spyglass for Scope, a compass for Link Map, a book for Notes, a clock for Converter, redstone for Calculator, a redstone lamp for Power, a note block for Arcade, paper for Blueprint, and an Ender Pearl or Synthetic Pearl for Network.
+The Apps tab lists every app a [Computer](Electric_Controller.md#apps) can run from a disk. An app has a slot for a **disk**, a blank [Floppy Disk](Programming.md#media) with no program and no app on it, and a slot for **About**, the thing the app is about: a spyglass for Scope, a compass for Link Map, a book for Notes, a clock for Converter, redstone for Calculator, a redstone lamp for Power, a note block for Arcade, paper for Blueprint, an Ender Pearl or Synthetic Pearl for Network, and a Lectern for Desktop.
 
 The **Research** button opens a green phosphor terminal. A column of hex addresses sits beside a dump of junk characters, two columns of 16 rows. Hidden in the dump are 8 to 12 words of equal length, all from the app's own vocabulary (Arcade: ARCADE, SCORES, TOKENS and the like). One of them is the answer. The longer and more alike the words, the harder the app. A log column at the right records what you try, and pips show the tries left.
 

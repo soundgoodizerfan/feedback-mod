@@ -158,6 +158,9 @@ public abstract class GuiSkin {
      */
     public static final GuiSkin CONSOLE = new SpriteSkin("console");
 
+    /** Data skin: the beige plastic of a computer case front, bevelled panels and recessed dark sockets; the Computer's drive way. */
+    public static final GuiSkin CASE = new SpriteSkin("case");
+
     /**
      * The first hearth: cobblestone, dimmed and flattened under a smoke-grey wash so it reads as
      * old masonry and not as a block face. No trim, no hardware; buttons are cut slabs. It opens
@@ -953,7 +956,7 @@ public abstract class GuiSkin {
                 case FINISH -> SoundEvents.ANVIL_USE;
                 case ABORT -> FSounds.UI_HATCH_CLOSE.get();
             };
-            case "ENAMEL", "CONSOLE" -> switch (cue) {
+            case "ENAMEL", "CONSOLE", "CASE" -> switch (cue) {
                 case SEAT -> FSounds.UI_DETENT.get();
                 case REJECT -> SoundEvents.DISPENSER_FAIL;
                 case STAGE -> FSounds.UI_TOGGLE.get();

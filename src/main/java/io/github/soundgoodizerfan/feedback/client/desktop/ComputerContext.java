@@ -2,19 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.desktop;
 
-import io.github.soundgoodizerfan.feedback.control.computer.ComputerBlockEntity;
-import io.github.soundgoodizerfan.feedback.control.computer.ComputerMenu;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerSettings;
 
-import org.jetbrains.annotations.Nullable;
-
 /** What the Computer's apps may ask of the desktop they run on: the Computer's state, and the few things an app can make happen. */
-interface ComputerContext {
-
-    ComputerMenu menu();
-
-    @Nullable
-    ComputerBlockEntity computer();
+interface ComputerContext extends TermContext {
 
     /** Sends a {@link io.github.soundgoodizerfan.feedback.control.computer.ComputerActionPayload} action for {@code drive}. */
     void send(int action, int drive);

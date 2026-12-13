@@ -117,6 +117,16 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     /** Whether a disk with this app is in a bay, as the menu's slots show it. */
     @Override
     public boolean installed(String id) {
+        return has(menu, id);
+    }
+
+    /** The Desktop when it is installed, else the bare terminal. */
+    public static net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<ComputerMenu> open(ComputerMenu menu, Inventory inventory, Component title) {
+        return has(menu, "desktop") ? new ComputerScreen(menu, inventory, title) : new TerminalScreen(menu, inventory, title);
+    }
+
+    /** Whether the app is installed on the Computer this menu shows: its file on the internal disk, or a disk with it in a bay. */
+    public static boolean has(ComputerMenu menu, String id) {
         ComputerBlockEntity computer = menu.getComputer();
         if (computer != null)
             for (ComputerBlockEntity.FileInfo f : computer.internalFiles())
@@ -128,12 +138,12 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         return false;
     }
 
-    private static ComputerSettings settingsOf(ComputerMenu menu) {
+    static ComputerSettings settingsOf(ComputerMenu menu) {
         ComputerBlockEntity computer = menu.getComputer();
         return computer == null ? ComputerSettings.DEFAULT : computer.settings();
     }
 
-    private static GuiSkin skinFor(ComputerSettings settings) {
+    static GuiSkin skinFor(ComputerSettings settings) {
         return switch (settings.phosphor()) {
             case GREEN -> GuiSkin.TERMINAL;
             case AMBER -> GuiSkin.TERMINAL_AMBER;
