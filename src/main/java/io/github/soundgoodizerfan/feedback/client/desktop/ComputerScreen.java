@@ -366,6 +366,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     private void drawBliss(GuiGraphics g, int x, int y, int w, int h) {
         int horizon = y + h * 62 / 100;
         g.fillGradient(x, y, x + w, horizon + 6, 0xFF2F6FD6, 0xFFBFE0FF);
+        g.fill(x, horizon + 6, x + w, y + h, 0xFF3F7F24); // below the sky: the ground behind the hills, so no gap shows
         for (int[] cloud : new int[][] {{12, 14, 46}, {58, 26, 34}, {75, 10, 40}, {30, 34, 28}}) {
             int cx = x + w * cloud[0] / 100, cy = y + h * cloud[1] / 100 / 2 + 6, cw = cloud[2];
             g.fill(cx, cy + 3, cx + cw, cy + 8, 0xB0FFFFFF);
@@ -482,7 +483,10 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             }
             String label = i == INTERNAL ? "INT" : String.valueOf((char) ('A' + i)) + ":";
             if (!desktop.overlaps(x - 6, y + 18, 28, 10))
-                g.drawString(font, label, x + 8 - font.width(label) / 2, y + 19, lit ? look.accent() : look.dim(), false);
+                if (local.wallpaper() == ComputerSettings.Wallpaper.BLISS && blissWallpaper())
+                    g.drawString(font, label, x + 8 - font.width(label) / 2, y + 19, 0xFFFFFFFF, true); // white with a shadow, as on the real thing
+                else
+                    g.drawString(font, label, x + 8 - font.width(label) / 2, y + 19, lit ? look.accent() : look.dim(), false);
         }
     }
 
