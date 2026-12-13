@@ -335,6 +335,19 @@ public final class ModularTraits {
 
     /** As {@link #actives(ItemStack)} for a build and its type: what the runtime asks of a stack, a drawing answers the same way. */
     public static List<Active> actives(GearBuild design, GearType type) {
+        // Pure in the design, the type and the data and material tables, so one answer per design instance until a reload; immutable, shared.
+        var data = data();
+        Memoed memoed = ACTIVES.get(design, GearData.generation() * 31L + io.github.soundgoodizerfan.feedback.process.MaterialTable.generation(), data,
+                io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow(), d -> new Memoed(type, List.copyOf(computeActives(d, type))));
+        return memoed.type() == type ? memoed.list() : computeActives(design, type);
+    }
+
+    private record Memoed(GearType type, List<Active> list) {}
+
+    private static final io.github.soundgoodizerfan.feedback.modular.schema.BuildMemo<Memoed> ACTIVES =
+            new io.github.soundgoodizerfan.feedback.modular.schema.BuildMemo<>("Trait actives");
+
+    private static List<Active> computeActives(GearBuild design, GearType type) {
         List<Active> out = new ArrayList<>(2);
         of(design, type).ifPresent(out::add);
         List<Active> more = new ArrayList<>(variants(design, type));
@@ -582,8 +595,8 @@ public final class ModularTraits {
             if (!(piece.getItem() instanceof ModularArmor))
                 continue;
             for (Active a : actives(piece)) {
-                String id = idOf(a.trait());
-                if (id != null && out.stream().noneMatch(w -> w.id().equals(id)))
+                String id = a.id();
+                if (a.trait() != null && out.stream().noneMatch(w -> w.id().equals(id)))
                     out.add(new Worn(id, a.trait(), a.params(), piece, slot));
             }
         }
@@ -594,19 +607,12 @@ public final class ModularTraits {
                     .forEach(found -> {
                         ItemStack curio = found.stack();
                         for (Active a : actives(curio)) {
-                            String id = idOf(a.trait());
-                            if (id != null && out.stream().noneMatch(w -> w.id().equals(id)))
+                            String id = a.id();
+                            if (a.trait() != null && out.stream().noneMatch(w -> w.id().equals(id)))
                                 out.add(new Worn(id, a.trait(), a.params(), curio, EquipmentSlot.MAINHAND));
                         }
                     }));
         return out;
-    }
-
-    private static String idOf(ModularTrait trait) {
-        for (Map.Entry<String, ModularTrait> e : REGISTRY.entrySet())
-            if (e.getValue() == trait)
-                return e.getKey();
-        return null;
     }
 
     /** Trait ids each player wore last tick, to notice one taken off. */

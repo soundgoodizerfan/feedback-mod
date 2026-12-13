@@ -90,6 +90,7 @@ public final class AttunementField {
         int size = CACHE.size();
         CACHE.clear();
         AttunedTint.clear();
+        io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.forgetAttunements();
         if (size > 0)
             Feedback.LOGGER.debug("Cleared {} cached attunement designs", size);
     }
