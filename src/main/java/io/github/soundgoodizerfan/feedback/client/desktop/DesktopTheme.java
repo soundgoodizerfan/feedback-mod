@@ -26,9 +26,24 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
  * @param bliss         the theme brings a wallpaper of its own (a sky over green hills)
  * @param real          on a colour screen, the Desktop is drawn as the product it imitates (rounded windows, shadows, its own chrome) instead of
  *                      the shared flat frame
+ * @param icons         how an app's glyph is dressed on a colour screen
  */
 record DesktopTheme(String id, boolean barTop, boolean gridMenu, boolean centredTitle, GuiSkin colour, GuiSkin light, GuiSkin dark, boolean buttonsLeft,
-                    boolean searchMenu, boolean dock, boolean translucent, int titleFrom, int titleTo, int launcher, boolean bliss, boolean real) {
+                    boolean searchMenu, boolean dock, boolean translucent, int titleFrom, int titleTo, int launcher, boolean bliss, boolean real, Icons icons) {
+
+    /** How an app's glyph is dressed on a colour screen. */
+    enum Icons {
+        /** The bare glyph in its hue. */
+        PLAIN,
+        /** A flat rounded tile in the hue with a white glyph. */
+        FLAT,
+        /** A thin ring and the glyph in its hue, no fill. */
+        LINE,
+        /** A rounded tile shaded from light to dark, with a white glyph. */
+        GLOSS,
+        /** A small bevelled tile with a white rim and a glyph with a drop shadow. */
+        BEVEL
+    }
 
     private static final int[] GNOME = {0xFFE01B24, 0xFFFF7800, 0xFFF5C211, 0xFF33D17A, 0xFF00B8D4, 0xFF3584E4, 0xFF9141AC};
     private static final int[] BREEZE = {0xFFDA4453, 0xFFF67400, 0xFFFDBC4B, 0xFF27AE60, 0xFF1ABC9C, 0xFF3DAEE9, 0xFF9B59B6};
@@ -48,23 +63,23 @@ record DesktopTheme(String id, boolean barTop, boolean gridMenu, boolean centred
     private static final GuiSkin PORTHOLEZ_DARK = GuiSkin.flat("COLOUR_PORTHOLEZ_DARK", LUNA, 0xFFEDEDED, 0xFFA0A0A0, 0xFF3A7BEF, 0xFFE04040, 0xFF1E1E1E, 0xFF5A5A5A, 0xFF33363C);
 
     static final DesktopTheme DEFAULT = new DesktopTheme("desktop", false, false, false, DEFAULT_DARK, DEFAULT_LIGHT, DEFAULT_DARK,
-            false, false, false, false, 0, 0, 0, false, false);
+            false, false, false, false, 0, 0, 0, false, false, Icons.PLAIN);
 
     /** A top panel with an overview grid, flat, GNOME-blue accent; dark by default. */
     static final DesktopTheme KOBALD = new DesktopTheme("kobald", true, true, true, KOBALD_DARK, KOBALD_LIGHT, KOBALD_DARK,
-            false, false, false, false, 0, 0, 0, true, true);
+            false, false, false, false, 0, 0, 0, true, true, Icons.FLAT);
 
     /** A translucent bottom panel with a compact Menu and a search line, Breeze blue; light by default. */
     static final DesktopTheme KED = new DesktopTheme("ked", false, false, false, KED_LIGHT, KED_LIGHT, KED_DARK,
-            false, true, false, true, 0, 0, 0, true, true);
+            false, true, false, true, 0, 0, 0, true, true, Icons.LINE);
 
     /** A thin top menu bar, a dock of icons along the bottom and window buttons at the left; light by default. */
     static final DesktopTheme HONEYCRISP = new DesktopTheme("honeycrisp", true, false, true, HONEYCRISP_LIGHT, HONEYCRISP_LIGHT, HONEYCRISP_DARK,
-            true, false, true, false, 0, 0, 0, true, true);
+            true, false, true, false, 0, 0, 0, true, true, Icons.GLOSS);
 
     /** Blue title bars, a green Start button on a bottom panel, a beige face and a sky-and-hills wallpaper of its own. */
     static final DesktopTheme PORTHOLEZ = new DesktopTheme("portholez", false, false, false, PORTHOLEZ_LIGHT, PORTHOLEZ_LIGHT, PORTHOLEZ_DARK,
-            false, false, false, false, 0xFF3F8CF3, 0xFF0A4FD6, 0xFF3C9B2E, true, true);
+            false, false, false, false, 0xFF3F8CF3, 0xFF0A4FD6, 0xFF3C9B2E, true, true, Icons.BEVEL);
 
     private static final DesktopTheme[] ALL = {DEFAULT, KOBALD, KED, HONEYCRISP, PORTHOLEZ};
 
