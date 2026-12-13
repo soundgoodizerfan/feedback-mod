@@ -589,6 +589,11 @@ public final class Desktop {
 
     /** A rounded window with a shadow, a plain title strip and the three lights at the top left (red closes, yellow tucks away, green fills). */
     private void drawRealWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
+        if (theme.id().equals("portholez")) {
+            drawLunaWindow(g, win, focus);
+            drawRealContent(g, win, mx, my, partial);
+            return;
+        }
         Gfx.shadow(g, win.x, win.y, win.w, win.h, 4, focus ? 8 : 5, focus ? 30 : 18);
         Gfx.roundRect(g, win.x, win.y, win.w, win.h, 4, skin.plate());
         boolean night = Gfx.dark(skin.plate());
@@ -613,6 +618,10 @@ public final class Desktop {
         c.full.setPosition(-1000, -1000);
         String title = font.plainSubstrByWidth(win.title().getString(), win.w - 70);
         g.drawString(font, title, win.x + (win.w - font.width(title)) / 2, win.y + 5, focus ? skin.ink() : skin.dim(), false);
+        drawRealContent(g, win, mx, my, partial);
+    }
+
+    private void drawRealContent(GuiGraphics g, DesktopWindow win, int mx, int my, float partial) {
         int cx = contentX(win), cy = contentY(win), cw = win.contentW(), ch = win.contentH();
         g.enableScissor(cx, cy, cx + cw, cy + ch);
         ui.begin(g, skin, cx, cy, cw, ch);
@@ -620,6 +629,54 @@ public final class Desktop {
         win.positionWidgets(cx, cy);
         win.renderWidgets(g, mx, my, partial);
         g.disableScissor();
+    }
+
+    /** A blue rounded title bar with the window's icon, white title and three square buttons at the right, in a blue frame around a beige body. */
+    private void drawLunaWindow(GuiGraphics g, DesktopWindow win, boolean focus) {
+        int frame = focus ? 0xFF0831D9 : 0xFF6B84C8, from = focus ? 0xFF3F8CF3 : 0xFF8EA8E0, to = focus ? 0xFF0A4FD6 : 0xFF6F8AD0;
+        Gfx.shadow(g, win.x, win.y, win.w, win.h, 4, focus ? 5 : 3, focus ? 34 : 20);
+        Gfx.roundRect(g, win.x, win.y, win.w, win.h, 4, frame);
+        Gfx.roundGradient(g, win.x, win.y, win.w, DesktopWindow.TITLE + 1, 4, from, to);
+        g.fill(win.x + 3, win.y + DesktopWindow.TITLE, win.x + win.w - 3, win.y + win.h - 3, skin.plate());
+        var font = ui.font();
+        Chrome c = chrome.get(win);
+        Button[] ring = win.resizable ? new Button[] {c.min, c.max, c.close} : new Button[] {c.min, c.close};
+        int bx = win.x + win.w - 4 - ring.length * 13 + 2;
+        String[] marks = win.resizable ? new String[] {"min", "max", "x"} : new String[] {"min", "x"};
+        for (int i = 0; i < ring.length; i++) {
+            int x = bx + i * 13, y = win.y + 2;
+            ring[i].setWidth(11);
+            ring[i].setHeight(11);
+            ring[i].setPosition(x, y);
+            boolean close = marks[i].equals("x");
+            int top = close ? 0xFFE98A68 : 0xFF6C9CF5, bottom = close ? 0xFFC23A1A : 0xFF1F58D8;
+            Gfx.roundGradient(g, x, y, 11, 11, 2, focus ? top : Gfx.lerp(top, 0xFF9AA8C8, 0.5f), focus ? bottom : Gfx.lerp(bottom, 0xFF9AA8C8, 0.5f));
+            Gfx.roundOutline(g, x, y, 11, 11, 2, 0xE0FFFFFF);
+            switch (marks[i]) {
+                case "min" -> g.fill(x + 3, y + 7, x + 8, y + 9, 0xFFFFFFFF);
+                case "max" -> {
+                    g.renderOutline(x + 3, y + 3, 5, 5, 0xFFFFFFFF);
+                    g.fill(x + 3, y + 3, x + 8, y + 5, 0xFFFFFFFF);
+                }
+                default -> {
+                    GuiGraphicsLine.cross(g, x + 3, y + 3, 5, 0xFFFFFFFF);
+                }
+            }
+        }
+        c.full.setPosition(-1000, -1000);
+        win.glyph().draw(g, win.x + 5, win.y + 3, 0xFFFFFFFF);
+        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 24 - ring.length * 13 - 6);
+        g.drawString(font, title, win.x + 17, win.y + 5, 0xFF0A1E6E, false);
+        g.drawString(font, title, win.x + 16, win.y + 4, 0xFFFFFFFF, false);
+    }
+
+    private static final class GuiGraphicsLine {
+        static void cross(GuiGraphics g, int x, int y, int n, int colour) {
+            for (int i = 0; i < n; i++) {
+                g.fill(x + i, y + i, x + i + 1, y + i + 1, colour);
+                g.fill(x + n - 1 - i, y + i, x + n - i, y + i + 1, colour);
+            }
+        }
     }
 
     private void drawWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
@@ -694,7 +751,7 @@ public final class Desktop {
     }
 
     private void drawBar(GuiGraphics g, int mx, int my, float partial, DesktopWindow focus) {
-        if (real()) {
+        if (real() && theme.dock()) {
             g.fill(barX, barY, barX + barW, barY + barH, Gfx.alpha(Gfx.lerp(skin.plate(), 0xFFFFFFFF, Gfx.dark(skin.plate()) ? 0.04f : 0.5f), 0xD8));
             g.fill(barX, barY + barH - 1, barX + barW, barY + barH, Gfx.alpha(skin.trim(), 0xC0));
             launcher.setPosition(barX + BAR_PAD, barY + 3);
@@ -713,22 +770,35 @@ public final class Desktop {
         if (theme.translucent() && skin.colour()) {
             g.fill(barX, barY, barX + barW, barY + barH, (skin.trim() & 0x00FFFFFF) | 0xB0000000);
             g.fill(barX, theme.barTop() ? barY + barH - 1 : barY, barX + barW, theme.barTop() ? barY + barH : barY + 1, skin.accent());
+        } else if (real()) {
+            g.fillGradient(barX, barY, barX + barW, barY + barH, 0xFF3168D5, 0xFF1C48B0);
+            g.fill(barX, barY, barX + barW, barY + 1, 0xFF6C9CF5);
         } else
             skin.plaque(g, barX, barY, barW, barH);
         launcher.setPosition(barX + BAR_PAD, barY + 3);
         if (skin.colour() && theme.launcher() != 0) {
             int lx = barX + BAR_PAD, ly = barY + 3;
             boolean hot = menuOpen || launcher.isMouseOver(mx, my);
-            g.fill(lx, ly, lx + LAUNCHER_W, ly + 14, hot ? mix(theme.launcher(), 0xFFFFFFFF, 0.2f) : theme.launcher());
             var f = ui.font();
-            String label = Component.translatable("gui.feedback.desktop.start").getString();
-            g.drawString(f, label, lx + (LAUNCHER_W - f.width(label)) / 2, ly + 3, 0xFFFFFFFF, false);
+            Component label = Component.translatable("gui.feedback.desktop.start");
+            if (real()) {
+                int top = hot ? 0xFF74CC66 : 0xFF52B545, bottom = hot ? 0xFF3FA030 : 0xFF2F8A24;
+                Gfx.roundGradient(g, lx, ly, LAUNCHER_W, 14, 5, top, bottom);
+                Component styled = label.copy().withStyle(net.minecraft.ChatFormatting.ITALIC, net.minecraft.ChatFormatting.BOLD);
+                g.drawString(f, styled, lx + (LAUNCHER_W - f.width(styled)) / 2, ly + 3, 0xFFFFFFFF, true);
+            } else {
+                g.fill(lx, ly, lx + LAUNCHER_W, ly + 14, hot ? mix(theme.launcher(), 0xFFFFFFFF, 0.2f) : theme.launcher());
+                g.drawString(f, label.getString(), lx + (LAUNCHER_W - f.width(label)) / 2, ly + 3, 0xFFFFFFFF, false);
+            }
         } else
             launcher.render(g, mx, my, partial);
         int trayW = tray == null ? 0 : tray.width();
         int right = barX + barW - BAR_PAD - SNAP - 4;
-        if (tray != null)
+        if (tray != null) {
+            if (real())
+                Gfx.roundRect(g, right - trayW - 3, barY + 2, trayW + 6, barH - 4, 2, Gfx.alpha(skin.plate(), 0xE8));
             tray.paint(g, right - trayW, barY, trayW, barH);
+        }
         showDesktop.setPosition(barX + barW - BAR_PAD - SNAP, barY + 3);
         showDesktop.render(g, mx, my, partial);
 
@@ -811,7 +881,7 @@ public final class Desktop {
 
     private void drawDock(GuiGraphics g, int mx, int my) {
         int x = dockX(), y = dockY();
-        if (real()) {
+        if (real() && theme.dock()) {
             drawRealDock(g, mx, my, x, y);
             return;
         }

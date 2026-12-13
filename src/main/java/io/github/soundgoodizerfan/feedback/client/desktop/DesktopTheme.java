@@ -64,7 +64,7 @@ record DesktopTheme(String id, boolean barTop, boolean gridMenu, boolean centred
 
     /** Blue title bars, a green Start button on a bottom panel, a beige face and a sky-and-hills wallpaper of its own. */
     static final DesktopTheme PORTHOLEZ = new DesktopTheme("portholez", false, false, false, PORTHOLEZ_LIGHT, PORTHOLEZ_LIGHT, PORTHOLEZ_DARK,
-            false, false, false, false, 0xFF3F8CF3, 0xFF0A4FD6, 0xFF3C9B2E, true, false);
+            false, false, false, false, 0xFF3F8CF3, 0xFF0A4FD6, 0xFF3C9B2E, true, true);
 
     private static final DesktopTheme[] ALL = {DEFAULT, KOBALD, KED, HONEYCRISP, PORTHOLEZ};
 
