@@ -209,6 +209,29 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new ComputerEditPayload.Open(abs, text, writable));
     }
 
+    /** A folder of the stash filesystem for the file manager: its path and one row per entry, the type letter then the name. */
+    record DirRows(String path, java.util.List<String> rows) {
+    }
+
+    DirRows stashList(String path) {
+        if (level == null || level.isClientSide || !powered())
+            return new DirRows("", java.util.List.of());
+        var fs = new io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs(stashHost);
+        try {
+            String abs = io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.resolve("/", path);
+            java.util.List<String> rows = new java.util.ArrayList<>();
+            for (String name : fs.list(abs)) {
+                if (rows.size() >= io.github.soundgoodizerfan.feedback.control.ControlTuning.STASH_GLOB_MAX)
+                    break;
+                var st = fs.stat(abs.equals("/") ? "/" + name : abs + "/" + name);
+                rows.add((st == null ? '?' : st.type()) + name);
+            }
+            return new DirRows(abs, rows);
+        } catch (io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.Err e) {
+            return new DirRows("", java.util.List.of());
+        }
+    }
+
     /** The editor writes {@code text} to {@code path}; empty when it went through, else the message. */
     String stashSave(String path, String text) {
         if (level == null || level.isClientSide || !powered())

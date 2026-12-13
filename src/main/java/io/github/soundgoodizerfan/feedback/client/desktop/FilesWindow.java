@@ -2,42 +2,50 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.desktop;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import io.github.soundgoodizerfan.feedback.control.computer.ComputerActionPayload;
-import io.github.soundgoodizerfan.feedback.control.computer.ComputerApps;
-import io.github.soundgoodizerfan.feedback.control.computer.ComputerFiles;
-import io.github.soundgoodizerfan.feedback.control.computer.ComputerBays;
-import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.client.gui.Layout;
+import io.github.soundgoodizerfan.feedback.control.computer.ComputerDirPayload;
+import io.github.soundgoodizerfan.feedback.control.computer.ComputerStashPayload;
+import io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs;
 
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The Files app: the drives as a list, the way a file manager shows its volumes. Click a row to pick a drive (the Drive window follows),
- * double-click to open it, right-click for its menu. A program can be dragged onto another drive's row to copy it onto a blank Floppy or
- * USB drive, and onto the trash to erase it (asked first).
+ * The Desktop's one file manager: the stash filesystem as the Terminal shows it, from {@code /}, with the bays under {@code /mnt} and linked
+ * devices under {@code /dev}. Click picks a row, double-click opens a folder (a program runs, a text opens in the editor). The buttons send
+ * the same stash lines the Terminal would ({@code run}, {@code edit}, {@code rm -r}), so what it may do is what the shell may do. The folder
+ * is asked of the server again whenever it may have changed.
  */
 final class FilesWindow extends DesktopWindow {
 
-    private static final int ROWS = ComputerBays.SIZE, ROW = 16, TRASH_W = 42, TRASH_H = 42, DRAG = 3;
+    private static final int ROW = 12, REFRESH_TICKS = 20;
     private static final long DOUBLE_CLICK_MS = 350;
+    private static String pendingPath;
+    private static List<String> pendingRows;
 
     private final ComputerContext ctx;
-    private Button open, edit, run, eject;
-    private int pressed = -1, dragFrom = -1;
-    private boolean dragging;
-    private double pressX, pressY, dragX, dragY;
-    private int lastRow = -1;
+    private Button up, open, run, edit, delete;
+    private String path = "/";
+    private List<String> rows = List.of();
+    private int selected = -1, scroll, ticks, lastRow = -1;
     private long lastClick;
+    private boolean shown;
 
     FilesWindow(ComputerContext ctx) {
-        super(14, 8, 196, 126, 170, 118, true);
+        super(14, 8, 220, 130, 180, 100, true);
         this.ctx = ctx;
+    }
+
+    /** The server's answer ({@link ComputerDirPayload.Listing}). */
+    static void listed(String path, List<String> rows) {
+        pendingPath = path;
+        pendingRows = rows;
     }
 
     @Override
@@ -52,177 +60,172 @@ final class FilesWindow extends DesktopWindow {
 
     @Override
     protected void build(GuiSkin skin) {
-        open = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.open"), b -> {
-            ctx.showDrive(ctx.drive());
-            desktop().open("drive");
-        }, 0, 0, 40, 14), 0, 0);
-        edit = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.edit"), b -> {
-            ctx.send(ComputerActionPayload.EDIT, ctx.drive());
-            desktop().open("editor");
-        }, 0, 0, 40, 14), 0, 0);
-        run = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.run"),
-                b -> ctx.send(ComputerActionPayload.RUN, ctx.drive()), 0, 0, 40, 14), 0, 0);
-        eject = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.eject"),
-                b -> ctx.send(ComputerActionPayload.EJECT, ctx.drive()), 0, 0, 40, 14), 0, 0);
+        up = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.files.up"), b -> go(StashFs.parent(path)), 0, 0, 30, 14), 0, 0);
+        open = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.open"), b -> openSelected(), 0, 0, 40, 14), 0, 0);
+        run = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.run"), b -> line("run " + quoted(selectedPath())), 0, 0, 40, 14), 0, 0);
+        edit = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.edit"), b -> editSelected(), 0, 0, 40, 14), 0, 0);
+        delete = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.delete"), b -> askDelete(), 0, 0, 40, 14), 0, 0);
     }
 
     @Override
     protected void layout(int cw, int ch) {
-        Button[] bar = {open, edit, run, eject};
-        java.util.List<Layout.Rect> cells = new Layout.Rect(0, 0, cw, ch).bottom(14).columns(bar.length, 3);
+        Button[] bar = {up, open, run, edit, delete};
+        List<Layout.Rect> cells = new Layout.Rect(0, 0, cw, ch).bottom(14).columns(bar.length, 3);
         for (int i = 0; i < bar.length; i++) {
             bar[i].setWidth(cells.get(i).w());
             place(bar[i], cells.get(i).x(), cells.get(i).y());
         }
     }
 
-    private static String graphOf(ItemStack stack) {
-        return stack.getOrDefault(FDataComponents.PROGRAM.get(), "");
+    @Override
+    protected void opened() {
+        shown = true;
+        ask();
     }
 
-    private int rowAt(double lx, double ly, int cw) {
-        if (lx < 0 || lx >= cw - TRASH_W - 4 || ly < 0)
-            return -1;
-        int row = (int) (ly / ROW);
-        return row < ROWS ? row : -1;
+    @Override
+    protected void closed() {
+        shown = false;
     }
 
-    private boolean onTrash(double lx, double ly, int cw) {
-        return lx >= cw - TRASH_W && lx < cw && ly >= 0 && ly < TRASH_H;
+    private void ask() {
+        PacketDistributor.sendToServer(new ComputerDirPayload(ctx.menu().getPos(), path));
     }
 
-    /** A program that can be dragged: written on a medium in a bay. */
-    private boolean draggable(int drive) {
-        if (drive < 0 || drive >= ROWS)
-            return false;
-        ItemStack stack = ctx.menu().volume(drive);
-        return !stack.isEmpty() && !ComputerApps.isApp(stack) && !graphOf(stack).isEmpty();
+    private void go(String to) {
+        path = to;
+        selected = -1;
+        scroll = 0;
+        rows = List.of();
+        ask();
+    }
+
+    private static String quoted(String p) {
+        return p.contains(" ") ? "\"" + p + "\"" : p;
+    }
+
+    private String selectedPath() {
+        return selected < 0 || selected >= rows.size() ? path : (path.equals("/") ? "" : path) + "/" + rows.get(selected).substring(1);
+    }
+
+    private char type() {
+        return selected < 0 || selected >= rows.size() ? '?' : rows.get(selected).charAt(0);
+    }
+
+    private static boolean folder(char t) {
+        return t == 'd' || t == 'm';
+    }
+
+    private void line(String text) {
+        PacketDistributor.sendToServer(new ComputerStashPayload(ctx.menu().getPos(), ComputerStashPayload.RUN, text));
+        ticks = REFRESH_TICKS - 4;
+    }
+
+    private void editSelected() {
+        desktop().open("terminal");
+        line("edit " + quoted(selectedPath()));
+    }
+
+    private void openSelected() {
+        char t = type();
+        if (folder(t))
+            go(selectedPath());
+        else if (t == 'p')
+            line("run " + quoted(selectedPath()));
+        else if (t == 'n')
+            editSelected();
+    }
+
+    private void askDelete() {
+        String target = selectedPath();
+        desktop().openMenuAtPointer(List.of(
+                new ContextMenu.Item(Component.translatable("gui.feedback.computer.files.delete_ask", rows.get(selected).substring(1)), () -> {
+                }, false),
+                new ContextMenu.Item(Component.translatable("gui.feedback.computer.delete"), () -> line("rm -r " + quoted(target))),
+                new ContextMenu.Item(Component.translatable("gui.feedback.computer.menu.cancel"), () -> {
+                })));
+    }
+
+    @Override
+    protected void tick() {
+        if (pendingPath != null) {
+            if (!pendingPath.isEmpty()) {
+                if (!pendingPath.equals(path))
+                    selected = -1;
+                path = pendingPath;
+                rows = new ArrayList<>(pendingRows);
+                if (selected >= rows.size())
+                    selected = -1;
+            }
+            pendingPath = null;
+        }
+        if (shown && ++ticks >= REFRESH_TICKS) {
+            ticks = 0;
+            ask();
+        }
+    }
+
+    private int body(int ch) {
+        return Math.max(1, (ch - 14 - 4 - 12) / ROW);
+    }
+
+    private static String mark(char t) {
+        return switch (t) {
+            case 'd', 'm' -> "[+]";
+            case 'p' -> "(>)";
+            case 'a' -> "(a)";
+            case 'c' -> "(~)";
+            default -> " - ";
+        };
     }
 
     @Override
     protected void render(Ui ui, int mx, int my) {
         GuiSkin skin = ui.skin();
         int cw = ui.w(), ch = ui.h();
-        int sel = ctx.drive();
-        boolean editing = ctx.computer() != null && ctx.computer().editing();
-        int overRow = dragging ? rowAt(mx, my, cw) : -1;
-        int rowW = cw - TRASH_W - 4;
-
-        for (int i = 0; i < ROWS; i++) {
-            ItemStack stack = ctx.menu().volume(i);
-            int y = i * ROW;
-            boolean target = dragging && i == overRow && i != dragFrom;
-            ui.plaque(0, y, rowW, ROW - 1);
-            ui.row(0, y, rowW, ROW - 1, sel == i || target, i == rowAt(mx, my, cw) && !dragging);
-            ui.text(3, y + 4, DriveMenu.letter(i), skin.accent());
-            if (stack.isEmpty()) {
-                ui.text(28, y + 4, Component.translatable("gui.feedback.computer.empty_short"), skin.dim());
-                continue;
-            }
-            ui.item(stack, 22, y - 1);
-            int textX = 40;
-            if (ComputerApps.isApp(stack)) {
-                ui.clipped(textX, y + 4, rowW - textX - 2, stack.getHoverName().getString(), skin.accent());
-                continue;
-            }
-            int size = (int) graphOf(stack).lines().count();
-            String text = size == 0 ? Component.translatable("gui.feedback.computer.blank").getString()
-                    : Component.translatable("gui.feedback.computer.cards", size).getString();
-            int held = ComputerFiles.list(stack).size();
-            if (held > 0)
-                text = size == 0 ? Component.translatable("gui.feedback.computer.files_n", held).getString()
-                        : text + ", " + Component.translatable("gui.feedback.computer.files_n", held).getString();
-            ui.right(rowW - 3, y + 4, text, size == 0 && held == 0 ? skin.dim() : skin.ink());
+        ui.clipped(2, 1, cw - 4, path, skin.accent());
+        int visible = body(ch);
+        scroll = Math.max(0, Math.min(scroll, Math.max(0, rows.size() - visible)));
+        for (int i = 0; i < visible && scroll + i < rows.size(); i++) {
+            int index = scroll + i, y = 12 + i * ROW;
+            String row = rows.get(index);
+            boolean hover = mx >= 0 && mx < cw - 6 && my >= y && my < y + ROW;
+            ui.row(0, y, cw - 6, ROW - 1, index == selected, hover);
+            ui.text(3, y + 2, mark(row.charAt(0)), skin.dim());
+            ui.clipped(24, y + 2, cw - 32, row.substring(1), folder(row.charAt(0)) ? skin.accent() : skin.ink());
         }
-
-        int tx = cw - TRASH_W;
-        boolean overTrash = dragging && onTrash(mx, my, cw);
-        ui.inset(tx, 0, TRASH_W, TRASH_H);
-        if (overTrash)
-            ui.fill(tx + 1, 1, TRASH_W - 2, TRASH_H - 2, (skin.warn() & 0x00FFFFFF) | 0x30000000);
-        ui.glyph(Glyph.TRASH, tx + TRASH_W / 2 - 4, 10, overTrash ? skin.warn() : skin.dim());
-        String label = Component.translatable("gui.feedback.computer.files.trash").getString();
-        ui.text(tx + (TRASH_W - ui.font().width(label)) / 2, 26, label, overTrash ? skin.warn() : skin.dim());
-
-        int below = ROWS * ROW + 4;
-        if (ch - 18 - below >= 20)
-            ui.wrapped(0, below, cw, Component.translatable("gui.feedback.computer.files.hint"), skin.dim(), ch - 18);
-
-        ItemStack picked = ctx.menu().volume(sel);
-        boolean has = !picked.isEmpty(), app = ComputerApps.isApp(picked);
-        open.active = has;
-        edit.active = has && !app && !editing;
-        run.active = has && !app && !editing;
-        eject.active = has && !editing;
-
-        if (dragging && dragFrom >= 0)
-            ui.item(ctx.menu().volume(dragFrom), (int) dragX - 8, (int) dragY - 8);
+        if (rows.isEmpty())
+            ui.text(3, 14, Component.translatable("gui.feedback.computer.files.empty"), skin.dim());
+        ui.scrollbar(cw - 5, 12, visible * ROW, rows.size(), visible, scroll);
+        char t = type();
+        up.active = !path.equals("/");
+        open.active = selected >= 0 && (folder(t) || t == 'p' || t == 'n');
+        run.active = selected >= 0 && t == 'p';
+        edit.active = selected >= 0 && (t == 'n' || t == 'p');
+        delete.active = selected >= 0 && (t == 'n' || t == 'p' || t == 'a' || t == 'd');
     }
 
     @Override
     protected boolean mouseClicked(double lx, double ly, int button) {
-        int row = rowAt(lx, ly, contentW());
-        if (row < 0)
+        int visible = body(contentH());
+        int row = (int) ((ly - 12) / ROW);
+        if (ly < 12 || row < 0 || row >= visible || lx >= contentW() - 6 || scroll + row >= rows.size())
             return false;
-        ctx.showDrive(row);
+        selected = scroll + row;
         long now = System.currentTimeMillis();
-        if (row == lastRow && now - lastClick < DOUBLE_CLICK_MS && !ctx.menu().volume(row).isEmpty()) {
+        if (selected == lastRow && now - lastClick < DOUBLE_CLICK_MS) {
             lastRow = -1;
-            desktop().open("drive");
-            return true;
+            openSelected();
+        } else {
+            lastRow = selected;
+            lastClick = now;
         }
-        lastRow = row;
-        lastClick = now;
-        pressed = row;
-        pressX = lx;
-        pressY = ly;
         return true;
     }
 
     @Override
-    protected boolean mouseDragged(double lx, double ly, int button, double dx, double dy) {
-        if (pressed < 0)
-            return false;
-        if (!dragging && draggable(pressed) && Math.hypot(lx - pressX, ly - pressY) > DRAG) {
-            dragging = true;
-            dragFrom = pressed;
-        }
-        dragX = lx;
-        dragY = ly;
-        return dragging;
-    }
-
-    @Override
-    protected boolean mouseReleased(double lx, double ly, int button) {
-        boolean was = dragging;
-        int from = dragFrom;
-        pressed = -1;
-        dragging = false;
-        dragFrom = -1;
-        if (!was)
-            return false;
-        int cw = contentW();
-        int to = rowAt(lx, ly, cw);
-        if (onTrash(lx, ly, cw))
-            DriveMenu.confirmErase(ctx, desktop(), from);
-        else if (to >= 0 && to != from)
-            ctx.send(ComputerActionPayload.COPY_TO, from + 8 * to);
+    protected boolean mouseScrolled(double lx, double ly, double wheel) {
+        scroll = Math.max(0, scroll + (wheel > 0 ? -2 : 2));
         return true;
-    }
-
-    @Override
-    protected List<ContextMenu.Item> contextItems(double lx, double ly) {
-        int row = rowAt(lx, ly, contentW());
-        if (row < 0)
-            return List.of();
-        ctx.showDrive(row);
-        return DriveMenu.of(ctx, desktop(), row);
-    }
-
-    @Override
-    protected void closed() {
-        pressed = -1;
-        dragging = false;
-        dragFrom = -1;
     }
 }
