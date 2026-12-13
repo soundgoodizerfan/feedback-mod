@@ -17,21 +17,20 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The physical drive way: the Computer's four bays, the running slot and the player's inventory, an ordinary slot menu. It is where a
+ * The physical drive way: the Computer's four bays and the player's inventory, an ordinary slot menu. It is where a
  * medium goes in and comes out; what is on the media is the desktop's business (sneak to open this, plain use for the desktop).
  */
 public class ComputerDriveMenu extends AbstractContainerMenu {
 
     public static final int WIDTH = 176, HEIGHT = 168;
-    /** Where the bays sit, left to right, then the running slot after a gap. */
-    public static final int BAY_X = 20, BAY_Y = 24, BAY_STEP = 26, RUN_X = 20 + 4 * 26 + 8, CIRCUIT_X = RUN_X + 26;
+    /** Where the bays sit, left to right, then the circuit slot after a gap. */
+    public static final int BAY_X = 20, BAY_Y = 24, BAY_STEP = 26, CIRCUIT_X = 20 + 4 * 26 + 8;
     public static final int INVENTORY_Y = 86, HOTBAR_Y = 144;
 
     private final BlockPos pos;
     @Nullable
     private final ComputerBlockEntity computer;
     private final Container bays;
-    private final Container running;
 
     public ComputerDriveMenu(int id, Inventory inventory, BlockPos pos) {
         this(id, inventory, pos, inventory.player.level().getBlockEntity(pos) instanceof ComputerBlockEntity c ? c : null);
@@ -42,7 +41,6 @@ public class ComputerDriveMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.computer = computer;
         this.bays = computer != null ? computer.bays() : new SimpleContainer(ComputerBays.SIZE);
-        this.running = computer != null ? computer.core() : new SimpleContainer(1);
         for (int i = 0; i < ComputerBays.SIZE; i++)
             addSlot(new Slot(bays, i, BAY_X + i * BAY_STEP, BAY_Y) {
                 @Override
@@ -50,18 +48,6 @@ public class ComputerDriveMenu extends AbstractContainerMenu {
                     return bays.canPlaceItem(0, stack);
                 }
             });
-        addSlot(new Slot(running, 0, RUN_X, BAY_Y) {
-            @Override
-            public boolean mayPlace(ItemStack stack) {
-                return running.canPlaceItem(0, stack);
-            }
-
-            @Override
-            public boolean mayPickup(Player player) {
-                // a card made from an internal file is the Computer's, not an item
-                return !ComputerFiles.isTransient(getItem());
-            }
-        });
         if (computer != null && computer.core().hasCircuitSlot() && !computer.core().circuitBuiltIn())
             addSlot(new CircuitSlot(computer.core(), CIRCUIT_X, BAY_Y));
         for (int row = 0; row < 3; row++)
@@ -99,8 +85,8 @@ public class ComputerDriveMenu extends AbstractContainerMenu {
         } else if (held.is(FTags.PUNCH_CARDS)) {
             if (!moveItemStackTo(held, 0, ComputerBays.SIZE, false))
                 return ItemStack.EMPTY;
-        } else if (firstInventory > ComputerBays.SIZE + 1 && computer.core().canFitCircuit(held)) {
-            if (!moveItemStackTo(held, ComputerBays.SIZE + 1, ComputerBays.SIZE + 2, false))
+        } else if (firstInventory > ComputerBays.SIZE && computer.core().canFitCircuit(held)) {
+            if (!moveItemStackTo(held, ComputerBays.SIZE, ComputerBays.SIZE + 1, false))
                 return ItemStack.EMPTY;
         } else {
             return ItemStack.EMPTY;

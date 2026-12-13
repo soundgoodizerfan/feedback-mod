@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
-/** What stash sees of a Computer: its disk, bays, linked devices and running slot. Server only. */
+/** What stash sees of a Computer: its disk, bays, linked devices and jobs. Server only. */
 final class ComputerStashHost implements StashHost {
 
     private final ComputerBlockEntity computer;

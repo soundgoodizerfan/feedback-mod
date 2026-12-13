@@ -34,7 +34,6 @@ public class ComputerMenu extends AbstractContainerMenu implements io.github.sou
     public static final int BAR_H = 20, BAR_GAP = 4;
     /** The dock: the hotbar, a floating strip centred along the bottom of the desktop, above the taskbar. */
     public static final int DOCK_X = (PANEL_W - 9 * 18) / 2 + 1, DOCK_Y = PANEL_H - BAR_H - BAR_GAP - 30;
-    public static final int RUNNING = ComputerBays.SIZE;
 
     private final BlockPos pos;
     @Nullable
@@ -58,11 +57,11 @@ public class ComputerMenu extends AbstractContainerMenu implements io.github.sou
         }
     }
 
-    /** The medium in drive {@code index} (0 to 3, or {@link #RUNNING}), as the block entity last said; empty for none. */
+    /** The medium in drive {@code index} (0 to 3), as the block entity last said; empty for none. */
     public ItemStack volume(int index) {
         if (computer == null)
             return ItemStack.EMPTY;
-        return index == RUNNING ? computer.core().getItem(0) : index >= 0 && index < ComputerBays.SIZE ? computer.bays().getItem(index) : ItemStack.EMPTY;
+        return index >= 0 && index < ComputerBays.SIZE ? computer.bays().getItem(index) : ItemStack.EMPTY;
     }
 
     @Override

@@ -34,7 +34,7 @@ final class MonitorWindow extends DesktopWindow {
     protected void render(Ui ui, int mx, int my) {
         GuiSkin skin = ui.skin();
         ComputerBlockEntity linked = ctx.computer();
-        if (ctx.running().isEmpty() && (linked == null || linked.attached().isEmpty())) {
+        if ((linked == null || linked.globals().isEmpty() && linked.lines().isEmpty() && linked.attached().isEmpty())) {
             ui.wrapped(0, 0, ui.w(), Component.translatable("gui.feedback.computer.nothing_running"), skin.dim());
             return;
         }

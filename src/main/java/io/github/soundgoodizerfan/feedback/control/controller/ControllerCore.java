@@ -513,7 +513,7 @@ public class ControllerCore implements Container, Fittable {
 
     // --- background programs (the Computer's shell) ----------------------------------------------
 
-    /** One program a shell started beside the running slot's: its own runtime and host (links, history), its own task. */
+    /** One program a shell started beside the card's (a Computer has none): its own runtime and host (links, history), its own task. */
     public static final class Job {
         public final int id;
         public final String name;
@@ -551,6 +551,27 @@ public class ControllerCore implements Container, Fittable {
 
     public List<Job> jobs() {
         return jobs;
+    }
+
+    /** The job numbered {@code id}, or the first one when {@code id} is 0 or none has that number; null when there is no job. */
+    @Nullable
+    public Job jobOrFirst(int id) {
+        for (Job j : jobs)
+            if (j.id == id)
+                return j;
+        return id <= 0 && !jobs.isEmpty() ? jobs.get(0) : null;
+    }
+
+    /** The top-level variables of a job and their values as text; for a monitor. */
+    public Map<String, String> jobGlobals(int id) {
+        Job j = jobOrFirst(id);
+        return j == null ? Map.of() : j.rt.globals();
+    }
+
+    /** A job's messages: its {@code print} lines and why it stopped. */
+    public List<Runtime.Line> jobLines(int id) {
+        Job j = jobOrFirst(id);
+        return j == null ? List.of() : j.rt.lines();
     }
 
     /** Programs running: the slot's and the jobs'. */

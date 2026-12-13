@@ -17,8 +17,6 @@ import net.minecraft.world.item.ItemStack;
 /** The Drive app: the medium in the drive icon last opened, what is on it, and Edit, Run or Stop, and Eject. */
 final class DriveWindow extends DesktopWindow {
 
-    private static final int RUN = ComputerBays.SIZE;
-
     private final ComputerContext ctx;
     private Button edit, run, eject;
 
@@ -30,7 +28,7 @@ final class DriveWindow extends DesktopWindow {
     @Override
     public Component title() {
         int d = ctx.drive();
-        return Component.translatable("gui.feedback.computer.drive", d == RUN ? "RUN" : (char) ('A' + d) + ":");
+        return Component.translatable("gui.feedback.computer.drive", (char) ('A' + d) + ":");
     }
 
     @Override
@@ -45,7 +43,7 @@ final class DriveWindow extends DesktopWindow {
             desktop().open("editor");
         }, 0, 0, 48, 14), 0, 0);
         run = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.run"),
-                b -> ctx.send(ctx.drive() == RUN ? ComputerActionPayload.STOP : ComputerActionPayload.RUN, ctx.drive()), 0, 0, 48, 14), 0, 0);
+                b -> ctx.send(ComputerActionPayload.RUN, ctx.drive()), 0, 0, 48, 14), 0, 0);
         eject = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.eject"),
                 b -> ctx.send(ComputerActionPayload.EJECT, ctx.drive()), 0, 0, 48, 14), 0, 0);
     }
@@ -64,12 +62,11 @@ final class DriveWindow extends DesktopWindow {
         boolean editing = ctx.computer() != null && ctx.computer().editing();
         boolean has = !medium.isEmpty();
         boolean app = ComputerApps.isApp(medium);
-        edit.visible = has && d != RUN && !app;
-        edit.active = has && d != RUN && !editing;
+        edit.visible = has && !app;
+        edit.active = has && !editing;
         run.visible = has && !app;
         run.active = !editing;
-        run.setMessage(Component.translatable(d == RUN ? "gui.feedback.computer.stop" : "gui.feedback.computer.run"));
-        eject.visible = has && d != RUN;
+        eject.visible = has;
         eject.active = !editing;
 
         int w = ui.w();
@@ -93,8 +90,7 @@ final class DriveWindow extends DesktopWindow {
             return;
         }
         ui.wrapped(0, 24, w, Component.translatable("gui.feedback.computer.program", text.lines().count(), text.length()), skin.ink());
-        ui.text(0, 35, Component.translatable(d == RUN ? "gui.feedback.computer.is_running" : "gui.feedback.computer.stored"),
-                d == RUN ? skin.accent() : skin.dim());
+        ui.text(0, 35, Component.translatable("gui.feedback.computer.stored"), skin.dim());
         ui.text(0, 47, Component.translatable("gui.feedback.computer.memory_use"), skin.dim());
         ui.bar(0, 58, w, 5, text.length() / (float) io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX);
         if (editing)

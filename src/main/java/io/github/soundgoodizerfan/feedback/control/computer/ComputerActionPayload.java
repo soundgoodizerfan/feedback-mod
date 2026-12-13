@@ -16,7 +16,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 public record ComputerActionPayload(BlockPos pos, int action, int drive) implements CustomPacketPayload {
 
     /** {@code COPY_TO} carries {@code source + 8 * target} in {@code drive}; {@code ERASE} wipes the program on the drive. */
-    public static final int RUN = 0, STOP = 1, EDIT = 2, EJECT = 3, CLOSE_EDITOR = 4, COPY = 5, COPY_TO = 6, ERASE = 7, FAR_FLIP = 8;
+    public static final int RUN = 0, EDIT = 2, EJECT = 3, CLOSE_EDITOR = 4, COPY = 5, COPY_TO = 6, ERASE = 7, FAR_FLIP = 8;
 
     public static final Type<ComputerActionPayload> TYPE = new Type<>(Feedback.id("computer_action"));
 
@@ -39,7 +39,6 @@ public record ComputerActionPayload(BlockPos pos, int action, int drive) impleme
             ComputerBlockEntity computer = menu.getComputer();
             switch (payload.action()) {
                 case RUN -> computer.run(payload.drive(), player);
-                case STOP -> computer.stop(player);
                 case EDIT -> computer.edit(payload.drive(), player);
                 case EJECT -> computer.eject(payload.drive(), player);
                 case CLOSE_EDITOR -> computer.closeEditor(player);
