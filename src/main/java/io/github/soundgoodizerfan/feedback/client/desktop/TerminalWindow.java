@@ -36,6 +36,11 @@ final class TerminalWindow extends DesktopWindow {
     private static String pendingLine;
     private static List<String> pendingOptions = List.of();
     private List<io.github.soundgoodizerfan.feedback.control.feedtape.Runtime.Line> seenLines = List.of();
+    /** The editor, while one is open over the log, and what the server last said to it (taken up on the next tick). */
+    private Zepto zepto;
+    private static String[] pendingOpen;
+    private static boolean pendingWritable;
+    private static String pendingSaved;
 
     /** One row of output and its colour class: 0 ink, 1 dim, 2 warn. */
     private record Row(String text, int kind) {
@@ -57,6 +62,17 @@ final class TerminalWindow extends DesktopWindow {
         pendingOptions = options;
     }
 
+    /** The server's word of a file for {@code edit}: the editor opens on it. */
+    static void editOpened(String path, String text, boolean writable) {
+        pendingOpen = new String[] { path, text };
+        pendingWritable = writable;
+    }
+
+    /** The server's answer to a write from the editor: empty when it went through, else why not. */
+    static void editSaved(String failure) {
+        pendingSaved = failure;
+    }
+
     private void send(int op, String text) {
         PacketDistributor.sendToServer(new ComputerStashPayload(ctx.menu().getPos(), op, text));
     }
@@ -73,6 +89,18 @@ final class TerminalWindow extends DesktopWindow {
 
     @Override
     protected void tick() {
+        if (pendingOpen != null) {
+            String[] open = pendingOpen;
+            pendingOpen = null;
+            zepto = new Zepto(open[0], open[1], pendingWritable,
+                    text -> PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.control.computer.ComputerEditPayload(ctx.menu().getPos(), open[0], text)),
+                    () -> zepto = null);
+        }
+        if (pendingSaved != null) {
+            if (zepto != null)
+                zepto.saved(pendingSaved);
+            pendingSaved = null;
+        }
         if (pendingLine != null) {
             typed = pendingLine;
             cursor = typed.length();
@@ -121,6 +149,8 @@ final class TerminalWindow extends DesktopWindow {
 
     @Override
     protected boolean charTyped(char c, int modifiers) {
+        if (zepto != null)
+            return zepto.charTyped(c);
         if (c < 32 || c == 127)
             return false;
         insert(String.valueOf(c));
@@ -129,6 +159,8 @@ final class TerminalWindow extends DesktopWindow {
 
     @Override
     protected boolean keyPressed(int key, int scan, int modifiers) {
+        if (zepto != null)
+            return zepto.keyPressed(key, modifiers);
         boolean ctrl = (modifiers & 2) != 0;
         switch (key) {
             case 257, 335 -> submit();
@@ -224,6 +256,10 @@ final class TerminalWindow extends DesktopWindow {
     @Override
     protected void render(Ui ui, int mx, int my) {
         GuiSkin skin = ui.skin();
+        if (zepto != null) {
+            zepto.render(ui, skin);
+            return;
+        }
         ComputerBlockEntity computer = ctx.computer();
         var entries = computer == null ? List.<ComputerBlockEntity.LogEntry>of() : computer.logEntries();
         var lines = computer == null ? List.<io.github.soundgoodizerfan.feedback.control.feedtape.Runtime.Line>of() : computer.lines();

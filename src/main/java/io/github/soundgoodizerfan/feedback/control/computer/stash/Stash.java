@@ -29,7 +29,7 @@ public final class Stash {
     /** Every command, in the order {@code help} lists them. */
     public static final List<String> COMMANDS = List.of("ls", "cd", "pwd", "cat", "echo", "mv", "cp", "rm", "mkdir", "rmdir", "touch", "head", "tail",
             "wc", "grep", "find", "sort", "uniq", "cut", "tee", "xargs", "sed", "df", "du", "clear", "help", "man", "alias", "export", "watch",
-            "run", "every", "jobs", "kill");
+            "run", "every", "jobs", "kill", "monitor", "links", "eject", "install", "print", "erase", "set", "edit", "zepto");
 
     /** What {@code watch} may follow: commands that only look. */
     private static final Set<String> LOOKING = Set.of("ls", "pwd", "cat", "echo", "head", "tail", "wc", "grep", "find", "sort", "uniq", "cut", "df", "du", "sed");
@@ -340,6 +340,27 @@ public final class Stash {
 
     private String path(String p) {
         return StashFs.resolve(cwd, p);
+    }
+
+    /** The absolute path of {@code p} from the folder the session stands in. */
+    public String absolute(String p) {
+        return path(p);
+    }
+
+    private static int number(String s, String cmd) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            throw new StashFs.Err("usage", cmd);
+        }
+    }
+
+    /** A drive bay named a to d, or by its path /mnt/a. */
+    private int bayOf(String s) {
+        String t = s.startsWith("/mnt/") ? s.substring(5) : s;
+        if (t.length() != 1 || t.charAt(0) < 'a' || t.charAt(0) >= 'a' + host.bays())
+            throw new StashFs.Err("no_such", s);
+        return t.charAt(0) - 'a';
     }
 
     private static List<String> split(String text) {
@@ -670,6 +691,79 @@ public final class Stash {
                     throw new StashFs.Err("no_such_job", a.get(0));
             }
             case "every" -> every(a, out, fs);
+            case "monitor" -> {
+                int id = 0;
+                if (!a.isEmpty()) {
+                    id = number(a.get(0), cmd);
+                    host.monitorJob(id);
+                }
+                List<String> m = host.monitor(id);
+                if (m.isEmpty())
+                    throw new StashFs.Err("no_such_job", a.isEmpty() ? "" : a.get(0));
+                out.addAll(m);
+            }
+            case "links" -> {
+                if (a.isEmpty())
+                    out.addAll(host.links());
+                else if (a.size() == 3 && a.get(0).equals("rename")) {
+                    String why = host.renameLink(a.get(1), a.get(2));
+                    if (why != null)
+                        throw new StashFs.Err(why, a.get(1));
+                } else
+                    throw new StashFs.Err("usage", cmd);
+            }
+            case "eject" -> {
+                if (a.size() != 1)
+                    throw new StashFs.Err("usage", cmd);
+                String why = host.eject(bayOf(a.get(0)));
+                if (why != null)
+                    throw new StashFs.Err(why, a.get(0));
+            }
+            case "install" -> {
+                if (a.size() != 1)
+                    throw new StashFs.Err("usage", cmd);
+                int bay = bayOf(a.get(0));
+                var m = host.loadMedium(bay);
+                if (m == null || m.printed() == null || m.printed().kind() != ComputerFile.Kind.APP)
+                    throw new StashFs.Err("not_app", a.get(0));
+                String name = m.printed().name();
+                fs.copy("/mnt/" + (char) ('a' + bay) + "/" + name, "/" + name, false, true);
+            }
+            case "print" -> {
+                if (a.size() != 2)
+                    throw new StashFs.Err("usage", cmd);
+                String p = path(a.get(0));
+                StashFs.Stat st = fs.stat(p);
+                if (st == null || st.type() != 'p')
+                    throw new StashFs.Err("not_program", a.get(0));
+                int bay = bayOf(a.get(1));
+                var m = host.loadMedium(bay);
+                if (m == null)
+                    throw new StashFs.Err("no_such", a.get(1));
+                if (!host.saveMedium(bay, ComputerFiles.program(StashFs.base(p), fs.text(p)), m.files()))
+                    throw new StashFs.Err("medium_full", a.get(1));
+            }
+            case "erase" -> {
+                if (a.size() != 1)
+                    throw new StashFs.Err("usage", cmd);
+                int bay = bayOf(a.get(0));
+                var m = host.loadMedium(bay);
+                if (m == null)
+                    throw new StashFs.Err("no_such", a.get(0));
+                if (!host.saveMedium(bay, null, m.files()))
+                    throw new StashFs.Err("read_only", a.get(0));
+            }
+            case "set" -> {
+                if (a.isEmpty())
+                    host.settings().forEach((k, v) -> out.add(k + " " + v));
+                else if (a.size() == 2) {
+                    String why = host.set(a.get(0), a.get(1));
+                    if (why != null)
+                        throw new StashFs.Err(why, a.get(0));
+                } else
+                    throw new StashFs.Err("usage", cmd);
+            }
+            case "edit", "zepto" -> throw new StashFs.Err("edit_here", cmd);
             default -> throw new StashFs.Err("not_found", cmd);
         }
         return 0;

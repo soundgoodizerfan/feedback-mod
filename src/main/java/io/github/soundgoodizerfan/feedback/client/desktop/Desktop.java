@@ -838,7 +838,7 @@ public final class Desktop {
             }
             return true;
         }
-        if (win != null && ctrl && key == 87 && win.focused() == null) {
+        if (win != null && ctrl && key == 87 && !win.typing()) {
             close(win);
             return true;
         }

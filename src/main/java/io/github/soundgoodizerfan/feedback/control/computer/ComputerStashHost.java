@@ -142,6 +142,86 @@ final class ComputerStashHost implements StashHost {
     }
 
     @Override
+    public List<String> monitor(int job) {
+        ControllerCore core = computer.core();
+        var j = core.jobOrFirst(job);
+        if (j == null)
+            return List.of();
+        List<String> out = new ArrayList<>();
+        out.add("[" + j.id + "] " + j.name);
+        core.jobGlobals(j.id).forEach((k, v) -> out.add(k + " = " + v));
+        for (var l : core.jobLines(j.id))
+            out.add(io.github.soundgoodizerfan.feedback.control.controller.FeedtapeText.line(l).getString());
+        return out;
+    }
+
+    @Override
+    public void monitorJob(int job) {
+        computer.monitorJob = job;
+    }
+
+    @Override
+    public List<String> links() {
+        var names = computer.core().linkNames();
+        List<String> out = new ArrayList<>();
+        for (var ref : computer.getNodeLinks())
+            out.add(names.getOrDefault(ref, "?") + "  " + ref.pos().getX() + "," + ref.pos().getY() + "," + ref.pos().getZ());
+        java.util.Collections.sort(out);
+        return out;
+    }
+
+    @Override
+    @Nullable
+    public String renameLink(String from, String to) {
+        if (!LinkRenamePayload.valid(to) || to.isEmpty())
+            return "bad_name";
+        var names = computer.core().linkNames();
+        for (var ref : computer.getNodeLinks())
+            if (from.equals(names.get(ref)) && computer.getLevel() instanceof net.minecraft.server.level.ServerLevel level) {
+                io.github.soundgoodizerfan.feedback.control.data.DataLinkStore.rename(level, computer.getNodeRef(), ref, to);
+                return null;
+            }
+        return "no_such";
+    }
+
+    @Override
+    @Nullable
+    public String eject(int bay) {
+        return computer.stashEject(bay);
+    }
+
+    @Override
+    public Map<String, String> settings() {
+        ComputerSettings s = computer.settings();
+        Map<String, String> out = new java.util.LinkedHashMap<>();
+        out.put("phosphor", s.phosphor().name().toLowerCase(java.util.Locale.ROOT));
+        String[] flags = {"scanlines", "glow", "band", "boot"};
+        for (int i = 0; i < flags.length; i++)
+            out.put(flags[i], s.flag(i) ? "on" : "off");
+        return out;
+    }
+
+    @Override
+    @Nullable
+    public String set(String key, String value) {
+        ComputerSettings s = computer.settings();
+        if (key.equals("phosphor")) {
+            for (var p : ComputerSettings.Phosphor.values())
+                if (p.name().equalsIgnoreCase(value)) {
+                    computer.setSettings(s.with(p));
+                    return null;
+                }
+            return "bad_setting";
+        }
+        int bit = List.of("scanlines", "glow", "band", "boot").indexOf(key);
+        if (bit < 0 || !value.equals("on") && !value.equals("off"))
+            return "bad_setting";
+        if (s.flag(bit) != value.equals("on"))
+            computer.setSettings(s.toggled(bit));
+        return null;
+    }
+
+    @Override
     public long clock() {
         return computer.getLevel() == null ? 0 : computer.getLevel().getGameTime();
     }
