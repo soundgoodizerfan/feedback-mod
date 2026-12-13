@@ -1,0 +1,24 @@
+{
+  "title": "A tree of folders",
+  "subject": "minecraft:lectern",
+  "eureka": {
+    "kind": "crafted",
+    "item": "minecraft:lectern",
+    "threshold": 2,
+    "ink": 2
+  },
+  "goal": "EXPLODER",
+  "words": [
+    "EXPLODER",
+    "LECTERN",
+    "FOLDERS",
+    "BRANCHES",
+    "ROOTS",
+    "OPENING",
+    "PORTHOLE",
+    "TREES",
+    "LEAVES",
+    "FILES",
+    "NESTED"
+  ]
+}

@@ -76,7 +76,11 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         applyEffects();
         desktop = new Desktop(look);
         desktop.register(new DesktopApp("drive", Component.translatable("gui.feedback.computer.drives"), Glyph.DRIVE, false, () -> new DriveWindow(this)));
-        desktop.register(new DesktopApp("files", Component.translatable("gui.feedback.computer.files"), Glyph.FILES, true, () -> new FilesWindow(this)));
+        desktop.register(new DesktopApp("files", Component.translatable("gui.feedback.computer.files"), Glyph.FILES, true, () -> {
+            String manager = ComputerApps.active("files", id -> holds(menu, id));
+            return "commander".equals(manager) ? new FilesPanes(this, FilesPanes.Style.COMMANDER) : "exploder".equals(manager) ? new FilesPanes(this, FilesPanes.Style.EXPLODER)
+                    : "seeker".equals(manager) ? new FilesPanes(this, FilesPanes.Style.SEEKER) : new FilesWindow(this);
+        }));
         desktop.register(new DesktopApp("monitor", Component.translatable("gui.feedback.computer.monitor"), Glyph.MONITOR, true, () -> new MonitorWindow(this)));
         desktop.register(new DesktopApp("diagram", Component.translatable("gui.feedback.computer.diagram"), Glyph.DIAGRAM, true, () -> new DiagramWindow(this)));
         desktop.register(new DesktopApp("links", Component.translatable("gui.feedback.computer.links"), Glyph.LINKS, true, () -> new LinksWindow(this)));
@@ -665,7 +669,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             if (icon == INTERNAL)
                 desktop.open("files");
             else if (!menu.volume(icon).isEmpty() && !ComputerApps.isApp(menu.volume(icon))
-                    && desktop.window("files") instanceof FilesWindow files) {
+                    && desktop.window("files") instanceof FileBrowser files) {
                 desktop.open("files");
                 files.browse("/mnt/" + (char) ('a' + icon));
             } else {
@@ -737,6 +741,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     /** A Tab answer for the Terminal ({@code ComputerStashPayload.Completed}). */
     public static void dirListed(String path, java.util.List<String> rows) {
         FilesWindow.listed(path, rows);
+        FilesPanes.listed(path, rows);
     }
 
     public static void stashCompleted(String line, java.util.List<String> options) {

@@ -22,7 +22,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * the same stash lines the Terminal would ({@code run}, {@code edit}, {@code rm -r}), so what it may do is what the shell may do. The folder
  * is asked of the server again whenever it may have changed.
  */
-final class FilesWindow extends DesktopWindow {
+final class FilesWindow extends DesktopWindow implements FileBrowser {
 
     private static final int ROW = 12, REFRESH_TICKS = 20;
     private static final long DOUBLE_CLICK_MS = 350;
@@ -106,7 +106,8 @@ final class FilesWindow extends DesktopWindow {
     }
 
     /** Opens the window on {@code to}; used by the drive icons ({@code /mnt/a}). */
-    void browse(String to) {
+    @Override
+    public void browse(String to) {
         go(to);
     }
 

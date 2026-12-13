@@ -115,6 +115,12 @@ With a colour screen fitted, each of the four themed disks is drawn as the deskt
 
 Which of these runs is whichever disk is installed, the Desktop disk first, then KOBALD, KED Plaster, Honeycrisp and Portholez EXP. Their title-bar and start-button colours show only on a colour screen; without one every Desktop is two-tone and only the layout differs. An app disk is not a program medium: the Computer cannot edit, run or copy onto it, and a [Programmer](Programming.md) will not take it. In a Drive window an app disk shows that it runs while in a drive. The creative tab lists each app disk.
 
+Three **file manager disks** replace the Files window with a different way of seeing the same folders and doing the same things (open, run, edit, delete, drag a drive icon to browse it). They take effect when you open the Computer's screen, and the first installed in this order wins:
+
+- **Dusk Commander App Disk**: two panes side by side. Pick a file in one and press **Copy** or **Move** to send it to the folder shown in the other; double-click a folder to go in, or the `..` row to go up.
+- **Porthole'z Exploder App Disk**: a tree. Click a folder's `[+]` to open it in place under its parent and `[-]` to close it.
+- **Seeker App Disk**: columns. Each column lists the folder picked in the one before it; the last three show.
+
 Each app disk is researched at the [Research Table](Research_Table.md#apps): a blank Floppy Disk (no app, no program) plus the thing the app is about, won by breaking into a terminal.
 
 | About item | App disk |
@@ -128,7 +134,7 @@ Each app disk is researched at the [Research Table](Research_Table.md#apps): a b
 | Note Block | Arcade App Disk |
 | Paper | Blueprint App Disk |
 | Ender Pearl or Synthetic Pearl | Network App Disk |
-| Lectern | Desktop App Disk (and the KOBALD, KED Plaster, Honeycrisp and Portholez EXP Desktops, and the [Viz and Edmac editors](Stash.md#editor-disks-viz-and-edmac)) |
+| Lectern | Desktop App Disk (and the KOBALD, KED Plaster, Honeycrisp and Portholez EXP Desktops, the [Viz and Edmac editors](Stash.md#editor-disks-viz-and-edmac) and the file managers) |
 
 #### Built-in apps
 
