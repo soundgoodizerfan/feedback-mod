@@ -21,7 +21,7 @@ final class SettingsWindow extends DesktopWindow {
     private static final String[] FLAGS = {"scanlines", "glow", "band", "boot", "clock", "scope", "memory", "icons_right"};
 
     private final ComputerContext ctx;
-    private AbstractWidget phosphor, wallpaper;
+    private AbstractWidget phosphor, palette, wallpaper;
     private final AbstractWidget[] flags = new AbstractWidget[FLAGS.length];
 
     SettingsWindow(ComputerContext ctx) {
@@ -43,13 +43,19 @@ final class SettingsWindow extends DesktopWindow {
     protected void build(GuiSkin skin) {
         int w = contentW();
         boolean colour = ctx.colourScreen();
-        if (!colour)
+        if (colour)
+            palette = add(GuiStyle.tabs(skin, 0, 0, w, 14,
+                    List.of(Component.translatable("gui.feedback.computer.palette.theme"), Component.translatable("gui.feedback.computer.palette.swete"),
+                            Component.translatable("gui.feedback.computer.palette.mochat"), Component.translatable("gui.feedback.computer.palette.gruvebin")),
+                    () -> ctx.settings().palette().ordinal(),
+                    i -> ctx.change(ctx.settings().with(ComputerSettings.Palette.values()[i]))), 0, 10);
+        else
             phosphor = add(GuiStyle.tabs(skin, 0, 0, w, 14,
                 List.of(Component.translatable("gui.feedback.computer.phosphor.green"), Component.translatable("gui.feedback.computer.phosphor.amber"),
                         Component.translatable("gui.feedback.computer.phosphor.white"), Component.translatable("gui.feedback.computer.phosphor.blue")),
                 () -> ctx.settings().phosphor().ordinal(),
                 i -> ctx.change(ctx.settings().with(ComputerSettings.Phosphor.values()[i]))), 0, 10);
-        int wallY = colour ? 10 : 40;
+        int wallY = 40;
         wallpaper = add(GuiStyle.tabs(skin, 0, 0, w, 14,
                 List.of(Component.translatable("gui.feedback.computer.wallpaper.grid"), Component.translatable("gui.feedback.computer.wallpaper.scans"),
                         Component.translatable("gui.feedback.computer.wallpaper.circuit"), Component.translatable("gui.feedback.computer.wallpaper.horizon"),
@@ -59,7 +65,7 @@ final class SettingsWindow extends DesktopWindow {
         for (int i = colour ? 4 : 0; i < FLAGS.length; i++) {
             final int bit = i;
             int column = i % 2, row = i / 2;
-            int y = colour ? 40 + (row - 2) * 14 : (row < 2 ? 70 : 106) + (row % 2) * 14;
+            int y = colour ? 70 + (row - 2) * 14 : (row < 2 ? 70 : 106) + (row % 2) * 14;
             flags[i] = add(GuiStyle.checkbox(skin, Component.translatable("gui.feedback.computer.setting." + FLAGS[i]),
                     () -> ctx.settings().flag(bit), b -> ctx.change(ctx.settings().toggled(bit)), 0, 0, w / 2 - 4), column * (w / 2), y);
         }
@@ -69,10 +75,11 @@ final class SettingsWindow extends DesktopWindow {
     protected void render(Ui ui, int mx, int my) {
         GuiSkin skin = ui.skin();
         if (ctx.colourScreen()) {
-            ui.text(0, 0, Component.translatable("gui.feedback.computer.wallpaper"), skin.dim());
-            ui.text(0, 30, Component.translatable("gui.feedback.computer.desktop"), skin.dim());
-            ui.wrapped(0, 72, ui.w(), Component.translatable("gui.feedback.computer.icons_note"), skin.dim());
-            ui.wrapped(0, 96, ui.w(), Component.translatable("gui.feedback.computer.colour_note"), skin.dim());
+            ui.text(0, 0, Component.translatable("gui.feedback.computer.palette"), skin.dim());
+            ui.text(0, 30, Component.translatable("gui.feedback.computer.wallpaper"), skin.dim());
+            ui.text(0, 60, Component.translatable("gui.feedback.computer.desktop"), skin.dim());
+            ui.wrapped(0, 102, ui.w(), Component.translatable("gui.feedback.computer.icons_note"), skin.dim());
+            ui.wrapped(0, 122, ui.w(), Component.translatable("gui.feedback.computer.colour_note"), skin.dim());
             return;
         }
         ui.text(0, 0, Component.translatable("gui.feedback.computer.phosphor"), skin.dim());

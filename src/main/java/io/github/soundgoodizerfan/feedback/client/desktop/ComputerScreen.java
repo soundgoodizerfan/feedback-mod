@@ -167,7 +167,8 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
 
     /** The skin the Desktop draws in: its theme's colour skin on a Computer with a colour screen, else the phosphor the settings pick. */
     static GuiSkin skinFor(ComputerMenu menu, ComputerSettings settings) {
-        return colourOf(menu) ? DesktopTheme.of(ComputerApps.active("desktop", id -> holds(menu, id))).colour() : skinFor(settings);
+        return colourOf(menu) ? Palettes.skin(settings.palette(), DesktopTheme.of(ComputerApps.active("desktop", id -> holds(menu, id))).colour())
+                : skinFor(settings);
     }
 
     static GuiSkin skinFor(ComputerSettings settings) {
@@ -219,7 +220,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     public void change(ComputerSettings settings) {
         if (settings.equals(local))
             return;
-        boolean recolour = settings.phosphor() != local.phosphor();
+        boolean recolour = settings.phosphor() != local.phosphor() || settings.palette() != local.palette();
         local = settings;
         applyEffects();
         rebuild |= recolour;
