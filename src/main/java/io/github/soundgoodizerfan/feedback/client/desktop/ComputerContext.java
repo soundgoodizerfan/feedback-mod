@@ -18,6 +18,11 @@ interface ComputerContext extends TermContext {
         return false;
     }
 
+    /** Whether the running Desktop disk brings a wallpaper of its own, offered after the usual ones (needs a colour screen). */
+    default boolean themeWallpaper() {
+        return false;
+    }
+
     /** The drive icon last opened (0 to 3). */
     int drive();
 

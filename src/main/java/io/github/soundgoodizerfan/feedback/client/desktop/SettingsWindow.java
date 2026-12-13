@@ -45,7 +45,7 @@ final class SettingsWindow extends DesktopWindow {
         boolean colour = ctx.colourScreen();
         if (colour)
             palette = add(GuiStyle.tabs(skin, 0, 0, w, 14,
-                    List.of(Component.translatable("gui.feedback.computer.palette.theme"), Component.translatable("gui.feedback.computer.palette.swete"),
+                    List.of(Component.translatable("gui.feedback.computer.palette.theme"), Component.translatable("gui.feedback.computer.palette.swede"),
                             Component.translatable("gui.feedback.computer.palette.mochat"), Component.translatable("gui.feedback.computer.palette.gruvebin")),
                     () -> ctx.settings().palette().ordinal(),
                     i -> ctx.change(ctx.settings().with(ComputerSettings.Palette.values()[i]))), 0, 10);
@@ -56,10 +56,12 @@ final class SettingsWindow extends DesktopWindow {
                 () -> ctx.settings().phosphor().ordinal(),
                 i -> ctx.change(ctx.settings().with(ComputerSettings.Phosphor.values()[i]))), 0, 10);
         int wallY = 40;
-        wallpaper = add(GuiStyle.tabs(skin, 0, 0, w, 14,
-                List.of(Component.translatable("gui.feedback.computer.wallpaper.grid"), Component.translatable("gui.feedback.computer.wallpaper.scans"),
-                        Component.translatable("gui.feedback.computer.wallpaper.circuit"), Component.translatable("gui.feedback.computer.wallpaper.horizon"),
-                        Component.translatable("gui.feedback.computer.wallpaper.blank")),
+        java.util.List<Component> wallpapers = new java.util.ArrayList<>(List.of(Component.translatable("gui.feedback.computer.wallpaper.grid"),
+                Component.translatable("gui.feedback.computer.wallpaper.scans"), Component.translatable("gui.feedback.computer.wallpaper.circuit"),
+                Component.translatable("gui.feedback.computer.wallpaper.horizon"), Component.translatable("gui.feedback.computer.wallpaper.blank")));
+        if (ctx.themeWallpaper())
+            wallpapers.add(Component.translatable("gui.feedback.computer.wallpaper.bliss"));
+        wallpaper = add(GuiStyle.tabs(skin, 0, 0, w, 14, wallpapers,
                 () -> ctx.settings().wallpaper().ordinal(),
                 i -> ctx.change(ctx.settings().with(ComputerSettings.Wallpaper.values()[i]))), 0, wallY);
         for (int i = colour ? 4 : 0; i < FLAGS.length; i++) {

@@ -151,6 +151,15 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     @Override
+    public boolean themeWallpaper() {
+        return blissWallpaper();
+    }
+
+    private boolean blissWallpaper() {
+        return theme.bliss() && colourOf(menu);
+    }
+
+    @Override
     public boolean colourScreen() {
         return colourOf(menu);
     }
@@ -247,7 +256,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         }
         desktop.theme(theme);
         boolean right = menu.iconX() == ComputerMenu.ICON_X_RIGHT;
-        desktop.area(leftPos + 8, topPos + deskTop + 2, W - 16, deskBottom - deskTop - 4);
+        desktop.area(leftPos + 8, topPos + deskTop + 2, W - 16, deskBottom - deskTop - 4 - (theme.dock() ? Desktop.DOCK_H : 0));
         desktop.spawn(right ? 0 : ICONS_W - 8);
         desktop.bar(leftPos + 4, topPos + barY, W - 8, BAR);
         desktop.rebuild(look);
@@ -331,7 +340,9 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     private void drawWallpaper(GuiGraphics g) {
         int x = leftPos + 6, y = topPos + deskTop, w = imageWidth - 12, h = deskBottom - deskTop;
         look.inset(g, x, y, w, h);
-        switch (local.wallpaper()) {
+        ComputerSettings.Wallpaper wallpaper = local.wallpaper() == ComputerSettings.Wallpaper.BLISS && !blissWallpaper() ? ComputerSettings.Wallpaper.GRID : local.wallpaper();
+        switch (wallpaper) {
+            case BLISS -> drawBliss(g, x + 1, y + 1, w - 2, h - 2);
             case GRID -> {
                 int dot = fade(look.ink(), 0x22);
                 for (int gx = x + 6, i = 0; gx < x + w - 3; gx += 12, i++)
@@ -348,6 +359,25 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             case HORIZON -> drawHorizon(g, x, y, w, h);
             case BLANK -> {
             }
+        }
+    }
+
+    /** A sky over two rolling green hills with a few clouds, drawn from fills. */
+    private void drawBliss(GuiGraphics g, int x, int y, int w, int h) {
+        int horizon = y + h * 62 / 100;
+        g.fillGradient(x, y, x + w, horizon + 6, 0xFF2F6FD6, 0xFFBFE0FF);
+        for (int[] cloud : new int[][] {{12, 14, 46}, {58, 26, 34}, {75, 10, 40}, {30, 34, 28}}) {
+            int cx = x + w * cloud[0] / 100, cy = y + h * cloud[1] / 100 / 2 + 6, cw = cloud[2];
+            g.fill(cx, cy + 3, cx + cw, cy + 8, 0xB0FFFFFF);
+            g.fill(cx + 6, cy, cx + cw - 8, cy + 6, 0xC8FFFFFF);
+            g.fill(cx + cw / 3, cy - 3, cx + cw * 2 / 3, cy + 3, 0xD8FFFFFF);
+        }
+        for (int i = 0; i < w; i++) {
+            double far = Math.sin(i / (double) w * Math.PI * 1.4 + 0.6) * h * 0.06;
+            double near = Math.sin(i / (double) w * Math.PI * 1.1 + 2.4) * h * 0.09;
+            int farTop = (int) (horizon - far), nearTop = (int) (horizon + h * 0.12 - near);
+            g.fillGradient(x + i, farTop, x + i + 1, y + h, 0xFF4F9A2A, 0xFF2F6E1C);
+            g.fillGradient(x + i, nearTop, x + i + 1, y + h, 0xFF78C13E, 0xFF3C8B22);
         }
     }
 
