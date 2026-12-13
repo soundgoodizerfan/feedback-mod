@@ -38,6 +38,8 @@ final class TerminalWindow extends DesktopWindow {
     private List<io.github.soundgoodizerfan.feedback.control.feedtape.Runtime.Line> seenLines = List.of();
     /** The editor, while one is open over the log, and what the server last said to it (taken up on the next tick). */
     private Zepto zepto;
+    /** The first word of the last line sent: which editor command asked for the file ({@code edit} takes whichever is installed). */
+    private String wanted = "edit";
     private static String[] pendingOpen;
     private static boolean pendingWritable;
     private static String pendingSaved;
@@ -92,7 +94,8 @@ final class TerminalWindow extends DesktopWindow {
         if (pendingOpen != null) {
             String[] open = pendingOpen;
             pendingOpen = null;
-            String editor = io.github.soundgoodizerfan.feedback.control.computer.ComputerApps.active("editor", id -> ComputerScreen.holds(ctx.menu(), id));
+            String editor = "zepto".equals(wanted) ? "zepto" : "viz".equals(wanted) || "edmac".equals(wanted) ? wanted
+                    : io.github.soundgoodizerfan.feedback.control.computer.ComputerApps.active("editor", id -> ComputerScreen.holds(ctx.menu(), id));
             var save = (java.util.function.Consumer<String>) text -> PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.control.computer.ComputerEditPayload(ctx.menu().getPos(), open[0], text));
             var run = (java.util.function.Consumer<String>) line -> send(ComputerStashPayload.RUN, line);
             var fn = (java.util.function.Consumer<String>) text -> PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.control.programmer.ProgrammerActionPayload(
@@ -126,6 +129,7 @@ final class TerminalWindow extends DesktopWindow {
             HISTORY.remove(0);
         historyAt = -1;
         local = List.of();
+        wanted = line.strip().split("\\s+", 2)[0];
         send(ComputerStashPayload.RUN, line);
         typed = "";
         cursor = 0;

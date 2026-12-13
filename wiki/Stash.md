@@ -38,7 +38,7 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 | `eject` `install` `print` `erase` | Hand the medium in a bay (`eject a`) to yourself; install the app on a bay's disk onto the internal disk, leaving the disk blank; print a program file onto a medium (`print FILE a`); erase a medium (`erase a`) |
 | `calc` | Work out an expression with `+ - * / ^` and brackets, as the Calculator app does (`calc 2*(3+4)`); needs the Calculator app disk in a bay or installed |
 | `convert` | `convert 3 ingot nugget` converts an amount between the mod's units; with one unit it lists the rest of its group. Metal: `block` `ingot` `nugget` `molten` (Qu); volume: `bucket` `ingot_melt` `mb`; time: `day` `minute` `second` `tick`. Needs the Converter app disk |
-| `edit` `zepto` | Open a file in the zepto editor; a new name starts an empty file |
+| `edit` `zepto` `viz` `edmac` | Open a file in the editor; a new name starts an empty file. `edit` uses viz or edmac when their disk is installed, `zepto` always opens zepto, `viz` and `edmac` need their disk |
 | `set` | Show or change the screen settings |
 | `clear` `help` `man` | Empty the Terminal, list commands, explain one |
 
@@ -79,7 +79,7 @@ A Computer runs up to 4 jobs at once. Each has its own memory and the work each 
 
 ### Editor disks: viz and edmac
 
-Two app disks swap `edit` over to a different editor (researched at the [Research Table](Research_Table.md#apps) with a Lectern, like the Desktop disks). If both are installed, viz wins. The same files, and the same Print, Erase and Function-card jobs, work in each.
+Two app disks swap `edit` over to a different editor, and add a command of their own (`viz FILE`, `edmac FILE`) (researched at the [Research Table](Research_Table.md#apps) with a Lectern, like the Desktop disks). If both are installed, viz wins. The same files, and the same Print, Erase and Function-card jobs, work in each.
 
 - **Viz Editor App Disk**: a modal editor. It opens in Normal mode, where keys are commands: `h j k l` move, `w` and `b` jump words, `0` and `$` go to the line ends, `gg` and `G` to the file ends, `x` deletes a character, `dd` cuts a line, `yy` copies it, `p` and `P` put it back, `i a I A o O` start inserting, `/` searches and `n` repeats, `ZZ` writes and leaves. **Esc** leaves Insert mode. A colon opens a command line: `:w`, `:q`, `:q!`, `:wq`, `:print a`, `:erase a`, `:func`.
 - **Edmac Editor App Disk**: always inserting, every command a Ctrl chord. **Ctrl+F B N P** move, **Ctrl+A** and **Ctrl+E** go to the line ends, **Ctrl+V** pages down, **Ctrl+D** deletes a character, **Ctrl+K** kills the rest of the line and **Ctrl+Y** yanks it back, **Ctrl+S** searches and **Ctrl+G** cancels. **Ctrl+X** starts a chord: **Ctrl+X Ctrl+S** writes, **Ctrl+X Ctrl+C** leaves, **Ctrl+X** then `p` prints to a bay, `e` erases a bay and `f` saves a function.

@@ -49,7 +49,7 @@ public record ComputerStashPayload(BlockPos pos, int op, String text) implements
                     String t = payload.text().strip();
                     int sp = t.indexOf(' ');
                     String word = sp < 0 ? t : t.substring(0, sp);
-                    if (word.equals("edit") || word.equals("zepto"))
+                    if (word.equals("edit") || word.equals("zepto") || (word.equals("viz") || word.equals("edmac")) && computer.holdsApp(word))
                         computer.stashEdit(player, sp < 0 ? "" : t.substring(sp + 1).strip());
                     else
                         computer.stashLine(player, payload.text());
