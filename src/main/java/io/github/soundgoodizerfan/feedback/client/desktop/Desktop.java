@@ -582,7 +582,54 @@ public final class Desktop {
         return out;
     }
 
+    /** The Desktop is drawn as the product it imitates: its theme asks for it and a colour screen can show it. */
+    private boolean real() {
+        return theme.real() && skin.colour();
+    }
+
+    /** A rounded window with a shadow, a plain title strip and the three lights at the top left (red closes, yellow tucks away, green fills). */
+    private void drawRealWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
+        Gfx.shadow(g, win.x, win.y, win.w, win.h, 4, focus ? 7 : 4, focus ? 70 : 40);
+        Gfx.roundRect(g, win.x, win.y, win.w, win.h, 4, skin.plate());
+        Gfx.roundGradient(g, win.x, win.y, win.w, DesktopWindow.TITLE + 1, 4, Gfx.lerp(skin.plate(), 0xFFFFFFFF, 0.55f), skin.plate());
+        g.fill(win.x, win.y + DesktopWindow.TITLE + 1, win.x + win.w, win.y + DesktopWindow.TITLE + 2, Gfx.alpha(skin.trim(), 0xA0));
+        Gfx.roundOutline(g, win.x, win.y, win.w, win.h, 4, Gfx.alpha(skin.trim(), focus ? 0xFF : 0xA0));
+        var font = ui.font();
+        Chrome c = chrome.get(win);
+        int[] lights = {focus ? 0xFFFF5F57 : 0xFFD0D0D5, focus ? 0xFFFEBC2E : 0xFFD0D0D5, focus ? 0xFF28C840 : 0xFFD0D0D5};
+        Button[] ring = {c.close, c.min, win.resizable ? c.max : null};
+        for (int i = 0; i < 3; i++) {
+            if (ring[i] == null)
+                continue;
+            int lx = win.x + 6 + i * 10;
+            ring[i].setWidth(9);
+            ring[i].setHeight(9);
+            ring[i].setPosition(lx - 1, win.y + 3);
+            Gfx.disc(g, lx + 3, win.y + 7, 3, Gfx.lerp(lights[i], 0xFF000000, 0.12f));
+            Gfx.disc(g, lx + 3, win.y + 7, 2, lights[i]);
+        }
+        c.full.setPosition(-1000, -1000);
+        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 70);
+        g.drawString(font, title, win.x + (win.w - font.width(title)) / 2, win.y + 5, focus ? skin.ink() : skin.dim(), false);
+        int cx = contentX(win), cy = contentY(win), cw = win.contentW(), ch = win.contentH();
+        g.enableScissor(cx, cy, cx + cw, cy + ch);
+        ui.begin(g, skin, cx, cy, cw, ch);
+        win.render(ui, mx - cx, my - cy);
+        win.positionWidgets(cx, cy);
+        win.renderWidgets(g, mx, my, partial);
+        g.disableScissor();
+    }
+
     private void drawWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
+        if (real()) {
+            drawRealWindow(g, win, mx, my, partial, focus);
+            return;
+        }
+        Chrome plain = chrome.get(win);
+        for (Button b : new Button[]{plain.min, plain.max, plain.full, plain.close}) {
+            b.setWidth(12);
+            b.setHeight(11);
+        }
         skin.panel(g, win.x, win.y, win.w, win.h);
         skin.plaque(g, win.x + 3, win.y + 3, win.w - 6, DesktopWindow.TITLE - 3);
         boolean blue = skin.colour() && theme.titleFrom() != 0;
@@ -645,6 +692,22 @@ public final class Desktop {
     }
 
     private void drawBar(GuiGraphics g, int mx, int my, float partial, DesktopWindow focus) {
+        if (real()) {
+            g.fill(barX, barY, barX + barW, barY + barH, Gfx.alpha(Gfx.lerp(skin.plate(), 0xFFFFFFFF, 0.5f), 0xD8));
+            g.fill(barX, barY + barH - 1, barX + barW, barY + barH, Gfx.alpha(skin.trim(), 0xC0));
+            launcher.setPosition(barX + BAR_PAD, barY + 3);
+            boolean hot = menuOpen || launcher.isMouseOver(mx, my);
+            if (hot)
+                Gfx.roundRect(g, barX + BAR_PAD, barY + 3, LAUNCHER_W, 14, 3, Gfx.alpha(skin.accent(), 0x40));
+            String label = Component.translatable("gui.feedback.desktop.menu").getString();
+            g.drawString(ui.font(), label, barX + BAR_PAD + (LAUNCHER_W - ui.font().width(label)) / 2, barY + 6, skin.ink(), false);
+            int w = tray == null ? 0 : tray.width();
+            int edge = barX + barW - BAR_PAD - SNAP - 4;
+            if (tray != null)
+                tray.paint(g, edge - w, barY, w, barH);
+            showDesktop.setPosition(barX + barW - BAR_PAD - SNAP, barY + 3);
+            return;
+        }
         if (theme.translucent() && skin.colour()) {
             g.fill(barX, barY, barX + barW, barY + barH, (skin.trim() & 0x00FFFFFF) | 0xB0000000);
             g.fill(barX, theme.barTop() ? barY + barH - 1 : barY, barX + barW, theme.barTop() ? barY + barH : barY + 1, skin.accent());
@@ -718,8 +781,37 @@ public final class Desktop {
             open(id);
     }
 
+    /** A floating translucent shelf of rounded app tiles, each a hue gradient with its glyph in white, and a dot under the ones that are open. */
+    private void drawRealDock(GuiGraphics g, int mx, int my, int x, int y) {
+        Gfx.shadow(g, x, y, dockW(), 18, 5, 4, 50);
+        Gfx.roundRect(g, x, y, dockW(), 18, 5, Gfx.alpha(0xFFFFFFFF, 0xB8));
+        Gfx.roundOutline(g, x, y, dockW(), 18, 5, Gfx.alpha(0xFFFFFFFF, 0xE0));
+        int i = 0;
+        for (String id : allMenuIds()) {
+            int cx = x + 4 + i * DOCK_CELL;
+            boolean hover = mx >= cx && mx < cx + DOCK_CELL && my >= y && my < y + 18;
+            Glyph glyph = apps.get(id).glyph();
+            int hue = skin.hue(glyph.ordinal());
+            int lift = hover ? 1 : 0;
+            Gfx.roundGradient(g, cx + 3, y + 1 - lift, 14, 14, 3, Gfx.lerp(hue, 0xFFFFFFFF, hover ? 0.4f : 0.25f), Gfx.lerp(hue, 0xFF000000, 0.18f));
+            g.pose().pushPose();
+            g.pose().translate(cx + 5, y + 3 - lift, 0);
+            g.pose().scale(1.25f, 1.25f, 1);
+            glyph.draw(g, 0, 0, 0xFFFFFFFF);
+            g.pose().popPose();
+            DesktopWindow win = byId.get(id);
+            if (win != null && win.open)
+                g.fill(cx + 9, y + 16, cx + 11, y + 17, win.minimised ? skin.dim() : skin.ink());
+            i++;
+        }
+    }
+
     private void drawDock(GuiGraphics g, int mx, int my) {
         int x = dockX(), y = dockY();
+        if (real()) {
+            drawRealDock(g, mx, my, x, y);
+            return;
+        }
         if (skin.colour())
             g.fill(x, y, x + dockW(), y + 18, (skin.trim() & 0x00FFFFFF) | 0xC8000000);
         else
