@@ -115,9 +115,11 @@ public final class SuitLooksLayer extends RenderLayer<AbstractClientPlayer, Play
         items.renderItem(player, gun, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, false, pose, buffer, light);
         pose.popPose();
         // debug (mounted gun look): each mount kind drawn for a wearer, once
-        String line = player.getName().getString() + " kind " + kind + " " + gun.getItem();
-        if (logged.size() < 100 && logged.add(line))
-            Feedback.LOGGER.info("Mounted gun drawn: {}", line);
+        if (logged.size() < 100) {
+            String line = player.getName().getString() + " kind " + kind + " " + gun.getItem();
+            if (logged.add(line))
+                Feedback.LOGGER.info("Mounted gun drawn: {}", line);
+        }
     }
 
     @EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)

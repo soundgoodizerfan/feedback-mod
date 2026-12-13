@@ -110,6 +110,36 @@ public final class GearModels {
 
         final int generation = GearGeo.generation();
 
+        // What the last set() was made from, so an unchanged piece is not set up again every frame. The model is one shared object per
+        // layer: another wearer or piece changes the build or slot and so redoes it. A modular stack's component instance changes with any edit.
+        private GearBuild lastDesign;
+        private EquipmentSlot lastSlot;
+        private int lastData = -1;
+        /** Whether the last set() read the wearer's bracer toggle, and what it read. */
+        private boolean bracerRead, bracerValue;
+        /** Whether the last set() read the chest's suit state and charge (for the lit looks), and what it read. */
+        private boolean litRead, litPowered, litCut;
+        private int litToggles;
+        private int rebuilds;
+
+        private boolean bracer(LivingEntity wearer) {
+            bracerRead = true;
+            return bracerValue = bracerShown(wearer);
+        }
+
+        /** Whether what the last set() read off the wearer still reads the same. */
+        private boolean wearerUnchanged(LivingEntity wearer) {
+            if (bracerRead && bracerShown(wearer) != bracerValue)
+                return false;
+            if (litRead) {
+                ItemStack chest = wearer.getItemBySlot(EquipmentSlot.CHEST);
+                var state = io.github.soundgoodizerfan.feedback.suit.ExoSuit.state(chest);
+                return state.toggles() == litToggles && state.cut() == litCut
+                        && (!state.cut() && io.github.soundgoodizerfan.feedback.suit.ExoSuit.chargeShare(chest) > 0f) == litPowered;
+            }
+            return true;
+        }
+
         Gear(ModelPart root) {
             super(root);
             for (GearGeo.Extra e : GearGeo.extras().values())
@@ -133,8 +163,23 @@ public final class GearModels {
         }
 
         void set(ItemStack stack, EquipmentSlot slot, LivingEntity wearer) {
-            String slotName = slotName(slot);
             GearBuild design = ModularStacks.build(stack);
+            if (design != null && design == lastDesign && slot == lastSlot && lastData == GearData.generation() && wearerUnchanged(wearer)) {
+                pass = EVERY_CUBE;
+                return;
+            }
+            bracerRead = false;
+            litRead = false;
+            if (++rebuilds % 200 == 0)
+                Feedback.LOGGER.debug("Worn armour model set up {} times ({})", rebuilds, slot);
+            setUp(stack, slot, wearer, design);
+            lastDesign = design;
+            lastSlot = slot;
+            lastData = GearData.generation();
+        }
+
+        private void setUp(ItemStack stack, EquipmentSlot slot, LivingEntity wearer, GearBuild design) {
+            String slotName = slotName(slot);
             var type = design == null ? null : GearData.known().types().get(design.type());
             // the wearing socket: "plate" on plain armour, "frame" on an exo piece
             GearBuild.Fill plate = design == null || type == null ? null : design.fill(type.wearing());
@@ -154,7 +199,7 @@ public final class GearModels {
                     }
                 }
             // a bracer worn with its render toggle on covers the forearm, so the chest's vambraces step aside (user 2026-12-08)
-            if (slot == EquipmentSlot.CHEST && on.stream().anyMatch(n -> n.contains(VAMBRACE)) && bracerShown(wearer)) {
+            if (slot == EquipmentSlot.CHEST && on.stream().anyMatch(n -> n.contains(VAMBRACE)) && bracer(wearer)) {
                 on = on.stream().filter(n -> !n.contains(VAMBRACE)).toList();
                 if (logged.size() < 400 && logged.add("vambraces hidden " + wearer.getStringUUID() + " " + variant))
                     Feedback.LOGGER.info("Worn armour: {} vambraces hidden under a shown bracer ({})", variant, wearer.getName().getString());
@@ -206,11 +251,13 @@ public final class GearModels {
                 suit = suitColour;
             if (design.type().getPath().startsWith("exo_"))
                 looks(design, type, slotName, wearer);
-            String look = slotName + " variant=" + variant + " plate=" + on + " fitted=" + fitted.keySet()
-                    + " suit=" + Integer.toHexString(suit) + " glass=" + on.stream().filter(GearGeo::glass).toList() + " studs=" + Integer.toHexString(studs) + " accent=" + Integer.toHexString(accent) + " shell=" + shell
-                    + " scales=" + scales.values().stream().map(java.util.Arrays::toString).toList();
-            if (logged.size() < 200 && logged.add(look))
-                Feedback.LOGGER.info("Worn armour: {}", look);
+            if (logged.size() < 200) {
+                String look = slotName + " variant=" + variant + " plate=" + on + " fitted=" + fitted.keySet()
+                        + " suit=" + Integer.toHexString(suit) + " glass=" + on.stream().filter(GearGeo::glass).toList() + " studs=" + Integer.toHexString(studs) + " accent=" + Integer.toHexString(accent) + " shell=" + shell
+                        + " scales=" + scales.values().stream().map(java.util.Arrays::toString).toList();
+                if (logged.add(look))
+                    Feedback.LOGGER.info("Worn armour: {}", look);
+            }
         }
 
         /**
@@ -224,7 +271,7 @@ public final class GearModels {
                 String roleName = entry.getKey();
                 if (!roleName.startsWith("upgrade")) {
                     // an exo bracer steps aside under a shown bracer curio, as the frame's vambraces do
-                    if (roleName.equals(EXO_BRACER) && bracerShown(wearer))
+                    if (roleName.equals(EXO_BRACER) && bracer(wearer))
                         continue;
                     // a plain part or addon draws under its role, a shaped one also under its shape, a banded axis under its band (a crest's height)
                     int colour = 0xFF000000 | MaterialColors.of(part);
@@ -277,6 +324,10 @@ public final class GearModels {
             ItemStack chest = wearer.getItemBySlot(EquipmentSlot.CHEST);
             var state = io.github.soundgoodizerfan.feedback.suit.ExoSuit.state(chest);
             boolean powered = !state.cut() && io.github.soundgoodizerfan.feedback.suit.ExoSuit.chargeShare(chest) > 0f;
+            litRead = true;
+            litToggles = state.toggles();
+            litCut = state.cut();
+            litPowered = powered;
             for (String n : looks.keySet()) {
                 GearGeo.Glow g = GearGeo.glow(n);
                 if (g == null || !powered)
@@ -538,11 +589,6 @@ public final class GearModels {
             out = gear.sheet();
         else
             out = layer.contains("/" + FModular.ARMOUR_SHELL_LAYER + "_layer_") ? gear.shell : null;
-        // debug (trim lost on a helmet worn with a chestplate): which texture each piece's layer drew from
-        String line = (stack.getItem() instanceof ArmorItem a ? a.getEquipmentSlot().getName() : "?") + " " + layer + " -> " + out
-                + " pass=" + gear.pass + " accent=" + Integer.toHexString(gear.accent) + " pattern=" + gear.pattern + " shell=" + gear.shell;
-        if (logged.size() < 400 && logged.add(line))
-            Feedback.LOGGER.info("Worn layer: {}", line);
         return out;
     }
 
@@ -576,11 +622,6 @@ public final class GearModels {
             };
             // A tint of 0 skips the layer, so the passes after a skipped last layer cover everything.
             gear.pass = colour == 0 ? EVERY_CUBE : layerIdx;
-            // debug (trim lost on a helmet worn with a chestplate): each piece's layer tints, 0 skips the layer
-            String line = (stack.getItem() instanceof ArmorItem a ? a.getEquipmentSlot().getName() : "?") + " layer " + layerIdx + " tint=" + Integer.toHexString(colour)
-                    + " bare=" + gear.bare + " shell=" + gear.shell + " sheet=" + gear.sheet();
-            if (logged.size() < 400 && logged.add(line))
-                Feedback.LOGGER.info("Worn tint: {}", line);
             return colour;
         }
 
