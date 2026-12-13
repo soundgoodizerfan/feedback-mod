@@ -22,10 +22,10 @@ import org.jetbrains.annotations.Nullable;
  */
 public class ComputerDriveMenu extends AbstractContainerMenu {
 
-    public static final int WIDTH = 176, HEIGHT = 168;
-    /** Where the bays sit, left to right, then the circuit slot after a gap. */
-    public static final int BAY_X = 20, BAY_Y = 24, BAY_STEP = 26, CIRCUIT_X = 20 + 4 * 26 + 8;
-    public static final int INVENTORY_Y = 86, HOTBAR_Y = 144;
+    public static final int WIDTH = 176, HEIGHT = 192;
+    /** Where the bays' slots sit, a column down the right of the case front beside their drive faces, then the circuit slot under them. */
+    public static final int BAY_X = 150, BAY_Y = 8, BAY_STEP = 20, CIRCUIT_X = 150, CIRCUIT_Y = 90;
+    public static final int INVENTORY_Y = 114, HOTBAR_Y = 172;
 
     private final BlockPos pos;
     @Nullable
@@ -42,14 +42,14 @@ public class ComputerDriveMenu extends AbstractContainerMenu {
         this.computer = computer;
         this.bays = computer != null ? computer.bays() : new SimpleContainer(ComputerBays.SIZE);
         for (int i = 0; i < ComputerBays.SIZE; i++)
-            addSlot(new Slot(bays, i, BAY_X + i * BAY_STEP, BAY_Y) {
+            addSlot(new Slot(bays, i, BAY_X, BAY_Y + i * BAY_STEP) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return bays.canPlaceItem(0, stack);
                 }
             });
         if (computer != null && computer.core().hasCircuitSlot() && !computer.core().circuitBuiltIn())
-            addSlot(new CircuitSlot(computer.core(), CIRCUIT_X, BAY_Y));
+            addSlot(new CircuitSlot(computer.core(), CIRCUIT_X, CIRCUIT_Y));
         for (int row = 0; row < 3; row++)
             for (int column = 0; column < 9; column++)
                 addSlot(new Slot(inventory, 9 + row * 9 + column, 8 + column * 18, INVENTORY_Y + row * 18));
