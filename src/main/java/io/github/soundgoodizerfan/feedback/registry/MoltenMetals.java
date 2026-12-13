@@ -73,7 +73,7 @@ public final class MoltenMetals {
                 continue;
             String name = "molten_" + id;
             boolean cool = LIQUID_AT_AMBIENT.contains(id);
-            DeferredHolder<FluidType, FluidType> type = TYPES.register(name, () -> new FluidType(FluidType.Properties.create()
+            DeferredHolder<FluidType, FluidType> type = TYPES.register(name, () -> new BucketedFluidType(FluidType.Properties.create()
                     .descriptionId("fluid.feedback." + name)
                     .lightLevel(cool ? 0 : 15)
                     .density(cool ? 13530 : 7000)

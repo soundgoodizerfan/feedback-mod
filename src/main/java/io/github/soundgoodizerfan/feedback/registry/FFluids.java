@@ -406,5 +406,6 @@ public final class FFluids {
         FMoltenBlocks.register(modBus);
         DyeFluids.register(modBus);
         Liquors.register(modBus);
+        FluidBuckets.register(modBus);
     }
 }

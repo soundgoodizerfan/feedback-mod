@@ -6,6 +6,7 @@ Molten metal, glass and slag exist as blocks in the world. They come from a brea
 
 - A smeltery whose wall gives way pours its melt out of the hole.
 - A **Copper Bucket** set down on a block places a source of the melt it holds, and a copper bucket used on a source scoops it back up.
+- A **Bucket of** a molten metal ([Fluid buckets](Copper.md#fluid-buckets)) sets down a source of that metal.
 
 ## What it does
 

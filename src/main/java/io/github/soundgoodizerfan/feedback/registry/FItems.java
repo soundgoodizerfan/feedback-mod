@@ -218,6 +218,9 @@ public class FItems {
     /** One bucket for any fluid: copper, 1000 mB, contents in a component. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.CopperBucketItem> COPPER_BUCKET = ITEMS.register("copper_bucket",
             () -> new io.github.soundgoodizerfan.feedback.item.CopperBucketItem(new net.minecraft.world.item.Item.Properties()));
+    /** The same bucket in fired brick: any fluid, 1000 mB; ceramic, so it is the early bucket before copper. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.CopperBucketItem> BRICK_BUCKET = ITEMS.register("brick_bucket",
+            () -> new io.github.soundgoodizerfan.feedback.item.CopperBucketItem(new net.minecraft.world.item.Item.Properties()));
     /** What a thresher leaves of a grain plant: the stem and the husk (materials {@code straw} and {@code chaff}). */
     public static final DeferredItem<Item> STRAW = ITEMS.registerSimpleItem("straw");
     public static final DeferredItem<Item> CHAFF = ITEMS.registerSimpleItem("chaff");

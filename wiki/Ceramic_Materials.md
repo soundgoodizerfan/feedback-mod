@@ -25,3 +25,11 @@ The [Synthetic Pearl](Synthetic_Pearl.md) has its own page.
 ## Alumina
 
 A **Sintered Alumina Tile** is alumina powder pressed in the [Mechanical Press](Mechanical_Press.md#pressing-powder) into an **Alumina Green Compact**, then sintered at 1450 to 1650 Tu in air; a compact that goes wrong comes out as a **Porous Sinter**. Alumina also comes as an **Alumina Slug**, its pressed form.
+
+## Brick Bucket
+
+A bucket of fired brick. It holds one fluid at a time, up to 1000 mB, scoops oil, carries melt and pours it, and scoops from a crucible, as the Copper Bucket does ([Copper](Copper.md)).
+
+```recipe
+feedback:brick_bucket
+```
