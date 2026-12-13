@@ -152,12 +152,13 @@ public class GearData extends SimpleJsonResourceReloadListener {
                 d.put(id, type);
         });
         t.keySet().removeAll(d.keySet());
-        types = Map.copyOf(t);
-        dishes = Map.copyOf(d);
+        // Sorted, not Map.copyOf: that iterates in a per-JVM random order, and the bench sends a shape as its index in a scan of these maps, so a server and its client must scan alike.
+        types = java.util.Collections.unmodifiableMap(new TreeMap<>(t));
+        dishes = java.util.Collections.unmodifiableMap(new TreeMap<>(d));
         Map<ResourceLocation, GearType> both = new TreeMap<>(t);
         both.putAll(d);
         all = java.util.Collections.unmodifiableMap(both);
-        parts = Map.copyOf(p);
+        parts = java.util.Collections.unmodifiableMap(new TreeMap<>(p));
         quantities = Map.copyOf(q);
         if (!server)
             return;

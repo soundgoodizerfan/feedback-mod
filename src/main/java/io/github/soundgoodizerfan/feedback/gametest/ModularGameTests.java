@@ -346,4 +346,75 @@ public class ModularGameTests {
         helper.assertTrue(bad.isEmpty(), "command logic: " + bad);
         helper.succeed();
     }
+
+    /**
+     * Bug: at the Woodworking Table the bed frame animates into the result slot and yields no item. The client presses pick then make; seven oak
+     * planks and a wooden axe must put a bed frame in the player's hands, the whole menu path and not just the shaping.
+     */
+    @GameTest(template = "empty")
+    public static void woodworkingMakesBedFrame(GameTestHelper helper) {
+        var pos = new net.minecraft.core.BlockPos(1, 1, 1);
+        helper.setBlock(pos, FModular.WOODWORKING_TABLE.get().defaultBlockState());
+        var table = (io.github.soundgoodizerfan.feedback.modular.bench.StationBlockEntity) helper.getBlockEntity(pos);
+        table.setItem(io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity.HAMMER,
+                craft(helper, List.of(partOf(helper, "axe_head", Items.IRON_INGOT, 3), new ItemStack(Items.STICK), new ItemStack(Items.STICK), binding(helper))));
+        table.setItem(io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity.TOOL, new ItemStack(Items.OAK_PLANKS, 7));
+        var profile = new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "bench-tester");
+        var player = new net.minecraft.server.level.ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), profile, net.minecraft.server.level.ClientInformation.createDefault());
+        player.connection = new net.minecraft.server.network.ServerGamePacketListenerImpl(helper.getLevel().getServer(),
+                new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND), player,
+                net.minecraft.server.network.CommonListenerCookie.createInitial(profile, false));
+        var menu = new io.github.soundgoodizerfan.feedback.modular.bench.StationMenu(1, player.getInventory(), table,
+                io.github.soundgoodizerfan.feedback.modular.bench.Station.WOODWORKING);
+        var options = io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(menu.shapes(helper.getLevel()));
+        List<String> bad = new ArrayList<>();
+        // a first refresh notes the centre item (and clears any pick), as putting the planks in does at the real bench
+        menu.clickMenuButton(player, io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu.BTN_DESELECT);
+        for (int i = 0; i < options.size(); i++) {
+            if (!options.get(i).item().getPath().equals("bed_frame"))
+                continue;
+            int before = player.getInventory().countItem(FModular.PARTS.stream().filter(x -> x.getId().getPath().equals("bed_frame")).findFirst().orElseThrow().get());
+            menu.clickMenuButton(player, io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu.BTN_PICK + i);
+            menu.clickMenuButton(player, io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu.BTN_MAKE);
+            int after = player.getInventory().countItem(FModular.PARTS.stream().filter(x -> x.getId().getPath().equals("bed_frame")).findFirst().orElseThrow().get());
+            if (after != before + 1)
+                bad.add(options.get(i).variant().name() + ": bed frames " + before + " -> " + after);
+        }
+        helper.assertTrue(bad.isEmpty(), "bed frame from oak planks through the menu: " + bad);
+        helper.succeed();
+    }
+
+    /**
+     * The bench sends a shape as its index in a scan of the types and parts, so a server and its client must scan in one order: sorted, never
+     * {@code Map.copyOf}'s per-JVM random one.
+     */
+    @GameTest(template = "empty")
+    public static void gearDataScansInSortedOrder(GameTestHelper helper) {
+        var data = GearData.get();
+        for (var map : List.of(data.types().keySet(), data.dishes().keySet(), data.parts().keySet()))
+            helper.assertTrue(new ArrayList<>(map).equals(map.stream().sorted().toList()), "gear data iterates in sorted order: " + map.stream().limit(5).toList());
+        helper.succeed();
+    }
+
+    /** Every plank item with a material must make both bed frame shapes at the Woodworking Table. */
+    @GameTest(template = "empty")
+    public static void everyPlankMakesBedFrame(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var mats = ClientMaterials.on(level);
+        var station = io.github.soundgoodizerfan.feedback.modular.bench.Station.WOODWORKING;
+        var frames = io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(GearData.on(level)).stream()
+                .filter(o -> o.item().getPath().equals("bed_frame")).toList();
+        List<String> bad = new ArrayList<>();
+        for (Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            var located = io.github.soundgoodizerfan.feedback.process.Material.find(mats, item);
+            if (located.isEmpty() || !located.get().form().endsWith("planks"))
+                continue;
+            for (var o : frames)
+                if (io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.make(station, o, List.of(new ItemStack(item, 7)), mats, level).isEmpty())
+                    bad.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item) + "/" + o.variant().name() + " takes="
+                            + io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.takes(station, o, located.get()));
+        }
+        helper.assertTrue(bad.isEmpty(), "planks that make no bed frame: " + bad);
+        helper.succeed();
+    }
 }
