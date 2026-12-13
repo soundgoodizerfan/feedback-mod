@@ -121,11 +121,16 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
 
     /** The Desktop when it is installed, else the bare terminal. */
     public static net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<ComputerMenu> open(ComputerMenu menu, Inventory inventory, Component title) {
-        return has(menu, "desktop") ? new ComputerScreen(menu, inventory, title) : new TerminalScreen(menu, inventory, title);
+        return ComputerApps.active("desktop", id -> holds(menu, id)) != null ? new ComputerScreen(menu, inventory, title) : new TerminalScreen(menu, inventory, title);
     }
 
-    /** Whether the app is installed on the Computer this menu shows: its file on the internal disk, or a disk with it in a bay. */
+    /** Whether the app runs on the Computer this menu shows: it is installed and no variant ahead of it in its job is. */
     public static boolean has(ComputerMenu menu, String id) {
+        return ComputerApps.runs(id, other -> holds(menu, other));
+    }
+
+    /** Whether the app is on the Computer this menu shows at all: its file on the internal disk, or a disk with it in a bay. */
+    static boolean holds(ComputerMenu menu, String id) {
         ComputerBlockEntity computer = menu.getComputer();
         if (computer != null)
             for (ComputerBlockEntity.FileInfo f : computer.internalFiles())
