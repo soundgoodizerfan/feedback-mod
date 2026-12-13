@@ -39,7 +39,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements ComputerContext {
 
-    private static final int W = ComputerMenu.PANEL_W, H = ComputerMenu.PANEL_H, BAR = ComputerMenu.BAR_H, RUN = ComputerBays.SIZE, INTERNAL = RUN + 1;
+    private static final int W = ComputerMenu.PANEL_W, H = ComputerMenu.PANEL_H, BAR = ComputerMenu.BAR_H, BAYS = ComputerBays.SIZE, INTERNAL = BAYS;
     private static final int DESK_TOP = 6, TRACE = 84, ICONS_W = 50;
     /** Where the desktop ends and the panel begins, relative to the screen. */
     private static final int BAR_Y = H - 4 - BAR, DESK_BOTTOM = BAR_Y - 3;
@@ -164,11 +164,6 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     @Override
-    public String running() {
-        return menu.volume(RUN).getOrDefault(FDataComponents.PROGRAM.get(), "");
-    }
-
-    @Override
     public int drive() {
         return shown;
     }
@@ -236,7 +231,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
      * wiped, power). The first look only records the state, so opening the desktop does not replay old events.
      */
     private void notices(ComputerBlockEntity computer) {
-        for (int i = 0; i < RUN; i++) {
+        for (int i = 0; i < BAYS; i++) {
             boolean in = !menu.volume(i).isEmpty();
             // only app disks: a program medium also comes back to its bay when a program stops or the editor closes, and the log says so
             if (primed && in && !bayFull[i] && ComputerApps.isApp(menu.volume(i)))
@@ -355,7 +350,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             g.fill(ax, ay, Math.max(cx, ax + 1), Math.max(cy, ay + 1), colour);
     }
 
-    /** Where icon {@code i} sits: the drives A to D, RUN, then the internal disk, down the left (or right) of the desktop. */
+    /** Where icon {@code i} sits: the drives A to D, then the internal disk, down the left (or right) of the desktop. */
     private int iconX() {
         return leftPos + menu.iconX();
     }
@@ -397,7 +392,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
                     g.renderItemDecorations(font, medium, x, y);
                 }
             }
-            String label = i == INTERNAL ? "INT" : i == RUN ? "RUN" : String.valueOf((char) ('A' + i)) + ":";
+            String label = i == INTERNAL ? "INT" : String.valueOf((char) ('A' + i)) + ":";
             if (!desktop.overlaps(x - 6, y + 18, 28, 10))
                 g.drawString(font, label, x + 8 - font.width(label) / 2, y + 19, lit ? look.accent() : look.dim(), false);
         }
@@ -407,7 +402,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         return leftPos + (menu.iconX() == ComputerMenu.ICON_X_RIGHT ? 12 : W - 100);
     }
 
-    /** The widgets on the wallpaper: a clock, a scope on the first sensor of the running program, and each drive's memory use. */
+    /** The widgets on the wallpaper: a clock, a scope on the first linked sensor, and each drive's memory use. */
     private void drawWidgets(GuiGraphics g) {
         int x = widgetX(), y = topPos + DESK_TOP + 6;
         if (local.clock()) {
@@ -469,12 +464,12 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     private void drawMemory(GuiGraphics g, int x, int my) {
-        look.plaque(g, x, my, WIDGET_W, 54);
+        look.plaque(g, x, my, WIDGET_W, 46);
         g.drawString(font, Component.translatable("gui.feedback.computer.memory"), x + 4, my + 3, look.dim(), false);
         int limit = io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX;
-        for (int i = 0; i <= RUN; i++) {
+        for (int i = 0; i < BAYS; i++) {
             int row = my + 13 + i * 8;
-            g.drawString(font, i == RUN ? "R" : String.valueOf((char) ('A' + i)), x + 4, row, look.ink(), false);
+            g.drawString(font, String.valueOf((char) ('A' + i)), x + 4, row, look.ink(), false);
             String text = menu.volume(i).getOrDefault(FDataComponents.PROGRAM.get(), "");
             look.bar(g, x + 16, row + 1, WIDGET_W - 22, 5, Math.min(1f, text.length() / (float) limit), -1f);
         }
@@ -490,7 +485,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         return computer == null || computer.attached().isEmpty() ? null : computer.attached().get(0).quantity();
     }
 
-    /** The panel's tray: a lamp per bay and the running slot, the power lamp, the clock. */
+    /** The panel's tray: a lamp per bay, the power lamp, the clock. */
     private void drawTray(GuiGraphics g, int x, int y, int w, int h) {
         int right = x + w;
         String clock = clockText(Minecraft.getInstance().level == null ? 0 : Minecraft.getInstance().level.getDayTime());
@@ -500,10 +495,10 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         boolean powered = computer != null && computer.poweredSeen();
         g.fill(lamp, y + 7, lamp + 6, y + 13, powered ? look.accent() : fade(look.warn(), 0xB0));
         lamp -= 8;
-        for (int i = RUN; i >= 0; i--) {
+        for (int i = BAYS - 1; i >= 0; i--) {
             lamp -= 8;
             boolean in = !menu.volume(i).isEmpty();
-            int colour = in ? (i == RUN ? look.accent() : look.ink()) : fade(look.dim(), 0x70);
+            int colour = in ? look.ink() : fade(look.dim(), 0x70);
             g.fill(lamp, y + 7, lamp + 6, y + 13, colour);
         }
     }

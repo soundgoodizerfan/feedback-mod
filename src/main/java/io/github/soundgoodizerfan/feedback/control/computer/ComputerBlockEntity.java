@@ -40,12 +40,12 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ComputerBlockEntity extends ElectricNode implements ControllerHost, ProgrammerProvider, net.minecraft.world.MenuProvider,
         io.github.soundgoodizerfan.feedback.control.endernet.Packets.Node {
 
-    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> takesMedium(stack) && !ComputerApps.isApp(stack)).withCircuitSlot(true).builtInCircuit().withEndernet().withUsb().sizeCap(this::vehicleCap);
+    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> false).withCircuitSlot(true).builtInCircuit().withEndernet().withUsb().sizeCap(this::vehicleCap);
     private final EmbeddedProgrammer programmer = new EmbeddedProgrammer(this, this::takesMedium);
     private final ComputerBays bays = new ComputerBays(this::setChanged, this::takesMedium);
 
     /**
-     * Whether a medium may sit in a bay, the running slot or the editor: a Floppy Disk, a USB Drive once a USB port is fitted, or the card the
+     * Whether a medium may sit in a bay or the editor: a Floppy Disk, a USB Drive once a USB port is fitted, or the card the
      * Computer itself made from an internal file. Not a Punch Card or a Memory Board, which an electric Controller reads.
      */
     public boolean takesMedium(net.minecraft.world.item.ItemStack stack) {
@@ -77,6 +77,10 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     private float packetSeen, ampsSeen, wantedSeen;
     private VoltageBand bandSeen = VoltageBand.LV;
     private boolean lastPowered;
+    /** Whether {@code /etc/rc} has run since the Computer last got power or loaded. */
+    private boolean rcRan;
+    /** The job the Monitor shows (0: the first); set by {@code monitor N} and the Monitor window. */
+    int monitorJob;
 
     /** One console line: the time of day it happened, a message key and its argument. */
     public record LogEntry(long time, String key, String arg) {
@@ -188,6 +192,18 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         live = lines.subList(0, Math.min(lines.size(), 30));
         // a followed command only looks: it never moves the session
         termCwd = cwd;
+    }
+
+    /** Starts the lines of {@code /etc/rc} (the first {@code STASH_RC_LINES}) as jobs, each time the Computer gets power or loads. */
+    private void autostart() {
+        if (cronShell == null)
+            cronShell = new io.github.soundgoodizerfan.feedback.control.computer.stash.Stash(stashHost);
+        cronShell.detach();
+        for (String line : io.github.soundgoodizerfan.feedback.control.computer.stash.Stash.rc(stashHost)) {
+            cronShell.run(line);
+            if (cronShell.status() != 0)
+                log("cron_fail", line);
+        }
     }
 
     /** The schedule: crontab lines whose period has passed run, a couple a pass, only while the Computer is powered. */
@@ -720,7 +736,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         }
     }
 
-    /** Runs the program file at {@code index}: a card made from it goes in the running slot and is discarded when it stops. */
+    /** Runs the program file at {@code index} as a job. */
     public void runInternal(int index, ServerPlayer player) {
         ComputerFile file = internal(index);
         var graph = file == null ? null : ComputerFiles.graphOf(file);
@@ -729,23 +745,16 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         startProgram(file.name(), graph, player);
     }
 
-    /** Puts a card made from {@code graph} in the running slot; null when it runs, else why not ({@code busy}, {@code refused}). */
+    /** Starts {@code graph} as a job; null when it runs, else the lang key tail saying why not ({@code busy}, {@code refused}, {@code not_program}). */
     @org.jetbrains.annotations.Nullable
     String startProgram(String name, String graph, @org.jetbrains.annotations.Nullable ServerPlayer player) {
-        if (graph.isEmpty())
-            return "not_program";
-        if (!core.getItem(0).isEmpty())
-            return "busy";
-        ItemStack card = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.PUNCH_CARD.get());
-        card.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), graph);
-        var refusal = core.refusalFor(card);
-        if (refusal.isPresent()) {
+        var started = core.startJob(name, graph, java.util.List.of());
+        if (started.error() != null) {
             if (player != null)
-                notice(player, "feedback.controller.card_refused", Component.translatable("feedback.programmer.error." + refusal.get()));
-            log("refused", "feedback.programmer.error." + refusal.get());
-            return "refused";
+                notice(player, "feedback.controller.card_refused", Component.translatable("gui.feedback.stash.err." + started.error()));
+            log("refused", "gui.feedback.stash.err." + started.error());
+            return started.error();
         }
-        core.setItem(0, ComputerFiles.markTransient(card));
         log("run", name);
         setChanged();
         return null;
@@ -881,14 +890,20 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
                 lastPowered = now;
                 log(now ? "power_on" : "power_off", "");
             }
+            if (!now)
+                rcRan = false;
+            else if (!rcRan && disk != null) {
+                rcRan = true;
+                autostart();
+            }
         }
         if (level != null && disk != null && level.getGameTime() % 20 == 0 && powered())
             cron();
         if (watchers > 0 && level != null && !followLine.isEmpty() && level.getGameTime() % ControlTuning.STASH_FOLLOW_TICKS == 0)
             refreshLive();
         if (watchers > 0 && level != null && level.getGameTime() % 5 == 0) {
-            globals = core.globals();
-            lines = core.lines();
+            globals = core.jobGlobals(monitorJob);
+            lines = core.jobLines(monitorJob);
             linkNames = core.linkNames();
             attached = readAttached();
             poweredSeen = powered();
@@ -904,34 +919,12 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
 
     // --- the desktop's actions --------------------------------------------------------------------
 
-    /** Starts the program in bay {@code drive}: it moves to the running slot, if that is free and the Controller has room for it. */
+    /** Starts the program printed on the medium in bay {@code drive} as a job; the medium stays in its bay. */
     public void run(int drive, ServerPlayer player) {
-        if (drive < 0 || drive >= ComputerBays.SIZE || !core.getItem(0).isEmpty() || bays.getItem(drive).isEmpty() || ComputerApps.isApp(bays.getItem(drive)))
+        if (drive < 0 || drive >= ComputerBays.SIZE || bays.getItem(drive).isEmpty() || ComputerApps.isApp(bays.getItem(drive)))
             return;
-        var refusal = core.refusalFor(bays.getItem(drive));
-        if (refusal.isPresent()) {
-            io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("feedback.controller.card_refused",
-                    Component.translatable("feedback.programmer.error." + refusal.get())));
-            log("refused", "feedback.programmer.error." + refusal.get());
-            return;
-        }
-        core.setItem(0, bays.removeItemNoUpdate(drive));
-        bays.setChanged();
-        log("run", String.valueOf((char) ('A' + drive)));
-    }
-
-    /** Stops the running program: its medium goes back to a free bay, or to the player. */
-    public void stop(ServerPlayer player) {
-        ItemStack medium = core.removeItemNoUpdate(0);
-        if (ComputerFiles.isTransient(medium)) {
-            // a card made from an internal file has nowhere to go: the file is the program
-            log("stop", "");
-            return;
-        }
-        if (!medium.isEmpty()) {
-            shelve(medium, player, -1);
-            log("stop", "");
-        }
+        ItemStack medium = bays.getItem(drive);
+        startProgram(String.valueOf((char) ('A' + drive)) + ":", medium.getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), ""), player);
     }
 
     /** Opens the medium in bay {@code drive} in the editor. */

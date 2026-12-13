@@ -22,10 +22,7 @@ interface ComputerContext {
     /** Sends a {@link io.github.soundgoodizerfan.feedback.control.computer.ComputerFileActionPayload} op: a file on the internal disk (by {@code index}) or a bay ({@code drive}). */
     void sendFile(int op, int index, int drive);
 
-    /** The program text in the RUN slot, or empty. */
-    String running();
-
-    /** The drive icon last opened (0 to 3, or {@code ComputerBays.SIZE} for RUN). */
+    /** The drive icon last opened (0 to 3). */
     int drive();
 
     void showDrive(int drive);

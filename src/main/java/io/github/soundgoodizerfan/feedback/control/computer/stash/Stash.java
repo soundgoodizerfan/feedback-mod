@@ -34,7 +34,7 @@ public final class Stash {
     /** What {@code watch} may follow: commands that only look. */
     private static final Set<String> LOOKING = Set.of("ls", "pwd", "cat", "echo", "head", "tail", "wc", "grep", "find", "sort", "uniq", "cut", "df", "du", "sed");
 
-    public static final String CRONTAB = "/etc/crontab";
+    public static final String CRONTAB = "/etc/crontab", RC = "/etc/rc";
 
     /** What a line printed: lines for the Terminal, whether it asked to clear it, and a command it asked to see live. */
     public record Result(List<Component> lines, boolean clear, @Nullable String follow) {
@@ -873,6 +873,19 @@ public final class Stash {
         }
         cwd = "/home";
         return said;
+    }
+
+    /** The lines of {@code /etc/rc} that start when the Computer gets power: not blank, not a comment, the first {@code STASH_RC_LINES}. */
+    public static List<String> rc(StashHost host) {
+        StashFs fs = new StashFs(host);
+        List<String> out = new ArrayList<>();
+        StashFs.Stat st = fs.stat(RC);
+        if (st == null || st.type() != 'n')
+            return out;
+        for (String l : split(fs.text(RC)))
+            if (!l.isBlank() && !l.trim().startsWith("#") && out.size() < ControlTuning.STASH_RC_LINES)
+                out.add(l);
+        return out;
     }
 
     /** The crontab lines as (period in ticks, line) pairs; a bad line is skipped. */

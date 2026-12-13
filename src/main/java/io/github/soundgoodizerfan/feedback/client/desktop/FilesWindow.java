@@ -24,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
  */
 final class FilesWindow extends DesktopWindow {
 
-    private static final int RUN = ComputerBays.SIZE, ROW = 16, TRASH_W = 42, TRASH_H = 42, DRAG = 3;
+    private static final int ROWS = ComputerBays.SIZE, ROW = 16, TRASH_W = 42, TRASH_H = 42, DRAG = 3;
     private static final long DOUBLE_CLICK_MS = 350;
 
     private final ComputerContext ctx;
@@ -61,7 +61,7 @@ final class FilesWindow extends DesktopWindow {
             desktop().open("editor");
         }, 0, 0, 40, 14), 0, 0);
         run = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.run"),
-                b -> ctx.send(ctx.drive() == RUN ? ComputerActionPayload.STOP : ComputerActionPayload.RUN, ctx.drive()), 0, 0, 40, 14), 0, 0);
+                b -> ctx.send(ComputerActionPayload.RUN, ctx.drive()), 0, 0, 40, 14), 0, 0);
         eject = add(GuiStyle.button(skin, Component.translatable("gui.feedback.computer.eject"),
                 b -> ctx.send(ComputerActionPayload.EJECT, ctx.drive()), 0, 0, 40, 14), 0, 0);
     }
@@ -84,7 +84,7 @@ final class FilesWindow extends DesktopWindow {
         if (lx < 0 || lx >= cw - TRASH_W - 4 || ly < 0)
             return -1;
         int row = (int) (ly / ROW);
-        return row <= RUN ? row : -1;
+        return row < ROWS ? row : -1;
     }
 
     private boolean onTrash(double lx, double ly, int cw) {
@@ -93,7 +93,7 @@ final class FilesWindow extends DesktopWindow {
 
     /** A program that can be dragged: written on a medium in a bay. */
     private boolean draggable(int drive) {
-        if (drive < 0 || drive >= RUN)
+        if (drive < 0 || drive >= ROWS)
             return false;
         ItemStack stack = ctx.menu().volume(drive);
         return !stack.isEmpty() && !ComputerApps.isApp(stack) && !graphOf(stack).isEmpty();
@@ -103,15 +103,15 @@ final class FilesWindow extends DesktopWindow {
     protected void render(Ui ui, int mx, int my) {
         GuiSkin skin = ui.skin();
         int cw = ui.w(), ch = ui.h();
-        int sel = Math.min(ctx.drive(), RUN);
+        int sel = ctx.drive();
         boolean editing = ctx.computer() != null && ctx.computer().editing();
         int overRow = dragging ? rowAt(mx, my, cw) : -1;
         int rowW = cw - TRASH_W - 4;
 
-        for (int i = 0; i <= RUN; i++) {
+        for (int i = 0; i < ROWS; i++) {
             ItemStack stack = ctx.menu().volume(i);
             int y = i * ROW;
-            boolean target = dragging && i == overRow && i < RUN && i != dragFrom;
+            boolean target = dragging && i == overRow && i != dragFrom;
             ui.plaque(0, y, rowW, ROW - 1);
             ui.row(0, y, rowW, ROW - 1, sel == i || target, i == rowAt(mx, my, cw) && !dragging);
             ui.text(3, y + 4, DriveMenu.letter(i), skin.accent());
@@ -132,7 +132,7 @@ final class FilesWindow extends DesktopWindow {
             if (held > 0)
                 text = size == 0 ? Component.translatable("gui.feedback.computer.files_n", held).getString()
                         : text + ", " + Component.translatable("gui.feedback.computer.files_n", held).getString();
-            ui.right(rowW - 3, y + 4, text, size == 0 && held == 0 ? skin.dim() : i == RUN ? skin.accent() : skin.ink());
+            ui.right(rowW - 3, y + 4, text, size == 0 && held == 0 ? skin.dim() : skin.ink());
         }
 
         int tx = cw - TRASH_W;
@@ -144,17 +144,16 @@ final class FilesWindow extends DesktopWindow {
         String label = Component.translatable("gui.feedback.computer.files.trash").getString();
         ui.text(tx + (TRASH_W - ui.font().width(label)) / 2, 26, label, overTrash ? skin.warn() : skin.dim());
 
-        int below = (RUN + 1) * ROW + 4;
+        int below = ROWS * ROW + 4;
         if (ch - 18 - below >= 20)
             ui.wrapped(0, below, cw, Component.translatable("gui.feedback.computer.files.hint"), skin.dim(), ch - 18);
 
         ItemStack picked = ctx.menu().volume(sel);
         boolean has = !picked.isEmpty(), app = ComputerApps.isApp(picked);
         open.active = has;
-        edit.active = has && sel != RUN && !app && !editing;
+        edit.active = has && !app && !editing;
         run.active = has && !app && !editing;
-        run.setMessage(Component.translatable(sel == RUN ? "gui.feedback.computer.stop" : "gui.feedback.computer.run"));
-        eject.active = has && sel != RUN && !editing;
+        eject.active = has && !editing;
 
         if (dragging && dragFrom >= 0)
             ui.item(ctx.menu().volume(dragFrom), (int) dragX - 8, (int) dragY - 8);
@@ -206,7 +205,7 @@ final class FilesWindow extends DesktopWindow {
         int to = rowAt(lx, ly, cw);
         if (onTrash(lx, ly, cw))
             DriveMenu.confirmErase(ctx, desktop(), from);
-        else if (to >= 0 && to < RUN && to != from)
+        else if (to >= 0 && to != from)
             ctx.send(ComputerActionPayload.COPY_TO, from + 8 * to);
         return true;
     }

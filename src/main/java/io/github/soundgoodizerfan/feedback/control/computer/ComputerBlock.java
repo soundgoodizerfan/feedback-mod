@@ -119,7 +119,7 @@ public class ComputerBlock extends Block implements EntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** Sneak-use: the physical bays, the running slot and the inventory as an ordinary slot menu. */
+    /** Sneak-use: the physical bays and the inventory as an ordinary slot menu. */
     private static boolean openDriveWay(Level level, BlockPos pos, Player player) {
         if (!(level.getBlockEntity(pos) instanceof ComputerBlockEntity computer))
             return false;

@@ -12,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Everything the shell asks of the Computer around it, so the shell itself is plain Java: the internal disk, the bays, the linked
- * devices and the one running slot. Server side only.
+ * devices and its jobs. Server side only.
  */
 public interface StashHost {
 
