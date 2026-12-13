@@ -69,6 +69,7 @@ public final class Desktop {
     private GuiSkin skin;
     private Tray tray;
     private Button launcher, showDesktop;
+    private DesktopTheme theme = DesktopTheme.DEFAULT;
     private boolean menuOpen;
     private int workX, workY, workW, workH, barX, barY, barW, barH;
 
@@ -183,7 +184,8 @@ public final class Desktop {
 
     /** Opens a right-click menu at ({@code mx}, {@code my}); nothing happens for an empty list. */
     public void openMenu(int mx, int my, List<ContextMenu.Item> items) {
-        contextMenu.open(skin, ui.font(), mx, my, items, barX, workY, barW, barY + barH - workY);
+        int top = Math.min(barY, workY), bottom = Math.max(barY + barH, workY + workH);
+        contextMenu.open(skin, ui.font(), mx, my, items, barX, top, barW, bottom - top);
     }
 
     /** Opens a menu at the pointer, for a follow-up question or a menu opened by a release. */
@@ -208,6 +210,11 @@ public final class Desktop {
         }
         items.add(new ContextMenu.Item(Component.translatable("gui.feedback.desktop.close"), () -> close(win)));
         return items;
+    }
+
+    /** The layout the Desktop disk in use brings. */
+    void theme(DesktopTheme theme) {
+        this.theme = theme;
     }
 
     /** The panel's rectangle, in screen coordinates. */
@@ -553,8 +560,9 @@ public final class Desktop {
         win.glyph().draw(g, win.x + 6, win.y + 4, focus ? skin.accent() : skin.dim());
         var font = ui.font();
         int buttons = win.resizable ? 55 : 16;
-        g.drawString(font, font.plainSubstrByWidth(win.title().getString(), win.w - 20 - buttons), win.x + 17, win.y + 5,
-                focus ? skin.ink() : skin.dim(), false);
+        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 20 - buttons);
+        int titleX = theme.centredTitle() ? win.x + (win.w - font.width(title)) / 2 : win.x + 17;
+        g.drawString(font, title, Math.max(win.x + 17, titleX), win.y + 5, focus ? skin.ink() : skin.dim(), false);
         Chrome c = chrome.get(win);
         c.close.setPosition(win.x + win.w - 16, win.y + 3);
         c.close.render(g, mx, my, partial);
@@ -622,7 +630,7 @@ public final class Desktop {
     /** One column up to six apps, then two or three. */
     private int menuColumns() {
         int n = menuIds().size();
-        return n > 12 ? 3 : n > 6 ? 2 : 1;
+        return theme.gridMenu() ? n > 12 ? 4 : 3 : n > 12 ? 3 : n > 6 ? 2 : 1;
     }
 
     private int menuWidth() {
@@ -634,7 +642,7 @@ public final class Desktop {
     }
 
     private int menuY() {
-        return barY - menuHeight() - 2;
+        return theme.barTop() ? barY + barH + 2 : barY - menuHeight() - 2;
     }
 
     private boolean onMenu(double mx, double my) {

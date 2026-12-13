@@ -40,9 +40,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements ComputerContext {
 
     private static final int W = ComputerMenu.PANEL_W, H = ComputerMenu.PANEL_H, BAR = ComputerMenu.BAR_H, BAYS = ComputerBays.SIZE, INTERNAL = BAYS;
-    private static final int DESK_TOP = 6, TRACE = 84, ICONS_W = 50;
-    /** Where the desktop ends and the panel begins, relative to the screen. */
-    private static final int BAR_Y = H - 4 - BAR, DESK_BOTTOM = BAR_Y - 3;
+    private static final int TRACE = 84, ICONS_W = 50;
+    /** The wallpaper's top and bottom and the panel's top, relative to the screen; the panel is along the bottom unless the theme puts it up. */
+    private int deskTop = 6, deskBottom = H - 4 - BAR - 3, barY = H - 4 - BAR;
+    private DesktopTheme theme = DesktopTheme.DEFAULT;
     private static final int WIDGET_W = 88;
 
     private final Desktop desktop;
@@ -211,10 +212,21 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         imageHeight = H;
         super.init();
         look = skinFor(local);
+        theme = DesktopTheme.of(ComputerApps.active("desktop", id -> holds(menu, id)));
+        if (theme.barTop()) {
+            barY = 4;
+            deskTop = 4 + BAR + 3;
+            deskBottom = H - 6;
+        } else {
+            barY = H - 4 - BAR;
+            deskTop = 6;
+            deskBottom = barY - 3;
+        }
+        desktop.theme(theme);
         boolean right = menu.iconX() == ComputerMenu.ICON_X_RIGHT;
-        desktop.area(leftPos + 8, topPos + DESK_TOP + 2, W - 16, DESK_BOTTOM - DESK_TOP - 4);
+        desktop.area(leftPos + 8, topPos + deskTop + 2, W - 16, deskBottom - deskTop - 4);
         desktop.spawn(right ? 0 : ICONS_W - 8);
-        desktop.bar(leftPos + 4, topPos + BAR_Y, W - 8, BAR);
+        desktop.bar(leftPos + 4, topPos + barY, W - 8, BAR);
         desktop.rebuild(look);
     }
 
@@ -228,6 +240,8 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             applyEffects();
             rebuild = true;
         }
+        if (theme != DesktopTheme.of(ComputerApps.active("desktop", id -> holds(menu, id))))
+            rebuild = true;
         if (rebuild) {
             rebuild = false;
             rebuildWidgets();
@@ -288,7 +302,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
 
     /** The wallpaper: a sunken screen, dressed as the settings say. */
     private void drawWallpaper(GuiGraphics g) {
-        int x = leftPos + 6, y = topPos + DESK_TOP, w = imageWidth - 12, h = DESK_BOTTOM - DESK_TOP;
+        int x = leftPos + 6, y = topPos + deskTop, w = imageWidth - 12, h = deskBottom - deskTop;
         look.inset(g, x, y, w, h);
         switch (local.wallpaper()) {
             case GRID -> {
@@ -370,7 +384,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     private int iconY(int i) {
-        return topPos + ComputerMenu.ICON_Y + i * ComputerMenu.ICON_STEP;
+        return topPos + ComputerMenu.ICON_Y + (theme.barTop() ? deskTop - 6 : 0) + i * ComputerMenu.ICON_STEP;
     }
 
     /** The icon under the pointer, or -1; a window or menu over it takes it first. */
@@ -418,7 +432,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
 
     /** The widgets on the wallpaper: a clock, a scope on the first linked sensor, and each drive's memory use. */
     private void drawWidgets(GuiGraphics g) {
-        int x = widgetX(), y = topPos + DESK_TOP + 6;
+        int x = widgetX(), y = topPos + deskTop + 6;
         if (local.clock()) {
             look.plaque(g, x, y, WIDGET_W, 34);
             long time = Minecraft.getInstance().level == null ? 0 : Minecraft.getInstance().level.getDayTime();
@@ -559,7 +573,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             desktop.openMenu(mx, my, items);
             return true;
         }
-        boolean onWallpaper = mx >= leftPos + 6 && mx < leftPos + imageWidth - 6 && my >= topPos + DESK_TOP && my < topPos + DESK_BOTTOM;
+        boolean onWallpaper = mx >= leftPos + 6 && mx < leftPos + imageWidth - 6 && my >= topPos + deskTop && my < topPos + deskBottom;
         if (!onWallpaper)
             return false;
         ComputerSettings.Wallpaper[] papers = ComputerSettings.Wallpaper.values();
