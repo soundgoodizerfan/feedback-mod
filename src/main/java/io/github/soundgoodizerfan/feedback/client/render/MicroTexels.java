@@ -22,8 +22,17 @@ package io.github.soundgoodizerfan.feedback.client.render;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * Texel size for micro voxels ({@code docs/dev/vehicle.md}): a voxel is drawn at a quarter of its
@@ -33,9 +42,24 @@ import java.util.List;
  * texture across it, seams and all, and a part of a block (a shaft, a stub) takes the same patch of
  * texture as it would on the real block.
  */
+@EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class MicroTexels {
 
+    /**
+     * Fitted copies per source quad, by voxel slot. Weak keys (BakedQuad has identity equality), so a rebaked model's quads drop out; also
+     * cleared on resource reload. Render thread only. A fit depends only on (quad, voxel, n), so a hit is identical to recomputing.
+     */
+    private static final Map<BakedQuad, BakedQuad[]> FITTED = new WeakHashMap<>();
+
     private MicroTexels() {
+    }
+
+    @SubscribeEvent
+    public static void registerReload(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) rm -> {
+            Feedback.LOGGER.debug("MicroTexels fit cache cleared ({} quads)", FITTED.size());
+            FITTED.clear();
+        });
     }
 
     /**
@@ -56,6 +80,21 @@ public final class MicroTexels {
      * {@code (voxel + p) / n} in the cell, where the same function gives the corner's new coordinates.
      */
     public static BakedQuad fit(BakedQuad quad, int vx, int vy, int vz, int n) {
+        int slot = vx + n * (vy + n * vz);
+        BakedQuad[] cached = FITTED.computeIfAbsent(quad, k -> new BakedQuad[n * n * n]);
+        if (slot >= cached.length)
+            return compute(quad, vx, vy, vz, n);
+        BakedQuad fitted = cached[slot];
+        if (fitted == null) {
+            fitted = compute(quad, vx, vy, vz, n);
+            // A degenerate quad comes back as itself; keeping it would pin the weak key.
+            if (fitted != quad)
+                cached[slot] = fitted;
+        }
+        return fitted;
+    }
+
+    private static BakedQuad compute(BakedQuad quad, int vx, int vy, int vz, int n) {
         int[] v = quad.getVertices().clone();
         float[][] p = new float[4][3];
         float[][] t = new float[4][2];
