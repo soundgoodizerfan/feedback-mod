@@ -56,7 +56,7 @@ record DesktopTheme(String id, boolean barTop, boolean gridMenu, boolean centred
 
     /** A translucent bottom panel with a compact Menu and a search line, Breeze blue; light by default. */
     static final DesktopTheme KED = new DesktopTheme("ked", false, false, false, KED_LIGHT, KED_LIGHT, KED_DARK,
-            false, true, false, true, 0, 0, 0, true, false);
+            false, true, false, true, 0, 0, 0, true, true);
 
     /** A thin top menu bar, a dock of icons along the bottom and window buttons at the left; light by default. */
     static final DesktopTheme HONEYCRISP = new DesktopTheme("honeycrisp", true, false, true, HONEYCRISP_LIGHT, HONEYCRISP_LIGHT, HONEYCRISP_DARK,

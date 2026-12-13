@@ -589,6 +589,11 @@ public final class Desktop {
 
     /** A rounded window with a shadow, a plain title strip and the three lights at the top left (red closes, yellow tucks away, green fills). */
     private void drawRealWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
+        if (theme.id().equals("ked")) {
+            drawPlasmaWindow(g, win, focus);
+            drawRealContent(g, win, mx, my, partial);
+            return;
+        }
         if (theme.id().equals("portholez")) {
             drawLunaWindow(g, win, focus);
             drawRealContent(g, win, mx, my, partial);
@@ -629,6 +634,42 @@ public final class Desktop {
         win.positionWidgets(cx, cy);
         win.renderWidgets(g, mx, my, partial);
         g.disableScissor();
+    }
+
+    /** A flat window with a quiet title bar, a centred title and three bare glyph buttons at the right; the close one goes red under the pointer. */
+    private void drawPlasmaWindow(GuiGraphics g, DesktopWindow win, boolean focus) {
+        boolean night = Gfx.dark(skin.plate());
+        Gfx.shadow(g, win.x, win.y, win.w, win.h, 3, focus ? 7 : 4, focus ? 30 : 16);
+        Gfx.roundRect(g, win.x, win.y, win.w, win.h, 3, skin.plate());
+        int bar = Gfx.lerp(skin.plate(), night ? 0xFF000000 : 0xFFFFFFFF, night ? 0.25f : 0.35f);
+        Gfx.roundGradient(g, win.x, win.y, win.w, DesktopWindow.TITLE + 1, 3, bar, bar);
+        g.fill(win.x, win.y + DesktopWindow.TITLE, win.x + win.w, win.y + DesktopWindow.TITLE + 1, focus ? skin.accent() : Gfx.alpha(skin.trim(), 0xA0));
+        Gfx.roundOutline(g, win.x, win.y, win.w, win.h, 3, Gfx.alpha(skin.trim(), focus ? 0xE0 : 0x90));
+        var font = ui.font();
+        Chrome c = chrome.get(win);
+        Button[] ring = win.resizable ? new Button[] {c.min, c.max, c.close} : new Button[] {c.min, c.close};
+        int ink = focus ? skin.ink() : skin.dim();
+        int bx = win.x + win.w - 3 - ring.length * 12;
+        for (int i = 0; i < ring.length; i++) {
+            int x = bx + i * 12, y = win.y + 2;
+            ring[i].setWidth(11);
+            ring[i].setHeight(11);
+            ring[i].setPosition(x, y);
+            boolean close = ring[i] == c.close, hover = ring[i].isHovered();
+            if (hover)
+                Gfx.disc(g, x + 5, y + 5, 5, close ? 0xFFDA4453 : Gfx.alpha(skin.accent(), 0x60));
+            int mark = hover && close ? 0xFFFFFFFF : ink;
+            if (ring[i] == c.min)
+                g.fill(x + 3, y + 6, x + 8, y + 7, mark);
+            else if (ring[i] == c.max)
+                g.renderOutline(x + 3, y + 3, 5, 5, mark);
+            else
+                GuiGraphicsLine.cross(g, x + 3, y + 3, 5, mark);
+        }
+        c.full.setPosition(-1000, -1000);
+        win.glyph().draw(g, win.x + 4, win.y + 3, focus ? skin.hue(win.glyph().ordinal()) : skin.dim());
+        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 24 - ring.length * 12 - 14);
+        g.drawString(font, title, win.x + (win.w - font.width(title)) / 2, win.y + 5, ink, false);
     }
 
     /** A blue rounded title bar with the window's icon, white title and three square buttons at the right, in a blue frame around a beige body. */
@@ -770,6 +811,10 @@ public final class Desktop {
         if (theme.translucent() && skin.colour()) {
             g.fill(barX, barY, barX + barW, barY + barH, (skin.trim() & 0x00FFFFFF) | 0xB0000000);
             g.fill(barX, theme.barTop() ? barY + barH - 1 : barY, barX + barW, theme.barTop() ? barY + barH : barY + 1, skin.accent());
+        } else if (real() && theme.id().equals("ked")) {
+            Gfx.shadow(g, barX + 2, barY + 1, barW - 4, barH - 2, 4, 4, 26);
+            Gfx.roundRect(g, barX + 2, barY + 1, barW - 4, barH - 2, 4, Gfx.alpha(skin.plate(), 0xE4));
+            Gfx.roundOutline(g, barX + 2, barY + 1, barW - 4, barH - 2, 4, Gfx.alpha(skin.trim(), 0xB0));
         } else if (real()) {
             g.fillGradient(barX, barY, barX + barW, barY + barH, 0xFF3168D5, 0xFF1C48B0);
             g.fill(barX, barY, barX + barW, barY + 1, 0xFF6C9CF5);
@@ -781,7 +826,7 @@ public final class Desktop {
             boolean hot = menuOpen || launcher.isMouseOver(mx, my);
             var f = ui.font();
             Component label = Component.translatable("gui.feedback.desktop.start");
-            if (real()) {
+            if (real() && theme.id().equals("portholez")) {
                 int top = hot ? 0xFF74CC66 : 0xFF52B545, bottom = hot ? 0xFF3FA030 : 0xFF2F8A24;
                 Gfx.roundGradient(g, lx, ly, LAUNCHER_W, 14, 5, top, bottom);
                 Component styled = label.copy().withStyle(net.minecraft.ChatFormatting.ITALIC, net.minecraft.ChatFormatting.BOLD);
@@ -795,7 +840,7 @@ public final class Desktop {
         int trayW = tray == null ? 0 : tray.width();
         int right = barX + barW - BAR_PAD - SNAP - 4;
         if (tray != null) {
-            if (real())
+            if (real() && theme.id().equals("portholez"))
                 Gfx.roundRect(g, right - trayW - 3, barY + 2, trayW + 6, barH - 4, 2, Gfx.alpha(skin.plate(), 0xE8));
             tray.paint(g, right - trayW, barY, trayW, barH);
         }
