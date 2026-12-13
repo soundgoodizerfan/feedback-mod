@@ -611,15 +611,21 @@ public abstract class GuiSkin {
      * are the same roles as a phosphor skin's, but each is its own hue. Not registered in {@link #values()}.
      */
     public static GuiSkin flat(String name, int ink, int dim, int accent, int warn, int well, int trim, int plate) {
-        GuiSkin skin = new Flat(name, ink, dim, accent, warn, well, trim, plate);
+        return flat(name, Flat.NORD_HUES, ink, dim, accent, warn, well, trim, plate);
+    }
+
+    /** As {@link #flat(String, int, int, int, int, int, int, int)}, with its own seven hues (red, orange, yellow, green, cyan, blue, purple). */
+    public static GuiSkin flat(String name, int[] hues, int ink, int dim, int accent, int warn, int well, int trim, int plate) {
+        GuiSkin skin = new Flat(name, hues, ink, dim, accent, warn, well, trim, plate);
         ALL.remove(skin);
         return skin;
     }
 
     private static final class Flat extends GuiSkin {
 
-        private static final int[] HUES = {0xFFBF616A, 0xFFD08770, 0xFFEBCB8B, 0xFFA3BE8C, 0xFF88C0D0, 0xFF81A1C1, 0xFFB48EAD};
+        static final int[] NORD_HUES = {0xFFBF616A, 0xFFD08770, 0xFFEBCB8B, 0xFFA3BE8C, 0xFF88C0D0, 0xFF81A1C1, 0xFFB48EAD};
 
+        private final int[] hues;
         private final int wellColour, plateColour;
 
         @Override
@@ -629,11 +635,12 @@ public abstract class GuiSkin {
 
         @Override
         public int hue(int i) {
-            return HUES[Math.floorMod(i, HUES.length)];
+            return hues[Math.floorMod(i, hues.length)];
         }
 
-        Flat(String name, int ink, int dim, int accent, int warn, int well, int trim, int plate) {
+        Flat(String name, int[] hues, int ink, int dim, int accent, int warn, int well, int trim, int plate) {
             super(name, ink, dim, accent, warn, well, trim, plate);
+            this.hues = hues;
             this.wellColour = well;
             this.plateColour = plate;
         }
