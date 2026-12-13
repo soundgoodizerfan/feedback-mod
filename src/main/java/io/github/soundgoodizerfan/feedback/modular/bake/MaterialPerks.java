@@ -118,6 +118,23 @@ public final class MaterialPerks {
 
     /** The same for a bare design: a placed machine keeps the design it was built from, not the stack. */
     public static java.util.List<Attunement> attunements(GearBuild design) {
+        if (design == null)
+            return new java.util.ArrayList<>();
+        // Pure in the design and the data, material and attunement tables: one immutable answer per design instance until any reloads
+        // ({@link AttunementField#clear} runs on the material and effect reloads and calls {@link #forgetAttunements}).
+        return ATTUNEMENTS.get(design, GearData.generation() * 31L + io.github.soundgoodizerfan.feedback.process.MaterialTable.generation(),
+                GearData.known(), MaterialIngredient.materialsNow(), d -> java.util.List.copyOf(resolveAttunements(d)));
+    }
+
+    private static final io.github.soundgoodizerfan.feedback.modular.schema.BuildMemo<java.util.List<Attunement>> ATTUNEMENTS =
+            new io.github.soundgoodizerfan.feedback.modular.schema.BuildMemo<>("Attunements");
+
+    /** Drops the memo of {@link #attunements(GearBuild)}: the effects or materials it read have been reloaded or synced. */
+    public static void forgetAttunements() {
+        ATTUNEMENTS.clear();
+    }
+
+    private static java.util.List<Attunement> resolveAttunements(GearBuild design) {
         java.util.List<Attunement> out = new java.util.ArrayList<>();
         GearData data = GearData.known();
         GearType type = design == null ? null : data.types().get(design.type());
