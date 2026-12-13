@@ -163,7 +163,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     private boolean blissWallpaper() {
-        return theme.bliss() && colourOf(menu);
+        return theme.bliss();
     }
 
     @Override
@@ -336,13 +336,14 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     @Override
     protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
         applyEffects();
+        Gfx.tone(look);
         look.panel(g, leftPos, topPos, imageWidth, imageHeight);
         drawWallpaper(g);
         drawIcons(g, mx, my);
         drawWidgets(g);
         desktop.render(g, mx, my, partial);
         long age = System.currentTimeMillis() - bornAt;
-        if (look.colour() && age < SPLASH_MS) {
+        if (age < SPLASH_MS) {
             g.pose().pushPose();
             g.pose().translate(0, 0, 450);
             drawSplash(g, age);
@@ -389,7 +390,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
                 line = "Starting up...";
             }
         }
-        g.fill(x, y, x + w, y + h, Gfx.alpha(bg, a));
+        Gfx.fill(g, x, y, x + w, y + h, Gfx.alpha(bg, a));
         int hue = look.accent(), logoY = cy - 20;
         switch (name) {
             case "kobald" -> Logos.kobold(g, cx, logoY, a, ink, bg);
@@ -398,9 +399,9 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             case "portholez" -> Logos.porthole(g, cx, logoY, a);
             default -> Logos.ring(g, cx, logoY, a, hue, bg);
         }
-        g.drawString(font, title, cx - font.width(title) / 2, cy + 4, Gfx.alpha(ink, a), false);
+        Gfx.text(g, font, title, cx - font.width(title) / 2, cy + 4, Gfx.alpha(ink, a), false);
         if (!line.isEmpty())
-            g.drawString(font, line, cx - font.width(line) / 2, cy + 16, Gfx.alpha(ink, Math.round(a * 0.7f)), false);
+            Gfx.text(g, font, line, cx - font.width(line) / 2, cy + 16, Gfx.alpha(ink, Math.round(a * 0.7f)), false);
         int barW = 60, barX = cx - barW / 2, barY = cy + 28;
         switch (name) {
             case "honeycrisp" -> {
@@ -411,12 +412,12 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
                 Gfx.roundOutline(g, barX, barY, barW, 6, 2, Gfx.alpha(0xFFB0B8D0, a));
                 for (int i = 0; i < 3; i++) {
                     int bx = barX + 2 + (int) (((t * 2.2f + i * 0.09f) % 1f) * (barW - 12));
-                    g.fill(bx, barY + 2, bx + 5, barY + 4, Gfx.alpha(0xFF3C7AE8, a));
+                    Gfx.fill(g, bx, barY + 2, bx + 5, barY + 4, Gfx.alpha(0xFF3C7AE8, a));
                 }
             }
             default -> {
-                g.fill(barX, barY, barX + barW, barY + 1, Gfx.alpha(ink, Math.round(a * 0.2f)));
-                g.fill(barX, barY, barX + Math.max(1, (int) (barW * t)), barY + 1, Gfx.alpha(name.equals("ked") ? 0xFFFFFFFF : hue, a));
+                Gfx.fill(g, barX, barY, barX + barW, barY + 1, Gfx.alpha(ink, Math.round(a * 0.2f)));
+                Gfx.fill(g, barX, barY, barX + Math.max(1, (int) (barW * t)), barY + 1, Gfx.alpha(name.equals("ked") ? 0xFFFFFFFF : hue, a));
             }
         }
     }
@@ -464,20 +465,20 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     /** A soft diagonal wash of blue into violet and pink with a few pale bands (a deep blue-violet by night). */
     private void drawSweep(GuiGraphics g, int x, int y, int w, int h) {
         boolean night = night();
-        g.fillGradient(x, y, x + w, y + h, night ? 0xFF1B2A5E : 0xFF8FB8F5, night ? 0xFF4A2A70 : 0xFFD9A8E8);
+        Gfx.gradient(g, x, y, x + w, y + h, night ? 0xFF1B2A5E : 0xFF8FB8F5, night ? 0xFF4A2A70 : 0xFFD9A8E8);
         for (int i = 0; i < w; i++) {
             float t = i / (float) w;
             int c = night ? (t < 0.5f ? 0xFF3A6FE0 : 0xFFC04A9A) : (t < 0.5f ? 0xFF6C9BF2 : 0xFFF2A0C8);
             int band = (int) (h * (0.35f + 0.3f * Math.sin(t * 5.0)));
-            g.fill(x + i, y + band, x + i + 1, y + band + h / 3, (c & 0x00FFFFFF) | (night ? 0x50000000 : 0x38000000));
+            Gfx.fill(g, x + i, y + band, x + i + 1, y + band + h / 3, (c & 0x00FFFFFF) | (night ? 0x50000000 : 0x38000000));
         }
-        g.fillGradient(x, y + h * 2 / 3, x + w, y + h, 0x00000000 | (night ? 0 : 0xFFFFFF), night ? 0x55000010 : 0x66FFFFFF);
+        Gfx.gradient(g, x, y + h * 2 / 3, x + w, y + h, 0x00000000 | (night ? 0 : 0xFFFFFF), night ? 0x55000010 : 0x66FFFFFF);
     }
 
     /** Big soft blobs of blue, pink and violet on a pale (or deep navy) ground: the look of a GNOME background. */
     private void drawBlobs(GuiGraphics g, int x, int y, int w, int h) {
         boolean night = night();
-        g.fillGradient(x, y, x + w, y + h, night ? 0xFF16233D : 0xFFD5E4F7, night ? 0xFF241B3C : 0xFFEBD9EE);
+        Gfx.gradient(g, x, y, x + w, y + h, night ? 0xFF16233D : 0xFFD5E4F7, night ? 0xFF241B3C : 0xFFEBD9EE);
         int[][] blobs = {{22, 30, 34, night ? 0x2E5FB8 : 0x7FA9EC}, {70, 24, 30, night ? 0x7A3A8E : 0xF2A8D2}, {48, 80, 36, night ? 0x24508A : 0xA8C4F2}, {88, 74, 26, night ? 0x5A2E78 : 0xD9A2E8}};
         g.enableScissor(x, y, x + w, y + h);
         for (int[] b : blobs)
@@ -489,14 +490,14 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     /** Blue diagonal facets rising to the right, the Breeze look. */
     private void drawFacets(GuiGraphics g, int x, int y, int w, int h) {
         boolean night = night();
-        g.fillGradient(x, y, x + w, y + h, night ? 0xFF0B2740 : 0xFF2A82C9, night ? 0xFF1B5E94 : 0xFF6CC4F0);
+        Gfx.gradient(g, x, y, x + w, y + h, night ? 0xFF0B2740 : 0xFF2A82C9, night ? 0xFF1B5E94 : 0xFF6CC4F0);
         int[] tint = {night ? 0xFF3DAEE9 : 0xFFFFFFFF, night ? 0xFF0B1A2C : 0xFF1F6FB0};
         for (int layer = 0; layer < 3; layer++) {
             int c = (tint[layer % 2] & 0xFFFFFF) | (0x22 + layer * 0x0C << 24);
             for (int i = 0; i < w; i++) {
                 int top = y + h - (int) ((i + layer * 40) * 0.45f) % (h + 1) - h / 6 * layer;
                 top = Math.max(y, Math.min(y + h, y + h - (int) (h * (0.18f + 0.22f * layer) + i * (0.25f - 0.05f * layer))));
-                g.fill(x + i, top, x + i + 1, y + h, c);
+                Gfx.fill(g, x + i, top, x + i + 1, y + h, c);
             }
         }
     }
@@ -505,22 +506,22 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     private void drawBliss(GuiGraphics g, int x, int y, int w, int h) {
         boolean night = night();
         int horizon = y + h * 62 / 100;
-        g.fillGradient(x, y, x + w, horizon + 6, night ? 0xFF0A1030 : 0xFF2F6FD6, night ? 0xFF3A4C8C : 0xFFBFE0FF);
-        g.fill(x, horizon + 6, x + w, y + h, night ? 0xFF1C3412 : 0xFF3F7F24); // below the sky: the ground behind the hills, so no gap shows
+        Gfx.gradient(g, x, y, x + w, horizon + 6, night ? 0xFF0A1030 : 0xFF2F6FD6, night ? 0xFF3A4C8C : 0xFFBFE0FF);
+        Gfx.fill(g, x, horizon + 6, x + w, y + h, night ? 0xFF1C3412 : 0xFF3F7F24); // below the sky: the ground behind the hills, so no gap shows
         for (int[] cloud : new int[][] {{12, 14, 46}, {58, 26, 34}, {75, 10, 40}, {30, 34, 28}}) {
             int cx = x + w * cloud[0] / 100, cy = y + h * cloud[1] / 100 / 2 + 6, cw = cloud[2];
             if (night)
                 continue;
-            g.fill(cx, cy + 3, cx + cw, cy + 8, 0xB0FFFFFF);
-            g.fill(cx + 6, cy, cx + cw - 8, cy + 6, 0xC8FFFFFF);
-            g.fill(cx + cw / 3, cy - 3, cx + cw * 2 / 3, cy + 3, 0xD8FFFFFF);
+            Gfx.fill(g, cx, cy + 3, cx + cw, cy + 8, 0xB0FFFFFF);
+            Gfx.fill(g, cx + 6, cy, cx + cw - 8, cy + 6, 0xC8FFFFFF);
+            Gfx.fill(g, cx + cw / 3, cy - 3, cx + cw * 2 / 3, cy + 3, 0xD8FFFFFF);
         }
         for (int i = 0; i < w; i++) {
             double far = Math.sin(i / (double) w * Math.PI * 1.4 + 0.6) * h * 0.06;
             double near = Math.sin(i / (double) w * Math.PI * 1.1 + 2.4) * h * 0.09;
             int farTop = (int) (horizon - far), nearTop = (int) (horizon + h * 0.12 - near);
-            g.fillGradient(x + i, farTop, x + i + 1, y + h, night ? 0xFF2A5018 : 0xFF4F9A2A, night ? 0xFF16300C : 0xFF2F6E1C);
-            g.fillGradient(x + i, nearTop, x + i + 1, y + h, night ? 0xFF3E7424 : 0xFF78C13E, night ? 0xFF1E4A12 : 0xFF3C8B22);
+            Gfx.gradient(g, x + i, farTop, x + i + 1, y + h, night ? 0xFF2A5018 : 0xFF4F9A2A, night ? 0xFF16300C : 0xFF2F6E1C);
+            Gfx.gradient(g, x + i, nearTop, x + i + 1, y + h, night ? 0xFF3E7424 : 0xFF78C13E, night ? 0xFF1E4A12 : 0xFF3C8B22);
         }
     }
 
