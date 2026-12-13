@@ -45,7 +45,15 @@ public record ComputerStashPayload(BlockPos pos, int op, String text) implements
                 return;
             ComputerBlockEntity computer = menu.getComputer();
             switch (payload.op()) {
-                case RUN -> computer.stashLine(payload.text());
+                case RUN -> {
+                    String t = payload.text().strip();
+                    int sp = t.indexOf(' ');
+                    String word = sp < 0 ? t : t.substring(0, sp);
+                    if (word.equals("edit") || word.equals("zepto"))
+                        computer.stashEdit(player, sp < 0 ? "" : t.substring(sp + 1).strip());
+                    else
+                        computer.stashLine(player, payload.text());
+                }
                 case COMPLETE -> {
                     var done = computer.stashComplete(payload.text());
                     PacketDistributor.sendToPlayer(player, new Completed(done.line(), done.options()));

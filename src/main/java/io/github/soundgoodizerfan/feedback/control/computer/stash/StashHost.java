@@ -70,6 +70,30 @@ public interface StashHost {
     /** Ends a job; false if there is none by that number. */
     boolean kill(int id);
 
+    /** The lines the Monitor shows for job {@code job} (0: the first): its name, variables and messages; empty when there is no such job. */
+    List<String> monitor(int job);
+
+    /** Makes the Monitor window follow job {@code job}. */
+    void monitorJob(int job);
+
+    /** The linked blocks, one line each: the name a program calls it by, and where it is. */
+    List<String> links();
+
+    /** Renames a link; null when done, else a lang key tail. */
+    @Nullable
+    String renameLink(String from, String to);
+
+    /** Takes the medium in a bay into the hands of the player at the Terminal; null when done, else a lang key tail. */
+    @Nullable
+    String eject(int bay);
+
+    /** The Computer's look settings that a terminal has: name to value text. */
+    Map<String, String> settings();
+
+    /** Changes one; null when done, else a lang key tail. */
+    @Nullable
+    String set(String key, String value);
+
     /** The Computer's clock in ticks. */
     long clock();
 }

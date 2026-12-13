@@ -149,6 +149,81 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         termChanged();
     }
 
+    /** The player at the Terminal while a line they typed runs (eject needs someone to hand the medium to); null for the schedule and rc files. */
+    @Nullable
+    private ServerPlayer terminalPlayer;
+
+    /** Runs one line a player typed in the Terminal. */
+    public void stashLine(ServerPlayer player, String line) {
+        terminalPlayer = player;
+        try {
+            stashLine(line);
+        } finally {
+            terminalPlayer = null;
+        }
+    }
+
+    /** {@code eject} from the shell: the medium in a bay goes to the player at the Terminal; null when done, else a lang key tail. */
+    @Nullable
+    String stashEject(int bay) {
+        if (bay < 0 || bay >= ComputerBays.SIZE || bays.getItem(bay).isEmpty())
+            return "no_such";
+        if (terminalPlayer == null)
+            return "no_player";
+        eject(bay, terminalPlayer);
+        return null;
+    }
+
+    /** {@code edit path} typed in the Terminal: the file's text goes to the player's editor; a new file starts empty. */
+    public void stashEdit(ServerPlayer player, String arg) {
+        if (level == null || level.isClientSide)
+            return;
+        var shell = shell();
+        said(java.util.List.of(Component.literal(termCwd + " $ edit " + arg)));
+        if (!powered()) {
+            said(java.util.List.of(Component.translatable("gui.feedback.stash.unpowered")));
+            termChanged();
+            return;
+        }
+        if (arg.isEmpty()) {
+            said(java.util.List.of(Component.translatable("gui.feedback.stash.err.usage", "edit")));
+            termChanged();
+            return;
+        }
+        String abs = shell.absolute(arg);
+        var fs = new io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs(stashHost);
+        String text = "";
+        boolean writable = !stashHost.locked();
+        try {
+            var st = fs.stat(abs);
+            if (st != null) {
+                text = fs.text(abs);
+                writable &= st.writable();
+            }
+        } catch (io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.Err e) {
+            said(java.util.List.of(Component.translatable("gui.feedback.stash.err." + e.key, "edit", e.arg)));
+            termChanged();
+            return;
+        }
+        termChanged();
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new ComputerEditPayload.Open(abs, text, writable));
+    }
+
+    /** The editor writes {@code text} to {@code path}; empty when it went through, else the message. */
+    String stashSave(String path, String text) {
+        if (level == null || level.isClientSide || !powered())
+            return Component.translatable("gui.feedback.stash.unpowered").getString();
+        var fs = new io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs(stashHost);
+        try {
+            fs.write(path, text, false);
+            if (!fs.commit())
+                throw new io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.Err("disk_full", path);
+        } catch (io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.Err e) {
+            return Component.translatable("gui.feedback.stash.err." + e.key, "zepto", e.arg).getString();
+        }
+        return "";
+    }
+
     /** Runs one line typed in the Terminal. */
     public void stashLine(String line) {
         if (level == null || level.isClientSide)

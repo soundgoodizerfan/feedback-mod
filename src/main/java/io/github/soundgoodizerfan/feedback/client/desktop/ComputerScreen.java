@@ -571,6 +571,16 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         return settled() && desktop.mouseScrolled(mx, my, sy) || super.mouseScrolled(mx, my, sx, sy);
     }
 
+    /** The server's word of a file for the Terminal's editor ({@code ComputerEditPayload.Open}). */
+    public static void editOpened(String path, String text, boolean writable) {
+        TerminalWindow.editOpened(path, text, writable);
+    }
+
+    /** The server's answer to a write from the Terminal's editor ({@code ComputerEditPayload.Saved}). */
+    public static void editSaved(String failure) {
+        TerminalWindow.editSaved(failure);
+    }
+
     /** A Tab answer for the Terminal ({@code ComputerStashPayload.Completed}). */
     public static void stashCompleted(String line, java.util.List<String> options) {
         TerminalWindow.completed(line, options);
