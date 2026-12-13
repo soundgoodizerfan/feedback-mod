@@ -1,0 +1,66 @@
+{
+  "colours": {
+    "ink": "#2E2A20",
+    "dim": "#6B6552",
+    "accent": "#3B5F9A",
+    "warn": "#B8473C",
+    "well": "#3A372D",
+    "trim": "#8F8870",
+    "plate": "#C9C3AC"
+  },
+  "panel": {
+    "sprite": "feedback:skin/case/tile",
+    "wash": "#00000000",
+    "frame": "feedback:skin/case/frame",
+    "shadow": true
+  },
+  "slot": "feedback:skin/case/slot",
+  "inset": "feedback:skin/case/inset",
+  "plaque": "feedback:skin/case/plaque",
+  "button": {
+    "normal": "feedback:skin/console/button",
+    "hover": "feedback:skin/console/button_hover",
+    "down": "feedback:skin/console/button_down",
+    "off": "feedback:skin/console/button_off",
+    "primary": "feedback:skin/console/button_primary",
+    "primary_hover": "feedback:skin/console/button_primary"
+  },
+  "sounds": {
+    "click": "feedback:ui.detent",
+    "open": "feedback:ui.toggle",
+    "close": "feedback:ui.toggle",
+    "cues": {
+      "seat": "feedback:ui.detent",
+      "reject": "minecraft:block.dispenser.fail",
+      "stage": "feedback:ui.hatch_open",
+      "start": "minecraft:block.lever.click",
+      "finish": "minecraft:block.comparator.click",
+      "abort": "feedback:ui.toggle"
+    }
+  },
+  "feel": {
+    "weight": 0.9,
+    "slop": 0.1
+  },
+  "reveal": "none",
+  "decor": [],
+  "tabs": {
+    "inset": 3,
+    "normal": "feedback:skin/console/tab",
+    "selected": "feedback:skin/console/tab_selected",
+    "joint_left": {
+      "sprite": "feedback:skin/console/tab_joint_left",
+      "x": -4,
+      "y": -4,
+      "w": 7,
+      "h": 12
+    },
+    "joint_right": {
+      "sprite": "feedback:skin/console/tab_joint_right",
+      "x": -3,
+      "y": -4,
+      "w": 7,
+      "h": 12
+    }
+  }
+}

@@ -39,7 +39,7 @@ public class ComputerDriveScreen extends SkinnedScreen<ComputerDriveMenu> {
     }
 
     public ComputerDriveScreen(ComputerDriveMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, GuiSkin.CONSOLE);
+        super(menu, inventory, title, GuiSkin.CASE);
         imageWidth = ComputerDriveMenu.WIDTH;
         imageHeight = ComputerDriveMenu.HEIGHT;
     }
@@ -70,15 +70,17 @@ public class ComputerDriveScreen extends SkinnedScreen<ComputerDriveMenu> {
                 slide[i] = Math.max(0f, slide[i] - step);
             g.blit(FACE, fx, fy, 0, 0, FACE_W, FACE_H, FACE_W, FACE_H);
             if (usb)
-                g.blit(SOCKET, fx + 14, fy + 4, 0, 0, 48, 8, 48, 8);
-            g.drawString(font, String.valueOf((char) ('A' + i)), fx + 9, fy + 4, 0xFF3F3A2C, false);
+                g.blit(SOCKET, fx + 18, fy + 2, 0, 0, 24, 12, 24, 12);
+            g.drawString(font, String.valueOf((char) ('A' + i)), fx + 9, fy + 4, skin.ink(), false);
             if (slide[i] > 0f) {
+                // the disc drops into its opening, seen end-on, clipped by the opening's edge
+                int drop = Math.round(12 * (1 - slide[i]));
                 if (stick[i]) {
-                    g.enableScissor(fx + 14, fy + 4, fx + 62, fy + 12);
-                    g.blit(STICK, fx + Math.round(-8 + 26 * slide[i]), fy + 4, 0, 0, 22, 8, 22, 8);
+                    g.enableScissor(fx + 20, fy + 5, fx + 40, fy + 11);
+                    g.blit(STICK, fx + 20, fy + 5 - drop, 0, 0, 20, 6, 20, 6);
                 } else {
-                    g.enableScissor(fx + 66, fy + 1, fx + 122, fy + 15);
-                    g.blit(FLOPPY, fx + Math.round(122 - 26 * slide[i]), fy + 1, 0, 0, 24, 14, 24, 14);
+                    g.enableScissor(fx + 47, fy + 2, fx + 117, fy + 14);
+                    g.blit(FLOPPY, fx + 47, fy + 2 - drop, 0, 0, 70, 12, 70, 12);
                 }
                 g.disableScissor();
             }

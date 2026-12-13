@@ -46,7 +46,7 @@ A card with no wire from **start** stays on the canvas but is not part of the pr
 
 ## Media
 
-Each host takes its own media. The mechanical Controller and Programmer take the Punch Card only. The [Electric Controller and Electric Programmer](Electric_Controller.md) take the Memory Board and the Floppy Disk. The [Computer's](Electric_Controller.md#computer) drive bays, running slot and editor take the Floppy Disk, and the USB Drive once a [USB Port](Electric_Controller.md#usb-port) is fitted. A Computer takes neither a Punch Card nor a Memory Board.
+Each host takes its own media. The mechanical Controller and Programmer take the Punch Card only. The [Electric Controller and Electric Programmer](Electric_Controller.md) take the Memory Board and the Floppy Disk. The [Computer's](Electric_Controller.md#computer) drive bays and editor take the Floppy Disk, and the USB Drive once a [USB Port](Electric_Controller.md#usb-port) is fitted. A Computer takes neither a Punch Card nor a Memory Board.
 
 - **Punch Card**: written once. Mechanical hosts only. Holds 1 entry.
 - **Memory Board**: rewritable. Press **Erase** at an electric Programmer to bring the program back into the editor, then print the next one onto the same board.

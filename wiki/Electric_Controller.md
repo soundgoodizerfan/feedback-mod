@@ -36,7 +36,7 @@ feedback:electric_programmer
 
 ## Computer
 
-An Electric Programmer and an Electric Controller in one block, with a desktop.
+An Electric Programmer and an Electric Controller in one block, with a Terminal and, once installed, a graphical desktop.
 
 ```recipe
 feedback:computer
@@ -46,18 +46,37 @@ It looks like a 1990s desktop PC: a beige case with drive slots and lamps, a CRT
 
 The Computer takes the Electric Controller's circuit, which is built in and works as the Electric Controller's [circuit](#circuit-slot). It takes an [Endernet Upgrade](#endernet-upgrade) and a [USB Port](#usb-port).
 
-Its drive bays, running slot and editor take the Floppy Disk, and the USB Drive once a USB Port is fitted. A Punch Card or a Memory Board does not go in; the Computer runs programs from its internal disk.
+Its drive bays and editor take the Floppy Disk, and the USB Drive once a USB Port is fitted. A Punch Card or a Memory Board does not go in; the Computer runs programs from its internal disk and its drive bays.
 
-Right-click it to open the desktop, a fixed panel drawn as a terminal. The colors, wallpaper and screen effects are set in the **Settings** window and are the same for everyone who opens this Computer.
+Right-click it to open the **Terminal**: a full-screen display made only of characters, running the [stash](Stash.md) shell. Without the Desktop installed it has no windows, icons or wallpaper. The phosphor color and screen effects are set with `set` (see [Stash](Stash.md#screen-settings)) and are the same for everyone who opens this Computer.
 
-The desktop has no inventory slots. Down the left are icons for **drive bays A: to D:**, the **RUN** slot and **INT**, the internal disk (see [Internal disk](#internal-disk)); each drive icon shows what its medium holds. Click an icon to open its **Drive** window, which shows a memory bar for the medium. Right-click a drive icon for its menu.
+The Terminal has no inventory slots. The drive bays appear as `/mnt/a` to `/mnt/d`, and the internal disk is the root (see [Internal disk](#internal-disk)). `monitor`, `links`, `eject`, `install`, `print`, `erase` and `set` do there what the desktop's windows do. `edit file` opens the file in **zepto**, a text editor in the style of nano:
 
-**Sneak** and right-click the Computer with an empty hand to open the **drive way** instead: an ordinary slot screen with the four bays (A to D), the running slot and your inventory, where Floppy Disks (and USB Drives, once a USB Port is fitted) go in and out by hand, program and app disks alike.
+- **Ctrl+O** writes the file, **Ctrl+X** exits (it asks first when something is unwritten).
+- **Ctrl+K** cuts the line and **Ctrl+U** pastes it.
+- **Ctrl+W** searches.
+- The arrow keys, Home, End, Page Up and Page Down move the cursor.
+
+**Sneak** and right-click the Computer with an empty hand to open the **drive way** instead: a beige case front with four drive faces (A to D). A Floppy Disk dropped in a bay slides into its slot, a USB Drive goes into a socket that appears on the face once a USB Port is fitted, and the circuit slot sits to the side of the faces. Your inventory is below. Floppy Disks and USB Drives go in and out by hand, program and app disks alike.
+
+### Jobs and autostart
+
+A Computer runs up to 4 programs at once as **jobs** (see [Programs](Stash.md#programs)); the Controller's limits and upgrades apply to each. A job runs while the Computer is powered. The editor works without power; programs run only while the cable delivers.
+
+`/etc/rc` on the internal disk is a text file of stash lines, the first 32 of which run as jobs each time the Computer gets power or loads. `monitor` reads a job's top-level variables and messages.
+
+### Desktop
+
+The graphical desktop (windows, drive icons, wallpaper and every app below) comes on the **Desktop App Disk**, researched at the [Research Table](Research_Table.md#apps) with a Lectern as the About item. With the disk in a drive bay, or installed on the internal disk (`install` with the bay's letter, or **Install on internal disk** from a drive icon's menu), right-clicking the Computer opens the desktop instead of the Terminal; the Terminal is then one of its windows. Moving the installed `/desktop` onto a blank Floppy Disk (`mv /desktop /mnt/a`) removes it from the internal disk.
+
+Apps that come on a disk are dormant without the Desktop.
+
+The desktop has no inventory slots. Down the left are icons for **drive bays A: to D:** and **INT**, the internal disk (see [Internal disk](#internal-disk)); each drive icon shows what its medium holds. Click an icon to open its **Drive** window, which shows a memory bar for the medium. Right-click a drive icon for its menu.
 
 The Drive window offers:
 
 - **Edit** opens the medium in an **Editor** window on the desktop. It holds the same [editor](Programming.md#the-editor) as the Programmer, with the same **Print**, **Erase**, **Save function** and **Nodes / Text** buttons. Closing the Editor window saves the edit and returns the medium to its drive.
-- **Run** moves the medium to the RUN slot, where it runs while the Computer is powered (the Controller's limits and upgrades apply). **Stop** puts it back in a free bay.
+- **Run** starts the medium's program as a job.
 - **Eject** takes it into your inventory.
 
 ### Windows
@@ -76,11 +95,11 @@ With a window focused:
 - **Alt+Down** restores, or minimizes a window that is already restored.
 - **Ctrl+W** closes.
 
-Right-click opens a menu. On a title bar or a task button: minimize or restore, maximize, fullscreen, snap left, snap right, close. On the wallpaper: Files, Settings, Next wallpaper, Show desktop. On a drive icon or a Files row: Open, Edit, Run or Stop, Copy, Eject, Erase (it asks first), and **Save to internal disk** for a program or **Install on internal disk** for an app disk.
+Right-click opens a menu. On a title bar or a task button: minimize or restore, maximize, fullscreen, snap left, snap right, close. On the wallpaper: Files, Settings, Next wallpaper, Show desktop. On a drive icon or a Files row: Open, Edit, Run, Copy, Eject, Erase (it asks first), and **Save to internal disk** for a program or **Install on internal disk** for an app disk.
 
 Short **toasts** appear in the top-right corner of the work area for about 6 seconds and vanish when clicked. They report an app disk inserted and Terminal events: a program started or stopped, a medium ejected, copied or erased, power on or lost, and refusals.
 
-A bottom panel holds the **Menu** launcher, one task button per open window, and a tray. The Menu lists every app that is available, in two columns. Clicking the focused window's task button minimizes it; clicking another raises or restores it. The tray shows a lamp for each bay and the RUN slot, a power lamp, and the clock. The sliver at the far right of the panel minimizes every window.
+A bottom panel holds the **Menu** launcher, one task button per open window, and a tray. The Menu lists every app that is available, in two columns. Clicking the focused window's task button minimizes it; clicking another raises or restores it. The tray shows a lamp for each bay, a power lamp, and the clock. The sliver at the far right of the panel minimizes every window.
 
 ### Apps
 
@@ -99,16 +118,17 @@ Each app disk is researched at the [Research Table](Research_Table.md#apps): a b
 | Note Block | Arcade App Disk |
 | Paper | Blueprint App Disk |
 | Ender Pearl or Synthetic Pearl | Network App Disk |
+| Lectern | Desktop App Disk |
 
 #### Built-in apps
 
 A Computer with power shows sensors linked straight to it (made with the [Data Connector](Data_Connector.md): mounted instruments, channel sources such as a Driver's Seat) in the Monitor, Diagram and Scope apps with no program running. These reads travel the data wire like a program's readings: wire reach, a poor wire's rounding and circuit read noise all apply.
 
-- **Monitor**: the running program's top-level variables and all of its [messages](Programming.md#messages). A **Linked sensors** section lists the sensors [linked](Data_Connector.md) straight to the Computer, up to 8, whether or not a program reads them.
+- **Monitor**: a job's top-level variables and all of its [messages](Programming.md#messages). A **Linked sensors** section lists the sensors [linked](Data_Connector.md) straight to the Computer, up to 8, whether or not a program reads them.
 - **Links**: the blocks linked to the Computer, with their names, positions and link colors. Click a name, type a new one and press Enter to rename the link; a program reaches the block by that name.
 - **Diagram**: the [Contraption Diagram](Instruments.md#contraption-diagram) of the vehicle a Flight Sensor is on, for any Flight Sensor linked straight to the Computer. **Next sensor** steps between linked sensors; the angle, merge and assembly controls are the same as on the sensor's own screen.
 - **Terminal**: a log of what the Computer did, newest at the bottom: programs started and stopped, things its program switched on and off, switches you flipped over an endernet pair (*flipped over the pair*), power lost and back, media ejected, edited or copied, and media it refused. Below the log is a prompt that runs [stash](Stash.md), a shell for the internal disk, the media and the linked devices.
-- **Files**: in the Menu. Lists drives A to D and RUN with what each holds, as a file count for a medium with several. Click a row to pick it, double-click to open its Drive window. The buttons are **Open**, **Edit**, **Run** (**Stop** for the running medium) and **Eject**. Drag a written program onto another drive row, or use **Copy** in the right-click menu, to copy it onto a blank Floppy Disk or USB Drive sitting alone in that bay; the blank medium is used up as the cost. Drag it onto the **Trash** box to erase it: it asks first, and the medium is left blank and reusable.
+- **Files**: in the Menu. Lists drives A to D with what each holds, as a file count for a medium with several. Click a row to pick it, double-click to open its Drive window. The buttons are **Open**, **Edit**, **Run** and **Eject**. Drag a written program onto another drive row, or use **Copy** in the right-click menu, to copy it onto a blank Floppy Disk or USB Drive sitting alone in that bay; the blank medium is used up as the cost. Drag it onto the **Trash** box to erase it: it asks first, and the medium is left blank and reusable.
 - **Internal disk**: opened from the **INT** icon. See [Internal disk](#internal-disk).
 - **Settings**: see below.
 
@@ -144,11 +164,9 @@ Media hold files and folders up to a capacity of 1 entry on a Punch Card, 4 on a
 - **Desktop widgets**: Clock (the time with the day count), Scope (traces a linked sensor's reading) and Memory (a bar per drive), each on or off.
 - **Icons right**: moves the drive icons to the right side; it takes effect when the desktop is reopened.
 
-Right-click with a medium in hand puts it straight into the RUN slot; the drive way takes it out. The editor works without power; the program runs only while the cable delivers.
-
 ### USB Port
 
-A socket you fit to a Computer. With it fitted, the Computer's drive bays, running slot and editor take [USB Drives](Programming.md#media) as well as Floppy Disks.
+A socket you fit to a Computer. With it fitted, the Computer's drive bays and editor take [USB Drives](Programming.md#media) as well as Floppy Disks.
 
 ```recipe
 feedback:usb_port

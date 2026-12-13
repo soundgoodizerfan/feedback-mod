@@ -268,7 +268,7 @@ public class FClientSetup {
         event.register(FMenus.MIXER.get(), MixerScreen::new);
         event.register(FMenus.BREWING_STAND.get(), StandScreen::new);
         event.register(FMenus.PROGRAMMER.get(), ProgrammerScreen::new);
-        event.register(FMenus.COMPUTER.get(), ComputerScreen::new);
+        event.register(FMenus.COMPUTER.get(), ComputerScreen::open);
         event.register(FMenus.COMPUTER_DRIVES.get(), io.github.soundgoodizerfan.feedback.client.desktop.ComputerDriveScreen::new);
         event.register(FMenus.CASTING_BASIN.get(), CastingBasinScreen::new);
         event.register(FMenus.RELOADING_PRESS.get(), ReloadingPressScreen::new);

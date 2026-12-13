@@ -24,7 +24,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 final class TerminalWindow extends DesktopWindow {
 
-    private final ComputerContext ctx;
+    private final TermContext ctx;
     /** The line being typed, the cursor's place in it, how many rows the view is scrolled up from the bottom. */
     private String typed = "";
     private int cursor, up;
@@ -46,7 +46,7 @@ final class TerminalWindow extends DesktopWindow {
     private record Row(String text, int kind) {
     }
 
-    TerminalWindow(ComputerContext ctx) {
+    TerminalWindow(TermContext ctx) {
         super(30, 14, 250, 140, 170, 80, true);
         this.ctx = ctx;
     }

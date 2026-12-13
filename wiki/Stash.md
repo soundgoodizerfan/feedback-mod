@@ -1,6 +1,6 @@
 # Stash
 
-Stash is the shell in the [Computer's](Electric_Controller.md) Terminal window. It lists, reads and edits the files of the [internal disk](Electric_Controller.md#internal-disk), reads the media in the drive bays, reads and switches linked devices, and starts [Feedtape](Feedtape_Language.md) programs.
+Stash is the shell in the [Computer's](Electric_Controller.md) Terminal, which fills the screen when the Desktop is not installed and is a window on the desktop when it is. It lists, reads and edits the files of the [internal disk](Electric_Controller.md#internal-disk), reads the media in the drive bays, reads and switches linked devices, and starts [Feedtape](Feedtape_Language.md) programs.
 
 ## Using the Terminal
 
@@ -34,6 +34,10 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 | `watch` | Repeat a command that only reads and show it live |
 | `run` `jobs` `kill` | Start a Feedtape program, list the running ones, stop one by number |
 | `every` | Schedule a line |
+| `monitor` `links` | Print a job's variables and messages; list the linked blocks, or `links rename OLD NEW` |
+| `eject` `install` `print` `erase` | Hand the medium in a bay (`eject N`) to yourself; install the app on a bay's disk onto the internal disk, leaving the disk blank; print a program file onto a medium (`print FILE N`); erase a medium (`erase N`) |
+| `edit` `zepto` | Open a file in the zepto editor; a new name starts an empty file |
+| `set` | Show or change the screen settings |
 | `clear` `help` `man` | Empty the Terminal, list commands, explain one |
 
 ## Combining commands
@@ -51,7 +55,7 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 
 A drive bay appears as `/mnt/a` to `/mnt/d`, showing what the medium in it holds. A medium holds files and folders up to its capacity: a Punch Card 1 entry, a USB Drive 4, a Floppy Disk 8, where a file or a folder is one entry each and a folder's contents count too. `mkdir`, `touch`, `cp`, `mv`, `rm` and `>` work inside a bay as on the disk, and `df` shows the entries used of each medium. A command that would pass the capacity says the medium is full, a name already taken says it exists, and a file too long for the medium says it is too long.
 
-A Punch Card is read only. A program copied onto a medium with the shell is a list file; a program is printed only from the [Files app](Electric_Controller.md#built-in-apps) copy or the [Programmer](Programming.md). An app disk holds its app and nothing else, and an app goes only onto an empty medium. `rm` on the printed program or app of a medium leaves it blank.
+A Punch Card is read only. A program copied onto a medium with the shell is a list file; a program is printed with `print`, the [Files app](Electric_Controller.md#built-in-apps) copy or the [Programmer](Programming.md). An app disk holds its app and nothing else, and an app goes only onto an empty medium. `rm` on the printed program or app of a medium leaves it blank.
 
 ## Devices
 
@@ -61,11 +65,23 @@ Each device [linked](Data_Connector.md) to the Computer is a folder `/dev/<link 
 
 Typing the name of a `.ft` file (searched in `/bin` and the current folder, or given by path), `run name`, or `name &` starts it as a job. The words after the name fill the program's `argv` (see [Feedtape](Feedtape_Language.md#self)).
 
-A Computer runs up to 4 jobs at once. Each has its own memory and the work each tick is split evenly between them. A fifth start says all four slots are busy. Jobs run apart from the Run drive and the Monitor, and end when the Computer is reloaded.
+A Computer runs up to 4 jobs at once. Each has its own memory and the work each tick is split evenly between them. A fifth start says all four slots are busy. Jobs end when the Computer is reloaded; the lines of `/etc/rc` start them again.
 
 - `name &` returns at once and the job prints into the Terminal as `[n] line`.
 - `name` or `run name` without `&` waits up to about 5 seconds and passes what the program prints on, so `run name | grep text` works; a program still going after that carries on as a job.
 - `jobs` lists the running jobs with their numbers and `kill N` stops one.
+
+## Zepto
+
+`edit file` (or `zepto file`) opens the file in an editor like nano, typed at the prompt. **Ctrl+O** writes the file, **Ctrl+X** exits and asks first when something is unwritten, **Ctrl+K** cuts the line, **Ctrl+U** pastes it and **Ctrl+W** searches. The arrow keys, Home, End, Page Up and Page Down move the cursor.
+
+## Screen settings
+
+`set` alone lists the settings. `set phosphor green|amber|white|blue` picks the screen color, and `set scanlines|glow|band|boot on|off` switches the screen effects.
+
+## Autostart
+
+`/etc/rc` is a text file whose lines (the first 32) start as jobs each time the Computer gets power or loads. A line that fails is written to the log.
 
 ## Schedule
 
