@@ -945,6 +945,47 @@ public final class Desktop {
             open(id);
     }
 
+    /**
+     * An app's icon in a {@code size} px square at (x, y): a colour screen dresses the glyph the way the theme's product does ({@link DesktopTheme.Icons}),
+     * anything else draws the bare glyph centred.
+     */
+    private void appIcon(GuiGraphics g, Glyph glyph, int x, int y, int size, boolean hover) {
+        DesktopTheme.Icons style = skin.colour() ? theme.icons() : DesktopTheme.Icons.PLAIN;
+        int hue = skin.hue(glyph.ordinal());
+        float k = size * 0.7f / 8f;
+        int white = 0xFFFFFFFF;
+        int r = Math.max(2, size / 4);
+        switch (style) {
+            case PLAIN -> {
+                glyph.draw(g, x + (size - 8) / 2, y + (size - 8) / 2, skin.colour() ? hue : skin.ink());
+                return;
+            }
+            case FLAT -> Gfx.roundRect(g, x, y, size, size, size / 3, Gfx.lerp(hue, white, hover ? 0.2f : 0f));
+            case LINE -> {
+                Gfx.roundOutline(g, x, y, size, size, size / 2, Gfx.alpha(hue, hover ? 0xFF : 0xA0));
+                if (hover)
+                    Gfx.roundRect(g, x + 1, y + 1, size - 2, size - 2, size / 2 - 1, Gfx.alpha(hue, 0x28));
+            }
+            case GLOSS -> Gfx.roundGradient(g, x, y, size, size, r, Gfx.lerp(hue, white, hover ? 0.4f : 0.25f), Gfx.lerp(hue, 0xFF000000, 0.18f));
+            case BEVEL -> {
+                Gfx.roundGradient(g, x, y, size, size, 2, Gfx.lerp(hue, white, 0.5f), Gfx.lerp(hue, 0xFF000000, 0.25f));
+                Gfx.roundOutline(g, x, y, size, size, 2, Gfx.alpha(white, 0xD0));
+            }
+        }
+        int gx = x + Math.round((size - 8 * k) / 2f), gy = y + Math.round((size - 8 * k) / 2f);
+        if (style == DesktopTheme.Icons.BEVEL)
+            scaledGlyph(g, glyph, gx + 1, gy + 1, k, Gfx.alpha(0xFF000000, 0x70));
+        scaledGlyph(g, glyph, gx, gy, k, style == DesktopTheme.Icons.LINE ? hue : white);
+    }
+
+    private void scaledGlyph(GuiGraphics g, Glyph glyph, int x, int y, float k, int colour) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(k, k, 1);
+        glyph.draw(g, 0, 0, colour);
+        g.pose().popPose();
+    }
+
     /** A floating translucent shelf of rounded app tiles, each a hue gradient with its glyph in white, and a dot under the ones that are open. */
     private void drawRealDock(GuiGraphics g, int mx, int my, int x, int y) {
         Gfx.shadow(g, x, y, dockW(), 18, 5, 4, 24);
@@ -956,14 +997,8 @@ public final class Desktop {
             int cx = x + 4 + i * DOCK_CELL;
             boolean hover = mx >= cx && mx < cx + DOCK_CELL && my >= y && my < y + 18;
             Glyph glyph = apps.get(id).glyph();
-            int hue = skin.hue(glyph.ordinal());
             int lift = hover ? 1 : 0;
-            Gfx.roundGradient(g, cx + 3, y + 1 - lift, 14, 14, 3, Gfx.lerp(hue, 0xFFFFFFFF, hover ? 0.4f : 0.25f), Gfx.lerp(hue, 0xFF000000, 0.18f));
-            g.pose().pushPose();
-            g.pose().translate(cx + 5, y + 3 - lift, 0);
-            g.pose().scale(1.25f, 1.25f, 1);
-            glyph.draw(g, 0, 0, 0xFFFFFFFF);
-            g.pose().popPose();
+            appIcon(g, glyph, cx + 3, y + 1 - lift, 14, hover);
             DesktopWindow win = byId.get(id);
             if (win != null && win.open)
                 g.fill(cx + 9, y + 16, cx + 11, y + 17, win.minimised ? skin.dim() : skin.ink());
@@ -1058,15 +1093,8 @@ public final class Desktop {
             int[] c = padCell(i, ids.size());
             Glyph glyph = apps.get(ids.get(i)).glyph();
             boolean hover = mx >= c[0] && mx < c[0] + 34 && my >= c[1] && my < c[1] + 30;
-            int hue = skin.hue(glyph.ordinal());
-            int tx = c[0] + 7, ty = c[1] + 1;
-            Gfx.shadow(g, tx, ty, 20, 20, 5, 3, 36);
-            Gfx.roundGradient(g, tx, ty, 20, 20, 5, Gfx.lerp(hue, 0xFFFFFFFF, hover ? 0.4f : 0.25f), Gfx.lerp(hue, 0xFF000000, 0.18f));
-            g.pose().pushPose();
-            g.pose().translate(tx + 3, ty + 3, 0);
-            g.pose().scale(1.75f, 1.75f, 1);
-            glyph.draw(g, 0, 0, 0xFFFFFFFF);
-            g.pose().popPose();
+            Gfx.shadow(g, c[0] + 7, c[1] + 1, 20, 20, 5, 3, 36);
+            appIcon(g, glyph, c[0] + 7, c[1] + 1, 20, hover);
             String label = ui.font().plainSubstrByWidth(apps.get(ids.get(i)).name().getString(), 33);
             g.drawString(ui.font(), label, c[0] + (34 - ui.font().width(label)) / 2, c[1] + 22, 0xFFFFFFFF, true);
         }
@@ -1112,7 +1140,10 @@ public final class Desktop {
         }
         for (String id : ids) {
             int cx = x + i / rows * MENU_W, row = y + 5 + i % rows * ENTRY_H;
-            apps.get(id).glyph().draw(g, cx + 8, row + 2, skin.colour() ? skin.hue(apps.get(id).glyph().ordinal()) : skin.ink());
+            if (skin.colour() && theme.icons() != DesktopTheme.Icons.PLAIN)
+                appIcon(g, apps.get(id).glyph(), cx + 5, row, 12, mx >= cx && mx < cx + MENU_W && my >= row && my < row + ENTRY_H);
+            else
+                apps.get(id).glyph().draw(g, cx + 8, row + 2, skin.colour() ? skin.hue(apps.get(id).glyph().ordinal()) : skin.ink());
             menuEntries.get(id).setPosition(cx + 20, row);
             menuEntries.get(id).render(g, mx, my, partial);
             i++;
