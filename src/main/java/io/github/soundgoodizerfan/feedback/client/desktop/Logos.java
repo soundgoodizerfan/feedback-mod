@@ -16,7 +16,7 @@ final class Logos {
     }
 
     private static void fill(GuiGraphics g, int cx, int cy, int x0, int y0, int x1, int y1, int colour) {
-        g.fill(cx + x0, cy + y0, cx + x1, cy + y1, colour);
+        Gfx.fill(g, cx + x0, cy + y0, cx + x1, cy + y1, colour);
     }
 
     /** A three-clawed print: a rounded heel pad and three narrow toes with a claw tip each, in {@code ink} on a ground of {@code bg}. */
