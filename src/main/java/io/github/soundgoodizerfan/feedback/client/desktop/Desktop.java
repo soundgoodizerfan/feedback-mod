@@ -1014,11 +1014,91 @@ public final class Desktop {
         return theme.barTop() ? barY + barH + 2 : barY - menuHeight() - 2;
     }
 
+    /** The Menu is a full-area grid of app tiles over the wallpaper, with a search pill: the real look of a theme with a dock. */
+    private boolean launchpad() {
+        return real() && theme.dock();
+    }
+
+    /** The Menu has a search line: a theme asks for one, or it is the launchpad. */
+    private boolean searchMenu() {
+        return theme.searchMenu() || launchpad();
+    }
+
+    private int padColumns(int n) {
+        return n > 21 ? 8 : 7;
+    }
+
+    private int padTop() {
+        return barY + barH;
+    }
+
+    private int padBottom() {
+        return dockY() + 22;
+    }
+
+    /** The top left of tile {@code i} of {@code n} in the launchpad. */
+    private int[] padCell(int i, int n) {
+        int cols = padColumns(n), cellW = 34, cellH = 30;
+        int rows = (n + cols - 1) / cols;
+        int gridW = Math.min(n, cols) * cellW;
+        int top = padTop() + 24 + Math.max(0, (padBottom() - padTop() - 24 - rows * cellH - 6) / 2);
+        return new int[] {workX + (workW - gridW) / 2 + i % cols * cellW, top + i / cols * cellH};
+    }
+
+    private void drawLaunchpad(GuiGraphics g, int mx, int my) {
+        g.fill(barX, padTop(), barX + barW, padBottom(), Gfx.alpha(0xFF14141C, 0x9C));
+        int pw = 96, px = workX + (workW - pw) / 2, py = padTop() + 6;
+        Gfx.roundRect(g, px, py, pw, 12, 6, Gfx.alpha(0xFFFFFFFF, 0x30));
+        Gfx.roundOutline(g, px, py, pw, 12, 6, Gfx.alpha(0xFFFFFFFF, 0x50));
+        boolean blink = System.currentTimeMillis() / 500 % 2 == 0;
+        String shown = menuQuery.isEmpty() ? Component.translatable("gui.feedback.desktop.search").getString() : menuQuery + (blink ? "_" : "");
+        g.drawString(ui.font(), ui.font().plainSubstrByWidth(shown, pw - 14), px + 7, py + 2, menuQuery.isEmpty() ? 0xFFC8C8D0 : 0xFFFFFFFF, false);
+        List<String> ids = menuIds();
+        for (int i = 0; i < ids.size(); i++) {
+            int[] c = padCell(i, ids.size());
+            Glyph glyph = apps.get(ids.get(i)).glyph();
+            boolean hover = mx >= c[0] && mx < c[0] + 34 && my >= c[1] && my < c[1] + 30;
+            int hue = skin.hue(glyph.ordinal());
+            int tx = c[0] + 7, ty = c[1] + 1;
+            Gfx.shadow(g, tx, ty, 20, 20, 5, 3, 36);
+            Gfx.roundGradient(g, tx, ty, 20, 20, 5, Gfx.lerp(hue, 0xFFFFFFFF, hover ? 0.4f : 0.25f), Gfx.lerp(hue, 0xFF000000, 0.18f));
+            g.pose().pushPose();
+            g.pose().translate(tx + 3, ty + 3, 0);
+            g.pose().scale(1.75f, 1.75f, 1);
+            glyph.draw(g, 0, 0, 0xFFFFFFFF);
+            g.pose().popPose();
+            String label = ui.font().plainSubstrByWidth(apps.get(ids.get(i)).name().getString(), 33);
+            g.drawString(ui.font(), label, c[0] + (34 - ui.font().width(label)) / 2, c[1] + 22, 0xFFFFFFFF, true);
+        }
+    }
+
+    private boolean clickLaunchpad(double mx, double my) {
+        List<String> ids = menuIds();
+        for (int i = 0; i < ids.size(); i++) {
+            int[] c = padCell(i, ids.size());
+            if (mx >= c[0] && mx < c[0] + 34 && my >= c[1] && my < c[1] + 30) {
+                menuOpen = false;
+                open(ids.get(i));
+                return true;
+            }
+        }
+        if (my >= padTop() + 6 && my < padTop() + 18)
+            return true;
+        menuOpen = false;
+        return true;
+    }
+
     private boolean onMenu(double mx, double my) {
+        if (launchpad())
+            return menuOpen && mx >= barX && mx < barX + barW && my >= padTop() && my < padBottom();
         return menuOpen && mx >= barX + BAR_PAD && mx < barX + BAR_PAD + menuWidth() && my >= menuY() && my < menuY() + menuHeight();
     }
 
     private void drawMenu(GuiGraphics g, int mx, int my, float partial) {
+        if (launchpad()) {
+            drawLaunchpad(g, mx, my);
+            return;
+        }
         int x = barX + BAR_PAD, y = menuY();
         skin.panel(g, x, y, menuWidth(), menuHeight());
         List<String> ids = menuIds();
@@ -1053,6 +1133,8 @@ public final class Desktop {
             return true;
         }
         if (menuOpen) {
+            if (launchpad() && onMenu(mx, my))
+                return clickLaunchpad(mx, my);
             if (onMenu(mx, my)) {
                 for (String id : menuIds())
                     if (menuEntries.get(id).mouseClicked(mx, my, button))
@@ -1207,7 +1289,7 @@ public final class Desktop {
             menuOpen = false;
             return true;
         }
-        if (menuOpen && theme.searchMenu()) {
+        if (menuOpen && searchMenu()) {
             if (key == 259 && !menuQuery.isEmpty()) {
                 menuQuery = menuQuery.substring(0, menuQuery.length() - 1);
                 return true;
@@ -1271,7 +1353,7 @@ public final class Desktop {
     }
 
     public boolean charTyped(char c, int modifiers) {
-        if (menuOpen && theme.searchMenu() && c >= 32 && c != 127 && menuQuery.length() < 20) {
+        if (menuOpen && searchMenu() && c >= 32 && c != 127 && menuQuery.length() < 20) {
             menuQuery += c;
             return true;
         }
