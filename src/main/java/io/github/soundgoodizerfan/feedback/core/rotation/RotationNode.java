@@ -173,6 +173,43 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
         }
     }
 
+    /** A sync is due when the speed is this far (RPM) or this share of the faster of the two from what the client heard. */
+    private static final float SYNC_RPM = 5f, SYNC_SHARE = 0.05f;
+    /** Or when the client, turning at the speed it heard, would be this many degrees off the run's true angle. */
+    private static final float SYNC_ANGLE_TOLERANCE = 15f;
+
+    /** Server side: the run's angle and the game time when clients were last sent this node's speed; -1 until the first send. */
+    private float syncedPhase;
+    private long syncedTick = -1L;
+    private int speedSyncs;
+
+    /**
+     * As {@link #onNetworkSpeedChanged()}, but a coarser threshold while spinning up (the client extrapolates at the speed it last heard,
+     * {@link #DEGREES_PER_TICK_PER_RPM} a tick, so it only drifts): a sync when the speed moved {@link #SYNC_RPM} or {@link #SYNC_SHARE},
+     * left or crossed zero, reached its target ({@code settled}), or the client's extrapolated angle would be off by
+     * {@link #SYNC_ANGLE_TOLERANCE} degrees.
+     */
+    @Override
+    public void onNetworkSpeedChanged(boolean settled) {
+        float rpm = liveRpm();
+        float gap = Math.abs(rpm - syncedRpm);
+        boolean crossed = rpm != syncedRpm && (rpm == 0 || syncedRpm == 0 || Math.signum(rpm) != Math.signum(syncedRpm));
+        boolean due = crossed || settled && gap > 0f || gap >= Math.max(SYNC_RPM, SYNC_SHARE * Math.max(Math.abs(rpm), Math.abs(syncedRpm)));
+        if (!due && syncedTick >= 0 && level != null) {
+            float predicted = syncedPhase + syncedRpm * DEGREES_PER_TICK_PER_RPM * (level.getGameTime() - syncedTick);
+            float off = Math.floorMod((int) Math.round(livePhase() - predicted) + 180, 360) - 180;
+            due = Math.abs(off) >= SYNC_ANGLE_TOLERANCE;
+        }
+        if (due) {
+            syncedRpm = rpm;
+            syncedPhase = livePhase();
+            syncedTick = level == null ? -1L : level.getGameTime();
+            if (++speedSyncs % 1000 == 0)
+                io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("Rotation node {} has synced speed {} times", worldPosition, speedSyncs);
+            sync();
+        }
+    }
+
     /**
      * Degrees of rotation per tick, per RPM. One revolution is 360 degrees and RPM counts
      * revolutions per 60 seconds of 20 ticks, so one RPM is 360/1200 = 0.3 degrees per tick.
@@ -197,6 +234,8 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
     public void syncSpeedNow() {
         syncedRpm = liveRpm();
         visualAngle = livePhase();
+        syncedPhase = visualAngle;
+        syncedTick = level == null ? -1L : level.getGameTime();
         sync();
     }
 
