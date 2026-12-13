@@ -128,7 +128,7 @@ Each app disk is researched at the [Research Table](Research_Table.md#apps): a b
 | Note Block | Arcade App Disk |
 | Paper | Blueprint App Disk |
 | Ender Pearl or Synthetic Pearl | Network App Disk |
-| Lectern | Desktop App Disk |
+| Lectern | Desktop App Disk (and the KOBALD, KED Plaster, Honeycrisp and Portholez EXP Desktops, and the [Viz and Edmac editors](Stash.md#editor-disks-viz-and-edmac)) |
 
 #### Built-in apps
 

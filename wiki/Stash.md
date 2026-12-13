@@ -77,6 +77,13 @@ A Computer runs up to 4 jobs at once. Each has its own memory and the work each 
 
 `edit file` (or `zepto file`) opens the file in an editor like nano, typed at the prompt. **Ctrl+O** writes the file, **Ctrl+X** exits and asks first when something is unwritten, **Ctrl+K** cuts the line, **Ctrl+U** pastes it and **Ctrl+W** searches. **Ctrl+P** and **Ctrl+E** ask for a bay letter and print the file onto, or erase, the medium there; **Ctrl+F** saves the text as a function onto a blank [Function Card](Programming.md#function-cards) in your hand. The arrow keys, Home, End, Page Up and Page Down move the cursor.
 
+### Editor disks: viz and edmac
+
+Two app disks swap `edit` over to a different editor (researched at the [Research Table](Research_Table.md#apps) with a Lectern, like the Desktop disks). If both are installed, viz wins. The same files, and the same Print, Erase and Function-card jobs, work in each.
+
+- **Viz Editor App Disk**: a modal editor. It opens in Normal mode, where keys are commands: `h j k l` move, `w` and `b` jump words, `0` and `$` go to the line ends, `gg` and `G` to the file ends, `x` deletes a character, `dd` cuts a line, `yy` copies it, `p` and `P` put it back, `i a I A o O` start inserting, `/` searches and `n` repeats, `ZZ` writes and leaves. **Esc** leaves Insert mode. A colon opens a command line: `:w`, `:q`, `:q!`, `:wq`, `:print a`, `:erase a`, `:func`.
+- **Edmac Editor App Disk**: always inserting, every command a Ctrl chord. **Ctrl+F B N P** move, **Ctrl+A** and **Ctrl+E** go to the line ends, **Ctrl+V** pages down, **Ctrl+D** deletes a character, **Ctrl+K** kills the rest of the line and **Ctrl+Y** yanks it back, **Ctrl+S** searches and **Ctrl+G** cancels. **Ctrl+X** starts a chord: **Ctrl+X Ctrl+S** writes, **Ctrl+X Ctrl+C** leaves, **Ctrl+X** then `p` prints to a bay, `e` erases a bay and `f` saves a function.
+
 ## Screen settings
 
 `set` alone lists the settings. `set phosphor green|amber|white|blue` picks the screen color, and `set scanlines|glow|band|boot on|off` switches the screen effects.

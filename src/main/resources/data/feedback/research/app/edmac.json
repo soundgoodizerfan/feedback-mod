@@ -1,0 +1,24 @@
+{
+  "title": "A chord for everything",
+  "subject": "minecraft:lectern",
+  "eureka": {
+    "kind": "crafted",
+    "item": "minecraft:lectern",
+    "threshold": 2,
+    "ink": 2
+  },
+  "goal": "EDMAC",
+  "words": [
+    "EDMAC",
+    "LECTERN",
+    "EDITOR",
+    "CHORD",
+    "CONTROL",
+    "KILLING",
+    "YANKING",
+    "BUFFER",
+    "MACROS",
+    "SEARCH",
+    "LINES"
+  ]
+}
