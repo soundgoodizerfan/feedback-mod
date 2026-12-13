@@ -1346,6 +1346,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:brick_bucket": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
     "feedback:bronze_block": [
       {
         "amount": 50,
@@ -1888,6 +1898,20 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:colour_screen": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
       }
     ],
     "feedback:component_tester": [
