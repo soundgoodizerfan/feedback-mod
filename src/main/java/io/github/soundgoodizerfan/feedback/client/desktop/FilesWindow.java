@@ -35,7 +35,9 @@ final class FilesWindow extends DesktopWindow {
     private List<String> rows = List.of();
     private int selected = -1, scroll, ticks, lastRow = -1;
     private long lastClick;
-    private boolean shown;
+    private boolean shown, dragging;
+    private int pressedRow = -1;
+    private double pressX, pressY;
     /** The row armed by Copy or Move (a full path), and whether Paste moves it. */
     private String clip;
     private boolean clipMoves;
@@ -227,10 +229,13 @@ final class FilesWindow extends DesktopWindow {
             int index = scroll + i, y = 12 + i * ROW;
             String row = rows.get(index);
             boolean hover = mx >= 0 && mx < cw - 6 && my >= y && my < y + ROW;
-            ui.row(0, y, cw - 6, ROW - 1, index == selected, hover);
+            boolean target = dragging && hover && index != pressedRow && folder(row.charAt(0));
+            ui.row(0, y, cw - 6, ROW - 1, index == selected || target, hover);
             ui.text(3, y + 2, mark(row.charAt(0)), skin.dim());
             ui.clipped(24, y + 2, cw - 32, row.substring(1), folder(row.charAt(0)) ? skin.accent() : skin.ink());
         }
+        if (dragging && pressedRow >= 0 && pressedRow < rows.size())
+            ui.clipped(Math.max(0, mx) + 6, Math.max(12, my) - 4, 80, rows.get(pressedRow).substring(1), skin.accent());
         if (rows.isEmpty())
             ui.text(3, 14, Component.translatable("gui.feedback.computer.files.empty"), skin.dim());
         ui.scrollbar(cw - 5, 12, visible * ROW, rows.size(), visible, scroll);
@@ -249,6 +254,12 @@ final class FilesWindow extends DesktopWindow {
         if (ly < 12 || row < 0 || row >= visible || lx >= contentW() - 6 || scroll + row >= rows.size())
             return false;
         selected = scroll + row;
+        if (button == 0) {
+            pressedRow = selected;
+            pressX = lx;
+            pressY = ly;
+            dragging = false;
+        }
         if (button == 1) {
             rowMenu();
             return true;
@@ -260,6 +271,38 @@ final class FilesWindow extends DesktopWindow {
         } else {
             lastRow = selected;
             lastClick = now;
+        }
+        return true;
+    }
+
+    private int rowAt(double lx, double ly) {
+        int row = (int) ((ly - 12) / ROW);
+        int index = scroll + row;
+        return ly < 12 || row < 0 || row >= body(contentH()) || lx >= contentW() - 6 || index >= rows.size() ? -1 : index;
+    }
+
+    @Override
+    protected boolean mouseDragged(double lx, double ly, int button, double dx, double dy) {
+        if (button == 0 && pressedRow >= 0 && pressedRow < rows.size() && (dragging || Math.hypot(lx - pressX, ly - pressY) > 4))
+            dragging = true;
+        return dragging;
+    }
+
+    /** A row dropped on a folder row moves there, as {@code mv}. */
+    @Override
+    protected boolean mouseReleased(double lx, double ly, int button) {
+        boolean was = dragging;
+        dragging = false;
+        int from = pressedRow;
+        pressedRow = -1;
+        if (!was || button != 0 || from < 0 || from >= rows.size())
+            return was;
+        int to = rowAt(lx, ly);
+        if (to >= 0 && to != from && folder(rows.get(to).charAt(0))) {
+            String base = path.equals("/") ? "" : path;
+            String src = base + "/" + rows.get(from).substring(1), dst = base + "/" + rows.get(to).substring(1);
+            lastRow = -1;
+            line("mv " + quoted(src) + " " + quoted(dst + "/" + rows.get(from).substring(1)));
         }
         return true;
     }
