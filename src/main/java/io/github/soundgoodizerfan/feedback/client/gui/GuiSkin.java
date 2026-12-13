@@ -618,7 +618,19 @@ public abstract class GuiSkin {
 
     private static final class Flat extends GuiSkin {
 
+        private static final int[] HUES = {0xFFBF616A, 0xFFD08770, 0xFFEBCB8B, 0xFFA3BE8C, 0xFF88C0D0, 0xFF81A1C1, 0xFFB48EAD};
+
         private final int wellColour, plateColour;
+
+        @Override
+        public boolean colour() {
+            return true;
+        }
+
+        @Override
+        public int hue(int i) {
+            return HUES[Math.floorMod(i, HUES.length)];
+        }
 
         Flat(String name, int ink, int dim, int accent, int warn, int well, int trim, int plate) {
             super(name, ink, dim, accent, warn, well, trim, plate);
@@ -751,6 +763,16 @@ public abstract class GuiSkin {
 
     /** The thing selected, a value just changed. */
     public int accent() {
+        return accent;
+    }
+
+    /** Whether this is a full-colour skin: a Desktop drawn in it gives icons, wallpapers and widgets hues of their own ({@link #hue}). */
+    public boolean colour() {
+        return false;
+    }
+
+    /** The {@code i}th hue of a colour skin's accent set (red, orange, yellow, green, cyan, blue, purple, repeating); the accent for any other skin. */
+    public int hue(int i) {
         return accent;
     }
 

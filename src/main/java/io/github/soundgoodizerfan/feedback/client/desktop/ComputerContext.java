@@ -13,6 +13,11 @@ interface ComputerContext extends TermContext {
     /** Sends a {@link io.github.soundgoodizerfan.feedback.control.computer.ComputerFileActionPayload} op: a file on the internal disk (by {@code index}) or a bay ({@code drive}). */
     void sendFile(int op, int index, int drive);
 
+    /** Whether a colour screen is fitted: the Desktop is in a theme's full-colour skin and the phosphor and CRT settings do nothing. */
+    default boolean colourScreen() {
+        return false;
+    }
+
     /** The drive icon last opened (0 to 3). */
     int drive();
 

@@ -150,6 +150,16 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         return computer == null ? ComputerSettings.DEFAULT : computer.settings();
     }
 
+    @Override
+    public boolean colourScreen() {
+        return colourOf(menu);
+    }
+
+    /** A colour screen gives {@code i} its own hue; any other draws it in {@code plain}. */
+    private int hue(int i, int plain) {
+        return look.colour() ? look.hue(i) : plain;
+    }
+
     private static boolean colourOf(ComputerMenu menu) {
         ComputerBlockEntity computer = menu.getComputer();
         return computer != null && computer.colourScreen();
@@ -323,14 +333,14 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         switch (local.wallpaper()) {
             case GRID -> {
                 int dot = fade(look.ink(), 0x22);
-                for (int gx = x + 6; gx < x + w - 3; gx += 12)
-                    for (int gy = y + 6; gy < y + h - 3; gy += 12)
-                        g.fill(gx, gy, gx + 1, gy + 1, dot);
+                for (int gx = x + 6, i = 0; gx < x + w - 3; gx += 12, i++)
+                    for (int gy = y + 6, j = 0; gy < y + h - 3; gy += 12, j++)
+                        g.fill(gx, gy, gx + 1, gy + 1, look.colour() ? fade(look.hue(i + j), 0x50) : dot);
             }
             case SCANS -> {
                 int line = fade(look.ink(), 0x12);
-                for (int yy = y + 2; yy < y + h - 2; yy += 4)
-                    g.fill(x + 1, yy, x + w - 1, yy + 1, line);
+                for (int yy = y + 2, i = 0; yy < y + h - 2; yy += 4, i++)
+                    g.fill(x + 1, yy, x + w - 1, yy + 1, look.colour() ? fade(look.hue(i / 4), 0x1C) : line);
                 g.fillGradient(x + 1, y + 1, x + w - 1, y + h / 3, fade(look.ink(), 0x10), fade(look.ink(), 0x00));
             }
             case CIRCUIT -> drawCircuit(g, x, y, w, h);
@@ -347,11 +357,13 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         g.fillGradient(x + 1, hy - h / 6, x + w - 1, hy, fade(look.ink(), 0x00), fade(look.ink(), 0x14));
         g.fill(x + 1, hy, x + w - 1, hy + 1, rule);
         int cx = x + w / 2;
+        if (look.colour())
+            rule = fade(look.hue(1), 0x70);
         for (int k = 0; k <= 12; k++)
-            GuiStyle.line(g, cx, hy + 1, x + 2 + (w - 5) * k / 12, floor, faint);
+            GuiStyle.line(g, cx, hy + 1, x + 2 + (w - 5) * k / 12, floor, look.colour() ? fade(look.hue(k), 0x30) : faint);
         for (int t = 1; t <= 6; t++) {
             int ly = hy + (int) ((floor - hy) * (t / 6f) * (t / 6f));
-            g.fill(x + 1, ly, x + w - 1, ly + 1, faint);
+            g.fill(x + 1, ly, x + w - 1, ly + 1, look.colour() ? fade(look.hue(t + 2), 0x30) : faint);
         }
     }
 
@@ -379,11 +391,12 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             int a = circuit[i * 6 + 3], b = circuit[i * 6 + 4];
             int mx = horizontal ? px + a : px, my = horizontal ? py : py + a;
             int ex = horizontal ? mx : mx + b, ey = horizontal ? my + b : my;
-            line(g, px, py, mx, my, x, y, w, h, wire);
-            line(g, mx, my, ex, ey, x, y, w, h, wire);
+            int tone = look.colour() ? fade(look.hue(i), 0x48) : wire, padTone = look.colour() ? fade(look.hue(i), 0x90) : pad;
+            line(g, px, py, mx, my, x, y, w, h, tone);
+            line(g, mx, my, ex, ey, x, y, w, h, tone);
             for (int[] p : new int[][] {{px, py}, {ex, ey}})
                 if (p[0] > x + 2 && p[0] < x + w - 4 && p[1] > y + 2 && p[1] < y + h - 4)
-                    g.fill(p[0] - 1, p[1] - 1, p[0] + 2, p[1] + 2, pad);
+                    g.fill(p[0] - 1, p[1] - 1, p[0] + 2, p[1] + 2, padTone);
         }
     }
 
@@ -428,7 +441,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             boolean covered = desktop.overlaps(x - 1, y - 1, 18, 18);
             if (i == INTERNAL) {
                 if (!covered)
-                    Glyph.FILES.draw(g, x + 4, y + 4, look.accent());
+                    Glyph.FILES.draw(g, x + 4, y + 4, hue(Glyph.FILES.ordinal(), look.accent()));
             } else if (!covered) {
                 ItemStack medium = menu.volume(i);
                 if (!medium.isEmpty()) {
@@ -457,7 +470,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             pose.pushPose();
             pose.translate(x + WIDGET_W / 2f - font.width(clock), y + 5, 0);
             pose.scale(2f, 2f, 1f);
-            g.drawString(font, clock, 0, 0, look.ink(), false);
+            g.drawString(font, clock, 0, 0, hue(2, look.ink()), false);
             pose.popPose();
             Component day = Component.translatable("gui.feedback.computer.day", time / 24000 + 1);
             g.drawString(font, day, x + (WIDGET_W - font.width(day)) / 2, y + 23, look.dim(), false);
@@ -495,7 +508,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
                 int cy = py + ph - 2 - (int) ((v - lo) / span * (ph - 4));
                 int cx = px + i * pw / TRACE;
                 if (prev >= 0)
-                    GuiStyle.line(g, cx - 1, prev, cx, cy, look.accent());
+                    GuiStyle.line(g, cx - 1, prev, cx, cy, hue(3, look.accent()));
                 prev = cy;
             }
             float now = trace[(traceAt + TRACE - 1) % TRACE];
@@ -513,7 +526,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         int limit = io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX;
         for (int i = 0; i < BAYS; i++) {
             int row = my + 13 + i * 8;
-            g.drawString(font, String.valueOf((char) ('A' + i)), x + 4, row, look.ink(), false);
+            g.drawString(font, String.valueOf((char) ('A' + i)), x + 4, row, hue(i + 1, look.ink()), false);
             String text = menu.volume(i).getOrDefault(FDataComponents.PROGRAM.get(), "");
             look.bar(g, x + 16, row + 1, WIDGET_W - 22, 5, Math.min(1f, text.length() / (float) limit), -1f);
         }

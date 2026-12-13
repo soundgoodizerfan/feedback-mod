@@ -10172,6 +10172,7 @@
   "gui.feedback.computer.cleared": "Cleared",
   "gui.feedback.computer.snake_hint": "Arrows or WASD to start",
   "gui.feedback.computer.mines_left": "Mines %s",
+  "gui.feedback.computer.colour_note": "A colour screen is fitted: the colours come from the Desktop disk, so there is no phosphor tint or screen effect to set.",
   "gui.feedback.computer.icons_note": "Icon side applies when the desktop is opened again.",
   "gui.feedback.computer.show_desktop": "Show desktop",
   "gui.feedback.computer.scope": "SCOPE",
