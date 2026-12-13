@@ -589,6 +589,11 @@ public final class Desktop {
 
     /** A rounded window with a shadow, a plain title strip and the three lights at the top left (red closes, yellow tucks away, green fills). */
     private void drawRealWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
+        if (theme.id().equals("kobald")) {
+            drawAdwaitaWindow(g, win, focus);
+            drawRealContent(g, win, mx, my, partial);
+            return;
+        }
         if (theme.id().equals("ked")) {
             drawPlasmaWindow(g, win, focus);
             drawRealContent(g, win, mx, my, partial);
@@ -634,6 +639,39 @@ public final class Desktop {
         win.positionWidgets(cx, cy);
         win.renderWidgets(g, mx, my, partial);
         g.disableScissor();
+    }
+
+    /** A big-cornered flat window with a header bar the colour of its body, a centred title and round grey buttons at the right. */
+    private void drawAdwaitaWindow(GuiGraphics g, DesktopWindow win, boolean focus) {
+        boolean night = Gfx.dark(skin.plate());
+        Gfx.shadow(g, win.x, win.y, win.w, win.h, 5, focus ? 9 : 5, focus ? 36 : 20);
+        Gfx.roundRect(g, win.x, win.y, win.w, win.h, 5, skin.plate());
+        int head = Gfx.lerp(skin.plate(), night ? 0xFFFFFFFF : 0xFFFFFFFF, night ? 0.06f : 0.5f);
+        Gfx.roundGradient(g, win.x, win.y, win.w, DesktopWindow.TITLE + 1, 5, focus ? head : skin.plate(), focus ? head : skin.plate());
+        g.fill(win.x, win.y + DesktopWindow.TITLE, win.x + win.w, win.y + DesktopWindow.TITLE + 1, Gfx.alpha(skin.trim(), 0x90));
+        Gfx.roundOutline(g, win.x, win.y, win.w, win.h, 5, Gfx.alpha(skin.trim(), focus ? 0xC0 : 0x70));
+        var font = ui.font();
+        Chrome c = chrome.get(win);
+        Button[] ring = win.resizable ? new Button[] {c.min, c.max, c.close} : new Button[] {c.min, c.close};
+        int ink = focus ? skin.ink() : skin.dim();
+        int bx = win.x + win.w - 4 - ring.length * 13;
+        for (int i = 0; i < ring.length; i++) {
+            int x = bx + i * 13, y = win.y + 1;
+            ring[i].setWidth(12);
+            ring[i].setHeight(12);
+            ring[i].setPosition(x, y);
+            boolean hover = ring[i].isHovered();
+            Gfx.disc(g, x + 6, y + 6, 5, Gfx.alpha(night ? 0xFFFFFFFF : 0xFF000000, hover ? 0x30 : 0x18));
+            if (ring[i] == c.min)
+                g.fill(x + 3, y + 7, x + 9, y + 8, ink);
+            else if (ring[i] == c.max)
+                g.renderOutline(x + 3, y + 3, 6, 6, ink);
+            else
+                GuiGraphicsLine.cross(g, x + 3, y + 3, 6, ink);
+        }
+        c.full.setPosition(-1000, -1000);
+        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 24 - ring.length * 13 - 14);
+        g.drawString(font, title, win.x + (win.w - font.width(title)) / 2, win.y + 5, ink, false);
     }
 
     /** A flat window with a quiet title bar, a centred title and three bare glyph buttons at the right; the close one goes red under the pointer. */
@@ -811,6 +849,12 @@ public final class Desktop {
         if (theme.translucent() && skin.colour()) {
             g.fill(barX, barY, barX + barW, barY + barH, (skin.trim() & 0x00FFFFFF) | 0xB0000000);
             g.fill(barX, theme.barTop() ? barY + barH - 1 : barY, barX + barW, theme.barTop() ? barY + barH : barY + 1, skin.accent());
+        } else if (real() && theme.id().equals("kobald")) {
+            boolean night = Gfx.dark(skin.plate());
+            g.fill(barX, barY, barX + barW, barY + barH, Gfx.alpha(Gfx.lerp(skin.plate(), 0xFF000000, night ? 0.55f : 0.04f), 0xF2));
+            g.fill(barX, barY + barH - 1, barX + barW, barY + barH, Gfx.alpha(skin.trim(), 0x80));
+            if (menuOpen || launcher.isMouseOver(mx, my))
+                Gfx.roundRect(g, barX + BAR_PAD, barY + 3, LAUNCHER_W, 14, 7, Gfx.alpha(skin.accent(), 0x55));
         } else if (real() && theme.id().equals("ked")) {
             Gfx.shadow(g, barX + 2, barY + 1, barW - 4, barH - 2, 4, 4, 26);
             Gfx.roundRect(g, barX + 2, barY + 1, barW - 4, barH - 2, 4, Gfx.alpha(skin.plate(), 0xE4));
@@ -835,6 +879,9 @@ public final class Desktop {
                 g.fill(lx, ly, lx + LAUNCHER_W, ly + 14, hot ? mix(theme.launcher(), 0xFFFFFFFF, 0.2f) : theme.launcher());
                 g.drawString(f, label.getString(), lx + (LAUNCHER_W - f.width(label)) / 2, ly + 3, 0xFFFFFFFF, false);
             }
+        } else if (real() && theme.id().equals("kobald")) {
+            String label = Component.translatable("gui.feedback.desktop.menu").getString();
+            g.drawString(ui.font(), label, barX + BAR_PAD + (LAUNCHER_W - ui.font().width(label)) / 2, barY + 6, skin.ink(), false);
         } else
             launcher.render(g, mx, my, partial);
         int trayW = tray == null ? 0 : tray.width();
