@@ -29,7 +29,7 @@ public final class Stash {
     /** Every command, in the order {@code help} lists them. */
     public static final List<String> COMMANDS = List.of("ls", "cd", "pwd", "cat", "echo", "mv", "cp", "rm", "mkdir", "rmdir", "touch", "head", "tail",
             "wc", "grep", "find", "sort", "uniq", "cut", "tee", "xargs", "sed", "df", "du", "clear", "help", "man", "alias", "export", "watch",
-            "run", "every", "jobs", "kill", "monitor", "links", "eject", "install", "print", "erase", "set", "edit", "zepto", "calc", "convert");
+            "run", "every", "jobs", "kill", "monitor", "links", "eject", "install", "print", "erase", "set", "edit", "zepto", "viz", "edmac", "calc", "convert");
 
     /** What {@code watch} may follow: commands that only look. */
     private static final Set<String> LOOKING = Set.of("ls", "pwd", "cat", "echo", "head", "tail", "wc", "grep", "find", "sort", "uniq", "cut", "df", "du", "sed");
@@ -798,6 +798,7 @@ public final class Stash {
                     throw new StashFs.Err("usage", cmd);
             }
             case "edit", "zepto" -> throw new StashFs.Err("edit_here", cmd);
+            case "viz", "edmac" -> throw new StashFs.Err(host.hasApp(cmd) ? "edit_here" : "not_installed", cmd);
             default -> throw new StashFs.Err("not_found", cmd);
         }
         return 0;
