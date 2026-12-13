@@ -406,11 +406,15 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
                     }
             }
             case "honeycrisp" -> {
-                Gfx.disc(g, cx - 4, cy - 14, 9, Gfx.alpha(0xFFE8503A, a));
-                Gfx.disc(g, cx + 4, cy - 14, 9, Gfx.alpha(0xFFE8503A, a));
-                Gfx.disc(g, cx, cy - 11, 9, Gfx.alpha(0xFFD4402C, a));
-                g.fill(cx, cy - 30, cx + 1, cy - 24, Gfx.alpha(0xFF6B4A2B, a));
-                Gfx.roundRect(g, cx + 1, cy - 31, 7, 4, 2, Gfx.alpha(0xFF5FB04A, a));
+                int red = Gfx.alpha(0xFFE04532, a);
+                Gfx.disc(g, cx - 5, cy - 14, 8, red);
+                Gfx.disc(g, cx + 5, cy - 14, 8, red);
+                Gfx.disc(g, cx - 3, cy - 9, 9, red);
+                Gfx.disc(g, cx + 3, cy - 9, 9, red);
+                g.fill(cx - 1, cy - 23, cx + 1, cy - 20, Gfx.alpha(0xFF000000, a));
+                g.fill(cx - 8, cy - 17, cx - 6, cy - 12, Gfx.alpha(0xFFF58A78, a));
+                g.fill(cx, cy - 31, cx + 1, cy - 23, Gfx.alpha(0xFF6B4A2B, a));
+                Gfx.roundRect(g, cx + 1, cy - 31, 8, 4, 2, Gfx.alpha(0xFF5FB04A, a));
             }
             case "portholez" -> {
                 int[] pane = {0xFFE8502A, 0xFF58B03A, 0xFF2A82E0, 0xFFF0C020};
