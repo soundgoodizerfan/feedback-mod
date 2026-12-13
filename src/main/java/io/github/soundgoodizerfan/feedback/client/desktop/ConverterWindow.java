@@ -2,6 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.desktop;
 
+import io.github.soundgoodizerfan.feedback.control.computer.stash.CalcEval;
+import io.github.soundgoodizerfan.feedback.control.computer.stash.ComputerUnits;
+import io.github.soundgoodizerfan.feedback.control.computer.stash.ComputerUnits.Group;
+import io.github.soundgoodizerfan.feedback.control.computer.stash.ComputerUnits.Unit;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 
@@ -20,17 +24,6 @@ import net.minecraft.network.chat.Component;
  * pick what it is in, read it in the rest.
  */
 final class ConverterWindow extends DesktopWindow {
-
-    private record Unit(String key, double base) {
-    }
-
-    private record Group(String key, List<Unit> units) {
-    }
-
-    private static final List<Group> GROUPS = List.of(
-            new Group("metal", List.of(new Unit("block", 81), new Unit("ingot", 9), new Unit("nugget", 1), new Unit("molten", 1 / 16.0))),
-            new Group("volume", List.of(new Unit("bucket", 1000), new Unit("ingot_melt", 144), new Unit("mb", 1))),
-            new Group("time", List.of(new Unit("day", 24000), new Unit("minute", 1200), new Unit("second", 20), new Unit("tick", 1))));
 
     private final ComputerContext ctx;
     private EditBox amount;
@@ -59,7 +52,7 @@ final class ConverterWindow extends DesktopWindow {
     @Override
     protected void build(GuiSkin skin) {
         int w = contentW();
-        add(GuiStyle.tabs(skin, 0, 0, w, 14, GROUPS.stream().map(g -> (Component) Component.translatable("gui.feedback.computer.group." + g.key())).toList(),
+        add(GuiStyle.tabs(skin, 0, 0, w, 14, ComputerUnits.GROUPS.stream().map(g -> (Component) Component.translatable("gui.feedback.computer.group." + g.key())).toList(),
                 () -> group, i -> {
                     group = i;
                     unit = 0;
@@ -68,8 +61,8 @@ final class ConverterWindow extends DesktopWindow {
         amount.setValue("1");
         amount.setMaxLength(14);
         unitTabs.clear();
-        for (int g = 0; g < GROUPS.size(); g++) {
-            final Group grp = GROUPS.get(g);
+        for (int g = 0; g < ComputerUnits.GROUPS.size(); g++) {
+            final Group grp = ComputerUnits.GROUPS.get(g);
             final int index = g;
             AbstractWidget tabs = add(GuiStyle.tabs(skin, 0, 0, w - 86, 14, grp.units().stream().map(u -> name(grp, u)).toList(),
                     () -> unit, i -> unit = i), 86, 22);
@@ -83,7 +76,7 @@ final class ConverterWindow extends DesktopWindow {
         GuiSkin skin = ui.skin();
         for (int g = 0; g < unitTabs.size(); g++)
             unitTabs.get(g).visible = g == group;
-        Group grp = GROUPS.get(group);
+        Group grp = ComputerUnits.GROUPS.get(group);
         double value;
         try {
             value = Double.parseDouble(amount.getValue().trim());

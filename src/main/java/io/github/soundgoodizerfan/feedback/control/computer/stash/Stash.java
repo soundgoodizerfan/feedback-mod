@@ -29,7 +29,7 @@ public final class Stash {
     /** Every command, in the order {@code help} lists them. */
     public static final List<String> COMMANDS = List.of("ls", "cd", "pwd", "cat", "echo", "mv", "cp", "rm", "mkdir", "rmdir", "touch", "head", "tail",
             "wc", "grep", "find", "sort", "uniq", "cut", "tee", "xargs", "sed", "df", "du", "clear", "help", "man", "alias", "export", "watch",
-            "run", "every", "jobs", "kill", "monitor", "links", "eject", "install", "print", "erase", "set", "edit", "zepto");
+            "run", "every", "jobs", "kill", "monitor", "links", "eject", "install", "print", "erase", "set", "edit", "zepto", "calc", "convert");
 
     /** What {@code watch} may follow: commands that only look. */
     private static final Set<String> LOOKING = Set.of("ls", "pwd", "cat", "echo", "head", "tail", "wc", "grep", "find", "sort", "uniq", "cut", "df", "du", "sed");
@@ -752,6 +752,40 @@ public final class Stash {
                     throw new StashFs.Err("no_such", a.get(0));
                 if (!host.saveMedium(bay, null, m.files()))
                     throw new StashFs.Err("read_only", a.get(0));
+            }
+            case "calc" -> {
+                if (!host.hasApp("calc"))
+                    throw new StashFs.Err("not_installed", cmd);
+                String expr = String.join(" ", a);
+                double v = CalcEval.eval(expr);
+                if (a.isEmpty() || Double.isNaN(v) || Double.isInfinite(v))
+                    throw new StashFs.Err(a.isEmpty() ? "usage" : "bad_expression", a.isEmpty() ? cmd : expr);
+                out.add(CalcEval.show(v));
+            }
+            case "convert" -> {
+                if (!host.hasApp("converter"))
+                    throw new StashFs.Err("not_installed", cmd);
+                if (a.size() < 2 || a.size() > 3)
+                    throw new StashFs.Err("usage", cmd);
+                double amount;
+                try {
+                    amount = Double.parseDouble(a.get(0));
+                } catch (NumberFormatException e) {
+                    throw new StashFs.Err("usage", cmd);
+                }
+                String from = a.get(1).toLowerCase(java.util.Locale.ROOT);
+                ComputerUnits.Group g = ComputerUnits.groupOf(from);
+                if (g == null)
+                    throw new StashFs.Err("no_such_unit", a.get(1));
+                double base = amount * ComputerUnits.unit(g, from).base();
+                if (a.size() == 3) {
+                    ComputerUnits.Unit to = ComputerUnits.unit(g, a.get(2).toLowerCase(java.util.Locale.ROOT));
+                    if (to == null)
+                        throw new StashFs.Err("no_such_unit", a.get(2));
+                    out.add(CalcEval.show(base / to.base()) + " " + to.key());
+                } else
+                    for (ComputerUnits.Unit u : g.units())
+                        out.add(CalcEval.show(base / u.base()) + " " + u.key());
             }
             case "set" -> {
                 if (a.isEmpty())

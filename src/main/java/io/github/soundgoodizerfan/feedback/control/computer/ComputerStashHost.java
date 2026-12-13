@@ -222,6 +222,11 @@ final class ComputerStashHost implements StashHost {
     }
 
     @Override
+    public boolean hasApp(String id) {
+        return computer.hasApp(id);
+    }
+
+    @Override
     public long clock() {
         return computer.getLevel() == null ? 0 : computer.getLevel().getGameTime();
     }
