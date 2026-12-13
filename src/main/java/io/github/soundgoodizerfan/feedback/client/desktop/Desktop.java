@@ -589,7 +589,7 @@ public final class Desktop {
 
     /** A rounded window with a shadow, a plain title strip and the three lights at the top left (red closes, yellow tucks away, green fills). */
     private void drawRealWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
-        Gfx.shadow(g, win.x, win.y, win.w, win.h, 4, focus ? 7 : 4, focus ? 70 : 40);
+        Gfx.shadow(g, win.x, win.y, win.w, win.h, 4, focus ? 8 : 5, focus ? 30 : 18);
         Gfx.roundRect(g, win.x, win.y, win.w, win.h, 4, skin.plate());
         Gfx.roundGradient(g, win.x, win.y, win.w, DesktopWindow.TITLE + 1, 4, Gfx.lerp(skin.plate(), 0xFFFFFFFF, 0.55f), skin.plate());
         g.fill(win.x, win.y + DesktopWindow.TITLE + 1, win.x + win.w, win.y + DesktopWindow.TITLE + 2, Gfx.alpha(skin.trim(), 0xA0));
@@ -783,7 +783,7 @@ public final class Desktop {
 
     /** A floating translucent shelf of rounded app tiles, each a hue gradient with its glyph in white, and a dot under the ones that are open. */
     private void drawRealDock(GuiGraphics g, int mx, int my, int x, int y) {
-        Gfx.shadow(g, x, y, dockW(), 18, 5, 4, 50);
+        Gfx.shadow(g, x, y, dockW(), 18, 5, 4, 24);
         Gfx.roundRect(g, x, y, dockW(), 18, 5, Gfx.alpha(0xFFFFFFFF, 0xB8));
         Gfx.roundOutline(g, x, y, dockW(), 18, 5, Gfx.alpha(0xFFFFFFFF, 0xE0));
         int i = 0;
