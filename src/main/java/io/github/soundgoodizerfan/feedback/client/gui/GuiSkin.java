@@ -783,6 +783,16 @@ public abstract class GuiSkin {
         return accent;
     }
 
+    /** The raised plate colour: a window's face and a panel's body. */
+    public int plate() {
+        return plate;
+    }
+
+    /** The sunken colour: text wells and the screen behind things. */
+    public int well() {
+        return well;
+    }
+
     /** The rim of a sunken area and a skin's trim line. */
     public int trim() {
         return trim;

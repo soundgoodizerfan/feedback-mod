@@ -23,33 +23,36 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
  * @param titleTo       colour of the bottom of it
  * @param launcher      colour of the launcher button, or 0 for the skin's own
  * @param bliss         the theme brings a wallpaper of its own (a sky over green hills)
+ * @param real          on a colour screen, the Desktop is drawn as the product it imitates (rounded windows, shadows, its own chrome) instead of
+ *                      the shared flat frame
  */
 record DesktopTheme(String id, boolean barTop, boolean gridMenu, boolean centredTitle, GuiSkin colour, boolean buttonsLeft, boolean searchMenu,
-                    boolean dock, boolean translucent, int titleFrom, int titleTo, int launcher, boolean bliss) {
+                    boolean dock, boolean translucent, int titleFrom, int titleTo, int launcher, boolean bliss, boolean real) {
 
     static final DesktopTheme DEFAULT = new DesktopTheme("desktop", false, false, false,
             GuiSkin.flat("COLOUR_DESKTOP", 0xFFE4E7EB, 0xFF8B93A1, 0xFF4FC1A6, 0xFFFFB02E, 0xFF14161A, 0xFF3A3F4A, 0xFF22262D),
-            false, false, false, false, 0, 0, 0, false);
+            false, false, false, false, 0, 0, 0, false, false);
 
     /** A top panel with an overview grid, flat, in a muted slate palette that a colour screen shows. */
     static final DesktopTheme KOBALD = new DesktopTheme("kobald", true, true, true,
             GuiSkin.flat("COLOUR_KOBALD", 0xFFD8DEE9, 0xFF8190A5, 0xFF81A1C1, 0xFFEBCB8B, 0xFF1B1F27, 0xFF3B4252, 0xFF2B303B),
-            false, false, false, false, 0, 0, 0, false);
+            false, false, false, false, 0, 0, 0, false, false);
 
     /** A translucent bottom panel with a compact Menu and a search line, blue accent. */
     static final DesktopTheme KED = new DesktopTheme("ked", false, false, false,
             GuiSkin.flat("COLOUR_KED", 0xFFE9ECEF, 0xFF93A0AD, 0xFF39A0E6, 0xFFF2A33A, 0xFF16191D, 0xFF2F373F, 0xFF20262C),
-            false, true, false, true, 0, 0, 0, false);
+            false, true, false, true, 0, 0, 0, false, false);
 
     /** A thin top menu bar, a dock of icons along the bottom and window buttons at the left. */
     static final DesktopTheme MACOUN = new DesktopTheme("macoun", true, false, true,
-            GuiSkin.flat("COLOUR_MACOUN", 0xFFEDEDED, 0xFF9A9A9F, 0xFF0A84FF, 0xFFFF9F0A, 0xFF1C1C1E, 0xFF3A3A3C, 0xFF2C2C2E),
-            true, false, true, false, 0, 0, 0, false);
+            GuiSkin.flat("COLOUR_MACOUN", new int[]{0xFFFF3B30, 0xFFFF9500, 0xFFFFCC00, 0xFF34C759, 0xFF5AC8FA, 0xFF0A84FF, 0xFFAF52DE},
+            0xFF1D1D1F, 0xFF6E6E73, 0xFF0A84FF, 0xFFFF9F0A, 0xFFFFFFFF, 0xFFC7C7CC, 0xFFF2F2F7),
+            true, false, true, false, 0, 0, 0, false, true);
 
     /** Blue title bars, a green Start button on a bottom panel, a beige face and a sky-and-hills wallpaper of its own. */
     static final DesktopTheme PORTHOLEZ = new DesktopTheme("portholez", false, false, false,
             GuiSkin.flat("COLOUR_PORTHOLEZ", 0xFF1B1B1B, 0xFF6B6B63, 0xFF245EDC, 0xFFC03030, 0xFFFFFFFF, 0xFF7F9DB9, 0xFFECE9D8),
-            false, false, false, false, 0xFF3F8CF3, 0xFF0A4FD6, 0xFF3C9B2E, true);
+            false, false, false, false, 0xFF3F8CF3, 0xFF0A4FD6, 0xFF3C9B2E, true, false);
 
     private static final DesktopTheme[] ALL = {DEFAULT, KOBALD, KED, MACOUN, PORTHOLEZ};
 
