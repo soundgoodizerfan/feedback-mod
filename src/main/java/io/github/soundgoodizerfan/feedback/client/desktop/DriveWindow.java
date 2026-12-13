@@ -80,11 +80,11 @@ final class DriveWindow extends DesktopWindow {
         if (app) {
             String id = ComputerApps.idOf(medium);
             boolean dormant = id != null && !ComputerScreen.has(ctx.menu(), id) && ComputerScreen.holds(ctx.menu(), id);
-            ui.wrapped(0, 24, w, Component.translatable(dormant ? "gui.feedback.computer.app_dormant" : "gui.feedback.computer.app_hint"),
+            int lines = ui.wrapped(0, 24, w, Component.translatable(dormant ? "gui.feedback.computer.app_dormant" : "gui.feedback.computer.app_hint"),
                     dormant ? skin.warn() : skin.accent());
             String how = "gui.feedback.computer.app_how." + id;
             if (id != null && !dormant && net.minecraft.client.resources.language.I18n.exists(how))
-                ui.wrapped(0, 24 + 10 * (Component.translatable("gui.feedback.computer.app_hint").getString().length() * 6 / Math.max(1, w) + 2), w, Component.translatable(how), skin.dim());
+                ui.wrapped(0, 28 + lines * 10, w, Component.translatable(how), skin.dim());
             return;
         }
         String text = medium.getOrDefault(FDataComponents.PROGRAM.get(), "");
