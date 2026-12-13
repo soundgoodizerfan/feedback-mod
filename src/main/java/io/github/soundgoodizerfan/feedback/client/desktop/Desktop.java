@@ -50,6 +50,10 @@ public final class Desktop {
     private static final int TOAST_LIFE = 120, TOAST_FADE = 20, TOAST_W = 112, TOAST_MAX = 4;
     /** How near the work area's edge the pointer must be, dragging a title bar, for the window to snap there. */
     private static final int SNAP_EDGE = 3;
+    /** The room a dock takes along the bottom of the work area, and one dock icon's cell. */
+    static final int DOCK_H = 22;
+    private static final int SEARCH_H = 16;
+    private static final int DOCK_CELL = 20;
     private static final long DOUBLE_CLICK_MS = 350;
     private static final int SNAP_NONE = 0, SNAP_LEFT = 1, SNAP_RIGHT = 2, SNAP_TOP = 3;
 
@@ -71,6 +75,7 @@ public final class Desktop {
     private Button launcher, showDesktop;
     private DesktopTheme theme = DesktopTheme.DEFAULT;
     private boolean menuOpen;
+    private String menuQuery = "";
     private int workX, workY, workW, workH, barX, barY, barW, barH;
 
     private DesktopWindow dragging, resizing, pressed;
@@ -464,6 +469,15 @@ public final class Desktop {
     /** The apps the menu lists now: those that ask for a place there and are available. */
     private List<String> menuIds() {
         List<String> ids = new ArrayList<>();
+        for (String id : allMenuIds())
+            if (menuQuery.isEmpty() || apps.get(id).name().getString().toLowerCase(java.util.Locale.ROOT).contains(menuQuery.toLowerCase(java.util.Locale.ROOT)))
+                ids.add(id);
+        return ids;
+    }
+
+    /** Every app the menu could list now, whatever the search line says. */
+    private List<String> allMenuIds() {
+        List<String> ids = new ArrayList<>();
         for (String id : menuEntries.keySet())
             if (apps.get(id).available().getAsBoolean())
                 ids.add(id);
@@ -476,6 +490,8 @@ public final class Desktop {
     public void render(GuiGraphics g, int mx, int my, float partial) {
         pointerX = mx;
         pointerY = my;
+        if (!menuOpen)
+            menuQuery = "";
         boolean menuHit = menuOpen && onMenu(mx, my) || contextMenu.covers(mx, my) || toastAt(mx, my) >= 0;
         DesktopWindow under = menuHit ? null : windowAt(mx, my);
         DesktopWindow focus = focused();
@@ -497,6 +513,12 @@ public final class Desktop {
             g.pose().popPose();
         }
         drawBar(g, mx, my, partial, focus);
+        if (theme.dock()) {
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 390);
+            drawDock(g, mx, my);
+            g.pose().popPose();
+        }
         if (menuOpen) {
             g.pose().pushPose();
             g.pose().translate(0, 0, 400);
@@ -563,25 +585,45 @@ public final class Desktop {
     private void drawWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
         skin.panel(g, win.x, win.y, win.w, win.h);
         skin.plaque(g, win.x + 3, win.y + 3, win.w - 6, DesktopWindow.TITLE - 3);
+        boolean blue = skin.colour() && theme.titleFrom() != 0;
+        if (blue)
+            g.fillGradient(win.x + 4, win.y + 4, win.x + win.w - 4, win.y + DesktopWindow.TITLE, focus ? theme.titleFrom() : mix(theme.titleFrom(), skin.dim(), 0.55f),
+                    focus ? theme.titleTo() : mix(theme.titleTo(), skin.dim(), 0.55f));
         if (focus)
             g.fill(win.x + 4, win.y + DesktopWindow.TITLE, win.x + win.w - 4, win.y + DesktopWindow.TITLE + 1, skin.accent());
-        win.glyph().draw(g, win.x + 6, win.y + 4, skin.colour() ? mix(skin.hue(win.glyph().ordinal()), skin.dim(), focus ? 0f : 0.55f) : focus ? skin.accent() : skin.dim());
         var font = ui.font();
-        int buttons = win.resizable ? 55 : 16;
-        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 20 - buttons);
-        int titleX = theme.centredTitle() ? win.x + (win.w - font.width(title)) / 2 : win.x + 17;
-        g.drawString(font, title, Math.max(win.x + 17, titleX), win.y + 5, focus ? skin.ink() : skin.dim(), false);
+        boolean left = theme.buttonsLeft();
+        int count = win.resizable ? 4 : 2;
+        int buttons = count * 13 + 4;
+        int glyphX = left ? win.x + win.w - 14 : win.x + 6;
+        win.glyph().draw(g, glyphX, win.y + 4, skin.colour() ? mix(skin.hue(win.glyph().ordinal()), skin.dim(), focus ? 0f : 0.55f) : focus ? skin.accent() : skin.dim());
+        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 20 - buttons - (left ? 8 : 0));
+        int from = left ? win.x + 5 + buttons : win.x + 17;
+        int titleX = theme.centredTitle() ? win.x + (win.w - font.width(title)) / 2 : from;
+        int titleInk = blue ? (focus ? 0xFFFFFFFF : 0xFFD6DEEE) : focus ? skin.ink() : skin.dim();
+        g.drawString(font, title, Math.max(from, titleX), win.y + 5, titleInk, false);
         Chrome c = chrome.get(win);
-        c.close.setPosition(win.x + win.w - 16, win.y + 3);
+        if (left) {
+            c.close.setPosition(win.x + 5, win.y + 3);
+            c.min.setPosition(win.x + 18, win.y + 3);
+            if (win.resizable) {
+                c.max.setPosition(win.x + 31, win.y + 3);
+                c.full.setPosition(win.x + 44, win.y + 3);
+            }
+        } else {
+            c.close.setPosition(win.x + win.w - 16, win.y + 3);
+            if (win.resizable) {
+                c.max.setPosition(win.x + win.w - 29, win.y + 3);
+                c.min.setPosition(win.x + win.w - 42, win.y + 3);
+                c.full.setPosition(win.x + win.w - 55, win.y + 3);
+            } else {
+                c.min.setPosition(win.x + win.w - 29, win.y + 3);
+            }
+        }
         c.close.render(g, mx, my, partial);
         if (win.resizable) {
-            c.max.setPosition(win.x + win.w - 29, win.y + 3);
             c.max.render(g, mx, my, partial);
-            c.min.setPosition(win.x + win.w - 42, win.y + 3);
-            c.full.setPosition(win.x + win.w - 55, win.y + 3);
             c.full.render(g, mx, my, partial);
-        } else {
-            c.min.setPosition(win.x + win.w - 29, win.y + 3);
         }
         c.min.render(g, mx, my, partial);
 
@@ -603,9 +645,21 @@ public final class Desktop {
     }
 
     private void drawBar(GuiGraphics g, int mx, int my, float partial, DesktopWindow focus) {
-        skin.plaque(g, barX, barY, barW, barH);
+        if (theme.translucent() && skin.colour()) {
+            g.fill(barX, barY, barX + barW, barY + barH, (skin.trim() & 0x00FFFFFF) | 0xB0000000);
+            g.fill(barX, theme.barTop() ? barY + barH - 1 : barY, barX + barW, theme.barTop() ? barY + barH : barY + 1, skin.accent());
+        } else
+            skin.plaque(g, barX, barY, barW, barH);
         launcher.setPosition(barX + BAR_PAD, barY + 3);
-        launcher.render(g, mx, my, partial);
+        if (skin.colour() && theme.launcher() != 0) {
+            int lx = barX + BAR_PAD, ly = barY + 3;
+            boolean hot = menuOpen || launcher.isMouseOver(mx, my);
+            g.fill(lx, ly, lx + LAUNCHER_W, ly + 14, hot ? mix(theme.launcher(), 0xFFFFFFFF, 0.2f) : theme.launcher());
+            var f = ui.font();
+            String label = Component.translatable("gui.feedback.desktop.start").getString();
+            g.drawString(f, label, lx + (LAUNCHER_W - f.width(label)) / 2, ly + 3, 0xFFFFFFFF, false);
+        } else
+            launcher.render(g, mx, my, partial);
         int trayW = tray == null ? 0 : tray.width();
         int right = barX + barW - BAR_PAD - SNAP - 4;
         if (tray != null)
@@ -621,7 +675,7 @@ public final class Desktop {
         int each = open == 0 ? TASK_W : Math.min(TASK_W, room / open);
         int x = from;
         for (DesktopWindow win : stack) {
-            if (!win.open)
+            if (!win.open || theme.dock())
                 continue;
             Chrome c = chrome.get(win);
             c.task.setPosition(x, barY + 3);
@@ -635,10 +689,60 @@ public final class Desktop {
         }
     }
 
+    // --- dock ---------------------------------------------------------------------------------
+
+    private int dockW() {
+        return allMenuIds().size() * DOCK_CELL + 8;
+    }
+
+    private int dockX() {
+        return workX + (workW - dockW()) / 2;
+    }
+
+    private int dockY() {
+        return workY + workH + 3;
+    }
+
+    private boolean onDock(double mx, double my) {
+        return theme.dock() && mx >= dockX() && mx < dockX() + dockW() && my >= dockY() && my < dockY() + 18;
+    }
+
+    /** A dock icon: opens the app, raises it, or tucks it away when it is already in front. */
+    private void clickDock(String id) {
+        DesktopWindow win = byId.get(id);
+        if (win == null)
+            return;
+        if (win.open && !win.minimised && win == focused())
+            win.minimised = true;
+        else
+            open(id);
+    }
+
+    private void drawDock(GuiGraphics g, int mx, int my) {
+        int x = dockX(), y = dockY();
+        if (skin.colour())
+            g.fill(x, y, x + dockW(), y + 18, (skin.trim() & 0x00FFFFFF) | 0xC8000000);
+        else
+            skin.plaque(g, x, y, dockW(), 18);
+        int i = 0;
+        for (String id : allMenuIds()) {
+            int cx = x + 4 + i * DOCK_CELL;
+            boolean hover = mx >= cx && mx < cx + DOCK_CELL && my >= y && my < y + 18;
+            if (hover)
+                g.fill(cx + 1, y + 1, cx + DOCK_CELL - 1, y + 17, (skin.accent() & 0x00FFFFFF) | 0x30000000);
+            Glyph glyph = apps.get(id).glyph();
+            glyph.draw(g, cx + 6, y + 3, skin.colour() ? skin.hue(glyph.ordinal()) : skin.ink());
+            DesktopWindow win = byId.get(id);
+            if (win != null && win.open)
+                g.fill(cx + 7, y + 14, cx + DOCK_CELL - 7, y + 15, win.minimised ? skin.dim() : skin.accent());
+            i++;
+        }
+    }
+
     /** One column up to six apps, then two or three. */
     private int menuColumns() {
-        int n = menuIds().size();
-        return theme.gridMenu() ? n > 12 ? 4 : 3 : n > 12 ? 3 : n > 6 ? 2 : 1;
+        int n = allMenuIds().size();
+        return theme.searchMenu() ? 1 : theme.gridMenu() ? n > 12 ? 4 : 3 : n > 12 ? 3 : n > 6 ? 2 : 1;
     }
 
     private int menuWidth() {
@@ -646,7 +750,7 @@ public final class Desktop {
     }
 
     private int menuHeight() {
-        return 8 + (menuIds().size() + menuColumns() - 1) / menuColumns() * ENTRY_H;
+        return 8 + (theme.searchMenu() ? SEARCH_H : 0) + (menuIds().size() + menuColumns() - 1) / menuColumns() * ENTRY_H;
     }
 
     private int menuY() {
@@ -662,6 +766,13 @@ public final class Desktop {
         skin.panel(g, x, y, menuWidth(), menuHeight());
         List<String> ids = menuIds();
         int rows = Math.max(1, (ids.size() + menuColumns() - 1) / menuColumns()), i = 0;
+        if (theme.searchMenu()) {
+            skin.inset(g, x + 4, y + 4, menuWidth() - 8, 12);
+            boolean blink = System.currentTimeMillis() / 500 % 2 == 0;
+            g.drawString(ui.font(), menuQuery.isEmpty() ? Component.translatable("gui.feedback.desktop.search").getString() : menuQuery + (blink ? "_" : ""),
+                    x + 7, y + 6, menuQuery.isEmpty() ? skin.dim() : skin.ink(), false);
+            y += SEARCH_H;
+        }
         for (String id : ids) {
             int cx = x + i / rows * MENU_W, row = y + 5 + i % rows * ENTRY_H;
             apps.get(id).glyph().draw(g, cx + 8, row + 2, skin.colour() ? skin.hue(apps.get(id).glyph().ordinal()) : skin.ink());
@@ -706,8 +817,17 @@ public final class Desktop {
             if (launcher.mouseClicked(mx, my, button) || showDesktop.mouseClicked(mx, my, button))
                 return true;
             for (DesktopWindow win : stack)
-                if (win.open && chrome.get(win).task.mouseClicked(mx, my, button))
+                if (win.open && !theme.dock() && chrome.get(win).task.mouseClicked(mx, my, button))
                     return true;
+            return true;
+        }
+        if (theme.dock() && onDock(mx, my)) {
+            if (button == 0) {
+                int i = (int) ((mx - dockX()) - 4) / DOCK_CELL;
+                List<String> ids = allMenuIds();
+                if (i >= 0 && i < ids.size())
+                    clickDock(ids.get(i));
+            }
             return true;
         }
         DesktopWindow win = windowAt(mx, my);
@@ -830,6 +950,20 @@ public final class Desktop {
             menuOpen = false;
             return true;
         }
+        if (menuOpen && theme.searchMenu()) {
+            if (key == 259 && !menuQuery.isEmpty()) {
+                menuQuery = menuQuery.substring(0, menuQuery.length() - 1);
+                return true;
+            }
+            if (key == 257 || key == 335) {
+                List<String> hits = menuIds();
+                if (!hits.isEmpty()) {
+                    menuOpen = false;
+                    open(hits.get(0));
+                }
+                return true;
+            }
+        }
         DesktopWindow win = focused();
         boolean alt = (modifiers & 4) != 0, ctrl = (modifiers & 2) != 0, shift = (modifiers & 1) != 0;
         if (alt && key == 258)
@@ -880,6 +1014,10 @@ public final class Desktop {
     }
 
     public boolean charTyped(char c, int modifiers) {
+        if (menuOpen && theme.searchMenu() && c >= 32 && c != 127 && menuQuery.length() < 20) {
+            menuQuery += c;
+            return true;
+        }
         DesktopWindow win = focused();
         return win != null && win.charTyped(c, modifiers);
     }
@@ -897,6 +1035,8 @@ public final class Desktop {
             if (rx < mx + menuWidth() && rx + rw > mx && ry < menuY() + menuHeight() && ry + rh > menuY())
                 return true;
         }
+        if (theme.dock() && rx < dockX() + dockW() && rx + rw > dockX() && ry < dockY() + 18 && ry + rh > dockY())
+            return true;
         if (contextMenu.overlaps(rx, ry, rw, rh))
             return true;
         var font = ui.font();
@@ -913,6 +1053,6 @@ public final class Desktop {
 
     /** Whether (mx, my) is over a window, the panel or the open menu: a click there is the desktop's, never a slot's. */
     public boolean covers(double mx, double my) {
-        return windowAt(mx, my) != null || onMenu(mx, my) || contextMenu.covers(mx, my) || toastAt(mx, my) >= 0 || (my >= barY && my < barY + barH && mx >= barX && mx < barX + barW);
+        return windowAt(mx, my) != null || onMenu(mx, my) || onDock(mx, my) || contextMenu.covers(mx, my) || toastAt(mx, my) >= 0 || (my >= barY && my < barY + barH && mx >= barX && mx < barX + barW);
     }
 }

@@ -9,7 +9,7 @@ import io.github.soundgoodizerfan.feedback.control.computer.ComputerSettings.Pal
  * The named palettes a colour screen can wear instead of its Desktop disk's own colours. Three published colour schemes, each used as plain
  * colour numbers under its own in-world name:
  * <ul>
- * <li>{@code Swete}: the Nord palette (Sven Greb, MIT, https://github.com/nordtheme/nord): Polar Night greys, Snow Storm text and the Frost
+ * <li>{@code Swede}: the Nord palette (Sven Greb, MIT, https://github.com/nordtheme/nord): Polar Night greys, Snow Storm text and the Frost
  * and Aurora accents.</li>
  * <li>{@code Mochat}: the Catppuccin Mocha palette (Catppuccin, MIT, https://github.com/catppuccin/palette).</li>
  * <li>{@code Gruvebin}: the Gruvbox dark palette (morhetz, MIT/X11 per its README, https://github.com/morhetz/gruvbox).</li>
@@ -18,7 +18,7 @@ import io.github.soundgoodizerfan.feedback.control.computer.ComputerSettings.Pal
  */
 final class Palettes {
 
-    private static final GuiSkin SWETE = GuiSkin.flat("COLOUR_SWETE",
+    private static final GuiSkin SWEDE = GuiSkin.flat("COLOUR_SWEDE",
             new int[] {0xFFBF616A, 0xFFD08770, 0xFFEBCB8B, 0xFFA3BE8C, 0xFF88C0D0, 0xFF81A1C1, 0xFFB48EAD},
             0xFFD8DEE9, 0xFF81A1C1, 0xFF88C0D0, 0xFFEBCB8B, 0xFF2E3440, 0xFF3B4252, 0xFF434C5E);
     private static final GuiSkin MOCHAT = GuiSkin.flat("COLOUR_MOCHAT",
@@ -35,7 +35,7 @@ final class Palettes {
     static GuiSkin skin(Palette palette, GuiSkin theme) {
         return switch (palette) {
             case THEME -> theme;
-            case SWETE -> SWETE;
+            case SWEDE -> SWEDE;
             case MOCHAT -> MOCHAT;
             case GRUVEBIN -> GRUVEBIN;
         };

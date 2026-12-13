@@ -16,10 +16,10 @@ public record ComputerSettings(Phosphor phosphor, Wallpaper wallpaper, boolean s
 
     public enum Phosphor { GREEN, AMBER, WHITE, BLUE }
 
-    public enum Wallpaper { GRID, SCANS, CIRCUIT, HORIZON, BLANK }
+    public enum Wallpaper { GRID, SCANS, CIRCUIT, HORIZON, BLANK, BLISS }
 
     /** The colours a colour screen draws in: the Desktop disk's own, or one of three named sets (the client holds the colours). */
-    public enum Palette { THEME, SWETE, MOCHAT, GRUVEBIN }
+    public enum Palette { THEME, SWEDE, MOCHAT, GRUVEBIN }
 
     public static final ComputerSettings DEFAULT = new ComputerSettings(Phosphor.GREEN, Wallpaper.GRID, true, true, true, true, true, true, true, false, Palette.THEME);
 

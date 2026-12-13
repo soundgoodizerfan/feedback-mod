@@ -1,0 +1,24 @@
+{
+  "title": "A dock by the water",
+  "subject": "minecraft:lectern",
+  "eureka": {
+  "kind": "crafted",
+  "item": "minecraft:lectern",
+  "threshold": 2,
+  "ink": 2
+  },
+  "goal": "MACOUN",
+  "words": [
+  "MACOUN",
+  "LECTERN",
+  "WINDOWS",
+  "SCREENS",
+  "FOLDERS",
+  "PROGRAM",
+  "MONITOR",
+  "DISPLAY",
+  "CABINET",
+  "SHELVES",
+  "DOCK"
+  ]
+}
