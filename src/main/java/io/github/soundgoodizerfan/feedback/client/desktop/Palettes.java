@@ -31,10 +31,12 @@ final class Palettes {
     private Palettes() {
     }
 
-    /** The skin for a palette choice; {@code theme} (the Desktop disk's own) for {@link Palette#THEME}. */
-    static GuiSkin skin(Palette palette, GuiSkin theme) {
+    /** The skin for a palette choice; the Desktop disk's own colours, or its light or dark skin, for the three theme choices. */
+    static GuiSkin skin(Palette palette, DesktopTheme theme) {
         return switch (palette) {
-            case THEME -> theme;
+            case THEME -> theme.colour();
+            case LIGHT -> theme.light();
+            case DARK -> theme.dark();
             case SWEDE -> SWEDE;
             case MOCHAT -> MOCHAT;
             case GRUVEBIN -> GRUVEBIN;

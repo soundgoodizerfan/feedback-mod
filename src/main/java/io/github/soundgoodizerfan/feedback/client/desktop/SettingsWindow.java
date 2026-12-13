@@ -46,7 +46,8 @@ final class SettingsWindow extends DesktopWindow {
         if (colour)
             palette = add(GuiStyle.tabs(skin, 0, 0, w, 14,
                     List.of(Component.translatable("gui.feedback.computer.palette.theme"), Component.translatable("gui.feedback.computer.palette.swede"),
-                            Component.translatable("gui.feedback.computer.palette.mochat"), Component.translatable("gui.feedback.computer.palette.gruvebin")),
+                            Component.translatable("gui.feedback.computer.palette.mochat"), Component.translatable("gui.feedback.computer.palette.gruvebin"),
+                            Component.translatable("gui.feedback.computer.palette.light"), Component.translatable("gui.feedback.computer.palette.dark")),
                     () -> ctx.settings().palette().ordinal(),
                     i -> ctx.change(ctx.settings().with(ComputerSettings.Palette.values()[i]))), 0, 10);
         else
