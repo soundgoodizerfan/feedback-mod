@@ -79,4 +79,69 @@ public final class CastPayloads {
             context.enqueueWork(() -> io.github.soundgoodizerfan.feedback.client.ClientPayloads.turn(p.yaw(), p.pitch()));
         }
     }
+
+    /** Client to server: a Mark and fire pick (0 target left, 1 target right, 2 part up, 3 part down, 4 queue a shot). */
+    public record MarkInput(int action) implements CustomPacketPayload {
+        public static final Type<MarkInput> TYPE = new Type<>(Feedback.id("mark_input"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, MarkInput> STREAM_CODEC =
+                ByteBufCodecs.VAR_INT.map(MarkInput::new, MarkInput::action).cast();
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public static void handle(MarkInput p, IPayloadContext context) {
+            context.enqueueWork(() -> MarkAndFire.input((ServerPlayer) context.player(), p.action()));
+        }
+    }
+
+    /**
+     * Server to client: the volley being laid. {@code cands} are the creatures that can be picked, {@code sel} the one picked,
+     * {@code part} its part (-1 whole body, 0 head, 1 chest, 2 legs, 3 feet), {@code chances} its hit chance per part
+     * (whole body alone, or head to feet when parts may be picked), {@code queue} the shots laid as {@code id << 3 | part + 1}.
+     * An inactive state ends the overlay.
+     */
+    public record MarkState(boolean on, int sel, int part, java.util.List<Integer> cands, java.util.List<Float> chances,
+                            java.util.List<Integer> queue, int max, int left) implements CustomPacketPayload {
+        public static final Type<MarkState> TYPE = new Type<>(Feedback.id("mark_state"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, MarkState> STREAM_CODEC = StreamCodec.of(
+                (b, m) -> {
+                    b.writeBoolean(m.on);
+                    b.writeVarInt(m.sel + 1);
+                    b.writeVarInt(m.part + 1);
+                    b.writeVarInt(m.cands.size());
+                    m.cands.forEach(b::writeVarInt);
+                    b.writeVarInt(m.chances.size());
+                    m.chances.forEach(b::writeFloat);
+                    b.writeVarInt(m.queue.size());
+                    m.queue.forEach(b::writeVarInt);
+                    b.writeVarInt(m.max);
+                    b.writeVarInt(m.left);
+                },
+                b -> {
+                    boolean on = b.readBoolean();
+                    int sel = b.readVarInt() - 1, part = b.readVarInt() - 1;
+                    var cands = new java.util.ArrayList<Integer>();
+                    for (int n = b.readVarInt(); n > 0; n--)
+                        cands.add(b.readVarInt());
+                    var chances = new java.util.ArrayList<Float>();
+                    for (int n = b.readVarInt(); n > 0; n--)
+                        chances.add(b.readFloat());
+                    var queue = new java.util.ArrayList<Integer>();
+                    for (int n = b.readVarInt(); n > 0; n--)
+                        queue.add(b.readVarInt());
+                    return new MarkState(on, sel, part, cands, chances, queue, b.readVarInt(), b.readVarInt());
+                });
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        /** Only ever runs on the client; the work is in {@code client/}. */
+        public static void handle(MarkState p, IPayloadContext context) {
+            context.enqueueWork(() -> io.github.soundgoodizerfan.feedback.client.hud.MarkHud.take(p));
+        }
+    }
 }

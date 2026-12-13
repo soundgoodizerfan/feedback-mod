@@ -11,6 +11,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
 
 /**
  * Every fluid bucket shares one model, {@code item/fluid_bucket}: NeoForge's dynamic fluid container, which tints the bucket
@@ -28,6 +30,12 @@ public final class FluidBucketModels {
     @SubscribeEvent
     public static void register(ModelEvent.RegisterAdditional event) {
         event.register(TEMPLATE);
+    }
+
+    /** The fluid layer is grey until tinted; NeoForge's own handler does it for its buckets only. */
+    @SubscribeEvent
+    public static void tint(RegisterColorHandlersEvent.Item event) {
+        event.register(new DynamicFluidContainerModel.Colors(), FluidBuckets.all().toArray(net.minecraft.world.level.ItemLike[]::new));
     }
 
     @SubscribeEvent

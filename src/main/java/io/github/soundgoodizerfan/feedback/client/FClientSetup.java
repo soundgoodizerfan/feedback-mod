@@ -231,6 +231,7 @@ public class FClientSetup {
         ThermalOverlay.register(event);
         StoredHud.register(event);
         SizeUpHud.register(event);
+        io.github.soundgoodizerfan.feedback.client.hud.MarkHud.register(event);
     }
 
     @SubscribeEvent
@@ -248,6 +249,10 @@ public class FClientSetup {
         for (var k : CombatKeys.CAST)
             event.register(k);
         event.register(CombatKeys.RADIAL);
+        event.register(io.github.soundgoodizerfan.feedback.client.combat.MarkKeys.LEFT);
+        event.register(io.github.soundgoodizerfan.feedback.client.combat.MarkKeys.RIGHT);
+        event.register(io.github.soundgoodizerfan.feedback.client.combat.MarkKeys.UP);
+        event.register(io.github.soundgoodizerfan.feedback.client.combat.MarkKeys.DOWN);
         event.register(GrappleSwing.PAY_OUT);
         event.register(io.github.soundgoodizerfan.feedback.client.combat.WhipClient.WHIP);
         event.register(ItemInfoHud.TOGGLE);

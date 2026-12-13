@@ -152,7 +152,7 @@ public class HazardGameTests {
 
         var wool = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild(
                 io.github.soundgoodizerfan.feedback.Feedback.id("glove"), java.util.Map.of("body", java.util.List.of(
-                        new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill(io.github.soundgoodizerfan.feedback.Feedback.id("glove_body"), "standard",
+                        new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill(io.github.soundgoodizerfan.feedback.Feedback.id("glove_body"), "glove_standard",
                                 java.util.Map.of("main", io.github.soundgoodizerfan.feedback.Feedback.id("wool")), "white_carpet", 4, java.util.Map.of(), 1f, 0)))),
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.known(), io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials()).orElseThrow();
         var gauntlet = (io.github.soundgoodizerfan.feedback.modular.item.ModularGlove) wool.getItem();

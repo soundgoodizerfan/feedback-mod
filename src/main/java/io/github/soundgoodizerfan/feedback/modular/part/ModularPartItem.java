@@ -43,7 +43,9 @@ public class ModularPartItem extends Item {
         GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made == null)
             return super.getName(stack);
-        Component name = made.variant().isEmpty()
+        var gp = GearData.known().parts().get(made.part());
+        boolean standard = gp != null && !gp.variants().isEmpty() && gp.variants().get(0).name().equals(made.variant());
+        Component name = made.variant().isEmpty() || standard
                 ? FormBlock.name(made.material(), BuiltInRegistries.ITEM.getKey(this).getPath())
                 : Component.translatable("modular.feedback.variant_of",
                         Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()),
