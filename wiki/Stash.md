@@ -36,6 +36,8 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 | `every` | Schedule a line |
 | `monitor` `links` | Print a job's variables and messages; list the linked blocks, or `links rename OLD NEW` |
 | `eject` `install` `print` `erase` | Hand the medium in a bay (`eject a`) to yourself; install the app on a bay's disk onto the internal disk, leaving the disk blank; print a program file onto a medium (`print FILE a`); erase a medium (`erase a`) |
+| `calc` | Work out an expression with `+ - * / ^` and brackets, as the Calculator app does (`calc 2*(3+4)`); needs the Calculator app disk in a bay or installed |
+| `convert` | `convert 3 ingot nugget` converts an amount between the mod's units; with one unit it lists the rest of its group. Metal: `block` `ingot` `nugget` `molten` (Qu); volume: `bucket` `ingot_melt` `mb`; time: `day` `minute` `second` `tick`. Needs the Converter app disk |
 | `edit` `zepto` | Open a file in the zepto editor; a new name starts an empty file |
 | `set` | Show or change the screen settings |
 | `clear` `help` `man` | Empty the Terminal, list commands, explain one |

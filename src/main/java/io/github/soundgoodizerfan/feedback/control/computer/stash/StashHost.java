@@ -94,6 +94,9 @@ public interface StashHost {
     @Nullable
     String set(String key, String value);
 
+    /** Whether the app disk {@code id} is installed: in a bay, or its file on the internal disk. */
+    boolean hasApp(String id);
+
     /** The Computer's clock in ticks. */
     long clock();
 }

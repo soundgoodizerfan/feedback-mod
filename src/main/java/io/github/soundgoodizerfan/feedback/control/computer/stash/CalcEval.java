@@ -1,12 +1,12 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
-package io.github.soundgoodizerfan.feedback.client.desktop;
+package io.github.soundgoodizerfan.feedback.control.computer.stash;
 
 /**
- * The Calculator's arithmetic: {@code + - * / ^}, brackets, unary minus, decimals. Recursive descent, no allocation beyond the cursor.
+ * The Calculator's and the Terminal's calc arithmetic: {@code + - * / ^}, brackets, unary minus, decimals. Recursive descent, no allocation beyond the cursor.
  * A malformed expression or a division by zero is {@link Double#NaN}.
  */
-final class CalcEval {
+public final class CalcEval {
 
     private final String text;
     private int at;
@@ -15,7 +15,7 @@ final class CalcEval {
         this.text = text;
     }
 
-    static double eval(String text) {
+    public static double eval(String text) {
         CalcEval parser = new CalcEval(text.replace(" ", ""));
         try {
             double value = parser.sum();
@@ -80,7 +80,7 @@ final class CalcEval {
     }
 
     /** A figure for the display: whole numbers plain, otherwise up to six decimals, very large or small in exponent form. */
-    static String show(double v) {
+    public static String show(double v) {
         if (Double.isNaN(v) || Double.isInfinite(v))
             return "error";
         if (v == Math.rint(v) && Math.abs(v) < 1e12)
