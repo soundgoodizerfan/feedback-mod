@@ -15,19 +15,19 @@ import io.github.soundgoodizerfan.feedback.client.gui.TerminalLook;
  * searches, Ctrl+O writes the file out, Ctrl+X leaves (asking first if there is anything unwritten). Ctrl+P and Ctrl+E ask for a bay letter and
  * send {@code print FILE a} or {@code erase a} to the shell; Ctrl+F saves the text as a function onto a blank Function Card in hand.
  */
-final class Zepto {
+class Zepto {
 
-    private final String path;
-    private final boolean writable;
-    private final Consumer<String> save;
-    private final Runnable exit;
-    private final Consumer<String> command, function;
+    final String path;
+    final boolean writable;
+    final Consumer<String> save;
+    final Runnable exit;
+    final Consumer<String> command, function;
     /** 'p' or 'e' while the bay letter for Print or Erase is being asked, else 0. */
-    private char bayFor;
-    private final ArrayList<String> lines = new ArrayList<>();
-    private int row, col, top, left;
-    private boolean modified, asking, searching, leaveAfterSave;
-    private String message = "", search = "", cut = "";
+    char bayFor;
+    final ArrayList<String> lines = new ArrayList<>();
+    int row, col, top, left;
+    boolean modified, asking, searching, leaveAfterSave;
+    String message = "", search = "", cut = "";
 
     Zepto(String path, String text, boolean writable, Consumer<String> save, Consumer<String> command,
             Consumer<String> function, Runnable exit) {
@@ -44,7 +44,7 @@ final class Zepto {
         message = writable ? "" : "Read only: this file cannot be changed now";
     }
 
-    private String text() {
+    String text() {
         return String.join("\n", lines);
     }
 
@@ -61,7 +61,7 @@ final class Zepto {
         leaveAfterSave = false;
     }
 
-    private void write() {
+    void write() {
         if (!writable) {
             message = "Read only: nothing written";
             return;
@@ -70,11 +70,11 @@ final class Zepto {
         save.accept(text());
     }
 
-    private void clampCol() {
+    void clampCol() {
         col = Math.max(0, Math.min(col, lines.get(row).length()));
     }
 
-    private void edited() {
+    void edited() {
         modified = true;
         message = "";
     }
@@ -85,8 +85,7 @@ final class Zepto {
         if (bayFor != 0) {
             char bay = Character.toLowerCase(c);
             if (bay >= 'a' && bay <= 'd') {
-                command.accept((bayFor == 'p' ? "print " + (path.contains(" ") ? "\"" + path + "\"" : path) + " " : "erase ") + bay);
-                message = bayFor == 'p' ? "Printing to bay " + bay : "Erasing bay " + bay;
+                bayJob(bayFor, bay);
                 bayFor = 0;
             }
             return true;
@@ -249,12 +248,46 @@ final class Zepto {
         return true;
     }
 
-    private void askBay(char what) {
+    /** Sends {@code print FILE bay} ({@code what} 'p') or {@code erase bay} ('e') to the shell. */
+    void bayJob(char what, char bay) {
+        command.accept((what == 'p' ? "print " + (path.contains(" ") ? "\"" + path + "\"" : path) + " " : "erase ") + bay);
+        message = what == 'p' ? "Printing to bay " + bay : "Erasing bay " + bay;
+    }
+
+    void saveFunction() {
+        function.accept(text());
+        message = "Saving as a function...";
+    }
+
+    boolean isWritable() {
+        return writable;
+    }
+
+    String path() {
+        return path;
+    }
+
+    /** The name in the title bar. */
+    String name() {
+        return "zepto";
+    }
+
+    /** The key hints along the bottom. */
+    String hints() {
+        return "^O Write ^X Exit ^K Cut ^U Paste ^W Search ^P Print ^E Erase ^F Func";
+    }
+
+    /** A line that replaces the message line while an editor mode needs one, or null. */
+    String prompt() {
+        return null;
+    }
+
+    void askBay(char what) {
         bayFor = what;
         message = "";
     }
 
-    private void leave() {
+    void leave() {
         if (modified) {
             asking = true;
             message = "";
@@ -263,7 +296,7 @@ final class Zepto {
         }
     }
 
-    private void cutLine() {
+    void cutLine() {
         if (!writable)
             return;
         cut = lines.get(row);
@@ -277,7 +310,7 @@ final class Zepto {
         edited();
     }
 
-    private void pasteLine() {
+    void pasteLine() {
         if (!writable || cut.isEmpty())
             return;
         lines.add(row, cut);
@@ -285,7 +318,7 @@ final class Zepto {
         edited();
     }
 
-    private void find() {
+    void find() {
         if (search.isEmpty())
             return;
         for (int i = 0; i < lines.size(); i++) {
@@ -315,7 +348,7 @@ final class Zepto {
         if (col >= left + cols)
             left = col - cols + 1;
 
-        String title = " zepto  " + path + (modified ? "  [modified]" : "") + (writable ? "" : "  [read only]");
+        String title = " " + name() + "  " + path + (modified ? "  [modified]" : "") + (writable ? "" : "  [read only]");
         TermGrid.inverse(ui, 0, 0, pad(title, cols), skin.ink(), glass);
         for (int i = 0; i < body && top + i < lines.size(); i++) {
             String l = lines.get(top + i);
@@ -323,9 +356,9 @@ final class Zepto {
                 TermGrid.put(ui, 0, 1 + i, l.substring(left, Math.min(l.length(), left + cols)), skin.ink());
         }
         String line = bayFor != 0 ? (bayFor == 'p' ? "Print to which bay? (A-D, ^C = cancel)" : "Erase which bay? (A-D, ^C = cancel)")
-                : asking ? "Save modified buffer? (Y = yes, N = no, ^C = cancel)" : searching ? "Search: " + search : message;
-        TermGrid.put(ui, 0, rows - 2, line, asking || searching || bayFor != 0 ? skin.accent() : skin.warn());
-        TermGrid.inverse(ui, 0, rows - 1, pad("^O Write ^X Exit ^K Cut ^U Paste ^W Search ^P Print ^E Erase ^F Func", cols), skin.dim(), glass);
+                : asking ? "Save modified buffer? (Y = yes, N = no, ^C = cancel)" : searching ? "Search: " + search : prompt() != null && message.isEmpty() ? prompt() : message;
+        TermGrid.put(ui, 0, rows - 2, line, asking || searching || bayFor != 0 || prompt() != null && message.isEmpty() ? skin.accent() : skin.warn());
+        TermGrid.inverse(ui, 0, rows - 1, pad(hints(), cols), skin.dim(), glass);
         if (!asking && !searching && bayFor == 0 && System.currentTimeMillis() / 500 % 2 == 0) {
             String l = lines.get(row);
             int c = col - left;

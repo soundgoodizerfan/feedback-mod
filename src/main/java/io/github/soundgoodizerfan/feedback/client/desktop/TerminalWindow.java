@@ -92,12 +92,15 @@ final class TerminalWindow extends DesktopWindow {
         if (pendingOpen != null) {
             String[] open = pendingOpen;
             pendingOpen = null;
-            zepto = new Zepto(open[0], open[1], pendingWritable,
-                    text -> PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.control.computer.ComputerEditPayload(ctx.menu().getPos(), open[0], text)),
-                    line -> send(ComputerStashPayload.RUN, line),
-                    text -> PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.control.programmer.ProgrammerActionPayload(
-                            ctx.menu().getPos(), io.github.soundgoodizerfan.feedback.control.programmer.ProgrammerActionPayload.SAVE_FUNCTION, text)),
-                    () -> zepto = null);
+            String editor = io.github.soundgoodizerfan.feedback.control.computer.ComputerApps.active("editor", id -> ComputerScreen.holds(ctx.menu(), id));
+            var save = (java.util.function.Consumer<String>) text -> PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.control.computer.ComputerEditPayload(ctx.menu().getPos(), open[0], text));
+            var run = (java.util.function.Consumer<String>) line -> send(ComputerStashPayload.RUN, line);
+            var fn = (java.util.function.Consumer<String>) text -> PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.control.programmer.ProgrammerActionPayload(
+                    ctx.menu().getPos(), io.github.soundgoodizerfan.feedback.control.programmer.ProgrammerActionPayload.SAVE_FUNCTION, text));
+            Runnable done = () -> zepto = null;
+            zepto = "viz".equals(editor) ? new Viz(open[0], open[1], pendingWritable, save, run, fn, done)
+                    : "edmac".equals(editor) ? new Edmac(open[0], open[1], pendingWritable, save, run, fn, done)
+                    : new Zepto(open[0], open[1], pendingWritable, save, run, fn, done);
         }
         if (pendingSaved != null) {
             if (zepto != null)
