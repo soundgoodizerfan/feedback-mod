@@ -2,8 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.fluid;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 
 import io.github.soundgoodizerfan.feedback.core.hazard.PressureBurst;
 import io.github.soundgoodizerfan.feedback.core.unit.Pu;
@@ -36,13 +42,23 @@ public class FluidNetwork {
     public final Set<PipeBlockEntity> members = new HashSet<>();
     public final HeatedTank ledger;
     private boolean changed;
+    /** The faces that push outward, collected on first tick (null: to collect); the run is rebuilt, not edited, when its pipes change. */
+    private List<Outlet> outlets;
+    /** No push is tried before this game time: the last pass moved nothing and nothing has changed since. */
+    private long idleUntil;
+    private static final int IDLE_TICKS = 20;
+    /** Set when the run is dissolved, so its capability caches stop being valid. */
+    boolean retired;
 
     /** Liquid volume of the run; a gas may be compressed to {@link FluidTuning#PIPE_COMPRESSION_HEADROOM} times it. */
     private final int volume;
 
     FluidNetwork(int size) {
         volume = size * FluidTuning.PIPE_VOLUME_MB;
-        ledger = new HeatedTank(volume * FluidTuning.PIPE_COMPRESSION_HEADROOM, () -> changed = true);
+        ledger = new HeatedTank(volume * FluidTuning.PIPE_COMPRESSION_HEADROOM, () -> {
+            changed = true;
+            idleUntil = 0L;
+        });
     }
 
     public static boolean isGas(FluidStack stack) {
@@ -78,23 +94,75 @@ public class FluidNetwork {
         int budget = isGas(ledger.getFluid())
                 ? Math.min(FluidTuning.PIPE_FLOW_MB_PER_TICK, Math.max(1, Math.round(pressure().value() * FluidTuning.PIPE_GAS_FLOW_PER_PU)))
                 : FluidTuning.PIPE_FLOW_MB_PER_TICK;
-        for (PipeBlockEntity pipe : members) {
-            for (Direction d : Direction.values()) {
-                if (budget <= 0 || ledger.isEmpty())
-                    return;
-                BlockPos beyond = pipe.getBlockPos().relative(d);
-                if (!level.isLoaded(beyond) || level.getBlockEntity(beyond) instanceof PipeBlockEntity)
-                    continue;
-                IFluidHandler target = level.getCapability(Capabilities.FluidHandler.BLOCK, beyond, d.getOpposite());
-                if (target == null)
-                    continue;
-                FluidStack offered = ledger.drain(budget, IFluidHandler.FluidAction.SIMULATE);
-                int fits = target.fill(offered, IFluidHandler.FluidAction.SIMULATE);
-                if (fits > 0)
-                    budget -= target.fill(ledger.drain(fits, IFluidHandler.FluidAction.EXECUTE),
-                            IFluidHandler.FluidAction.EXECUTE);
+        if (!(level instanceof ServerLevel server))
+            return;
+        long now = level.getGameTime();
+        if (now < idleUntil)
+            return;
+        if (outlets == null) {
+            outlets = collectOutlets(level);
+            Feedback.LOGGER.debug("Fluid network of {} pipes collected {} outlets", members.size(), outlets.size());
+        }
+        int moved = 0;
+        for (Outlet outlet : outlets) {
+            if (budget <= 0 || ledger.isEmpty())
+                return;
+            if (!level.isLoaded(outlet.beyond))
+                continue;
+            IFluidHandler target = outlet.handler(server);
+            if (target == null)
+                continue;
+            FluidStack offered = ledger.drain(budget, IFluidHandler.FluidAction.SIMULATE);
+            int fits = target.fill(offered, IFluidHandler.FluidAction.SIMULATE);
+            if (fits > 0) {
+                int took = target.fill(ledger.drain(fits, IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+                budget -= took;
+                moved += took;
             }
         }
+        // Nothing took any: look again when an outlet's capability changes or the ledger gains, or after a second (a tank may have emptied).
+        if (moved == 0)
+            idleUntil = now + IDLE_TICKS;
+    }
+
+    /** One face of the run that touches something that is not a pipe, in the order the run's pipes and the directions are walked. */
+    private static final class Outlet {
+        final BlockPos beyond;
+        final Direction face;
+        final FluidNetwork owner;
+        private BlockCapabilityCache<IFluidHandler, Direction> cache;
+
+        Outlet(BlockPos beyond, Direction face, FluidNetwork owner) {
+            this.beyond = beyond;
+            this.face = face;
+            this.owner = owner;
+        }
+
+        /** The handler there now: the cache is made once the chunk is loaded and tells us when the block or its capability changes. */
+        IFluidHandler handler(ServerLevel level) {
+            if (cache == null)
+                cache = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, level, beyond, face,
+                        () -> !owner.retired, () -> owner.idleUntil = 0L);
+            return cache.getCapability();
+        }
+    }
+
+    private List<Outlet> collectOutlets(Level level) {
+        List<Outlet> out = new ArrayList<>();
+        for (PipeBlockEntity pipe : members)
+            for (Direction d : Direction.values()) {
+                BlockPos beyond = pipe.getBlockPos().relative(d);
+                if (level.isLoaded(beyond) && level.getBlockEntity(beyond) instanceof PipeBlockEntity)
+                    continue;
+                out.add(new Outlet(beyond, d.getOpposite(), this));
+            }
+        return out;
+    }
+
+    /** Membership changed without a rebuild (a chunk unloaded): the outlets are collected again. */
+    void resetOutlets() {
+        outlets = null;
+        idleUntil = 0L;
     }
 
     /** A run held over the vessel danger line lets go the way a boiler does (spec 5.5): the lost fluid goes with it. True if it burst. */
