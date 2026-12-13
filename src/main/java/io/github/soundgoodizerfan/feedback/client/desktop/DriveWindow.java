@@ -78,7 +78,10 @@ final class DriveWindow extends DesktopWindow {
         ui.item(medium, 0, 0);
         ui.clipped(22, 4, w - 22, medium.getHoverName().getString(), skin.ink());
         if (app) {
-            ui.wrapped(0, 24, w, Component.translatable("gui.feedback.computer.app_hint"), skin.accent());
+            String id = ComputerApps.idOf(medium);
+            boolean dormant = id != null && !ComputerScreen.has(ctx.menu(), id) && ComputerScreen.holds(ctx.menu(), id);
+            ui.wrapped(0, 24, w, Component.translatable(dormant ? "gui.feedback.computer.app_dormant" : "gui.feedback.computer.app_hint"),
+                    dormant ? skin.warn() : skin.accent());
             return;
         }
         String text = medium.getOrDefault(FDataComponents.PROGRAM.get(), "");

@@ -9893,6 +9893,7 @@
   "gui.feedback.computer.network_kind.port": "port",
   "gui.feedback.computer.app_disk": "%s app",
   "gui.feedback.computer.app_hint": "Runs while this disk is in a drive.",
+  "gui.feedback.computer.app_dormant": "Does nothing while another disk of the same kind is in use. Take that one out to use this one.",
   "item.feedback.usb_drive": "USB Drive",
   "item.feedback.function_card": "Function Card",
   "feedback.programmer.erased": "Erased. The program is back in the editor.",

@@ -337,8 +337,13 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         setChanged();
     }
 
-    /** Whether the app is installed: a disk with it in a bay, or its file on the internal disk. */
+    /** Whether the app runs: it is installed and no variant ahead of it in its job is ({@link ComputerApps#runs}). */
     public boolean hasApp(String id) {
+        return ComputerApps.runs(id, this::holdsApp);
+    }
+
+    /** Whether the app is on the Computer at all: a disk with it in a bay, or its file on the internal disk. */
+    public boolean holdsApp(String id) {
         if (ComputerApps.installed(bays, ComputerBays.SIZE, id))
             return true;
         for (FileInfo f : internalInfo)
