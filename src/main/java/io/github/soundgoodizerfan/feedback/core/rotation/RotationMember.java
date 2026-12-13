@@ -68,6 +68,11 @@ public interface RotationMember {
     /** The network's speed moved; called every tick while it does, so keep it cheap. */
     void onNetworkSpeedChanged();
 
+    /** As {@link #onNetworkSpeedChanged()}, told whether this tick brought the run to its target speed, its last change until something moves it. */
+    default void onNetworkSpeedChanged(boolean settled) {
+        onNetworkSpeedChanged();
+    }
+
     /** Tell clients the speed and angle now, changed or not (after a rebuild). */
     void syncSpeedNow();
 

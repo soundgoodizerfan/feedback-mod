@@ -114,6 +114,11 @@ public final class HostedRotor implements FineMember {
     }
 
     @Override
+    public void onNetworkSpeedChanged(boolean settled) {
+        node.onNetworkSpeedChanged(settled);
+    }
+
+    @Override
     public void syncSpeedNow() {
         node.syncSpeedNow();
     }
