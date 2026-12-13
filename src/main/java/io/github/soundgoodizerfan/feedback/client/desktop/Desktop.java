@@ -591,12 +591,14 @@ public final class Desktop {
     private void drawRealWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
         Gfx.shadow(g, win.x, win.y, win.w, win.h, 4, focus ? 8 : 5, focus ? 30 : 18);
         Gfx.roundRect(g, win.x, win.y, win.w, win.h, 4, skin.plate());
-        Gfx.roundGradient(g, win.x, win.y, win.w, DesktopWindow.TITLE + 1, 4, Gfx.lerp(skin.plate(), 0xFFFFFFFF, 0.55f), skin.plate());
+        boolean night = Gfx.dark(skin.plate());
+        Gfx.roundGradient(g, win.x, win.y, win.w, DesktopWindow.TITLE + 1, 4, Gfx.lerp(skin.plate(), 0xFFFFFFFF, night ? 0.10f : 0.55f), skin.plate());
         g.fill(win.x, win.y + DesktopWindow.TITLE + 1, win.x + win.w, win.y + DesktopWindow.TITLE + 2, Gfx.alpha(skin.trim(), 0xA0));
         Gfx.roundOutline(g, win.x, win.y, win.w, win.h, 4, Gfx.alpha(skin.trim(), focus ? 0xFF : 0xA0));
         var font = ui.font();
         Chrome c = chrome.get(win);
-        int[] lights = {focus ? 0xFFFF5F57 : 0xFFD0D0D5, focus ? 0xFFFEBC2E : 0xFFD0D0D5, focus ? 0xFF28C840 : 0xFFD0D0D5};
+        int off = night ? 0xFF595961 : 0xFFD0D0D5;
+        int[] lights = {focus ? 0xFFFF5F57 : off, focus ? 0xFFFEBC2E : off, focus ? 0xFF28C840 : off};
         Button[] ring = {c.close, c.min, win.resizable ? c.max : null};
         for (int i = 0; i < 3; i++) {
             if (ring[i] == null)
@@ -693,7 +695,7 @@ public final class Desktop {
 
     private void drawBar(GuiGraphics g, int mx, int my, float partial, DesktopWindow focus) {
         if (real()) {
-            g.fill(barX, barY, barX + barW, barY + barH, Gfx.alpha(Gfx.lerp(skin.plate(), 0xFFFFFFFF, 0.5f), 0xD8));
+            g.fill(barX, barY, barX + barW, barY + barH, Gfx.alpha(Gfx.lerp(skin.plate(), 0xFFFFFFFF, Gfx.dark(skin.plate()) ? 0.04f : 0.5f), 0xD8));
             g.fill(barX, barY + barH - 1, barX + barW, barY + barH, Gfx.alpha(skin.trim(), 0xC0));
             launcher.setPosition(barX + BAR_PAD, barY + 3);
             boolean hot = menuOpen || launcher.isMouseOver(mx, my);
@@ -784,8 +786,9 @@ public final class Desktop {
     /** A floating translucent shelf of rounded app tiles, each a hue gradient with its glyph in white, and a dot under the ones that are open. */
     private void drawRealDock(GuiGraphics g, int mx, int my, int x, int y) {
         Gfx.shadow(g, x, y, dockW(), 18, 5, 4, 24);
-        Gfx.roundRect(g, x, y, dockW(), 18, 5, Gfx.alpha(0xFFFFFFFF, 0xB8));
-        Gfx.roundOutline(g, x, y, dockW(), 18, 5, Gfx.alpha(0xFFFFFFFF, 0xE0));
+        boolean night = Gfx.dark(skin.plate());
+        Gfx.roundRect(g, x, y, dockW(), 18, 5, night ? Gfx.alpha(skin.plate(), 0xD0) : Gfx.alpha(0xFFFFFFFF, 0xB8));
+        Gfx.roundOutline(g, x, y, dockW(), 18, 5, night ? Gfx.alpha(0xFFFFFFFF, 0x30) : Gfx.alpha(0xFFFFFFFF, 0xE0));
         int i = 0;
         for (String id : allMenuIds()) {
             int cx = x + 4 + i * DOCK_CELL;

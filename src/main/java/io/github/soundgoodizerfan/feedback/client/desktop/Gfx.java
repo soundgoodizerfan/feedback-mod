@@ -22,6 +22,11 @@ final class Gfx {
         return out;
     }
 
+    /** True when {@code colour} is nearer black than white (by perceived brightness). */
+    static boolean dark(int colour) {
+        return ((colour >> 16 & 0xFF) * 299 + (colour >> 8 & 0xFF) * 587 + (colour & 0xFF) * 114) / 1000 < 128;
+    }
+
     static int alpha(int colour, int a) {
         return (colour & 0x00FFFFFF) | (a << 24);
     }

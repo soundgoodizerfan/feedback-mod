@@ -18,10 +18,10 @@ public record ComputerSettings(Phosphor phosphor, Wallpaper wallpaper, boolean s
 
     public enum Wallpaper { GRID, SCANS, CIRCUIT, HORIZON, BLANK, BLISS }
 
-    /** The colours a colour screen draws in: the Desktop disk's own, or one of three named sets (the client holds the colours). */
-    public enum Palette { THEME, SWEDE, MOCHAT, GRUVEBIN }
+    /** The colours a colour screen draws in: the Desktop disk's own, its light or dark skin, or one of three named sets (the client holds the colours). */
+    public enum Palette { THEME, SWEDE, MOCHAT, GRUVEBIN, LIGHT, DARK }
 
-    public static final ComputerSettings DEFAULT = new ComputerSettings(Phosphor.GREEN, Wallpaper.GRID, true, true, true, true, true, true, true, false, Palette.THEME);
+    public static final ComputerSettings DEFAULT = new ComputerSettings(Phosphor.GREEN, Wallpaper.BLISS, true, true, true, true, true, true, true, false, Palette.THEME);
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ComputerSettings> STREAM_CODEC = StreamCodec.of(
             (buf, s) -> {

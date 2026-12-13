@@ -108,10 +108,10 @@ A bottom panel holds the **Menu** launcher, one task button per open window, and
 Three more Desktop disks work the same way, each researched like the Desktop disk (a Lectern as its subject) and each taking the Desktop's place:
 
 - **KED Plaster Desktop App Disk**: a translucent panel along the bottom with a blue accent line, and a short Menu with a search line: open the Menu, type to narrow the list, **Enter** opens the first match.
-- **Macoun Desktop App Disk**: a thin bar along the top and a **dock** of app icons along the bottom (click an icon to open an app, raise it, or tuck it away when it is already in front; a lamp under an icon shows it is open). A window's close, minimise, maximise and fullscreen buttons sit at the left of its title bar, and titles are centred.
+- **Honeycrisp Desktop App Disk**: a thin bar along the top and a **dock** of app icons along the bottom (click an icon to open an app, raise it, or tuck it away when it is already in front; a lamp under an icon shows it is open). A window's close, minimise, maximise and fullscreen buttons sit at the left of its title bar, and titles are centred.
 - **Portholez EXP Desktop App Disk**: blue title bars, a green **start** button on the bottom panel and a beige face. With a colour screen fitted it also offers a **Hills** wallpaper of a sky over green hills.
 
-Which of these runs is whichever disk is installed, the Desktop disk first, then KOBALD, KED Plaster, Macoun and Portholez EXP. Their title-bar and start-button colours show only on a colour screen; without one every Desktop is two-tone and only the layout differs. An app disk is not a program medium: the Computer cannot edit, run or copy onto it, and a [Programmer](Programming.md) will not take it. In a Drive window an app disk shows that it runs while in a drive. The creative tab lists each app disk.
+Which of these runs is whichever disk is installed, the Desktop disk first, then KOBALD, KED Plaster, Honeycrisp and Portholez EXP. Their title-bar and start-button colours show only on a colour screen; without one every Desktop is two-tone and only the layout differs. An app disk is not a program medium: the Computer cannot edit, run or copy onto it, and a [Programmer](Programming.md) will not take it. In a Drive window an app disk shows that it runs while in a drive. The creative tab lists each app disk.
 
 Each app disk is researched at the [Research Table](Research_Table.md#apps): a blank Floppy Disk (no app, no program) plus the thing the app is about, won by breaking into a terminal.
 

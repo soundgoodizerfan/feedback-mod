@@ -14,7 +14,8 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
  * @param barTop        the panel (launcher, task buttons, tray) is along the top, and the Menu opens below it
  * @param gridMenu      the Menu is a wide grid of apps, three columns or more, instead of a list
  * @param centredTitle  a window's title is centred in its title bar
- * @param colour        the full-colour skin a Computer with a colour screen fitted draws this Desktop in
+ * @param colour        the full-colour skin a Computer with a colour screen fitted draws this Desktop in by default (one of {@code light} and {@code dark})
+ * @param light         the theme's light skin, and {@code dark} its dark one: the Settings Palette tab picks either for any theme
  * @param buttonsLeft   a window's close, minimise, maximise and fullscreen buttons sit at the left of its title bar
  * @param searchMenu    the Menu is a compact list with a search line: type to narrow it, Enter opens the first match
  * @param dock          the panel holds no task buttons; a dock of app icons runs along the bottom of the work area instead
@@ -26,35 +27,46 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
  * @param real          on a colour screen, the Desktop is drawn as the product it imitates (rounded windows, shadows, its own chrome) instead of
  *                      the shared flat frame
  */
-record DesktopTheme(String id, boolean barTop, boolean gridMenu, boolean centredTitle, GuiSkin colour, boolean buttonsLeft, boolean searchMenu,
-                    boolean dock, boolean translucent, int titleFrom, int titleTo, int launcher, boolean bliss, boolean real) {
+record DesktopTheme(String id, boolean barTop, boolean gridMenu, boolean centredTitle, GuiSkin colour, GuiSkin light, GuiSkin dark, boolean buttonsLeft,
+                    boolean searchMenu, boolean dock, boolean translucent, int titleFrom, int titleTo, int launcher, boolean bliss, boolean real) {
 
-    static final DesktopTheme DEFAULT = new DesktopTheme("desktop", false, false, false,
-            GuiSkin.flat("COLOUR_DESKTOP", 0xFFE4E7EB, 0xFF8B93A1, 0xFF4FC1A6, 0xFFFFB02E, 0xFF14161A, 0xFF3A3F4A, 0xFF22262D),
+    private static final int[] GNOME = {0xFFE01B24, 0xFFFF7800, 0xFFF5C211, 0xFF33D17A, 0xFF00B8D4, 0xFF3584E4, 0xFF9141AC};
+    private static final int[] BREEZE = {0xFFDA4453, 0xFFF67400, 0xFFFDBC4B, 0xFF27AE60, 0xFF1ABC9C, 0xFF3DAEE9, 0xFF9B59B6};
+    private static final int[] APPLE_LIGHT = {0xFFFF3B30, 0xFFFF9500, 0xFFFFCC00, 0xFF34C759, 0xFF5AC8FA, 0xFF0A84FF, 0xFFAF52DE};
+    private static final int[] APPLE_DARK = {0xFFFF453A, 0xFFFF9F0A, 0xFFFFD60A, 0xFF32D74B, 0xFF64D2FF, 0xFF0A84FF, 0xFFBF5AF2};
+    private static final int[] LUNA = {0xFFC03030, 0xFFE0802A, 0xFFE8C020, 0xFF3C9B2E, 0xFF2AA8C8, 0xFF245EDC, 0xFF7A4CB8};
+
+    private static final GuiSkin DEFAULT_DARK = GuiSkin.flat("COLOUR_DESKTOP", 0xFFE4E7EB, 0xFF8B93A1, 0xFF4FC1A6, 0xFFFFB02E, 0xFF14161A, 0xFF3A3F4A, 0xFF22262D);
+    private static final GuiSkin DEFAULT_LIGHT = GuiSkin.flat("COLOUR_DESKTOP_LIGHT", 0xFF1B1F24, 0xFF5B6470, 0xFF1F9E85, 0xFFD98A00, 0xFFFFFFFF, 0xFFC5CBD3, 0xFFEEF0F3);
+    private static final GuiSkin KOBALD_DARK = GuiSkin.flat("COLOUR_KOBALD", GNOME, 0xFFD8DEE9, 0xFF8190A5, 0xFF3584E4, 0xFFEBCB8B, 0xFF1B1F27, 0xFF3B4252, 0xFF2B303B);
+    private static final GuiSkin KOBALD_LIGHT = GuiSkin.flat("COLOUR_KOBALD_LIGHT", GNOME, 0xFF2E3436, 0xFF77767B, 0xFF3584E4, 0xFFE5A50A, 0xFFFFFFFF, 0xFFC0BFBC, 0xFFEBEBEB);
+    private static final GuiSkin KED_LIGHT = GuiSkin.flat("COLOUR_KED_LIGHT", BREEZE, 0xFF232629, 0xFF7F8C8D, 0xFF3DAEE9, 0xFFF67400, 0xFFFCFCFC, 0xFFBDC3C7, 0xFFEFF0F1);
+    private static final GuiSkin KED_DARK = GuiSkin.flat("COLOUR_KED", BREEZE, 0xFFEFF0F1, 0xFF7F8C8D, 0xFF3DAEE9, 0xFFF67400, 0xFF1B1E20, 0xFF4D4D4D, 0xFF31363B);
+    private static final GuiSkin HONEYCRISP_LIGHT = GuiSkin.flat("COLOUR_HONEYCRISP", APPLE_LIGHT, 0xFF1D1D1F, 0xFF6E6E73, 0xFF0A84FF, 0xFFFF9F0A, 0xFFFFFFFF, 0xFFC7C7CC, 0xFFF2F2F7);
+    private static final GuiSkin HONEYCRISP_DARK = GuiSkin.flat("COLOUR_HONEYCRISP_DARK", APPLE_DARK, 0xFFF5F5F7, 0xFF98989D, 0xFF0A84FF, 0xFFFF9F0A, 0xFF1C1C1E, 0xFF38383A, 0xFF2C2C2E);
+    private static final GuiSkin PORTHOLEZ_LIGHT = GuiSkin.flat("COLOUR_PORTHOLEZ", LUNA, 0xFF1B1B1B, 0xFF6B6B63, 0xFF245EDC, 0xFFC03030, 0xFFFFFFFF, 0xFF7F9DB9, 0xFFECE9D8);
+    private static final GuiSkin PORTHOLEZ_DARK = GuiSkin.flat("COLOUR_PORTHOLEZ_DARK", LUNA, 0xFFEDEDED, 0xFFA0A0A0, 0xFF3A7BEF, 0xFFE04040, 0xFF1E1E1E, 0xFF5A5A5A, 0xFF33363C);
+
+    static final DesktopTheme DEFAULT = new DesktopTheme("desktop", false, false, false, DEFAULT_DARK, DEFAULT_LIGHT, DEFAULT_DARK,
             false, false, false, false, 0, 0, 0, false, false);
 
-    /** A top panel with an overview grid, flat, in a muted slate palette that a colour screen shows. */
-    static final DesktopTheme KOBALD = new DesktopTheme("kobald", true, true, true,
-            GuiSkin.flat("COLOUR_KOBALD", 0xFFD8DEE9, 0xFF8190A5, 0xFF81A1C1, 0xFFEBCB8B, 0xFF1B1F27, 0xFF3B4252, 0xFF2B303B),
-            false, false, false, false, 0, 0, 0, false, false);
+    /** A top panel with an overview grid, flat, GNOME-blue accent; dark by default. */
+    static final DesktopTheme KOBALD = new DesktopTheme("kobald", true, true, true, KOBALD_DARK, KOBALD_LIGHT, KOBALD_DARK,
+            false, false, false, false, 0, 0, 0, true, false);
 
-    /** A translucent bottom panel with a compact Menu and a search line, blue accent. */
-    static final DesktopTheme KED = new DesktopTheme("ked", false, false, false,
-            GuiSkin.flat("COLOUR_KED", 0xFFE9ECEF, 0xFF93A0AD, 0xFF39A0E6, 0xFFF2A33A, 0xFF16191D, 0xFF2F373F, 0xFF20262C),
-            false, true, false, true, 0, 0, 0, false, false);
+    /** A translucent bottom panel with a compact Menu and a search line, Breeze blue; light by default. */
+    static final DesktopTheme KED = new DesktopTheme("ked", false, false, false, KED_LIGHT, KED_LIGHT, KED_DARK,
+            false, true, false, true, 0, 0, 0, true, false);
 
-    /** A thin top menu bar, a dock of icons along the bottom and window buttons at the left. */
-    static final DesktopTheme MACOUN = new DesktopTheme("macoun", true, false, true,
-            GuiSkin.flat("COLOUR_MACOUN", new int[]{0xFFFF3B30, 0xFFFF9500, 0xFFFFCC00, 0xFF34C759, 0xFF5AC8FA, 0xFF0A84FF, 0xFFAF52DE},
-            0xFF1D1D1F, 0xFF6E6E73, 0xFF0A84FF, 0xFFFF9F0A, 0xFFFFFFFF, 0xFFC7C7CC, 0xFFF2F2F7),
-            true, false, true, false, 0, 0, 0, false, true);
+    /** A thin top menu bar, a dock of icons along the bottom and window buttons at the left; light by default. */
+    static final DesktopTheme HONEYCRISP = new DesktopTheme("honeycrisp", true, false, true, HONEYCRISP_LIGHT, HONEYCRISP_LIGHT, HONEYCRISP_DARK,
+            true, false, true, false, 0, 0, 0, true, true);
 
     /** Blue title bars, a green Start button on a bottom panel, a beige face and a sky-and-hills wallpaper of its own. */
-    static final DesktopTheme PORTHOLEZ = new DesktopTheme("portholez", false, false, false,
-            GuiSkin.flat("COLOUR_PORTHOLEZ", 0xFF1B1B1B, 0xFF6B6B63, 0xFF245EDC, 0xFFC03030, 0xFFFFFFFF, 0xFF7F9DB9, 0xFFECE9D8),
+    static final DesktopTheme PORTHOLEZ = new DesktopTheme("portholez", false, false, false, PORTHOLEZ_LIGHT, PORTHOLEZ_LIGHT, PORTHOLEZ_DARK,
             false, false, false, false, 0xFF3F8CF3, 0xFF0A4FD6, 0xFF3C9B2E, true, false);
 
-    private static final DesktopTheme[] ALL = {DEFAULT, KOBALD, KED, MACOUN, PORTHOLEZ};
+    private static final DesktopTheme[] ALL = {DEFAULT, KOBALD, KED, HONEYCRISP, PORTHOLEZ};
 
     /** The theme the Desktop disk {@code id} brings; the default for an id with none. */
     static DesktopTheme of(String id) {
