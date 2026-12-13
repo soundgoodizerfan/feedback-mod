@@ -374,6 +374,12 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.control.computer.ComputerStashPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.control.computer.ComputerStashPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.control.computer.ComputerStashPayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.control.computer.ComputerDirPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.control.computer.ComputerDirPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.control.computer.ComputerDirPayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.control.computer.ComputerDirPayload.Listing.TYPE,
+                        io.github.soundgoodizerfan.feedback.control.computer.ComputerDirPayload.Listing.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.control.computer.ComputerDirPayload.Listing::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.control.computer.ComputerEditPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.control.computer.ComputerEditPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.control.computer.ComputerEditPayload::handle)

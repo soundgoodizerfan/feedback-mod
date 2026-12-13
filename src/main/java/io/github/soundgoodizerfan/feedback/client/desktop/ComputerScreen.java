@@ -74,7 +74,6 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         desktop = new Desktop(look);
         desktop.register(new DesktopApp("drive", Component.translatable("gui.feedback.computer.drives"), Glyph.DRIVE, false, () -> new DriveWindow(this)));
         desktop.register(new DesktopApp("files", Component.translatable("gui.feedback.computer.files"), Glyph.FILES, true, () -> new FilesWindow(this)));
-        desktop.register(new DesktopApp("internal", Component.translatable("gui.feedback.computer.internal"), Glyph.FILES, true, () -> new InternalWindow(this)));
         desktop.register(new DesktopApp("monitor", Component.translatable("gui.feedback.computer.monitor"), Glyph.MONITOR, true, () -> new MonitorWindow(this)));
         desktop.register(new DesktopApp("diagram", Component.translatable("gui.feedback.computer.diagram"), Glyph.DIAGRAM, true, () -> new DiagramWindow(this)));
         desktop.register(new DesktopApp("links", Component.translatable("gui.feedback.computer.links"), Glyph.LINKS, true, () -> new LinksWindow(this)));
@@ -384,7 +383,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
      * drawn into the background, under the windows, so a medium's item is skipped while something covers it.
      */
     private void drawIcons(GuiGraphics g, int mx, int my) {
-        boolean driveOpen = desktop.window("drive").isOpen(), internalOpen = desktop.window("internal").isOpen();
+        boolean driveOpen = desktop.window("drive").isOpen(), internalOpen = desktop.window("files").isOpen();
         int over = iconAt(mx, my);
         for (int i = 0; i <= INTERNAL; i++) {
             int x = iconX(), y = iconY(i);
@@ -524,7 +523,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         int icon = iconAt(mx, my);
         if (button == 0 && icon >= 0) {
             if (icon == INTERNAL)
-                desktop.open("internal");
+                desktop.open("files");
             else {
                 showDrive(icon);
                 desktop.open("drive");
@@ -540,7 +539,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     private boolean rightClick(int mx, int my) {
         int icon = iconAt(mx, my);
         if (icon == INTERNAL) {
-            desktop.openMenu(mx, my, java.util.List.of(new ContextMenu.Item(Component.translatable("gui.feedback.computer.open"), () -> desktop.open("internal"))));
+            desktop.openMenu(mx, my, java.util.List.of(new ContextMenu.Item(Component.translatable("gui.feedback.computer.open"), () -> desktop.open("files"))));
             return true;
         }
         if (icon >= 0) {
@@ -592,6 +591,10 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     /** A Tab answer for the Terminal ({@code ComputerStashPayload.Completed}). */
+    public static void dirListed(String path, java.util.List<String> rows) {
+        FilesWindow.listed(path, rows);
+    }
+
     public static void stashCompleted(String line, java.util.List<String> options) {
         TerminalWindow.completed(line, options);
     }
