@@ -156,7 +156,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     private boolean blissWallpaper() {
-        return theme.bliss() && colourOf(menu);
+        return (theme.bliss() || theme.real()) && colourOf(menu);
     }
 
     @Override
@@ -362,8 +362,24 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         }
     }
 
+    /** A soft diagonal wash of blue into violet and pink, with a few pale bands: the wallpaper of a real-look light desktop. */
+    private void drawSweep(GuiGraphics g, int x, int y, int w, int h) {
+        g.fillGradient(x, y, x + w, y + h, 0xFF8FB8F5, 0xFFD9A8E8);
+        for (int i = 0; i < w; i++) {
+            float t = i / (float) w;
+            int c = t < 0.5f ? 0xFF6C9BF2 : 0xFFF2A0C8;
+            int band = (int) (h * (0.35f + 0.3f * Math.sin(t * 5.0)));
+            g.fill(x + i, y + band, x + i + 1, y + band + h / 3, (c & 0x00FFFFFF) | 0x38000000);
+        }
+        g.fillGradient(x, y + h * 2 / 3, x + w, y + h, 0x00FFFFFF, 0x66FFFFFF);
+    }
+
     /** A sky over two rolling green hills with a few clouds, drawn from fills. */
     private void drawBliss(GuiGraphics g, int x, int y, int w, int h) {
+        if (theme.real()) {
+            drawSweep(g, x, y, w, h);
+            return;
+        }
         int horizon = y + h * 62 / 100;
         g.fillGradient(x, y, x + w, horizon + 6, 0xFF2F6FD6, 0xFFBFE0FF);
         g.fill(x, horizon + 6, x + w, y + h, 0xFF3F7F24); // below the sky: the ground behind the hills, so no gap shows
