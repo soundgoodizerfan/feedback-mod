@@ -390,42 +390,13 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             }
         }
         g.fill(x, y, x + w, y + h, Gfx.alpha(bg, a));
-        int hue = look.accent();
+        int hue = look.accent(), logoY = cy - 20;
         switch (name) {
-            case "kobald" -> {
-                Gfx.roundRect(g, cx - 14, cy - 30, 28, 28, 8, Gfx.alpha(hue, a));
-                g.drawString(font, "K", cx - font.width("K") / 2, cy - 20, Gfx.alpha(0xFFFFFFFF, a), false);
-            }
-            case "ked" -> {
-                Gfx.roundRect(g, cx - 22, cy - 22, 44, 14, 7, Gfx.alpha(0xFFF2D9B0, a));
-                Gfx.roundRect(g, cx - 8, cy - 22, 16, 14, 2, Gfx.alpha(0xFFE6BF8A, a));
-                for (int i = 0; i < 3; i++)
-                    for (int j = 0; j < 2; j++) {
-                        g.fill(cx - 19 + i * 2, cy - 19 + j * 5, cx - 18 + i * 2, cy - 18 + j * 5, Gfx.alpha(0xFFC9A06C, a));
-                        g.fill(cx + 12 + i * 2, cy - 19 + j * 5, cx + 13 + i * 2, cy - 18 + j * 5, Gfx.alpha(0xFFC9A06C, a));
-                    }
-            }
-            case "honeycrisp" -> {
-                int red = Gfx.alpha(0xFFE04532, a);
-                Gfx.disc(g, cx - 5, cy - 14, 8, red);
-                Gfx.disc(g, cx + 5, cy - 14, 8, red);
-                Gfx.disc(g, cx - 3, cy - 9, 9, red);
-                Gfx.disc(g, cx + 3, cy - 9, 9, red);
-                g.fill(cx - 1, cy - 23, cx + 1, cy - 20, Gfx.alpha(0xFF000000, a));
-                g.fill(cx - 8, cy - 17, cx - 6, cy - 12, Gfx.alpha(0xFFF58A78, a));
-                g.fill(cx, cy - 31, cx + 1, cy - 23, Gfx.alpha(0xFF6B4A2B, a));
-                Gfx.roundRect(g, cx + 1, cy - 31, 8, 4, 2, Gfx.alpha(0xFF5FB04A, a));
-            }
-            case "portholez" -> {
-                int[] pane = {0xFFE8502A, 0xFF58B03A, 0xFF2A82E0, 0xFFF0C020};
-                for (int i = 0; i < 4; i++)
-                    Gfx.roundRect(g, cx - 17 + i % 2 * 18, cy - 34 + i / 2 * 17, 16, 15, 2, Gfx.alpha(pane[i], a));
-            }
-            default -> {
-                Gfx.disc(g, cx, cy - 16, 14, Gfx.alpha(hue, a));
-                Gfx.disc(g, cx, cy - 16, 9, Gfx.alpha(bg, a));
-                Gfx.disc(g, cx, cy - 16, 4, Gfx.alpha(hue, a));
-            }
+            case "kobald" -> Logos.kobold(g, cx, logoY, a, ink, bg);
+            case "ked" -> Logos.plaster(g, cx, logoY, a, 0xFF3DAEE9);
+            case "honeycrisp" -> Logos.apple(g, cx, logoY, a);
+            case "portholez" -> Logos.porthole(g, cx, logoY, a);
+            default -> Logos.ring(g, cx, logoY, a, hue, bg);
         }
         g.drawString(font, title, cx - font.width(title) / 2, cy + 4, Gfx.alpha(ink, a), false);
         if (!line.isEmpty())
