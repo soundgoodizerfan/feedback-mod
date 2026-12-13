@@ -16,6 +16,7 @@ import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
+import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -279,14 +280,6 @@ final class ForgePanel implements WorkPanel {
         return BuiltInRegistries.ITEM.getOptional(chosen.item()).map(ItemStack::new).orElse(ItemStack.EMPTY);
     }
 
-    /** A filled disc, drawn a scanline at a time. */
-    private static void disc(GuiGraphics g, int cx, int cy, int r, int color) {
-        for (int dy = -r; dy <= r; dy++) {
-            int dx = (int) Math.round(Math.sqrt(r * r - dy * dy + 0.25));
-            g.fill(cx - dx, cy + dy, cx + dx + 1, cy + dy + 1, color);
-        }
-    }
-
     /** A ring: a disc with the middle taken out. */
     private static void ring(GuiGraphics g, int cx, int cy, int r, int color) {
         for (int dy = -r; dy <= r; dy++) {
@@ -307,9 +300,9 @@ final class ForgePanel implements WorkPanel {
         int rim = dead ? 0xFF4A4A4A : heavy ? 0xFF8A4A10 : 0xFF6C7480;
         int face = dead ? 0xFF6E6E6E : heavy ? 0xFFF0A848 : 0xFFE6ECF2;
         int shine = dead ? 0xFF8A8A8A : heavy ? 0xFFFFD890 : 0xFFFFFFFF;
-        disc(g, cx, cy, r, rim);
-        disc(g, cx, cy, r - 2, face);
-        disc(g, cx - r / 3, cy - r / 3, Math.max(1, r / 4), shine);
+        GuiStyle.disc(g, cx, cy, r, rim);
+        GuiStyle.disc(g, cx, cy, r - 2, face);
+        GuiStyle.disc(g, cx - r / 3, cy - r / 3, Math.max(1, r / 4), shine);
     }
 
     private void track(GuiGraphics g, int cx, int cy) {

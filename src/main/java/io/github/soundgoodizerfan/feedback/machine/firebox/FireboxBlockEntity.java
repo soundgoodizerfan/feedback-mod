@@ -276,11 +276,6 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
             box.air = Math.min(VesselTuning.FIREBOX_MAX_AIR.value(), box.air + amount.value() / boxes.size());
     }
 
-    /** How much air is banked, for the debug helmet. Never shown to an uninstrumented player. */
-    public Mb getAir() {
-        return new Mb(air);
-    }
-
     @Override
     public Tu getFireTu() {
         if (!isLit())

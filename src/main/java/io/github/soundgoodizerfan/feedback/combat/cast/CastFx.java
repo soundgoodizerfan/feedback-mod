@@ -169,15 +169,6 @@ public final class CastFx {
         }
     }
 
-    /** Rings that close in on the centre over {@code steps} ticks: a charge gathering. */
-    static void converge(ServerPlayer p, Vec3 c, double from, int steps, ParticleOptions t) {
-        ServerLevel l = p.serverLevel();
-        for (int i = 0; i < steps; i++) {
-            double r = from * (1 - i / (double) steps);
-            Casts.later(p, i, () -> ring(l, t, c, r, 12, 0));
-        }
-    }
-
     /** A burst of {@code n} particles thrown out of {@code c} in every direction at {@code speed}. */
     static void spray(ServerLevel l, ParticleOptions t, Vec3 c, int n, double speed) {
         for (int i = 0; i < n; i++) {

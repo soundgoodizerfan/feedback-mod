@@ -78,10 +78,6 @@ public class SteamEngineBlockEntity extends RotationNode implements io.github.so
         return tank;
     }
 
-    public HeatedTank getExhaust() {
-        return exhaust;
-    }
-
     /**
      * What the outside world sees: Steam in, exhaust out. Exposing the steam tank itself let two
      * engines side by side drain each other through {@link #pull}, steam sloshing back and forth

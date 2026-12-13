@@ -555,7 +555,7 @@ public class GrappleHook extends Projectile {
         return pts;
     }
 
-    private static double distanceToSegment(Vec3 p, Vec3 a, Vec3 b) {
+    static double distanceToSegment(Vec3 p, Vec3 a, Vec3 b) {
         Vec3 ab = b.subtract(a);
         double len2 = ab.lengthSqr();
         double t = len2 < 1.0e-9 ? 0 : Math.max(0, Math.min(1, p.subtract(a).dot(ab) / len2));

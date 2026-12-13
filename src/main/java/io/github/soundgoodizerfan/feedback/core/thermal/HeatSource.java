@@ -141,21 +141,97 @@ public interface HeatSource {
      * (the spot where it points, and the four round that, are lit).
      */
     private static HeatSource reaching(Level level, BlockPos pos, int voxel, int i) {
-        Direction da, db = null;
-        if (i < 6)
-            da = DIRS[i];
-        else {
-            int n = i - 6, pair = n / 4, signs = n % 4;
-            // pair 0: x,y   pair 1: x,z   pair 2: y,z; signs pick the direction on each axis
-            Direction.Axis first = pair < 2 ? Direction.Axis.X : Direction.Axis.Y, second = pair == 0 ? Direction.Axis.Y : Direction.Axis.Z;
-            da = Direction.fromAxisAndDirection(first, (signs & 1) == 0 ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE);
-            db = Direction.fromAxisAndDirection(second, (signs & 2) == 0 ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE);
-        }
+        Direction da = firstDir(i), db = secondDir(i);
         HeatSource source = voxel < 0 ? sourceBeside(level, pos, da, db) : sourceNextTo(level, pos, voxel, da, db);
-        if (source == null || db == null)
-            return source;
+        return facesReceiver(source, i) ? source : null;
+    }
+
+    /** The direction of candidate {@code i} from the receiver along its first axis (the only one for a face neighbour). */
+    private static Direction firstDir(int i) {
+        if (i < 6)
+            return DIRS[i];
+        int n = i - 6, pair = n / 4, signs = n % 4;
+        // pair 0: x,y   pair 1: x,z   pair 2: y,z; signs pick the direction on each axis
+        Direction.Axis first = pair < 2 ? Direction.Axis.X : Direction.Axis.Y;
+        return Direction.fromAxisAndDirection(first, (signs & 1) == 0 ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE);
+    }
+
+    /** The direction of an edge candidate along its second axis, null for a face neighbour. */
+    private static Direction secondDir(int i) {
+        if (i < 6)
+            return null;
+        int n = i - 6, pair = n / 4, signs = n % 4;
+        Direction.Axis second = pair == 0 ? Direction.Axis.Y : Direction.Axis.Z;
+        return Direction.fromAxisAndDirection(second, (signs & 2) == 0 ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE);
+    }
+
+    /** Whether {@code source} (null: no) found at candidate {@code i} reaches the receiver: a face neighbour always, an edge neighbour when it faces one of the two faces it touches across. */
+    private static boolean facesReceiver(HeatSource source, int i) {
+        if (source == null || i < 6)
+            return source != null;
         Direction face = source.heatFacing();
-        return face == da.getOpposite() || face == db.getOpposite() ? source : null;
+        return face == firstDir(i).getOpposite() || face == secondDir(i).getOpposite();
+    }
+
+    /**
+     * Which candidates round a whole-block receiver hold a plain block-entity source, remembered for {@link #REFRESH_TICKS} ticks so a heated
+     * machine does not read its eighteen neighbours every tick. Only the finding is kept: whether the source is still there, how it faces,
+     * how much it gives and how hot it is are read live. A candidate that is a finespace cell, and every candidate of a receiver hosted in
+     * one, is looked up afresh each time (a cell's hosted sources come and go with no block change). Server side only; one thread.
+     */
+    final class ReachMemo {
+        static final long REFRESH_TICKS = 20L;
+        private static final java.util.Map<BlockEntity, ReachMemo> BY_RECEIVER = new java.util.WeakHashMap<>();
+        private static int rebuilds;
+
+        private long builtAt = Long.MIN_VALUE;
+        private int voxel;
+        private final BlockEntity[] fixed = new BlockEntity[REACH];
+        private final boolean[] live = new boolean[REACH];
+
+        /** The memo for {@code receiver}, rebuilt if older than the refresh time; null on the client, which reads afresh. */
+        static ReachMemo of(Level level, BlockEntity receiver) {
+            if (level.isClientSide)
+                return null;
+            ReachMemo reach = BY_RECEIVER.computeIfAbsent(receiver, k -> new ReachMemo());
+            if (level.getGameTime() - reach.builtAt >= REFRESH_TICKS || level.getGameTime() < reach.builtAt)
+                reach.rebuild(level, receiver);
+            return reach;
+        }
+
+        private void rebuild(Level level, BlockEntity receiver) {
+            builtAt = level.getGameTime();
+            voxel = voxelOf(level, receiver);
+            java.util.Arrays.fill(fixed, null);
+            java.util.Arrays.fill(live, false);
+            BlockPos pos = receiver.getBlockPos();
+            for (int i = 0; i < REACH; i++) {
+                if (voxel >= 0) {
+                    live[i] = true;
+                    continue;
+                }
+                Direction db = secondDir(i);
+                BlockEntity be = level.getBlockEntity(db == null ? pos.relative(firstDir(i)) : pos.relative(firstDir(i)).relative(db));
+                if (be instanceof HeatSource)
+                    fixed[i] = be;
+                else if (be instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity)
+                    live[i] = true;
+            }
+            if (++rebuilds % 2000 == 0)
+                io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("Heat source reach memo rebuilt {} times", rebuilds);
+        }
+
+        int voxel() {
+            return voxel;
+        }
+
+        /** As {@link HeatSource#reaching}, from the memo. */
+        HeatSource reaching(Level level, BlockPos pos, int i) {
+            BlockEntity be = fixed[i];
+            if (be != null)
+                return !be.isRemoved() && facesReceiver((HeatSource) be, i) ? (HeatSource) be : null;
+            return live[i] ? HeatSource.reaching(level, pos, voxel, i) : null;
+        }
     }
 
     /**
@@ -370,7 +446,7 @@ public interface HeatSource {
      * or fire counts.
      */
     static Tu at(Level level, BlockPos pos) {
-        return at(level, pos, -1);
+        return at(level, pos, -1, null);
     }
 
     /**
@@ -378,7 +454,8 @@ public interface HeatSource {
      * round its own (in its cell, the next cell or the whole block beside it), not round the cell.
      */
     static Tu at(Level level, BlockEntity receiver) {
-        return at(level, receiver.getBlockPos(), voxelOf(level, receiver));
+        ReachMemo reach = ReachMemo.of(level, receiver);
+        return at(level, receiver.getBlockPos(), reach == null ? voxelOf(level, receiver) : reach.voxel(), reach);
     }
 
     /** Whether a receiver ({@code voxel}, -1 for a whole block) stands on the floor of its block, so what is under the block is under it. */
@@ -386,11 +463,11 @@ public interface HeatSource {
         return voxel < 0 || (voxel >> 2 & 3) == 0;
     }
 
-    private static Tu at(Level level, BlockPos pos, int voxel) {
+    private static Tu at(Level level, BlockPos pos, int voxel, ReachMemo reach) {
         Tu ambient = AmbientTable.at(level);
         float best = ambient.value();
         for (int i = 0; i < REACH; i++) {
-            HeatSource source = reaching(level, pos, voxel, i);
+            HeatSource source = reach == null ? reaching(level, pos, voxel, i) : reach.reaching(level, pos, i);
             if (source == null)
                 continue;
             float share = shareAt(source, i);

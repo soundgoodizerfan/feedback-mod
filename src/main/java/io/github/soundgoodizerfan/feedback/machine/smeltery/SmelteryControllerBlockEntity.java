@@ -134,11 +134,6 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         return limitPos;
     }
 
-    /** The hottest the weakest wall block holds, Tu; huge when there is no box. */
-    public Tu wallLimit() {
-        return new Tu(limitTu);
-    }
-
     /** Fraction of the melt tank filled, for the picture of it. */
     public float fill() {
         // The tank shows only the top of a layered melt; the pit stands as high as everything in it.

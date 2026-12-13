@@ -367,11 +367,6 @@ public class RobotEntity extends Entity implements ControllerCore.Locals, RobotW
         return leash != null && spec.leashes() && powered();
     }
 
-    @Nullable
-    public java.util.UUID leashPair() {
-        return leash;
-    }
-
     /** Keeps the leash registry as the robot stands: joined while it can carry, out of it otherwise. */
     private void syncLeash() {
         java.util.UUID want = leashLive() ? leash : null;

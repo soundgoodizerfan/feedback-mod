@@ -160,10 +160,6 @@ public class ReboilerBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         return handler;
     }
 
-    public HeatedTank getFeed() {
-        return feed;
-    }
-
     @Override
     public List<HeatedTank> heatedTanks() {
         return List.of(feed);

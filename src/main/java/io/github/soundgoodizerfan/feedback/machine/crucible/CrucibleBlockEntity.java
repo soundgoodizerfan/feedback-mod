@@ -248,11 +248,6 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         return insulation;
     }
 
-    /** How many open Dampers are packed against it. Shown as a spec, not as a reading. */
-    public int getOpenDampers() {
-        return dampers;
-    }
-
     public TuRate getHeatingRate() {
         return new TuRate(lastDelta);
     }

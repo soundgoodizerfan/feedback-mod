@@ -13,7 +13,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.compat.HostMaterials;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -199,10 +198,5 @@ public final class IronsCompat {
             }
         if (any)
             converted.set(FDataComponents.CARRIED_ATTRIBUTES.get(), kept.build());
-    }
-
-    /** Whether any part of the stack is made of an Iron's material (for the converted-gear test the other hooks share). */
-    public static boolean madeOfIrons(ItemStack stack) {
-        return HostMaterials.any(stack, ISS);
     }
 }

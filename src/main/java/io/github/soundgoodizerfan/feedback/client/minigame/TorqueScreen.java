@@ -182,7 +182,7 @@ final class TorqueScreen extends Screen {
             }
         }
         if (pull + 1 >= rounds) {
-            finalScore = Torque.mean(scores, rounds);
+            finalScore = io.github.soundgoodizerfan.feedback.modular.engineering.Upset.mean(scores, rounds);
             if (!sent) {
                 sent = true;
                 MinigameScreens.report(containerId, finalScore);

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.geology;
 
+import static io.github.soundgoodizerfan.feedback.worldgen.Provinces.mix;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,12 +54,6 @@ public class BasinFeature extends Feature<NoneFeatureConfiguration> {
 
     public BasinFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
-    }
-
-    private static long mix(long z) {
-        z = (z ^ (z >>> 30)) * 0xbf58476d1ce4e5b9L;
-        z = (z ^ (z >>> 27)) * 0x94d049bb133111ebL;
-        return z ^ (z >>> 31);
     }
 
     /** Every basin of the 3 by 3 regions around column {@code (x, z)}; callers filter by their own reach. */

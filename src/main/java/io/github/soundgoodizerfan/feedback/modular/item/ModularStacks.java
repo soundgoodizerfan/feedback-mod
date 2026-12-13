@@ -360,6 +360,38 @@ public final class ModularStacks {
         assemble(stack, build, MaterialTable.get().materials());
     }
 
+    /** What {@link #refresh} last looked at on a stack: the step is a function of exactly these, so the same again needs no look. Server thread only. */
+    private static final class Seen {
+        GearBuild build;
+        ModularFigures figures;
+        int damage = -1, max = -1, data = -1;
+        boolean held;
+    }
+
+    private static final Map<ItemStack, Seen> SEEN = new java.util.WeakHashMap<>();
+
+    /**
+     * {@link #refresh} when anything {@link #stepOf} reads has changed since the last tick's look: the build and figures instances (a component
+     * is replaced, never edited), the damage and its limit, a held cast, the gear data. A hit that wears the stack changes its damage, so the
+     * next tick still rebakes at once.
+     */
+    private static void refreshIfChanged(ItemStack stack) {
+        GearBuild build = build(stack);
+        ModularFigures figures = figures(stack);
+        boolean held = io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.marked(stack, "held");
+        Seen seen = SEEN.computeIfAbsent(stack, k -> new Seen());
+        if (seen.build == build && seen.figures == figures && seen.damage == stack.getDamageValue() && seen.max == stack.getMaxDamage()
+                && seen.held == held && seen.data == GearData.generation())
+            return;
+        refresh(stack);
+        seen.build = build(stack);
+        seen.figures = figures(stack);
+        seen.damage = stack.getDamageValue();
+        seen.max = stack.getMaxDamage();
+        seen.held = held;
+        seen.data = GearData.generation();
+    }
+
     /** What a modular item does each tick in a player's pack: become something if it is nothing, and wear a step. */
     public static void tick(ItemStack stack, Level level) {
         if (level.isClientSide)
@@ -371,7 +403,7 @@ public final class ModularStacks {
                         assemble(stack, b, MaterialTable.get().materials()));
             return;
         }
-        refresh(stack);
+        refreshIfChanged(stack);
         // A dish nobody has read yet starts its clock the first time a pack holds it.
         DishFigures dish = stack.get(FDataComponents.DISH_FIGURES.get());
         FoodState state = stack.get(FDataComponents.FOOD_STATE.get());

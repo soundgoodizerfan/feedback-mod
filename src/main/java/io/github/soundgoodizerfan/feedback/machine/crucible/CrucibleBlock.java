@@ -59,14 +59,7 @@ public class CrucibleBlock extends Block implements EntityBlock, io.github.sound
      * One outline for every size, so the pot you aim at never differs from the one beside it. Mirrors {@code scripts/crucible_model.py}.
      */
     private static final int[][] BOXES = {{1, 0, 1, 15, 12, 15}};
-    private static final net.minecraft.world.phys.shapes.VoxelShape POT = buildPot();
-
-    private static net.minecraft.world.phys.shapes.VoxelShape buildPot() {
-        net.minecraft.world.phys.shapes.VoxelShape shape = net.minecraft.world.phys.shapes.Shapes.empty();
-        for (int[] b : BOXES)
-            shape = net.minecraft.world.phys.shapes.Shapes.or(shape, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
-        return shape;
-    }
+    private static final net.minecraft.world.phys.shapes.VoxelShape POT = io.github.soundgoodizerfan.feedback.core.FacingShapes.boxes(BOXES);
 
     /** The arc hearth keeps its own full-block model and outline. */
     @Override

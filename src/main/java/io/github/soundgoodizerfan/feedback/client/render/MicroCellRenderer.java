@@ -75,6 +75,8 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
     private static final int N = MicroCellBlockEntity.N;
 
     private final BlockRenderDispatcher blocks;
+    /** Reused every frame (render thread only); every use reseeds it before reading quads. */
+    private final RandomSource random = RandomSource.create();
 
     public MicroCellRenderer(BlockEntityRendererProvider.Context context) {
         blocks = context.getBlockRenderDispatcher();
@@ -100,7 +102,6 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
             }
         }
         BlockColors colors = Minecraft.getInstance().getBlockColors();
-        RandomSource random = RandomSource.create();
         float s = 1f / N;
         // A belt: two lines from this pulley to the midpoint between the pulleys; the far end draws the other half.
         for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++) {

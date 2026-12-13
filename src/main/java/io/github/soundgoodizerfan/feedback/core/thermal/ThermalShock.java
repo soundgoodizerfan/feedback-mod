@@ -38,11 +38,6 @@ public final class ThermalShock {
         private int ticks;
         private float jump;
 
-        /** The signed change in temperature across the window {@link #overshoot} last closed (negative is cooling). */
-        public float lastJump() {
-            return jump;
-        }
-
         /** Called once a tick with the body's temperature; at the end of each window returns how many limits that window's jump overshot, else 0. */
         public float overshoot(Material material, float temperature) {
             if (Float.isNaN(last)) {

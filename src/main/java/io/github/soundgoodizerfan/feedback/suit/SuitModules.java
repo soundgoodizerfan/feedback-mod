@@ -478,11 +478,6 @@ public final class SuitModules {
         return f == STRIDE ? STRIDE_AMPS * p : f == MAGNET ? MAGNET_AMPS * 2f : f == MAGBOOT ? MAGBOOT_AMPS : 0f;
     }
 
-    /** Eu one use of a function costs: a clearing the suit pays for each time it works; 0 for one with none. */
-    public static float perUse(int f) {
-        return f == LENS ? FILTER_COST : 0f;
-    }
-
     // --- physics of the plain parts and the bus (read whether or not the suit is powered) -----------------------
 
     /** Share of the heat plate that is a thin conductor (a coolant loop runs only with a pump). */

@@ -116,10 +116,6 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         return runaway;
     }
 
-    public boolean isSealed() {
-        return sealed;
-    }
-
     private float coldShare() {
         float t = temperature;
         float room = ThermalTuning.AMBIENT_TU.value();
