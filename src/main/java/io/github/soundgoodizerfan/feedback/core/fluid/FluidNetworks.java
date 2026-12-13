@@ -70,8 +70,11 @@ public class FluidNetworks {
     public void unloaded(PipeBlockEntity pipe) {
         if (pipe.network != null) {
             pipe.network.members.remove(pipe);
-            if (pipe.network.members.isEmpty())
+            pipe.network.resetOutlets();
+            if (pipe.network.members.isEmpty()) {
                 networks.remove(pipe.network);
+                pipe.network.retired = true;
+            }
             pipe.network = null;
         }
     }
@@ -100,6 +103,7 @@ public class FluidNetworks {
         HeatedTank pool = new HeatedTank(Integer.MAX_VALUE / 2, () -> { });
         for (FluidNetwork net : old) {
             networks.remove(net);
+            net.retired = true;
             pool.fill(FluidHeat.stamp(net.ledger.getFluid(), net.ledger.temperature().value()),
                     IFluidHandler.FluidAction.EXECUTE);
         }

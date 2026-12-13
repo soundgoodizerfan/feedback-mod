@@ -382,8 +382,10 @@ public class RotationNetwork {
         if (!pushed && effectiveTarget == 0 && Math.abs(currentRpm) < RotationTuning.STOPPED_RPM_THRESHOLD.value())
             currentRpm = 0;
 
+        // At its target and unpushed, the run is quiet again from the next tick (the early return above): this is the last change.
+        boolean settled = currentRpm == effectiveTarget && !pushed;
         for (RotationMember member : members)
-            member.onNetworkSpeedChanged();
+            member.onNetworkSpeedChanged(settled);
     }
 
     /** Advance the shared angle. Called every tick, including when the speed is settled. */

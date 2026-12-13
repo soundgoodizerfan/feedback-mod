@@ -86,11 +86,6 @@ public final class SuitMounts {
         };
     }
 
-    /** Whether {@code kind} takes an electric gun only (the chest and palm mounts are beams). */
-    public static boolean beamOnly(int kind) {
-        return kind == 4 || kind == 6;
-    }
-
     /** Whether {@code gun} was built with a mount grip: it cannot be fired by hand. */
     public static boolean gripped(ItemStack gun) {
         GearBuild d = gun.isEmpty() ? null : ModularStacks.build(gun);

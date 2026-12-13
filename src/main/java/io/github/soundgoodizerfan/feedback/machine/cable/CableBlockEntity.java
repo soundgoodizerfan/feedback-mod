@@ -337,11 +337,6 @@ public class CableBlockEntity extends ElectricNode implements ThermalBody {
         }
     }
 
-    /** A superconductor gone resistive (it carries its load at a heavy drop and heats until it has cooled). */
-    public boolean isQuenched() {
-        return quenched;
-    }
-
     private void burnOut() {
         condition = 0f;
         if (level instanceof ServerLevel server) {

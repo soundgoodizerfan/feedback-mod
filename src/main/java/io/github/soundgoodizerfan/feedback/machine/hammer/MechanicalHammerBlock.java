@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.hammer;
 
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
 import io.github.soundgoodizerfan.feedback.net.HudReadoutPayload;
 
 import org.jetbrains.annotations.Nullable;
@@ -23,7 +24,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -45,14 +45,7 @@ public class MechanicalHammerBlock extends Block implements EntityBlock {
      */
     private static final int[][] BOXES = {{0, 0, 0, 16, 3, 16}, {1, 3, 6, 3, 16, 10}, {13, 3, 6, 15, 16, 10}, {3, 13, 5, 13, 16, 11},
             {3, 6, 4, 13, 12, 12}, {7, 12, 7, 9, 16, 9}};
-    private static final VoxelShape SHAPE = shape();
-
-    private static VoxelShape shape() {
-        VoxelShape s = Shapes.empty();
-        for (int[] b : BOXES)
-            s = Shapes.or(s, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
-        return s;
-    }
+    private static final VoxelShape SHAPE = FacingShapes.boxes(BOXES);
 
     /** Whether the head is part of the block: seated on placement, never swapped or taken out ({@link TiltHammerBlock}). */
     boolean fixedHead() {

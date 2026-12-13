@@ -90,11 +90,6 @@ public abstract class GunItem extends ModularItem implements io.github.soundgood
                 && (!(main.getItem() instanceof GunItem) || oneHanded(main));
     }
 
-    /** Whether the off hand holds a gun at all. */
-    public static boolean hasOffHandGun(net.minecraft.world.entity.player.Player player) {
-        return player.getOffhandItem().getItem() instanceof GunItem;
-    }
-
     /** The fire mode the gun is set to, as far as its action can fire it (spec 12). */
     public static FireMode mode(ItemStack stack) {
         FireMode set = stack.getOrDefault(FWeapons.FIRE_MODE.get(), FireMode.AUTO);

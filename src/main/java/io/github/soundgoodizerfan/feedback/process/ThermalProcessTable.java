@@ -50,6 +50,8 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
     private List<ThermalProcess> electrolysisRows = List.of();
     private List<Electrolysis> electrolyses = List.of();
     private List<ThermalProcess> entries = List.of();
+    /** Candidate rows of {@link #entries()} by first-input item; rebuilt with it (a datapack or material reload sets {@code dirty}). */
+    private Index index = new Index(List.of());
     private boolean dirty = true;
 
     private ThermalProcessTable() {
@@ -120,9 +122,12 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
         if (dirty) {
             dirty = false;
             List<ThermalProcess> all = new ArrayList<>(authored);
-            all.addAll(bearerMelts(authored));
-            all.addAll(metalMelts(authored));
+            Index authoredIndex = new Index(authored);
+            all.addAll(bearerMelts(authoredIndex));
+            all.addAll(metalMelts(authoredIndex));
             entries = List.copyOf(all);
+            index = new Index(entries);
+            Feedback.LOGGER.debug("Thermal process index built: {} rows, {} keyed items, {} always-checked", entries.size(), index.byItem.size(), index.always.length);
         }
         return entries;
     }
@@ -133,7 +138,7 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
      * fluid by the largest share of {@code bears}. A bearer whose metal has no molten fluid yet
      * melts into nothing, and is logged once.
      */
-    private static List<ThermalProcess> bearerMelts(List<ThermalProcess> authored) {
+    private static List<ThermalProcess> bearerMelts(Index authored) {
         List<ThermalProcess> out = new ArrayList<>();
         var materials = MaterialTable.get().materials();
         materials.forEach((id, material) -> {
@@ -159,7 +164,7 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
                 if (selfBearing && !OreLadder.LADDER_FORMS.contains(form) || !isRock(form))
                     return;
                 // Only a row that takes the item on its own covers it: a bloom needs charcoal beside the ore, and the bare ore still melts.
-                if (authored.stream().noneMatch(p -> p.inputs().size() == 1 && p.inputs().get(0).test(new ItemStack(item))))
+                if (!authored.takesAlone(new ItemStack(item)))
                     rungs.computeIfAbsent(OreLadder.recovery(form), k -> new ArrayList<>()).add(form);
             });
             Tu melt = material.thermal().meltingPoint().orElse(metal.thermal().meltingPoint().get());
@@ -193,7 +198,7 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
      * own melting point into that form's volume, unless an authored process already takes that item. This is what lets a
      * metal be added without a melt file.
      */
-    private static List<ThermalProcess> metalMelts(List<ThermalProcess> authored) {
+    private static List<ThermalProcess> metalMelts(Index authored) {
         List<ThermalProcess> out = new ArrayList<>();
         MaterialTable.get().materials().forEach((id, material) -> {
             var melt = material.thermal().meltingPoint();
@@ -213,7 +218,7 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
             for (String form : forms) {
                 var item = material.items(id).get(form);
                 if (item == null && !(form.equals("crystal") && material.accepts().containsKey(form))
-                        || item != null && authored.stream().anyMatch(p -> p.inputs().size() == 1 && p.inputs().get(0).test(new ItemStack(item))))
+                        || item != null && authored.takesAlone(new ItemStack(item)))
                     continue;
                 // By material and form, not by our item: another mod's ingot tagged c:ingots/<material> melts as ours does.
                 out.add(new ThermalProcess(List.of(new MaterialIngredient(Optional.of(form), Optional.empty(), Optional.empty(),
@@ -278,7 +283,11 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
             return Optional.empty();
         ThermalProcess best = null;
         float bestSuit = -1f;
-        for (ThermalProcess row : entries())
+        entries();
+        // Candidates in original row order, so ties keep the first row exactly as a full scan does.
+        var candidates = index.candidates(List.of(stack));
+        for (int i = candidates.nextSetBit(0); i >= 0; i = candidates.nextSetBit(i + 1)) {
+            ThermalProcess row = index.rows.get(i);
             if (row.inputs().size() == 1 && !row.isReaction() && (airless || !row.airless()) && row.inputs().get(0).test(stack)) {
                 float suit = row.suitability(temperature);
                 if (best == null || suit > bestSuit) {
@@ -286,6 +295,7 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
                     bestSuit = suit;
                 }
             }
+        }
         if (best != null)
             return Optional.of(best);
         for (ThermalProcess row : VanillaFallback.rowsFor(level, stack)) {
@@ -365,10 +375,67 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
             if (!stack.isEmpty())
                 held++;
         // Rows are ordered most inputs first, and a row cannot match with more inputs than there are stacks: skip those without the backtracking search.
-        for (ThermalProcess entry : entries())
+        entries();
+        // Only rows whose first input can take some content, in the original row order: the same first match as scanning every row.
+        var candidates = index.candidates(contents);
+        for (int i = candidates.nextSetBit(0); i >= 0; i = candidates.nextSetBit(i + 1)) {
+            ThermalProcess entry = index.rows.get(i);
             if (entry.inputs().size() <= held && !entry.isReaction() && (airless || !entry.airless()) && match(entry.inputs(), contents) != null)
                 return Optional.of(entry);
+        }
         return Optional.empty();
+    }
+
+    /**
+     * Rows by the items their first input names. An ingredient that is not a plain item list (a custom one: material forms, component tests)
+     * and a row with no inputs are kept in {@code always} and tried for every stack, so the index only ever skips rows that cannot match.
+     */
+    private static final class Index {
+        final List<ThermalProcess> rows;
+        final Map<net.minecraft.world.item.Item, int[]> byItem = new java.util.HashMap<>();
+        final int[] always;
+
+        Index(List<ThermalProcess> rows) {
+            this.rows = rows;
+            Map<net.minecraft.world.item.Item, it.unimi.dsi.fastutil.ints.IntArrayList> keyed = new java.util.HashMap<>();
+            it.unimi.dsi.fastutil.ints.IntArrayList free = new it.unimi.dsi.fastutil.ints.IntArrayList();
+            for (int i = 0; i < rows.size(); i++) {
+                var inputs = rows.get(i).inputs();
+                if (inputs.isEmpty() || inputs.get(0).isCustom()) {
+                    free.add(i);
+                    continue;
+                }
+                java.util.Set<net.minecraft.world.item.Item> seen = new java.util.HashSet<>();
+                for (ItemStack stack : inputs.get(0).getItems())
+                    if (seen.add(stack.getItem()))
+                        keyed.computeIfAbsent(stack.getItem(), k -> new it.unimi.dsi.fastutil.ints.IntArrayList()).add(i);
+            }
+            keyed.forEach((item, list) -> byItem.put(item, list.toIntArray()));
+            always = free.toIntArray();
+        }
+
+        /** Row indices that might take one of {@code stacks}, as a set so iteration is in row order. */
+        java.util.BitSet candidates(List<ItemStack> stacks) {
+            java.util.BitSet out = new java.util.BitSet(rows.size());
+            for (int i : always)
+                out.set(i);
+            for (ItemStack stack : stacks) {
+                int[] hit = stack.isEmpty() ? null : byItem.get(stack.getItem());
+                if (hit != null)
+                    for (int i : hit)
+                        out.set(i);
+            }
+            return out;
+        }
+
+        /** Whether some one-input row takes {@code stack} on its own. */
+        boolean takesAlone(ItemStack stack) {
+            var candidates = candidates(List.of(stack));
+            for (int i = candidates.nextSetBit(0); i >= 0; i = candidates.nextSetBit(i + 1))
+                if (rows.get(i).inputs().size() == 1 && rows.get(i).inputs().get(0).test(stack))
+                    return true;
+            return false;
+        }
     }
 
     /**

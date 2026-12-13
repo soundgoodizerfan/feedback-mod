@@ -3,12 +3,12 @@
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
 import static io.github.soundgoodizerfan.feedback.modular.attunement.AttunementKinds.onStrike;
+import static io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.worn;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -45,13 +45,6 @@ public final class RileKinds {
             if (target instanceof net.minecraft.world.entity.Mob mob)
                 mob.setTarget(null);
         });
-    }
-
-    private static int worn(LivingEntity wearer, String kind) {
-        int n = 0;
-        for (ItemStack piece : GearKinds.worn(wearer))
-            n += TideKinds.level(piece, kind);
-        return n;
     }
 
     /** A hit taken: a rile plate gives a burst of speed, a lull plate slows the wearer a moment as it steadies them. */

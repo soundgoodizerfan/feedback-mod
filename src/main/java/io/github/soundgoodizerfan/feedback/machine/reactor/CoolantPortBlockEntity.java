@@ -60,10 +60,6 @@ public class CoolantPortBlockEntity extends BlockEntity {
         return water.getFluidAmount();
     }
 
-    public int steamSpace() {
-        return steam.getSpace();
-    }
-
     public int steam() {
         return steam.getFluidAmount();
     }

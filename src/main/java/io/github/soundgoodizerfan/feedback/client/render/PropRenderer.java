@@ -7,7 +7,6 @@ import org.joml.Vector3f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
@@ -65,7 +64,7 @@ public class PropRenderer implements BlockEntityRenderer<PropBlockEntity> {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
         // Spin about the positive axis like every rotation node, then stand the model's +Y on the facing.
-        pose.mulPose(positiveAxis(facing.getAxis()).rotationDegrees(be.getVisualAngle(partialTick)));
+        pose.mulPose(RotatingRenderer.positiveAxis(facing.getAxis()).rotationDegrees(be.getVisualAngle(partialTick)));
         pose.mulPose(facing.getRotation());
         Matrix4f m = pose.last().pose();
         // World spin is local spin for a positive facing and the reverse for a negative one; the blade's handedness follows.
@@ -159,13 +158,5 @@ public class PropRenderer implements BlockEntityRenderer<PropBlockEntity> {
         for (int i : new int[]{i0, i1, i2, i3})
             k.out.addVertex(k.m, p[i][0], p[i][1], p[i][2]).setColor(k.r, k.g, k.b, 255).setUv(u[i], v[i])
                     .setOverlay(k.overlay).setLight(k.light).setNormal(k.pose.last(), nx, ny, nz);
-    }
-
-    private static Axis positiveAxis(Direction.Axis axis) {
-        return switch (axis) {
-            case X -> Axis.XP;
-            case Y -> Axis.YP;
-            case Z -> Axis.ZP;
-        };
     }
 }

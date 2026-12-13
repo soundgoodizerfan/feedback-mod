@@ -125,11 +125,6 @@ public record GunFigures(Pu peakPressure, Pu chamberRating, float muzzleSpeed, f
                 Math.round(cycleMs * multiplier), spreadDeg, kickDeg, report, heatFactor, leakFactor);
     }
 
-    public GunFigures withCycleMs(int ms) {
-        return new GunFigures(peakPressure, chamberRating, muzzleSpeed, muzzleEnergy, projectileMass, gunMass, impulse,
-                ms, spreadDeg, kickDeg, report, heatFactor, leakFactor);
-    }
-
     /** What shows at the muzzle: smoke from the gas. */
     public net.minecraft.core.particles.SimpleParticleType muzzleParticle() {
         return net.minecraft.core.particles.ParticleTypes.SMOKE;

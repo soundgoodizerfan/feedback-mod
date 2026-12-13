@@ -96,10 +96,6 @@ public class BimetallicStripBlockEntity extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    public Bimetal getMetals() {
-        return metals;
-    }
-
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);

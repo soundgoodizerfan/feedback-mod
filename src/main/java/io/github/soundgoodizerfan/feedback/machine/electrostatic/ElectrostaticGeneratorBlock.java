@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.machine.electrostatic;
 
 import org.jetbrains.annotations.Nullable;
 
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -17,7 +18,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A hand-turned electrostatic machine. Using it is one turn of the handle: one pulse. */
@@ -29,15 +29,7 @@ public class ElectrostaticGeneratorBlock extends Block implements EntityBlock {
             {1, 0, 2, 15, 2, 14}, {1, 2, 11, 3, 12, 13}, {13, 2, 11, 15, 12, 13}, {0, 12, 10, 4, 16, 14}, {12, 12, 10, 16, 16, 14},
             {5, 2, 6, 11, 14, 10}, {3, 4, 6, 5, 12, 10}, {11, 4, 6, 13, 12, 10},
             {7, 7, 4, 9, 9, 6}, {7, 7, 2, 9, 13, 4}, {7, 11, 0, 9, 13, 2}};
-    private static final VoxelShape SHAPE = shape();
-
-    private static VoxelShape shape() {
-        VoxelShape s = Shapes.empty();
-        for (int[] b : BOXES) {
-            s = Shapes.or(s, Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
-        }
-        return s;
-    }
+    private static final VoxelShape SHAPE = FacingShapes.boxes(BOXES);
 
     public ElectrostaticGeneratorBlock(Properties properties) {
         super(properties);

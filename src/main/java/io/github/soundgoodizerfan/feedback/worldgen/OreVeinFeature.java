@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.worldgen;
 
+import static io.github.soundgoodizerfan.feedback.worldgen.Provinces.mix;
+
 import java.util.List;
 
 import com.mojang.serialization.Codec;
@@ -47,12 +49,6 @@ public class OreVeinFeature extends Feature<NoneFeatureConfiguration> {
 
     public OreVeinFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
-    }
-
-    private static long mix(long z) {
-        z = (z ^ (z >>> 30)) * 0xbf58476d1ce4e5b9L;
-        z = (z ^ (z >>> 27)) * 0x94d049bb133111ebL;
-        return z ^ (z >>> 31);
     }
 
     @Override

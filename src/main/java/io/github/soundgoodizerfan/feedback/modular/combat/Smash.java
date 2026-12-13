@@ -33,15 +33,6 @@ public final class Smash {
 
     private static final float SHOVE = 0.7f;
 
-    /** Damage a fall of {@code fall} blocks adds to a smash: 4 a block to 3, 2 a block to 8, then 1. */
-    public static float fallDamage(float fall) {
-        if (fall <= 3f)
-            return 4f * fall;
-        if (fall <= 8f)
-            return 12f + 2f * (fall - 3f);
-        return 22f + fall - 8f;
-    }
-
     /**
      * The ring: dust at {@code ground}, a thud at {@code centre}, and everything alive within
      * {@code radius} of it (but not {@code source}, spectators, allies, the source's own tame pets

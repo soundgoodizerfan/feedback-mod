@@ -793,14 +793,6 @@ public class ElectricGameTests {
 
     // --- the lead-acid battery ---------------------------------------------------------------
 
-    /** Charging inside its means must not wear it, cook it or boil it dry. */
-    private static void assertBatteryHealthy(GameTestHelper helper, io.github.soundgoodizerfan.feedback.machine.battery.BatteryBlockEntity battery) {
-        helper.assertTrue(battery.getCondition() > 0.999f, "condition held, now " + battery.getCondition());
-        helper.assertTrue(battery.getTemperature().value() < ElectricMachineTuning.BATTERY_HOT_TU, "case stayed under the hot line, now " + battery.getTemperature().value() + " Tu");
-        helper.assertTrue(battery.water() > FTuning.BATTERY_WATER_TANK_MB - 1f, "no water vented, now " + battery.water() + " mB");
-        helper.assertTrue(battery.gas() < 0.5f, "no hydrogen released, now " + battery.gas() + " mB");
-    }
-
     /** A battery of {@code cells} cells, acid filled, charge set to {@code share} of capacity, with a creative source of {@code line} beside it by a cable. */
     private static io.github.soundgoodizerfan.feedback.machine.battery.BatteryBlockEntity chargingBattery(GameTestHelper helper, int cells, float share, VoltageBand line) {
         BlockPos sourceAt = new BlockPos(1, 2, 1), batteryAt = sourceAt.east(2);
