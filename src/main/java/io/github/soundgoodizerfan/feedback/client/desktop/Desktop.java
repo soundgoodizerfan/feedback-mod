@@ -552,12 +552,20 @@ public final class Desktop {
         return -1;
     }
 
+    /** {@code a} toward {@code b} by {@code t}, per channel. */
+    private static int mix(int a, int b, float t) {
+        int out = 0xFF000000;
+        for (int shift = 0; shift <= 16; shift += 8)
+            out |= Math.round(((a >> shift) & 0xFF) * (1 - t) + ((b >> shift) & 0xFF) * t) << shift;
+        return out;
+    }
+
     private void drawWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
         skin.panel(g, win.x, win.y, win.w, win.h);
         skin.plaque(g, win.x + 3, win.y + 3, win.w - 6, DesktopWindow.TITLE - 3);
         if (focus)
             g.fill(win.x + 4, win.y + DesktopWindow.TITLE, win.x + win.w - 4, win.y + DesktopWindow.TITLE + 1, skin.accent());
-        win.glyph().draw(g, win.x + 6, win.y + 4, focus ? skin.accent() : skin.dim());
+        win.glyph().draw(g, win.x + 6, win.y + 4, skin.colour() ? mix(skin.hue(win.glyph().ordinal()), skin.dim(), focus ? 0f : 0.55f) : focus ? skin.accent() : skin.dim());
         var font = ui.font();
         int buttons = win.resizable ? 55 : 16;
         String title = font.plainSubstrByWidth(win.title().getString(), win.w - 20 - buttons);
@@ -656,7 +664,7 @@ public final class Desktop {
         int rows = Math.max(1, (ids.size() + menuColumns() - 1) / menuColumns()), i = 0;
         for (String id : ids) {
             int cx = x + i / rows * MENU_W, row = y + 5 + i % rows * ENTRY_H;
-            apps.get(id).glyph().draw(g, cx + 8, row + 2, skin.ink());
+            apps.get(id).glyph().draw(g, cx + 8, row + 2, skin.colour() ? skin.hue(apps.get(id).glyph().ordinal()) : skin.ink());
             menuEntries.get(id).setPosition(cx + 20, row);
             menuEntries.get(id).render(g, mx, my, partial);
             i++;
