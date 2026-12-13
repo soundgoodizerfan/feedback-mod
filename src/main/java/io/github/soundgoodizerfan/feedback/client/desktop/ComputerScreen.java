@@ -44,6 +44,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     /** The wallpaper's top and bottom and the panel's top, relative to the screen; the panel is along the bottom unless the theme puts it up. */
     private int deskTop = 6, deskBottom = H - 4 - BAR - 3, barY = H - 4 - BAR;
     private DesktopTheme theme = DesktopTheme.DEFAULT;
+    private boolean colourSeen;
     private static final int WIDGET_W = 88;
 
     private final Desktop desktop;
@@ -68,9 +69,10 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     public ComputerScreen(ComputerMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, skinFor(settingsOf(menu)));
+        super(menu, inventory, title, skinFor(menu, settingsOf(menu)));
         local = lastSeen = settingsOf(menu);
-        look = skinFor(local);
+        look = skinFor(menu, local);
+        colourSeen = colourOf(menu);
         applyEffects();
         desktop = new Desktop(look);
         desktop.register(new DesktopApp("drive", Component.translatable("gui.feedback.computer.drives"), Glyph.DRIVE, false, () -> new DriveWindow(this)));
@@ -148,6 +150,16 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         return computer == null ? ComputerSettings.DEFAULT : computer.settings();
     }
 
+    private static boolean colourOf(ComputerMenu menu) {
+        ComputerBlockEntity computer = menu.getComputer();
+        return computer != null && computer.colourScreen();
+    }
+
+    /** The skin the Desktop draws in: its theme's colour skin on a Computer with a colour screen, else the phosphor the settings pick. */
+    static GuiSkin skinFor(ComputerMenu menu, ComputerSettings settings) {
+        return colourOf(menu) ? DesktopTheme.of(ComputerApps.active("desktop", id -> holds(menu, id))).colour() : skinFor(settings);
+    }
+
     static GuiSkin skinFor(ComputerSettings settings) {
         return switch (settings.phosphor()) {
             case GREEN -> GuiSkin.TERMINAL;
@@ -211,7 +223,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         imageWidth = W;
         imageHeight = H;
         super.init();
-        look = skinFor(local);
+        look = skinFor(menu, local);
         theme = DesktopTheme.of(ComputerApps.active("desktop", id -> holds(menu, id)));
         if (theme.barTop()) {
             barY = 4;
@@ -238,6 +250,10 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
             lastSeen = computer.settings();
             local = lastSeen;
             applyEffects();
+            rebuild = true;
+        }
+        if (colourSeen != colourOf(menu)) {
+            colourSeen = colourOf(menu);
             rebuild = true;
         }
         if (theme != DesktopTheme.of(ComputerApps.active("desktop", id -> holds(menu, id))))

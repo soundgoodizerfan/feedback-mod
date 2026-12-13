@@ -173,3 +173,13 @@ feedback:usb_port
 ```
 
 Use it on a Computer to fit it. A Computer carries one USB Port.
+
+### Colour Screen
+
+A glass screen you fit to a Computer. Without it the Desktop is two-tone, one phosphor tint that the Phosphor setting picks. With it fitted, the Desktop is drawn in the palette of the Desktop disk it runs: the plain Desktop in a neutral dark grey with a teal accent, the KOBALD Desktop in muted slate and blue, all in flat fills without the glass effects. The Phosphor setting is not used while a colour screen is fitted. The bare terminal stays phosphor.
+
+```recipe
+feedback:colour_screen
+```
+
+Use it on a Computer to fit it. A Computer carries one Colour Screen.

@@ -888,6 +888,10 @@ public class FItems {
     public static final DeferredItem<Item> USB_PORT =
             ITEMS.register("usb_port", () -> new io.github.soundgoodizerfan.feedback.item.ControllerUpgradeItem(
                     new Item.Properties().stacksTo(16), io.github.soundgoodizerfan.feedback.fitting.upgrade.UsbPortFitting::new));
+    /** A colour screen for a Computer's Desktop. See {@code fitting.upgrade.ColourScreenFitting}. */
+    public static final DeferredItem<Item> COLOUR_SCREEN =
+            ITEMS.register("colour_screen", () -> new io.github.soundgoodizerfan.feedback.item.ControllerUpgradeItem(
+                    new Item.Properties().stacksTo(16), io.github.soundgoodizerfan.feedback.fitting.upgrade.ColourScreenFitting::new));
     public static final DeferredItem<Item> ESCAPEMENT =
             ITEMS.register("escapement", () -> new io.github.soundgoodizerfan.feedback.item.ControllerUpgradeItem(
                     new Item.Properties().stacksTo(16), io.github.soundgoodizerfan.feedback.fitting.upgrade.EscapementFitting::new));

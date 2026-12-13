@@ -607,6 +607,67 @@ public abstract class GuiSkin {
     }
 
     /**
+     * A flat colour skin for a Desktop on a colour screen: solid fills with a one-pixel edge, no bevel, no CRT effects. The seven colours
+     * are the same roles as a phosphor skin's, but each is its own hue. Not registered in {@link #values()}.
+     */
+    public static GuiSkin flat(String name, int ink, int dim, int accent, int warn, int well, int trim, int plate) {
+        GuiSkin skin = new Flat(name, ink, dim, accent, warn, well, trim, plate);
+        ALL.remove(skin);
+        return skin;
+    }
+
+    private static final class Flat extends GuiSkin {
+
+        private final int wellColour, plateColour;
+
+        Flat(String name, int ink, int dim, int accent, int warn, int well, int trim, int plate) {
+            super(name, ink, dim, accent, warn, well, trim, plate);
+            this.wellColour = well;
+            this.plateColour = plate;
+        }
+
+        @Override
+        public void drawPanel(GuiGraphics g, int x, int y, int w, int h) {
+            g.fill(x, y, x + w, y + h, trim());
+            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, plateColour);
+        }
+
+        @Override
+        public void slot(GuiGraphics g, int x, int y) {
+            g.fill(x - 1, y - 1, x + 17, y + 17, trim());
+            g.fill(x, y, x + 16, y + 16, wellColour);
+        }
+
+        @Override
+        void button(GuiGraphics g, int x, int y, int w, int h, Component label, float glow, boolean down, boolean active,
+                    boolean primary) {
+            int base = !active ? lerp(plateColour, wellColour, 0.5f) : primary ? lerp(plateColour, accent(), 0.35f) : lerp(plateColour, trim(), 0.5f);
+            int fill = active ? lerp(base, accent(), glow * 0.5f) : base;
+            if (down)
+                fill = lerp(fill, wellColour, 0.3f);
+            g.fill(x, y, x + w, y + h, fill);
+            var font = Minecraft.getInstance().font;
+            int o = down ? 1 : 0;
+            g.drawString(font, label, x + (w - font.width(label)) / 2 + o, y + (h - 8) / 2 + o, active ? ink() : dim(), false);
+        }
+
+        @Override
+        public SoundEvent click() {
+            return SoundEvents.UI_BUTTON_CLICK.value();
+        }
+
+        @Override
+        public SoundEvent open() {
+            return SoundEvents.BEACON_ACTIVATE;
+        }
+
+        @Override
+        public SoundEvent close() {
+            return SoundEvents.BEACON_DEACTIVATE;
+        }
+    }
+
+    /**
      * The terminal in any phosphor colour {@code ink} (0xRRGGBB): every other colour is the ink scaled toward black, so a new tint
      * needs one number. Not registered in {@link #values()}.
      */
