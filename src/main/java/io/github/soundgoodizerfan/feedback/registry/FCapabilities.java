@@ -34,7 +34,10 @@ public class FCapabilities {
         // hopper approaches from is not a fact the machine has any way to care about.
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack(
                 FDataComponents.BUCKET_CONTENT, stack, io.github.soundgoodizerfan.feedback.item.CopperBucketItem.CAPACITY_MB),
-                FItems.COPPER_BUCKET.get());
+                FItems.COPPER_BUCKET.get(), FItems.BRICK_BUCKET.get());
+        // A vanilla-style bucket of one fluid: the stock bucket wrapper (it only auto-registers for the exact BucketItem class).
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper(stack),
+                FluidBuckets.all().toArray(net.minecraft.world.level.ItemLike[]::new));
         // A respirator's cylinder: air only, as much as the baked cylinder holds.
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> {
             var f = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(stack);

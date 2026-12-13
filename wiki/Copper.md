@@ -30,12 +30,18 @@ Copper is the reference conductor: every other metal's conductivity is read agai
 ## What it is used in
 
 - **Wire and cable.** [Copper Cable](Copper_Cable.md) carries 1, 4, 16 or 64 A by gauge. Copper wire also goes into the [Arc Furnace](Arc_Furnace.md), the [Breaker](Breaker.md), the [Charger](Charger.md), [Induction](Induction.md) coils.
-- **Tubing and buckets.** Copper Tubing is used by the [Condenser](Condenser.md), the [Fission Reactor](Fission_Reactor.md) and the crude blast and improved [furnaces](Furnaces.md). A Copper Bucket scoops oil and carries melt ([Casting](Casting.md#casting-basin)).
+- **Tubing and buckets.** Copper Tubing is used by the [Condenser](Condenser.md), the [Fission Reactor](Fission_Reactor.md) and the crude blast and improved [furnaces](Furnaces.md). A Copper Bucket scoops oil and carries melt ([Casting](Casting.md#casting-basin)); the [Brick Bucket](Ceramic_Materials.md#brick-bucket) does the same.
 - **Electrodes.** Copper is the cathode of the [Galvanic Cell](Galvanic_Cell.md) and the noble metal of the [Electrolytic Cell](Electrolytic_Cell.md). As fuse wire it carries 16 A ([Fuse](Fuse.md)).
 - **Alloys.** [Bronze](Bronze.md) with tin, brass with zinc, and the other copper alloys on [Casting](Casting.md#alloys).
 - **Fasteners.** Quality 1 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.
+
+## Fluid buckets
+
+Every liquid Feedback adds has a **Bucket of <fluid>**, such as Bucket of Molten Bronze, Bucket of Crude Oil or Bucket of Red Dye. Gases and potion fluid have none. A vanilla bucket used on a tank or any other block that holds fluid takes 1000 mB of that fluid and becomes its bucket; emptying one into a tank returns a vanilla bucket. The bucket is tinted with the fluid's color and sits in the Intermediates tab beside the Copper Bucket.
+
+A bucket of molten metal can be set down in the world as a source block, as lava can ([Molten Metal](Molten_Metal.md)). Buckets of other fluids fill and empty only through tanks.
 
 ## Recipes
 

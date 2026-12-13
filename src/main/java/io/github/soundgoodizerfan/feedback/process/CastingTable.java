@@ -10,6 +10,7 @@ import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.registry.FormItems;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -64,9 +65,13 @@ public final class CastingTable {
         Map<Fluid, Melt> built = Map.copyOf(found);
         List<Casting> all = new ArrayList<>();
         built.forEach((fluid, melt) -> {
-            var ingot = melt.material().items(melt.id()).get("ingot");
-            if (ingot != null)
-                all.add(new Casting(new SizedFluidIngredient(FluidIngredient.of(fluid), FormType.DEFAULT_MB), melt.freezing(), new ItemStack(ingot), "ingot"));
+            var items = melt.material().items(melt.id());
+            for (String form : List.of("ingot", "block")) {
+                var item = items.get(form);
+                FormType type = FormItems.types().get(form);
+                if (item != null && type != null)
+                    all.add(new Casting(new SizedFluidIngredient(FluidIngredient.of(fluid), type.mb()), melt.freezing(), new ItemStack(item), form));
+            }
         });
         melts = built;
         entries = List.copyOf(all);
@@ -79,7 +84,7 @@ public final class CastingTable {
         return fluid.isEmpty() ? Optional.empty() : Optional.ofNullable(melts.get(fluid.getFluid()));
     }
 
-    /** Each melt freezing into an ingot: the recipe browser's list (any mold shape freezes the same way, into its own form). */
+    /** Each melt freezing into an ingot and into a block: the recipe browser's list (any mold shape freezes the same way, into its own form). */
     public List<Casting> entries() {
         rebuild();
         return entries;

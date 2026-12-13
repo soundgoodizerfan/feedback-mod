@@ -74,7 +74,7 @@ feedback:casting_basin
 - **Right-click** the basin to open its four mold slots. Only molds fit.
 - **Sneak and right-click with an empty hand** to knock out whatever has set. Anything still molten stays.
 - **Right-click with a Water Bucket** to quench: everything in the basin drops to room temperature at once. A pour in an [Atomizing Mold](#atomizing-mold) shatters into dust.
-- **Right-click with a full Copper Bucket** of melt to pour the bucket into the basin, as a vessel above would.
+- **Right-click with a full Copper Bucket or Brick Bucket** of melt to pour the bucket into the basin, as a vessel above would.
 
 With molds set, the melt fills them in order, first slot to last: each mold takes its [full amount](#molds), then the next. Each is an ordinary filled mold, as hot as the pour, cooling by itself; you can also lift it out whole and use it by hand. Mold slots that hold a different melt are skipped.
 

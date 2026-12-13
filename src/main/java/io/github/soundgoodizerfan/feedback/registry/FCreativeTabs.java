@@ -571,13 +571,17 @@ public class FCreativeTabs {
         out.accept(io.github.soundgoodizerfan.feedback.item.BloomItem.of(FItems.IRON_BLOOM.get(), 1));
         all(out, INTERMEDIATES);
         out.accept(FItems.COPPER_BUCKET.get());
+        out.accept(FItems.BRICK_BUCKET.get());
+        FluidBuckets.all().forEach(out::accept);
         // One filled bucket per source fluid: the bucket is one item, so each fluid's "form" is a component.
         FFluids.FLUIDS.getEntries().stream().map(h -> h.get())
                 .filter(f -> f.defaultFluidState().isSource()).forEach(f -> {
-                    ItemStack filled = new ItemStack(FItems.COPPER_BUCKET.get());
-                    filled.set(FDataComponents.BUCKET_CONTENT.get(), SimpleFluidContent.copyOf(
-                            new FluidStack(f, io.github.soundgoodizerfan.feedback.item.CopperBucketItem.CAPACITY_MB)));
-                    out.accept(filled);
+                    for (var bucket : new net.minecraft.world.item.Item[] {FItems.COPPER_BUCKET.get(), FItems.BRICK_BUCKET.get()}) {
+                        ItemStack filled = new ItemStack(bucket);
+                        filled.set(FDataComponents.BUCKET_CONTENT.get(), SimpleFluidContent.copyOf(
+                                new FluidStack(f, io.github.soundgoodizerfan.feedback.item.CopperBucketItem.CAPACITY_MB)));
+                        out.accept(filled);
+                    }
                 });
     }
 

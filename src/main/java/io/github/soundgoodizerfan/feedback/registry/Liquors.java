@@ -41,7 +41,7 @@ public final class Liquors {
 
     static {
         for (String id : IDS) {
-            DeferredHolder<FluidType, FluidType> type = TYPES.register(id, () -> new FluidType(FluidType.Properties.create()
+            DeferredHolder<FluidType, FluidType> type = TYPES.register(id, () -> new BucketedFluidType(FluidType.Properties.create()
                     .descriptionId("fluid.feedback." + id)
                     .density(1400)
                     .viscosity(1200)

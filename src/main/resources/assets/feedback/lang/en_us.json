@@ -1241,6 +1241,8 @@
   "feedback.jei.info.reach_probe": "Links to a machine and remembers its limits, so recipe cards in JEI show whether that machine can reach them. Right-click a machine to link it, and sneak-use in the air to forget it. Wiki: Reach Probe",
   "feedback.jei.info.light_meter": "A photocell that reads block light and sky light at a block face. Right-click a block to read it, or sneak-use a face to mount it for a Controller. Wiki: Light Meter",
   "item.feedback.copper_bucket": "Copper Bucket",
+  "item.feedback.fluid_bucket": "Bucket of %s",
+  "item.feedback.brick_bucket": "Brick Bucket",
   "tooltip.feedback.copper_bucket.empty": "Empty. Use on a fluid source to fill it.",
   "tooltip.feedback.copper_bucket.holds": "%s, %s mB",
   "item.feedback.jar_baton": "Jar Baton",

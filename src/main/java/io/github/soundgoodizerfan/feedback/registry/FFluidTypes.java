@@ -55,7 +55,7 @@ public final class FFluidTypes {
      * to record correctly now rather than retrofit later.
      */
     public static final DeferredHolder<FluidType, FluidType> STEAM = FLUID_TYPES.register("steam",
-            () -> new FluidType(FluidType.Properties.create()
+            () -> new BucketedFluidType(FluidType.Properties.create()
                     .descriptionId("fluid.feedback.steam")
                     .lightLevel(0)
                     .density(-10)
@@ -145,8 +145,19 @@ public final class FFluidTypes {
     /** The unstable spatial solvent boiled off a column's cut: a vapour, rises. */
     public static final DeferredHolder<FluidType, FluidType> UNSTABLE_SOLVENT_VAPOUR = petroType("unstable_solvent_vapour", -3, 100, 400);
 
+    /** Names of the types made lighter than air; the fluid types are not bound yet when buckets register, so the density is noted here. */
+    private static final class Lighter {
+        static final java.util.Set<String> NAMES = new java.util.HashSet<>();
+    }
+
+    public static boolean isGas(String name) {
+        return Lighter.NAMES.contains(name);
+    }
+
     private static DeferredHolder<FluidType, FluidType> petroType(String name, int density, int viscosity, int temperature) {
-        return FLUID_TYPES.register(name, () -> new FluidType(FluidType.Properties.create()
+        if (density < 0)
+            Lighter.NAMES.add(name);
+        return FLUID_TYPES.register(name, () -> new BucketedFluidType(FluidType.Properties.create()
                 .descriptionId("fluid.feedback." + name)
                 .density(density)
                 .viscosity(viscosity)
@@ -160,7 +171,7 @@ public final class FFluidTypes {
     }
 
     private static DeferredHolder<FluidType, FluidType> moltenType(String name) {
-        return FLUID_TYPES.register(name, () -> new FluidType(FluidType.Properties.create()
+        return FLUID_TYPES.register(name, () -> new BucketedFluidType(FluidType.Properties.create()
                 .descriptionId("fluid.feedback." + name)
                 .lightLevel(15)
                 .density(7000)

@@ -33,7 +33,7 @@ public final class DyeFluids {
     static {
         for (DyeColor color : DyeColor.values()) {
             String name = "dye_" + color.getName();
-            DeferredHolder<FluidType, FluidType> type = TYPES.register(name, () -> new FluidType(FluidType.Properties.create()
+            DeferredHolder<FluidType, FluidType> type = TYPES.register(name, () -> new BucketedFluidType(FluidType.Properties.create()
                     .descriptionId("fluid.feedback." + name)
                     .density(1000)
                     .viscosity(1000)

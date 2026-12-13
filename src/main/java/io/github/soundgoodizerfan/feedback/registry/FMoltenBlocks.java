@@ -65,7 +65,8 @@ public final class FMoltenBlocks {
     /** {@code properties} with the world block of {@code fluidName} and lava's pace. */
     public static BaseFlowingFluid.Properties placed(BaseFlowingFluid.Properties properties, String fluidName) {
         Supplier<LiquidBlock> block = () -> (LiquidBlock) BuiltInRegistries.BLOCK.get(Feedback.id(fluidName));
-        return properties.block(block).tickRate(30).slopeFindDistance(2).levelDecreasePerBlock(2).explosionResistance(100f);
+        return properties.block(block).bucket(() -> FluidBuckets.filled(BuiltInRegistries.FLUID.get(Feedback.id(fluidName))).getItem())
+                .tickRate(30).slopeFindDistance(2).levelDecreasePerBlock(2).explosionResistance(100f);
     }
 
     public static List<String> names() {

@@ -40,7 +40,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.BlastingRecipe;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.fluids.FluidStack;
 import io.github.soundgoodizerfan.feedback.client.card.cards.PressCard;
@@ -129,12 +128,15 @@ public final class CardSources {
         return List.copyOf(best.values());
     }
 
-    /** Whether some authored {@link ThermalProcess} already answers for this row's input. */
+    /**
+     * Whether an authored one-input row already answers for this row's input: the same test the vessel uses to skip the cooking fallback
+     * ({@code ThermalProcessTable.findSingle}), so a recipe that is a part of a larger authored row (clay in a brick mix) is still listed.
+     */
     private static boolean claimed(ThermalProcess row, List<ThermalProcess> handAuthored) {
         for (ThermalProcess process : handAuthored)
-            for (Ingredient input : process.inputs())
+            if (process.inputs().size() == 1 && !process.isReaction())
                 for (ItemStack stack : row.inputs().get(0).getItems())
-                    if (input.test(stack))
+                    if (process.inputs().get(0).test(stack))
                         return true;
         return false;
     }
