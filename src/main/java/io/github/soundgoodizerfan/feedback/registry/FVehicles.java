@@ -144,6 +144,14 @@ public class FVehicles {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.vehicle.ThrusterBlockEntity>> THRUSTER_ENTITY =
             BLOCK_ENTITIES.register("thruster", () -> BlockEntityType.Builder.of(io.github.soundgoodizerfan.feedback.vehicle.ThrusterBlockEntity::new, THRUSTER.get()).build(null));
 
+    /** Gun mount (guns spec section 3): holds one mount-gripped gun and fires it along its facing when switched on. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.vehicle.GunMountBlock> GUN_MOUNT = BLOCKS.register("gun_mount",
+            () -> new io.github.soundgoodizerfan.feedback.vehicle.GunMountBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL)));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> GUN_MOUNT_ITEM = ITEMS.register("gun_mount",
+            () -> new net.minecraft.world.item.BlockItem(GUN_MOUNT.get(), new Item.Properties()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.vehicle.GunMountBlockEntity>> GUN_MOUNT_ENTITY =
+            BLOCK_ENTITIES.register("gun_mount", () -> BlockEntityType.Builder.of(io.github.soundgoodizerfan.feedback.vehicle.GunMountBlockEntity::new, GUN_MOUNT.get()).build(null));
+
     /** Jet (flight A3): compressor, combustor, turbine and nozzle in one block, pushing along its facing. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.vehicle.jet.JetBlock> JET = BLOCKS.register("jet",
             () -> new io.github.soundgoodizerfan.feedback.vehicle.jet.JetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL)));

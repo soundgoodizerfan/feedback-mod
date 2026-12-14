@@ -334,6 +334,9 @@ public final class VehicleTuning {
     /** Placeholder. The flight sensor's diagram resolutions: a force in Fu (kN), a body's mass in Mu. */
     public static final float FLIGHT_FORCE_RESOLUTION = 0.5f, FLIGHT_MASS_RESOLUTION = 10f;
 
+    /** Placeholder. The gun mount block: the muzzle sits this far (blocks) past the block's centre, a circuit-aimed mount sees hostiles this far (blocks) and within this half-angle (degrees) of its facing, and is wide of one by this many degrees at full circuit noise. */
+    public static final float GUN_MOUNT_MUZZLE_OFFSET = 0.75f, GUN_MOUNT_AIM_RANGE = 32f, GUN_MOUNT_AIM_CONE_DEG = 30f, GUN_MOUNT_AIM_NOISE_DEG = 6f;
+
     /** Placeholder [OPEN]. Gas cells (flight A1): mB one cell block holds (a block is 1000 mB), the most cells one connected group counts, and how far past its rest volume each skin stretches before it weeps (cloth, rubberised, plate). */
     public static final int GAS_CELL_MB = 1000, GAS_GROUP_MAX_CELLS = 4096;
 

@@ -21190,16 +21190,6 @@
         "aspect": "thaumaturge:victus"
       }
     ],
-    "feedback:flight_sensor": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:sensus"
-      },
-      {
-        "amount": 6,
-        "aspect": "thaumaturge:instrumentum"
-      }
-    ],
     "feedback:flintlock": [
       {
         "amount": 2,

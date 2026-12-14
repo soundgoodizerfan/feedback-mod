@@ -193,6 +193,7 @@
       "required": false
     },
     "feedback:grinding_wheel",
+    "feedback:gun_mount",
     {
       "id": "feedback:hallowed_gold_pipe",
       "required": false
