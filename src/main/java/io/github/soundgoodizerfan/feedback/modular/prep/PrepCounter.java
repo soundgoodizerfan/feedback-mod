@@ -237,21 +237,28 @@ public final class PrepCounter {
      * false the inventory is tried first (stock a player had no reason to put on a counter).
      */
     public boolean giveBack(ServerPlayer player, ItemStack stack, boolean boardFirst) {
-        int onBoard = laysDown(host.level(), stack) ? boardRoom(stack) : 0;
-        int inInv = inventoryRoom(player, stack);
-        if (onBoard + inInv < stack.getCount())
+        if (!canGiveBack(player, stack))
             return false;
         ItemStack rest = stack.copy();
-        if (boardFirst && onBoard > 0)
+        if (boardFirst && laysDown(host.level(), rest) && boardRoom(rest) > 0)
             stash(rest);
         int fits = Math.min(rest.getCount(), inventoryRoom(player, rest));
         if (fits > 0) {
-            player.getInventory().placeItemBackInInventory(rest.copyWithCount(fits));
+            ItemStack out = rest.copyWithCount(fits);
+            player.getInventory().placeItemBackInInventory(out.copy());
             rest.shrink(fits);
+            // What reaches the inventory leaves the board's secrecy, as with returnCell.
+            say(player, out);
         }
         if (!rest.isEmpty())
             stash(rest);
         return rest.isEmpty();
+    }
+
+    /** Whether {@link #giveBack} would take all of {@code stack}: the board and the inventory together have room for every item. */
+    public boolean canGiveBack(ServerPlayer player, ItemStack stack) {
+        int onBoard = laysDown(host.level(), stack) ? boardRoom(stack) : 0;
+        return onBoard + inventoryRoom(player, stack) >= stack.getCount();
     }
 
     /** The word a worked piece says on leaving the board: its knead, then its cut, or null for a piece nobody worked. */
