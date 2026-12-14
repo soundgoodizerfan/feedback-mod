@@ -500,6 +500,9 @@
    ],
    "exo_crest.tall": [
     "add_exo_crest_tall"
+   ],
+   "roll_cage": [
+    "add_roll_cage"
    ]
   },
   "chest": {
