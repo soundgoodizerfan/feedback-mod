@@ -120,7 +120,7 @@ final class ScreenTask implements DevTask {
                     holds.forEach(Runnable::run);
                     holds.clear();
                 }
-                if (ticks - mark >= 14)
+                if (ticks - mark >= 14 + Integer.parseInt(shot.getOrDefault("after", "0")))
                     capture(mc);
             }
             case CLOSE -> {
@@ -241,8 +241,6 @@ final class ScreenTask implements DevTask {
             }
         if (shot.containsKey("drags"))
             dragActions(mc, shot.get("drags"), true);
-        if (shot.containsKey("hold"))
-            dragActions(mc, shot.get("hold"), false);
         if (shot.containsKey("late"))
             for (String c : shot.get("late").split(",")) {
                 String[] xy = c.trim().split(":");
@@ -254,6 +252,8 @@ final class ScreenTask implements DevTask {
                     }
                 });
             }
+        if (shot.containsKey("hold"))
+            dragActions(mc, shot.get("hold"), false);
     }
 
     /**

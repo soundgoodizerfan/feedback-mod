@@ -106,6 +106,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
 
     private final Station st = Station.PREP;
     private final PrepCutPanel cut = new PrepCutPanel(this);
+    private final KneadPanel knead = new KneadPanel(this);
     private final PrepReveal reveal = new PrepReveal();
     private final RecipePanel blueprint;
     private final BenchFan fan = new BenchFan();
@@ -183,6 +184,22 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         return SCENE_H;
     }
 
+    /** The hand game being played on a board piece (the cut or the knead), or null. */
+    private PiecePanel playing() {
+        return cut.busy() ? cut : knead.busy() ? knead : null;
+    }
+
+    /** The cell being worked, or -1. */
+    private int playingPiece() {
+        PiecePanel p = playing();
+        return p == null ? -1 : p.piece();
+    }
+
+    private void closePanels() {
+        cut.close();
+        knead.close();
+    }
+
     private void press(int id) {
         if (Minecraft.getInstance().gameMode != null)
             Minecraft.getInstance().gameMode.handleInventoryButtonClick(menu.containerId, id);
@@ -204,7 +221,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         super.init();
         // A resize rebuilds everything: nothing in flight survives it (the server is told to let go of a cut).
         cancelDrag();
-        cut.close();
+        closePanels();
         folderTabs(st.tabs().stream().map(t -> new FolderTabs.Def(Component.translatable(t.key()))).toList(), menu::tab,
                 i -> press(PartBenchMenu.BTN_TAB + i));
         Tool[] order = {Tool.KNIFE, Tool.HANDS, Tool.LADLE, Tool.PINCH};
@@ -287,7 +304,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     private void pickTool(Tool t) {
-        if (t == Tool.KNIFE && !menu.hasHammer() || t != Tool.KNIFE && t != Tool.NONE) {
+        if (t == Tool.KNIFE && !menu.hasHammer() || t != Tool.KNIFE && t != Tool.HANDS && t != Tool.NONE) {
             skin.cue(GuiSkin.Cue.REJECT);
             shakeAt = GuiStyle.time();
             return;
@@ -325,22 +342,24 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             // A new tab starts clean: no tool, nothing in the hand, no game running.
             lastTab = menu.tab();
             cancelDrag();
-            cut.close();
+            closePanels();
             tool = Tool.NONE;
         }
         if (options.isEmpty() || readKey == Integer.MIN_VALUE)
             options = PartBenchShaping.options(menu.shapes(level()));
         read();
         cut.tick();
+        knead.tick();
         reveal.tick();
-        menu.setScene(cut.busy());
+        menu.setScene(playing() != null);
         seatInventory();
         seatCentre();
         if (tool == Tool.KNIFE && !menu.hasHammer())
             tool = Tool.NONE;
         // The cut is on a piece: if that piece is gone, or the cursor took something, let go.
-        if (cut.busy() && (menu.piece(cut.piece()).isEmpty() || !menu.getCarried().isEmpty()))
-            cut.close();
+        PiecePanel play = playing();
+        if (play != null && (menu.piece(play.piece()).isEmpty() || !menu.getCarried().isEmpty()))
+            play.close();
         if (drag != null && !dragStillGood())
             cancelDrag();
         if (blueprintOpen())
@@ -364,11 +383,12 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     private void updateWidgets() {
         if (serveButton == null || level() == null)
             return;
-        boolean drafting = drafting(), busy = cut.busy();
+        boolean drafting = drafting(), busy = playing() != null;
         for (Button b : toolButtons)
             b.visible = !drafting;
         toolButtons[0].active = menu.hasHammer() && !busy;
-        toolButtons[1].active = toolButtons[2].active = toolButtons[3].active = false;
+        toolButtons[1].active = !busy;
+        toolButtons[2].active = toolButtons[3].active = false;
         serveButton.visible = !drafting;
         serveButton.active = menu.canServe() && !busy && !reveal.active();
         typePicker.visible = !drafting && !busy && menu.mode() == PartBenchMenu.MODE_ASSEMBLE;
@@ -647,7 +667,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         if (!settled() || closing() || !menu.getCarried().isEmpty())
             return false;
         ItemStack now = drag.tray ? (drag.from < menu.slots.size() ? menu.getSlot(drag.from).getItem() : ItemStack.EMPTY) : menu.piece(drag.from);
-        return ItemStack.matches(now, drag.snapshot) && (drag.tray || cut.piece() != drag.from);
+        return ItemStack.matches(now, drag.snapshot) && (drag.tray || playingPiece() != drag.from);
     }
 
     private void startDrag(boolean fromTray, int from, int button, ItemStack stack) {
@@ -694,7 +714,11 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             return;
         }
         if (overZone(mx, my)) {
-            if (menu.centre(level()) != PartBenchMenu.Centre.PART) {
+            if (menu.centre(level()) == PartBenchMenu.Centre.EMPTY && menu.canSeat(level(), d.shown)) {
+                Feedback.LOGGER.debug("prep counter: seat cell {} as the container", d.from);
+                press(PartBenchMenu.BTN_SEAT_CELL + d.from);
+                skin.cue(GuiSkin.Cue.STAGE);
+            } else if (menu.centre(level()) != PartBenchMenu.Centre.PART) {
                 refuse(Component.translatable("gui.feedback.prep_counter.plate.no_container"));
             } else if (!menu.hasHammer()) {
                 refuse(Component.translatable("gui.feedback.prep_counter.serve.no_knife"));
@@ -783,7 +807,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             if (target != PrepCounter.ANYWHERE && target != c)
                 continue;
             ItemStack in = menu.piece(c);
-            if (cut.piece() == c)
+            if (playingPiece() == c)
                 continue;
             if (in.isEmpty() || ItemStack.isSameItemSameComponents(in, stack) && in.getCount() < in.getMaxStackSize())
                 return true;
@@ -808,8 +832,9 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             reveal.skip();
             return true;
         }
-        if (cut.busy())
-            return cut.click(mx, my, button);
+        PiecePanel play = playing();
+        if (play != null)
+            return play.click(mx, my, button);
         if (drafting())
             return blueprint.mouseClicked(mx, my, button) || super.mouseClicked(mx, my, button);
         Slot over = hoveredSlot;
@@ -841,6 +866,13 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                         skin.cue(GuiSkin.Cue.START);
                     else
                         refuse(Component.translatable("gui.feedback.prep_counter.cut.bad"));
+                    return true;
+                }
+                if (tool == Tool.HANDS && button == 0) {
+                    if (knead.start(cell))
+                        skin.cue(GuiSkin.Cue.START);
+                    else
+                        refuse(Component.translatable("gui.feedback.prep_counter.knead.bad"));
                     return true;
                 }
                 if (tool == Tool.NONE && button == 0) {
@@ -897,7 +929,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             drop(mx, my);
             return true;
         }
-        if (cut.release(mx, my, button))
+        PiecePanel play = playing();
+        if (play != null && play.release(mx, my, button))
             return true;
         if (drafting())
             blueprint.mouseReleased(mx, my, button);
@@ -930,8 +963,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                     reveal.skip();
                     return true;
                 }
-                if (cut.busy())
-                    return cut.key(key, scan, modifiers);
+                if (playing() != null)
+                    return playing().key(key, scan, modifiers);
                 if (drag != null) {
                     cancelDrag();
                     return true;
@@ -941,7 +974,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                     skin.cue(GuiSkin.Cue.ABORT);
                     return true;
                 }
-            } else if (cut.busy() && cut.key(key, scan, modifiers))
+            } else if (playing() != null && playing().key(key, scan, modifiers))
                 return true;
             if (drafting() && blueprint.keyPressed(key, scan, modifiers))
                 return true;
@@ -1016,8 +1049,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             if (s.isEmpty() || lifted)
                 continue;
             empty = false;
-            boolean tooled = tool == Tool.KNIFE && in(mx, my, x, y, CELL_W, CELL_H) && !cut.busy();
-            skin.row(g, x + 1, y + 1, CELL_W - 2, CELL_H - 2, cut.piece() == i, tooled || in(mx, my, x, y, CELL_W, CELL_H) && tool == Tool.NONE);
+            boolean tooled = (tool == Tool.KNIFE || tool == Tool.HANDS) && in(mx, my, x, y, CELL_W, CELL_H) && playing() == null;
+            skin.row(g, x + 1, y + 1, CELL_W - 2, CELL_H - 2, playingPiece() == i, tooled || in(mx, my, x, y, CELL_W, CELL_H) && tool == Tool.NONE);
             piece(g, s, x + (CELL_W - 32) / 2, y + 3);
             Component w = work(s);
             if (w != null) {
@@ -1093,7 +1126,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         if (c == PartBenchMenu.Centre.STOCK) {
             int shake = GuiStyle.shake(shakeAt, 2);
             fan.draw(g, skin, font, leftPos + ZONE_X, topPos + ZONE_Y, ZONE_W, ZONE_H, fanCx(), fanCy(), leftPos + CENTRE_X + 8, topPos + CENTRE_STOCK_Y + 8,
-                    cut.busy() ? -9999 : mx, my, shake, 1f);
+                    playing() != null ? -9999 : mx, my, shake, 1f);
             if (fan.isEmpty())
                 text(g, Component.translatable("gui.feedback.tool_table.list.nothing"), topPos + ZONE_Y + 8);
         } else if (c == PartBenchMenu.Centre.EMPTY) {
@@ -1196,7 +1229,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     private Component stripHint() {
-        return Component.translatable(tool == Tool.KNIFE ? "gui.feedback.prep_counter.hint.knife" : "gui.feedback.prep_counter.hint.none");
+        return Component.translatable(tool == Tool.KNIFE ? "gui.feedback.prep_counter.hint.knife" : tool == Tool.HANDS ? "gui.feedback.prep_counter.hint.hands"
+                : "gui.feedback.prep_counter.hint.none");
     }
 
     private ItemStack toolIcon(int i) {
@@ -1247,8 +1281,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         g.pose().popPose();
         g.pose().pushPose();
         g.pose().translate(0, 0, 400);
-        if (cut.busy())
-            cut.overlay(g);
+        if (playing() != null)
+            playing().overlay(g);
         reveal.draw(g, skin, font, leftPos + ZONE_X, topPos + ZONE_Y, ZONE_W, ZONE_H, partialTick);
         g.pose().popPose();
         if (drag != null && drag.moved) {
@@ -1258,10 +1292,10 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             g.renderItemDecorations(font, drag.shown, mouseX - 8, mouseY - 8);
             g.pose().popPose();
         }
-        boolean work = tool == Tool.KNIFE && !closing() && drag == null && !cut.busy() && !reveal.active() && overBoard(mouseX, mouseY)
-                && hoveredSlot == null && !isOverWidget(mouseX, mouseY);
+        boolean work = (tool == Tool.KNIFE || tool == Tool.HANDS) && !closing() && drag == null && playing() == null && !reveal.active()
+                && overBoard(mouseX, mouseY) && hoveredSlot == null && !isOverWidget(mouseX, mouseY);
         if (work)
-            ToolCursor.hold(g, menu.hammer(), mouseX, mouseY);
+            ToolCursor.hold(g, tool == Tool.KNIFE ? menu.hammer() : toolIcon(1), mouseX, mouseY);
         else
             ToolCursor.release();
     }
@@ -1278,7 +1312,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 blueprint.tooltip(g, mx, my);
             return;
         }
-        if (cut.busy() || reveal.active() || drag != null && drag.moved)
+        if (playing() != null || reveal.active() || drag != null && drag.moved)
             return;
         List<Component> lines = new ArrayList<>();
         int t = toolAt(mx, my);
@@ -1343,6 +1377,9 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         if (i == 0)
             out.add(Component.translatable(menu.hasHammer() ? (tool == Tool.KNIFE ? "gui.feedback.prep_counter.tool.down" : "gui.feedback.prep_counter.tool.knife.tip")
                     : "gui.feedback.prep_counter.serve.no_knife").withStyle(net.minecraft.ChatFormatting.GRAY));
+        else if (i == 1)
+            out.add(Component.translatable(tool == Tool.HANDS ? "gui.feedback.prep_counter.tool.down" : "gui.feedback.prep_counter.tool.hands.tip")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
         else
             out.add(Component.translatable("gui.feedback.prep_counter.tool.soon").withStyle(net.minecraft.ChatFormatting.GRAY));
         return out;
@@ -1378,7 +1415,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     public void removed() {
         ToolCursor.release();
         cancelDrag();
-        cut.close();
+        closePanels();
         reveal.stop();
         super.removed();
     }
