@@ -943,6 +943,7 @@ final class GunDraw {
                 m.pop();
                 m.box(-0.5f, -2f, butt - 0.75f, 0.5f, 0.25f, butt, Tile.METAL);
                 m.colour(darken(colour)).box(-0.625f, -2.5f, butt, 0.625f, 1.25f, butt + 0.5f, Tile.RUBBER);
+                wrapBands(m, v, 0.5f, 0.25f, 1f, back + 1.5f, butt - 1f);
             }
             case "folding" -> {
                 float butt = back + 7.5f;
@@ -950,6 +951,7 @@ final class GunDraw {
                 m.box(-0.25f, 0.25f, back + 0.75f, 0.25f, 0.75f, butt, Tile.BRUSHED);
                 m.box(-0.25f, -1.5f, back + 1.5f, 0.25f, -1f, butt, Tile.BRUSHED);
                 m.colour(darken(colour)).box(-0.5f, -1.75f, butt, 0.5f, 0.75f, butt + 0.5f, Tile.RUBBER);
+                wrapBands(m, v, 0.25f, 0.25f, 0.75f, back + 1.5f, butt - 0.5f);
             }
             default -> {
                 // Wrist down and back, comb, a butt deepening toward the shoulder, a pad.
@@ -968,8 +970,23 @@ final class GunDraw {
                 m.box(-0.6875f, -3.25f, gripIsWrist ? back : back + 3f, 0.6875f, -0.75f, butt, Tile.GRAIN);
                 m.pop();
                 m.colour(darken(colour)).box(-0.8125f, -3.25f, butt, 0.8125f, 0.5f, butt + 0.5f, Tile.RUBBER);
+                wrapBands(m, v, 0.75f, -0.75f, 0.5f, (gripIsWrist ? back - 0.75f : back + 2.25f) + 1f, butt - 1f);
             }
         }
+    }
+
+    /**
+     * The stock's wrap: two bands of the pad's own material round the bar of the stock (half-width {@code hw}, from {@code y0} to
+     * {@code y1}) between {@code z0} and {@code z1}, a sixteenth proud of it on every side so no face is shared with the stock's boxes.
+     */
+    private static void wrapBands(GunMesh m, GunView v, float hw, float y0, float y1, float z0, float z1) {
+        if (!v.has("iw"))
+            return;
+        m.part(v, "iw");
+        float e = 0.0625f;
+        m.box(-hw - e, y0 - e, z0, hw + e, y1 + e, z0 + 1f, Tile.CHECKER);
+        m.box(-hw - e, y0 - e, z1 - 1f, hw + e, y1 + e, z1, Tile.CHECKER);
+        m.part(v, "i");
     }
 
     private static void machineGun(GunMesh m, GunView v, GunMotion.Parts p) {

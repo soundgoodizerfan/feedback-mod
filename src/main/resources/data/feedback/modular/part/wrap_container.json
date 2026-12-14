@@ -13,7 +13,8 @@
       ],
       "needs": [
         "wrapper"
-      ]
+      ],
+      "default_material": "feedback:flatbread"
     }
   },
   "stock_fills": {

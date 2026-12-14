@@ -18,7 +18,8 @@
       "needs": [
         "structural"
       ],
-      "share": 2
+      "share": 2,
+      "default_material": "feedback:steel"
     },
     "edge": {
       "takes": [
@@ -26,7 +27,8 @@
         "ingot"
       ],
       "share": 1,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:steel"
     }
   },
   "axes": {

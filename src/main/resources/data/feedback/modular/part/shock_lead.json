@@ -13,14 +13,16 @@
       "needs": [
         "electric_conduction>=good"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:copper"
     },
     "line": {
       "takes": [
         "wire"
       ],
       "share": 1,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:copper"
     }
   },
   "axes": {

@@ -555,6 +555,7 @@ public final class ModularAssembly {
         }
         Map<ResourceLocation, GearType> types = data.types();
         out.addAll(ToolDesigns.consistency(types, materials));
+        out.addAll(io.github.soundgoodizerfan.feedback.modular.item.RelicBuilds.audit(data, materials));
         return out;
     }
 }

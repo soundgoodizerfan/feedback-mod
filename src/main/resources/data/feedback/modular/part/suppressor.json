@@ -13,7 +13,8 @@
       ],
       "needs": [
         "hot_structural"
-      ]
+      ],
+      "default_material": "feedback:steel"
     }
   }
 }

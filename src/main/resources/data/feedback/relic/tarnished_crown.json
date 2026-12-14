@@ -5,9 +5,30 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "relic": "helmet_plate",
+  "relic": {
+    "form": "circlet_band",
+    "build": {
+      "type": "circlet",
+      "sockets": {
+        "circlet_band": {
+          "variant": "pointed_crown",
+          "axes": {
+            "crown_height": 5,
+            "points": 5
+          }
+        },
+        "circlet_stone": {
+          "part": "circlet_stone",
+          "material": "quartz",
+          "axes": {
+            "stone_size": 6
+          }
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#8a7a3e",
+  "color": "#8a7d84",
   "kind": "metal",
   "traits": [
     "alloy"

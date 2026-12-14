@@ -98,11 +98,6 @@ public final class IronsStaff extends StaffItem implements Modular {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
-    }
-
-    @Override
     public boolean isEnchantable(ItemStack stack) {
         return false;
     }

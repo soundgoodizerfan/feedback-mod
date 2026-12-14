@@ -11,7 +11,8 @@
       ],
       "needs": [
         "structural"
-      ]
+      ],
+      "default_material": "feedback:oak"
     }
   },
   "stock_fills": {

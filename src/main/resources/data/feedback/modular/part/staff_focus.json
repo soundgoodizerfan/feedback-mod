@@ -16,7 +16,8 @@
       "needs": [
         "stone_setting"
       ],
-      "share": 1
+      "share": 1,
+      "default_material": "feedback:optical_glass"
     },
     "core": {
       "takes": [
@@ -26,7 +27,8 @@
         "lens"
       ],
       "share": 1,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:amethyst"
     }
   },
   "variants": [

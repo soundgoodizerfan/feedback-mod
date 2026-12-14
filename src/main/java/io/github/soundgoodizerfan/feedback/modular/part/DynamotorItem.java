@@ -41,9 +41,4 @@ public class DynamotorItem extends BlockItem implements Modular {
                 tooltip.add(Component.translatable("tooltip.feedback.dynamotor.jacket"));
         }
     }
-
-    @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
-    }
 }

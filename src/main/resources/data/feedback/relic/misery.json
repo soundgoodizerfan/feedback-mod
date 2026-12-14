@@ -5,9 +5,49 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "relic": "blade",
+  "relic": {
+    "form": "blade",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "variant": "tapered",
+          "axes": {
+            "length": 105,
+            "width": 2.5,
+            "thickness": 3
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "wood",
+          "count": 1,
+          "dye": "#32221e"
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather",
+          "dye": "#4e3634"
+        },
+        "guard": {
+          "part": "sword_guard",
+          "variant": "crossguard",
+          "material": "cast_iron",
+          "dye": "#32221e"
+        },
+        "pommel": {
+          "part": "tool_pommel",
+          "material": "cast_iron",
+          "axes": {
+            "weight": 1
+          },
+          "dye": "#32221e"
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#3b3b40",
+  "color": "#b9b9be",
   "kind": "metal",
   "traits": [
     "alloy"

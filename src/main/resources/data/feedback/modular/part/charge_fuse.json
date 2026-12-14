@@ -14,7 +14,8 @@
       ],
       "needs": [
         "flammable"
-      ]
+      ],
+      "default_material": "feedback:straw"
     }
   },
   "variants": [

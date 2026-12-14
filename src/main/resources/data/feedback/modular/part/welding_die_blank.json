@@ -15,7 +15,8 @@
       "needs": [
         "hard_edge"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:hardened_steel"
     },
     "edge": {
       "takes": [
@@ -23,7 +24,8 @@
         "@gem"
       ],
       "share": 1,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:steel"
     }
   },
   "variants": [

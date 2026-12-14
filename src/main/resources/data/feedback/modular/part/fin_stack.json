@@ -11,7 +11,8 @@
       ],
       "needs": [
         "heat_conduction>=good"
-      ]
+      ],
+      "default_material": "feedback:copper"
     }
   },
   "stock_fills": {

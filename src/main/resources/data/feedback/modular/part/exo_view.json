@@ -14,7 +14,8 @@
       ],
       "needs": [
         "transparent"
-      ]
+      ],
+      "default_material": "feedback:glass"
     }
   },
   "variants": [

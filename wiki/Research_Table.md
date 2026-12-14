@@ -1,6 +1,6 @@
 # Research Table
 
-The Research Table writes a [Blank Treatise](Treatise.md#blank-treatise) into a treatise volume, writes a [Rite](Enchanting_Table.md#rites) for an attunement, or writes an app onto a blank Floppy Disk. A treatise is worked out by playing rows of concept cards for a score on a notebook page, an attunement by purifying a grid of murk, and an app by breaking into a terminal.
+The Research Table writes a [Blank Treatise](Treatise.md#blank-treatise) into a treatise volume, writes a [Rite](Enchanting_Table.md#rites) for an attunement, or writes a blob onto a blank Floppy Disk. A treatise is worked out by playing rows of concept cards for a score on a notebook page, an attunement by purifying a grid of murk, and a blob by breaking into a terminal.
 
 ## Crafting
 
@@ -10,7 +10,7 @@ feedback:research_table
 
 ## Using it
 
-The screen is an open book. The left page is a list with three tabs, **Treatises**, **Rites** and **Apps**; each entry has a spinning icon. Click an entry to pick it. The right page shows the picked entry's two-line blurb, what it asks for, its slots and the **Research** button, which costs 40 experience points. It opens the notebook page for a treatise, the purify grid for an attunement and the terminal for an app.
+The screen is an open book. The left page is a list with three tabs, **Treatises**, **Rites** and **Blobs**; each entry has a spinning icon. Click an entry to pick it. The right page shows the picked entry's two-line blurb, what it asks for, its slots and the **Research** button, which costs 40 experience points. It opens the notebook page for a treatise, the purify grid for an attunement and the terminal for a blob.
 
 A volume has a slot for one Blank Treatise. It needs the volume before it held, in your pack or on a [Treatise Shelf](Treatise.md#treatise-binder-and-shelf) beside the table, and 40 experience points. An attunement has a slot for an **offering**, a slot for a **reagent** and a slot for a **Blank Rite**. The text on the right page says what is missing.
 
@@ -36,19 +36,19 @@ Ward's entry takes two kinds of offering. One that meets its toughness bar write
 | Anima or Eidolon | Soul Ward | Soul Ward, or Life Ward with Flip |
 | Moros or Thelema | Arcane Ward | Arcane Ward, or Decay Ward with Flip |
 
-### Apps
+### Blobs
 
-The Apps tab lists every app a [Computer](Electric_Controller.md#apps) can run from a disk. An app has a slot for a **disk**, a blank [Floppy Disk](Programming.md#media) with no program and no app on it, and a slot for **About**, the thing the app is about: a spyglass for Scope, a compass for Link Map, a book for Notes, a clock for Converter, redstone for Calculator, a redstone lamp for Power, a note block for Arcade, a stone button for Cabinet, paper for Blueprint, an Ender Pearl or Synthetic Pearl for Network, and a Lectern for Desktop.
+The Blobs tab lists every blob a [Computer](Electric_Controller.md#blobs) can run from a disk. A blob has a slot for a **disk**, a blank [Floppy Disk](Programming.md#media) with no program and no blob on it, and a slot for **About**, the thing the blob is about: a spyglass for Scope, a compass for Link Map, a book for Notes, a clock for Converter, redstone for Calculator, a redstone lamp for Power, a note block for Arcade, a stone button for Cabinet, paper for Blueprint, an Ender Pearl or Synthetic Pearl for Network, and a Lectern for Desktop.
 
-The **Research** button opens a green phosphor terminal. A column of hex addresses sits beside a dump of junk characters, two columns of 16 rows. Hidden in the dump are 8 to 12 words of equal length, all from the app's own vocabulary (Arcade: ARCADE, SCORES, TOKENS and the like). One of them is the answer. The longer and more alike the words, the harder the app. A log column at the right records what you try, and pips show the tries left.
+The **Research** button opens a green phosphor terminal. A column of hex addresses sits beside a dump of junk characters, two columns of 16 rows. Hidden in the dump are 8 to 12 words of equal length, all from the blob's own vocabulary (Arcade: ARCADE, SCORES, TOKENS and the like). One of them is the answer. The longer and more alike the words, the harder the blob. A log column at the right records what you try, and pips show the tries left.
 
-Click a word to try it. The terminal answers **LIKENESS=n**, how many of its letters match the answer in the same place, and spends a try. A wrong word gives ENTRY DENIED. Use the likeness to narrow the words down. Finding the answer writes the app onto the disk with a long tone; the About item is only studied and stays in its slot. Running out of tries locks the terminal: the 40 experience points are spent and the disk stays blank.
+Click a word to try it. The terminal answers **LIKENESS=n**, how many of its letters match the answer in the same place, and spends a try. A wrong word gives ENTRY DENIED. Use the likeness to narrow the words down. Finding the answer writes the blob onto the disk with a long tone; the About item is only studied and stays in its slot. Running out of tries locks the terminal: the 40 experience points are spent and the disk stays blank.
 
 A matched pair of brackets on one row, such as `( )`, `[ ]`, `{ }` or `< >`, can be clicked as a **hack**, once per pair. Three times in four it removes a wrong word, shown as dots. One time in four it refills the tries. A stamp grades the notes by whether the answer was found, the tries left and the hacks unused.
 
 A plain run has 3 tries and 5 bracket pairs. Each ink above the base of seven adds a try, up to 6, and every 2 ink above the base adds another bracket pair. Extra ink comes from having done the matching deed enough times:
 
-| App | Done before | Extra ink |
+| Blob | Done before | Extra ink |
 | --- | --- | --- |
 | Arcade | crafted 8 note blocks | 2 |
 | Blueprint | crafted 32 paper | 2 |
@@ -138,7 +138,7 @@ The **offering** shapes the grids. The further its property ranks over the attun
 
 ## What comes out
 
-An app is the same at every grade. A treatise carries the quality as its notes. An attunement gives a [Rite](Enchanting_Table.md#rites) whose quality is the quality of the purify game. The experience is spent either way, and even a scrawl turns the Blank Treatise into the volume. Pressing Esc before closing the notebook spends nothing.
+A blob is the same at every grade. A treatise carries the quality as its notes. An attunement gives a [Rite](Enchanting_Table.md#rites) whose quality is the quality of the purify game. The experience is spent either way, and even a scrawl turns the Blank Treatise into the volume. Pressing Esc before closing the notebook spends nothing.
 
 ## See also
 

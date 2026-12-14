@@ -14,7 +14,8 @@
       ],
       "needs": [
         "fabric"
-      ]
+      ],
+      "default_material": "feedback:leather"
     }
   },
   "variants": [

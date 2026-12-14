@@ -14,7 +14,8 @@
       "needs": [
         "structural"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:wrought_iron"
     },
     "element": {
       "takes": [
@@ -23,7 +24,8 @@
         "rod"
       ],
       "share": 1,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:nichrome"
     },
     "contacts": {
       "takes": [

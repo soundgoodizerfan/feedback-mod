@@ -18,7 +18,8 @@
         "glass",
         "crystal"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:glass"
     },
     "housing": {
       "takes": [

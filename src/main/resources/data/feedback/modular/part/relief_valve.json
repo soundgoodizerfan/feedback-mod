@@ -10,7 +10,8 @@
       ],
       "needs": [
         "load_bearing"
-      ]
+      ],
+      "default_material": "feedback:steel"
     }
   },
   "stock_fills": {

@@ -42,11 +42,6 @@ public class ModularBow extends net.minecraft.world.item.BowItem implements Modu
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
-    }
-
-    @Override
     public int getEnchantmentValue(ItemStack stack) {
         return 1;
     }

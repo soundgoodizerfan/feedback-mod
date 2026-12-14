@@ -63,7 +63,7 @@ A bar under the crosshair shows the window and the recovery.
 - **Tower shield:** guards every angle while raised. A rectangular face over 75 cm can also be [planted](Tools_and_Weapons.md#other-tools-other-shapes) as cover.
 - **Bash** (a [skill](Skills.md#anchor)) drives any shield into what is ahead.
 
-A shield's face sets which it is: a small face is a buckler, a large rectangular one a tower shield, a kite-shaped one a kite shield (see [Names](Tools_and_Weapons.md#names)). Faces come round, kite, heater and rectangular.
+A shield's face sets which it is: a small face is a buckler, a large rectangular one a tower shield, a kite-shaped one a kite shield (see [Names](Tools_and_Weapons.md#names)). Faces come round, kite, heater and rectangular. The held shield is drawn to its shape: the face outline, a rim round it, the boss and the strap, each in its own material.
 
 ## Casts and stamina
 
