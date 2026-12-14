@@ -2974,6 +2974,16 @@
         "aspect": "thaumaturge:aer"
       }
     ],
+    "feedback:flight_sensor": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
     "feedback:floppy_disk": [
       {
         "amount": 1,

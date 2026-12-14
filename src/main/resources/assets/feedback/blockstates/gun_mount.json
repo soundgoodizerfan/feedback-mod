@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "feedback:block/gun_mount" },
+    "facing=east": { "model": "feedback:block/gun_mount", "y": 90 },
+    "facing=south": { "model": "feedback:block/gun_mount", "y": 180 },
+    "facing=west": { "model": "feedback:block/gun_mount", "y": 270 },
+    "facing=up": { "model": "feedback:block/gun_mount", "x": 270 },
+    "facing=down": { "model": "feedback:block/gun_mount", "x": 90 }
+  }
+}

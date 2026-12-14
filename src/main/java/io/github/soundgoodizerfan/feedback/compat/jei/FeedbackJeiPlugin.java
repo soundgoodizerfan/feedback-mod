@@ -751,6 +751,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.BLOCK_CAMERA.get().asItem(), "block_camera");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.CAMERA_POLE.get().asItem(), "camera_pole");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.FLIGHT_SENSOR_ITEM.get(), "flight_sensor");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.GUN_MOUNT_ITEM.get(), "gun_mount");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.BEARING_SENSOR_ITEM.get(), "bearing_sensor");
         registration.addIngredientInfo(FItems.POTION.get(), Component.translatable("feedback.jei.info.potion"));
         registration.addIngredientInfo(FItems.POTION_SALTS.get(), Component.translatable("feedback.jei.info.potion_salts"));

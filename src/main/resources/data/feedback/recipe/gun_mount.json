@@ -1,0 +1,15 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "S": { "item": "feedback:steel_plate" },
+    "E": { "tag": "feedback:circuits" },
+    "P": { "item": "feedback:slider_spring" },
+    "W": { "item": "feedback:copper_wire" }
+  },
+  "pattern": [ "SES", "PSP", " W " ],
+  "result": { "count": 1, "id": "feedback:gun_mount" },
+  "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
+  "fasteners": { "count": 4, "floor": 2, "forms": [ "machine_bolt" ] },
+  "school": "weapons:3",
+  "carries_circuit": true
+}

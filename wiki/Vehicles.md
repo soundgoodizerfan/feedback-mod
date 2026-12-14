@@ -18,6 +18,7 @@ A vehicle is a build of [finespace](Finespace.md) and full-size blocks that a [L
 | **[Transmission](Transmission.md)** | Gears and a clutch. Drawn at the Blueprint Table, built at the [Engineering Table](Engineering_Table.md). |
 | **[Clutch](Clutch.md)** | Can be a voxel of finespace that a program switches. |
 | **[Thruster](Thruster.md)** | Pushes the whole body along its facing; burns liquid fuel. |
+| **[Gun Mount](Gun_Mount.md)** | Holds one gun and fires it along its facing; the recoil pushes the body. |
 | **[Propeller](Propeller.md)** | Pulls the whole body along its facing from a turning shaft. |
 | **[Gas Cell](Gas_Cell.md)** | Holds a lift gas; an [Airship](Airship.md) floats on a block of them. |
 | **[Flight Sensor](Instruments.md#flight-sensor)** | Reads altitude, airspeed, pitch, roll, vertical speed or air density for a program; mounted on a [Machine Casing](Machine_Casing.md) or controller, an empty-hand right-click opens the [Contraption Diagram](Instruments.md#contraption-diagram) of every force on the vehicle. |

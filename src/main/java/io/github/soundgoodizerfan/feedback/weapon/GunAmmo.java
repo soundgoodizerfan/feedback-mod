@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.weapon;
 
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -107,7 +108,7 @@ public final class GunAmmo {
      * order they would go in. Empty for a gun fed from a magazine item. Client and server both
      * read it, so the reload the client waits out is the one the server books.
      */
-    public static List<Integer> loadable(Inventory inventory, ItemStack gun, GunSpec design) {
+    public static List<Integer> loadable(Container inventory, ItemStack gun, GunSpec design) {
         List<Integer> slots = new ArrayList<>();
         if (design.internalCapacity().isEmpty())
             return slots;
@@ -122,12 +123,12 @@ public final class GunAmmo {
     }
 
     /** Push the {@link #loadable} rounds into the gun's own feed, one by one, and chamber. Returns how many went in. */
-    public static int loadLoose(Inventory inventory, ItemStack gun, GunSpec design) {
+    public static int loadLoose(Container inventory, ItemStack gun, GunSpec design) {
         return loadLoose(inventory, gun, design, Integer.MAX_VALUE);
     }
 
     /** As above, at most {@code max} of them: a held reload loads one a beat. */
-    public static int loadLoose(Inventory inventory, ItemStack gun, GunSpec design, int max) {
+    public static int loadLoose(Container inventory, ItemStack gun, GunSpec design, int max) {
         List<Integer> slots = loadable(inventory, gun, design);
         if (slots.size() > max)
             slots = slots.subList(0, max);
