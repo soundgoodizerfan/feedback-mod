@@ -272,7 +272,7 @@ public class FClientSetup {
         event.register(FMenus.COMPUTER_DRIVES.get(), io.github.soundgoodizerfan.feedback.client.desktop.ComputerDriveScreen::new);
         event.register(FMenus.CASTING_BASIN.get(), CastingBasinScreen::new);
         event.register(FMenus.RELOADING_PRESS.get(), ReloadingPressScreen::new);
-        event.register(FMenus.PREP_TABLE.get(), BenchScreen::new);
+        event.register(FMenus.PREP_TABLE.get(), io.github.soundgoodizerfan.feedback.client.bench.PrepCounterScreen::new);
         event.register(FMenus.STATION.get(), BenchScreen::new);
         event.register(FMenus.ENGINEERING_TABLE.get(), EngineeringTableScreen::new);
         event.register(FMenus.RESEARCH_TABLE.get(), io.github.soundgoodizerfan.feedback.client.bench.ResearchTableScreen::new);

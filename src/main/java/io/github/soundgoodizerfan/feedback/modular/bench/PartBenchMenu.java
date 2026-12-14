@@ -69,10 +69,9 @@ import net.minecraft.world.level.Level;
  *       cuts the vanilla stonecutter or the saw make of it, and "break down" into smaller stock. A shape spends only
  *       the volume it needs and the rest comes back as smaller items ({@link PartBenchShaping#change}). A forged shape
  *       is played in the screen ({@link #beginForge}, {@link #finishForge}).</li>
- *   <li>At the Prep Table a <b>container</b> in the centre ({@link Centre#PART}) -- everything that can be added to it
- *       ({@link #adds}); a node fits a food from the inventory ({@link #BTN_FIT}). Fitted foods sit in the assembly slots and
- *       come off again ({@link #BTN_OFF}); the moment they make a dish it is the centre ({@link ModularAssembly}). The counter plates
- *       a food from its board ({@link #BTN_PLATE}) without making the dish, and serving ({@link #BTN_SERVE}) makes it.</li>
+ *   <li>At the Prep Table a <b>container</b> in the centre ({@link Centre#PART}) -- the counter plates a food from its board
+ *       ({@link #BTN_PLATE}) into the assembly slots, a plated food goes back ({@link #BTN_TAKE_BACK}), and serving ({@link #BTN_SERVE}) makes
+ *       the dish the centre ({@link ModularAssembly}).</li>
  *   <li>At the Prep Table a <b>dish</b> in the centre ({@link Centre#TOOL}) -- its finish is poured on.</li>
  * </ul>
  *
@@ -90,12 +89,10 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** What the centre slot holds; {@code PART} and {@code TOOL} are a dish's container and the dish itself, at the Prep Table only. */
     public enum Centre { EMPTY, STOCK, PART, TOOL, TEMPLATE, BLOOM, FILE, REPAIR }
     /**
-     * Button ids. {@code PICK + n} chooses shape n, {@code CUT + n} cut n, {@code FIT + s} fits what lies in menu slot s (at the Prep Table),
-     * {@code OFF + k} takes off fitted food k,
-     * {@code TYPE + n} chooses dish type n.
+     * Button ids. {@code PICK + n} chooses shape n, {@code CUT + n} cut n, {@code TYPE + n} chooses dish type n.
      */
     public static final int BTN_MACHINE = 4, BTN_BREAK = 5, BTN_MAKE = 6, BTN_DESELECT = 7, BTN_TAB = 8, BTN_TYPE = 50, BTN_PICK = 100, BTN_CUT = 10000,
-            BTN_FIT = 20000, BTN_OFF = 40000, BTN_AXIS = 58000, BTN_AXIS_SET = 60000, BTN_FILE = 90000;
+            BTN_AXIS = 58000, BTN_AXIS_SET = 60000, BTN_FILE = 90000;
     /**
      * Aim buttons for the picked shape's part axes ({@link PartBenchShaping#aimable}, at most {@link #MAX_AIM}):
      * {@code AXIS + 2a} lowers axis a by its grain, {@code AXIS + 2a + 1} raises it; {@code AXIS_SET + 1000a + n} sets it to
@@ -700,7 +697,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
     }
 
     /** Whether the card in the slot has nothing against this food or part: a container, or food of a kind the card names. Display only; fitting is never refused. */
-    private boolean fitsCard(ItemStack stack, Map<ResourceLocation, Material> materials) {
+    public boolean fitsCard(ItemStack stack, Map<ResourceLocation, Material> materials) {
         var card = card();
         if (card == null)
             return true;
@@ -1120,35 +1117,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return Math.max(1, Math.min(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.SAW_MAX_WEAR, Math.round(ratio)));
     }
 
-    // --- adding to a dish container, taking one off -------------------------------------------------
-
-    /** One node of a dish container's fan: something fitted, or something held that could be. */
-    public record Add(Source source, ItemStack icon, int index, String role) {
-        public enum Source { FITTED, HELD }
-    }
-
-    /**
-     * Everything that can be added to the part in the centre, in the order the fan shows it: what is already fitted (it can
-     * come off), then what the player holds that could attach. Not cheap: the screen keeps the list until the contents change.
-     */
-    public List<Add> adds(Level level) {
-        List<Add> out = new ArrayList<>();
-        if (centre(level) != Centre.PART)
-            return out;
-        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
-        Map<ResourceLocation, GearType> types = assemblyTypes(level);
-        List<ItemStack> cur = parts();
-        List<ItemStack> asm = assembly();
-        for (int i = 0; i < asm.size(); i++)
-            if (!asm.get(i).isEmpty())
-                out.add(new Add(Add.Source.FITTED, asm.get(i), i, ""));
-        for (int s = inv(); s < slots.size(); s++) {
-            ItemStack held = slots.get(s).getItem();
-            if (!held.isEmpty() && fitsCard(held, materials) && attaches(held, cur, materials, types))
-                out.add(new Add(Add.Source.HELD, held, s, ""));
-        }
-        return out;
-    }
+    // --- plating --------------------------------------------------------------------------------------
 
     /** Whether {@code stack} put with {@code cur} is still on the way to some tool of this bench. */
     private boolean attaches(ItemStack stack, List<ItemStack> cur, Map<ResourceLocation, Material> materials,
@@ -1158,43 +1127,12 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return !ModularAssembly.candidates(all, materials, GearData.on(player.level()), types).isEmpty();
     }
 
-    /** How many pieces fitting {@code stack} takes. shortcut: always one, as every dish socket's stock takes one food; count the part's stock_fills if one takes more. */
-    private int piecesFor(ItemStack stack, List<ItemStack> cur, Map<ResourceLocation, Material> materials, Map<ResourceLocation, GearType> types) {
-        return 1;
-    }
-
-    /** Fit what lies in menu slot {@code s} to the part in the centre. */
-    private void fit(ServerPlayer server, int s) {
-        Level level = server.level();
-        if (centre(level) != Centre.PART || s < inv() || s >= slots.size() || !hasHammer())
-            return;
-        ItemStack held = slots.get(s).getItem();
-        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
-        Map<ResourceLocation, GearType> types = assemblyTypes(level);
-        List<ItemStack> cur = parts();
-        if (held.isEmpty() || !attaches(held, cur, materials, types))
-            return;
-        int n = piecesFor(held, cur, materials, types);
-        int free = firstFree();
-        if (free < 0 || held.getCount() < n)
-            return;
-        table.setItem(asmIndex(free), held.split(n));
-        slots.get(s).setChanged();
-        assembled(server);
-    }
-
     private int firstFree() {
         List<ItemStack> asm = assembly();
         for (int i = 0; i < asm.size(); i++)
             if (asm.get(i).isEmpty())
                 return i;
         return -1;
-    }
-
-    /** The centre and what is fitted to it make a dish: it becomes the centre. (The first screen makes it the moment the foods allow; the counter waits for serving.) */
-    private void assembled(ServerPlayer server) {
-        form(server);
-        refresh(true);
     }
 
     /** Make the dish the centre and its fitted foods are, if they make one; costs the knife its point. False when they do not. */
@@ -1259,20 +1197,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         table.setChanged();
     }
 
-    /** Take off: a fitted food (index into {@link #assembly}) goes back to the player. */
-    private void takeOff(ServerPlayer server, int k) {
-        Level level = server.level();
-        if (centre(level) != Centre.PART)
-            return;
-        List<ItemStack> asm = assembly();
-        if (k >= 0 && k < asm.size() && !asm.get(k).isEmpty()) {
-            server.getInventory().placeItemBackInInventory(table.removeItemNoUpdate(asmIndex(k)));
-            table.setChanged();
-            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 1.2f);
-        }
-    }
-
-    // --- buttons: shape, fit, take off --------------------------------------------------------
+    // --- buttons --------------------------------------------------------
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
@@ -1296,10 +1221,6 @@ public class PartBenchMenu extends AbstractContainerMenu {
             file(server, id - BTN_FILE);
         } else if (id >= BTN_AXIS) {
             aimClick(level, id);
-        } else if (id >= BTN_OFF) {
-            takeOff(server, id - BTN_OFF);
-        } else if (id >= BTN_FIT) {
-            fit(server, id - BTN_FIT);
         } else if (id >= BTN_CUT) {
             if (cuts(level).size() > id - BTN_CUT)
                 pick.set(id);
@@ -1369,10 +1290,15 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /**
      * Whether the cut (kind 0: a food that is not a seasoning, and a knife), the Finish (kind 1: a finished dish with no
-     * finish yet, and a seasoning beside it) or the Knead (kind 2: a kneadable dough) can be played now on the centre slot.
+     * finish yet, and a seasoning beside it) or the Knead (kind 2: a kneadable dough) can be played now: the cut and the knead on a board cell, the finish on the centre slot.
      */
     public boolean preparable(Level level, int kind) {
-        return dish && counter.preparable(level, kind, PrepCounter.CENTRE);
+        return preparable(level, kind, PrepCounter.CENTRE);
+    }
+
+    /** As {@link #preparable(Level, int)}, on board cell {@code piece} (or {@link PrepCounter#CENTRE}). */
+    public boolean preparable(Level level, int kind, int piece) {
+        return dish && counter.preparable(level, kind, piece);
     }
 
     /**
@@ -2227,6 +2153,10 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 return moveItemStackTo(held, EXTRA, EXTRA + 1, false) ? moved : ItemStack.EMPTY;
             if (dish && held.has(FDataComponents.DISH_CARD.get()))
                 return moveItemStackTo(held, EXTRA + 1, EXTRA + 2, false) ? moved : ItemStack.EMPTY;
+            if (dish && !trim() && !blueprintTab() && PrepCounter.laysDown(player.level(), held)) {
+                // A food goes to the board, never to the centre. The counter decides what fits (the server only: the client waits for the sync).
+                return player instanceof ServerPlayer server && counter.lay(server, slot, PrepCounter.ANYWHERE, Integer.MAX_VALUE) ? moved : ItemStack.EMPTY;
+            }
             boolean plan = dish && isSeasoning(player.level(), held);
             if (trim() || repairTab() ? !moveItemStackTo(held, EXTRA, EXTRA + (repairTab() ? 2 : 3), false)
                     : !(plan && moveItemStackTo(held, PLAN, PLAN + 1, false))

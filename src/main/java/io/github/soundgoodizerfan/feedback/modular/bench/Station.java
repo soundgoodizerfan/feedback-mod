@@ -32,14 +32,14 @@ public enum Station implements StringRepresentable {
     ANVIL("ANVIL", "hammer", "gui.feedback.tool_table.hammer", List.of(tab("forge"), tab("trim"), tab("repair")), Panel.FORGE),
     WOODWORKING("WOOD", "axe", "gui.feedback.tool_table.axe", List.of(tab("parts"), tab("saw"))),
     STONECUTTING("STONE", "saw", "gui.feedback.tool_table.saw", List.of(tab("parts"), tab("cut"))),
-    PREP("BRICK", "knife", "gui.feedback.prep_table.knife", List.of(tab("prep"), tab("blueprint")), Panel.FORGE, Panel.PREP),
+    PREP("BRICK", "knife", "gui.feedback.prep_table.knife", List.of(tab("prep"), tab("blueprint"))),
     /** The operator's table: any stock, no tool, no heat window, no treatise, forged shapes made at once, one Cut tab for the wood and the stone lists. */
     CREATIVE("STONE", "hammer", "gui.feedback.tool_table.hammer", List.of(tab("parts"), tab("cut")));
 
     public static final Codec<Station> CODEC = StringRepresentable.fromEnum(Station::values);
 
-    /** The kinds of in-place work a station hosts on its bench: the forging rhythm, and the Prep Table's cut, knead and pour. */
-    public enum Panel { FORGE, PREP }
+    /** The kinds of in-place work a station hosts on its bench: the forging rhythm. (The Prep Table's work is its own screen, {@code PrepCounterScreen}.) */
+    public enum Panel { FORGE }
 
     /**
      * A folder tab of the bench: its id and lang key. The menu button that selects tab {@code i} is {@code MenuTabs.button(i)}; a station with
