@@ -3,5 +3,6 @@
   "to": "machine_bolt",
   "operation": "turn",
   "base": 1,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "machine_bolt_die"
 }

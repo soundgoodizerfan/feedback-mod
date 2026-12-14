@@ -3,5 +3,6 @@
   "to": "hollow_point_bullet",
   "operation": "blow",
   "base": 6,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "hollow_point_bullet_die"
 }

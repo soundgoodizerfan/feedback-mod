@@ -3,5 +3,6 @@
   "to": "round_ball",
   "operation": "blow",
   "base": 3,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "round_ball_die"
 }

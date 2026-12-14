@@ -3,5 +3,6 @@
   "to": "gun_stock",
   "operation": "grind",
   "base": 4,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "gun_stock_die"
 }

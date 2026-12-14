@@ -3,5 +3,6 @@
   "to": "birdshot",
   "operation": "blow",
   "base": 3,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "birdshot_die"
 }

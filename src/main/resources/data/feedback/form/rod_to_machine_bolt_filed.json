@@ -3,5 +3,6 @@
   "to": "machine_bolt",
   "operation": "file",
   "base": 2,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "machine_bolt_die"
 }

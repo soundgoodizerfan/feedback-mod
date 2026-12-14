@@ -1,0 +1,9 @@
+{
+  "mb": 144,
+  "kinds": [],
+  "durability": 240,
+  "die": "bullet_die",
+  "traits": [
+    "die_stock"
+  ]
+}

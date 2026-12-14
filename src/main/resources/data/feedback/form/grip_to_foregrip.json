@@ -3,5 +3,6 @@
   "to": "foregrip",
   "operation": "grind",
   "base": 2,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "foregrip_die"
 }

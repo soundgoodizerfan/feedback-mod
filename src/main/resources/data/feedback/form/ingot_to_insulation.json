@@ -3,5 +3,6 @@
   "to": "insulation",
   "operation": "draw",
   "base": 4,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "insulation_die"
 }

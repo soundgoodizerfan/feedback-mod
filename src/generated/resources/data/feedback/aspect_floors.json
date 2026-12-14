@@ -7022,6 +7022,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_ingot": [
       {
         "amount": 5,

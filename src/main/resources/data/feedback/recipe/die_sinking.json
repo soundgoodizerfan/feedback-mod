@@ -1,0 +1,11 @@
+{
+  "type": "feedback:engineering",
+  "ingredients": [
+    { "type": "feedback:material", "form": "ingot" },
+    { "type": "feedback:material", "form": "bullet" }
+  ],
+  "result": { "count": 1, "id": "feedback:steel_bullet_die" },
+  "tool": [ { "ability": "feedback:file", "wear": 2 } ],
+  "school": "mechanical:1",
+  "sinks_die": true
+}

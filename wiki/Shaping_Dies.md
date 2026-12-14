@@ -1,0 +1,34 @@
+# Shaping Dies
+
+A die holds the shape of one small part. Seated in a bench's die slot, it lets a form step make that part from stock. Each die is named for the piece it forms and the metal it is made of (for example *Steel Bullet Die*).
+
+## Crafting
+
+A die is made at the [Engineering Table](Engineering_Table.md). Put one **ingot** of a die-stock metal and one **piece of the form to copy** (the master) in the grid, with a [file](Hand_Tools.md#file) as the tool. The result is that piece's die in the ingot's metal. It needs Mechanical Treatise I ([Treatise](Treatise.md)).
+
+```recipe
+feedback:steel_bullet_die
+```
+
+Die-stock metals are cast iron, wrought iron, bronze, steel and its tempered, hardened, manganese and stainless relatives, tungsten, tungsten carbide, titanium carbide, cermet, chromium, cobalt and titanium.
+
+## Using it
+
+Put the die in the **Die** slot of a [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), or seat it in a shop machine or vice that has a die slot. A step that names a die family shows up in the fan only with that die seated; the plain step of each group needs no die.
+
+| Die | Makes | From | By |
+| --- | --- | --- | --- |
+| Round Ball, Bullet, Pointed Bullet, Flat Nose Bullet, Hollow Point Bullet, Birdshot, Large Shot, Flechette | the matching shot or bullet | nugget | blows |
+| Belt Feed, Box Feed, Sight, Sculk Jacket | the matching part | plate | rolling |
+| Gun Stock, Lens | the matching part | plate | grinding |
+| Bayonet, Bipod, Machine Bolt, Screw | the matching part | rod | turning or filing |
+| Fibre | fibre | rod | drawing |
+| Counterweight, Resonance Weight, Foam, Insulation, Receiver, Foregrip, Eddy Sleeve, Selector Switch, Green Compact, Swarf | the matching part | the stock that step takes | the step's own process |
+
+Steps that make a rivet, pipe, slide, turned rod, bolt, wire, ground ingot, substrate, solder wire, thermal sleeve, relief vent, crushed stock, cut thread rod or gun grip run with the die slot empty. The [Swage Block](Swage_Block.md) and [Draw Plate](Draw_Plate.md) are dies of the same kind for rods and wire.
+
+## How it works
+
+- The die must be at least as hard as the stock. A softer die refuses with *The die is too soft for this metal*.
+- Each piece made wears the die by one point, shown on its durability bar. A worn-out die refuses with *The die is worn out*.
+- The metal's own rules for heat and for the hammer apply as at any bench ([Smithing Table](Smithing_Table.md#what-feedback-does)).

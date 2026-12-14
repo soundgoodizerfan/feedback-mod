@@ -3,5 +3,6 @@
   "to": "selector_switch",
   "operation": "drill",
   "base": 4,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "selector_switch_die"
 }
