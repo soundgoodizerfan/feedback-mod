@@ -69,11 +69,11 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     static final int ZONE_X = 166, ZONE_Y = 36, ZONE_W = 92, ZONE_H = 100;
     static final int TYPE_X = 170, TYPE_Y = 40, TYPE_W = 84, TYPE_H = 14;
     static final int CENTRE_X = 204, CENTRE_PART_Y = 58, CENTRE_STOCK_Y = 78;
-    static final int ROLE_X = 168, ROLE_Y = 78, ROLE_W = 88, ROLE_H = 12, MAX_ROLES = 3;
-    static final int PLATE_X = 167, PLATE_Y = 118, PLATE_W = 15, PLATE_H = 15;
+    static final int ROLE_X = 171, ROLE_Y = 78, ROLE_W = 82, ROLE_H = 12, MAX_ROLES = 3;
+    static final int PLATE_X = 171, PLATE_Y = 117, PLATE_W = 13, PLATE_H = 13;
     static final int SHEET_X = 264, SHEET_Y = 16, SHEET_W = 88, SHEET_H = 112, SHEET_ROWS = 10;
     static final int TRAY_X = 8, TRAY_Y = 144, TRAY_W = 240, TRAY_H = 22, TRAY_CELLS = 13, TRAY_DX = 18;
-    static final int SLOT_Y = 142, KNIFE_X = 264, SEASON_X = 286, CARD_X = 308, SIDE_X = 330;
+    static final int SLOT_Y = 142, KNIFE_X = 264, SEASON_X = 286, CARD_X = 308;
     static final int SERVE_X = 8, SERVE_Y = 196, SERVE_W = 84, SERVE_H = 20;
     /** The play area the cut takes over: the board and the container zone together (below the strip). */
     static final int SCENE_X = 8, SCENE_Y = 36, SCENE_W = 250, SCENE_H = 100;
@@ -216,8 +216,11 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         serveButton = addRenderableWidget(GuiStyle.primary(skin, Component.translatable("gui.feedback.prep_counter.serve"), b -> serve(),
                 leftPos + SERVE_X, topPos + SERVE_Y, SERVE_W, SERVE_H, skin::click));
         typePicker = addRenderableWidget(GuiStyle.stepper(skin, leftPos + TYPE_X, topPos + TYPE_Y, TYPE_W, TYPE_H, "<", ">", this::typeName, d -> {
-            int n = Math.max(1, menu.dishTypes(level()).size());
-            press(PartBenchMenu.BTN_TYPE + Math.floorMod(menu.typePicked(level()) + d, n));
+            List<Integer> ok = menu.pickableTypes(level());
+            if (ok.isEmpty())
+                return;
+            int at = Math.max(0, ok.indexOf(menu.typePicked(level())));
+            press(PartBenchMenu.BTN_TYPE + ok.get(Math.floorMod(at + d, ok.size())));
         }, true, null));
         printButton = addRenderableWidget(blueprint.printButton(leftPos, topPos));
         cardButton = addRenderableWidget(GuiStyle.button(skin, Component.translatable("gui.feedback.recipe.write_card"), b -> {
@@ -234,7 +237,6 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         move(menu.getSlot(PartBenchMenu.HAMMER), KNIFE_X, SLOT_Y);
         move(menu.getSlot(PartBenchMenu.PLAN), SEASON_X, SLOT_Y);
         move(menu.getSlot(PartBenchMenu.EXTRA + 1), CARD_X, SLOT_Y);
-        move(menu.getSlot(PartBenchMenu.STOCK), SIDE_X, SLOT_Y);
         move(menu.getSlot(PartBenchMenu.OUT), -1000, -1000);
     }
 
@@ -650,7 +652,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
 
     private void startDrag(boolean fromTray, int from, int button, ItemStack stack) {
         Set<String> can = Set.of();
-        if (!fromTray && menu.centre(level()) == PartBenchMenu.Centre.PART)
+        if (menu.centre(level()) == PartBenchMenu.Centre.PART)
             can = ModularAssembly.rolesFor(menu.parts(), stack.copyWithCount(1), ClientMaterials.on(level()), GearData.on(level()), menu.assemblyTypes(level()));
         ItemStack shown = fromTray && button == 1 ? stack.copyWithCount(1) : stack.copy();
         drag = new Drag(fromTray, from, button, shown, stack.copy(), can);
@@ -669,8 +671,11 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             return;
         if (d.tray) {
             int cell = cellAt(mx, my);
-            if (cell < 0 && !overBoard(mx, my))
+            if (cell < 0 && !overBoard(mx, my)) {
+                if (overZone(mx, my))
+                    toZone(d);
                 return;
+            }
             int target = cell < 0 ? PrepCounter.ANYWHERE : cell;
             if (!boardTakes(d.shown, target)) {
                 refuse(Component.translatable("gui.feedback.prep_counter.no_room"));
@@ -678,6 +683,13 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             }
             Feedback.LOGGER.debug("prep counter: lay slot {} -> cell {} ({})", d.from, target, d.one ? "one" : "stack");
             press((d.one ? PartBenchMenu.BTN_LAY_ONE : PartBenchMenu.BTN_LAY) + d.from * 8 + target);
+            skin.cue(GuiSkin.Cue.SEAT);
+            return;
+        }
+        int to = cellAt(mx, my);
+        if (to >= 0 && to != d.from) {
+            Feedback.LOGGER.debug("prep counter: move cell {} -> {}", d.from, to);
+            press(PartBenchMenu.BTN_MOVE_CELL + d.from * 8 + to);
             skin.cue(GuiSkin.Cue.SEAT);
             return;
         }
@@ -700,6 +712,71 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         }
     }
 
+    /** A tray food dropped on the container zone: it starts the container when the centre is empty, else one is plated straight from the inventory. */
+    private void toZone(Drag d) {
+        PartBenchMenu.Centre c = menu.centre(level());
+        if (c == PartBenchMenu.Centre.EMPTY) {
+            if (!menu.canSeat(level(), d.shown)) {
+                refuse(Component.translatable("gui.feedback.prep_counter.zone.no_seat"));
+                return;
+            }
+        } else if (c == PartBenchMenu.Centre.PART) {
+            if (!menu.hasHammer()) {
+                refuse(Component.translatable("gui.feedback.prep_counter.serve.no_knife"));
+                return;
+            }
+            if (d.roles.isEmpty()) {
+                refuse(Component.translatable("gui.feedback.prep_counter.plate.no_fit"));
+                return;
+            }
+        } else {
+            refuse(Component.translatable("gui.feedback.prep_counter.zone.busy"));
+            return;
+        }
+        Feedback.LOGGER.debug("prep counter: slot {} to the zone ({})", d.from, c);
+        press(PartBenchMenu.BTN_TO_ZONE + d.from * 2 + (d.one ? 1 : 0));
+        skin.cue(GuiSkin.Cue.STAGE);
+    }
+
+    /** The stack on the cursor laid on the board: left lays it all, right lays one. The server reads its own cursor, never the client's. */
+    private void layCarried(int cell, boolean one) {
+        ItemStack carried = menu.getCarried();
+        if (!PrepCounter.laysDown(level(), carried)) {
+            refuse(Component.translatable("gui.feedback.prep_counter.board.only_food"));
+            return;
+        }
+        int target = cell < 0 ? PrepCounter.ANYWHERE : cell;
+        if (!boardTakes(carried.copyWithCount(1), target)) {
+            refuse(Component.translatable("gui.feedback.prep_counter.no_room"));
+            return;
+        }
+        Feedback.LOGGER.debug("prep counter: lay carried -> cell {} ({})", target, one ? "one" : "stack");
+        press(PartBenchMenu.BTN_LAY_CARRIED + (one ? 8 : 0) + target);
+        skin.cue(GuiSkin.Cue.SEAT);
+    }
+
+    /** The cursor's stack clicked on the zone's empty area: a food is plated when a container is there, anything else is a click on the centre slot. */
+    private void zoneCarried(int button) {
+        ItemStack carried = menu.getCarried();
+        if (menu.centre(level()) == PartBenchMenu.Centre.PART && PrepCounter.laysDown(level(), carried)) {
+            Set<String> can = ModularAssembly.rolesFor(menu.parts(), carried.copyWithCount(1), ClientMaterials.on(level()), GearData.on(level()), menu.assemblyTypes(level()));
+            if (!menu.hasHammer())
+                refuse(Component.translatable("gui.feedback.prep_counter.serve.no_knife"));
+            else if (can.isEmpty())
+                refuse(Component.translatable("gui.feedback.prep_counter.plate.no_fit"));
+            else {
+                Feedback.LOGGER.debug("prep counter: plate one from the cursor");
+                press(PartBenchMenu.BTN_ZONE_CARRIED + 1);
+                skin.cue(GuiSkin.Cue.STAGE);
+            }
+            return;
+        }
+        Feedback.LOGGER.debug("prep counter: cursor click on the centre slot");
+        if (Minecraft.getInstance().gameMode != null && Minecraft.getInstance().player != null)
+            Minecraft.getInstance().gameMode.handleInventoryMouseClick(menu.containerId, centreSlot().index, button,
+                    net.minecraft.world.inventory.ClickType.PICKUP, Minecraft.getInstance().player);
+    }
+
     /** Whether {@code target} (a cell, or anywhere) has room for the stack, as the server will count it. */
     private boolean boardTakes(ItemStack stack, int target) {
         for (int c = 0; c < PrepTableBlockEntity.BOARD_SLOTS; c++) {
@@ -715,6 +792,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     private void refuse(Component why) {
+        Feedback.LOGGER.debug("prep counter: refused: {}", why.getString());
         skin.cue(GuiSkin.Cue.REJECT);
         shakeAt = GuiStyle.time();
         say(why);
@@ -736,6 +814,17 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             return blueprint.mouseClicked(mx, my, button) || super.mouseClicked(mx, my, button);
         Slot over = hoveredSlot;
         boolean control = over != null && over.isActive() || isOverWidget(mx, my);
+        if (!control && !menu.getCarried().isEmpty() && (button == 0 || button == 1)) {
+            int cell = cellAt(mx, my);
+            if (cell >= 0 || overBoard(mx, my)) {
+                layCarried(cell, button == 1);
+                return true;
+            }
+            if (overZone(mx, my) && platedAt(mx, my) < 0 && (menu.centre(level()) != PartBenchMenu.Centre.STOCK || fan.at(mx, my, fanCx(), fanCy()) == null)) {
+                zoneCarried(button);
+                return true;
+            }
+        }
         if (!control && menu.getCarried().isEmpty()) {
             if (button == 0 || button == 1) {
                 int t = trayAt(mx, my);
@@ -889,18 +978,41 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 skin.slot(g, leftPos + s.x, topPos + s.y);
         }
         inventory(g, PartBenchMenu.INV_X, PartBenchMenu.INV_Y);
+        ghost(g, PartBenchMenu.HAMMER, new ItemStack(Items.IRON_SWORD), "knife");
+        ghost(g, PartBenchMenu.PLAN, new ItemStack(Items.SUGAR), "seasoning");
+        ghost(g, PartBenchMenu.EXTRA + 1, new ItemStack(Items.PAPER), "card");
+    }
+
+    /** An empty tool slot: a faint picture of what goes there and its name under it. */
+    private void ghost(GuiGraphics g, int slot, ItemStack icon, String word) {
+        Slot s = menu.getSlot(slot);
+        if (!s.isActive() || s.hasItem() || s.x < 0)
+            return;
+        int x = leftPos + s.x, y = topPos + s.y;
+        g.setColor(1f, 1f, 1f, 0.3f);
+        g.renderItem(icon, x, y);
+        g.setColor(1f, 1f, 1f, 1f);
+        Component name = Component.translatable("gui.feedback.prep_counter.slot." + word);
+        g.pose().pushPose();
+        g.pose().translate(x + 8, y + 20, 0);
+        g.pose().scale(0.6f, 0.6f, 1f);
+        g.drawString(font, name, -font.width(name) / 2, 0, skin.dim(), false);
+        g.pose().popPose();
     }
 
     private void drawBoard(GuiGraphics g, int mx, int my) {
-        skin.inset(g, leftPos + BOARD_X, topPos + BOARD_Y, BOARD_W, BOARD_H);
+        worktop(g);
         boolean empty = true;
-        int hot = drag != null && drag.moved && drag.tray ? cellAt(mx, my) : -1;
+        int hot = drag != null && drag.moved ? cellAt(mx, my) : -1;
+        if (drag != null && !drag.tray && hot == drag.from)
+            hot = -1;
         for (int i = 0; i < PrepTableBlockEntity.BOARD_SLOTS; i++) {
             int x = cellX(i), y = cellY(i);
             ItemStack s = menu.piece(i);
             boolean lifted = drag != null && !drag.tray && drag.from == i && drag.moved;
-            boolean target = drag != null && drag.moved && drag.tray && (hot == i || hot < 0 && overBoard(mx, my));
-            g.renderOutline(x, y, CELL_W, CELL_H, (target ? 0xA0 : 0x30) << 24 | (target ? skin.accent() : skin.dim()) & 0xFFFFFF);
+            boolean target = drag != null && drag.moved && (hot == i || drag.tray && hot < 0 && overBoard(mx, my));
+            g.fill(x, y, x + CELL_W, y + CELL_H, 0x28000000);
+            g.renderOutline(x, y, CELL_W, CELL_H, target ? 0xE0000000 | skin.accent() & 0xFFFFFF : 0x50301C0C);
             if (s.isEmpty() || lifted)
                 continue;
             empty = false;
@@ -910,16 +1022,39 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             Component w = work(s);
             if (w != null) {
                 String text = font.plainSubstrByWidth(w.getString(), CELL_W - 4);
-                g.drawString(font, text, x + (CELL_W - font.width(text)) / 2, y + CELL_H - 9, skin.dim(), false);
+                g.drawString(font, text, x + (CELL_W - font.width(text)) / 2, y + CELL_H - 9, skin.ink(), false);
             }
         }
         if (empty && !(drag != null && drag.moved)) {
             int ty = topPos + BOARD_Y + 30;
             for (FormattedCharSequence l : font.split(Component.translatable("gui.feedback.prep_counter.board.empty"), BOARD_W - 20)) {
-                g.drawString(font, l, leftPos + BOARD_X + (BOARD_W - font.width(l)) / 2, ty, skin.dim(), false);
+                g.drawString(font, l, leftPos + BOARD_X + (BOARD_W - font.width(l)) / 2, ty, 0xFF3A2612, false);
                 ty += 10;
             }
         }
+    }
+
+    // The counter's own look, code-drawn (art backlog: "Prep counter"): wood tones are subjects of this screen, not skin colours.
+    private static final int WOOD_TOP = 0xFF4F3822, WOOD_TOP_LINE = 0xFF402C1A, WOOD_TOP_HI = 0xFF5F442A, BOARD_WOOD = 0xFF9B7241,
+            BOARD_GRAIN = 0xFF8A6335, BOARD_EDGE = 0xFF4A3119, BOARD_HI = 0xFFB08653, RIM = 0xFFDDD6C0, RIM_SHADE = 0xFFB3AB93;
+
+    /** The worktop under board and zone, and on it the cutting board (a lighter slab with grain, a bevelled edge and a handle). */
+    private void worktop(GuiGraphics g) {
+        int sx = leftPos + SCENE_X, sy = topPos + SCENE_Y;
+        g.fill(sx, sy, sx + SCENE_W, sy + SCENE_H, WOOD_TOP);
+        for (int y = 9; y < SCENE_H; y += 10)
+            g.fill(sx, sy + y, sx + SCENE_W, sy + y + 1, WOOD_TOP_LINE);
+        for (int y = 0; y < SCENE_H; y += 10)
+            g.fill(sx, sy + y, sx + SCENE_W, sy + y + 1, WOOD_TOP_HI);
+        g.renderOutline(sx, sy, SCENE_W, SCENE_H, 0xFF2A1C10);
+        int bx = leftPos + BOARD_X + 1, by = topPos + BOARD_Y + 1, bw = BOARD_W - 2, bh = BOARD_H - 2;
+        g.fill(bx + 1, by + 2, bx + bw + 1, by + bh + 2, 0x60000000);
+        g.fill(bx, by, bx + bw, by + bh, BOARD_EDGE);
+        g.fill(bx + 1, by + 1, bx + bw - 1, by + bh - 1, BOARD_WOOD);
+        for (int y = 5; y < bh - 2; y += 7)
+            g.fill(bx + 2 + y % 5, by + y, bx + bw - 2 - y % 3 * 4, by + y + 1, BOARD_GRAIN);
+        g.fill(bx + 1, by + 1, bx + bw - 1, by + 2, BOARD_HI);
+        g.fill(bx + 1, by + 1, bx + 2, by + bh - 1, BOARD_HI);
     }
 
     /** A board piece: its item at twice the size, its count in the corner, and marks across it for how finely it is cut (a stand-in look). */
@@ -944,10 +1079,15 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     private void drawZone(GuiGraphics g, int mx, int my) {
-        skin.inset(g, leftPos + ZONE_X, topPos + ZONE_Y, ZONE_W, ZONE_H);
+        // A place a dish sits: a plate's rim round the dark well that holds the centre, the roles and the foods plated.
+        int zx = leftPos + ZONE_X, zy = topPos + ZONE_Y;
+        g.fill(zx + 1, zy + 2, zx + ZONE_W + 1, zy + ZONE_H + 2, 0x60000000);
+        g.fill(zx, zy, zx + ZONE_W, zy + ZONE_H, RIM);
+        g.renderOutline(zx + 1, zy + 1, ZONE_W - 2, ZONE_H - 2, RIM_SHADE);
+        skin.inset(g, zx + 4, zy + 4, ZONE_W - 8, ZONE_H - 8);
         var level = level();
         PartBenchMenu.Centre c = menu.centre(level);
-        boolean carrying = drag != null && drag.moved && !drag.tray;
+        boolean carrying = drag != null && drag.moved && (!drag.tray || c == PartBenchMenu.Centre.PART);
         if (carrying && overZone(mx, my) && !drag.roles.isEmpty())
             g.renderOutline(leftPos + ZONE_X + 1, topPos + ZONE_Y + 1, ZONE_W - 2, ZONE_H - 2, 0xA0000000 | skin.accent() & 0xFFFFFF);
         if (c == PartBenchMenu.Centre.STOCK) {
@@ -957,7 +1097,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             if (fan.isEmpty())
                 text(g, Component.translatable("gui.feedback.tool_table.list.nothing"), topPos + ZONE_Y + 8);
         } else if (c == PartBenchMenu.Centre.EMPTY) {
-            text(g, Component.translatable("gui.feedback.prep_counter.zone.empty"), topPos + ZONE_Y + 8);
+            text(g, Component.translatable("gui.feedback.prep_counter.zone.empty"), topPos + ZONE_Y + 62);
         } else if (c == PartBenchMenu.Centre.TOOL) {
             text(g, Component.translatable("gui.feedback.prep_counter.zone.made"), topPos + ZONE_Y + 44);
         } else if (c == PartBenchMenu.Centre.PART) {
@@ -992,7 +1132,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             if (in(mx, my, x, y, PLATE_W, PLATE_H) && !carrying)
                 skin.row(g, x + 1, y + 1, PLATE_W - 2, PLATE_H - 2, false, true);
             g.pose().pushPose();
-            g.pose().translate(x + 1, y + 1, 0);
+            g.pose().translate(x, y, 0);
             g.pose().scale(0.8125f, 0.8125f, 1f);
             g.renderItem(clean(s).copyWithCount(1), 0, 0);
             g.pose().popPose();
@@ -1011,7 +1151,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         skin.inset(g, leftPos + TRAY_X, topPos + TRAY_Y, TRAY_W, TRAY_H);
         for (int i = 0; i < TRAY_CELLS; i++) {
             int x = leftPos + TRAY_X + 3 + i * TRAY_DX, y = topPos + TRAY_Y + 3;
-            skin.slot(g, x, y);
+            if (!tray.isEmpty())
+                skin.slot(g, x, y);
             int t = trayScroll + i;
             if (t >= tray.size())
                 continue;
@@ -1051,7 +1192,6 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         g.pose().translate(0, 0, 300);
         g.drawString(font, title, titleLabelX, titleLabelY, skin.ink(), false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, skin.dim(), false);
-        GuiStyle.marquee(g, font, stripHint(), STRIP_X + 4 * (TOOL_W + TOOL_GAP) + 6, STRIP_Y + 4, 250 - (4 * (TOOL_W + TOOL_GAP) + 6), tool == Tool.NONE ? skin.dim() : skin.ink());
         g.pose().popPose();
     }
 
@@ -1071,6 +1211,11 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         partial = partialTick;
+        // While a drag is held the pointer is where the drag last saw it (the same place in play; it is what a held shot of the devtool draws).
+        if (drag != null && drag.moved) {
+            mouseX = (int) dragX;
+            mouseY = (int) dragY;
+        }
         super.render(g, mouseX, mouseY, partialTick);
         if (!settled()) {
             ToolCursor.release();
@@ -1096,6 +1241,9 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             if (tool.ordinal() == i + 1)
                 g.renderOutline(b.getX(), b.getY(), TOOL_W, TOOL_H, 0xFF000000 | skin.accent());
         }
+        // The hint, in absolute pixels: the marquee clips with a scissor, which ignores the pose.
+        int hintX = leftPos + STRIP_X + 4 * (TOOL_W + TOOL_GAP) + 6;
+        GuiStyle.marquee(g, font, stripHint(), hintX, topPos + STRIP_Y + 4, leftPos + SHEET_X - 6 - hintX, tool == Tool.NONE ? skin.dim() : skin.ink());
         g.pose().popPose();
         g.pose().pushPose();
         g.pose().translate(0, 0, 400);
@@ -1221,8 +1369,6 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             return Component.translatable("gui.feedback.tool_table.tip." + st.tip("centre"));
         if (i == PartBenchMenu.PLAN)
             return Component.translatable("gui.feedback.tool_table.tip." + st.tip("plan"));
-        if (i == PartBenchMenu.STOCK)
-            return Component.translatable("gui.feedback.tool_table.tip." + st.tip("stock"));
         if (i == PartBenchMenu.EXTRA + 1)
             return Component.translatable("gui.feedback.prep_counter.tip.card");
         return null;

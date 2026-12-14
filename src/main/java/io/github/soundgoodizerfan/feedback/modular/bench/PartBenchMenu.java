@@ -104,10 +104,13 @@ public class PartBenchMenu extends AbstractContainerMenu {
      * The Prep Table counter's buttons ({@link PrepCounter}), each a range of {@link #BTN_SPAN} ids so the chain in {@link #clickMenuButton}
      * can test them before the open-ended {@code id >= BTN_FILE} and nothing below can swallow them. The argument is {@code id - base}:
      * lay and lay-one {@code menuSlot * 8 + cell} (cell 7 = anywhere), return and plate the cell, take-back the plated food's index, shape-here
-     * the shape's index; serve takes none.
+     * the shape's index; serve takes none. To-zone (a tray stack dragged onto the container zone) takes {@code menuSlot * 2 + one}; lay-carried
+     * (the stack on the cursor onto the board) {@code cell + 8 * one}; zone-carried (the cursor's stack onto the zone) takes none; move-cell
+     * {@code from * 8 + to}.
      */
     public static final int BTN_SPAN = 10000, BTN_LAY = 200000, BTN_LAY_ONE = 210000, BTN_RETURN = 220000, BTN_PLATE = 230000, BTN_SERVE = 240000,
-            BTN_TAKE_BACK = 250000, BTN_SHAPE_HERE = 260000;
+            BTN_TAKE_BACK = 250000, BTN_SHAPE_HERE = 260000, BTN_TO_ZONE = 270000, BTN_LAY_CARRIED = 280000, BTN_ZONE_CARRIED = 290000,
+            BTN_MOVE_CELL = 300000;
 
     /** The bench: wide, a fan above and the inventory below; the tool slots in a column on the right. */
     public static final int W = 360, H = 272, INV_X = 99, INV_Y = 180;
@@ -239,8 +242,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         for (int i = 0; i < PartBenchBlockEntity.STOCK_SLOTS; i++) {
             final java.util.function.BooleanSupplier extra = i < MAX_EXTRA_SLOTS && !dish ? extraShown(i) : null;
             addSlot(new TableSlot(PartBenchBlockEntity.STOCK + i, i < MAX_EXTRA_SLOTS ? STOCK_X : -1000, STOCK_Y + i * (STOCK1_Y - STOCK_Y),
-                    i == 0 && dish ? () -> !trim() && !cutTab() && !blueprintTab()
-                            : extra != null ? () -> extra.getAsBoolean() && !scene : () -> false, 64, s -> true));
+                    extra != null ? () -> extra.getAsBoolean() && !scene : () -> false, 64, s -> true));
         }
         // The centre: stock, a part, a tool, or at the Prep Table a food or a dish.
         addSlot(new TableSlot(PartBenchBlockEntity.TOOL, CENTRE_X, CENTRE_Y, () -> !trim() && !repairTab() && !blueprintTab() && !scene, 64, s -> true));
@@ -712,9 +714,44 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** Which dish type is picked, kept inside the list. */
     public int typePicked(Level level) {
         var card = card();
-        if (card != null && dishTypes(level).contains(card.type()))
-            return dishTypes(level).indexOf(card.type());
-        return Math.max(0, Math.min(dishType.get(), dishTypes(level).size() - 1));
+        List<ResourceLocation> all = dishTypes(level);
+        if (card != null && all.contains(card.type()))
+            return all.indexOf(card.type());
+        int picked = Math.max(0, Math.min(dishType.get(), all.size() - 1));
+        // With a container in the centre the pick is one whose container socket takes it: if the stored pick does not, the first that does stands in.
+        if (dish && !all.isEmpty() && centre(level) == Centre.PART && !containerTakes(level, all.get(picked)))
+            for (int i = 0; i < all.size(); i++)
+                if (containerTakes(level, all.get(i)))
+                    return i;
+        return picked;
+    }
+
+    /** Whether dish type {@code type}'s container socket takes what is in the centre (true when it has no container socket or the centre is not a container). */
+    public boolean containerTakes(Level level, ResourceLocation type) {
+        GearType t = types(level).get(type);
+        GearType.Socket socket = t == null ? null : t.sockets().get("container");
+        ItemStack c = centreStack();
+        if (socket == null || c.isEmpty())
+            return true;
+        Optional<Material.Located> what = Material.find(ClientMaterials.on(level), c);
+        if (what.isEmpty())
+            return false;
+        return ModularAssembly.fillFor(socket, GearData.on(level), c, what.get(), true, false, new int[1]) != null;
+    }
+
+    /** The indexes into {@link #dishTypes} the picker may step through: with a container in the centre only the types it can start; a card names its own. */
+    public List<Integer> pickableTypes(Level level) {
+        List<ResourceLocation> all = dishTypes(level);
+        List<Integer> out = new ArrayList<>();
+        if (card() != null && all.contains(card().type())) {
+            out.add(all.indexOf(card().type()));
+            return out;
+        }
+        boolean held = dish && centre(level) == Centre.PART;
+        for (int i = 0; i < all.size(); i++)
+            if (!held || containerTakes(level, all.get(i)))
+                out.add(i);
+        return out;
     }
 
     /** What fitting infers from: the picked dish type alone at the Prep Table, else every type of the table. */
@@ -737,6 +774,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return List.of(centreStack());
     }
 
+    /** The stock slot beside the centre: what a part is shaped from to be fitted to a dish container. */
+    public List<ItemStack> side() {
+        return range(PartBenchBlockEntity.STOCK, 1);
+    }
+
     /** The piles of the picked shape's slots after the first (a lens, an edge), one stock slot each: containers {@code STOCK + 0..}, empty for a part of one material. */
     public List<ItemStack> extras() {
         return extras(player.level());
@@ -756,11 +798,6 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** How many stock slots, besides the centre's, the picked shape's part takes (its slots less the first). */
     public int extraSlots(Level level) {
         return dish || mode.get() != MODE_PART ? 0 : option(level).map(o -> Math.min(PartBenchBlockEntity.STOCK_SLOTS, o.choices().size())).orElse(0);
-    }
-
-    /** The stock slot beside the centre: what a part is shaped from to be fitted to a dish container. */
-    public List<ItemStack> side() {
-        return range(PartBenchBlockEntity.STOCK, 1);
     }
 
     private List<ItemStack> range(int from, int n) {
@@ -1233,7 +1270,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
             pick.set(n);
             forging = -1;
         } else if (id >= BTN_TYPE) {
-            if (!dish || id - BTN_TYPE >= dishTypes(level).size())
+            if (!dish || !pickableTypes(level).contains(id - BTN_TYPE))
                 return false;
             dishType.set(id - BTN_TYPE);
         } else if (id == BTN_WRITE_CARD && dish) {
@@ -1365,10 +1402,90 @@ public class PartBenchMenu extends AbstractContainerMenu {
             case 6 -> {
                 return shapeHere(server, arg);
             }
+            case 7 -> {
+                int s = arg / 2;
+                if (s < inv() || s >= slots.size() || !slots.get(s).mayPickup(server))
+                    return false;
+                Slot src = slots.get(s);
+                boolean done = toZone(server, src.getItem(), arg % 2 == 1);
+                if (done) {
+                    if (src.getItem().isEmpty())
+                        src.setByPlayer(ItemStack.EMPTY);
+                    else
+                        src.setChanged();
+                }
+                return done;
+            }
+            case 8 -> {
+                int cell = arg % 8;
+                if (cell != PrepCounter.ANYWHERE && !PrepCounter.isCell(cell))
+                    return false;
+                ItemStack carried = getCarried();
+                int moved = counter.layIn(carried, cell, arg / 8 == 1 ? 1 : Integer.MAX_VALUE);
+                if (moved <= 0)
+                    return false;
+                carried.shrink(moved);
+                if (carried.isEmpty())
+                    setCarried(ItemStack.EMPTY);
+                return true;
+            }
+            case 9 -> {
+                ItemStack carried = getCarried();
+                boolean done = toZone(server, carried, arg == 1);
+                if (done && carried.isEmpty())
+                    setCarried(ItemStack.EMPTY);
+                return done;
+            }
+            case 10 -> {
+                return counter.moveCell(arg / 8, arg % 8);
+            }
             default -> {
                 return false;
             }
         }
+    }
+
+    /**
+     * A stack dragged onto the container zone, from the inventory or the cursor ({@code from} is the live stack and is shrunk by what goes). With the
+     * centre empty it takes the stack (one item when {@code one}) if that is a container or stock a shape can be made of; with a container in the
+     * centre, one item of a food that fits is plated straight from it. Refused whole otherwise.
+     */
+    private boolean toZone(ServerPlayer server, ItemStack from, boolean one) {
+        Level level = server.level();
+        if (from.isEmpty() || trim() || blueprintTab())
+            return false;
+        Centre c = centre(level);
+        if (c == Centre.EMPTY) {
+            if (!canSeat(level, from))
+                return false;
+            int n = one ? 1 : Math.min(from.getCount(), from.getMaxStackSize());
+            table.setItem(PartBenchBlockEntity.TOOL, from.copyWithCount(n));
+            from.shrink(n);
+            return true;
+        }
+        if (c != Centre.PART || !hasHammer() || !PrepCounter.laysDown(level, from) || firstFree() < 0
+                || !attaches(from.copyWithCount(1), parts(), ClientMaterials.on(level), assemblyTypes(level)))
+            return false;
+        table.setItem(asmIndex(firstFree()), from.split(1));
+        return true;
+    }
+
+    /** Whether {@code stack} may start the container: a container part or a wrapper food, or stock a shape of the table can be made of. */
+    public boolean canSeat(Level level, ItemStack stack) {
+        if (stack.isEmpty())
+            return false;
+        if (stack.getItem() instanceof ModularPartItem && stack.has(FModular.FILL.get()))
+            return true;
+        Optional<Material.Located> what = Material.find(ClientMaterials.on(level), stack);
+        if (what.isEmpty() || DishBake.buildOf(stack) != null)
+            return false;
+        if (what.get().material().traits().contains(Material.Trait.WRAPPER))
+            return true;
+        java.util.Set<String> unlocked = unlocked(level);
+        for (PartBenchShaping.Option o : PartBenchShaping.options(shapes(level)))
+            if (!o.forged() && PartBenchShaping.takes(station, o, what.get()) && unlocked.contains(PartBenchShaping.key(o)))
+                return true;
+        return false;
     }
 
     /** One item of board cell {@code cell} onto the plate: fitted like {@link #fit}, but the dish is not made until serving. */
@@ -2160,7 +2277,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
             boolean plan = dish && isSeasoning(player.level(), held);
             if (trim() || repairTab() ? !moveItemStackTo(held, EXTRA, EXTRA + (repairTab() ? 2 : 3), false)
                     : !(plan && moveItemStackTo(held, PLAN, PLAN + 1, false))
-                    && !moveItemStackTo(held, TOOL, TOOL + 1, false) && !moveItemStackTo(held, STOCK, STOCK + (station.smiths() ? 2 : 1), false))
+                    && !moveItemStackTo(held, TOOL, TOOL + 1, false) && !(!dish && moveItemStackTo(held, STOCK, STOCK + (station.smiths() ? 2 : 1), false)))
                 return ItemStack.EMPTY;
         }
         if (held.isEmpty())
