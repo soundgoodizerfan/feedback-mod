@@ -32,7 +32,7 @@ import org.jetbrains.annotations.Nullable;
  * ({@link #claim}); a UUID already claimed by another loaded Computer (a creative pick, a copied block entity, a cloned item) makes the
  * later one fork to a new UUID with a copy of the files, never an alias. A placed store whose chunk is loaded and which no Computer has
  * claimed for a while is deleted: its block is gone however that happened (explosion, {@code /setblock}, a piston). A carried store (the
- * Computer is an item somewhere nothing can see) is never deleted automatically; only {@code /feedback computers} removes it.
+ * Computer is an item somewhere nothing can see) is never deleted automatically; only {@code /feedback set computers purge} removes it.
  * <p>
  * Design from CC: Tweaked (MPL-2.0, design only): an id-keyed external store with only the id in the block, the id carried on the item,
  * lazy allocation, one shared media abstraction. Rejected there: an integer counter and {@code ids.json}, directory-backed mounts, byte

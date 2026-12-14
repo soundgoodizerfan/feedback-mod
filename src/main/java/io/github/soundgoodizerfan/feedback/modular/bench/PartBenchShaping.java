@@ -404,7 +404,7 @@ public final class PartBenchShaping {
     }
 
     /** Whether a slot of a part takes this stuff in this form: a form it is cut from, the traits it needs, the kind it is limited to. */
-    private static boolean accepts(GearPart.Material slot, Material.Located l) {
+    public static boolean accepts(GearPart.Material slot, Material.Located l) {
         return FormShape.fitsAny(slot.takes(), l.form()) && MaterialNeeds.hasAll(l.material(), slot.needs())
                 && (slot.anyNeeds().isEmpty() || slot.anyNeeds().stream().anyMatch(n -> MaterialNeeds.hasAll(l.material(), List.of(n))))
                 && (slot.kinds().isEmpty() || l.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(slot.kinds()::contains).isPresent());
