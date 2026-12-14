@@ -268,7 +268,7 @@ public final class HaftedModel {
             List<BlockElement> elements = new ArrayList<>();
             for (HaftedLayers.Texel t : texels) {
                 int x = t.x() + PAD, y = t.y() + PAD, cx = t.x(), cy = t.y();
-                int tint = tintOf.applyAsInt(t.role());
+                int tint = t.ownColour() ? -1 : tintOf.applyAsInt(t.role());
                 String tex = Feedback.id("item/hafted/" + t.file()).toString();
                 // UV of this texel in its own sprite, pulled in a hair so nearest sampling never picks up the neighbour.
                 float u0 = t.ux() + 0.01f, v0 = t.uy() + 0.01f, u1 = u0 + 0.98f, v1 = v0 + 0.98f;

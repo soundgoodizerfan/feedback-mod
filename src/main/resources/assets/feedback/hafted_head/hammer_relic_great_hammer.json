@@ -1,0 +1,7 @@
+{
+  "texture": "item/hafted/solid/hammer_relic_great_hammer",
+  "size": [64, 64],
+  "boxes": [
+    {"from": [-5, -2, -3], "to": [5, 5, 3], "uv": [0, 0], "tint": false, "stretch": 2, "shift": -1}
+  ]
+}
