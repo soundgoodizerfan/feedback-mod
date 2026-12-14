@@ -3,5 +3,6 @@
   "to": "screw",
   "operation": "turn",
   "base": 1,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "screw_die"
 }

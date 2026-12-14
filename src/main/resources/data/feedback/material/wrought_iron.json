@@ -2,6 +2,9 @@
   "fastener": 2,
   "color": "#d0d0d0",
   "kind": "metal",
+  "traits": [
+    "die_stock"
+  ],
   "hardness": 10,
   "min_temperature": 900,
   "max_temperature": 1500,

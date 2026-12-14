@@ -3,5 +3,6 @@
   "to": "large_shot",
   "operation": "blow",
   "base": 4,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "large_shot_die"
 }

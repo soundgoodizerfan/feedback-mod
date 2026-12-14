@@ -3,5 +3,6 @@
   "to": "flechette",
   "operation": "blow",
   "base": 6,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "flechette_die"
 }

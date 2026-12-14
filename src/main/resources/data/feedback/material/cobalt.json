@@ -2,6 +2,9 @@
   "fastener": 4,
   "color": "#8d9ab5",
   "kind": "metal",
+  "traits": [
+    "die_stock"
+  ],
   "neutron": {
     "absorption": 0.5
   },

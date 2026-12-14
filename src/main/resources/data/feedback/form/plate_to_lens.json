@@ -3,5 +3,6 @@
   "to": "lens",
   "operation": "grind",
   "base": 0,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "lens_die"
 }

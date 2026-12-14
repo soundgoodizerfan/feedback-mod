@@ -2,6 +2,9 @@
   "fastener": 3,
   "color": "#c4c9cf",
   "kind": "metal",
+  "traits": [
+    "die_stock"
+  ],
   "hardness": 20,
   "density": 7.19,
   "thermal": {

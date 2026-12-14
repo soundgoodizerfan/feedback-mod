@@ -122,10 +122,12 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
     private final boolean madeOf;
     private final boolean cutsMotes;
     private final boolean carriesPart;
+    private final boolean sinksDie;
 
     public EngineeringRecipe(Either<ShapedRecipePattern, List<Ingredient>> grid, ItemStack result, List<Tool> tools, Fasteners.Need need,
                              String school, Optional<String> minigame, List<String> fitOrder, boolean carriesCircuit, boolean madeOf,
-                             boolean cutsMotes, boolean carriesPart) {
+                             boolean cutsMotes, boolean carriesPart, boolean sinksDie) {
+        this.sinksDie = sinksDie;
         this.carriesPart = carriesPart;
         this.carriesCircuit = carriesCircuit;
         this.madeOf = madeOf;
@@ -181,6 +183,38 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
      */
     public boolean cutsMotes() {
         return cutsMotes;
+    }
+
+    /**
+     * Whether the recipe sinks a die: the grid is exactly a blank (an ingot of a metal that holds an edge, {@code die_stock}) and a master piece
+     * of a form that has a die ({@code <form>_die}); the result is that die in the blank's metal, whatever the {@code result} and the key list
+     * (they are the example JEI shows). The master names the family, so a piece the player made names the die.
+     */
+    public boolean sinksDie() {
+        return sinksDie;
+    }
+
+    /** The die a blank and a master in the grid make, or empty: the blank's metal in the master's die form. */
+    private static ItemStack dieOf(EngineeringInput input) {
+        List<ItemStack> have = input.gridStacks();
+        if (have.size() != 2)
+            return ItemStack.EMPTY;
+        var materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
+        for (int blank = 0; blank < 2; blank++) {
+            var stock = io.github.soundgoodizerfan.feedback.process.Material.find(materials, have.get(blank));
+            var master = io.github.soundgoodizerfan.feedback.process.Material.find(materials, have.get(1 - blank));
+            if (stock.isEmpty() || master.isEmpty() || !stock.get().form().equals("ingot")
+                    || !stock.get().material().traits().contains(io.github.soundgoodizerfan.feedback.process.Material.Trait.DIE_STOCK))
+                continue;
+            String dieForm = master.get().form() + "_die";
+            if (!io.github.soundgoodizerfan.feedback.registry.FormItems.types().containsKey(dieForm))
+                continue;
+            var made = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(
+                    io.github.soundgoodizerfan.feedback.registry.FormItems.itemId(stock.get().id(), dieForm));
+            if (made.isPresent())
+                return new ItemStack(made.get());
+        }
+        return ItemStack.EMPTY;
     }
 
     /** The block in a grid of exactly one block item that can be cut into motes, or null. */
@@ -243,6 +277,8 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
     private boolean gridMatches(EngineeringInput input) {
         if (cutsMotes)
             return cuttable(input) != null;
+        if (sinksDie)
+            return !dieOf(input).isEmpty();
         if (grid.left().isPresent())
             return grid.left().get().matches(input.crafting());
         List<Ingredient> wanted = grid.right().orElseThrow();
@@ -309,6 +345,8 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
         ItemStack made = result.copy();
         if (cutsMotes)
             made = io.github.soundgoodizerfan.feedback.vehicle.micro.MoteItem.of(cuttable(input), result.getCount());
+        if (sinksDie)
+            made = dieOf(input);
         if (stock != null)
             made.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(),
                     io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(stock, "rod", 1));
@@ -383,7 +421,9 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
                 Codec.BOOL.optionalFieldOf("made_of", false).forGetter(r -> r.madeOf),
                 Codec.BOOL.optionalFieldOf("cuts_motes", false).forGetter(r -> r.cutsMotes),
                 // The result keeps the design and figures of the built part laid in the grid (a fitting made from a coil or motor).
-                Codec.BOOL.optionalFieldOf("carries_part", false).forGetter(r -> r.carriesPart)).apply(i, EngineeringRecipe::new))
+                Codec.BOOL.optionalFieldOf("carries_part", false).forGetter(r -> r.carriesPart),
+                // A blank and a master piece in the grid make a die of the master's form in the blank's metal (see sinksDie).
+                Codec.BOOL.optionalFieldOf("sinks_die", false).forGetter(r -> r.sinksDie)).apply(i, EngineeringRecipe::new))
                 .flatXmap(Serializer::checked, com.mojang.serialization.DataResult::success);
 
         /** A minigame's score sets the start condition, which only a modular result has: a plain item with a minigame is a data error, not a score that does nothing. */
@@ -417,7 +457,7 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
             String school = buf.readUtf();
             Optional<String> minigame = buf.readBoolean() ? Optional.of(buf.readUtf()) : Optional.empty();
             List<String> fitOrder = ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf);
-            return new EngineeringRecipe(grid, result, new ArrayList<>(tools), need, school, minigame, fitOrder, buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean());
+            return new EngineeringRecipe(grid, result, new ArrayList<>(tools), need, school, minigame, fitOrder, buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean());
         }
 
         private static void write(RegistryFriendlyByteBuf buf, EngineeringRecipe r) {
@@ -435,6 +475,7 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
             buf.writeBoolean(r.madeOf);
             buf.writeBoolean(r.cutsMotes);
             buf.writeBoolean(r.carriesPart);
+            buf.writeBoolean(r.sinksDie);
         }
     }
 }

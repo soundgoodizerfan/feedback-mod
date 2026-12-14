@@ -3,5 +3,6 @@
   "to": "swarf",
   "operation": "turn",
   "base": 0,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "swarf_die"
 }

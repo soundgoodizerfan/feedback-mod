@@ -4,6 +4,7 @@
   "kind": "metal",
   "tag": "iron",
   "traits": [
+    "die_stock",
     "alloy"
   ],
   "hardness": 20,

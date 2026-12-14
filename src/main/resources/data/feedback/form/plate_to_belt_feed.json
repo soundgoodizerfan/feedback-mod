@@ -3,5 +3,6 @@
   "to": "belt_feed",
   "operation": "roll",
   "base": 4,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "belt_feed_die"
 }

@@ -3,5 +3,6 @@
   "to": "sculk_jacket",
   "operation": "roll",
   "base": 4,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "sculk_jacket_die"
 }

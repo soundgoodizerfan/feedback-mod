@@ -2,6 +2,7 @@
   "color": "#4b4a4f",
   "kind": "metal",
   "traits": [
+    "die_stock",
     "alloy"
   ],
   "hardness": 177,

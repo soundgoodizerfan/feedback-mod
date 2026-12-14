@@ -3,5 +3,6 @@
   "to": "screw",
   "operation": "file",
   "base": 2,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "screw_die"
 }

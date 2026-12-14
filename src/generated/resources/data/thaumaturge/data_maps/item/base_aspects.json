@@ -9676,6 +9676,48 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:bronze_bayonet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_belt_feed_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_bipod_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_birdshot": [
       {
         "amount": 1,
@@ -9690,6 +9732,34 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bronze_birdshot_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_box_feed_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_bullet": [
       {
         "amount": 1,
@@ -9701,6 +9771,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_bullet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -9743,6 +9827,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_counterweight_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -9834,6 +9932,34 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:bronze_eddy_sleeve_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_fibre_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_fine_wire": [
       {
         "amount": 1,
@@ -9862,6 +9988,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bronze_flat_nose_bullet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_flechette": [
       {
         "amount": 1,
@@ -9876,6 +10016,34 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bronze_flechette_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_foam_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_foil": [
       {
         "amount": 1,
@@ -9887,6 +10055,34 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_foregrip_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_green_compact_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -9918,6 +10114,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bronze_gun_stock_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_hollow_point_bullet": [
       {
         "amount": 1,
@@ -9932,7 +10142,35 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bronze_hollow_point_bullet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_insulation_die": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -9960,6 +10198,34 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bronze_large_shot_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_lens_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_machine_bolt": [
       {
         "amount": 1,
@@ -9971,6 +10237,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_machine_bolt_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -10013,6 +10293,48 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_pointed_bullet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_receiver_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_resonance_weight_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -10100,6 +10422,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bronze_round_ball_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_scrap": [
       {
         "amount": 1,
@@ -10128,6 +10464,62 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bronze_screw_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_sculk_jacket_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_selector_switch_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_sight_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bronze_swage_block": [
       {
         "amount": 6,
@@ -10153,6 +10545,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_swarf_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -10910,6 +11316,48 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:cast_iron_bayonet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_belt_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_bipod_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_birdshot": [
       {
         "amount": 1,
@@ -10924,6 +11372,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cast_iron_birdshot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_box_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_bullet": [
       {
         "amount": 1,
@@ -10935,6 +11411,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -10977,6 +11467,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_counterweight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -11054,6 +11558,34 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:cast_iron_eddy_sleeve_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_fibre_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_flat_nose_bullet": [
       {
         "amount": 1,
@@ -11068,6 +11600,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cast_iron_flat_nose_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_flechette": [
       {
         "amount": 1,
@@ -11079,6 +11625,62 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_flechette_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_foam_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_foregrip_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_green_compact_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -11110,6 +11712,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cast_iron_gun_stock_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_hollow_point_bullet": [
       {
         "amount": 1,
@@ -11124,7 +11740,35 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cast_iron_hollow_point_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_insulation_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -11152,6 +11796,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cast_iron_large_shot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_lens_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_machine_bolt": [
       {
         "amount": 1,
@@ -11163,6 +11835,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_machine_bolt_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -11191,6 +11877,48 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_pointed_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_receiver_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_resonance_weight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -11264,6 +11992,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cast_iron_round_ball_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_screw": [
       {
         "amount": 1,
@@ -11275,6 +12017,62 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_screw_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_sculk_jacket_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_selector_switch_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_sight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -11303,6 +12101,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_iron_swarf_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -11938,6 +12750,48 @@
         "aspect": "thaumaturge:fabrico"
       }
     ],
+    "feedback:cermet_bayonet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_belt_feed_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_bipod_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_birdshot": [
       {
         "amount": 1,
@@ -11952,6 +12806,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cermet_birdshot_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_box_feed_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_bullet": [
       {
         "amount": 1,
@@ -11963,6 +12845,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -11991,6 +12887,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_counterweight_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -12064,6 +12974,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cermet_eddy_sleeve_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_fibre_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_flat_nose_bullet": [
       {
         "amount": 1,
@@ -12075,6 +13013,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_flat_nose_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -12092,6 +13044,48 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cermet_flechette_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_foam_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_foregrip_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_green_compact": [
       {
         "amount": 4,
@@ -12104,6 +13098,20 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:cermet_green_compact_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
       }
     ],
     "feedback:cermet_grip": [
@@ -12134,6 +13142,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cermet_gun_stock_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_hollow_point_bullet": [
       {
         "amount": 1,
@@ -12148,7 +13170,35 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cermet_hollow_point_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_insulation_die": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -12176,6 +13226,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cermet_large_shot_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_lens_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_machine_bolt": [
       {
         "amount": 1,
@@ -12187,6 +13265,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_machine_bolt_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -12232,6 +13324,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cermet_pointed_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_powder": [
       {
         "amount": 4,
@@ -12248,6 +13354,34 @@
       {
         "amount": 10,
         "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:cermet_receiver_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_resonance_weight_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
       }
     ],
     "feedback:cermet_rivet": [
@@ -12334,6 +13468,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cermet_round_ball_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_scrap": [
       {
         "amount": 1,
@@ -12362,6 +13510,62 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cermet_screw_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_sculk_jacket_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_selector_switch_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_sight_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cermet_swage_block": [
       {
         "amount": 4,
@@ -12387,6 +13591,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_swarf_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -12796,6 +14014,36 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_bayonet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_belt_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_bipod_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_birdshot": [
       {
         "amount": 1,
@@ -12806,6 +14054,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_birdshot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_box_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_bullet": [
       {
         "amount": 1,
@@ -12813,6 +14081,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -12843,6 +14121,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_counterweight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -12910,6 +14198,26 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:chromium_eddy_sleeve_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_fibre_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_fine_wire": [
       {
         "amount": 1,
@@ -12930,6 +14238,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_flat_nose_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_flechette": [
       {
         "amount": 1,
@@ -12940,6 +14258,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_flechette_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_foam_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_foil": [
       {
         "amount": 1,
@@ -12947,6 +14285,26 @@
       },
       {
         "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_foregrip_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_green_compact_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -12970,6 +14328,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_gun_stock_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_hollow_point_bullet": [
       {
         "amount": 1,
@@ -12980,7 +14348,27 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_hollow_point_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_insulation_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -13000,6 +14388,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_large_shot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_lens_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_machine_bolt": [
       {
         "amount": 1,
@@ -13007,6 +14415,16 @@
       },
       {
         "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_machine_bolt_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -13037,6 +14455,36 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_pointed_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_receiver_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_resonance_weight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -13100,6 +14548,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_round_ball_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_scrap": [
       {
         "amount": 1,
@@ -13120,6 +14578,46 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_screw_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_sculk_jacket_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_selector_switch_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_sight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_swage_block": [
       {
         "amount": 5,
@@ -13137,6 +14635,16 @@
       },
       {
         "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_swarf_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -13368,6 +14876,48 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:cobalt_bayonet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_belt_feed_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_bipod_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_birdshot": [
       {
         "amount": 1,
@@ -13382,6 +14932,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_birdshot_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_box_feed_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_bullet": [
       {
         "amount": 1,
@@ -13393,6 +14971,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_bullet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -13435,6 +15027,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_counterweight_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -13526,6 +15132,34 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:cobalt_eddy_sleeve_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_fibre_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_fine_wire": [
       {
         "amount": 1,
@@ -13554,6 +15188,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_flat_nose_bullet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_flechette": [
       {
         "amount": 1,
@@ -13568,6 +15216,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_flechette_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_foam_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_foil": [
       {
         "amount": 1,
@@ -13579,6 +15255,34 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_foregrip_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_green_compact_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -13610,6 +15314,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_gun_stock_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_hollow_point_bullet": [
       {
         "amount": 1,
@@ -13624,7 +15342,35 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_hollow_point_bullet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_insulation_die": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -13652,6 +15398,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_large_shot_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_lens_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_machine_bolt": [
       {
         "amount": 1,
@@ -13663,6 +15437,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_machine_bolt_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -13705,6 +15493,48 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_pointed_bullet_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_receiver_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_resonance_weight_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -13792,6 +15622,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_round_ball_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_scrap": [
       {
         "amount": 1,
@@ -13820,6 +15664,62 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_screw_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_sculk_jacket_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_selector_switch_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_sight_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_swage_block": [
       {
         "amount": 6,
@@ -13845,6 +15745,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_swarf_die": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -25358,6 +27272,48 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_steel_bayonet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_belt_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_bipod_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_steel_birdshot": [
       {
         "amount": 1,
@@ -25372,6 +27328,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_steel_birdshot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_box_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_steel_bullet": [
       {
         "amount": 1,
@@ -25383,6 +27367,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -25425,6 +27423,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_counterweight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -25502,6 +27514,34 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:hardened_steel_eddy_sleeve_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_fibre_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_steel_flat_nose_bullet": [
       {
         "amount": 1,
@@ -25513,6 +27553,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_flat_nose_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -25530,7 +27584,77 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_steel_flechette_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_foam_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_foregrip_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_green_compact_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_steel_grip": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_gun_stock_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -25558,7 +27682,35 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_steel_hollow_point_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_insulation_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -25586,6 +27738,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_steel_large_shot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_lens_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_steel_machine_bolt": [
       {
         "amount": 1,
@@ -25597,6 +27777,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_machine_bolt_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -25625,6 +27819,48 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_pointed_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_receiver_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_resonance_weight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -25698,6 +27934,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_steel_round_ball_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_steel_screw": [
       {
         "amount": 1,
@@ -25712,7 +27962,77 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_steel_screw_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_sculk_jacket_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_selector_switch_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_sight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_steel_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_swarf_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -33370,6 +35690,36 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_bayonet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_belt_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_bipod_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_birdshot": [
       {
         "amount": 1,
@@ -33380,6 +35730,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_birdshot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_box_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_bullet": [
       {
         "amount": 1,
@@ -33387,6 +35757,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -33417,6 +35797,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_counterweight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -33484,6 +35874,26 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:manganese_steel_eddy_sleeve_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_fibre_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_fine_wire": [
       {
         "amount": 1,
@@ -33504,6 +35914,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_flat_nose_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_flechette": [
       {
         "amount": 1,
@@ -33514,6 +35934,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_flechette_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_foam_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_foil": [
       {
         "amount": 1,
@@ -33521,6 +35961,26 @@
       },
       {
         "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_foregrip_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_green_compact_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -33544,6 +36004,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_gun_stock_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_hollow_point_bullet": [
       {
         "amount": 1,
@@ -33554,7 +36024,27 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_hollow_point_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_insulation_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -33574,6 +36064,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_large_shot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_lens_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_machine_bolt": [
       {
         "amount": 1,
@@ -33581,6 +36091,16 @@
       },
       {
         "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_machine_bolt_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -33611,6 +36131,36 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_pointed_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_receiver_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_resonance_weight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -33674,6 +36224,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_round_ball_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_scrap": [
       {
         "amount": 1,
@@ -33694,6 +36254,46 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_screw_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_sculk_jacket_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_selector_switch_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_sight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_swage_block": [
       {
         "amount": 5,
@@ -33711,6 +36311,16 @@
       },
       {
         "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_swarf_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -51360,6 +53970,36 @@
         "aspect": "thaumaturge:herba"
       }
     ],
+    "feedback:stainless_steel_bayonet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_belt_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_bipod_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_birdshot": [
       {
         "amount": 1,
@@ -51370,6 +54010,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_birdshot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_box_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_bullet": [
       {
         "amount": 1,
@@ -51377,6 +54037,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -51407,6 +54077,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_counterweight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -51474,6 +54154,26 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:stainless_steel_eddy_sleeve_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_fibre_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_fine_wire": [
       {
         "amount": 1,
@@ -51494,6 +54194,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_flat_nose_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_flechette": [
       {
         "amount": 1,
@@ -51504,6 +54214,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_flechette_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_foam_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_foil": [
       {
         "amount": 1,
@@ -51511,6 +54241,26 @@
       },
       {
         "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_foregrip_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_green_compact_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -51534,6 +54284,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_gun_stock_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_hollow_point_bullet": [
       {
         "amount": 1,
@@ -51544,7 +54304,27 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_hollow_point_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_insulation_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -51564,6 +54344,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_large_shot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_lens_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_machine_bolt": [
       {
         "amount": 1,
@@ -51571,6 +54371,16 @@
       },
       {
         "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_machine_bolt_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -51601,6 +54411,36 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_pointed_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_receiver_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_resonance_weight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -51664,6 +54504,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_round_ball_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_scrap": [
       {
         "amount": 1,
@@ -51684,6 +54534,46 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_screw_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_sculk_jacket_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_selector_switch_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_sight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_swage_block": [
       {
         "amount": 5,
@@ -51701,6 +54591,16 @@
       },
       {
         "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_swarf_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -51774,6 +54674,48 @@
         "aspect": "thaumaturge:herba"
       }
     ],
+    "feedback:steel_bayonet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_belt_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_bipod_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_birdshot": [
       {
         "amount": 1,
@@ -51785,6 +54727,34 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_birdshot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_box_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -51841,6 +54811,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_counterweight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -51932,6 +54916,34 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:steel_eddy_sleeve_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_fibre_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_fine_wire": [
       {
         "amount": 1,
@@ -51960,6 +54972,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_flat_nose_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_flechette": [
       {
         "amount": 1,
@@ -51974,6 +55000,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_flechette_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_foam_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_foil": [
       {
         "amount": 1,
@@ -51985,6 +55039,34 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_foregrip_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_green_compact_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -52016,6 +55098,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_gun_stock_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_hollow_point_bullet": [
       {
         "amount": 1,
@@ -52030,7 +55126,35 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_hollow_point_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_insulation_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -52058,6 +55182,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_large_shot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_lens_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_machine_bolt": [
       {
         "amount": 1,
@@ -52069,6 +55221,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_machine_bolt_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -52111,6 +55277,48 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_pointed_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_receiver_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_resonance_weight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -52198,6 +55406,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_round_ball_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_scrap": [
       {
         "amount": 1,
@@ -52226,6 +55448,62 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_screw_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_sculk_jacket_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_selector_switch_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_sight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_swage_block": [
       {
         "amount": 5,
@@ -52251,6 +55529,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_swarf_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -53282,6 +56574,48 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:tempered_steel_bayonet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_belt_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_bipod_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_birdshot": [
       {
         "amount": 1,
@@ -53293,6 +56627,48 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_birdshot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_box_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -53321,6 +56697,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_counterweight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -53412,6 +56802,34 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:tempered_steel_eddy_sleeve_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_fibre_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_flat_nose_bullet": [
       {
         "amount": 1,
@@ -53423,6 +56841,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_flat_nose_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -53440,7 +56872,77 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:tempered_steel_flechette_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_foam_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_foregrip_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_green_compact_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_ground_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_gun_stock_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -53468,7 +56970,35 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:tempered_steel_hollow_point_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_insulation_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -53496,6 +57026,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:tempered_steel_large_shot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_lens_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_machine_bolt": [
       {
         "amount": 1,
@@ -53507,6 +57065,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_machine_bolt_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -53549,6 +57121,48 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_pointed_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_receiver_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_resonance_weight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -53636,6 +57250,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:tempered_steel_round_ball_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_screw": [
       {
         "amount": 1,
@@ -53650,7 +57278,77 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:tempered_steel_screw_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_sculk_jacket_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_selector_switch_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_sight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tempered_steel_swarf_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -77166,6 +80864,36 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_bayonet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_belt_feed_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_bipod_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_birdshot": [
       {
         "amount": 1,
@@ -77173,6 +80901,26 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_birdshot_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_box_feed_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77186,6 +80934,46 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_bayonet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_belt_feed_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_bipod_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_birdshot": [
       {
         "amount": 1,
@@ -77196,6 +80984,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_birdshot_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_box_feed_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_bullet": [
       {
         "amount": 1,
@@ -77203,6 +81011,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77223,6 +81041,16 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_counterweight_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77290,6 +81118,26 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:titanium_carbide_eddy_sleeve_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_fibre_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_flat_nose_bullet": [
       {
         "amount": 1,
@@ -77300,6 +81148,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_flat_nose_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_flechette": [
       {
         "amount": 1,
@@ -77307,6 +81165,46 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_flechette_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_foam_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_foregrip_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_green_compact_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77330,6 +81228,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_gun_stock_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_hollow_point_bullet": [
       {
         "amount": 1,
@@ -77340,7 +81248,27 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_hollow_point_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_insulation_die": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -77360,6 +81288,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_large_shot_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_lens_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_machine_bolt": [
       {
         "amount": 1,
@@ -77367,6 +81315,16 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_machine_bolt_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77397,6 +81355,36 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_pointed_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_receiver_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_resonance_weight_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77460,6 +81448,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_round_ball_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_scrap": [
       {
         "amount": 1,
@@ -77480,6 +81478,46 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_screw_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_sculk_jacket_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_selector_switch_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_sight_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_swage_block": [
       {
         "amount": 4,
@@ -77497,6 +81535,16 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_swarf_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77547,6 +81595,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_counterweight_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77614,6 +81672,26 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:titanium_eddy_sleeve_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_fibre_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_fine_wire": [
       {
         "amount": 1,
@@ -77634,6 +81712,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_flat_nose_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_flechette": [
       {
         "amount": 1,
@@ -77644,6 +81732,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_flechette_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_foam_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_foil": [
       {
         "amount": 1,
@@ -77651,6 +81759,26 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_foregrip_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_green_compact_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77674,6 +81802,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_gun_stock_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_hollow_point_bullet": [
       {
         "amount": 1,
@@ -77684,7 +81822,27 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_hollow_point_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_insulation_die": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -77704,6 +81862,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_large_shot_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_lens_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_machine_bolt": [
       {
         "amount": 1,
@@ -77711,6 +81889,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_machine_bolt_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77741,6 +81929,36 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_pointed_bullet_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_receiver_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_resonance_weight_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77804,6 +82022,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_round_ball_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_scrap": [
       {
         "amount": 1,
@@ -77824,6 +82052,46 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_screw_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_sculk_jacket_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_selector_switch_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_sight_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_swage_block": [
       {
         "amount": 4,
@@ -77841,6 +82109,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_swarf_die": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -78436,6 +82714,48 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:tungsten_bayonet_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_belt_feed_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_bipod_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_birdshot": [
       {
         "amount": 1,
@@ -78447,6 +82767,34 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_birdshot_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_box_feed_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -78464,6 +82812,50 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_bullet_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_bayonet_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_belt_feed_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_bipod_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_birdshot": [
       {
         "amount": 1,
@@ -78474,6 +82866,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_birdshot_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_box_feed_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_bullet": [
       {
         "amount": 1,
@@ -78481,6 +82893,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_bullet_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -78501,6 +82923,16 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_counterweight_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -78554,6 +82986,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_eddy_sleeve_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_fibre_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_flat_nose_bullet": [
       {
         "amount": 1,
@@ -78564,6 +83016,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_flat_nose_bullet_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_flechette": [
       {
         "amount": 1,
@@ -78571,6 +83033,36 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_flechette_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_foam_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_foregrip_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -78586,6 +83078,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:tungsten_carbide_green_compact_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
       }
     ],
     "feedback:tungsten_carbide_grip": [
@@ -78608,6 +83110,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_gun_stock_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_hollow_point_bullet": [
       {
         "amount": 1,
@@ -78618,7 +83130,27 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_hollow_point_bullet_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_hoop": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_insulation_die": [
       {
         "amount": 8,
         "aspect": "thaumaturge:metallum"
@@ -78638,6 +83170,26 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_large_shot_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_lens_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_machine_bolt": [
       {
         "amount": 2,
@@ -78645,6 +83197,16 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_machine_bolt_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -78678,6 +83240,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_pointed_bullet_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_powder": [
       {
         "amount": 8,
@@ -78690,6 +83262,26 @@
       {
         "amount": 10,
         "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:tungsten_carbide_receiver_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_resonance_weight_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
       }
     ],
     "feedback:tungsten_carbide_rivet": [
@@ -78752,6 +83344,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_round_ball_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_scrap": [
       {
         "amount": 2,
@@ -78772,6 +83374,46 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_screw_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_sculk_jacket_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_selector_switch_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_sight_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_swage_block": [
       {
         "amount": 8,
@@ -78789,6 +83431,16 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_swarf_die": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -78851,6 +83503,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_counterweight_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -78942,6 +83608,34 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:tungsten_eddy_sleeve_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_fibre_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_fine_wire": [
       {
         "amount": 1,
@@ -78970,6 +83664,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_flat_nose_bullet_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_flechette": [
       {
         "amount": 1,
@@ -78984,6 +83692,34 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_flechette_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_foam_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_foil": [
       {
         "amount": 2,
@@ -78995,6 +83731,34 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_foregrip_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_green_compact_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -79026,6 +83790,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_gun_stock_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_hollow_point_bullet": [
       {
         "amount": 1,
@@ -79040,7 +83818,35 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_hollow_point_bullet_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_insulation_die": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -79068,6 +83874,34 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_large_shot_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_lens_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_machine_bolt": [
       {
         "amount": 2,
@@ -79079,6 +83913,20 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_machine_bolt_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -79121,6 +83969,48 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_pointed_bullet_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_receiver_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_resonance_weight_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -79208,6 +84098,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_round_ball_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_scrap": [
       {
         "amount": 2,
@@ -79236,6 +84140,62 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_screw_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_sculk_jacket_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_selector_switch_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_sight_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_swage_block": [
       {
         "amount": 10,
@@ -79261,6 +84221,20 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_swarf_die": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -83914,6 +88888,48 @@
         "aspect": "thaumaturge:machina"
       }
     ],
+    "feedback:wrought_iron_bayonet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_belt_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_bipod_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_birdshot": [
       {
         "amount": 1,
@@ -83928,6 +88944,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_birdshot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_box_feed_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_bullet": [
       {
         "amount": 1,
@@ -83939,6 +88983,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -83981,6 +89039,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_counterweight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -84072,6 +89144,34 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:wrought_iron_eddy_sleeve_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_fibre_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_fine_wire": [
       {
         "amount": 1,
@@ -84100,6 +89200,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_flat_nose_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_flechette": [
       {
         "amount": 1,
@@ -84114,6 +89228,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_flechette_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_foam_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_foil": [
       {
         "amount": 1,
@@ -84125,6 +89267,34 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_foregrip_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_green_compact_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -84156,6 +89326,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_gun_stock_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_hollow_point_bullet": [
       {
         "amount": 1,
@@ -84170,7 +89354,35 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_hollow_point_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_insulation_die": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -84198,6 +89410,34 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_large_shot_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_lens_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_machine_bolt": [
       {
         "amount": 1,
@@ -84209,6 +89449,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_machine_bolt_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -84251,6 +89505,48 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_pointed_bullet_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_receiver_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_resonance_weight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -84338,6 +89634,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_round_ball_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_scrap": [
       {
         "amount": 1,
@@ -84366,6 +89676,62 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_screw_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_sculk_jacket_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_selector_switch_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_sight_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_swage_block": [
       {
         "amount": 5,
@@ -84391,6 +89757,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_swarf_die": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],

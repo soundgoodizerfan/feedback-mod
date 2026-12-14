@@ -3,5 +3,6 @@
   "to": "box_feed",
   "operation": "roll",
   "base": 4,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "box_feed_die"
 }

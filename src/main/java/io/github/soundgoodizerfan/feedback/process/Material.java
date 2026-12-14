@@ -309,6 +309,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         GEMSTONE,
         /** Moulded into a tire (a rubber): a {@link FormType}'s {@code traits} list opens the {@code tire} form to it, whatever its kind; a hub carries one and rolls on its figures. */
         TIRE,
+        /** A metal that holds an edge under repeated blows (the steels, tungsten and its carbide, bronze, cast and wrought iron): a die form type's {@code traits} list opens its form to it and to nothing else ({@code Dies}). */
+        DIE_STOCK,
         ALLOY, FLAMMABLE, FIREPROOF, TRANSPARENT, LUMINOUS,
         /** Gives off light when hot enough to glow (every metal does; other materials opt in). */
         INCANDESCENT, FIBROUS, POROUS, STICKY,

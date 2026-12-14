@@ -3,5 +3,6 @@
   "to": "resonance_weight",
   "operation": "grind",
   "base": 4,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "resonance_weight_die"
 }

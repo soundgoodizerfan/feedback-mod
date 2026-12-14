@@ -3,5 +3,6 @@
   "to": "eddy_sleeve",
   "operation": "turn",
   "base": 4,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "eddy_sleeve_die"
 }

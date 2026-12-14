@@ -3,5 +3,6 @@
   "to": "fibre",
   "operation": "draw",
   "base": 6.4,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "fibre_die"
 }

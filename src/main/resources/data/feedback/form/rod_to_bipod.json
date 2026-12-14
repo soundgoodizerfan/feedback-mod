@@ -3,5 +3,6 @@
   "to": "bipod",
   "operation": "turn",
   "base": 4,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "bipod_die"
 }

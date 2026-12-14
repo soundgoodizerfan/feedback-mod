@@ -3,5 +3,6 @@
   "to": "bullet",
   "operation": "blow",
   "base": 4,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "bullet_die"
 }

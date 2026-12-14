@@ -3,5 +3,6 @@
   "to": "counterweight",
   "operation": "grind",
   "base": 6,
-  "slope": 0.5
+  "slope": 0.5,
+  "die": "counterweight_die"
 }
