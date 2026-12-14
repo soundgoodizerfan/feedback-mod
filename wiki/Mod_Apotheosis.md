@@ -52,7 +52,17 @@ Each rite comes at the lowest quality that holds the level, so a round trip does
 - Affixes, sockets and gems ride the item's primary part through take-apart and rebuild.
 - Apothic's smithing upgrades apply at Feedback's smithing bench, and its sized upgrade recipes that turn one tier into another are disabled.
 - Salvaging an affixed item returns rarity material only, and vanilla tools and armor have no salvage rows. A hammer blow on a gem gives gem dust at the Engineering Table.
-- Guns are a loot category, with three affixes (Nimble, Marksman's and Steady, giving movement speed, crit chance and knockback resistance on the holder) and one gem, the Gunsmith's, for crit chance. They change the holder, not the gun's figures.
+
+## Guns
+
+Guns are an Apotheosis loot category with their own affixes and gems.
+
+- **Stat affixes** change the gun or the shot: Hard-Hitting (arrow damage), Hot-Loaded (arrow velocity), Quick-Cycling (draw speed), Armor-Piercing, Lethal (crit damage), Hungry (life steal), Incendiary (fire damage), Frost-Jacketed (cold damage) and Big-Game (damage from the target's current health). Nimble, Marksman's and Steady change the holder's movement speed, crit chance and knockback resistance.
+- **Effect affixes** put an effect on a target a bullet hits: Wearying, Corrosive, Barbed, Rending and Blighted.
+- **Ability affixes**: Storm-Charged sends lightning damage to enemies near the one struck, and Executing kills an enemy under a share of its maximum health with a hit.
+- **Gems** for guns and bows: Gem of the Gunsmith, Gem of the Rifleman, Gem of Ballistics, Gem of the Slug, Gem of the Sabot, Gem of the Tracer, Gem of the Hollow Point and Gem of the Marksman. Their bonuses apply on bows, tools and armor as in Apotheosis.
+- Apothic arrow velocity scales a gun's muzzle speed, arrow damage scales each hit, and draw speed shortens the reload. Crit, pierce, life steal and the elemental damage attributes apply to a hit.
+- **Where they drop**: about 3 in 10 skeleton guns carry affixes. About 1 in 25 chests of the dungeon, mineshaft, desert pyramid, jungle temple, stronghold, bastion treasure, nether fortress, woodland mansion and ancient city kinds also holds one affixed early gun.
 
 ## Spawners and potions
 

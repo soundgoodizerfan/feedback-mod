@@ -504,6 +504,9 @@ public final class GunTuning {
 
     public static final int SKELETON_GUN_SPARE = 6;
 
+    /** With Apotheosis loaded, the chance a skeleton's gun carries affixes (their own gear conversion in loot is 35%; a gun is a find). Placeholder. */
+    public static final float SKELETON_GUN_AFFIX_CHANCE = 0.3f;
+
     public static final float SKELETON_GUN_STANCE = 2.5f;
 
     public static final float SKELETON_GUN_DROP_BLOCKS = 3f;

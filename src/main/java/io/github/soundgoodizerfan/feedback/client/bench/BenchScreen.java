@@ -19,7 +19,6 @@ import io.github.soundgoodizerfan.feedback.client.gui.FolderTabs;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.client.gui.SkinnedScreen;
-import io.github.soundgoodizerfan.feedback.client.minigame.PrepCutScreen;
 import io.github.soundgoodizerfan.feedback.client.minigame.PrepKneadScreen;
 import io.github.soundgoodizerfan.feedback.client.minigame.PrepPourScreen;
 
@@ -77,6 +76,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     private final ForgePanel forge;
     private final ShinglePanel shingle;
     private final StrikePanel strike;
+    private final PrepCutPanel prepCut;
     private final CutPanel cut;
     /** Why the hammer-out node is faint (empty when it is not), for its click. */
     private String workWhy = "";
@@ -124,6 +124,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         forge = st.has(Station.Panel.FORGE) ? new ForgePanel(this) : null;
         shingle = st.has(Station.Panel.FORGE) ? new ShinglePanel(this) : null;
         strike = st.has(Station.Panel.FORGE) ? new StrikePanel(this) : null;
+        prepCut = st.dishes() ? new PrepCutPanel(this) : null;
         cut = st == Station.WOODWORKING || st == Station.STONECUTTING ? new CutPanel(this) : null;
         blueprint = st.dishes() ? new RecipePanel(menu, skin) : null;
         axis = new AxisPanel(this, skin);
@@ -216,7 +217,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     private boolean busy() {
-        return forge != null && forge.busy() || shingle != null && shingle.busy() || strike != null && strike.busy() || cut != null && cut.busy();
+        return forge != null && forge.busy() || shingle != null && shingle.busy() || strike != null && strike.busy() || cut != null && cut.busy() || prepCut != null && prepCut.busy();
     }
 
     private Material.Kind stockKind() {
@@ -333,6 +334,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             strike.tick();
         if (cut != null)
             cut.tick();
+        if (prepCut != null)
+            prepCut.tick();
         seatInventory();
         if (nameBox != null) {
             boolean on = menu.repairTab();
@@ -708,7 +711,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         }
         skin.cue(GuiSkin.Cue.START, null, 1f);
         if (n.index == 0)
-            PrepCutScreen.open(this, menu);
+            prepCut.start();
         else if (n.index == 2)
             PrepKneadScreen.open(this, menu);
         else
@@ -727,7 +730,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             return true;
         if (drafting())
             return blueprint.mouseClicked(mx, my, button) || super.mouseClicked(mx, my, button);
-        if (forge != null && forge.click(mx, my, button) || shingle != null && shingle.click(mx, my, button) || strike != null && strike.click(mx, my, button) || cut != null && cut.click(mx, my, button))
+        if (forge != null && forge.click(mx, my, button) || shingle != null && shingle.click(mx, my, button) || strike != null && strike.click(mx, my, button) || cut != null && cut.click(mx, my, button) || prepCut != null && prepCut.click(mx, my, button))
             return true;
         if (axis.click(mx, my, button))
             return true;
@@ -800,7 +803,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     public boolean keyPressed(int key, int scan, int modifiers) {
         if (drafting())
             return blueprint.keyPressed(key, scan, modifiers) || super.keyPressed(key, scan, modifiers);
-        if (settled() && (forge != null && forge.key(key, scan, modifiers) || shingle != null && shingle.key(key, scan, modifiers) || strike != null && strike.key(key, scan, modifiers) || cut != null && cut.key(key, scan, modifiers)))
+        if (settled() && (forge != null && forge.key(key, scan, modifiers) || shingle != null && shingle.key(key, scan, modifiers) || strike != null && strike.key(key, scan, modifiers) || cut != null && cut.key(key, scan, modifiers) || prepCut != null && prepCut.key(key, scan, modifiers)))
             return true;
         if (searchable()) {
             if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_BACKSPACE && !search.isEmpty()) {
@@ -1155,6 +1158,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     @Override
     public void removed() {
         io.github.soundgoodizerfan.feedback.client.gui.ToolCursor.release();
+        if (prepCut != null)
+            prepCut.close();
         super.removed();
     }
 
@@ -1185,6 +1190,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             strike.overlay(g);
         if (cut != null && cut.busy())
             cut.overlay(g);
+        if (prepCut != null && prepCut.busy())
+            prepCut.overlay(g);
         if (shingle != null && shingle.busy())
             shingle.overlay(g);
         // A made part crosses from the stock to its slot on a short arc.

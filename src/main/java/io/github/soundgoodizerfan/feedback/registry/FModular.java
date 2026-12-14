@@ -113,6 +113,11 @@ public final class FModular {
             com.mojang.serialization.MapCodec<io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.Loot>> GUN_BLUEPRINT_LOOT =
             LOOT_MODIFIERS.register("gun_blueprint", () -> io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.Loot.CODEC);
 
+    /** Adds an Apotheosis-affixed early gun to a chest (Apotheosis loaded only; the modifier's conditions say which chests and how often). */
+    public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.loot.IGlobalLootModifier>,
+            com.mojang.serialization.MapCodec<io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.Cache>> AFFIXED_GUN_LOOT =
+            LOOT_MODIFIERS.register("affixed_gun", () -> io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.Cache.CODEC);
+
     /**
      * One item per kind of shaped part, any material ({@code process/MadeOf}). Which part a type's
      * role takes, and the shape it is laid in, is the type's data; the item has to exist first.
