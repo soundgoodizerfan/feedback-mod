@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.client.ClientSettings;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
+import io.github.soundgoodizerfan.feedback.modular.prep.PrepCounter;
 import io.github.soundgoodizerfan.feedback.modular.prep.PrepWork;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 import io.github.soundgoodizerfan.feedback.net.PrepareBeginPayload;
@@ -17,12 +18,10 @@ import io.github.soundgoodizerfan.feedback.net.PrepareFinishPayload;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -31,22 +30,19 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The Prep Table's cut, played in place on the bench's work area (it was its own screen): the food as a slab on a board, a knife that
- * follows the pointer. Left-click lays a cut, right-click lifts the nearest. The food's own figures change the stroke: fibre pulls a cut toward
- * the grain, fat lets the blade slide on, water makes it squirt and squish ({@link PrepWork#land}, the function the server grades with). Pieces
- * are drawn between the cuts, so an uneven cut looks uneven; there is no target and no number. Done sends the one packet at once and the grade is
- * known, but the board is covered with a cloth while the music of that grade plays, then lifted with the fanfare (click or Esc skips); Esc
- * before Done discards the cut and leaves the bench as it was.
+ * The Prep Table's cut, played in place over the counter's board and container zone: the piece as a slab, a knife that follows the pointer.
+ * Left-click lays a cut, right-click lifts the nearest. The food's own figures change the stroke: fibre pulls a cut toward the grain, fat lets
+ * the blade slide on, water makes it squirt and squish ({@link PrepWork#land}, the function the server grades with). Pieces are drawn between
+ * the cuts, so an uneven cut looks uneven; there is no target and no number, and the word names only how finely it is cut, never how evenly
+ * (the grade stays hidden while the piece lies on the board, {@code docs/specs/prep_counter_spec.md}). Done sends the one packet and a short
+ * flourish plays: no cloth, no music, no grade. Esc, or anything else that ends the play before Done, tells the server to let go of the piece.
  */
 final class PrepCutPanel implements WorkPanel {
 
-    private static final int BAR_W = 240, BAR_H = 24, ICON = 44, FLOURISH = 18, REVEAL_HOLD = 40, STROKE = 6, BTN_W = 80, BTN_H = 14;
-    private enum Phase { NONE, PLAY, JUDGE, REVEAL }
+    private static final int BAR_H = 20, ICON = 36, FLOURISH = 18, STROKE = 6, BTN_W = 70, BTN_H = 14;
+    private enum Phase { NONE, PLAY, REVEAL }
 
-    /** The cloth over the board while it is judged (screen-local colours: the cloth is the subject). */
-    private static final int CLOTH = 0xFFEADFC8, CLOTH_CHECK = 0x60B04040;
-
-    private final BenchScreen host;
+    private final PrepCounterScreen host;
     private final SceneFx fx = new SceneFx();
     private Phase phase = Phase.NONE;
     private ItemStack food = ItemStack.EMPTY;
@@ -55,15 +51,14 @@ final class PrepCutPanel implements WorkPanel {
     private PrepWork.Edge edge = PrepWork.Edge.PLAIN;
     /** Where each stroke was aimed (what the server is sent) and where it landed, in placing order; {@code sorted} is the landed ones in line order. */
     private final int[] aimed = new int[ModularTuning.CUT_MAX_MARKS], landed = new int[ModularTuning.CUT_MAX_MARKS], sorted = new int[ModularTuning.CUT_MAX_MARKS];
-    private int count, stroke, flourish, judge, ticks, revealTicks;
-    private SimpleSoundInstance bgm;
+    private int count, stroke, flourish, ticks, piece;
     private FoodCut cut = new FoodCut(0, FoodCut.EVEN);
-    private FoodCut wordFor;
+    private int wordFor = -1;
     private Component word;
     private List<FormattedCharSequence> hint = List.of();
     private int hintWidth = -1;
 
-    PrepCutPanel(BenchScreen host) {
+    PrepCutPanel(PrepCounterScreen host) {
         this.host = host;
     }
 
@@ -72,34 +67,43 @@ final class PrepCutPanel implements WorkPanel {
         return phase != Phase.NONE;
     }
 
-    /** Begin the cut of the food in the work slot and tell the server; false if it is not a food that can be cut. */
-    boolean start() {
+    /** The cell being cut while the panel is up, else -1. */
+    int piece() {
+        return phase == Phase.NONE ? -1 : piece;
+    }
+
+    /** Begin the cut of the piece on board cell {@code cell} and tell the server; false if it is not a food that can be cut. */
+    boolean start(int cell) {
         if (phase != Phase.NONE)
             return false;
         var menu = host.menu();
-        ItemStack stack = menu.work().copyWithCount(1);
+        ItemStack stack = menu.piece(cell).copyWithCount(1);
         Optional<Material.Located> what = Material.find(ClientMaterials.on(host.level()), stack);
-        if (what.isEmpty() || what.get().material().food().isEmpty())
+        if (what.isEmpty() || what.get().material().food().isEmpty() || !menu.preparable(host.level(), PrepCounter.KIND_CUT, cell))
             return false;
-        PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, 0, -1));
+        PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, PrepCounter.KIND_CUT, cell));
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: cut begins on cell {}", cell);
         food = stack;
+        piece = cell;
         figures = what.get().material().food().get();
         rgb = MaterialColors.of(what.get().id());
         edge = PrepWork.Edge.of(menu.hammer());
         count = 0;
         stroke = 0;
         ticks = 0;
-        revealTicks = 0;
         cut = new FoodCut(0, FoodCut.EVEN);
-        wordFor = null;
+        wordFor = -1;
         fx.clear();
         phase = Phase.PLAY;
         return true;
     }
 
-    /** The bench is closing: stop the music. */
+    /** The play ends without Done (Esc, the screen closing, the piece gone): the server is told to let go of the cell. */
     void close() {
-        stopMusic();
+        if (phase == Phase.PLAY) {
+            PacketDistributor.sendToServer(new PrepareBeginPayload(host.menu().containerId, PrepCounter.CANCEL, piece));
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: cut on cell {} cancelled", piece);
+        }
         phase = Phase.NONE;
     }
 
@@ -109,17 +113,18 @@ final class PrepCutPanel implements WorkPanel {
     private int sy() { return host.sceneY(); }
     private int sw() { return host.sceneW(); }
     private int sh() { return host.sceneH(); }
-    private int barX() { return sx() + (sw() - BAR_W) / 2; }
-    private int barY() { return sy() + 68; }
+    private int barW() { return sw() - 40; }
+    private int barX() { return sx() + (sw() - barW()) / 2; }
+    private int barY() { return sy() + 46; }
     private int boardX() { return barX() - 8; }
-    private int boardY() { return sy() + 6; }
-    private int boardW() { return BAR_W + 16; }
+    private int boardY() { return sy() + 2; }
+    private int boardW() { return barW() + 16; }
     private int boardH() { return barY() + BAR_H + 8 - boardY(); }
-    private int doneX() { return sx() + (sw() - BTN_W) / 2; }
-    private int doneY() { return sy() + sh() - BTN_H - 6; }
+    private int doneX() { return sx() + sw() - BTN_W - 10; }
+    private int doneY() { return sy() + sh() - BTN_H - 4; }
 
     private boolean overBar(double x, double y) {
-        return x >= barX() - 6 && x <= barX() + BAR_W + 6 && y >= barY() - 34 && y <= barY() + BAR_H + 8;
+        return x >= barX() - 6 && x <= barX() + barW() + 6 && y >= barY() - 34 && y <= barY() + BAR_H + 8;
     }
 
     private boolean overDone(double x, double y) {
@@ -127,11 +132,11 @@ final class PrepCutPanel implements WorkPanel {
     }
 
     private int aim(double x) {
-        return Mth.clamp(Math.round((float) (x - barX()) * PrepWork.LINE / BAR_W), 0, PrepWork.LINE);
+        return Mth.clamp(Math.round((float) (x - barX()) * PrepWork.LINE / barW()), 0, PrepWork.LINE);
     }
 
     private int at(int line) {
-        return barX() + line * BAR_W / PrepWork.LINE;
+        return barX() + line * barW() / PrepWork.LINE;
     }
 
     // --- play --------------------------------------------------------------------------------------
@@ -140,10 +145,6 @@ final class PrepCutPanel implements WorkPanel {
     public boolean click(double x, double y, int button) {
         if (phase == Phase.NONE)
             return false;
-        if (phase == Phase.JUDGE) {
-            reveal();
-            return true;
-        }
         if (phase != Phase.PLAY)
             return true;
         if (button == 0 && overDone(x, y)) {
@@ -198,72 +199,29 @@ final class PrepCutPanel implements WorkPanel {
         if (stroke > 0)
             stroke--;
         fx.tick();
-        if (phase == Phase.JUDGE && --judge <= 0)
-            reveal();
-        else if (phase == Phase.REVEAL) {
-            revealTicks++;
-            if (--flourish <= 0)
-                phase = Phase.NONE;
-        }
+        if (phase == Phase.REVEAL && --flourish <= 0)
+            phase = Phase.NONE;
     }
 
-    /**
-     * Done: the one packet goes now and the grade is known, but the player is not told yet. The music of that grade plays while the board is
-     * covered; a whole food (no cuts) has nothing to judge.
-     */
+    /** Done: the one packet goes now and a short flourish plays. Nothing is judged out loud here: the piece keeps its grade to itself. */
     private void finish() {
         List<Integer> marks = new ArrayList<>(count);
         for (int i = 0; i < count; i++)
             marks.add(aimed[i]);
-        PacketDistributor.sendToServer(new PrepareFinishPayload(host.menu().containerId, 0, marks, 0));
-        if (cut.level() == 0) {
-            phase = Phase.REVEAL;
-            flourish = FLOURISH;
-            GuiSkin.play(SoundEvents.WOOD_PLACE, 1.1f);
-            return;
-        }
-        phase = Phase.JUDGE;
-        judge = PrepWork.JUDGE_TICKS[cut.grade()];
-        bgm = SimpleSoundInstance.forUI(cut.grade() == FoodCut.EVEN ? FSounds.COOKING_BGM_GREAT.get()
-                : cut.grade() == FoodCut.MIXED ? FSounds.COOKING_BGM_SUCCESS.get() : FSounds.COOKING_BGM_FAIL.get(), 1f);
-        Minecraft.getInstance().getSoundManager().play(bgm);
-    }
-
-    /** The cloth comes off: the fanfare and the pieces' wobble. */
-    private void reveal() {
-        if (phase != Phase.JUDGE)
-            return;
+        PacketDistributor.sendToServer(new PrepareFinishPayload(host.menu().containerId, PrepCounter.KIND_CUT, marks, 0));
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: cut on cell {} finished with {} marks", piece, count);
         phase = Phase.REVEAL;
-        flourish = REVEAL_HOLD;
-        revealTicks = 0;
-        stopMusic();
-        GuiSkin.play(cut.grade() == FoodCut.RAGGED ? FSounds.COOKING_FANFARE_FAIL.get() : FSounds.COOKING_FANFARE_SUCCESS.get(), 1f);
-        if (cut.grade() == FoodCut.EVEN) {
-            GuiSkin.play(SoundEvents.AMETHYST_BLOCK_CHIME, 1.4f);
-            fx.burst(sx() + sw() / 2f, barY() - 20, 14, 2.4f, -Mth.HALF_PI, Mth.PI, 0.08f, 26, 2, 0xFFF0A0);
-        } else if (cut.grade() == FoodCut.RAGGED) {
-            GuiSkin.play(SoundEvents.WOOD_PLACE, 0.6f);
-            GuiSkin.play(SoundEvents.SLIME_BLOCK_FALL, 0.7f);
-        } else
-            GuiSkin.play(SoundEvents.WOOD_PLACE, 1.1f);
+        flourish = FLOURISH;
+        GuiSkin.play(SoundEvents.WOOD_PLACE, 1.1f);
     }
 
-    private void stopMusic() {
-        if (bgm != null)
-            Minecraft.getInstance().getSoundManager().stop(bgm);
-        bgm = null;
-    }
-
-    /** Esc while judging skips to the result, after the result it leaves, before Done it discards; always keeps the bench open. */
+    /** Esc before Done discards the cut and lets go of the piece; the counter stays open. */
     @Override
     public boolean key(int key, int scan, int modifiers) {
         if (phase == Phase.NONE)
             return false;
         if (key == InputConstants.KEY_ESCAPE) {
-            if (phase == Phase.JUDGE)
-                reveal();
-            else
-                close();
+            close();
             return true;
         }
         return true;
@@ -292,21 +250,18 @@ final class PrepCutPanel implements WorkPanel {
         skin.inset(g, sx, sy, sw, sh);
         skin.inset(g, boardX(), boardY(), boardW(), boardH());
         slab(g, partial);
-        if (cut != wordFor) {
-            wordFor = cut;
-            word = cut.level() == 0 ? Component.translatable("prep.feedback.cut.whole") : PartBenchMenu.cutName(cut);
+        if (cut.level() != wordFor) {
+            wordFor = cut.level();
+            word = Component.translatable("prep.feedback.cut.level." + cut.level());
         }
-        if (phase != Phase.JUDGE)
-            g.drawString(font, word, sx + sw - 8 - font.width(word), sy + 8, cut.level() > 0 && cut.grade() == FoodCut.RAGGED ? skin.warn() : skin.accent(), false);
-        cloth(g, partial);
-        plating(g, partial);
+        g.drawString(font, word, boardX() + boardW() - 6 - font.width(word), boardY() + 6, skin.accent(), false);
         fx.draw(g, partial);
         if (phase == Phase.PLAY) {
             if (hintWidth != sw) {
                 hintWidth = sw;
-                hint = font.split(Component.translatable("gui.feedback.prep_cut.hint"), sw - 24);
+                hint = font.split(Component.translatable("gui.feedback.prep_cut.hint"), doneX() - sx - 22);
             }
-            int hy = barY() + BAR_H + 14;
+            int hy = barY() + BAR_H + 10;
             for (var l : hint) {
                 g.drawString(font, l, sx + 12, hy, skin.dim(), false);
                 hy += 9;
@@ -327,50 +282,9 @@ final class PrepCutPanel implements WorkPanel {
         return new double[] {x, y};
     }
 
-    /** The plating: when the cloth is off the room dims to one lamp over the board, warm and steady for a good cut, a flickering weak one for a ragged cut. */
-    private void plating(GuiGraphics g, float partial) {
-        if (phase != Phase.REVEAL || ClientSettings.reduceMotion())
-            return;
-        float ease = Mth.clamp((revealTicks + partial) / 8f, 0f, 1f);
-        int bx = boardX(), by = boardY(), bw = boardW(), bh = boardH();
-        float lamp = cut.grade() == FoodCut.RAGGED ? 0.45f + 0.25f * Mth.sin((ticks + partial) * 1.7f) : cut.grade() == FoodCut.EVEN ? 1f : 0.75f;
-        int dark = (int) (0x70 * ease) << 24;
-        int sx = sx(), sy = sy(), sw = sw(), sh = sh();
-        g.fill(sx, sy, sx + sw, by, dark);
-        g.fill(sx, by + bh, sx + sw, sy + sh, dark);
-        g.fill(sx, by, bx, by + bh, dark);
-        g.fill(bx + bw, by, sx + sw, by + bh, dark);
-        g.fillGradient(bx, by, bx + bw, by + bh / 2, (int) (0x38 * ease * lamp) << 24 | 0xFFD890, 0x00FFD890);
-    }
-
-    /** The cloth over the board while it is judged, bulging with the music, then whipped off upward as the result is shown. */
-    private void cloth(GuiGraphics g, float partial) {
-        if (phase == Phase.PLAY)
-            return;
-        var font = host.font();
-        int x0 = boardX(), y0 = boardY(), w = boardW(), h = boardH();
-        int lift = phase == Phase.REVEAL ? (REVEAL_HOLD - flourish) * 8 : 0;
-        if (lift >= h)
-            return;
-        int bulge = phase == Phase.JUDGE ? Math.round(Mth.sin((ticks + partial) * 0.7f) * (1f + (1f - judge / (float) PrepWork.JUDGE_TICKS[cut.grade()]) * 2f)) : 0;
-        int top = y0 - lift;
-        g.enableScissor(x0, y0, x0 + w, y0 + h);
-        g.fill(x0 + bulge, top, x0 + w + bulge, top + h, CLOTH);
-        for (int x = 0; x < w; x += 16)
-            g.fill(x0 + bulge + x, top, x0 + bulge + x + 8, top + h, CLOTH_CHECK);
-        for (int y = 0; y < h; y += 16)
-            g.fill(x0 + bulge, top + y, x0 + bulge + w, top + y + 8, CLOTH_CHECK);
-        if (phase == Phase.JUDGE) {
-            Component wait = Component.translatable("gui.feedback.prep_pour.judging");
-            g.fill(x0 + w / 2 - font.width(wait) / 2 - 4 + bulge, top + h / 2 - 7, x0 + w / 2 + font.width(wait) / 2 + 4 + bulge, top + h / 2 + 7, CLOTH);
-            g.drawString(font, wait, x0 + w / 2 - font.width(wait) / 2 + bulge, top + h / 2 - 4, host.skin.ink(), false);
-        }
-        g.disableScissor();
-    }
-
     /** The big icon and the bar, each cut into the pieces the cuts make. */
     private void slab(GuiGraphics g, float partial) {
-        int pieces = count + 1, iconX = sx() + (sw() - ICON) / 2, iconY = sy() + 12, barY = barY();
+        int pieces = count + 1, iconX = sx() + (sw() - ICON) / 2, iconY = sy() + 6, barY = barY();
         int body = 0xFF000000 | rgb, edgeC = 0xFF000000 | lerp(rgb, 0, 0.45f), shine = 0xFF000000 | lerp(rgb, 0xFFFFFF, 0.35f);
         if (figures.fibre() > 0.05f) {
             int grain = (int) (figures.fibre() * 0x50) << 24 | 0xFFFFFF;
@@ -393,7 +307,7 @@ final class PrepCutPanel implements WorkPanel {
             g.pose().translate(Math.round(dx), dy, 0);
             g.pose().translate(iconX, iconY, 0);
             g.pose().scale(ICON / 16f, ICON / 16f, 1f);
-            g.renderItem(food, 0, 0);
+            g.renderItem(PrepCounterScreen.clean(food), 0, 0);
             g.pose().popPose();
             g.disableScissor();
         }
@@ -405,13 +319,13 @@ final class PrepCutPanel implements WorkPanel {
     private void knife(GuiGraphics g, int mouseX, float partial) {
         var skin = host.skin;
         int barY = barY();
-        int x = Mth.clamp(mouseX, barX(), barX() + BAR_W);
+        int x = Mth.clamp(mouseX, barX(), barX() + barW());
         if (count < ModularTuning.CUT_MAX_MARKS) {
             int ghost = at(PrepWork.land(aim(x), figures, edge));
             g.fill(ghost, barY - 1, ghost + 1, barY + BAR_H + 1, skin.dim());
         }
         float p = stroke > 0 ? Mth.sin(Mth.PI * (1f - (stroke - partial) / STROKE)) : 0f;
-        int tip = barY - 26 + Math.round(p * 28f);
+        int tip = barY - 20 + Math.round(p * 22f);
         g.fill(x - 1, tip - 22, x + 2, tip, skin.ink());
         g.fill(x - 1, tip - 22, x, tip, skin.accent());
         g.fill(x - 4, tip - 31, x + 5, tip - 22, skin.dim());

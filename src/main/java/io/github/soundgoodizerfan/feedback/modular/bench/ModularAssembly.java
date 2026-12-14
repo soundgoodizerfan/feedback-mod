@@ -523,6 +523,53 @@ public final class ModularAssembly {
         return out;
     }
 
+    /**
+     * The sockets (by name) of the dish types that {@code dragged} could fill while the foods already in {@code slots} stay on their own sockets:
+     * the roles a dragged piece can go to. Built on the same search as {@link #candidates}: a type counts for a socket when a distinct socket
+     * can still be found for every other stack once the dragged piece has taken that one. Empty when the piece is not a food of the table or
+     * fits no type. The finish socket is never offered (it is poured on after).
+     */
+    public static java.util.Set<String> rolesFor(List<ItemStack> slots, ItemStack dragged, Map<ResourceLocation, Material> materials, GearData data,
+                                                 Map<ResourceLocation, GearType> types) {
+        Optional<Material.Located> held = Material.find(materials, dragged);
+        if (dragged.isEmpty() || held.isEmpty())
+            return java.util.Set.of();
+        List<ItemStack> stacks = new ArrayList<>();
+        List<Material.Located> what = new ArrayList<>();
+        for (ItemStack s : slots)
+            if (!s.isEmpty()) {
+                Optional<Material.Located> l = Material.find(materials, s);
+                if (l.isEmpty())
+                    return java.util.Set.of();
+                stacks.add(s);
+                what.add(l.get());
+            }
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        types.forEach((id, type) -> {
+            String finish = DishBake.finish(type);
+            type.sockets().forEach((name, socket) -> {
+                if (name.equals(finish) || out.contains(name) || fillFor(socket, data, dragged, held.get(), true, false, new int[1]) == null)
+                    return;
+                List<GearType.Socket> open = new ArrayList<>();
+                boolean taken = false;
+                for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
+                    if (e.getKey().equals(finish))
+                        continue;
+                    for (int i = 0; i < e.getValue().max(); i++) {
+                        if (!taken && e.getKey().equals(name)) {
+                            taken = true;
+                            continue;
+                        }
+                        open.add(e.getValue());
+                    }
+                }
+                if (taken && reaches(open, data, stacks, what, 0))
+                    out.add(name);
+            });
+        });
+        return out;
+    }
+
     private static boolean reaches(List<GearType.Socket> open, GearData data, List<ItemStack> stacks, List<Material.Located> what, int i) {
         if (i == stacks.size())
             return true;

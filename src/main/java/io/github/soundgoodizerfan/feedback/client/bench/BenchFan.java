@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
 final class BenchFan {
 
     /** What a node does when it is clicked. */
-    enum Kind { SHAPE, CUT, BREAK, FITTED, HELD, BUILD, PREP, HUB, FILE, WORK }
+    enum Kind { SHAPE, CUT, BREAK, BUILD, HUB, FILE, WORK }
 
     /**
      * One node. {@code group} picks the ring it lies on; {@code action} is the menu button it presses (or the screen's own code for
@@ -39,6 +39,8 @@ final class BenchFan {
         final int action, group, index;
         /** Drawn faint: the stock cannot do it yet. A click says so. */
         boolean faint;
+        /** Struck out: crossed through as well as faint (a choice that cannot be made at all here). */
+        boolean struck;
         /** The shape is played as a rhythm: an ember rim. */
         boolean forged;
         /** The role or hub chosen. */
@@ -323,7 +325,7 @@ final class BenchFan {
             g.pose().translate(px, py, 20);
             g.pose().scale(z * (hot ? 1.1f : 1f), z * (hot ? 1.1f : 1f), 1f);
             g.renderItem(n.icon, -8, -8);
-            if (n.icon.getCount() > 1 && n.kind != Kind.HELD)
+            if (n.icon.getCount() > 1)
                 g.renderItemDecorations(font, n.icon, -8, -8);
             g.pose().popPose();
             // dim and faint darken the item as well as the orb
@@ -342,6 +344,12 @@ final class BenchFan {
             String c = Integer.toString(n.kids.size());
             GuiStyle.disc(g, px + r - 1, py - r + 1, 5, 0xFF000000 | accent & 0xFFFFFF);
             g.drawString(font, c, px + r - 1 - font.width(c) / 2, py - r - 2, 0xFF05070C, false);
+        }
+        if (n.struck) {
+            // A line through the orb, corner to corner: the node is on the wheel but cannot be taken.
+            int d = Math.max(3, Math.round(r * 0.7f));
+            for (int k = -d; k <= d; k++)
+                g.fill(px + k, py + k, px + k + 1, py + k + 2, a(0xE0 * Mth.clamp(dim, 0.4f, 1f)) | skin.warn() & 0xFFFFFF);
         }
         if (n.wear >= 0f && n.wear > 0.02f) {
             int bw = Math.max(8, r * 2 - 2);

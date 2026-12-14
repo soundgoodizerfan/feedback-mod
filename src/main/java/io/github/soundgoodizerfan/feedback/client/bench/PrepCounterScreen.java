@@ -1,0 +1,1239 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.client.bench;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.client.gui.FolderTabs;
+import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
+import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
+import io.github.soundgoodizerfan.feedback.client.gui.SkinnedScreen;
+import io.github.soundgoodizerfan.feedback.client.gui.ToolCursor;
+import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
+import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
+import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
+import io.github.soundgoodizerfan.feedback.modular.bench.Station;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.modular.prep.PrepCounter;
+import io.github.soundgoodizerfan.feedback.modular.prep.PrepTableBlockEntity;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
+import io.github.soundgoodizerfan.feedback.process.FoodKnead;
+import io.github.soundgoodizerfan.feedback.process.Material;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/**
+ * The Prep Table's counter ({@code docs/specs/prep_counter_spec.md}, section 1): one hands-on screen in the blueprint table's family. A tool strip
+ * (the knife, hands, ladle and pinch) turns the pointer into the tool; the board holds up to six pieces of food, laid there by dragging from the
+ * tray of foods the player carries; a container zone holds the centre slot, the foods plated to it and the roles they fill; a serve plaque
+ * lights when the plate makes a dish; and a live sheet beside the counter says, in words, what the dish is so far. The server decides every move
+ * ({@link PrepCounter}, by menu buttons); the screen sends intents and draws what the menu holds.
+ *
+ * <p>While a piece lies on the board its grade stays hidden: the board, the sheet and the piece's tooltip say how finely it is cut and that it
+ * was kneaded, never how well. The grade comes out when the piece goes back to the inventory (the server says it then) or when the dish is served
+ * ({@link PrepReveal}).
+ *
+ * <p>Input: the pointer drags pieces while no tool is held (left drag moves a stack, right drag one item). A drag lives only between a press
+ * and its release, on this screen, with a snapshot of its source; a resize, a tab change, a close, the cursor picking something up or the
+ * source changing cancels it, so nothing is ever left half-moved. Esc puts down a tool, before it closes anything.
+ */
+public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
+
+    // The layout, in panel pixels (the panel is PartBenchMenu.W x H = 360 x 272). docs/gui/gui_bench.md has the table.
+    static final int STRIP_X = 8, STRIP_Y = 16, TOOL_W = 24, TOOL_H = 16, TOOL_GAP = 2;
+    static final int BOARD_X = 8, BOARD_Y = 36, BOARD_W = 152, BOARD_H = 100;
+    static final int CELL_X = 3, CELL_Y = 4, CELL_W = 46, CELL_H = 44, CELL_DX = 50, CELL_DY = 48, COLS = 3;
+    static final int ZONE_X = 166, ZONE_Y = 36, ZONE_W = 92, ZONE_H = 100;
+    static final int TYPE_X = 170, TYPE_Y = 40, TYPE_W = 84, TYPE_H = 14;
+    static final int CENTRE_X = 204, CENTRE_PART_Y = 58, CENTRE_STOCK_Y = 78;
+    static final int ROLE_X = 168, ROLE_Y = 78, ROLE_W = 88, ROLE_H = 12, MAX_ROLES = 3;
+    static final int PLATE_X = 167, PLATE_Y = 118, PLATE_W = 15, PLATE_H = 15;
+    static final int SHEET_X = 264, SHEET_Y = 16, SHEET_W = 88, SHEET_H = 112, SHEET_ROWS = 10;
+    static final int TRAY_X = 8, TRAY_Y = 144, TRAY_W = 240, TRAY_H = 22, TRAY_CELLS = 13, TRAY_DX = 18;
+    static final int SLOT_Y = 142, KNIFE_X = 264, SEASON_X = 286, CARD_X = 308, SIDE_X = 330;
+    static final int SERVE_X = 8, SERVE_Y = 196, SERVE_W = 84, SERVE_H = 20;
+    /** The play area the cut takes over: the board and the container zone together (below the strip). */
+    static final int SCENE_X = 8, SCENE_Y = 36, SCENE_W = 250, SCENE_H = 100;
+
+    private enum Tool { NONE, KNIFE, HANDS, LADLE, PINCH }
+
+    /** A drag in flight: from a tray food (menu slot {@code from}) or a board piece (cell {@code from}). */
+    private static final class Drag {
+        final boolean tray;
+        final int from, button;
+        final boolean one;
+        final ItemStack shown, snapshot;
+        /** For a piece: the roles it could fill on the plate (empty when none, or when there is no container). */
+        final Set<String> roles;
+        boolean moved;
+
+        Drag(boolean tray, int from, int button, ItemStack shown, ItemStack snapshot, Set<String> roles) {
+            this.tray = tray;
+            this.from = from;
+            this.button = button;
+            this.one = tray && button == 1;
+            this.shown = shown;
+            this.snapshot = snapshot;
+            this.roles = roles;
+        }
+    }
+
+    /** One row of the container zone: a role of the picked dish type, how many foods fill it, and how many it takes. */
+    private record Role(String name, GearType.Socket socket, int filled) { }
+
+    private final Station st = Station.PREP;
+    private final PrepCutPanel cut = new PrepCutPanel(this);
+    private final PrepReveal reveal = new PrepReveal();
+    private final RecipePanel blueprint;
+    private final BenchFan fan = new BenchFan();
+    private final Button[] toolButtons = new Button[4];
+    private Button serveButton, printButton, cardButton;
+    private AbstractWidget typePicker;
+    private float partial;
+
+    private Tool tool = Tool.NONE;
+    private Drag drag;
+    private double dragX, dragY;
+    private int lastTab = -1;
+
+    // What the screen has worked out from the menu, rebuilt when the contents change.
+    private int readKey = Integer.MIN_VALUE;
+    private List<Integer> tray = List.of();
+    private int trayScroll;
+    private List<Role> roles = List.of();
+    private List<Component> missing = List.of();
+    private List<FormattedCharSequence> sheet = List.of();
+    private int[] sheetColours = new int[0];
+    private int sheetScroll;
+    private List<PartBenchShaping.Option> options = List.of();
+    private final Map<Integer, Component> whyNot = new java.util.HashMap<>();
+
+    // Serving: the plate as it was when Serve was pressed (the server empties it), and the dish count that tells the reveal to play.
+    private List<ItemStack> platedAtServe = List.of();
+    private int servePendingTicks, lastServed;
+
+    private float shakeAt = Float.NEGATIVE_INFINITY;
+    private Slot centre;
+
+    public PrepCounterScreen(PartBenchMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title, GuiSkin.valueOf(Station.PREP.skin()));
+        imageWidth = PartBenchMenu.W;
+        imageHeight = PartBenchMenu.H;
+        titleLabelX = 10;
+        titleLabelY = 5;
+        inventoryLabelX = PartBenchMenu.INV_X;
+        inventoryLabelY = PartBenchMenu.INV_Y - 11;
+        blueprint = new RecipePanel(menu, skin);
+        lastServed = menu.served();
+    }
+
+    // What the cut panel may ask of the screen.
+    PartBenchMenu menu() {
+        return menu;
+    }
+
+    net.minecraft.client.gui.Font font() {
+        return font;
+    }
+
+    float partial() {
+        return partial;
+    }
+
+    net.minecraft.world.level.Level level() {
+        return Minecraft.getInstance().level;
+    }
+
+    int sceneX() {
+        return leftPos + SCENE_X;
+    }
+
+    int sceneY() {
+        return topPos + SCENE_Y;
+    }
+
+    int sceneW() {
+        return SCENE_W;
+    }
+
+    int sceneH() {
+        return SCENE_H;
+    }
+
+    private void press(int id) {
+        if (Minecraft.getInstance().gameMode != null)
+            Minecraft.getInstance().gameMode.handleInventoryButtonClick(menu.containerId, id);
+    }
+
+    /** The piece as the counter draws it and names it: no stamped name and no work components, so neither can give a grade away. */
+    static ItemStack clean(ItemStack stack) {
+        ItemStack c = stack.copyWithCount(Math.max(1, stack.getCount()));
+        c.remove(DataComponents.ITEM_NAME);
+        c.remove(FDataComponents.FOOD_CUT.get());
+        c.remove(FDataComponents.FOOD_KNEAD.get());
+        return c;
+    }
+
+    // --- set up ------------------------------------------------------------------------------
+
+    @Override
+    protected void init() {
+        super.init();
+        // A resize rebuilds everything: nothing in flight survives it (the server is told to let go of a cut).
+        cancelDrag();
+        cut.close();
+        folderTabs(st.tabs().stream().map(t -> new FolderTabs.Def(Component.translatable(t.key()))).toList(), menu::tab,
+                i -> press(PartBenchMenu.BTN_TAB + i));
+        Tool[] order = {Tool.KNIFE, Tool.HANDS, Tool.LADLE, Tool.PINCH};
+        for (int i = 0; i < order.length; i++) {
+            Tool t = order[i];
+            toolButtons[i] = addRenderableWidget(GuiStyle.button(skin, Component.empty(), b -> pickTool(t),
+                    leftPos + STRIP_X + i * (TOOL_W + TOOL_GAP), topPos + STRIP_Y, TOOL_W, TOOL_H));
+        }
+        serveButton = addRenderableWidget(GuiStyle.primary(skin, Component.translatable("gui.feedback.prep_counter.serve"), b -> serve(),
+                leftPos + SERVE_X, topPos + SERVE_Y, SERVE_W, SERVE_H, skin::click));
+        typePicker = addRenderableWidget(GuiStyle.stepper(skin, leftPos + TYPE_X, topPos + TYPE_Y, TYPE_W, TYPE_H, "<", ">", this::typeName, d -> {
+            int n = Math.max(1, menu.dishTypes(level()).size());
+            press(PartBenchMenu.BTN_TYPE + Math.floorMod(menu.typePicked(level()) + d, n));
+        }, true, null));
+        printButton = addRenderableWidget(blueprint.printButton(leftPos, topPos));
+        cardButton = addRenderableWidget(GuiStyle.button(skin, Component.translatable("gui.feedback.recipe.write_card"), b -> {
+            skin.cue(GuiSkin.Cue.FINISH);
+            press(PartBenchMenu.BTN_WRITE_CARD);
+        }, leftPos + PartBenchMenu.PAPER_X + 62, topPos + PartBenchMenu.PAPER_Y, 56, 16));
+        placeSlots();
+        readKey = Integer.MIN_VALUE;
+        updateWidgets();
+    }
+
+    /** The menu's slots are laid out for the old bench; the counter puts the ones it uses where its own layout wants them. */
+    private void placeSlots() {
+        move(menu.getSlot(PartBenchMenu.HAMMER), KNIFE_X, SLOT_Y);
+        move(menu.getSlot(PartBenchMenu.PLAN), SEASON_X, SLOT_Y);
+        move(menu.getSlot(PartBenchMenu.EXTRA + 1), CARD_X, SLOT_Y);
+        move(menu.getSlot(PartBenchMenu.STOCK), SIDE_X, SLOT_Y);
+        move(menu.getSlot(PartBenchMenu.OUT), -1000, -1000);
+    }
+
+    private static void move(Slot s, int x, int y) {
+        s.x = x;
+        s.y = y;
+    }
+
+    private Slot centreSlot() {
+        if (centre == null)
+            for (Slot s : menu.slots)
+                if (s.getContainerSlot() == io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity.TOOL) {
+                    centre = s;
+                    break;
+                }
+        return centre;
+    }
+
+    /** The centre slot sits at the zone's middle while stock is being shaped (the choices fan round it), and up at the top once a container is in. */
+    private void seatCentre() {
+        PartBenchMenu.Centre c = menu.centre(level());
+        boolean up = c == PartBenchMenu.Centre.PART || c == PartBenchMenu.Centre.TOOL;
+        move(centreSlot(), CENTRE_X, up ? CENTRE_PART_Y : CENTRE_STOCK_Y);
+    }
+
+    /** Parks the main inventory's slots off screen while the Recipe tab's board is up (the hotbar's row stays, under the board), and puts them back after. */
+    private void seatInventory() {
+        boolean away = drafting();
+        for (Slot s : menu.slots) {
+            if (!(s.container instanceof Inventory))
+                continue;
+            int i = s.getContainerSlot();
+            if (i < 9 || i > 35)
+                continue;
+            s.x = away ? -1000 : PartBenchMenu.INV_X + (i - 9) % 9 * 18;
+            s.y = away ? -1000 : PartBenchMenu.INV_Y + (i - 9) / 9 * 18;
+        }
+    }
+
+    private boolean drafting() {
+        return blueprint.active();
+    }
+
+    private String typeName() {
+        var level = level();
+        List<ResourceLocation> types = level == null ? List.of() : menu.dishTypes(level);
+        return types.isEmpty() ? "" : PartPresenter.name(types.get(menu.typePicked(level))).getString();
+    }
+
+    private void pickTool(Tool t) {
+        if (t == Tool.KNIFE && !menu.hasHammer() || t != Tool.KNIFE && t != Tool.NONE) {
+            skin.cue(GuiSkin.Cue.REJECT);
+            shakeAt = GuiStyle.time();
+            return;
+        }
+        tool = tool == t ? Tool.NONE : t;
+        skin.cue(GuiSkin.Cue.STAGE);
+        Feedback.LOGGER.debug("prep counter: tool {}", tool);
+    }
+
+    private void serve() {
+        if (!menu.canServe()) {
+            skin.cue(GuiSkin.Cue.REJECT);
+            shakeAt = GuiStyle.time();
+            say(serveWhy());
+            return;
+        }
+        List<ItemStack> plated = new ArrayList<>();
+        for (ItemStack s : menu.assembly())
+            if (!s.isEmpty())
+                plated.add(s.copy());
+        platedAtServe = plated;
+        servePendingTicks = 60;
+        Feedback.LOGGER.debug("prep counter: serve pressed with {} plated foods", plated.size());
+        press(PartBenchMenu.BTN_SERVE);
+    }
+
+    // --- tick ----------------------------------------------------------------------------------
+
+    @Override
+    protected void containerTick() {
+        super.containerTick();
+        if (level() == null)
+            return;
+        if (lastTab != menu.tab()) {
+            // A new tab starts clean: no tool, nothing in the hand, no game running.
+            lastTab = menu.tab();
+            cancelDrag();
+            cut.close();
+            tool = Tool.NONE;
+        }
+        if (options.isEmpty() || readKey == Integer.MIN_VALUE)
+            options = PartBenchShaping.options(menu.shapes(level()));
+        read();
+        cut.tick();
+        reveal.tick();
+        menu.setScene(cut.busy());
+        seatInventory();
+        seatCentre();
+        if (tool == Tool.KNIFE && !menu.hasHammer())
+            tool = Tool.NONE;
+        // The cut is on a piece: if that piece is gone, or the cursor took something, let go.
+        if (cut.busy() && (menu.piece(cut.piece()).isEmpty() || !menu.getCarried().isEmpty()))
+            cut.close();
+        if (drag != null && !dragStillGood())
+            cancelDrag();
+        if (blueprintOpen())
+            blueprint.tick();
+        // The server counted a dish: play the reveal over the plate as it was.
+        int served = menu.served();
+        if (served != lastServed) {
+            lastServed = served;
+            if (servePendingTicks > 0 && PrepReveal.worth(platedAtServe))
+                reveal.start(platedAtServe);
+            servePendingTicks = 0;
+        } else if (servePendingTicks > 0 && --servePendingTicks == 0)
+            platedAtServe = List.of();
+        updateWidgets();
+    }
+
+    private boolean blueprintOpen() {
+        return drafting();
+    }
+
+    private void updateWidgets() {
+        if (serveButton == null || level() == null)
+            return;
+        boolean drafting = drafting(), busy = cut.busy();
+        for (Button b : toolButtons)
+            b.visible = !drafting;
+        toolButtons[0].active = menu.hasHammer() && !busy;
+        toolButtons[1].active = toolButtons[2].active = toolButtons[3].active = false;
+        serveButton.visible = !drafting;
+        serveButton.active = menu.canServe() && !busy && !reveal.active();
+        typePicker.visible = !drafting && !busy && menu.mode() == PartBenchMenu.MODE_ASSEMBLE;
+        printButton.visible = drafting;
+        cardButton.visible = drafting;
+    }
+
+    /** Rebuild what is derived from the menu when its contents change: the tray, the roles, the sheet and the shape choices. */
+    private void read() {
+        List<ItemStack> all = new ArrayList<>();
+        for (int i = 0; i < menu.slots.size(); i++)
+            all.add(menu.getSlot(i).getItem());
+        int key = Objects.hash(menu.mode(), menu.tab(), menu.typePicked(level()), PartBenchMenu.contentsHash(all), GearData.generation(),
+                ClientMaterials.get().size(), menu.treatiseMask(level()), menu.canServe(), menu.hasHammer());
+        if (key == readKey)
+            return;
+        readKey = key;
+        buildTray();
+        buildRoles();
+        buildSheet();
+        buildFan();
+        sheetScroll = Mth.clamp(sheetScroll, 0, Math.max(0, sheet.size() - SHEET_ROWS));
+        trayScroll = Mth.clamp(trayScroll, 0, Math.max(0, tray.size() - TRAY_CELLS));
+    }
+
+    private void buildTray() {
+        List<Integer> out = new ArrayList<>();
+        for (int s = menu.inv(); s < menu.slots.size(); s++)
+            if (PrepCounter.laysDown(level(), menu.getSlot(s).getItem()))
+                out.add(s);
+        tray = out;
+    }
+
+    private GearType pickedType() {
+        Map<ResourceLocation, GearType> types = menu.assemblyTypes(level());
+        return types.isEmpty() ? null : types.values().iterator().next();
+    }
+
+    /** The roles of the picked dish type (the container is the centre slot, the finish is poured on later) and how many plated foods fill each. */
+    private void buildRoles() {
+        roles = List.of();
+        missing = List.of();
+        GearType type = pickedType();
+        if (type == null || menu.centre(level()) != PartBenchMenu.Centre.PART)
+            return;
+        var materials = ClientMaterials.on(level());
+        var data = GearData.on(level());
+        var types = menu.assemblyTypes(level());
+        String finish = DishBake.finish(type);
+        Map<String, Integer> filled = new java.util.LinkedHashMap<>();
+        List<ItemStack> parts = menu.parts();
+        for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet())
+            if (!e.getKey().equals(finish) && !e.getKey().equals("container"))
+                filled.put(e.getKey(), 0);
+        // Each plated food takes the first of its roles that still has room, as the server's search would place it.
+        for (int i = 1; i < parts.size(); i++) {
+            List<ItemStack> others = new ArrayList<>(parts);
+            ItemStack food = others.remove(i);
+            Set<String> can = ModularAssembly.rolesFor(others, food, materials, data, types);
+            for (String r : filled.keySet())
+                if (can.contains(r) && filled.get(r) < type.sockets().get(r).max()) {
+                    filled.merge(r, 1, Integer::sum);
+                    break;
+                }
+        }
+        List<Role> out = new ArrayList<>();
+        List<Component> need = new ArrayList<>();
+        for (Map.Entry<String, Integer> e : filled.entrySet()) {
+            GearType.Socket socket = type.sockets().get(e.getKey());
+            out.add(new Role(e.getKey(), socket, e.getValue()));
+            if (!socket.optional() && e.getValue() < socket.min())
+                need.add(Component.translatable("modular.feedback.role." + e.getKey()));
+        }
+        roles = out.size() > MAX_ROLES ? out.subList(0, MAX_ROLES) : out;
+        missing = need;
+    }
+
+    /** The live sheet: the dish so far, its pieces with their work, and what is missing. Words only; a piece's grade is not among them. */
+    private void buildSheet() {
+        List<FormattedCharSequence> lines = new ArrayList<>();
+        List<Integer> colours = new ArrayList<>();
+        PartBenchMenu.Centre c = menu.centre(level());
+        GearType type = pickedType();
+        if (c == PartBenchMenu.Centre.TOOL) {
+            add(lines, colours, Component.translatable("gui.feedback.prep_counter.sheet.made"), skin.accent());
+            add(lines, colours, menu.centreStack().copyWithCount(1).getHoverName(), skin.ink());
+        } else if (c == PartBenchMenu.Centre.PART && type != null) {
+            List<ResourceLocation> ids = menu.dishTypes(level());
+            add(lines, colours, PartPresenter.name(ids.get(menu.typePicked(level()))), skin.accent());
+            add(lines, colours, Component.translatable("gui.feedback.prep_counter.sheet.on_plate"), skin.dim());
+            boolean any = false;
+            for (ItemStack s : menu.assembly())
+                if (!s.isEmpty()) {
+                    any = true;
+                    add(lines, colours, pieceLine(s), skin.ink());
+                }
+            if (!any)
+                add(lines, colours, Component.translatable("gui.feedback.prep_counter.sheet.nothing"), skin.dim());
+            if (!menu.hasHammer())
+                add(lines, colours, Component.translatable("gui.feedback.prep_counter.sheet.need_knife"), skin.warn());
+            if (!missing.isEmpty()) {
+                add(lines, colours, Component.translatable("gui.feedback.prep_counter.sheet.missing"), skin.dim());
+                add(lines, colours, join(missing), skin.warn());
+            } else if (any && menu.canServe())
+                add(lines, colours, Component.translatable("gui.feedback.prep_counter.sheet.ready"), skin.accent());
+        } else
+            add(lines, colours, Component.translatable("gui.feedback.prep_counter.sheet.no_container"), skin.dim());
+        sheet = lines;
+        sheetColours = colours.stream().mapToInt(Integer::intValue).toArray();
+    }
+
+    private void add(List<FormattedCharSequence> lines, List<Integer> colours, Component text, int colour) {
+        for (FormattedCharSequence l : font.split(text, SHEET_W - 12)) {
+            lines.add(l);
+            colours.add(colour);
+        }
+    }
+
+    private static Component join(List<Component> parts) {
+        var out = Component.empty();
+        for (int i = 0; i < parts.size(); i++) {
+            if (i > 0)
+                out.append(", ");
+            out.append(parts.get(i));
+        }
+        return out;
+    }
+
+    /** "Potato (sliced)": the plain name and the work done, never how well. */
+    private Component pieceLine(ItemStack s) {
+        Component work = work(s);
+        var out = Component.empty().append(clean(s).getHoverName());
+        if (work != null)
+            out.append(" (").append(work).append(")");
+        return out;
+    }
+
+    /** How a piece was worked, as words that do not give its grade away: the cut's fineness, and "kneaded"; null for a piece nobody worked. */
+    private static Component work(ItemStack s) {
+        FoodCut cut = s.get(FDataComponents.FOOD_CUT.get());
+        FoodKnead knead = s.get(FDataComponents.FOOD_KNEAD.get());
+        Component c = cut == null || cut.level() == 0 ? null : Component.translatable("prep.feedback.cut.level." + cut.level());
+        Component k = knead == null ? null : Component.translatable("gui.feedback.prep_counter.work.kneaded");
+        return c == null ? k : k == null ? c : Component.empty().append(c).append(", ").append(k);
+    }
+
+    // The shape choices for stock in the centre.
+    private void buildFan() {
+        whyNot.clear();
+        List<BenchFan.Node> list = new ArrayList<>();
+        var level = level();
+        Optional<Material.Located> stuff = menu.stuff(level);
+        if (menu.centre(level) == PartBenchMenu.Centre.STOCK && stuff.isPresent()) {
+            int have = menu.centreStack().getCount() * io.github.soundgoodizerfan.feedback.registry.FormItems.volume(stuff.get().form());
+            java.util.Set<String> unlocked = menu.unlocked(level);
+            for (int i = 0; i < options.size(); i++) {
+                PartBenchShaping.Option o = options.get(i);
+                if (o.forged() || !PartBenchShaping.takes(menu.station(), o, stuff.get()) || !unlocked.contains(PartBenchShaping.key(o)))
+                    continue;
+                BenchFan.Node n = new BenchFan.Node(BenchFan.Kind.SHAPE, BenchScreen.partIcon(o, stuff.get()), o.label(), "", PartBenchMenu.BTN_SHAPE_HERE + i, 0, i);
+                Component why = null;
+                var stock = PartBenchShaping.check(menu.station(), o, menu.stock(), ClientMaterials.on(level), level, 1f);
+                if (!menu.hasHammer())
+                    why = Component.translatable("gui.feedback.prep_table.status.no_hammer");
+                else if (have < o.stockMb(1f))
+                    why = Component.translatable("gui.feedback.bench.short", o.cells());
+                else if (stock.isEmpty() || !PartBenchShaping.strongEnough(menu.station(), o, stock.get(), menu.strikes()))
+                    why = Component.translatable("gui.feedback.tool_table.status." + PartBenchShaping.refusal(menu.station(), o, menu.stock(),
+                            ClientMaterials.on(level), level, 1f, menu.strikes()));
+                if (why != null) {
+                    n.faint = n.struck = true;
+                    whyNot.put(i, why);
+                }
+                list.add(n);
+            }
+        }
+        fan.set(list, true, ZONE_W / 2, ZONE_H / 2);
+    }
+
+    // --- places on the screen --------------------------------------------------------------------
+
+    private static boolean in(double mx, double my, int x, int y, int w, int h) {
+        return mx >= x && mx < x + w && my >= y && my < y + h;
+    }
+
+    private boolean overBoard(double mx, double my) {
+        return in(mx, my, leftPos + BOARD_X, topPos + BOARD_Y, BOARD_W, BOARD_H);
+    }
+
+    private boolean overZone(double mx, double my) {
+        return in(mx, my, leftPos + ZONE_X, topPos + ZONE_Y, ZONE_W, ZONE_H);
+    }
+
+    private boolean overTray(double mx, double my) {
+        return in(mx, my, leftPos + TRAY_X, topPos + TRAY_Y, TRAY_W, TRAY_H);
+    }
+
+    private boolean overInventory(double mx, double my) {
+        return in(mx, my, leftPos + PartBenchMenu.INV_X, topPos + PartBenchMenu.INV_Y, 9 * 18, 4 * 18 + 4);
+    }
+
+    private boolean overSheet(double mx, double my) {
+        return in(mx, my, leftPos + SHEET_X, topPos + SHEET_Y, SHEET_W, SHEET_H);
+    }
+
+    /** The board cell under the pointer, or -1 (the cell's own rectangle, not the gaps between). */
+    private int cellAt(double mx, double my) {
+        for (int i = 0; i < PrepTableBlockEntity.BOARD_SLOTS; i++)
+            if (in(mx, my, cellX(i), cellY(i), CELL_W, CELL_H))
+                return i;
+        return -1;
+    }
+
+    private int cellX(int i) {
+        return leftPos + BOARD_X + CELL_X + i % COLS * CELL_DX;
+    }
+
+    private int cellY(int i) {
+        return topPos + BOARD_Y + CELL_Y + i / COLS * CELL_DY;
+    }
+
+    /** The tray's visible cell under the pointer (an index into {@link #tray}), or -1. */
+    private int trayAt(double mx, double my) {
+        for (int i = 0; i < TRAY_CELLS; i++)
+            if (trayScroll + i < tray.size() && in(mx, my, leftPos + TRAY_X + 2 + i * TRAY_DX, topPos + TRAY_Y + 2, 18, 18))
+                return trayScroll + i;
+        return -1;
+    }
+
+    private int platedAt(double mx, double my) {
+        for (int i = 0; i < ModularAssembly.DISH_SLOTS; i++)
+            if (in(mx, my, leftPos + PLATE_X + i * PLATE_W, topPos + PLATE_Y, PLATE_W, PLATE_H) && !menu.assembly().get(i).isEmpty())
+                return i;
+        return -1;
+    }
+
+    private int roleAt(double mx, double my) {
+        for (int i = 0; i < roles.size(); i++)
+            if (in(mx, my, leftPos + ROLE_X, topPos + ROLE_Y + i * ROLE_H, ROLE_W, ROLE_H))
+                return i;
+        return -1;
+    }
+
+    private int toolAt(double mx, double my) {
+        for (int i = 0; i < toolButtons.length; i++)
+            if (toolButtons[i].visible && toolButtons[i].isMouseOver(mx, my))
+                return i;
+        return -1;
+    }
+
+    private boolean isOverWidget(double mx, double my) {
+        for (var c : children())
+            if (c instanceof AbstractWidget w && w.visible && w.isMouseOver(mx, my))
+                return true;
+        return false;
+    }
+
+    private int fanCx() {
+        return leftPos + ZONE_X + ZONE_W / 2;
+    }
+
+    private int fanCy() {
+        return topPos + ZONE_Y + ZONE_H / 2;
+    }
+
+    // --- drags -------------------------------------------------------------------------------------
+
+    private void cancelDrag() {
+        if (drag != null)
+            Feedback.LOGGER.debug("prep counter: drag from {} {} cancelled", drag.tray ? "slot" : "cell", drag.from);
+        drag = null;
+    }
+
+    /** Whether the stack a drag began on is still there as it was: the slot or the cell holds what it held, and the cursor is empty. */
+    private boolean dragStillGood() {
+        if (!settled() || closing() || !menu.getCarried().isEmpty())
+            return false;
+        ItemStack now = drag.tray ? (drag.from < menu.slots.size() ? menu.getSlot(drag.from).getItem() : ItemStack.EMPTY) : menu.piece(drag.from);
+        return ItemStack.matches(now, drag.snapshot) && (drag.tray || cut.piece() != drag.from);
+    }
+
+    private void startDrag(boolean fromTray, int from, int button, ItemStack stack) {
+        Set<String> can = Set.of();
+        if (!fromTray && menu.centre(level()) == PartBenchMenu.Centre.PART)
+            can = ModularAssembly.rolesFor(menu.parts(), stack.copyWithCount(1), ClientMaterials.on(level()), GearData.on(level()), menu.assemblyTypes(level()));
+        ItemStack shown = fromTray && button == 1 ? stack.copyWithCount(1) : stack.copy();
+        drag = new Drag(fromTray, from, button, shown, stack.copy(), can);
+        dragX = 0;
+        dragY = 0;
+        Feedback.LOGGER.debug("prep counter: drag starts from {} {} ({}x {})", fromTray ? "slot" : "cell", from, stack.getCount(), stack.getItem());
+    }
+
+    private void drop(double mx, double my) {
+        Drag d = drag;
+        drag = null;
+        if (d == null || !d.moved || !settled() || closing() || !menu.getCarried().isEmpty())
+            return;
+        ItemStack now = d.tray ? menu.getSlot(d.from).getItem() : menu.piece(d.from);
+        if (!ItemStack.matches(now, d.snapshot))
+            return;
+        if (d.tray) {
+            int cell = cellAt(mx, my);
+            if (cell < 0 && !overBoard(mx, my))
+                return;
+            int target = cell < 0 ? PrepCounter.ANYWHERE : cell;
+            if (!boardTakes(d.shown, target)) {
+                refuse(Component.translatable("gui.feedback.prep_counter.no_room"));
+                return;
+            }
+            Feedback.LOGGER.debug("prep counter: lay slot {} -> cell {} ({})", d.from, target, d.one ? "one" : "stack");
+            press((d.one ? PartBenchMenu.BTN_LAY_ONE : PartBenchMenu.BTN_LAY) + d.from * 8 + target);
+            skin.cue(GuiSkin.Cue.SEAT);
+            return;
+        }
+        if (overZone(mx, my)) {
+            if (menu.centre(level()) != PartBenchMenu.Centre.PART) {
+                refuse(Component.translatable("gui.feedback.prep_counter.plate.no_container"));
+            } else if (!menu.hasHammer()) {
+                refuse(Component.translatable("gui.feedback.prep_counter.serve.no_knife"));
+            } else if (d.roles.isEmpty()) {
+                refuse(Component.translatable("gui.feedback.prep_counter.plate.no_fit"));
+            } else {
+                Feedback.LOGGER.debug("prep counter: plate cell {}", d.from);
+                press(PartBenchMenu.BTN_PLATE + d.from);
+                skin.cue(GuiSkin.Cue.STAGE);
+            }
+        } else if (overTray(mx, my) || overInventory(mx, my)) {
+            Feedback.LOGGER.debug("prep counter: return cell {}", d.from);
+            press(PartBenchMenu.BTN_RETURN + d.from);
+            skin.cue(GuiSkin.Cue.ABORT);
+        }
+    }
+
+    /** Whether {@code target} (a cell, or anywhere) has room for the stack, as the server will count it. */
+    private boolean boardTakes(ItemStack stack, int target) {
+        for (int c = 0; c < PrepTableBlockEntity.BOARD_SLOTS; c++) {
+            if (target != PrepCounter.ANYWHERE && target != c)
+                continue;
+            ItemStack in = menu.piece(c);
+            if (cut.piece() == c)
+                continue;
+            if (in.isEmpty() || ItemStack.isSameItemSameComponents(in, stack) && in.getCount() < in.getMaxStackSize())
+                return true;
+        }
+        return false;
+    }
+
+    private void refuse(Component why) {
+        skin.cue(GuiSkin.Cue.REJECT);
+        shakeAt = GuiStyle.time();
+        say(why);
+    }
+
+    // --- input ---------------------------------------------------------------------------------------
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        if (!settled() || closing())
+            return true;
+        if (reveal.active()) {
+            reveal.skip();
+            return true;
+        }
+        if (cut.busy())
+            return cut.click(mx, my, button);
+        if (drafting())
+            return blueprint.mouseClicked(mx, my, button) || super.mouseClicked(mx, my, button);
+        Slot over = hoveredSlot;
+        boolean control = over != null && over.isActive() || isOverWidget(mx, my);
+        if (!control && menu.getCarried().isEmpty()) {
+            if (button == 0 || button == 1) {
+                int t = trayAt(mx, my);
+                if (t >= 0) {
+                    ToolCursor.release();
+                    startDrag(true, tray.get(t), button, menu.getSlot(tray.get(t)).getItem());
+                    return true;
+                }
+            }
+            int cell = cellAt(mx, my);
+            if (cell >= 0 && !menu.piece(cell).isEmpty()) {
+                if (tool == Tool.KNIFE && button == 0) {
+                    if (cut.start(cell))
+                        skin.cue(GuiSkin.Cue.START);
+                    else
+                        refuse(Component.translatable("gui.feedback.prep_counter.cut.bad"));
+                    return true;
+                }
+                if (tool == Tool.NONE && button == 0) {
+                    startDrag(false, cell, button, menu.piece(cell));
+                    return true;
+                }
+                return true;
+            }
+            int plated = platedAt(mx, my);
+            if (plated >= 0 && button == 0) {
+                Feedback.LOGGER.debug("prep counter: take back plated food {}", plated);
+                press(PartBenchMenu.BTN_TAKE_BACK + plated);
+                skin.cue(GuiSkin.Cue.ABORT);
+                return true;
+            }
+            if (menu.centre(level()) == PartBenchMenu.Centre.STOCK && overZone(mx, my) && button == 0) {
+                BenchFan.Node n = fan.at(mx, my, fanCx(), fanCy());
+                if (n != null) {
+                    shape(n);
+                    return true;
+                }
+            }
+        }
+        return super.mouseClicked(mx, my, button);
+    }
+
+    private void shape(BenchFan.Node n) {
+        Component why = whyNot.get(n.index);
+        if (n.faint || why != null) {
+            refuse(why == null ? Component.translatable("gui.feedback.tool_table.list.nothing") : why);
+            return;
+        }
+        Feedback.LOGGER.debug("prep counter: shape {} here", n.index);
+        press(n.action);
+        skin.cue(GuiSkin.Cue.FINISH);
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        if (drag != null && button == drag.button) {
+            dragX = mx;
+            dragY = my;
+            drag.moved = true;
+            return true;
+        }
+        if (drafting())
+            return settled() && blueprint.mouseDragged(mx, my, button, dx, dy) || super.mouseDragged(mx, my, button, dx, dy);
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        if (drag != null && button == drag.button) {
+            drop(mx, my);
+            return true;
+        }
+        if (cut.release(mx, my, button))
+            return true;
+        if (drafting())
+            blueprint.mouseReleased(mx, my, button);
+        return super.mouseReleased(mx, my, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+        if (!settled() || closing())
+            return true;
+        if (drafting())
+            return blueprint.mouseScrolled(mx, my, scrollY) || super.mouseScrolled(mx, my, scrollX, scrollY);
+        if (overTray(mx, my) && tray.size() > TRAY_CELLS) {
+            trayScroll = Mth.clamp(trayScroll - (int) Math.signum(scrollY) * 2, 0, tray.size() - TRAY_CELLS);
+            return true;
+        }
+        if (overSheet(mx, my)) {
+            sheetScroll = Mth.clamp(sheetScroll - (int) Math.signum(scrollY), 0, Math.max(0, sheet.size() - SHEET_ROWS));
+            return true;
+        }
+        return super.mouseScrolled(mx, my, scrollX, scrollY);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int modifiers) {
+        if (settled() && !closing()) {
+            if (key == InputConstants.KEY_ESCAPE) {
+                // Esc undoes the nearest thing first: the reveal, a cut in play, a drag, a held tool; only then does it close the screen.
+                if (reveal.active()) {
+                    reveal.skip();
+                    return true;
+                }
+                if (cut.busy())
+                    return cut.key(key, scan, modifiers);
+                if (drag != null) {
+                    cancelDrag();
+                    return true;
+                }
+                if (tool != Tool.NONE && !drafting()) {
+                    tool = Tool.NONE;
+                    skin.cue(GuiSkin.Cue.ABORT);
+                    return true;
+                }
+            } else if (cut.busy() && cut.key(key, scan, modifiers))
+                return true;
+            if (drafting() && blueprint.keyPressed(key, scan, modifiers))
+                return true;
+        }
+        return super.keyPressed(key, scan, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(char c, int modifiers) {
+        return drafting() && blueprint.charTyped(c, modifiers) || super.charTyped(c, modifiers);
+    }
+
+    // --- drawing -------------------------------------------------------------------------------------
+
+    @Override
+    protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
+        partial = partialTick;
+        skin.panel(g, leftPos, topPos, imageWidth, imageHeight);
+        if (drafting()) {
+            blueprint.draw(g, leftPos, topPos, mouseX, mouseY, partialTick);
+            Slot paper = menu.getSlot(PartBenchMenu.EXTRA);
+            skin.slot(g, leftPos + paper.x, topPos + paper.y);
+            for (int c = 0; c < 9; c++)
+                skin.slot(g, leftPos + PartBenchMenu.INV_X + c * 18, topPos + PartBenchMenu.INV_Y + 58);
+            return;
+        }
+        drawBoard(g, mouseX, mouseY);
+        drawZone(g, mouseX, mouseY);
+        drawTray(g, mouseX, mouseY);
+        drawSheet(g);
+        for (int i = 0; i < menu.inv(); i++) {
+            Slot s = menu.getSlot(i);
+            if (s.isActive() && s.x >= 0)
+                skin.slot(g, leftPos + s.x, topPos + s.y);
+        }
+        inventory(g, PartBenchMenu.INV_X, PartBenchMenu.INV_Y);
+    }
+
+    private void drawBoard(GuiGraphics g, int mx, int my) {
+        skin.inset(g, leftPos + BOARD_X, topPos + BOARD_Y, BOARD_W, BOARD_H);
+        boolean empty = true;
+        int hot = drag != null && drag.moved && drag.tray ? cellAt(mx, my) : -1;
+        for (int i = 0; i < PrepTableBlockEntity.BOARD_SLOTS; i++) {
+            int x = cellX(i), y = cellY(i);
+            ItemStack s = menu.piece(i);
+            boolean lifted = drag != null && !drag.tray && drag.from == i && drag.moved;
+            boolean target = drag != null && drag.moved && drag.tray && (hot == i || hot < 0 && overBoard(mx, my));
+            g.renderOutline(x, y, CELL_W, CELL_H, (target ? 0xA0 : 0x30) << 24 | (target ? skin.accent() : skin.dim()) & 0xFFFFFF);
+            if (s.isEmpty() || lifted)
+                continue;
+            empty = false;
+            boolean tooled = tool == Tool.KNIFE && in(mx, my, x, y, CELL_W, CELL_H) && !cut.busy();
+            skin.row(g, x + 1, y + 1, CELL_W - 2, CELL_H - 2, cut.piece() == i, tooled || in(mx, my, x, y, CELL_W, CELL_H) && tool == Tool.NONE);
+            piece(g, s, x + (CELL_W - 32) / 2, y + 3);
+            Component w = work(s);
+            if (w != null) {
+                String text = font.plainSubstrByWidth(w.getString(), CELL_W - 4);
+                g.drawString(font, text, x + (CELL_W - font.width(text)) / 2, y + CELL_H - 9, skin.dim(), false);
+            }
+        }
+        if (empty && !(drag != null && drag.moved)) {
+            int ty = topPos + BOARD_Y + 30;
+            for (FormattedCharSequence l : font.split(Component.translatable("gui.feedback.prep_counter.board.empty"), BOARD_W - 20)) {
+                g.drawString(font, l, leftPos + BOARD_X + (BOARD_W - font.width(l)) / 2, ty, skin.dim(), false);
+                ty += 10;
+            }
+        }
+    }
+
+    /** A board piece: its item at twice the size, its count in the corner, and marks across it for how finely it is cut (a stand-in look). */
+    private void piece(GuiGraphics g, ItemStack s, int x, int y) {
+        ItemStack look = clean(s).copyWithCount(1);
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(2f, 2f, 1f);
+        g.renderItem(look, 0, 0);
+        g.pose().popPose();
+        FoodCut cut = s.get(FDataComponents.FOOD_CUT.get());
+        if (cut != null && cut.level() > 0)
+            for (int k = 1; k <= cut.level() * 2 + 1; k++)
+                g.fill(x + k * 32 / (cut.level() * 2 + 2), y + 2, x + k * 32 / (cut.level() * 2 + 2) + 1, y + 30, 0x70000000 | skin.dim() & 0xFFFFFF);
+        if (s.getCount() > 1) {
+            String n = Integer.toString(s.getCount());
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            g.drawString(font, n, x + 33 - font.width(n), y + 24, skin.ink(), true);
+            g.pose().popPose();
+        }
+    }
+
+    private void drawZone(GuiGraphics g, int mx, int my) {
+        skin.inset(g, leftPos + ZONE_X, topPos + ZONE_Y, ZONE_W, ZONE_H);
+        var level = level();
+        PartBenchMenu.Centre c = menu.centre(level);
+        boolean carrying = drag != null && drag.moved && !drag.tray;
+        if (carrying && overZone(mx, my) && !drag.roles.isEmpty())
+            g.renderOutline(leftPos + ZONE_X + 1, topPos + ZONE_Y + 1, ZONE_W - 2, ZONE_H - 2, 0xA0000000 | skin.accent() & 0xFFFFFF);
+        if (c == PartBenchMenu.Centre.STOCK) {
+            int shake = GuiStyle.shake(shakeAt, 2);
+            fan.draw(g, skin, font, leftPos + ZONE_X, topPos + ZONE_Y, ZONE_W, ZONE_H, fanCx(), fanCy(), leftPos + CENTRE_X + 8, topPos + CENTRE_STOCK_Y + 8,
+                    cut.busy() ? -9999 : mx, my, shake, 1f);
+            if (fan.isEmpty())
+                text(g, Component.translatable("gui.feedback.tool_table.list.nothing"), topPos + ZONE_Y + 8);
+        } else if (c == PartBenchMenu.Centre.EMPTY) {
+            text(g, Component.translatable("gui.feedback.prep_counter.zone.empty"), topPos + ZONE_Y + 8);
+        } else if (c == PartBenchMenu.Centre.TOOL) {
+            text(g, Component.translatable("gui.feedback.prep_counter.zone.made"), topPos + ZONE_Y + 44);
+        } else if (c == PartBenchMenu.Centre.PART) {
+            for (int i = 0; i < roles.size(); i++) {
+                Role r = roles.get(i);
+                int y = topPos + ROLE_Y + i * ROLE_H, x = leftPos + ROLE_X;
+                boolean struck = carrying && !drag.roles.contains(r.name());
+                boolean fits = carrying && !struck;
+                skin.row(g, x, y, ROLE_W, ROLE_H - 1, fits && overZone(mx, my), in(mx, my, x, y, ROLE_W, ROLE_H) && !carrying);
+                Component name = Component.translatable("modular.feedback.role." + r.name());
+                int colour = struck ? skin.dim() : r.filled() >= r.socket().min() && r.socket().min() > 0 ? skin.ink() : fits ? skin.accent() : skin.dim();
+                String shown = font.plainSubstrByWidth(name.getString(), ROLE_W - 8 - r.socket().max() * 7);
+                g.drawString(font, shown, x + 3, y + 2, colour, false);
+                if (struck)
+                    g.fill(x + 3, y + 5, x + 3 + font.width(shown), y + 6, 0xC0000000 | skin.warn() & 0xFFFFFF);
+                for (int k = 0; k < r.socket().max(); k++) {
+                    int px = x + ROLE_W - 7 * (r.socket().max() - k) - 1;
+                    g.renderOutline(px, y + 3, 5, 5, 0x80000000 | skin.dim() & 0xFFFFFF);
+                    if (k < r.filled())
+                        g.fill(px + 1, y + 4, px + 4, y + 7, skin.accent());
+                }
+            }
+        }
+        // The plate: the foods fitted to the container, drawn whatever the centre holds so none is ever hidden.
+        List<ItemStack> plated = menu.assembly();
+        for (int i = 0; i < plated.size(); i++) {
+            ItemStack s = plated.get(i);
+            int x = leftPos + PLATE_X + i * PLATE_W, y = topPos + PLATE_Y;
+            g.renderOutline(x, y, PLATE_W, PLATE_H, 0x30000000 | skin.dim() & 0xFFFFFF);
+            if (s.isEmpty())
+                continue;
+            if (in(mx, my, x, y, PLATE_W, PLATE_H) && !carrying)
+                skin.row(g, x + 1, y + 1, PLATE_W - 2, PLATE_H - 2, false, true);
+            g.pose().pushPose();
+            g.pose().translate(x + 1, y + 1, 0);
+            g.pose().scale(0.8125f, 0.8125f, 1f);
+            g.renderItem(clean(s).copyWithCount(1), 0, 0);
+            g.pose().popPose();
+        }
+    }
+
+    /** Centred wrapped dim text in the zone, from {@code y}. */
+    private void text(GuiGraphics g, Component text, int y) {
+        for (FormattedCharSequence l : font.split(text, ZONE_W - 12)) {
+            g.drawString(font, l, leftPos + ZONE_X + (ZONE_W - font.width(l)) / 2, y, skin.dim(), false);
+            y += 10;
+        }
+    }
+
+    private void drawTray(GuiGraphics g, int mx, int my) {
+        skin.inset(g, leftPos + TRAY_X, topPos + TRAY_Y, TRAY_W, TRAY_H);
+        for (int i = 0; i < TRAY_CELLS; i++) {
+            int x = leftPos + TRAY_X + 3 + i * TRAY_DX, y = topPos + TRAY_Y + 3;
+            skin.slot(g, x, y);
+            int t = trayScroll + i;
+            if (t >= tray.size())
+                continue;
+            ItemStack s = menu.getSlot(tray.get(t)).getItem();
+            boolean lifted = drag != null && drag.tray && drag.from == tray.get(t) && drag.moved;
+            if (lifted)
+                continue;
+            // A recipe card in its slot dims the foods it does not name (display only: any food can still be laid).
+            boolean named = menu.fitsCard(s, ClientMaterials.on(level()));
+            if (!named)
+                g.setColor(1f, 1f, 1f, 0.4f);
+            g.renderItem(s, x, y);
+            g.setColor(1f, 1f, 1f, 1f);
+            g.renderItemDecorations(font, s, x, y);
+        }
+        if (tray.isEmpty()) {
+            Component none = Component.translatable("gui.feedback.prep_counter.tray.empty");
+            g.drawString(font, none, leftPos + TRAY_X + (TRAY_W - font.width(none)) / 2, topPos + TRAY_Y + 7, skin.dim(), false);
+        }
+        if (tray.size() > TRAY_CELLS)
+            skin.scrollbar(g, leftPos + TRAY_X + TRAY_W - 3, topPos + TRAY_Y + 2, TRAY_H - 4, tray.size(), TRAY_CELLS, trayScroll);
+    }
+
+    private void drawSheet(GuiGraphics g) {
+        skin.inset(g, leftPos + SHEET_X, topPos + SHEET_Y, SHEET_W, SHEET_H);
+        for (int i = 0; i < SHEET_ROWS && sheetScroll + i < sheet.size(); i++)
+            g.drawString(font, sheet.get(sheetScroll + i), leftPos + SHEET_X + 5, topPos + SHEET_Y + 5 + i * 10, sheetColours[sheetScroll + i], false);
+        skin.scrollbar(g, leftPos + SHEET_X + SHEET_W - 4, topPos + SHEET_Y + 4, SHEET_H - 8, sheet.size(), SHEET_ROWS, sheetScroll);
+    }
+
+    /** The strip's hint and the tool icons over their buttons; the title and inventory label as every bench draws them. */
+    @Override
+    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        if (drafting())
+            return;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        g.drawString(font, title, titleLabelX, titleLabelY, skin.ink(), false);
+        g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, skin.dim(), false);
+        GuiStyle.marquee(g, font, stripHint(), STRIP_X + 4 * (TOOL_W + TOOL_GAP) + 6, STRIP_Y + 4, 250 - (4 * (TOOL_W + TOOL_GAP) + 6), tool == Tool.NONE ? skin.dim() : skin.ink());
+        g.pose().popPose();
+    }
+
+    private Component stripHint() {
+        return Component.translatable(tool == Tool.KNIFE ? "gui.feedback.prep_counter.hint.knife" : "gui.feedback.prep_counter.hint.none");
+    }
+
+    private ItemStack toolIcon(int i) {
+        return switch (i) {
+            case 0 -> menu.hammer().isEmpty() ? new ItemStack(Items.IRON_SWORD) : menu.hammer();
+            case 1 -> new ItemStack(Items.WHEAT);
+            case 2 -> new ItemStack(Items.BOWL);
+            default -> new ItemStack(Items.SUGAR);
+        };
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        partial = partialTick;
+        super.render(g, mouseX, mouseY, partialTick);
+        if (!settled()) {
+            ToolCursor.release();
+            return;
+        }
+        if (drafting()) {
+            ToolCursor.release();
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 400);
+            blueprint.overlay(g, mouseX, mouseY);
+            g.pose().popPose();
+            return;
+        }
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        for (int i = 0; i < toolButtons.length; i++) {
+            Button b = toolButtons[i];
+            ItemStack icon = toolIcon(i);
+            if (!b.active)
+                g.setColor(1f, 1f, 1f, 0.4f);
+            g.renderItem(icon, b.getX() + (TOOL_W - 16) / 2, b.getY());
+            g.setColor(1f, 1f, 1f, 1f);
+            if (tool.ordinal() == i + 1)
+                g.renderOutline(b.getX(), b.getY(), TOOL_W, TOOL_H, 0xFF000000 | skin.accent());
+        }
+        g.pose().popPose();
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        if (cut.busy())
+            cut.overlay(g);
+        reveal.draw(g, skin, font, leftPos + ZONE_X, topPos + ZONE_Y, ZONE_W, ZONE_H, partialTick);
+        g.pose().popPose();
+        if (drag != null && drag.moved) {
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 450);
+            g.renderItem(clean(drag.shown), mouseX - 8, mouseY - 8);
+            g.renderItemDecorations(font, drag.shown, mouseX - 8, mouseY - 8);
+            g.pose().popPose();
+        }
+        boolean work = tool == Tool.KNIFE && !closing() && drag == null && !cut.busy() && !reveal.active() && overBoard(mouseX, mouseY)
+                && hoveredSlot == null && !isOverWidget(mouseX, mouseY);
+        if (work)
+            ToolCursor.hold(g, menu.hammer(), mouseX, mouseY);
+        else
+            ToolCursor.release();
+    }
+
+    // --- tooltips -----------------------------------------------------------------------------------
+
+    @Override
+    protected void renderTooltip(GuiGraphics g, int mx, int my) {
+        if (drafting()) {
+            if (blueprint.popupActive())
+                return;
+            super.renderTooltip(g, mx, my);
+            if (hoveredSlot == null || !hoveredSlot.hasItem())
+                blueprint.tooltip(g, mx, my);
+            return;
+        }
+        if (cut.busy() || reveal.active() || drag != null && drag.moved)
+            return;
+        List<Component> lines = new ArrayList<>();
+        int t = toolAt(mx, my);
+        if (t >= 0) {
+            lines = toolTip(t);
+        } else if (serveButton.visible && serveButton.isMouseOver(mx, my)) {
+            lines.add(menu.canServe() ? Component.translatable("gui.feedback.prep_counter.serve.ready") : serveWhy());
+        } else if (hoveredSlot != null && hoveredSlot.isActive() && !hoveredSlot.hasItem() && slotTip(hoveredSlot) != null) {
+            g.renderTooltip(font, font.split(slotTip(hoveredSlot), 190), mx, my);
+            return;
+        } else if (hoveredSlot == null) {
+            int tr = trayAt(mx, my), cell = cellAt(mx, my), plated = platedAt(mx, my), role = roleAt(mx, my);
+            if (tr >= 0) {
+                g.renderTooltip(font, menu.getSlot(tray.get(tr)).getItem(), mx, my);
+                return;
+            } else if (cell >= 0 && !menu.piece(cell).isEmpty()) {
+                ItemStack s = menu.piece(cell);
+                lines.add(Component.empty().append(clean(s).getHoverName()).append(s.getCount() > 1 ? " x" + s.getCount() : ""));
+                Component w = work(s);
+                if (w != null)
+                    lines.add(w.copy().withStyle(net.minecraft.ChatFormatting.GRAY));
+                lines.add(Component.translatable("gui.feedback.prep_counter.piece.tip").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+            } else if (plated >= 0) {
+                ItemStack s = menu.assembly().get(plated);
+                lines.add(clean(s).getHoverName());
+                Component w = work(s);
+                if (w != null)
+                    lines.add(w.copy().withStyle(net.minecraft.ChatFormatting.GRAY));
+                lines.add(Component.translatable("gui.feedback.prep_counter.plated.tip").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+            } else if (role >= 0) {
+                lines.add(Component.translatable("modular.feedback.role." + roles.get(role).name()));
+                lines.addAll(RoleNeeds.lines(roles.get(role).socket(), null));
+            } else if (menu.centre(level()) == PartBenchMenu.Centre.STOCK && overZone(mx, my)) {
+                BenchFan.Node n = fan.over();
+                if (n != null) {
+                    lines.add(n.label);
+                    Component why = whyNot.get(n.index);
+                    if (why != null)
+                        lines.add(why.copy().withStyle(net.minecraft.ChatFormatting.RED));
+                    else
+                        lines.addAll(PartPresenter.describe(options.get(n.index)));
+                }
+            }
+        }
+        if (!lines.isEmpty()) {
+            List<FormattedCharSequence> split = new ArrayList<>();
+            for (Component c : lines)
+                split.addAll(font.split(c, 190));
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 1000);
+            g.renderTooltip(font, split, mx, my);
+            g.pose().popPose();
+            return;
+        }
+        super.renderTooltip(g, mx, my);
+    }
+
+    private List<Component> toolTip(int i) {
+        String[] names = {"knife", "hands", "ladle", "pinch"};
+        List<Component> out = new ArrayList<>();
+        out.add(Component.translatable("gui.feedback.prep_counter.tool." + names[i]));
+        if (i == 0)
+            out.add(Component.translatable(menu.hasHammer() ? (tool == Tool.KNIFE ? "gui.feedback.prep_counter.tool.down" : "gui.feedback.prep_counter.tool.knife.tip")
+                    : "gui.feedback.prep_counter.serve.no_knife").withStyle(net.minecraft.ChatFormatting.GRAY));
+        else
+            out.add(Component.translatable("gui.feedback.prep_counter.tool.soon").withStyle(net.minecraft.ChatFormatting.GRAY));
+        return out;
+    }
+
+    /** Why Serve is dark: what the plate lacks, first thing first. */
+    private Component serveWhy() {
+        PartBenchMenu.Centre c = menu.centre(level());
+        if (c != PartBenchMenu.Centre.PART)
+            return Component.translatable("gui.feedback.prep_counter.serve.no_container");
+        if (!menu.hasHammer())
+            return Component.translatable("gui.feedback.prep_counter.serve.no_knife");
+        if (menu.parts().size() < 2)
+            return Component.translatable("gui.feedback.prep_counter.serve.empty");
+        return Component.translatable("gui.feedback.prep_counter.serve.missing", missing.isEmpty() ? Component.translatable("gui.feedback.prep_counter.serve.nothing_fits") : join(missing));
+    }
+
+    /** What an empty slot of the counter takes (the knife, the seasoning, the card, the ingredient, the centre). */
+    private Component slotTip(Slot s) {
+        int i = s.index;
+        if (i == PartBenchMenu.HAMMER)
+            return Component.translatable("gui.feedback.tool_table.tip." + st.tip("hammer"));
+        if (i == PartBenchMenu.TOOL)
+            return Component.translatable("gui.feedback.tool_table.tip." + st.tip("centre"));
+        if (i == PartBenchMenu.PLAN)
+            return Component.translatable("gui.feedback.tool_table.tip." + st.tip("plan"));
+        if (i == PartBenchMenu.STOCK)
+            return Component.translatable("gui.feedback.tool_table.tip." + st.tip("stock"));
+        if (i == PartBenchMenu.EXTRA + 1)
+            return Component.translatable("gui.feedback.prep_counter.tip.card");
+        return null;
+    }
+
+    @Override
+    public void removed() {
+        ToolCursor.release();
+        cancelDrag();
+        cut.close();
+        reveal.stop();
+        super.removed();
+    }
+}

@@ -280,10 +280,14 @@ public final class PrepCounter {
 
     /**
      * Whether the cut (a food that is not a seasoning, and a knife), the finish (a finished dish in the centre with no finish yet, and a seasoning
-     * beside it) or the knead (a kneadable dough, bare hands) can be played now on {@code on}: a board cell, or the centre slot.
+     * beside it) or the knead (a kneadable dough, bare hands) can be played now on {@code on}: the cut and the knead on a board cell, the finish on the
+     * centre slot.
      */
     public boolean preparable(Level level, int game, int on) {
         if (on != CENTRE && !isCell(on))
+            return false;
+        // The cut and the knead are played on board pieces only; the centre slot holds the dish the finish is poured on.
+        if (on == CENTRE && game != KIND_POUR)
             return false;
         ItemStack w = work(on);
         if (w.isEmpty())

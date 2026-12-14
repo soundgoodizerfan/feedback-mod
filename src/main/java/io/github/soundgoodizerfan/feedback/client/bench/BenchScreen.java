@@ -19,8 +19,6 @@ import io.github.soundgoodizerfan.feedback.client.gui.FolderTabs;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.client.gui.SkinnedScreen;
-import io.github.soundgoodizerfan.feedback.client.minigame.PrepKneadScreen;
-import io.github.soundgoodizerfan.feedback.client.minigame.PrepPourScreen;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -37,22 +35,18 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
- * The bench: the smithing table, the anvil, the woodworking table, the stonecutter and the Prep Table are this one screen, each a skin, a hand
- * tool and a set of limits ({@link Station}). They make parts (and at the Prep Table dishes); putting a tool together, mending it, swapping
+ * The bench: the smithing table, the anvil, the woodworking table and the stonecutter are this one screen, each a skin, a hand
+ * tool and a set of limits ({@link Station}). They make parts; putting a tool together, mending it, swapping
  * a part and taking it apart are the Engineering Table's. {@code docs/gui/gui_bench.md} is the spec; this is the data flow it needs.
  *
  * <pre>
  * What the player does               What the menu holds                       What the fan shows (nodes)
  * ---------------------------------  ----------------------------------------  -----------------------------------------------
  * stock in the centre slot           Centre.STOCK, mode MODE_PART              shapes the stock can become (affordable ones
- *                                    pick = shape index / BTN_CUT + cut index   lit, the rest faint), cuts, break down, and at
- *                                                                              the Prep Table cut/knead; click = make it
+ *                                    pick = shape index / BTN_CUT + cut index   lit, the rest faint), cuts and break down;
+ *                                                                              click = make it
  *                                                                              (instant: BTN_PICK then BTN_MAKE; forged: the
  *                                                                              rhythm is played around the stock, ForgePanel)
- * (Prep Table) a container in the   Centre.PART, mode MODE_ASSEMBLE           fitted foods (come off: BTN_OFF), then what the
- * centre slot                        fitted foods in the assembly slots        player holds that attaches (BTN_FIT slot), then
- *                                                                              fitting the last one makes the dish, which is the centre
- * (Prep Table) a dish in the centre  Centre.TOOL, mode MODE_PREPARE            the finish node
  * a smithing template in the centre  Centre.TEMPLATE, mode MODE_SMITH          nothing: base and addition go in the stock slots
  * </pre>
  *
@@ -74,14 +68,9 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     private final ForgePanel forge;
     private final ShinglePanel shingle;
     private final StrikePanel strike;
-    private final PrepCutPanel prepCut;
     private final CutPanel cut;
     /** Why the hammer-out node is faint (empty when it is not), for its click. */
     private String workWhy = "";
-    /** The Prep Table's Blueprint tab (null at the other benches). */
-    private final RecipePanel blueprint;
-    private Button printButton;
-    private Button cardButton;
     private Button shingleButton;
     private final BenchFan fan = new BenchFan();
     private final AxisPanel axis;
@@ -103,7 +92,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     // Dragging the fan.
     private boolean panning;
 
-    private AbstractWidget typePicker;
     /** The Anvil's Repair tab's name box, and the item it was last filled for (a new item refills it, without sending). */
     private net.minecraft.client.gui.components.EditBox nameBox;
     private ItemStack named = ItemStack.EMPTY;
@@ -122,9 +110,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         forge = st.has(Station.Panel.FORGE) ? new ForgePanel(this) : null;
         shingle = st.has(Station.Panel.FORGE) ? new ShinglePanel(this) : null;
         strike = st.has(Station.Panel.FORGE) ? new StrikePanel(this) : null;
-        prepCut = st.dishes() ? new PrepCutPanel(this) : null;
         cut = st == Station.WOODWORKING || st == Station.STONECUTTING ? new CutPanel(this) : null;
-        blueprint = st.dishes() ? new RecipePanel(menu, skin) : null;
         axis = new AxisPanel(this, skin);
     }
 
@@ -211,11 +197,11 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
 
     /** Whether a work panel has the bench (the axis strip stays out of its way). */
     boolean panelBusy() {
-        return busy() || drafting();
+        return busy();
     }
 
     private boolean busy() {
-        return forge != null && forge.busy() || shingle != null && shingle.busy() || strike != null && strike.busy() || cut != null && cut.busy() || prepCut != null && prepCut.busy();
+        return forge != null && forge.busy() || shingle != null && shingle.busy() || strike != null && strike.busy() || cut != null && cut.busy();
     }
 
     private Material.Kind stockKind() {
@@ -238,13 +224,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
                         reject(Component.translatable("gui.feedback.tool_table.status.cold"));
                 }, leftPos + VX + VW / 2 - 40, topPos + VY + VH - 40, 80, 16, skin::click));
         shingleButton.visible = false;
-        if (st.dishes()) {
-            typePicker = addRenderableWidget(GuiStyle.stepper(skin, leftPos + VX + 4, topPos + VY + 4, 120, 14, "<", ">", this::typeName, d -> {
-                int n = Math.max(1, menu.dishTypes(level()).size());
-                press(PartBenchMenu.BTN_TYPE + Math.floorMod(menu.typePicked(level()) + d, n));
-            }, true, null));
-            typePicker.visible = false;
-        }
         axis.init(this::addWidget);
         nameBox = null;
         if (st == Station.ANVIL) {
@@ -263,41 +242,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             named = ItemStack.EMPTY;
             addRenderableWidget(nameBox);
         }
-        if (blueprint != null) {
-            printButton = addRenderableWidget(blueprint.printButton(leftPos, topPos));
-            printButton.visible = false;
-            cardButton = addRenderableWidget(GuiStyle.button(skin, Component.translatable("gui.feedback.recipe.write_card"), b -> {
-                skin.cue(GuiSkin.Cue.FINISH);
-                Minecraft.getInstance().gameMode.handleInventoryButtonClick(menu.containerId, PartBenchMenu.BTN_WRITE_CARD);
-            }, leftPos + PartBenchMenu.PAPER_X + 62, topPos + PartBenchMenu.PAPER_Y, 56, 16));
-            cardButton.visible = false;
-        }
         readKey = Integer.MIN_VALUE;
-    }
-
-    /** The Prep Table's Blueprint tab is open: the board has the bench, and the fan's controls and the main inventory are out of the way. */
-    private boolean drafting() {
-        return blueprint != null && blueprint.active();
-    }
-
-    /** Parks the main inventory's slots off screen while the board is up (the hotbar's row stays, under the board), and puts them back after. */
-    private void seatInventory() {
-        boolean away = drafting();
-        for (Slot s : menu.slots) {
-            if (!(s.container instanceof net.minecraft.world.entity.player.Inventory))
-                continue;
-            int i = s.getContainerSlot();
-            if (i < 9 || i > 35)
-                continue;
-            s.x = away ? -1000 : PartBenchMenu.INV_X + (i - 9) % 9 * 18;
-            s.y = away ? -1000 : PartBenchMenu.INV_Y + (i - 9) / 9 * 18;
-        }
-    }
-
-    private String typeName() {
-        var level = level();
-        List<ResourceLocation> types = level == null ? List.of() : menu.dishTypes(level);
-        return types.isEmpty() ? "" : PartPresenter.name(types.get(menu.typePicked(level))).getString();
     }
 
     /** The centre slot rides the fan's middle as it is panned and zoomed (kept inside the canvas so it stays reachable). */
@@ -332,9 +277,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             strike.tick();
         if (cut != null)
             cut.tick();
-        if (prepCut != null)
-            prepCut.tick();
-        seatInventory();
         if (nameBox != null) {
             boolean on = menu.repairTab();
             nameBox.visible = on;
@@ -349,21 +291,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             if (!on)
                 nameBox.setFocused(false);
         }
-        if (printButton != null)
-            printButton.visible = drafting();
-        if (cardButton != null)
-            cardButton.visible = drafting();
-        if (drafting()) {
-            blueprint.tick();
-            shingleButton.visible = false;
-            if (typePicker != null)
-                typePicker.visible = false;
-            return;
-        }
         shingleButton.visible = menu.centre(level()) == PartBenchMenu.Centre.BLOOM && !busy();
         shingleButton.active = menu.hasHammer();
-        if (typePicker != null)
-            typePicker.visible = menu.mode() == PartBenchMenu.MODE_ASSEMBLE && !busy();
     }
 
     /** Rebuild the fan when what it is made from has changed, and give the placement its seat. */
@@ -397,8 +326,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         // The Cut and Saw tabs work stock only; a dish container in the centre waits for the Parts tab.
         switch (menu.cutTab() && menu.centre(level) != PartBenchMenu.Centre.STOCK ? PartBenchMenu.Centre.EMPTY : menu.centre(level)) {
             case STOCK -> stockNodes(list);
-            case PART -> partNodes(list);
-            case TOOL -> toolNodes(list);
             case FILE -> fileNodes(list);
             default -> { }
         }
@@ -426,7 +353,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     /** The shape's icon, drawn as the stock in the centre would make it: the part item carries what it is made of, so it is tinted. */
-    private static ItemStack partIcon(PartBenchShaping.Option o, Material.Located stuff) {
+    static ItemStack partIcon(PartBenchShaping.Option o, Material.Located stuff) {
         ItemStack icon = new ItemStack(BuiltInRegistries.ITEM.get(o.item()));
         if (icon.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem)
             icon.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(),
@@ -488,8 +415,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         List<ItemStack> broken = menu.breakdown(level);
         if (!broken.isEmpty())
             out.add(new BenchFan.Node(BenchFan.Kind.BREAK, broken.get(0).copyWithCount(1), Component.translatable("gui.feedback.bench.break"), "", PartBenchMenu.BTN_BREAK, 3, 0));
-        if (st.dishes())
-            prepNodes(out, false);
     }
 
     /** The wheel's order for the types a bench makes shapes of: weapons, then tools, then armour head to foot, then the rest. */
@@ -522,17 +447,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         return out;
     }
 
-    private void partNodes(List<BenchFan.Node> out) {
-        var level = level();
-        var materials = ClientMaterials.on(level);
-        for (PartBenchMenu.Add a : menu.adds(level)) {
-            switch (a.source()) {
-                case FITTED -> out.add(new BenchFan.Node(BenchFan.Kind.FITTED, a.icon(), a.icon().getHoverName(), "", PartBenchMenu.BTN_OFF + a.index(), 0, a.index()));
-                case HELD -> out.add(new BenchFan.Node(BenchFan.Kind.HELD, a.icon().copyWithCount(1), a.icon().getHoverName(), "", PartBenchMenu.BTN_FIT + a.index(), 1, a.index()));
-            }
-        }
-    }
-
     /** A made part in the centre: one node per axis a file can work, showing its value; a click is one stroke. */
     private void fileNodes(List<BenchFan.Node> out) {
         var axes = menu.fileAxes(level());
@@ -546,29 +460,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             n.faint = value <= a.getValue().min() + 1e-4f;
             out.add(n);
         }
-    }
-
-    /** A finished dish in the centre (Prep Table): the finish is its one node. */
-    private void toolNodes(List<BenchFan.Node> out) {
-        if (st.dishes())
-            prepNodes(out, true);
-    }
-
-    /** The Prep Table's own work as nodes: cut and knead a food, finish a dish. */
-    private void prepNodes(List<BenchFan.Node> out, boolean dish) {
-        var level = level();
-        if (dish) {
-            BenchFan.Node f = new BenchFan.Node(BenchFan.Kind.PREP, ItemStack.EMPTY, Component.translatable("gui.feedback.prep_table.finish"), "~", 0, 2, 1);
-            f.faint = !menu.preparable(level, 1);
-            out.add(f);
-            return;
-        }
-        BenchFan.Node cut = new BenchFan.Node(BenchFan.Kind.PREP, ItemStack.EMPTY, Component.translatable("gui.feedback.prep_table.cut"), "/", 0, 2, 0);
-        cut.faint = !menu.preparable(level, 0);
-        out.add(cut);
-        BenchFan.Node knead = new BenchFan.Node(BenchFan.Kind.PREP, ItemStack.EMPTY, Component.translatable("gui.feedback.prep_table.knead"), "o", 0, 2, 2);
-        knead.faint = !menu.preparable(level, 2);
-        out.add(knead);
     }
 
     // --- acting on a node --------------------------------------------------------------------------
@@ -596,10 +487,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             GuiSkin.play(skin.click(), 1f);
             return;
         }
-        if (n.kind == BenchFan.Kind.PREP) {
-            prepare(n);
-            return;
-        }
         if (n.kind == BenchFan.Kind.FILE) {
             // Filing needs a file in the inventory, not the bench's tool slot: the server says if there is none.
             press(n.action);
@@ -607,8 +494,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             return;
         }
         if (!menu.hasHammer()) {
-            reject(Component.translatable(st.saws() ? "gui.feedback.tool_table.status.no_axe" : st == Station.STONECUTTING ? "gui.feedback.tool_table.status.no_saw" : st.dishes() ? "gui.feedback.prep_table.status.no_hammer"
-                    : "gui.feedback.tool_table.status.no_hammer"));
+            reject(Component.translatable(st.saws() ? "gui.feedback.tool_table.status.no_axe" : st == Station.STONECUTTING ? "gui.feedback.tool_table.status.no_saw" : "gui.feedback.tool_table.status.no_hammer"));
             return;
         }
         if (n.faint && n.kind == BenchFan.Kind.WORK) {
@@ -637,10 +523,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
                     skin.cue(GuiSkin.Cue.START, stockKind(), 1f);
                 else
                     reject(Component.translatable("work.feedback.refused"));
-            }
-            case FITTED -> {
-                press(n.action);
-                skin.cue(GuiSkin.Cue.ABORT, stockKind(), 1f);
             }
             default -> {
                 press(n.action);
@@ -694,22 +576,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         skin.cue(GuiSkin.Cue.FINISH, stockKind(), 1f);
     }
 
-    /** Open the cut (0), the pour (1) or the knead (2) minigame over the bench. */
-    private void prepare(BenchFan.Node n) {
-        var level = level();
-        if (!settled() || n.faint || !menu.preparable(level, n.index)) {
-            reject(Component.translatable(n.index == 0 && !menu.hasHammer() ? "gui.feedback.prep_table.status.no_knife" : "gui.feedback.prep_table.status.bad_food"));
-            return;
-        }
-        skin.cue(GuiSkin.Cue.START, null, 1f);
-        if (n.index == 0)
-            prepCut.start();
-        else if (n.index == 2)
-            PrepKneadScreen.open(this, menu);
-        else
-            PrepPourScreen.open(this, menu);
-    }
-
     // --- input ---------------------------------------------------------------------------------------
 
     private boolean inCanvas(double mx, double my) {
@@ -720,9 +586,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     public boolean mouseClicked(double mx, double my, int button) {
         if (!settled())
             return true;
-        if (drafting())
-            return blueprint.mouseClicked(mx, my, button) || super.mouseClicked(mx, my, button);
-        if (forge != null && forge.click(mx, my, button) || shingle != null && shingle.click(mx, my, button) || strike != null && strike.click(mx, my, button) || cut != null && cut.click(mx, my, button) || prepCut != null && prepCut.click(mx, my, button))
+        if (forge != null && forge.click(mx, my, button) || shingle != null && shingle.click(mx, my, button) || strike != null && strike.click(mx, my, button) || cut != null && cut.click(mx, my, button))
             return true;
         if (axis.click(mx, my, button))
             return true;
@@ -758,8 +622,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
 
     @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
-        if (drafting())
-            return settled() && blueprint.mouseDragged(mx, my, button, dx, dy) || super.mouseDragged(mx, my, button, dx, dy);
         if (axis.drag(mx, my))
             return true;
         if (panning && settled()) {
@@ -775,15 +637,11 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         axis.release();
         if (strike != null && strike.release(mx, my, button) || cut != null && cut.release(mx, my, button))
             return true;
-        if (drafting())
-            blueprint.mouseReleased(mx, my, button);
         return super.mouseReleased(mx, my, button);
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-        if (drafting())
-            return settled() && blueprint.mouseScrolled(mx, my, scrollY) || super.mouseScrolled(mx, my, scrollX, scrollY);
         if (settled() && !busy() && inCanvas(mx, my)) {
             fan.zoomAbout(scrollY, mx, my, cx(), cy());
             return true;
@@ -793,9 +651,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        if (drafting())
-            return blueprint.keyPressed(key, scan, modifiers) || super.keyPressed(key, scan, modifiers);
-        if (settled() && (forge != null && forge.key(key, scan, modifiers) || shingle != null && shingle.key(key, scan, modifiers) || strike != null && strike.key(key, scan, modifiers) || cut != null && cut.key(key, scan, modifiers) || prepCut != null && prepCut.key(key, scan, modifiers)))
+        if (settled() && (forge != null && forge.key(key, scan, modifiers) || shingle != null && shingle.key(key, scan, modifiers) || strike != null && strike.key(key, scan, modifiers) || cut != null && cut.key(key, scan, modifiers)))
             return true;
         if (searchable()) {
             if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_BACKSPACE && !search.isEmpty()) {
@@ -823,7 +679,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
                 search += c;
             return true;
         }
-        return drafting() && blueprint.charTyped(c, modifiers) || super.charTyped(c, modifiers);
+        return super.charTyped(c, modifiers);
     }
 
     @Override
@@ -833,7 +689,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
 
     /** Whether typing filters the fan: the stock fan is up and nothing is being played. */
     private boolean searchable() {
-        return level() != null && !drafting() && settled() && !busy() && menu.centre(level()) == PartBenchMenu.Centre.STOCK;
+        return level() != null && settled() && !busy() && menu.centre(level()) == PartBenchMenu.Centre.STOCK;
     }
 
     /** Whether {@code words} hold every word typed in the search (none typed matches all). */
@@ -866,14 +722,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         partial = partialTick;
         skin.heat(menu.trim() ? 0f : menu.heat(level())); // a fired skin's firelight follows the stock
         skin.panel(g, leftPos, topPos, imageWidth, imageHeight);
-        if (drafting()) {
-            blueprint.draw(g, leftPos, topPos, mouseX, mouseY, partialTick);
-            Slot paper = menu.getSlot(menu.inv() - 1);
-            skin.slot(g, leftPos + paper.x, topPos + paper.y);
-            for (int c = 0; c < 9; c++)
-                skin.slot(g, leftPos + PartBenchMenu.INV_X + c * 18, topPos + PartBenchMenu.INV_Y + 58);
-            return;
-        }
         int x = leftPos + VX, y = topPos + VY;
         float heat = menu.heat(level());
         boolean fired = skin == GuiSkin.FORGE || skin == GuiSkin.ANVIL;
@@ -998,10 +846,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         switch (skin.name()) {
             case "WOOD" -> drift(g, x, y, w, h, t, 9, 0xEBD9AE, false, 5, 1, 120);
             case "STONE" -> drift(g, x, y, w, h, t, 8, 0x9C9890, false, 0, 1, 130);
-            case "BRICK" -> {
-                if (!menu.centreStack().isEmpty())
-                    drift(g, x, y, w, h, t, 6, 0xFFFFFF, true, 2, 2, 70);
-            }
             default -> { }
         }
     }
@@ -1024,20 +868,16 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     /** The slot captions and the one line of text, on a raised layer so nothing in the fan hides them. */
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        if (drafting())
-            return;
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
         g.drawString(font, title, titleLabelX, titleLabelY, skin.ink(), false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, skin.dim(), false);
         caption(g, Component.translatable(st.toolLabel()), PartBenchMenu.HAMMER_X, PartBenchMenu.HAMMER_Y, menu.getSlot(PartBenchMenu.HAMMER).isActive());
-        if (st.dishes())
-            caption(g, Component.translatable("gui.feedback.prep_table.stock"), PartBenchMenu.STOCK_X, PartBenchMenu.STOCK_Y, menu.getSlot(PartBenchMenu.STOCK).isActive());
         // A composed part takes one stock per slot after the first (the centre's), each named for what it becomes.
-        for (int i = 0; i < PartBenchMenu.MAX_EXTRA_SLOTS && !st.dishes(); i++)
+        for (int i = 0; i < PartBenchMenu.MAX_EXTRA_SLOTS; i++)
             caption(g, Component.translatable("modular.feedback.slot." + menu.extraSlotName(minecraft.level, i)), PartBenchMenu.STOCK_X,
                     PartBenchMenu.STOCK_Y + i * (PartBenchMenu.STOCK1_Y - PartBenchMenu.STOCK_Y), menu.getSlot(PartBenchMenu.STOCK + i).isActive());
-        caption(g, Component.translatable(st.dishes() ? "gui.feedback.prep_table.seasoning" : "gui.feedback.tool_table.plan"), PartBenchMenu.PLAN_X, PartBenchMenu.PLAN_Y,
+        caption(g, Component.translatable("gui.feedback.tool_table.plan"), PartBenchMenu.PLAN_X, PartBenchMenu.PLAN_Y,
                 menu.getSlot(PartBenchMenu.PLAN).isActive());
         if (menu.trim()) {
             // Vanilla smithing, plainly: template, base and addition in a row, labelled; the result is the slot on the right.
@@ -1083,16 +923,14 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             return Component.empty();
         var level = level();
         if (st.usesTool() && !menu.trim() && !menu.hasHammer())
-            return Component.translatable(st.saws() ? "gui.feedback.tool_table.status.no_axe" : st == Station.STONECUTTING ? "gui.feedback.tool_table.status.no_saw" : st.dishes() ? "gui.feedback.prep_table.status.no_hammer"
-                    : "gui.feedback.tool_table.status.no_hammer");
+            return Component.translatable(st.saws() ? "gui.feedback.tool_table.status.no_axe" : st == Station.STONECUTTING ? "gui.feedback.tool_table.status.no_saw" : "gui.feedback.tool_table.status.no_hammer");
         if (menu.wrongTool(level))
             return Component.translatable(menu.wantsKnife(level) ? "gui.feedback.tool_table.status.need_knife"
                     : menu.wantsAxe(level) ? "gui.feedback.tool_table.status.need_axe" : "gui.feedback.tool_table.status.need_saw");
         return switch (menu.centre(level)) {
-            case EMPTY -> Component.translatable(st.dishes() ? "gui.feedback.bench.put_dish" : "gui.feedback.bench.put");
+            case EMPTY -> Component.translatable("gui.feedback.bench.put");
             case STOCK -> fan.isEmpty() ? Component.translatable("gui.feedback.tool_table.list.nothing") : Component.empty();
             case PART -> fan.isEmpty() ? Component.translatable(menu.cutTab() ? "gui.feedback.bench.parts_tab" : "gui.feedback.bench.nothing_fits") : Component.empty();
-            case TOOL -> fan.isEmpty() && menu.cutTab() ? Component.translatable("gui.feedback.bench.parts_tab") : Component.empty();
             case TEMPLATE -> Component.translatable("gui.feedback.tool_table.status.put_smith");
             case REPAIR -> menu.centreStack().isEmpty() ? Component.translatable("gui.feedback.tool_table.status.put_repair") : Component.empty();
             default -> Component.empty();
@@ -1102,14 +940,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     /** An empty slot says what it takes when the pointer rests on it; a shape under the pointer says what it is and how it differs from the standard one. */
     @Override
     protected void renderTooltip(GuiGraphics g, int mouseX, int mouseY) {
-        if (drafting()) {
-            if (blueprint.popupActive())
-                return;
-            super.renderTooltip(g, mouseX, mouseY);
-            if (hoveredSlot == null || !hoveredSlot.hasItem())
-                blueprint.tooltip(g, mouseX, mouseY);
-            return;
-        }
         if (busy())
             return;
         axis.tooltip(g, font, mouseX, mouseY);
@@ -1139,7 +969,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBench(g, mouseX, mouseY, partialTick);
         // The tool is the cursor over the work area (not over a slot or a control, where the plain pointer stays): drawn last, above all.
-        boolean work = settled() && !closing() && !drafting() && inCanvas(mouseX, mouseY) && hoveredSlot == null && getChildAt(mouseX, mouseY).isEmpty()
+        boolean work = settled() && !closing() && inCanvas(mouseX, mouseY) && hoveredSlot == null && getChildAt(mouseX, mouseY).isEmpty()
                 && menu.station().usesTool() && !busy();
         if (work)
             io.github.soundgoodizerfan.feedback.client.gui.ToolCursor.hold(g, menu.hammer(), mouseX, mouseY);
@@ -1150,8 +980,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     @Override
     public void removed() {
         io.github.soundgoodizerfan.feedback.client.gui.ToolCursor.release();
-        if (prepCut != null)
-            prepCut.close();
         super.removed();
     }
 
@@ -1161,13 +989,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         super.render(g, mouseX, mouseY, partialTick);
         if (!settled())
             return;
-        if (drafting()) {
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 400);
-            blueprint.overlay(g, mouseX, mouseY);
-            g.pose().popPose();
-            return;
-        }
         // The axis strip sits over the fan's icons (a part's item art draws on a raised layer of its own).
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
@@ -1182,8 +1003,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             strike.overlay(g);
         if (cut != null && cut.busy())
             cut.overlay(g);
-        if (prepCut != null && prepCut.busy())
-            prepCut.overlay(g);
         if (shingle != null && shingle.busy())
             shingle.overlay(g);
         // A made part crosses from the stock to its slot on a short arc.
