@@ -97,6 +97,11 @@ public final class ArmedSkeletons {
                 loaded = loaded.push(round);
             gun.set(FWeapons.MAGAZINE.get(), loaded);
             GunAmmo.feed(gun);
+            // With Apotheosis, some skeleton guns carry affixes (their conversion chance for gear in loot); the gun drops with them.
+            if (skeleton.level() instanceof net.minecraft.server.level.ServerLevel level
+                    && skeleton.getRandom().nextFloat() < GunTuning.SKELETON_GUN_AFFIX_CHANCE)
+                io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.affix(gun, level, skeleton.blockPosition(), skeleton.getRandom(),
+                        level.getNearestPlayer(skeleton, 64));
             skeleton.setItemSlot(EquipmentSlot.MAINHAND, gun);
             // More than 1 is vanilla's "always, and undamaged": the gun comes off at the condition it died in.
             skeleton.setDropChance(EquipmentSlot.MAINHAND, 2f);

@@ -103,6 +103,8 @@ public final class GunShots {
         final int id = NEXT_ID++;
         int argb;
         float dragMult = 1f;
+        /** The shooter's Apothic arrow damage when it fired (1 without the mod): what each hit is multiplied by. */
+        float damageMult = 1f;
         /** Where the shot ended, for the streak to stop on. */
         Vec3 stopAt;
         /** A rocket's motor: ticks of burn left and the acceleration it gives each (blocks per tick squared). */
@@ -606,7 +608,10 @@ public final class GunShots {
      * as long, less the share of the extra that {@link Figure#DUAL_RELOAD} (Twin Reload) takes off.
      */
     public static float reloadScale(Player player) {
-        float ready = (1f - Mth.clamp(Skills.modifier(player, Figure.PRACTISED_RELOAD), 0f, 0.5f));
+        // Apothic's draw speed (bow affixes and gems) is a gun's ready time too: twice the draw speed, half the reload.
+        float ready = (1f - Mth.clamp(Skills.modifier(player, Figure.PRACTISED_RELOAD), 0f, 0.5f))
+                / Math.max(0.25f, io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.attribute(player,
+                        io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.DRAW_SPEED));
         if (!(player.getMainHandItem().getItem() instanceof GunItem && player.getOffhandItem().getItem() instanceof GunItem))
             return ready;
         float relief = Mth.clamp(Skills.modifier(player, Figure.DUAL_RELOAD), 0f, 1f);
@@ -890,13 +895,21 @@ public final class GunShots {
                 && io.github.soundgoodizerfan.feedback.combat.cast.DeadEye.consume(sp);
         int bend = io.github.soundgoodizerfan.feedback.modular.attunement.LodeKinds.bend(gun, level);
         boolean wet = !gun.isEmpty() && io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.level(gun, "wet_round") > 0;
+        // Apothic's arrow velocity and arrow damage (bow affixes and gems) act on a gun's round too, read once as it leaves the barrel.
+        float speedMult = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.attribute(shooter,
+                io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.ARROW_VELOCITY);
+        float damageMult = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.attribute(shooter,
+                io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.ARROW_DAMAGE);
+        if (speedMult != 1f || damageMult != 1f)
+            Feedback.LOGGER.debug("Gun shot by {}: apothic arrow velocity x{}, arrow damage x{}", shooter.getName().getString(), speedMult, damageMult);
         for (int k = 0; k < pellets; k++) {
             float r = exact ? 0f : each.spreadDeg() * Mth.sqrt(level.random.nextFloat());
             float theta = level.random.nextFloat() * Mth.TWO_PI;
             float aimPitch = Mth.clamp(pitch + r * Mth.sin(theta), -90f, 90f);
             float aimYaw = yaw + r * Mth.cos(theta);
             Vec3 dir = Vec3.directionFromRotation(aimPitch, aimYaw);
-            Shot shot = new Shot(shooter, origin.add(dir.scale(0.4)), dir.scale(each.muzzleSpeed()), each);
+            Shot shot = new Shot(shooter, origin.add(dir.scale(0.4)), dir.scale(each.muzzleSpeed() * speedMult), each);
+            shot.damageMult = damageMult;
             shot.tracer = tracer;
             shot.incendiary = incendiary;
             shot.blast = blast;
@@ -1418,7 +1431,7 @@ public final class GunShots {
                 e -> e.isPickable() && !e.isSpectator() && e != s.shooter && !s.pierced.contains(e.getId()));
         if (hit != null) {
             Entity target = hit.getEntity();
-            float damage = s.energy() * GunTuning.GUN_DAMAGE_PER_WORK * s.flight.damage();
+            float damage = s.energy() * GunTuning.GUN_DAMAGE_PER_WORK * s.flight.damage() * s.damageMult;
             // A payload that is hard on the undead or the sea's things hits them harder.
             if (target instanceof LivingEntity victim && !s.flight.perks().isEmpty())
                 damage += io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.bonus(s.flight.perks(), victim);
@@ -1447,6 +1460,7 @@ public final class GunShots {
             } finally {
                 inBullet = false;
             }
+            io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.postAttack(level, s.shooter, target, s.gun);
             if (target instanceof net.minecraft.world.entity.monster.EnderMan && s.shooter instanceof net.minecraft.world.entity.player.Player shotBy)
                 io.github.soundgoodizerfan.feedback.core.Awards.give(shotBy, "combat/dodge_this");
             if (s.rubber && target instanceof LivingEntity struck)
@@ -1466,7 +1480,7 @@ public final class GunShots {
                 return false;
             if (target instanceof LivingEntity hard && shatter(level, s, hit.getLocation(), armourHardness(hard), null))
                 return false;
-            if (damage <= health || !s.spend(health / (GunTuning.GUN_DAMAGE_PER_WORK * s.flight.damage())))
+            if (damage <= health || !s.spend(health / (GunTuning.GUN_DAMAGE_PER_WORK * s.flight.damage() * s.damageMult)))
                 return false;
             s.pierced.add(target.getId());
             s.pos = hit.getLocation();
