@@ -123,7 +123,7 @@ public class PrepPourScreen extends Screen {
                     BuiltInRegistries.ITEM.getOptional(item).ifPresent(i -> foods.add(new ItemStack(i)));
             }
         GearBuild.Fill container = design.fill(type.primary());
-        PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, 1));
+        PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, 1, -1));
         Minecraft.getInstance().setScreen(new PrepPourScreen(parent, menu.containerId, seasoning, what.get().material(),
                 MaterialColors.of(what.get().id()), foods.toArray(new ItemStack[0]),
                 container == null ? "" : DishBake.shell(type, type.primary(), container, data) ? container.part().getPath() : "plate")); // a flatbread lies flat, like a plate
