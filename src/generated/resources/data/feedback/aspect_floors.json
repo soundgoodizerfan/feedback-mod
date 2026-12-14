@@ -3502,16 +3502,6 @@
         "aspect": "thaumaturge:permutatio"
       }
     ],
-    "feedback:helmet_plate": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:praemunio"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
     "feedback:high_speed_steel_block": [
       {
         "amount": 47,
