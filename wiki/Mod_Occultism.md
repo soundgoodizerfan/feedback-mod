@@ -1,10 +1,11 @@
 # Overview: Occultism Integration
 
-**Optional.** With Occultism installed, materials, one ritual item, one sensor, one heat source, an attunement and longer dowsing reach exist.
+**Optional.** With Occultism installed, materials, two ritual items, one sensor, one heat source, an attunement and longer dowsing reach exist.
 
 ## Blocks and item
 
 - [Binding Brazier](Binding_Brazier.md): a flame fed by Afrit Essence, which heats a vessel.
+- [Demon Core](Demon_Core.md): a plutonium sphere that flashes into Core Slag when crowded or reflected.
 - [Matrix Tally](Matrix_Tally.md): a sensor for a storage actuator.
 - [Bound Resonator Crystal](Bound_Resonator_Crystal.md): a resonator crystal made by ritual.
 

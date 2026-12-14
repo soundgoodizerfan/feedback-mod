@@ -718,6 +718,9 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.reactor.ControlAssemblyBlockEntity>> CONTROL_ASSEMBLY =
             BLOCK_ENTITIES.register("control_assembly", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.reactor.ControlAssemblyBlockEntity::new, FBlocks.CONTROL_ASSEMBLY.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.compat.occultism.DemonCoreBlockEntity>> DEMON_CORE =
+            BLOCK_ENTITIES.register("demon_core", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.compat.occultism.DemonCoreBlockEntity::new, FBlocks.DEMON_CORE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.reactor.CoreSlagBlockEntity>> CORE_SLAG =
             BLOCK_ENTITIES.register("core_slag", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.reactor.CoreSlagBlockEntity::new, FBlocks.CORE_SLAG.get()).build(null));

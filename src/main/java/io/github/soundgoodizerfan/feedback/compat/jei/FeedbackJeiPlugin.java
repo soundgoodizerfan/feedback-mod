@@ -422,6 +422,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(FItems.AIR_VALVE.get(), Component.translatable("feedback.jei.info.air_valve"));
         registration.addIngredientInfo(FItems.RADIATOR_PANEL.get(), Component.translatable("feedback.jei.info.radiator_panel"));
         registration.addIngredientInfo(FItems.CORE_SLAG.get(), Component.translatable("feedback.jei.info.core_slag"));
+        if (net.neoforged.fml.ModList.get().isLoaded("occultism"))
+            registration.addIngredientInfo(FItems.DEMON_CORE.get(), Component.translatable("feedback.jei.info.demon_core"));
         registration.addIngredientInfo(FItems.POWER_CUTTER.get(), Component.translatable("feedback.jei.info.power_cutter"));
         registration.addIngredientInfo(FItems.AUTO_ENGINEER.get(), Component.translatable("feedback.jei.info.auto_engineer"));
         registration.addIngredientInfo(FItems.SAW_HEAD.get(), Component.translatable("feedback.jei.info.saw_head"));
