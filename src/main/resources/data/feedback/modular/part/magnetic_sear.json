@@ -12,7 +12,8 @@
       ],
       "needs": [
         "magnetic"
-      ]
+      ],
+      "default_material": "feedback:iron"
     }
   }
 }

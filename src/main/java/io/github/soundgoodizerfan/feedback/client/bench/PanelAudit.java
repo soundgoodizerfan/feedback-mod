@@ -73,7 +73,7 @@ public final class PanelAudit {
         };
         ClientMaterials.set(materials);
         Map<ResourceLocation, Material> mats = ClientMaterials.get();
-        List<String> out = new ArrayList<>();
+        List<String> out = new ArrayList<>(io.github.soundgoodizerfan.feedback.modular.blueprint.MaterialChoice.audit(data, mats));
         for (ResourceLocation id : data.types().keySet().stream().sorted().toList()) {
             GearType type = data.types().get(id);
             if (type.sockets().isEmpty() || !GearBehaviours.KNOWN.contains(type.behaviour()))
@@ -174,8 +174,6 @@ public final class PanelAudit {
     /** The type drawn plainly: its starter build (each socket its default part and material) that bakes. */
     public static Optional<GearBuild> draw(ResourceLocation id, GearType type, Map<String, Integer> counts, GearData data, Map<ResourceLocation, Material> mats) {
         Map<String, Integer> want = counts.isEmpty() ? ToolDesigns.counts(type, Set.of()) : counts;
-        com.google.gson.JsonObject carried = type.carried();
-        com.google.gson.JsonObject defaults = carried.has("defaults") ? carried.getAsJsonObject("defaults") : new com.google.gson.JsonObject();
         Map<String, List<GearBuild.Fill>> sockets = new LinkedHashMap<>();
         for (Map.Entry<String, Integer> r : want.entrySet()) {
             GearType.Socket socket = type.sockets().get(r.getKey());
@@ -187,9 +185,8 @@ public final class PanelAudit {
             if (ToolDesigns.shaped(socket) && shape == null)
                 return Optional.empty();
             List<Material.Located> choices = ToolDesigns.materials(type, r.getKey(), shape, mats);
-            String wanted = defaults.has(r.getKey()) ? defaults.get(r.getKey()).getAsString() : "";
-            // the type's default where it can be drawn, else the first material that fits: the audit needs a build, not the starter
-            Optional<Material.Located> pick = choices.stream().filter(c -> c.id().toString().equals(wanted)).findFirst().or(() -> choices.stream().findFirst());
+            // the shared choice (named default, else the commonest ordinary material), not the first of the sorted list
+            Optional<Material.Located> pick = ToolDesigns.choose(type, r.getKey(), socket, shape, choices, null);
             if (pick.isEmpty())
                 return Optional.empty();
             sockets.put(r.getKey(), List.of(ToolDesigns.part(r.getKey(), socket, pick.get(), shape, shape == null ? r.getValue() : 1)));

@@ -33,7 +33,7 @@ A pick face and an axe face on one haft dig both, and an axe face with a hoe fac
 
 Each face **wears on its own**. Mining wears the face that dug the block, a blow wears the front face. The durability bar shows the most worn face. A worn-out face stops working but the others still do; the tool is spent only when every face is.
 
-Each part is drawn in its own material: head, haft, binding, guard and the rest each take their own color.
+Each part is drawn in its own material: head, haft, binding, guard and the rest each take their own color. In the hand, hammer heads (the mace, war hammer, broad-face, narrow-face and small shapes) and a scythe head are solid 3D shapes; the inventory icon stays flat.
 
 ## Names
 

@@ -12,7 +12,8 @@
         "vein",
         "shard",
         "block"
-      ]
+      ],
+      "default_material": "feedback:echo_shard"
     }
   },
   "axes": {

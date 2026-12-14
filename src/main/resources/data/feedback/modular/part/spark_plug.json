@@ -13,7 +13,8 @@
       "needs": [
         "hot_structural"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:steel"
     },
     "insulator": {
       "takes": [

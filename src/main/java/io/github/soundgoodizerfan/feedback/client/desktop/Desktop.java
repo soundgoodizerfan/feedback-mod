@@ -588,7 +588,7 @@ public final class Desktop {
         return theme.real();
     }
 
-    /** A rounded window with a shadow, a plain title strip and the three lights at the top left (red closes, yellow tucks away, green fills). */
+    /** A rounded window with a shadow, a plain title strip and the four lights at the top left (red closes, yellow tucks away, green fills, blue takes the whole game window). */
     private void drawRealWindow(GuiGraphics g, DesktopWindow win, int mx, int my, float partial, boolean focus) {
         if (theme.id().equals("kobald")) {
             drawAdwaitaWindow(g, win, focus);
@@ -614,9 +614,9 @@ public final class Desktop {
         var font = ui.font();
         Chrome c = chrome.get(win);
         int off = night ? 0xFF595961 : 0xFFD0D0D5;
-        int[] lights = {focus ? 0xFFFF5F57 : off, focus ? 0xFFFEBC2E : off, focus ? 0xFF28C840 : off};
-        Button[] ring = {c.close, c.min, win.resizable ? c.max : null};
-        for (int i = 0; i < 3; i++) {
+        int[] lights = {focus ? 0xFFFF5F57 : off, focus ? 0xFFFEBC2E : off, focus ? 0xFF28C840 : off, focus ? 0xFF3B8BEB : off};
+        Button[] ring = {c.close, c.min, win.resizable ? c.max : null, win.resizable ? c.full : null};
+        for (int i = 0; i < 4; i++) {
             if (ring[i] == null)
                 continue;
             int lx = win.x + 6 + i * 10;
@@ -625,9 +625,12 @@ public final class Desktop {
             ring[i].setPosition(lx - 1, win.y + 3);
             Gfx.disc(g, lx + 3, win.y + 7, 3, Gfx.lerp(lights[i], 0xFF000000, 0.12f));
             Gfx.disc(g, lx + 3, win.y + 7, 2, lights[i]);
+            if (i == 3 && ring[i].isHovered())
+                Gfx.outline(g, lx + 1, win.y + 5, 5, 4, 0xFFFFFFFF);
         }
-        c.full.setPosition(-1000, -1000);
-        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 70);
+        if (!win.resizable)
+            c.full.setPosition(-1000, -1000);
+        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 100);
         Gfx.text(g, font, title, win.x + (win.w - font.width(title)) / 2, win.y + 5, focus ? skin.ink() : skin.dim(), false);
         drawRealContent(g, win, mx, my, partial);
     }
@@ -653,7 +656,7 @@ public final class Desktop {
         Gfx.roundOutline(g, win.x, win.y, win.w, win.h, 5, Gfx.alpha(skin.trim(), focus ? 0xC0 : 0x70));
         var font = ui.font();
         Chrome c = chrome.get(win);
-        Button[] ring = win.resizable ? new Button[] {c.min, c.max, c.close} : new Button[] {c.min, c.close};
+        Button[] ring = win.resizable ? new Button[] {c.min, c.full, c.max, c.close} : new Button[] {c.min, c.close};
         int ink = focus ? skin.ink() : skin.dim();
         int bx = win.x + win.w - 4 - ring.length * 13;
         for (int i = 0; i < ring.length; i++) {
@@ -667,11 +670,15 @@ public final class Desktop {
                 Gfx.fill(g, x + 3, y + 7, x + 9, y + 8, ink);
             else if (ring[i] == c.max)
                 Gfx.outline(g, x + 3, y + 3, 6, 6, ink);
-            else
+            else if (ring[i] == c.full) {
+                Gfx.outline(g, x + 2, y + 2, 8, 8, ink);
+                Gfx.fill(g, x + 5, y + 5, x + 7, y + 7, ink);
+            } else
                 GuiGraphicsLine.cross(g, x + 3, y + 3, 6, ink);
         }
-        c.full.setPosition(-1000, -1000);
-        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 24 - ring.length * 13 - 14);
+        if (!win.resizable)
+            c.full.setPosition(-1000, -1000);
+        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 2 * (ring.length * 13 + 8));
         Gfx.text(g, font, title, win.x + (win.w - font.width(title)) / 2, win.y + 5, ink, false);
     }
 
@@ -686,7 +693,7 @@ public final class Desktop {
         Gfx.roundOutline(g, win.x, win.y, win.w, win.h, 3, Gfx.alpha(skin.trim(), focus ? 0xE0 : 0x90));
         var font = ui.font();
         Chrome c = chrome.get(win);
-        Button[] ring = win.resizable ? new Button[] {c.min, c.max, c.close} : new Button[] {c.min, c.close};
+        Button[] ring = win.resizable ? new Button[] {c.min, c.full, c.max, c.close} : new Button[] {c.min, c.close};
         int ink = focus ? skin.ink() : skin.dim();
         int bx = win.x + win.w - 3 - ring.length * 12;
         for (int i = 0; i < ring.length; i++) {
@@ -702,12 +709,16 @@ public final class Desktop {
                 Gfx.fill(g, x + 3, y + 6, x + 8, y + 7, mark);
             else if (ring[i] == c.max)
                 Gfx.outline(g, x + 3, y + 3, 5, 5, mark);
-            else
+            else if (ring[i] == c.full) {
+                Gfx.outline(g, x + 2, y + 2, 7, 7, mark);
+                Gfx.fill(g, x + 5, y + 5, x + 6, y + 6, mark);
+            } else
                 GuiGraphicsLine.cross(g, x + 3, y + 3, 5, mark);
         }
-        c.full.setPosition(-1000, -1000);
+        if (!win.resizable)
+            c.full.setPosition(-1000, -1000);
         Gfx.glyph(g, win.glyph(), win.x + 4, win.y + 3, focus ? skin.hue(win.glyph().ordinal()) : skin.dim());
-        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 24 - ring.length * 12 - 14);
+        String title = font.plainSubstrByWidth(win.title().getString(), win.w - 2 * (ring.length * 12 + 8));
         Gfx.text(g, font, title, win.x + (win.w - font.width(title)) / 2, win.y + 5, ink, false);
     }
 
@@ -720,9 +731,9 @@ public final class Desktop {
         Gfx.fill(g, win.x + 3, win.y + DesktopWindow.TITLE, win.x + win.w - 3, win.y + win.h - 3, skin.plate());
         var font = ui.font();
         Chrome c = chrome.get(win);
-        Button[] ring = win.resizable ? new Button[] {c.min, c.max, c.close} : new Button[] {c.min, c.close};
+        Button[] ring = win.resizable ? new Button[] {c.min, c.full, c.max, c.close} : new Button[] {c.min, c.close};
         int bx = win.x + win.w - 4 - ring.length * 13 + 2;
-        String[] marks = win.resizable ? new String[] {"min", "max", "x"} : new String[] {"min", "x"};
+        String[] marks = win.resizable ? new String[] {"min", "full", "max", "x"} : new String[] {"min", "x"};
         for (int i = 0; i < ring.length; i++) {
             int x = bx + i * 13, y = win.y + 2;
             ring[i].setWidth(11);
@@ -738,12 +749,17 @@ public final class Desktop {
                     Gfx.outline(g, x + 3, y + 3, 5, 5, 0xFFFFFFFF);
                     Gfx.fill(g, x + 3, y + 3, x + 8, y + 5, 0xFFFFFFFF);
                 }
+                case "full" -> {
+                    Gfx.outline(g, x + 2, y + 2, 7, 7, 0xFFFFFFFF);
+                    Gfx.fill(g, x + 5, y + 5, x + 6, y + 6, 0xFFFFFFFF);
+                }
                 default -> {
                     GuiGraphicsLine.cross(g, x + 3, y + 3, 5, 0xFFFFFFFF);
                 }
             }
         }
-        c.full.setPosition(-1000, -1000);
+        if (!win.resizable)
+            c.full.setPosition(-1000, -1000);
         Gfx.glyph(g, win.glyph(), win.x + 5, win.y + 3, 0xFFFFFFFF);
         String title = font.plainSubstrByWidth(win.title().getString(), win.w - 24 - ring.length * 13 - 6);
         Gfx.text(g, font, title, win.x + 17, win.y + 5, 0xFF0A1E6E, false);

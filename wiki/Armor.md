@@ -157,20 +157,16 @@ With Legendary Survival Overhaul installed, worn armor also insulates the body (
 
 ## Elemental protection
 
-A modular armor piece whose **plate** material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes **7.5%** off modded magic damage of that element or its mirror side, and a full set at most **30%**. The table lists damage by element. This protection works on the modded columns; vanilla damage is reduced by a [written ward](#written-wards).
+A modular armor piece whose **plate** material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes **7.5%** off magic damage of that element or its mirror side, and a full set at most **30%**. The table lists damage by element. Vanilla damage is also reduced by a [written ward](#written-wards).
 
-| Damage | Vanilla | [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) | [Goety](Mod_Goety.md) | [Ars Nouveau](Mod_Ars_Nouveau.md) |
-|---|---|---|---|---|
-| Ember | fire, burning, lava, hot floors, campfires, fireballs | fire | magic fire and fireballs, hellfire, fire breath | flare |
-| Stasis | freezing | ice | frost breath, ice spike, ice bouquet, freezing | frost |
-| Brine | – | – | drench, bubble stream | – |
-| Loam | – | nature | – | crush |
-| Zephyr | wind charges | – | wind blast | windshear |
-| Fulgur | lightning bolts | lightning | lightning, shock | – |
-| Anima | – | holy | venom, swarm | – |
-| Eidolon | – | blood, blood cauldron | soul, soul leech, life leech | – |
-| Moros | wither effect, wither skulls, dragon breath | eldritch | void, rot, doom | – |
-| Thelema | magic, such as harming potions | evocation, ender | magic bolt | – |
+| Damage | Vanilla |
+|---|---|
+| Ember | fire, burning, lava, hot floors, campfires, fireballs |
+| Stasis | freezing |
+| Zephyr | wind charges |
+| Fulgur | lightning bolts |
+| Moros | wither effect, wither skulls, dragon breath |
+| Thelema | magic, such as harming potions |
 
 [Nuclear magic](Nuclear_Magic.md) is Thelema damage too. Thelema is the mirror side of Moros, so a plate null for Moros protects against it.
 

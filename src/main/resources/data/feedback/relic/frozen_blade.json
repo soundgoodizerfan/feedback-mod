@@ -5,9 +5,49 @@
       "modid": "goety"
     }
   ],
-  "relic": "blade",
+  "relic": {
+    "form": "blade",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "variant": "standard",
+          "axes": {
+            "length": 100,
+            "width": 4,
+            "thickness": 5
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "wood",
+          "count": 1,
+          "dye": "#14242e"
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather",
+          "dye": "#7a5a30"
+        },
+        "guard": {
+          "part": "sword_guard",
+          "variant": "crossguard",
+          "material": "cast_iron",
+          "dye": "#16101e"
+        },
+        "pommel": {
+          "part": "tool_pommel",
+          "material": "cast_iron",
+          "axes": {
+            "weight": 1
+          },
+          "dye": "#16101e"
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#9fd3e8",
+  "color": "#5b86e6",
   "kind": "metal",
   "traits": [
     "alloy"

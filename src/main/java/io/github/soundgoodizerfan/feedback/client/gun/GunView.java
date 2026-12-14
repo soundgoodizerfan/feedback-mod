@@ -214,6 +214,13 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
             colours.put("Gw", 0xFF000000 | MaterialColors.of(wrap));
             surfaces.put("Gw", Surface.of(materials.get(wrap)));
         }
+        // A stock's pad (its second material, the wrap over the cheek and wrist) is drawn as bands in its own material (letter iw).
+        GearBuild.Fill stockPart = design.fill("stock");
+        if (stockPart != null && stockPart.materials().get("pad") != null) {
+            ResourceLocation pad = stockPart.materials().get("pad");
+            colours.put("iw", 0xFF000000 | MaterialColors.of(pad));
+            surfaces.put("iw", Surface.of(materials.get(pad)));
+        }
         // A beam lens is its lens material (glass or a crystal, see-through) in a standard steel housing (letter lh).
         if (design.fill("beam_lens") != null) {
             var housing = design.fill("beam_lens").materials().get("housing");

@@ -12,7 +12,8 @@
       ],
       "needs": [
         "electric_conduction>=good"
-      ]
+      ],
+      "default_material": "feedback:copper"
     }
   },
   "axes": {

@@ -11,7 +11,8 @@
       ],
       "needs": [
         "magnetic"
-      ]
+      ],
+      "default_material": "feedback:iron"
     }
   },
   "stock_fills": {

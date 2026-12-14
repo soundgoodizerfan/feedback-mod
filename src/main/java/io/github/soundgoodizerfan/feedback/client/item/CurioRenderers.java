@@ -415,8 +415,10 @@ public final class CurioRenderers {
                     rgb = 0xB9A58A;
                 else if (p.role().equals("K") && p.shade() > 1.5f)
                     rgb = 0xFFD070;
+                PartTrace.part(socket(p.role()));
                 draw(p.part(), m.body, pose, buffer, light, shade(rgb, p.shade()), PACK_TEXTURE);
             }
+            PartTrace.part(null);
         }
 
         private static int shade(int rgb, float k) {
@@ -470,14 +472,17 @@ public final class CurioRenderers {
             if (type != null && CurioGeo.draws(design.type())) {
                 CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light, partialTicks, true,
                         BladeSlide.of(slot.entity(), io.github.soundgoodizerfan.feedback.suit.SuitBlades.out(stack), ageInTicks));
+                PartTrace.part(null);
                 return;
             }
             var plate = design == null ? null : design.fill("metacarpal");
             if (plate == null && design != null)
                 plate = design.fill("body");
             int rgb = plate == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(plate);
+            PartTrace.part(design != null && design.fill("metacarpal") != null ? "metacarpal" : "body");
             draw(right, m.rightArm, pose, buffer, light, rgb);
             draw(left, m.leftArm, pose, buffer, light, rgb);
+            PartTrace.part(null);
         }
     }
 
@@ -496,7 +501,9 @@ public final class CurioRenderers {
             var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(stack);
             var face = design == null ? null : design.fill("face_piece");
             int rgb = face == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(face);
+            PartTrace.part("face_piece");
             draw(box, m.head, pose, buffer, light, rgb);
+            PartTrace.part(null);
         }
     }
 }

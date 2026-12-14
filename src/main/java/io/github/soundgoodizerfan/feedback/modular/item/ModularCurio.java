@@ -86,6 +86,15 @@ public class ModularCurio extends ModularItem {
         add(event, id, net.neoforged.neoforge.common.NeoForgeMod.SWIM_SPEED, -f.get(Fig.WATER_DRAG), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(event, id, Attributes.SNEAKING_SPEED, -f.get(Fig.SNEAK_SLOW), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(event, id, Attributes.FALL_DAMAGE_MULTIPLIER, -f.get(Fig.FALL_SOFTEN), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        // A relic's perks that are attributes (mana well, mana flow, feeble) and what a found Iron's piece gave its wearer act from the curio slot too:
+        // the item-attribute event that carries them for armour and held tools is never asked for a worn curio.
+        io.github.soundgoodizerfan.feedback.modular.trait.GrantPerks.grants(stack, "curio_" + event.getSlotContext().identifier() + "_" + event.getSlotContext().index(),
+                (attribute, modifier) -> event.addModifier(attribute, modifier));
+        var carried = stack.get(FDataComponents.CARRIED_ATTRIBUTES.get());
+        if (carried != null)
+            carried.modifiers().forEach(e -> event.addModifier(e.attribute(), new AttributeModifier(
+                    Feedback.id("carried_" + event.getSlotContext().identifier() + "_" + e.modifier().id().getPath().replace('/', '_')),
+                    e.modifier().amount(), e.modifier().operation())));
     }
 
     private static void add(CurioAttributeModifierEvent event, ResourceLocation id, Holder<Attribute> attribute, float amount,

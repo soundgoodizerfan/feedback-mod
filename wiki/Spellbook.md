@@ -45,7 +45,7 @@ The writing is chosen when the pages are shaped.
 ## Covers
 
 - The cover's material lends spell power to each school whose [element](Spell_Guns.md#the-bullet) it holds above 25 attunement capacity, 0.4% per point.
-- It gives 25 max mana plus 2 per point of the material's [mana capacity](Materials.md#mana-capacity-and-flow).
+- It gives 25 max mana plus 2 per point of the material's [mana capacity](Mod_Irons_Spells_n_Spellbooks.md#mana-capacity-and-flow).
 - A uranium glass cover lends nuclear power and is faintly [radioactive](Radiation.md) to carry.
 
 The shape is chosen when the cover is shaped, and names the book. A Box Case takes the most stock and a Limp Wrap the least.
@@ -58,6 +58,6 @@ The shape is chosen when the cover is shaped, and names the book. A Box Case tak
 
 ## Optional parts
 
-- **Clasp.** +0.3% mana regeneration per point of its material's [mana flow](Materials.md#mana-capacity-and-flow).
+- **Clasp.** +0.3% mana regeneration per point of its material's [mana flow](Mod_Irons_Spells_n_Spellbooks.md#mana-capacity-and-flow).
 - **Ribbon Markers.** +8% cooldown reduction, -20 max mana.
 - **Spine Inlay.** Turns the book's general spell power (from unused slots and the page writing) into school power. The one school the inlay material conducts best gets 1.2 times that amount, and each other school loses half that amount. The general spell power is removed. A book with no general spell power, or a negative amount, is unaffected by the inlay.

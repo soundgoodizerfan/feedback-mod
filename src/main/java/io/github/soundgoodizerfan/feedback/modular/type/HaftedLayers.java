@@ -64,6 +64,72 @@ public final class HaftedLayers {
         }
     }
 
+    /** Which 3D head files exist (names as {@code hammer_mace}, from {@code hafted_head/<name>.json}). */
+    public interface Solids {
+        boolean has(String name);
+
+        Solids NONE = name -> false;
+    }
+
+    /** The head kinds where every head is 3D, so a relic or variant with its own flat cuts but no 3D file of its own still uses the kind's. */
+    public static final Set<String> ALL_SOLID_KINDS = Set.of("hammer");
+
+    /** The file prefix of a 3D head's marker placement. */
+    private static final String SOLID = "solid:";
+
+    /** Whether {@code p} is a 3D head's marker (it has no sprite: the client draws the head's boxes at its place). */
+    public static boolean isSolid(Placement p) {
+        return p.file().startsWith(SOLID);
+    }
+
+    /**
+     * A 3D head on a held tool: its file name, the role (mount letter) that tints it, its extra edge steps, whether it is the mirrored second
+     * head and whether it has a twin (then it keeps only its own side of the haft), and its socket: {@code dx}/{@code dy} are the shift in texels of the socket from the reference pose ({@link #SOCKET_X},
+     * {@link #SOCKET_Y}) including the tool's origin shift. {@code tip} and {@code guard} say whether this head carries the fitted tip and
+     * whether an edge guard is fitted, so boxes marked for them take that part's tint.
+     */
+    public record SolidHead(String name, String role, int edge, boolean mirrored, boolean twin, int dx, int dy, boolean tip, boolean guard) {
+    }
+
+    private static Placement mark(String name, Face face, boolean mirrored, boolean twin, int dx, int dy) {
+        return new Placement(SOLID + name + ":" + face.edge() + (mirrored ? ":r" : twin ? ":f" : ":n"), face.letter(), dx, dy);
+    }
+
+    /** The 3D heads among {@code layers}, in layer order (the first carries the tip). */
+    public static List<SolidHead> solidHeads(List<Placement> layers) {
+        boolean tipFitted = layers.stream().anyMatch(p -> p.role().equals("T")), guarded = layers.stream().anyMatch(p -> p.role().equals("Z"));
+        String carrier = null;
+        for (Placement p : layers)
+            if (carrier == null && (isSolid(p) || p.file().startsWith("head_")))
+                carrier = p.role();
+        List<SolidHead> out = new ArrayList<>();
+        for (Placement p : layers) {
+            if (!isSolid(p))
+                continue;
+            String[] f = p.file().substring(SOLID.length()).split(":");
+            out.add(new SolidHead(f[0], p.role(), Integer.parseInt(f[1]), f[2].equals("r"), !f[2].equals("n"), p.dx(), p.dy(), tipFitted && p.role().equals(carrier), guarded));
+        }
+        return List.copyOf(out);
+    }
+
+    /**
+     * The 3D file a head draws from, or null for the flat cuts. Looked up in the order the flat cuts are: the relic's, the variant's, the
+     * kind's. A more specific head with its own flat cuts but no 3D file stays flat, except in {@link #ALL_SOLID_KINDS}.
+     */
+    private static String solidFor(Solids solids, Sprites sprites, Face face, boolean mirrored) {
+        String stem = face.kind();
+        String[] tries = {face.material().isEmpty() ? null : stem + "_relic_" + face.material(), face.variant().isEmpty() ? null : stem + "_" + face.variant(), stem};
+        for (String t : tries) {
+            if (t == null)
+                continue;
+            if (solids.has(t))
+                return t;
+            if (!ALL_SOLID_KINDS.contains(stem) && cuts(sprites, "head_" + t, mirrored))
+                return null;
+        }
+        return null;
+    }
+
     /**
      * The haft's line on the canvas, {@code x + y = SPLIT}: the haft runs along (+1,-1) through the socket, (6,9) at the reference pose, and
      * neither a haft step nor {@link #ORIGIN_X}/{@link #ORIGIN_Y} moves it off the line. With a front and a second face fitted, each head keeps
@@ -85,6 +151,8 @@ public final class HaftedLayers {
      * point. A plain hammer with a small head draws small. Else the head's own variant.
      */
     public static String faceVariant(String kind, String variant, GearBuild.Fill m) {
+        if (kind.equals("sickle") && (variant.isEmpty() || variant.equals("standard")))
+            return m.axis("edge_length", 0f) > ModularTuning.SICKLE_ART_SCYTHE ? "scythe" : variant;
         if (!variant.isEmpty())
             return variant;
         if (kind.equals("hammer"))
@@ -233,7 +301,7 @@ public final class HaftedLayers {
     public static List<Placement> of(Plan plan, Sprites sprites) {
         List<Placement> last = List.of();
         for (int steps = STEPS_PER_STICK * (plan.sticks() - 1); steps >= 0; steps--) {
-            last = shifted(place(plan, sprites, steps, true));
+            last = shifted(place(plan, sprites, steps, true, Solids.NONE));
             if (last.isEmpty() || fits(sprites, last))
                 return last;
         }
@@ -252,7 +320,21 @@ public final class HaftedLayers {
 
     /** As {@link #full(GearBuild, GearType, Sprites)}, from a plan. */
     public static List<Placement> full(Plan plan, Sprites sprites) {
-        return shifted(place(plan, sprites, STEPS_PER_STICK * (plan.sticks() - 1), false));
+        return full(plan, sprites, Solids.NONE);
+    }
+
+    /**
+     * The tool as held, with each head that has a 3D file (see {@link Solids}) marked for the client to draw its boxes ({@link #solidHeads});
+     * its flat cuts stay in the list (they place the heads above it) but {@link #flatten} leaves them out.
+     */
+    public static List<Placement> full(GearBuild design, GearType type, Sprites sprites, Solids solids) {
+        Plan plan = plan(design, type);
+        return plan == null ? List.of() : full(plan, sprites, solids);
+    }
+
+    /** As above, from a plan. */
+    public static List<Placement> full(Plan plan, Sprites sprites, Solids solids) {
+        return shifted(place(plan, sprites, STEPS_PER_STICK * (plan.sticks() - 1), false, solids));
     }
 
     /** The layers moved to where the tool sits on the canvas: in the corner when a pommel is fitted (it sits flush there), else off it by the origin. */
@@ -265,7 +347,7 @@ public final class HaftedLayers {
         return List.copyOf(out);
     }
 
-    private static List<Placement> place(Plan plan, Sprites sprites, int steps, boolean clamp) {
+    private static List<Placement> place(Plan plan, Sprites sprites, int steps, boolean clamp, Solids solids) {
         String form = plan.haft();
         if (!sprites.has("handle_" + form + "_base") || !sprites.has("handle_" + form + "_ext"))
             return List.of();
@@ -279,19 +361,19 @@ public final class HaftedLayers {
         for (int i = 0; i < sides.size(); i++) {
             // Two side heads face each other across the haft, each keeping its own side; one alone is never mirrored.
             int side = !twin ? 0 : i == 0 ? -1 : 1;
-            any |= head(heads, sprites, sides.get(i), steps, twin && i == 1, side, clamp) >= 0;
+            any |= head(heads, sprites, sides.get(i), steps, twin && i == 1, side, clamp, solids) >= 0;
         }
         int top = steps, below = heads.isEmpty() ? Integer.MIN_VALUE : reach(sprites, heads)[1];
         for (Face face : tops) {
             int lift = 0;
             if (below != Integer.MIN_VALUE) {
                 List<Placement> probe = new ArrayList<>();
-                head(probe, sprites, face, steps, false, 0, clamp);
+                head(probe, sprites, face, steps, false, 0, clamp, solids);
                 if (!probe.isEmpty())
                     lift = Math.max(0, Math.floorDiv(below + 1 - reach(sprites, probe)[0] + 1, 2));
             }
             List<Placement> mine = new ArrayList<>();
-            any |= head(mine, sprites, face, steps + lift, false, 0, clamp) >= 0;
+            any |= head(mine, sprites, face, steps + lift, false, 0, clamp, solids) >= 0;
             if (!mine.isEmpty()) {
                 // The highest head comes first in the list, so the tip (which goes on the first head layer) lands on the tool's far end.
                 heads.addAll(0, mine);
@@ -356,7 +438,7 @@ public final class HaftedLayers {
     }
 
     /** A head in its three cuts, lengthened by its edge axis as far as the canvas allows: the slices its far end moved out by, or -1 if its files are missing. */
-    private static int head(List<Placement> out, Sprites sprites, Face face, int steps, boolean mirrored, int side, boolean clamp) {
+    private static int head(List<Placement> out, Sprites sprites, Face face, int steps, boolean mirrored, int side, boolean clamp, Solids solids) {
         String kind = face.kind();
         String stem = "head_" + kind;
         String named = face.variant().isEmpty() ? null : stem + "_" + face.variant();
@@ -364,8 +446,13 @@ public final class HaftedLayers {
         String relic = face.material().isEmpty() ? null : stem + "_relic_" + face.material();
         String use = relic != null && cuts(sprites, relic, mirrored) ? relic
                 : named != null && cuts(sprites, named, mirrored) ? named : cuts(sprites, stem, mirrored) ? stem : null;
-        if (use == null)
+        String solid = solids == Solids.NONE ? null : solidFor(solids, sprites, face, mirrored);
+        if (use == null && solid == null)
             return -1;
+        if (solid != null)
+            out.add(mark(solid, face, mirrored, side != 0, steps, -steps));
+        if (use == null)
+            return face.edge();
         String r = mirrored ? "_r" : "";
         int dirX = 1, dirY = ALONG.contains(kind) ? -1 : 1;
         int[] seat = Optional.ofNullable(seat(kind, face.variant())).orElse(new int[] {0, 0});
@@ -413,7 +500,7 @@ public final class HaftedLayers {
     private static int[] reach(Sprites sprites, List<Placement> layers) {
         int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
         for (Placement p : layers)
-            for (int y = 0; y < SIZE; y++)
+            for (int y = 0; y < SIZE && !isSolid(p); y++)
                 for (int x = 0; x < SIZE; x++)
                     if (sprites.lum(p.file(), x, y) >= 0) {
                         int v = x + p.dx() - (y + p.dy());
@@ -446,10 +533,14 @@ public final class HaftedLayers {
                 continue;
             GearAxis axis = e.getValue();
             float value = measures.axis(e.getKey(), axis.def());
-            float span = axis.max() - axis.def();
-            if (span <= 0 || value <= axis.def())
+            // The scythe's art (a plain sickle past the long band) grows from the band's start, not from the sickle's default length.
+            boolean scythe = measures.part().getPath().equals("sickle_head") && value > ModularTuning.SICKLE_ART_SCYTHE
+                    && (measures.variant().isEmpty() || measures.variant().equals("standard"));
+            float base = scythe ? ModularTuning.SICKLE_ART_SCYTHE : axis.def();
+            float span = axis.max() - base;
+            if (span <= 0 || value <= base)
                 return 0;
-            return Math.min(MAX_EDGE_STEPS, Math.round(MAX_EDGE_STEPS * (value - axis.def()) / span));
+            return Math.min(MAX_EDGE_STEPS, Math.round(MAX_EDGE_STEPS * (value - base) / span));
         }
         return 0;
     }
@@ -466,7 +557,15 @@ public final class HaftedLayers {
     /** As above, for a head made of {@code material} (a path), which may have a sprite of its own ({@code head_<kind>_relic_<material>}). */
     public static List<Placement> headAlone(String kind, String variant, int edge, String material, Sprites sprites, boolean full) {
         List<Placement> out = new ArrayList<>();
-        if (head(out, sprites, new Face("H", kind, variant, edge, material), 0, false, 0, !full) < 0)
+        if (head(out, sprites, new Face("H", kind, variant, edge, material), 0, false, 0, !full, Solids.NONE) < 0)
+            return List.of();
+        return centred(out, sprites);
+    }
+
+    /** As above, with the 3D head's marker (the held part): {@code solids} names which heads have one. */
+    public static List<Placement> headAlone(String kind, String variant, int edge, String material, Sprites sprites, boolean full, Solids solids) {
+        List<Placement> out = new ArrayList<>();
+        if (head(out, sprites, new Face("H", kind, variant, edge, material), 0, false, 0, !full, solids) < 0)
             return List.of();
         return centred(out, sprites);
     }
@@ -475,7 +574,7 @@ public final class HaftedLayers {
     private static List<Placement> centred(List<Placement> layers, Sprites sprites) {
         int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE;
         for (Placement p : layers) {
-            int[] b = sprites.bounds(p.file());
+            int[] b = isSolid(p) ? null : sprites.bounds(p.file());
             if (b == null)
                 continue;
             x0 = Math.min(x0, b[0] + p.dx());
@@ -502,7 +601,7 @@ public final class HaftedLayers {
     /** Whether every layer, shifted, keeps all its opaque texels on the canvas (the tip and the edge guard are drawn on the head, so they always do). */
     private static boolean fits(Sprites sprites, List<Placement> layers) {
         for (Placement p : layers) {
-            if (p.role().equals("T") || p.role().equals("Z"))
+            if (p.role().equals("T") || p.role().equals("Z") || isSolid(p))
                 continue;
             int[] b = sprites.bounds(p.file());
             if (b != null && (b[0] + p.dx() < 0 || b[2] + p.dx() >= SIZE || b[1] + p.dy() < 0 || b[3] + p.dy() >= SIZE))
@@ -529,8 +628,15 @@ public final class HaftedLayers {
         java.util.Arrays.fill(owner, -1);
         Placement tip = null;
         boolean guarded = false;
+        // A head drawn as boxes leaves its flat cuts out of the texels.
+        Set<String> solidRoles = new java.util.HashSet<>();
+        for (Placement p : layers)
+            if (isSolid(p))
+                solidRoles.add(p.role());
         for (int i = 0; i < layers.size(); i++) {
             Placement p = layers.get(i);
+            if (isSolid(p) || (p.file().startsWith("head_") && solidRoles.contains(p.role())))
+                continue;
             if (p.role().equals("T")) {
                 tip = p;
                 continue;
@@ -593,7 +699,7 @@ public final class HaftedLayers {
         String frontRole = null;
         int sx = SOCKET_X + PAD, sy = SOCKET_Y + PAD;
         for (Placement p : layers) {
-            if (frontRole == null && p.file().startsWith("head_"))
+            if (frontRole == null && (p.file().startsWith("head_") || isSolid(p)))
                 frontRole = p.role();
             if (p.file().startsWith("handle_")) {
                 // The last haft layer drawn is the topmost step: the socket is its head end.

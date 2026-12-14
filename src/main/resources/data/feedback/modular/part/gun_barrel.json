@@ -18,14 +18,16 @@
       "needs": [
         "load_bearing"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:steel"
     },
     "jacket": {
       "takes": [
         "plate"
       ],
       "share": 1,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:steel"
     }
   },
   "variants": [

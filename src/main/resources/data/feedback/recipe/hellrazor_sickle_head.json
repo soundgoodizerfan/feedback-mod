@@ -29,12 +29,16 @@
     "id": "feedback:sickle_head",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:sickle_head",
+        "variant": "standard",
         "materials": {
           "body": "feedback:hellrazor"
         },
         "form": "ingot",
-        "count": 1
+        "count": 3,
+        "axes": {
+          "edge_length": 46
+        }
       }
     }
   },

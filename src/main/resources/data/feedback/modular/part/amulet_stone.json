@@ -10,7 +10,8 @@
       ],
       "needs": [
         "stone_setting"
-      ]
+      ],
+      "default_material": "feedback:amethyst"
     }
   },
   "stock_fills": {

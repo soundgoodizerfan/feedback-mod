@@ -28,15 +28,20 @@
   ],
   "result": {
     "count": 1,
-    "id": "feedback:helmet_plate",
+    "id": "feedback:circlet_band",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:circlet_band",
+        "variant": "pointed_crown",
         "materials": {
-          "body": "feedback:tarnished_crown"
+          "main": "feedback:tarnished_crown"
         },
         "form": "ingot",
-        "count": 1
+        "count": 5,
+        "axes": {
+          "crown_height": 5,
+          "points": 5
+        }
       }
     }
   },

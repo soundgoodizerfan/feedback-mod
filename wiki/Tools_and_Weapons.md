@@ -4,6 +4,8 @@ Pickaxes, axes, swords, bows, shields and the rest are **assembled from parts**,
 
 Armor works the same way: see [Armor](Armor.md).
 
+A made item of any type gets its figures and look from its parts wherever you carry or wear it: in the inventory, a container or a worn slot.
+
 ## Making the parts
 
 A pickaxe is a **head** on a **handle** held with a **binding**, and the head is a part of its own. Shape it first at the bench for its stock: the [Smithing Table](Smithing_Table.md) (metal, with a [Hammer](Hammer.md)), the [Woodworking Table](Woodworking_Table.md) (wood, bone, leather, fiber, with an axe) or the [Stonecutter](Stonecutter.md) (stone, ceramic, glass, crystal, with a [Sawblade](Sawblade.md)). Put stock in the cells first; the list then shows only the parts that stock can make. Fill the cells (the **cells** column below); the hammer, axe or saw loses a point. What comes out is one `Pickaxe Head`, whatever it's made of; the material rides on the item.

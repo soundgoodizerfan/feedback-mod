@@ -16,7 +16,8 @@
       ],
       "needs": [
         "strength>=fair"
-      ]
+      ],
+      "default_material": "feedback:wrought_iron"
     }
   },
   "variants": [

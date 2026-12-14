@@ -14,7 +14,8 @@
       "needs": [
         "electric_conduction>=good"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:copper"
     },
     "surface": {
       "takes": [

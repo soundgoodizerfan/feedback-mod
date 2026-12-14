@@ -108,7 +108,6 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
         HandWork.sweep(stack, entity);
     }
 

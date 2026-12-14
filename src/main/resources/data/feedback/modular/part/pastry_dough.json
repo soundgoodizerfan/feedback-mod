@@ -14,7 +14,8 @@
       ],
       "needs": [
         "pastry"
-      ]
+      ],
+      "default_material": "feedback:pastry"
     }
   },
   "stock_fills": {

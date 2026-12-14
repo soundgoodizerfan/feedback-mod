@@ -27,12 +27,19 @@
     "id": "feedback:blade",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:blade",
+        "variant": "standard",
         "materials": {
           "body": "feedback:twilight_gale"
         },
         "form": "ingot",
-        "count": 1
+        "count": 2,
+        "axes": {
+          "length": 25,
+          "width": 6,
+          "thickness": 3,
+          "tines": 3
+        }
       }
     }
   },

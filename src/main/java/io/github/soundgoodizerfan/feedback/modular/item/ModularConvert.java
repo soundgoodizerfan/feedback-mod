@@ -159,6 +159,22 @@ public final class ModularConvert {
         GearData data = GearData.known();
         Map<ResourceLocation, GearType> types = data.types();
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
+        // A relic is a specific named thing: its authored build, exactly, never a roll of its family's shapes (a relic with no build keeps the canonical shape).
+        if (located.material().relic().isPresent()) {
+            Optional<GearBuild> authored = RelicBuilds.forItem(located, data, materials);
+            if (authored.isPresent()) {
+                GearBuild made = authored.get();
+                GearType madeType = data.types().get(made.type());
+                float wear = vanilla.isDamageableItem() ? vanilla.getDamageValue() / (float) vanilla.getMaxDamage() : 0f;
+                // The face's own wear is what the bar follows, so a worn found head carries it on the head.
+                if (hit.face() != null && made.fill(madeType.primary()) != null)
+                    made = made.with(madeType.primary(), List.of(made.fill(madeType.primary()).withState("worn", Math.min(0.99f, wear))));
+                return finish(vanilla, made, madeType, made.type(), materials, wear);
+            }
+            if (located.material().relic().flatMap(Material.Relic::build).isPresent())
+                return vanilla;
+            roll = false;
+        }
         Map<String, List<GearBuild.Fill>> parts = new java.util.LinkedHashMap<>();
         net.minecraft.util.RandomSource dice = net.minecraft.util.RandomSource.create(
                 31L * (31L * BuiltInRegistries.ITEM.getKey(vanilla.getItem()).hashCode() + vanilla.getComponentsPatch().hashCode()) + salt);
@@ -251,13 +267,18 @@ public final class ModularConvert {
                 made = made.withState("worn", Math.min(0.99f, carried));
             parts.put(role, List.of(made));
         }
-        GearBuild build = new GearBuild(hit.id(), parts);
+        return finish(vanilla, new GearBuild(hit.id(), parts), type, hit.id(), materials, carried);
+    }
+
+    /** The stack of {@code build}: what vanilla enchanted it with becomes attunements, and its name, trim, carried attributes and wear stay. */
+    private static ItemStack finish(ItemStack vanilla, GearBuild build, GearType type, ResourceLocation typeId, Map<ResourceLocation, Material> materials,
+                                    float carried) {
         // What vanilla enchanted it with becomes attunements on the parts that do most with them; the vanilla enchantments go, so nothing counts twice.
         net.minecraft.world.item.enchantment.ItemEnchantments enchants = vanilla.getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS,
                 net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
         if (!enchants.isEmpty())
             build = io.github.soundgoodizerfan.feedback.modular.attunement.Rites.attuneConverted(build, type, enchants, materials);
-        ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(hit.id()), vanilla.getCount());
+        ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(typeId), vanilla.getCount());
         out.applyComponents(vanilla.getComponentsPatch());
         out.remove(net.minecraft.core.component.DataComponents.ENCHANTMENTS);
         out.remove(net.minecraft.core.component.DataComponents.MAX_DAMAGE);

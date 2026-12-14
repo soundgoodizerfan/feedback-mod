@@ -79,7 +79,7 @@ A measured value in text shows no more digits than its instrument can resolve.
 
 ## Devices
 
-A controller names each linked block `kind_N` (for example `furnace_1`, `damper_2`) when the link is made. `link("name")` returns that device, or `none` when no such link exists. Names belong to the controller: two controllers can call one block different things. Rename a link in the [Computer's](Electric_Controller.md#apps) Links window (click the name, type, press Enter), or use a **Name Tag** on the block. A dye color on a link stays and can be used as a filter.
+A controller names each linked block `kind_N` (for example `furnace_1`, `damper_2`) when the link is made. `link("name")` returns that device, or `none` when no such link exists. Names belong to the controller: two controllers can call one block different things. Rename a link in the [Computer's](Electric_Controller.md#blobs) Links window (click the name, type, press Enter), or use a **Name Tag** on the block. A dye color on a link stays and can be used as a filter.
 
 `find{ dimension = "Tu", kind = "furnace", signal = "temperature", color = "red" }` returns a list of the linked devices that match the fields given; any field may be left out.
 

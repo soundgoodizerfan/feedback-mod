@@ -10,7 +10,8 @@
       ],
       "needs": [
         "weight>=medium"
-      ]
+      ],
+      "default_material": "feedback:lead"
     }
   },
   "stock_fills": {

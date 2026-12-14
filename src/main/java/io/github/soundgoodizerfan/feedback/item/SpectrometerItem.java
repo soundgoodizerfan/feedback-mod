@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
  * light a sample gives off or passes into lines; a photocell reads how strong each is. With Thaumaturge the same lines list the aspects of the
  * sample the reader has discovered.
  */
-public class SpectrometerItem extends Item implements Mountable {
+public class SpectrometerItem extends io.github.soundgoodizerfan.feedback.fitting.mount.MountedInstrumentItem {
 
     public SpectrometerItem(Properties properties) {
         super(properties);

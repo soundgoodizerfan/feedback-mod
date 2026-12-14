@@ -13,7 +13,8 @@
       ],
       "needs": [
         "flammable"
-      ]
+      ],
+      "default_material": "feedback:gunpowder"
     }
   },
   "variants": [

@@ -12,7 +12,8 @@
       ],
       "needs": [
         "structural"
-      ]
+      ],
+      "default_material": "feedback:wood"
     }
   },
   "stock_fills": {
