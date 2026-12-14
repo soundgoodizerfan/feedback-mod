@@ -118,7 +118,7 @@ public final class HaftedLayers {
      */
     private static String solidFor(Solids solids, Sprites sprites, Face face, boolean mirrored) {
         String stem = face.kind();
-        String[] tries = {face.material().isEmpty() ? null : stem + "_relic_" + face.material(), face.variant().isEmpty() ? null : stem + "_" + face.variant(), stem};
+        String[] tries = {face.material().isEmpty() ? null : stem + RELIC + face.material(), face.variant().isEmpty() ? null : stem + "_" + face.variant(), stem};
         for (String t : tries) {
             if (t == null)
                 continue;
@@ -443,7 +443,7 @@ public final class HaftedLayers {
         String stem = "head_" + kind;
         String named = face.variant().isEmpty() ? null : stem + "_" + face.variant();
         // A relic (a mod's named blade) has its own cuts, named by its material, drawn before the kind's variant or plain cuts.
-        String relic = face.material().isEmpty() ? null : stem + "_relic_" + face.material();
+        String relic = face.material().isEmpty() ? null : stem + RELIC + face.material();
         String use = relic != null && cuts(sprites, relic, mirrored) ? relic
                 : named != null && cuts(sprites, named, mirrored) ? named : cuts(sprites, stem, mirrored) ? stem : null;
         String solid = solids == Solids.NONE ? null : solidFor(solids, sprites, face, mirrored);
@@ -615,6 +615,23 @@ public final class HaftedLayers {
 
     /** One visible texel of the flattened tool: its canvas position, the role whose material tints it, and the sprite texel it shows. */
     public record Texel(int x, int y, String role, String file, int ux, int uy) {
+        /** Whether the texel is drawn in its sprite's own colours: a relic's head is painted whole, so no material tints it. */
+        public boolean ownColour() {
+            return file.contains(RELIC);
+        }
+    }
+
+    /** What marks a relic's own cuts in a sprite's name ({@code head_<kind>_relic_<material>_<cut>}). */
+    private static final String RELIC = "_relic_";
+
+    /**
+     * The grey sprite whose ramp a tip or an edge guard on {@code file} takes its shades from: the file itself, or, for a relic's painted head,
+     * the plain head of its kind, as a material's tint over a painted texel would mix the two colours.
+     */
+    private static String grey(Sprites sprites, String file) {
+        int at = file.indexOf(RELIC);
+        String plain = at < 0 ? file : file.substring(0, at) + "_mid";
+        return sprites.has(plain) ? plain : file;
     }
 
     /**
@@ -673,14 +690,22 @@ public final class HaftedLayers {
                         uy = cy;
                     } else if (rim(owner, x + y * n)) {
                         // On the silhouette: the outline shade (the head sprite's darkest texel) in the tip's material, so the tip is outlined.
+                        file = grey(sprites, file);
                         int[] dark = darkest(sprites, file);
                         ux = dark[0];
                         uy = dark[1];
+                    } else if (file.contains(RELIC)) {
+                        int lum = sprites.lum(file, ux, uy);
+                        file = grey(sprites, file);
+                        int[] like = shade(sprites, file, lum);
+                        ux = like[0];
+                        uy = like[1];
                     }
                 }
                 if (edged != null && edged[x + y * n] && !role.equals("T")) {
                     // The guard's texel is the head's own at a plate-like light shade, in the guard's material.
                     role = "Z";
+                    file = grey(sprites, file);
                     int[] light = shade(sprites, file, EDGE_SHADE);
                     ux = light[0];
                     uy = light[1];
