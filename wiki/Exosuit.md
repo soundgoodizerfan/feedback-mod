@@ -110,6 +110,7 @@ The crest's height band (low, mid, tall) picks the crest's look; a taller crest 
 | --- | --- | --- |
 | Helm | Ear pods, crown vents, grille, crest | Weight only. |
 | Helm | Cheek plates, brow band, faceplate, visor frame (plate stock; frame plates around the face) | A small armor share. |
+| Helm | Roll cage (two rod or ingot pieces; bars arched over the crown) | Armor and weight; a harder, tougher metal gives more armor. |
 | Helm | Chin guard | Works as a collar: a harder metal adds pierce resistance. |
 | Helm | Side lamp (lens, gem or glass pane) | Glows while the suit is powered. |
 | Chest | Pauldron | Works as a pauldron: a tougher metal adds armor toughness. |

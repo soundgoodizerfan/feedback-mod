@@ -141,6 +141,12 @@
       "optional": true,
       "school": "robotics:1"
     },
+    "roll_cage": {
+      "wants": "roll_cage",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
     "cheek_plates": {
       "wants": "cheek_plates",
       "on": "frame",
@@ -235,6 +241,10 @@
           "mass"
         ],
         "crown_vents": [
+          "mass"
+        ],
+        "roll_cage": [
+          "armour",
           "mass"
         ],
         "cheek_plates": [
