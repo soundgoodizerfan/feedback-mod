@@ -1200,11 +1200,22 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** Make the dish the centre and its fitted foods are, if they make one; costs the knife its point. False when they do not. */
     private boolean form(ServerPlayer server) {
         Level level = server.level();
-        Optional<ModularAssembly.Match> match = ModularAssembly.infer(parts(), ItemStack.EMPTY, ClientMaterials.on(level), assemblyTypes(level));
+        List<ItemStack> list = parts();
+        Optional<ModularAssembly.Match> match = ModularAssembly.infer(list, ItemStack.EMPTY, ClientMaterials.on(level), assemblyTypes(level));
         if (match.isEmpty())
+            return false;
+        // The last pass lends a socket one container of a pile and keeps the rest: what the match did not spend goes back to the player, and
+        // the dish is refused up front if that has nowhere to go. parts() is the centre first, then the non-empty plated foods in order.
+        // Plated foods are one item each, so only the centre's pile can have some left.
+        int[] spent = match.get().spent();
+        int left = list.get(0).getCount() - (spent.length > 0 ? spent[0] : list.get(0).getCount());
+        ItemStack owed = left > 0 ? list.get(0).copyWithCount(left) : ItemStack.EMPTY;
+        if (!owed.isEmpty() && !counter.canGiveBack(server, owed))
             return false;
         clear(PartBenchBlockEntity.ASSEMBLY, ModularAssembly.DISH_SLOTS);
         table.setItem(PartBenchBlockEntity.TOOL, match.get().tool());
+        if (!owed.isEmpty())
+            counter.giveBack(server, owed, false);
         level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.4f, 1.4f);
         wearHammer();
         served.set(served.get() + 1);
@@ -1452,7 +1463,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** A plated food back: onto the board (a matching cell, then an empty one), else into the inventory, else it stays on the plate. */
     private boolean takeBack(ServerPlayer server, int k) {
         Level level = server.level();
-        if (centre(level) != Centre.PART || k < 0 || k >= ModularAssembly.DISH_SLOTS)
+        if (k < 0 || k >= ModularAssembly.DISH_SLOTS)
             return false;
         ItemStack back = table.getItem(asmIndex(k));
         if (back.isEmpty() || !counter.giveBack(server, back, true))
@@ -1480,13 +1491,19 @@ public class PartBenchMenu extends AbstractContainerMenu {
         ItemStack stock = centreStack();
         // The shape spends at least one item of the pile, so what comes back is at most the rest of it.
         ItemStack most = stock.copyWithCount(stock.getCount() - 1);
-        if (made.isEmpty() || PrepCounter.inventoryRoom(server, most) + (PrepCounter.laysDown(level, most) ? counter.boardRoom(most) : 0) < most.getCount())
+        if (made.isEmpty() || !counter.canGiveBack(server, most)) {
+            pick.set(-1);
+            forging = -1;
+            refresh(false);
             return false;
+        }
         taken(made);
         ItemStack left = table.removeItemNoUpdate(PartBenchBlockEntity.TOOL);
         table.setItem(PartBenchBlockEntity.TOOL, made);
         if (!left.isEmpty())
             counter.giveBack(server, left, false);
+        pick.set(-1);
+        forging = -1;
         return true;
     }
 
