@@ -117,7 +117,7 @@ Bread is a dish: formed raw at the Prep Table from a dough, optional enrichments
 
 - **Dough** (the container): [kneaded dough](Dough.md) is best, but any dough forms. How it was kneaded scales the baked bread's hunger and saturation, and a glossy, crumbly or tough dough names the bread so.
 - **Enrichment** (up to two, optional): an egg, sugar, honey or [butter](Churn.md#butter) worked in. A rich dough feeds more than a lean one.
-- **Shape**: put one dough in the center of the Prep Table and pick its shape in the fan: **Loaf**, **Flat**, **Roll** or **Laminated** (two dough folded over fat in layers, a loaf-sized open bread). Unshaped dough forms a loaf.
+- **Shape**: put one dough in the container zone of the Prep Table and pick its shape from the choices: **Loaf**, **Flat**, **Roll** or **Laminated** (two dough folded over fat in layers, a loaf-sized open bread). Unshaped dough forms a loaf.
 
 | Name | What makes it |
 | :--- | :--- |

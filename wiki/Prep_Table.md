@@ -1,6 +1,6 @@
 # Prep Table
 
-Where a **dish** is put together from a container and foods. It takes a **knife** in the slot where a forging bench takes a hammer, and it is where the containers are made. What is in the center decides what the fan offers (shapes for a food or dough, foods that fit a container, and cut, knead or finish).
+Where a **dish** is put together from a container and foods. It is one screen: a wooden board of six cells for foods, a container zone where the dish is built, a strip of tools, and a sheet that says in words what the dish is. A **hand knife** goes in the knife slot, where a forging bench takes a hammer, and the table is where the containers are made.
 
 The screen has two tabs, **Prep** and **Recipe**. Everything below belongs to the Prep tab unless it says otherwise; see [Recipe tab](#recipe-tab).
 
@@ -12,17 +12,28 @@ feedback:prep_table
 
 The **Hand Knife** is a modular tool: shape a short **Blade** ([how short](Hand_Tools.md)) hot at the [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), then put it together with a handle at the [Crafting Table](Crafting_Table.md) or [Engineering Table](Engineering_Table.md), as described in [Tools and Weapons](Tools_and_Weapons.md#putting-one-together). The blade's material sets how long it lasts.
 
+## The board
+
+The board has six cells. Each holds one stack of one food; stacks that differ in state or cut do not merge. What lies on the board stays there when the screen closes, and a hopper cannot reach it. Food on the board spoils as it does anywhere else.
+
+A tray under the board lists the foods you carry. Left-drag a food from the tray to lay the whole stack on the board, right-drag to lay one. A stack picked up with the cursor can be clicked onto a cell (left lays all, right lays one), and Shift-click sends food from the inventory to the board. Pieces on the board can be dragged to another cell (onto an empty cell, onto the same food to merge, or onto a different food to swap places), or dragged back to the inventory. Only foods lie on the board: not seasonings, dishes or container parts.
+
 ## Making a dish
 
-1. Put a **hand knife** in the knife slot. Every container and every dish you take costs it a point.
-2. **Containers**: put stock in the center, click a container in the fan (Ceramic Bowl, Ceramic Plate, Wooden Skewer). A bowl can be shaped as a **crock** and a skewer as a **satay stick** (see *The dishes*). The container comes out at once. The container decides which dish you get (see *The dishes*). The same list shapes foods from [dough](Dough.md): **Flatbread Dough** (one dough, rolled thin; the wrap's container once baked) and **Noodles** (three dough in a row, three noodles: a starchy base, drier than dough, so it keeps longer and cooks quicker). The dough's state and knead carry over.
-3. **Dish**: put the **container** in the center and pick the dish type with the arrows at the top of the bench (Bowl Dish, Skewer). A Ceramic Plate as the container makes a plate dish. The fan shows the foods you carry that fit; click one to fit it, one item to a slot. A food's kind sets the role it fills:
+1. Put a **hand knife** in the knife slot. Shaping a container and serving a dish each cost it a point; plating and cutting do not, and kneading needs no knife.
+2. **Container**: drag a container (a bowl, a plate, a skewer, a dough or a flatbread) onto the container zone, or stock that can be shaped into one, and pick the shape from the choices around it. A shape that cannot be made is struck out and says why. A pile spends only what the shape needs and the rest comes back to you. A bowl can be shaped as a **crock** and a skewer as a **satay stick** (see *The dishes*). The same choices shape foods from [dough](Dough.md): **Flatbread Dough** (one dough, rolled thin; the wrap's container once baked) and **Noodles** (three dough in a row, three noodles: a starchy base, drier than dough, so it keeps longer and cooks quicker). The dough's state and knead carry over.
+3. **Dish type**: the arrows at the top of the bench pick the dish type, and offer only the types the container suits (Bowl Dish, Skewer). A Ceramic Plate as the container makes a plate dish.
+4. **Plate**: drag a piece from the board onto the container, one item at a time. A food's kind sets the role it fills, and a role the piece cannot fill is struck out on the container:
    - **base**: a starchy food (potato, bread)
    - **main**: a protein (meat, fish). Every dish needs one
    - **side**: a plant (carrot, apple, berries, kelp)
-4. When the last part is fitted the dish is in the center. A seasoning is not fitted: it goes on last (*Finish*). The parts are used up, whatever came of them.
 
-Cooked and raw foods both go in; a food goes in as it is, with whatever you have done to it.
+   Click a plated food to take it back to the board. Plating needs a hand knife in the knife slot.
+5. **Serve**: press **Serve**. It lights when the plated foods make a dish, and otherwise a tooltip says what is missing. The dish appears in the center slot and the parts are used up, whatever came of them.
+
+A seasoning is not plated: it goes on the finished dish (*Finish*). Cooked and raw foods both go in; a food goes in as it is, with whatever you have done to it.
+
+The live sheet beside the counter names the dish, lists what is on the plate with the work done on each piece, and says what is still missing.
 
 ## The dishes
 
@@ -35,13 +46,13 @@ Cooked and raw foods both go in; a food goes in as it is, with whatever you have
 
 A **crock** is a deep lidded pot of clay that takes 4 bricks or clay balls: a bowl dish made in one holds 1.4 times as much and its lid keeps the soup in, so a stew stays moist and does not slop. A **shish skewer** is the ordinary long skewer. A **satay stick** is a short thin stick that holds half as much: a bite or two of meat, quick to cook.
 
-The table names the dish ("Making: ...") for the type you picked; a container of another type makes nothing. A wrap's container is a food, not a shaped part: put a baked **Flatbread** in a slot (it counts as food for the dish, so a raw flatbread dough feeds almost nothing). A plate is the big meal you cannot eat in a hurry; a skewer is a bite you can eat mid-fight. Every dish needs a main food. It is named from what is in it: *Beef and Potato Bowl with Honey*, *Beef and Carrot Plate*, *Beef Skewer*.
+A container makes only the dish type it suits. A wrap's container is a food, not a shaped part: put a baked **Flatbread** in a slot (it counts as food for the dish, so a raw flatbread dough feeds almost nothing). A plate is the big meal you cannot eat in a hurry; a skewer is a bite you can eat mid-fight. Every dish needs a main food. It is named from what is in it: *Beef and Potato Bowl with Honey*, *Beef and Carrot Plate*, *Beef Skewer*.
 
 **Hot dog.** A hot dog is a name, not a separate dish: a **Wrap** with a meat **Rod** (the [Rod](Food.md#meat-blocks-and-rods) form of beef, pork, mutton, chicken, rabbit or a fish) as its main is called a *Beef Hot Dog*, *Pork Hot Dog* and so on, for the meat.
 
-**Pies.** A pie is formed, then cooked, then eaten. Put **Pastry Dough** (a dough and an egg, two from the bench) in as the container, a vegetable or fruit filling, optionally a meat and a second pastry as a lid, and form it at the Prep Table. It comes out raw: it feeds little and carries whatever was live in the filling. Set the whole pie in a heated vessel (a hearth, an oven) and it bakes through, killing the load and filling out the meal. Left on, it dries and then chars like any food. Sugar in the Prep tab sweetens it. A pie's crust is shaped by hand: put one Pastry Dough in the center and pick **Closed** or **Lattice** in the fan. A closed crust seals the pie, so it neither dries, rots nor spills; a lattice is open, so it dries and cooks fastest. Named from its filling: *Pumpkin Pie*.
+**Pies.** A pie is formed, then cooked, then eaten. Put **Pastry Dough** (a dough and an egg, two from the bench) in as the container, a vegetable or fruit filling, optionally a meat and a second pastry as a lid, and form it at the Prep Table with Serve. It comes out raw: it feeds little and carries whatever was live in the filling. Set the whole pie in a heated vessel (a hearth, an oven) and it bakes through, killing the load and filling out the meal. Left on, it dries and then chars like any food. Sugar in the Prep tab sweetens it. A pie's crust is shaped by hand: put one Pastry Dough in the container zone and pick **Closed** or **Lattice** from the shape choices. A closed crust seals the pie, so it neither dries, rots nor spills; a lattice is open, so it dries and cooks fastest. Named from its filling: *Pumpkin Pie*.
 
-**Bread.** Bread is formed raw and baked whole, like a pie. Put a **dough** in as the container (kneaded first for a better loaf), up to two enrichments (egg, sugar, honey, butter), and form it. To choose a shape, first put one dough in the center and pick Loaf, Flat or Roll in the fan, or two dough for Laminated. A roll holds more and a flat one less than a loaf; a loaf and a roll are covered, a flat one is open. Bake the raw bread in a heated vessel. Named from the shape and the enrichments: *Lean Bread*, *Enriched Flatbread*, *Bread Roll*, *Laminated Bread*.
+**Bread.** Bread is formed raw and baked whole, like a pie. Put a **dough** in as the container (kneaded first for a better loaf), up to two enrichments (egg, sugar, honey, butter), and serve it. To choose a shape, first put one dough in the container zone and pick Loaf, Flat or Roll from the shape choices, or two dough for Laminated. A roll holds more and a flat one less than a loaf; a loaf and a roll are covered, a flat one is open. Bake the raw bread in a heated vessel. Named from the shape and the enrichments: *Lean Bread*, *Enriched Flatbread*, *Bread Roll*, *Laminated Bread*.
 
 ## What the dish is
 
@@ -53,11 +64,18 @@ The table names the dish ("Making: ...") for the type you picked; a container of
 
 ## Cut, knead, finish
 
-Put **one food** (to cut), **one dough** (to knead) or a **finished dish** (to finish) in the center; the nodes appear in the fan. The minigames are optional: a dish of whole, unpoured parts works. Hand work gives evenness and a clean pour. The result stays in the work slot; take it out.
+The tool strip holds four tools. Click a tool to pick it up, and click it again or press Esc to put it down.
 
-- **Knead** (a [dough](Dough.md), no knife): hold the left button to press the dough, let go to rest. Pressing builds gluten but tires the dough, so you push and wait; you read the dough (smooth and glossy, reddening and shaking, cracking when it tears), and press **Done** (or leave the dough alone for about 5 seconds after pressing it, which finishes it the same way). The result is **crumbly**, **good**, **glossy** or **tough** and bakes into a better or worse loaf. Wet dough is sticky and slow, dry dough tears sooner, fibrous dough tenses faster, fatty dough is slack. See [Dough](Dough.md).
-- **Cut** (any food that is not a seasoning, with a knife in the knife slot): played on the table's work area, with the food as a slab on a board and the knife at the pointer. Left-click lays a cut across the food, right-click lifts the nearest, the **Done** plaque ends. Esc before Done discards the cut and stays at the table. No cuts leaves it whole, one to three makes it **sliced**, four or more **minced**; six at most. The pieces are drawn between the cuts, so an uneven cut looks uneven: the spread of the pieces grades it **even**, **mixed** or **ragged**. A ragged cut is allowed, and costs you. The knife loses a point per cut food.
-- **Finish** (at the end, on the real dish): put the finished dish in the work slot and a seasoning (honey, cocoa cookie) in the seasoning slot beside it, then play the finish on the dish. How it goes on depends on what the seasoning is: a runny one (honey) is **poured**, holding the button while the sauce spreads over the dish and letting go when the coat reaches the marks; a dry powder (salt, pepper, sugar) is **shaken**, holding the button and sweeping the mouse back and forth over the dish, each sweep dropping a pinch, and **Done** (or Enter) ends it; whole pieces (chile pepper, garlic, ginger) are **placed**, left-click laying a slice on one of the dashed rings (the spots an even laying uses), right-click lifting the nearest, **Done** (or Enter) when it looks right, and slices spaced evenly count in full while bunched ones come in lumps. A dish takes one finish, and the button says why when it does not work. Right amount is a **clean pour**; a little off is **shaky**; well past is **heavy** (more of its compounds, so a stronger lift and a worse crash); well short is **light**.  A dish with a finish nobody poured (made another way) counts as a light, sloppy pour.
+- **Knife**: click a piece on the board to cut it. It needs a hand knife in the knife slot.
+- **Hands**: click a [dough](Dough.md) on the board to knead it. No knife is needed.
+- **Ladle**: click the finished dish in the center to finish it with a liquid seasoning.
+- **Pinch**: click the finished dish to finish it with a powder or a vegetal seasoning.
+
+The cut and the knead are optional: a dish of whole, unpoured parts works. Hand work gives evenness and a clean pour. The worked piece stays on the board.
+
+- **Knead** (a dough): hold the left button to press the dough, let go to rest. Pressing builds gluten but tires the dough, so you push and wait; you read the dough (smooth and glossy, reddening and shaking, cracking when it tears), and press **Done** (or leave the dough alone for about 5 seconds after pressing it, which finishes it the same way). The result is **crumbly**, **good**, **glossy** or **tough** and bakes into a better or worse loaf. Wet dough is sticky and slow, dry dough tears sooner, fibrous dough tenses faster, fatty dough is slack. See [Dough](Dough.md).
+- **Cut** (any food that is not a seasoning): the piece is drawn as a slab with the knife at the pointer. Left-click lays a cut across the food, right-click lifts the nearest, the **Done** plaque ends. Esc before Done discards the cut. No cuts leaves it whole, one to three makes it **sliced**, four or more **minced**; six at most. The pieces are drawn between the cuts, so an uneven cut looks uneven: the spread of the pieces grades it **even**, **mixed** or **ragged**. A ragged cut is allowed, and costs you. The knife loses a point per cut food.
+- **Finish** (at the end, on the real dish): put a seasoning in the seasoning slot beside the knife slot and pick the tool for what the seasoning is. A runny seasoning (honey, salt, pepper, sugar) goes on with the ladle and is **poured**: hold the button while the sauce spreads over the dish and let go when the coat reaches the marks. A vegetal seasoning (garlic, ginger, chile pepper) goes on with the pinch and is **placed**: left-click lays a slice on one of the dashed rings (the spots an even laying uses), right-click lifts the nearest, **Done** (or Enter) when it looks right, and slices spaced evenly count in full while bunched ones come in lumps. A dry powder with no runny form is **shaken** with the pinch: hold the button and sweep the mouse back and forth over the dish, each sweep dropping a pinch, and **Done** (or Enter) ends it. A dish takes one finish, and the tool says why when it does not work. Right amount is a **clean pour**; a little off is **shaky**; well past is **heavy** (more of its compounds, so a stronger lift and a worse crash); well short is **light**.  A dish with a finish nobody poured (made another way) counts as a light, sloppy pour.
 
 **What it does.** A cut food (sliced, more so minced) rots faster, cooks and dries faster (on a rack too), and gives up its compounds sooner. A ragged cut also leaves the thick middle underdone: heat does not clear the last of what was live in it. A heavy pour multiplies the finish's compounds in the dish; a light one thins them.
 
@@ -67,13 +85,17 @@ Put **one food** (to cut), **one dough** (to knead) or a **finished dish** (to f
 
 **Wet and dry.** Water creeps between neighboring foods in a dish: a dry food beside a soggy one is **soaked**. It takes on water (the dish as a whole holds the same), a dried-out food counts as merely done, and a soaked part feeds a little less. A **wrap** is covered (a flat one is open, and holds less than a rolled one, which holds more), so water creeps and food spills half as fast, and it dries out slower on a rack. A bowl, plate or skewer is open.
 
-**Overfull.** A container holds only so much. Put more food in than it can hold and the dish is still made, but the left column says *Overfull: it will spill when carried*. Each time you pick it up, throw it down, or spill it out of your pack when you die, it loses some of its wettest part (less hunger and saturation, a *Spilling* line on the tooltip, then *Spilled N%*), until it is down to what the container holds. The water goes; anything live or toxic in it does not, so the rest is no cleaner. A skewer with a main and a side is a little overfull.
+**Overfull.** A container holds only so much. Put more food in than it can hold and the dish is still made, but the dish says *Overfull: it will spill when carried*. Each time you pick it up, throw it down, or spill it out of your pack when you die, it loses some of its wettest part (less hunger and saturation, a *Spilling* line on the tooltip, then *Spilled N%*), until it is down to what the container holds. The water goes; anything live or toxic in it does not, so the rest is no cleaner. A skewer with a main and a side is a little overfull.
 
 **Soup.** Pick *Soup Bowl* in the type picker, put in a bowl and one serving ladled from a [Stockpot](Stockpot.md) (broth, stew or scorched stew), and the serving is the dish's base. It is counted once (the pot already watered it down), the bowl still caps how much it feeds, and it can take a finish like any dish. It is named for what was poured in: *Bowl of Stew*.
 
 ### The reveal
 
-When you let go of the pour the result is decided but still hidden. The dish is covered and music plays for how it went (a bright tune for a clean pour, a steady one for a shaky one, a sad one for a failed one), Then the cover lifts, with a fanfare for a good pour or a failed one. Click or press Esc to skip the music. Kneading ends the same way, with the dough resting under a cloth, and so does the cut: on Done the board is covered with a cloth while the music of how even the cut was plays (a bright tune for even, a steady one for mixed, a sad one for ragged), then the cloth lifts with the fanfare and the pieces wobble apart (click or Esc skips the music). When the cloth comes off, the room dims to one lamp over the board: steady for a good cut, flickering and weak for a ragged one.
+A cut or knead is not judged where it is played. The piece's grade stays hidden while it lies on the board: the board and the sheet say how finely it is cut and that it was kneaded, not how well. The grade comes out when the dish is served, or when the piece goes back to the inventory.
+
+On serving, the container zone is covered with a cloth and music plays for how the work went (a bright tune for even and clean work, a steady one for mixed or shaky, a sad one for ragged or failed). The cloth lifts with a fanfare, and a word names each worked piece; the room dims to one lamp over the container, steady for a good cut, flickering and weak for a ragged one. A piece sent back to the inventory says its word on the screen. Click or press Esc to skip the music.
+
+The finish has its own reveal. When you let go of the pour the dish is covered and music plays for how it went, then the cover lifts.
 
 ### Recipe tab
 
@@ -85,9 +107,9 @@ A recipe is named from what is in it. Type in the name box to name it yourself i
 
 ### Recipe cards
 
-A **Recipe Card** is a recipe for food written in kinds of food (animal, vegetable, grain and so on). To write one, finish a dish and leave it in the center of the Recipe tab, put paper in the paper slot and a knife in the knife slot, and press **Write card** beside **Write**. It costs the knife a point. The card records the dish type, the kind of food in each food slot, the cuisine the dish leans to and how it was cooked. A card cannot be copied.
+A **Recipe Card** is a recipe for food written in kinds of food (animal, vegetable, grain and so on). To write one, finish a dish and leave it in the center slot on the Recipe tab, put paper in the paper slot and a knife in the knife slot, and press **Write card** beside **Write**. It costs the knife a point. The card records the dish type, the kind of food in each food slot, the cuisine the dish leans to and how it was cooked. A card cannot be copied.
 
-Put a card in the card slot, below the seasoning slot on the Prep tab. The table picks the card's dish type and the fan shows only foods of the kinds the card names. The card stays in its slot and is not used up. Its tooltip lists the dish type, the kinds it takes, its cuisine and the target (heartiness, doneness, saltiness and the like) in the words of the tasting spoon. With a card in the slot, any other legal dish still builds.
+Put a card in the card slot, below the seasoning slot on the Prep tab. The table picks the card's dish type and the tray dims the foods the card does not name; any food can still be laid on the board. The card stays in its slot and is not used up. Its tooltip lists the dish type, the kinds it takes, its cuisine and the target (heartiness, doneness, saltiness and the like) in the words of the tasting spoon. With a card in the slot, any other legal dish still builds.
 
 Village house chests (plains, desert, savanna, snowy and taiga houses, butchers and fishers) can hold a card for a dish in the cuisine of the village's biome.
 
