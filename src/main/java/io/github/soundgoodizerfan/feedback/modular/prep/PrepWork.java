@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.modular.prep;
 
 import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -124,11 +125,19 @@ public final class PrepWork {
         return Mth.clamp(poured / ModularTuning.POUR_TARGET, ModularTuning.POUR_MIN, ModularTuning.POUR_MAX);
     }
 
-    /** How a finish goes on, by what it is: runs (viscosity) is poured, whole pieces (vegetal) are placed, dry powder is shaken. */
+    /**
+     * How a finish goes on, by what it is: a liquid is poured, whole pieces (vegetal) are placed, dry powder is shaken. A viscosity alone does not
+     * make a liquid: every material carries a molten viscosity (how it would flow once melted), so salt, sugar and pepper have one too. A
+     * seasoning pours when it has a viscosity and its melting point is at or below {@link ThermalTuning#AMBIENT_TU} (one with no melting point
+     * given still pours). The fixed ambient is used, not the biome's temperature, so the client and the server agree and honey does not change
+     * tools in the cold.
+     */
     public static final int POUR = 0, SHAKE = 1, PLACE = 2;
 
     public static int mode(Material material) {
-        if (material.molten().viscosity().isPresent())
+        boolean runs = material.molten().viscosity().isPresent()
+                && material.thermal().meltingPoint().map(t -> t.value() <= ThermalTuning.AMBIENT_TU.value()).orElse(true);
+        if (runs)
             return POUR;
         return material.traits().contains(Material.Trait.VEGETAL) ? PLACE : SHAKE;
     }

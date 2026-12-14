@@ -344,9 +344,9 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     /** The finish was let go: the dish is judged under the cloth over its zone, and the tool goes down (the dish is finished). */
-    void finishDone(float strength) {
+    void finishDone(int mode, float strength) {
         tool = Tool.NONE;
-        reveal.startPour(io.github.soundgoodizerfan.feedback.modular.prep.PrepWork.pourClass(strength), PartBenchMenu.pourName(strength));
+        reveal.startPour(io.github.soundgoodizerfan.feedback.modular.prep.PrepWork.pourClass(strength), PartBenchMenu.finishName(mode, strength));
     }
 
     private void serve() {
@@ -438,7 +438,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         for (int i = 0; i < menu.slots.size(); i++)
             all.add(menu.getSlot(i).getItem());
         int key = Objects.hash(menu.mode(), menu.tab(), menu.typePicked(level()), PartBenchMenu.contentsHash(all), GearData.generation(),
-                ClientMaterials.get().size(), menu.treatiseMask(level()), menu.canServe(), menu.hasHammer());
+                ClientMaterials.get().size(), menu.treatiseMask(level()), menu.canServe(), menu.hasHammer(), nameHidden());
         if (key == readKey)
             return;
         readKey = key;
@@ -502,6 +502,11 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         missing = need;
     }
 
+    /** Whether the dish's name is still under the cloth: from the serve being sent until the cloth lifts. */
+    private boolean nameHidden() {
+        return reveal.covered() || servePendingTicks > 0 && PrepReveal.worth(platedAtServe);
+    }
+
     /** The live sheet: the dish so far, its pieces with their work, and what is missing. Words only; a piece's grade is not among them. */
     private void buildSheet() {
         List<FormattedCharSequence> lines = new ArrayList<>();
@@ -510,7 +515,11 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         GearType type = pickedType();
         if (c == PartBenchMenu.Centre.TOOL) {
             add(lines, colours, Component.translatable("gui.feedback.prep_counter.sheet.made"), skin.accent());
-            add(lines, colours, menu.centreStack().copyWithCount(1).getHoverName(), skin.ink());
+            // Under the cloth the dish has no name yet.
+            if (nameHidden())
+                add(lines, colours, Component.translatable("gui.feedback.prep_counter.sheet.judging"), skin.dim());
+            else
+                add(lines, colours, menu.centreStack().copyWithCount(1).getHoverName(), skin.ink());
         } else if (c == PartBenchMenu.Centre.PART && type != null) {
             List<ResourceLocation> ids = menu.dishTypes(level());
             add(lines, colours, PartPresenter.name(ids.get(menu.typePicked(level()))), skin.accent());
@@ -1354,7 +1363,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         g.pose().translate(0, 0, 400);
         if (playing() != null)
             playing().overlay(g);
-        reveal.draw(g, skin, font, leftPos + ZONE_X, topPos + ZONE_Y, ZONE_W, ZONE_H, partialTick);
+        reveal.draw(g, skin, font, leftPos + ZONE_X, topPos + ZONE_Y, ZONE_W, ZONE_H, partialTick, leftPos + SCENE_X, topPos + SCENE_Y, SCENE_W, SCENE_H);
         g.pose().popPose();
         if (drag != null && drag.moved) {
             g.pose().pushPose();
