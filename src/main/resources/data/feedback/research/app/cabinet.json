@@ -1,0 +1,23 @@
+{
+  "title": "Paddles and bricks",
+  "subject": "minecraft:stone_button",
+  "eureka": {
+    "kind": "crafted",
+    "item": "minecraft:stone_button",
+    "threshold": 8,
+    "ink": 2
+  },
+  "goal": "CABINET",
+  "words": [
+    "CABINET",
+    "PADDLES",
+    "VOLLEYS",
+    "QUARTER",
+    "BUTTONS",
+    "SCORING",
+    "RALLIES",
+    "SERVING",
+    "BOUNCES",
+    "BREAKER"
+  ]
+}

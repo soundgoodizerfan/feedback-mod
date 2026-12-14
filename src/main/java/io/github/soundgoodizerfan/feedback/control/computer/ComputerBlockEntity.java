@@ -72,7 +72,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     private ComputerSettings settings = ComputerSettings.DEFAULT;
     /** The Notes app's text, the arcade's best scores (longest snake, fastest mine field in seconds, 0 for none). */
     private String notes = "";
-    private int snakeBest, minesBest;
+    private int snakeBest, minesBest, pongBest, breakoutBest;
     /** The cable's figures at the last push, for the Power app. */
     private float packetSeen, ampsSeen, wantedSeen;
     private VoltageBand bandSeen = VoltageBand.LV;
@@ -387,14 +387,28 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         return minesBest;
     }
 
+    /** The longest Pong rally the Cabinet has seen. */
+    public int pongBest() {
+        return pongBest;
+    }
+
+    /** The most bricks the Cabinet's Breakout has cleared in one game. */
+    public int breakoutBest() {
+        return breakoutBest;
+    }
+
     /** A finished game: snake is better higher, mines (seconds) better lower. Clamped; purely a bragging figure. */
     public void score(int game, int value) {
-        if (!hasApp("arcade"))
+        if (!hasApp("arcade") && !hasApp("cabinet"))
             return;
         if (game == 0 && value > snakeBest)
             snakeBest = Math.min(value, 9999);
         else if (game == 1 && value > 0 && (minesBest == 0 || value < minesBest))
             minesBest = Math.min(value, 99999);
+        else if (game == 2 && value > pongBest)
+            pongBest = Math.min(value, 9999);
+        else if (game == 3 && value > breakoutBest)
+            breakoutBest = Math.min(value, 9999);
         else
             return;
         setChanged();
@@ -1205,6 +1219,8 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         tag.putString("Notes", notes);
         tag.putInt("SnakeBest", snakeBest);
         tag.putInt("MinesBest", minesBest);
+        tag.putInt("PongBest", pongBest);
+        tag.putInt("BreakoutBest", breakoutBest);
         tag.putFloat("Packet", packetSeen);
         tag.putInt("Band", bandSeen.ordinal());
         tag.putFloat("Amps", ampsSeen);
@@ -1277,6 +1293,8 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         notes = tag.getString("Notes");
         snakeBest = tag.getInt("SnakeBest");
         minesBest = tag.getInt("MinesBest");
+        pongBest = tag.getInt("PongBest");
+        breakoutBest = tag.getInt("BreakoutBest");
         packetSeen = tag.getFloat("Packet");
         bandSeen = VoltageBand.values()[Math.max(0, Math.min(VoltageBand.values().length - 1, tag.getInt("Band")))];
         ampsSeen = tag.getFloat("Amps");
