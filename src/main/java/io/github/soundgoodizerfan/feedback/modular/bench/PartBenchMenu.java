@@ -106,11 +106,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
      * lay and lay-one {@code menuSlot * 8 + cell} (cell 7 = anywhere), return and plate the cell, take-back the plated food's index, shape-here
      * the shape's index; serve takes none. To-zone (a tray stack dragged onto the container zone) takes {@code menuSlot * 2 + one}; lay-carried
      * (the stack on the cursor onto the board) {@code cell + 8 * one}; zone-carried (the cursor's stack onto the zone) takes none; move-cell
-     * {@code from * 8 + to}.
+     * {@code from * 8 + to}; seat-cell (a board piece, a dough kneaded there, made the container) the cell.
      */
     public static final int BTN_SPAN = 10000, BTN_LAY = 200000, BTN_LAY_ONE = 210000, BTN_RETURN = 220000, BTN_PLATE = 230000, BTN_SERVE = 240000,
             BTN_TAKE_BACK = 250000, BTN_SHAPE_HERE = 260000, BTN_TO_ZONE = 270000, BTN_LAY_CARRIED = 280000, BTN_ZONE_CARRIED = 290000,
-            BTN_MOVE_CELL = 300000;
+            BTN_MOVE_CELL = 300000, BTN_SEAT_CELL = 310000;
 
     /** The bench: wide, a fan above and the inventory below; the tool slots in a column on the right. */
     public static final int W = 360, H = 272, INV_X = 99, INV_Y = 180;
@@ -771,7 +771,25 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** The stock to shape, as the shaping code reads it: the centre's stack. */
     public List<ItemStack> stock() {
-        return List.of(centreStack());
+        int n = foodSpend();
+        ItemStack c = centreStack();
+        return List.of(n > 0 && n < c.getCount() ? c.copyWithCount(n) : c);
+    }
+
+    /**
+     * At the Prep Table a pile of food in the centre is shaped one shape's worth at a time (a food shape takes exactly its stock): how many items
+     * the picked shape spends, or 0 when the centre is no such pile.
+     */
+    private int foodSpend() {
+        Level level = player.level();
+        ItemStack c = centreStack();
+        if (!dish || c.getCount() < 2 || centre(level) != Centre.STOCK)
+            return 0;
+        Optional<PartBenchShaping.Option> o = option(level);
+        Optional<Material.Located> what = Material.find(ClientMaterials.on(level), c);
+        if (o.isEmpty() || what.isEmpty())
+            return 0;
+        return Math.max(1, (int) Math.ceil(o.get().stockMb(aimScale(o.get())) / (double) FormItems.volume(what.get().form())));
     }
 
     /** The stock slot beside the centre: what a part is shaped from to be fitted to a dish container. */
@@ -1439,6 +1457,16 @@ public class PartBenchMenu extends AbstractContainerMenu {
             case 10 -> {
                 return counter.moveCell(arg / 8, arg % 8);
             }
+            case 11 -> {
+                // A piece from the board seats as the container: the centre is empty and the piece is a container or stock a shape can be made of.
+                if (!PrepCounter.isCell(arg) || counter.locked(arg) || centre(level) != Centre.EMPTY)
+                    return false;
+                ItemStack in = counter.cell(arg);
+                if (!toZone(server, in, false))
+                    return false;
+                table.setItem(PrepTableBlockEntity.BOARD + arg, in.isEmpty() ? ItemStack.EMPTY : in);
+                return true;
+            }
             default -> {
                 return false;
             }
@@ -1524,24 +1552,33 @@ public class PartBenchMenu extends AbstractContainerMenu {
     private boolean shapeHere(ServerPlayer server, int n) {
         Level level = server.level();
         List<PartBenchShaping.Option> all = PartBenchShaping.options(shapes(level));
-        if (centre(level) != Centre.STOCK || n < 0 || n >= all.size() || !hasHammer() || !unlocked(level).contains(PartBenchShaping.key(all.get(n))))
+        if (centre(level) != Centre.STOCK || n < 0 || n >= all.size() || !hasHammer() || !unlocked(level).contains(PartBenchShaping.key(all.get(n)))) {
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: shape {} refused: centre {}, hammer {}", n, centre(level), hasHammer());
             return false;
+        }
         pick.set(n);
         forging = -1;
         syncAim(level);
         refresh(false);
         ItemStack made = output.getItem(0).copy();
         ItemStack stock = centreStack();
+        int spent = Math.max(1, foodSpend());
         // The shape spends at least one item of the pile, so what comes back is at most the rest of it.
-        ItemStack most = stock.copyWithCount(stock.getCount() - 1);
+        ItemStack most = stock.copyWithCount(Math.max(0, stock.getCount() - spent));
         if (made.isEmpty() || !counter.canGiveBack(server, most)) {
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: shape {} refused: made {}, room for the rest {}", n, made, made.isEmpty() ? "-" : counter.canGiveBack(server, most));
             pick.set(-1);
             forging = -1;
             refresh(false);
             return false;
         }
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: shape {} made {} (knead kept: {}, spent {})", n, made,
+                made.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.FOOD_KNEAD.get()), spent);
+        ItemStack left = stock.copy();
+        // taken() spends the pile the shape was made from; what the shape did not need is given back below.
         taken(made);
-        ItemStack left = table.removeItemNoUpdate(PartBenchBlockEntity.TOOL);
+        table.removeItemNoUpdate(PartBenchBlockEntity.TOOL);
+        left.shrink(spent);
         table.setItem(PartBenchBlockEntity.TOOL, made);
         if (!left.isEmpty())
             counter.giveBack(server, left, false);

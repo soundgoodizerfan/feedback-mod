@@ -37,7 +37,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * (the grade stays hidden while the piece lies on the board, {@code docs/specs/prep_counter_spec.md}). Done sends the one packet and a short
  * flourish plays: no cloth, no music, no grade. Esc, or anything else that ends the play before Done, tells the server to let go of the piece.
  */
-final class PrepCutPanel implements WorkPanel {
+final class PrepCutPanel implements PiecePanel {
 
     private static final int BAR_H = 20, ICON = 36, FLOURISH = 18, STROKE = 6, BTN_W = 70, BTN_H = 14;
     private enum Phase { NONE, PLAY, REVEAL }
@@ -68,7 +68,8 @@ final class PrepCutPanel implements WorkPanel {
     }
 
     /** The cell being cut while the panel is up, else -1. */
-    int piece() {
+    @Override
+    public int piece() {
         return phase == Phase.NONE ? -1 : piece;
     }
 
@@ -98,8 +99,8 @@ final class PrepCutPanel implements WorkPanel {
         return true;
     }
 
-    /** The play ends without Done (Esc, the screen closing, the piece gone): the server is told to let go of the cell. */
-    void close() {
+    @Override
+    public void close() {
         if (phase == Phase.PLAY) {
             PacketDistributor.sendToServer(new PrepareBeginPayload(host.menu().containerId, PrepCounter.CANCEL, piece));
             io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: cut on cell {} cancelled", piece);
@@ -275,7 +276,8 @@ final class PrepCutPanel implements WorkPanel {
         }
     }
 
-    private static double[] pointer() {
+    /** The pointer in GUI pixels, read from the window (the panels follow the real pointer, not a coordinate handed to them). */
+    static double[] pointer() {
         var mc = Minecraft.getInstance();
         double x = mc.mouseHandler.xpos() * mc.getWindow().getGuiScaledWidth() / mc.getWindow().getScreenWidth();
         double y = mc.mouseHandler.ypos() * mc.getWindow().getGuiScaledHeight() / mc.getWindow().getScreenHeight();
