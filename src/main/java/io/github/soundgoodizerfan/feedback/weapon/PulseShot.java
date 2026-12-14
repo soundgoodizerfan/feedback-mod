@@ -169,6 +169,8 @@ public final class PulseShot {
             BlockState state = level.getBlockState(block.getBlockPos());
             if (plan.malefic() || !passes(state)) {
                 GunImpacts.energyBlock(level, block.getBlockPos(), block.getDirection(), stop, 0.5f, plan.colour(), plan.style());
+                io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.land(io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.carried(),
+                        new io.github.soundgoodizerfan.feedback.weapon.spell.SpellImpact(level, stop, null, block.getBlockPos(), block.getDirection(), dir));
                 if (plan.malefic()) {
                     blast(level, shooter, plan.band(), stop, work);
                     return;
@@ -234,6 +236,9 @@ public final class PulseShot {
     private static void strike(ServerLevel level, LivingEntity shooter, ItemStack gun, Plan plan, Entity target, Vec3 at, float work) {
         float damage = work * ModularTuning.EGUN_DAMAGE_PER_WORK;
         hurt(level, shooter, target, damage, work, plan.band());
+        // The spell a spell core put on the pulse goes off where the first beam strikes; a split pulse shares one (Carried is spent once).
+        io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.land(io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.carried(),
+                new io.github.soundgoodizerfan.feedback.weapon.spell.SpellImpact(level, at, target, null, null, shooter.getLookAngle()));
         GunImpacts.energyBody(level, at, target.getBoundingBox().getCenter().subtract(at).add(0, 0.01, 0), 0.7f, plan.colour(), plan.style());
         if (shooter instanceof Player player) {
             ModularTraits.gunRoundLanded(level, player, gun, at, target, damage / GunTuning.GUN_DAMAGE_PER_WORK);

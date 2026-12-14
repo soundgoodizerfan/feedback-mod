@@ -178,6 +178,14 @@ public final class SpellGuns {
         launching = shooter instanceof ServerPlayer player ? arm(player, gun, round.projectile(), round.core()) : null;
     }
 
+    /**
+     * A pulse with no bullet takes the spell with it: the electric gun's barrel is the metal that carries it (the capacity is the barrel's, no core).
+     * Pair with {@link #launched()}.
+     */
+    public static void launching(LivingEntity shooter, ItemStack gun, ResourceLocation barrel) {
+        launching = shooter instanceof ServerPlayer player ? arm(player, gun, barrel, Optional.empty()) : null;
+    }
+
     public static void launched() {
         launching = null;
     }

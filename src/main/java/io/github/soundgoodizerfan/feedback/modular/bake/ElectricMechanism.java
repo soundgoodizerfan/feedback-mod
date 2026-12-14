@@ -249,9 +249,15 @@ public final class ElectricMechanism implements GunMechanism {
             // Each pump widens the spread; a splitter also throws more beams, the way buckshot throws more pellets.
             float widen = 1f + ModularTuning.EGUN_PUMP_SPREAD * pumps;
             int beams = spec.beams() > 0 ? spec.beams() + Math.round(spec.beams() * ModularTuning.EGUN_PUMP_BEAMS * pumps) : 0;
+            // A spell core on the gun rides the pulse: the barrel's metal is the metal that carries it (the pulse has no bullet).
+            var build = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(gun);
+            var barrel = build == null ? null : build.fill("barrel");
+            if (barrel != null)
+                io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launching(shooter, gun, barrel.material());
             PulseShot.fire(level, shooter, gun, new PulseShot.Plan(spec.delivered(p.work()), spec.cutoff(p.zoomShare()), spec.pierce(p.holdShare()),
                     ModularElectricGun.colourOf(gun), beams, spec.fork(), spec.seat() == Seat.CYLINDER, band, figures.spreadDeg() * widen, widen, spec.style(),
                     spec.bounces(p.holdShare()), spec.coherence(), spec.malefic()), yaw, pitch);
+            io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launched();
         }
         Vec3 muzzle = shooter.getEyePosition().add(Vec3.directionFromRotation(pitch, yaw).scale(0.4));
         GunShots.report(level, shooter, figures, gun, muzzle);

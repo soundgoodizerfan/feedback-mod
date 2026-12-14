@@ -8,7 +8,7 @@ Shaped and assembled like a [gun](Gun_Parts.md), out of the same barrel-side and
 
 | Part | Takes | Does |
 | --- | --- | --- |
-| **Receiver** | any material | Its **type** is the same three as a gun's, and each sets how big a battery it takes: a **handgun** frame up to 2 cells, a **long gun** 4, a **machine gun** 8 (the bigger frames also keep their heat better). Its material's insulation sets the band it holds off. |
+| **Receiver** | any material | Its **type** is the same three as a gun's, and each sets how big a battery it takes: a **handgun** frame up to 2 cells, a **long gun** 4, a **machine gun** 8 (the bigger frames also keep their heat better). Its material's insulation sets the band it holds off. It also takes one [spell part](Spell_Guns.md#electric-guns). |
 | **Pulse Barrel** | any material | Axes: barrel length and bore. A longer barrel holds the pulse's damage out further and shoots truer; a wide bore hits a little harder in a wider cone. A barrel that **conducts** takes energy out of the pulse and turns it to heat, so it hits weaker and heats the gun more; a poor conductor (glass, ceramic, bone, wood) gives the strongest pulse. |
 | **Pulse Seat** | a conductor, packed in a dielectric | Required. A frame of contact bars and a bank of capacitors. Its shape is the gun's **heat cycle** (below); its conductor is the ceiling on how much energy one pulse can hold; its dielectric sets what a capacitor bank or burst bank holds; its **power tier** takes Light, Standard or Heavy of that ceiling. |
 | **Heat Sink** | any material | A block of metal clamped to the barrel; a thermopile seat requires it and the table refuses the seat without one. Its mass times its metal's specific heat sets how long it takes to fill (below). |
