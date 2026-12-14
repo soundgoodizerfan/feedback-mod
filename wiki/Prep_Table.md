@@ -46,7 +46,7 @@ The live sheet beside the counter names the dish, lists what is on the plate wit
 
 A **crock** is a deep lidded pot of clay that takes 4 bricks or clay balls: a bowl dish made in one holds 1.4 times as much and its lid keeps the soup in, so a stew stays moist and does not slop. A **shish skewer** is the ordinary long skewer. A **satay stick** is a short thin stick that holds half as much: a bite or two of meat, quick to cook.
 
-A container makes only the dish type it suits. A wrap's container is a food, not a shaped part: put a baked **Flatbread** in a slot (it counts as food for the dish, so a raw flatbread dough feeds almost nothing). A plate is the big meal you cannot eat in a hurry; a skewer is a bite you can eat mid-fight. Every dish needs a main food. It is named from what is in it: *Beef and Potato Bowl with Honey*, *Beef and Carrot Plate*, *Beef Skewer*.
+A container makes only the dish type it suits. A wrap's container is a food, not a shaped part: put a baked **Flatbread** in the container zone (it counts as food for the dish, so a raw flatbread dough feeds almost nothing). A plate is the big meal you cannot eat in a hurry; a skewer is a bite you can eat mid-fight. Every dish needs a main food. It is named from what is in it: *Beef and Potato Bowl with Honey*, *Beef and Carrot Plate*, *Beef Skewer*.
 
 **Hot dog.** A hot dog is a name, not a separate dish: a **Wrap** with a meat **Rod** (the [Rod](Food.md#meat-blocks-and-rods) form of beef, pork, mutton, chicken, rabbit or a fish) as its main is called a *Beef Hot Dog*, *Pork Hot Dog* and so on, for the meat.
 
@@ -85,7 +85,7 @@ The cut and the knead are optional: a dish of whole, unpoured parts works. Hand 
 
 **Wet and dry.** Water creeps between neighboring foods in a dish: a dry food beside a soggy one is **soaked**. It takes on water (the dish as a whole holds the same), a dried-out food counts as merely done, and a soaked part feeds a little less. A **wrap** is covered (a flat one is open, and holds less than a rolled one, which holds more), so water creeps and food spills half as fast, and it dries out slower on a rack. A bowl, plate or skewer is open.
 
-**Overfull.** A container holds only so much. Put more food in than it can hold and the dish is still made, but the dish says *Overfull: it will spill when carried*. Each time you pick it up, throw it down, or spill it out of your pack when you die, it loses some of its wettest part (less hunger and saturation, a *Spilling* line on the tooltip, then *Spilled N%*), until it is down to what the container holds. The water goes; anything live or toxic in it does not, so the rest is no cleaner. A skewer with a main and a side is a little overfull.
+**Overfull.** A container holds only so much. Put more food in than it can hold and the dish is still made, but the Recipe tab's sheet reads *Overfull by N mB: spills* and the dish's tooltip lists a *Spilling* line. Each time you pick it up, throw it down, or spill it out of your pack when you die, it loses some of its wettest part (less hunger and saturation, then a *Spilled* line with the share lost), until it is down to what the container holds. The water goes; anything live or toxic in it does not, so the rest is no cleaner. A skewer with a main and a side is a little overfull.
 
 **Soup.** Pick *Soup Bowl* in the type picker, put in a bowl and one serving ladled from a [Stockpot](Stockpot.md) (broth, stew or scorched stew), and the serving is the dish's base. It is counted once (the pot already watered it down), the bowl still caps how much it feeds, and it can take a finish like any dish. It is named for what was poured in: *Bowl of Stew*.
 
@@ -109,7 +109,7 @@ A recipe is named from what is in it. Type in the name box to name it yourself i
 
 A **Recipe Card** is a recipe for food written in kinds of food (animal, vegetable, grain and so on). To write one, finish a dish and leave it in the center slot on the Recipe tab, put paper in the paper slot and a knife in the knife slot, and press **Write card** beside **Write**. It costs the knife a point. The card records the dish type, the kind of food in each food slot, the cuisine the dish leans to and how it was cooked. A card cannot be copied.
 
-Put a card in the card slot, below the seasoning slot on the Prep tab. The table picks the card's dish type and the tray dims the foods the card does not name; any food can still be laid on the board. The card stays in its slot and is not used up. Its tooltip lists the dish type, the kinds it takes, its cuisine and the target (heartiness, doneness, saltiness and the like) in the words of the tasting spoon. With a card in the slot, any other legal dish still builds.
+Put a card in the card slot, beside the seasoning slot on the Prep tab, to its right. The table picks the card's dish type and the tray dims the foods the card does not name; any food can still be laid on the board. The card stays in its slot and is not used up. Its tooltip lists the dish type, the kinds it takes, its cuisine and the target (heartiness, doneness, saltiness and the like) in the words of the tasting spoon. With a card in the slot, any other legal dish still builds.
 
 Village house chests (plains, desert, savanna, snowy and taiga houses, butchers and fishers) can hold a card for a dish in the cuisine of the village's biome.
 
