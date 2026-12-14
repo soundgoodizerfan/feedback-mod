@@ -35,14 +35,14 @@ import io.github.soundgoodizerfan.feedback.process.FormShape;
 
 /**
  * What can be made, in one place (spec 4.2). The Tool Table's assemble tab, the Blueprint Table's screen, menu and printing,
- * {@code /feedback build}, the starter build a vanilla item converts to, the JEI tool cards and the load-time consistency check all ask
+ * {@code /feedback give build}, the starter build a vanilla item converts to, the JEI tool cards and the load-time consistency check all ask
  * this class, so a type's sockets, a socket's choices and what counts as makeable cannot be said two ways. It is pure: it takes the type and
  * material tables as arguments and touches no world or screen.
  *
  * <h2>The idea</h2>
  * A build is makeable <b>if the Tool Table would accept the parts it names</b>. {@link #make} does not re-state the table's rules: it turns the
  * build into the stacks a player would put in the six slots ({@link #stacks}), packs them into slots by capacity ({@link #layout}), and asks
- * {@link ModularAssembly#infer}. What comes back is the tool, so the blueprint's prediction, the table's output and {@code /feedback build}
+ * {@link ModularAssembly#infer}. What comes back is the tool, so the blueprint's prediction, the table's output and {@code /feedback give build}
  * are one computation.
  *
  * <h2>What a drawing is</h2>
@@ -507,7 +507,7 @@ public final class ToolDesigns {
         return make(design, data.all(), materials);
     }
 
-    /** The item {@code design} makes at the Tool Table, with the edge it was drawn with: what {@code /feedback build} hands out. */
+    /** The item {@code design} makes at the Tool Table, with the edge it was drawn with: what {@code /feedback give build} hands out. */
     public static Optional<ItemStack> build(GearBuild design, Map<ResourceLocation, GearType> types, Map<ResourceLocation, Material> materials) {
         return make(design, types, materials).flatMap(m -> {
             GearBuild made = ModularStacks.build(m.tool());

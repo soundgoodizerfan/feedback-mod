@@ -5,24 +5,18 @@ package io.github.soundgoodizerfan.feedback.client.gui;
 import java.util.List;
 import java.util.Locale;
 
-import com.mojang.brigadier.Command;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 
 /**
- * Dev tool, {@code /guiskins}: one window showing every {@link GuiStyle} widget and {@link GuiSkin}
+ * Dev tool, {@code /feedback show guiskins}: one window showing every {@link GuiStyle} widget and {@link GuiSkin}
  * primitive on one skin, with Left/Right (or the arrow buttons) flipping through all of them. Replay
  * re-runs the skin's reveal and sounds. Nothing here is saved or sent.
  */
@@ -247,14 +241,7 @@ public final class SkinShowcaseScreen extends Screen {
         return false;
     }
 
-    @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
-    public static final class Command_ {
-        @SubscribeEvent
-        public static void register(RegisterClientCommandsEvent e) {
-            e.getDispatcher().register(Commands.literal("guiskins").executes(c -> {
-                Minecraft.getInstance().tell(() -> Minecraft.getInstance().setScreen(new SkinShowcaseScreen()));
-                return Command.SINGLE_SUCCESS;
-            }));
-        }
+    public static void open() {
+        Minecraft.getInstance().setScreen(new SkinShowcaseScreen());
     }
 }

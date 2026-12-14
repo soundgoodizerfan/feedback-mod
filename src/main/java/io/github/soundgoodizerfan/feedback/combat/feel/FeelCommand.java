@@ -2,62 +2,35 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.feel;
 
-import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import io.github.soundgoodizerfan.feedback.Feedback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import java.util.function.BiFunction;
 
 /**
- * {@code /feedback feel}, op only: fires a {@link Feel} at yourself so the impact frames can be
+ * {@code /feedback show feel}, op only: fires a {@link Feel} at yourself so the impact frames can be
  * tuned in game before any combat depends on them.
  *
  * <pre>
- * /feedback feel light | heavy                  a preset
- * /feedback feel light flash 1                  a preset with one figure replaced (flash, roll, fov, sparks)
- * /feedback feel custom &lt;flash&gt; &lt;roll&gt; &lt;fov&gt; &lt;sparks&gt; &lt;heavy&gt;
+ * /feedback show feel light | heavy      a preset
+ * /feedback show feel light flash 1      a preset with one figure replaced (flash, roll, fov, sparks)
  * </pre>
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class FeelCommand {
 
     private FeelCommand() {
     }
 
-    @SubscribeEvent
-    public static void onRegister(RegisterCommandsEvent event) {
-        register(event.getDispatcher());
-    }
-
-    private static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        var feel = Commands.literal("feel")
-                .then(preset("light", FeelTuning.LIGHT))
-                .then(preset("heavy", FeelTuning.HEAVY))
-                .then(Commands.literal("custom")
-                        .then(Commands.argument("flash", FloatArgumentType.floatArg(0f, 1f))
-                                        .then(Commands.argument("roll", FloatArgumentType.floatArg(0f, FeelTuning.MAX_ROLL_DEG))
-                                                .then(Commands.argument("fov", FloatArgumentType.floatArg(0f, FeelTuning.MAX_FOV_POP))
-                                                        .then(Commands.argument("sparks", IntegerArgumentType.integer(0, FeelTuning.MAX_SPARKS))
-                                                                .then(Commands.argument("heavy", BoolArgumentType.bool())
-                                                                        .executes(c -> fire(c, new Feel(
-                                                                                FloatArgumentType.getFloat(c, "flash"),
-                                                                                FloatArgumentType.getFloat(c, "roll"),
-                                                                                FloatArgumentType.getFloat(c, "fov"),
-                                                                                BoolArgumentType.getBool(c, "heavy"),
-                                                                                IntegerArgumentType.getInteger(c, "sparks"))))))))));
-        dispatcher.register(Commands.literal("feedback").requires(s -> s.hasPermission(2)).then(feel));
+    public static LiteralArgumentBuilder<CommandSourceStack> node() {
+        return Commands.literal("feel").then(preset("light", FeelTuning.LIGHT)).then(preset("heavy", FeelTuning.HEAVY));
     }
 
     /** A preset by itself, and with each figure replaceable. */

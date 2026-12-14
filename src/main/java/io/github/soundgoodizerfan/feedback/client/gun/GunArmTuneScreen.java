@@ -5,7 +5,6 @@ package io.github.soundgoodizerfan.feedback.client.gun;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.mojang.brigadier.Command;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
@@ -13,16 +12,12 @@ import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 
 /**
- * Dev tool, {@code /gunarm}: the gun in your main hand and its arm(s) hung in the middle of the screen, drawn by
+ * Dev tool, {@code /feedback show gunarm}: the gun in your main hand and its arm(s) hung in the middle of the screen, drawn by
  * the first-person pass itself, so what you see is what the game draws. Drag to orbit, scroll to zoom, sliders
  * nudge the arm of the held gun's shape ({@link GunArms#tune}); Print writes the numbers to chat and the log. Nothing is saved.
  */
@@ -119,14 +114,7 @@ public final class GunArmTuneScreen extends Screen {
         return false;
     }
 
-    @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
-    public static final class Command_ {
-        @net.neoforged.bus.api.SubscribeEvent
-        public static void register(RegisterClientCommandsEvent e) {
-            e.getDispatcher().register(Commands.literal("gunarm").executes(c -> {
-                Minecraft.getInstance().tell(() -> Minecraft.getInstance().setScreen(new GunArmTuneScreen()));
-                return Command.SINGLE_SUCCESS;
-            }));
-        }
+    public static void open() {
+        Minecraft.getInstance().setScreen(new GunArmTuneScreen());
     }
 }

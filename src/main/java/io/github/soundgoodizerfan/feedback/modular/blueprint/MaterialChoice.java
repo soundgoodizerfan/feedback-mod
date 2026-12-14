@@ -20,7 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 /**
  * The one answer to "which material does this part get when nobody has said": every place that draws a part before the player chose its
  * material (the Blueprint board's new part, shape and type, the starter, a specimen, JEI cards, creative tab entries, random designs,
- * {@code /feedback build}, the figure-reach scan) asks here, so the list's own order (alphabetical, which put alnico first everywhere) is never
+ * {@code /feedback give build}, the figure-reach scan) asks here, so the list's own order (alphabetical, which put alnico first everywhere) is never
  * the choice. The order is:
  * <ol>
  * <li>the material already chosen for that part, if the new shape takes it;</li>
