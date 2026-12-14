@@ -1,6 +1,6 @@
 # Spell Guns
 
-A [gun](Guns.md), [flintlock](Guns.md#flintlock) or [launcher](Launcher.md) with a spell part holds one spell. Each round it fires carries the spell and casts it where the round hits. The [Electric Gun](Electric_Gun.md) takes no spell part.
+A [gun](Guns.md), [flintlock](Guns.md#flintlock), [launcher](Launcher.md) or [Electric Gun](Electric_Gun.md) with a spell part holds one spell. Each round it fires carries the spell and casts it where the round hits. An electric gun casts it where its pulse first strikes a body or block ([below](#electric-guns)).
 
 ## The spell parts
 
@@ -49,6 +49,14 @@ Evocation and Nuclear count a material's Thelema differently, in a bullet and in
 | --- | --- | --- |
 | Not [radioactive](Radiation.md) | all of its Thelema | at most **10** |
 | Radioactive | 10, plus half of its Thelema above 10 | all of its Thelema |
+
+## Electric guns
+
+An electric gun takes the same three spell parts on its receiver, and only a player's shot casts.
+
+- A pulse has no bullet, so its **strength** and the most it can **carry** read the capacity of the **barrel's metal**, with no core weighted in. A harder or more attuned barrel metal gives more capacity. The same rules and the same school table as [the bullet](#the-bullet) apply.
+- A pulse split by a beam splitter casts once.
+- The heat pellets of a core breech carry no spell.
 
 ## Asking too much
 

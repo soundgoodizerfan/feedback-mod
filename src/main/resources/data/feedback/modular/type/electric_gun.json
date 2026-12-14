@@ -8,6 +8,16 @@
         "layer": 1
       }
     },
+    "spell_core": {
+      "wants": {
+        "item": "spell_core"
+      },
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 13
+      }
+    },
     "barrel": {
       "wants": "barrel",
       "on": "receiver",
