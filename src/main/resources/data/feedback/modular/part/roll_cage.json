@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "housing",
+    "roll_cage"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "ingot"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "rod",
+      "ingot"
+    ],
+    "count": 2
+  },
+  "litres": 0.04,
+  "params": {
+    "armour_share": 0.07
+  }
+}
