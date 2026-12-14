@@ -108,7 +108,7 @@ public class PrepKneadScreen extends Screen {
         Optional<Material.Located> what = Material.find(ClientMaterials.on(level), menu.work());
         if (what.isEmpty() || what.get().material().food().isEmpty())
             return;
-        PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, 2));
+        PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, 2, -1));
         Minecraft.getInstance().setScreen(new PrepKneadScreen(parent, menu.containerId, what.get().material().food().get(),
                 MaterialColors.of(what.get().id())));
     }

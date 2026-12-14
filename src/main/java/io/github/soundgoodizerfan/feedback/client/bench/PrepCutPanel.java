@@ -81,7 +81,7 @@ final class PrepCutPanel implements WorkPanel {
         Optional<Material.Located> what = Material.find(ClientMaterials.on(host.level()), stack);
         if (what.isEmpty() || what.get().material().food().isEmpty())
             return false;
-        PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, 0));
+        PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, 0, -1));
         food = stack;
         figures = what.get().material().food().get();
         rgb = MaterialColors.of(what.get().id());

@@ -4,7 +4,6 @@ package io.github.soundgoodizerfan.feedback.modular.prep;
 
 import io.github.soundgoodizerfan.feedback.registry.FMenus;
 import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
-import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -20,7 +19,7 @@ public class PrepTableMenu extends PartBenchMenu {
 
     /** Client-side open: the position comes in the open packet and the slots start empty. */
     public PrepTableMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
-        super(FMenus.PREP_TABLE.get(), ModularAssembly.Kind.DISH, id, inventory, new SimpleContainer(PartBenchBlockEntity.SIZE), buf.readBlockPos());
+        super(FMenus.PREP_TABLE.get(), ModularAssembly.Kind.DISH, id, inventory, new SimpleContainer(PrepTableBlockEntity.COUNTER_SIZE), buf.readBlockPos());
     }
 
     /** Server-side open. */

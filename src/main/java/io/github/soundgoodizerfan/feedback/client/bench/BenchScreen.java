@@ -51,9 +51,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
  *                                                                              rhythm is played around the stock, ForgePanel)
  * (Prep Table) a container in the   Centre.PART, mode MODE_ASSEMBLE           fitted foods (come off: BTN_OFF), then what the
  * centre slot                        fitted foods in the assembly slots        player holds that attaches (BTN_FIT slot), then
- *                                                                              foods that could attach and would be shaped from
- *                                                                              the stock slot (BTN_SHAPE option); fitting the
- *                                                                              last one makes the dish, which is the centre
+ *                                                                              fitting the last one makes the dish, which is the centre
  * (Prep Table) a dish in the centre  Centre.TOOL, mode MODE_PREPARE            the finish node
  * a smithing template in the centre  Centre.TEMPLATE, mode MODE_SMITH          nothing: base and addition go in the stock slots
  * </pre>
@@ -531,12 +529,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             switch (a.source()) {
                 case FITTED -> out.add(new BenchFan.Node(BenchFan.Kind.FITTED, a.icon(), a.icon().getHoverName(), "", PartBenchMenu.BTN_OFF + a.index(), 0, a.index()));
                 case HELD -> out.add(new BenchFan.Node(BenchFan.Kind.HELD, a.icon().copyWithCount(1), a.icon().getHoverName(), "", PartBenchMenu.BTN_FIT + a.index(), 1, a.index()));
-                case SHAPE -> {
-                    PartBenchShaping.Option o = options.get(a.index());
-                    BenchFan.Node n = new BenchFan.Node(BenchFan.Kind.BUILD, a.icon(), o.label(), "", PartBenchMenu.BTN_SHAPE + a.index(), 2, a.index());
-                    n.faint = PartBenchShaping.check(menu.station(), o, menu.side(), materials, level).isEmpty();
-                    out.add(n);
-                }
             }
         }
     }
