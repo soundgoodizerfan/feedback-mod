@@ -16,6 +16,8 @@ feedback:smeltery_controller
 
 ## Building it
 
+<!-- guide-scene: smeltery.snbt 4 -->
+
 Build an open-topped box and set the controller into one of its walls with its face pointing into the box.
 
 - The inside is **3 to 9 blocks** wide, **3 to 9** deep and **2 to 9** high.
