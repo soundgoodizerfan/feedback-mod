@@ -14,7 +14,7 @@ Raw dough is barely food. Bake it in a [Furnace, Smoker](Furnaces.md), [Skillet]
 
 ## Kneading
 
-Put one dough in the work slot of the Prep tab and press **Knead**. You work the dough with your hands:
+Lay one dough on the board of the Prep tab, pick up the **Hands** tool and click the dough. You work it with your hands:
 
 - **Hold the left button to press.** Lower on screen is harder. Let go to rest.
 - Pressing builds **gluten**, which is what makes dough smooth and good to eat, but it also **tires** the dough. Tense dough takes work badly, and resting lets it relax.
@@ -34,4 +34,4 @@ Dough that was not kneaded, such as a batch from a machine, bakes into a loaf a 
 
 ## Flatbread
 
-One dough shaped at the [Prep Table](Prep_Table.md) makes one **Flatbread Dough**: with a knife in the knife slot, put the dough in the center and pick the shape in the fan. Baked like any food it becomes **Flatbread**, a sheet you can wrap a dish in: it is the container of the **Wrap** at the Prep Table. An unbaked flatbread dough still goes in as a container, but a raw one feeds almost nothing. A flatbread dough is shaped as **Roll** (holds more, covered) or **Flat** (holds less, open).
+One dough shaped at the [Prep Table](Prep_Table.md) makes one **Flatbread Dough**: with a knife in the knife slot, put the dough in the container zone and pick the shape from the choices around it. Baked like any food it becomes **Flatbread**, a sheet you can wrap a dish in: it is the container of the **Wrap** at the Prep Table. An unbaked flatbread dough still goes in as a container, but a raw one feeds almost nothing. A flatbread dough is shaped as **Roll** (holds more, covered) or **Flat** (holds less, open).
