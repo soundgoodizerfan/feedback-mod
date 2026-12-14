@@ -40,6 +40,48 @@
     },
     "bead_5": {
       "kind": "cast_ward_brine_mirror"
+    },
+    "housing": {
+      "kind": "ward_brine"
+    },
+    "case": {
+      "kind": "ward_brine"
+    },
+    "plates": {
+      "kind": "ward_brine"
+    },
+    "frame": {
+      "kind": "ward_brine"
+    },
+    "engine_block": {
+      "kind": "ward_brine"
+    },
+    "vessel_shell": {
+      "kind": "ward_brine"
+    },
+    "boiler_shell": {
+      "kind": "ward_brine"
+    },
+    "tank_shell": {
+      "kind": "ward_brine"
+    },
+    "gearbox_case": {
+      "kind": "ward_brine"
+    },
+    "crucible_shell": {
+      "kind": "ward_brine"
+    },
+    "robot_chassis": {
+      "kind": "ward_brine"
+    },
+    "lattice_frame": {
+      "kind": "ward_brine"
+    },
+    "lattice_body": {
+      "kind": "ward_brine"
+    },
+    "shell": {
+      "kind": "ward_brine"
     }
   },
   "variant_of": "feedback:ward"

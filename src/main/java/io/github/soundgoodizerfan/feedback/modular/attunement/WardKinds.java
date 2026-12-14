@@ -131,6 +131,7 @@ public final class WardKinds {
                     levels += level(jewel, kind);
                 if (wearer.isBlocking())
                     levels += level(wearer.getUseItem(), kind);
+                levels += lee(wearer, event.getSource(), kind);
                 if (levels == 0)
                     return;
                 float cut = Math.min(ModularTuning.WRITTEN_WARD_MOST, ModularTuning.WRITTEN_WARD_PER_LEVEL * levels);
@@ -140,6 +141,33 @@ public final class WardKinds {
                 return;
             }
     }
+
+    /**
+     * The ward levels of the placed machines that stand between a blow's source and its victim: a housing whose casing is warded
+     * against the element takes the blow for what is behind it. Each machine counts once, along the line from the source to the victim.
+     */
+    private static int lee(LivingEntity victim, net.minecraft.world.damagesource.DamageSource source, String kind) {
+        net.minecraft.world.phys.Vec3 from = source.getSourcePosition();
+        if (from == null)
+            return 0;
+        net.minecraft.world.phys.Vec3 to = victim.getBoundingBox().getCenter();
+        int steps = (int) Math.min(LEE_REACH * 2, Math.ceil(from.distanceTo(to) * 2));
+        java.util.Set<net.minecraft.core.BlockPos> seen = new java.util.HashSet<>();
+        int n = 0;
+        for (int i = 1; i < steps; i++) {
+            net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(from.lerp(to, (double) i / steps));
+            if (!seen.add(at) || at.equals(victim.blockPosition()))
+                continue;
+            net.minecraft.world.level.block.entity.BlockEntity be = victim.level().getBlockEntity(at);
+            if (be != null)
+                n += MachineAura.levelsOf(be).getOrDefault(kind, 0);
+        }
+        if (n > 0)
+            Feedback.LOGGER.debug("written ward lee: {} level {} of machines between {} and the blow", kind, n, victim.getName().getString());
+        return n;
+    }
+
+    private static final int LEE_REACH = 16;
 
     private static int level(ItemStack stack, String kind) {
         int n = 0;

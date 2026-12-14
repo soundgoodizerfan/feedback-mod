@@ -39,6 +39,48 @@
     },
     "bead_5": {
       "kind": "cast_ward_moros"
+    },
+    "housing": {
+      "kind": "ward_moros_mirror"
+    },
+    "case": {
+      "kind": "ward_moros_mirror"
+    },
+    "plates": {
+      "kind": "ward_moros_mirror"
+    },
+    "frame": {
+      "kind": "ward_moros_mirror"
+    },
+    "engine_block": {
+      "kind": "ward_moros_mirror"
+    },
+    "vessel_shell": {
+      "kind": "ward_moros_mirror"
+    },
+    "boiler_shell": {
+      "kind": "ward_moros_mirror"
+    },
+    "tank_shell": {
+      "kind": "ward_moros_mirror"
+    },
+    "gearbox_case": {
+      "kind": "ward_moros_mirror"
+    },
+    "crucible_shell": {
+      "kind": "ward_moros_mirror"
+    },
+    "robot_chassis": {
+      "kind": "ward_moros_mirror"
+    },
+    "lattice_frame": {
+      "kind": "ward_moros_mirror"
+    },
+    "lattice_body": {
+      "kind": "ward_moros_mirror"
+    },
+    "shell": {
+      "kind": "ward_moros_mirror"
     }
   },
   "mirror": {
@@ -77,6 +119,48 @@
     },
     "bead_5": {
       "kind": "cast_ward_moros_mirror"
+    },
+    "housing": {
+      "kind": "ward_moros"
+    },
+    "case": {
+      "kind": "ward_moros"
+    },
+    "plates": {
+      "kind": "ward_moros"
+    },
+    "frame": {
+      "kind": "ward_moros"
+    },
+    "engine_block": {
+      "kind": "ward_moros"
+    },
+    "vessel_shell": {
+      "kind": "ward_moros"
+    },
+    "boiler_shell": {
+      "kind": "ward_moros"
+    },
+    "tank_shell": {
+      "kind": "ward_moros"
+    },
+    "gearbox_case": {
+      "kind": "ward_moros"
+    },
+    "crucible_shell": {
+      "kind": "ward_moros"
+    },
+    "robot_chassis": {
+      "kind": "ward_moros"
+    },
+    "lattice_frame": {
+      "kind": "ward_moros"
+    },
+    "lattice_body": {
+      "kind": "ward_moros"
+    },
+    "shell": {
+      "kind": "ward_moros"
     }
   },
   "variant_of": "feedback:ward"

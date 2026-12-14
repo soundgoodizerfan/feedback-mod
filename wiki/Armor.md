@@ -195,6 +195,8 @@ Its rite is [researched](Research_Table.md#elemental-wards) with a material as t
 
 Water, Nature, Wind and Lightning Ward have only the Flip side: written normally, they take nothing.
 
+A ward can also be written on the casing of a placed machine (its housing, case, plates, frame, shell, vessel, tank or chassis). A warded machine standing on the straight line between the source of a blow and its victim takes **5%** per ward level off that damage, for each such machine, within the same **60%** limit as worn armor. The blow needs a source with a position, such as a spell, a blast or a creature. The machine's wear is unchanged.
+
 ## Powered suit
 
 A set of armor with a battery bay and modules fitted is an [Exosuit](Exosuit.md). Purpose-built [Exosuit frames](Exosuit.md#exosuit-frames) are drawn at the Blueprint Table as separate types.
