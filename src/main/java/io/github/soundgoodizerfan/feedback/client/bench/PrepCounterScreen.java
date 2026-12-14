@@ -107,6 +107,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     private final Station st = Station.PREP;
     private final PrepCutPanel cut = new PrepCutPanel(this);
     private final KneadPanel knead = new KneadPanel(this);
+    private final PourPanel pour = new PourPanel(this);
     private final PrepReveal reveal = new PrepReveal();
     private final RecipePanel blueprint;
     private final BenchFan fan = new BenchFan();
@@ -184,9 +185,9 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         return SCENE_H;
     }
 
-    /** The hand game being played on a board piece (the cut or the knead), or null. */
+    /** The hand game being played (the cut or the knead on a board piece, the finish on the centre dish), or null. */
     private PiecePanel playing() {
-        return cut.busy() ? cut : knead.busy() ? knead : null;
+        return cut.busy() ? cut : knead.busy() ? knead : pour.busy() ? pour : null;
     }
 
     /** The cell being worked, or -1. */
@@ -198,6 +199,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     private void closePanels() {
         cut.close();
         knead.close();
+        pour.close();
     }
 
     private void press(int id) {
@@ -243,7 +245,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         cardButton = addRenderableWidget(GuiStyle.button(skin, Component.translatable("gui.feedback.recipe.write_card"), b -> {
             skin.cue(GuiSkin.Cue.FINISH);
             press(PartBenchMenu.BTN_WRITE_CARD);
-        }, leftPos + PartBenchMenu.PAPER_X + 62, topPos + PartBenchMenu.PAPER_Y, 56, 16));
+        }, leftPos + PartBenchMenu.INV_X - 70, topPos + PartBenchMenu.PAPER_Y - 4, 64, 16));
         placeSlots();
         readKey = Integer.MIN_VALUE;
         updateWidgets();
@@ -304,14 +306,47 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     private void pickTool(Tool t) {
-        if (t == Tool.KNIFE && !menu.hasHammer() || t != Tool.KNIFE && t != Tool.HANDS && t != Tool.NONE) {
+        if (t == Tool.KNIFE && !menu.hasHammer()) {
             skin.cue(GuiSkin.Cue.REJECT);
             shakeAt = GuiStyle.time();
+            return;
+        }
+        Component why = t == Tool.LADLE || t == Tool.PINCH ? finishWhy(t) : null;
+        if (why != null) {
+            refuse(why);
             return;
         }
         tool = tool == t ? Tool.NONE : t;
         skin.cue(GuiSkin.Cue.STAGE);
         Feedback.LOGGER.debug("prep counter: tool {}", tool);
+    }
+
+    /**
+     * Why {@code t} (the ladle or the pinch) cannot finish a dish now, or null when it can: no finished dish in the centre, the dish already finished,
+     * no seasoning, or the seasoning is the other tool's (a liquid is poured with the ladle; a powder or a vegetal one goes on with the pinch).
+     */
+    private Component finishWhy(Tool t) {
+        var level = level();
+        ItemStack dish = menu.work();
+        if (!PartBenchMenu.isDish(dish))
+            return Component.translatable("gui.feedback.prep_counter.finish.no_dish");
+        if (PartBenchMenu.finished(level, dish))
+            return Component.translatable("gui.feedback.prep_counter.finish.done");
+        if (!PartBenchMenu.isSeasoning(level, menu.season()))
+            return Component.translatable("gui.feedback.prep_counter.finish.no_seasoning");
+        var what = io.github.soundgoodizerfan.feedback.process.Material.find(ClientMaterials.on(level), menu.season());
+        boolean liquid = what.isPresent() && io.github.soundgoodizerfan.feedback.modular.prep.PrepWork.mode(what.get().material()) == io.github.soundgoodizerfan.feedback.modular.prep.PrepWork.POUR;
+        if (t == Tool.LADLE && !liquid)
+            return Component.translatable("gui.feedback.prep_counter.finish.use_pinch");
+        if (t == Tool.PINCH && liquid)
+            return Component.translatable("gui.feedback.prep_counter.finish.use_ladle");
+        return null;
+    }
+
+    /** The finish was let go: the dish is judged under the cloth over its zone, and the tool goes down (the dish is finished). */
+    void finishDone(float strength) {
+        tool = Tool.NONE;
+        reveal.startPour(io.github.soundgoodizerfan.feedback.modular.prep.PrepWork.pourClass(strength), PartBenchMenu.pourName(strength));
     }
 
     private void serve() {
@@ -350,6 +385,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         read();
         cut.tick();
         knead.tick();
+        pour.tick();
         reveal.tick();
         menu.setScene(playing() != null);
         seatInventory();
@@ -358,7 +394,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             tool = Tool.NONE;
         // The cut is on a piece: if that piece is gone, or the cursor took something, let go.
         PiecePanel play = playing();
-        if (play != null && (menu.piece(play.piece()).isEmpty() || !menu.getCarried().isEmpty()))
+        if (play != null && (play.piece() >= 0 && menu.piece(play.piece()).isEmpty() || !menu.getCarried().isEmpty()))
             play.close();
         if (drag != null && !dragStillGood())
             cancelDrag();
@@ -388,7 +424,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             b.visible = !drafting;
         toolButtons[0].active = menu.hasHammer() && !busy;
         toolButtons[1].active = !busy;
-        toolButtons[2].active = toolButtons[3].active = false;
+        toolButtons[2].active = toolButtons[3].active = !busy;
         serveButton.visible = !drafting;
         serveButton.active = menu.canServe() && !busy && !reveal.active();
         typePicker.visible = !drafting && !busy && menu.mode() == PartBenchMenu.MODE_ASSEMBLE;
@@ -837,6 +873,16 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             return play.click(mx, my, button);
         if (drafting())
             return blueprint.mouseClicked(mx, my, button) || super.mouseClicked(mx, my, button);
+        if ((tool == Tool.LADLE || tool == Tool.PINCH) && button == 0 && menu.getCarried().isEmpty() && overZone(mx, my) && !isOverWidget(mx, my)) {
+            Component why = finishWhy(tool);
+            if (why != null)
+                refuse(why);
+            else if (pour.start())
+                skin.cue(GuiSkin.Cue.START);
+            else
+                refuse(Component.translatable("gui.feedback.prep_counter.finish.no_dish"));
+            return true;
+        }
         Slot over = hoveredSlot;
         boolean control = over != null && over.isActive() || isOverWidget(mx, my);
         if (!control && !menu.getCarried().isEmpty() && (button == 0 || button == 1)) {
@@ -911,7 +957,18 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     @Override
+    public void mouseMoved(double mx, double my) {
+        PiecePanel play = playing();
+        if (play != null)
+            play.move(mx, my);
+        super.mouseMoved(mx, my);
+    }
+
+    @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        PiecePanel held = playing();
+        if (held != null)
+            held.move(mx, my);
         if (drag != null && button == drag.button) {
             dragX = mx;
             dragY = my;
@@ -1058,7 +1115,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 g.drawString(font, text, x + (CELL_W - font.width(text)) / 2, y + CELL_H - 9, skin.ink(), false);
             }
         }
-        if (empty && !(drag != null && drag.moved)) {
+        if (empty && !(drag != null && drag.moved) && playing() == null) {
             int ty = topPos + BOARD_Y + 30;
             for (FormattedCharSequence l : font.split(Component.translatable("gui.feedback.prep_counter.board.empty"), BOARD_W - 20)) {
                 g.drawString(font, l, leftPos + BOARD_X + (BOARD_W - font.width(l)) / 2, ty, 0xFF3A2612, false);
@@ -1068,11 +1125,18 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     // The counter's own look, code-drawn (art backlog: "Prep counter"): wood tones are subjects of this screen, not skin colours.
+    /** Text on the wood: dark brown for words, a deep red-brown for what the game is saying. */
+    static final int WOOD_INK = 0xFF2E1B0B, WOOD_ACCENT = 0xFF7A1F0A;
     private static final int WOOD_TOP = 0xFF4F3822, WOOD_TOP_LINE = 0xFF402C1A, WOOD_TOP_HI = 0xFF5F442A, BOARD_WOOD = 0xFF9B7241,
             BOARD_GRAIN = 0xFF8A6335, BOARD_EDGE = 0xFF4A3119, BOARD_HI = 0xFFB08653, RIM = 0xFFDDD6C0, RIM_SHADE = 0xFFB3AB93;
 
     /** The worktop under board and zone, and on it the cutting board (a lighter slab with grain, a bevelled edge and a handle). */
     private void worktop(GuiGraphics g) {
+        worktop(g, false);
+    }
+
+    /** As above; {@code wide} lays the board across the whole scene, the surface the three hand games are played on. */
+    void worktop(GuiGraphics g, boolean wide) {
         int sx = leftPos + SCENE_X, sy = topPos + SCENE_Y;
         g.fill(sx, sy, sx + SCENE_W, sy + SCENE_H, WOOD_TOP);
         for (int y = 9; y < SCENE_H; y += 10)
@@ -1080,7 +1144,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         for (int y = 0; y < SCENE_H; y += 10)
             g.fill(sx, sy + y, sx + SCENE_W, sy + y + 1, WOOD_TOP_HI);
         g.renderOutline(sx, sy, SCENE_W, SCENE_H, 0xFF2A1C10);
-        int bx = leftPos + BOARD_X + 1, by = topPos + BOARD_Y + 1, bw = BOARD_W - 2, bh = BOARD_H - 2;
+        int bx = leftPos + BOARD_X + 1, by = topPos + BOARD_Y + 1, bw = wide ? SCENE_W - 2 : BOARD_W - 2, bh = BOARD_H - 2;
         g.fill(bx + 1, by + 2, bx + bw + 1, by + bh + 2, 0x60000000);
         g.fill(bx, by, bx + bw, by + bh, BOARD_EDGE);
         g.fill(bx + 1, by + 1, bx + bw - 1, by + bh - 1, BOARD_WOOD);
@@ -1174,6 +1238,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
 
     /** Centred wrapped dim text in the zone, from {@code y}. */
     private void text(GuiGraphics g, Component text, int y) {
+        if (playing() != null || reveal.active())
+            return;
         for (FormattedCharSequence l : font.split(text, ZONE_W - 12)) {
             g.drawString(font, l, leftPos + ZONE_X + (ZONE_W - font.width(l)) / 2, y, skin.dim(), false);
             y += 10;
@@ -1230,7 +1296,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
 
     private Component stripHint() {
         return Component.translatable(tool == Tool.KNIFE ? "gui.feedback.prep_counter.hint.knife" : tool == Tool.HANDS ? "gui.feedback.prep_counter.hint.hands"
-                : "gui.feedback.prep_counter.hint.none");
+                : tool == Tool.LADLE ? "gui.feedback.prep_counter.hint.ladle" : tool == Tool.PINCH ? "gui.feedback.prep_counter.hint.pinch" : "gui.feedback.prep_counter.hint.none");
     }
 
     private ItemStack toolIcon(int i) {
@@ -1274,6 +1340,11 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             g.setColor(1f, 1f, 1f, 1f);
             if (tool.ordinal() == i + 1)
                 g.renderOutline(b.getX(), b.getY(), TOOL_W, TOOL_H, 0xFF000000 | skin.accent());
+            // A finishing tool that does not suit what is on the counter is struck out; its tooltip says why.
+            if (i >= 2 && b.active && finishWhy(i == 2 ? Tool.LADLE : Tool.PINCH) != null) {
+                g.fill(b.getX() + 4, b.getY() + 2, b.getX() + TOOL_W - 4, b.getY() + 3, 0xC0000000 | skin.warn() & 0xFFFFFF);
+                GuiStyle.line(g, b.getX() + 5, b.getY() + TOOL_H - 2, b.getX() + TOOL_W - 5, b.getY() + 2, 0xE0000000 | skin.warn() & 0xFFFFFF);
+            }
         }
         // The hint, in absolute pixels: the marquee clips with a scissor, which ignores the pose.
         int hintX = leftPos + STRIP_X + 4 * (TOOL_W + TOOL_GAP) + 6;
@@ -1292,10 +1363,11 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             g.renderItemDecorations(font, drag.shown, mouseX - 8, mouseY - 8);
             g.pose().popPose();
         }
-        boolean work = (tool == Tool.KNIFE || tool == Tool.HANDS) && !closing() && drag == null && playing() == null && !reveal.active()
-                && overBoard(mouseX, mouseY) && hoveredSlot == null && !isOverWidget(mouseX, mouseY);
+        boolean finishing = tool == Tool.LADLE || tool == Tool.PINCH;
+        boolean work = tool != Tool.NONE && !closing() && drag == null && playing() == null && !reveal.active()
+                && (finishing ? overZone(mouseX, mouseY) : overBoard(mouseX, mouseY)) && hoveredSlot == null && !isOverWidget(mouseX, mouseY);
         if (work)
-            ToolCursor.hold(g, tool == Tool.KNIFE ? menu.hammer() : toolIcon(1), mouseX, mouseY);
+            ToolCursor.hold(g, tool == Tool.KNIFE ? menu.hammer() : toolIcon(tool.ordinal() - 1), mouseX, mouseY);
         else
             ToolCursor.release();
     }
@@ -1380,8 +1452,12 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         else if (i == 1)
             out.add(Component.translatable(tool == Tool.HANDS ? "gui.feedback.prep_counter.tool.down" : "gui.feedback.prep_counter.tool.hands.tip")
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
-        else
-            out.add(Component.translatable("gui.feedback.prep_counter.tool.soon").withStyle(net.minecraft.ChatFormatting.GRAY));
+        else {
+            Tool t = i == 2 ? Tool.LADLE : Tool.PINCH;
+            Component why = finishWhy(t);
+            out.add((why != null ? why : Component.translatable(tool == t ? "gui.feedback.prep_counter.tool.down" : "gui.feedback.prep_counter.tool." + names[i] + ".tip"))
+                    .copy().withStyle(why != null ? net.minecraft.ChatFormatting.RED : net.minecraft.ChatFormatting.GRAY));
+        }
         return out;
     }
 

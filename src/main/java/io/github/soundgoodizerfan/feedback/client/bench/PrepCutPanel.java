@@ -248,14 +248,13 @@ final class PrepCutPanel implements PiecePanel {
         var font = host.font();
         var skin = host.skin;
         int sx = sx(), sy = sy(), sw = sw(), sh = sh();
-        skin.inset(g, sx, sy, sw, sh);
-        skin.inset(g, boardX(), boardY(), boardW(), boardH());
+        host.worktop(g, true);
         slab(g, partial);
         if (cut.level() != wordFor) {
             wordFor = cut.level();
             word = Component.translatable("prep.feedback.cut.level." + cut.level());
         }
-        g.drawString(font, word, boardX() + boardW() - 6 - font.width(word), boardY() + 6, skin.accent(), false);
+        g.drawString(font, word, boardX() + boardW() - 6 - font.width(word), boardY() + 6, PrepCounterScreen.WOOD_ACCENT, false);
         fx.draw(g, partial);
         if (phase == Phase.PLAY) {
             if (hintWidth != sw) {
@@ -264,7 +263,7 @@ final class PrepCutPanel implements PiecePanel {
             }
             int hy = barY() + BAR_H + 10;
             for (var l : hint) {
-                g.drawString(font, l, sx + 12, hy, skin.dim(), false);
+                g.drawString(font, l, sx + 12, hy, PrepCounterScreen.WOOD_INK, false);
                 hy += 9;
             }
             skin.plaque(g, doneX(), doneY(), BTN_W, BTN_H);

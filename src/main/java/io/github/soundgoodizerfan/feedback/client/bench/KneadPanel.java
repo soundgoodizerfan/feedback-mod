@@ -283,7 +283,7 @@ final class KneadPanel implements PiecePanel {
         var font = host.font();
         var skin = host.skin;
         int sx = sx(), sy = sy(), sw = sw(), sh = sh();
-        skin.inset(g, sx, sy, sw, sh);
+        host.worktop(g, true);
         dough(g, partial);
         if (phase == Phase.PLAY)
             palm(g);
@@ -293,12 +293,12 @@ final class KneadPanel implements PiecePanel {
         }
         int hy = sy + 6;
         for (var l : hint) {
-            g.drawString(font, l, sx + 8, hy, skin.dim(), false);
+            g.drawString(font, l, sx + 8, hy, PrepCounterScreen.WOOD_INK, false);
             hy += 9;
         }
         Component word = Component.translatable("gui.feedback.prep_counter.work.kneaded");
         if (phase == Phase.REVEAL)
-            g.drawString(font, word, sx + sw - 8 - font.width(word), sy + 6, skin.accent(), false);
+            g.drawString(font, word, sx + sw - 8 - font.width(word), sy + 6, PrepCounterScreen.WOOD_ACCENT, false);
         // The time left, as the one bar: the session has a length, the dough has no meter.
         skin.bar(g, sx + 8, doneY() + BTN_H / 2 - 2, doneX() - sx - 18, 4, count / (float) samples.length, -1f);
         if (phase == Phase.PLAY) {
