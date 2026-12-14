@@ -500,6 +500,10 @@ A thinner cut tells smaller differences apart and has a shorter range. A good co
 
 An instrument that reads how its vehicle is flying and hands the figure to a [Controller](Controller.md), for an [autopilot](Vehicles.md#autopilot).
 
+```recipe
+feedback:flight_sensor
+```
+
 [Mount](#mounting-an-instrument) it on a Machine Casing or a controller aboard the vehicle. Its front is the way you faced when mounting it; pitch and roll are measured about that. **Sneak-right-click** it with empty hands to step what it reads; a strip under the crosshair lists the readings with the current one lit:
 
 | Reading | What it is |
