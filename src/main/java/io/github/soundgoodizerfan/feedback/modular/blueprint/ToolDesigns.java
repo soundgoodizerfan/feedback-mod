@@ -35,14 +35,14 @@ import io.github.soundgoodizerfan.feedback.process.FormShape;
 
 /**
  * What can be made, in one place (spec 4.2). The Tool Table's assemble tab, the Blueprint Table's screen, menu and printing,
- * {@code /feedback build}, the starter build a vanilla item converts to, the JEI tool cards and the load-time consistency check all ask
+ * {@code /feedback give build}, the starter build a vanilla item converts to, the JEI tool cards and the load-time consistency check all ask
  * this class, so a type's sockets, a socket's choices and what counts as makeable cannot be said two ways. It is pure: it takes the type and
  * material tables as arguments and touches no world or screen.
  *
  * <h2>The idea</h2>
  * A build is makeable <b>if the Tool Table would accept the parts it names</b>. {@link #make} does not re-state the table's rules: it turns the
  * build into the stacks a player would put in the six slots ({@link #stacks}), packs them into slots by capacity ({@link #layout}), and asks
- * {@link ModularAssembly#infer}. What comes back is the tool, so the blueprint's prediction, the table's output and {@code /feedback build}
+ * {@link ModularAssembly#infer}. What comes back is the tool, so the blueprint's prediction, the table's output and {@code /feedback give build}
  * are one computation.
  *
  * <h2>What a drawing is</h2>
@@ -94,6 +94,11 @@ public final class ToolDesigns {
             if (!p.getValue().item().isEmpty() && !p.getValue().materials().isEmpty() && socket.wants().answeredBy(p.getValue()))
                 out.add(p);
         return out;
+    }
+
+    /** The first part that fills {@code socket} as plain stock: the part whose slot defaults a raw socket's material choice reads. */
+    public static Optional<GearPart> stockPart(GearType.Socket socket) {
+        return stockOf(socket).stream().map(Map.Entry::getValue).findFirst();
     }
 
     /** The parts that fill {@code socket} as plain stock, with the forms and count each takes. */
@@ -287,9 +292,14 @@ public final class ToolDesigns {
         return materials(socket, shape, materials).stream().filter(l -> l.id().equals(material)).findFirst();
     }
 
-    /** The first material in the choices whose id is {@code wanted}, else the first, else empty. */
-    private static Optional<Material.Located> pick(List<Material.Located> choices, ResourceLocation wanted) {
-        return choices.stream().filter(l -> l.id().equals(wanted)).findFirst().or(() -> choices.stream().findFirst());
+    /**
+     * The material {@code socketName} of {@code type} is drawn in with {@code shape} when nobody has chosen: {@code current} if it is among the choices,
+     * else the data's named default, else the commonest ordinary material ({@link MaterialChoice}). Never merely the first of the sorted list.
+     */
+    public static Optional<Material.Located> choose(GearType type, String socketName, GearType.Socket socket, PartBenchShaping.Option shape,
+                                                    List<Material.Located> choices, ResourceLocation current) {
+        GearPart part = shape != null ? shape.part() : stockPart(socket).orElse(null);
+        return MaterialChoice.pick(GearData.known(), type, socketName, part, choices, current).map(MaterialChoice.Pick::material);
     }
 
     /** The standard shape of a socket (its first part's first variant), or null for raw stock. */
@@ -324,7 +334,7 @@ public final class ToolDesigns {
                 return Optional.empty();
             List<Material.Located> choices = materials(socket, shape, materials);
             ResourceLocation want = wanted(type, r.getKey());
-            Optional<Material.Located> l = defaults ? choices.stream().filter(c -> c.id().equals(want)).findFirst() : pick(choices, want);
+            Optional<Material.Located> l = defaults ? choices.stream().filter(c -> c.id().equals(want)).findFirst() : choose(type, r.getKey(), socket, shape, choices, null);
             if (l.isEmpty())
                 return Optional.empty();
             int n = shape == null ? r.getValue() : 1;
@@ -371,9 +381,7 @@ public final class ToolDesigns {
             if (shaped(socket) && shape == null)
                 return Optional.empty();
             List<Material.Located> choices = materials(type, r.getKey(), shape, materials);
-            ResourceLocation want = wanted(type, r.getKey());
-            Optional<Material.Located> l = choices.stream().filter(c -> c.id().equals(material)).findFirst()
-                    .or(() -> choices.stream().filter(c -> c.id().equals(want)).findFirst()).or(() -> choices.stream().findFirst());
+            Optional<Material.Located> l = choose(type, r.getKey(), socket, shape, choices, material);
             if (l.isEmpty())
                 return Optional.empty();
             sockets.put(r.getKey(), List.of(part(r.getKey(), socket, l.get(), shape, shape == null ? r.getValue() : 1)));
@@ -499,7 +507,7 @@ public final class ToolDesigns {
         return make(design, data.all(), materials);
     }
 
-    /** The item {@code design} makes at the Tool Table, with the edge it was drawn with: what {@code /feedback build} hands out. */
+    /** The item {@code design} makes at the Tool Table, with the edge it was drawn with: what {@code /feedback give build} hands out. */
     public static Optional<ItemStack> build(GearBuild design, Map<ResourceLocation, GearType> types, Map<ResourceLocation, Material> materials) {
         return make(design, types, materials).flatMap(m -> {
             GearBuild made = ModularStacks.build(m.tool());

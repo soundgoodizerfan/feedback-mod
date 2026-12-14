@@ -14,7 +14,8 @@
       ],
       "needs": [
         "kneadable"
-      ]
+      ],
+      "default_material": "feedback:dough"
     }
   },
   "stock_fills": {

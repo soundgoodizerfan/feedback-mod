@@ -15,7 +15,8 @@
       "needs": [
         "luminous"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:uranium"
     },
     "frame": {
       "takes": [

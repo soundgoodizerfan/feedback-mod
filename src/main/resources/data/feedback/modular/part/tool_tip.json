@@ -17,7 +17,8 @@
       "needs": [
         "hard_edge"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:hardened_steel"
     },
     "wrap": {
       "takes": [

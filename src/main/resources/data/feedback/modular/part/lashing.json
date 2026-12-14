@@ -11,7 +11,8 @@
       "needs": [
         "toughness>=tough",
         "strength>=fair"
-      ]
+      ],
+      "default_material": "feedback:oak"
     }
   },
   "stock_fills": {

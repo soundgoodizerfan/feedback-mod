@@ -74,9 +74,4 @@ public class ModularBlockItem extends BlockItem implements Modular {
                     entity.getX(), entity.getY(), entity.getZ());
         super.onDestroyed(entity, source);
     }
-
-    @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
-    }
 }

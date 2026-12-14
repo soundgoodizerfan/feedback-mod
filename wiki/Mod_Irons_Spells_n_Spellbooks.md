@@ -39,7 +39,39 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 | Arcane Cloth | 38/14 | 17/34 | 26/24 | 33/19 | 33/19 | 33/19 | 13/40 |
 | Bloody Vellum | 36/16 | 40/13 | 19/33 | 25/25 | 25/25 | 13/40 | 25/25 |
 
-Their [mana capacity and flow](Materials.md#mana-capacity-and-flow) are set figures.
+Their [mana capacity and flow](#mana-capacity-and-flow) are set figures.
+
+## Mana capacity and flow
+
+A material also has a **mana capacity** and a **mana flow**. Both are **10** for a material in the middle of every pair and rise with its average [lean](Materials.md#attunement-capacity) over the seven pairs, up to **50** for a full lean on all of them. A null pair counts as the middle. These materials have set figures:
+
+| Material | From | Mana capacity | Mana flow |
+| --- | --- | --- | --- |
+| Source Gem | [Ars Nouveau](Mod_Ars_Nouveau.md) | 45 | 24 |
+| Arcane | Iron's Spells | 40 | 36 |
+| Mithril | Iron's Spells | 38 | 45 |
+| Bloody Vellum | Iron's Spells | 36 | 22 |
+| Thaumium | [Thaumaturge](Mod_Thaumaturge.md#thaumium) | 35 | 30 |
+| Arcane Cloth | Iron's Spells | 30 | 28 |
+
+Mana capacity sets the mana a [Spellbook](Spellbook.md#covers) cover stores. Mana flow sets what a [spellbook clasp](Spellbook.md#optional-parts) does for mana regeneration and a [staff rod](Staff.md#casting) for spell cooldowns.
+
+JEI's **Magic Figures** tab shows a material's mana capacity and flow under its bars, and its **best spell school**: the school its capacities favor, or *none* if no school's side holds more than 25.
+
+## Elemental protection
+
+Armor whose plate material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes 7.5% off Iron's Spells damage of that element or its mirror side, and a full set at most 30% (see [Elemental protection](Armor.md#elemental-protection)).
+
+| Damage | Iron's Spells school |
+|---|---|
+| Ember | fire |
+| Stasis | ice |
+| Loam | nature |
+| Fulgur | lightning |
+| Anima | holy |
+| Eidolon | blood, blood cauldron |
+| Moros | eldritch |
+| Thelema | evocation, ender |
 
 ## Alchemist Cauldron
 
@@ -54,10 +86,10 @@ Seven [relic](Relics.md) parts carry the abilities of Iron's gear. Each is made 
 - **Boreal Blade** blade: blue ice at the top middle with an Ice Venom Vial under it, a Mithril Ingot on each side of both, and a Mithril Ingot at the bottom middle.
 - **Twilight Gale** blade: quartz at the top middle and middle right, a Bottle o' Lightning in the center, and Mithril Ingots in the top right and bottom left corners.
 - **Legionnaire Flamberge** blade: a Pyrium Ingot at the top and in the center, with a steel plate on each side and at the bottom.
-- **Tarnished Crown** helmet plate: a gold plate, an Arcane Ingot and a gold plate across the top, with a wrought iron plate under each gold plate.
+- **Tarnished Crown** circlet band: a gold plate, an Arcane Ingot and a gold plate across the top, with a wrought iron plate under each gold plate.
 - **Infernal Sorcerer** chestplate plate: a Pyrium Ingot in both top corners, a Divine Soulshard in the center, and Mithril Weave on each side of it and across the bottom.
 
-A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular sword with the relic blade, a Twilight Gale to a trident, a Hellrazor to a scythe, a Tarnished Crown to a helmet and an Infernal Sorcerer Chestplate to a chestplate. Each relic part holds 43/10 Moros and 25/25 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
+A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular sword with the relic blade, a Twilight Gale to a trident, a Hellrazor to a scythe, a Tarnished Crown to a circlet and an Infernal Sorcerer Chestplate to a chestplate. Each converted piece is one fixed build with its shape, parts, materials and dyes set: the Tarnished Crown is a [circlet](Accessories.md#circlet) in a pointed crown shape, worn in a curio slot, set with a quartz stone; the Infernal Sorcerer is a robe with a red leather lining, a brass trim and bronze pauldrons. The converted swords, trident and scythe are likewise fixed builds. Each relic part holds 43/10 Moros and 25/25 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
 
 | Relic | Perks |
 |---|---|

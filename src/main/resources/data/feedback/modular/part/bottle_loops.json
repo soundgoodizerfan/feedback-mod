@@ -11,7 +11,8 @@
       "needs": [
         "cordage",
         "fabric"
-      ]
+      ],
+      "default_material": "feedback:leather"
     }
   },
   "stock_fills": {

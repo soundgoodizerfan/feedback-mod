@@ -13,7 +13,8 @@
       ],
       "needs": [
         "woven"
-      ]
+      ],
+      "default_material": "feedback:wool"
     }
   },
   "stock_fills": {

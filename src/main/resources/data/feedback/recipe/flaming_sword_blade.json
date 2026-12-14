@@ -29,12 +29,18 @@
     "id": "feedback:blade",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:blade",
+        "variant": "serrated",
         "materials": {
           "body": "feedback:flaming_sword"
         },
         "form": "ingot",
-        "count": 1
+        "count": 2,
+        "axes": {
+          "length": 100,
+          "width": 6,
+          "thickness": 5
+        }
       }
     }
   },

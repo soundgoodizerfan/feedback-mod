@@ -299,9 +299,9 @@ public class ModularGameTests {
     }
 
     /**
-     * What the testing commands stand on, run without a player: {@code /feedback build} and {@code build parts} (every type's starter and every
-     * pool gun builds and breaks into parts), {@code blueprint} (the figures a held item's design predicts), {@code learn attunement all} (a rite for
-     * every effect), {@code learn potion all}, {@code computers}, {@code audit materials} and {@code summon gunskeleton} (an early gun arms a skeleton).
+     * What the testing commands stand on, run without a player: {@code /feedback give build} and {@code give build parts} (every type's starter and every
+     * pool gun builds and breaks into parts), {@code give blueprint} (the figures a held item's design predicts), {@code give rite all} (a rite for
+     * every effect), {@code set potion learn all}, {@code show computers}, {@code audit materials} and {@code summon gunskeleton} (an early gun arms a skeleton).
      * Bit once: the gun pool's files were in a retired format, so the pool loaded empty and the skeleton command always refused.
      */
     @GameTest(template = "empty")
@@ -318,9 +318,9 @@ public class ModularGameTests {
                 bp.set(FModular.BUILD.get(), design.get());
                 if (io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.predict(design.get(), data, mats).isEmpty())
                     bad.add(id + ": blueprint predicts no figures");
-                if (io.github.soundgoodizerfan.feedback.command.FCommands.toolFor(bp).isEmpty())
+                if (io.github.soundgoodizerfan.feedback.command.GiveCommands.toolFor(bp).isEmpty())
                     bad.add(id + ": build gives nothing");
-                if (io.github.soundgoodizerfan.feedback.command.FCommands.toolPartsFor(design.get()).isEmpty())
+                if (io.github.soundgoodizerfan.feedback.command.GiveCommands.toolPartsFor(design.get()).isEmpty())
                     bad.add(id + ": build parts gives nothing");
             } catch (Throwable t) {
                 bad.add(id + ": " + t);
@@ -336,7 +336,7 @@ public class ModularGameTests {
                 bad.add(effect.id() + ": no rite item");
         helper.assertTrue(!io.github.soundgoodizerfan.feedback.potion.PotionKnowledge.everything(
                 io.github.soundgoodizerfan.feedback.potion.PotionMap.get().on("water")).equals(io.github.soundgoodizerfan.feedback.potion.PotionKnowledge.EMPTY),
-                "learn potion all teaches something");
+                "set potion learn all teaches something");
         try {
             io.github.soundgoodizerfan.feedback.control.computer.ComputerStore.get(helper.getLevel().getServer()).all();
             io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.materialAudit(data.types(), mats);

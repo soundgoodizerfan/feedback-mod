@@ -8,6 +8,8 @@ import com.mojang.math.Axis;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import java.util.List;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -171,6 +173,19 @@ public final class GunPreview {
         });
     }
 
+    /** The socket each role letter of a gun's drawing stands for: the part's own letter, and the layers a part's slot draws (a barrel's jacket, a grip's wrap, a stock's pad, a beam lens's housing). */
+    private static java.util.Map<String, String> socketLetters(GearBuild design, GearType type) {
+        java.util.Map<String, String> out = new java.util.HashMap<>();
+        for (var entry : design.sockets().entrySet())
+            for (GearBuild.Fill p : entry.getValue())
+                out.put(GunView.letter(design, type, entry.getKey(), p), entry.getKey());
+        out.put("J", "barrel");
+        out.put("Gw", "grip");
+        out.put("iw", "stock");
+        out.put("lh", "beam_lens");
+        return out;
+    }
+
     private static net.minecraft.client.player.RemotePlayer mannequin;
 
     /**
@@ -225,7 +240,7 @@ public final class GunPreview {
             return Framing.WHOLE;
         if (loggedCurio != stack) {
             loggedCurio = stack;
-            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.info("preview mannequin: {} in curio slot {} (inventory {})",
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("preview mannequin: {} in curio slot {} (inventory {})",
                     stack.getItem(), slot, curios != null);
         }
         return slot == null ? null : Framing.of(slot);
@@ -237,6 +252,30 @@ public final class GunPreview {
      * goes through the item renderer (a slab of tinted layers).
      */
     public static void drawStack(GuiGraphics g, ItemStack stack, float cx, float cy, float size, float yaw, float pitch, float z) {
+        drawStack(g, stack, cx, cy, size, yaw, pitch, z, null);
+    }
+
+    /**
+     * As {@link #drawStack(GuiGraphics, ItemStack, float, float, float, float, float, float)}, recording where each part draws into {@code trace}
+     * ({@link io.github.soundgoodizerfan.feedback.client.item.PartTrace}); null records nothing.
+     */
+    public static void drawStack(GuiGraphics g, ItemStack stack, float cx, float cy, float size, float yaw, float pitch, float z,
+            io.github.soundgoodizerfan.feedback.client.item.PartTrace.Trace trace) {
+        drawStack(g, stack, cx, cy, size, yaw, pitch, z, trace, false);
+    }
+
+    /** As the traced draw; {@code silent} records the geometry and draws nothing (a probe). */
+    public static void drawStack(GuiGraphics g, ItemStack stack, float cx, float cy, float size, float yaw, float pitch, float z,
+            io.github.soundgoodizerfan.feedback.client.item.PartTrace.Trace trace, boolean silent) {
+        GuiGraphics traced = io.github.soundgoodizerfan.feedback.client.item.PartTrace.begin(g, trace, silent);
+        try {
+            draw(traced, stack, cx, cy, size, yaw, pitch, z);
+        } finally {
+            io.github.soundgoodizerfan.feedback.client.item.PartTrace.end();
+        }
+    }
+
+    private static void draw(GuiGraphics g, ItemStack stack, float cx, float cy, float size, float yaw, float pitch, float z) {
         if (stack.isEmpty())
             return;
         GearBuild design = ModularStacks.build(stack);
@@ -244,14 +283,33 @@ public final class GunPreview {
         Framing framing = type == null ? null : dress(stack, type);
         lastFraming = framing;
         if (framing != null) {
-            var turn = turnOf(framing, yaw, pitch);
+            var turn = turnOf(yaw, pitch);
+            // A body turned 180 faces the viewer (the inventory's own convention); one at 0 shows its back.
+            float facing = framing.behind() ? 0f : 180f;
+            mannequin.yBodyRot = mannequin.yBodyRotO = mannequin.yHeadRot = mannequin.yHeadRotO = facing;
+            mannequin.setYRot(facing);
+            mannequin.yRotO = facing;
             // The vanilla call places the entity's feet at (cx, cy) moved by this vector: undoing the turned height pivots on the framed spot.
             var offset = turn.transform(new org.joml.Vector3f(0f, framing.height(), 0f)).negate();
             // The vanilla call scales its translate vector by the entity scale, so depth goes in the pose (it adds 50 itself).
             g.pose().pushPose();
             g.pose().translate(0f, 0f, z - 50f);
-            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, cx, cy, size * framing.scale(),
-                    offset, turn, null, mannequin);
+            if (io.github.soundgoodizerfan.feedback.client.item.PartTrace.active()) {
+                // the entity's own frame the vanilla call sets up: feet at the origin, blocks, y up
+                var m = new org.joml.Matrix4f(g.pose().last().pose()).translate(cx, cy, 50f).scale(size * framing.scale(), size * framing.scale(), -size * framing.scale())
+                        .translate(offset).rotate(turn);
+                io.github.soundgoodizerfan.feedback.client.item.PartTrace.frame(m);
+            }
+            // The mannequin draws no name tag: vanilla shows names unless the GUI is hidden, and the tag is no part of the piece.
+            var options = net.minecraft.client.Minecraft.getInstance().options;
+            boolean hidden = options.hideGui;
+            options.hideGui = true;
+            try {
+                net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, cx, cy, size * framing.scale(),
+                        offset, turn, null, mannequin);
+            } finally {
+                options.hideGui = hidden;
+            }
             g.flush();
             g.pose().popPose();
             return;
@@ -279,6 +337,10 @@ public final class GunPreview {
             pose.mulPose(Axis.YP.rotationDegrees(yaw));
             pose.translate(0f, -(top + bottom) / 2f, -(front + back) / 2f);
             Lighting.setupForFlatItems();
+            if (io.github.soundgoodizerfan.feedback.client.item.PartTrace.active()) {
+                io.github.soundgoodizerfan.feedback.client.item.PartTrace.frame(pose);
+                io.github.soundgoodizerfan.feedback.client.item.PartTrace.letters(socketLetters(design, type));
+            }
             var mesh = new GunMesh(pose, GunRenderer.outputs(g.bufferSource(), stack), 0xF000F0,
                     net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
             GunDraw.draw(mesh, view, GunMotion.Parts.REST);
@@ -289,6 +351,11 @@ public final class GunPreview {
             pose.scale(s, -s, s);
             pose.mulPose(Axis.XP.rotationDegrees(pitch));
             pose.mulPose(Axis.YP.rotationDegrees(yaw));
+            if (io.github.soundgoodizerfan.feedback.client.item.PartTrace.active()) {
+                io.github.soundgoodizerfan.feedback.client.item.PartTrace.frame(pose);
+                if (type != null)
+                    io.github.soundgoodizerfan.feedback.client.item.PartTrace.tints(List.copyOf(type.sockets().keySet()));
+            }
             if (model.usesBlockLight())
                 Lighting.setupFor3DItems();
             else
@@ -301,52 +368,12 @@ public final class GunPreview {
         pose.popPose();
     }
 
-    /** How the last {@link #drawStack} dressed its stack (null when it was not worn), so {@link #projector} frames a point the same way. */
+    /** How the last {@link #drawStack} dressed its stack (null when it was not worn). */
     private static Framing lastFraming;
 
-    private static org.joml.Quaternionf turnOf(Framing framing, float yaw, float pitch) {
-        return new org.joml.Quaternionf().rotationZ((float) Math.PI)
-                .rotateY((float) Math.toRadians(yaw - 90f + (framing.behind() ? 180f : 0f))).rotateX((float) Math.toRadians(-pitch));
-    }
-
-    /**
-     * Where a point of the model lands on screen when {@link #drawStack} draws {@code stack} with the same arguments: a function from
-     * (x, y, z) to (screen x, screen y). A gun's point is in the box the gun is fitted to, each axis from -1 to 1 (z runs muzzle to
-     * butt, y up); a worn piece's is in blocks from the mannequin's feet (x to its left, y up, z forward); anything else is not
-     * placed here. Call it after the frame's drawStack so a worn piece's framing is known; null if the stack has no such model.
-     */
-    public static java.util.function.Function<float[], float[]> projector(ItemStack stack, float cx, float cy, float size, float yaw, float pitch) {
-        GearBuild design = stack.isEmpty() ? null : ModularStacks.build(stack);
-        GearType type = design == null ? null : GearData.known().types().get(design.type());
-        if (type == null)
-            return null;
-        if (lastFraming != null) {
-            Framing f = lastFraming;
-            var turn = turnOf(f, yaw, pitch);
-            var offset = turn.transform(new org.joml.Vector3f(0f, f.height(), 0f)).negate();
-            float k = size * f.scale();
-            return p -> {
-                var v = turn.transform(new org.joml.Vector3f(p[0], p[1], p[2])).add(offset);
-                return new float[]{cx + k * v.x, cy + k * v.y};
-            };
-        }
-        if (!type.behaviour().equals("ranged")) {
-            // The item renderer's slab (drawStack's last branch): a point is in the model's own box, centred, y up, one unit the item's size.
-            float s = size * 0.85f;
-            var turn = new org.joml.Quaternionf().rotateX((float) Math.toRadians(pitch)).rotateY((float) Math.toRadians(yaw));
-            return p -> {
-                var v = turn.transform(new org.joml.Vector3f(p[0], p[1], p[2]));
-                return new float[]{cx + s * v.x, cy - s * v.y};
-            };
-        }
-        GunView view = GunView.of(stack);
-        float front = -(view.muzzle() + view.muzzleReach()), back = view.rear();
-        float top = view.top() + (view.has("S") ? 1.75f : 0.5f), bottom = view.bottom();
-        float s = size * 0.9f / Math.max(back - front, top - bottom);
-        var turn = new org.joml.Quaternionf().rotateX((float) Math.toRadians(pitch)).rotateY((float) Math.toRadians(yaw));
-        return p -> {
-            var v = turn.transform(new org.joml.Vector3f(p[0] * 0.5f, p[1] * (top - bottom) / 2f, p[2] * (back - front) / 2f));
-            return new float[]{cx + s * v.x, cy - s * v.y};
-        };
+    /** The mannequin's turn: spun about its own height, then tipped towards the eye, so a pitch reads the same from every side. */
+    private static org.joml.Quaternionf turnOf(float yaw, float pitch) {
+        return new org.joml.Quaternionf().rotationZ((float) Math.PI).rotateX((float) Math.toRadians(-pitch))
+                .rotateY((float) Math.toRadians(yaw - 90f));
     }
 }

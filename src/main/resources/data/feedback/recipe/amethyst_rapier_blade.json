@@ -32,12 +32,18 @@
     "id": "feedback:blade",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:blade",
+        "variant": "tapered",
         "materials": {
           "body": "feedback:amethyst_rapier"
         },
         "form": "ingot",
-        "count": 1
+        "count": 2,
+        "axes": {
+          "length": 110,
+          "width": 1.5,
+          "thickness": 3
+        }
       }
     }
   },

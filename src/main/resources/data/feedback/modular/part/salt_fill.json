@@ -10,7 +10,8 @@
       ],
       "needs": [
         "inert_fill"
-      ]
+      ],
+      "default_material": "feedback:sand"
     }
   },
   "stock_fills": {

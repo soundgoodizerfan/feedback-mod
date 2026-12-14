@@ -13,7 +13,8 @@
       ],
       "needs": [
         "kneadable"
-      ]
+      ],
+      "default_material": "feedback:dough"
     }
   }
 }

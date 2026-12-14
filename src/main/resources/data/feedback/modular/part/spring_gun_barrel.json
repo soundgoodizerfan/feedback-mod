@@ -16,7 +16,8 @@
       ],
       "needs": [
         "load_bearing"
-      ]
+      ],
+      "default_material": "feedback:steel"
     }
   },
   "variants": [

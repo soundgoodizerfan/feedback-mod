@@ -11,7 +11,8 @@
       ],
       "needs": [
         "starchy"
-      ]
+      ],
+      "default_material": "feedback:bread"
     }
   },
   "stock_fills": {

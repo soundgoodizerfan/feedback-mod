@@ -11,7 +11,8 @@
       ],
       "needs": [
         "seasoning"
-      ]
+      ],
+      "default_material": "feedback:salt"
     }
   },
   "stock_fills": {

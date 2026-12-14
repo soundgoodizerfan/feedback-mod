@@ -15,7 +15,8 @@
       "needs": [
         "heat_limit>=high"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:brick"
     },
     "lining": {
       "takes": [

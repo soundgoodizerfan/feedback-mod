@@ -124,6 +124,8 @@ public final class GunClient {
     /** Entity ids of other players aiming a gun, as relayed by the server. */
     private static final java.util.Set<Integer> AIMING = new java.util.HashSet<>();
     private static boolean aimSent;
+    /** A use-key press that began on a gun mount: it is the mount's click, never an aim, until the key comes up. */
+    private static boolean mountClick;
 
     public static void setAimed(int entity, boolean aiming) {
         if (aiming)
@@ -174,6 +176,29 @@ public final class GunClient {
         // The use key is also the off-hand pistol's trigger, when it has one. Barehanded mode is no
         // exception to the cancel: vanilla still does nothing, and onFrame swings the gun itself.
         boolean mainGun = player.getMainHandItem().getItem() instanceof GunItem;
+        // Aimed at a gun mount the use key belongs to the block: a mount-gripped gun goes in (server useItemOn), an empty sneaking hand takes
+        // the gun out; any other gun gets a word instead of a silent aim. The press is remembered so holding the key never aims.
+        if (event.isUseItem() && Minecraft.getInstance().hitResult instanceof net.minecraft.world.phys.BlockHitResult hit
+                && hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK
+                && player.level().getBlockState(hit.getBlockPos()).getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.GunMountBlock) {
+            var held = player.getMainHandItem();
+            boolean gripped = mainGun && io.github.soundgoodizerfan.feedback.suit.SuitMounts.gripped(held);
+            boolean emptying = held.isEmpty() && player.isShiftKeyDown();
+            Feedback.LOGGER.debug("Gun mount click: main gun={}, gripped={}, emptying={}, sneaking={}, press already seen={}", mainGun, gripped, emptying,
+                    player.isShiftKeyDown(), mountClick);
+            if (gripped || emptying) {
+                mountClick = true;
+                return;
+            }
+            if (mainGun) {
+                if (!mountClick)
+                    player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.feedback.gun_mount.needs_grip"), true);
+                mountClick = true;
+                event.setSwingHand(false);
+                event.setCanceled(true);
+                return;
+            }
+        }
         // A fluid caster aimed at a source or a fluid block lets the use key through: that click fills or pours it.
         if (event.isUseItem() && mainGun && player.getMainHandItem().getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCaster
                 && io.github.soundgoodizerfan.feedback.modular.item.ModularCaster.fluidTarget(player.level(), player))
@@ -292,7 +317,9 @@ public final class GunClient {
 
         // Aiming eases toward the use key at the sight's own pace, and back out faster. With a pistol
         // on the use key in the off hand, the key is that pistol's and nothing is aimed.
-        boolean wantsAim = canAct && mc.options.keyUse.isDown() && !reloading() && !offFires;
+        if (!mc.options.keyUse.isDown())
+            mountClick = false;
+        boolean wantsAim = canAct && mc.options.keyUse.isDown() && !mountClick && !reloading() && !offFires;
         float step = !built ? 1f : dt / (float) Math.max(1, ((GunItem) held.getItem()).mechanism().raiseMs(held));
         aim = Mth.clamp(aim + (wantsAim ? step : -step * 1.5f), 0f, 1f);
         if (wantsAim != aimSent) {

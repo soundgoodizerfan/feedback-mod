@@ -166,8 +166,10 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
         b.pose().pushPose();
         if (context == ItemDisplayContext.GUI)
             fit(b.pose(), bottom, top, SLOT_LENGTH, 1f);
+        PartTrace.part("rod");
         shaft(b, rod, low, high);
         if (grip != null) {
+            PartTrace.part("grip");
             float from = Math.max(low + 1, -1), to = Math.min(high - 2, 9);
             box(b, surface(grip, Tile.GRIP), 7.2f, from, 7.2f, 8.8f, to, 8.8f);
             // Bands at both ends of the grip and under the head, in the butt's metal, else the focus frame's.
@@ -176,12 +178,15 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
                 box(b, surface(fitting, Tile.FITTING), 7.1f, y, 7.1f, 8.9f, y + 0.6f, 8.9f);
             cord(b, grip, focus != null ? focus : grip, to);
         }
+        PartTrace.part("focus");
         if (focus != null)
             head(b, focus, high);
+        PartTrace.part(butt != null ? "butt" : "rod");
         if (butt != null)
             butt(b, butt, low);
         else
             box(b, surface(rod, Tile.ROD), 7, low - 1, 7, 9, low, 9);
+        PartTrace.part(null);
         b.pose().popPose();
     }
 

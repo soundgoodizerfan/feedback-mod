@@ -5,9 +5,46 @@
       "modid": "ars_nouveau"
     }
   ],
-  "relic": "blade",
+  "relic": {
+    "form": "blade",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "variant": "standard",
+          "axes": {
+            "length": 100,
+            "width": 4,
+            "thickness": 5
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "wood",
+          "count": 1,
+          "dye": "#6f52aa"
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather"
+        },
+        "guard": {
+          "part": "sword_guard",
+          "variant": "crossguard",
+          "material": "gold"
+        },
+        "pommel": {
+          "part": "tool_pommel",
+          "material": "gold",
+          "axes": {
+            "weight": 1
+          }
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#6f4fb8",
+  "color": "#be90ee",
   "kind": "metal",
   "traits": [
     "alloy"

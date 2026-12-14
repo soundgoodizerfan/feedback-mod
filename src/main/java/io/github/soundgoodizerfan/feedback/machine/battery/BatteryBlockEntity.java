@@ -170,6 +170,12 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         return eff <= 0f ? 0f : Mth.clamp(charge / eff, 0f, 1f);
     }
 
+    /** Puts the cells at {@code share} (0 to 1) of what they can hold now, from nowhere: the test command. */
+    public void setStateOfCharge(float share) {
+        charge = Mth.clamp(share, 0f, 1f) * effectiveCapacity();
+        setChanged();
+    }
+
     /** The share of its rated current the cells still give: all of it down to the knee, then the cliff to the empty share. */
     private float cliff() {
         float soc = stateOfCharge();

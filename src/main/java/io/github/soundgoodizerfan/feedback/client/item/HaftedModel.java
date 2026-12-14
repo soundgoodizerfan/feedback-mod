@@ -9,6 +9,7 @@ import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.type.HaftedLayers;
+import io.github.soundgoodizerfan.feedback.modular.type.HaftedSolids;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 
 import net.minecraft.client.Minecraft;
@@ -17,6 +18,7 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElement;
 import net.minecraft.client.renderer.block.model.BlockElementFace;
 import net.minecraft.client.renderer.block.model.BlockFaceUV;
+import net.minecraft.client.renderer.block.model.FaceBakery;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -33,6 +35,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
+import net.neoforged.neoforge.client.model.QuadTransformers;
 import net.neoforged.neoforge.client.model.geometry.UnbakedGeometryHelper;
 
 import org.joml.Vector3f;
@@ -200,7 +203,7 @@ public final class HaftedModel {
                     if (icon.isEmpty())
                         return java.util.Optional.empty();
                     BakedModel slot = built.computeIfAbsent(icon, l -> bake(l, type));
-                    BakedModel held = built.computeIfAbsent(HaftedLayers.full(d, type, known), l -> bake(l, type));
+                    BakedModel held = built.computeIfAbsent(HaftedLayers.full(d, type, known, SolidHeads.INSTANCE), l -> bake(l, type));
                     return java.util.Optional.of(slot == held ? slot : bySize.computeIfAbsent(List.of(slot, held), k -> new BySize(slot, held)));
                 });
                 if (cached.isPresent())
@@ -210,6 +213,40 @@ public final class HaftedModel {
         }
 
         private static final int PAD = HaftedLayers.PAD, GRID = HaftedLayers.GRID;
+
+        private final Map<ResourceLocation, TextureAtlasSprite> solidSprites = new HashMap<>();
+
+        /**
+         * One face of a 3D head as a baked quad: the vertex data built directly (a turned box has no axis to hand a block-model element), with
+         * the face's own normal so the item lighting shades it as it lies, counter-clockwise from outside, and the texels' uv pulled in a hair so
+         * nearest sampling never picks up a neighbour. A glowing box is full-bright.
+         */
+        private BakedQuad solidQuad(HaftedSolids.Def def, HaftedSolids.Quad q, int tint) {
+            ResourceLocation tex = Feedback.id(def.texture());
+            TextureAtlasSprite sprite = solidSprites.computeIfAbsent(tex, t -> {
+                TextureAtlasSprite s = Minecraft.getInstance().getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS).getSprite(t);
+                if (s.contents().name().equals(MissingTextureAtlasSprite.getLocation()))
+                    Feedback.LOGGER.error("Hafted 3D head texture {} is not on the block atlas", t);
+                return s;
+            });
+            int[] data = new int[32];
+            float cu = (q.uv()[0] + q.uv()[2] + q.uv()[4] + q.uv()[6]) / 4f, cv = (q.uv()[1] + q.uv()[3] + q.uv()[5] + q.uv()[7]) / 4f;
+            int nx = ((byte) Math.round(q.normal()[0] * 127)) & 0xFF, ny = ((byte) Math.round(q.normal()[1] * 127)) & 0xFF, nz = ((byte) Math.round(q.normal()[2] * 127)) & 0xFF;
+            for (int i = 0; i < 4; i++) {
+                float u = q.uv()[i * 2] + Math.signum(cu - q.uv()[i * 2]) * 0.02f, v = q.uv()[i * 2 + 1] + Math.signum(cv - q.uv()[i * 2 + 1]) * 0.02f;
+                data[i * 8] = Float.floatToRawIntBits(q.pos()[i * 3] / 16f);
+                data[i * 8 + 1] = Float.floatToRawIntBits(q.pos()[i * 3 + 1] / 16f);
+                data[i * 8 + 2] = Float.floatToRawIntBits(q.pos()[i * 3 + 2] / 16f);
+                data[i * 8 + 3] = -1;
+                data[i * 8 + 4] = Float.floatToRawIntBits(sprite.getU(u / def.width()));
+                data[i * 8 + 5] = Float.floatToRawIntBits(sprite.getV(v / def.height()));
+                data[i * 8 + 7] = nx | (ny << 8) | (nz << 16);
+            }
+            BakedQuad quad = new BakedQuad(data, tint, FaceBakery.calculateFacing(data), sprite, true);
+            if (q.glow())
+                QuadTransformers.settingMaxEmissivity().processInPlace(quad);
+            return quad;
+        }
 
         BakedModel bake(List<HaftedLayers.Placement> layers, GearType type) {
             List<String> order = List.copyOf(type.sockets().keySet());
@@ -221,7 +258,9 @@ public final class HaftedModel {
         BakedModel bake(List<HaftedLayers.Placement> layers, java.util.function.ToIntFunction<String> tintOf) {
             SimpleBakedModel.Builder out = new SimpleBakedModel.Builder(false, false, false, base.getTransforms(), ItemOverrides.EMPTY);
             // The flattened tool is HaftedLayers' (the offline sheet draws the same list): one texel per canvas position.
-            List<HaftedLayers.Texel> texels = HaftedLayers.flatten(layers, known);
+            // A head with a 3D file (HaftedSolids) is drawn as its boxes below; the flat texels it covers outright are left out.
+            List<HaftedLayers.SolidHead> solidHeads = HaftedLayers.solidHeads(layers);
+            List<HaftedLayers.Texel> texels = HaftedSolids.uncovered(HaftedLayers.flatten(layers, known), solidHeads, SolidHeads::get);
             int n = GRID;
             boolean[] filled = new boolean[n * n];
             for (HaftedLayers.Texel t : texels)
@@ -229,7 +268,7 @@ public final class HaftedModel {
             List<BlockElement> elements = new ArrayList<>();
             for (HaftedLayers.Texel t : texels) {
                 int x = t.x() + PAD, y = t.y() + PAD, cx = t.x(), cy = t.y();
-                int tint = tintOf.applyAsInt(t.role());
+                int tint = t.ownColour() ? -1 : tintOf.applyAsInt(t.role());
                 String tex = Feedback.id("item/hafted/" + t.file()).toString();
                 // UV of this texel in its own sprite, pulled in a hair so nearest sampling never picks up the neighbour.
                 float u0 = t.ux() + 0.01f, v0 = t.uy() + 0.01f, u1 = u0 + 0.98f, v1 = v0 + 0.98f;
@@ -250,7 +289,13 @@ public final class HaftedModel {
             for (BakedQuad q : UnbakedGeometryHelper.bakeElements(elements, m -> sprite(m.texture().getPath().substring("item/hafted/".length())),
                     BlockModelRotation.X0_Y0))
                 out.addUnculledFace(q);
-            return out.particle(sprite(layers.get(0).file())).build();
+            for (HaftedLayers.SolidHead head : solidHeads) {
+                HaftedSolids.Def def = SolidHeads.get(head.name());
+                if (def != null)
+                    for (HaftedSolids.Quad q : HaftedSolids.quads(def, head))
+                        out.addUnculledFace(solidQuad(def, q, q.role().isEmpty() ? -1 : tintOf.applyAsInt(q.role())));
+            }
+            return out.particle(sprite(layers.stream().filter(p -> !HaftedLayers.isSolid(p)).findFirst().get().file())).build();
         }
     }
 }

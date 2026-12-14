@@ -11,7 +11,8 @@
       "takes": [
         "@gem",
         "@sheet"
-      ]
+      ],
+      "default_material": "feedback:quartz"
     }
   },
   "axes": {

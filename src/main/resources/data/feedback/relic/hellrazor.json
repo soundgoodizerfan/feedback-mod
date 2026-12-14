@@ -5,9 +5,42 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "relic": "sickle_head",
+  "relic": {
+    "form": "sickle_head",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "axes": {
+            "edge_length": 46
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "wood",
+          "count": 4,
+          "dye": "#491b10"
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather",
+          "dye": "#b9892e",
+          "axes": {
+            "wraps": 2
+          }
+        },
+        "pommel": {
+          "part": "tool_pommel",
+          "material": "brass",
+          "axes": {
+            "weight": 1
+          }
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#8a2a18",
+  "color": "#d6af39",
   "kind": "metal",
   "traits": [
     "alloy"

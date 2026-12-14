@@ -11,7 +11,8 @@
       ],
       "needs": [
         "sticky"
-      ]
+      ],
+      "default_material": "feedback:slime"
     }
   },
   "stock_fills": {

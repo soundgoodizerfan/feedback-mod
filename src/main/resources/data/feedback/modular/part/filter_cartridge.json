@@ -15,7 +15,8 @@
       ],
       "needs": [
         "porous"
-      ]
+      ],
+      "default_material": "feedback:charcoal"
     }
   },
   "axes": {

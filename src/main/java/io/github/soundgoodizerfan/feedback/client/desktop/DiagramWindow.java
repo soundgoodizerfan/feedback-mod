@@ -14,8 +14,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 
 /**
- * The Diagram app: the Contraption Diagram of the vehicle a Flight Sensor of the running program sits on.
- * The sensors are the ones the program's Input cards are linked to; a button steps between them. The page
+ * The Diagram app: the Contraption Diagram of the vehicle a flight sensor mounted on or connected to the Computer sits on.
+ * The sensors are the Flight Sensors mounted on the Computer or connected to it by a data connector or link; a button steps between them. The page
  * is the same {@link DiagramPage} the sensor's own screen uses, with the angle, merge, centre of mass and
  * assembly controls (the per-cause toggles are the screen's).
  */
@@ -65,11 +65,15 @@ final class DiagramWindow extends DesktopWindow {
         if (level == null)
             return out;
         ComputerBlockEntity computer = ctx.computer();
-        if (computer != null)
-            for (ComputerBlockEntity.Attached a : computer.attached())
-                if (a.ref().side() != null && io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.get(level, a.ref().pos(), a.ref().side()) instanceof io.github.soundgoodizerfan.feedback.fitting.mount.Mount mount
-                        && mount.instrument() instanceof io.github.soundgoodizerfan.feedback.vehicle.FlightSensorItem && !out.contains(a.ref().pos()))
-                    out.add(a.ref().pos());
+        if (computer == null)
+            return out;
+        // A sensor mounted on the Computer itself is read straight from the mount store; the rest come from the Computer's synced list.
+        for (var mount : io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.on(level, computer.getBlockPos()))
+            if (mount.instrument() instanceof io.github.soundgoodizerfan.feedback.vehicle.FlightSensorItem && !out.contains(mount.pos()))
+                out.add(mount.pos());
+        for (var ref : computer.flightSensors())
+            if (!out.contains(ref.pos()))
+                out.add(ref.pos());
         return out;
     }
 

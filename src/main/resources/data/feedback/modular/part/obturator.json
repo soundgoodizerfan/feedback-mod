@@ -13,7 +13,8 @@
       ],
       "needs": [
         "hardness<=soft"
-      ]
+      ],
+      "default_material": "feedback:copper"
     }
   },
   "variants": [

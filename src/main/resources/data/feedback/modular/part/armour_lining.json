@@ -18,7 +18,8 @@
       ],
       "needs": [
         "stuffing"
-      ]
+      ],
+      "default_material": "feedback:wool"
     }
   },
   "axes": {

@@ -11,7 +11,8 @@
       ],
       "needs": [
         "strength>=strong"
-      ]
+      ],
+      "default_material": "feedback:wrought_iron"
     }
   },
   "stock_fills": {

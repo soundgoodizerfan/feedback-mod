@@ -5,9 +5,49 @@
       "modid": "malum"
     }
   ],
-  "relic": "blade",
+  "relic": {
+    "form": "blade",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "variant": "fullered",
+          "axes": {
+            "length": 95,
+            "width": 5,
+            "thickness": 7
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "wood",
+          "count": 1,
+          "dye": "#291438"
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather",
+          "dye": "#38204d"
+        },
+        "guard": {
+          "part": "sword_guard",
+          "variant": "crossguard",
+          "material": "cast_iron",
+          "dye": "#38204d"
+        },
+        "pommel": {
+          "part": "tool_pommel",
+          "material": "cast_iron",
+          "axes": {
+            "weight": 2
+          },
+          "dye": "#38204d"
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#8e86b0",
+  "color": "#7d5aa6",
   "kind": "metal",
   "traits": [
     "alloy"

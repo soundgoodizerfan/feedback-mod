@@ -5,9 +5,48 @@
       "modid": "aether"
     }
   ],
-  "relic": "blade",
+  "relic": {
+    "form": "blade",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "variant": "fullered",
+          "axes": {
+            "length": 100,
+            "width": 5,
+            "thickness": 5
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "wood",
+          "count": 1,
+          "dye": "#173157"
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather",
+          "dye": "#1f4478"
+        },
+        "guard": {
+          "part": "sword_guard",
+          "variant": "crossguard",
+          "material": "steel"
+        },
+        "pommel": {
+          "part": "tool_pommel",
+          "material": "steel",
+          "axes": {
+            "weight": 1
+          },
+          "dye": "#1f4478"
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#8fd3ff",
+  "color": "#4a86cf",
   "kind": "metal",
   "traits": [
     "alloy"

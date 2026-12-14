@@ -15,7 +15,8 @@
       "needs": [
         "electric_conduction>=good"
       ],
-      "share": 1
+      "share": 1,
+      "default_material": "feedback:copper"
     },
     "negative": {
       "takes": [
@@ -23,7 +24,8 @@
         "@long"
       ],
       "share": 1,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:constantan"
     }
   },
   "variants": [

@@ -19,12 +19,14 @@ import com.mojang.blaze3d.platform.NativeImage;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.gun.GunPreview;
 import io.github.soundgoodizerfan.feedback.client.item.HaftedModel;
+import io.github.soundgoodizerfan.feedback.client.item.PartTrace;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.type.HaftedLayers;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -37,9 +39,10 @@ import net.minecraft.world.item.ItemStack;
  * <li>{@link Kind#FLAT}: the item's sprite, enlarged. A hafted tool's texels carry the part that owns them ({@code HaftedLayers.flatten});
  * any other type whose item model has one sprite layer per part (the tint layer n is the type's nth socket) is read from those
  * textures. A part's mark sits on the owned texel nearest the middle of its texels, and a click on a texel picks its part.</li>
- * <li>{@link Kind#MODEL}: a 3D model (a gun's mesh, a worn piece on the mannequin) that can be turned. Where its parts are cannot be read
- * from the mesh, so they come from {@code assets/feedback/blueprint/exploded.json}: per type, a mark per socket in the model's own
- * frame ({@link GunPreview#projector}). A part with no entry has no mark; its callout points at the picture's edge until one is written.</li>
+ * <li>{@link Kind#MODEL}: a 3D model (a gun's mesh, a worn piece on the mannequin) that can be turned. Where its parts are is read from the
+ * geometry the renderer really draws ({@link PartTrace}): {@link #draw} records every vertex under the socket the renderer named, and a part's
+ * mark is a point on its geometry that the viewer sees at the current turn, so it is on its part for every build. A part that draws nothing
+ * has no mark; its callout points at the picture's edge.</li>
  * </ul>
  * A type with neither (its art does not yet draw each part on its own) has no plan and the board shows its schematic of icons.
  */
@@ -51,13 +54,19 @@ final class ExplodedPlan {
 
     final Kind kind;
     final ItemStack stack;
-    /** FLAT: the mark of each socket as (u, v) across the sprite, 0 to 1. MODEL: its point in the model's frame; absent where unwritten. */
+    /** FLAT: the mark of each socket as (u, v) across the sprite, 0 to 1. Empty for MODEL (see {@link #trace}). */
     final Map<String, float[]> spots;
     /** FLAT: the socket owning each texel of the {@link #grid} x grid sprite (row by row), null where the sprite is clear. */
     private final String[] owner;
     final int grid;
-    /** MODEL: the piece is shown worn on the mannequin, so its marks are in blocks from the feet. */
+    /** MODEL: the piece is shown worn on the mannequin (the entry's "worn"; a held item says false). */
     final boolean worn;
+    /** MODEL: what the last {@link #draw} recorded: each part's geometry on screen, its mark and its bounds in the model's frame. */
+    final PartTrace.Trace trace = new PartTrace.Trace();
+    /** MODEL: the picture's box as last drawn (centre and side), which normalises a mark for seating the callouts. */
+    private float drawnX, drawnY, drawnSide;
+    private boolean drawn;
+    private final Set<String> reported = new HashSet<>();
     /** MODEL: how much of the picture's box the model fills (a staff's renderer draws it taller than one unit), from the entry's "scale". */
     float scale = 1f;
     /** MODEL: the type this plan is of, and the turn the board starts it at (NaN: leave the view as it is; a gun's side view is the board's default). */
@@ -91,23 +100,99 @@ final class ExplodedPlan {
     }
 
     /**
-     * Where a part's mark sits in the picture seen at the default turn, each axis from -1 to 1 across it (y down), or null when it has no mark:
-     * used to seat the part's box on the side its mark lies on.
+     * Draws the model into the box centred on (cx, cy) with this side, turned by yaw and pitch, recording where each part is. The one draw
+     * the Blueprint board and the marks tool share.
      */
-    float[] project(String role, float yaw, float pitch) {
-        float[] p = spots.get(role);
-        if (p == null)
-            return null;
-        if (kind == Kind.FLAT)
-            return new float[]{p[0] * 2 - 1, p[1] * 2 - 1};
-        if (worn)
-            return new float[]{p[0] / 0.5f, -(p[1] - 0.9f) / 0.9f};
-        double a = Math.toRadians(yaw);
-        return new float[]{(float) (p[0] * Math.cos(a) + p[2] * Math.sin(a)), -p[1]};
+    void draw(GuiGraphics g, float cx, float cy, float side, float yaw, float pitch) {
+        GunPreview.drawStack(g, stack, cx, cy, side * scale, yaw, pitch, 200f, trace);
+        drawnX = cx;
+        drawnY = cy;
+        drawnSide = side;
+        drawn = true;
+        if (reported.add(type)) {
+            Set<String> silent = new java.util.LinkedHashSet<>(sockets);
+            silent.removeAll(trace.drawn());
+            if (!silent.isEmpty())
+                Feedback.LOGGER.debug("blueprint marks: {} draws no geometry for {}", type, silent);
+        }
     }
 
-    boolean hasSpot(String role) {
-        return spots.containsKey(role);
+    /** MODEL: draws the model for its geometry alone (nothing reaches the screen), as {@link #draw} would, to read {@link #bounds} off it. */
+    void probe(GuiGraphics g, float cx, float cy, float side, float yaw, float pitch) {
+        GunPreview.drawStack(g, stack, cx, cy, side * scale, yaw, pitch, 200f, trace, true);
+        drawnX = cx;
+        drawnY = cy;
+        drawnSide = side;
+        drawn = true;
+    }
+
+    /** A plan of {@code design} that is not shared with the board's cache, for a probe that draws it on its own schedule. */
+    static ExplodedPlan fresh(GearType type, GearBuild design) {
+        of(type, design); // reads the data file and settles the cache's resources
+        return build(type, design);
+    }
+
+    /** The parts this picture shows: those that drew geometry (a model) or own texels (a flat picture). */
+    Set<String> roles() {
+        return kind == Kind.MODEL ? trace.drawn() : cells.keySet();
+    }
+
+    /**
+     * Where a part is in the picture's own frame as {minX, minY, minZ, maxX, maxY, maxZ}, or null when it shows nothing: a model's bounds in
+     * the frame it was drawn in, a flat picture's texels (y down, z 0).
+     */
+    float[] bounds(String role) {
+        if (kind == Kind.MODEL)
+            return trace.bounds(role);
+        List<int[]> own = cells.get(role);
+        if (own == null || own.isEmpty())
+            return null;
+        float[] b = {Float.MAX_VALUE, Float.MAX_VALUE, 0, -Float.MAX_VALUE, -Float.MAX_VALUE, 0};
+        for (int[] c : own) {
+            b[0] = Math.min(b[0], c[0]);
+            b[1] = Math.min(b[1], c[1]);
+            b[3] = Math.max(b[3], c[0] + 1);
+            b[4] = Math.max(b[4], c[1] + 1);
+        }
+        return b;
+    }
+
+    /** The sockets of the type this plan is of (set with the plan). */
+    Set<String> sockets = Set.of();
+
+    /** MODEL: the screen point of a part's mark from the last {@link #draw}, or null when it drew nothing. */
+    float[] markOf(String role) {
+        return kind == Kind.MODEL ? trace.mark(role) : null;
+    }
+
+    /** MODEL: the part whose geometry is frontmost under the screen point, or null. */
+    String partAt(double x, double y) {
+        return kind == Kind.MODEL ? trace.partAt(x, y) : null;
+    }
+
+    /** Whether a drawn picture has a mark for the part (FLAT: its texels; MODEL: its geometry at the last draw). */
+    boolean hasMark(String role) {
+        return kind == Kind.FLAT ? spots.containsKey(role) : trace.mark(role) != null;
+    }
+
+    /**
+     * Where a part's mark sits in the picture, each axis from -1 to 1 across it (y down), or null when it has no mark: used to seat the part's
+     * box on the side its mark lies on. A MODEL's marks are known once it has been drawn.
+     */
+    float[] project(String role, float yaw, float pitch) {
+        if (kind == Kind.FLAT) {
+            float[] p = spots.get(role);
+            return p == null ? null : new float[]{p[0] * 2 - 1, p[1] * 2 - 1};
+        }
+        float[] m = trace.mark(role);
+        if (m == null || !drawn || drawnSide <= 0)
+            return null;
+        return new float[]{(m[0] - drawnX) / (drawnSide / 2), (m[1] - drawnY) / (drawnSide / 2)};
+    }
+
+    /** Whether the model has been drawn and so has marks to seat the callouts by. */
+    boolean marked() {
+        return drawn && !trace.drawn().isEmpty();
     }
 
     // --- the plan of a design -------------------------------------------------------------------------
@@ -119,29 +204,14 @@ final class ExplodedPlan {
     /** The plan for {@code design}, or null when the type's art does not show each part (the schematic is drawn instead). */
     static ExplodedPlan of(GearType type, GearBuild design) {
         ResourceManager rm = Minecraft.getInstance().getResourceManager();
-        // Calibration aid: a file run/blueprint_marks.json replaces the resource and is re-read whenever it changes, so marks are tuned with no restart.
-        java.nio.file.Path override = Minecraft.getInstance().gameDirectory.toPath().resolve("blueprint_marks.json");
-        long stamp = java.nio.file.Files.isRegularFile(override) ? override.toFile().lastModified() : 0;
-        if (rm != cachedFor || stamp != overrideStamp) {
+        if (rm != cachedFor) {
             cachedFor = rm;
-            overrideStamp = stamp;
             CACHE.clear();
-            data = stamp == 0 ? read(rm) : readFile(override);
+            data = read(rm);
         }
         if (CACHE.size() > 24)
             CACHE.clear();
         return CACHE.computeIfAbsent(design, d -> java.util.Optional.ofNullable(build(type, d))).orElse(null);
-    }
-
-    private static long overrideStamp;
-
-    private static JsonObject readFile(java.nio.file.Path file) {
-        try (Reader r = java.nio.file.Files.newBufferedReader(file)) {
-            return JsonParser.parseReader(r).getAsJsonObject();
-        } catch (Exception e) {
-            Feedback.LOGGER.warn("blueprint marks override unreadable: {}", e.toString());
-            return new JsonObject();
-        }
     }
 
     private static JsonObject read(ResourceManager rm) {
@@ -165,26 +235,11 @@ final class ExplodedPlan {
         boolean model = mode.equals("model") || mode.equals("auto") && (type.behaviour().equals("ranged") || type.behaviour().equals("armour") || worn(stack));
         if (model) {
             Map<String, float[]> spots = new LinkedHashMap<>();
-            if (entry.has("spots"))
-                entry.getAsJsonObject("spots").entrySet().forEach(e -> {
-                    var a = e.getValue().getAsJsonArray();
-                    if (a.size() == 3 && type.sockets().containsKey(e.getKey()))
-                        spots.put(e.getKey(), new float[]{a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()});
-                });
-            // A worn piece's parts are layers of one body region: the type names the zone, and the parts it has no mark for share it in a small ring.
-            if (entry.has("zone") && data.has("_zones") && data.getAsJsonObject("_zones").has(entry.get("zone").getAsString())) {
-                var z = data.getAsJsonObject("_zones").getAsJsonArray(entry.get("zone").getAsString());
-                List<String> loose = type.sockets().keySet().stream().filter(k -> !spots.containsKey(k)).toList();
-                for (int i = 0; i < loose.size(); i++) {
-                    double a = Math.PI * 2 * i / Math.max(1, loose.size());
-                    float r = loose.size() == 1 ? 0f : 0.09f;
-                    spots.put(loose.get(i), new float[]{z.get(0).getAsFloat() + (float) Math.cos(a) * r, z.get(1).getAsFloat() + (float) Math.sin(a) * r, z.get(2).getAsFloat()});
-                }
-            }
-            // A held item the mannequin does not wear (a staff, a shield) says so with "worn": false; its marks are in the item model's own box, centred, y up.
+            // A held item the mannequin does not wear (a staff, a shield) says so with "worn": false.
             boolean onMannequin = entry.has("worn") ? entry.get("worn").getAsBoolean() : !type.behaviour().equals("ranged");
             ExplodedPlan plan = new ExplodedPlan(Kind.MODEL, stack, spots, null, 0, onMannequin);
             plan.type = id;
+            plan.sockets = design.sockets().keySet();
             if (entry.has("scale"))
                 plan.scale = entry.get("scale").getAsFloat();
             if (entry.has("yaw"))
@@ -200,7 +255,7 @@ final class ExplodedPlan {
                 if (t.x() >= 0 && t.x() < 16 && t.y() >= 0 && t.y() < 16 && type.sockets().containsKey(socket))
                     owner[t.x() + t.y() * 16] = socket;
             }
-        } else if (!layered(type, stack, owner))
+        } else if (!layered(type, design, stack, owner))
             return null;
         Set<String> seen = new HashSet<>();
         for (String o : owner)
@@ -230,13 +285,6 @@ final class ExplodedPlan {
             }
             spots.put(role, new float[]{(best[0] + 0.5f) / 16f, (best[1] + 0.5f) / 16f});
         }
-        // A hand-written entry overrides what was read (a part the art draws in more than one place, a mark moved off a thin line).
-        if (entry.has("spots"))
-            entry.getAsJsonObject("spots").entrySet().forEach(e -> {
-                var a = e.getValue().getAsJsonArray();
-                if (a.size() == 2)
-                    spots.put(e.getKey(), new float[]{a.get(0).getAsFloat(), a.get(1).getAsFloat()});
-            });
         return plan;
     }
 
@@ -245,10 +293,48 @@ final class ExplodedPlan {
     }
 
     /**
-     * Fills {@code owner} from the item model's sprite layers: layer n is the type's nth socket, the later layers drawn over the earlier.
-     * False when the model has no such layers (its art is not split by part yet).
+     * Fills {@code owner} from the item model the game really draws in a slot: the baked model the stack resolves to (its predicate overrides
+     * and its gui perspective applied), whose front quad of layer n is tinted n and is the type's nth socket; the later layers are drawn over the
+     * earlier. A socket the type hides while empty ({@code hide_absent}) owns nothing when it has no part. False when the model has no such
+     * layers (its art is not split by part yet); the model's JSON textures are read then instead.
      */
-    private static boolean layered(GearType type, ItemStack stack, String[] owner) {
+    private static boolean layered(GearType type, GearBuild design, ItemStack stack, String[] owner) {
+        var mc = Minecraft.getInstance();
+        List<String> order = List.copyOf(type.sockets().keySet());
+        boolean hide = type.carried().has("hide_absent");
+        boolean any = false;
+        try {
+            var model = mc.getItemRenderer().getModel(stack, mc.level, null, 0);
+            model = model.applyTransform(net.minecraft.world.item.ItemDisplayContext.GUI, new com.mojang.blaze3d.vertex.PoseStack(), false);
+            var random = net.minecraft.util.RandomSource.create(42);
+            java.util.TreeMap<Integer, net.minecraft.client.renderer.block.model.BakedQuad> front = new java.util.TreeMap<>();
+            for (var quad : model.getQuads(null, net.minecraft.core.Direction.SOUTH, random))
+                if (quad.getTintIndex() >= 0)
+                    front.putIfAbsent(quad.getTintIndex(), quad);
+            for (var e : front.entrySet()) {
+                int n = e.getKey();
+                if (n >= order.size() || hide && design.fill(order.get(n)) == null)
+                    continue;
+                var contents = e.getValue().getSprite().contents();
+                int w = contents.width(), h = contents.height();
+                if (w != 16 || h != 16)
+                    continue;
+                NativeImage img = contents.getOriginalImage();
+                for (int y = 0; y < 16; y++)
+                    for (int x = 0; x < 16; x++)
+                        if ((img.getPixelRGBA(x, y) >>> 24) > 0) {
+                            owner[x + y * 16] = order.get(n);
+                            any = true;
+                        }
+            }
+        } catch (RuntimeException ex) {
+            Feedback.LOGGER.debug("blueprint flat plan: baked model unreadable for {}: {}", type, ex.toString());
+        }
+        return any || layeredFromJson(type, design, stack, owner);
+    }
+
+    /** The texture layers named in the item model's JSON, for a model that gives no tinted front quads. */
+    private static boolean layeredFromJson(GearType type, GearBuild design, ItemStack stack, String[] owner) {
         ResourceManager rm = Minecraft.getInstance().getResourceManager();
         ResourceLocation item = BuiltInRegistries.ITEM.getKey(stack.getItem());
         JsonObject textures = textures(rm, item.withPath("models/item/" + item.getPath() + ".json"), 0);
@@ -256,8 +342,9 @@ final class ExplodedPlan {
             return false;
         List<String> order = List.copyOf(type.sockets().keySet());
         boolean any = false;
+        boolean hide = type.carried().has("hide_absent");
         for (int n = 0; n < order.size(); n++) {
-            if (!textures.has("layer" + n))
+            if (!textures.has("layer" + n) || hide && design.fill(order.get(n)) == null)
                 continue;
             ResourceLocation tex = ResourceLocation.parse(textures.get("layer" + n).getAsString());
             try (var in = rm.open(tex.withPath("textures/" + tex.getPath() + ".png")); NativeImage img = NativeImage.read(in)) {

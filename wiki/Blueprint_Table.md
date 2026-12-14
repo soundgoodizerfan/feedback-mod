@@ -38,10 +38,12 @@ Click a part on the canvas or a row on the spine to select it; click bare canvas
 - The list has one row per variant (a rapier blade, a hatchet head). Click a row to draw it; hover one for its description and the figures it would give.
 - The drawn variant's row is open, with its description and the part's **< >** steppers: count, edge and measures such as length, head size or bore. A measure that has bands leads its row with the band word and the value, such as 'Crown: Tall (20 cm)'. A part with more than three measures shows three and scrolls the rest. A gun barrel's bore steps 1 mm at a time from 5 to 20 mm.
 - Right-click in the list to shut the open row; right-click again, or click a variant, to open one.
-- A **dimension line** above the selected part has a handle. Drag it to step the part's main axis (a blade's length, a barrel's bore).
+- Each measure has a **slider** under its stepper, spanning the measure's whole range. Drag or click it to set the value; the stepper moves one step at a time.
+- Picking a part draws **dimension lines** along the model, one for each measure that visibly changes the part. Drag a line's handle to change that measure.
 
 **Material**
 
+- A part slot starts with a sensible default material: the one the part names for that slot, else the commonest ordinary material that fits. The material you already chose stays when the new shape takes it.
 - The **search box** matches a material's name, kind and traits.
 - The grid lists only materials the part can be made from in the drawn variant. Hover a swatch for the material's name, kind and the six or fewer figures that change most (green arrow for a gain, red for a loss). A material the part cannot take says so in red.
 - Hovering a part's role on the canvas shows **Takes:** (the shapes) and **Needs:** (the properties); hold `Shift` for the thresholds. See [What a Part Slot Takes](What_a_Part_Slot_Takes.md).
@@ -54,7 +56,7 @@ You can also click a part while carrying a material item to paint it, or put an 
 Once every required part is drawn, the centre shows a **callout drawing**: the finished item large in the middle, a ringed mark on each part, and a line from each mark to that part's box, with boxes on both sides.
 
 - Hafted tools and types whose item art is split by part show the item's sprite enlarged. Hover a part of the picture to light it and click it to select the part.
-- Guns (gun, flintlock, electric gun, launcher, fluid caster) and worn pieces and curios show their 3D model. Drag to turn it and click a part on the model, or its mark, to select the part. A staff, shield or spellbook shows its item model with a mark on each part. A robot shows its model with lines from the part marks to the edge of the picture. Armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) appear on a figure with your skin.
+- Guns (gun, flintlock, electric gun, launcher, fluid caster) and worn pieces and curios show their 3D model. Drag to turn it and click a part on the model, or its mark, to select the part. Each mark sits on its part as drawn, and a worn piece on the mannequin faces you. A staff, shield or spellbook shows its item model with a mark on each part. A robot shows its model with lines from the part marks to the edge of the picture. Armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) appear on a figure with your skin.
 - Types whose art is not split by part, and drawings still missing a required part, show the parts as boxes joined by lines. Only this box view has the **Assemble** toggle at the top right of the canvas. It closes the boxes up into the finished item, spinning; drag to turn it.
 
 ### Joints and faults
@@ -106,7 +108,7 @@ A round the gun cannot fire shows the reason in red: a shot charge in a rifled b
 
 ## Saved board
 
-The board keeps the drawing on the sheet (type, parts, materials, shapes and color) and its pinned drafts when you close it, including after restarting the game. Your own game saves them, separately for each world or server; the table block does not hold them. Every Blueprint Table and the Computer's [Blueprint app](#blueprint-app-disk) open the same saved board. The [Prep Table's Recipe tab](Prep_Table.md#recipe-tab) saves its own.
+The board keeps the drawing on the sheet (type, parts, materials, shapes and color) and its pinned drafts when you close it, including after restarting the game. Your own game saves them, separately for each world or server; the table block does not hold them. Every Blueprint Table and the Computer's [Blueprint blob](#blueprint-blob-disk) open the same saved board. The [Prep Table's Recipe tab](Prep_Table.md#recipe-tab) saves its own.
 
 ## Printing and copying
 
@@ -122,9 +124,9 @@ Blueprints stack to sixteen. A blueprint's tooltip names the design, its title a
 
 Blueprints and Blueprint Books on a [Treatise Shelf](Treatise.md#treatise-shelf) touching the table are listed at the right of the screen. Click one to pick it, and click it again to let it go. With the source slot empty, the pick is the source for **Copy**. With the paper slot empty, the pick opens on the board. The blueprint stays on the shelf.
 
-### Blueprint App Disk
+### Blueprint Blob Disk
 
-A [Computer](Electric_Controller.md#apps) runs the same board with the **Blueprint App Disk**. It has no sample slot and cannot print onto paper.
+A [Computer](Electric_Controller.md#blobs) runs the same board with the **Blueprint Blob Disk**. It has no sample slot and cannot print onto paper.
 
 ## What a blueprint is for
 

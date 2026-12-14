@@ -19,7 +19,8 @@
       ],
       "needs": [
         "shell_body"
-      ]
+      ],
+      "default_material": "feedback:wrought_iron"
     }
   },
   "variants": [
