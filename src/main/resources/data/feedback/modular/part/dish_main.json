@@ -11,7 +11,8 @@
       ],
       "needs": [
         "protein"
-      ]
+      ],
+      "default_material": "feedback:beef"
     }
   },
   "stock_fills": {

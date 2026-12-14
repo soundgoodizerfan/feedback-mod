@@ -48,11 +48,34 @@ public class MaterialTable extends SimpleJsonResourceReloadListener {
                 .resultOrPartial(error -> Feedback.LOGGER.error("Bad material {}: {}", id, error))
                 .ifPresent(material -> loaded.put(id, material)));
         materials = java.util.Collections.unmodifiableSortedMap(loaded);
+        // A relic of a mod that is not loaded is not a material, but its authored build is still checked against the modular data, so a build error is found without that mod.
+        TreeMap<ResourceLocation, Material> skipped = new TreeMap<>();
+        all.forEach((id, element) -> {
+            if (!loaded.containsKey(id) && element.isJsonObject() && element.getAsJsonObject().has("relic") && !isTemplate(element))
+                Material.CODEC.parse(JsonOps.INSTANCE, element).resultOrPartial(error -> Feedback.LOGGER.error("Modular types: relic {} of an absent mod does not parse: {}", id, error))
+                        .ifPresent(material -> skipped.put(id, material));
+        });
+        skippedRelics = java.util.Collections.unmodifiableSortedMap(skipped);
         io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.clear();
         Feedback.LOGGER.info("Loaded {} materials", materials.size());
+        // The relic builds are checked against the modular data; when that loads after the materials, its own audit does it.
+        var gear = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        if (gear != null && !gear.types().isEmpty())
+            try {
+                io.github.soundgoodizerfan.feedback.modular.item.RelicBuilds.audit(gear, materials).forEach(problem -> Feedback.LOGGER.error("Modular types: {}", problem));
+            } catch (RuntimeException e) {
+                Feedback.LOGGER.error("Modular types: the relic builds could not be checked ({})", e.toString());
+            }
         FormTable.get().invalidate();
         ThermalProcessTable.get().invalidate();
         CastingTable.get().invalidate();
+    }
+
+    private static java.util.SortedMap<ResourceLocation, Material> skippedRelics = java.util.Collections.emptySortedMap();
+
+    /** The relics whose mod is not loaded: never in the table, kept only so their builds are audited. */
+    public static java.util.SortedMap<ResourceLocation, Material> skippedRelics() {
+        return skippedRelics;
     }
 
     /** The folder relic files live in: {@code data/<namespace>/relic/<id>.json}, each a material file that also names its {@code relic} form. */

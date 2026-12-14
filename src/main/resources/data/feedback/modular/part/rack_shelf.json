@@ -13,7 +13,8 @@
       ],
       "needs": [
         "structural"
-      ]
+      ],
+      "default_material": "feedback:wrought_iron"
     }
   }
 }

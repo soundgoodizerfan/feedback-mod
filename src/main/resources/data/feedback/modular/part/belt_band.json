@@ -14,7 +14,8 @@
       ],
       "needs": [
         "toughness>=tough"
-      ]
+      ],
+      "default_material": "feedback:leather"
     }
   },
   "variants": [

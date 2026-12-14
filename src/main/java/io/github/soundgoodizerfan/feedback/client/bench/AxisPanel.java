@@ -32,7 +32,7 @@ final class AxisPanel {
 
     /** Above the fan's top orb layer ({@code BenchFan}: layer times 250). */
     private static final float LAYER = 900f;
-    private static final int W = 200, ROW = 14, PREV_W = 92, LABEL_W = 62, STEP_X = 64, STEP_W = 86, BAND_X = 154;
+    private static final int W = 200, ROW = 14, ROW_BAR = 26, BAR_H = 12, PREV_W = 92, LABEL_W = 62, STEP_X = 64, STEP_W = 86, BAND_X = 154;
 
     private final BenchScreen host;
     private final GuiSkin skin;
@@ -45,6 +45,8 @@ final class AxisPanel {
     private String cost = "";
     private int rgb = 0xC0C0C0;
     private boolean dragging;
+    /** The axis whose bar is being dragged, or -1. */
+    private int dragBar = -1;
     private final int[] startN = new int[2], lastN = new int[2];
     private int startX, startY;
 
@@ -86,8 +88,13 @@ final class AxisPanel {
         g.pose().popPose();
     }
 
+    /** One row per axis: the stepper and, under it, the axis's whole range as a bar; a part with more axes than fit keeps the steppers alone. */
+    private int rowH() {
+        return axes.size() <= 4 ? ROW_BAR : ROW;
+    }
+
     private int height() {
-        return 6 + axes.size() * ROW + 12;
+        return 6 + axes.size() * rowH() + 12;
     }
 
     private int x0() {
@@ -143,13 +150,13 @@ final class AxisPanel {
         int y = y0();
         for (int i = 0; i < axes.size(); i++) {
             steppers[i].setX(x0() + STEP_X);
-            steppers[i].setY(y + 4 + i * ROW);
+            steppers[i].setY(y + 4 + i * rowH());
         }
     }
 
     // --- drawing ----------------------------------------------------------------------------------
 
-    void draw(GuiGraphics g, Font font) {
+    void draw(GuiGraphics g, Font font, int mouseX, int mouseY) {
         if (axes.isEmpty() || host.panelBusy())
             return;
         g.pose().pushPose();
@@ -157,11 +164,16 @@ final class AxisPanel {
         int x = x0(), y = y0(), h = height();
         skin.plaque(g, x, y, W, h);
         for (int i = 0; i < axes.size(); i++) {
-            int ry = y + 4 + i * ROW;
+            int ry = y + 4 + i * rowH();
             g.drawString(font, labels[i], x + 4, ry + 2, skin.dim(), false);
             g.drawString(font, bands[i] == null ? "" : bands[i], x + BAND_X, ry + 2, skin.ink(), false);
+            if (rowH() == ROW_BAR) {
+                int top = Math.max(1, Math.round((axes.get(i).getValue().max() - axes.get(i).getValue().min()) / axes.get(i).getValue().grain()));
+                boolean hot = dragBar == i || dragBar < 0 && barAt(mouseX, mouseY) == i;
+                GuiStyle.sliderBar(skin, g, x + 4, ry + 13, W - 8, Mth.clamp(gridOf(i) / (float) top, 0f, 1f), hot ? 1f : 0f);
+            }
         }
-        g.drawString(font, cost, x + 4, y + 5 + axes.size() * ROW, skin.dim(), false);
+        g.drawString(font, cost, x + 4, y + 5 + axes.size() * rowH(), skin.dim(), false);
         int px = x + W + 4;
         skin.inset(g, px, y, PREV_W, h);
         int iw = PREV_W - 8, ih = h - 8;
@@ -194,7 +206,7 @@ final class AxisPanel {
         int x = x0(), y = y0();
         if (mx < x + 4 || mx >= x + 4 + LABEL_W || my < y + 4)
             return;
-        int i = (my - (y + 4)) / ROW;
+        int i = (my - (y + 4)) / rowH();
         if (i >= axes.size())
             return;
         g.pose().pushPose();
@@ -215,7 +227,32 @@ final class AxisPanel {
         return Math.round((raw[a] / 10f - ax.min()) / ax.grain());
     }
 
+    /** The axis whose bar the point is on, or -1. */
+    private int barAt(double mx, double my) {
+        if (axes.isEmpty() || rowH() != ROW_BAR || host.panelBusy())
+            return -1;
+        int x = x0() + 4, y = y0() + 4;
+        for (int i = 0; i < axes.size(); i++)
+            if (mx >= x && mx < x + W - 8 && my >= y + i * ROW_BAR + 13 && my < y + i * ROW_BAR + 13 + BAR_H)
+                return i;
+        return -1;
+    }
+
+    /** Sets axis {@code a} to where the pointer is along its bar (the grain nearest, the whole range the bar's length). */
+    private void bar(int a, double mx) {
+        GearAxis ax = axes.get(a).getValue();
+        int top = Math.max(1, Math.round((ax.max() - ax.min()) / ax.grain()));
+        int n = Mth.clamp((int) Math.round((mx - (x0() + 4 + 3)) / (W - 8 - 6) * top), 0, Math.min(top, 999));
+        if (n != gridOf(a))
+            host.press(PartBenchMenu.BTN_AXIS_SET + 1000 * a + n);
+    }
+
     boolean click(double mx, double my, int button) {
+        if (button == 0 && barAt(mx, my) >= 0) {
+            dragBar = barAt(mx, my);
+            bar(dragBar, mx);
+            return true;
+        }
         if (axes.isEmpty() || button != 0 || host.panelBusy() || !inPreview(mx, my))
             return false;
         dragging = true;
@@ -227,6 +264,10 @@ final class AxisPanel {
     }
 
     boolean drag(double mx, double my) {
+        if (dragBar >= 0 && dragBar < axes.size()) {
+            bar(dragBar, mx);
+            return true;
+        }
         if (!dragging || axes.isEmpty())
             return false;
         for (int a = 0; a < Math.min(2, axes.size()); a++) {
@@ -247,5 +288,6 @@ final class AxisPanel {
 
     void release() {
         dragging = false;
+        dragBar = -1;
     }
 }

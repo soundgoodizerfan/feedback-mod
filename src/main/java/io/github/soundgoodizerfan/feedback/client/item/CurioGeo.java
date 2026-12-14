@@ -294,6 +294,7 @@ final class CurioGeo {
                 continue;
             if (cowled && (headWear ? !UNDER_HOOD_SHOWS.contains(p.name()) : p.role().equals(CLOAK_HOOD)))
                 continue;
+            PartTrace.part(p.role());
             pose.pushPose();
             switch (p.host()) {
                 case "head" -> {

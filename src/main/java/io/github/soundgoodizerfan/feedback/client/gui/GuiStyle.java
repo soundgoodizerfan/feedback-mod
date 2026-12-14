@@ -359,6 +359,11 @@ public final class GuiStyle {
         return new Slider(skin, x, y, w, min, max, step, value, set);
     }
 
+    /** A slider's bar drawn by hand (twelve high) for a panel that does its own input: {@code frac} 0 to 1 along it, {@code glow} 0 to 1. */
+    public static void sliderBar(GuiSkin skin, GuiGraphics g, int x, int y, int w, float frac, float glow) {
+        skin.slider(g, x, y, w, frac, glow, true);
+    }
+
     /** A strip of tabs sharing the width, {@code selected} read every frame; clicking another calls {@code select}. */
     public static AbstractWidget tabs(GuiSkin skin, int x, int y, int w, int h, List<Component> labels,
                                       IntSupplier selected, IntConsumer select) {

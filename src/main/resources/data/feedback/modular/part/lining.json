@@ -14,7 +14,8 @@
       ],
       "needs": [
         "stuffing"
-      ]
+      ],
+      "default_material": "feedback:wool"
     }
   },
   "stock_fills": {

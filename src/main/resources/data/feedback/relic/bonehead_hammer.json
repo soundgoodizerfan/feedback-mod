@@ -5,9 +5,33 @@
       "modid": "goety"
     }
   ],
-  "relic": "hammer_head",
+  "relic": {
+    "form": "hammer_head",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "variant": "broad_face",
+          "axes": {
+            "head_size": 22,
+            "edge_length": 12
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "bone",
+          "count": 2
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather",
+          "dye": "#a63538"
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#cfc6a6",
+  "color": "#5c504c",
   "kind": "metal",
   "traits": [
     "alloy"

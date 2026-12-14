@@ -157,7 +157,6 @@ public class ModularHandTool extends HandToolItem implements Modular {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
         io.github.soundgoodizerfan.feedback.item.HandWork.sweep(stack, entity);
     }
 

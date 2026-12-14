@@ -12,7 +12,8 @@
       "any_needs": [
         "vegetal",
         "protein"
-      ]
+      ],
+      "default_material": "feedback:potato"
     }
   },
   "stock_fills": {

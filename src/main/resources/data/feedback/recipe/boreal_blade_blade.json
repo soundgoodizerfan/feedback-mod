@@ -27,12 +27,18 @@
     "id": "feedback:blade",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:blade",
+        "variant": "standard",
         "materials": {
           "body": "feedback:boreal_blade"
         },
         "form": "ingot",
-        "count": 1
+        "count": 2,
+        "axes": {
+          "length": 120,
+          "width": 7,
+          "thickness": 6
+        }
       }
     }
   },

@@ -14,7 +14,8 @@
       "needs": [
         "load_bearing"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:steel"
     },
     "liner": {
       "takes": [

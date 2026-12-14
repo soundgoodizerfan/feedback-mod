@@ -5,9 +5,34 @@
       "modid": "goety"
     }
   ],
-  "relic": "sickle_head",
+  "relic": {
+    "form": "sickle_head",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "axes": {
+            "edge_length": 44
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "bone",
+          "count": 4
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather",
+          "dye": "#6c6f5e",
+          "axes": {
+            "wraps": 2
+          }
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#d8d2c0",
+  "color": "#8fb8f0",
   "kind": "metal",
   "traits": [
     "alloy"

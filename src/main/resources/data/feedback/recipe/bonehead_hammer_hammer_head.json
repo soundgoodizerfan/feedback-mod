@@ -29,12 +29,17 @@
     "id": "feedback:hammer_head",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:hammer_head",
+        "variant": "broad_face",
         "materials": {
           "body": "feedback:bonehead_hammer"
         },
         "form": "ingot",
-        "count": 1
+        "count": 6,
+        "axes": {
+          "head_size": 22,
+          "edge_length": 12
+        }
       }
     }
   },

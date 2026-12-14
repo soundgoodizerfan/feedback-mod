@@ -14,7 +14,8 @@
       ],
       "needs": [
         "heat_limit>=moderate"
-      ]
+      ],
+      "default_material": "feedback:brick"
     }
   },
   "axes": {

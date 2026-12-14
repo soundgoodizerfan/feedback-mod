@@ -18,7 +18,8 @@
       "needs": [
         "structural"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:wrought_iron"
     },
     "edging": {
       "takes": [

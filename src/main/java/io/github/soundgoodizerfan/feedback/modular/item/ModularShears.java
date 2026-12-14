@@ -38,11 +38,6 @@ public class ModularShears extends net.minecraft.world.item.ShearsItem implement
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
-    }
-
-    @Override
     public int getEnchantmentValue(ItemStack stack) {
         return 1;
     }

@@ -86,6 +86,9 @@ public final class GearModels {
         private List<String> on = List.of();
         /** Extras of fitted roles, each with its own material's colour. */
         private final Map<String, Integer> fitted = new LinkedHashMap<>();
+        /** The socket each extra draws for ({@link PartTrace}), and the socket of the plate's own cubes. */
+        private final Map<String, String> socketOf = new HashMap<>();
+        private String wearing = "plate";
         /** Worn looks of the modules and plain parts an exo piece holds, each in its casing's or material's colour (drawn from {@link GearGeo#LOOKS}). */
         private final Map<String, Integer> looks = new LinkedHashMap<>();
         /** The looks that glow now, with their glow colour: drawn full bright. */
@@ -181,6 +184,8 @@ public final class GearModels {
         private void setUp(ItemStack stack, EquipmentSlot slot, LivingEntity wearer, GearBuild design) {
             String slotName = slotName(slot);
             var type = design == null ? null : GearData.known().types().get(design.type());
+            socketOf.clear();
+            wearing = type == null ? "plate" : type.wearing();
             // the wearing socket: "plate" on plain armour, "frame" on an exo piece
             GearBuild.Fill plate = design == null || type == null ? null : design.fill(type.wearing());
             // a plate made in its type's first shape records no variant: it wears the base variant's look
@@ -188,6 +193,7 @@ public final class GearModels {
             if (variant.isEmpty() && plate != null)
                 variant = base(plate);
             on = GearGeo.wears(slotName, variant);
+            on.forEach(n -> socketOf.put(n, wearing));
             // a fitted view's glass rides the profile's own sheet: one look per profile and shape (eyes on a full helm, a visor on a trapezoid)
             if (design != null && type != null)
                 for (GearBuild.Fill part : design.sockets().getOrDefault(VIEW, List.of())) {
@@ -196,6 +202,7 @@ public final class GearModels {
                     if (!view.isEmpty()) {
                         on = new ArrayList<>(on);
                         on.addAll(view);
+                        view.forEach(n -> socketOf.put(n, VIEW));
                     }
                 }
             // a bracer worn with its render toggle on covers the forearm, so the chest's vambraces step aside (user 2026-12-08)
@@ -244,8 +251,10 @@ public final class GearModels {
                 // a chest's glass (the reactor core) shows the battery bay's metal, stronger than a pane so the colour reads (user 2026-12-08)
                 if (name.equals("battery_bay") && slot == EquipmentSlot.CHEST)
                     glassTint = (colour & 0xFFFFFF) | 0xAA000000;
-                for (String fit : GearGeo.fitted(slotName, name))
+                for (String fit : GearGeo.fitted(slotName, name)) {
                     fitted.put(fit, colour);
+                    socketOf.put(fit, name);
+                }
             }
             if (on.stream().anyMatch(n -> n.startsWith(SUIT)))
                 suit = suitColour;
@@ -275,17 +284,17 @@ public final class GearModels {
                         continue;
                     // a plain part or addon draws under its role, a shaped one also under its shape, a banded axis under its band (a crest's height)
                     int colour = 0xFF000000 | MaterialColors.of(part);
-                    plainLook(slotName, roleName, colour);
+                    plainLook(slotName, roleName, colour, roleName);
                     // a part in its base shape records no variant: it draws as the base (a round pauldron)
                     String shape = part.variant().isEmpty() ? base(part) : part.variant();
                     if (!shape.isEmpty())
-                        plainLook(slotName, roleName + "." + shape, colour);
+                        plainLook(slotName, roleName + "." + shape, colour, roleName);
                     var view = GearBake.View.of(part, GearData.known());
                     if (view != null)
                         for (var a : view.axes().entrySet()) {
                             GearAxis.Band band = a.getValue().band(view.axis(a.getKey()));
                             if (band != null)
-                                plainLook(slotName, roleName + "." + band.name(), colour);
+                                plainLook(slotName, roleName + "." + band.name(), colour, roleName);
                         }
                     continue;
                 }
@@ -316,8 +325,10 @@ public final class GearModels {
                 for (String k : keys)
                     all.add(k.startsWith(".") ? mech + k : k);
                 for (String k : all)
-                    for (String n : GearGeo.looks(slotName, k, second))
+                    for (String n : GearGeo.looks(slotName, k, second)) {
                         looks.put(n, casing);
+                        socketOf.put(n, entry.getKey());
+                    }
             }
             if (looks.isEmpty())
                 return;
@@ -344,11 +355,13 @@ public final class GearModels {
         }
 
         /** The looks a slot draws for a plain part's key, in its material's colour, less an addon's copy of cubes its frame already draws. */
-        private void plainLook(String slotName, String key, int colour) {
+        private void plainLook(String slotName, String key, int colour, String socket) {
             for (String n : GearGeo.looks(slotName, key, false)) {
                 String source = GearGeo.hiddenBy(n);
-                if (source == null || !on.contains(source))
+                if (source == null || !on.contains(source)) {
                     looks.put(n, colour);
+                    socketOf.put(n, socket);
+                }
             }
         }
 
@@ -473,8 +486,10 @@ public final class GearModels {
         @Override
         public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
             if (pass == PLATE_LAYER || pass == STUD_LAYER || pass == ACCENT_LAYER) {
+                PartTrace.part(pass == STUD_LAYER ? STUDS : pass == ACCENT_LAYER ? ACCENT : wearing);
                 show(List.of());
                 super.renderToBuffer(pose, buffer, light, overlay, color);
+                PartTrace.part(null);
                 return;
             }
             if (pass == EVERY_CUBE) {
@@ -484,6 +499,7 @@ public final class GearModels {
                 all.removeAll(clear);
                 draw(all, bare, pose, buffer, light, overlay, color);
                 glaze(clear, pose, light, overlay);
+                PartTrace.part(null);
                 return;
             }
             boolean own = pass != GEAR_LAYER;
@@ -511,6 +527,8 @@ public final class GearModels {
             // The last layer: the passes after it cover everything.
             if (pass == ACCENT_SHEET_LAYER)
                 pass = EVERY_CUBE;
+            // what the renderer draws next (the body, a name) belongs to no part
+            PartTrace.part(null);
         }
 
         /**
@@ -522,7 +540,7 @@ public final class GearModels {
                 return;
             var source = net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource();
             var type = net.minecraft.client.renderer.RenderType.entityTranslucent(glassSheet);
-            draw(names, true, pose, source.getBuffer(type), light, overlay, glassTint);
+            draw(names, true, pose, PartTrace.source(source).getBuffer(type), light, overlay, glassTint);
             source.endBatch(type);
         }
 
@@ -533,7 +551,7 @@ public final class GearModels {
         private void drawLooks(PoseStack pose, int light, int overlay) {
             var source = net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource();
             var type = net.minecraft.client.renderer.RenderType.armorCutoutNoCull(GearGeo.LOOKS);
-            VertexConsumer buffer = source.getBuffer(type);
+            VertexConsumer buffer = PartTrace.source(source).getBuffer(type);
             Map<Integer, List<String>> plain = new HashMap<>(), glowing = new HashMap<>();
             looks.forEach((n, c) -> (lit.containsKey(n) ? glowing.computeIfAbsent(lit.get(n), k -> new ArrayList<>()) : plain.computeIfAbsent(c, k -> new ArrayList<>())).add(n));
             plain.forEach((c, names) -> draw(names, true, pose, buffer, light, overlay, c));
@@ -543,13 +561,34 @@ public final class GearModels {
             List<String> trimmed = accent == 0 ? List.of() : looks.keySet().stream().filter(GearGeo::trimmed).toList();
             if (!trimmed.isEmpty()) {
                 var trim = net.minecraft.client.renderer.RenderType.armorCutoutNoCull(GearGeo.accent(GearGeo.LOOKS, pattern));
-                draw(trimmed, true, pose, source.getBuffer(trim), light, overlay, accent);
+                draw(trimmed, true, pose, PartTrace.source(source).getBuffer(trim), light, overlay, accent);
                 source.endBatch(trim);
             }
         }
 
         /** Draws the named extras, with or without vanilla's own cubes on the parts the slot shows. */
         private void draw(Collection<String> names, boolean extrasOnly, PoseStack pose, VertexConsumer buffer, int light,
+                int overlay, int color) {
+            if (!PartTrace.active()) {
+                drawNow(names, extrasOnly, pose, buffer, light, overlay, color);
+                return;
+            }
+            // Traced: the plate's own cubes, then the extras of each socket on their own, so each draws for its part.
+            if (!extrasOnly) {
+                PartTrace.part(wearing);
+                drawNow(List.of(), false, pose, buffer, light, overlay, color);
+            }
+            Map<String, List<String>> bySocket = new LinkedHashMap<>();
+            for (String n : names)
+                bySocket.computeIfAbsent(socketOf.getOrDefault(n, wearing), k -> new ArrayList<>()).add(n);
+            bySocket.forEach((socket, group) -> {
+                PartTrace.part(socket);
+                drawNow(group, true, pose, buffer, light, overlay, color);
+            });
+            PartTrace.part(null);
+        }
+
+        private void drawNow(Collection<String> names, boolean extrasOnly, PoseStack pose, VertexConsumer buffer, int light,
                 int overlay, int color) {
             show(names);
             ModelPart[] hosts = {head, hat, body, rightArm, leftArm, rightLeg, leftLeg};

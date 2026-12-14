@@ -68,9 +68,10 @@ public record GearPart(List<String> answers, String item, float cells, float lit
      * @param fixed    a material id when it is a cost line and not a choice; empty when the builder picks.
      * @param optional whether it may be left empty (it is then cut from the part's first material).
      * @param variants the shapes it exists on; empty for every shape.
+     * @param defaultMaterial the ordinary material an inventor reaches for in this slot (a material id), drawn when nothing else chooses; empty for none.
      */
     public record Material(List<String> takes, List<String> needs, List<String> anyNeeds, List<String> kinds, float share, String fixed,
-                           boolean optional, List<String> variants) {
+                           boolean optional, List<String> variants, String defaultMaterial) {
         public static final Codec<Material> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.listOf().optionalFieldOf("takes", List.of()).forGetter(Material::takes),
                 Codec.STRING.listOf().optionalFieldOf("needs", List.of()).forGetter(Material::needs),
@@ -79,7 +80,8 @@ public record GearPart(List<String> answers, String item, float cells, float lit
                 Codec.FLOAT.optionalFieldOf("share", 1f).forGetter(Material::share),
                 Codec.STRING.optionalFieldOf("fixed", "").forGetter(Material::fixed),
                 Codec.BOOL.optionalFieldOf("optional", false).forGetter(Material::optional),
-                Codec.STRING.listOf().optionalFieldOf("variants", List.of()).forGetter(Material::variants)
+                Codec.STRING.listOf().optionalFieldOf("variants", List.of()).forGetter(Material::variants),
+                Codec.STRING.optionalFieldOf("default_material", "").forGetter(Material::defaultMaterial)
         ).apply(i, Material::new));
     }
 

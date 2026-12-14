@@ -15,7 +15,8 @@
         "toughness>=tough",
         "strength>=fair"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:oak"
     },
     "back": {
       "takes": [
@@ -25,7 +26,8 @@
         "toughness>=tough"
       ],
       "share": 1,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:oak"
     }
   },
   "axes": {

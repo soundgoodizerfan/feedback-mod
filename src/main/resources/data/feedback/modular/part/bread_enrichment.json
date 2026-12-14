@@ -11,7 +11,8 @@
       ],
       "needs": [
         "enriching"
-      ]
+      ],
+      "default_material": "feedback:butter"
     }
   },
   "stock_fills": {

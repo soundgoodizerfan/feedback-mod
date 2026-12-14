@@ -523,7 +523,29 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         return attached;
     }
 
-    /** Reads every sensor linked to this Computer, as a Sensor card would (wire, noise); only a powered Computer reads. */
+    private java.util.List<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef> flightSensors = java.util.List.of();
+
+    /**
+     * The Flight Sensors this Computer reaches, whether mounted on it or connected by a data connector or link, as last pushed.
+     * Listed whatever their reading is: a faint reading is no figure in {@link #attached()}, but the Diagram app needs no figure.
+     */
+    public java.util.List<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef> flightSensors() {
+        return flightSensors;
+    }
+
+    private java.util.List<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef> readFlightSensors() {
+        if (level == null || !powered())
+            return java.util.List.of();
+        java.util.List<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef> out = new java.util.ArrayList<>();
+        for (var hit : core.bindings())
+            if (hit.node() instanceof io.github.soundgoodizerfan.feedback.fitting.mount.Mount mount
+                    && mount.instrument() instanceof io.github.soundgoodizerfan.feedback.vehicle.FlightSensorItem)
+                out.add(hit.ref());
+        out.sort(java.util.Comparator.naturalOrder());
+        return out;
+    }
+
+    /** Reads every sensor linked to this Computer, as the program's reads would (wire, noise); only a powered Computer reads. */
     private java.util.List<Attached> readAttached() {
         if (level == null || !powered())
             return java.util.List.of();
@@ -1028,6 +1050,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             lines = core.jobLines(monitorJob);
             linkNames = core.linkNames();
             attached = readAttached();
+            flightSensors = readFlightSensors();
             poweredSeen = powered();
             packetSeen = getPacketEu();
             bandSeen = getBand();
@@ -1192,6 +1215,10 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             att.add(c);
         }
         tag.put("Attached", att);
+        net.minecraft.nbt.ListTag flight = new net.minecraft.nbt.ListTag();
+        for (var ref : flightSensors)
+            flight.add(ref.toTag());
+        tag.put("FlightSensors", flight);
         tag.putBoolean("PoweredSeen", poweredSeen);
         tag.put("Net", saveNet());
         net.minecraft.nbt.ListTag mail = new net.minecraft.nbt.ListTag();
@@ -1288,6 +1315,10 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
                 att.add(new Attached(io.github.soundgoodizerfan.feedback.control.data.DataNodeRef.fromTag(c.getCompound("Ref")), q.get(), c.getInt("Ch"), c.getFloat("V")));
         }
         attached = att;
+        java.util.List<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef> flight = new java.util.ArrayList<>();
+        for (net.minecraft.nbt.Tag t : tag.getList("FlightSensors", net.minecraft.nbt.Tag.TAG_COMPOUND))
+            flight.add(io.github.soundgoodizerfan.feedback.control.data.DataNodeRef.fromTag((CompoundTag) t));
+        flightSensors = flight;
         poweredSeen = tag.getBoolean("PoweredSeen");
         settings = ComputerSettings.load(tag.getCompound("Settings"));
         notes = tag.getString("Notes");

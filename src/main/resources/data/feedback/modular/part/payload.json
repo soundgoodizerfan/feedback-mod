@@ -9,7 +9,8 @@
       "takes": [
         "nugget",
         "@loose"
-      ]
+      ],
+      "default_material": "feedback:lead"
     }
   },
   "stock_fills": {

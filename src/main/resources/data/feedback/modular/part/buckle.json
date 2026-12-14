@@ -12,7 +12,8 @@
       "needs": [
         "trim",
         "structural"
-      ]
+      ],
+      "default_material": "feedback:brass"
     }
   },
   "stock_fills": {

@@ -5,9 +5,49 @@
       "modid": "botania"
     }
   ],
-  "relic": "blade",
+  "relic": {
+    "form": "blade",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "variant": "standard",
+          "axes": {
+            "length": 100,
+            "width": 5,
+            "thickness": 5
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "wood",
+          "count": 1,
+          "dye": "#1a1a1a"
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather",
+          "dye": "#0179c4"
+        },
+        "guard": {
+          "part": "sword_guard",
+          "variant": "crossguard",
+          "material": "steel",
+          "dye": "#2a2a30"
+        },
+        "pommel": {
+          "part": "tool_pommel",
+          "material": "steel",
+          "axes": {
+            "weight": 1
+          },
+          "dye": "#0179c4"
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#f2e66b",
+  "color": "#8fa4c4",
   "kind": "metal",
   "traits": [
     "alloy"

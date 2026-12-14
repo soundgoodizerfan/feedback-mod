@@ -11,7 +11,8 @@
       "any_needs": [
         "electric_conduction>=good",
         "transparent"
-      ]
+      ],
+      "default_material": "feedback:copper"
     }
   },
   "stock_fills": {

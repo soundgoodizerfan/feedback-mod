@@ -14,7 +14,8 @@
       ],
       "needs": [
         "hardness>=firm"
-      ]
+      ],
+      "default_material": "feedback:quartz"
     }
   },
   "axes": {
