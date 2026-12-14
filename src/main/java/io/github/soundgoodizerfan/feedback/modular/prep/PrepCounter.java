@@ -124,28 +124,9 @@ public final class PrepCounter {
      */
     public boolean lay(ServerPlayer player, Slot src, int cell, int n) {
         ItemStack held = src.getItem();
-        if (held.isEmpty() || n < 1 || !src.mayPickup(player) || !laysDown(host.level(), held))
+        if (held.isEmpty() || !src.mayPickup(player))
             return false;
-        if (cell != ANYWHERE && (!isCell(cell) || locked(cell)))
-            return false;
-        ItemStack moving = held.copyWithCount(Math.min(n, held.getCount()));
-        int moved;
-        if (cell == ANYWHERE)
-            moved = stash(moving);
-        else {
-            ItemStack in = cell(cell);
-            if (!in.isEmpty() && !ItemStack.isSameItemSameComponents(in, moving))
-                return false;
-            moved = Math.min(moving.getCount(), moving.getMaxStackSize() - in.getCount());
-            if (moved <= 0)
-                return false;
-            if (in.isEmpty())
-                table.setItem(BOARD + cell, moving.copyWithCount(moved));
-            else {
-                in.grow(moved);
-                table.setItem(BOARD + cell, in);
-            }
-        }
+        int moved = layIn(held, cell, n);
         if (moved <= 0)
             return false;
         held.shrink(moved);
@@ -153,6 +134,59 @@ public final class PrepCounter {
             src.setByPlayer(ItemStack.EMPTY);
         else
             src.setChanged();
+        return true;
+    }
+
+    /**
+     * Put up to {@code n} items of {@code held} on the board (a cell, or {@link #ANYWHERE}) and return how many went; {@code held} itself is not
+     * changed, its owner shrinks it by the result (a slot, or the stack on the cursor).
+     */
+    public int layIn(ItemStack held, int cell, int n) {
+        if (held.isEmpty() || n < 1 || !laysDown(host.level(), held))
+            return 0;
+        if (cell != ANYWHERE && (!isCell(cell) || locked(cell)))
+            return 0;
+        ItemStack moving = held.copyWithCount(Math.min(n, held.getCount()));
+        if (cell == ANYWHERE)
+            return stash(moving);
+        ItemStack in = cell(cell);
+        if (!in.isEmpty() && !ItemStack.isSameItemSameComponents(in, moving))
+            return 0;
+        int moved = Math.min(moving.getCount(), moving.getMaxStackSize() - in.getCount());
+        if (moved <= 0)
+            return 0;
+        if (in.isEmpty())
+            table.setItem(BOARD + cell, moving.copyWithCount(moved));
+        else {
+            in.grow(moved);
+            table.setItem(BOARD + cell, in);
+        }
+        return moved;
+    }
+
+    /**
+     * Move the stack on cell {@code from} to cell {@code to}: into an empty cell, onto a matching stack (what does not fit stays), else the two
+     * swap. Refused when either cell has a game in play. One call, so nothing is lost or doubled.
+     */
+    public boolean moveCell(int from, int to) {
+        if (!isCell(from) || !isCell(to) || from == to || locked(from) || locked(to) || cell(from).isEmpty())
+            return false;
+        ItemStack a = cell(from), b = cell(to);
+        if (b.isEmpty()) {
+            table.setItem(BOARD + to, a);
+            table.setItem(BOARD + from, ItemStack.EMPTY);
+        } else if (ItemStack.isSameItemSameComponents(a, b)) {
+            int n = Math.min(a.getCount(), b.getMaxStackSize() - b.getCount());
+            if (n <= 0)
+                return false;
+            b.grow(n);
+            a.shrink(n);
+            table.setItem(BOARD + to, b);
+            table.setItem(BOARD + from, a.isEmpty() ? ItemStack.EMPTY : a);
+        } else {
+            table.setItem(BOARD + to, a);
+            table.setItem(BOARD + from, b);
+        }
         return true;
     }
 

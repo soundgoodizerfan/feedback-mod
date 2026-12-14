@@ -46,6 +46,8 @@ final class ScreenTask implements DevTask {
     private final Map<String, String> shot;
     private final java.util.Set<String> seen = new java.util.HashSet<>();
     private Phase phase = Phase.OPEN;
+    /** Pointer moves held for the picture: run after the last layout, never released. */
+    private final List<Runnable> holds = new java.util.ArrayList<>();
     private int ticks, mark, nextAction, variantIndex, scaleIndex, originalScale = -1, pagesWithOverlaps;
     private boolean opened, clientTried;
     private List<String> answer;
@@ -113,6 +115,11 @@ final class ScreenTask implements DevTask {
             case CAPTURE -> {
                 // The world's opening messages would lie over a picture.
                 mc.gui.getChat().clearMessages(false);
+                // A held drag is begun after the screen was laid out for the scale (a layout cancels a drag), a few ticks before the picture.
+                if (!holds.isEmpty() && ticks - mark == 6) {
+                    holds.forEach(Runnable::run);
+                    holds.clear();
+                }
                 if (ticks - mark >= 14)
                     capture(mc);
             }
@@ -186,6 +193,8 @@ final class ScreenTask implements DevTask {
                 ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
                 for (String c : commands)
                     server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4), c.trim());
+                if (shot.containsKey("knife"))
+                    DevKnife.give(sp);
                 var block = id == null ? null : BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
                 if (block == null)
                     return;
@@ -230,6 +239,52 @@ final class ScreenTask implements DevTask {
                     }
                 });
             }
+        if (shot.containsKey("drags"))
+            dragActions(mc, shot.get("drags"), true);
+        if (shot.containsKey("hold"))
+            dragActions(mc, shot.get("hold"), false);
+        if (shot.containsKey("late"))
+            for (String c : shot.get("late").split(",")) {
+                String[] xy = c.trim().split(":");
+                double x = Double.parseDouble(xy[0]), y = Double.parseDouble(xy[1]);
+                holds.add(() -> {
+                    if (mc.screen != null) {
+                        mc.screen.mouseClicked(x, y, 0);
+                        mc.screen.mouseReleased(x, y, 0);
+                    }
+                });
+            }
+    }
+
+    /**
+     * Drags, from {@code drags=x:y>x:y[@button]} (GUI pixels from the window's top-left, comma separated): press, move in steps, release. {@code hold=} is the same
+     * without the release, so the picture is taken with the pointer held.
+     */
+    private void dragActions(Minecraft mc, String list, boolean release) {
+        List<Runnable> actions = release ? this.actions : this.holds;
+        for (String d : list.split(",")) {
+            String[] b = d.trim().split("@");
+            int button = b.length > 1 ? Integer.parseInt(b[1]) : 0;
+            String[] ends = b[0].split(">");
+            String[] a = ends[0].split(":"), z = ends[1].split(":");
+            double x0 = Double.parseDouble(a[0]), y0 = Double.parseDouble(a[1]), x1 = Double.parseDouble(z[0]), y1 = Double.parseDouble(z[1]);
+            actions.add(() -> {
+                if (mc.screen != null)
+                    mc.screen.mouseClicked(x0, y0, button);
+            });
+            for (int i = 1; i <= 3; i++) {
+                double f = i / 3.0, x = x0 + (x1 - x0) * f, y = y0 + (y1 - y0) * f;
+                actions.add(() -> {
+                    if (mc.screen != null)
+                        mc.screen.mouseDragged(x, y, button, x1 - x0, y1 - y0);
+                });
+            }
+            if (release)
+                actions.add(() -> {
+                    if (mc.screen != null)
+                        mc.screen.mouseReleased(x1, y1, button);
+                });
+        }
     }
 
     /** One picture, or one per tab: {@code tabs=auto} asks the open menu for its {@code BTN_TAB} and {@code TABS}; {@code N} or {@code N:base} says them. */
