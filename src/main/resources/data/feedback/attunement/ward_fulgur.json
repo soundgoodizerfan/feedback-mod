@@ -40,6 +40,48 @@
     },
     "bead_5": {
       "kind": "cast_ward_fulgur_mirror"
+    },
+    "housing": {
+      "kind": "ward_fulgur"
+    },
+    "case": {
+      "kind": "ward_fulgur"
+    },
+    "plates": {
+      "kind": "ward_fulgur"
+    },
+    "frame": {
+      "kind": "ward_fulgur"
+    },
+    "engine_block": {
+      "kind": "ward_fulgur"
+    },
+    "vessel_shell": {
+      "kind": "ward_fulgur"
+    },
+    "boiler_shell": {
+      "kind": "ward_fulgur"
+    },
+    "tank_shell": {
+      "kind": "ward_fulgur"
+    },
+    "gearbox_case": {
+      "kind": "ward_fulgur"
+    },
+    "crucible_shell": {
+      "kind": "ward_fulgur"
+    },
+    "robot_chassis": {
+      "kind": "ward_fulgur"
+    },
+    "lattice_frame": {
+      "kind": "ward_fulgur"
+    },
+    "lattice_body": {
+      "kind": "ward_fulgur"
+    },
+    "shell": {
+      "kind": "ward_fulgur"
     }
   },
   "variant_of": "feedback:ward"

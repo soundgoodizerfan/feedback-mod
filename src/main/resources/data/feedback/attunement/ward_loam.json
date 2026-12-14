@@ -40,6 +40,48 @@
     },
     "bead_5": {
       "kind": "cast_ward_loam_mirror"
+    },
+    "housing": {
+      "kind": "ward_loam"
+    },
+    "case": {
+      "kind": "ward_loam"
+    },
+    "plates": {
+      "kind": "ward_loam"
+    },
+    "frame": {
+      "kind": "ward_loam"
+    },
+    "engine_block": {
+      "kind": "ward_loam"
+    },
+    "vessel_shell": {
+      "kind": "ward_loam"
+    },
+    "boiler_shell": {
+      "kind": "ward_loam"
+    },
+    "tank_shell": {
+      "kind": "ward_loam"
+    },
+    "gearbox_case": {
+      "kind": "ward_loam"
+    },
+    "crucible_shell": {
+      "kind": "ward_loam"
+    },
+    "robot_chassis": {
+      "kind": "ward_loam"
+    },
+    "lattice_frame": {
+      "kind": "ward_loam"
+    },
+    "lattice_body": {
+      "kind": "ward_loam"
+    },
+    "shell": {
+      "kind": "ward_loam"
     }
   },
   "variant_of": "feedback:ward"

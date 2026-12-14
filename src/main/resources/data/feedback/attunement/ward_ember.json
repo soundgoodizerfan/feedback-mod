@@ -39,6 +39,48 @@
     },
     "bead_5": {
       "kind": "cast_ward_ember"
+    },
+    "housing": {
+      "kind": "ward_ember_mirror"
+    },
+    "case": {
+      "kind": "ward_ember_mirror"
+    },
+    "plates": {
+      "kind": "ward_ember_mirror"
+    },
+    "frame": {
+      "kind": "ward_ember_mirror"
+    },
+    "engine_block": {
+      "kind": "ward_ember_mirror"
+    },
+    "vessel_shell": {
+      "kind": "ward_ember_mirror"
+    },
+    "boiler_shell": {
+      "kind": "ward_ember_mirror"
+    },
+    "tank_shell": {
+      "kind": "ward_ember_mirror"
+    },
+    "gearbox_case": {
+      "kind": "ward_ember_mirror"
+    },
+    "crucible_shell": {
+      "kind": "ward_ember_mirror"
+    },
+    "robot_chassis": {
+      "kind": "ward_ember_mirror"
+    },
+    "lattice_frame": {
+      "kind": "ward_ember_mirror"
+    },
+    "lattice_body": {
+      "kind": "ward_ember_mirror"
+    },
+    "shell": {
+      "kind": "ward_ember_mirror"
     }
   },
   "mirror": {
@@ -77,6 +119,48 @@
     },
     "bead_5": {
       "kind": "cast_ward_ember_mirror"
+    },
+    "housing": {
+      "kind": "ward_ember"
+    },
+    "case": {
+      "kind": "ward_ember"
+    },
+    "plates": {
+      "kind": "ward_ember"
+    },
+    "frame": {
+      "kind": "ward_ember"
+    },
+    "engine_block": {
+      "kind": "ward_ember"
+    },
+    "vessel_shell": {
+      "kind": "ward_ember"
+    },
+    "boiler_shell": {
+      "kind": "ward_ember"
+    },
+    "tank_shell": {
+      "kind": "ward_ember"
+    },
+    "gearbox_case": {
+      "kind": "ward_ember"
+    },
+    "crucible_shell": {
+      "kind": "ward_ember"
+    },
+    "robot_chassis": {
+      "kind": "ward_ember"
+    },
+    "lattice_frame": {
+      "kind": "ward_ember"
+    },
+    "lattice_body": {
+      "kind": "ward_ember"
+    },
+    "shell": {
+      "kind": "ward_ember"
     }
   },
   "variant_of": "feedback:ward"

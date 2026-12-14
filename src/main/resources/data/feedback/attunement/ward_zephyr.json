@@ -40,6 +40,48 @@
     },
     "bead_5": {
       "kind": "cast_ward_zephyr_mirror"
+    },
+    "housing": {
+      "kind": "ward_zephyr"
+    },
+    "case": {
+      "kind": "ward_zephyr"
+    },
+    "plates": {
+      "kind": "ward_zephyr"
+    },
+    "frame": {
+      "kind": "ward_zephyr"
+    },
+    "engine_block": {
+      "kind": "ward_zephyr"
+    },
+    "vessel_shell": {
+      "kind": "ward_zephyr"
+    },
+    "boiler_shell": {
+      "kind": "ward_zephyr"
+    },
+    "tank_shell": {
+      "kind": "ward_zephyr"
+    },
+    "gearbox_case": {
+      "kind": "ward_zephyr"
+    },
+    "crucible_shell": {
+      "kind": "ward_zephyr"
+    },
+    "robot_chassis": {
+      "kind": "ward_zephyr"
+    },
+    "lattice_frame": {
+      "kind": "ward_zephyr"
+    },
+    "lattice_body": {
+      "kind": "ward_zephyr"
+    },
+    "shell": {
+      "kind": "ward_zephyr"
     }
   },
   "variant_of": "feedback:ward"
