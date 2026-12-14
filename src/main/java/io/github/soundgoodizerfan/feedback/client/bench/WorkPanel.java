@@ -29,6 +29,9 @@ interface WorkPanel {
         return false;
     }
 
+    /** The pointer moved to ({@code x}, {@code y}), also while a button is held. */
+    default void move(double x, double y) { }
+
     /** Whether the panel is mid-work and the bench should hold still: the fan goes dim and nothing on it takes a click. */
     default boolean busy() {
         return false;

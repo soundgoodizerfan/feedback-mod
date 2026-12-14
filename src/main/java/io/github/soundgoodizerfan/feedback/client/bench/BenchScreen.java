@@ -502,8 +502,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             return;
         }
         if (n.faint) {
-            reject(n.kind == BenchFan.Kind.BUILD ? Component.translatable("gui.feedback.bench.stock_slot")
-                    : Component.translatable("gui.feedback.bench.short", ((PartBenchShaping.Option) options.get(n.index)).cells()));
+            reject(Component.translatable("gui.feedback.bench.short", ((PartBenchShaping.Option) options.get(n.index)).cells()));
             return;
         }
         switch (n.kind) {
@@ -791,7 +790,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     /** What is under the pointer in the fan, shown where it would come out: a ghost of the part and a few bars, never numbers. */
     private void ghost(GuiGraphics g) {
         BenchFan.Node n = busy() ? null : fan.over();
-        if (n == null || n.icon.isEmpty() || (n.kind != BenchFan.Kind.SHAPE && n.kind != BenchFan.Kind.CUT && n.kind != BenchFan.Kind.BUILD))
+        if (n == null || n.icon.isEmpty() || (n.kind != BenchFan.Kind.SHAPE && n.kind != BenchFan.Kind.CUT))
             return;
         Slot out = menu.getSlot(PartBenchMenu.OUT);
         if (out.hasItem())
@@ -802,11 +801,10 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         g.pose().translate(0, 0, 250);
         g.fill(ox, oy, ox + 16, oy + 16, 0x90000000 | 0x14100C);
         g.pose().popPose();
-        if (n.kind != BenchFan.Kind.SHAPE && n.kind != BenchFan.Kind.BUILD)
+        if (n.kind != BenchFan.Kind.SHAPE)
             return;
         var level = level();
-        Optional<Material.Located> stuff = n.kind == BenchFan.Kind.SHAPE ? menu.stuff(level)
-                : Material.find(ClientMaterials.on(level), menu.side().get(0));
+        Optional<Material.Located> stuff = menu.stuff(level);
         if (stuff.isEmpty())
             return;
         PartPresenter.glyphs(stuff.get().material(), bars);
@@ -913,7 +911,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             return said;
         BenchFan.Node n = busy() ? null : fan.over();
         if (n != null) {
-            if (n.kind == BenchFan.Kind.SHAPE || n.kind == BenchFan.Kind.BUILD) {
+            if (n.kind == BenchFan.Kind.SHAPE) {
                 int cells = options.get(n.index).cells();
                 return Component.empty().append(n.label).append(Component.literal("  " + cells)).append(Component.translatable("gui.feedback.bench.ingots"));
             }
@@ -944,7 +942,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             return;
         axis.tooltip(g, font, mouseX, mouseY);
         BenchFan.Node n = fan.over();
-        if (n != null && (n.kind == BenchFan.Kind.SHAPE || n.kind == BenchFan.Kind.BUILD) && inCanvas(mouseX, mouseY)) {
+        if (n != null && n.kind == BenchFan.Kind.SHAPE && inCanvas(mouseX, mouseY)) {
             List<net.minecraft.util.FormattedCharSequence> lines = new ArrayList<>();
             for (Component c : PartPresenter.describe(options.get(n.index)))
                 lines.addAll(font.split(c, 190));

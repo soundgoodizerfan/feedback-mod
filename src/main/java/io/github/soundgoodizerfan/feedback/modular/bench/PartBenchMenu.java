@@ -792,7 +792,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return Math.max(1, (int) Math.ceil(o.get().stockMb(aimScale(o.get())) / (double) FormItems.volume(what.get().form())));
     }
 
-    /** The stock slot beside the centre: what a part is shaped from to be fitted to a dish container. */
+    /** The stock slot beside the centre (the first extra slot): the second material of a part of several slots, which the bench shows against the centre's. Empty at the Prep Table, whose stock slot is inactive. */
     public List<ItemStack> side() {
         return range(PartBenchBlockEntity.STOCK, 1);
     }
@@ -1201,7 +1201,15 @@ public class PartBenchMenu extends AbstractContainerMenu {
         // the dish is refused up front if that has nowhere to go. parts() is the centre first, then the non-empty plated foods in order.
         // Plated foods are one item each, so only the centre's pile can have some left.
         int[] spent = match.get().spent();
-        int left = list.get(0).getCount() - (spent.length > 0 ? spent[0] : list.get(0).getCount());
+        int used = spent.length > 0 ? spent[0] : list.get(0).getCount();
+        // A pile of plain stock (flatbread) fills the container socket with the count the socket takes; the match counts the whole stack as spent
+        // for stock, so what the container's fill did not take is read from the dish itself.
+        GearBuild made = DishBake.buildOf(match.get().tool());
+        GearType dishType = made == null ? null : GearData.on(level).dishes().get(made.type());
+        GearBuild.Fill box = dishType == null ? null : made.fill(dishType.primary());
+        if (box != null && box.count() >= 1 && box.count() < used && !(list.get(0).getItem() instanceof ModularPartItem) && !io.github.soundgoodizerfan.feedback.modular.type.ModularNest.holdable(list.get(0)))
+            used = box.count();
+        int left = list.get(0).getCount() - used;
         ItemStack owed = left > 0 ? list.get(0).copyWithCount(left) : ItemStack.EMPTY;
         if (!owed.isEmpty() && !counter.canGiveBack(server, owed))
             return false;
@@ -1209,6 +1217,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
         table.setItem(PartBenchBlockEntity.TOOL, match.get().tool());
         if (!owed.isEmpty())
             counter.giveBack(server, owed, false);
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: serve: centre pile {}, spent {}, given back {}", list.get(0).getCount(),
+                used, left);
         level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.4f, 1.4f);
         wearHammer();
         served.set(served.get() + 1);

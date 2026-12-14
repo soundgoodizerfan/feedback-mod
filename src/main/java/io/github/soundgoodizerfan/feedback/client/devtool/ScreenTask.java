@@ -120,6 +120,7 @@ final class ScreenTask implements DevTask {
                     holds.forEach(Runnable::run);
                     holds.clear();
                 }
+                held(mc);
                 if (ticks - mark >= 14 + Integer.parseInt(shot.getOrDefault("after", "0")))
                     capture(mc);
             }
@@ -243,17 +244,54 @@ final class ScreenTask implements DevTask {
             dragActions(mc, shot.get("drags"), true);
         if (shot.containsKey("late"))
             for (String c : shot.get("late").split(",")) {
-                String[] xy = c.trim().split(":");
+                String[] withButton = c.trim().split("@");
+                int button = withButton.length > 1 ? Integer.parseInt(withButton[1]) : 0;
+                String[] xy = withButton[0].split(":");
                 double x = Double.parseDouble(xy[0]), y = Double.parseDouble(xy[1]);
                 holds.add(() -> {
                     if (mc.screen != null) {
-                        mc.screen.mouseClicked(x, y, 0);
-                        mc.screen.mouseReleased(x, y, 0);
+                        mc.screen.mouseClicked(x, y, button);
+                        mc.screen.mouseReleased(x, y, button);
                     }
                 });
             }
         if (shot.containsKey("hold"))
             dragActions(mc, shot.get("hold"), false);
+    }
+
+    /**
+     * Timed pointer work after a {@code hold=}: {@code release=x:y:N} lets the left button go N ticks after the hold began, and
+     * {@code tclick=x:y:N[,..]} clicks N ticks after the late clicks and holds ran (a skip), and {@code sweep=x0:x1:y:N} moves the held pointer side to side between x0 and x1 for N ticks (a shake).
+     */
+    private void held(Minecraft mc) {
+        int at = ticks - mark - 6;
+        if (at < 0 || mc.screen == null)
+            return;
+        if (shot.containsKey("sweep")) {
+            String[] v = shot.get("sweep").split(":");
+            double x0 = Double.parseDouble(v[0]), x1 = Double.parseDouble(v[1]), y = Double.parseDouble(v[2]);
+            int n = Integer.parseInt(v[3]);
+            if (at > 0 && at <= n) {
+                // A leg takes four ticks; the pointer moves in two events a tick.
+                double f = (at % 8) < 4 ? (at % 4) / 3.0 : 1.0 - (at % 4) / 3.0;
+                double x = x0 + (x1 - x0) * f;
+                mc.screen.mouseMoved(x, y);
+                mc.screen.mouseDragged(x, y, 0, 0, 0);
+            }
+        }
+        if (shot.containsKey("tclick"))
+            for (String c : shot.get("tclick").split(",")) {
+                String[] v = c.trim().split(":");
+                if (at == Integer.parseInt(v[2])) {
+                    mc.screen.mouseClicked(Double.parseDouble(v[0]), Double.parseDouble(v[1]), 0);
+                    mc.screen.mouseReleased(Double.parseDouble(v[0]), Double.parseDouble(v[1]), 0);
+                }
+            }
+        if (shot.containsKey("release")) {
+            String[] v = shot.get("release").split(":");
+            if (at == Integer.parseInt(v[2]))
+                mc.screen.mouseReleased(Double.parseDouble(v[0]), Double.parseDouble(v[1]), 0);
+        }
     }
 
     /**

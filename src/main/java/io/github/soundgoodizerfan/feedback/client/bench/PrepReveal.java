@@ -79,13 +79,27 @@ final class PrepReveal {
         }
         if (words.isEmpty())
             return;
-        tier = tierOf(plated);
+        begin(tierOf(plated), PrepWork.JUDGE_TICKS[tierOf(plated)]);
+        Feedback.LOGGER.debug("prep counter: reveal starts, {} worked pieces, tier {}", words.size(), tier);
+    }
+
+    /** The reveal of a finish: its one word under the cloth, the music and the fanfare of how the pour went ({@code pourClass}, {@link PrepWork#CLEAN} to {@link PrepWork#LIGHT}). */
+    void startPour(int pourClass, Component word) {
+        stop();
+        words.clear();
+        words.add(word);
+        begin(Math.min(pourClass, 2), PrepWork.JUDGE_TICKS[pourClass]);
+        Feedback.LOGGER.debug("prep counter: finish reveal starts, class {}, tier {}", pourClass, tier);
+    }
+
+    /** The cloth goes over the zone for {@code judgeTicks} with the music of {@code tier} (0 best to 2 worst). */
+    private void begin(int tier, int judgeTicks) {
+        this.tier = tier;
         ticks = 0;
-        judge = PrepWork.JUDGE_TICKS[tier];
+        judge = judgeTicks;
         phase = Phase.CLOTH;
         music = SimpleSoundInstance.forUI(tier == 0 ? FSounds.COOKING_BGM_GREAT.get() : tier == 1 ? FSounds.COOKING_BGM_SUCCESS.get() : FSounds.COOKING_BGM_FAIL.get(), 1f);
         Minecraft.getInstance().getSoundManager().play(music);
-        Feedback.LOGGER.debug("prep counter: reveal starts, {} worked pieces, tier {}", words.size(), tier);
     }
 
     void tick() {
@@ -146,7 +160,7 @@ final class PrepReveal {
             Component wait = Component.translatable("gui.feedback.prep_pour.judging");
             int tw = font.width(wait);
             g.fill(x + (w - tw) / 2 - 4 + bulge, y + h / 2 - 7, x + (w + tw) / 2 + 4 + bulge, y + h / 2 + 7, CLOTH);
-            g.drawString(font, wait, x + (w - tw) / 2 + bulge, y + h / 2 - 4, skin.ink(), false);
+            g.drawString(font, wait, x + (w - tw) / 2 + bulge, y + h / 2 - 4, PrepCounterScreen.WOOD_INK, false);
             return;
         }
         // The cloth whips off upward, then the words come in one by one.
