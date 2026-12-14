@@ -15,7 +15,8 @@
       ],
       "needs": [
         "woven"
-      ]
+      ],
+      "default_material": "feedback:wool"
     }
   },
   "variants": [

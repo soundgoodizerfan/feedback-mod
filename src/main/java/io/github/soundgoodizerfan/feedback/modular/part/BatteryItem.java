@@ -41,9 +41,4 @@ public class BatteryItem extends BlockItem implements Modular {
                     ? "tooltip.feedback.battery.filled" : "tooltip.feedback.battery.dry"));
         }
     }
-
-    @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
-    }
 }

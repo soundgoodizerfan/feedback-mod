@@ -196,8 +196,13 @@ public class FItems {
     public static final DeferredItem<BlockItem> CRYOCOOLER = ITEMS.registerSimpleBlockItem(FBlocks.CRYOCOOLER);
     public static final DeferredItem<BlockItem> DRYING_RACK = ITEMS.registerSimpleBlockItem(FBlocks.DRYING_RACK);
     public static final DeferredItem<BlockItem> CHURN = ITEMS.registerSimpleBlockItem(FBlocks.CHURN);
-    /** Churned from milk; the fat of milk, a food and a cooking fat (kind dairy). */
-    public static final DeferredItem<net.minecraft.world.item.Item> BUTTER = ITEMS.registerSimpleItem("butter");
+    /**
+     * Churned from milk; the fat of milk, a food and a cooking fat (kind dairy). Eaten by the stick it is rich and filling (80 % fat: few points of hunger, a long
+     * saturation), and a stick of plain fat sits badly: a one-in-three chance of nausea.
+     */
+    public static final DeferredItem<net.minecraft.world.item.Item> BUTTER = ITEMS.registerSimpleItem("butter",
+            new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(3).saturationModifier(1.2f)
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.CONFUSION, 200), 0.33f).build()));
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotItem> STOCKPOT = ITEMS.register("stockpot",
             () -> new io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotItem(FBlocks.STOCKPOT.get(), new Item.Properties()));
     /** The brewing stand (replaces vanilla's, VanillaVesselSwap): a pot of water, a map to steer a marker over, bottles out. */

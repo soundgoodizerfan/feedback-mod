@@ -13,7 +13,8 @@
       "needs": [
         "sticky",
         "sticky"
-      ]
+      ],
+      "default_material": "feedback:honey"
     }
   }
 }

@@ -37,9 +37,4 @@ public class BeltItem extends BlockItem implements Modular {
         if (state != null && state.getBoolean("Cleat"))
             tooltip.add(Component.translatable("tooltip.feedback.belt.cleated"));
     }
-
-    @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
-    }
 }

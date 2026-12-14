@@ -65,10 +65,25 @@ public final class GrantPerks {
         return kept != null && kept.modifiers().stream().anyMatch(e -> e.attribute().unwrapKey().map(k -> k.location().equals(attribute)).orElse(false));
     }
 
+    /**
+     * The attributes a build's perks grant, one per perk at the highest level on any part, handed to {@code sink} under {@code piece} (a worn
+     * curio passes its slot, so two worn pieces never share an id). The same grants a piece in an armour slot or a hand gets from
+     * {@link #attributes}; a curio takes them through its own event ({@code ModularCurio}).
+     */
+    public static void grants(ItemStack stack, String piece, java.util.function.BiConsumer<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, AttributeModifier> sink) {
+        GRANTS.forEach((perk, grant) -> {
+            int level = level(stack, perk);
+            if (level > 0 && !carried(stack, grant.attribute()))
+                BuiltInRegistries.ATTRIBUTE.getHolder(grant.attribute()).ifPresent(attribute -> sink.accept(attribute,
+                        new AttributeModifier(Feedback.id("grant_" + perk.getSerializedName() + "_" + piece), level * grant.perLevel(), grant.operation())));
+        });
+    }
+
     @SubscribeEvent
     public static void attributes(ItemAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
-        if (ModularStacks.build(stack) == null || ModularStacks.broken(stack))
+        // A worn curio is given its grants by its own event, not as a held item.
+        if (ModularStacks.build(stack) == null || ModularStacks.broken(stack) || stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCurio)
             return;
         var slot = stack.getItem() instanceof ModularArmor armor ? EquipmentSlotGroup.bySlot(armor.getType().getSlot()) : EquipmentSlotGroup.MAINHAND;
         String piece = stack.getItem() instanceof ModularArmor armor ? armor.getType().getName() : "held";

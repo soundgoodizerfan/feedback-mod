@@ -14,7 +14,8 @@
       ],
       "needs": [
         "strength>=strong"
-      ]
+      ],
+      "default_material": "feedback:steel"
     }
   },
   "axes": {

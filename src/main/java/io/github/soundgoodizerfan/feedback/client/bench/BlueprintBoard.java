@@ -30,6 +30,7 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
 import io.github.soundgoodizerfan.feedback.client.gun.GunPreview;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.FigureReach;
+import io.github.soundgoodizerfan.feedback.modular.blueprint.MaterialChoice;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
@@ -318,15 +319,18 @@ public final class BlueprintBoard {
     /** Half the picture's side in drawing units, and the screen box of the picture and the point of each part last drawn (for hits). */
     private static final float PIC = 56;
     private final Map<String, float[]> spotScreen = new HashMap<>();
+    /** A fresh MODEL plan seats its callout boxes once it has been drawn and so has marks ({@code reseatDue} runs it after the frame). */
+    private boolean reseat, reseatDue;
     private float[] picBox = new float[4];
     /** When the picked part last changed, for the ring that closes on it. */
     private float selectAt = -100f;
     private final Map<String, Float> barShown = new HashMap<>();
-    /** The axis a dimension line is being dragged on, and the drag so far in pixels. */
-    private String dragAxis;
-    private float dragAcc;
-    /** The picked part's dimension handle on screen (x, y, half-size), set while drawn, null when it has none. */
-    private int[] handle;
+    /** The picked part's dimension lines against the picture, the one being dragged (null when none), and where on its handle it was taken. */
+    private final DimLines dims = new DimLines();
+    private DimLines.Line dragLine;
+    /** The widget a press landed on, which gets the drag and the release that follow. */
+    private AbstractWidget grabbed;
+    private double grabX, grabY;
     private int figScroll, kindScroll;
     /** The swatch grid's scroll in pixels: where it is going and where it is now (it eases). */
     private final GuiStyle.Scroll swatchScroll = new GuiStyle.Scroll();
@@ -491,12 +495,6 @@ public final class BlueprintBoard {
 
     private static boolean isElectricGun(GearType t) {
         return t.behaviour().equals("ranged") && t.sockets().containsKey("seat");
-    }
-
-    /** The material the type draws a role in unless told otherwise: its {@code carry.defaults}, else none. */
-    private ResourceLocation defaultOf(String role) {
-        var defaults = current().carried().has("defaults") ? current().carried().getAsJsonObject("defaults") : null;
-        return defaults != null && defaults.has(role) ? ResourceLocation.parse(defaults.get(role).getAsString()) : null;
     }
 
     private static boolean ranged(GearType.Socket s) {
@@ -926,14 +924,21 @@ public final class BlueprintBoard {
         return materials(role, shapeIndex(role));
     }
 
-    /** The material drawn for {@code role} with shape {@code shapeIdx}: the one chosen if it still fits, else the type's default, else the first. */
+    /**
+     * The material drawn for {@code role} with shape {@code shapeIdx}, by the one shared order ({@link MaterialChoice}): the one chosen if it still fits
+     * (a later slot with none of its own follows its part's), else the part's or type's named default, else the commonest ordinary material, and the
+     * first of the list only when nothing else is there.
+     */
     private Optional<Material.Located> choice(String role, int shapeIdx) {
         List<Material.Located> c = materials(role, shapeIdx);
-        ResourceLocation wanted = matId.get(role);
-        if (wanted == null)
-            wanted = role.contains("#") ? choice(baseOf(role)).map(Material.Located::id).orElse(null) : defaultOf(role);
-        ResourceLocation w = wanted;
-        return c.stream().filter(l -> l.id().equals(w)).findFirst().or(() -> c.stream().findFirst());
+        ResourceLocation chosen = matId.get(role);
+        if (chosen == null && role.contains("#"))
+            chosen = choice(baseOf(role)).map(Material.Located::id).orElse(null);
+        String base = baseOf(role);
+        PartBenchShaping.Option at = shapeAt(base, shapeIdx);
+        GearType.Socket socket = current().sockets().get(base);
+        GearPart part = at != null ? at.part() : socket == null ? null : ToolDesigns.stockPart(socket).orElse(null);
+        return MaterialChoice.pick(GearData.known(), current(), role, part, c, chosen).map(MaterialChoice.Pick::material);
     }
 
     private Optional<Material.Located> choice(String role) {
@@ -1169,9 +1174,11 @@ public final class BlueprintBoard {
         layout();
         Optional<GearBuild> design = design(null, null, 0);
         baked = design;
+        dims.reset();
         plan = design.isPresent() && t != null ? ExplodedPlan.of(t, design.get()) : null;
         if (plan != null) {
             assembled = false;
+            reseat = plan.kind == ExplodedPlan.Kind.MODEL;
             callouts();
         }
         if ((plan != null) != hadPlan) {
@@ -1773,11 +1780,12 @@ public final class BlueprintBoard {
         return I18n.get("modular.feedback.axis." + name) + ": " + (word.isEmpty() ? figure : word + " (" + figure + ")");
     }
 
-    private static final int SEARCH_H = 14, TABS_W = 96;
-    /** The stepper rows of the drawn variant: a count row, the edge, then the part's scalars. */
-    private int stepperRows(String role) {
+    private static final int SEARCH_H = 14, TABS_W = 96, STEP_PITCH = 15, SLIDER_PITCH = 13;
+    /** The height the open row's controls take: a count row, the edge, then for each of the part's scalars a stepper and a slider under it. */
+    private int stepperHeight(String role) {
         GearType t = current();
-        return (ranged(t.sockets().get(role)) ? 1 : 0) + (edged() && role.equals(t.wearing()) ? 1 : 0) + axesOf(role).size();
+        return STEP_PITCH * ((ranged(t.sockets().get(role)) ? 1 : 0) + (edged() && role.equals(t.wearing()) ? 1 : 0))
+                + (STEP_PITCH + SLIDER_PITCH) * axesOf(role).size();
     }
 
     private int swatchTop(String role) {
@@ -1797,6 +1805,8 @@ public final class BlueprintBoard {
     private final Map<Integer, Float> rowNow = new HashMap<>();
     private String rowKey = "";
     private final List<AbstractWidget> rowSteppers = new ArrayList<>();
+    /** Each row control's offset down from the top of the open row's controls (they have different heights). */
+    private final List<Integer> rowDy = new ArrayList<>();
     private boolean followShape = true;
     private List<RowBox> rowBoxes = List.of();
     private final Map<String, String> movesCache = new HashMap<>();
@@ -1833,8 +1843,8 @@ public final class BlueprintBoard {
     /** The description as far as the list has room for it: the steppers always fit, the text gives way and ends in an ellipsis. */
     private List<net.minecraft.util.FormattedCharSequence> descLines(String role, int idx) {
         List<net.minecraft.util.FormattedCharSequence> all = fullDesc(role, idx);
-        int n = stepperRows(role);
-        int room = listBottom() - listTop(role) - 13 - 2 - (n > 0 ? 15 * n + 2 : 0);
+        int n = stepperHeight(role);
+        int room = listBottom() - listTop(role) - 13 - 2 - (n > 0 ? n + 2 : 0);
         int max = Math.max(1, room / 9);
         if (all.size() <= max)
             return all;
@@ -1850,8 +1860,8 @@ public final class BlueprintBoard {
     private int rowHeight(String role, int idx) {
         if (!rowOpen(role, idx))
             return ROW_PITCH;
-        int n = stepperRows(role);
-        return Math.max(ROW_PITCH, 13 + 9 * descLines(role, idx).size() + 2) + (n > 0 ? 15 * n + 2 : 0);
+        int n = stepperHeight(role);
+        return Math.max(ROW_PITCH, 13 + 9 * descLines(role, idx).size() + 2) + (n > 0 ? n + 2 : 0);
     }
 
     /** The figures that differ between this part's variants, in the order they differ most: what the shape moves in the whole. */
@@ -1952,9 +1962,9 @@ public final class BlueprintBoard {
         int base = open == null ? 0 : Math.max(ROW_PITCH, 13 + 9 * descLines(role, open.idx()).size() + 2);
         for (int i = 0; i < rowSteppers.size(); i++) {
             AbstractWidget w = rowSteppers.get(i);
-            int y = open == null ? 0 : open.y() + base + 1 + 15 * i;
+            int y = open == null ? 0 : open.y() + base + 1 + rowDy.get(i);
             w.setY(y);
-            w.visible = open != null && y >= listTop(role) && y + 14 <= listBottom() + 1 && y + 14 <= open.y() + open.h();
+            w.visible = open != null && y >= listTop(role) && y + w.getHeight() <= listBottom() + 1 && y + w.getHeight() <= open.y() + open.h();
         }
     }
 
@@ -2075,6 +2085,7 @@ public final class BlueprintBoard {
             return;
         }
         rowSteppers.clear();
+        rowDy.clear();
         layoutRows(role);
         if (!rowOpen(role, shapeIndex(role)) && !(shapes(role).isEmpty() && !shapeShut))
             return;
@@ -2084,31 +2095,59 @@ public final class BlueprintBoard {
             rowSteppers.add(widgetAdd(GuiStyle.stepper(skin, x, y2, w, 14, "<", ">",
                     () -> roleName(role).getString() + " x" + counts().getOrDefault(role, lo),
                     dir -> change(() -> sizes.put(role, lo + Math.floorMod(counts().get(role) - lo + dir, hi - lo + 1))), false, null)));
-            y2 += 15;
+            rowDy.add(y2);
+            y2 += STEP_PITCH;
         }
         if (edged() && role.equals(t.wearing())) {
             rowSteppers.add(widgetAdd(GuiStyle.stepper(skin, x, y2, w, 14, "<", ">",
                     () -> Component.translatable("tooltip.feedback.modular.edge." + edge.getSerializedName()).getString(),
                     dir -> change(() -> edge = edge.step(dir)), false, null)));
-            y2 += 15;
+            rowDy.add(y2);
+            y2 += STEP_PITCH;
         }
+        Optional<Material.Located> axisMat = choice(role);
         for (Map.Entry<String, GearAxis> d : axesOf(role)) {
             String name = d.getKey();
             GearAxis dim = d.getValue();
             rowSteppers.add(widgetAdd(GuiStyle.stepper(skin, x, y2, w, 14, "<", ">", () -> axisLabel(role, name, dim),
                     dir -> stepAxis(role, name, dim, dir), false, null)));
-            y2 += 15;
+            rowDy.add(y2);
+            y2 += STEP_PITCH;
+            // The whole range of the axis as a bar, the value marked: drag or click to set it (the stepper keeps the grain-by-grain entry).
+            GearAxis lim = dim.limit(axisMat.map(Material.Located::id).orElse(null));
+            rowSteppers.add(widgetAdd(GuiStyle.slider(skin, x, y2, w, lim.min(), Math.max(lim.max(), lim.min() + dim.grain()), dim.grain(),
+                    () -> choice(role).isEmpty() ? dim.def() : axisValue(role, name, partOf(role, choice(role).get(), shapeOf(role), 1)),
+                    v -> setAxis(role, name, dim, (float) v, false))));
+            rowDy.add(y2);
+            y2 += SLIDER_PITCH;
         }
     }
 
-    /** One grain along an axis of {@code role}, up or down: the stepper's click and the dimension line's drag are this. */
+    /** One grain along an axis of {@code role}, up or down: what the stepper does. */
     private void stepAxis(String role, String name, GearAxis dim, int dir) {
-        change(() -> {
-            float now = axisValue(role, name, partOf(role, choice(role).orElseThrow(), shapeOf(role), 1));
-            float next = Math.round((now + dir * dim.grain()) / dim.grain()) * dim.grain();
-            // An axis whose most is the material's ends where the picked one's does.
-            axisVals.put(role + ":" + name, dim.limit(choice(role).map(Material.Located::id).orElse(null)).clamp(next));
-        });
+        float now = axisValue(role, name, partOf(role, choice(role).orElseThrow(), shapeOf(role), 1));
+        setAxis(role, name, dim, now + dir * dim.grain(), false);
+    }
+
+    /**
+     * Sets an axis of {@code role} to the grain nearest {@code v}, within the axis's range (an axis whose most is the material's ends where the
+     * picked one's does): the stepper, the slider and a dimension line all go through here, so they share the undo step and the detent sound.
+     * From a {@code pointer} drag a value already held changes nothing (a drag reports every pointer move) and a change sounds the detent; the
+     * stepper and the slider sound their own.
+     */
+    private void setAxis(String role, String name, GearAxis dim, float v, boolean pointer) {
+        Optional<Material.Located> c = choice(role);
+        if (c.isEmpty())
+            return;
+        GearAxis lim = dim.limit(c.get().id());
+        float next = lim.clamp(lim.min() + Math.round((v - lim.min()) / dim.grain()) * dim.grain());
+        float now = axisValue(role, name, partOf(role, c.get(), shapeOf(role), 1));
+        if (pointer) {
+            if (Math.abs(next - now) < dim.grain() * 0.01f)
+                return;
+            skin.cue(GuiSkin.Cue.SEAT, null, next >= now ? 1.1f : 0.9f);
+        }
+        change(() -> axisVals.put(role + ":" + name, next));
     }
 
     /** The material page's controls: the slot picker when the part has several, and the search box over the swatches. */
@@ -2445,11 +2484,13 @@ public final class BlueprintBoard {
                 clickNode(spineRows.get(row), false);
                 return true;
             }
-            if (button == 0 && handle != null && sel() != null && Math.abs(mx - handle[0]) <= 5 && Math.abs(my - handle[1]) <= 5) {
-                Map.Entry<String, GearAxis> axis = primaryAxis(sel());
-                if (axis != null) {
-                    dragAxis = axis.getKey();
-                    dragAcc = 0;
+            if (button == 0 && sel() != null && overCanvas(mx, my)) {
+                // A dimension line is taken before the picture is: grabbing it never turns the model (spinning is only set below).
+                DimLines.Line line = dims.at(mx, my);
+                if (line != null) {
+                    dragLine = line;
+                    grabX = mx - line.bx;
+                    grabY = my - line.by;
                     GuiSkin.play(skin.click(), 1.1f);
                     return true;
                 }
@@ -2483,6 +2524,7 @@ public final class BlueprintBoard {
             if (wd.visible && wd.active && wd.isMouseOver(mx, my) && wd.mouseClicked(mx, my, button)) {
                 if (searchBox != null)
                     searchBox.setFocused(wd == searchBox);
+                grabbed = wd; // the board's widgets are not the screen's children, so it carries a drag (a slider's) to the one taken
                 return true;
             }
         }
@@ -2492,16 +2534,15 @@ public final class BlueprintBoard {
     }
 
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
-        if (dragAxis != null && sel() != null) {
-            // five pixels of drag is one grain of the measure
-            dragAcc += (float) dx;
-            Map.Entry<String, GearAxis> axis = primaryAxis(sel());
-            while (axis != null && Math.abs(dragAcc) >= 5) {
-                int dir = dragAcc > 0 ? 1 : -1;
-                dragAcc -= dir * 5;
-                stepAxis(sel(), dragAxis, axis.getValue(), dir);
-                skin.cue(GuiSkin.Cue.SEAT, null, dir > 0 ? 1.1f : 0.9f);
-            }
+        if (grabbed != null)
+            return grabbed.mouseDragged(mx, my, button, dx, dy) || true;
+        if (dragLine != null) {
+            DimLines.Line line = dragLine;
+            for (DimLines.Line l : dims.lines())
+                if (l.role.equals(dragLine.role) && l.axis.equals(dragLine.axis))
+                    line = l;
+            if (sel() != null && sel().equals(line.role))
+                setAxis(line.role, line.axis, line.dim, DimLines.valueAt(line, mx, my, grabX, grabY), true);
             return true;
         }
         if (spinning) {
@@ -2529,7 +2570,11 @@ public final class BlueprintBoard {
 
     public boolean mouseReleased(double mx, double my, int button) {
         spinning = false;
-        dragAxis = null;
+        dragLine = null;
+        if (grabbed != null) {
+            grabbed.mouseReleased(mx, my, button);
+            grabbed = null;
+        }
         // A click on bare canvas, not a drag, puts the fan away.
         if (panning && !dragged && (fanFor != null || selected != null))
             change(() -> {
@@ -3056,7 +3101,6 @@ public final class BlueprintBoard {
         float goal = assembled ? 1f : 0f;
         asmEase = still ? goal : GuiStyle.ease(asmEase, goal, 0.16f);
         boolean item = asmEase > 0.5f;
-        handle = null;
         if (item && baked.isPresent()) {
             // the parts have closed up: the finished item turns on the sheet (drag to turn it by hand)
             if (!spinning)
@@ -3068,7 +3112,7 @@ public final class BlueprintBoard {
         } else
             asmLast = time;
         if (plan != null && !item)
-            drawPicture(g, time, still);
+            drawPicture(g, time, still, mx, my);
         // links, under the nodes, each by its own joint figure
         for (int i = 0; i < links.size() && !item && plan == null; i++) {
             Link l = links.get(i);
@@ -3124,22 +3168,6 @@ public final class BlueprintBoard {
         g.disableScissor();
     }
 
-    private String loggedMarks = "";
-
-    /** Calibration aid (only while run/blueprint_marks.json exists): where the model's unit axes and each mark land on screen, in GUI pixels. */
-    private void markLog(ExplodedPlan plan, java.util.function.Function<float[], float[]> proj) {
-        if (!net.minecraft.client.Minecraft.getInstance().gameDirectory.toPath().resolve("blueprint_marks.json").toFile().isFile())
-            return;
-        StringBuilder sb = new StringBuilder("marks ").append(plan.type);
-        for (float[] a : new float[][]{{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}})
-            sb.append(String.format(" P%s=(%.1f,%.1f)", java.util.Arrays.toString(a).replace(" ", ""), proj.apply(a)[0], proj.apply(a)[1]));
-        plan.spots.forEach((k, v) -> sb.append(String.format(" %s=(%.1f,%.1f)", k, proj.apply(v)[0], proj.apply(v)[1])));
-        if (!sb.toString().equals(loggedMarks)) {
-            loggedMarks = sb.toString();
-            Feedback.LOGGER.info(loggedMarks);
-        }
-    }
-
     /** Joint pins' screen places, last drawn, by link; null where a link's two parts have no marks. */
     private float[][] pinScreen = new float[0][];
 
@@ -3147,7 +3175,7 @@ public final class BlueprintBoard {
      * The callout drawing: the finished item big in the middle, a mark where each part is, a line from each mark to the part's box,
      * and a pin on each joint between two marked parts coloured by how near its limit it is.
      */
-    private void drawPicture(GuiGraphics g, float time, boolean still) {
+    private void drawPicture(GuiGraphics g, float time, boolean still, int mx, int my) {
         float cx = screenX(0), cy = screenY(0), side = PIC * 2 * zoom * spread();
         picBox = new float[]{cx - side / 2, cy - side / 2, side};
         spotScreen.clear();
@@ -3196,14 +3224,16 @@ public final class BlueprintBoard {
                     turning = false;
                 }
             }
-            GunPreview.drawStack(g, plan.stack, cx, cy, side * plan.scale, viewYaw, viewPitch, 200f);
-            var proj = GunPreview.projector(plan.stack, cx, cy, side * plan.scale, viewYaw, viewPitch);
-            if (proj != null) {
-                for (var e : plan.spots.entrySet())
-                    spotScreen.put(e.getKey(), proj.apply(e.getValue()));
-                markLog(plan, proj);
+            // The same draw the marks tool makes: the marks are read off the geometry this very draw puts on screen.
+            plan.draw(g, cx, cy, side, viewYaw, viewPitch);
+            for (String role : plan.trace.drawn())
+                spotScreen.put(role, plan.markOf(role));
+            if (reseat && plan.marked()) {
+                reseat = false;
+                reseatDue = true;
             }
         }
+        updateDims(g, cx, cy, side);
         g.pose().pushPose();
         g.pose().translate(0, 0, 400);
         int half = Math.round(NODE * zoom / 2);
@@ -3226,6 +3256,14 @@ public final class BlueprintBoard {
                     g.fill(Math.round(tx) - 1, Math.round(ty) - 1, Math.round(tx) + 2, Math.round(ty) + 2, skin.accent());
             }
         }
+        DimLines.Line hot = dragLine;
+        if (hot == null && !spinning && !panning && overCanvas(mx, my))
+            hot = dims.at(mx, my);
+        else if (hot != null)
+            for (DimLines.Line l : dims.lines())
+                if (l.role.equals(dragLine.role) && l.axis.equals(dragLine.axis))
+                    hot = l;
+        dims.draw(g, font, skin, hot);
         pinScreen = new float[links.size()][];
         for (int i = 0; i < links.size(); i++) {
             String[] pair = linkWorst[i];
@@ -3245,24 +3283,62 @@ public final class BlueprintBoard {
                 GuiStyle.ring(g, Math.round(px), Math.round(py), r + 2, 1, alpha(skin.warn(), 0x90));
         }
         g.pose().popPose();
+        if (reseatDue) {
+            reseatDue = false;
+            callouts();
+        }
     }
 
-    /** The part the picture shows under the pointer: the one owning the sprite texel (a flat picture), or the nearest mark (a model). */
+    /**
+     * The picked part's dimension lines for this frame ({@link DimLines}): one per axis that visibly moves the part, with their labels seated
+     * clear of the part boxes. Not while a part has no axes, nothing is picked or the picture is not on show.
+     */
+    private void updateDims(GuiGraphics g, float cx, float cy, float side) {
+        String role = sel();
+        GearType t = current();
+        if (role == null || t == null || plan == null) {
+            dims.update(g, t, plan, null, List.of(), null, null, null, cx, cy, side, viewYaw, viewPitch, true);
+            return;
+        }
+        Optional<Material.Located> mat = choice(role);
+        dims.update(g, t, plan, role, mat.isEmpty() ? List.of() : axesOf(role), this::designWithAxis, mat.map(Material.Located::id).orElse(null),
+                (name, dim) -> axisValue(role, name, partOf(role, mat.get(), shapeOf(role), 1)), cx, cy, side, viewYaw, viewPitch, false);
+        for (DimLines.Line l : dims.lines()) {
+            String unit = l.dim.unit().isEmpty() ? "" : " " + (I18n.exists("modular.feedback.unit." + l.dim.unit()) ? I18n.get("modular.feedback.unit." + l.dim.unit()) : l.dim.unit());
+            String figure = (l.dim.grain() < 1f ? String.format(java.util.Locale.ROOT, "%.2f", l.value) : String.valueOf(Math.round(l.value))) + unit;
+            l.label = I18n.get("modular.feedback.axis." + l.axis) + " " + figure;
+            l.shortLabel = figure;
+        }
+        int half = Math.round(NODE * zoom / 2);
+        List<int[]> avoid = new ArrayList<>();
+        for (Node n : nodes)
+            if (!n.ghost)
+                avoid.add(new int[]{screenX(n.x) - half - 2, screenY(n.y) - half - 2, 2 * half + 4, 2 * half + 14});
+        dims.placeLabels(font, avoid, new int[]{ox + canvas.x() + 1, oy + canvas.y() + 1, canvas.w() - 2, canvas.h() - 2});
+    }
+
+    /** The drawing with {@code axis} of {@code role} set to {@code value} and every other choice as it is, for the dimension lines' probes. */
+    private Optional<GearBuild> designWithAxis(String role, String axis, float value) {
+        String key = role + ":" + axis;
+        Float was = axisVals.get(key);
+        axisVals.put(key, value);
+        try {
+            return design(null, null, 0);
+        } finally {
+            if (was == null)
+                axisVals.remove(key);
+            else
+                axisVals.put(key, was);
+        }
+    }
+
+    /** The part the picture shows under the pointer: the one owning the sprite texel (a flat picture), or the part whose drawn geometry is frontmost under the pointer (a model). */
     private String imageRoleAt(double mx, double my) {
         if (plan == null || asmEase > 0.5f || picBox[2] <= 0)
             return null;
         if (plan.kind == ExplodedPlan.Kind.FLAT)
             return plan.roleAt((float) ((mx - picBox[0]) / picBox[2]), (float) ((my - picBox[1]) / picBox[2]));
-        String best = null;
-        double bd = 100;
-        for (var e : spotScreen.entrySet()) {
-            double d = (mx - e.getValue()[0]) * (mx - e.getValue()[0]) + (my - e.getValue()[1]) * (my - e.getValue()[1]);
-            if (d < bd) {
-                bd = d;
-                best = e.getKey();
-            }
-        }
-        return best;
+        return plan.partAt(mx, my);
     }
 
     private boolean overPicture(double mx, double my) {
@@ -3377,8 +3453,6 @@ public final class BlueprintBoard {
             g.renderOutline(sx - half - 2, sy - half - 2, 2 * half + 4, 2 * half + 4, skin.accent());
         else if (hot)
             g.renderOutline(sx - half - 1, sy - half - 1, 2 * half + 2, 2 * half + 2, skin.ink());
-        if (picked)
-            axisHandle(g, n.role, sx, sy, half);
         Float w = trace.get(n.role);
         if (w != null && w > 0.05f)
             g.renderOutline(sx - half - 3, sy - half - 3, 2 * half + 6, 2 * half + 6, alpha(skin.accent(), (int) (0x40 + 0xBF * w)));
@@ -3392,35 +3466,6 @@ public final class BlueprintBoard {
             g.drawString(font, "x", sx + half - 6, sy - half + 1, hot && hoverCorner ? skin.warn() : skin.dim(), false);
         if (zoom >= 0.7f || hot || picked)
             nodeLabel(g, roleName(n.role), sx, sy + half + 2, picked ? skin.accent() : skin.dim());
-    }
-
-    /** The axis a dimension line drags: the picked part's length, width or bore before any other, else its first. */
-    private Map.Entry<String, GearAxis> primaryAxis(String role) {
-        List<Map.Entry<String, GearAxis>> axes = axesOf(role);
-        for (String want : new String[]{"length", "width", "bore", "diameter", "thickness"})
-            for (Map.Entry<String, GearAxis> e : axes)
-                if (e.getKey().contains(want))
-                    return e;
-        return axes.isEmpty() ? null : axes.get(0);
-    }
-
-    /** A dimension line over the picked part with a handle that slides along it: dragging it sets the part's main measure, as its stepper does. */
-    private void axisHandle(GuiGraphics g, String role, int sx, int sy, int half) {
-        Map.Entry<String, GearAxis> axis = primaryAxis(role);
-        if (axis == null || choice(role).isEmpty())
-            return;
-        GearAxis dim = axis.getValue();
-        float v = axisValue(role, axis.getKey(), partOf(role, choice(role).get(), shapeOf(role), 1));
-        float frac = dim.max() > dim.min() ? Mth.clamp((v - dim.min()) / (dim.max() - dim.min()), 0f, 1f) : 0.5f;
-        int y = sy - half - 7, x0 = sx - half, x1 = sx + half;
-        int colour = alpha(skin.accent(), 0xD0);
-        g.fill(x0, y, x1 + 1, y + 1, colour);
-        g.fill(x0, y - 2, x0 + 1, y + 3, colour);
-        g.fill(x1, y - 2, x1 + 1, y + 3, colour);
-        int hx = x0 + Math.round(frac * (x1 - x0));
-        boolean hot = axis.getKey().equals(dragAxis);
-        g.fill(hx - 2, y - 3, hx + 3, y + 4, hot ? skin.ink() : skin.accent());
-        handle = new int[]{hx, y, 5};
     }
 
     /** Role name under a node, shrunk to fit the node pitch so neighbours' labels never overlap. */

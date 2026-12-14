@@ -29,12 +29,18 @@
     "id": "feedback:blade",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:blade",
+        "variant": "tapered",
         "materials": {
           "body": "feedback:misery"
         },
         "form": "ingot",
-        "count": 1
+        "count": 2,
+        "axes": {
+          "length": 105,
+          "width": 2.5,
+          "thickness": 3
+        }
       }
     }
   },

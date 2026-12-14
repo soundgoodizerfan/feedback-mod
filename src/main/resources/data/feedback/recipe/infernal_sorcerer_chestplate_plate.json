@@ -27,12 +27,17 @@
     "id": "feedback:chestplate_plate",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:chestplate_plate",
+        "variant": "robe",
         "materials": {
-          "body": "feedback:infernal_sorcerer"
+          "main": "feedback:infernal_sorcerer"
         },
-        "form": "ingot",
-        "count": 1
+        "form": "string",
+        "count": 8,
+        "axes": {
+          "width": 44,
+          "torso_length": 62
+        }
       }
     }
   },

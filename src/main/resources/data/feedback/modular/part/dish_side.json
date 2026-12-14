@@ -11,7 +11,8 @@
       ],
       "needs": [
         "vegetal"
-      ]
+      ],
+      "default_material": "feedback:carrot"
     }
   },
   "stock_fills": {

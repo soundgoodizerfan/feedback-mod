@@ -195,7 +195,9 @@ Tells you what an alloy is made of and which metals an ore bears.
 feedback:spectrometer
 ```
 
-Carry it anywhere in your inventory. The tooltip of an alloy gains a line listing its constituents and their shares, like *"Spectrometer: Makeup: Copper 90%, Tin 10%"*. The tooltip of an ore lists the metals it bears and how much of each. Shares are told to the nearest 5%. With the Thaumaturge mod, a further line lists the aspects of the sample you have already discovered; see [Thaumaturge](Mod_Thaumaturge.md#spectrometer-and-aspects).
+Carry it anywhere in your inventory. The tooltip of an alloy gains a line listing its constituents and their shares, like *"Spectrometer: Makeup: Copper 90%, Tin 10%"*. The tooltip of an ore lists the metals it bears and how much of each. Shares are told to the nearest 5%.
+
+Right-click a block, or a station's piece, with it in hand to read what it is made of on the card. [Sneak-right-click a block face to mount it](#mounting-an-instrument).
 
 ## Impact Pendulum
 
@@ -399,6 +401,8 @@ feedback:flux_meter
 
 Listens for [radiation](Radiation.md). Hold it and it clicks: a few clicks a second with nothing near, more the stronger the field. It reads the field at you **before** your armor reduces it.
 
+A plain right-click with it in hand takes one reading of the field where you stand, on the card. Sneak-right-click a block face to [mount](#mounting-an-instrument) it.
+
 ```recipe
 feedback:geiger_counter
 ```
@@ -464,8 +468,6 @@ feedback:survey_meter
 Right-click. It lists up to four kinds of ore within 16 blocks, each with a rough block count and which way most of it lies. It then needs a couple of seconds before the next reading. The count is rounded to the nearest 8 and wobbles a little each time, so a thin vein may read as nothing and a large one varies between readings.
 
 An **oil basin** reads as a line of its own, from how close the nearest basin's circle comes, with a bearing towards its center. Same rounding, same wobble. A **soul oil basin** in the Nether reads the same way. See [Oil](Oil.md#finding-a-basin) and [Soul oil basins](Oil.md#soul-oil-basins).
-
-With [Thaumaturge](Mod_Thaumaturge.md) installed, the Survey Meter adds a line, **Field anomaly, no ore**, with a bearing towards a chunk within 16 blocks whose vis stands well above its base. It shows only some of the time at the margin.
 
 With [Xaero's Minimap](Mod_Xaeros_Minimap.md) installed, each reading also pins itself to the map.
 
@@ -533,7 +535,7 @@ An arrow marks every force on the vehicle, starting where it acts and colored by
 - **Center of mass** marks the vehicle's center of mass.
 - **Whole assembly** draws every body joined to this one by hinges and joints, and adds their forces.
 
-The [Computer](Electric_Controller.md#built-in-apps)'s **Diagram** app shows the same page for a Flight Sensor linked to the Computer.
+The [Computer](Electric_Controller.md#built-in-blobs)'s **Diagram** blob shows the same page for a Flight Sensor mounted on the Computer or joined to it by a Data Connector.
 
 ## Fitting a circuit
 

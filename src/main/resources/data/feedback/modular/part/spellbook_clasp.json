@@ -14,7 +14,8 @@
       ],
       "needs": [
         "trim"
-      ]
+      ],
+      "default_material": "feedback:brass"
     }
   }
 }

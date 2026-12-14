@@ -188,6 +188,50 @@ An essentia that leans toward Thelema [holds experience](Experience.md#materials
 | 30 | Auram, Cognitio, Desiderium, Humanus |
 | 40 | Praecantatio |
 
+## Brewing
+
+Each essentia crystal is an ingredient in the [Brewing Stand](Brewing_Stand.md#making-a-potion). It walks a straight line of reach 0.5 toward the node of the effect it stands for, tastes of the effect family it points toward and colors the brew like the crystal. Mercury, which includes Thaumaturge's quicksilver, steers as a toxin. The heading is in degrees.
+
+| Essentia | Heading | Effect |
+|---|---|---|
+| Aer | 155 | slow falling |
+| Alienis | 192 | invisibility |
+| Alkimia | 146 | quench |
+| Aqua | 270 | water breathing |
+| Auram | 330 | glowing |
+| Aversio | 219 | antivenom |
+| Bestia | 95 | strength |
+| Cognitio | 178 | assay |
+| Desiderium | 105 | adrenaline |
+| Exanimis | 214 | weakness |
+| Fabrico | 71 | second wind |
+| Gelum | 207 | frost |
+| Herba | 8 | green thumb |
+| Humanus | 4 | health boost |
+| Ignis | 348 | fire |
+| Instrumentum | 121 | haste |
+| Lux | 79 | night vision |
+| Machina | 315 | static ground |
+| Metallum | 323 | resistance |
+| Mortuus | 243 | wither |
+| Motus | 51 | speed |
+| Ordo | 271 | steady hand |
+| Perditio | 230 | poison |
+| Permutatio | 231 | nausea |
+| Potentia | 121 | explosion |
+| Praecantatio | 302 | heat ward |
+| Praemunio | 252 | radiation ward |
+| Sensus | 191 | fine palate |
+| Spiritus | 27 | levitation |
+| Tenebrae | 199 | blindness |
+| Terra | 300 | stoneskin |
+| Vacuos | 32 | slipstream |
+| Victus | 18 | regeneration |
+| Vinculum | 338 | thornskin |
+| Vitium | 230 | poison |
+| Vitreus | 330 | glowing |
+| Volatus | 52 | springheel |
+
 ## Foods
 
 A Feedback [food](Food.md) carries Victus (life), with Herba (plant) for plant foods or Bestia (beast) for animal foods, plus an aspect for what it does to the eater:

@@ -10,7 +10,8 @@
       ],
       "needs": [
         "propellant"
-      ]
+      ],
+      "default_material": "feedback:gunpowder"
     }
   },
   "stock_fills": {

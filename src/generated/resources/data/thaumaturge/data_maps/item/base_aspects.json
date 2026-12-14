@@ -28142,6 +28142,16 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:helmet_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:hematite_calcine": [
       {
         "amount": 7,

@@ -15,7 +15,8 @@
       ],
       "needs": [
         "strength>=fair"
-      ]
+      ],
+      "default_material": "feedback:oak"
     }
   },
   "variants": [

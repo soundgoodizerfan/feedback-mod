@@ -18,7 +18,7 @@ import net.minecraft.world.item.Item;
  * unlocks nothing; it buys significant figures (roadmap O5: a part cut to a tolerance the shop could not hold, because it can finally be
  * read).
  */
-public class InterferometerItem extends Item implements Mountable {
+public class InterferometerItem extends io.github.soundgoodizerfan.feedback.fitting.mount.MountedInstrumentItem {
 
     public InterferometerItem(Properties properties) {
         super(properties);

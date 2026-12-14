@@ -11,7 +11,8 @@
       ],
       "needs": [
         "heat_conduction<=poor"
-      ]
+      ],
+      "default_material": "feedback:glass"
     }
   },
   "stock_fills": {

@@ -67,11 +67,6 @@ public class ModularArmor extends net.minecraft.world.item.ArmorItem implements 
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        ModularStacks.tick(stack, level);
-    }
-
-    @Override
     public int getEnchantmentValue(ItemStack stack) {
         return 1;
     }

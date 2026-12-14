@@ -74,7 +74,7 @@ public final class VillageEconomy {
         return m instanceof Villager v ? v.getVillagerData().getLevel() : 1;
     }
 
-    static long today(AbstractVillager m) {
+    public static long today(AbstractVillager m) {
         return m.level().getGameTime() / VillageTuning.DAY_TICKS;
     }
 
@@ -185,7 +185,7 @@ public final class VillageEconomy {
     }
 
     /** Indices into the buys table of what this merchant wants today: four to six lines of the shared and profession pools. */
-    static List<Integer> wants(AbstractVillager m, long day) {
+    public static List<Integer> wants(AbstractVillager m, long day) {
         ResourceLocation prof = profession(m);
         List<Want> all = BuysTable.get().entries();
         List<Integer> pool = new ArrayList<>();

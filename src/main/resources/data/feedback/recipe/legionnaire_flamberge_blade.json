@@ -26,12 +26,18 @@
     "id": "feedback:blade",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:blade",
+        "variant": "serrated",
         "materials": {
           "body": "feedback:legionnaire_flamberge"
         },
         "form": "ingot",
-        "count": 1
+        "count": 2,
+        "axes": {
+          "length": 110,
+          "width": 5,
+          "thickness": 5
+        }
       }
     }
   },

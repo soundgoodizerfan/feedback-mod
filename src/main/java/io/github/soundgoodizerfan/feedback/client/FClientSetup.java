@@ -231,6 +231,7 @@ public class FClientSetup {
         ThermalOverlay.register(event);
         StoredHud.register(event);
         SizeUpHud.register(event);
+        io.github.soundgoodizerfan.feedback.client.hud.CombatDebugHud.register(event);
         io.github.soundgoodizerfan.feedback.client.hud.MarkHud.register(event);
     }
 

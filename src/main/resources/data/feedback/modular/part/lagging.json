@@ -13,7 +13,8 @@
       ],
       "needs": [
         "insulating"
-      ]
+      ],
+      "default_material": "feedback:wool"
     }
   },
   "stock_fills": {

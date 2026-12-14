@@ -23,12 +23,18 @@
     "id": "feedback:blade",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:blade",
+        "variant": "standard",
         "materials": {
           "body": "feedback:candy_cane_sword"
         },
         "form": "ingot",
-        "count": 1
+        "count": 2,
+        "axes": {
+          "length": 90,
+          "width": 4,
+          "thickness": 5
+        }
       }
     }
   },

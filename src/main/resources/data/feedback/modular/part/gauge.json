@@ -11,7 +11,8 @@
       ],
       "needs": [
         "transparent"
-      ]
+      ],
+      "default_material": "feedback:quartz_glass"
     }
   },
   "stock_fills": {

@@ -15,7 +15,8 @@
       ],
       "needs": [
         "hard_edge"
-      ]
+      ],
+      "default_material": "feedback:hardened_steel"
     }
   },
   "variants": [

@@ -172,10 +172,9 @@ final class ScreenTask implements DevTask {
             return;
         }
         if (!opened && "marks".equals(shot.get("task"))) {
-            // Not a block: a type's blueprint marks over its model (scripts/devtool.sh marks type=<id> [parts=all|a,b] [yaw=..] [pitch=..]).
+            // Not a block: a type's blueprint marks over its model (scripts/devtool.sh marks type=<id> [parts=all|a,b] [variants=socket:variant,..] [axes=socket.axis:value,..] [seed=N] [yaw=..] [pitch=..]).
             opened = true;
-            mc.setScreen(io.github.soundgoodizerfan.feedback.client.bench.MarksShot.of(shot.get("type"), shot.getOrDefault("parts", ""),
-                    shot.containsKey("yaw") ? Float.parseFloat(shot.get("yaw")) : Float.NaN, shot.containsKey("pitch") ? Float.parseFloat(shot.get("pitch")) : Float.NaN));
+            mc.setScreen(io.github.soundgoodizerfan.feedback.client.bench.MarksShot.of(shot));
             return;
         }
         if (!opened && "feedback:preferred_configs".equals(shot.get("task"))) {

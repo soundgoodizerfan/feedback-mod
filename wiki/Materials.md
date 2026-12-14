@@ -116,7 +116,7 @@ Every material stands somewhere on each of the seven [attunement element](Enchan
 
 The lean sets the **capacity** the material holds on each side of the pair, and its **grain** for a side: how readily that side's magic changes the material. In the middle both sides hold **25**. A lean adds up to **30** to the side it points to, to at most **55**, and takes the other side down in proportion, to **0** at a full lean. A part holds what its material holds. Copper has grain for Fulgur because it already conducts. See [Grain](Enchanting_Table.md#grain) for what it does to an attunement. A bullet's capacity also sets what a [spell gun](Spell_Guns.md#the-bullet) can cast.
 
-JEI's **Magic Figures** tab has a card for each material with a bar for each pair, split where the material leans. Hovering a bar reads the lean and what each side holds. Under the bars are the material's [mana capacity and flow](#mana-capacity-and-flow) and, with [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) installed, the **best spell school**: the school its capacities favor, or *none* if no school's side holds more than 25.
+JEI's **Magic Figures** tab has a card for each material with a bar for each pair, split where the material leans. Hovering a bar reads the lean and what each side holds. 
 
 Capacities of common materials, written side / mirror side:
 
@@ -196,7 +196,7 @@ A material that is **null** for an element holds 0 of both its sides, so every l
 | Element / mirror side | Null materials |
 |---|---|
 | Ember / Stasis | quartz, certus quartz, fluix, inert blaze |
-| Brine / Oleum | glass, mirrored glass, Vitreus essentia |
+| Brine / Oleum | glass, mirrored glass |
 | Loam / Plastos | obsidian |
 | Zephyr / Desmos | lead |
 | Fulgur / Obex | argon |
@@ -204,21 +204,6 @@ A material that is **null** for an element holds 0 of both its sides, so every l
 | Moros / Thelema | diamond, mana diamond, graphite, coal, charcoal, arcane charcoal, umbral spirit |
 
 Malignant pewter and null slate are null on all seven pairs.
-
-## Mana capacity and flow
-
-With [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) gear, a material also has a **mana capacity** and a **mana flow**. Both are **10** for a material in the middle of every pair and rise with its average [lean](#attunement-capacity) over the seven pairs, up to **50** for a full lean on all of them. A null pair counts as the middle. These materials have set figures:
-
-| Material | From | Mana capacity | Mana flow |
-| --- | --- | --- | --- |
-| Source Gem | [Ars Nouveau](Mod_Ars_Nouveau.md) | 45 | 24 |
-| Arcane | [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md#materials) | 40 | 36 |
-| Mithril | Iron's Spells | 38 | 45 |
-| Bloody Vellum | Iron's Spells | 36 | 22 |
-| Thaumium | [Thaumaturge](Mod_Thaumaturge.md#thaumium) | 35 | 30 |
-| Arcane Cloth | Iron's Spells | 30 | 28 |
-
-Mana capacity sets the mana a [Spellbook](Spellbook.md#covers) cover stores. Mana flow sets what a [spellbook clasp](Spellbook.md#optional-parts) does for mana regeneration and a [staff rod](Staff.md#casting) for spell cooldowns.
 
 ## Neutrons
 
@@ -245,5 +230,3 @@ Dust reacts and melts faster than a lump or ingot of the same material. A finer 
 JEI's **Material** tabs show a material's figures, one card per material in each tab where it has a figure that matters. *Mechanical*: hardness, toughness, yield strength, density, friction, abrasiveness, ductility, permeability, crush energy and whether it hardens. *Thermal*: melting and boiling point, anneal temperature, service temperature, shock limit, thermal conductivity, cooling rate, specific heat, latent heats and expansion (a melting or boiling point a wood or food would never reach is left off). *Chemical*: kind, oxidation, flame, flash and ignition temperatures, corrosion resistance, pH, toxicity, corrosivity, shear thickening, burn time, oxygen share, XP figures, and for foods moisture, fat, fiber, germs and toxin in Qu with compounds and perks. *Electrical*: electrical conductivity and insulation. Most figures are bars with ticks for vanilla materials (oak, stone, iron, diamond) or, for heat, a campfire and lava, with the number and unit beside them; hovering a bar, tick, unit or plain row says what it means. Attunement and mana figures are on the separate [**Magic Figures** card](#attunement-capacity). A material that skins gas cells also shows its permeability.
 
 Some materials also carry a **[perk](Material_Perks.md)**: what they do to whatever a weapon made of them hits.
-
-With the Thaumaturge mod installed, material items also carry aspects; see [Thaumaturge](Mod_Thaumaturge.md).
