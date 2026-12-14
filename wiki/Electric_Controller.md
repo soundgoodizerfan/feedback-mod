@@ -132,6 +132,7 @@ Each app disk is researched at the [Research Table](Research_Table.md#apps): a b
 | Redstone | Calculator App Disk |
 | Redstone Lamp | Power App Disk |
 | Note Block | Arcade App Disk |
+| Stone Button | Cabinet App Disk |
 | Paper | Blueprint App Disk |
 | Ender Pearl or Synthetic Pearl | Network App Disk |
 | Lectern | Desktop App Disk (and the KOBALD, KED Plaster, Honeycrisp and Portholez EXP Desktops, the [Viz and Edmac editors](Stash.md#editor-disks-viz-and-edmac) and the file managers) |
@@ -157,6 +158,7 @@ A Computer with power shows sensors linked straight to it (made with the [Data C
 - **Calculator**: handles + - * / ^ and brackets, from the buttons or the keyboard. Enter or = evaluates, and `ans` recalls the last result.
 - **Power**: whether the Computer is powered, the band of its line, its current and what it wants (read to the precision of the instrument you carry), the band it is rated for, a bar showing how much of a rated packet arrives, and a half-minute trace of the packet.
 - **Arcade**: Snake (arrows or WASD, space to start) and Minesweeper (click to dig, right-click to flag; 14 mines on a 14x8 field). The best Snake length and the fastest cleared field are kept on the block.
+- **Cabinet**: Pong and Breakout. In Pong you play a machine paddle: drag or click, or use arrows or WASD, to move your paddle, and space serves. The score is the longest rally. In Breakout, drag the mouse or use the arrows to move the paddle and clear all 40 bricks. The best rally and the most bricks cleared are kept on the block. It is a variant of the Arcade: only one of the two runs, and the Arcade runs when both disks are installed.
 - **Blueprint**: the [Blueprint Table](Blueprint_Table.md)'s drafting board in a window, in the desktop's colors: draw designs from the types, pick parts, materials and shapes, read the predicted figures, compare and pin up to three drafts. The type selector, edge selector and search stay with the window, and the board takes the window's size, showing more types when the window is wide. It cannot print onto paper and has no sample slot. The window scrolls with Ctrl plus the wheel, or by dragging the strip down its right edge.
 - **Network**: the Computer's [Endernet Upgrade](Endernet_Upgrade.md) and its [channel and address](Endernet_Upgrade.md#channel-and-address). It needs the Network App Disk in a bay and a fitted upgrade; without an upgrade the window says so. It has four tabs.
   - **Pair**: the pair (a short tail of its id), its state (*carrying*, *far end away* or *not powered*), the far end's distance and compass side, and the count of channels the Computer's circuit can separate ([Resonator](Resonator.md)). Below, a list of what is linked to the far [Data Port](Data_Port.md), each row with its kind (machine, computer, robot or port) and, for something that switches, its state (on or off) and a **Flip** button that toggles it. The list refreshes about once a second and scrolls. Flip works only while the pair is carrying.
