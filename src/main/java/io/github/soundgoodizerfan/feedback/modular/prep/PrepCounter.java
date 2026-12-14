@@ -254,6 +254,8 @@ public final class PrepCounter {
             return false;
         ItemStack in = cell(cell);
         int n = Math.min(in.getCount(), inventoryRoom(player, in));
+        if (n < in.getCount())
+            HudReadoutPayload.send(player, Component.translatable(n <= 0 ? "gui.feedback.prep_counter.no_room.inventory" : "gui.feedback.prep_counter.no_room.part"), 60);
         if (n <= 0)
             return false;
         ItemStack out = in.copyWithCount(n);
@@ -468,7 +470,7 @@ public final class PrepCounter {
                 return false;
             table.setItem(PartBenchBlockEntity.PLAN, ItemStack.EMPTY);
             put(on, done);
-            said = PartBenchMenu.pourName(strength);
+            said = PartBenchMenu.finishName(mode, strength);
         }
         // A piece on the board keeps its word until it leaves the board (see word); the centre's is said now, as it always was.
         if (on == CENTRE)

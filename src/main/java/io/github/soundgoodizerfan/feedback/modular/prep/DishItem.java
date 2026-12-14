@@ -92,7 +92,10 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
         String finishSocket = type == null ? null : DishBake.finish(type);
         GearBuild.Fill finish = finishSocket == null ? null : design.fill(finishSocket);
         if (finish != null)
-            tooltip.add(PartBenchMenu.pourName(finish.state("pour", ModularTuning.POUR_AUTOMATION)).withStyle(ChatFormatting.GRAY));
+        {
+            io.github.soundgoodizerfan.feedback.process.Material what = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().get(finish.material());
+            tooltip.add(PartBenchMenu.finishName(what == null ? PrepWork.POUR : PrepWork.mode(what), finish.state("pour", ModularTuning.POUR_AUTOMATION)).withStyle(ChatFormatting.GRAY));
+        }
         DishFigures figures = stack.get(FDataComponents.DISH_FIGURES.get());
         if (figures == null)
             return;

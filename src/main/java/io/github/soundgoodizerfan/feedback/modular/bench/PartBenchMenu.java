@@ -1211,8 +1211,10 @@ public class PartBenchMenu extends AbstractContainerMenu {
             used = box.count();
         int left = list.get(0).getCount() - used;
         ItemStack owed = left > 0 ? list.get(0).copyWithCount(left) : ItemStack.EMPTY;
-        if (!owed.isEmpty() && !counter.canGiveBack(server, owed))
+        if (!owed.isEmpty() && !counter.canGiveBack(server, owed)) {
+            tell(server, "no_room.serve");
             return false;
+        }
         clear(PartBenchBlockEntity.ASSEMBLY, ModularAssembly.DISH_SLOTS);
         table.setItem(PartBenchBlockEntity.TOOL, match.get().tool());
         if (!owed.isEmpty())
@@ -1410,7 +1412,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 int s = arg / 8, cell = arg % 8;
                 if (s < inv() || s >= slots.size() || cell != PrepCounter.ANYWHERE && !PrepCounter.isCell(cell))
                     return false;
-                return counter.lay(server, slots.get(s), cell, group == 0 ? Integer.MAX_VALUE : 1);
+                ItemStack held = slots.get(s).getItem();
+                boolean laid = counter.lay(server, slots.get(s), cell, group == 0 ? Integer.MAX_VALUE : 1);
+                if (!laid && cell == PrepCounter.ANYWHERE && PrepCounter.laysDown(level, held) && counter.boardRoom(held) <= 0)
+                    tell(server, "no_room.board");
+                return laid;
             }
             case 2 -> {
                 return counter.returnCell(server, arg);
@@ -1541,14 +1547,23 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return true;
     }
 
+    /** Say why a counter move did not happen, in the counter's status line ({@code gui.feedback.prep_counter.<key>}). */
+    private static void tell(ServerPlayer server, String key) {
+        io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("gui.feedback.prep_counter." + key), 60);
+    }
+
     /** A plated food back: onto the board (a matching cell, then an empty one), else into the inventory, else it stays on the plate. */
     private boolean takeBack(ServerPlayer server, int k) {
         Level level = server.level();
         if (k < 0 || k >= ModularAssembly.DISH_SLOTS)
             return false;
         ItemStack back = table.getItem(asmIndex(k));
-        if (back.isEmpty() || !counter.giveBack(server, back, true))
+        if (back.isEmpty())
             return false;
+        if (!counter.giveBack(server, back, true)) {
+            tell(server, "no_room.take_back");
+            return false;
+        }
         table.setItem(asmIndex(k), ItemStack.EMPTY);
         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 1.2f);
         return true;
@@ -1580,6 +1595,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
             pick.set(-1);
             forging = -1;
             refresh(false);
+            if (!made.isEmpty())
+                tell(server, "no_room.shape");
             return false;
         }
         io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: shape {} made {} (knead kept: {}, spent {})", n, made,
@@ -1601,6 +1618,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
     public static net.minecraft.network.chat.MutableComponent cutName(FoodCut cut) {
         return Component.translatable("prep.feedback.cut", Component.translatable("prep.feedback.cut.level." + cut.level()),
                 Component.translatable("prep.feedback.cut.grade." + cut.grade()));
+    }
+
+    /** The word for a finish of {@code mode} ({@link PrepWork#mode}) and strength: a pour, a dusting or a laying. */
+    public static net.minecraft.network.chat.MutableComponent finishName(int mode, float strength) {
+        return Component.translatable("prep.feedback." + (mode == PrepWork.SHAKE ? "shake" : mode == PrepWork.PLACE ? "place" : "pour") + "." + PrepWork.pourClass(strength));
     }
 
     /** "Light pour": a pour strength in words. Shared with the food's tooltip. */

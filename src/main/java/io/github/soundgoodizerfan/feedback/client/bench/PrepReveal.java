@@ -39,8 +39,11 @@ final class PrepReveal {
     private enum Phase { CLOTH, WORDS, DONE }
 
     private Phase phase = Phase.DONE;
-    private int tier, judge, held, ticks;
-    private final List<Component> words = new ArrayList<>();
+    private int tier, judge, ticks, lampTicks, page, pages = 1;
+    private boolean burstDue;
+    private final SceneFx fx = new SceneFx();
+    /** What each worked piece said: its name (null when the dish is the subject and the sheet names it) and its word. */
+    private final List<Component[]> words = new ArrayList<>();
     private SimpleSoundInstance music;
 
     /** Whether this snapshot has anything worked in it, so a reveal is worth playing. */
@@ -53,6 +56,11 @@ final class PrepReveal {
 
     boolean active() {
         return phase != Phase.DONE;
+    }
+
+    /** Whether the cloth is still over the dish: nothing that names it may show yet. */
+    boolean covered() {
+        return phase == Phase.CLOTH;
     }
 
     /** How the work went, 0 best to 2 worst: the worst of every worked piece's cut and knead. */
@@ -75,7 +83,7 @@ final class PrepReveal {
         for (ItemStack s : plated) {
             Component word = PrepCounter.word(s);
             if (word != null)
-                words.add(Component.empty().append(s.getHoverName()).append(": ").append(word));
+                words.add(new Component[] { s.getHoverName(), word });
         }
         if (words.isEmpty())
             return;
@@ -87,7 +95,7 @@ final class PrepReveal {
     void startPour(int pourClass, Component word) {
         stop();
         words.clear();
-        words.add(word);
+        words.add(new Component[] { null, word });
         begin(Math.min(pourClass, 2), PrepWork.JUDGE_TICKS[pourClass]);
         Feedback.LOGGER.debug("prep counter: finish reveal starts, class {}, tier {}", pourClass, tier);
     }
@@ -106,18 +114,33 @@ final class PrepReveal {
         if (phase == Phase.DONE)
             return;
         ticks++;
+        if (phase == Phase.WORDS) {
+            lampTicks++;
+            fx.tick();
+        }
         if (phase == Phase.CLOTH && --judge <= 0)
             lift();
-        else if (phase == Phase.WORDS && --held <= 0)
-            end();
+        else if (phase == Phase.WORDS && ticks > HOLD)
+            nextPage();
     }
 
     /** The cloth comes off: the fanfare, and the words begin. */
     private void lift() {
         stopMusic();
         phase = Phase.WORDS;
-        held = HOLD + words.size() * 12;
+        page = 0;
+        pages = 1;
         ticks = 0;
+        lampTicks = 0;
+        burstDue = tier == 0;
+        fx.clear();
+        // What the old cut said when the cloth came off, by how it went: a good one chimes (above), a middling one sets down, a ragged one thuds.
+        if (tier == 1)
+            GuiSkin.play(SoundEvents.WOOD_PLACE, 1.1f);
+        else if (tier == 2) {
+            GuiSkin.play(SoundEvents.WOOD_PLACE, 0.6f);
+            GuiSkin.play(SoundEvents.SLIME_BLOCK_FALL, 0.7f);
+        }
         GuiSkin.play(tier == 2 ? FSounds.COOKING_FANFARE_FAIL.get() : FSounds.COOKING_FANFARE_SUCCESS.get(), 1f);
         if (tier == 0)
             GuiSkin.play(SoundEvents.AMETHYST_BLOCK_CHIME, 1.4f);
@@ -128,6 +151,15 @@ final class PrepReveal {
         if (phase == Phase.CLOTH)
             lift();
         else if (phase == Phase.WORDS)
+            nextPage();
+    }
+
+    /** The next page of words, or the end after the last. */
+    private void nextPage() {
+        if (page + 1 < pages) {
+            page++;
+            ticks = 0;
+        } else
             end();
     }
 
@@ -140,6 +172,7 @@ final class PrepReveal {
         if (phase != Phase.DONE)
             Feedback.LOGGER.debug("prep counter: reveal stops");
         stopMusic();
+        fx.clear();
         phase = Phase.DONE;
     }
 
@@ -150,7 +183,7 @@ final class PrepReveal {
     }
 
     /** Draw over the container zone {@code (x, y, w, h)}: the cloth, then the words. */
-    void draw(GuiGraphics g, GuiSkin skin, Font font, int x, int y, int w, int h, float partial) {
+    void draw(GuiGraphics g, GuiSkin skin, Font font, int x, int y, int w, int h, float partial, int sx, int sy, int sw, int sh) {
         if (phase == Phase.DONE)
             return;
         boolean calm = ClientSettings.reduceMotion();
@@ -163,20 +196,68 @@ final class PrepReveal {
             g.drawString(font, wait, x + (w - tw) / 2 + bulge, y + h / 2 - 4, PrepCounterScreen.WOOD_INK, false);
             return;
         }
-        // The cloth whips off upward, then the words come in one by one.
-        int lift = calm ? h : Math.min(h, Math.round((ticks + partial) / LIFT * h));
+        // The cloth whips off upward, then the words come in line by line, a page at a time when they do not all fit.
+        int lift = calm || page > 0 ? h : Math.min(h, Math.round((ticks + partial) / LIFT * h));
         skin.inset(g, x, y, w, h);
-        int shown = Math.min(words.size(), (int) ((ticks + partial) / 8f) + 1);
-        int ly = y + 8;
-        for (int i = 0; i < shown; i++) {
-            Component word = words.get(i);
-            String text = font.width(word) <= w - 10 ? null : font.plainSubstrByWidth(word.getString(), w - 10 - font.width("...")) + "...";
-            g.drawString(font, text == null ? word : Component.literal(text), x + 5, ly, tier == 2 ? skin.warn() : skin.accent(), false);
-            ly += 10;
+        if (!calm)
+            lamp(g, x, y, w, h, sx, sy, sw, sh, partial);
+        if (burstDue) {
+            burstDue = false;
+            fx.burst(x + w / 2f, y + 24, 14, 2.4f, -Mth.HALF_PI, Mth.PI, 0.08f, 26, 2, 0xFFF0A0);
+        }
+        int wordColour = tier == 2 ? skin.warn() : skin.accent();
+        int cap = Math.max(1, (h - 8 - 14) / 10);
+        List<List<Object[]>> book = new ArrayList<>();
+        List<Object[]> cur = new ArrayList<>();
+        for (Component[] entry : words) {
+            List<Object[]> lines = new ArrayList<>();
+            if (entry[0] != null)
+                for (net.minecraft.util.FormattedCharSequence l : font.split(entry[0], w - 10))
+                    lines.add(new Object[] { l, skin.dim() });
+            for (net.minecraft.util.FormattedCharSequence l : font.split(entry[1], w - 10))
+                lines.add(new Object[] { l, wordColour });
+            if (!cur.isEmpty() && cur.size() + lines.size() > cap) {
+                book.add(cur);
+                cur = new ArrayList<>();
+            }
+            while (lines.size() > cap) {
+                book.add(new ArrayList<>(lines.subList(0, cap)));
+                lines = new ArrayList<>(lines.subList(cap, lines.size()));
+            }
+            cur.addAll(lines);
+        }
+        if (!cur.isEmpty())
+            book.add(cur);
+        pages = Math.max(1, book.size());
+        if (!book.isEmpty()) {
+            List<Object[]> shownPage = book.get(Math.min(page, book.size() - 1));
+            int shown = Math.min(shownPage.size(), (int) ((ticks + partial) / 4f) + 1);
+            for (int i = 0; i < shown; i++)
+                g.drawString(font, (net.minecraft.util.FormattedCharSequence) shownPage.get(i)[0], x + 5, y + 8 + i * 10, (Integer) shownPage.get(i)[1], false);
         }
         g.drawString(font, Component.translatable("gui.feedback.prep_counter.reveal.skip"), x + 5, y + h - 11, skin.dim(), false);
+        if (pages > 1) {
+            String n = (page + 1) + "/" + pages;
+            g.drawString(font, n, x + w - 5 - font.width(n), y + h - 11, skin.dim(), false);
+        }
+        fx.draw(g, partial);
         if (lift < h)
             cloth(g, x, y, w, h, lift);
+    }
+
+    /**
+     * The lamp: with the cloth off the room dims to one light over the dish, warm and steady for a good result, a flickering weak one for a bad
+     * one ({@code (sx, sy, sw, sh)} is the counter's scene, which dims around the zone {@code (x, y, w, h)}). Off under reduced motion.
+     */
+    private void lamp(GuiGraphics g, int x, int y, int w, int h, int sx, int sy, int sw, int sh, float partial) {
+        float ease = Mth.clamp((lampTicks + partial) / 8f, 0f, 1f);
+        float lamp = tier == 2 ? 0.45f + 0.25f * Mth.sin((lampTicks + partial) * 1.7f) : tier == 0 ? 1f : 0.75f;
+        int dark = (int) (0x70 * ease) << 24;
+        g.fill(sx, sy, sx + sw, y, dark);
+        g.fill(sx, y + h, sx + sw, sy + sh, dark);
+        g.fill(sx, y, x, y + h, dark);
+        g.fill(x + w, y, sx + sw, y + h, dark);
+        g.fillGradient(x, y, x + w, y + h / 2, (int) (0x38 * ease * lamp) << 24 | 0xFFD890, 0x00FFD890);
     }
 
     /** The cloth over the zone {@code (x, y, w, h)}, moved up by {@code lift} (clipped to the zone). */

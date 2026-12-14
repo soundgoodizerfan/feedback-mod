@@ -287,6 +287,11 @@ final class ScreenTask implements DevTask {
                     mc.screen.mouseReleased(Double.parseDouble(v[0]), Double.parseDouble(v[1]), 0);
                 }
             }
+        if (shot.containsKey("tpress")) {
+            String[] v = shot.get("tpress").split(":");
+            if (at == Integer.parseInt(v[2]))
+                mc.screen.mouseClicked(Double.parseDouble(v[0]), Double.parseDouble(v[1]), 0);
+        }
         if (shot.containsKey("release")) {
             String[] v = shot.get("release").split(":");
             if (at == Integer.parseInt(v[2]))

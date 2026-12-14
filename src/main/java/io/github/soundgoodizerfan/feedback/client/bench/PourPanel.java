@@ -164,7 +164,7 @@ final class PourPanel implements PiecePanel {
         float strength = strengthNow();
         Feedback.LOGGER.debug("prep counter: finish sent, mode {}, class {}", mode, PrepWork.pourClass(strength));
         phase = Phase.NONE;
-        host.finishDone(strength);
+        host.finishDone(mode, strength);
     }
 
     // --- geometry ------------------------------------------------------------------------------------
@@ -173,7 +173,8 @@ final class PourPanel implements PiecePanel {
     private int sy() { return host.sceneY(); }
     private int sw() { return host.sceneW(); }
     private int sh() { return host.sceneH(); }
-    private int cx() { return sx() + sw() / 2; }
+    /** The dish sits right of centre so the hint column on the left stays clear of its rim and rings. */
+    private int cx() { return sx() + sw() / 2 + 20; }
     private int rimY() { return sy() + RIM_Y; }
     private int foodY() { return rimY() - (bowl ? 10 : 15); }
     private int doneX() { return sx() + sw() - BTN_W - 10; }
@@ -382,7 +383,7 @@ final class PourPanel implements PiecePanel {
             int cls = PrepWork.pourClass(strength);
             if (cls != wordClass) {
                 wordClass = cls;
-                word = io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu.pourName(strength);
+                word = io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu.finishName(mode, strength);
             }
             g.drawString(font, word, sx + sw - 8 - font.width(word), sy + 6, PrepCounterScreen.WOOD_ACCENT, false);
         }
