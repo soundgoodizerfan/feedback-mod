@@ -518,6 +518,7 @@ public class FItems {
     /** A chip of diamond a crystal grows on, in a Reactor (high pressure or vapour). */
     public static final DeferredItem<Item> DIAMOND_SEED = ITEMS.registerSimpleItem("diamond_seed");
     public static final DeferredItem<BlockItem> CORE_SLAG = ITEMS.registerSimpleBlockItem(FBlocks.CORE_SLAG);
+    public static final DeferredItem<BlockItem> DEMON_CORE = ITEMS.registerSimpleBlockItem(FBlocks.DEMON_CORE);
     public static final DeferredItem<BlockItem> SLAG = ITEMS.registerSimpleBlockItem(FBlocks.SLAG);
     public static final DeferredItem<BlockItem> SMELTERY_BRICKS = ITEMS.registerSimpleBlockItem(FBlocks.SMELTERY_BRICKS);
     public static final DeferredItem<net.minecraft.world.item.Item> SMELTERY_BRICK = ITEMS.registerSimpleItem("smeltery_brick");

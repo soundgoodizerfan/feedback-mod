@@ -1514,6 +1514,10 @@ public class FBlocks {
             () -> new io.github.soundgoodizerfan.feedback.space.AirValveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 5.0f).sound(SoundType.METAL)));
     public static final DeferredBlock<net.minecraft.world.level.block.Block> RADIATOR_PANEL = BLOCKS.register("radiator_panel",
             () -> new net.minecraft.world.level.block.Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f, 4.0f).sound(SoundType.METAL)));
+    /** A plutonium sphere in a bound demon's shell: critical beside living bodies and reflectors (Occultism interop). */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.compat.occultism.DemonCoreBlock> DEMON_CORE = BLOCKS.register("demon_core",
+            () -> new io.github.soundgoodizerfan.feedback.compat.occultism.DemonCoreBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE).strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops()));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.reactor.CoreSlagBlock> CORE_SLAG = BLOCKS.register("core_slag",
             () -> new io.github.soundgoodizerfan.feedback.machine.reactor.CoreSlagBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BLACK).strength(2.0f, 3.0f).sound(SoundType.NETHER_BRICKS).requiresCorrectToolForDrops()));
