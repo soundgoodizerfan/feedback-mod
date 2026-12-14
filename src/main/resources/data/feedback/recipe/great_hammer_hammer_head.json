@@ -26,12 +26,17 @@
     "id": "feedback:hammer_head",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:hammer_head",
+        "variant": "broad_face",
         "materials": {
           "body": "feedback:great_hammer"
         },
         "form": "ingot",
-        "count": 1
+        "count": 8,
+        "axes": {
+          "head_size": 24,
+          "edge_length": 14
+        }
       }
     }
   },

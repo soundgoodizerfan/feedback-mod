@@ -72,7 +72,7 @@ Every effect belongs to one of seven **elements**, and each element is a pair of
 | Loam | Plastos | Edge, Ward, Rigid, Bore, Stand, Nature Ward (mirror only) |
 | Zephyr | Desmos | Free, Scatter, Snap, Impulse, Momentum, Shun (four effects), Wind Ward (mirror only) |
 | Fulgur | Obex | Charge, Grudge, Conduct, Piezo, Gauge, Ring, Lightning Ward (mirror only) |
-| Anima | Eidolon | Mend, Bane, Hunger, Bloom, Bait, Liberate (with [Occultism](Mod_Occultism.md)), Soul Ward (mirror: Life Ward) |
+| Anima | Eidolon | Mend, Bane, Hunger, Bloom, Bait, Soul Ward (mirror: Life Ward) |
 | Moros | Thelema | Echo, Anchor, Mark, Pack, Wager, Felling, Forget, Spill, Chromatic (mirror only), Arcane Ward (mirror: Decay Ward) |
 
 A part's material holds a **capacity** for each element on each side ([capacities](Materials.md#attunement-capacity)). Each level of an effect puts a **load of 10** on its side. A part takes as many effects as its capacities carry. Attuning an effect the part already has, on either side, replaces it.
@@ -201,8 +201,6 @@ An effect acts according to the **role** (the part's place in the thing) it sits
 | **Reap (Bloom mirror)** | Head: a swing at the ground harvests and replants ripe crops | Boots (plate, lining): walking harvests and replants ripe crops | Pump Impeller, Wheel Rim: ripe crops beside the machine are harvested and replanted | Shell, hard liner: harvests and replants as you walk | Eaten: you grow hungry for a while | – | Barrel: a bullet landing on a ripe crop harvests it | Mattress, frame: harvests and replants beside a placed bed |
 | **Bait** | Handle, grip: draws passive animals toward you | Draws passive animals toward you | Frame, Bearing, Crankshaft, Flywheel Bearing, Crank Arm, Rim Ring: animals nearby walk toward the machine | Draws animals toward you | Held: draws animals toward you | Draws animals toward you | Grip: draws animals toward you | Mattress, frame: animals walk toward a placed bed |
 | **Spook (Bait mirror)** | Handle, grip: animals and weak hostiles keep away | Animals and weak hostiles keep away | The Bait parts: animals keep away from the machine | Animals and weak hostiles keep away | Held: keeps animals away | Keeps animals away | Grip: animals and weak hostiles keep away | Mattress, frame: animals keep away from a placed bed |
-| **Liberate** ([Occultism](Mod_Occultism.md)) | Head, blade, tip: what it kills gives its soul up, and you are healed a little for each | – | [Pivot Mast](Pivot_Mast.md) head: the players near it are healed a little for each kill | – | – | – | – | – |
-| **Fracture (Liberate mirror)** | Head, blade, tip: what it kills may leave Occultism's Shattered Soul Shard, a 17% chance per level. Players, familiars and creatures Occultism bars from the shard leave none | – | [Pivot Mast](Pivot_Mast.md) head: the same for what it strikes dead | – | – | – | – | – |
 | **Echo** | Head, blade, tip: repeats each blow a beat later at a share of damage | Plate, studs, suit modules: a hit you take comes again a beat later at a share of its damage | Hammer and press heads: each stroke repeats a beat later at a share of its strength | A hit you take comes again a beat later at a share of its damage | Eaten: the effects you have run longer | – | Barrel: repeats each hit a beat later at a share of damage | Mattress: a night's rest heals more |
 | **Lag (Echo mirror)** | Head, blade, tip: each swing lands a few seconds after it is struck | Plate, studs, suit modules: delays part of each hit over the next few seconds | Hammer and press heads: each stroke lands one stroke late; a stroke held too long is lost | Delays part of each hit over the next few seconds | Eaten: the effects you have run shorter | – | Barrel: each shot's blow lands late | Mattress: a night's rest heals in parts, a second apart |
 | **Anchor** | Head, tip: a thrown weapon plants the target | Plate, lining, studs, suit modules: ender pearls, chorus fruit and fishing hooks cannot move you | – | Ender pearls, chorus fruit and fishing hooks cannot move you | – | – | Receiver: a hit plants the target for a short time | Frame: a placed bed is slow to break |
@@ -289,7 +287,7 @@ A worn [pendant](Accessories.md#pendant) takes attunements on its **stone**, a [
 
 A worn [ring](Accessories.md#ring) takes attunements on its **stone**, and a [bangle](Accessories.md#bangle) on its **inlay**. Most attunements, on either side, grant a **cast** while the curio is worn: the ring an aimed cast, fired at the creature or block you look at, the bangle a burst round you. [Ring and bangle casts](Accessories.md#ring-and-bangle-casts) lists what each does. If the stone holds several attunements, only the highest level one grants a cast. The cast goes in one of the five cast slots, fires from the cast keys and the radial like any technique, and shows on the Equip tab of the [skill screen](Skills.md#techniques-keys-and-stamina) while the curio is worn.
 
-A cast costs experience: the stone's own experience store pays first if its material has one, then yours. A higher level and a bigger stone cost more. With [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md#casts-paid-in-mana) or [Ars Nouveau](Mod_Ars_Nouveau.md#casts-paid-in-mana) installed, what the stone's store does not cover is paid in mana. Each cast also wears the curio, less on a wider band. Each **overload** flaw on the stone adds one point of wear per cast, and with three or more a burst also hurts you. Nothing is paid when the effect finds nothing to act on.
+A cast costs experience: the stone's own experience store pays first if its material has one, then yours. A higher level and a bigger stone cost more. Each cast also wears the curio, less on a wider band. Each **overload** flaw on the stone adds one point of wear per cast, and with three or more a burst also hurts you. Nothing is paid when the effect finds nothing to act on.
 
 After a cast the technique rearms after a cooldown that grows with its cost. Several worn curios granting the same cast are charges: each use spends one, and the cooldown starts when the last is spent. A partly spent pool refills after 30 seconds unused. The cast HUD and the radial show the pooled charges as xN.
 
@@ -370,6 +368,5 @@ Ways to get a rite:
 | Infinity | Reservoir (Spill's mirror) |
 | Channeling | Conduct |
 | Silk Touch | Intact (Yield's mirror) |
-| Fracture Soul ([Occultism](Mod_Occultism.md)) | Fracture (Liberate's mirror) |
 
 In Creative, the Knowledge tab holds an exact rite for every attunement.

@@ -15,7 +15,8 @@
       "needs": [
         "structural"
       ],
-      "share": 3
+      "share": 3,
+      "default_material": "feedback:oak"
     },
     "pad": {
       "takes": [
@@ -23,7 +24,8 @@
         "@board"
       ],
       "share": 1,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:oak"
     }
   },
   "variants": [

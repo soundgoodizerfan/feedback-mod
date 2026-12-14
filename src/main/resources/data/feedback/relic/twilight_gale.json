@@ -5,9 +5,44 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "relic": "blade",
+  "relic": {
+    "form": "blade",
+    "build": {
+      "type": "hafted_tool",
+      "sockets": {
+        "head": {
+          "variant": "standard",
+          "axes": {
+            "length": 25,
+            "width": 6,
+            "thickness": 3,
+            "tines": 3
+          }
+        },
+        "haft": {
+          "part": "handle",
+          "material": "wood",
+          "count": 3,
+          "dye": "#373b48"
+        },
+        "binding": {
+          "part": "tool_binding",
+          "material": "leather",
+          "dye": "#845cca"
+        },
+        "pommel": {
+          "part": "tool_pommel",
+          "material": "steel",
+          "axes": {
+            "weight": 1
+          },
+          "dye": "#5a3ee2"
+        }
+      }
+    }
+  },
   "fastener": 3,
-  "color": "#9a7bd8",
+  "color": "#b9aec8",
   "kind": "metal",
   "traits": [
     "alloy"

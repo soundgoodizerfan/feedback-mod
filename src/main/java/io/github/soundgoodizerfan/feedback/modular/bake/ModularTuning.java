@@ -101,6 +101,8 @@ public final class ModularTuning {
     public static final float BENCH_HAMMER_FULL_MU = 3f, BENCH_HAMMER_NONE_MU = 12f;
     /** The hand a head's art reads as: a plain blade this short is a socketed point, a plain hammer head this small draws small (cm; with the axes' defaults). */
     public static final float BLADE_ART_POINT = 35f, BLADE_ART_LENGTH = 90f, HAMMER_ART_SMALL = 10.5f, HAMMER_ART_SIZE = 14f;
+    /** A plain sickle head longer than this (cm; the top of its "normal" edge_length band) draws as a scythe, and the scythe art's edge steps count from here. */
+    public static final float SICKLE_ART_SCYTHE = 31.25f;
     /** The hand hammer's head: its size and edge length, cm. */
     public static final float HAND_HEAD_SIZE = 8f, HAND_HEAD_LENGTH = 5f;
     /** A converted trident's blade (cm long, cm wide) and tines, its haft's sticks and its pommel's weight: slim, so it balances for the hand and throws. */

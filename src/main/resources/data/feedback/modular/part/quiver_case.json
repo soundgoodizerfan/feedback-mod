@@ -14,7 +14,8 @@
       ],
       "needs": [
         "shell_body"
-      ]
+      ],
+      "default_material": "feedback:oak"
     }
   },
   "variants": [

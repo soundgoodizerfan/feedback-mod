@@ -911,7 +911,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         // The axis strip is a plate over the fan: its own layer, over the icons' item art.
         g.pose().pushPose();
         g.pose().translate(0, 0, 300);
-        axis.draw(g, font);
+        axis.draw(g, font, mouseX, mouseY);
         g.pose().popPose();
 
         if (menu.trim()) {

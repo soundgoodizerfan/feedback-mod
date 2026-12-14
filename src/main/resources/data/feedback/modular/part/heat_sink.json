@@ -15,7 +15,8 @@
       "needs": [
         "hot_structural",
         "electric_conduction>=good"
-      ]
+      ],
+      "default_material": "feedback:steel"
     }
   }
 }

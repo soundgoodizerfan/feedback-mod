@@ -117,7 +117,7 @@ It is a bracer-slot [combat gear](Accessories.md) piece, so it shares its slot w
 ### How to craft it
 
 ```recipe
-feedback:deflector_bracer
+feedback:bracer
 ```
 
 The bracer comes out with a lead shell and a leather strap.

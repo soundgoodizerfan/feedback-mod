@@ -1,6 +1,6 @@
 # Unified Theory
 
-Unified Theory is an in-game book that holds the text of this wiki. Every player receives one copy on first joining a world.
+The Unified Theory is an in-game book that holds the text of this wiki. Every player receives one copy on first joining a world.
 
 ## Obtaining
 

@@ -17,7 +17,7 @@ A line is at most 240 characters, and one command prints at most 200 lines. Clos
 
 The internal disk is the root `/`. Files hold text, or a Feedtape program when the name ends `.ft`. A name is 1 to 32 characters with no `/`, and `mnt` and `dev` are taken. The whole disk holds 16 files and 16 folders, a folder holds 16 entries, and folders nest 6 deep. A command line that would exceed a limit changes nothing. `/home` is where a session starts.
 
-An app installed on the internal disk sits at the top of the disk; `mv` moves it, and `cp` refuses it. A file open in the [Editor](Electric_Controller.md#internal-disk) blocks changes to the disk until it is closed.
+A blob installed on the internal disk sits at the top of the disk; `mv` moves it, and `cp` refuses it. A file open in the [Editor](Electric_Controller.md#internal-disk) blocks changes to the disk until it is closed.
 
 | Command | Does |
 | --- | --- |
@@ -35,9 +35,9 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 | `run` `jobs` `kill` | Start a Feedtape program, list the running ones, stop one by number |
 | `every` | Schedule a line |
 | `monitor` `links` | Print a job's variables and messages; list the linked blocks, or `links rename OLD NEW` |
-| `eject` `install` `print` `erase` | Hand the medium in a bay (`eject a`) to yourself; install the app on a bay's disk onto the internal disk, leaving the disk blank; print a program file onto a medium (`print FILE a`); erase a medium (`erase a`) |
-| `calc` | Work out an expression with `+ - * / ^` and brackets, as the Calculator app does (`calc 2*(3+4)`); needs the Calculator app disk in a bay or installed |
-| `convert` | `convert 3 ingot nugget` converts an amount between the mod's units; with one unit it lists the rest of its group. Metal: `block` `ingot` `nugget` `molten` (Qu); volume: `bucket` `ingot_melt` `mb`; time: `day` `minute` `second` `tick`. Needs the Converter app disk |
+| `eject` `install` `print` `erase` | Hand the medium in a bay (`eject a`) to yourself; install the blob on a bay's disk onto the internal disk, leaving the disk blank; print a program file onto a medium (`print FILE a`); erase a medium (`erase a`) |
+| `calc` | Work out an expression with `+ - * / ^` and brackets, as the Calculator blob does (`calc 2*(3+4)`); needs the Calculator blob disk in a bay or installed |
+| `convert` | `convert 3 ingot nugget` converts an amount between the mod's units; with one unit it lists the rest of its group. Metal: `block` `ingot` `nugget` `molten` (Qu); volume: `bucket` `ingot_melt` `mb`; time: `day` `minute` `second` `tick`. Needs the Converter blob disk |
 | `edit` `zepto` `viz` `edmac` | Open a file in the editor; a new name starts an empty file. `edit` uses viz or edmac when their disk is installed, `zepto` always opens zepto, `viz` and `edmac` need their disk |
 | `set` | Show or change the screen settings |
 | `clear` `help` `man` | Empty the Terminal, list commands, explain one |
@@ -57,11 +57,11 @@ An app installed on the internal disk sits at the top of the disk; `mv` moves it
 
 A drive bay appears as `/mnt/a` to `/mnt/d`, showing what the medium in it holds. A medium holds files and folders up to its capacity: a Punch Card 1 entry, a USB Drive 4, a Floppy Disk 8, where a file or a folder is one entry each and a folder's contents count too. `mkdir`, `touch`, `cp`, `mv`, `rm` and `>` work inside a bay as on the disk, and `df` shows the entries used of each medium. A command that would pass the capacity says the medium is full, a name already taken says it exists, and a file too long for the medium says it is too long.
 
-A Punch Card is read only. A program copied onto a medium with the shell is a list file; a program is printed with `print`, the [Files app](Electric_Controller.md#built-in-apps) copy or the [Programmer](Programming.md). An app disk holds its app and nothing else, and an app goes only onto an empty medium. `rm` on the printed program or app of a medium leaves it blank.
+A Punch Card is read only. A program copied onto a medium with the shell is a list file; a program is printed with `print`, the [Files blob](Electric_Controller.md#built-in-blobs) copy or the [Programmer](Programming.md). A blob disk holds its blob and nothing else, and a blob goes only onto an empty medium. `rm` on the printed program or blob of a medium leaves it blank.
 
 ## Devices
 
-Each device [linked](Data_Connector.md) to the Computer is a folder `/dev/<link name>` (see Links in the Computer's apps). Each reading it gives is a file in it, and `cat` prints the reading rounded to the instrument's precision, over the same wire reach and noise as a program's reads. `find /dev -dimension Tu` lists the temperature channels. A switch has an `engaged` file that takes `1` or `0`: `echo 1 > /dev/<name>/engaged`. A reading cannot be written.
+Each device [linked](Data_Connector.md) to the Computer is a folder `/dev/<link name>` (see Links in the Computer's blobs). Each reading it gives is a file in it, and `cat` prints the reading rounded to the instrument's precision, over the same wire reach and noise as a program's reads. `find /dev -dimension Tu` lists the temperature channels. A switch has an `engaged` file that takes `1` or `0`: `echo 1 > /dev/<name>/engaged`. A reading cannot be written.
 
 ## Programs
 
@@ -79,10 +79,10 @@ A Computer runs up to 4 jobs at once. Each has its own memory and the work each 
 
 ### Editor disks: viz and edmac
 
-Two app disks swap `edit` over to a different editor, and add a command of their own (`viz FILE`, `edmac FILE`) (researched at the [Research Table](Research_Table.md#apps) with a Lectern, like the Desktop disks). If both are installed, viz wins. The same files, and the same Print, Erase and Function-card jobs, work in each.
+Two blob disks swap `edit` over to a different editor, and add a command of their own (`viz FILE`, `edmac FILE`) (researched at the [Research Table](Research_Table.md#blobs) with a Lectern, like the Desktop disks). If both are installed, viz wins. The same files, and the same Print, Erase and Function-card jobs, work in each.
 
-- **Viz Editor App Disk**: a modal editor. It opens in Normal mode, where keys are commands: `h j k l` move, `w` and `b` jump words, `0` and `$` go to the line ends, `gg` and `G` to the file ends, `x` deletes a character, `dd` cuts a line, `yy` copies it, `p` and `P` put it back, `i a I A o O` start inserting, `/` searches and `n` repeats, `ZZ` writes and leaves. **Esc** leaves Insert mode. A colon opens a command line: `:w`, `:q`, `:q!`, `:wq`, `:print a`, `:erase a`, `:func`.
-- **Edmac Editor App Disk**: always inserting, every command a Ctrl chord. **Ctrl+F B N P** move, **Ctrl+A** and **Ctrl+E** go to the line ends, **Ctrl+V** pages down, **Ctrl+D** deletes a character, **Ctrl+K** kills the rest of the line and **Ctrl+Y** yanks it back, **Ctrl+S** searches and **Ctrl+G** cancels. **Ctrl+X** starts a chord: **Ctrl+X Ctrl+S** writes, **Ctrl+X Ctrl+C** leaves, **Ctrl+X** then `p` prints to a bay, `e` erases a bay and `f` saves a function.
+- **Viz Editor Blob Disk**: a modal editor. It opens in Normal mode, where keys are commands: `h j k l` move, `w` and `b` jump words, `0` and `$` go to the line ends, `gg` and `G` to the file ends, `x` deletes a character, `dd` cuts a line, `yy` copies it, `p` and `P` put it back, `i a I A o O` start inserting, `/` searches and `n` repeats, `ZZ` writes and leaves. **Esc** leaves Insert mode. A colon opens a command line: `:w`, `:q`, `:q!`, `:wq`, `:print a`, `:erase a`, `:func`.
+- **Edmac Editor Blob Disk**: always inserting, every command a Ctrl chord. **Ctrl+F B N P** move, **Ctrl+A** and **Ctrl+E** go to the line ends, **Ctrl+V** pages down, **Ctrl+D** deletes a character, **Ctrl+K** kills the rest of the line and **Ctrl+Y** yanks it back, **Ctrl+S** searches and **Ctrl+G** cancels. **Ctrl+X** starts a chord: **Ctrl+X Ctrl+S** writes, **Ctrl+X Ctrl+C** leaves, **Ctrl+X** then `p` prints to a bay, `e` erases a bay and `f` saves a function.
 
 ## Screen settings
 

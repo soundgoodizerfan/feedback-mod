@@ -32,12 +32,18 @@
     "id": "feedback:blade",
     "components": {
       "feedback:gear_fill": {
-        "part": "feedback:ingot",
+        "part": "feedback:blade",
+        "variant": "standard",
         "materials": {
           "body": "feedback:frozen_blade"
         },
         "form": "ingot",
-        "count": 1
+        "count": 2,
+        "axes": {
+          "length": 100,
+          "width": 4,
+          "thickness": 5
+        }
       }
     }
   },

@@ -14,7 +14,8 @@
       "needs": [
         "fabric"
       ],
-      "share": 2
+      "share": 2,
+      "default_material": "feedback:leather"
     },
     "padding": {
       "takes": [
@@ -27,7 +28,8 @@
         "stuffing"
       ],
       "share": 3,
-      "optional": true
+      "optional": true,
+      "default_material": "feedback:wool"
     },
     "shell": {
       "takes": [

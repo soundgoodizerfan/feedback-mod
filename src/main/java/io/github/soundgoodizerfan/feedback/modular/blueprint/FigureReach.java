@@ -88,9 +88,13 @@ public final class FigureReach {
     private static List<Material.Located> tries(GearType type, String socket, GearData data, Map<ResourceLocation, Material> materials) {
         List<Material.Located> all = ToolDesigns.materials(type, socket, data, materials);
         List<Material.Located> out = new ArrayList<>();
+        // the socket's own ordinary choice leads, so the baseline is a material an inventor would reach for
+        GearType.Socket s = type.sockets().get(socket);
+        if (s != null && !s.wants().held())
+            ToolDesigns.choose(type, socket, s, ToolDesigns.shaped(s) ? ToolDesigns.standard(s, data.all()) : null, all, null).ifPresent(out::add);
         Set<Object> kinds = new java.util.HashSet<>();
         for (Material.Located l : all)
-            if (kinds.add(l.material().kind().orElse(null)) && out.size() < TRIES)
+            if (kinds.add(l.material().kind().orElse(null)) && out.size() < TRIES && !out.contains(l))
                 out.add(l);
         int step = Math.max(1, all.size() / TRIES);
         for (int i = 0; i < all.size() && out.size() < TRIES * 2; i += step)

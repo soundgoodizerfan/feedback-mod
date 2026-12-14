@@ -69,6 +69,17 @@ public abstract class GunItem extends ModularItem implements io.github.soundgood
         return io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.focusOut(gun, slot, action, player);
     }
 
+    /**
+     * A mount-gripped gun goes into a gun mount even while sneaking: vanilla skips the block's useItemOn for a sneaking player with an
+     * item in hand unless the item says it bypasses, and the gun would be used (aimed) instead.
+     */
+    @Override
+    public boolean doesSneakBypassUse(ItemStack stack, net.minecraft.world.level.LevelReader level, net.minecraft.core.BlockPos pos,
+                                      net.minecraft.world.entity.player.Player player) {
+        return level.getBlockState(pos).getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.GunMountBlock
+                && io.github.soundgoodizerfan.feedback.suit.SuitMounts.gripped(stack);
+    }
+
     /** Whether {@code stack} is a gun made to be fired one-handed: the {@code off_hand} trait (a handgun's receiver). */
     public static boolean oneHanded(ItemStack stack) {
         if (!(stack.getItem() instanceof GunItem))

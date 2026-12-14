@@ -36,7 +36,7 @@ A bonded pair is an **endernet** link. Data crosses it with no wire: the pair co
 - **Each crossing costs teleportant.** Every signal that crosses spends a little [Liquid Teleportant](Liquid_Teleportant.md) from the port's tank, more at a greater distance, and uses up a share of the port's **bandwidth**, which refills over about a minute. A pipe fills the tank, which holds 500 mB and takes only teleportant.
 - **Dry or saturated means dark.** A pair whose port is out of teleportant or bandwidth carries nothing until it recovers.
 
-A Computer can list and switch what is linked to the far end in its [Network app](Electric_Controller.md#disk-apps).
+A Computer can list and switch what is linked to the far end in its [Network blob](Electric_Controller.md#disk-blobs).
 
 ## Channels
 

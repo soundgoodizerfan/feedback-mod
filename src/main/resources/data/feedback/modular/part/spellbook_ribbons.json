@@ -14,7 +14,8 @@
       ],
       "needs": [
         "strap"
-      ]
+      ],
+      "default_material": "feedback:leather"
     }
   },
   "params": {

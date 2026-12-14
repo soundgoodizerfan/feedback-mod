@@ -55,7 +55,7 @@ Four [relic](Relics.md) parts carry the abilities of Goety weapons. Each is made
 - **Great Hammer** hammer head: a block of iron in the center, with pale steel plates on both sides of it and across the row above.
 - **Bonehead Hammer** hammer head: two rows of pale steel plates in the left and right columns, with a bone block above Grave Dust in the middle column.
 
-A found Blade of Ender converts to a modular sword with the relic blade, a Death Scythe to a scythe with the relic sickle head, and a Great Hammer or Bonehead Hammer to a weapon with the relic hammer head. Each relic part holds 43/10 Moros and 25/25 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
+A found Blade of Ender converts to a modular sword with the relic blade, a Death Scythe to a scythe with the relic sickle head, and a Great Hammer or Bonehead Hammer to a weapon with the relic hammer head. Each relic part holds 43/10 Moros and 25/25 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side. Each converted weapon is one fixed build with its shape, parts, materials and dyes set: the hammers have broad block heads, and the Death Scythe is a long-edged sickle head on a long bone handle.
 
 | Relic | Perks |
 |---|---|
@@ -72,6 +72,22 @@ The damage of these perks in your hand follows the weapon's attack damage. A sla
 - **Pull:** a blow drags the other creatures within about 3.5 blocks of the struck one toward it.
 
 As the head of a [Pivot Mast](Pivot_Mast.md), the Death Scythe head saps what it strikes, the Great Hammer head smashes the creatures beside it for 4 damage each, and the Bonehead Hammer head smashes and pulls.
+
+## Elemental protection
+
+Armor whose plate material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes 7.5% off Goety damage of that element or its mirror side, and a full set at most 30% (see [Elemental protection](Armor.md#elemental-protection)).
+
+| Damage | Goety damage |
+|---|---|
+| Ember | magic fire and fireballs, hellfire, fire breath |
+| Stasis | frost breath, ice spike, ice bouquet, freezing |
+| Brine | drench, bubble stream |
+| Zephyr | wind blast |
+| Fulgur | lightning, shock |
+| Anima | venom, swarm |
+| Eidolon | soul, soul leech, life leech |
+| Moros | void, rot, doom |
+| Thelema | magic bolt |
 
 ## Combat
 

@@ -89,7 +89,7 @@ public final class PartModel {
             if (kind.isPresent()) {
                 int edge = HaftedLayers.edgeSteps(made, GearBake.axes(GearData.known().parts().get(made.part()), GearBake.variant(GearData.known().parts().get(made.part()), made.variant()), made));
                 slot = HaftedLayers.headAlone(kind.get(), HaftedLayers.faceVariant(kind.get(), made.variant(), made), edge, GearBake.main(made, GearData.known()).getPath(), baker.known, false);
-                held = HaftedLayers.headAlone(kind.get(), HaftedLayers.faceVariant(kind.get(), made.variant(), made), edge, GearBake.main(made, GearData.known()).getPath(), baker.known, true);
+                held = HaftedLayers.headAlone(kind.get(), HaftedLayers.faceVariant(kind.get(), made.variant(), made), edge, GearBake.main(made, GearData.known()).getPath(), baker.known, true, SolidHeads.INSTANCE);
             } else {
                 String[] addon = ADDONS.get(path);
                 slot = held = HaftedLayers.addonAlone(addon[0], addon[1], HaftedLayers.artVariant(addon[0], made.variant(), made), baker.known);

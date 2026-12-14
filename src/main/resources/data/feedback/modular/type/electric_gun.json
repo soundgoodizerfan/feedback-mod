@@ -287,7 +287,7 @@
     "primary": "receiver",
     "defaults": {
       "receiver": "feedback:oak",
-      "barrel": "feedback:copper",
+      "barrel": "feedback:steel",
       "trigger": "feedback:steel",
       "grip": "feedback:wood",
       "stock": "feedback:oak",
