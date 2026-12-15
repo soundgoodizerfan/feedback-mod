@@ -10,15 +10,15 @@
   "goal": "EDMAC",
   "words": [
     "EDMAC",
-    "LECTERN",
-    "EDITOR",
     "CHORD",
-    "CONTROL",
-    "KILLING",
-    "YANKING",
-    "BUFFER",
-    "MACROS",
-    "SEARCH",
-    "LINES"
+    "LINES",
+    "MACRO",
+    "PASTE",
+    "YANKS",
+    "KILLS",
+    "MARKS",
+    "QUERY",
+    "POINT",
+    "SPACE"
   ]
 }

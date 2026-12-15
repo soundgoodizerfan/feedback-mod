@@ -10,15 +10,14 @@
   "goal": "VIZ",
   "words": [
     "VIZ",
-    "LECTERN",
-    "EDITOR",
-    "NORMAL",
-    "INSERT",
-    "COMMAND",
-    "MODES",
-    "KEYS",
-    "SEARCH",
-    "BUFFER",
-    "LINES"
+    "ESC",
+    "KEY",
+    "DEL",
+    "PUT",
+    "TAB",
+    "END",
+    "TOP",
+    "ROW",
+    "COL"
   ]
 }

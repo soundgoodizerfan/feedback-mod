@@ -10,15 +10,14 @@
   "goal": "SEEKER",
   "words": [
     "SEEKER",
-    "LECTERN",
-    "COLUMNS",
-    "FOLDERS",
-    "PATH",
-    "DRILLING",
-    "SEARCHING",
-    "FILES",
+    "SEARCH",
+    "FOLDER",
+    "COLUMN",
     "LEVELS",
     "NESTED",
-    "BROWSE"
+    "BROWSE",
+    "FILTER",
+    "FINDER",
+    "RESULT"
   ]
 }
