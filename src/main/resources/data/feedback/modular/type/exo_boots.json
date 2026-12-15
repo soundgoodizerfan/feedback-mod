@@ -138,6 +138,12 @@
       "optional": true,
       "school": "robotics:1"
     },
+    "insulated_sole": {
+      "wants": "insulated_sole",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
     "snow_plates": {
       "wants": "snow_plates",
       "on": "frame",
@@ -226,6 +232,9 @@
           "mass"
         ],
         "snow_plates": [
+          "mass"
+        ],
+        "insulated_sole": [
           "mass"
         ],
         "ankle_strap": [
