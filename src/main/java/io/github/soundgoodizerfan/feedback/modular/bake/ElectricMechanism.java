@@ -259,7 +259,7 @@ public final class ElectricMechanism implements GunMechanism {
                     spec.bounces(p.holdShare()), spec.coherence(), spec.malefic()), yaw, pitch);
             io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launched();
         }
-        Vec3 muzzle = shooter.getEyePosition().add(Vec3.directionFromRotation(pitch, yaw).scale(0.4));
+        Vec3 muzzle = GunShots.origin(shooter).add(Vec3.directionFromRotation(pitch, yaw).scale(0.4));
         GunShots.report(level, shooter, figures, gun, muzzle);
         io.github.soundgoodizerfan.feedback.weapon.GunImpacts.energyMuzzle(level, muzzle, Vec3.directionFromRotation(pitch, yaw), Math.min(1f, figures.report()),
                 ModularElectricGun.colourOf(gun), spec.style());

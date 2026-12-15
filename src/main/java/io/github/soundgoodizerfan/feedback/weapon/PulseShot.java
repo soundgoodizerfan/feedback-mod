@@ -77,7 +77,7 @@ public final class PulseShot {
         int beams = Math.max(1, plan.beams());
         float each = beams > 1 ? plan.work() * ModularTuning.EGUN_SPLIT_TOTAL / beams : plan.work();
         float cone = beams > 1 ? ModularTuning.EGUN_SPLIT_DEG_PER_BEAM * beams * plan.widen() : plan.spreadDeg();
-        Vec3 origin = shooter.getEyePosition();
+        Vec3 origin = GunShots.origin(shooter);
         Set<Integer> seen = new HashSet<>();
         for (int k = 0; k < beams; k++) {
             float r = cone * Mth.sqrt(level.random.nextFloat());

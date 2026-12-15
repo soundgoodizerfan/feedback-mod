@@ -843,6 +843,11 @@ public final class GunShots {
         muzzleOverride = point;
     }
 
+    /** Where a shot leaves from: the suit mount's point while one fires, else the shooter's eye. Every mechanism's shot reads this, never the eye. */
+    public static Vec3 origin(LivingEntity shooter) {
+        return muzzleOverride != null ? muzzleOverride : shooter.getEyePosition();
+    }
+
     public static void fire(ServerLevel level, LivingEntity shooter, GunFigures f, float yaw, float pitch) {
         fire(level, shooter, f, yaw, pitch, false, false);
     }
@@ -888,7 +893,7 @@ public final class GunShots {
                             boolean tracer, boolean incendiary, int pellets, float hardness, ItemStack gun, float blast,
                             boolean rubber, Flight flight) {
         GunFigures each = pellets > 1 ? f.asPellet(pellets) : f;
-        Vec3 origin = muzzleOverride != null ? muzzleOverride : shooter.getEyePosition();
+        Vec3 origin = origin(shooter);
         Vec3 muzzle = origin.add(Vec3.directionFromRotation(pitch, yaw).scale(0.4));
         // Dead Eye: the shot is exact, and its round is harder than it was (it goes through more armour).
         boolean exact = shooter instanceof net.minecraft.server.level.ServerPlayer sp

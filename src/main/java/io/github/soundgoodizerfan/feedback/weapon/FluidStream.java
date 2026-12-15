@@ -110,7 +110,7 @@ public final class FluidStream {
     public static Result cast(ServerLevel level, LivingEntity shooter, float yaw, float pitch, FluidStack fluid, int flowMb, float speed,
                               float reach, float spreadDeg, boolean atomiser, float flameReach) {
         Vec3 dir = Vec3.directionFromRotation(pitch, yaw);
-        Vec3 start = shooter.getEyePosition().add(dir.scale(0.4));
+        Vec3 start = GunShots.origin(shooter).add(dir.scale(0.4));
         Vec3 far = start.add(dir.scale(reach));
         BlockHitResult block = level.clip(new ClipContext(start, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
         boolean blocked = block.getType() != HitResult.Type.MISS;
