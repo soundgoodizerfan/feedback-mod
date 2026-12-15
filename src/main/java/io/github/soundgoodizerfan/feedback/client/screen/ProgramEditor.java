@@ -58,7 +58,7 @@ public final class ProgramEditor {
     public ProgramEditor(Source src, GuiSkin skin) {
         this.src = src;
         this.skin = skin;
-        blocks = new BlockPane(skin);
+        blocks = new BlockPane(skin, text -> pane.replace(0, pane.text().length(), text));
     }
 
     public void build() {
@@ -176,7 +176,7 @@ public final class ProgramEditor {
         }
         if (blockView) {
             blocks.viewport(x, y + BAR + 4, w, h - BAR - 4);
-            blocks.load(pane.text());
+            blocks.load(pane.text(), readOnly());
             blocks.render(g, mx, my);
         } else
             pane.render(ui, mx - x, my - y);
