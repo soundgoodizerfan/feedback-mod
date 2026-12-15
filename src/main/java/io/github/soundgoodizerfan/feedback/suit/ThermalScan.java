@@ -89,7 +89,15 @@ final class ThermalScan {
         for (Entity e : near) {
             if (out.size() >= cap || e.distanceToSqr(p) > rr || e.distanceToSqr(p) > 9 && e.getBoundingBox().getCenter().subtract(p.getEyePosition()).normalize().dot(look) < cosField || !(e instanceof LivingEntity living) || living.isSpectator() || living instanceof net.minecraft.world.entity.player.Player other && SuitServer.cloaked(other) || living.isInvisible() && !living.isCurrentlyGlowing())
                 continue;
-            out.add(new Entry((float) e.getX(), (float) (e.getY() + e.getBbHeight() * 0.5), (float) e.getZ(), MobHeat.get().tu(e), ThermalFeedPayload.MOB,
+            float body = MobHeat.get().tu(e);
+            float veil = io.github.soundgoodizerfan.feedback.modular.trait.CamoNetting.signatureMult(living);
+            if (veil < 1f) {
+                // netting leaves only a share of how far the body stands from ambient, and hides it under the scan's threshold
+                body = amb + (body - amb) * veil;
+                if (Math.abs(body - amb) < MIN_DELTA)
+                    continue;
+            }
+            out.add(new Entry((float) e.getX(), (float) (e.getY() + e.getBbHeight() * 0.5), (float) e.getZ(), body, ThermalFeedPayload.MOB,
                     Math.max(e.getBbWidth(), e.getBbHeight() * 0.6f), e.getId()));
         }
         // 3. lava, on a coarse grid

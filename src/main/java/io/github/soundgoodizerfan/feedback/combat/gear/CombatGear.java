@@ -75,6 +75,7 @@ public final class CombatGear {
                 glare = Math.max(glare, f.get(Fig.GLARE_CUT));
             }
         }
+        glare = Math.max(glare, io.github.soundgoodizerfan.feedback.modular.trait.GlareBrim.cut(who));
         return new Figures(Math.min(window, GearTuning.MAX_WINDOW), Math.min(joint, GearTuning.MAX_JOINT),
                 Math.min(distance, GearTuning.MAX_ROLL_DISTANCE),
                 Math.max(-CurioTuning.MAX_RECOVERY_ADDED, Math.min(shave, GearTuning.MAX_RECOVERY_SHAVE)),

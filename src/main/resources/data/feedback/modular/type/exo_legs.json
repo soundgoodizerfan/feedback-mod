@@ -3,6 +3,12 @@
   "equip": "legs",
   "school": "robotics:1",
   "sockets": {
+    "camo_netting": {
+      "wants": "camo_netting",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
     "frame": {
       "wants": "exo_legs_frame",
       "wears": true,
@@ -150,6 +156,9 @@
         "fire_conduct"
       ],
       "roles": {
+        "camo_netting": [
+          "mass"
+        ],
         "frame": [
           "armour",
           "armour_toughness",
