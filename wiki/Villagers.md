@@ -21,16 +21,18 @@ Each day a villager holds **2 plus its trade level** commissions. The orders are
 | Profession | Orders |
 | --- | --- |
 | Toolsmith | pickaxe, shovel, axe |
-| Weaponsmith | blade, axe, butcher axe, hammer |
+| Weaponsmith | blade, axe, butcher's cleaver axe, hammer |
 | Armorer | helmet, boots, leggings, chestplate, shield |
 | Fletcher | bow, crossbow |
 | Farmer | hoe, sickle; plate, soup, skewer, wrap, pie |
-| Butcher | butcher axe; plate, soup, skewer, wrap, pie |
+| Butcher | butcher's cleaver axe; plate, soup, skewer, wrap, pie |
 | Fisherman | plate, soup, skewer, wrap |
 | Shepherd | plate, soup, skewer, wrap |
 | Mason | pickaxe, shovel |
 
 Higher-level villagers order more kinds of piece and pay more.
+
+A tool order names a head: an "Axe" order takes any hafted tool with an axe head, and "Butcher's Cleaver Axe" asks for an axe head in the butcher's cleaver shape. A tool is accepted when one of its heads that is not spent is the asked head.
 
 ### Reading an order
 
