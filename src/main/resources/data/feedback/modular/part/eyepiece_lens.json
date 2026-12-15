@@ -17,14 +17,5 @@
       ],
       "default_material": "feedback:quartz_glass"
     }
-  },
-  "axes": {
-    "focal": {
-      "min": 10,
-      "max": 60,
-      "unit": "mm",
-      "default": 30,
-      "step": 5
-    }
   }
 }

@@ -35,9 +35,6 @@
           "magnification",
           "telescope_blur"
         ],
-        "eyepiece_lens": [
-          "magnification"
-        ],
         "body_tube": [
           "mass"
         ]

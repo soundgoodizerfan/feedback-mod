@@ -333,24 +333,15 @@ public final class GearBehaviours {
 
     private static void telescope(List<Placed> placed, Map<ResourceLocation, Material> table, Map<String, Float> f) {
         f.put("durability", ModularTuning.TELESCOPE_BASE_DURABILITY);
-        Placed objective = at(placed, "objective_lens"), eyepiece = at(placed, "eyepiece_lens"), tube = at(placed, "body_tube");
-        if (tube != null)
-            f.put("tube_expansion", tube.body(table).thermal().expansion().orElse(0f));
+        Placed objective = at(placed, "objective_lens"), eyepiece = at(placed, "eyepiece_lens");
         if (objective == null || eyepiece == null)
             return;
-        // A refracting telescope: magnification is the objective's focal length over the eyepiece's, and the tube wants to be the two
-        // focal lengths long (the image is only sharp when the lenses sit where they focus).
-        float fo = objective.view().axis("focal"), fe = eyepiece.view().axis("focal"), aperture = objective.view().axis("lens_diameter");
-        f.put("magnification", Math.max(1f, Math.min(ModularTuning.TELESCOPE_MAX_MAGNIFICATION, fo / Math.max(1f, fe))));
-        float length = tube == null ? 0f : tube.view().axis("length");
-        float mismatch = Math.abs(length - (fo + fe)) / Math.max(1f, fo + fe);
-        // A lens that bends light weakly (low refractive index) has to be a thick, slow one for its aperture: more aberration.
+        // The objective sets the power; the eyepiece and tube are fixed. More power is softer, and a lens that bends light more
+        // (higher refractive index) holds a sharp view at a higher power: blur = power / (SHARP_POWER_PER_BEND * (n - 1)).
+        float power = Math.max(1f, objective.view().axis("magnification"));
+        f.put("magnification", power);
         float n = objective.body(table).refractiveIndex().orElse(1.5f);
-        float weakness = aperture / Math.max(1f, fo) / Math.max(0.05f, n - 1f);
-        // shortcut: a lens's hand polish is stack state; a GearBuild reads it raw until the stack data moves.
-        float polish = io.github.soundgoodizerfan.feedback.process.Lapping.RAW_POLISH;
-        f.put("telescope_blur", Math.min(ModularTuning.TELESCOPE_BLUR_MAX, mismatch * ModularTuning.TELESCOPE_MISMATCH_BLUR
-                + weakness * ModularTuning.TELESCOPE_APERTURE_BLUR + (1f - polish) * ModularTuning.TELESCOPE_FIGURE_BLUR));
+        f.put("telescope_blur", Math.min(ModularTuning.TELESCOPE_BLUR_MAX, power / (ModularTuning.TELESCOPE_SHARP_POWER_PER_BEND * Math.max(0.05f, n - 1f))));
     }
 
     /** Fittings each take mounting points from the shell; how many items each store holds. */

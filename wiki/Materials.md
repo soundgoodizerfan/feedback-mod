@@ -100,7 +100,7 @@ JEI's *Material: Thermal* and *Material: Chemical* tabs also show these figures:
 - **Boiling heat** (Wu/Mu): the same at the boiling point.
 - **Melt density** (Mu/mB): the weight of the melt. In a [layered melt](Casting.md#layered-melts) the densest sinks to the bottom.
 - **Will not mix with**: the metals this one will not dissolve in as a melt. See [Layered melts](Casting.md#layered-melts).
-- **Thermal expansion**: the share of its length a solid gains for each Tu it warms. Steel 0.000012, copper 0.0000165, aluminum 0.000023, soda-lime glass 0.000009, borosilicate glass 0.0000033, invar 0.0000012, silica glass and quartz glass 0.00000055. A [Telescope](Telescope.md#how-it-works) tube blurs by it when the tube is warmer or colder than the Overworld.
+- **Thermal expansion**: the share of its length a solid gains for each Tu it warms. Steel 0.000012, copper 0.0000165, aluminum 0.000023, soda-lime glass 0.000009, borosilicate glass 0.0000033, invar 0.0000012, silica glass and quartz glass 0.00000055.
 - **Hydrogen uptake and release temperature**: palladium, magnesium, titanium and titanium 6Al-4V soak up hydrogen and give it back when hot. See the [Hydride Bed](Hydride_Bed.md).
 - **Shock limit** (Tu): glass, ceramic, brick, concrete and obsidian crack when dipped into a bath whose temperature differs from the part's by more than this. See [Thermal shock](Heat.md#thermal-shock). Obsidian 50, mud brick 60, glass, optical glass, uranium glass, terracotta and concrete 100, ceramic and glazed ceramic 120, brick 150, borosilicate glass 170, alumina and nether brick 200, silica glass and quartz glass 1000.
 - **Refractive index**: how strongly a transparent material bends light. Glass 1.52, quartz 1.55, amber 1.55, ruby 1.77, diamond 2.42.

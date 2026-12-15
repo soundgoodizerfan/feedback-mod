@@ -159,12 +159,10 @@ public record ModularFigures(Map<String, Float> stats, int step) {
         /** Share of sprint speed the mask's breathing resistance takes off the wearer, 0 to 1. */
         BREATH_DRAG,
         // --- a telescope's (family TELESCOPE) ---
-        /** How many times larger a distant thing looks: the objective's focal length over the eyepiece's, 1 or more. */
+        /** How many times larger a distant thing looks: the objective's power, 1 or more. */
         MAGNIFICATION,
-        /** 0 to 1: how much the image is softened. A tube whose length is not the sum of the two focal lengths, and a lens that bends light weakly for its aperture, both blur it. */
+        /** 0 to 1: how much the image is softened. Power against how strongly the objective's material bends light: more power blurs more. */
         TELESCOPE_BLUR,
-        /** The tube's linear thermal expansion (the share of its length gained per Tu): a warm or cold tube is the wrong length for its lenses and blurs. */
-        TUBE_EXPANSION,
         // --- a dish's profile as it is judged (DishProfile): live state, then composition. Baked to zero; read off the stack when a dish is judged or tasted. ---
         /** 0 to 1: how cooked through the dish is now. */
         DISH_COOK,
