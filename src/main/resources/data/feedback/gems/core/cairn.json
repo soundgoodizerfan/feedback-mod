@@ -1,0 +1,98 @@
+{
+  "type": "apotheosis:gem",
+  "unique": true,
+  "weights": {
+    "quality": 0.1,
+    "weight": 100
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:multi_attribute",
+      "desc": "bonus.apotheosis:multi_attr.desc.and",
+      "gem_class": {
+        "key": "light_weapon",
+        "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:trident"
+        ]
+      },
+      "modifiers": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "add_multiplied_base",
+          "values": {
+            "cracked": 0.04,
+            "chipped": 0.1,
+            "flawed": 0.16,
+            "normal": 0.24,
+            "flawless": 0.32,
+            "perfect": 0.4
+          }
+        },
+        {
+          "attribute": "minecraft:generic.attack_speed",
+          "operation": "add_multiplied_base",
+          "values": {
+            "cracked": -0.025,
+            "chipped": -0.062,
+            "flawed": -0.1,
+            "normal": -0.15,
+            "flawless": -0.2,
+            "perfect": -0.25
+          }
+        }
+      ]
+    },
+    {
+      "type": "apotheosis:attribute",
+      "attribute": "minecraft:generic.explosion_knockback_resistance",
+      "gem_class": {
+        "key": "core_armor",
+        "types": [
+          "apotheosis:chestplate",
+          "apotheosis:leggings"
+        ]
+      },
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.06,
+        "chipped": 0.15,
+        "flawed": 0.24,
+        "normal": 0.36,
+        "flawless": 0.48,
+        "perfect": 0.6
+      }
+    },
+    {
+      "type": "apotheosis:multi_attribute",
+      "desc": "bonus.apotheosis:multi_attr.desc.and",
+      "gem_class": "apotheosis:boots",
+      "modifiers": [
+        {
+          "attribute": "minecraft:player.sneaking_speed",
+          "operation": "add_multiplied_base",
+          "values": {
+            "cracked": 0.06,
+            "chipped": 0.15,
+            "flawed": 0.24,
+            "normal": 0.36,
+            "flawless": 0.48,
+            "perfect": 0.6
+          }
+        },
+        {
+          "attribute": "minecraft:generic.movement_speed",
+          "operation": "add_multiplied_total",
+          "values": {
+            "cracked": -0.01,
+            "chipped": -0.025,
+            "flawed": -0.04,
+            "normal": -0.06,
+            "flawless": -0.08,
+            "perfect": -0.1
+          }
+        }
+      ]
+    }
+  ]
+}

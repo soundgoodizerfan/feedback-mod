@@ -709,7 +709,7 @@ public final class Compiler {
             emit(Program.BUILTINV, lib.id());
             return Ty.FN;
         }
-        error(n.at(), name.equals(NodeGraph.EMPTY) ? "empty_input" : "unknown_name", name);
+        error(n.at(), name.equals(Blocks.EMPTY) ? "empty_input" : "unknown_name", name);
         emit(Program.CONST, constant(Values.NONE));
         return Ty.ANY;
     }

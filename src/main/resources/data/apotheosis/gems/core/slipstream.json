@@ -10,8 +10,9 @@
       "type": "apotheosis:attribute",
       "attribute": "apothic_attributes:draw_speed",
       "gem_class": {
-        "key": "guns",
+        "key": "guns_and_bows",
         "types": [
+          "apotheosis:bow",
           "feedback:gun"
         ]
       },

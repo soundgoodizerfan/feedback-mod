@@ -1,0 +1,68 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "quality": 0.1,
+    "weight": 100
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:multi_attribute",
+      "desc": "bonus.apotheosis:multi_attr.desc.and",
+      "gem_class": "apotheosis:boots",
+      "modifiers": [
+        {
+          "attribute": "minecraft:generic.jump_strength",
+          "operation": "add_multiplied_base",
+          "values": {
+            "cracked": 0.03,
+            "chipped": 0.075,
+            "flawed": 0.12,
+            "normal": 0.18,
+            "flawless": 0.24,
+            "perfect": 0.3
+          }
+        },
+        {
+          "attribute": "minecraft:generic.safe_fall_distance",
+          "operation": "add_value",
+          "values": {
+            "cracked": 0.3,
+            "chipped": 0.75,
+            "flawed": 1.2,
+            "normal": 1.8,
+            "flawless": 2.4,
+            "perfect": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "apotheosis:attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "gem_class": "apotheosis:leggings",
+      "operation": "add_multiplied_total",
+      "values": {
+        "cracked": 0.012,
+        "chipped": 0.03,
+        "flawed": 0.048,
+        "normal": 0.072,
+        "flawless": 0.096,
+        "perfect": 0.12
+      }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "attribute": "minecraft:player.entity_interaction_range",
+      "gem_class": "apotheosis:helmet",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.1,
+        "chipped": 0.25,
+        "flawed": 0.4,
+        "normal": 0.6,
+        "flawless": 0.8,
+        "perfect": 1.0
+      }
+    }
+  ]
+}

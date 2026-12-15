@@ -9,8 +9,9 @@
       "type": "apotheosis:attribute",
       "attribute": "apothic_attributes:arrow_velocity",
       "gem_class": {
-        "key": "guns",
+        "key": "guns_and_bows",
         "types": [
+          "apotheosis:bow",
           "feedback:gun"
         ]
       },

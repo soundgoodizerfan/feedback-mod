@@ -1,0 +1,51 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "quality": 0.1,
+    "weight": 100
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "attribute": "apothic_attributes:current_hp_damage",
+      "gem_class": {
+        "key": "weapons",
+        "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:trident",
+          "apotheosis:bow",
+          "feedback:gun"
+        ]
+      },
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.006,
+        "chipped": 0.015,
+        "flawed": 0.024,
+        "normal": 0.036,
+        "flawless": 0.048,
+        "perfect": 0.06
+      }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "attribute": "apothic_attributes:overheal",
+      "gem_class": {
+        "key": "core_armor",
+        "types": [
+          "apotheosis:chestplate",
+          "apotheosis:leggings"
+        ]
+      },
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.03,
+        "chipped": 0.075,
+        "flawed": 0.12,
+        "normal": 0.18,
+        "flawless": 0.24,
+        "perfect": 0.3
+      }
+    }
+  ]
+}
