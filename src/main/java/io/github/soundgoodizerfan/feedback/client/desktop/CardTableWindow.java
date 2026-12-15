@@ -33,6 +33,18 @@ final class CardTableWindow extends DesktopWindow {
     private final Random random = new Random();
     private int game;
 
+    // motion: a card that changes place flies from where it was drawn to its new place (flights: from x, from y, start tick), and a card
+    // that turns face up narrows to a line and widens again (flips: start tick). Cards in flight are drawn last so they cross over the rest.
+    private static final float FLY = 8f, TURN = 6f;
+    private final java.util.Map<Integer, float[]> flights = new java.util.HashMap<>();
+    private final java.util.Map<Integer, Float> flips = new java.util.HashMap<>();
+    private final List<Pending> pending = new ArrayList<>();
+    private boolean fresh = true;
+    private float dealDelay;
+
+    private record Pending(int card, float x, float y, int h, boolean up, boolean picked, float scaleX) {
+    }
+
     // solitaire
     @SuppressWarnings("unchecked")
     private final List<Integer>[] tab = new List[7];
@@ -120,6 +132,101 @@ final class CardTableWindow extends DesktopWindow {
             stock.add(deck.get(at++));
         java.util.Arrays.fill(found, 0);
         sel = 0;
+        fresh = true;
+    }
+
+    /** Where every card is drawn right now, flights included: x, y and a state (-1 not drawn, 0 face down, 1 face up, 2 in the stock). */
+    private float[][] capture(boolean withFlights) {
+        float[][] out = new float[52][3];
+        for (float[] o : out)
+            o[2] = -1;
+        int width = contentW();
+        for (int c : stock) {
+            out[c][0] = xOf(0, width);
+            out[c][1] = TOP;
+            out[c][2] = 2;
+        }
+        if (!waste.isEmpty()) {
+            int c = waste.get(waste.size() - 1);
+            out[c][0] = xOf(1, width);
+            out[c][1] = TOP;
+            out[c][2] = 1;
+        }
+        for (int s = 0; s < 4; s++)
+            if (found[s] > 0) {
+                int c = s * 13 + found[s] - 1;
+                out[c][0] = xOf(3 + s, width);
+                out[c][1] = TOP;
+                out[c][2] = 1;
+            }
+        for (int col = 0; col < 7; col++)
+            for (int k = 0; k < tab[col].size(); k++) {
+                int c = tab[col].get(k);
+                out[c][0] = xOf(col, width);
+                out[c][1] = cardY(col, k, limit());
+                out[c][2] = k < tab[col].size() - up[col] ? 0 : 1;
+            }
+        if (withFlights)
+            for (int c = 0; c < 52; c++) {
+                float[] fl = flights.get(c);
+                if (fl == null || out[c][2] < 0)
+                    continue;
+                float e = Motion.out(Motion.prog(age, fl[2], FLY));
+                out[c][0] = Motion.lerp(fl[0], out[c][0], e);
+                out[c][1] = Motion.lerp(fl[1], out[c][1], e);
+            }
+        return out;
+    }
+
+    /** Starts a flight for each card that now sits somewhere other than {@code before} says, and a turn for each that came face up. */
+    private void settle(float[][] before, float step) {
+        float[][] after = capture(false);
+        for (int c = 0; c < 52; c++) {
+            if (after[c][2] < 0 || after[c][2] > 1 || before[c][2] < 0)
+                continue;
+            float delay = step * (after[c][0] / COLW * 0.8f + Math.max(0, after[c][1] - TABLEAU) / DOWN * 0.15f);
+            if (Math.abs(after[c][0] - before[c][0]) > 0.5f || Math.abs(after[c][1] - before[c][1]) > 0.5f)
+                flights.put(c, new float[] { before[c][0], before[c][1], age + delay });
+            if (after[c][2] == 1 && before[c][2] != 1)
+                flips.put(c, age + delay);
+        }
+    }
+
+    /** Draws a card now, or queues it to be drawn on top when it is flying or turning. */
+    private void place(Ui ui, GuiSkin skin, int card, int x, int y, int h, boolean up, boolean picked) {
+        float now = ui.now(), fx = x, fy = y, fp = 1f, tp = 1f;
+        float[] fl = flights.get(card);
+        if (fl != null && now < fl[2] + FLY) {
+            fp = Motion.prog(now, fl[2], FLY);
+            fx = Motion.lerp(fl[0], x, Motion.out(fp));
+            fy = Motion.lerp(fl[1], y, Motion.out(fp)) - 8f * Motion.bump(fp);
+        }
+        Float flip = flips.get(card);
+        if (flip != null && now < flip + TURN)
+            tp = Motion.prog(now, flip, TURN);
+        if (fp >= 1f && tp >= 1f) {
+            if (up)
+                drawCard(ui, skin, x, y, card, picked);
+            else
+                drawBack(ui, skin, x, y, h);
+            return;
+        }
+        boolean face = up && (tp >= 1f || tp >= 0.5f);
+        pending.add(new Pending(card, fx, fy, h, face, picked, tp >= 1f ? 1f : Math.max(0.06f, Math.abs(1f - 2f * tp))));
+    }
+
+    private void flush(Ui ui, GuiSkin skin) {
+        for (Pending p : pending) {
+            Motion.begin(ui, p.x(), p.y(), CW / 2f, p.h() / 2f, p.scaleX(), 1f);
+            if (p.up())
+                drawCard(ui, skin, 0, 0, p.card(), p.picked());
+            else
+                drawBack(ui, skin, 0, 0, p.h());
+            Motion.end(ui);
+        }
+        pending.clear();
+        flights.values().removeIf(f -> ui.now() > f[2] + FLY + 2);
+        flips.values().removeIf(t -> ui.now() > t + TURN + 2);
     }
 
     private int placed() {
@@ -284,6 +391,19 @@ final class CardTableWindow extends DesktopWindow {
 
     private void renderSolitaire(Ui ui, GuiSkin skin, ComputerBlockEntity computer) {
         int width = ui.w();
+        if (fresh) {
+            // a new deal fans out of the stock
+            fresh = false;
+            float[][] from = new float[52][3];
+            for (float[] f : from) {
+                f[0] = xOf(0, width);
+                f[1] = TOP;
+                f[2] = 2;
+            }
+            flights.clear();
+            flips.clear();
+            settle(from, 1f);
+        }
         // stock, waste, foundations
         int sx = xOf(0, width);
         if (stock.isEmpty())
@@ -291,7 +411,7 @@ final class CardTableWindow extends DesktopWindow {
         else
             drawBack(ui, skin, sx, TOP, CH);
         if (!waste.isEmpty())
-            drawCard(ui, skin, xOf(1, width), TOP, waste.get(waste.size() - 1), sel == 1);
+            place(ui, skin, waste.get(waste.size() - 1), xOf(1, width), TOP, CH, true, sel == 1);
         for (int s = 0; s < 4; s++) {
             int x = xOf(3 + s, width);
             if (found[s] == 0) {
@@ -299,7 +419,7 @@ final class CardTableWindow extends DesktopWindow {
                 String l = String.valueOf(SUITS.charAt(s));
                 ui.text(x + (CW - ui.font().width(l)) / 2, TOP + 6, l, skin.dim());
             } else
-                drawCard(ui, skin, x, TOP, s * 13 + found[s] - 1, false);
+                place(ui, skin, s * 13 + found[s] - 1, x, TOP, CH, true, false);
         }
         for (int c = 0; c < 7; c++) {
             int x = xOf(c, width), n = tab[c].size();
@@ -310,12 +430,10 @@ final class CardTableWindow extends DesktopWindow {
             for (int k = 0; k < n; k++) {
                 int y = cardY(c, k, limit());
                 int h = k == n - 1 ? CH : cardY(c, k + 1, limit()) - y;
-                if (k < n - up[c])
-                    drawBack(ui, skin, x, y, h);
-                else
-                    drawCard(ui, skin, x, y, tab[c].get(k), sel == 2 && selCol == c && k >= selIdx);
+                place(ui, skin, tab[c].get(k), x, y, h, k >= n - up[c], sel == 2 && selCol == c && k >= selIdx);
             }
         }
+        flush(ui, skin);
         int y = contentH() - 10;
         ui.text(0, y, Component.translatable("gui.feedback.computer.placed", placed()), skin.ink());
         if (placed() == 52)
@@ -335,7 +453,12 @@ final class CardTableWindow extends DesktopWindow {
             shoe.removeAll(player);
             shoe.removeAll(dealer);
         }
-        return shoe.remove(shoe.size() - 1);
+        int c = shoe.remove(shoe.size() - 1);
+        // the card leaves the deck at the top right and flies to its place in the hand, a few ticks after the last
+        flights.put(c, new float[] { contentW() - CW, TOP, age + dealDelay });
+        flips.remove(c);
+        dealDelay += 3f;
+        return c;
     }
 
     private static int total(List<Integer> hand) {
@@ -360,6 +483,7 @@ final class CardTableWindow extends DesktopWindow {
     private void dealHand() {
         if (chips < BET)
             chips = START_CHIPS;
+        dealDelay = 0;
         player.clear();
         dealer.clear();
         player.add(draw());
@@ -375,6 +499,7 @@ final class CardTableWindow extends DesktopWindow {
     private void hit() {
         if (phase != 1)
             return;
+        dealDelay = 0;
         player.add(draw());
         if (total(player) >= 21)
             stand();
@@ -383,6 +508,7 @@ final class CardTableWindow extends DesktopWindow {
     private void stand() {
         if (phase != 1)
             return;
+        dealDelay = 9;
         while (total(dealer) < 17)
             dealer.add(draw());
         finish(false);
@@ -405,16 +531,15 @@ final class CardTableWindow extends DesktopWindow {
         } else
             result = "push";
         phase = 2;
+        // the hole card turns over
+        if (dealer.size() > 1)
+            flips.put(dealer.get(1), age + (natural ? 12f : 0f));
         sendChips();
     }
 
     private void drawHand(Ui ui, GuiSkin skin, List<Integer> hand, int y, boolean hideSecond) {
         for (int i = 0; i < hand.size(); i++) {
-            int x = i * (CW + 2);
-            if (i == 1 && hideSecond)
-                drawBack(ui, skin, x, y, CH);
-            else
-                drawCard(ui, skin, x, y, hand.get(i), false);
+            place(ui, skin, hand.get(i), i * (CW + 2), y, CH, !(i == 1 && hideSecond), false);
         }
     }
 
@@ -427,6 +552,8 @@ final class CardTableWindow extends DesktopWindow {
     private void renderBlackjack(Ui ui, GuiSkin skin, ComputerBlockEntity computer) {
         int width = ui.w();
         boolean hide = phase == 1;
+        // the deck, where dealt cards leave from
+        drawBack(ui, skin, width - CW, TOP, CH);
         ui.text(0, TOP, Component.translatable("gui.feedback.computer.dealer"), skin.dim());
         drawHand(ui, skin, dealer, TOP + 10, hide);
         if (!dealer.isEmpty() && !hide)
@@ -444,6 +571,7 @@ final class CardTableWindow extends DesktopWindow {
         } else
             button(ui, skin, 0, by, 40, "gui.feedback.computer.deal");
         int y = contentH() - 10;
+        flush(ui, skin);
         ui.text(0, y, Component.translatable("gui.feedback.computer.chips", chips), skin.ink());
         ui.right(width, y, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.blackjackBest()).getString(), skin.dim());
     }
@@ -459,9 +587,11 @@ final class CardTableWindow extends DesktopWindow {
     protected boolean mouseClicked(double lx, double ly, int button) {
         if (ly < TOP - 2)
             return false;
-        if (game == 0)
+        if (game == 0) {
+            float[][] before = capture(true);
             clickSolitaire(lx, ly, button);
-        else {
+            settle(before, 0f);
+        } else {
             int by = TOP + 94;
             if (ly >= by && ly < by + 14) {
                 if (phase == 1 && lx < 40)

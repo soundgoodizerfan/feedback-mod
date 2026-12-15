@@ -462,8 +462,10 @@ public final class Desktop {
                 close(win);
         }
         for (DesktopWindow win : stack)
-            if (win.open)
+            if (win.open) {
+                win.age++;
                 win.tick();
+            }
     }
 
     /** The apps the menu lists now: those that ask for a place there and are available. */
@@ -639,6 +641,7 @@ public final class Desktop {
         int cx = contentX(win), cy = contentY(win), cw = win.contentW(), ch = win.contentH();
         g.enableScissor(cx, cy, cx + cw, cy + ch);
         ui.begin(g, skin, cx, cy, cw, ch);
+        ui.now(win.age + partial);
         win.render(ui, mx - cx, my - cy);
         win.positionWidgets(cx, cy);
         win.renderWidgets(g, mx, my, partial);
@@ -832,6 +835,7 @@ public final class Desktop {
         int cx = contentX(win), cy = contentY(win), cw = win.contentW(), ch = win.contentH();
         g.enableScissor(cx, cy, cx + cw, cy + ch);
         ui.begin(g, skin, cx, cy, cw, ch);
+        ui.now(win.age + partial);
         win.render(ui, mx - cx, my - cy);
         win.positionWidgets(cx, cy);
         win.renderWidgets(g, mx, my, partial);
