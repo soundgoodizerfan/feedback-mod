@@ -10,15 +10,14 @@
   "goal": "COMMANDER",
   "words": [
     "COMMANDER",
-    "LECTERN",
-    "FOLDERS",
-    "PANES",
-    "COPYING",
-    "MOVING",
-    "SIDES",
-    "FILES",
-    "DUSK",
-    "TWOFOLD",
-    "SELECT"
+    "DIRECTORY",
+    "SELECTION",
+    "CLIPBOARD",
+    "SUBFOLDER",
+    "SHORTCUTS",
+    "DUPLICATE",
+    "OVERWRITE",
+    "TRANSFERS",
+    "ARCHIVING"
   ]
 }

@@ -2,23 +2,21 @@
   "title": "A dock by the water",
   "subject": "minecraft:lectern",
   "eureka": {
-  "kind": "crafted",
-  "item": "minecraft:lectern",
-  "threshold": 2,
-  "ink": 2
+    "kind": "crafted",
+    "item": "minecraft:lectern",
+    "threshold": 2,
+    "ink": 2
   },
   "goal": "HONEYCRISP",
   "words": [
-  "HONEYCRISP",
-  "LECTERN",
-  "WINDOWS",
-  "SCREENS",
-  "FOLDERS",
-  "PROGRAM",
-  "MONITOR",
-  "DISPLAY",
-  "CABINET",
-  "SHELVES",
-  "DOCK"
+    "HONEYCRISP",
+    "BREADCRUMB",
+    "WORKSPACES",
+    "STATUSLINE",
+    "SCREENSHOT",
+    "BOOKMARKED",
+    "THUMBNAILS",
+    "TASKSWITCH",
+    "CLIPBOARDS"
   ]
 }

@@ -10,15 +10,14 @@
   "goal": "EXPLODER",
   "words": [
     "EXPLODER",
-    "LECTERN",
-    "FOLDERS",
     "BRANCHES",
-    "ROOTS",
-    "OPENING",
     "PORTHOLE",
-    "TREES",
-    "LEAVES",
-    "FILES",
-    "NESTED"
+    "EXPANDED",
+    "COLLAPSE",
+    "SUBTREES",
+    "CHILDREN",
+    "SIBLINGS",
+    "OPENINGS",
+    "LISTINGS"
   ]
 }

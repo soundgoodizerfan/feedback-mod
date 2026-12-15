@@ -2,23 +2,22 @@
   "title": "A view from the porthole",
   "subject": "minecraft:lectern",
   "eureka": {
-  "kind": "crafted",
-  "item": "minecraft:lectern",
-  "threshold": 2,
-  "ink": 2
+    "kind": "crafted",
+    "item": "minecraft:lectern",
+    "threshold": 2,
+    "ink": 2
   },
   "goal": "PORTHOLEZ",
   "words": [
-  "PORTHOLEZ",
-  "LECTERN",
-  "WINDOWS",
-  "SCREENS",
-  "FOLDERS",
-  "PROGRAM",
-  "MONITOR",
-  "DISPLAY",
-  "CABINET",
-  "SHELVES",
-  "START"
+    "PORTHOLEZ",
+    "WINDOWING",
+    "SCREENING",
+    "RECTANGLE",
+    "VIEWPORTS",
+    "TITLEBARS",
+    "MAXIMIZED",
+    "WORKSPACE",
+    "SHORTCUTS",
+    "MONITORED"
   ]
 }
