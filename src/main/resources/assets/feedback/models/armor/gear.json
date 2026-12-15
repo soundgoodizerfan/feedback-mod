@@ -692,6 +692,9 @@
    "snow_plates": [
     "add_sole_plate"
    ],
+   "insulated_sole": [
+    "add_sole_plate"
+   ],
    "ankle_strap": [
     "add_ankle_strap"
    ]
