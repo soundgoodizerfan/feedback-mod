@@ -4,5 +4,25 @@
     "layer0": "feedback:item/modular/curio/bracer_0",
     "layer1": "feedback:item/modular/curio/bracer_1",
     "layer2": "feedback:item/modular/curio/bracer_2"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:relic": 1
+      },
+      "model": "feedback:item/feedbacker"
+    },
+    {
+      "predicate": {
+        "feedback:relic": 2
+      },
+      "model": "feedback:item/knuckleblaster"
+    },
+    {
+      "predicate": {
+        "feedback:relic": 3
+      },
+      "model": "feedback:item/whiplash"
+    }
+  ]
 }
