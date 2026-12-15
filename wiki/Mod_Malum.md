@@ -18,7 +18,7 @@
 | Infernal Spirit | Fuel: burns at **1450 Tu** for about 10 seconds |
 | Aqueous Spirit | A piece in a quench bath lets stock up to **300 Tu** below its hardening window still harden |
 | Aerial Spirit | Burned in a [Firebox](Firebox.md)'s oxidiser slot, it blows **400 mB** of air through the hearth |
-| Earthen Spirit | A hard, abrasive grit for lapping |
+| Earthen Spirit | A hard, abrasive grit |
 | Sacred Spirit | Held against a bloom in the other hand, it takes a grade of slag out |
 | Arcane Spirit | Lights a fire as an igniter |
 | Wicked, Umbral, Eldritch Spirit | Feed attunements |
