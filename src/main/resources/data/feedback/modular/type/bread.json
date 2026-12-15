@@ -62,6 +62,38 @@
     "bakes": true,
     "defaults": {
       "container": "feedback:dough"
+    },
+    "zones": {
+      "cells": [
+        {
+          "name": "heart",
+          "x": 23,
+          "y": 19,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "enrichment"
+          ],
+          "round": true
+        },
+        {
+          "name": "crumb",
+          "x": 43,
+          "y": 19,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "enrichment"
+          ],
+          "round": true
+        }
+      ],
+      "adjacent": [
+        [
+          "heart",
+          "crumb"
+        ]
+      ]
     }
   }
 }

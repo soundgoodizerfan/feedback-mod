@@ -26,6 +26,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishZones;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -331,7 +332,83 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** Whether serving would make a dish: a container in the centre, a knife, and fitted foods that fill its sockets. */
     private boolean servableNow(Level level) {
         return dish && centre(level) == Centre.PART && hasHammer()
-                && ModularAssembly.infer(parts(), ItemStack.EMPTY, ClientMaterials.on(level), assemblyTypes(level)).isPresent();
+                && inferPlate(level).isPresent();
+    }
+
+    /** The picked dish type's plate map (empty for a type with none, or with no container to put one on). */
+    public DishZones zones(Level level) {
+        Map<ResourceLocation, GearType> types = assemblyTypes(level);
+        return !dish || types.isEmpty() ? DishZones.NONE : DishZones.of(types.values().iterator().next());
+    }
+
+    /** The container first, then one slot per zone, empties included: slot {@code k + 1} is zone {@code k}. */
+    public List<ItemStack> plateSlots() {
+        List<ItemStack> out = new ArrayList<>();
+        out.add(centreStack());
+        out.addAll(assembly());
+        return out;
+    }
+
+    /** The roles each plate slot takes, in {@link #plateSlots} order; null for the container, an empty list for a slot past the zones. */
+    private List<List<String>> zoneRoles(DishZones zones) {
+        List<List<String>> out = new ArrayList<>();
+        out.add(null);
+        for (int k = 0; k < ModularAssembly.DISH_SLOTS; k++)
+            out.add(k < zones.count() ? zones.cells().get(k).roles() : List.of());
+        return out;
+    }
+
+    /** The dish the plate makes now: each piece on its zone and given a role its zone takes; with no zones, the pieces in laying order. */
+    public Optional<ModularAssembly.Match> inferPlate(Level level) {
+        DishZones zones = zones(level);
+        if (!zones.any())
+            return ModularAssembly.infer(parts(), ItemStack.EMPTY, ClientMaterials.on(level), assemblyTypes(level));
+        return ModularAssembly.inferOnZones(plateSlots(), ClientMaterials.on(level), assemblyTypes(level), zoneRoles(zones));
+    }
+
+    /**
+     * The roles {@code stack} could fill that zone {@code zone} takes, given what already lies on the plate: empty when the zone does not take it
+     * (or does not exist, or is occupied). With a type that has no zones, any role it could fill.
+     */
+    public java.util.Set<String> zoneRolesFor(Level level, int zone, ItemStack stack) {
+        DishZones zones = zones(level);
+        java.util.Set<String> can = ModularAssembly.rolesFor(parts(), stack.copyWithCount(1), ClientMaterials.on(level), GearData.on(level), assemblyTypes(level));
+        if (!zones.any())
+            return can;
+        if (zone < 0 || zone >= zones.count() || zone >= ModularAssembly.DISH_SLOTS || !assembly().get(zone).isEmpty())
+            return java.util.Set.of();
+        java.util.Set<String> out = new java.util.LinkedHashSet<>(can);
+        out.retainAll(zones.cells().get(zone).roles());
+        return out;
+    }
+
+    /** Whether every food plated now lies on a zone of dish type {@code id} that takes it, so the picker may step to that type. */
+    private boolean zonesFit(Level level, ResourceLocation id) {
+        GearType t = types(level).get(id);
+        DishZones zones = t == null ? DishZones.NONE : DishZones.of(t);
+        List<ItemStack> asm = assembly();
+        for (int k = 0; k < asm.size(); k++) {
+            ItemStack s = asm.get(k);
+            if (s.isEmpty() || !zones.any())
+                continue;
+            if (k >= zones.count())
+                return false;
+            Optional<Material.Located> what = Material.find(ClientMaterials.on(level), s);
+            boolean takes = what.isPresent() && zones.cells().get(k).roles().stream().anyMatch(r -> {
+                GearType.Socket socket = t.sockets().get(r);
+                return socket != null && ModularAssembly.fillFor(socket, GearData.on(level), s, what.get(), true, false, new int[1]) != null;
+            });
+            if (!takes)
+                return false;
+        }
+        return true;
+    }
+
+    /** The assembly slot a piece goes to: zone {@code zone} of a type with a map, else the first free slot of one without; -1 for none. */
+    private int plateTarget(Level level, int zone, ItemStack one) {
+        if (!zones(level).any())
+            return firstFree();
+        return zoneRolesFor(level, zone, one).isEmpty() ? -1 : zone;
     }
 
     /** A slot of the table's own container; the fitted parts' are out of sight, their nodes are on the fan. */
@@ -749,7 +826,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         }
         boolean held = dish && centre(level) == Centre.PART;
         for (int i = 0; i < all.size(); i++)
-            if (!held || containerTakes(level, all.get(i)))
+            if (!held || containerTakes(level, all.get(i)) && zonesFit(level, all.get(i)))
                 out.add(i);
         return out;
     }
@@ -1194,7 +1271,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
     private boolean form(ServerPlayer server) {
         Level level = server.level();
         List<ItemStack> list = parts();
-        Optional<ModularAssembly.Match> match = ModularAssembly.infer(list, ItemStack.EMPTY, ClientMaterials.on(level), assemblyTypes(level));
+        Optional<ModularAssembly.Match> match = inferPlate(level);
         if (match.isEmpty())
             return false;
         // The last pass lends a socket one container of a pile and keeps the rest: what the match did not spend goes back to the player, and
@@ -1422,7 +1499,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 return counter.returnCell(server, arg);
             }
             case 3 -> {
-                return plate(server, arg);
+                return plate(server, arg % 8, arg / 8);
             }
             case 4 -> {
                 // Serving makes the dish the plated foods are: the knife's point, the plaque's moment.
@@ -1437,11 +1514,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 return shapeHere(server, arg);
             }
             case 7 -> {
-                int s = arg / 2;
+                int s = arg / 16;
                 if (s < inv() || s >= slots.size() || !slots.get(s).mayPickup(server))
                     return false;
                 Slot src = slots.get(s);
-                boolean done = toZone(server, src.getItem(), arg % 2 == 1);
+                boolean done = toZone(server, src.getItem(), arg / 8 % 2 == 1, arg % 8);
                 if (done) {
                     if (src.getItem().isEmpty())
                         src.setByPlayer(ItemStack.EMPTY);
@@ -1465,7 +1542,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
             }
             case 9 -> {
                 ItemStack carried = getCarried();
-                boolean done = toZone(server, carried, arg == 1);
+                boolean done = toZone(server, carried, arg % 2 == 1, arg / 2);
                 if (done && carried.isEmpty())
                     setCarried(ItemStack.EMPTY);
                 return done;
@@ -1478,7 +1555,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 if (!PrepCounter.isCell(arg) || counter.locked(arg) || centre(level) != Centre.EMPTY)
                     return false;
                 ItemStack in = counter.cell(arg);
-                if (!toZone(server, in, false))
+                if (!toZone(server, in, false, 0))
                     return false;
                 table.setItem(PrepTableBlockEntity.BOARD + arg, in.isEmpty() ? ItemStack.EMPTY : in);
                 return true;
@@ -1494,7 +1571,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
      * centre empty it takes the stack (one item when {@code one}) if that is a container or stock a shape can be made of; with a container in the
      * centre, one item of a food that fits is plated straight from it. Refused whole otherwise.
      */
-    private boolean toZone(ServerPlayer server, ItemStack from, boolean one) {
+    private boolean toZone(ServerPlayer server, ItemStack from, boolean one, int zone) {
         Level level = server.level();
         if (from.isEmpty() || trim() || blueprintTab())
             return false;
@@ -1507,10 +1584,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
             from.shrink(n);
             return true;
         }
-        if (c != Centre.PART || !hasHammer() || !PrepCounter.laysDown(level, from) || firstFree() < 0
+        int target = c == Centre.PART ? plateTarget(level, zone, from.copyWithCount(1)) : -1;
+        if (c != Centre.PART || !hasHammer() || !PrepCounter.laysDown(level, from) || target < 0
                 || !attaches(from.copyWithCount(1), parts(), ClientMaterials.on(level), assemblyTypes(level)))
             return false;
-        table.setItem(asmIndex(firstFree()), from.split(1));
+        table.setItem(asmIndex(target), from.split(1));
         return true;
     }
 
@@ -1533,12 +1611,12 @@ public class PartBenchMenu extends AbstractContainerMenu {
     }
 
     /** One item of board cell {@code cell} onto the plate: fitted like {@link #fit}, but the dish is not made until serving. */
-    private boolean plate(ServerPlayer server, int cell) {
+    private boolean plate(ServerPlayer server, int cell, int zone) {
         Level level = server.level();
         if (!PrepCounter.isCell(cell) || counter.locked(cell) || centre(level) != Centre.PART || !hasHammer())
             return false;
         ItemStack in = counter.cell(cell);
-        int free = firstFree();
+        int free = in.isEmpty() ? -1 : plateTarget(level, zone, in.copyWithCount(1));
         if (in.isEmpty() || free < 0 || !attaches(in.copyWithCount(1), parts(), ClientMaterials.on(level), assemblyTypes(level)))
             return false;
         ItemStack one = in.split(1);

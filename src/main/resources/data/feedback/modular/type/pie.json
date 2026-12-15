@@ -93,6 +93,53 @@
     "defaults": {
       "container": "feedback:pastry",
       "main": "feedback:pumpkin"
+    },
+    "zones": {
+      "cells": [
+        {
+          "name": "crown",
+          "x": 33,
+          "y": 1,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "top",
+            "side"
+          ]
+        },
+        {
+          "name": "middle",
+          "x": 33,
+          "y": 19,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "side",
+            "main"
+          ]
+        },
+        {
+          "name": "floor",
+          "x": 33,
+          "y": 37,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "main",
+            "side"
+          ]
+        }
+      ],
+      "adjacent": [
+        [
+          "crown",
+          "middle"
+        ],
+        [
+          "middle",
+          "floor"
+        ]
+      ]
     }
   }
 }

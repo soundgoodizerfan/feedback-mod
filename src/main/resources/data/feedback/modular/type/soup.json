@@ -69,6 +69,22 @@
     "defaults": {
       "container": "feedback:brick",
       "base": "feedback:serving"
+    },
+    "zones": {
+      "cells": [
+        {
+          "name": "pool",
+          "x": 33,
+          "y": 19,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "base"
+          ],
+          "round": true
+        }
+      ],
+      "adjacent": []
     }
   }
 }

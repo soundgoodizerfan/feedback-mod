@@ -80,7 +80,7 @@ public final class DishBake {
 
     /** The part state that carries a food's state ({@link FoodState}), written by the Tool Table. */
     private static final String COOK = "cook", MOISTURE = "moisture", PATHOGEN = "pathogen", TOXIN = "toxin",
-            CHARRED = "charred", ROT = "rot", SMOKE = "smoke", SALT = "salt",
+            CHARRED = "charred", ROT = "rot", SMOKE = "smoke", SALT = "salt", ENV = "env",
             HUNGER = "hunger", SATURATION = "saturation", COMPOUND = "c:";
     /** The dim a kneaded dough part carries: its {@link io.github.soundgoodizerfan.feedback.process.FoodKnead} grade. Absent is unkneaded. */
     public static final String KNEAD = "knead";
@@ -100,6 +100,7 @@ public final class DishBake {
         out.put(ROT, s.rot());
         out.put(SMOKE, s.smoke());
         out.put(SALT, s.salt());
+        out.put(ENV, s.envTu());
         return out;
     }
 
@@ -115,7 +116,7 @@ public final class DishBake {
     public static FoodState stateOf(Fill p, Material.Food food) {
         FoodState f = fresh(food, p.form());
         return new FoodState(p.state(COOK, f.cook()), p.state(MOISTURE, f.moisture()), p.state(PATHOGEN, f.pathogen()),
-                p.state(TOXIN, f.toxin()), p.state(CHARRED, f.charred()), p.state(ROT, f.rot()), 0L, f.envTu(), p.state(SMOKE, 0f), p.state(SALT, 0f));
+                p.state(TOXIN, f.toxin()), p.state(CHARRED, f.charred()), p.state(ROT, f.rot()), 0L, p.state(ENV, f.envTu()), p.state(SMOKE, 0f), p.state(SALT, 0f));
     }
 
     /** How the knead scales a dough part, as {@link Cooking#apply} scales a loaf: its class, or the unskilled floor for dough nobody kneaded; 1 for anything else. */
@@ -136,22 +137,44 @@ public final class DishBake {
     }
 
     /**
-     * Water across each neighbouring pair of food parts: {@code k} of the gap moves from the wetter to the drier, so the sum is
-     * conserved. A part under the dry line beside one over the soggy line is soaked.
+     * Water across each touching pair of food parts ({@link DishZones#exchange}): {@code k} of the gap moves from the wetter to the drier, so
+     * the sum is conserved. A part under the dry line beside one over the soggy line is soaked.
      */
-    private static float[] migrate(float[] m, int n, boolean[] soaked, float k) {
-        float[] out = java.util.Arrays.copyOf(m, n);
+    private static float[] migrate(float[] m, List<int[]> pairs, boolean[] soaked, float k) {
+        float[] out = DishZones.exchange(m, pairs, k);
         if (k <= 0f)
             return out;
-        for (int i = 0; i + 1 < n; i++) {
-            int lo = m[i] < m[i + 1] ? i : i + 1, hi = i + i + 1 - lo;
-            float t = k * (m[hi] - m[lo]) / 2f;
-            out[lo] += t;
-            out[hi] -= t;
+        for (int[] p : pairs) {
+            int lo = m[p[0]] < m[p[1]] ? p[0] : p[1], hi = p[0] + p[1] - lo;
             if (m[lo] < ModularTuning.DISH_DRY_MOISTURE && m[hi] > ModularTuning.DISH_SOGGY_MOISTURE)
                 soaked[lo] = true;
         }
         return out;
+    }
+
+    /**
+     * Which food parts touch: with the plate's zones ({@link DishZones}, each part's {@link DishZones#ZONE} state) only the cells that touch
+     * (a dough container touches all, a rolled container folds every cell together); a build with no zone state keeps laying order, each
+     * part against the next.
+     */
+    private static List<int[]> touching(GearType type, Fill container, boolean shell, List<Fill> foods) {
+        DishZones zones = DishZones.of(type);
+        int n = foods.size();
+        boolean placed = zones.any() && foods.stream().anyMatch(f -> f.state(DishZones.ZONE, -1f) >= 0f);
+        List<int[]> out = new java.util.ArrayList<>();
+        if (!placed) {
+            for (int i = 0; i + 1 < n; i++)
+                out.add(new int[] {i, i + 1});
+            return out;
+        }
+        int[] zone = new int[n];
+        boolean[] box = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            Fill f = foods.get(i);
+            zone[i] = Math.round(f.state(DishZones.ZONE, -1f));
+            box[i] = f == container && !shell;
+        }
+        return zones.pairs(zone, box, container != null && zones.rolledBy(container.variant()));
     }
 
     /** The dish build on {@code stack}, or null for a stack that is no dish. */
@@ -211,22 +234,36 @@ public final class DishBake {
         // Moisture migration: each food part's water in laying order, and where it ends up for its doneness and soaking.
         java.util.IdentityHashMap<Fill, Integer> slot = new java.util.IdentityHashMap<>();
         float[] water = new float[parts.size()];
+        float[] heat = new float[parts.size()];
+        List<Fill> foodFills = new java.util.ArrayList<>();
         int foods = 0;
         for (Map.Entry<String, Fill> e : parts) {
             Fill p = e.getValue();
             Material m = (p == container && shell) ? null : materials.get(p.material());
             if (m == null)
                 continue;
-            if (m.traits().contains(Material.Trait.BROTH))
+            if (m.traits().contains(Material.Trait.BROTH)) {
                 water[foods] = ModularTuning.SERVING_MOISTURE;
-            else if (m.food().isPresent())
-                water[foods] = stateOf(p, m.food().get()).moisture();
-            else
+                heat[foods] = p.state(ENV, ThermalTuning.AMBIENT_TU.value());
+            } else if (m.food().isPresent()) {
+                FoodState own = stateOf(p, m.food().get());
+                water[foods] = own.moisture();
+                heat[foods] = own.envTu();
+            } else
                 continue;
+            foodFills.add(p);
             slot.put(p, foods++);
         }
         boolean[] soaked = new boolean[foods];
-        float[] migrated = migrate(water, foods, soaked, ModularTuning.MIGRATION * DishFigures.sealScale(seal));
+        List<int[]> pairs = touching(type, container, shell, foodFills);
+        float exchangeK = ModularTuning.MIGRATION * DishFigures.sealScale(seal);
+        float[] migrated = migrate(water, pairs, soaked, exchangeK);
+        // Warmth walks the same touching pairs: a warm end warms what it touches, the sum kept. The dish leaves at the mean of its parts.
+        float[] warmed = DishZones.exchange(java.util.Arrays.copyOf(heat, foods), pairs, exchangeK);
+        float warmth = 0f;
+        for (float w : warmed)
+            warmth += w;
+        warmth = foods == 0 ? ThermalTuning.AMBIENT_TU.value() : warmth / foods;
         float fill = 0, wetMoisture = -1, wetHunger = 0, wetSaturation = 0;
         float hunger = 0, saturation = 0, pathogen = 0, toxinMass = 0, charred = 0, fatMass = 0, fibreMass = 0, volume = 0;
         int foodParts = 0;
@@ -347,7 +384,7 @@ public final class DishBake {
         float pathogenTol = Cooking.tolerance(salt, compounds, "pathogen");
         float toxinTol = Cooking.tolerance(salt, compounds, "toxin");
         // A dish is served: cooked through, unstamped until first read (the lazy clock treats that as now). One that bakes is as raw as its rawest part.
-        FoodState state = new FoodState(bakes(type) ? rawest : 1f, moistureSum / volume, pathogen, toxinMass / volume, charred, rot, 0L, ThermalTuning.AMBIENT_TU.value(), smokeSum / volume, salt);
+        FoodState state = new FoodState(bakes(type) ? rawest : 1f, moistureSum / volume, pathogen, toxinMass / volume, charred, rot, 0L, warmth, smokeSum / volume, salt);
         return Optional.of(new Dish(hunger, saturation, pathogen / pathogenTol, toxinMass / volume / toxinTol, charred, fatMass / volume, fibreMass / volume, litres, compounds, state,
                 Math.max(0f, fill - litres * 1000f), wetHunger, wetSaturation, seal, foodParts == 0 ? 0f : cutSum / foodParts));
     }
