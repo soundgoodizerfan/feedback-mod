@@ -1,6 +1,6 @@
 # Gun Mount
 
-A block that holds one gun and fires it along the way it faces while it is switched on. It fires on its own and is fixed forward; it does not turn.
+A block that holds one gun and fires it along the way it faces while it is switched on. It fires on its own; on a turning body it turns with it.
 
 ## Crafting
 
@@ -30,3 +30,7 @@ The circuit is built into the block. See [Engineering Table](Engineering_Table.m
 The built-in circuit turns the muzzle up to 30 degrees off the facing, toward the nearest hostile mob in sight within 32 blocks. Its shots land wide of the target by the circuit's noise.
 
 The seated gun is not drawn on the block.
+
+## Turret
+
+A Gun Mount placed on a body turned by a driven [Rotary Bearing](Rotary_Bearing.md) is a turret: the mount's aim and recoil turn with the body. Aiming is yours to build: a full-size bearing turns at its shaft's speed and holds when stopped, so a [Controller](Controller.md) program that starts and stops the drive points the mount. A steering bearing in finespace (role 1 on the [Rotary Bearing](Rotary_Bearing.md) page) takes its angle straight from a program.

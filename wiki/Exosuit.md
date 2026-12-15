@@ -248,7 +248,7 @@ A **Module Gun Mount** holds one gun whole in its mounted-gun slot, and needs a 
 
 The module refuses a gun its kind does not take. A mount in the wrong piece does nothing.
 
-**Volley** fires every mount at once; **Ripple** fires them one after another. Both sit on the cast keys. A firearm reloads from loose rounds in your pack. An electric gun uses its own battery and a caster its own tank. The barrel heat of each shot goes into the suit's heat. A circuit in the module aims at the nearest hostile in sight: its gain sets the range and its noise the aiming error; without a circuit, or with no target, the gun fires along your look. Electric, caster and launcher shots leave from your eye.
+**Volley** fires every mount at once; **Ripple** fires them one after another. Both sit on the cast keys. A firearm reloads from loose rounds in your pack. An electric gun with no cell of its own draws on the suit's bay battery, or else on the battery fitting of a worn [Backpack](Backpack.md). A caster with an empty tank fills it from the first bucket or tank in your inventory before firing; the emptied vessel stays in its slot. Each mount shot also costs a little suit power. The barrel heat of each shot goes into the suit's heat. A circuit in the module aims at the nearest hostile in sight: its gain sets the range and its noise the aiming error; without a circuit, or with no target, the gun fires along your look. Every shot leaves from the mount's point on the suit.
 
 ### Program host
 
@@ -308,7 +308,7 @@ A module in an upgrade slot shows on the worn suit in the color of its casing. A
 | Mask | chest | emitter studs, lit while Thermal mask is on |
 | Dispenser | chest | vial housing on the left chest |
 | Winch | chest | drum on the right hip front and a fairlead on the right shoulder |
-| Gun Mount | chest, legs | hardware by kind with the mounted gun drawn on it: back rails, right forearm hardpoint, right shoulder turret, chest aperture lens, right hip holster |
+| Gun Mount | chest, legs | hardware by kind with the mounted gun drawn on it: back rails, right forearm hardpoint, right shoulder turret, chest aperture lens, right hip holster; a palm mount's gun is drawn along the left hand |
 
 ### Parts of the pieces
 
