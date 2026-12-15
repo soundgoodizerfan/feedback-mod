@@ -64,6 +64,34 @@ public final class MinigameScreens {
         });
     }
 
+    /** The container id of a practice game: no table, so nothing is sent for it. */
+    static final int PRACTICE = -1;
+
+    /** A built-in treatise to play for fun: the concepts of "why a blade cuts", with no eureka and no school. */
+    private static final String PRACTICE_PLAN = "{\"title\":\"Why a blade cuts\",\"concepts\":{\"muscle\":{\"label\":\"Your arm\",\"traits\":[\"force\",\"motion\"]},"
+            + "\"wedge\":{\"label\":\"A wedge\",\"traits\":[\"thin\",\"pressure\"]},\"edge\":{\"label\":\"An edge\",\"traits\":[\"thin\",\"hard\"]},"
+            + "\"steel\":{\"label\":\"Steel\",\"traits\":[\"hard\",\"metal\"]},\"grind\":{\"label\":\"Grinding\",\"traits\":[\"grit\",\"thin\"]},"
+            + "\"whetstone\":{\"label\":\"Whetstone\",\"traits\":[\"grit\",\"hard\"]},\"bruise\":{\"label\":\"A bruise\",\"traits\":[\"force\",\"soft\"]},"
+            + "\"swing\":{\"label\":\"A swing\",\"traits\":[\"motion\",\"speed\"]},\"impact\":{\"label\":\"An impact\",\"traits\":[\"speed\",\"pressure\"]},"
+            + "\"spot\":{\"label\":\"A small spot\",\"traits\":[\"pressure\",\"thin\"]},\"sliver\":{\"label\":\"A thin sliver\",\"traits\":[\"thin\",\"metal\"]},"
+            + "\"stick\":{\"label\":\"A stick\",\"traits\":[\"soft\",\"motion\"]}},\"start\":\"muscle\",\"goal\":\"edge\","
+            + "\"replay\":[\"You press the blade into the target.\",\"The force runs down into a line as thin as you can grind it.\",\"A harder metal keeps that line thin for longer.\"],"
+            + "\"question\":\"Why does the blade cut where the stick only bruises?\",\"options\":[\"It is heavier\",\"The same force over a much thinner line\",\"It is a better metal\"],\"answer\":1}";
+
+    /**
+     * Plays a research game for fun over {@code parent} (the Computer's screen): {@code kind} 0 is the treatise cards on a built-in subject, 1 the
+     * rite on a random figure of three element pairs. Same screens, same rules; the container id is {@link #PRACTICE}, which the screens read as
+     * "send nothing", so there is no research, no ink or specimen spent and no reward. Seeded fresh each time.
+     */
+    public static void openPractice(Screen parent, int kind) {
+        int seed = (int) (System.nanoTime() ^ 0x5DEECE66DL);
+        java.util.Random dice = new java.util.Random(seed);
+        String plan = kind == 0 ? PRACTICE_PLAN : new io.github.soundgoodizerfan.feedback.modular.research.RitePurify.Params(dice.nextInt(2), 1, 0.4f, 0.3f, false, 4,
+                io.github.soundgoodizerfan.feedback.modular.research.RitePurify.Params.pack(dice.nextInt(7), dice.nextInt(7), dice.nextInt(7))).encode();
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("Practice game: kind {} seed {} (nothing is sent to the server)", kind, seed);
+        openResearch(parent, new io.github.soundgoodizerfan.feedback.net.ResearchOpenPayload(PRACTICE, plan, 0, seed, kind, 1, ""));
+    }
+
     /** Sends the one result of a game: a score in 0..1. */
     static void report(int container, float score) {
         PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.net.MinigameResultPayload(container,

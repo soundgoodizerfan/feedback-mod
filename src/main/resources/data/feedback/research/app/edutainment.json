@@ -1,0 +1,22 @@
+{
+  "title": "Lessons for fun",
+  "subject": "minecraft:lectern",
+  "eureka": {
+    "kind": "crafted",
+    "item": "minecraft:lectern",
+    "threshold": 8,
+    "ink": 2
+  },
+  "goal": "LESSONS",
+  "words": [
+    "LESSONS",
+    "TEACHER",
+    "QUIZZES",
+    "STUDIES",
+    "SCHOOLS",
+    "READING",
+    "CLASSES",
+    "TESTING",
+    "LEARNED"
+  ]
+}
