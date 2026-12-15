@@ -79,15 +79,22 @@ The **Alchemist Cauldron** boils its liquid only while [heat](Heat.md#fire-tempe
 
 ## Relic parts
 
-Seven [relic](Relics.md) parts carry the abilities of Iron's gear. Each is made at the [Engineering Table](Engineering_Table.md) with a hammer and a file in the hand tool slots and the Weapons [treatise](Treatise.md) held:
+Eleven [relic](Relics.md) parts carry the abilities of Iron's gear. Parts that Iron's makes by crafting or smithing are made the same way here, with Weapon Parts where Iron's uses them:
 
-- **Hellrazor** sickle head: two Pyrium Ingots and a steel plate across the top, with a Fire Rune under the middle one and a Pyrium Ingot to the rune's right.
+- **Amethyst Rapier** blade: crafted with an amethyst shard in the top right and center, a chain in the middle left and bottom center, and Weapon Parts at the bottom left.
+- **Spellbreaker** blade: crafted with a Mithril Ingot in the top right and center, a diamond in the middle left and bottom center, and Weapon Parts at the bottom left.
+- **Boreal Blade** blade: crafted with a Mithril Ingot in the top right, an Ice Venom Vial in the middle left and bottom center, ice in the center and Weapon Parts at the bottom left.
+- **Twilight Gale** blade: crafted with a Mithril Ingot in the top right, a Twilight Gale crystal in the top center and middle right, Weapon Parts in the center and a Bottle o' Lightning at the bottom left.
+- **Infernal Sorcerer** chestplate plate: crafted with a Pyrium Ingot in both top corners, a Pyromancer Chestplate in the center with Mithril Weave on each side of it, and a Divine Soulshard at the bottom.
+- **Hellrazor** sickle head: smithed from a Decrepit Scythe with a Pyrium Ingot and a Timeless Slurry template.
+- **Legionnaire Flamberge** blade: smithed from a Keeper's Flamberge with a Pyrium Ingot and a Timeless Slurry template.
+
+Four have no Iron's recipe and are made at the [Engineering Table](Engineering_Table.md) with a hammer and a file in the hand tool slots and the Weapons [treatise](Treatise.md) held. A hard plate is any plate of hardness 10 or more.
+
 - **Misery** blade: a steel plate, an Arcane Ingot and a wither skeleton skull in a column from top to bottom.
-- **Boreal Blade** blade: blue ice at the top middle with an Ice Venom Vial under it, a Mithril Ingot on each side of both, and a Mithril Ingot at the bottom middle.
-- **Twilight Gale** blade: quartz at the top middle and middle right, a Bottle o' Lightning in the center, and Mithril Ingots in the top right and bottom left corners.
-- **Legionnaire Flamberge** blade: a Pyrium Ingot at the top and in the center, with a steel plate on each side and at the bottom.
+- **Magehunter** blade: a Mithril Ingot at the top, a Mithril Ingot on each side of a hard plate in the middle row, and Weapon Parts at the bottom.
+- **Keeper's Flamberge** blade: a hard plate at the top, a hard plate on each side of an Arcane Ingot in the middle row, and Weapon Parts at the bottom.
 - **Tarnished Crown** circlet band: a gold plate, an Arcane Ingot and a gold plate across the top, with a wrought iron plate under each gold plate.
-- **Infernal Sorcerer** chestplate plate: a Pyrium Ingot in both top corners, a Divine Soulshard in the center, and Mithril Weave on each side of it and across the bottom.
 
 A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular sword with the relic blade, a Twilight Gale to a trident, a Hellrazor to a scythe, a Tarnished Crown to a circlet and an Infernal Sorcerer Chestplate to a chestplate. Each converted piece is one fixed build with its shape, parts, materials and dyes set: the Tarnished Crown is a [circlet](Accessories.md#circlet) in a pointed crown shape, worn in a curio slot, set with a quartz stone; the Infernal Sorcerer is a robe with a red leather lining, a brass trim and bronze pauldrons. The converted swords, trident and scythe are likewise fixed builds. Each relic part holds 43/10 Moros and 25/25 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
 

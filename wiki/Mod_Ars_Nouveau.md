@@ -68,7 +68,7 @@ The Enchanting Apparatus works on a book catalyst only. The enchanted book it ma
 
 ## Enchanter's Sword blade
 
-The **Enchanter's Sword** converts to a modular sword with the Enchanter's Sword [relic](Relics.md) blade, and the blade can also be [made](Relics.md#obtaining). A modular weapon with this blade is scribed at an Ars Nouveau Scribe's Table, by the same rules as the Enchanter's Sword: put the weapon on the table, then use a spell book on the table while sneaking, or use a spell parchment or a Manipulation Essence on it.
+The **Enchanter's Sword** converts to a modular sword with the Enchanter's Sword [relic](Relics.md) blade, and the blade can also be [made](Relics.md#obtaining) at an enchanting apparatus. A modular weapon with this blade is scribed at an Ars Nouveau Scribe's Table, by the same rules as the Enchanter's Sword: put the weapon on the table, then use a spell book on the table while sneaking, or use a spell parchment or a Manipulation Essence on it.
 
 A blow with a scribed modular weapon in the main hand casts its spell on the target, at the spell's Ars mana cost.
 

@@ -1,6 +1,6 @@
 # Controller
 
-A mechanical logic box. It reads sensors, compares numbers, and switches things **on or off**, following a [Feedtape](Feedtape_Language.md) program punched into a **Punch Card**. It takes the Punch Card; the [Electric Controller](Electric_Controller.md) takes the Memory Board and the Floppy Disk, and the [Computer](Electric_Controller.md#computer) takes the Floppy Disk and USB Drive ([program media](Programming.md#media)).
+A mechanical logic box. It reads sensors, compares numbers, and switches things **on or off**, following a [Feedtape](Feedtape_Language.md) program punched into a **Punch Card**. It takes the Punch Card; the [Electric Controller](Electric_Controller.md) takes the Memory Board and the Floppy Disk, and the [Computer](Computer.md) takes the Floppy Disk and USB Drive ([program media](Programming.md#media)).
 
 It's the step up from a [Timer](Timer.md) or [Bimetallic Strip](Bimetallic_Strip.md): it can watch more than one thing, compare against any number you like, and switch several things at once.
 

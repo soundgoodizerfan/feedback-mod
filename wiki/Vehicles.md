@@ -185,7 +185,7 @@ Link a [Rotary Bearing](Rotary_Bearing.md#roles) voxel to the Controller and `le
 
 ## Autopilot
 
-An autopilot is a program you write, running on an [Electric Controller](Electric_Controller.md) or a [Computer](Electric_Controller.md#computer) that sits in the vehicle. Link the [Flight Sensor](Instruments.md#flight-sensor), the engines, bearings and surfaces to the Controller, as for the Driver's Seat, and reach them by name from the program ([Devices](Feedtape_Language.md#devices)). Holding a heading or a height takes a program.
+An autopilot is a program you write, running on an [Electric Controller](Electric_Controller.md) or a [Computer](Computer.md) that sits in the vehicle. Link the [Flight Sensor](Instruments.md#flight-sensor), the engines, bearings and surfaces to the Controller, as for the Driver's Seat, and reach them by name from the program ([Devices](Feedtape_Language.md#devices)). Holding a heading or a height takes a program.
 
 - **Program size.** A Controller riding in a vehicle runs a program of up to **256** operations with no circuit, and **64 more for each element on its [circuit](Electronic_Circuit.md)**. Card Racks do not count on a vehicle; a Controller on the ground keeps them.
 - **Circuit.** Its speed sets how often the program steps and its noise how much readings wobble; a [Resonator](Resonator.md) steadies both. A circuit with a [tube](Vacuum_Tube.md) draws its heater from the vehicle's own line.

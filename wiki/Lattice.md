@@ -35,7 +35,7 @@ A host with a lattice that has lost power for a long while loses its program's v
 
 ## Where it works
 
-- A [Controller](Controller.md#circuit-slot), [Electric Controller](Electric_Controller.md#circuit-slot) or [Computer](Electric_Controller.md#circuit-slot) gets the extra memory ([Capacity](Programming.md#capacity)). A program that needs it does not run without the circuit, so the circuit cannot be taken out while it does.
+- A [Controller](Controller.md#circuit-slot), [Electric Controller](Electric_Controller.md#circuit-slot) or [Computer](Computer.md) gets the extra memory ([Capacity](Programming.md#capacity)). A program that needs it does not run without the circuit, so the circuit cannot be taken out while it does.
 - A [robot](Robots.md#remembered-places) or vehicle [autopilot](Vehicles.md#autopilot) keeps places and waypoints in them.
 
 See [Resonator](Resonator.md) for the circuit element that rings.

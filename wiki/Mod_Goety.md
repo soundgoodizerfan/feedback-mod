@@ -48,12 +48,18 @@ The Crusher Servant and the Vindicator Chef work at a [Campfire](Campfire.md), s
 
 ## Relic parts
 
-Four [relic](Relics.md) parts carry the abilities of Goety weapons. Each is made at the [Engineering Table](Engineering_Table.md) with a hammer and a file in the hand tool slots and the Weapons [treatise](Treatise.md) held:
+Six [relic](Relics.md) parts are made by the Goety ritual that makes the weapon they come from, and two are made at the [Engineering Table](Engineering_Table.md). They carry the abilities of Goety weapons.
 
-- **Blade of Ender** blade: a dark alloy plate at the top and on each side of a Voided Eye in the middle row, and an ender pearl at the bottom.
-- **Death Scythe** sickle head: three cursed metal plates across the top, with Grave Dust below the middle one and Essence of Shadow to its right.
-- **Great Hammer** hammer head: a block of iron in the center, with pale steel plates on both sides of it and across the row above.
-- **Bonehead Hammer** hammer head: two rows of pale steel plates in the left and right columns, with a bone block above Grave Dust in the middle column.
+- **Blade of Ender** blade: an End ritual with a netherite sword on the activation. The offerings are two Void Echoes, quartz, a Dark Ingot, an Ender Eye, dragon's breath, a phantom membrane and a Wind Core.
+- **Death Scythe** sickle head: a necroturgy ritual with a Dark Metal Scythe on the activation. The offerings are two bones, a soul fire base block, lapis, Unholy Blood, dragon's breath, Ectoplasm and a Savage Tooth.
+- **Great Hammer** hammer head: a forge ritual with an iron pickaxe on the activation. The offerings are five blocks of iron, an emerald and a log.
+- **Bonehead Hammer** hammer head: a necroturgy ritual with a Great Hammer on the activation. The offerings are a skull, two bone blocks, a Cursed Ingot, lapis, a diamond and an ender pearl.
+- **Dark Scythe** sickle head: a forge ritual with an iron hoe on the activation. The offerings are a Savage Tooth, a Hunger Core, a Pale Steel Ingot, a diamond and a haunted log.
+- **Philosopher's Mace** hammer head: a forge ritual with a Philosopher's Stone on the activation. The offerings are a Dark Shovel, a Dark Pickaxe, a Graverobber Shovel, an Eerie Pickaxe and two netherite ingots.
+- **Frozen Blade** blade (Engineering Table): blue ice at the top, a cursed metal plate on each side of a hard plate in the middle row, and a hard plate at the bottom. A hard plate is any plate of hardness 10 or more.
+- **Stormlander** hammer head (Engineering Table): three copper plates across the top over two rows of pale steel plates.
+
+The Engineering Table parts need a hammer and a file in the hand tool slots and the Weapons [treatise](Treatise.md) held.
 
 A found Blade of Ender converts to a modular sword with the relic blade, a Death Scythe to a scythe with the relic sickle head, and a Great Hammer or Bonehead Hammer to a weapon with the relic hammer head. Each relic part holds 43/10 Moros and 25/25 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side. Each converted weapon is one fixed build with its shape, parts, materials and dyes set: the hammers have broad block heads, and the Death Scythe is a long-edged sickle head on a long bone handle.
 

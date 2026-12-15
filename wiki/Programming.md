@@ -1,6 +1,6 @@
 # Programming
 
-A [Controller](Controller.md) runs a program written in [Feedtape](Feedtape_Language.md), a text language. The program is written at a **Programmer** (or in the [Computer's](Electric_Controller.md#computer) Editor window) and printed onto a [medium](#media) that goes into the controller.
+A [Controller](Controller.md) runs a program written in [Feedtape](Feedtape_Language.md), a text language. The program is written at a **Programmer** (or in the [Computer's](Computer.md) Editor window) and printed onto a [medium](#media) that goes into the controller.
 
 ## The Programmer
 
@@ -26,27 +26,27 @@ Buttons:
 - **Print** writes the program onto the medium in the slot. A printed Punch Card is read-only; print another card to change the program.
 - **Erase** brings a program from a rewritable medium (Memory Board, Floppy Disk, USB Drive) back into the editor and blanks the medium. A Punch Card is not erasable.
 - **Save function** writes the program's text onto a blank [Function Card](#function-cards) held in hand.
-- **Nodes / Text** switches between the two views of the same program.
+- **Blocks / Text** switches between the two views of the same program.
 
 Close the Programmer only after printing. Unprinted edits are lost when it closes.
 
-### Node view
+### Blocks view
 
-The node view shows the same program as cards on a canvas. Changing a card changes the text, and changing the text changes the cards.
+The Blocks view shows the same program as stacked blocks. The text is the program: an edit in either view shows in the other, and printing tidies the spacing of the text.
 
-- **Order wires** (white) run from one card to the next, and from the body pins of `if`, `when`, loops and functions into what they run. They start at the **start** card.
-- **Value wires** (coloured) run from a card into an input of another. Wiring `getTemp(x)` into `print` is the same as writing `print(getTemp(x))`.
-- **Add a card:** right-click the canvas, or drag a wire onto empty space. Type to search the list.
-- **Edit:** click an input or a card's title to type in it. Typing a sum or a call into an input makes cards for it. Click an operator's title to change the operator.
-- **Cut a link:** hold Alt and click a pin or a wire.
-- **Move around:** right-drag or middle-drag pans, the wheel zooms, **Home** fits the program.
-- **Select:** drag a box over empty canvas. **Delete** removes the picked cards; **Ctrl+C**, **Ctrl+V**, **Ctrl+Z** and **Ctrl+Y** copy, paste, undo and redo.
+- **Stacks.** Statements stack under a program block at the top. `if`, `while`, `when`, `for`, `for each`, `match` and functions are C-blocks that wrap the statements they run. A value goes into an input of the block that reads it, and a call or sum nests in the input of another.
+- **Colors.** Control blocks are gold, variables orange, functions purple, devices blue, operators green, values teal and library functions pink.
+- **Palette.** The list on the left has seven categories: Control, Variables, Functions, Devices, Operators, Values and Library. Drag a block out of it to add one. Drop a block on the palette to delete it.
+- **Moving blocks.** Drag a block to take it with the blocks below it; hold **Alt** to take that block alone. Drop it on a line between statements or into an input. A block dropped in the open stays on the canvas as a loose stack and is not part of the program.
+- **Typing.** Click a value or a name to type into it. A dropdown of suggestions offers the names and library functions that fit.
+- **Keys.** **Delete** removes the picked block with the blocks it wraps, and **Shift+Delete** also removes the statements below it. **Ctrl+Z** and **Ctrl+Y** undo and redo, **Ctrl+C** and **Ctrl+V** copy and paste.
+- **Moving around.** Right-drag or middle-drag pans, the wheel scrolls, **Ctrl+wheel** zooms and **Home** resets the view. Loose blocks, the scroll and the zoom are saved with the editor.
 
-A card with no wire from **start** stays on the canvas but is not part of the program. A text with an error has no cards to show until it is fixed in the text view.
+A text with an error shows the error message in place of blocks until it is fixed in the Text view. A printed card shows its blocks read-only.
 
 ## Media
 
-Each host takes its own media. The mechanical Controller and Programmer take the Punch Card only. The [Electric Controller and Electric Programmer](Electric_Controller.md) take the Memory Board and the Floppy Disk. The [Computer's](Electric_Controller.md#computer) drive bays and editor take the Floppy Disk, and the USB Drive once a [USB Port](Electric_Controller.md#usb-port) is fitted. A Computer takes neither a Punch Card nor a Memory Board.
+Each host takes its own media. The mechanical Controller and Programmer take the Punch Card only. The [Electric Controller and Electric Programmer](Electric_Controller.md) take the Memory Board and the Floppy Disk. The [Computer's](Computer.md) drive bays and editor take the Floppy Disk, and the USB Drive once a [USB Port](Computer.md#usb-port) is fitted. A Computer takes neither a Punch Card nor a Memory Board.
 
 - **Punch Card**: written once. Mechanical hosts only. Holds 1 entry.
 - **Memory Board**: rewritable. Press **Erase** at an electric Programmer to bring the program back into the editor, then print the next one onto the same board.
@@ -77,7 +77,7 @@ A program's top-level variables are saved with the controller and survive a relo
 
 ## Messages
 
-`print` and the messages a stopped program leaves are kept, the last 8 lines per host. [Jade](Mod_Jade.md) on a controller shows the last line and any stop message. The [Computer's](Electric_Controller.md#built-in-blobs) Monitor window shows the program's variables and all the messages, and its Terminal window shows the messages after the Computer's own log.
+`print` and the messages a stopped program leaves are kept, the last 8 lines per host. [Jade](Mod_Jade.md) on a controller shows the last line and any stop message. The [Computer's](Computer.md#built-in-blobs) Monitor window shows the program's variables and all the messages, and its Terminal window shows the messages after the Computer's own log.
 
 ## Function Cards
 

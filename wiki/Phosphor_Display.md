@@ -8,7 +8,7 @@ A text screen that a [Feedtape](Feedtape_Language.md) program writes to. Tiles p
 feedback:phosphor_display
 ```
 
-The [Computer](Electric_Controller.md#computer) takes a Phosphor Display as a crafting part.
+The [Computer](Computer.md) takes a Phosphor Display as a crafting part.
 
 ## Screens
 

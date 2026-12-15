@@ -38,7 +38,11 @@ A Gaia spirit set in a [Reactor](Reactor.md)'s bed is a seed catalyst. With terr
 
 ## Relic swords
 
-The Terra Blade, Thundercaller and Starcaller convert to modular swords with a [relic](Relics.md) blade.
+The Terra Blade, Thundercaller and Starcaller convert to modular swords with a [relic](Relics.md) blade. Each blade is crafted like the Botania item it comes from:
+
+- **Terra Blade** blade: two terrasteel ingots above a livingwood twig in a column.
+- **Thundercaller** blade: an elementium ingot in the top right, a mana diamond in the center, an Ender Air Bottle in the middle left and bottom center, and a Terra Blade at the bottom left.
+- **Starcaller** blade: the same, with a dragonstone in the center.
 
 - **Beam** (Terra Blade): a full-strength swing sends the blow down the line of sight at the first other creature within 15 blocks, for 70% of the wielder's attack damage. It costs 100 mana each swing.
 - **Stars** (Starcaller): a blow, or a swing at a block with a creature within 6 blocks of it, calls a star on the creature every 12 ticks for half the wielder's attack damage, double one time in four. It costs 20 mana each.

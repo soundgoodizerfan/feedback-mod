@@ -34,5 +34,5 @@ The nine crystals feed the [attunement elements](Enchanting_Table.md#elements-an
 - **Runic Sap** and **Cursed Sap** count as materials. Both steer a [brew](Brewing_Stand.md#making-a-potion) as a resin (an arc heading 70 degrees, reach 0.25).
 - Hallowed Gold, Malignant Pewter, Arcane Charcoal (burns twice as long as charcoal), Cthonic Gold, Hex Ash, Grim Talc, Null Slate, Soulstone, Brilliance, Blazing Quartz, Runewood and Soulwood count as materials. The soul hunter set converts to leather gear. Malum's spell and spirit damage counts as magic.
 - **Soulstone** and **Brilliance** [hold experience](Experience.md#materials-that-hold-experience). A Soulstone vial has a top level of **10** and holds **150** points; a Brilliance vial, **30** and **450**.
-- The **Sundering Anchor** and the soul-stained scythe convert to [relic](Relics.md) parts. The Sundering Anchor carries Ratchet and Soul Edge.
+- The **Sundering Anchor** and the soul-stained scythe convert to [relic](Relics.md) parts. The Sundering Anchor carries Ratchet and Soul Edge. Its blade is made by spirit infusion: a soul-stained steel knife infused with a Fused Consciousness, 8 nautilus shells, 8 Living Flesh and 4 Malignant Pewter Plating, with 32 each of sacred, wicked, arcane, aqueous and eldritch spirit.
 - Malum's codex carries entries on Soul Edge, cast iron, the Spirit Gauge and the furnaces.
