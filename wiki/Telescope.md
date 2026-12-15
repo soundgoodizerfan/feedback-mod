@@ -36,14 +36,6 @@ Hold right click to look through it. The view narrows by the **magnification** i
 | Ruby | 16.2x |
 | Diamond | 29.8x |
 
-## Lapping a lens
-
-Hold an objective or eyepiece lens in one hand and abrasive grit in the other (any material that abrades, such as Diamond Grit), and use it. A lapping screen opens: hold the button and sweep the tip round the lens in circles. The face is split into eight sectors that brighten as they are worked.
-
-An even sweep, every sector worked as much as the rest, raises the lens's stored polish. A lopsided sweep scratches it. The polish does not change a telescope's view. A short sweep does little either way. Releasing the button ends the lapping, and a line tells you how it came out: still rough, smooth but hazy, nearly clear, or true and clear.
-
-Grit sets the pace. The harder the grit is against the lens, and the more abrasive it is, the less sweeping a lens needs; a hard lens or a soft grit takes longer. Each lapping uses up one grit. Without grit in the other hand the lens only shows "Lapping takes grit in the other hand."
-
 ## Sighting a planet
 
 Four faint, unnamed points in the Overworld night sky ride the turning of the stars but drift among them from day to day: an acid cloud world, a frozen moon, a crystal world and the End's gas giant. They return every 23, 11, 37 and 61 days, so each is up on some nights and not on others. To the eye they stay points.
