@@ -12,12 +12,12 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * Client -> server: something an app keeps on the block. {@code NOTES} carries the Notes text, {@code SNAKE}, {@code MINES}, {@code PONG} and {@code BREAKOUT} a finished
+ * Client -> server: something an app keeps on the block. {@code NOTES} carries the Notes text, {@code SNAKE}, {@code MINES}, {@code PONG}, {@code BREAKOUT}, {@code TWENTY48} and {@code CRATES} a finished
  * game's score. Only honoured while that player has that Computer's desktop open; the block entity clamps whatever arrives.
  */
 public record ComputerDataPayload(BlockPos pos, int kind, int value, String text) implements CustomPacketPayload {
 
-    public static final int NOTES = 0, SNAKE = 1, MINES = 2, PONG = 3, BREAKOUT = 4;
+    public static final int NOTES = 0, SNAKE = 1, MINES = 2, PONG = 3, BREAKOUT = 4, TWENTY48 = 5, CRATES = 6;
 
     public static final Type<ComputerDataPayload> TYPE = new Type<>(Feedback.id("computer_data"));
 
@@ -43,6 +43,8 @@ public record ComputerDataPayload(BlockPos pos, int kind, int value, String text
                 case MINES -> menu.getComputer().score(1, payload.value());
                 case PONG -> menu.getComputer().score(2, payload.value());
                 case BREAKOUT -> menu.getComputer().score(3, payload.value());
+                case TWENTY48 -> menu.getComputer().score(4, payload.value());
+                case CRATES -> menu.getComputer().score(5, payload.value());
                 default -> { }
             }
         });

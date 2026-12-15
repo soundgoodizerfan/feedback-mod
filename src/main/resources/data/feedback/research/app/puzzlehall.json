@@ -1,0 +1,23 @@
+{
+  "title": "Tiles and crates",
+  "subject": "minecraft:barrel",
+  "eureka": {
+    "kind": "crafted",
+    "item": "minecraft:barrel",
+    "threshold": 8,
+    "ink": 2
+  },
+  "goal": "PUZZLES",
+  "words": [
+    "PUZZLES",
+    "SLIDING",
+    "MERGING",
+    "SHOVING",
+    "STACKED",
+    "TILINGS",
+    "PUSHING",
+    "HALLWAY",
+    "MOVABLE",
+    "WALLING"
+  ]
+}

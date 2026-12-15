@@ -72,7 +72,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     private ComputerSettings settings = ComputerSettings.DEFAULT;
     /** The Notes app's text, the arcade's best scores (longest snake, fastest mine field in seconds, 0 for none). */
     private String notes = "";
-    private int snakeBest, minesBest, pongBest, breakoutBest;
+    private int snakeBest, minesBest, pongBest, breakoutBest, twentyBest, cratesBest;
     /** The cable's figures at the last push, for the Power app. */
     private float packetSeen, ampsSeen, wantedSeen;
     private VoltageBand bandSeen = VoltageBand.LV;
@@ -397,9 +397,19 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         return breakoutBest;
     }
 
+    /** The highest 2048 total the Puzzle Hall has seen. */
+    public int twentyBest() {
+        return twentyBest;
+    }
+
+    /** The most crate rooms the Puzzle Hall has seen cleared in one run. */
+    public int cratesBest() {
+        return cratesBest;
+    }
+
     /** A finished game: snake is better higher, mines (seconds) better lower. Clamped; purely a bragging figure. */
     public void score(int game, int value) {
-        if (!hasApp("arcade") && !hasApp("cabinet"))
+        if (!hasApp("arcade") && !hasApp("cabinet") && !hasApp("puzzlehall"))
             return;
         if (game == 0 && value > snakeBest)
             snakeBest = Math.min(value, 9999);
@@ -409,6 +419,10 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             pongBest = Math.min(value, 9999);
         else if (game == 3 && value > breakoutBest)
             breakoutBest = Math.min(value, 9999);
+        else if (game == 4 && value > twentyBest)
+            twentyBest = Math.min(value, 999999);
+        else if (game == 5 && value > cratesBest)
+            cratesBest = Math.min(value, 99);
         else
             return;
         setChanged();
@@ -1248,6 +1262,8 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         tag.putInt("MinesBest", minesBest);
         tag.putInt("PongBest", pongBest);
         tag.putInt("BreakoutBest", breakoutBest);
+        tag.putInt("TwentyBest", twentyBest);
+        tag.putInt("CratesBest", cratesBest);
         tag.putFloat("Packet", packetSeen);
         tag.putInt("Band", bandSeen.ordinal());
         tag.putFloat("Amps", ampsSeen);
@@ -1326,6 +1342,8 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         minesBest = tag.getInt("MinesBest");
         pongBest = tag.getInt("PongBest");
         breakoutBest = tag.getInt("BreakoutBest");
+        twentyBest = tag.getInt("TwentyBest");
+        cratesBest = tag.getInt("CratesBest");
         packetSeen = tag.getFloat("Packet");
         bandSeen = VoltageBand.values()[Math.max(0, Math.min(VoltageBand.values().length - 1, tag.getInt("Band")))];
         ampsSeen = tag.getFloat("Amps");
