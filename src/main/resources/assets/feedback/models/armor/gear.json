@@ -468,6 +468,9 @@
    "chin_guard": [
     "add_chin_guard"
    ],
+   "glare_brim": [
+    "add_crown_vents"
+   ],
    "antenna": [
     "add_ear_pods"
    ],
@@ -506,6 +509,9 @@
    ],
    "roll_cage": [
     "add_roll_cage"
+   ],
+   "camo_netting": [
+    "add_brow_band"
    ]
   },
   "chest": {
@@ -596,6 +602,9 @@
    ],
    "cylinder": [
     "add_cylinder"
+   ],
+   "camo_netting": [
+    "add_spine_plate"
    ]
   },
   "legs": {
@@ -645,6 +654,9 @@
    ],
    "exo_belt.buckled": [
     "add_legs_exo_belt_buckled"
+   ],
+   "camo_netting": [
+    "add_hip_skirt"
    ]
   },
   "feet": {
@@ -700,6 +712,9 @@
    ],
    "ankle_strap": [
     "add_ankle_strap"
+   ],
+   "camo_netting": [
+    "add_instep_plate"
    ]
   }
  },

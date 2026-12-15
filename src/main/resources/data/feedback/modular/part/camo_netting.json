@@ -1,0 +1,33 @@
+{
+  "answers": [
+    "housing",
+    "camo_netting"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "wire",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ],
+      "default_material": "feedback:wrought_iron"
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "wire",
+      "@sheet"
+    ],
+    "count": 1
+  },
+  "litres": 0.02,
+  "features": [
+    "camo_netting"
+  ],
+  "params": {
+    "signature_mult": 0.5
+  }
+}

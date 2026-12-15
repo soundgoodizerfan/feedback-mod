@@ -1,0 +1,33 @@
+{
+  "answers": [
+    "housing",
+    "glare_brim"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate"
+      ],
+      "needs": [
+        "shell_body"
+      ],
+      "default_material": "feedback:wrought_iron"
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "plate"
+    ],
+    "count": 1
+  },
+  "litres": 0.02,
+  "features": [
+    "glare_brim"
+  ],
+  "params": {
+    "glare_cut": 0.3
+  }
+}

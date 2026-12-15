@@ -137,6 +137,8 @@ public final class ModularTraits {
         register("vambrace", new io.github.soundgoodizerfan.feedback.modular.trait.Vambrace());
         register("hobnails", new io.github.soundgoodizerfan.feedback.modular.trait.Hobnails());
         register("talons", new io.github.soundgoodizerfan.feedback.modular.trait.Talons());
+        register("camo_netting", new io.github.soundgoodizerfan.feedback.modular.trait.CamoNetting());
+        register("glare_brim", new io.github.soundgoodizerfan.feedback.modular.trait.GlareBrim());
         register("antenna", new io.github.soundgoodizerfan.feedback.modular.trait.Antenna());
         register("insulated_sole", new io.github.soundgoodizerfan.feedback.modular.trait.InsulatedSole());
         register("snow_plates", new io.github.soundgoodizerfan.feedback.modular.trait.SnowPlates());
