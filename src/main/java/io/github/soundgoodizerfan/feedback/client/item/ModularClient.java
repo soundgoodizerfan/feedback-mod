@@ -82,6 +82,9 @@ public final class ModularClient {
                         GearType t = d == null ? null : GearData.known().types().get(d.type());
                         return t != null && order(t).size() > 1 && d.fill(order(t).get(1)) != null ? 1f : 0f;
                     }));
+            // A bracer whose shell is a relic with a sprite of its own (Feedbacker, Knuckleblaster, Whiplash) shows that sprite.
+            net.minecraft.client.renderer.item.ItemProperties.register(FModular.curio("bracer"), Feedback.id("relic"),
+                    (stack, level, entity, seed) -> relicSprite(stack));
             // A shaped part's icon follows its variant too (the bedroll and the flat mattress, the bedstead and the cot).
             FModular.PARTS.forEach(part -> net.minecraft.client.renderer.item.ItemProperties.register(
                     part.get(), Feedback.id("variant"), (stack, level, entity, seed) -> partVariant(stack)));
@@ -187,7 +190,27 @@ public final class ModularClient {
         return 0;
     }
 
+    private static final java.util.Set<Integer> LOGGED_RELIC = new java.util.HashSet<>();
+
+    /**
+     * {@code feedback:relic} of a bracer: 1 Feedbacker, 2 Knuckleblaster, 3 Whiplash (read off the grants its relic shell gives, as the worn
+     * render does), 0 for any other bracer. The item model's overrides pick the relic's own sprite at 1 to 3.
+     */
+    private static float relicSprite(ItemStack stack) {
+        var grants = stack.getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.GRANTS.get(), List.<net.minecraft.resources.ResourceLocation>of());
+        int sprite = grants.isEmpty() ? 0
+                : grants.contains(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.PUNCH_PROJECTILES) ? 1
+                : grants.contains(io.github.soundgoodizerfan.feedback.combat.punch.PunchTuning.HEAVY_PUNCH) ? 2
+                : grants.contains(io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH) ? 3 : 0;
+        if (sprite > 0 && LOGGED_RELIC.add(sprite))
+            Feedback.LOGGER.debug("Relic bracer icon: {} grants {} -> relic sprite {}", stack.getItem(), grants, sprite);
+        return sprite;
+    }
+
     private static int tint(ItemStack stack, int layer) {
+        // A relic's own sprite is painted whole: no material tints it.
+        if (stack.is(FModular.curio("bracer")) && relicSprite(stack) > 0)
+            return 0xFFFFFFFF;
         GearBuild design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
                 ? ModularStacks.build(stack) : null; // a blueprint carries a build and is paper, not parts
         GearType type = design == null ? null : GearData.known().types().get(design.type());
