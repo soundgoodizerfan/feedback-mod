@@ -82524,6 +82524,16 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
+    "feedback:treatise_materials_3": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
     "feedback:treatise_mechanical_1": [
       {
         "amount": 6,
