@@ -137,6 +137,7 @@ public final class ModularTraits {
         register("vambrace", new io.github.soundgoodizerfan.feedback.modular.trait.Vambrace());
         register("hobnails", new io.github.soundgoodizerfan.feedback.modular.trait.Hobnails());
         register("talons", new io.github.soundgoodizerfan.feedback.modular.trait.Talons());
+        register("snow_plates", new io.github.soundgoodizerfan.feedback.modular.trait.SnowPlates());
         register("skate_blades", new io.github.soundgoodizerfan.feedback.modular.trait.SkateBlades());
         register("stride", new io.github.soundgoodizerfan.feedback.modular.trait.Stride());
         register("steady", new io.github.soundgoodizerfan.feedback.modular.trait.Steady());

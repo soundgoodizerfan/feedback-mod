@@ -138,6 +138,12 @@
       "optional": true,
       "school": "robotics:1"
     },
+    "snow_plates": {
+      "wants": "snow_plates",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
     "skate_blades": {
       "wants": "skate_blades",
       "on": "frame",
@@ -217,6 +223,9 @@
           "mass"
         ],
         "skate_blades": [
+          "mass"
+        ],
+        "snow_plates": [
           "mass"
         ],
         "ankle_strap": [

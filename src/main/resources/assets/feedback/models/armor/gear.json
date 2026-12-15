@@ -689,6 +689,9 @@
    "skate_blades": [
     "add_sole_plate"
    ],
+   "snow_plates": [
+    "add_sole_plate"
+   ],
    "ankle_strap": [
     "add_ankle_strap"
    ]
