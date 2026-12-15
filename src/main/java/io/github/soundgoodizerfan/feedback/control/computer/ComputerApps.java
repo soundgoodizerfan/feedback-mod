@@ -23,14 +23,14 @@ import net.minecraft.world.item.ItemStack;
 public final class ComputerApps {
 
     /** Every app that needs a disk, in the order the creative tab lists them. */
-    public static final List<String> DISK_APPS = List.of("scope", "linkmap", "notes", "converter", "calc", "power", "arcade", "cabinet", "puzzlehall", "cardtable", "blueprint", "network", "desktop", "kobald", "ked", "honeycrisp", "portholez", "viz", "edmac", "commander", "exploder", "seeker");
+    public static final List<String> DISK_APPS = List.of("scope", "linkmap", "notes", "converter", "calc", "power", "arcade", "cabinet", "puzzlehall", "cardtable", "edutainment", "blueprint", "network", "desktop", "kobald", "ked", "honeycrisp", "portholez", "viz", "edmac", "commander", "exploder", "seeker");
 
     /**
      * The jobs that more than one app disk can fill, each with its variants in priority order (the first is the default). An app not named
-     * here is its own job. A Computer runs one variant of a job at a time: the first of these that is installed; a second disk of the same
+     * here is its own job (the arcade discs are each their own, so any number of them run at once, each in its own window). A Computer runs one variant of a job at a time: the first of these that is installed; a second disk of the same
      * job stays in its bay or on the disk but does nothing until the first goes.
      */
-    public static final Map<String, List<String>> JOBS = Map.of("desktop", List.of("desktop", "kobald", "ked", "honeycrisp", "portholez"), "editor", List.of("viz", "edmac"), "arcade", List.of("arcade", "cabinet", "puzzlehall", "cardtable"), "files", List.of("commander", "exploder", "seeker"));
+    public static final Map<String, List<String>> JOBS = Map.of("desktop", List.of("desktop", "kobald", "ked", "honeycrisp", "portholez"), "editor", List.of("viz", "edmac"), "files", List.of("commander", "exploder", "seeker"));
 
     private ComputerApps() {
     }

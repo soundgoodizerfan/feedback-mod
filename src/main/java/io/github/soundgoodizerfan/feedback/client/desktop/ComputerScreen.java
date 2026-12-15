@@ -96,12 +96,11 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         desktop.register(new DesktopApp("converter", Component.translatable("gui.feedback.computer.converter"), Glyph.CONVERT, true, () -> new ConverterWindow(this), () -> installed("converter")));
         desktop.register(new DesktopApp("calc", Component.translatable("gui.feedback.computer.calculator"), Glyph.CALC, true, () -> new CalculatorWindow(this), () -> installed("calc")));
         desktop.register(new DesktopApp("power", Component.translatable("gui.feedback.computer.power"), Glyph.POWER, true, () -> new PowerWindow(this), () -> installed("power")));
-        desktop.register(new DesktopApp("arcade", Component.translatable("gui.feedback.computer.arcade"), Glyph.GAME, true, () -> switch (ComputerApps.active("arcade", id -> holds(menu, id))) {
-            case "cabinet" -> new CabinetWindow(this);
-            case "puzzlehall" -> new PuzzleHallWindow(this);
-            case "cardtable" -> new CardTableWindow(this);
-            default -> new ArcadeWindow(this);
-        }, () -> installed("arcade") || installed("cabinet") || installed("puzzlehall") || installed("cardtable")));
+        desktop.register(new DesktopApp("arcade", Component.translatable("gui.feedback.computer.arcade"), Glyph.GAME, true, () -> new ArcadeWindow(this), () -> installed("arcade")));
+        desktop.register(new DesktopApp("cabinet", Component.translatable("gui.feedback.computer.cabinet"), Glyph.GAME, true, () -> new CabinetWindow(this), () -> installed("cabinet")));
+        desktop.register(new DesktopApp("puzzlehall", Component.translatable("gui.feedback.computer.puzzlehall"), Glyph.GAME, true, () -> new PuzzleHallWindow(this), () -> installed("puzzlehall")));
+        desktop.register(new DesktopApp("cardtable", Component.translatable("gui.feedback.computer.cardtable"), Glyph.GAME, true, () -> new CardTableWindow(this), () -> installed("cardtable")));
+        desktop.register(new DesktopApp("edutainment", Component.translatable("gui.feedback.computer.edutainment"), Glyph.LIBRARY, true, () -> new EdutainmentWindow(this), () -> installed("edutainment")));
         desktop.register(new DesktopApp("blueprint", Component.translatable("gui.feedback.computer.blueprint"), Glyph.BLUEPRINT, true, () -> new BlueprintWindow(this), () -> installed("blueprint")));
         desktop.register(new DesktopApp("network", Component.translatable("gui.feedback.computer.network"), Glyph.NETWORK, true, () -> new NetworkWindow(this), () -> installed("network")));
         desktop.tray(new Desktop.Tray() {
@@ -126,6 +125,12 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     @Override
     public void toast(Component text) {
         desktop.toast(text);
+    }
+
+    /** Opens a research game in practice mode over this screen (the Edutainment app). */
+    @Override
+    public void practice(int kind) {
+        io.github.soundgoodizerfan.feedback.client.minigame.MinigameScreens.openPractice(this, kind);
     }
 
     /** Whether a disk with this app is in a bay, as the menu's slots show it. */

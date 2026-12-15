@@ -36,6 +36,10 @@ interface ComputerContext extends TermContext {
     /** Whether a disk with this app is in a bay. */
     boolean installed(String id);
 
+    /** Plays a research game for fun over this screen: {@code kind} 0 the treatise cards, 1 the rite. Nothing is sent to the server. */
+    default void practice(int kind) {
+    }
+
     /** A short notice in the desktop's corner. */
     void toast(net.minecraft.network.chat.Component text);
 }

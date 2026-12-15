@@ -287,7 +287,8 @@ final class RitePurifyScreen extends Screen {
         if (sent)
             return;
         sent = true;
-        PacketDistributor.sendToServer(new ResearchResultPayload(containerId, moves, -1));
+        if (containerId != MinigameScreens.PRACTICE)
+            PacketDistributor.sendToServer(new ResearchResultPayload(containerId, moves, -1));
         opening.close();
     }
 

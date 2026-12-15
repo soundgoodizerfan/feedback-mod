@@ -440,7 +440,8 @@ final class TreatiseHandScreen extends Screen {
         if (sent)
             return;
         sent = true;
-        PacketDistributor.sendToServer(new ResearchResultPayload(containerId, moves, asked));
+        if (containerId != MinigameScreens.PRACTICE)
+            PacketDistributor.sendToServer(new ResearchResultPayload(containerId, moves, asked));
         opening.close();
     }
 
