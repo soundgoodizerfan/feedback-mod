@@ -34,7 +34,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * Left-click lays a cut, right-click lifts the nearest. The food's own figures change the stroke: fibre pulls a cut toward the grain, fat lets
  * the blade slide on, water makes it squirt and squish ({@link PrepWork#land}, the function the server grades with). Pieces are drawn between
  * the cuts, so an uneven cut looks uneven; there is no target and no number, and the word names only how finely it is cut, never how evenly
- * (the grade stays hidden while the piece lies on the board, {@code docs/specs/prep_counter_spec.md}). Done sends the one packet and a short
+ * (the grade stays hidden while the piece lies on the board, {@code docs/gui/gui_bench.md}). Done sends the one packet and a short
  * flourish plays: no cloth, no music, no grade. Esc, or anything else that ends the play before Done, tells the server to let go of the piece.
  */
 final class PrepCutPanel implements PiecePanel {

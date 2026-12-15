@@ -23,6 +23,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishZones;
+import io.github.soundgoodizerfan.feedback.modular.prep.PrepRecipe;
 import io.github.soundgoodizerfan.feedback.modular.prep.PrepCounter;
 import io.github.soundgoodizerfan.feedback.modular.prep.PrepTableBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
@@ -49,7 +50,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * The Prep Table's counter ({@code docs/specs/prep_counter_spec.md}, section 1): one hands-on screen in the blueprint table's family. A tool strip
+ * The Prep Table's counter ({@code docs/gui/gui_bench.md}): one hands-on screen in the blueprint table's family. A tool strip
  * (the knife, hands, ladle and pinch) turns the pointer into the tool; the board holds up to six pieces of food, laid there by dragging from the
  * tray of foods the player carries; a container zone holds the centre slot, the foods plated to it and the roles they fill; a serve plaque
  * lights when the plate makes a dish; and a live sheet beside the counter says, in words, what the dish is so far. The server decides every move
@@ -137,6 +138,9 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     // Serving: the plate as it was when Serve was pressed (the server empties it), and the dish count that tells the reveal to play.
     private List<ItemStack> platedAtServe = List.of();
     private int servePendingTicks, lastServed;
+
+    /** The next step of the written recipe in the paper slot that the counter has not reached, or null. */
+    private PrepRecipe.Step replay;
 
     private float shakeAt = Float.NEGATIVE_INFINITY;
     private Slot centre;
@@ -445,6 +449,9 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         readKey = key;
         buildTray();
         buildPlate();
+        ItemStack paper = menu.paper();
+        replay = paper.is(io.github.soundgoodizerfan.feedback.registry.FModular.BLUEPRINT.get())
+                ? PrepGhost.next(menu, level(), paper.getOrDefault(FDataComponents.PREP_RECIPE.get(), PrepRecipe.EMPTY)) : null;
         buildSheet();
         buildFan();
         sheetScroll = Mth.clamp(sheetScroll, 0, Math.max(0, sheet.size() - SHEET_ROWS));
@@ -1139,6 +1146,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 skin.slot(g, leftPos + s.x, topPos + s.y);
         }
         inventory(g, PartBenchMenu.INV_X, PartBenchMenu.INV_Y);
+        drawReplay(g);
         ghost(g, PartBenchMenu.HAMMER, new ItemStack(Items.IRON_SWORD), "knife");
         ghost(g, PartBenchMenu.PLAN, new ItemStack(Items.SUGAR), "seasoning");
         ghost(g, PartBenchMenu.EXTRA + 1, new ItemStack(Items.PAPER), "card");
@@ -1329,6 +1337,46 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                     y0 + (y1 - y0) * i / Math.max(1, n) + 1, colour);
     }
 
+    /**
+     * The next step of the written recipe, drawn as a faint outline where it is done: the centre slot, the tray's foods of its material, the tool,
+     * the board piece, the plate-map cell or the serve plaque. A hint only; nothing is locked.
+     */
+    private void drawReplay(GuiGraphics g) {
+        if (replay == null || playing() != null || reveal.active())
+            return;
+        int edge = 0xC0000000 | skin.accent() & 0xFFFFFF;
+        var level = level();
+        switch (replay.kind()) {
+            case PrepRecipe.SEAT, PrepRecipe.SHAPE -> {
+                Slot c = centreSlot();
+                g.renderOutline(leftPos + c.x - 2, topPos + c.y - 2, 20, 20, edge);
+            }
+            case PrepRecipe.LAY -> {
+                for (int i = 0; i < TRAY_CELLS; i++)
+                    if (trayScroll + i < tray.size() && PrepGhost.about(menu.getSlot(tray.get(trayScroll + i)).getItem(), replay, level))
+                        g.renderOutline(leftPos + TRAY_X + 2 + i * TRAY_DX, topPos + TRAY_Y + 2, 18, 18, edge);
+            }
+            case PrepRecipe.CUT, PrepRecipe.KNEAD, PrepRecipe.PLATE -> {
+                for (int c = 0; c < PrepTableBlockEntity.BOARD_SLOTS; c++)
+                    if (PrepGhost.about(menu.piece(c), replay, level))
+                        g.renderOutline(cellX(c), cellY(c), CELL_W, CELL_H, edge);
+                if (replay.kind() == PrepRecipe.PLATE && zones.any() && replay.arg() < zones.count()) {
+                    DishZones.Cell cell = zones.cells().get(replay.arg());
+                    g.renderOutline(leftPos + MAP_X + cell.x() - 1, topPos + MAP_Y + cell.y() - 1, cell.w() + 2, cell.h() + 2, edge);
+                } else if (replay.kind() != PrepRecipe.PLATE) {
+                    Button b = toolButtons[replay.kind() == PrepRecipe.CUT ? 0 : 1];
+                    g.renderOutline(b.getX() - 1, b.getY() - 1, b.getWidth() + 2, b.getHeight() + 2, edge);
+                }
+            }
+            case PrepRecipe.SERVE -> g.renderOutline(serveButton.getX() - 1, serveButton.getY() - 1, serveButton.getWidth() + 2, serveButton.getHeight() + 2, edge);
+            case PrepRecipe.FINISH -> {
+                Button b = toolButtons[replay.arg() == io.github.soundgoodizerfan.feedback.modular.prep.PrepWork.POUR ? 2 : 3];
+                g.renderOutline(b.getX() - 1, b.getY() - 1, b.getWidth() + 2, b.getHeight() + 2, edge);
+            }
+            default -> { }
+        }
+    }
+
     /** Centred wrapped dim text in the zone, from {@code y}. */
     private void text(GuiGraphics g, Component text, int y) {
         if (playing() != null || reveal.active())
@@ -1388,6 +1436,12 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     private Component stripHint() {
+        if (replay != null && tool == Tool.NONE) {
+            Component next = Component.translatable("gui.feedback.recipe.step." + PrepRecipe.WORDS[replay.kind()]);
+            if (replay.rest() > 0)
+                return Component.translatable("gui.feedback.prep_counter.hint.next_rest", next);
+            return Component.translatable("gui.feedback.prep_counter.hint.next", next);
+        }
         return Component.translatable(tool == Tool.KNIFE ? "gui.feedback.prep_counter.hint.knife" : tool == Tool.HANDS ? "gui.feedback.prep_counter.hint.hands"
                 : tool == Tool.LADLE ? "gui.feedback.prep_counter.hint.ladle" : tool == Tool.PINCH ? "gui.feedback.prep_counter.hint.pinch" : "gui.feedback.prep_counter.hint.none");
     }

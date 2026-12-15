@@ -541,6 +541,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.prep.DishCard.STREAM_CODEC)
                     .build());
 
+    /** The steps done on the Prep Table's counter, written on the paper in the Recipe tab's slot and on the blueprint it becomes -- see {@code modular/prep/PrepRecipe}. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.prep.PrepRecipe>> PREP_RECIPE =
+            COMPONENTS.register("prep_recipe", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.prep.PrepRecipe>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.modular.prep.PrepRecipe.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.prep.PrepRecipe.STREAM_CODEC)
+                    .build());
+
     /** The voltage band the insulation on a cable holds off; absent on a bare one -- see {@code machine/cable/CableBlockEntity}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.core.unit.VoltageBand>> INSULATION =
             COMPONENTS.register("insulation", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.core.unit.VoltageBand>builder()

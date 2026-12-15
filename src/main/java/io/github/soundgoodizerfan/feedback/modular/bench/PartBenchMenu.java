@@ -27,6 +27,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishZones;
+import io.github.soundgoodizerfan.feedback.modular.prep.PrepRecipe;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -217,6 +218,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
             @Override
             public void changed() {
                 refresh(true);
+            }
+
+            @Override
+            public void note(int kind, ItemStack of, int arg, String what) {
+                PartBenchMenu.this.note(kind, of, arg, what);
             }
         }) : null;
         addSlot(new Slot(output, 0, OUT_X, OUT_Y) {
@@ -1294,6 +1300,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
         }
         clear(PartBenchBlockEntity.ASSEMBLY, ModularAssembly.DISH_SLOTS);
         table.setItem(PartBenchBlockEntity.TOOL, match.get().tool());
+        if (made != null)
+            noteServed(made);
         if (!owed.isEmpty())
             counter.giveBack(server, owed, false);
         io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: serve: centre pile {}, spent {}, given back {}", list.get(0).getCount(),
@@ -1490,7 +1498,10 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 if (s < inv() || s >= slots.size() || cell != PrepCounter.ANYWHERE && !PrepCounter.isCell(cell))
                     return false;
                 ItemStack held = slots.get(s).getItem();
+                ItemStack sample = held.copyWithCount(1);
                 boolean laid = counter.lay(server, slots.get(s), cell, group == 0 ? Integer.MAX_VALUE : 1);
+                if (laid)
+                    note(PrepRecipe.LAY, sample, 0, "");
                 if (!laid && cell == PrepCounter.ANYWHERE && PrepCounter.laysDown(level, held) && counter.boardRoom(held) <= 0)
                     tell(server, "no_room.board");
                 return laid;
@@ -1532,9 +1543,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 if (cell != PrepCounter.ANYWHERE && !PrepCounter.isCell(cell))
                     return false;
                 ItemStack carried = getCarried();
+                ItemStack sample = carried.copyWithCount(1);
                 int moved = counter.layIn(carried, cell, arg / 8 == 1 ? 1 : Integer.MAX_VALUE);
                 if (moved <= 0)
                     return false;
+                note(PrepRecipe.LAY, sample, 0, "");
                 carried.shrink(moved);
                 if (carried.isEmpty())
                     setCarried(ItemStack.EMPTY);
@@ -1581,6 +1594,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 return false;
             int n = one ? 1 : Math.min(from.getCount(), from.getMaxStackSize());
             table.setItem(PartBenchBlockEntity.TOOL, from.copyWithCount(n));
+            note(PrepRecipe.SEAT, from, 0, "");
             from.shrink(n);
             return true;
         }
@@ -1588,7 +1602,9 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (c != Centre.PART || !hasHammer() || !PrepCounter.laysDown(level, from) || target < 0
                 || !attaches(from.copyWithCount(1), parts(), ClientMaterials.on(level), assemblyTypes(level)))
             return false;
-        table.setItem(asmIndex(target), from.split(1));
+        ItemStack plated = from.split(1);
+        table.setItem(asmIndex(target), plated);
+        note(PrepRecipe.PLATE, plated, target, "");
         return true;
     }
 
@@ -1622,6 +1638,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         ItemStack one = in.split(1);
         table.setItem(PrepTableBlockEntity.BOARD + cell, in.isEmpty() ? ItemStack.EMPTY : in);
         table.setItem(asmIndex(free), one);
+        note(PrepRecipe.PLATE, one, free, "");
         return true;
     }
 
@@ -1687,6 +1704,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         table.setItem(PartBenchBlockEntity.TOOL, made);
         if (!left.isEmpty())
             counter.giveBack(server, left, false);
+        note(PrepRecipe.SHAPE, made, 0, PartBenchShaping.key(all.get(n)));
         pick.set(-1);
         forging = -1;
         return true;
@@ -2419,7 +2437,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 return moveItemStackTo(held, EXTRA + 1, EXTRA + 2, false) ? moved : ItemStack.EMPTY;
             if (dish && !trim() && !blueprintTab() && PrepCounter.laysDown(player.level(), held)) {
                 // A food goes to the board, never to the centre. The counter decides what fits (the server only: the client waits for the sync).
-                return player instanceof ServerPlayer server && counter.lay(server, slot, PrepCounter.ANYWHERE, Integer.MAX_VALUE) ? moved : ItemStack.EMPTY;
+                ItemStack sample = held.copyWithCount(1);
+                boolean laid = player instanceof ServerPlayer server && counter.lay(server, slot, PrepCounter.ANYWHERE, Integer.MAX_VALUE);
+                if (laid)
+                    note(PrepRecipe.LAY, sample, 0, "");
+                return laid ? moved : ItemStack.EMPTY;
             }
             boolean plan = dish && isSeasoning(player.level(), held);
             if (trim() || repairTab() ? !moveItemStackTo(held, EXTRA, EXTRA + (repairTab() ? 2 : 3), false)
@@ -2437,21 +2459,6 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (index == OUT)
             player.drop(held, false);
         return moved;
-    }
-
-    /**
-     * The Blueprint tab's Print: bake {@code design}, a dish type only (this bench draws food and nothing else), and write it onto the paper in
-     * the tab's slot. Food needs no treatise. The server checks everything: the tab is open, the type is a dish, the design bakes.
-     */
-    public void printBlueprint(GearBuild design, List<GearBuild> variants, String title, Player player) {
-        if (!blueprintTab())
-            return;
-        if (GearData.on(player.level()).dishes().get(design.type()) == null) {
-            BlueprintTableMenu.send(player, Component.translatable("message.feedback.blueprint_table.cannot_print"));
-            return;
-        }
-        if (BlueprintTableMenu.write(paper, design, variants, title, player))
-            broadcastChanges();
     }
 
     /**
@@ -2476,6 +2483,78 @@ public class PartBenchMenu extends AbstractContainerMenu {
         hammer().hurtAndBreak(1, server, EquipmentSlot.MAINHAND);
         BlueprintTableMenu.send(server, Component.translatable("message.feedback.prep_table.card_written"));
         broadcastChanges();
+    }
+
+    /** The material a stack is made of, as a path: a part's own material, else the food's; empty when it has none. */
+    private String materialOf(ItemStack stack) {
+        var fill = stack.get(FModular.FILL.get());
+        if (fill != null && fill.material() != null)
+            return fill.material().toString();
+        return Material.find(ClientMaterials.on(player.level()), stack).map(l -> l.id().toString()).orElse("");
+    }
+
+    /**
+     * Write a step of what is being done on the counter on the paper in the Recipe tab's slot (server only). Only unwritten paper records: a
+     * blueprint, a card or an empty slot does not, and a recording that was closed by serving takes no more.
+     */
+    private void note(int kind, ItemStack of, int arg, String what) {
+        if (!dish || player.level().isClientSide)
+            return;
+        ItemStack sheet = paper.getItem(0);
+        if (sheet.isEmpty() || !sheet.is(net.minecraft.world.item.Items.PAPER))
+            return;
+        PrepRecipe was = sheet.getOrDefault(FDataComponents.PREP_RECIPE.get(), PrepRecipe.EMPTY);
+        PrepRecipe now = was.with(kind, of.isEmpty() ? "" : materialOf(of), arg, what, player.level().getGameTime());
+        if (now != was) {
+            sheet.set(FDataComponents.PREP_RECIPE.get(), now);
+            paper.setChanged();
+        }
+    }
+
+    /** The dish was served: the recording ends with a serve step and keeps the dish as built, its foods' places the only state left. */
+    private void noteServed(GearBuild made) {
+        ItemStack sheet = paper.getItem(0);
+        if (!dish || player.level().isClientSide || sheet.isEmpty() || !sheet.is(net.minecraft.world.item.Items.PAPER))
+            return;
+        PrepRecipe was = sheet.getOrDefault(FDataComponents.PREP_RECIPE.get(), PrepRecipe.EMPTY);
+        if (was.done())
+            return;
+        PrepRecipe now = was.with(PrepRecipe.SERVE, "", 0, made.type().toString(), player.level().getGameTime());
+        Map<String, List<GearBuild.Fill>> sockets = new java.util.LinkedHashMap<>();
+        made.sockets().forEach((socket, fills) -> sockets.put(socket, fills.stream().map(f -> {
+            float zone = f.state(DishZones.ZONE, -1f);
+            return f.withState(zone >= 0f ? Map.of(DishZones.ZONE, zone) : Map.<String, Float>of());
+        }).toList()));
+        sheet.set(FDataComponents.PREP_RECIPE.get(), now.served(new GearBuild(made.type(), sockets, made.edge(), made.colour(), false)));
+        paper.setChanged();
+    }
+
+    /**
+     * The Recipe tab's Write: the recorded steps, reordered, trimmed and re-materialled as {@code edits} say, written as a blueprint (the plain
+     * dish they derive) that keeps the steps. Everything is checked here: the tab is open, the paper holds a recording that ended in a serve, the
+     * edits are only a reordering, trimming and re-materialling of it, and the derived dish bakes.
+     */
+    public void writeRecipe(List<PrepRecipe.Edit> edits, String title, Player who) {
+        if (!blueprintTab() || !dish)
+            return;
+        ItemStack sheet = paper.getItem(0);
+        PrepRecipe rec = sheet.get(FDataComponents.PREP_RECIPE.get());
+        if (!sheet.is(net.minecraft.world.item.Items.PAPER) || rec == null || !rec.done() || rec.design().isEmpty()) {
+            BlueprintTableMenu.send(who, Component.translatable("message.feedback.prep_table.recipe_unserved"));
+            return;
+        }
+        List<PrepRecipe.Step> kept = rec.apply(edits, ClientMaterials.on(who.level()));
+        GearType type = kept == null ? null : GearData.on(who.level()).dishes().get(rec.design().get().type());
+        Optional<GearBuild> design = type == null ? Optional.empty() : rec.derive(kept, type, ClientMaterials.on(who.level()));
+        if (design.isEmpty()) {
+            BlueprintTableMenu.send(who, Component.translatable("message.feedback.prep_table.recipe_cannot"));
+            return;
+        }
+        if (BlueprintTableMenu.write(paper, design.get(), List.of(), title, who)) {
+            paper.getItem(0).set(FDataComponents.PREP_RECIPE.get(), rec.written(kept));
+            paper.setChanged();
+            broadcastChanges();
+        }
     }
 
     /** The Blueprint tab's paper, or a blueprint printed onto it. */

@@ -10,7 +10,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** The Blueprint Table screen's Print (also the Prep Table's Blueprint tab's): the design drawn, and the drafts pinned beside it. */
+/** The Blueprint Table screen's Print: the design drawn, and the drafts pinned beside it. */
 public record ModularBlueprintPayload(GearBuild design, java.util.List<GearBuild> variants, String title) implements CustomPacketPayload {
 
     /** Untitled, as the Prep Table's Blueprint tab prints. */
@@ -35,8 +35,6 @@ public record ModularBlueprintPayload(GearBuild design, java.util.List<GearBuild
         context.enqueueWork(() -> {
             if (context.player().containerMenu instanceof BlueprintTableMenu menu)
                 menu.print(payload.design(), payload.variants(), payload.title(), context.player());
-            else if (context.player().containerMenu instanceof io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu bench)
-                bench.printBlueprint(payload.design(), payload.variants(), payload.title(), context.player());
         });
     }
 }
