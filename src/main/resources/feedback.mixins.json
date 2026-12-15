@@ -40,7 +40,12 @@
     "botania.ManatideBellowsMixin",
     "thaumaturge.ArcaneBellowsMixin",
     "thaumaturge.InfernalFurnaceHeatMixin",
-    "thaumaturge.EssentiaSmelterHeatMixin"
+    "thaumaturge.EssentiaSmelterHeatMixin",
+    "aether.FreezerColdMixin",
+    "aether.AetherFurnaceTickMixin",
+    "aether.IncubatorWarmMixin",
+    "aether.IcestoneColdMixin",
+    "aether.FreezingGateMixin"
   ],
   "client": [
     "AdapterRenderMixin",
