@@ -35,6 +35,22 @@ public final class ForeignHeatTuning {
     /** Placeholder (invented). The heat the Artifacts Pickaxe Heater puts on a mined ore's drop. */
     public static final Tu PICKAXE_HEATER_TU = new Tu(900f);
 
+    /** Placeholder (invented). The fire a Thaumaturge Infernal Furnace burns: it runs on vis, not fuel, so its heat is stated and fixed. */
+    public static final Tu INFERNAL_FURNACE_TU = new Tu(1400f);
+
+    /**
+     * Placeholder (invented). The Thaumaturge essentia smelters (basic, thaumium, void) burn fuel in the furnace: the fire takes the fuel's own
+     * flame temperature (a fuel with no material figures burns at {@link #SMELTER_PLAIN_FUEL_TU}), closes on it by {@link #SMELTER_RISE} a tick
+     * and cools to the room by {@link #SMELTER_FALL} a tick.
+     */
+    public static final Tu SMELTER_PLAIN_FUEL_TU = new Tu(650f);
+    public static final float SMELTER_RISE = 0.012f;
+    public static final float SMELTER_FALL = 0.004f;
+
+    /** Placeholder (invented). Below this a smelter dissolves nothing; at {@link #SMELTER_REFERENCE_TU} it takes the time its own book gives. */
+    public static final Tu SMELTER_MIN_TU = new Tu(400f);
+    public static final Tu SMELTER_REFERENCE_TU = new Tu(800f);
+
     /** Placeholder (invented). The temperature a running Legendary Survival Overhaul Heater holds: weak heat. */
     public static final Tu LSO_HEATER_TU = new Tu(200f);
 

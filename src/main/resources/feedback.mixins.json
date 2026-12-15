@@ -38,7 +38,9 @@
     "malum.SmeltingRiteMixin",
     "occultism.SmelterJobMixin",
     "botania.ManatideBellowsMixin",
-    "thaumaturge.ArcaneBellowsMixin"
+    "thaumaturge.ArcaneBellowsMixin",
+    "thaumaturge.InfernalFurnaceHeatMixin",
+    "thaumaturge.EssentiaSmelterHeatMixin"
   ],
   "client": [
     "AdapterRenderMixin",
