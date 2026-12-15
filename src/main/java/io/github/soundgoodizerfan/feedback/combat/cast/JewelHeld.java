@@ -21,9 +21,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /**
- * The amulet's held casts: the aimed form of an attuned stone's effect, run while the cast key is down. A <b>charge</b> effect gathers
- * while held and fires once on release, at the stone's level plus the levels the hold earned ({@link JewelTuning#AMULET_LEVEL_BONUS} over
- * {@link JewelTuning#AMULET_CHARGE_TICKS}), paying its experience then; a blow taken while charging breaks it and pays nothing. A
+ * The held casts: the aimed form of an attuned stone's effect, run while the cast key is down. A <b>charge</b> effect gathers
+ * while held and fires once on release, at the stone's level plus the levels the hold earned ({@link JewelTuning#HELD_LEVEL_BONUS} over
+ * {@link JewelTuning#HELD_CHARGE_TICKS}), paying its experience then; a blow taken while charging breaks it and pays nothing. A
  * <b>channel</b> effect re-runs every {@link JewelTuning#CHANNEL_PULSE} ticks for {@link JewelTuning#CHANNEL_XP_SHARE} of a cast's
  * experience a pulse, and ends on release, with no experience left or with nothing to act on; its cooldown starts when it ends. The
  * wear of a channel is a whole cast's worth for every {@link JewelTuning#CHANNEL_PULSES_PER_CAST} pulses. Held through {@link Casts.Hold};
@@ -67,7 +67,7 @@ final class JewelHeld {
         if (JewelCasts.granting(p, id).isEmpty() || !JewelCasts.ready(p, id))
             return false;
         HELD.put(p.getUUID(), new State(id, spec));
-        Feedback.LOGGER.debug("amulet cast {}: {} begins", id, HELD.get(p.getUUID()).channel ? "channel" : "charge");
+        Feedback.LOGGER.debug("held cast {}: {} begins", id, HELD.get(p.getUUID()).channel ? "channel" : "charge");
         return true;
     }
 
@@ -93,7 +93,7 @@ final class JewelHeld {
             }
         } else if (s.age % 5 == 0 && p.level() instanceof ServerLevel l) {
             // the gather ring at the stone grows with the charge
-            float charge = Math.min(1f, s.age / (float) JewelTuning.AMULET_CHARGE_TICKS);
+            float charge = Math.min(1f, s.age / (float) JewelTuning.HELD_CHARGE_TICKS);
             Vec3 chest = p.position().add(0, p.getBbHeight() * 0.7, 0);
             CastFx.gather(l, chest, JewelFx.colour(s.spec), 0.4f + 0.8f * charge, 6);
         }
@@ -110,9 +110,9 @@ final class JewelHeld {
             finish(p, s);
             return;
         }
-        int bonus = Math.round(Math.min(1f, s.age / (float) JewelTuning.AMULET_CHARGE_TICKS) * JewelTuning.AMULET_LEVEL_BONUS);
+        int bonus = Math.round(Math.min(1f, s.age / (float) JewelTuning.HELD_CHARGE_TICKS) * JewelTuning.HELD_LEVEL_BONUS);
         List<ItemStack> curios = JewelCasts.granting(p, s.id);
-        Feedback.LOGGER.debug("amulet cast {}: released after {} ticks, +{} levels", s.id, s.age, bonus);
+        Feedback.LOGGER.debug("held cast {}: released after {} ticks, +{} levels", s.id, s.age, bonus);
         if (!curios.isEmpty())
             JewelCasts.fire(p, s.id, s.spec, curios, bonus, 1f, true, true);
     }
@@ -124,7 +124,7 @@ final class JewelHeld {
         JewelEffects.Effect effect = JewelEffects.get(s.spec.effect(), s.spec.mirror());
         if (effect != null)
             Rearms.spendFor(p, s.id, effect.tier().cooldown);
-        Feedback.LOGGER.debug("amulet cast {}: channel ended after {} pulses", s.id, s.pulses);
+        Feedback.LOGGER.debug("held cast {}: channel ended after {} pulses", s.id, s.pulses);
     }
 
     /** A blow taken breaks a charge off: nothing is paid, nothing fires. A channel carries on. */

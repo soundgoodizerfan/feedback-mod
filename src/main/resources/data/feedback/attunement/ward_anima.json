@@ -19,7 +19,7 @@
     "bangle_inlay": {
       "kind": "cast_ward_anima"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_ward_anima"
     },
     "charm_body": {
@@ -99,7 +99,7 @@
     "bangle_inlay": {
       "kind": "cast_ward_anima_mirror"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_ward_anima_mirror"
     },
     "charm_body": {

@@ -1,6 +1,6 @@
 {
   "answers": [
-    "amulet_stone"
+    "spectacle_stone"
   ],
   "item": "",
   "materials": {
@@ -24,9 +24,9 @@
   "axes": {
     "stone_size": {
       "min": 2,
-      "max": 20,
+      "max": 12,
       "unit": "mm",
-      "default": 8,
+      "default": 6,
       "step": 1,
       "scales": true
     }

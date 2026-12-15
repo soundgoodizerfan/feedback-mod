@@ -22,6 +22,14 @@
       "carry": {
         "layer": 2
       }
+    },
+    "spectacle_stone": {
+      "wants": "spectacle_stone",
+      "on": "spectacle_frame",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
     }
   },
   "carry": {
@@ -30,7 +38,9 @@
       "show": [
         "magnification",
         "durability",
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ],
       "roles": {
         "spectacle_frame": [
@@ -44,6 +54,11 @@
         ],
         "spectacles_accent": [
           "mass"
+        ],
+        "spectacle_stone": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
         ]
       }
     },
@@ -52,6 +67,7 @@
     "defaults": {
       "spectacle_frame": "feedback:copper",
       "spectacle_lens": "feedback:glass"
-    }
+    },
+    "held_cast": "spectacle_stone"
   }
 }

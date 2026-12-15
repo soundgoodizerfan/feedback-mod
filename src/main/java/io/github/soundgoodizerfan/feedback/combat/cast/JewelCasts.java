@@ -42,9 +42,9 @@ public final class JewelCasts {
     }
 
     /** One technique read apart: the effect (the attunement file's name), which side of it, and which delivery. */
-    record Spec(String effect, boolean mirror, boolean burst, boolean amulet) {
+    record Spec(String effect, boolean mirror, boolean burst, boolean held) {
         String id() {
-            return PREFIX + effect + (mirror ? "_mirror" : "") + (amulet ? "_amulet" : burst ? "_bangle" : "_ring");
+            return PREFIX + effect + (mirror ? "_mirror" : "") + (held ? "_held" : burst ? "_bangle" : "_ring");
         }
     }
 
@@ -63,12 +63,12 @@ public final class JewelCasts {
     static Spec parse(String id) {
         if (!is(id))
             return null;
-        boolean burst = id.endsWith("_bangle"), amulet = id.endsWith("_amulet");
-        if (!burst && !amulet && !id.endsWith("_ring"))
+        boolean burst = id.endsWith("_bangle"), held = id.endsWith("_held");
+        if (!burst && !held && !id.endsWith("_ring"))
             return null;
-        String body = id.substring(PREFIX.length(), id.length() - (burst ? "_bangle".length() : amulet ? "_amulet".length() : "_ring".length()));
+        String body = id.substring(PREFIX.length(), id.length() - (burst ? "_bangle".length() : held ? "_held".length() : "_ring".length()));
         boolean mirror = body.endsWith("_mirror");
-        return new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst, amulet);
+        return new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst, held);
     }
 
     /** The cast of jewel technique {@code id}, or null when no such effect is built. */
@@ -76,7 +76,7 @@ public final class JewelCasts {
         Spec spec = parse(id);
         if (spec == null || !JewelEffects.has(spec.effect(), spec.mirror()))
             return null;
-        if (spec.amulet())
+        if (spec.held())
             return CACHE.computeIfAbsent(id, k -> new Casts.Cast(k, 0, true, p -> JewelHeld.begin(p, k, spec), new Casts.Hold(0, JewelHeld::tick, JewelHeld::letGo)));
         return CACHE.computeIfAbsent(id, k -> new Casts.Cast(k, 0, p -> act(p, k)));
     }
@@ -85,24 +85,34 @@ public final class JewelCasts {
     public static List<ResourceLocation> grantsOf(GearBuild design) {
         GearType type = GearData.known().types().get(design.type());
         String delivery = design.type().getPath();
-        if (type == null || !delivery.equals("ring") && !delivery.equals("bangle") && !delivery.equals("amulet"))
+        boolean held = type != null && heldSocket(type) != null;
+        if (type == null || !delivery.equals("ring") && !delivery.equals("bangle") && !held)
             return List.of();
         MaterialPerks.Attunement best = null;
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
             if (a.kind().startsWith("cast_") && a.level() > 0 && (best == null || a.level() > best.level())
-                    && parseKind(a.kind(), delivery.equals("bangle"), delivery.equals("amulet")) != null)
+                    && parseKind(a.kind(), delivery.equals("bangle"), held) != null)
                 best = a;
-        return best == null ? List.of() : List.of(Feedback.id(parseKind(best.kind(), delivery.equals("bangle"), delivery.equals("amulet")).id()));
+        return best == null ? List.of() : List.of(Feedback.id(parseKind(best.kind(), delivery.equals("bangle"), held).id()));
+    }
+
+    /**
+     * The stone socket of a type whose stone is cast by holding the cast key ({@code carry.held_cast} in its type file), or null: the delivery
+     * is read from that carry, never from the item's id, so any worn type with a stone socket can be a held caster.
+     */
+    static String heldSocket(GearType type) {
+        var carried = type.carried();
+        return carried.has("held_cast") ? carried.get("held_cast").getAsString() : null;
     }
 
     static Spec parseKind(String kind, boolean burst) {
         return parseKind(kind, burst, false);
     }
 
-    static Spec parseKind(String kind, boolean burst, boolean amulet) {
+    static Spec parseKind(String kind, boolean burst, boolean held) {
         String body = kind.substring("cast_".length());
         boolean mirror = body.endsWith("_mirror");
-        Spec spec = new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst, amulet);
+        Spec spec = new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst, held);
         return JewelEffects.has(spec.effect(), spec.mirror()) ? spec : null;
     }
 
@@ -191,8 +201,9 @@ public final class JewelCasts {
         GearType type = design == null ? null : data.types().get(design.type());
         boolean charm = design != null && design.type().getPath().equals("charm");
         String kind = design == null ? "" : design.type().getPath();
-        // The stone sits in the charm's body, a bangle's inlay, else the ring's or amulet's own stone socket.
-        GearBuild.Fill stone = type == null ? null : design.fill(charm ? "charm_body" : kind.equals("bangle") ? "bangle_inlay" : kind + "_stone");
+        // The stone sits in the charm's body, a bangle's inlay, the socket a held-cast type names (its `held_cast` carry), else the ring's own stone socket.
+        String held = type == null ? null : heldSocket(type);
+        GearBuild.Fill stone = type == null ? null : design.fill(charm ? "charm_body" : kind.equals("bangle") ? "bangle_inlay" : held != null ? held : kind + "_stone");
         GearBake.View stoneView = stone == null ? null : GearBake.View.of(stone, data);
         if (stone == null || stoneView == null) {
             deny(p, id, Component.translatable("gui.feedback.cast.fail.worn"));

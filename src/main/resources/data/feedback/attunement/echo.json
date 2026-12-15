@@ -160,7 +160,7 @@
     "bangle_inlay": {
       "kind": "cast_echo"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_echo"
     },
     "charm_body": {
@@ -339,7 +339,7 @@
     "bangle_inlay": {
       "kind": "cast_echo_mirror"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_echo_mirror"
     },
     "charm_body": {
