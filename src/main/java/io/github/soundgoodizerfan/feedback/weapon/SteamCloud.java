@@ -39,7 +39,7 @@ public class SteamCloud extends Entity {
     /** A vent in front of {@code shooter}, who aimed along {@code yaw}/{@code pitch}. */
     public static void vent(ServerLevel level, LivingEntity shooter, float pitch, float yaw) {
         SteamCloud cloud = new SteamCloud(FEntities.STEAM_CLOUD.get(), level);
-        Vec3 at = shooter.getEyePosition().add(Vec3.directionFromRotation(pitch, yaw).scale(1.6)).add(0, -0.4, 0);
+        Vec3 at = GunShots.origin(shooter).add(Vec3.directionFromRotation(pitch, yaw).scale(1.6)).add(0, -0.4, 0);
         cloud.setPos(at.x, at.y, at.z);
         level.addFreshEntity(cloud);
         level.playSound(null, at.x, at.y, at.z, io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_VENT.get(), SoundSource.PLAYERS, 0.9f, 0.9f);

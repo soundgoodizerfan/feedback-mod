@@ -30,8 +30,8 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
  * The gun a worn mount module holds, drawn with its own item model on the mount's hardware (the hardware itself is a worn look,
- * {@link GearModels}): lying along the back rails, on the right forearm's hardpoint, on the right shoulder's swivel, or in the right hip's
- * holster. The chest mount draws no gun (its aperture is the reactor ring's lens). Each mount is placed as a held item is (vanilla's
+ * {@link GearModels}): lying along the back rails, on the right forearm's hardpoint, on the right shoulder's swivel, in the right hip's
+ * holster, or along the left hand (the palm mount, read from the worn exo glove). The chest mount draws no gun (its aperture is the reactor ring's lens). Each mount is placed as a held item is (vanilla's
  * {@code ItemInHandLayer}: the part's transform, then a quarter turn back and a half turn about up), so a gun points forward off a hanging
  * arm. Nothing is drawn for a player whose chest and legs hold no mount: two stack reads a frame.
  */
@@ -51,11 +51,12 @@ public final class SuitLooksLayer extends RenderLayer<AbstractClientPlayer, Play
             float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
         if (player.isInvisible())
             return;
-        mounts(player.getItemBySlot(EquipmentSlot.CHEST), pose, buffer, light, player);
-        mounts(player.getItemBySlot(EquipmentSlot.LEGS), pose, buffer, light, player);
+        mounts(player.getItemBySlot(EquipmentSlot.CHEST), false, pose, buffer, light, player);
+        mounts(player.getItemBySlot(EquipmentSlot.LEGS), false, pose, buffer, light, player);
+        mounts(SuitMounts.glove(player), true, pose, buffer, light, player);
     }
 
-    private void mounts(ItemStack piece, PoseStack pose, MultiBufferSource buffer, int light, AbstractClientPlayer player) {
+    private void mounts(ItemStack piece, boolean glove, PoseStack pose, MultiBufferSource buffer, int light, AbstractClientPlayer player) {
         GearBuild d = piece.isEmpty() ? null : ModularStacks.build(piece);
         if (d == null || !d.type().getPath().startsWith("exo_"))
             return;
@@ -78,7 +79,7 @@ public final class SuitLooksLayer extends RenderLayer<AbstractClientPlayer, Play
                 GearBuild.Fill mounted = md.fill("mounted_gun");
                 if (mounted != null)
                     gun = mounted.held();
-                if (kind == 0 || kind == 4 || gun.isEmpty())
+                if (kind == 0 || kind == 4 || gun.isEmpty() || glove != (kind == 6))
                     continue;
                 draw(kind, drawn++, gun, pose, buffer, light, player);
             }
@@ -102,6 +103,11 @@ public final class SuitLooksLayer extends RenderLayer<AbstractClientPlayer, Play
             case 3 -> {
                 m.rightArm.translateAndRotate(pose);
                 pose.translate(-0.06f, -0.42f, 0f);
+            }
+            case 6 -> {
+                // the palm mount's gun lies along the left hand (the muzzle point is on the wearer's left)
+                m.leftArm.translateAndRotate(pose);
+                pose.translate(0.1f, 0.6f, 0f);
             }
             default -> {
                 m.rightLeg.translateAndRotate(pose);

@@ -80,7 +80,7 @@ public final class HeatPellets {
         int n = Math.max(1, beams);
         float each = n > 1 ? work * ModularTuning.EGUN_SPLIT_TOTAL / n : work;
         int life = Math.max(1, Math.round(range / ModularTuning.EGUN_CORE_SPEED));
-        Vec3 eye = shooter.getEyePosition();
+        Vec3 eye = GunShots.origin(shooter);
         for (int i = 0; i < n; i++) {
             float r = coneDeg * Mth.sqrt(level.random.nextFloat()), theta = level.random.nextFloat() * Mth.TWO_PI;
             Vec3 dir = Vec3.directionFromRotation(Mth.clamp(pitch + r * Mth.sin(theta), -90f, 90f), yaw + r * Mth.cos(theta));
