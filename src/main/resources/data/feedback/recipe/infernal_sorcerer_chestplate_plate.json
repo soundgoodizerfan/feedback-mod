@@ -5,23 +5,27 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "type": "feedback:engineering",
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "P P",
+    "WAW",
+    " D "
+  ],
   "key": {
-    "Y": {
-      "item": "irons_spellbooks:pyrium_ingot"
+    "A": {
+      "item": "irons_spellbooks:pyromancer_chestplate"
+    },
+    "D": {
+      "item": "irons_spellbooks:divine_soulshard"
     },
     "W": {
       "item": "irons_spellbooks:mithril_weave"
     },
-    "D": {
-      "item": "irons_spellbooks:divine_soulshard"
+    "P": {
+      "tag": "c:ingots/pyrium"
     }
   },
-  "pattern": [
-    "Y Y",
-    "WDW",
-    "WWW"
-  ],
   "result": {
     "count": 1,
     "id": "feedback:chestplate_plate",
@@ -40,20 +44,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }

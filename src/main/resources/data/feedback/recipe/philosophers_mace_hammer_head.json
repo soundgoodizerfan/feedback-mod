@@ -5,23 +5,33 @@
       "modid": "goety"
     }
   ],
-  "type": "feedback:engineering",
-  "key": {
-    "S": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:pale_steel"
-    },
-    "G": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:gold"
-    }
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:philosophers_stone"
   },
-  "pattern": [
-    "GGG",
-    "SSS",
-    "SSS"
+  "craftType": "forge",
+  "soulCost": 5,
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goety:dark_shovel"
+    },
+    {
+      "item": "goety:dark_pickaxe"
+    },
+    {
+      "item": "goety:graverobber_shovel"
+    },
+    {
+      "item": "goety:eerie_pickaxe"
+    },
+    {
+      "tag": "c:ingots/netherite"
+    },
+    {
+      "tag": "c:ingots/netherite"
+    }
   ],
   "result": {
     "count": 1,
@@ -41,20 +51,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }

@@ -5,24 +5,39 @@
       "modid": "goety"
     }
   ],
-  "type": "feedback:engineering",
-  "key": {
-    "C": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:cursed_metal"
-    },
-    "G": {
-      "item": "goety:grave_dust"
-    },
-    "S": {
-      "item": "goety:shadow_essence"
-    }
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:dark_metal_scythe"
   },
-  "pattern": [
-    "CCC",
-    " GS",
-    "   "
+  "craftType": "necroturgy",
+  "soulCost": 1,
+  "duration": 30,
+  "ingredients": [
+    {
+      "tag": "c:bones"
+    },
+    {
+      "tag": "c:bones"
+    },
+    {
+      "tag": "minecraft:soul_fire_base_blocks"
+    },
+    {
+      "tag": "c:gems/lapis"
+    },
+    {
+      "item": "goety:unholy_blood"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "goety:savage_tooth"
+    }
   ],
   "result": {
     "count": 1,
@@ -41,20 +56,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }

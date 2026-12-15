@@ -7,15 +7,16 @@
   ],
   "type": "feedback:engineering",
   "key": {
+    "C": {
+      "item": "aether:candy_cane"
+    },
     "S": {
-      "type": "feedback:material",
-      "form": "raw",
-      "material": "feedback:sugar"
+      "item": "aether:skyroot_stick"
     }
   },
   "pattern": [
-    " S ",
-    "SSS",
+    " C ",
+    " C ",
     " S "
   ],
   "result": {

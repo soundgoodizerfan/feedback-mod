@@ -5,27 +5,30 @@
       "modid": "malum"
     }
   ],
-  "type": "feedback:engineering",
-  "key": {
-    "S": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:soul_stained_steel"
+  "type": "malum:spirit_infusion",
+  "carryOverComponentData": false,
+  "extraInputs": [
+    {
+      "count": 1,
+      "item": "malum:fused_consciousness"
     },
-    "G": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:hallowed_gold"
+    {
+      "count": 8,
+      "item": "minecraft:nautilus_shell"
     },
-    "R": {
-      "item": "malum:refined_soulstone"
+    {
+      "count": 8,
+      "item": "malum:living_flesh"
+    },
+    {
+      "count": 4,
+      "item": "malum:malignant_pewter_plating"
     }
-  },
-  "pattern": [
-    " R ",
-    "SGS",
-    " S "
   ],
+  "input": {
+    "count": 1,
+    "item": "malum:soul_stained_steel_knife"
+  },
   "result": {
     "count": 1,
     "id": "feedback:blade",
@@ -46,19 +49,26 @@
       }
     }
   },
-  "tool": [
+  "spirits": [
     {
-      "ability": "feedback:hammer",
-      "wear": 1
+      "type": "malum:sacred",
+      "count": 32
     },
     {
-      "ability": "feedback:file",
-      "wear": 1
+      "type": "malum:wicked",
+      "count": 32
+    },
+    {
+      "type": "malum:arcane",
+      "count": 32
+    },
+    {
+      "type": "malum:aqueous",
+      "count": 32
+    },
+    {
+      "type": "malum:eldritch",
+      "count": 32
     }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  ]
 }

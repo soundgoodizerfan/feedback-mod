@@ -5,23 +5,27 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "type": "feedback:engineering",
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " QM",
+    " WQ",
+    "L  "
+  ],
   "key": {
     "M": {
-      "item": "irons_spellbooks:mithril_ingot"
+      "tag": "c:ingots/mithril"
     },
     "L": {
       "item": "irons_spellbooks:lightning_bottle"
     },
+    "W": {
+      "item": "irons_spellbooks:weapon_parts"
+    },
     "Q": {
-      "item": "minecraft:quartz"
+      "tag": "irons_spellbooks:twilight_gale_crystal"
     }
   },
-  "pattern": [
-    " QM",
-    " LQ",
-    "M  "
-  ],
   "result": {
     "count": 1,
     "id": "feedback:blade",
@@ -42,20 +46,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }

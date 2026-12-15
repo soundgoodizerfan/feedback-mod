@@ -7,6 +7,9 @@
   ],
   "type": "feedback:engineering",
   "key": {
+    "Z": {
+      "item": "aether:zanite_gemstone"
+    },
     "C": {
       "type": "feedback:material",
       "form": "plate",
@@ -20,8 +23,8 @@
     }
   },
   "pattern": [
-    " C ",
-    "SCS",
+    " Z ",
+    "CSC",
     " S "
   ],
   "result": {

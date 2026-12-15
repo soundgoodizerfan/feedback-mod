@@ -5,25 +5,16 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "type": "feedback:engineering",
-  "key": {
-    "S": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:steel"
-    },
-    "Y": {
-      "item": "irons_spellbooks:pyrium_ingot"
-    },
-    "F": {
-      "item": "irons_spellbooks:fire_rune"
-    }
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "irons_spellbooks:timeless_slurry"
   },
-  "pattern": [
-    "YYS",
-    " FY",
-    "   "
-  ],
+  "base": {
+    "item": "irons_spellbooks:decrepit_scythe"
+  },
+  "addition": {
+    "tag": "c:ingots/pyrium"
+  },
   "result": {
     "count": 1,
     "id": "feedback:sickle_head",
@@ -41,20 +32,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }

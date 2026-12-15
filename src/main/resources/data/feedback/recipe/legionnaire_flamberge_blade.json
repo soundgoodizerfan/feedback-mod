@@ -5,22 +5,16 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "type": "feedback:engineering",
-  "key": {
-    "Y": {
-      "item": "irons_spellbooks:pyrium_ingot"
-    },
-    "S": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:steel"
-    }
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "irons_spellbooks:timeless_slurry"
   },
-  "pattern": [
-    " Y ",
-    "SYS",
-    " S "
-  ],
+  "base": {
+    "item": "irons_spellbooks:keeper_flamberge"
+  },
+  "addition": {
+    "tag": "c:ingots/pyrium"
+  },
   "result": {
     "count": 1,
     "id": "feedback:blade",
@@ -40,20 +34,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }

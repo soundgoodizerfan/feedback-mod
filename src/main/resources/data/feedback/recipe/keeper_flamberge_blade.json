@@ -13,16 +13,17 @@
       "property": "hardness",
       "min": 10
     },
-    "G": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:gold"
+    "A": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "W": {
+      "item": "irons_spellbooks:weapon_parts"
     }
   },
   "pattern": [
     " S ",
-    "GSG",
-    " S "
+    "SAS",
+    " W "
   ],
   "result": {
     "count": 1,

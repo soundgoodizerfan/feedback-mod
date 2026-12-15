@@ -5,24 +5,39 @@
       "modid": "goety"
     }
   ],
-  "type": "feedback:engineering",
-  "key": {
-    "D": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:dark_alloy"
-    },
-    "V": {
-      "item": "goety:void_eye"
-    },
-    "P": {
-      "item": "minecraft:ender_pearl"
-    }
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "minecraft:netherite_sword"
   },
-  "pattern": [
-    " D ",
-    "DVD",
-    " P "
+  "craftType": "end",
+  "soulCost": 10,
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goety:void_echo"
+    },
+    {
+      "item": "goety:void_echo"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "item": "goety:dark_ingot"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "item": "goety:wind_core"
+    }
   ],
   "result": {
     "count": 1,
@@ -43,20 +58,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }
