@@ -12,7 +12,7 @@ Any plate works, and the [Data Port](Data_Port.md) must be bonded. The port is u
 
 ## Using it
 
-- **Use it on an [Electric Controller](Electric_Controller.md#endernet-upgrade) or a [Computer](Electric_Controller.md#computer).** It fits there; one fits per block. An upgrade with no bond does nothing, and its tooltip says so.
+- **Use it on an [Electric Controller](Electric_Controller.md#endernet-upgrade) or a [Computer](Computer.md).** It fits there; one fits per block. An upgrade with no bond does nothing, and its tooltip says so.
 - **Use it on a [robot](Robots.md#endernet-leash)** to leash it to the bonded port, or **in the air while wearing an [Exosuit](Exosuit.md#sharing-a-scan)** to share the suit's scan with it.
 - A fitted upgrade draws a small standing current from the block's line. The pair carries while both ends are powered.
 - A [Pry Bar](Pry_Bar.md) takes it off, and it comes back as an upgrade with its bond.
@@ -20,18 +20,18 @@ Any plate works, and the [Data Port](Data_Port.md) must be bonded. The port is u
 
 ## Reading across the pair
 
-Link a sensor or machine to the far Data Port with the [Data Connector](Data_Connector.md#linking-nodes), and the controller's program can read it. A Computer shows the pair and what is linked beyond it in the Network blob, and can flip what switches there ([Network](Electric_Controller.md#disk-blobs)).
+Link a sensor or machine to the far Data Port with the [Data Connector](Data_Connector.md#linking-nodes), and the controller's program can read it. A Computer shows the pair and what is linked beyond it in the Network blob, and can flip what switches there ([Network](Computer.md#disk-blobs)).
 
 ## Channel and address
 
-A fitted upgrade on a Computer has a **channel**, from 1 up to the number its circuit's [Resonator](Resonator.md) separates (1 with no circuit, 16 at most), and an **address** from 1 to 99, or none. You set both in the [Network blob](Electric_Controller.md#disk-blobs). Computers with an upgrade on one channel in one dimension share that channel's allowance with the [Data Ports](Data_Port.md#channels) tuned to it.
+A fitted upgrade on a Computer has a **channel**, from 1 up to the number its circuit's [Resonator](Resonator.md) separates (1 with no circuit, 16 at most), and an **address** from 1 to 99, or none. You set both in the [Network blob](Computer.md#disk-blobs). Computers with an upgrade on one channel in one dimension share that channel's allowance with the [Data Ports](Data_Port.md#channels) tuned to it.
 
 ## Sending between Computers
 
 The Network blob lists up to 12 other addressed Computers on your channel in the same dimension, each with its address and distance. From it you send:
 
 - **A message** of up to 120 characters.
-- **A file**: a program from one of your drive bays, up to 64 nodes long. It lands as a copy on the receiving Computer's [internal disk](Electric_Controller.md#internal-disk) when there is room.
+- **A file**: a program from one of your drive bays, up to 64 nodes long. It lands as a copy on the receiving Computer's [internal disk](Computer.md#internal-disk) when there is room.
 
 A packet costs one signal for every 16 bytes, at least one. The signals use the channel's allowance, and the sender's pair partner [Data Port](Data_Port.md) pays teleportant and bandwidth for them over the distance. A Computer needs an address to send or to be listed.
 

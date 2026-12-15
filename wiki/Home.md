@@ -82,7 +82,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Logistics and storage / Ender transport:** [Ender Port](Ender_Port.md) · [Data Port](Data_Port.md) · [Liquid Teleportant](Liquid_Teleportant.md) · [Synthetic Pearl](Synthetic_Pearl.md) · [Tuned Eye](Tuned_Eye.md)
 
-**Control / Controllers and programs:** [Timer](Timer.md) · [Controller](Controller.md) · [Electric Controller](Electric_Controller.md) · [Programming](Programming.md) · [Feedtape Language](Feedtape_Language.md) · [Stash](Stash.md) · [Phosphor Display](Phosphor_Display.md) · [Data Connector](Data_Connector.md) · [Endernet Upgrade](Endernet_Upgrade.md)
+**Control / Controllers and programs:** [Timer](Timer.md) · [Controller](Controller.md) · [Electric Controller](Electric_Controller.md) · [Computer](Computer.md) · [Programming](Programming.md) · [Feedtape Language](Feedtape_Language.md) · [Stash](Stash.md) · [Phosphor Display](Phosphor_Display.md) · [Data Connector](Data_Connector.md) · [Endernet Upgrade](Endernet_Upgrade.md)
 
 **Control / Sensors and signals:** [Sensors](Sensors.md) · [Machine Casing](Machine_Casing.md) · [Membrane Sensor](Membrane_Sensor.md) · [Redstone Bridges](Redstone_Bridges.md) · [Bimetallic Strip](Bimetallic_Strip.md) · [Laser](Laser.md) · [Optical Terminal](Optical_Terminal.md)
 

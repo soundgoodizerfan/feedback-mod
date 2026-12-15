@@ -1,6 +1,6 @@
 # Stash
 
-Stash is the shell in the [Computer's](Electric_Controller.md) Terminal, which fills the screen when the Desktop is not installed and is a window on the desktop when it is. It lists, reads and edits the files of the [internal disk](Electric_Controller.md#internal-disk), reads the media in the drive bays, reads and switches linked devices, and starts [Feedtape](Feedtape_Language.md) programs.
+Stash is the shell in the [Computer's](Computer.md) Terminal, which fills the screen when the Desktop is not installed and is a window on the desktop when it is. It lists, reads and edits the files of the [internal disk](Computer.md#internal-disk), reads the media in the drive bays, reads and switches linked devices, and starts [Feedtape](Feedtape_Language.md) programs.
 
 ## Using the Terminal
 
@@ -17,7 +17,7 @@ A line is at most 240 characters, and one command prints at most 200 lines. Clos
 
 The internal disk is the root `/`. Files hold text, or a Feedtape program when the name ends `.ft`. A name is 1 to 32 characters with no `/`, and `mnt` and `dev` are taken. The whole disk holds 16 files and 16 folders, a folder holds 16 entries, and folders nest 6 deep. A command line that would exceed a limit changes nothing. `/home` is where a session starts.
 
-A blob installed on the internal disk sits at the top of the disk; `mv` moves it, and `cp` refuses it. A file open in the [Editor](Electric_Controller.md#internal-disk) blocks changes to the disk until it is closed.
+A blob installed on the internal disk sits at the top of the disk; `mv` moves it, and `cp` refuses it. A file open in the [Editor](Computer.md#internal-disk) blocks changes to the disk until it is closed.
 
 | Command | Does |
 | --- | --- |
@@ -57,7 +57,7 @@ A blob installed on the internal disk sits at the top of the disk; `mv` moves it
 
 A drive bay appears as `/mnt/a` to `/mnt/d`, showing what the medium in it holds. A medium holds files and folders up to its capacity: a Punch Card 1 entry, a USB Drive 4, a Floppy Disk 8, where a file or a folder is one entry each and a folder's contents count too. `mkdir`, `touch`, `cp`, `mv`, `rm` and `>` work inside a bay as on the disk, and `df` shows the entries used of each medium. A command that would pass the capacity says the medium is full, a name already taken says it exists, and a file too long for the medium says it is too long.
 
-A Punch Card is read only. A program copied onto a medium with the shell is a list file; a program is printed with `print`, the [Files blob](Electric_Controller.md#built-in-blobs) copy or the [Programmer](Programming.md). A blob disk holds its blob and nothing else, and a blob goes only onto an empty medium. `rm` on the printed program or blob of a medium leaves it blank.
+A Punch Card is read only. A program copied onto a medium with the shell is a list file; a program is printed with `print`, the [Files blob](Computer.md#built-in-blobs) copy or the [Programmer](Programming.md). A blob disk holds its blob and nothing else, and a blob goes only onto an empty medium. `rm` on the printed program or blob of a medium leaves it blank.
 
 ## Devices
 

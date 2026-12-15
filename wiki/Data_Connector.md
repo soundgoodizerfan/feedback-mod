@@ -17,7 +17,7 @@ Every link is also drawn in the world whether or not you hold the connector: a t
 A data node is any block that offers a reading or can be switched: a face with a [mounted instrument](Instruments.md#mounting-an-instrument), a crucible or other vessel, a heater, a [Lathe](Lathe.md), a [Clutch](Clutch.md), [Valve](Valve.md), [Damper](Damper.md), [Breaker](Breaker.md), [Engine](Engine.md), [Thruster](Thruster.md), a [Driver's Seat](Vehicles.md#the-drivers-seat), an [Optical Terminal](Optical_Terminal.md), a [Warehouse Dock](Warehouse_Dock.md), a [Catalog Desk](Catalog_Desk.md), and the Controllers themselves.
 
 1. **Right-click** the node. You see *"Node selected."* For a mounted instrument, click **the face it is on**.
-2. **Right-click** the [Controller](Controller.md), [Electric Controller](Electric_Controller.md) or [Computer](Electric_Controller.md#computer). The node is linked to it.
+2. **Right-click** the [Controller](Controller.md), [Electric Controller](Electric_Controller.md) or [Computer](Computer.md). The node is linked to it.
 
 The Controller's program reaches each linked node by a name such as `furnace_1`, and can search the links by kind, signal, dimension and link color: see [Devices](Feedtape_Language.md#devices). A Controller binds **8** nodes, and **4** more for each [Card Rack](Controller.md#memory-and-upgrades) fitted.
 
@@ -55,7 +55,7 @@ Each link costs fine wire from your inventory, one piece per block of distance. 
 
 A link uses copper wire when it reaches and you have enough, otherwise redstone-chromium. A path is as good as its worst wire. A live [endernet](Data_Port.md#endernet) pair counts as one hop of the best grade, so a path can cross any distance through it.
 
-**Longer links.** A link that ends at a block holding a [circuit](Electronic_Circuit.md) with gain reaches further: each point of gain adds the wire's plain reach again, and the better of the two ends counts. The blocks that take a circuit are the [Controller](Controller.md#circuit-slot), [Electric Controller](Electric_Controller.md#circuit-slot), [Computer](Electric_Controller.md#circuit-slot), [Data Port](Data_Port.md#circuit), [Optical Terminal](Optical_Terminal.md#circuit), [Power Cutter](Power_Cutter.md#circuit), [Auto Engineer](Auto_Engineer.md#circuit) and [Electrolytic Cell](Electrolytic_Cell.md#circuit). Gain comes from a [Vacuum Tube](Vacuum_Tube.md) on the board and reads at its warmth, so a cold tube gives none. Gain lengthens a [fiber](#fiber) the same way.
+**Longer links.** A link that ends at a block holding a [circuit](Electronic_Circuit.md) with gain reaches further: each point of gain adds the wire's plain reach again, and the better of the two ends counts. The blocks that take a circuit are the [Controller](Controller.md#circuit-slot), [Electric Controller](Electric_Controller.md#circuit-slot), [Computer](Computer.md), [Data Port](Data_Port.md#circuit), [Optical Terminal](Optical_Terminal.md#circuit), [Power Cutter](Power_Cutter.md#circuit), [Auto Engineer](Auto_Engineer.md#circuit) and [Electrolytic Cell](Electrolytic_Cell.md#circuit). Gain comes from a [Vacuum Tube](Vacuum_Tube.md) on the board and reads at its warmth, so a cold tube gives none. Gain lengthens a [fiber](#fiber) the same way.
 
 Redstone-chromium wire quenches: if either end of a good line carries more than 3 links, the line goes dark for 10 seconds and then recovers undamaged. A reader with no working path reads 0.
 

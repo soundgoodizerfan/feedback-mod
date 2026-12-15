@@ -291,9 +291,9 @@ A cast costs experience: the stone's own experience store pays first if its mate
 
 After a cast the technique rearms after a cooldown that grows with its cost. Several worn curios granting the same cast are charges: each use spends one, and the cooldown starts when the last is spent. A partly spent pool refills after 30 seconds unused. The cast HUD and the radial show the pooled charges as xN.
 
-## On an amulet
+## On spectacles
 
-A worn [amulet](Accessories.md#amulet) takes attunements on its **stone**. An attunement with a cast grants the ring's aimed cast as a held cast: [Amulet casts](Accessories.md#amulet-casts) describes charging and channeling. Cost, wear, cooldown and charges are those of [a ring or bangle](#on-a-ring-or-bangle).
+A worn pair of [spectacles](Accessories.md#spectacles) takes attunements on its **stone**. An attunement with a cast grants the ring's aimed cast as a held cast: [Spectacles](Accessories.md#spectacles) describes charging and channeling. Cost, wear, cooldown and charges are those of [a ring or bangle](#on-a-ring-or-bangle).
 
 ## On a food container
 

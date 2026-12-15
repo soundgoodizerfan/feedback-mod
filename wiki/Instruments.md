@@ -54,7 +54,7 @@ The [Instrument Bag](#instrument-bag) holds instruments in one slot. Instruments
 What a mounted instrument reads depends on the block under it:
 
 - On a block that has the figure, it reads **that block**.
-- On a [Machine Casing](Machine_Casing.md) or a controller ([Controller](Controller.md), [Electric Controller](Electric_Controller.md), [Computer](Electric_Controller.md#computer)), it reads the **block space in front of the face**.
+- On a [Machine Casing](Machine_Casing.md) or a controller ([Controller](Controller.md), [Electric Controller](Electric_Controller.md), [Computer](Computer.md)), it reads the **block space in front of the face**.
 - Instruments that read only the world around them mount on a casing or a controller and nowhere else: the [Presence Plate](Sensors.md), [Data Sensor](Sculk.md#data-sensor), [Membrane Sensor](Membrane_Sensor.md), [Aura Sensor](Aura_Sensor.md), [Ward Gauge](Ward_Gauge.md), [Soul Trigger](Soul_Trigger.md), [Flight Sensor](#flight-sensor) and [Bearing Sensor](Bearing_Sensor.md). On any other block you get *"This reads the world around it: it mounts on a Machine Casing or a controller."*
 
 **Reading it by hand.** With both hands empty, **right-click** the face on a Machine Casing or controller, or **sneak and right-click** it on any block. On a Flight Sensor or Bearing Sensor the sneaking click steps what it reads.
@@ -535,7 +535,7 @@ An arrow marks every force on the vehicle, starting where it acts and colored by
 - **Center of mass** marks the vehicle's center of mass.
 - **Whole assembly** draws every body joined to this one by hinges and joints, and adds their forces.
 
-The [Computer](Electric_Controller.md#built-in-blobs)'s **Diagram** blob shows the same page for a Flight Sensor mounted on the Computer or joined to it by a Data Connector.
+The [Computer](Computer.md#built-in-blobs)'s **Diagram** blob shows the same page for a Flight Sensor mounted on the Computer or joined to it by a Data Connector.
 
 ## Fitting a circuit
 

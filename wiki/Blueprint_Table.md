@@ -126,7 +126,7 @@ Blueprints and Blueprint Books on a [Treatise Shelf](Treatise.md#treatise-shelf)
 
 ### Blueprint Blob Disk
 
-A [Computer](Electric_Controller.md#blobs) runs the same board with the **Blueprint Blob Disk**. It has no sample slot and cannot print onto paper.
+A [Computer](Computer.md#blobs) runs the same board with the **Blueprint Blob Disk**. It has no sample slot and cannot print onto paper.
 
 ## What a blueprint is for
 
