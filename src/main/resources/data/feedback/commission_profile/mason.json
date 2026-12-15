@@ -2,17 +2,20 @@
   "profession": "minecraft:mason",
   "orders": [
     {
-      "type": "feedback:pickaxe",
+      "type": "feedback:hafted_tool",
+      "head": "pickaxe_head",
       "level": 2,
       "pay": 3
     },
     {
-      "type": "feedback:shovel",
+      "type": "feedback:hafted_tool",
+      "head": "shovel_head",
       "level": 3,
       "pay": 5
     },
     {
-      "type": "feedback:pickaxe",
+      "type": "feedback:hafted_tool",
+      "head": "pickaxe_head",
       "level": 5,
       "pay": 13
     }

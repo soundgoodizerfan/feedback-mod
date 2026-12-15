@@ -2,28 +2,33 @@
   "profession": "minecraft:weaponsmith",
   "orders": [
     {
-      "type": "feedback:blade",
+      "type": "feedback:hafted_tool",
+      "head": "blade",
       "level": 1,
       "pay": 2
     },
     {
-      "type": "feedback:axe",
+      "type": "feedback:hafted_tool",
+      "head": "axe_head",
       "level": 1,
       "pay": 2
     },
     {
-      "type": "feedback:axe",
+      "type": "feedback:hafted_tool",
+      "head": "axe_head",
       "variant": "butcher",
       "level": 2,
       "pay": 4
     },
     {
-      "type": "feedback:hammer",
+      "type": "feedback:hafted_tool",
+      "head": "hammer_head",
       "level": 3,
       "pay": 7
     },
     {
-      "type": "feedback:blade",
+      "type": "feedback:hafted_tool",
+      "head": "blade",
       "level": 5,
       "pay": 14
     }

@@ -77,26 +77,25 @@ public final class CommissionJudge {
     }
 
     /**
-     * The build of {@code build} as an order for {@code orderType} sees it (a commission for a sword, a cleaver): the build itself when it
-     * is of that type, or a hafted build whose live head is of that kind (and of {@code variant}, when the order names a shape); else null.
-     * shortcut: the order's type id is matched to the head part's id path, since the face types are gone; fix when commissions name head parts.
+     * The build of {@code build} as {@code order} sees it: the build itself when it is of the order's type and, for a hafted order that names a
+     * head, one of its live heads is that head part (id path, {@code axe_head}) and, when the order names a shape, of that {@code variant}; else null.
      */
-    public static GearBuild forOrder(GearBuild build, ResourceLocation orderType, String variant) {
-        if (build == null)
+    public static GearBuild forOrder(GearBuild build, Order order) {
+        if (build == null || !build.type().equals(order.type()))
             return null;
-        if (build.type().equals(orderType))
+        if (order.head().isEmpty())
             return build;
         for (GearHead h : GearHead.of(build, GearData.known())) {
             GearBuild.Fill fill = build.fill(h.socket());
-            if (!h.spent() && h.kind().equals(orderType.getPath()) && (variant.isEmpty() || fill.variant().equals(variant)))
+            if (!h.spent() && h.kind().equals(order.head()) && (order.variant().isEmpty() || fill.variant().equals(order.variant())))
                 return build;
         }
         return null;
     }
 
-    /** Whether {@code item} answers an order for {@code type}: a build {@link #forOrder} takes (a dish of that type among them). */
-    public static boolean answers(ItemStack item, ResourceLocation type, String variant) {
-        return forOrder(ModularStacks.build(item), type, variant) != null;
+    /** Whether {@code item} answers {@code order}: a build {@link #forOrder} takes (a dish of that type among them). */
+    public static boolean answers(ItemStack item, Order order) {
+        return forOrder(ModularStacks.build(item), order) != null;
     }
 
     public static Result judge(Order order, ModularFigures figures, GearBuild design, Map<ResourceLocation, Material> materials) {

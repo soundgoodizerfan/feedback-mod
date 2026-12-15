@@ -26,10 +26,23 @@ public final class OrderWords {
         return Component.translatable("item." + type.getNamespace() + "." + type.getPath());
     }
 
-    /** The name of what an order wants: its type, behind the head shape when it asks for one. */
-    public static Component typeName(ResourceLocation type, String variant) {
-        return variant.isEmpty() ? typeName(type)
-                : Component.translatable("modular.feedback.archetype." + variant).append(" ").append(typeName(type));
+    /**
+     * The name of what an order wants: its type, or for a hafted order the head it names ({@code axe_head} is an "Axe", {@code blade} a "Blade"),
+     * behind the head shape when it asks for one.
+     */
+    public static Component typeName(ResourceLocation type, String head, String variant) {
+        Component name = head.isEmpty() ? typeName(type)
+                : Component.translatable("item." + type.getNamespace() + "." + headWord(head));
+        return variant.isEmpty() ? name : Component.translatable("modular.feedback.archetype." + variant).append(" ").append(name);
+    }
+
+    public static Component typeName(Order o) {
+        return typeName(o.type(), o.head(), o.variant());
+    }
+
+    /** A head part's id path as the tool's name key: {@code pickaxe_head} is {@code pickaxe}. */
+    private static String headWord(String head) {
+        return head.endsWith("_head") ? head.substring(0, head.length() - 5) : head;
     }
 
     /** The type's icon: its own item, or the haft for a hafted face. */

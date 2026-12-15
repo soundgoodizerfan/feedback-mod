@@ -2,27 +2,32 @@
   "profession": "minecraft:toolsmith",
   "orders": [
     {
-      "type": "feedback:pickaxe",
+      "type": "feedback:hafted_tool",
+      "head": "pickaxe_head",
       "level": 1,
       "pay": 2
     },
     {
-      "type": "feedback:shovel",
+      "type": "feedback:hafted_tool",
+      "head": "shovel_head",
       "level": 1,
       "pay": 2
     },
     {
-      "type": "feedback:axe",
+      "type": "feedback:hafted_tool",
+      "head": "axe_head",
       "level": 2,
       "pay": 4
     },
     {
-      "type": "feedback:pickaxe",
+      "type": "feedback:hafted_tool",
+      "head": "pickaxe_head",
       "level": 4,
       "pay": 9
     },
     {
-      "type": "feedback:axe",
+      "type": "feedback:hafted_tool",
+      "head": "axe_head",
       "level": 5,
       "pay": 12
     }

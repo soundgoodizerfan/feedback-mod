@@ -2,13 +2,15 @@
   "profession": "minecraft:butcher",
   "orders": [
     {
-      "type": "feedback:axe",
+      "type": "feedback:hafted_tool",
+      "head": "axe_head",
       "variant": "butcher",
       "level": 1,
       "pay": 2
     },
     {
-      "type": "feedback:axe",
+      "type": "feedback:hafted_tool",
+      "head": "axe_head",
       "variant": "butcher",
       "level": 4,
       "pay": 9
