@@ -109,11 +109,19 @@ The finish has its own reveal. When you let go of the pour the dish is covered a
 
 ### Recipe tab
 
-The Recipe tab is where you write a **recipe**, a list of steps from top to bottom. The first step is the container; pick which kind of dish with the chips along the top. Each step after it is an ingredient (base, main or side) or a finish. Click the arrows on a step to change its material, and click its option chips to choose how it is prepared: **cut** (whole, chop, mince), **work** (plain, light, firm) and **cook** (raw, rare, medium, well, charred); right-click a chip to step it back. Add a step with the **+** buttons under the list, and remove one with its **x**. No treatise is needed. The dish type, ingredient steps and materials are saved when you close the screen, as on the [Blueprint Table](Blueprint_Table.md#saved-board). The option chips and the name box are not saved with them.
+The Recipe tab records how a dish is made and writes it onto paper. Put **blank paper** in the paper slot at the bench's lower right. From the next counter action on, every successful action is written down as a step: seating or shaping a container, laying a food, cutting, kneading, plating onto a cell, finishing with the ladle or the pinch, and serving. A wait of over 20 seconds before an action is marked as a **rest**, and one of over 5 minutes as a **long rest** (two bars). Recording stops when the dish is served or when the paper is taken out of the slot. Other paper than blank paper records nothing.
 
-The sheet beside the steps reads the dish as a drawing: hunger and saturation of the parts, fat, fiber, charred, toxin, pathogen and liters, and under them one line per effect the meal gives, with how long it lasts and how long after eating it comes on (fat and fiber slow it and stretch it), the eating time, the seal (open, covered or sealed) and, for an overfull container, how many mB spill. Dough is read as well kneaded and a soup serving as a bowl of stew (hunger 6, saturation 7.2); what you make follows what you did at the table.
+The steps show on the Recipe tab as a strip of cards, and a plan above the strip reads them again.
 
-A recipe is named from what is in it. Type in the name box to name it yourself instead. Put paper in the paper slot at the bench's lower right and press **Write** to get a **Recipe**; a written recipe put back in the paper slot reopens in the tab. Right-click a recipe to read it as a card. Dishes can be made without a recipe.
+- Drag a card to move it.
+- Click its **x** to trim it. Trimming a plate step drops that food from the dish.
+- Click a card with another food held to change that step's material.
+
+The sheet beside the strip reads the dish as a drawing: hunger and saturation of the parts, fat, fiber, charred, toxin, pathogen and liters, and under them one line per effect the meal gives, with how long it lasts and how long after eating it comes on (fat and fiber slow it and stretch it), the eating time, the seal (open, covered or sealed) and, for an overfull container, how many mB spill. Dough is read as well kneaded and a soup serving as a bowl of stew (hunger 6, saturation 7.2); what you make follows what you did at the table.
+
+Once a dish has been served, type a name in the name box (a recipe is named from what is in it when the box is empty) and press **Write**. The paper becomes a **Recipe**: a blueprint of the dish built from the steps. A recipe keeps its steps and shows them read-only. No treatise is needed. If the steps do not make a dish, the table says to keep the container, a serve and the foods it needs.
+
+A written recipe in the paper slot makes the counter outline the next step and say *Next: <step>*, with *after a wait* when a rest comes first. The outline is a hint and locks nothing. Right-click a recipe to read it as a card. Dishes can be made without a recipe.
 
 ### Recipe cards
 

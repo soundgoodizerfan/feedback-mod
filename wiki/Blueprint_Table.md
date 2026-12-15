@@ -108,7 +108,7 @@ A round the gun cannot fire shows the reason in red: a shot charge in a rifled b
 
 ## Saved board
 
-The board keeps the drawing on the sheet (type, parts, materials, shapes and color) and its pinned drafts when you close it, including after restarting the game. Your own game saves them, separately for each world or server; the table block does not hold them. Every Blueprint Table and the Computer's [Blueprint blob](#blueprint-blob-disk) open the same saved board. The [Prep Table's Recipe tab](Prep_Table.md#recipe-tab) saves its own.
+The board keeps the drawing on the sheet (type, parts, materials, shapes and color) and its pinned drafts when you close it, including after restarting the game. Your own game saves them, separately for each world or server; the table block does not hold them. Every Blueprint Table and the Computer's [Blueprint blob](#blueprint-blob-disk) open the same saved board.
 
 ## Printing and copying
 
@@ -162,4 +162,4 @@ Click a blueprint onto the book to put it in. Click the book on an empty slot to
 
 ## See also
 
-- [Prep Table](Prep_Table.md#recipe-tab): its Recipe tab reads a dish the same way.
+- [Prep Table](Prep_Table.md#recipe-tab): its Recipe tab records a dish's steps onto paper and writes them as a blueprint.
