@@ -23,12 +23,20 @@ A tray under the board lists the foods you carry. Left-drag a food from the tray
 1. Put a **hand knife** in the knife slot. Shaping a container and serving a dish each cost it a point; plating and cutting do not, and kneading needs no knife.
 2. **Container**: drag a container (a bowl, a plate, a skewer, a dough or a flatbread) onto the container zone, or stock that can be shaped into one, and pick the shape from the choices around it. A shape that cannot be made is struck out and says why. A pile spends only what the shape needs and the rest comes back to you. A bowl can be shaped as a **crock** and a skewer as a **satay stick** (see *The dishes*). The same choices shape foods from [dough](Dough.md): **Flatbread Dough** (one dough, rolled thin; the wrap's container once baked) and **Noodles** (three dough in a row, three noodles: a starchy base, drier than dough, so it keeps longer and cooks quicker). The dough's state and knead carry over.
 3. **Dish type**: the arrows at the top of the bench pick the dish type, and offer only the types the container suits (Bowl Dish, Skewer). A Ceramic Plate as the container makes a plate dish.
-4. **Plate**: drag a piece from the board onto the container, one item at a time. A food's kind sets the role it fills, and a role the piece cannot fill is struck out on the container:
+4. **Plate**: the container zone shows the dish as a map of named cells. Drag a piece from the board onto a cell, one piece per cell. While a piece is dragged, the cells that take it light up and lines show which cells touch. A cell refuses a piece whose role it does not take, and says why; hovering a cell names it, the roles it takes and the cells it touches. A food's kind sets its role:
    - **base**: a starchy food (potato, bread)
    - **main**: a protein (meat, fish). Every dish needs one
    - **side**: a plant (carrot, apple, berries, kelp)
 
-   Click a plated food to take it back to the board. Plating needs a hand knife in the knife slot.
+   The cells of each dish:
+   - **Bowl Dish and plate dish**: the center takes a main or a base; the north, west, east and south cells take a side or a base.
+   - **Skewer**: five cells from the tip to the handle, each taking a main or a side.
+   - **Wrap**: three bands (spread, middle, edge), each taking a main or a side. A rolled wrap folds the bands together.
+   - **Pie**: crown, middle and floor. The crown takes a top or a side; the middle and floor take a main or a side.
+   - **Soup Bowl**: one pool, taking a base.
+   - **Bread**: heart and crumb, taking enrichments.
+
+   Click a plated food to take it back to the board. The dish-type arrows skip a type whose cells cannot hold what is already plated. Plating needs a hand knife in the knife slot.
 5. **Serve**: press **Serve**. It lights when the plated foods make a dish, and otherwise a tooltip says what is missing. The dish appears in the center slot and the parts are used up, whatever came of them.
 
 A seasoning is not plated: it goes on the finished dish (*Finish*). Cooked and raw foods both go in; a food goes in as it is, with whatever you have done to it.
@@ -83,7 +91,9 @@ The cut and the knead are optional: a dish of whole, unpoured parts works. Hand 
 
 **Dishes spoil.** A finished dish is as good as its worst part: it rots on the same clock as any food (warmer and wetter rots faster, in a chest or a pocket too), a rotten dish feeds less and can make you sick, and the [Ice Box](Ice_Box.md), a [Refrigeration Unit](Refrigeration_Unit.md) and a [Drying Rack](Drying_Rack.md) keep or dry it like any food. The clock starts when you first carry it or drop it. A dish's tooltip says how its finish was poured (clean, shaky, heavy or light), when it has one. A dish cannot be cooked again.
 
-**Wet and dry.** Water creeps between neighboring foods in a dish: a dry food beside a soggy one is **soaked**. It takes on water (the dish as a whole holds the same), a dried-out food counts as merely done, and a soaked part feeds a little less. A **wrap** is covered (a flat one is open, and holds less than a rolled one, which holds more), so water creeps and food spills half as fast, and it dries out slower on a rack. A bowl, plate or skewer is open.
+**Wet and dry.** Water creeps only between touching cells: a dry food in a cell beside a soggy one is **soaked**, and two cells that do not touch pass nothing. It takes on water (the dish as a whole holds the same), a dried-out food counts as merely done, and a soaked part feeds a little less. A **wrap** is covered (a flat one is open, and holds less than a rolled one, which holds more), so water creeps and food spills half as fast, and it dries out slower on a rack. A bowl, plate or skewer is open.
+
+**Warmth.** A warm piece is marked on the map and passes its warmth to the cells it touches. The dish leaves at the mean temperature of its parts.
 
 **Overfull.** A container holds only so much. Put more food in than it can hold and the dish is still made, but the Recipe tab's sheet reads *Overfull by N mB: spills* and the dish's tooltip lists a *Spilling* line. Each time you pick it up, throw it down, or spill it out of your pack when you die, it loses some of its wettest part (less hunger and saturation, then a *Spilled* line with the share lost), until it is down to what the container holds. The water goes; anything live or toxic in it does not, so the rest is no cleaner. A skewer with a main and a side is a little overfull.
 
