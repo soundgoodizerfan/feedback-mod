@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
 
@@ -184,7 +185,8 @@ public interface HeatSource {
         private static final java.util.Map<BlockEntity, ReachMemo> BY_RECEIVER = new java.util.WeakHashMap<>();
         private static int rebuilds;
 
-        private long builtAt = Long.MIN_VALUE;
+        private boolean built;
+        private long builtAt;
         private int voxel;
         private final BlockEntity[] fixed = new BlockEntity[REACH];
         private final boolean[] live = new boolean[REACH];
@@ -194,12 +196,14 @@ public interface HeatSource {
             if (level.isClientSide)
                 return null;
             ReachMemo reach = BY_RECEIVER.computeIfAbsent(receiver, k -> new ReachMemo());
-            if (level.getGameTime() - reach.builtAt >= REFRESH_TICKS || level.getGameTime() < reach.builtAt)
+            // "built" and not a sentinel time: gameTime - Long.MIN_VALUE overflows negative, which once kept a fresh memo from ever being built.
+            if (!reach.built || level.getGameTime() - reach.builtAt >= REFRESH_TICKS || level.getGameTime() < reach.builtAt)
                 reach.rebuild(level, receiver);
             return reach;
         }
 
         private void rebuild(Level level, BlockEntity receiver) {
+            built = true;
             builtAt = level.getGameTime();
             voxel = voxelOf(level, receiver);
             java.util.Arrays.fill(fixed, null);
@@ -217,8 +221,15 @@ public interface HeatSource {
                 else if (be instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity)
                     live[i] = true;
             }
+            if (Feedback.LOGGER.isDebugEnabled()) {
+                int found = 0;
+                for (BlockEntity be : fixed)
+                    if (be != null)
+                        found++;
+                Feedback.LOGGER.debug("Heat reach memo for {} at {}: {} fixed source(s) of {} candidates, voxel {}", receiver.getType(), receiver.getBlockPos(), found, REACH, voxel);
+            }
             if (++rebuilds % 2000 == 0)
-                io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("Heat source reach memo rebuilt {} times", rebuilds);
+                Feedback.LOGGER.debug("Heat source reach memo rebuilt {} times", rebuilds);
         }
 
         int voxel() {
