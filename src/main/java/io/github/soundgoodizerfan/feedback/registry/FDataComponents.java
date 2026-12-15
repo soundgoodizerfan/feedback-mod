@@ -318,6 +318,13 @@ public class FDataComponents {
                     .networkSynchronized(net.minecraft.core.BlockPos.STREAM_CODEC)
                     .build());
 
+    /** The die family a die-stock ingot clamped in the vice is marked to be hand-cut into ({@code bullet} for a bullet die); {@code process/DieCutting}. Absent: unmarked. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> DIE_CUT =
+            COMPONENTS.register("die_cut", () -> DataComponentType.<String>builder()
+                    .persistent(com.mojang.serialization.Codec.STRING)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
+                    .build());
+
     /** Which job a Data Connector's use does; chosen by sneak-scroll. Absent is link. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.item.DataConnectorMode>> DATA_CONNECTOR_MODE =
             COMPONENTS.register("data_connector_mode", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.item.DataConnectorMode>builder()

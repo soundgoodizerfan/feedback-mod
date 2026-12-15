@@ -6,6 +6,6 @@
   ],
   "result": { "count": 1, "id": "feedback:steel_bullet_die" },
   "tool": [ { "ability": "feedback:file", "wear": 2 } ],
-  "school": "mechanical:1",
+  "school": "materials:3",
   "sinks_die": true
 }

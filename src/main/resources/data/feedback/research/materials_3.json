@@ -1,0 +1,97 @@
+{
+  "school": "materials",
+  "volume": 3,
+  "title": "Cutting the die",
+  "concepts": {
+    "drawing": {
+      "label": "A drawing of the part",
+      "traits": [
+        "deform",
+        "strength"
+      ]
+    },
+    "blank": {
+      "label": "A die blank",
+      "traits": [
+        "metal",
+        "dense"
+      ]
+    },
+    "file": {
+      "label": "A file",
+      "traits": [
+        "hard",
+        "strength"
+      ]
+    },
+    "cavity": {
+      "label": "A cavity",
+      "traits": [
+        "deform",
+        "tough"
+      ]
+    },
+    "edge": {
+      "label": "A keen edge",
+      "traits": [
+        "hard",
+        "tough"
+      ]
+    },
+    "temper": {
+      "label": "Tempering",
+      "traits": [
+        "heat",
+        "tough"
+      ]
+    },
+    "ingot": {
+      "label": "An ingot of die steel",
+      "traits": [
+        "metal",
+        "heat"
+      ]
+    },
+    "master": {
+      "label": "A master piece",
+      "traits": [
+        "deform",
+        "metal"
+      ]
+    },
+    "clamp": {
+      "label": "A vice",
+      "traits": [
+        "strength",
+        "dense"
+      ]
+    },
+    "die": {
+      "label": "A die",
+      "traits": [
+        "hard",
+        "deform"
+      ]
+    }
+  },
+  "start": "drawing",
+  "goal": "die",
+  "replay": [
+    "Clamp the blank so it cannot move, then file the cavity to the drawing, a stroke at a time.",
+    "The file must be harder than the blank, or it only polishes it.",
+    "Once one die is cut, press a part from it and that part is a master: later dies are sunk from the master, not filed."
+  ],
+  "question": "What must a file be to cut a die blank?",
+  "options": [
+    "Softer than the blank",
+    "Harder than the blank",
+    "Hotter than the blank"
+  ],
+  "answer": 1,
+  "eureka": {
+    "kind": "used",
+    "item": "feedback:vice",
+    "threshold": 5,
+    "ink": 2
+  }
+}

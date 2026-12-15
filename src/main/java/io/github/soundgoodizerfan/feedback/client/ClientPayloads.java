@@ -46,6 +46,11 @@ public final class ClientPayloads {
             MinigameScreens.openResearch(screen, payload);
     }
 
+    /** A vice wants its family-pick screen opened. */
+    public static void openDieCut(io.github.soundgoodizerfan.feedback.net.DieCutOpenPayload payload) {
+        Minecraft.getInstance().setScreen(new io.github.soundgoodizerfan.feedback.client.screen.DieCutScreen(payload.pos(), payload.blank()));
+    }
+
     /** A cast wants the view turned: {@link CameraTurn} eases it there. */
     public static void turn(float yaw, float pitch) {
         CameraTurn.aim(yaw, pitch);

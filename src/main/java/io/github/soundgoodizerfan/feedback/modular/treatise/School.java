@@ -24,8 +24,8 @@ public enum School {
     ROBOTICS(2),
     /** Pressure vessels, exchangers, boilers and the plant that holds and moves a process (chemical engineering). */
     CHEMICAL(3),
-    /** Machine heads, then smelting, annealing and the heat a metal is worked and treated by (materials engineering). */
-    MATERIALS(2),
+    /** Machine heads, then smelting, annealing and the heat a metal is worked and treated by, then cutting dies (materials engineering). */
+    MATERIALS(3),
     /** Cells and static charge, coils, magnets and motors, then circuits: what makes, moves, holds and decides on charge (electrical engineering). */
     ELECTRICAL(4),
     /** Fission: the reactor, its fuel and what keeps it from running away (nuclear engineering). */
