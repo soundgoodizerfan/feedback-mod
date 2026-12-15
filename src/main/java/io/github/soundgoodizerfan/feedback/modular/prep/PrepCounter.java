@@ -73,6 +73,10 @@ public final class PrepCounter {
 
         /** The table changed under the games: recompute the output and tell the client. */
         void changed();
+
+        /** A step of the recipe was done ({@link PrepRecipe} kinds): written on the recording paper, if there is one. */
+        default void note(int kind, ItemStack of, int arg, String what) {
+        }
     }
 
     private final Container table;
@@ -426,6 +430,8 @@ public final class PrepCounter {
             Cooking.apply(done, entry, Cooking.state(done, entry));
             said = cut.level() == 0 ? Component.translatable("prep.feedback.cut.whole") : PartBenchMenu.cutName(cut);
             put(on, done);
+            if (cut.level() > 0)
+                host.note(PrepRecipe.CUT, stack, cut.level(), "");
         } else if (game == KIND_KNEAD) {
             // The press samples (0..100, one per KNEAD_STEP_TICKS) cannot outnumber the ticks that have passed.
             Optional<Cooking.Entry> entry = Cooking.find(level, stack);
@@ -436,6 +442,7 @@ public final class PrepCounter {
             done.set(FDataComponents.FOOD_KNEAD.get(), new FoodKnead(grade));
             put(on, done);
             said = Component.translatable("prep.feedback.knead." + grade);
+            host.note(PrepRecipe.KNEAD, stack, 0, "");
         } else {
             ItemStack seasoning = seasoning();
             Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
@@ -471,6 +478,7 @@ public final class PrepCounter {
             table.setItem(PartBenchBlockEntity.PLAN, ItemStack.EMPTY);
             put(on, done);
             said = PartBenchMenu.finishName(mode, strength);
+            host.note(PrepRecipe.FINISH, seasoning, mode, "");
         }
         // A piece on the board keeps its word until it leaves the board (see word); the centre's is said now, as it always was.
         if (on == CENTRE)

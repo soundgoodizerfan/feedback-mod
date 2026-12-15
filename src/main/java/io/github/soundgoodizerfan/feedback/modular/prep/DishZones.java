@@ -13,7 +13,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 /**
- * The plate as a map (spec {@code prep_counter_spec.md} section 2): the fixed named cells a dish type's container has, read from the type's
+ * The plate as a map ({@code docs/gui/gui_bench.md}): the fixed named cells a dish type's container has, read from the type's
  * {@code carry.zones}. A cell's index is the assembly slot a piece sits in, so a plated piece's place is where it lies, and a built dish's food
  * fill carries it as the {@link #ZONE} state. Each cell accepts some of the type's roles (sockets), and which cells touch which is authored
  * ({@code adjacent}), so water creeps and warmth is shared across a touching pair only. A container variant listed in {@code rolled} (a wrap
