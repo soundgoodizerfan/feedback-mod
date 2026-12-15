@@ -72,40 +72,89 @@ public class OreVeinFeature extends Feature<NoneFeatureConfiguration> {
         for (int rx = regionX - 1; rx <= regionX + 1; rx++)
             for (int rz = regionZ - 1; rz <= regionZ + 1; rz++)
                 for (int slot = 0; slot < rules.slots(); slot++) {
-                    long s = mix(seed ^ mix(rx * 341873128712L + rz * 132897987541L + slot * 0x9E3779B97F4A7C15L));
-                    RandomSource random = new XoroshiroRandomSource(s, mix(s));
-                    int cx = rx * REGION + random.nextInt(REGION), cz = rz * REGION + random.nextInt(REGION);
-                    // Every draw below is made whether or not this chunk is reached, so every chunk agrees.
-                    double roll = random.nextDouble();
+                    Slot head = slot(seed, rx, rz, slot);
+                    int cx = head.cx(), cz = head.cz();
                     if (cx + SLOT_REACH < origin.getX() || cx - SLOT_REACH > origin.getX() + 15
                             || cz + SLOT_REACH < origin.getZ() || cz - SLOT_REACH > origin.getZ() + 15)
                         continue;
-                    OreVein vein = pick(veins, weights, roll, seed, rules, generator.getBiomeSource().getNoiseBiome(
+                    OreVein vein = pick(veins, weights, head.roll(), seed, rules, generator.getBiomeSource().getNoiseBiome(
                             cx >> 2, level.getSeaLevel() >> 2, cz >> 2, sampler), cx, cz);
                     if (vein == null)
                         continue;
-                    int span = vein.maxY() - vein.minY() + 1;
-                    int cy = vein.minY() + (vein.triangle()
-                            ? (random.nextInt(span) + random.nextInt(span)) / 2
-                            : random.nextInt(span));
-                    placed |= member(level, s, 0, vein, cx, cy, cz, 1.0, origin);
-                    int index = 0;
-                    for (OreVein.Companion companion : vein.companions()) {
-                        index++;
-                        // Drawn for every companion, kept or not, so the stream never depends on the roll.
-                        double chance = random.nextDouble(), angle = random.nextDouble() * Math.PI * 2,
-                                distance = random.nextDouble();
-                        int dy = random.nextInt(13) - 6;
-                        OreVein partner = OreVeinTable.get().byId(companion.vein());
-                        if (partner == null || chance >= companion.chance())
-                            continue;
-                        double d = companion.minOffset() + distance * Math.max(0, companion.maxOffset() - companion.minOffset());
-                        placed |= member(level, mix(s + index * 0x9E3779B97F4A7C15L), index, partner,
-                                (int) Math.round(cx + Math.cos(angle) * d), cy + dy, (int) Math.round(cz + Math.sin(angle) * d),
-                                companion.sizeScale(), origin);
-                    }
+                    for (Member m : members(head, vein))
+                        placed |= member(level, m.seed(), m.tag(), m.vein(), m.x(), m.y(), m.z(), m.scale(), origin);
                 }
         return placed;
+    }
+
+    /** What a slot fixes before its deposit is drawn: its seed, its centre column, the roll for the deposit, and the stream after those draws. */
+    record Slot(long seed, RandomSource random, int cx, int cz, double roll) {}
+
+    /** One deposit of a slot (the slot's own, tag 0, or a companion) with the seed its radii and fill come from. */
+    public record Member(long seed, int tag, OreVein vein, int x, int y, int z, double scale) {}
+
+    /** The slot's opening draws, from the world seed and the slot alone. */
+    static Slot slot(long seed, int rx, int rz, int slot) {
+        long s = mix(seed ^ mix(rx * 341873128712L + rz * 132897987541L + slot * 0x9E3779B97F4A7C15L));
+        RandomSource random = new XoroshiroRandomSource(s, mix(s));
+        int cx = rx * REGION + random.nextInt(REGION), cz = rz * REGION + random.nextInt(REGION);
+        // Every draw is made whether or not a chunk is reached, so every chunk agrees.
+        return new Slot(s, random, cx, cz, random.nextDouble());
+    }
+
+    /** The slot's own deposit and its companions that come up, continuing the slot's stream (call once per slot). */
+    static List<Member> members(Slot slot, OreVein vein) {
+        RandomSource random = slot.random();
+        int span = vein.maxY() - vein.minY() + 1;
+        int cy = vein.minY() + (vein.triangle()
+                ? (random.nextInt(span) + random.nextInt(span)) / 2
+                : random.nextInt(span));
+        List<Member> out = new java.util.ArrayList<>();
+        out.add(new Member(slot.seed(), 0, vein, slot.cx(), cy, slot.cz(), 1.0));
+        int index = 0;
+        for (OreVein.Companion companion : vein.companions()) {
+            index++;
+            // Drawn for every companion, kept or not, so the stream never depends on the roll.
+            double chance = random.nextDouble(), angle = random.nextDouble() * Math.PI * 2,
+                    distance = random.nextDouble();
+            int dy = random.nextInt(13) - 6;
+            OreVein partner = OreVeinTable.get().byId(companion.vein());
+            if (partner == null || chance >= companion.chance())
+                continue;
+            double d = companion.minOffset() + distance * Math.max(0, companion.maxOffset() - companion.minOffset());
+            out.add(new Member(mix(slot.seed() + index * 0x9E3779B97F4A7C15L), index, partner,
+                    (int) Math.round(slot.cx() + Math.cos(angle) * d), cy + dy,
+                    (int) Math.round(slot.cz() + Math.sin(angle) * d), companion.sizeScale()));
+        }
+        return out;
+    }
+
+    /** Every deposit centre in the regions within {@code reach} of the region holding the block (x, z), nearest first. */
+    public static List<Member> around(net.minecraft.server.level.ServerLevel level, int x, int z, int reach) {
+        OreDimension rules = OreDimensionTable.get().get(level.dimension().location());
+        if (rules == null)
+            return List.of();
+        List<OreVein> veins = OreVeinTable.get().entries().stream()
+                .filter(v -> v.dimensions().contains(level.dimension().location())).toList();
+        if (veins.isEmpty())
+            return List.of();
+        long seed = level.getSeed();
+        var biomes = level.getChunkSource().getGenerator().getBiomeSource();
+        var sampler = level.getChunkSource().randomState().sampler();
+        double[] weights = new double[veins.size()];
+        int regionX = Math.floorDiv(x, REGION), regionZ = Math.floorDiv(z, REGION);
+        List<Member> found = new java.util.ArrayList<>();
+        for (int rx = regionX - reach; rx <= regionX + reach; rx++)
+            for (int rz = regionZ - reach; rz <= regionZ + reach; rz++)
+                for (int slot = 0; slot < rules.slots(); slot++) {
+                    Slot head = slot(seed, rx, rz, slot);
+                    OreVein vein = pick(veins, weights, head.roll(), seed, rules,
+                            biomes.getNoiseBiome(head.cx() >> 2, level.getSeaLevel() >> 2, head.cz() >> 2, sampler), head.cx(), head.cz());
+                    if (vein != null)
+                        found.addAll(members(head, vein));
+                }
+        found.sort(java.util.Comparator.comparingDouble(m -> Math.pow(m.x() - x, 2) + Math.pow(m.z() - z, 2)));
+        return found;
     }
 
     /**

@@ -31,6 +31,8 @@ import io.github.soundgoodizerfan.feedback.village.Ledger;
 import io.github.soundgoodizerfan.feedback.village.Order;
 import io.github.soundgoodizerfan.feedback.village.OrderWords;
 import io.github.soundgoodizerfan.feedback.village.VillageEconomy;
+import io.github.soundgoodizerfan.feedback.worldgen.OreVeinFeature;
+import io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -56,6 +58,11 @@ final class ShowCommands {
                 .then(Commands.literal("basin").executes(ShowCommands::basin))
                 .then(Commands.literal("villager").executes(ShowCommands::villager))
                 .then(Commands.literal("computers").executes(ShowCommands::computers))
+                .then(Commands.literal("vein").executes(c -> vein(c, null))
+                        .then(Commands.argument("deposit", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggestResource(
+                                        OreVeinTable.get().entries().stream().map(v -> v.id().orElseThrow()), b))
+                                .executes(c -> vein(c, net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "deposit")))))
                 .then(FeelCommand.node());
     }
 
@@ -162,5 +169,32 @@ final class ShowCommands {
         }
         FCommands.say(c, "computers.total", rows.size());
         return rows.size();
+    }
+
+    /** Regions searched each way round the caller: 40 regions is 1920 blocks. */
+    private static final int VEIN_REACH = 40, VEIN_ROWS = 5;
+
+    /**
+     * The nearest deposit centres by the placement's own draws (no chunk need be generated), of one deposit or of any.
+     * A centre is not a promise of ore: each block's fate is a hash of density and host rock.
+     */
+    private static int vein(CommandContext<CommandSourceStack> c, net.minecraft.resources.ResourceLocation only) throws CommandSyntaxException {
+        var level = c.getSource().getLevel();
+        var here = net.minecraft.core.BlockPos.containing(c.getSource().getPosition());
+        if (only != null && OreVeinTable.get().byId(only) == null)
+            throw FCommands.error("vein.unknown", only.toString());
+        int shown = 0;
+        for (OreVeinFeature.Member m : OreVeinFeature.around(level, here.getX(), here.getZ(), VEIN_REACH)) {
+            if (only != null && !only.equals(m.vein().id().orElse(null)))
+                continue;
+            double distance = Math.sqrt(Math.pow(m.x() - here.getX(), 2) + Math.pow(m.z() - here.getZ(), 2));
+            FCommands.say(c, "vein.row", m.vein().id().map(Object::toString).orElse("?"), m.x(), m.y(), m.z(), f("%.0f", distance),
+                    f("%.0f", m.vein().radius() * m.scale()));
+            if (++shown == VEIN_ROWS)
+                break;
+        }
+        if (shown == 0)
+            throw FCommands.error("vein.none", VEIN_REACH * 48);
+        return shown;
     }
 }
