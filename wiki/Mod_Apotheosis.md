@@ -60,9 +60,21 @@ Guns are an Apotheosis loot category with their own affixes and gems.
 - **Stat affixes** change the gun or the shot: Hard-Hitting (arrow damage), Hot-Loaded (arrow velocity), Quick-Cycling (draw speed), Armor-Piercing, Lethal (crit damage), Hungry (life steal), Incendiary (fire damage), Frost-Jacketed (cold damage) and Big-Game (damage from the target's current health). Nimble, Marksman's and Steady change the holder's movement speed, crit chance and knockback resistance.
 - **Effect affixes** put an effect on a target a bullet hits: Wearying, Corrosive, Barbed, Rending and Blighted.
 - **Ability affixes**: Storm-Charged sends lightning damage to enemies near the one struck, and Executing kills an enemy under a share of its maximum health with a hit.
-- **Gems** for guns and bows: Gem of the Gunsmith, Gem of the Rifleman, Gem of Ballistics, Gem of the Slug, Gem of the Sabot, Gem of the Tracer, Gem of the Hollow Point and Gem of the Marksman. Their bonuses apply on bows, tools and armor as in Apotheosis.
+- **Gems** from Apotheosis that have a bow bonus give the same bonus on a gun: Lightning (muzzle speed), Slipstream (reload speed), Combatant (bullet damage), Samurai (crit chance), Warlord (crit damage), Breach (protection pierce), Splendor (luck and experience), Molten Breach (armor pierce) and Royalty (protection shred, with a much slower reload). Tyrannical (bleeding) and Gem of the Frozen Queen (frosted, with Twilight Forest) put their effect on a target a bullet hits. Other gems give a gun no bonus, and the arrow bonuses of a bow do not fire for a bullet.
 - Apothic arrow velocity scales a gun's muzzle speed, arrow damage scales each hit, and draw speed shortens the reload. Crit, pierce, life steal and the elemental damage attributes apply to a hit.
 - **Where they drop**: about 3 in 10 skeleton guns carry affixes. About 1 in 25 chests of the dungeon, mineshaft, desert pyramid, jungle temple, stronghold, bastion treasure, nether fortress, woodland mansion and ancient city kinds also holds one affixed early gun.
+
+## Feedback gems
+
+Five gems are added to Apotheosis's gem pool. Each bonus grows with the gem's purity, from Cracked to Perfect. Hush and Cairn are unique gems.
+
+| Gem | Bonus by item |
+|---|---|
+| Marrow Gem | Weapons (melee, trident, bow, gun): damage as a share of the target's current health. Chestplate and leggings: overheal. |
+| Hush Gem | Bow and gun: crit chance up, bullet and arrow damage down. Boots: sneaking speed. Chestplate and leggings: dodge chance. |
+| Cairn Gem | Melee weapon and trident: attack damage up, attack speed down. Chestplate and leggings: explosion knockback resistance. Boots: sneaking speed up, movement speed down. |
+| Tide Gem | Helmet: oxygen. Boots: movement speed in water. Breaker tools and shears: mining speed while submerged. |
+| Horizon Gem | Boots: jump strength and safe fall distance. Leggings: movement speed. Helmet: entity reach. |
 
 ## Spawners and potions
 
