@@ -113,6 +113,8 @@ The crest's height band (low, mid, tall) picks the crest's look; a taller crest 
 | Helm | Roll cage (two rod or ingot pieces; bars arched over the crown) | Armor and weight; a harder, tougher metal gives more armor. |
 | Helm | Chin guard | Works as a collar: a harder metal adds pierce resistance. |
 | Helm | Side lamp (lens, gem or glass pane) | Glows while the suit is powered. |
+| Helm | Antenna (rod or wire) | Radio links reach further: one antenna about 22% further, a pair on both ends of a link 50%. |
+| Helm | Glare brim (ingot or plate) | Blinding and darkness last about 30% shorter, as with a glare curio, and the view is slightly dimmed. |
 | Chest | Pauldron | Works as a pauldron: a tougher metal adds armor toughness. |
 | Chest | Bracer, spine plate | A small armor share. |
 | Chest | Neck ring | Works as a collar. |
@@ -123,6 +125,10 @@ The crest's height band (low, mid, tall) picks the crest's look; a taller crest 
 | Boots | Toe cap, sole plate, instep plate | A small armor share. |
 | Boots | Talons | The grip, slip resistance and wall climb described under [Frame traits](#frame-traits). |
 | Boots | Toe studs | Work as hobnails: a higher-friction metal adds knockback resistance. |
+| Boots | Skate blades (ingot or plate) | On ice and other slick blocks you gather speed while pushing, up to about 9 blocks a second. On firm ground they drag and slow you. |
+| Boots | Snow plates (ingot or plate) | Walk on top of powder snow like leather boots; sneak to sink. |
+| Boots | Insulated sole (ingot or plate) | Magma blocks do no damage. |
+| Any piece | Camo netting (wire or sheet) | The wearer shows cooler on a powered suit's [thermal view](#thermal-view). With netting on all four pieces, the wearer may not show at all. |
 | Boots | Ankle strap (strong material) | Weight only. |
 
 ### Exo Gloves
