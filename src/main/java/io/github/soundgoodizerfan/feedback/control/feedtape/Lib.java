@@ -81,6 +81,18 @@ public final class Lib {
         return id == ADD || id == REMOVE || id == SORT;
     }
 
+    /** The fewest arguments library function {@code name} takes (0 for an unknown name). */
+    public static int minArgs(String name) {
+        Fn f = BY_NAME.get(name);
+        return f == null ? 0 : f.min();
+    }
+
+    /** Whether library function {@code name} gives no value, so the editor offers it as a statement. */
+    public static boolean statement(String name) {
+        Fn f = BY_NAME.get(name);
+        return f != null && f.ret() == Ret.NONE;
+    }
+
     /** Every library name, for the editor's completion. */
     public static java.util.List<String> names() {
         return java.util.Arrays.stream(ALL).map(Fn::name).toList();

@@ -113,18 +113,20 @@ public final class ProgramEditor {
     }
 
     private boolean unsent() {
-        return pane.dirty() && !readOnly();
+        return (pane.dirty() || blocks.layoutDirty()) && !readOnly();
     }
 
-    /** The stored layout string, passed through untouched: the block view lays itself out. */
+    /** The layout to keep: the block view's (scroll, zoom, loose pieces) if it has been open, else the Programmer's. */
     private String layout() {
+        String own = blocks.layout();
         ProgrammerBlockEntity p = src.programmer();
-        return p != null ? p.layout() : "";
+        return own != null ? own : p != null ? p.layout() : "";
     }
 
     private void send(boolean print) {
         PacketDistributor.sendToServer(new ProgrammerCommitPayload(src.pos(), pane.text(), layout(), print));
         pane.saved();
+        blocks.saved();
         shown = pane.text();
     }
 
@@ -176,7 +178,7 @@ public final class ProgramEditor {
         }
         if (blockView) {
             blocks.viewport(x, y + BAR + 4, w, h - BAR - 4);
-            blocks.load(pane.text(), readOnly());
+            blocks.load(pane.text(), readOnly(), src.programmer().layout());
             blocks.render(g, mx, my);
         } else
             pane.render(ui, mx - x, my - y);

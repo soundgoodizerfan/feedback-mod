@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/gems/gunsmiths"
+    "layer0": "feedback:item/gems/hush"
   }
 }

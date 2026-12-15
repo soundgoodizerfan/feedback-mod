@@ -10,9 +10,10 @@
       "type": "apotheosis:attribute",
       "attribute": "apothic_attributes:armor_pierce",
       "gem_class": {
-        "key": "guns",
+        "key": "light_weapon",
         "types": [
-          "feedback:gun"
+          "apotheosis:melee_weapon",
+          "apotheosis:trident"
         ]
       },
       "operation": "add_value",
@@ -51,8 +52,8 @@
       "gem_class": {
         "key": "guns_and_bows",
         "types": [
-          "feedback:gun",
-          "apotheosis:bow"
+          "apotheosis:bow",
+          "feedback:gun"
         ]
       },
       "operation": "add_value",

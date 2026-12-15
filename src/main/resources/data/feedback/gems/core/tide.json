@@ -1,0 +1,57 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "quality": 0.1,
+    "weight": 100
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "attribute": "minecraft:generic.oxygen_bonus",
+      "gem_class": "apotheosis:helmet",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.3,
+        "chipped": 0.75,
+        "flawed": 1.2,
+        "normal": 1.8,
+        "flawless": 2.4,
+        "perfect": 3.0
+      }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "attribute": "minecraft:generic.water_movement_efficiency",
+      "gem_class": "apotheosis:boots",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.06,
+        "chipped": 0.15,
+        "flawed": 0.24,
+        "normal": 0.36,
+        "flawless": 0.48,
+        "perfect": 0.6
+      }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "attribute": "minecraft:player.submerged_mining_speed",
+      "gem_class": {
+        "key": "tools",
+        "types": [
+          "apotheosis:breaker",
+          "apotheosis:shears"
+        ]
+      },
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.06,
+        "chipped": 0.15,
+        "flawed": 0.24,
+        "normal": 0.36,
+        "flawless": 0.48,
+        "perfect": 0.6
+      }
+    }
+  ]
+}

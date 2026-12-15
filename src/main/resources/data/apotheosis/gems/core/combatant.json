@@ -10,8 +10,10 @@
       "type": "apotheosis:attribute",
       "attribute": "apothic_attributes:arrow_damage",
       "gem_class": {
-        "key": "guns",
+        "key": "ranged_weapon",
         "types": [
+          "apotheosis:bow",
+          "apotheosis:trident",
           "feedback:gun"
         ]
       },

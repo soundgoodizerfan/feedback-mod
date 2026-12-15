@@ -22,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 public final class Blocks {
 
     /** What stands in an input nobody has filled; the compiler refuses it with {@code empty_input}. */
-    public static final String EMPTY = NodeGraph.EMPTY;
+    public static final String EMPTY = "__";
 
     /** The shapes a block is drawn in. */
     public enum Shape {
@@ -389,6 +389,20 @@ public final class Blocks {
         private static boolean path(Expr e) {
             return e instanceof Name || e instanceof Field f && path(f.object());
         }
+    }
+
+    /** What a library function's input is called on its block. */
+    public static String argLabel(String fn, int i) {
+        String[] names = switch (fn) {
+            case "print" -> new String[] { "text" };
+            case "link" -> new String[] { "name" };
+            case "sleep" -> new String[] { "time" };
+            case "avg", "delta" -> new String[] { "reading", "time" };
+            case "clamp" -> new String[] { "x", "min", "max" };
+            case "assert" -> new String[] { "check", "message" };
+            default -> new String[0];
+        };
+        return i < names.length ? names[i] : "arg " + (i + 1);
     }
 
     /** The statements of a snippet, or null when it does not parse as a program. */

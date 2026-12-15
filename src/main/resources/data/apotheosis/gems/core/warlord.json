@@ -9,8 +9,10 @@
       "type": "apotheosis:attribute",
       "attribute": "apothic_attributes:crit_damage",
       "gem_class": {
-        "key": "guns",
+        "key": "weapons",
         "types": [
+          "apotheosis:melee_weapon",
+          "apotheosis:bow",
           "feedback:gun"
         ]
       },
