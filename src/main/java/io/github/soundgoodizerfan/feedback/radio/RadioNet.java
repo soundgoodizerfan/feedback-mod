@@ -39,7 +39,9 @@ public final class RadioNet {
 
     /** The link quality from one person's set to another's: the sets' own ({@link RadioSets#quality}) less what noise at each end takes ({@link RadioNoise#cut}). */
     public static float link(ServerPlayer from, net.minecraft.world.item.ItemStack fromSet, ServerPlayer to, net.minecraft.world.item.ItemStack toSet) {
-        float q = RadioSets.quality(fromSet, toSet, from.distanceTo(to));
+        float ends = (float) Math.sqrt(io.github.soundgoodizerfan.feedback.modular.trait.Antenna.reachMult(from)
+                * io.github.soundgoodizerfan.feedback.modular.trait.Antenna.reachMult(to));
+        float q = RadioSets.quality(fromSet, toSet, from.distanceTo(to) / ends);
         return q <= 0f ? q : q - RadioNoise.cut(from) - RadioNoise.cut(to);
     }
 

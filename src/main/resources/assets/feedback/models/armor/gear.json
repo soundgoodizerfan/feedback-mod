@@ -468,6 +468,9 @@
    "chin_guard": [
     "add_chin_guard"
    ],
+   "antenna": [
+    "add_ear_pods"
+   ],
    "crown_vents": [
     "add_crown_vents"
    ],
