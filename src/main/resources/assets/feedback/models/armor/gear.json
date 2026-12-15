@@ -686,6 +686,9 @@
    "toe_studs": [
     "add_toe_studs"
    ],
+   "skate_blades": [
+    "add_sole_plate"
+   ],
    "ankle_strap": [
     "add_ankle_strap"
    ]

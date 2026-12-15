@@ -138,6 +138,12 @@
       "optional": true,
       "school": "robotics:1"
     },
+    "skate_blades": {
+      "wants": "skate_blades",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
     "ankle_strap": {
       "wants": "ankle_strap",
       "on": "frame",
@@ -208,6 +214,9 @@
         ],
         "toe_studs": [
           "knockback_resistance",
+          "mass"
+        ],
+        "skate_blades": [
           "mass"
         ],
         "ankle_strap": [
