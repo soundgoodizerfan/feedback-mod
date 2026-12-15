@@ -391,6 +391,22 @@ public final class Blocks {
         }
     }
 
+    /** The statements of a snippet, or null when it does not parse as a program. */
+    @Nullable
+    public static List<Block> parseStack(String text) {
+        Blocks b = parse(text);
+        return b == null ? null : b.program.stmts;
+    }
+
+    /** A run of statements as source. */
+    public static String print(List<Block> stmts) {
+        Body body = new Body("snippet");
+        body.stmts.addAll(stmts);
+        StringBuilder out = new StringBuilder();
+        stack(out, body, 0);
+        return out.toString();
+    }
+
     // --- printing ---------------------------------------------------------------------------------
 
     public String print() {
