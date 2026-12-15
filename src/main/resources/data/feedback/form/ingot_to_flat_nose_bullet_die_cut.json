@@ -1,0 +1,8 @@
+{
+  "from": "ingot",
+  "to": "flat_nose_bullet_die",
+  "operation": "file",
+  "base": 24,
+  "slope": 2.0,
+  "die": "cut_flat_nose_bullet"
+}

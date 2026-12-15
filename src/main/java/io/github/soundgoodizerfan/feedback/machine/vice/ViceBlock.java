@@ -92,6 +92,13 @@ public class ViceBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof ViceBlockEntity vice) {
+            // A die-stock ingot in the jaws opens the family pick (what it will be hand-cut into); sneaking takes it out as any piece.
+            if (!player.isShiftKeyDown() && io.github.soundgoodizerfan.feedback.process.DieCutting.stock(vice.getWorkpiece(), level)
+                    && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp,
+                        new io.github.soundgoodizerfan.feedback.net.DieCutOpenPayload(pos, vice.getWorkpiece().copy()));
+                return InteractionResult.sidedSuccess(false);
+            }
             if (!vice.getWorkpiece().isEmpty())
                 give(player, vice.removeWorkpiece());
             else if (!vice.getDie().isEmpty())

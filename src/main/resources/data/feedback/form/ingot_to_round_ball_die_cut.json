@@ -1,0 +1,8 @@
+{
+  "from": "ingot",
+  "to": "round_ball_die",
+  "operation": "file",
+  "base": 24,
+  "slope": 2.0,
+  "die": "cut_round_ball"
+}

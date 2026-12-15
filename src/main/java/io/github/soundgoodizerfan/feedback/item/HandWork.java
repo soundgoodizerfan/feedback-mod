@@ -81,6 +81,14 @@ public final class HandWork {
         if (!io.github.soundgoodizerfan.feedback.process.Dies.holds(die, workpiece, level))
             return null;
         String family = io.github.soundgoodizerfan.feedback.process.Dies.family(die, level);
+        // A die-stock ingot marked for a family is being hand-cut into that family's die: only the file step of that family answers it.
+        String cutting = io.github.soundgoodizerfan.feedback.process.DieCutting.die(workpiece);
+        if (!cutting.isEmpty()) {
+            var step = Removing_find(workpiece, handTool.getOperation(tool), cutting);
+            if (step == null)
+                return null;
+            family = cutting;
+        }
         float held = Math.max(0f, 1f - wobble) * force;
         // A hand file or drill removes material: the same cut a machine makes, with the tool's own edge hardness as the gate.
         var op = handTool.getOperation(tool);
@@ -102,6 +110,24 @@ public final class HandWork {
         return blow.landed() ? blow.result() : null;
     }
 
+    private static io.github.soundgoodizerfan.feedback.process.Removal Removing_find(ItemStack workpiece, io.github.soundgoodizerfan.feedback.process.Operation op, String die) {
+        var step = io.github.soundgoodizerfan.feedback.process.RemovalTable.get().find(workpiece, op, die);
+        return step.isPresent() && step.get().die().equals(die) ? step.get() : null;
+    }
+
+    /**
+     * Whether the vice's piece may be worked by {@code player}: a piece marked for hand-cutting a die needs Materials Treatise III held (the
+     * message says so); anything else is free.
+     */
+    private static boolean lettered(Player player, Level level, ViceBlockEntity vice) {
+        if (io.github.soundgoodizerfan.feedback.process.DieCutting.marked(vice.getWorkpiece()).isEmpty()
+                || io.github.soundgoodizerfan.feedback.process.DieCutting.known(player, level, vice.getBlockPos()))
+            return true;
+        if (!level.isClientSide)
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.feedback.die_cut.need_treatise"), true);
+        return false;
+    }
+
     /** Use: take one piece from the other hand into the tool, if a stroke could land on it. */
     public static InteractionResultHolder<ItemStack> begin(Level level, Player player, InteractionHand hand) {
         ItemStack tool = player.getItemInHand(hand);
@@ -110,6 +136,8 @@ public final class HandWork {
         // A piece clamped in the vice the player is looking at is worked where it sits: the tool is in one hand and the other stays free.
         ViceBlockEntity vice = viceLookedAt(level, player);
         if (vice != null && vice.clamps() && !vice.getWorkpiece().isEmpty()) {
+            if (!lettered(player, level, vice))
+                return InteractionResultHolder.pass(tool);
             if (stroke(tool, vice.getWorkpiece(), level, vice.wobble(), vice.getDie()) == null)
                 return InteractionResultHolder.pass(tool);
             if (!level.isClientSide)
@@ -190,6 +218,10 @@ public final class HandWork {
             // Worked in the vice: the piece stays clamped; the stroke stops when the jaws are open, emptied or out of reach.
             vice = level.getBlockEntity(vicePos) instanceof ViceBlockEntity v ? v : null;
             if (vice == null || !vice.clamps() || vice.getWorkpiece().isEmpty() || player.blockPosition().distSqr(vicePos) > 36) {
+                player.stopUsingItem();
+                return;
+            }
+            if (!lettered(player, level, vice)) {
                 player.stopUsingItem();
                 return;
             }
