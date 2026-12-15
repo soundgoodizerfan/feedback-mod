@@ -58,6 +58,19 @@ public final class ForeignHeat {
     }
 
     /**
+     * For a mod whose own furnace looks up a smelting recipe for an item: the answer heat gives. There is a recipe only if the item is something
+     * else at {@code at} (a product, or the ruin past a row's band), and its result comes out at that heat.
+     */
+    public static Optional<net.minecraft.world.item.crafting.AbstractCookingRecipe> smeltsAt(Level level, ItemStack stack, Tu at, String hook) {
+        took(hook);
+        ItemStack in = stack.copyWithCount(1);
+        ItemStack out = LooseCooking.instant(level, in, at);
+        if (out.isEmpty() || out.is(in.getItem()))
+            return Optional.empty();
+        return Optional.of(new SmeltingRecipe("", CookingBookCategory.MISC, Ingredient.of(in.getItem()), out, 0f, 0));
+    }
+
+    /**
      * For a mod that swaps a drop by looking up a smelting recipe: the same drop brought to {@code at}, changed only if the thermal rows
      * change it there, and hot either way.
      */
