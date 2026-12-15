@@ -43,7 +43,7 @@
     "bangle_inlay": {
       "kind": "cast_adapt"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_adapt"
     },
     "charm_body": {
@@ -105,7 +105,7 @@
     "bangle_inlay": {
       "kind": "cast_adapt_mirror"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_adapt_mirror"
     },
     "charm_body": {

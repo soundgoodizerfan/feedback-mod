@@ -26,7 +26,7 @@
     "bangle_inlay": {
       "kind": "cast_felling"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_felling"
     },
     "charm_body": {
@@ -71,7 +71,7 @@
     "bangle_inlay": {
       "kind": "cast_felling_mirror"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_felling_mirror"
     },
     "charm_body": {

@@ -212,7 +212,7 @@
     "bangle_inlay": {
       "kind": "cast_edge"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_edge"
     },
     "charm_body": {
@@ -410,7 +410,7 @@
     "bangle_inlay": {
       "kind": "cast_edge_mirror"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_edge_mirror"
     },
     "charm_body": {

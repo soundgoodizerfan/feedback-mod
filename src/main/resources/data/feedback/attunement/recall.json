@@ -164,7 +164,7 @@
     "bangle_inlay": {
       "kind": "cast_recall"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_recall"
     },
     "charm_body": {
@@ -384,7 +384,7 @@
     "bangle_inlay": {
       "kind": "cast_recall_mirror"
     },
-    "amulet_stone": {
+    "spectacle_stone": {
       "kind": "cast_recall_mirror"
     },
     "charm_body": {

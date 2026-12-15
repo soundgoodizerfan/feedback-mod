@@ -35,9 +35,6 @@
  "glove": {
   "mode": "model"
  },
- "amulet": {
-  "mode": "model"
- },
  "pendant": {
   "mode": "model"
  },

@@ -126,7 +126,6 @@ final class CurioGeo {
             Map.entry("back_ornament", Map.of("A", "back_ornament_accent", "C", "ornament_cover", "F", "ornament_frame")),
             Map.entry("scarf", Map.of("A", "scarf_accent", "C", "scarf_cloth")),
             Map.entry("pendant", Map.of("A", "pendant_accent", "C", "pendant_chain", "G", "pendant_stone", "S", "pendant_setting")),
-            Map.entry("amulet", Map.of("A", "amulet_accent", "C", "amulet_chain", "G", "amulet_stone", "S", "amulet_setting")),
             Map.entry("waist_belt", Map.of("A", "belt_accent", "B", "waist_band", "K", "waist_buckle")),
             Map.entry("charm", Map.of("A", "charm_accent", "B", "charm_body", "C", "charm_cord")),
             Map.entry("bracer", Map.of("A", "bracer_accent", "S", "bracer_shell", "T", "bracer_strap")),
