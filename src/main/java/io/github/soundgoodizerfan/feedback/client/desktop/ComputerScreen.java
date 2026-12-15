@@ -96,7 +96,11 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         desktop.register(new DesktopApp("converter", Component.translatable("gui.feedback.computer.converter"), Glyph.CONVERT, true, () -> new ConverterWindow(this), () -> installed("converter")));
         desktop.register(new DesktopApp("calc", Component.translatable("gui.feedback.computer.calculator"), Glyph.CALC, true, () -> new CalculatorWindow(this), () -> installed("calc")));
         desktop.register(new DesktopApp("power", Component.translatable("gui.feedback.computer.power"), Glyph.POWER, true, () -> new PowerWindow(this), () -> installed("power")));
-        desktop.register(new DesktopApp("arcade", Component.translatable("gui.feedback.computer.arcade"), Glyph.GAME, true, () -> "cabinet".equals(ComputerApps.active("arcade", id -> holds(menu, id))) ? new CabinetWindow(this) : new ArcadeWindow(this), () -> installed("arcade") || installed("cabinet")));
+        desktop.register(new DesktopApp("arcade", Component.translatable("gui.feedback.computer.arcade"), Glyph.GAME, true, () -> switch (ComputerApps.active("arcade", id -> holds(menu, id))) {
+            case "cabinet" -> new CabinetWindow(this);
+            case "puzzlehall" -> new PuzzleHallWindow(this);
+            default -> new ArcadeWindow(this);
+        }, () -> installed("arcade") || installed("cabinet") || installed("puzzlehall")));
         desktop.register(new DesktopApp("blueprint", Component.translatable("gui.feedback.computer.blueprint"), Glyph.BLUEPRINT, true, () -> new BlueprintWindow(this), () -> installed("blueprint")));
         desktop.register(new DesktopApp("network", Component.translatable("gui.feedback.computer.network"), Glyph.NETWORK, true, () -> new NetworkWindow(this), () -> installed("network")));
         desktop.tray(new Desktop.Tray() {
