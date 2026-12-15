@@ -18,6 +18,14 @@
 
 The [rules for materials from other mods](Mod_Compats.md#materials-from-other-mods) apply.
 
+## Freezer, Incubator and icestone
+
+- The **Freezer** burns icestone to chill toward a real cold. It freezes nothing until it has chilled down, and stays cold for a while after the icestone runs out. Feedback machines read it as a cold source.
+- The **Incubator** warms to brooding heat while its torch is lit. Eggs make no progress until it is warm, and it cools slowly once the torch is out. Feedback machines read it as a heat source.
+- An **icestone** block is a permanent cold source.
+
+The Altar works as the Aether has it.
+
 ## Attunement capacities
 
 What a part of each holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
