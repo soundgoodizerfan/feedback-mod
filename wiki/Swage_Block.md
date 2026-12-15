@@ -4,7 +4,7 @@ A block that sits in the die slot of a [Smithing Table](Smithing_Table.md) or [A
 
 ## Crafting
 
-A wooden Swage Block is crafted from four planks of one wood in a 2x2 square. Oak, birch, spruce, jungle, acacia, dark oak, cherry and mangrove each have one.
+A wooden Swage Block is crafted from two slabs over two planks of the same wood. Oak, birch, spruce, jungle, acacia, dark oak, cherry and mangrove each have one.
 
 ```recipe
 feedback:oak_swage_block

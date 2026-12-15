@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "S": {
+      "item": "minecraft:dark_oak_slab"
+    },
     "P": {
       "item": "minecraft:dark_oak_planks"
     }
   },
   "pattern": [
-    "PP",
+    "SS",
     "PP"
   ],
   "result": {

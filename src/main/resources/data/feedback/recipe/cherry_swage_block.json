@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "S": {
+      "item": "minecraft:cherry_slab"
+    },
     "P": {
       "item": "minecraft:cherry_planks"
     }
   },
   "pattern": [
-    "PP",
+    "SS",
     "PP"
   ],
   "result": {
