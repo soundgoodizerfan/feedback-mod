@@ -1,0 +1,22 @@
+{
+  "title": "Felt and aces",
+  "subject": "minecraft:green_carpet",
+  "eureka": {
+    "kind": "crafted",
+    "item": "minecraft:green_carpet",
+    "threshold": 8,
+    "ink": 2
+  },
+  "goal": "SHUFFLE",
+  "words": [
+    "SHUFFLE",
+    "DEALERS",
+    "DIAMOND",
+    "BETTING",
+    "WAGERED",
+    "CASINOS",
+    "GAMBLED",
+    "PLAYING",
+    "FOLDING"
+  ]
+}

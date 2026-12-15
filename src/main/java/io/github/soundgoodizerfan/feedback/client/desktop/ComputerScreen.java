@@ -99,8 +99,9 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         desktop.register(new DesktopApp("arcade", Component.translatable("gui.feedback.computer.arcade"), Glyph.GAME, true, () -> switch (ComputerApps.active("arcade", id -> holds(menu, id))) {
             case "cabinet" -> new CabinetWindow(this);
             case "puzzlehall" -> new PuzzleHallWindow(this);
+            case "cardtable" -> new CardTableWindow(this);
             default -> new ArcadeWindow(this);
-        }, () -> installed("arcade") || installed("cabinet") || installed("puzzlehall")));
+        }, () -> installed("arcade") || installed("cabinet") || installed("puzzlehall") || installed("cardtable")));
         desktop.register(new DesktopApp("blueprint", Component.translatable("gui.feedback.computer.blueprint"), Glyph.BLUEPRINT, true, () -> new BlueprintWindow(this), () -> installed("blueprint")));
         desktop.register(new DesktopApp("network", Component.translatable("gui.feedback.computer.network"), Glyph.NETWORK, true, () -> new NetworkWindow(this), () -> installed("network")));
         desktop.tray(new Desktop.Tray() {
