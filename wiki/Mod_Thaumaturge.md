@@ -90,6 +90,20 @@ Feedback's version of a [replaced vanilla block](Mod_Compats.md#vanilla-blocks-i
 - **Nitor**, in any color, counts as an open fire under a [vessel](Heat.md#fire-temperature).
 - An **Arcane Bellows** facing a Feedback fire, such as a [Firebox](Firebox.md) or [furnace](Furnaces.md), blows about **10 mB** of [air](Powered_Bellows.md#what-air-does) a second into it.
 
+### Essentia Smelteries
+
+The Essentia Smeltery, Thaumium Essentia Smeltery and Void Metal Essentia Smeltery keep their fuel inside and run at a real temperature, the [flame temperature](Heat.md#fire-temperature) of the fuel in them. They warm up gradually while the fuel burns and cool gradually to the room afterwards.
+
+- A smeltery dissolves nothing while it is cold, and dissolves faster the hotter it runs.
+- A [Powered Bellows](Powered_Bellows.md), a [Hand Bellows](Hand_Bellows.md) or an Arcane Bellows facing it blows it hotter.
+- A running smeltery heats the blocks and machines beside it like any other heat source.
+
+### Infernal Furnace
+
+The **Infernal Furnace** runs on vis at a fixed **1400 Tu**. It smelts only what Feedback's thermal recipes turn at that heat, and the product comes out hot. Its speed and ore bonus are unchanged.
+
+The Advanced Alchemical Furnace works as Thaumaturge has it.
+
 ## Essentia and thaumium
 
 With Thaumaturge installed, each of its 37 aspects is a separate crystal material named for the aspect, such as **Ignis Essentia**, with its own figures. Thaumaturge's essentia crystal of that aspect is its item. A compound aspect's figures sit between those of the two aspects that make it, with a few traits of its own.
