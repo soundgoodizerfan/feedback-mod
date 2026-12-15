@@ -1,0 +1,33 @@
+{
+  "answers": [
+    "housing",
+    "antenna"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "wire"
+      ],
+      "needs": [
+        "shell_body"
+      ],
+      "default_material": "feedback:wrought_iron"
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "rod",
+      "wire"
+    ],
+    "count": 1
+  },
+  "litres": 0.02,
+  "features": [
+    "antenna"
+  ],
+  "params": {
+    "reach_mult": 1.5
+  }
+}

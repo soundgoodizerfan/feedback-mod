@@ -141,6 +141,12 @@
       "optional": true,
       "school": "robotics:1"
     },
+    "antenna": {
+      "wants": "antenna",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
+    },
     "roll_cage": {
       "wants": "roll_cage",
       "on": "frame",
@@ -245,6 +251,9 @@
         ],
         "roll_cage": [
           "armour",
+          "mass"
+        ],
+        "antenna": [
           "mass"
         ],
         "cheek_plates": [
