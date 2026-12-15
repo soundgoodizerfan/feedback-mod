@@ -2,5 +2,121 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "feedback:item/part/blade"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:relic_part": 1
+      },
+      "model": "feedback:item/relic_part/amethyst_rapier"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 2
+      },
+      "model": "feedback:item/relic_part/blade_of_ender"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 4
+      },
+      "model": "feedback:item/relic_part/boreal_blade"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 5
+      },
+      "model": "feedback:item/relic_part/candy_cane_sword"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 8
+      },
+      "model": "feedback:item/relic_part/enchanters_sword"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 10
+      },
+      "model": "feedback:item/relic_part/flaming_sword"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 11
+      },
+      "model": "feedback:item/relic_part/frozen_blade"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 14
+      },
+      "model": "feedback:item/relic_part/holy_sword"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 15
+      },
+      "model": "feedback:item/relic_part/keeper_flamberge"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 17
+      },
+      "model": "feedback:item/relic_part/legionnaire_flamberge"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 18
+      },
+      "model": "feedback:item/relic_part/lightning_sword"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 19
+      },
+      "model": "feedback:item/relic_part/magehunter"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 20
+      },
+      "model": "feedback:item/relic_part/misery"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 22
+      },
+      "model": "feedback:item/relic_part/spellbreaker"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 23
+      },
+      "model": "feedback:item/relic_part/starcaller"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 25
+      },
+      "model": "feedback:item/relic_part/sundering_anchor"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 26
+      },
+      "model": "feedback:item/relic_part/terra_blade"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 27
+      },
+      "model": "feedback:item/relic_part/thundercaller"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 28
+      },
+      "model": "feedback:item/relic_part/twilight_gale"
+    }
+  ]
 }

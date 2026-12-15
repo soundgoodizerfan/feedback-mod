@@ -33,7 +33,8 @@ public final class ModularClient {
         event.register(ModularClient::tint, FModular.items().toArray(net.minecraft.world.item.Item[]::new));
         event.register((stack, layer) -> {
             GearBuild.Fill made = stack.get(FModular.FILL.get());
-            return made == null || layer != 0 ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(made);
+            // A relic's drawn head is painted whole: no material tints it.
+            return made == null || layer != 0 || relicPart(stack) > 0 ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(made);
         }, FModular.PARTS.stream().map(p -> (net.minecraft.world.item.Item) p.get()).toArray(net.minecraft.world.item.Item[]::new));
     }
 
@@ -85,6 +86,9 @@ public final class ModularClient {
             // A bracer whose shell is a relic with a sprite of its own (Feedbacker, Knuckleblaster, Whiplash) shows that sprite.
             net.minecraft.client.renderer.item.ItemProperties.register(FModular.curio("bracer"), Feedback.id("relic"),
                     (stack, level, entity, seed) -> relicSprite(stack));
+            // A part made of a relic material (a Frozen Blade's blade) shows the relic's drawn head, as it does on the built tool.
+            FModular.PARTS.forEach(part -> net.minecraft.client.renderer.item.ItemProperties.register(
+                    part.get(), Feedback.id("relic_part"), (stack, level, entity, seed) -> relicPart(stack)));
             // A shaped part's icon follows its variant too (the bedroll and the flat mattress, the bedstead and the cot).
             FModular.PARTS.forEach(part -> net.minecraft.client.renderer.item.ItemProperties.register(
                     part.get(), Feedback.id("variant"), (stack, level, entity, seed) -> partVariant(stack)));
@@ -188,6 +192,31 @@ public final class ModularClient {
             if (variants.get(i).name().equals(part.variant()))
                 return i + 1;
         return 0;
+    }
+
+    /**
+     * Every relic with drawn art (a hafted head's three cuts, or a whole sprite), sorted: the position plus one is {@code feedback:relic_part}.
+     * {@code scripts/relic_part_models.py} writes the models that read it and checks this list.
+     */
+    private static final List<String> RELIC_PARTS = List.of(
+            "amethyst_rapier", "blade_of_ender", "bonehead_hammer", "boreal_blade", "candy_cane_sword", "dark_scythe", "death_scythe", "enchanters_sword", "feedbacker", "flaming_sword", "frozen_blade", "great_hammer", "hellrazor", "holy_sword", "keeper_flamberge", "knuckleblaster", "legionnaire_flamberge", "lightning_sword", "magehunter", "misery", "philosophers_mace", "spellbreaker", "starcaller", "stormlander", "sundering_anchor", "terra_blade", "thundercaller", "twilight_gale", "whiplash");
+    private static final java.util.Set<String> LOGGED_PART = new java.util.HashSet<>();
+
+    /**
+     * {@code feedback:relic_part} of a part: 1 plus the place of its main material in {@link #RELIC_PARTS}, 0 for any other part. The part
+     * models' overrides pick the relic's drawn sprite (its head cuts layered back, mid, front, as they sit on the built tool) at that number.
+     * Assumes the stack's main material id is the relic's id (they share it: {@code data/feedback/relic/<id>.json} is the material).
+     */
+    private static float relicPart(ItemStack stack) {
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
+        if (made == null)
+            return 0;
+        GearData data = GearData.known();
+        var main = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(made, data);
+        int at = main == null ? -1 : RELIC_PARTS.indexOf(main.getPath());
+        if (at >= 0 && LOGGED_PART.add(main.getPath()))
+            Feedback.LOGGER.debug("Relic part icon: {} of {} -> drawn sprite {}", made.part(), main, at + 1);
+        return at + 1;
     }
 
     private static final java.util.Set<Integer> LOGGED_RELIC = new java.util.HashSet<>();

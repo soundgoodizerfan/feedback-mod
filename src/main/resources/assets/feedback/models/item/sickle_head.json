@@ -2,5 +2,25 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "feedback:item/part/sickle_head"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:relic_part": 6
+      },
+      "model": "feedback:item/relic_part/dark_scythe"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 7
+      },
+      "model": "feedback:item/relic_part/death_scythe"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 13
+      },
+      "model": "feedback:item/relic_part/hellrazor"
+    }
+  ]
 }
