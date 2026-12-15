@@ -7,22 +7,25 @@
   ],
   "type": "feedback:engineering",
   "key": {
-    "R": {
-      "type": "feedback:material",
-      "form": "rod",
-      "material": "feedback:blaze_rod"
-    },
     "S": {
       "type": "feedback:material",
       "form": "plate",
       "property": "hardness",
       "min": 10
+    },
+    "A": {
+      "item": "aether:ambrosium_shard"
+    },
+    "R": {
+      "type": "feedback:material",
+      "form": "rod",
+      "material": "feedback:blaze_rod"
     }
   },
   "pattern": [
     " S ",
-    "SRS",
-    " S "
+    "SAS",
+    " R "
   ],
   "result": {
     "count": 1,

@@ -5,21 +5,36 @@
       "modid": "goety"
     }
   ],
-  "type": "feedback:engineering",
-  "key": {
-    "P": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:pale_steel"
-    },
-    "B": {
-      "item": "minecraft:iron_block"
-    }
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "minecraft:iron_pickaxe"
   },
-  "pattern": [
-    "PPP",
-    "PBP",
-    "   "
+  "craftType": "forge",
+  "soulCost": 1,
+  "duration": 10,
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/iron"
+    },
+    {
+      "tag": "c:storage_blocks/iron"
+    },
+    {
+      "tag": "c:storage_blocks/iron"
+    },
+    {
+      "tag": "c:storage_blocks/iron"
+    },
+    {
+      "tag": "c:storage_blocks/iron"
+    },
+    {
+      "tag": "c:gems/emerald"
+    },
+    {
+      "tag": "minecraft:logs"
+    }
   ],
   "result": {
     "count": 1,
@@ -39,20 +54,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }

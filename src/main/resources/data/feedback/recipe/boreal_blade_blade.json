@@ -5,23 +5,27 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "type": "feedback:engineering",
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  M",
+    "VI ",
+    "WV "
+  ],
   "key": {
     "M": {
-      "item": "irons_spellbooks:mithril_ingot"
+      "tag": "c:ingots/mithril"
     },
     "V": {
       "item": "irons_spellbooks:ice_venom_vial"
     },
+    "W": {
+      "item": "irons_spellbooks:weapon_parts"
+    },
     "I": {
-      "item": "minecraft:blue_ice"
+      "item": "minecraft:ice"
     }
   },
-  "pattern": [
-    "MIM",
-    "MVM",
-    " M "
-  ],
   "result": {
     "count": 1,
     "id": "feedback:blade",
@@ -41,20 +45,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }

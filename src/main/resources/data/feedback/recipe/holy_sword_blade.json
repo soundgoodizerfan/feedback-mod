@@ -7,15 +7,16 @@
   ],
   "type": "feedback:engineering",
   "key": {
-    "V": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:silver"
+    "A": {
+      "item": "aether:golden_amber"
     },
     "G": {
       "type": "feedback:material",
       "form": "plate",
       "material": "feedback:gold"
+    },
+    "Z": {
+      "item": "aether:zanite_gemstone"
     },
     "S": {
       "type": "feedback:material",
@@ -25,8 +26,8 @@
     }
   },
   "pattern": [
-    " V ",
-    "GSG",
+    " A ",
+    "GSZ",
     " S "
   ],
   "result": {

@@ -5,19 +5,21 @@
       "modid": "botania"
     }
   ],
-  "type": "feedback:engineering",
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I",
+    "I",
+    "S"
+  ],
   "key": {
-    "T": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:terrasteel"
+    "I": {
+      "tag": "c:ingots/terrasteel"
+    },
+    "S": {
+      "item": "botania:livingwood_twig"
     }
   },
-  "pattern": [
-    "T",
-    "T",
-    "T"
-  ],
   "result": {
     "count": 1,
     "id": "feedback:blade",
@@ -37,20 +39,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:2"
+  }
 }

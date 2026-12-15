@@ -5,24 +5,36 @@
       "modid": "goety"
     }
   ],
-  "type": "feedback:engineering",
-  "key": {
-    "P": {
-      "type": "feedback:material",
-      "form": "plate",
-      "material": "feedback:pale_steel"
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:great_hammer"
+  },
+  "craftType": "necroturgy",
+  "soulCost": 1,
+  "duration": 10,
+  "ingredients": [
+    {
+      "tag": "goety:skulls"
     },
-    "B": {
+    {
       "item": "minecraft:bone_block"
     },
-    "G": {
-      "item": "goety:grave_dust"
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "tag": "c:gems/lapis"
+    },
+    {
+      "tag": "c:gems/diamond"
+    },
+    {
+      "tag": "c:ender_pearls"
     }
-  },
-  "pattern": [
-    "PBP",
-    "PGP",
-    "   "
   ],
   "result": {
     "count": 1,
@@ -42,20 +54,5 @@
         }
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  }
 }

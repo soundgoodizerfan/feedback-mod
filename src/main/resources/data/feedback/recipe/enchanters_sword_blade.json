@@ -5,26 +5,28 @@
       "modid": "ars_nouveau"
     }
   ],
-  "type": "feedback:engineering",
-  "key": {
-    "S": {
-      "type": "feedback:material",
-      "form": "plate",
-      "property": "hardness",
-      "min": 10
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "c:gems/diamond"
     },
-    "G": {
-      "item": "ars_nouveau:source_gem"
+    {
+      "tag": "c:storage_blocks/gold"
     },
-    "M": {
-      "item": "ars_nouveau:manipulation_essence"
+    {
+      "tag": "c:storage_blocks/gold"
+    },
+    {
+      "tag": "c:storage_blocks/source"
+    },
+    {
+      "tag": "c:storage_blocks/source"
     }
-  },
-  "pattern": [
-    " G ",
-    "SMS",
-    " S "
   ],
+  "reagent": {
+    "item": "minecraft:diamond_sword"
+  },
   "result": {
     "count": 1,
     "id": "feedback:blade",
@@ -45,19 +47,5 @@
       }
     }
   },
-  "tool": [
-    {
-      "ability": "feedback:hammer",
-      "wear": 1
-    },
-    {
-      "ability": "feedback:file",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "weapons:1"
+  "sourceCost": 0
 }
