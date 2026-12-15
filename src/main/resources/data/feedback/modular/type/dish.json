@@ -99,6 +99,104 @@
     "defaults": {
       "container": "feedback:brick",
       "main": "feedback:beef"
+    },
+    "zones": {
+      "cells": [
+        {
+          "name": "centre",
+          "x": 33,
+          "y": 19,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "main",
+            "base"
+          ],
+          "round": true
+        },
+        {
+          "name": "north",
+          "x": 33,
+          "y": 1,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "side",
+            "base"
+          ],
+          "round": true
+        },
+        {
+          "name": "west",
+          "x": 13,
+          "y": 19,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "side",
+            "base"
+          ],
+          "round": true
+        },
+        {
+          "name": "east",
+          "x": 53,
+          "y": 19,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "side",
+            "base"
+          ],
+          "round": true
+        },
+        {
+          "name": "south",
+          "x": 33,
+          "y": 37,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "side",
+            "base"
+          ],
+          "round": true
+        }
+      ],
+      "adjacent": [
+        [
+          "centre",
+          "north"
+        ],
+        [
+          "centre",
+          "west"
+        ],
+        [
+          "centre",
+          "east"
+        ],
+        [
+          "centre",
+          "south"
+        ],
+        [
+          "north",
+          "west"
+        ],
+        [
+          "north",
+          "east"
+        ],
+        [
+          "south",
+          "west"
+        ],
+        [
+          "south",
+          "east"
+        ]
+      ]
     }
   }
 }

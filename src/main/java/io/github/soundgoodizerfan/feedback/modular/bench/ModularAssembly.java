@@ -120,16 +120,28 @@ public final class ModularAssembly {
                                         Map<ResourceLocation, GearType> types, java.util.function.Predicate<GearType> may,
                                         ModularFit.Start start) {
         // Stacks of one stock merge first; if nothing is made, each slot is its own part (two sockets in the same material and form, like a boot's studs and spurs).
-        Optional<Match> made = infer(slots, plan, materials, types, may, start, true, false);
+        Optional<Match> made = infer(slots, plan, materials, types, may, start, true, false, null);
         if (made.isEmpty())
-            made = infer(slots, plan, materials, types, may, start, false, false);
+            made = infer(slots, plan, materials, types, may, start, false, false, null);
         // Last, a stack of shaped parts or components lends a socket the number it wants and keeps the rest.
-        return made.isPresent() ? made : infer(slots, plan, materials, types, may, start, false, true);
+        return made.isPresent() ? made : infer(slots, plan, materials, types, may, start, false, true, null);
+    }
+
+    /**
+     * The dish the plate makes when each piece lies on a zone of the container: {@code slots} is the container first, then one slot per zone
+     * (empty ones included, so a slot's index is its zone's), and {@code zoneRoles.get(i)} is the roles (sockets) the zone of slot {@code i}
+     * takes, null for the container. A piece is only ever given a role its zone takes, and the food fill that results carries its zone
+     * ({@link io.github.soundgoodizerfan.feedback.modular.prep.DishZones#ZONE}). Stacks never merge: each zone is its own piece.
+     */
+    public static Optional<Match> inferOnZones(List<ItemStack> slots, Map<ResourceLocation, Material> materials, Map<ResourceLocation, GearType> types,
+                                               List<List<String>> zoneRoles) {
+        Optional<Match> made = infer(slots, ItemStack.EMPTY, materials, types, t -> true, null, false, false, zoneRoles);
+        return made.isPresent() ? made : infer(slots, ItemStack.EMPTY, materials, types, t -> true, null, false, true, zoneRoles);
     }
 
     private static Optional<Match> infer(List<ItemStack> slots, ItemStack plan, Map<ResourceLocation, Material> materials,
                                          Map<ResourceLocation, GearType> types, java.util.function.Predicate<GearType> may,
-                                         ModularFit.Start start, boolean merge, boolean spare) {
+                                         ModularFit.Start start, boolean merge, boolean spare, List<List<String>> zoneRoles) {
         // Merge raw stock of one material and form into one entry, remembering which slots fed it.
         List<ItemStack> merged = new ArrayList<>();
         List<List<Integer>> origin = new ArrayList<>();
@@ -169,10 +181,13 @@ public final class ModularAssembly {
             // A fine sheet of a type a cell hosts in the blueprint slot: a quarter of the stock (see FineHosts.fineCounts) builds the same design
             // as a fine build, placed only in finespace. Tried first; full counts still build the normal item.
             boolean fine = sheets.stream().anyMatch(d -> d.fine() && d.type().equals(e.getKey())) && io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.hostableType(e.getKey());
+            int[] slotOf = new int[used.size()];
+            for (int i = 0; i < used.size(); i++)
+                slotOf[i] = origin.get(used.get(i)).get(0);
             if (fine)
-                best = place(e.getKey(), type, data, merged, used, what, spare, true);
+                best = place(e.getKey(), type, data, merged, used, what, spare, true, zoneRoles, slotOf);
             if (best == null)
-                best = place(e.getKey(), type, data, merged, used, what, spare, false);
+                best = place(e.getKey(), type, data, merged, used, what, spare, false, zoneRoles, slotOf);
             if (best == null)
                 continue;
             GearBuild design = best.design;
@@ -308,14 +323,19 @@ public final class ModularAssembly {
 
     /** The first assignment of the used stacks (in order) to {@code type}'s sockets that fills every required socket, or null. */
     private static Best place(ResourceLocation id, GearType type, GearData data, List<ItemStack> merged, List<Integer> used,
-                              List<Material.Located> what, boolean spare, boolean fine) {
+                              List<Material.Located> what, boolean spare, boolean fine, List<List<String>> zoneRoles, int[] slotOf) {
         Best best = new Best();
         best.sockets = new String[used.size()];
         best.spent = new int[used.size()];
         GearBuild.Fill[] fills = new GearBuild.Fill[used.size()];
         List<String> names = new ArrayList<>(type.sockets().keySet());
-        if (!assign(type, data, merged, used, what, 0, names, new HashMap<>(), best.sockets, best.spent, fills, spare, fine))
+        if (!assign(type, data, merged, used, what, 0, names, new HashMap<>(), best.sockets, best.spent, fills, spare, fine, zoneRoles, slotOf))
             return null;
+        // A piece on the plate remembers its zone: what touches what is read from it when the dish is made.
+        if (zoneRoles != null)
+            for (int i = 0; i < fills.length; i++)
+                if (slotOf[i] >= 1 && zoneRoles.get(slotOf[i]) != null)
+                    fills[i] = fills[i].withState(io.github.soundgoodizerfan.feedback.modular.prep.DishZones.ZONE, slotOf[i] - 1);
         Map<String, List<GearBuild.Fill>> sockets = new LinkedHashMap<>();
         for (String name : names)
             for (int i = 0; i < used.size(); i++)
@@ -328,12 +348,15 @@ public final class ModularAssembly {
 
     private static boolean assign(GearType type, GearData data, List<ItemStack> merged, List<Integer> used, List<Material.Located> what, int i,
                                   List<String> names, Map<String, Integer> filled, String[] chosen, int[] spent, GearBuild.Fill[] fills,
-                                  boolean spare, boolean fine) {
+                                  boolean spare, boolean fine, List<List<String>> zoneRoles, int[] slotOf) {
         if (i == used.size())
             return complete(type, data, filled, chosen, fills);
         ItemStack stack = merged.get(used.get(i));
         Material.Located l = what.get(used.get(i));
+        List<String> zoned = zoneRoles == null || slotOf[i] >= zoneRoles.size() ? null : zoneRoles.get(slotOf[i]);
         for (String name : names) {
+            if (zoned != null && !zoned.contains(name))
+                continue;
             GearType.Socket socket = type.sockets().get(name);
             if (filled.getOrDefault(name, 0) >= socket.max())
                 continue;
@@ -347,7 +370,7 @@ public final class ModularAssembly {
             chosen[i] = name;
             fills[i] = fill;
             spent[i] = cost[0];
-            if (assign(type, data, merged, used, what, i + 1, names, filled, chosen, spent, fills, spare, fine))
+            if (assign(type, data, merged, used, what, i + 1, names, filled, chosen, spent, fills, spare, fine, zoneRoles, slotOf))
                 return true;
             filled.merge(name, -added, Integer::sum);
             chosen[i] = null;

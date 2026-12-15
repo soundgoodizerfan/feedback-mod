@@ -84,6 +84,56 @@
     "defaults": {
       "container": "feedback:flatbread",
       "main": "feedback:beef"
+    },
+    "zones": {
+      "cells": [
+        {
+          "name": "spread",
+          "x": 33,
+          "y": 1,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "main",
+            "side"
+          ]
+        },
+        {
+          "name": "middle",
+          "x": 33,
+          "y": 19,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "main",
+            "side"
+          ]
+        },
+        {
+          "name": "edge",
+          "x": 33,
+          "y": 37,
+          "w": 18,
+          "h": 18,
+          "roles": [
+            "main",
+            "side"
+          ]
+        }
+      ],
+      "adjacent": [
+        [
+          "spread",
+          "middle"
+        ],
+        [
+          "middle",
+          "edge"
+        ]
+      ],
+      "rolled": [
+        "roll"
+      ]
     }
   }
 }

@@ -19,7 +19,10 @@ import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.bench.Station;
+import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishZones;
 import io.github.soundgoodizerfan.feedback.modular.prep.PrepCounter;
 import io.github.soundgoodizerfan.feedback.modular.prep.PrepTableBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
@@ -69,8 +72,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     static final int ZONE_X = 166, ZONE_Y = 36, ZONE_W = 92, ZONE_H = 100;
     static final int TYPE_X = 170, TYPE_Y = 40, TYPE_W = 84, TYPE_H = 14;
     static final int CENTRE_X = 204, CENTRE_PART_Y = 58, CENTRE_STOCK_Y = 78;
-    static final int ROLE_X = 171, ROLE_Y = 78, ROLE_W = 82, ROLE_H = 12, MAX_ROLES = 3;
-    static final int PLATE_X = 171, PLATE_Y = 117, PLATE_W = 13, PLATE_H = 13;
+    /** The plate map: the container's zones ({@link DishZones}) drawn in an 84 x 56 box under the centre slot. */
+    static final int MAP_X = 170, MAP_Y = 78;
     static final int SHEET_X = 264, SHEET_Y = 16, SHEET_W = 88, SHEET_H = 112, SHEET_ROWS = 10;
     static final int TRAY_X = 8, TRAY_Y = 144, TRAY_W = 240, TRAY_H = 22, TRAY_CELLS = 13, TRAY_DX = 18;
     static final int SLOT_Y = 142, KNIFE_X = 264, SEASON_X = 286, CARD_X = 308;
@@ -86,7 +89,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         final int from, button;
         final boolean one;
         final ItemStack shown, snapshot;
-        /** For a piece: the roles it could fill on the plate (empty when none, or when there is no container). */
+        /** For a piece: the roles it could fill on the plate (empty when none, or when there is no container); a zone must take one. */
         final Set<String> roles;
         boolean moved;
 
@@ -100,9 +103,6 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             this.roles = roles;
         }
     }
-
-    /** One row of the container zone: a role of the picked dish type, how many foods fill it, and how many it takes. */
-    private record Role(String name, GearType.Socket socket, int filled) { }
 
     private final Station st = Station.PREP;
     private final PrepCutPanel cut = new PrepCutPanel(this);
@@ -125,7 +125,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     private int readKey = Integer.MIN_VALUE;
     private List<Integer> tray = List.of();
     private int trayScroll;
-    private List<Role> roles = List.of();
+    private DishZones zones = DishZones.NONE;
+    private float[] warmth = new float[ModularAssembly.DISH_SLOTS];
     private List<Component> missing = List.of();
     private List<FormattedCharSequence> sheet = List.of();
     private int[] sheetColours = new int[0];
@@ -443,7 +444,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             return;
         readKey = key;
         buildTray();
-        buildRoles();
+        buildPlate();
         buildSheet();
         buildFan();
         sheetScroll = Mth.clamp(sheetScroll, 0, Math.max(0, sheet.size() - SHEET_ROWS));
@@ -463,13 +464,19 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         return types.isEmpty() ? null : types.values().iterator().next();
     }
 
-    /** The roles of the picked dish type (the container is the centre slot, the finish is poured on later) and how many plated foods fill each. */
-    private void buildRoles() {
-        roles = List.of();
+    /**
+     * The plate as it lies: the picked type's zones, what each plated piece will be warmed to by its neighbours, and which roles still need a food
+     * (the container is the centre slot, the finish is poured on later). Each plated piece takes the first of the roles its zone takes that still
+     * has room, as the server's search would place it.
+     */
+    private void buildPlate() {
+        zones = DishZones.NONE;
         missing = List.of();
+        java.util.Arrays.fill(warmth, ThermalTuning.AMBIENT_TU.value());
         GearType type = pickedType();
         if (type == null || menu.centre(level()) != PartBenchMenu.Centre.PART)
             return;
+        zones = menu.zones(level());
         var materials = ClientMaterials.on(level());
         var data = GearData.on(level());
         var types = menu.assemblyTypes(level());
@@ -479,27 +486,55 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet())
             if (!e.getKey().equals(finish) && !e.getKey().equals("container"))
                 filled.put(e.getKey(), 0);
-        // Each plated food takes the first of its roles that still has room, as the server's search would place it.
-        for (int i = 1; i < parts.size(); i++) {
+        List<ItemStack> asm = menu.assembly();
+        for (int k = 0; k < asm.size(); k++) {
+            if (asm.get(k).isEmpty())
+                continue;
             List<ItemStack> others = new ArrayList<>(parts);
-            ItemStack food = others.remove(i);
-            Set<String> can = ModularAssembly.rolesFor(others, food, materials, data, types);
+            others.remove(asm.get(k));
+            Set<String> can = new java.util.LinkedHashSet<>(ModularAssembly.rolesFor(others, asm.get(k), materials, data, types));
+            if (zones.any() && k < zones.count())
+                can.retainAll(zones.cells().get(k).roles());
             for (String r : filled.keySet())
                 if (can.contains(r) && filled.get(r) < type.sockets().get(r).max()) {
                     filled.merge(r, 1, Integer::sum);
                     break;
                 }
         }
-        List<Role> out = new ArrayList<>();
         List<Component> need = new ArrayList<>();
         for (Map.Entry<String, Integer> e : filled.entrySet()) {
             GearType.Socket socket = type.sockets().get(e.getKey());
-            out.add(new Role(e.getKey(), socket, e.getValue()));
             if (!socket.optional() && e.getValue() < socket.min())
                 need.add(Component.translatable("modular.feedback.role." + e.getKey()));
         }
-        roles = out.size() > MAX_ROLES ? out.subList(0, MAX_ROLES) : out;
         missing = need;
+        if (zones.any()) {
+            // Warmth walks the touching pairs, as the dish will when it is made.
+            List<Integer> at = new ArrayList<>();
+            List<Float> heat = new ArrayList<>();
+            for (int k = 0; k < asm.size() && k < zones.count(); k++)
+                if (!asm.get(k).isEmpty()) {
+                    at.add(k);
+                    var st = asm.get(k).get(FDataComponents.FOOD_STATE.get());
+                    heat.add(st == null ? ThermalTuning.AMBIENT_TU.value() : st.envTu());
+                }
+            int[] zone = at.stream().mapToInt(Integer::intValue).toArray();
+            float[] values = new float[zone.length];
+            for (int i = 0; i < values.length; i++)
+                values[i] = heat.get(i);
+            float[] after = DishZones.exchange(values, zones.pairs(zone, new boolean[zone.length], rolledNow()), ModularTuning.MIGRATION);
+            for (int i = 0; i < zone.length; i++)
+                warmth[zone[i]] = after[i];
+        }
+    }
+
+    /** Whether the container in the centre folds the zones together (a wrap rolled up). */
+    private boolean rolledNow() {
+        var fill = menu.centreStack().get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
+        if (fill == null)
+            return false;
+        String laid = menu.centreStack().getOrDefault(FDataComponents.FOOD_SHAPE.get(), "");
+        return zones.rolledBy(laid.isEmpty() ? fill.variant() : laid);
     }
 
     /** Whether the dish's name is still under the cloth: from the serve being sent until the cloth lifts. */
@@ -663,18 +698,51 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         return -1;
     }
 
-    private int platedAt(double mx, double my) {
-        for (int i = 0; i < ModularAssembly.DISH_SLOTS; i++)
-            if (in(mx, my, leftPos + PLATE_X + i * PLATE_W, topPos + PLATE_Y, PLATE_W, PLATE_H) && !menu.assembly().get(i).isEmpty())
-                return i;
-        return -1;
+    /** The zone under the pointer (its cell in the plate map), or -1; always -1 with no container in the centre. */
+    private int zoneAt(double mx, double my) {
+        if (menu.centre(level()) != PartBenchMenu.Centre.PART || !zones.any())
+            return -1;
+        return zones.at(mx - leftPos - MAP_X, my - topPos - MAP_Y);
     }
 
-    private int roleAt(double mx, double my) {
-        for (int i = 0; i < roles.size(); i++)
-            if (in(mx, my, leftPos + ROLE_X, topPos + ROLE_Y + i * ROLE_H, ROLE_W, ROLE_H))
-                return i;
-        return -1;
+    /** The zone under the pointer when a piece lies on it, else -1. */
+    private int platedAt(double mx, double my) {
+        int k = zoneAt(mx, my);
+        return k >= 0 && k < ModularAssembly.DISH_SLOTS && !menu.assembly().get(k).isEmpty() ? k : -1;
+    }
+
+    /**
+     * The zone a piece dropped at the pointer is aimed at, or -1 with the reason said: a type with a map needs a zone under the pointer that
+     * takes the piece; one with none plates anywhere (zone 0).
+     */
+    private int aimZone(double mx, double my, ItemStack food) {
+        if (!menu.hasHammer()) {
+            refuse(Component.translatable("gui.feedback.prep_counter.serve.no_knife"));
+            return -1;
+        }
+        if (!zones.any()) {
+            if (menu.zoneRolesFor(level(), 0, food).isEmpty()) {
+                refuse(Component.translatable("gui.feedback.prep_counter.plate.no_fit"));
+                return -1;
+            }
+            return 0;
+        }
+        int k = zoneAt(mx, my);
+        if (k < 0) {
+            refuse(Component.translatable("gui.feedback.prep_counter.zone.aim"));
+            return -1;
+        }
+        if (k >= ModularAssembly.DISH_SLOTS || !menu.assembly().get(k).isEmpty()) {
+            refuse(Component.translatable("gui.feedback.prep_counter.zone.taken"));
+            return -1;
+        }
+        if (menu.zoneRolesFor(level(), k, food).isEmpty()) {
+            boolean elsewhere = !ModularAssembly.rolesFor(menu.parts(), food.copyWithCount(1), ClientMaterials.on(level()), GearData.on(level()),
+                    menu.assemblyTypes(level())).isEmpty();
+            refuse(Component.translatable(elsewhere ? "gui.feedback.prep_counter.zone.not_here" : "gui.feedback.prep_counter.plate.no_fit"));
+            return -1;
+        }
+        return k;
     }
 
     private int toolAt(double mx, double my) {
@@ -738,7 +806,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             int cell = cellAt(mx, my);
             if (cell < 0 && !overBoard(mx, my)) {
                 if (overZone(mx, my))
-                    toZone(d);
+                    toZone(d, mx, my);
                 return;
             }
             int target = cell < 0 ? PrepCounter.ANYWHERE : cell;
@@ -765,14 +833,13 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 skin.cue(GuiSkin.Cue.STAGE);
             } else if (menu.centre(level()) != PartBenchMenu.Centre.PART) {
                 refuse(Component.translatable("gui.feedback.prep_counter.plate.no_container"));
-            } else if (!menu.hasHammer()) {
-                refuse(Component.translatable("gui.feedback.prep_counter.serve.no_knife"));
-            } else if (d.roles.isEmpty()) {
-                refuse(Component.translatable("gui.feedback.prep_counter.plate.no_fit"));
             } else {
-                Feedback.LOGGER.debug("prep counter: plate cell {}", d.from);
-                press(PartBenchMenu.BTN_PLATE + d.from);
-                skin.cue(GuiSkin.Cue.STAGE);
+                int zone = aimZone(mx, my, d.shown);
+                if (zone >= 0) {
+                    Feedback.LOGGER.debug("prep counter: plate cell {} on zone {}", d.from, zone);
+                    press(PartBenchMenu.BTN_PLATE + d.from + 8 * zone);
+                    skin.cue(GuiSkin.Cue.STAGE);
+                }
             }
         } else if (overTray(mx, my) || overInventory(mx, my)) {
             Feedback.LOGGER.debug("prep counter: return cell {}", d.from);
@@ -782,7 +849,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     /** A tray food dropped on the container zone: it starts the container when the centre is empty, else one is plated straight from the inventory. */
-    private void toZone(Drag d) {
+    private void toZone(Drag d, double mx, double my) {
         PartBenchMenu.Centre c = menu.centre(level());
         if (c == PartBenchMenu.Centre.EMPTY) {
             if (!menu.canSeat(level(), d.shown)) {
@@ -790,20 +857,19 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 return;
             }
         } else if (c == PartBenchMenu.Centre.PART) {
-            if (!menu.hasHammer()) {
-                refuse(Component.translatable("gui.feedback.prep_counter.serve.no_knife"));
+            int zone = aimZone(mx, my, d.shown);
+            if (zone < 0)
                 return;
-            }
-            if (d.roles.isEmpty()) {
-                refuse(Component.translatable("gui.feedback.prep_counter.plate.no_fit"));
-                return;
-            }
+            Feedback.LOGGER.debug("prep counter: slot {} to zone {}", d.from, zone);
+            press(PartBenchMenu.BTN_TO_ZONE + (d.from * 2 + (d.one ? 1 : 0)) * 8 + zone);
+            skin.cue(GuiSkin.Cue.STAGE);
+            return;
         } else {
             refuse(Component.translatable("gui.feedback.prep_counter.zone.busy"));
             return;
         }
         Feedback.LOGGER.debug("prep counter: slot {} to the zone ({})", d.from, c);
-        press(PartBenchMenu.BTN_TO_ZONE + d.from * 2 + (d.one ? 1 : 0));
+        press(PartBenchMenu.BTN_TO_ZONE + (d.from * 2 + (d.one ? 1 : 0)) * 8);
         skin.cue(GuiSkin.Cue.STAGE);
     }
 
@@ -825,17 +891,13 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     /** The cursor's stack clicked on the zone's empty area: a food is plated when a container is there, anything else is a click on the centre slot. */
-    private void zoneCarried(int button) {
+    private void zoneCarried(int button, double mx, double my) {
         ItemStack carried = menu.getCarried();
         if (menu.centre(level()) == PartBenchMenu.Centre.PART && PrepCounter.laysDown(level(), carried)) {
-            Set<String> can = ModularAssembly.rolesFor(menu.parts(), carried.copyWithCount(1), ClientMaterials.on(level()), GearData.on(level()), menu.assemblyTypes(level()));
-            if (!menu.hasHammer())
-                refuse(Component.translatable("gui.feedback.prep_counter.serve.no_knife"));
-            else if (can.isEmpty())
-                refuse(Component.translatable("gui.feedback.prep_counter.plate.no_fit"));
-            else {
-                Feedback.LOGGER.debug("prep counter: plate one from the cursor");
-                press(PartBenchMenu.BTN_ZONE_CARRIED + 1);
+            int zone = aimZone(mx, my, carried);
+            if (zone >= 0) {
+                Feedback.LOGGER.debug("prep counter: plate one from the cursor on zone {}", zone);
+                press(PartBenchMenu.BTN_ZONE_CARRIED + 1 + 2 * zone);
                 skin.cue(GuiSkin.Cue.STAGE);
             }
             return;
@@ -901,7 +963,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 return true;
             }
             if (overZone(mx, my) && platedAt(mx, my) < 0 && (menu.centre(level()) != PartBenchMenu.Centre.STOCK || fan.at(mx, my, fanCx(), fanCy()) == null)) {
-                zoneCarried(button);
+                zoneCarried(button, mx, my);
                 return true;
             }
         }
@@ -1207,42 +1269,64 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         } else if (c == PartBenchMenu.Centre.TOOL) {
             text(g, Component.translatable("gui.feedback.prep_counter.zone.made"), topPos + ZONE_Y + 44);
         } else if (c == PartBenchMenu.Centre.PART) {
-            for (int i = 0; i < roles.size(); i++) {
-                Role r = roles.get(i);
-                int y = topPos + ROLE_Y + i * ROLE_H, x = leftPos + ROLE_X;
-                boolean struck = carrying && !drag.roles.contains(r.name());
-                boolean fits = carrying && !struck;
-                skin.row(g, x, y, ROLE_W, ROLE_H - 1, fits && overZone(mx, my), in(mx, my, x, y, ROLE_W, ROLE_H) && !carrying);
-                Component name = Component.translatable("modular.feedback.role." + r.name());
-                int colour = struck ? skin.dim() : r.filled() >= r.socket().min() && r.socket().min() > 0 ? skin.ink() : fits ? skin.accent() : skin.dim();
-                String shown = font.plainSubstrByWidth(name.getString(), ROLE_W - 8 - r.socket().max() * 7);
-                g.drawString(font, shown, x + 3, y + 2, colour, false);
-                if (struck)
-                    g.fill(x + 3, y + 5, x + 3 + font.width(shown), y + 6, 0xC0000000 | skin.warn() & 0xFFFFFF);
-                for (int k = 0; k < r.socket().max(); k++) {
-                    int px = x + ROLE_W - 7 * (r.socket().max() - k) - 1;
-                    g.renderOutline(px, y + 3, 5, 5, 0x80000000 | skin.dim() & 0xFFFFFF);
-                    if (k < r.filled())
-                        g.fill(px + 1, y + 4, px + 4, y + 7, skin.accent());
+            drawMap(g, mx, my, carrying);
+        }
+    }
+
+    /**
+     * The plate as a map: the picked type's zones as cells in the zone's well, a piece on each in its cell. While a piece is carried the cells that
+     * take it light and the rest dim; a hovered cell shows what it touches with lines to its neighbours.
+     */
+    private void drawMap(GuiGraphics g, int mx, int my, boolean carrying) {
+        if (!zones.any())
+            return;
+        int ox = leftPos + MAP_X, oy = topPos + MAP_Y;
+        int hover = zoneAt(mx, my);
+        boolean rolled = rolledNow();
+        // what touches what, behind the cells: for the hovered cell, or every pair faintly while a piece is carried
+        for (int[] pair : zones.adjacent()) {
+            boolean hot = hover >= 0 && (pair[0] == hover || pair[1] == hover);
+            if (!hot && !carrying)
+                continue;
+            DishZones.Cell a = zones.cells().get(pair[0]), b = zones.cells().get(pair[1]);
+            line(g, ox + a.x() + a.w() / 2, oy + a.y() + a.h() / 2, ox + b.x() + b.w() / 2, oy + b.y() + b.h() / 2,
+                    (hot ? 0xB0000000 : 0x50000000) | skin.accent() & 0xFFFFFF);
+        }
+        if (rolled && hover >= 0)
+            for (int i = 0; i < zones.count(); i++)
+                if (i != hover) {
+                    DishZones.Cell a = zones.cells().get(hover), b = zones.cells().get(i);
+                    line(g, ox + a.x() + a.w() / 2, oy + a.y() + a.h() / 2, ox + b.x() + b.w() / 2, oy + b.y() + b.h() / 2, 0x60000000 | skin.accent() & 0xFFFFFF);
                 }
+        List<ItemStack> plated = menu.assembly();
+        for (int i = 0; i < zones.count(); i++) {
+            DishZones.Cell cell = zones.cells().get(i);
+            ItemStack s = i < plated.size() ? plated.get(i) : ItemStack.EMPTY;
+            int x = ox + cell.x(), y = oy + cell.y();
+            boolean takes = carrying && s.isEmpty() && cell.roles().stream().anyMatch(drag.roles::contains);
+            boolean struck = carrying && !takes;
+            int edge = takes ? 0xFF000000 | skin.accent() & 0xFFFFFF : 0x60000000 | skin.dim() & 0xFFFFFF;
+            // a round cell loses its corners; a flat one is a square
+            g.fill(x + (cell.round() ? 1 : 0), y, x + cell.w() - (cell.round() ? 1 : 0), y + cell.h(), struck ? 0x30000000 : 0x50000000);
+            if (cell.round())
+                g.fill(x, y + 1, x + cell.w(), y + cell.h() - 1, struck ? 0x30000000 : 0x50000000);
+            g.renderOutline(x, y, cell.w(), cell.h(), edge);
+            if (i == hover && !carrying)
+                g.fill(x + 1, y + 1, x + cell.w() - 1, y + cell.h() - 1, 0x30FFFFFF);
+            if (!s.isEmpty()) {
+                g.renderItem(clean(s).copyWithCount(1), x + (cell.w() - 16) / 2, y + (cell.h() - 16) / 2);
+                if (warmth[i] >= ThermalTuning.AMBIENT_TU.value() + 15f)
+                    g.fill(x + cell.w() - 4, y + 1, x + cell.w() - 1, y + 4, 0xFFD2603C);
             }
         }
-        // The plate: the foods fitted to the container, drawn whatever the centre holds so none is ever hidden.
-        List<ItemStack> plated = menu.assembly();
-        for (int i = 0; i < plated.size(); i++) {
-            ItemStack s = plated.get(i);
-            int x = leftPos + PLATE_X + i * PLATE_W, y = topPos + PLATE_Y;
-            g.renderOutline(x, y, PLATE_W, PLATE_H, 0x30000000 | skin.dim() & 0xFFFFFF);
-            if (s.isEmpty())
-                continue;
-            if (in(mx, my, x, y, PLATE_W, PLATE_H) && !carrying)
-                skin.row(g, x + 1, y + 1, PLATE_W - 2, PLATE_H - 2, false, true);
-            g.pose().pushPose();
-            g.pose().translate(x, y, 0);
-            g.pose().scale(0.8125f, 0.8125f, 1f);
-            g.renderItem(clean(s).copyWithCount(1), 0, 0);
-            g.pose().popPose();
-        }
+    }
+
+    /** A one pixel line between two points, by stepping (the map's lines are short and mostly straight). */
+    private static void line(GuiGraphics g, int x0, int y0, int x1, int y1, int colour) {
+        int n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+        for (int i = 0; i <= n; i += 2)
+            g.fill(x0 + (x1 - x0) * i / Math.max(1, n), y0 + (y1 - y0) * i / Math.max(1, n), x0 + (x1 - x0) * i / Math.max(1, n) + 1,
+                    y0 + (y1 - y0) * i / Math.max(1, n) + 1, colour);
     }
 
     /** Centred wrapped dim text in the zone, from {@code y}. */
@@ -1405,7 +1489,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             g.renderTooltip(font, font.split(slotTip(hoveredSlot), 190), mx, my);
             return;
         } else if (hoveredSlot == null) {
-            int tr = trayAt(mx, my), cell = cellAt(mx, my), plated = platedAt(mx, my), role = roleAt(mx, my);
+            int tr = trayAt(mx, my), cell = cellAt(mx, my), plated = platedAt(mx, my), zone = zoneAt(mx, my);
             if (tr >= 0) {
                 g.renderTooltip(font, menu.getSlot(tray.get(tr)).getItem(), mx, my);
                 return;
@@ -1422,10 +1506,21 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 Component w = work(s);
                 if (w != null)
                     lines.add(w.copy().withStyle(net.minecraft.ChatFormatting.GRAY));
+                if (warmth[plated] >= ThermalTuning.AMBIENT_TU.value() + 15f)
+                    lines.add(Component.translatable("gui.feedback.prep_counter.zone.warm").withStyle(net.minecraft.ChatFormatting.GOLD));
                 lines.add(Component.translatable("gui.feedback.prep_counter.plated.tip").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
-            } else if (role >= 0) {
-                lines.add(Component.translatable("modular.feedback.role." + roles.get(role).name()));
-                lines.addAll(RoleNeeds.lines(roles.get(role).socket(), null));
+            } else if (zone >= 0) {
+                DishZones.Cell zc = zones.cells().get(zone);
+                lines.add(Component.translatable("gui.feedback.prep_counter.zone_name." + zc.name()));
+                List<Component> takes = new ArrayList<>();
+                for (String r : zc.roles())
+                    takes.add(Component.translatable("modular.feedback.role." + r));
+                lines.add(Component.translatable("gui.feedback.prep_counter.zone.takes", join(takes)).withStyle(net.minecraft.ChatFormatting.GRAY));
+                List<Component> near = new ArrayList<>();
+                for (int n : zones.neighbours(zone, rolledNow()))
+                    near.add(Component.translatable("gui.feedback.prep_counter.zone_name." + zones.cells().get(n).name()));
+                if (!near.isEmpty())
+                    lines.add(Component.translatable("gui.feedback.prep_counter.zone.touches", join(near)).withStyle(net.minecraft.ChatFormatting.GRAY));
             } else if (menu.centre(level()) == PartBenchMenu.Centre.STOCK && overZone(mx, my)) {
                 BenchFan.Node n = fan.over();
                 if (n != null) {

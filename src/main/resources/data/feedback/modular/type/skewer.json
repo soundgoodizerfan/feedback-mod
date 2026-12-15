@@ -83,6 +83,83 @@
     "defaults": {
       "container": "feedback:wood",
       "main": "feedback:beef"
+    },
+    "zones": {
+      "cells": [
+        {
+          "name": "tip",
+          "x": 2,
+          "y": 20,
+          "w": 16,
+          "h": 16,
+          "roles": [
+            "main",
+            "side"
+          ]
+        },
+        {
+          "name": "upper",
+          "x": 18,
+          "y": 20,
+          "w": 16,
+          "h": 16,
+          "roles": [
+            "main",
+            "side"
+          ]
+        },
+        {
+          "name": "middle",
+          "x": 34,
+          "y": 20,
+          "w": 16,
+          "h": 16,
+          "roles": [
+            "main",
+            "side"
+          ]
+        },
+        {
+          "name": "lower",
+          "x": 50,
+          "y": 20,
+          "w": 16,
+          "h": 16,
+          "roles": [
+            "main",
+            "side"
+          ]
+        },
+        {
+          "name": "handle",
+          "x": 66,
+          "y": 20,
+          "w": 16,
+          "h": 16,
+          "roles": [
+            "main",
+            "side"
+          ]
+        }
+      ],
+      "adjacent": [
+        [
+          "tip",
+          "upper"
+        ],
+        [
+          "upper",
+          "middle"
+        ],
+        [
+          "middle",
+          "lower"
+        ],
+        [
+          "lower",
+          "handle"
+        ]
+      ]
     }
   }
 }
