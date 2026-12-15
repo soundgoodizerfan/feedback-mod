@@ -238,6 +238,9 @@ public final class SuitMounts {
         GunSpec spec = GunSpec.of(gun).orElse(null);
         if (spec != null && GunAmmo.count(gun) == 0)
             GunAmmo.loadLoose(p.getInventory(), gun, spec);
+        // a caster's empty tank is topped up from a fluid item carried in the pack
+        if (gun.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCaster)
+            io.github.soundgoodizerfan.feedback.modular.item.ModularCaster.topUp(p.getInventory(), gun);
         Vec3 origin = muzzle(p, m.kind);
         float yaw = p.getYRot(), pitch = p.getXRot();
         float noise = SuitModules.noise(mod);

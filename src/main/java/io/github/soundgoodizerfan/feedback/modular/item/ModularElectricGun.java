@@ -131,10 +131,20 @@ public class ModularElectricGun extends GunItem {
 
     /** The battery {@code wielder}'s {@code gun} draws from: its own cell; a tether takes a suit's bay, else a pack's battery fitting. */
     public static Source source(LivingEntity wielder, ItemStack gun, ElectricGunSpec spec) {
-        if (!spec.tethered())
-            return new Source(cell(gun), b -> setCell(gun, b));
+        if (!spec.tethered()) {
+            ItemStack own = cell(gun);
+            // a gun on a suit mount with no cell of its own draws the suit's bay battery
+            if (own.isEmpty() && io.github.soundgoodizerfan.feedback.weapon.GunShots.mounted() && wielder instanceof Player p)
+                return worn(p);
+            return new Source(own, b -> setCell(gun, b));
+        }
         if (!(wielder instanceof Player player))
             return Source.NONE;
+        return worn(player);
+    }
+
+    /** A suit's bay battery, else a pack's battery fitting, else nothing. */
+    private static Source worn(Player player) {
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         if (!chest.isEmpty() && ExoSuit.hasBay(chest) && !ExoSuit.battery(chest).isEmpty())
             return new Source(ExoSuit.battery(chest).copy(), b -> ExoSuit.setBattery(chest, b));

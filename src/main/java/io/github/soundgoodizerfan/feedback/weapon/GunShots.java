@@ -843,6 +843,11 @@ public final class GunShots {
         muzzleOverride = point;
     }
 
+    /** Whether a suit mount is firing the shot now. */
+    public static boolean mounted() {
+        return muzzleOverride != null;
+    }
+
     /** Where a shot leaves from: the suit mount's point while one fires, else the shooter's eye. Every mechanism's shot reads this, never the eye. */
     public static Vec3 origin(LivingEntity shooter) {
         return muzzleOverride != null ? muzzleOverride : shooter.getEyePosition();
