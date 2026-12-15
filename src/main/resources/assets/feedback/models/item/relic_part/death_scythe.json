@@ -1,0 +1,8 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/hafted/head_sickle_relic_death_scythe_back",
+    "layer1": "feedback:item/hafted/head_sickle_relic_death_scythe_mid",
+    "layer2": "feedback:item/hafted/head_sickle_relic_death_scythe_front"
+  }
+}

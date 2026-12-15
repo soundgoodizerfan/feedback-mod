@@ -2,5 +2,31 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "feedback:item/part/hammer_head"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:relic_part": 3
+      },
+      "model": "feedback:item/relic_part/bonehead_hammer"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 12
+      },
+      "model": "feedback:item/relic_part/great_hammer"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 21
+      },
+      "model": "feedback:item/relic_part/philosophers_mace"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 24
+      },
+      "model": "feedback:item/relic_part/stormlander"
+    }
+  ]
 }

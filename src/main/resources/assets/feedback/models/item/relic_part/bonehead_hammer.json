@@ -1,0 +1,8 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/hafted/head_hammer_relic_bonehead_hammer_back",
+    "layer1": "feedback:item/hafted/head_hammer_relic_bonehead_hammer_mid",
+    "layer2": "feedback:item/hafted/head_hammer_relic_bonehead_hammer_front"
+  }
+}

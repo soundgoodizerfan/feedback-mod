@@ -2,5 +2,25 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "feedback:item/modular/curio/bracer_shell"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:relic_part": 9
+      },
+      "model": "feedback:item/relic_part/feedbacker"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 16
+      },
+      "model": "feedback:item/relic_part/knuckleblaster"
+    },
+    {
+      "predicate": {
+        "feedback:relic_part": 29
+      },
+      "model": "feedback:item/relic_part/whiplash"
+    }
+  ]
 }
