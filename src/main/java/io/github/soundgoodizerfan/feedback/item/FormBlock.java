@@ -90,9 +90,23 @@ public class FormBlock extends Block {
         return name(material, form);
     }
 
+    private static final java.util.Set<String> COLLAPSED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
     public static MutableComponent name(ResourceLocation material, String form) {
-        return Component.translatable("form." + material.getNamespace() + "." + form,
-                Component.translatable("material." + material.getNamespace() + "." + material.getPath()));
+        String formKey = "form." + material.getNamespace() + "." + form, materialKey = "material." + material.getNamespace() + "." + material.getPath();
+        MutableComponent materialName = Component.translatable(materialKey);
+        // A material that already ends in the form's noun ("Frozen Blade" as a blade) is that name, never "Frozen Blade Blade".
+        net.minecraft.locale.Language lang = net.minecraft.locale.Language.getInstance();
+        if (lang.has(formKey) && lang.has(materialKey)) {
+            String pattern = lang.getOrDefault(formKey), noun = pattern.startsWith("%s ") && pattern.indexOf('%', 3) < 0 ? pattern.substring(3) : null;
+            String named = lang.getOrDefault(materialKey);
+            if (noun != null && (named.equalsIgnoreCase(noun) || named.toLowerCase(java.util.Locale.ROOT).endsWith(" " + noun.toLowerCase(java.util.Locale.ROOT)))) {
+                if (COLLAPSED.add(materialKey + "/" + form))
+                    io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("Part name: {} already ends in '{}', named {}", materialKey, noun, named);
+                return materialName;
+            }
+        }
+        return Component.translatable(formKey, materialName);
     }
 
     /** The block's item, carrying the block's pattern name rather than a lang key of its own. */
