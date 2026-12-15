@@ -12,6 +12,10 @@ Plutonium comes from [reprocessing](Nuclear_Fuel.md#reprocessing).
 
 ## Using it
 
+<!-- guide-scene: fission_device.snbt 4 -->
+<!-- guide-note: 1 1 1 The Fission Device. -->
+<!-- guide-note: 2 1 1 Any redstone signal sets it off. -->
+
 Place it and give it a redstone signal. It goes off the moment it is powered. Breaking it by hand drops it unharmed.
 
 ## Where it is allowed

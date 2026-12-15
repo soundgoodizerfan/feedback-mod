@@ -17,6 +17,10 @@ A seep bubbles gas, and it burns if lit. A **Copper Bucket** used on it scoops *
 
 ### Getting oil out of the ground
 
+<!-- guide-scene: derrick.snbt 4 -->
+<!-- guide-note: 0 0 0 The Derrick Base sits on the ground over the basin. -->
+<!-- guide-note: 0 3 0 One Derrick Casing stacks on top for every 8 blocks of hole. -->
+
 A derrick bores down to the basin and a wellhead on top controls the flow, with a choke you can set small, half or open. Right-click the wellhead for its state. A basin that is drawn on faster than it can sustain "cones": its light fraction is stripped. See the in-game Fluid Vein card in JEI for each basin's depth, size, drive and grade.
 
 ### Grades

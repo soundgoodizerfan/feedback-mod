@@ -1,0 +1,23 @@
+{
+  DataVersion: 3955,
+  size: [3, 2, 3],
+  palette: [
+    { Name: "minecraft:stone" },
+    { Name: "feedback:fission_device" },
+    { Name: "minecraft:redstone_block" }
+  ],
+  blocks: [
+    { pos: [0, 0, 0], state: 0 },
+    { pos: [0, 0, 1], state: 0 },
+    { pos: [0, 0, 2], state: 0 },
+    { pos: [1, 0, 0], state: 0 },
+    { pos: [1, 0, 1], state: 0 },
+    { pos: [1, 0, 2], state: 0 },
+    { pos: [1, 1, 1], state: 1 },
+    { pos: [2, 0, 0], state: 0 },
+    { pos: [2, 0, 1], state: 0 },
+    { pos: [2, 0, 2], state: 0 },
+    { pos: [2, 1, 1], state: 2 }
+  ],
+  entities: []
+}

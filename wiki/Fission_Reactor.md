@@ -14,6 +14,15 @@ The parts of the lattice have their own recipes: the [Fuel Channel](#fuel-channe
 
 ## Building it
 
+<!-- guide-scene: fission_reactor.snbt 2 -->
+<!-- guide-note: 3 6 3 The Reactor Core, in the middle of the top face. -->
+<!-- guide-note: 2 6 3 A Heat Exchanger built into the lid carries the heat off. -->
+<!-- guide-note: 0 3 3 A Scram Trip stands in a wall face like any wall block. -->
+<!-- guide-note: 3 3 3 A Control Rod Assembly in the lattice. -->
+<!-- guide-note: 2 3 2 Fuel Channels hold the fuel rods. -->
+<!-- guide-note: 1 3 3 Graphite Moderators slow the neutrons. -->
+<!-- guide-note: 1 1 1 A Coolant Channel. -->
+
 The reactor is a hollow cube **7 blocks on a side**. The core sits in the **middle of the top face**.
 
 - **The shell.** The six faces of the cube must be made of dense material: a block whose material has a **density of 7 or more** (lead, steel and iron do; see the density column of [Metals](Metals.md#every-metal)). The twelve edges of the cube can stay empty or hold anything.
