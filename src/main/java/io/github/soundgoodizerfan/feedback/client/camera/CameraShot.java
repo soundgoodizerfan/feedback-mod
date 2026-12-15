@@ -16,14 +16,31 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Takes a photograph on the client: grabs the frame as the game last drew it, crops it to the middle {@code 1 / magnification} of the picture (the
  * lens's zoom), shrinks it to {@link Photo#WIDTH} by {@link Photo#HEIGHT}, blurs it by the lens's blur, and sends the pixels to the server, which hands
  * over the photograph. With no telescope in the other hand the camera is a pinhole: no zoom and {@link CameraItem#PINHOLE_BLUR}.
+ * <p>
+ * The shutter is pressed in the tick and the picture taken from the next frame, drawn as with F1 (no hand; vanilla's HUD layers skip
+ * themselves), and grabbed when the HUD starts to draw ({@link RenderGuiEvent.Pre}), so nothing of any HUD is in it, a mod's that ignores F1
+ * included. F1 is put back straight after. A frame that draws no HUD (a screen over it) is grabbed at its end instead.
  */
+@EventBusSubscriber(modid = io.github.soundgoodizerfan.feedback.Feedback.MOD_ID, value = Dist.CLIENT)
 public final class CameraShot {
+
+    /** The lens of a shutter pressed and not yet taken: zoom and blur. */
+    private record Pending(float zoom, float blur, boolean hidGui) {
+    }
+
+    private static Pending pending;
 
     private CameraShot() {
     }
@@ -37,9 +54,34 @@ public final class CameraShot {
             zoom = f == null ? 1f : Math.max(1f, f.get(Fig.MAGNIFICATION));
             blur = TelescopeFocus.blur(lens, player.level());
         }
+        if (pending != null)
+            return;
+        pending = new Pending(zoom, blur, mc.options.hideGui);
+        mc.options.hideGui = true;
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("camera: shutter pressed (zoom {}, blur {}), F1 on for the next frame", zoom, blur);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onHud(RenderGuiEvent.Pre event) {
+        grab("hud start");
+    }
+
+    @SubscribeEvent
+    public static void onFrameEnd(RenderFrameEvent.Post event) {
+        grab("frame end");
+    }
+
+    private static void grab(String when) {
+        Pending p = pending;
+        if (p == null)
+            return;
+        pending = null;
+        Minecraft mc = Minecraft.getInstance();
+        mc.options.hideGui = p.hidGui();
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("camera: picture taken at {}, F1 back to {}", when, p.hidGui());
         try (NativeImage frame = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
-            byte[] rgb = shrink(frame, zoom);
-            soften(rgb, Math.round(blur * 5f));
+            byte[] rgb = shrink(frame, p.zoom());
+            soften(rgb, Math.round(p.blur() * 5f));
             PacketDistributor.sendToServer(new PhotoPayload(new Photo(rgb)));
         }
     }

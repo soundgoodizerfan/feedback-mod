@@ -142,7 +142,6 @@ public final class ModularCause {
                     case BREATH_FLOOR, FILTER_LIFE, BREATH_DRAG -> s.equals(ModularRespirator.FILTER);
                     case AIR_CAPACITY -> s.equals(ModularRespirator.CYLINDER);
                     case MAGNIFICATION, TELESCOPE_BLUR -> !s.equals(ModularTelescope.TUBE);
-                    case TUBE_EXPANSION -> s.equals(ModularTelescope.TUBE);
                     // a dish's: the foods make the meal and carry its hazards, the container sets how much it holds
                     case HUNGER, SATURATION, PATHOGEN, TOXIN, CHARRED, FAT, FIBRE -> !s.equals(type.primary());
                     case LITRES -> s.equals(type.primary());

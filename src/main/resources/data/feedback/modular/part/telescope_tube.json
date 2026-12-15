@@ -17,14 +17,5 @@
       ],
       "default_material": "feedback:wrought_iron"
     }
-  },
-  "axes": {
-    "length": {
-      "min": 110,
-      "max": 660,
-      "unit": "mm",
-      "default": 330,
-      "step": 10
-    }
   }
 }
