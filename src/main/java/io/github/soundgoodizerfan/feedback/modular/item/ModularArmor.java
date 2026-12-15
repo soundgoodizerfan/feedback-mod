@@ -56,6 +56,13 @@ public class ModularArmor extends net.minecraft.world.item.ArmorItem implements 
                 .anyMatch(a -> a.trait() instanceof io.github.soundgoodizerfan.feedback.modular.trait.EnderMask);
     }
 
+    /** Snow plates on boots spread the weight: powder snow bears the wearer, as it does for leather boots. */
+    @Override
+    public boolean canWalkOnPowderedSnow(ItemStack stack, LivingEntity wearer) {
+        return io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.actives(stack).stream()
+                .anyMatch(a -> a.trait() instanceof io.github.soundgoodizerfan.feedback.modular.trait.SnowPlates);
+    }
+
     @Override
     public Component getName(ItemStack stack) {
         return ModularStacks.name(stack, super.getName(stack));
