@@ -38,7 +38,7 @@ public final class OrderGen {
 
     public static List<Order> orders(UUID villager, ResourceLocation profession, String villagerType, int level, long day) {
         List<CommissionProfile.Entry> pool = CommissionTable.get().forProfession(profession).stream()
-                .filter(e -> e.level() <= level && (GearData.known().types().containsKey(e.type()) || dish(e.type())) && (!e.axes().isEmpty() || !dish(e.type()))).toList();
+                .filter(e -> e.level() <= level && known(profession, e) && (!e.axes().isEmpty() || !dish(e.type()))).toList();
         List<Order> out = new ArrayList<>();
         if (pool.isEmpty())
             return out;
@@ -47,6 +47,32 @@ public final class OrderGen {
             out.add(build(villager, pool.get(rnd.nextInt(pool.size())), villagerType, level, rnd));
         }
         return out;
+    }
+
+    /** Entries already reported unknown, so a day's orders for every villager warn once. */
+    private static final java.util.Set<String> WARNED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * Whether an entry names something that exists: a dish, or a modular type, and for a hafted tool the head part (and shape) it asks for.
+     * An entry that does not is skipped and reported once, never silently.
+     */
+    private static boolean known(ResourceLocation profession, CommissionProfile.Entry e) {
+        boolean ok = dish(e.type()) || GearData.known().types().containsKey(e.type());
+        if (ok && !e.head().isEmpty())
+            ok = !headShapes(GearData.known().types().get(e.type()), e).isEmpty();
+        if (!ok && WARNED.add(profession + "|" + e.type() + "|" + e.head() + "|" + e.variant()))
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.warn("Commission profile {}: no order for type {} head '{}' shape '{}' (unknown type or head part); entry skipped",
+                    profession, e.type(), e.head(), e.variant());
+        return ok;
+    }
+
+    /** The head shapes of {@code type}'s head socket that an entry's head (and shape, when it names one) picks out. */
+    private static List<io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.Option> headShapes(GearType type, CommissionProfile.Entry e) {
+        GearType.Socket socket = type == null ? null : type.sockets().get(type.primary());
+        if (socket == null)
+            return List.of();
+        return ToolDesigns.shapes(socket, GearData.known().all()).stream()
+                .filter(o -> o.partId().getPath().equals(e.head()) && (e.variant().isEmpty() || o.variant().name().equals(e.variant()))).toList();
     }
 
     private static boolean dish(ResourceLocation type) {
@@ -61,26 +87,32 @@ public final class OrderGen {
     private static Order tool(CommissionProfile.Entry e, int level, RandomSource rnd) {
         GearType type = GearData.known().types().get(e.type());
         List<String> roles = new ArrayList<>(type.sockets().keySet());
-        roles.removeIf(r -> choices(type, r, level).isEmpty());
+        roles.removeIf(r -> choices(type, r, level, e).isEmpty());
         boolean primary = roles.remove(type.primary());
         java.util.Collections.shuffle(roles, new java.util.Random(rnd.nextLong()));
         if (primary)
             roles.add(0, type.primary());
         List<Order.Ask> asks = new ArrayList<>();
         for (String role : roles.subList(0, Math.min(roles.size(), 1 + level / 2))) {
-            List<Material.Located> choices = choices(type, role, level);
+            List<Material.Located> choices = choices(type, role, level, e);
             Material.Located pick = choices.get(rnd.nextInt(choices.size()));
             boolean asClass = rnd.nextFloat() < VillageTuning.CLASS_ASK_SHARE && pick.material().kind().isPresent();
             asks.add(new Order.Ask(role, asClass ? null : pick.id(), asClass ? pick.material().kind().get() : null));
         }
-        return new Order(e.type(), e.pay(), List.of(), List.of(), List.of(), List.copyOf(asks), e.variant());
+        return new Order(e.type(), e.pay(), List.of(), List.of(), List.of(), List.copyOf(asks), e.variant(), e.head());
     }
 
     /** What a villager of this level may ask of a part: the materials it can be made of, no harder than the level's cap, in id order. */
-    private static List<Material.Located> choices(GearType type, String role, int level) {
+    private static List<Material.Located> choices(GearType type, String role, int level, CommissionProfile.Entry e) {
         float cap = VillageTuning.ASK_HARDNESS_CAP[Math.min(level, VillageTuning.ASK_HARDNESS_CAP.length) - 1];
-        List<Material.Located> out = new ArrayList<>(ToolDesigns.materials(type, role, GearData.known(),
-                MaterialTable.get().materials()));
+        List<Material.Located> out = new ArrayList<>();
+        if (!e.head().isEmpty() && role.equals(type.primary())) {
+            // the head an order names is the one asked: only what that head part (in that shape) can be made of
+            for (var shape : headShapes(type, e))
+                out.addAll(ToolDesigns.materials(type, role, shape, MaterialTable.get().materials()));
+            out = new ArrayList<>(out.stream().distinct().toList());
+        } else
+            out.addAll(ToolDesigns.materials(type, role, GearData.known(), MaterialTable.get().materials()));
         out.removeIf(l -> l.material().hardness().value() > cap);
         out.sort(Comparator.comparing(l -> l.id().toString()));
         return out;
@@ -122,7 +154,7 @@ public final class OrderGen {
         for (Axis a : e.leanFor(villagerType))
             if (terms.stream().noneMatch(t -> t.fig() == a.fig()))
                 leans.add(new Order.Term(a.fig(), a.lo(), a.hi(), (a.lo() + a.hi()) * 0.5f, tol, false, false));
-        return new Order(e.type(), e.pay(), List.copyOf(terms), List.copyOf(quirks), List.copyOf(leans), List.of(), e.variant());
+        return new Order(e.type(), e.pay(), List.copyOf(terms), List.copyOf(quirks), List.copyOf(leans), List.of(), e.variant(), e.head());
     }
 
     private static long mix(long... parts) {

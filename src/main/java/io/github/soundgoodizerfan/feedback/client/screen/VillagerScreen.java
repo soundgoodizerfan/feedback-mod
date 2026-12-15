@@ -86,7 +86,7 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
                 });
         deliver = addRenderableWidget(GuiStyle.primary(skin, Component.translatable("gui.feedback.villager.deliver"),
                 b -> PacketDistributor.sendToServer(new VillagerActionPayload(menu.containerId, VillagerActionPayload.DELIVER, order,
-                        order < menu.view().orders().size() ? menu.view().orders().get(order).type().hashCode() : 0)),
+                        order < menu.view().orders().size() ? menu.view().orders().get(order).key() : 0)),
                 leftPos + DETAIL_X + 56, topPos + VillagerMenu.SLOT_Y - 1, 72, 18, null));
         hintBtn = addRenderableWidget(GuiStyle.primary(skin, Component.translatable("gui.feedback.villager.hint"), b -> {
             if (hintOpen) {
@@ -94,7 +94,7 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             } else if (order < menu.view().orders().size()) {
                 hintOpen = true;
                 PacketDistributor.sendToServer(new VillagerActionPayload(menu.containerId, VillagerActionPayload.HINT, order,
-                        menu.view().orders().get(order).type().hashCode()));
+                        menu.view().orders().get(order).key()));
             }
         }, leftPos + DETAIL_X + DETAIL_W - 46, topPos + TOP + 70 - 18, 42, 14, null));
         sell = addRenderableWidget(GuiStyle.primary(skin, Component.translatable("gui.feedback.villager.sell_button"),
@@ -183,7 +183,7 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             ItemStack icon = io.github.soundgoodizerfan.feedback.village.OrderWords.icon(o.type());
             g.renderItem(icon, x + PAD + 3, ry + 2);
             boolean done = (v.doneMask() & (1 << idx)) != 0;
-            g.drawString(font, fit(io.github.soundgoodizerfan.feedback.village.OrderWords.typeName(o.type(), o.variant()), LIST_W - 28), x + PAD + 22, ry + 2, done ? skin.dim() : skin.ink(), false);
+            g.drawString(font, fit(io.github.soundgoodizerfan.feedback.village.OrderWords.typeName(o.type(), o.head(), o.variant()), LIST_W - 28), x + PAD + 22, ry + 2, done ? skin.dim() : skin.ink(), false);
             g.drawString(font, done ? Component.translatable("gui.feedback.villager.done") : Component.translatable("gui.feedback.villager.pay", o.pay()),
                     x + PAD + 22, ry + 11, skin.dim(), false);
         }
@@ -195,7 +195,7 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
         } else if (order < v.orders().size()) {
             OrderView o = v.orders().get(order);
             int ty = y + TOP + 5;
-            g.drawString(font, fit(io.github.soundgoodizerfan.feedback.village.OrderWords.typeName(o.type(), o.variant()), DETAIL_W - 12), x + DETAIL_X + 6, ty, skin.accent(), false);
+            g.drawString(font, fit(io.github.soundgoodizerfan.feedback.village.OrderWords.typeName(o.type(), o.head(), o.variant()), DETAIL_W - 12), x + DETAIL_X + 6, ty, skin.accent(), false);
             for (TermView t : o.terms()) {
                 ty += 11;
                 marquee(g, term(t), x + DETAIL_X + 6, ty, DETAIL_W - 12 - BAR_W - 4, skin.ink());

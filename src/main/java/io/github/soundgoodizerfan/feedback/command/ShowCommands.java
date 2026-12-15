@@ -111,7 +111,7 @@ final class ShowCommands {
             List<Order> orders = Guilds.ordersOf(v, day);
             for (int i = 0; i < orders.size(); i++) {
                 Order o = orders.get(i);
-                FCommands.say(c, "villager.order", i + 1, OrderWords.typeName(o.type(), o.variant()), o.pay(),
+                FCommands.say(c, "villager.order", i + 1, OrderWords.typeName(o), o.pay(),
                         Component.translatable("commands.feedback.villager." + (ledger.done(i) ? "done" : Guilds.isGuildOrder(v, i) ? "guild" : "open")));
                 for (Order.Ask a : o.asks())
                     line(c, "villager.ask", a.role(), a.material() != null ? a.material().toString() : a.kind().name().toLowerCase(Locale.ROOT));

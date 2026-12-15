@@ -109,7 +109,7 @@ public final class VillageEconomy {
                 List<TermView> terms = new ArrayList<>();
                 for (Order.Term t : o.terms())
                     terms.add(new TermView(t.fig(), t.band(), t.must(), t.above()));
-                orders.add(new OrderView(o.type(), o.pay(), List.copyOf(terms), o.asks(), o.variant()));
+                orders.add(new OrderView(o.type(), o.pay(), List.copyOf(terms), o.asks(), o.variant(), o.head()));
             }
         }
         List<GoodView> goods = new ArrayList<>();
@@ -247,7 +247,7 @@ public final class VillageEconomy {
         if (!(m instanceof Villager v) || !menu.stillValid(p))
             return;
         List<Order> orders = Guilds.ordersOf(v, today(v));
-        if (index < 0 || index >= orders.size() || orders.get(index).type().hashCode() != key) {
+        if (index < 0 || index >= orders.size() || orders.get(index).key() != key) {
             send(p, menu, view(p, v));
             return;
         }
@@ -269,14 +269,14 @@ public final class VillageEconomy {
         if (index < 0 || index >= orders.size() || ledger.done(index))
             return;
         Order order = orders.get(index);
-        if (order.type().hashCode() != key) { // the list moved under the click (a level-up): show the new one
+        if (order.key() != key) { // the list moved under the click (a level-up): show the new one
             send(p, menu, view(p, v));
             return;
         }
         ItemStack item = menu.delivered();
-        GearBuild design = CommissionJudge.forOrder(ModularStacks.build(item), order.type(), order.variant());
+        GearBuild design = CommissionJudge.forOrder(ModularStacks.build(item), order);
         ModularFigures figures = DishProfile.read(item, v.level());
-        if (figures == null || !CommissionJudge.answers(item, order.type(), order.variant())) {
+        if (figures == null || !CommissionJudge.answers(item, order)) {
             send(p, menu, view(p, v).withResult(VillagerView.WRONG, -1, false, 0));
             return;
         }
@@ -290,7 +290,7 @@ public final class VillageEconomy {
             send(p, menu, view(p, v).withResult(CommissionJudge.Grade.REJECTED.ordinal(), complaint(r), r.worstHigh(), 0));
             return;
         }
-        String bin = DishProfile.is(item) ? order.type() + "|" + DishProfile.bin(figures) : binKey(order.type(), design);
+        String bin = DishProfile.is(item) ? order.type() + "|" + DishProfile.bin(figures) : binKey(order.label(), design);
         int paid = Math.round(order.pay() * r.grade().payFactor() * ledger.payKept(bin, day));
         menu.consume();
         REJECTS.remove(p.getUUID() + ":" + v.getUUID());
@@ -317,7 +317,7 @@ public final class VillageEconomy {
     }
 
     /** The saturation bin of a delivery: the type and the kind of its primary part's material. */
-    static String binKey(ResourceLocation type, GearBuild design) {
+    static String binKey(String type, GearBuild design) {
         String kind = "";
         if (design != null) {
             GearType t = GearData.known().types().get(design.type());
@@ -386,15 +386,15 @@ public final class VillageEconomy {
             boolean asked = false;
             for (int i = 0; i < orders.size(); i++) {
                 Order order = orders.get(i);
-                GearBuild ordered = CommissionJudge.forOrder(design, order.type(), order.variant());
-                if (ledger.done(i) || !CommissionJudge.answers(item, order.type(), order.variant()))
+                GearBuild ordered = CommissionJudge.forOrder(design, order);
+                if (ledger.done(i) || !CommissionJudge.answers(item, order))
                     continue;
                 asked = true;
                 CommissionJudge.Result r = CommissionJudge.judge(order, figures, ordered, MaterialTable.get().materials());
                 if (r.grade() == CommissionJudge.Grade.REJECTED
                         || (Guilds.isGuildOrder(v, i) && r.grade().ordinal() < CommissionJudge.Grade.GOOD.ordinal()))
                     continue;
-                String bin = DishProfile.is(item) ? order.type() + "|" + DishProfile.bin(figures) : binKey(order.type(), design);
+                String bin = DishProfile.is(item) ? order.type() + "|" + DishProfile.bin(figures) : binKey(order.label(), design);
                 int paid = Math.round(order.pay() * r.grade().payFactor() * ledger.payKept(bin, day));
                 item.shrink(1);
                 v.setData(FVillage.LEDGER, ledger.delivered(i, bin, day));

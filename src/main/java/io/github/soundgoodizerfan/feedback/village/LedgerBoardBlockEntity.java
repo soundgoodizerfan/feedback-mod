@@ -101,15 +101,15 @@ public class LedgerBoardBlockEntity extends BlockEntity {
         int worst = -1;
         for (Contract c : Contracts.open(worldPosition, today, tier)) {
             int[] st = state(c.id());
-            GearBuild ordered = CommissionJudge.forOrder(design, c.order().type(), c.order().variant());
-            if (st[0] >= c.count() || !CommissionJudge.answers(item, c.order().type(), c.order().variant()))
+            GearBuild ordered = CommissionJudge.forOrder(design, c.order());
+            if (st[0] >= c.count() || !CommissionJudge.answers(item, c.order()))
                 continue;
             asked = true;
             CommissionJudge.Result r = CommissionJudge.judge(c.order(), figures, ordered, MaterialTable.get().materials());
             worst = Math.max(worst, r.grade().ordinal());
             if (r.grade().ordinal() < c.min().ordinal())
                 continue;
-            String bin = DishProfile.is(item) ? c.order().type() + "|" + DishProfile.bin(figures) : VillageEconomy.binKey(c.order().type(), ordered);
+            String bin = DishProfile.is(item) ? c.order().type() + "|" + DishProfile.bin(figures) : VillageEconomy.binKey(c.order().label(), ordered);
             Ledger b = bins.on(today);
             int paid = Math.round(c.order().pay() * r.grade().payFactor() * b.payKept(bin, today));
             bins = b.delivered(0, bin, today);
@@ -195,7 +195,7 @@ public class LedgerBoardBlockEntity extends BlockEntity {
             List<Order> list = Guilds.ordersOf(v, today);
             for (int i = 0; i < list.size(); i++) {
                 Order o = list.get(i);
-                orders.add(new BoardView.OrderLine(OrderWords.typeName(o.type()),
+                orders.add(new BoardView.OrderLine(OrderWords.typeName(o),
                         Component.translatable("entity.minecraft.villager." + VillageEconomy.profession(v).getPath()),
                         OrderWords.oneLine(o), o.pay(), ledger.done(i)));
             }
@@ -203,7 +203,7 @@ public class LedgerBoardBlockEntity extends BlockEntity {
         orders.sort(Comparator.comparing((BoardView.OrderLine o) -> o.type().getString()).thenComparing(o -> o.profession().getString()));
         List<BoardView.ContractLine> contracts = new ArrayList<>();
         for (Contract c : Contracts.open(worldPosition, today, standing.tier())) {
-            Component what = Component.translatable("village.feedback.board.contract_what", OrderWords.typeName(c.order().type()), OrderWords.oneLine(c.order()));
+            Component what = Component.translatable("village.feedback.board.contract_what", OrderWords.typeName(c.order()), OrderWords.oneLine(c.order()));
             contracts.add(new BoardView.ContractLine(what,
                     Component.translatable("village.feedback.grade." + c.min().name().toLowerCase(java.util.Locale.ROOT)),
                     progress.getOrDefault(c.id(), new int[2])[0], c.count(), (int) c.daysLeft(today), c.order().pay()));

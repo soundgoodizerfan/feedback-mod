@@ -2,17 +2,20 @@
   "profession": "minecraft:farmer",
   "orders": [
     {
-      "type": "feedback:hoe",
+      "type": "feedback:hafted_tool",
+      "head": "hoe_head",
       "level": 1,
       "pay": 2
     },
     {
-      "type": "feedback:sickle",
+      "type": "feedback:hafted_tool",
+      "head": "sickle_head",
       "level": 2,
       "pay": 3
     },
     {
-      "type": "feedback:hoe",
+      "type": "feedback:hafted_tool",
+      "head": "hoe_head",
       "level": 4,
       "pay": 8
     },

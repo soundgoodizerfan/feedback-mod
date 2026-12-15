@@ -16,9 +16,19 @@ import net.minecraft.resources.ResourceLocation;
  * @param terms  what the villager says
  * @param quirks what the villager does not say; only the complaint on a miss ever shows one
  * @param leans  what the villager's home biome leans toward: knowable from where they live, never printed
+ * @param head   a tool order's head part id path ({@code axe_head}, {@code blade}) when the type is a hafted tool, else empty
  * @param asks   a tool order's stated parts, each a material or a class of material; empty for a dish, which is stated on figures
  */
-public record Order(ResourceLocation type, int pay, List<Term> terms, List<Term> quirks, List<Term> leans, List<Ask> asks, String variant) {
+public record Order(ResourceLocation type, int pay, List<Term> terms, List<Term> quirks, List<Term> leans, List<Ask> asks, String variant, String head) {
+
+    /** What a delivery bin, a list key and a clicked row compare: the type, behind the head and shape a tool order names. */
+    public String label() {
+        return type + (head.isEmpty() ? "" : "/" + head) + (variant.isEmpty() ? "" : ":" + variant);
+    }
+
+    public int key() {
+        return label().hashCode();
+    }
 
     /**
      * A tool order's request for one part: a material, or a class of material (its kind).
