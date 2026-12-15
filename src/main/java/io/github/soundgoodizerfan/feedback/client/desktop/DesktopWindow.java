@@ -167,6 +167,9 @@ public abstract class DesktopWindow {
     protected void closed() {
     }
 
+    /** Ticks this window has been open (counted by the desktop before each {@link #tick}); animation clocks start from it. */
+    int age;
+
     protected void tick() {
     }
 

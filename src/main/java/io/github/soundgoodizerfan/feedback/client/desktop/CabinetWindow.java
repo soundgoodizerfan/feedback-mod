@@ -29,6 +29,13 @@ final class CabinetWindow extends DesktopWindow {
     private final Random random = new Random();
     private int game;
 
+    // motion: where the machine's paddle and the balls were a tick ago, and the last hit of each paddle, brick and wall
+    private float pay, pbx, pby, pkx, pky;
+    private float hitL = -99, hitR = -99, hitP = -99, wallAt = -99;
+    private float wallY, plusAt = -99, plusX, plusY, brickAt = -99;
+    private int brickIdx = -1;
+    private final float[] fall = new float[COLS * ROWS];
+
     // pong: the player's paddle is on the left, the machine's on the right
     private float py, ay, bx, by, bvx, bvy;
     private int rally;
@@ -74,6 +81,9 @@ final class CabinetWindow extends DesktopWindow {
     private void newPong() {
         py = ay = (FH - PAD_H) / 2f;
         serve();
+        pay = ay;
+        pbx = bx;
+        pby = by;
         rally = 0;
         pongStarted = pongOver = false;
     }
@@ -86,6 +96,9 @@ final class CabinetWindow extends DesktopWindow {
     }
 
     private void pongStep() {
+        pay = ay;
+        pbx = bx;
+        pby = by;
         float aim = by - PAD_H / 2f;
         ay += Math.max(-2.2f, Math.min(2.2f, aim - ay));
         ay = Math.max(0, Math.min(FH - PAD_H, ay));
@@ -94,21 +107,30 @@ final class CabinetWindow extends DesktopWindow {
         if (by < 0 || by > FH - BALL) {
             by = Math.max(0, Math.min(FH - BALL, by));
             bvy = -bvy;
+            wallAt = age;
+            wallY = by;
         }
         if (bvx < 0 && bx <= 4 + PAD_W && bx >= 0 && by + BALL >= py && by <= py + PAD_H) {
             bx = 4 + PAD_W;
             bvx = Math.min(7f, -bvx * 1.05f);
             bvy = ((by + BALL / 2f) - (py + PAD_H / 2f)) / (PAD_H / 2f) * 3.5f;
             rally++;
+            hitL = age;
+            plusAt = age;
+            plusX = 14;
+            plusY = by;
         } else if (bvx > 0 && bx >= FW - 4 - PAD_W - BALL && bx <= FW && by + BALL >= ay && by <= ay + PAD_H) {
             bx = FW - 4 - PAD_W - BALL;
             bvx = -bvx;
             bvy = ((by + BALL / 2f) - (ay + PAD_H / 2f)) / (PAD_H / 2f) * 3.5f;
+            hitR = age;
         } else if (bx < -BALL) {
             pongOver = true;
             send(ComputerDataPayload.PONG, rally, ctx.computer() == null ? 0 : ctx.computer().pongBest());
         } else if (bx > FW) {
             serve();
+            pbx = bx;
+            pby = by;
         }
     }
 
@@ -116,6 +138,7 @@ final class CabinetWindow extends DesktopWindow {
 
     private void newBreakout() {
         java.util.Arrays.fill(brick, true);
+        java.util.Arrays.fill(fall, -99f);
         px = (FW - BREAK_PAD_W) / 2f;
         cleared = 0;
         breakStarted = breakOver = breakWon = false;
@@ -127,9 +150,13 @@ final class CabinetWindow extends DesktopWindow {
         ky = FH - 8 - BALL;
         kvx = (random.nextFloat() - 0.5f) * 3f;
         kvy = -3f;
+        pkx = kx;
+        pky = ky;
     }
 
     private void breakStep() {
+        pkx = kx;
+        pky = ky;
         kx += kvx;
         ky += kvy;
         if (kx < 0 || kx > FW - BALL) {
@@ -143,12 +170,17 @@ final class CabinetWindow extends DesktopWindow {
         if (kvy > 0 && ky + BALL >= FH - 6 && ky + BALL <= FH - 2 && kx + BALL >= px && kx <= px + BREAK_PAD_W) {
             ky = FH - 6 - BALL;
             kvy = -Math.abs(kvy);
+            hitP = age;
             kvx = ((kx + BALL / 2f) - (px + BREAK_PAD_W / 2f)) / (BREAK_PAD_W / 2f) * 3.5f;
         }
         int col = (int) ((kx + BALL / 2f) / BRICK_W), row = (int) ((ky + BALL / 2f) / BRICK_H) - 1;
         if (col >= 0 && col < COLS && row >= 0 && row < ROWS && brick[row * COLS + col]) {
             brick[row * COLS + col] = false;
+            fall[row * COLS + col] = age;
             kvy = -kvy;
+            plusAt = age;
+            plusX = (col + 0.5f) * BRICK_W;
+            plusY = (row + 1) * BRICK_H;
             cleared++;
             if (cleared == brick.length) {
                 breakWon = true;
@@ -249,9 +281,24 @@ final class CabinetWindow extends DesktopWindow {
         if (game == 0) {
             for (int y = 2; y < FH; y += 8)
                 ui.fill(ox + FW / 2, TOP + y, 1, 4, skin.dim());
-            ui.fill(ox + 4, TOP + Math.round(py), PAD_W, PAD_H, skin.ink());
-            ui.fill(ox + FW - 4 - PAD_W, TOP + Math.round(ay), PAD_W, PAD_H, skin.dim());
-            ui.fill(ox + Math.round(bx), TOP + Math.round(by), BALL, BALL, pongOver ? skin.warn() : skin.accent());
+            float now = ui.now(), t = Motion.clamp01(now - age);
+            boolean live = pongStarted && !pongOver;
+            float f = live ? t : 1f, bxd = Motion.lerp(pbx, bx, f), byd = Motion.lerp(pby, by, f), ayd = Motion.lerp(pay, ay, f);
+            // a paddle that returns the ball swells for a few ticks and settles
+            float swL = 3f * Motion.bump(Motion.prog(now, hitL, 6)), swR = 3f * Motion.bump(Motion.prog(now, hitR, 6));
+            Motion.fill(ui, ox + 4 - swL / 2, TOP + py - swL, PAD_W + swL, PAD_H + 2 * swL, skin.ink());
+            Motion.fill(ui, ox + FW - 4 - PAD_W - swR / 2, TOP + ayd - swR, PAD_W + swR, PAD_H + 2 * swR, skin.dim());
+            // a trail of the last positions fades behind the ball
+            for (int g = 3; g >= 1 && live; g--)
+                Motion.fill(ui, ox + bxd - bvx * g * 0.45f, TOP + byd - bvy * g * 0.45f, BALL, BALL, Motion.fade(skin.accent(), 0.22f / g * 2f));
+            // hitting a wall flashes a bar along it
+            float wall = Motion.prog(now, wallAt, 6);
+            if (wall < 1f)
+                Motion.fill(ui, ox + Math.round(bxd) - 5, TOP + (wallY < FH / 2f ? 0 : FH - 1), 14, 1, Motion.fade(skin.accent(), 1f - wall));
+            Motion.fill(ui, ox + bxd, TOP + byd, BALL, BALL, pongOver ? skin.warn() : skin.accent());
+            float plus = Motion.prog(now, plusAt, 14);
+            if (plus < 1f)
+                ui.text(Math.round(ox + plusX), Math.round(TOP + plusY - 10 * Motion.out(plus)), "+1", Motion.fade(skin.accent(), 1f - plus));
             ui.text(0, TOP + FH + 6, Component.translatable("gui.feedback.computer.rally", rally), skin.ink());
             ui.right(w, TOP + FH + 6, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.pongBest()).getString(), skin.dim());
             Component hint = pongOver ? Component.translatable("gui.feedback.computer.game_over") : !pongStarted ? Component.translatable("gui.feedback.computer.pong_hint") : null;
@@ -259,11 +306,31 @@ final class CabinetWindow extends DesktopWindow {
                 ui.text(ox + (FW - ui.font().width(hint)) / 2, TOP + FH / 2 - 14, hint, pongOver ? skin.warn() : skin.dim());
             return;
         }
-        for (int i = 0; i < brick.length; i++)
+        float now = ui.now(), t = Motion.clamp01(now - age), f = breakStarted && !breakOver && !breakWon ? t : 1f;
+        for (int i = 0; i < brick.length; i++) {
+            int colour = i / COLS % 2 == 0 ? skin.ink() : skin.accent();
+            float bxp = ox + i % COLS * BRICK_W + 1, byp = TOP + BRICK_H + i / COLS * BRICK_H + 1;
             if (brick[i])
-                ui.fill(ox + i % COLS * BRICK_W + 1, TOP + BRICK_H + i / COLS * BRICK_H + 1, BRICK_W - 2, BRICK_H - 2, i / COLS % 2 == 0 ? skin.ink() : skin.accent());
-        ui.fill(ox + Math.round(px), TOP + FH - 6, BREAK_PAD_W, 3, skin.ink());
-        ui.fill(ox + Math.round(kx), TOP + Math.round(ky), BALL, BALL, breakOver ? skin.warn() : skin.accent());
+                Motion.fill(ui, bxp, byp, BRICK_W - 2, BRICK_H - 2, colour);
+            else {
+                // a broken brick drops as two fading halves
+                float d = Motion.prog(now, fall[i], 16);
+                if (d < 1f) {
+                    float drop = d * d * 22f;
+                    Motion.fill(ui, bxp - d * 3, byp + drop, (BRICK_W - 2) / 2f, BRICK_H - 2, Motion.fade(colour, 1f - d));
+                    Motion.fill(ui, bxp + (BRICK_W - 2) / 2f + d * 3, byp + drop * 1.3f, (BRICK_W - 2) / 2f, BRICK_H - 2, Motion.fade(colour, 1f - d));
+                }
+            }
+        }
+        float pop = 2f * Motion.bump(Motion.prog(now, hitP, 6));
+        Motion.fill(ui, ox + px - pop, TOP + FH - 6 + pop / 2, BREAK_PAD_W + 2 * pop, 3 - pop / 2, skin.ink());
+        float kxd = Motion.lerp(pkx, kx, f), kyd = Motion.lerp(pky, ky, f);
+        for (int g = 3; g >= 1 && f == t; g--)
+            Motion.fill(ui, ox + kxd - kvx * g * 0.45f, TOP + kyd - kvy * g * 0.45f, BALL, BALL, Motion.fade(skin.accent(), 0.22f / g * 2f));
+        Motion.fill(ui, ox + kxd, TOP + kyd, BALL, BALL, breakOver ? skin.warn() : skin.accent());
+        float plus = Motion.prog(now, plusAt, 14);
+        if (plus < 1f)
+            ui.text(Math.round(ox + plusX) - 4, Math.round(TOP + plusY - 10 * Motion.out(plus)), "+1", Motion.fade(skin.accent(), 1f - plus));
         ui.text(0, TOP + FH + 6, Component.translatable("gui.feedback.computer.bricks", cleared), skin.ink());
         ui.right(w, TOP + FH + 6, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.breakoutBest()).getString(), skin.dim());
         Component hint = breakOver ? Component.translatable("gui.feedback.computer.game_over") : breakWon ? Component.translatable("gui.feedback.computer.cleared")

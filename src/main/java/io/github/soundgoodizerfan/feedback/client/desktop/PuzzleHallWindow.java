@@ -42,12 +42,20 @@ final class PuzzleHallWindow extends DesktopWindow {
     private int score;
     private boolean twentyOver, twentyWon, swiped;
     private double sx, sy;
+    /** Motion: the last slide's tiles (from cell, to cell, value), when it began, and when each cell's tile last merged or appeared. */
+    private static final float SLIDE = 4f;
+    private final java.util.List<int[]> slides = new java.util.ArrayList<>();
+    private float slideAt = -99, spawnDelay;
+    private final float[] bornAt = new float[N * N], mergedAt = new float[N * N];
 
     // crates
     private int room, w, h, cell, px, py;
     private boolean[] wall, goal, floor, crate;
     private boolean roomDone;
     private final Deque<int[]> undo = new ArrayDeque<>();
+    /** Motion: the player's and the pushed crate's last move, and the last blocked push (shake). */
+    private int ppx, ppy, crateFrom = -1, crateTo = -1, shakeDx, shakeDy;
+    private float moveAt = -99, shakeAt = -99, doneAt = -99;
 
     PuzzleHallWindow(ComputerContext ctx) {
         super(50, 8, 200, 158, 200, 158, false);
@@ -90,6 +98,10 @@ final class PuzzleHallWindow extends DesktopWindow {
         java.util.Arrays.fill(tile, 0);
         score = 0;
         twentyOver = twentyWon = false;
+        slides.clear();
+        slideAt = -99;
+        java.util.Arrays.fill(bornAt, -99f);
+        java.util.Arrays.fill(mergedAt, -99f);
         spawn();
         spawn();
     }
@@ -105,6 +117,7 @@ final class PuzzleHallWindow extends DesktopWindow {
         for (int i = 0; i < tile.length; i++)
             if (tile[i] == 0 && pick-- == 0) {
                 tile[i] = random.nextInt(10) == 0 ? 4 : 2;
+                bornAt[i] = age + spawnDelay;
                 return;
             }
     }
@@ -112,22 +125,29 @@ final class PuzzleHallWindow extends DesktopWindow {
     /** Slides every line towards {@code (dx, dy)}, merging equal neighbours once; spawns a tile when anything moved. */
     private void slide(int dx, int dy) {
         boolean moved = false;
+        slides.clear();
         for (int line = 0; line < N; line++) {
-            int[] cells = new int[N];
+            int[] cells = new int[N], from = new int[N];
             int count = 0;
             for (int k = 0; k < N; k++) {
                 int i = index(line, k, dx, dy);
-                if (tile[i] != 0)
+                if (tile[i] != 0) {
+                    from[count] = i;
                     cells[count++] = tile[i];
+                }
             }
             int[] out = new int[N];
             int o = 0;
             for (int k = 0; k < count; k++) {
+                int to = index(line, o, dx, dy);
+                slides.add(new int[] { from[k], to, cells[k] });
                 if (k + 1 < count && cells[k] == cells[k + 1]) {
                     out[o++] = cells[k] * 2;
                     score += cells[k] * 2;
                     if (cells[k] * 2 == 2048)
                         twentyWon = true;
+                    slides.add(new int[] { from[k + 1], to, cells[k + 1] });
+                    mergedAt[to] = age + SLIDE;
                     k++;
                 } else
                     out[o++] = cells[k];
@@ -141,7 +161,10 @@ final class PuzzleHallWindow extends DesktopWindow {
             }
         }
         if (moved) {
+            slideAt = age;
+            spawnDelay = SLIDE + 1;
             spawn();
+            spawnDelay = 0;
             if (!anyMove()) {
                 twentyOver = true;
                 sendTwenty();
@@ -212,31 +235,53 @@ final class PuzzleHallWindow extends DesktopWindow {
         cell = Math.max(6, Math.min(16, Math.min(FW / w, FH / h)));
         undo.clear();
         roomDone = false;
+        ppx = px;
+        ppy = py;
+        crateFrom = crateTo = -1;
+        moveAt = shakeAt = doneAt = -99;
     }
 
     private void step(int dx, int dy) {
         if (roomDone)
             return;
         int nx = px + dx, ny = py + dy;
-        if (nx < 0 || ny < 0 || nx >= w || ny >= h || wall[ny * w + nx])
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h || wall[ny * w + nx]) {
+            bump(dx, dy);
             return;
+        }
         int n = ny * w + nx;
+        crateFrom = crateTo = -1;
         if (crate[n]) {
             int bx = nx + dx, by = ny + dy;
-            if (bx < 0 || by < 0 || bx >= w || by >= h || wall[by * w + bx] || crate[by * w + bx])
+            if (bx < 0 || by < 0 || bx >= w || by >= h || wall[by * w + bx] || crate[by * w + bx]) {
+                bump(dx, dy);
                 return;
+            }
+            crateFrom = n;
+            crateTo = by * w + bx;
             undo.push(snapshot());
             crate[n] = false;
             crate[by * w + bx] = true;
         } else
             undo.push(snapshot());
+        ppx = px;
+        ppy = py;
+        moveAt = age;
         px = nx;
         py = ny;
         for (int i = 0; i < crate.length; i++)
             if (crate[i] && !goal[i])
                 return;
         roomDone = true;
+        doneAt = age;
         send(ComputerDataPayload.CRATES, room + 1, ctx.computer() == null ? 0 : ctx.computer().cratesBest());
+    }
+
+    /** A blocked step nudges the player towards the obstacle and back. */
+    private void bump(int dx, int dy) {
+        shakeAt = age;
+        shakeDx = dx;
+        shakeDy = dy;
     }
 
     private int[] snapshot() {
@@ -252,8 +297,10 @@ final class PuzzleHallWindow extends DesktopWindow {
         if (undo.isEmpty() || roomDone)
             return;
         int[] s = undo.pop();
-        px = s[0];
-        py = s[1];
+        px = ppx = s[0];
+        py = ppy = s[1];
+        crateFrom = crateTo = -1;
+        moveAt = -99;
         for (int i = 0; i < crate.length; i++)
             crate[i] = s[2 + i] == 1;
     }
@@ -333,8 +380,27 @@ final class PuzzleHallWindow extends DesktopWindow {
         return true;
     }
 
+    /** One 2048 tile with its top-left corner at a fractional window position, scaled about its centre. */
+    private void drawTile(Ui ui, GuiSkin skin, float fx, float fy, int value, float scale) {
+        if (scale <= 0.01f)
+            return;
+        Motion.begin(ui, fx, fy, CELL / 2f, CELL / 2f, scale, scale);
+        ui.fill(1, 1, CELL - 2, CELL - 2, skin.dim());
+        ui.inset(2, 2, CELL - 4, CELL - 4);
+        String s = Integer.toString(value);
+        ui.text((CELL - ui.font().width(s)) / 2, (CELL - 8) / 2, s, shade(skin, value));
+        Motion.end(ui);
+    }
+
     private static int shade(GuiSkin skin, int value) {
         return value <= 8 ? skin.dim() : value <= 128 ? skin.ink() : value <= 1024 ? skin.accent() : skin.warn();
+    }
+
+    private void drawCrate(Ui ui, GuiSkin skin, float cx, float cy, boolean onGoal) {
+        Motion.fill(ui, cx + 2, cy + 2, cell - 4, cell - 4, onGoal ? skin.accent() : skin.ink());
+        Motion.begin(ui, cx, cy, 0, 0, 1f, 1f);
+        ui.inset(4, 4, cell - 8, cell - 8);
+        Motion.end(ui);
     }
 
     @Override
@@ -345,16 +411,23 @@ final class PuzzleHallWindow extends DesktopWindow {
         if (game == 0) {
             int bx = ox + (FW - CELL * N) / 2;
             ui.inset(bx - 1, TOP - 1, CELL * N + 2, CELL * N + 2);
-            for (int i = 0; i < tile.length; i++) {
-                int t = tile[i];
-                if (t == 0)
-                    continue;
-                int cx = bx + i % N * CELL, cy = TOP + i / N * CELL;
-                ui.fill(cx + 1, cy + 1, CELL - 2, CELL - 2, skin.dim());
-                ui.inset(cx + 2, cy + 2, CELL - 4, CELL - 4);
-                String s = Integer.toString(t);
-                ui.text(cx + (CELL - ui.font().width(s)) / 2, cy + (CELL - 8) / 2, s, shade(skin, t));
-            }
+            float now = ui.now(), slide = Motion.prog(now, slideAt, SLIDE);
+            if (slide < 1f) {
+                // every tile of the last move slides from where it was to where it lands; a merging pair meets in one cell
+                float e = Motion.out(slide);
+                for (int[] m : slides)
+                    drawTile(ui, skin, bx + Motion.lerp(m[0] % N, m[1] % N, e) * CELL, TOP + Motion.lerp(m[0] / N, m[1] / N, e) * CELL, m[2], 1f);
+            } else
+                for (int i = 0; i < tile.length; i++) {
+                    if (tile[i] == 0)
+                        continue;
+                    float scale = 1f;
+                    if (now - mergedAt[i] >= 0f && now - mergedAt[i] < 7f)
+                        scale = 1f + 0.18f * Motion.bump(Motion.prog(now, mergedAt[i], 7));
+                    else if (now - bornAt[i] < 6f)
+                        scale = now < bornAt[i] ? 0f : Motion.back(Motion.prog(now, bornAt[i], 6));
+                    drawTile(ui, skin, bx + i % N * CELL, TOP + i / N * CELL, tile[i], scale);
+                }
             ui.text(0, TOP + FH + 2, Component.translatable("gui.feedback.computer.score", score), skin.ink());
             ui.right(width, TOP + FH + 2, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.twentyBest()).getString(), skin.dim());
             Component hint = twentyOver ? Component.translatable("gui.feedback.computer.game_over") : twentyWon ? Component.translatable("gui.feedback.computer.twenty_won") : null;
@@ -376,12 +449,18 @@ final class PuzzleHallWindow extends DesktopWindow {
                     continue;
                 if (goal[i])
                     ui.fill(cx + cell / 2 - 1, cy + cell / 2 - 1, 3, 3, skin.accent());
-                if (crate[i]) {
-                    ui.fill(cx + 2, cy + 2, cell - 4, cell - 4, goal[i] ? skin.accent() : skin.ink());
-                    ui.inset(cx + 4, cy + 4, cell - 8, cell - 8);
-                }
+                if (crate[i] && !(i == crateTo && Motion.prog(ui.now(), moveAt, 3) < 1f))
+                    drawCrate(ui, skin, cx, cy, goal[i]);
             }
-        ui.fill(bx + px * cell + 3, by + py * cell + 3, cell - 6, cell - 6, skin.warn());
+        float now = ui.now(), e = Motion.out(Motion.prog(now, moveAt, 3));
+        if (crateTo >= 0 && e < 1f)
+            drawCrate(ui, skin, bx + Motion.lerp(crateFrom % w, crateTo % w, e) * cell, by + Motion.lerp(crateFrom / w, crateTo / w, e) * cell, goal[crateTo]);
+        // a blocked step nudges the player at the wall and back
+        float nudge = 2f * Motion.bump(Motion.prog(now, shakeAt, 5));
+        float pdx = Motion.lerp(ppx, px, e) * cell + shakeDx * nudge, pdy = Motion.lerp(ppy, py, e) * cell + shakeDy * nudge;
+        // finishing a room swells the player once
+        float swell = 2f * Motion.bump(Motion.prog(now, doneAt, 10));
+        Motion.fill(ui, bx + pdx + 3 - swell, by + pdy + 3 - swell, cell - 6 + 2 * swell, cell - 6 + 2 * swell, skin.warn());
         ui.text(0, TOP + FH + 2, Component.translatable("gui.feedback.computer.room", room + 1, ROOMS.length), skin.ink());
         ui.right(width, TOP + FH + 2, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.cratesBest()).getString(), skin.dim());
         Component hint = roomDone ? Component.translatable(room + 1 == ROOMS.length ? "gui.feedback.computer.cleared" : "gui.feedback.computer.room_done") : null;

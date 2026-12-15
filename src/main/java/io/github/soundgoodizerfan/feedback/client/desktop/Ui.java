@@ -43,6 +43,17 @@ public final class Ui {
         this.h = h;
     }
 
+    private float now;
+
+    /** The window's age in ticks plus the partial tick: a clock that runs smoothly between game ticks, for motion. */
+    public float now() {
+        return now;
+    }
+
+    void now(float now) {
+        this.now = now;
+    }
+
     /** The content's size. */
     public int w() {
         return w;
