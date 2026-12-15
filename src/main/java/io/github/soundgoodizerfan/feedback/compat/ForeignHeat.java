@@ -93,6 +93,20 @@ public final class ForeignHeat {
         HeatSource.radiate((T) self);
     }
 
+    /**
+     * A foreign block entity that keeps a temperature of its own and is stepped from the mod's static tick: {@code after} is false at the head
+     * of the tick (the temperature moves) and true at its tail (the work the temperature allows is let stand).
+     */
+    public interface Stepped {
+        void feedbackStep(boolean after);
+    }
+
+    /** Step {@code self} if it keeps a temperature; for a static foreign tick injected with a coerced block entity. */
+    public static void step(Object self, boolean after) {
+        if (self instanceof Stepped s)
+            s.feedbackStep(after);
+    }
+
     /** Debug line for a hook's first use, so the log shows the mixin took. */
     public static void took(String hook) {
         if (SEEN.add(hook))

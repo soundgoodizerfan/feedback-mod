@@ -56,4 +56,27 @@ public final class ForeignHeatTuning {
 
     /** Placeholder (invented). How far below the room a running Legendary Survival Overhaul Cooler holds, in Tu. */
     public static final float LSO_COOLER_DROP_TU = 30f;
+
+    /** Placeholder (invented). Where water freezes: the melting point of the water material, in Tu. Aether freezing recipes freeze water and lava. */
+    public static final Tu FREEZES_TU = new Tu(0f);
+
+    /**
+     * Placeholder (invented). An Aether Freezer burning icestone chills towards {@link #FREEZER_COLD_TU} by {@link #FREEZER_CHILL} a tick and
+     * warms to the room by {@link #FREEZER_WARM} a tick when out; it freezes nothing while warmer than {@link #FREEZES_TU}.
+     */
+    public static final Tu FREEZER_COLD_TU = new Tu(-30f);
+    public static final float FREEZER_CHILL = 0.01f;
+    public static final float FREEZER_WARM = 0.004f;
+
+    /** Placeholder (invented). The cold an Aether icestone block holds, always: it freezes the blocks round it only while that is under {@link #FREEZES_TU}. */
+    public static final Tu ICESTONE_TU = new Tu(-10f);
+
+    /**
+     * Placeholder (invented). An Aether Incubator burning its torch warms towards {@link #INCUBATOR_TU} by {@link #INCUBATOR_RISE} a tick and
+     * cools to the room by {@link #INCUBATOR_FALL}; an egg makes no progress under {@link #INCUBATOR_MIN_TU}.
+     */
+    public static final Tu INCUBATOR_TU = new Tu(38f);
+    public static final Tu INCUBATOR_MIN_TU = new Tu(34f);
+    public static final float INCUBATOR_RISE = 0.01f;
+    public static final float INCUBATOR_FALL = 0.003f;
 }
