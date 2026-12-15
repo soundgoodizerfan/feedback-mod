@@ -226,7 +226,32 @@ public class ModularCaster extends GunItem {
         return vessel.get().getContainer();
     }
 
-    /** Right-click the caster in a slot with a fluid item on the cursor. */
+    /**
+     * A caster on a suit mount with an empty tank takes fluid from the first fluid item (bucket, tank) carried in {@code inventory}, as a
+     * firearm on a mount loads loose rounds; the emptied vessel stays where it was. True if any moved.
+     */
+    public static boolean topUp(net.minecraft.world.Container inventory, ItemStack caster) {
+        if (!content(caster).isEmpty())
+            return false;
+        var tank = FluidUtil.getFluidHandler(caster);
+        if (tank.isEmpty())
+            return false;
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack other = inventory.getItem(i);
+            if (other.isEmpty() || other.getCount() != 1 || other.getItem() instanceof ModularCaster)
+                continue;
+            var vessel = FluidUtil.getFluidHandler(other);
+            if (vessel.isEmpty())
+                continue;
+            if (!FluidUtil.tryFluidTransfer(tank.get(), vessel.get(), capacity(caster), true).isEmpty()) {
+                inventory.setItem(i, vessel.get().getContainer());
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Right-click a fluid item in a slot with the caster on the cursor. */
     @Override
     public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, net.minecraft.world.inventory.Slot slot,
                                             net.minecraft.world.inventory.ClickAction action, net.minecraft.world.entity.player.Player player,
