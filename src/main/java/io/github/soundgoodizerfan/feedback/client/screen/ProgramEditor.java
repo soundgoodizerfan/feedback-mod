@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.screen;
 
-import io.github.soundgoodizerfan.feedback.client.desktop.ProgramNodePane;
+import io.github.soundgoodizerfan.feedback.client.desktop.BlockPane;
 import io.github.soundgoodizerfan.feedback.client.desktop.ProgramTextPane;
 import io.github.soundgoodizerfan.feedback.client.desktop.Ui;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
@@ -44,9 +44,9 @@ public final class ProgramEditor {
     private final GuiSkin skin;
     private final Ui ui = new Ui(Minecraft.getInstance().font);
     private final ProgramTextPane pane = new ProgramTextPane(BAR + 4);
-    /** The node view of the same text (spec §8); its edits write straight into the text pane. */
-    private final ProgramNodePane nodes;
-    private boolean nodeView;
+    /** The block view of the same text (read only for now): the text pane stays the source. */
+    private final BlockPane blocks;
+    private boolean blockView;
     private int x, y, w, h;
     private Component status = Component.empty();
     private long statusUntil;
@@ -58,7 +58,7 @@ public final class ProgramEditor {
     public ProgramEditor(Source src, GuiSkin skin) {
         this.src = src;
         this.skin = skin;
-        nodes = new ProgramNodePane(skin, text -> pane.replace(0, pane.text().length(), text));
+        blocks = new BlockPane(skin);
     }
 
     public void build() {
@@ -113,20 +113,18 @@ public final class ProgramEditor {
     }
 
     private boolean unsent() {
-        return (pane.dirty() || nodes.layoutDirty()) && !readOnly();
+        return pane.dirty() && !readOnly();
     }
 
-    /** The card positions to keep: the node view's if it has been open, else the Programmer's. */
+    /** The stored layout string, passed through untouched: the block view lays itself out. */
     private String layout() {
-        String own = nodes.layout();
         ProgrammerBlockEntity p = src.programmer();
-        return own != null ? own : p != null ? p.layout() : "";
+        return p != null ? p.layout() : "";
     }
 
     private void send(boolean print) {
         PacketDistributor.sendToServer(new ProgrammerCommitPayload(src.pos(), pane.text(), layout(), print));
         pane.saved();
-        nodes.saved();
         shown = pane.text();
     }
 
@@ -140,7 +138,7 @@ public final class ProgramEditor {
             }
             case "erase" -> PacketDistributor.sendToServer(new ProgrammerActionPayload(src.pos(), ProgrammerActionPayload.ERASE, ""));
             case "save_function" -> PacketDistributor.sendToServer(new ProgrammerActionPayload(src.pos(), ProgrammerActionPayload.SAVE_FUNCTION, pane.text()));
-            case "nodes", "text" -> nodeView = !nodeView;
+            case "blocks", "text" -> blockView = !blockView;
             default -> {
             }
         }
@@ -154,7 +152,7 @@ public final class ProgramEditor {
         if (readOnly() && src.medium().is(FTags.SOFT_CARDS))
             out.add("erase");
         out.add("save_function");
-        out.add(nodeView ? "text" : "nodes");
+        out.add(blockView ? "text" : "blocks");
         return out;
     }
 
@@ -176,10 +174,10 @@ public final class ProgramEditor {
             ui.wrapped(4, BAR + 8, w - 8, Component.translatable("gui.feedback.feedtape.empty"), skin.dim());
             return;
         }
-        if (nodeView) {
-            nodes.viewport(x, y + BAR + 4, w, h - BAR - 4);
-            nodes.load(pane.text(), src.programmer().layout(), readOnly());
-            nodes.render(g, mx, my);
+        if (blockView) {
+            blocks.viewport(x, y + BAR + 4, w, h - BAR - 4);
+            blocks.load(pane.text());
+            blocks.render(g, mx, my);
         } else
             pane.render(ui, mx - x, my - y);
     }
@@ -197,39 +195,39 @@ public final class ProgramEditor {
             }
             return true;
         }
-        if (nodeView)
-            return nodes.mouseClicked(mx, my, button);
+        if (blockView)
+            return blocks.mouseClicked(mx, my, button);
         return pane.mouseClicked(lx, ly);
     }
 
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
-        return nodeView && nodes.mouseDragged(mx, my);
+        return blockView && blocks.mouseDragged(mx, my);
     }
 
     public boolean mouseReleased(double mx, double my, int button) {
-        return nodeView && nodes.mouseReleased(mx, my, button);
+        return blockView && blocks.mouseReleased(mx, my, button);
     }
 
     public boolean mouseScrolled(double mx, double my, double wheel) {
-        if (nodeView)
-            return nodes.mouseScrolled(mx, my, wheel);
+        if (blockView)
+            return blocks.mouseScrolled(mx, my, wheel);
         return pane.mouseScrolled(wheel);
     }
 
     /** The text pane takes every key; the node view only while a box on it is being typed into. */
     public boolean typing() {
-        return !nodeView || nodes.typing();
+        return !blockView || blocks.typing();
     }
 
     public boolean keyPressed(int key, int scan, int modifiers) {
-        if (nodeView)
-            return nodes.keyPressed(key, scan, modifiers) || nodes.typing();
+        if (blockView)
+            return blocks.keyPressed(key, scan, modifiers) || blocks.typing();
         return pane.keyPressed(key, scan, modifiers);
     }
 
     public boolean charTyped(char c, int modifiers) {
-        if (nodeView)
-            return nodes.charTyped(c) || nodes.typing();
+        if (blockView)
+            return blocks.charTyped(c) || blocks.typing();
         return pane.charTyped(c);
     }
 }
