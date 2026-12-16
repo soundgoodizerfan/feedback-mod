@@ -47,6 +47,9 @@ public class DriveShaftRenderer implements BlockEntityRenderer<DriveJointBlockEn
         blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer), joint.getBlockState(), model, 1f, 1f, 1f, light, overlay,
                 net.neoforged.neoforge.client.model.data.ModelData.EMPTY, layer);
         pose.popPose();
+        // A joint hosted in a finespace voxel has its rod drawn by the cell, in the cell's own space.
+        if (joint.isFine())
+            return;
         Vector3d positive = new Vector3d(Math.abs(joint.facing().getStepX()), Math.abs(joint.facing().getStepY()), Math.abs(joint.facing().getStepZ()));
         draw(joint.end(), HALF, positive, joint.getVisualAngle(partialTick), partialTick, pose, buffers, light, overlay);
     }

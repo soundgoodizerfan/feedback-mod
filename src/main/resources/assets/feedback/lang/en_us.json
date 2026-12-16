@@ -330,7 +330,6 @@
   "key.feedback.physics_wand_rotate": "Physics Wand: Rotate",
   "message.feedback.spring.first": "First end picked: use the spring on another mount",
   "message.feedback.spring.fitted": "Spring fitted",
-  "message.feedback.spring.taken": "That mount already holds a spring",
   "message.feedback.spring.too_far": "Mounts too far apart (8 blocks at most)",
   "message.feedback.drive_shaft.first": "First joint picked: use the rod on another joint",
   "message.feedback.drive_shaft.fitted": "Drive shaft fitted",

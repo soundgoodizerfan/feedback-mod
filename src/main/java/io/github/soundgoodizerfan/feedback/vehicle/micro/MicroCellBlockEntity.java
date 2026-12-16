@@ -992,10 +992,6 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         if (!cell.springEnds.isEmpty())
             for (var e : cell.springEnds.int2ObjectEntrySet()) {
                 e.getValue().tick();
-                // A drive shaft's rod (not a coil spring) carries rotation between the two voxels.
-                if (level instanceof net.minecraft.server.level.ServerLevel server && !e.getValue().spring().isEmpty()
-                        && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity.rodMetal(e.getValue().spring()) != null)
-                    io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.tickMicro(server, cell, e.getIntKey(), e.getValue());
             }
         if (level instanceof ServerLevel hostedIn && cell.hasHosted())
             cell.tickHosted(hostedIn);
