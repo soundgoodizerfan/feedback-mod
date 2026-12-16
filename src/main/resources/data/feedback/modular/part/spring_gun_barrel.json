@@ -50,7 +50,8 @@
       "max": 15,
       "unit": "mm",
       "default": 9,
-      "step": 1
+      "step": 1,
+      "table": "calibre"
     },
     "length": {
       "min": 0.1,
@@ -59,12 +60,6 @@
       "default": 0.3,
       "step": 0.01,
       "scales": true
-    }
-  },
-  "quantities": {
-    "burst_pressure": {
-      "curve": "fn",
-      "fn": "barrel_rating"
     }
   }
 }

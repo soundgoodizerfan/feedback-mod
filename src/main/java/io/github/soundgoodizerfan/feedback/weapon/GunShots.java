@@ -59,6 +59,11 @@ public final class GunShots {
 
     private static int NEXT_ID = 1;
 
+    /** Air drag of a bullet of {@code massMu} against the reference bullet's: heavier sheds less speed (sectional density goes as mass to the third). */
+    public static float massDrag(float massMu) {
+        return Mth.clamp((float) Math.cbrt(GunTuning.GUN_DRAG_REF_MASS_MU / Math.max(1e-6f, massMu)), GunTuning.GUN_DRAG_MASS_MIN, GunTuning.GUN_DRAG_MASS_MAX);
+    }
+
     private static final class Shot {
         final LivingEntity shooter;
         Vec3 pos;
@@ -84,6 +89,8 @@ public final class GunShots {
         /** Momentum of the round and gas at the muzzle, kg m/s: what Muzzle Stagger reads. */
         final float impulse;
         int bounces;
+        /** Air drag against a reference bullet's: a heavier bullet of the same shape sheds less speed (sectional density goes as mass to the third). */
+        final float massDrag;
         /** A polymer projectile: a rubber round (see {@link RubberRounds}). */
         boolean rubber;
         /** The gun it came from, so its traits hear where the round lands. */
@@ -123,6 +130,7 @@ public final class GunShots {
             this.muzzleSpeed = figures.muzzleSpeed();
             this.muzzleEnergy = figures.muzzleEnergy();
             this.massMu = figures.projectileMass().value();
+            this.massDrag = massDrag(massMu);
             this.impulse = figures.impulse();
         }
 
@@ -403,7 +411,7 @@ public final class GunShots {
         if (base.isEmpty() || load.isEmpty())
             return false;
         float heat = GunCondition.heatFraction(gun, level, load.get().ignitionTu());
-        GunFigures figures = base.get().aged(GunCondition.condition(gun), GunFu.bloomHeat(shooter, heat));
+        GunFigures figures = GunCondition.hooped(base.get(), gun, level).aged(GunCondition.condition(gun), GunFu.bloomHeat(shooter, heat));
         // Traits that read the shooter's hands and the dual-wield rule are a player's; a mob fires the bake as it stands.
         if (shooter instanceof Player player) {
             figures = GunFu.rolled(player, ModularTraits.gunAimed(player, gun, figures));
@@ -1067,7 +1075,9 @@ public final class GunShots {
 
     /**
      * The share of a hit that goes through armour: none from a bullet no harder than the armour,
-     * and the rest by how much harder it is (spec 3.5, the author's first cut for entities).
+     * and the rest by how much harder it is (spec 3.5, the author's first cut for entities). The hardness
+     * read is the bullet's times its momentum over the reference's ({@link GunTuning#GUN_PIERCE_REF_MOMENTUM}),
+     * so of two bullets as hard a heavier one goes through more.
      * Pure, so a test and the step agree.
      */
     public static float pierce(float bulletHardness, float armourHardness) {
@@ -1461,7 +1471,7 @@ public final class GunShots {
                 // A bullet harder than the armour goes through a share of it, as its own damage that
                 // armour does not reduce; the rest meets the armour as any hit does.
                 float through = target instanceof net.minecraft.world.entity.LivingEntity living
-                        ? pierce(s.hardness, armourHardness(living)) : 0f;
+                        ? pierce(s.hardness * s.momentum() / GunTuning.GUN_PIERCE_REF_MOMENTUM, armourHardness(living)) : 0f;
                 if (through > 0) {
                     target.hurt(io.github.soundgoodizerfan.feedback.core.hazard.Hazards.source(level, BULLET_PIERCE, s.shooter), damage * through);
                     target.invulnerableTime = 0;
@@ -1552,7 +1562,7 @@ public final class GunShots {
         // The streak is drawn by the clients from the shot's tracer message; no particles here.
         // Still flying: drag in the medium it ends the tick in, then gravity.
         boolean inFluid = !level.getFluidState(BlockPos.containing(to)).isEmpty();
-        float drag = inFluid && !s.keepsSpeedWet ? GunTuning.GUN_FLUID_DRAG_PER_TICK : GunTuning.GUN_DRAG_PER_TICK * s.flight.drag();
+        float drag = inFluid && !s.keepsSpeedWet ? GunTuning.GUN_FLUID_DRAG_PER_TICK : GunTuning.GUN_DRAG_PER_TICK * s.flight.drag() * s.massDrag;
         s.velocity = s.velocity.scale(1 - drag).add(0, -GunTuning.GUN_GRAVITY_PER_TICK, 0);
         whiz(level, s, from, to);
         s.pos = to;

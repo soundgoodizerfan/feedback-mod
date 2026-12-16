@@ -55,7 +55,7 @@ import java.util.Optional;
 public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight sight, Parts parts,
                       GunLayout layout, Map<ResourceLocation, ResourceLocation> fittings, List<ModularTraits.Active> traits, Hand hand) {
 
-    public static final int MIN_BORE_MM = 5, MAX_BORE_MM = 20;
+    public static final int MIN_BORE_MM = Calibres.MIN, MAX_BORE_MM = Calibres.MAX;
 
     /** The sockets of the gun type ({@code modular/type/gun.json}). The action socket holds a slide or a bolt, the feed socket a cylinder, tube, belt or box. */
     private static final String BARREL = "barrel", SECOND = "second_barrel", RECEIVER = "receiver", ACTION = "action", TRIGGER = "trigger",
@@ -519,7 +519,16 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
      * The parts off the barrel: what they weigh, how well the grip holds the hand, and how hard the
      * fitted sleeves drag a bullet that couples to them ({@link #eddyOf}, summed).
      */
-    private record Frame(float mu, float gripFriction, float eddy, float receiverRating, java.util.List<FittingPhysics> fits, float flex, float actionMass, float feedDrag) {
+    private record Frame(float mu, float gripFriction, float eddy, float breechRating, java.util.List<FittingPhysics> fits, float flex, float actionMass, float feedDrag) {
+    }
+
+    /**
+     * What holds the breech (a slide that carries it, else the receiver) rates the chamber at its yield per St, less as the bore's area grows past the
+     * reference's: the pressure acts on that area. A holder with no yield (a polymer frame) takes none of it.
+     */
+    private float breechRating(Material holder, float perSt) {
+        float area = (GunTuning.GUN_CHARGE_REF_BORE_MM / boreMmReal()) * (GunTuning.GUN_CHARGE_REF_BORE_MM / boreMmReal());
+        return holder.mechanical().yieldStrength().map(y -> y.value() * perSt * area).orElse(Float.MAX_VALUE);
     }
 
     /** A grip's friction; one never measured holds like the reference. */
@@ -552,7 +561,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
             eddy += fp.eddy();
         }
         return Optional.of(new Frame(mu, gripFriction(grip) * parts.hold(), eddy,
-                parts.slid() ? Float.MAX_VALUE : receiver.mechanical().yieldStrength().map(y -> y.value() * GunTuning.GUN_RECEIVER_RATING_PER_ST).orElse(Float.MAX_VALUE), fits,
+                breechRating(parts.slid() ? slide : receiver, parts.slid() ? GunTuning.GUN_SLIDE_RATING_PER_ST : GunTuning.GUN_RECEIVER_RATING_PER_ST), fits,
                 (1f + GunTuning.GUN_TRIGGER_FLEX_SPREAD * (1f - HandlingPhysics.rigidity(trigger))) * (1f + GunTuning.GUN_FRAME_FLEX_SPREAD * (1f - HandlingPhysics.rigidity(receiver))),
                 slide.density().muPerMb() / GunTuning.GUN_ACTION_REF_DENSITY,
                 // rounds slide up the feed: a rough way drags the cycle, a smooth one frees it
@@ -646,14 +655,15 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
 
     /** @param loose how much wider the bore is than the round, in mm; negative is a squeeze. */
     private Optional<GunFigures> bake(Material m, Frame frame, Cartridge.Slug projectile, Load load, float loose) {
-        if (!buildable(m) || projectile.density() <= 0)
+        // a barrel with no wall (or a negative one) holds nothing
+        if (!buildable(m) || projectile.density() <= 0 || barrel.wallMm() <= 0f)
             return Optional.empty();
         double boreM = boreMmReal() / 1000.0, barrelM = barrel.lengthM();
         double area = Math.PI / 4 * boreM * boreM;
 
         // The barrel's metal and wall set the rating; where the receiver holds the breech (no slide to carry it),
         // a weak receiver is the weak link.
-        float rating = Math.min(m.mechanical().yieldStrength().get().value() * barrel.wallMm() / (boreMmReal() / 2f), frame.receiverRating());
+        float rating = Math.min(m.mechanical().yieldStrength().get().value() * barrel.wallMm() / (boreMmReal() / 2f), frame.breechRating());
         // A round squeezed into too tight a bore makes more pressure; one rattling in too loose a
         // bore leaks it past (below). Precision is never a gate: a sloppy barrel is a worse gun.
         float peak = load.peakPressure() * (1 + Math.max(0, -loose) * GunTuning.GUN_BORE_SQUEEZE_PER_MM);
@@ -680,6 +690,9 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         double roundM = (boreMmReal() - loose) / 1000.0;
         double bulletMb = Math.PI / 4 * roundM * roundM * (roundM * GunTuning.GUN_PROJECTILE_LENGTH_PER_BORE) * 1000;
         float bulletMu = (float) (bulletMb * projectile.density());
+        // The powder is a mass too: its gas shares the push, so a heavier bullet takes more of the work (a Lagrange gas share), and it leaves behind the bullet.
+        float chargeMu = load.charge() * GunTuning.GUN_CHARGE_MU;
+        work *= bulletMu / (bulletMu + GunTuning.GUN_GAS_LAGRANGE * chargeMu);
         float exitMs = (float) Math.sqrt(2 * work / bulletMu);
         // An eddy sleeve drags the bullet after it has left the barrel, so the recoil is the exit
         // speed's and the muzzle figures are the slowed one's: a bullet that does not couple to the
@@ -690,8 +703,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         float speedMs = exitMs * (float) Math.sqrt(1 - drained);
 
         // A brake throws the gas sideways: most of its share of the recoil is gone.
-        float gas = GunTuning.GUN_GAS_IMPULSE_FRACTION * (1 - fx.gasCut());
-        float impulse = bulletMu * exitMs * (1 + gas);
+        float impulse = (bulletMu + chargeMu * GunTuning.GUN_GAS_SPEED * (1 - fx.gasCut())) * exitMs;
 
         // Barrel tube in its metal, the rest in theirs.
         float gunMu = tubeMu(new BarrelGeometry(boreMmReal(), boreMmReal() + 2 * barrel.wallMm(), (float) barrelM), m) + frame.mu();

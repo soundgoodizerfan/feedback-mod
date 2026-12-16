@@ -92,15 +92,16 @@ public final class ModularBake {
     }
 
     /**
-     * How much of its competence a piece made whole keeps against cracking: a material tougher than
-     * a fifth of its hardness keeps all of it, a brittle one (diamond, quartz) keeps the square of
-     * what it has. A whole-diamond blade is therefore possible, bites well and shatters in use --
+     * How much of its competence a piece made whole keeps against cracking, a smooth curve of its
+     * toughness against its hardness: {@code 1 - exp(-(t / h / FRACTURE_SCALE)^2)}. A tough metal keeps
+     * practically all of it, a brittle one (diamond, quartz, cast iron) keeps a fraction, and one near
+     * the line pays a little instead of falling off a cliff. A whole-diamond blade is therefore possible, bites well and shatters in use --
      * bad, never forbidden (philosophy 8); a diamond set in tougher metal ({@link #zone}) is not
      * whole, so does not pay it.
      */
     static float fracture(Material m) {
-        float r = Math.min(1f, toughness(m) / (m.hardness().value() * ModularTuning.FRACTURE_RATIO));
-        return r * r;
+        float r = toughness(m) / (m.hardness().value() * ModularTuning.FRACTURE_SCALE);
+        return 1f - (float) Math.exp(-r * r);
     }
 
     /**
@@ -151,7 +152,7 @@ public final class ModularBake {
      * (zinc) never does.
      */
     public static float coatChipStrain(Material m) {
-        return fracture(m) >= 1f ? Float.MAX_VALUE : toughness(m) * ModularTuning.CHIP_SLACK;
+        return toughness(m) >= m.hardness().value() * ModularTuning.FRACTURE_RATIO ? Float.MAX_VALUE : toughness(m) * ModularTuning.CHIP_SLACK;
     }
 
     public static float bite(float competence, Edge edge) {
