@@ -77,7 +77,7 @@ public interface HeatSource {
         float best = 0f, power = 1f;
         for (int i = 0; i < REACH; i++) {
             HeatSource source = reaching(level, pos, voxel, i);
-            if (source == null || !source.heats(level, pos))
+            if (source == null || !source.heats(level, addr(pos, voxel)))
                 continue;
             float reached = shareAt(source, i) * (source.getFireTu().value() - ambient);
             if (reached > best) {
@@ -99,10 +99,10 @@ public interface HeatSource {
     }
 
     /**
-     * Whether this source heats what stands at {@code target}. True by default; an induction source says no unless the receiver is
+     * Whether this source heats what stands at {@code target} (a block, or a voxel of a finespace cell). True by default; an induction source says no unless the receiver is
      * the kind of thing a field can heat (a metal charge, magnetic cookware). {@link #at} and {@link #spanAt} skip a source that says no.
      */
-    default boolean heats(Level level, BlockPos target) {
+    default boolean heats(Level level, io.github.soundgoodizerfan.feedback.core.port.PortAddress target) {
         return true;
     }
 
@@ -129,10 +129,19 @@ public interface HeatSource {
 
     Direction[] DIRS = Direction.values();
 
-    /** The voxel of a finespace cell that {@code receiver} is hosted in, or -1 for a machine that is a whole block. */
-    private static int voxelOf(Level level, BlockEntity receiver) {
-        return level.getBlockEntity(receiver.getBlockPos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell
+    /** Where {@code receiver} stands: its voxel of the finespace cell it is hosted in, or the whole block. The one place a receiver becomes an address. */
+    private static io.github.soundgoodizerfan.feedback.core.port.PortAddress addressOf(Level level, BlockEntity receiver) {
+        int voxel = level.getBlockEntity(receiver.getBlockPos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell
                 ? cell.voxelOf(receiver) : -1;
+        return new io.github.soundgoodizerfan.feedback.core.port.PortAddress(receiver.getBlockPos(), voxel < 0 ? io.github.soundgoodizerfan.feedback.core.port.PortAddress.WHOLE : voxel);
+    }
+
+    private static int voxelOf(Level level, BlockEntity receiver) {
+        return addressOf(level, receiver).voxel();
+    }
+
+    private static io.github.soundgoodizerfan.feedback.core.port.PortAddress addr(BlockPos pos, int voxel) {
+        return new io.github.soundgoodizerfan.feedback.core.port.PortAddress(pos, voxel < 0 ? io.github.soundgoodizerfan.feedback.core.port.PortAddress.WHOLE : voxel);
     }
 
     /**
@@ -329,7 +338,7 @@ public interface HeatSource {
         // A source hosted in a finespace cell stands at a voxel, not at the cell's block: what it reaches is the space round that voxel, so a
         // step that stays inside the cell reaches no block at all (the voxel beside it is the cell's own, which reads the source through
         // sourceNextTo), and a step that leaves it lands on the block the voxel's face looks out on.
-        int voxel = hostedVoxel(level, self);
+        int voxel = voxelOf(level, self);
         reach(level, self, shifted(at, voxel, face, null), 1f, ambient, fire, scorch);
         float side = self.sideShare();
         if (side > 0f)
@@ -340,12 +349,6 @@ public interface HeatSource {
                 }
         if (self.backShare() > 0f)
             reach(level, self, shifted(at, voxel, face.getOpposite(), null), self.backShare(), ambient, fire, scorch);
-    }
-
-    /** The voxel of the finespace cell at {@code self}'s position that {@code self} is hosted in, or -1 when it is a whole block. */
-    private static int hostedVoxel(Level level, BlockEntity self) {
-        return level.getBlockEntity(self.getBlockPos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell
-                ? cell.voxelOf(self) : -1;
     }
 
     /**
@@ -371,7 +374,7 @@ public interface HeatSource {
         if (target == null)
             return;
         float tu = ambient + share * (fire - ambient);
-        if (tu <= ThermalTuning.WARM_TU.value() || !source.heats(level, target))
+        if (tu <= ThermalTuning.WARM_TU.value() || !source.heats(level, addr(target, -1)))
             return;
         BlockEntity be = level.getBlockEntity(target);
         if (be != null && !(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) != null) && !be.getBlockState().is(FTags.NO_HEAT_PUSH)) {
@@ -428,7 +431,7 @@ public interface HeatSource {
             if (source == null)
                 continue;
             float share = shareAt(source, i);
-            if (share <= 0f || !source.heats(level, pos))
+            if (share <= 0f || !source.heats(level, addr(pos, voxel)))
                 continue;
             FireSpan span = source.catchUp(gap).clampedTo(gap);
             if (span.litTicks() <= 0L)
@@ -471,7 +474,7 @@ public interface HeatSource {
                 continue;
             float share = shareAt(source, i);
             float fire = source.getFireTu().value();
-            if (share <= 0f || fire >= ambient.value() || !source.heats(level, pos))
+            if (share <= 0f || fire >= ambient.value() || !source.heats(level, addr(pos, voxel)))
                 continue;
             best = Math.min(best, ambient.value() + share * (fire - ambient.value()));
         }
@@ -513,7 +516,7 @@ public interface HeatSource {
             if (source == null)
                 continue;
             float share = shareAt(source, i);
-            if (share <= 0f || !source.heats(level, pos))
+            if (share <= 0f || !source.heats(level, addr(pos, voxel)))
                 continue;
             float fire = source.getFireTu().value();
             if (fire <= ambient.value())
