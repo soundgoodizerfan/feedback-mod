@@ -1107,24 +1107,6 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         }
     }
 
-    /**
-     * Rim strain, as {@code ShaftBlockEntity} has it: past the rim speed a flywheel's condition falls, to the
-     * floor and never to a burst. A voxel's rim is a quarter of the radius, so it holds {@link #N} times the speed.
-     */
-    public void strainFlywheel(MicroRotor rotor) {
-        Float rim = io.github.soundgoodizerfan.feedback.machine.shaft.RimStrain.castIronRimRpm();
-        if (rim == null)
-            return;
-        float worn = io.github.soundgoodizerfan.feedback.machine.shaft.RimStrain.worn(rotor.condition(), rotor.liveRpm(), rim * N, 1f);
-        if (worn != rotor.condition()) {
-            rotor.setCondition(worn);
-            // The run weighs less now: tell it, or its inertia is stale until it is next rebuilt.
-            if (rotor.getNetwork() != null)
-                rotor.getNetwork().recalculate();
-            setChanged();
-        }
-    }
-
     /** A rotor's speed moved or its run was rebuilt: the clients hear the cell again. */
     void syncSpin() {
         setChanged();
