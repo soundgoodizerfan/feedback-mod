@@ -201,8 +201,7 @@ public class WellheadBlockEntity extends RotationNode implements PressureHolder 
         lifting = on;
         if (Math.abs(su - liftSu) >= 0.5f) {
             liftSu = su;
-            if (network != null)
-                network.recalculate();
+            loadChanged();
         }
     }
 

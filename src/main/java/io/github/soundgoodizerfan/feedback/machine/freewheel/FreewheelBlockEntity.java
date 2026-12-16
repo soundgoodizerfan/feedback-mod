@@ -30,6 +30,6 @@ public class FreewheelBlockEntity extends RotationNode {
 
     public void tickServer() {
         if (level != null && !level.isClientSide)
-            FreewheelBlock.step(level, this, getBlockState());
+            FreewheelBlock.step(level, rotationPort(), getBlockState());
     }
 }

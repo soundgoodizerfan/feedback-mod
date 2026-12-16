@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.machine.differential;
 import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import io.github.soundgoodizerfan.feedback.core.rotation.MicroRotation;
 import io.github.soundgoodizerfan.feedback.core.rotation.Rotatable;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationMember;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNetwork;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationSplit;
 import io.github.soundgoodizerfan.feedback.core.unit.Drag;
@@ -101,13 +101,13 @@ public class DifferentialBlock extends Block implements EntityBlock, MicroRotati
      * moves the share toward what they ask, and drives them. Returns the share to keep (it is smoothed,
      * so a wheel losing grip hands over its speed over a few ticks rather than at once).
      */
-    public static float step(Level level, RotationMember self, BlockState state, float share) {
+    public static float step(Level level, RotationPort self, BlockState state, float share) {
         RotationNetwork in = self.getNetwork();
         if (in == null)
             return share;
         Direction.Axis axis = state.getValue(OUT);
-        RotationMember a = RotationSplit.across(level, self, Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE));
-        RotationMember b = RotationSplit.across(level, self, Direction.fromAxisAndDirection(axis, Direction.AxisDirection.NEGATIVE));
+        RotationPort a = RotationSplit.across(level, self, Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE));
+        RotationPort b = RotationSplit.across(level, self, Direction.fromAxisAndDirection(axis, Direction.AxisDirection.NEGATIVE));
         if (a == null && b == null)
             return share;
         float la = load(a), lb = load(b);
@@ -122,7 +122,7 @@ public class DifferentialBlock extends Block implements EntityBlock, MicroRotati
             want = Math.max(-MachineTuning.DIFFERENTIAL_SLIP_LIMIT, Math.min(MachineTuning.DIFFERENTIAL_SLIP_LIMIT, want));
         share += (want - share) * MachineTuning.DIFFERENTIAL_SHARE_RATE;
         float rpm = self.getRpm().value();
-        List<RotationMember> outs = new ArrayList<>(2);
+        List<RotationPort> outs = new ArrayList<>(2);
         float[] wants = new float[2];
         if (a != null) {
             wants[outs.size()] = rpm * (1 + share);
@@ -136,7 +136,7 @@ public class DifferentialBlock extends Block implements EntityBlock, MicroRotati
         return share;
     }
 
-    private static float load(@Nullable RotationMember member) {
+    private static float load(@Nullable RotationPort member) {
         return member == null || member.getNetwork() == null ? 0 : member.getNetwork().getSettledLoadSu().value();
     }
 

@@ -22,7 +22,8 @@ package io.github.soundgoodizerfan.feedback.vehicle.micro;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 import io.github.soundgoodizerfan.feedback.core.rotation.MicroRotation;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationMember;
+import io.github.soundgoodizerfan.feedback.core.rotation.PortAddress;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNetwork;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import io.github.soundgoodizerfan.feedback.core.unit.Drag;
@@ -42,7 +43,7 @@ import org.jetbrains.annotations.Nullable;
  * Speed and angle mirror {@link RotationNode}'s: the network's, scaled by the ratio, on the server;
  * the last synced, extrapolated, on the client.
  */
-public final class MicroRotor implements FineMember {
+public final class MicroRotor implements RotationPort.Host {
 
     private static final Rpm ZERO_RPM = new Rpm(0);
     private static final Su NO_SU = new Su(0);
@@ -50,15 +51,10 @@ public final class MicroRotor implements FineMember {
     private final MicroCellBlockEntity cell;
     private final int index;
     private final BlockState state;
+    private final RotationPort port;
 
-    private float ratio = 1f;
     /** A flywheel voxel's rim condition, 1 down to {@link FTuning#FLYWHEEL_CONDITION_FLOOR}; a strained rim carries less inertia. */
     private float condition = 1f;
-    @Nullable
-    private RotationNetwork network;
-    /** Speed and angle as the client last heard them (and, with no network yet, the server's last). */
-    private float syncedRpm;
-    private float phase;
     /** Client: game time the synced figures are from; MIN_VALUE until first drawn. */
     private long syncTick = Long.MIN_VALUE;
 
@@ -66,19 +62,39 @@ public final class MicroRotor implements FineMember {
         this.cell = cell;
         this.index = index;
         this.state = state;
+        this.port = new RotationPort(this, new RotationPort.Place() {
+            @Override
+            public Level level() {
+                return cell.getLevel();
+            }
+
+            @Override
+            public BlockState state() {
+                return state;
+            }
+
+            @Override
+            public boolean live() {
+                Level level = cell.getLevel();
+                return level != null && !cell.isRemoved() && cell.rotor(index) == MicroRotor.this
+                        && level.getBlockEntity(cell.getBlockPos()) == cell;
+            }
+        }, new PortAddress(cell.getBlockPos(), index));
     }
 
-    @Override
+    /** This voxel's place on a shaft run. */
+    public RotationPort port() {
+        return port;
+    }
+
     public MicroCellBlockEntity cell() {
         return cell;
     }
 
-    @Override
     public int index() {
         return index;
     }
 
-    @Override
     public BlockState state() {
         return state;
     }
@@ -95,25 +111,29 @@ public final class MicroRotor implements FineMember {
         this.condition = condition;
     }
 
-    @Override
-    public float getRatio() {
-        return ratio;
-    }
-
-    @Override
-    public void setRatio(float ratio) {
-        this.ratio = ratio;
-    }
-
     @Nullable
-    @Override
     public RotationNetwork getNetwork() {
-        return network;
+        return port.getNetwork();
     }
 
-    @Override
     public void setNetwork(@Nullable RotationNetwork network) {
-        this.network = network;
+        port.setNetwork(network);
+    }
+
+    public float getRatio() {
+        return port.getRatio();
+    }
+
+    public Rpm getRpm() {
+        return port.getRpm();
+    }
+
+    float liveRpm() {
+        return port.liveRpm();
+    }
+
+    float livePhase() {
+        return port.livePhase();
     }
 
     @Override
@@ -144,79 +164,31 @@ public final class MicroRotor implements FineMember {
                 + (bearing == null ? 0 : bearing.runInertia()));
     }
 
+    /** A rotor shows no ledger readout, so the Su figures need no saving; the cell saves its own speed and angle. */
     @Override
-    public Rpm getRpm() {
-        return new Rpm(liveRpm());
-    }
-
-    float liveRpm() {
-        Level level = cell.getLevel();
-        if (level == null || level.isClientSide || network == null)
-            return syncedRpm;
-        return network.getCurrentRpm().value() * ratio;
-    }
-
-    float livePhase() {
-        Level level = cell.getLevel();
-        if (level == null || level.isClientSide || network == null)
-            return phase;
-        return network.getPhase() * ratio;
-    }
-
-    /** A rotor shows no ledger readout yet, so the Su figures are not kept. */
-    @Override
-    public void onNetworkChanged(Su capacitySu, Su loadSu) {
-    }
-
-    /** As {@link RotationNode#onNetworkSpeedChanged}: sync only once the speed moved a whole RPM. */
-    @Override
-    public void onNetworkSpeedChanged() {
-        float rpm = liveRpm();
-        if (Math.abs(rpm - syncedRpm) >= 1f || (rpm == 0 && syncedRpm != 0))
-            syncSpeedNow();
+    public void setChanged() {
     }
 
     @Override
-    public void syncSpeedNow() {
-        syncedRpm = liveRpm();
-        phase = livePhase();
+    public void sync() {
         cell.syncSpin();
     }
 
     /** Figures from a saved or synced tag; the client restarts its extrapolation from them. */
     void load(float rpm, float phase) {
-        this.syncedRpm = rpm;
-        this.phase = phase;
+        port.hear(rpm, phase);
         this.syncTick = Long.MIN_VALUE;
     }
 
     /**
      * Client: the angle in degrees at {@code partialTick}, extrapolated from the last sync at the
-     * synced speed, with the same figure {@link RotationNode#getVisualAngle(float)} uses.
+     * synced speed, with the same figure {@link io.github.soundgoodizerfan.feedback.core.rotation.RotationNode#getVisualAngle(float)} uses.
      */
     public float angle(long gameTime, float partialTick) {
         if (syncTick == Long.MIN_VALUE)
             syncTick = gameTime;
         // In double: a steady run syncs once and then extrapolates for as long as it turns.
-        return (float) ((phase + (double) syncedRpm * RotationNode.DEGREES_PER_TICK_PER_RPM
+        return (float) ((port.heardPhase() + (double) port.heardRpm() * RotationPort.DEGREES_PER_TICK_PER_RPM
                 * (gameTime - syncTick + partialTick)) % 360.0);
-    }
-
-    @Nullable
-    @Override
-    public Level getLevel() {
-        return cell.getLevel();
-    }
-
-    @Override
-    public BlockPos getBlockPos() {
-        return cell.getBlockPos();
-    }
-
-    @Override
-    public boolean isLive() {
-        Level level = cell.getLevel();
-        return level != null && !cell.isRemoved() && cell.rotor(index) == this
-                && level.getBlockEntity(cell.getBlockPos()) == cell;
     }
 }

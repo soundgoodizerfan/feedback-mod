@@ -77,9 +77,9 @@ public class RotationNetwork {
     public final long id;
 
     /** Nodes that drive the network. Their capacity is read live in {@link #recalculate}, like load. */
-    private final Set<RotationMember> sources = new HashSet<>();
+    private final Set<RotationPort> sources = new HashSet<>();
     /** Every node on the network. */
-    private final Set<RotationMember> members = new HashSet<>();
+    private final Set<RotationPort> members = new HashSet<>();
 
     private float capacitySu;
     /** Demand that does not depend on speed: machines doing work. */
@@ -134,7 +134,7 @@ public class RotationNetwork {
         this.id = id;
     }
 
-    public void add(RotationMember node) {
+    public void add(RotationPort node) {
         if (!members.add(node))
             return;
         if (node.isSource())
@@ -142,7 +142,7 @@ public class RotationNetwork {
         recalculate();
     }
 
-    public void remove(RotationMember node) {
+    public void remove(RotationPort node) {
         if (!members.remove(node))
             return;
         sources.remove(node);
@@ -314,7 +314,7 @@ public class RotationNetwork {
 
     private float sourceTarget() {
         float best = 0;
-        for (RotationMember source : sources) {
+        for (RotationPort source : sources) {
             float r = source.getRatio();
             if (r == 0 || source.getCapacitySu().value() <= 0)
                 continue;
@@ -333,7 +333,7 @@ public class RotationNetwork {
     private void refresh() {
         float best = 0, ratio = 1f;
         if (!jammed) {
-            for (RotationMember source : sources) {
+            for (RotationPort source : sources) {
                 float r = source.getRatio();
                 if (r == 0 || source.getCapacitySu().value() <= 0)
                     continue;
@@ -356,7 +356,7 @@ public class RotationNetwork {
     /** Torque the drivers can add right now: each only pushes while the run turns slower than its own target. */
     private float drivingCapacity() {
         float speed = Math.abs(currentRpm), total = 0;
-        for (RotationMember source : sources) {
+        for (RotationPort source : sources) {
             float r = source.getRatio();
             if (r != 0 && speed < Math.abs(source.getGeneratedRpm().value() / r))
                 total += source.getCapacitySu().value() * Math.abs(r);
@@ -484,7 +484,7 @@ public class RotationNetwork {
 
         // At its target and unpushed, the run is quiet again from the next tick (the early return above): this is the last change.
         boolean settled = currentRpm == effectiveTarget && !pushed;
-        for (RotationMember member : members)
+        for (RotationPort member : members)
             member.onNetworkSpeedChanged(settled);
     }
 
@@ -530,7 +530,7 @@ public class RotationNetwork {
         // Complain at the sources. They are where a person would put their hand to feel a machine
         // labouring, there are far fewer of them than members, and it points at the half of the
         // problem the player can actually do something about.
-        for (RotationMember source : sources) {
+        for (RotationPort source : sources) {
             BlockPos pos = source.getBlockPos();
             server.sendParticles(ParticleTypes.SMOKE,
                     pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5,
@@ -554,14 +554,14 @@ public class RotationNetwork {
         dropStale(members);
         // Whether a member is a source is read live: one that starts or stops turning only has to call recalculate, not rebuild the run.
         sources.clear();
-        for (RotationMember member : members)
+        for (RotationPort member : members)
             if (member.isSource())
                 sources.add(member);
-        for (RotationMember source : sources)
+        for (RotationPort source : sources)
             newCapacity += Referral.torque(source.getCapacitySu(), source.getRatio()).value();
 
         refresh();
-        for (RotationMember member : members) {
+        for (RotationPort member : members) {
             // Everything is referred to the run's own shaft through the gear ratio, by Referral and nowhere else.
             float ratio = member.getRatio();
             // A machine's working draw is a torque on its own shaft. Power is the same on both sides of a gear
@@ -579,7 +579,7 @@ public class RotationNetwork {
         capacitySu = newCapacity;
         staticLoadSu = newStaticLoad;
         dragSuPerRpm = newDrag;
-        for (RotationMember member : members)
+        for (RotationPort member : members)
             member.onNetworkChanged(new Su(capacitySu), getLoadSu());
     }
 
@@ -588,9 +588,9 @@ public class RotationNetwork {
      * replaces block entities), a rotor no longer in its cell. A stale key would keep the old object
      * alive with its Su counted forever.
      */
-    private void dropStale(Set<RotationMember> ledger) {
-        for (Iterator<RotationMember> it = ledger.iterator(); it.hasNext(); ) {
-            RotationMember node = it.next();
+    private void dropStale(Set<RotationPort> ledger) {
+        for (Iterator<RotationPort> it = ledger.iterator(); it.hasNext(); ) {
+            RotationPort node = it.next();
             if (!node.isLive())
                 it.remove();
         }
@@ -643,7 +643,7 @@ public class RotationNetwork {
     }
 
     /** A copy of the members, for a caller about to change them (a rebuild after a cut). */
-    public List<RotationMember> members() {
+    public List<RotationPort> members() {
         return new ArrayList<>(members);
     }
 }
