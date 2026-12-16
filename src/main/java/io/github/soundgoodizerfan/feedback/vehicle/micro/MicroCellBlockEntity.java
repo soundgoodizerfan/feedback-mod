@@ -115,7 +115,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     private final net.minecraft.world.level.block.entity.BlockEntity[] hosted = new net.minecraft.world.level.block.entity.BlockEntity[VOXELS];
     private final net.minecraft.world.item.ItemStack[] hostedItems = new net.minecraft.world.item.ItemStack[VOXELS];
     /** Belts from pulley voxels to pulley voxels (see {@link MicroBelts}), each with its condition. */
-    private final it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<MicroBelts.End> belts = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
+    private final it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<PortAddress> belts = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
     /** Which voxels hold a part that acts every tick ({@link MicroRotation#ticksAsVoxel}); only these are visited. */
     private long ticking;
     /** Server: rotors taken out since the last {@link #commit}, and whether any came in. */
@@ -609,11 +609,11 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     }
 
     @Nullable
-    public MicroBelts.End belt(int index) {
+    public PortAddress belt(int index) {
         return belts.get(index);
     }
 
-    public void setBelt(int index, MicroBelts.End far) {
+    public void setBelt(int index, PortAddress far) {
         belts.put(index, far);
         if (rotors[index] != null)
             rotors[index].setBeltWear(1);
@@ -632,23 +632,23 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
 
     /** Drops the belt at voxel {@code index} from both ends; the far end only if it is loaded. */
     public void unlinkBelt(int index) {
-        MicroBelts.End far = belts.remove(index);
+        PortAddress far = belts.remove(index);
         if (rotors[index] != null)
             rotors[index].setBeltWear(0);
         if (far == null)
             return;
         syncSpin();
-        if (far.index() == -1) {
+        if (!far.isVoxel()) {
             // The far end is a pulley block: it forgets this voxel.
             if (level != null && level.isLoaded(far.pos()) && level.getBlockEntity(far.pos()) instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity block
-                    && worldPosition.equals(block.getBeltPartner()) && block.getBeltVoxel() == index)
+                    && new PortAddress(worldPosition, index).equals(block.getBelt()))
                 block.unlinkBelt();
             return;
         }
         if (level != null && level.isLoaded(far.pos()) && level.getBlockEntity(far.pos()) instanceof MicroCellBlockEntity other) {
-            MicroBelts.End back = other.belts.get(far.index());
-            if (back != null && back.pos().equals(worldPosition) && back.index() == index) {
-                other.belts.remove(far.index());
+            PortAddress back = other.belts.get(far.voxel());
+            if (back != null && back.pos().equals(worldPosition) && back.voxel() == index) {
+                other.belts.remove(far.voxel());
                 other.syncSpin();
             }
         }
@@ -1000,13 +1000,13 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
      */
     public void retarget(java.util.Map<BlockPos, BlockPos> moves) {
         for (var e : belts.int2ObjectEntrySet()) {
-            MicroBelts.End far = e.getValue();
+            PortAddress far = e.getValue();
             BlockPos moved = moves.get(far.pos());
             if (moved != null)
-                e.setValue(new MicroBelts.End(moved, far.index()));
-            else if (far.index() == -1 && level != null && level.isLoaded(far.pos())
+                e.setValue(new PortAddress(moved, far.voxel()));
+            else if (!far.isVoxel() && level != null && level.isLoaded(far.pos())
                     && level.getBlockEntity(far.pos()) instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity block
-                    && block.getBeltVoxel() == e.getIntKey())
+                    && block.getBelt().equals(new PortAddress(worldPosition, e.getIntKey())))
                 block.followedTo(worldPosition);
         }
         setChanged();
@@ -1014,9 +1014,9 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
 
     /** The block pulley at the far end of voxel {@code index}'s belt moved to {@code pos}. */
     public void farMovedTo(int index, BlockPos pos) {
-        MicroBelts.End far = belts.get(index);
+        PortAddress far = belts.get(index);
         if (far != null) {
-            belts.put(index, new MicroBelts.End(pos, far.index()));
+            belts.put(index, new PortAddress(pos, far.voxel()));
             syncSpin();
         }
     }
@@ -1267,7 +1267,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             CompoundTag one = new CompoundTag();
             one.putByte("I", (byte) e.getIntKey());
             one.putLong("P", e.getValue().pos().asLong());
-            one.putInt("J", e.getValue().index());
+            one.putInt("J", e.getValue().voxel());
             one.putFloat("C", beltCondition(e.getIntKey()));
             strapped.add(one);
         }
@@ -1418,7 +1418,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         for (int k = 0; k < strapped.size(); k++) {
             CompoundTag one = strapped.getCompound(k);
             int i = one.getByte("I") & (VOXELS - 1);
-            belts.put(i, new MicroBelts.End(BlockPos.of(one.getLong("P")), one.getInt("J")));
+            belts.put(i, new PortAddress(BlockPos.of(one.getLong("P")), one.getInt("J")));
             if (rotors[i] != null)
                 rotors[i].setBeltWear(one.getFloat("C"));
         }

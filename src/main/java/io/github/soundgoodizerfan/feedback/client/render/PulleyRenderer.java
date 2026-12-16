@@ -37,9 +37,10 @@ public class PulleyRenderer extends RotatingRenderer<PulleyBlockEntity> {
                        int light, int overlay) {
         super.render(pulley, partialTick, pose, buffers, light, overlay);
 
-        BlockPos partner = pulley.getBeltPartner();
+        var belt = pulley.getBelt();
+        BlockPos partner = belt == null ? null : belt.pos();
         BlockPos here = pulley.getBlockPos();
-        boolean toVoxel = pulley.getBeltVoxel() >= 0;
+        boolean toVoxel = belt != null && belt.isVoxel();
         if (partner == null || !toVoxel && here.asLong() > partner.asLong()
                 || !(pulley.getBlockState().getBlock() instanceof PulleyBlock block))
             return;
@@ -52,7 +53,7 @@ public class PulleyRenderer extends RotatingRenderer<PulleyBlockEntity> {
             return;
         // Through the world, so a pulley in a body and one outside it (or one in another body) still meet.
         Vec3 ownWorld = BeltGeometry.toWorld(level, here, Vec3.atCenterOf(here));
-        Vec3 theirWorld = toVoxel ? BeltGeometry.voxelWorld(level, partner, pulley.getBeltVoxel())
+        Vec3 theirWorld = toVoxel ? BeltGeometry.voxelWorld(level, partner, belt.voxel())
                 : BeltGeometry.toWorld(level, partner, Vec3.atCenterOf(partner));
         delta = BeltGeometry.direction(level, here, theirWorld.subtract(ownWorld));
         Vec3 across = axis.cross(delta);
@@ -62,8 +63,8 @@ public class PulleyRenderer extends RotatingRenderer<PulleyBlockEntity> {
         Vec3 centre = new Vec3(0.5, 0.5, 0.5);
         double ownRadius = pulley.getRadius() / 16.0;
         double theirRadius = toVoxel
-                ? (level.getBlockEntity(partner) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell && cell.get(pulley.getBeltVoxel()) != null
-                        && cell.get(pulley.getBeltVoxel()).getBlock() instanceof PulleyBlock micro ? micro.getRadius() / 16.0 / 4 : ownRadius / 4)
+                ? (level.getBlockEntity(partner) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell && cell.get(belt.voxel()) != null
+                        && cell.get(belt.voxel()).getBlock() instanceof PulleyBlock micro ? micro.getRadius() / 16.0 / 4 : ownRadius / 4)
                 : level.getBlockEntity(partner) instanceof PulleyBlockEntity other ? other.getRadius() / 16.0 : ownRadius;
 
         VertexConsumer consumer = buffers.getBuffer(RenderType.entitySolid(BELT));
@@ -103,6 +104,6 @@ public class PulleyRenderer extends RotatingRenderer<PulleyBlockEntity> {
 
     @Override
     public boolean shouldRenderOffScreen(PulleyBlockEntity pulley) {
-        return pulley.getBeltPartner() != null;   // a belt is longer than its block
+        return pulley.getBelt() != null;   // a belt is longer than its block
     }
 }
