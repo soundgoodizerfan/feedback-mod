@@ -31,13 +31,13 @@ public final class ModularTuning {
     // --- swing: how a wielder moves what they hold -------------------------------------------
 
     /** Swings per second at an inertia of one kg m^2. Set so a steel sword swings about 1.5 a second. */
-    public static final float SWING_K = 1.56f;
+    public static final float SWING_K = 1.58f;
     /**
      * Swing rate falls with the inertia to this power. The blow's impact goes as {@code mass * inertia^(-2 * exponent)}, so at 0.5 mass cancels out of impact
      * entirely and a heavier head only swung slower; at 0.3 a heavier head hits harder (impact rises as about mass^0.4) while a light, near-hand blade is
      * still clearly quicker than a heavy head. {@code scripts/check_gear_invariants.py} holds both.
      */
-    public static final float SWING_EXPONENT = 0.3f;
+    public static final float SWING_EXPONENT = 0.25f;
     /** Each step of forging flaw takes this share of the edge's toughness. */
     public static final float FLAW_TOUGHNESS_LOSS = 0.15f;
 
@@ -101,7 +101,7 @@ public final class ModularTuning {
     /** A converted trident's blade (cm long, cm wide) and tines, its haft's sticks and its pommel's weight: slim, so it balances for the hand and throws. */
     public static final float TRIDENT_LENGTH = 16f, TRIDENT_WIDTH = 2.5f, TRIDENT_TINES = 3f, TRIDENT_WEIGHT = 3f;
     /** The bounds a face's own litres scale its wear by. */
-    public static final float WEAR_VOLUME_MIN = 1f, WEAR_VOLUME_MAX = 2f;
+    public static final float WEAR_VOLUME_MIN = 0.1f, WEAR_VOLUME_MAX = 2f;
     /** Blocks about a body the utility knife finds a hook's grip on it within. */
     public static final float CORD_REACH = 1.5f;
     /** The share of damage a blow delivered the way the build cannot do at all keeps. */
@@ -423,7 +423,7 @@ public final class ModularTuning {
     public static final float IRON_CLASS_HARDNESS = 6f;
     public static final float DIAMOND_CLASS_HARDNESS = 40f;
     /** Toughness the iron class also asks, unless diamond-hard: stone is hard and brittle, so a bronze edge out-reaches it. */
-    public static final float IRON_CLASS_TOUGHNESS = 50f;
+    public static final float IRON_CLASS_TOUGHNESS = 30f;
     /** Toughness the diamond class asks of an edge that is hard but not extremely so: stone and obsidian shatter on it. A gem harder than {@link #BRITTLE_PASS_HARDNESS} holds without it. */
     public static final float DIAMOND_CLASS_TOUGHNESS = 10f;
     public static final float BRITTLE_PASS_HARDNESS = 150f;
