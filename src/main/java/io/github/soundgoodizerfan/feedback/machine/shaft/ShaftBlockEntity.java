@@ -152,10 +152,9 @@ public class ShaftBlockEntity extends RotationNode implements Wearing, io.github
     }
 
     public void tickServer() {
-        float rim = rim();
-        float over = Math.abs(getRpm().value()) / rim - 1f;
-        if (over > 0f && condition > FTuning.FLYWHEEL_CONDITION_FLOOR) {
-            condition = Math.max(FTuning.FLYWHEEL_CONDITION_FLOOR, condition - FTuning.FLYWHEEL_WEAR_PER_OVER * over * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(figures.design()));
+        float worn = RimStrain.worn(condition, getRpm().value(), rim(), io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(figures.design()));
+        if (worn != condition) {
+            condition = worn;
             setChanged();
         }
     }

@@ -54,8 +54,7 @@ public class InductionStoveBlockEntity extends ElectricNode implements HeatSourc
     @Override
     public void onResolved(VoltageBand band, float eu, float amps, float wanted, boolean blocked) {
         super.onResolved(band, eu, amps, wanted, blocked);
-        float full = ElectricTuning.PACKET_MV_EU * ElectricMachineTuning.INDUCTION_STOVE_AMPS;
-        power = eu > 0f && amps > 0f ? Math.min(1f, eu * amps / full) : 0f;
+        power = eu > 0f && amps > 0f ? io.github.soundgoodizerfan.feedback.core.electric.ElectricRules.rate(eu, amps, ElectricMachineTuning.INDUCTION_STOVE_AMPS, ratedBand()) : 0f;
     }
 
     /** The material of the cookware at {@code target}, if there is some. */
