@@ -141,19 +141,23 @@ public class ShaftBlockEntity extends RotationNode implements Wearing, io.github
         return Reach.speed(rim());
     }
 
-    /** The rim speed this flywheel holds without strain: its stamped figure, else cast iron's. */
+    /**
+     * The rim speed this flywheel holds without strain: its stamped figure, else cast iron's; a voxel's rim is a quarter of the radius, so it holds
+     * as many times the speed. The one answer the strain tick and {@link #reach} both read.
+     */
     private float rim() {
         float rim = figures.get("RimRpm", 0f);
         if (rim <= 0f) {
             Material metal = MaterialTable.get().materials().get(Feedback.id("cast_iron"));
-            return metal == null ? Reach.UNSTATED : rimLimitRpm(metal).value();
+            if (metal == null)
+                return Reach.UNSTATED;
+            rim = rimLimitRpm(metal).value();
         }
-        return rim;
+        return inVoxel() ? rim * io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.N : rim;
     }
 
     public void tickServer() {
-        // A voxel's rim is a quarter of the radius, so it holds as many times the speed.
-        float worn = RimStrain.worn(condition, getRpm().value(), rim() * (inVoxel() ? io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.N : 1f), io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(figures.design()));
+        float worn = RimStrain.worn(condition, getRpm().value(), rim(), io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(figures.design()));
         if (worn != condition) {
             condition = worn;
             setChanged();
