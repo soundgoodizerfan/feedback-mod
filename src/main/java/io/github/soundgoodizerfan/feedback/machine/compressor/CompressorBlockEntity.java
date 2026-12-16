@@ -141,14 +141,14 @@ public class CompressorBlockEntity extends RotationNode implements Fittable, io.
                 worldPosition.relative(out.getOpposite()), out);
         FluidStack offered = back == null ? FluidStack.EMPTY : back.drain(amount, IFluidHandler.FluidAction.SIMULATE);
         boolean fromAir = false;
-        if ((offered.isEmpty() || !FluidNetwork.isGas(offered)) && hasIntake()) {
+        if ((offered.isEmpty() || !io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(offered)) && hasIntake()) {
             // The intake draws the open air: no source block behind it, as much as the air is thick.
             int thin = Math.round(amount * AirDensityTable.at(level));
             if (thin <= 0)
                 return;
             offered = new FluidStack(FFluids.AIR.get(), thin);
             fromAir = true;
-        } else if (back == null || offered.isEmpty() || !FluidNetwork.isGas(offered))
+        } else if (back == null || offered.isEmpty() || !io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(offered))
             return;
         IFluidHandler source = fromAir ? airSource : back;
         FluidStack hot = FluidHeat.stamp(offered, FluidHeat.of(offered).value() + figures.get("Heat", PetrochemTuning.COMPRESSOR_HEAT_TU));

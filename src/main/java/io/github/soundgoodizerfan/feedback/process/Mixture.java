@@ -90,19 +90,10 @@ public record Mixture(Map<ResourceLocation, Range> parts, float stray, ItemStack
     }
 
     /**
-     * The material a fluid is: the material filed under the fluid's id, else under its id without a
-     * {@code molten_} prefix (molten copper is copper). Empty means the fluid cannot be mixed.
+     * The material a fluid is ({@code Fluids.materialId}, the one rule). Empty means the fluid cannot be mixed.
      */
     public static Optional<ResourceLocation> fluidMaterial(Map<ResourceLocation, Material> materials, net.minecraft.world.level.material.Fluid fluid) {
-        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid);
-        if (materials.containsKey(id))
-            return Optional.of(id);
-        if (id.getPath().startsWith("molten_")) {
-            ResourceLocation base = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring("molten_".length()));
-            if (materials.containsKey(base))
-                return Optional.of(base);
-        }
-        return Optional.empty();
+        return io.github.soundgoodizerfan.feedback.core.fluid.Fluids.materialId(materials, fluid);
     }
 
     public boolean hasFluidResult() {

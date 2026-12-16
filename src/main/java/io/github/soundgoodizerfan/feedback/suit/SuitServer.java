@@ -554,8 +554,7 @@ public final class SuitServer {
             var fluid = h.getFluidInTank(0);
             if (fluid.getFluidType().getTemperature(fluid) > SuitTuning.COOLANT_MAX_FLUID_KELVIN)
                 continue;
-            var m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials()
-                    .get(net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getFluid()));
+            var m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(fluid.getFluid());
             // plain water has no material file; the water tag stands for it with its real figure
             float cp = m != null ? m.thermal().specificHeat().map(c -> c.workPerMuPerTu()).orElse(0f)
                     : fluid.is(net.minecraft.tags.FluidTags.WATER) ? SuitTuning.WATER_SPECIFIC_HEAT : 0f;
@@ -590,8 +589,7 @@ public final class SuitServer {
             var h = s.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM);
             if (h == null || h.getTanks() == 0 || h.getFluidInTank(0).isEmpty())
                 continue;
-            var m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials()
-                    .get(net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(h.getFluidInTank(0).getFluid()));
+            var m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(h.getFluidInTank(0).getFluid());
             var fire = m == null ? null : m.combustion().orElse(null);
             float flame = fire == null ? 0f : fire.flameTemperature().map(t -> t.value()).orElse(0f);
             if (flame <= 0f || !air && fire.oxygenBalance() <= 0f)

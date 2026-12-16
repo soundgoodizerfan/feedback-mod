@@ -255,8 +255,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         for (HeatedTank tank : inputs) {
             if (tank.isEmpty())
                 continue;
-            var m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials()
-                    .get(BuiltInRegistries.FLUID.getKey(tank.getFluid().getFluid()));
+            var m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(tank.getFluid().getFluid());
             if (m == null || m.combustion().isEmpty())
                 continue;
             float balance = m.combustion().get().oxygenBalance();
@@ -265,7 +264,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
                 tank.drain(used, IFluidHandler.FluidAction.EXECUTE);
                 addLoss(FDataComponents.BED_COKE.get(), -used * ReactorTuning.REACTOR_COKE_CLEAR_PER_MB);
                 Heat.warm(this, used * ReactorTuning.REACTOR_REGEN_HEAT_PER_MB);
-            } else if (balance < 0f && tank.getFluid().getFluidType().getDensity() < 0
+            } else if (balance < 0f && io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(tank.getFluid())
                     && loss(FDataComponents.BED_POISON.get()) > 0f) {
                 tank.drain(used, IFluidHandler.FluidAction.EXECUTE);
                 addLoss(FDataComponents.BED_POISON.get(), -used * ReactorTuning.REACTOR_POISON_CLEAR_PER_MB);
@@ -317,7 +316,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
     public Pu getPressure() {
         float gas = 0f;
         for (HeatedTank tank : inputs)
-            if (!tank.isEmpty() && tank.getFluid().getFluidType().getDensity() < 0)
+            if (!tank.isEmpty() && io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(tank.getFluid()))
                 gas += tank.getFluidAmount();
         return new Pu(gas / ReactorTuning.REACTOR_GAS_MB_PER_PU);
     }

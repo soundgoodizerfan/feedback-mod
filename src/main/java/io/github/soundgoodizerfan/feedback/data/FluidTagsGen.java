@@ -24,8 +24,8 @@ import net.neoforged.neoforge.common.Tags;
  * <ul>
  * <li>{@code c:<name>} for the fluid's own name, flowing variants folded in ({@code c:molten_copper},
  * {@code c:crude_oil}, {@code c:hydrogen}).</li>
- * <li>{@link Tags.Fluids#GASEOUS} for every fluid whose type is lighter than air (negative density, the same
- * figure the tanks and the fume rules already read), a property test and not a list.</li>
+ * <li>{@link Tags.Fluids#GASEOUS} for every fluid declared a gas ({@code Fluids.isGas}, the one answer the tanks and pipes
+ * and fume rules read), not a density sign.</li>
  * </ul>
  */
 public final class FluidTagsGen extends FluidTagsProvider {
@@ -54,7 +54,7 @@ public final class FluidTagsGen extends FluidTagsProvider {
             if (material != null)
                 name = (molten ? "molten_" : "") + material.tagName(Feedback.id(base));
             FormData.put(tag(TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", name))), BuiltInRegistries.FLUID, fluid);
-            if (fluid.getFluidType().getDensity() < 0) FormData.put(tag(Tags.Fluids.GASEOUS), BuiltInRegistries.FLUID, fluid);
+            if (io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(fluid)) FormData.put(tag(Tags.Fluids.GASEOUS), BuiltInRegistries.FLUID, fluid);
         }
     }
 }

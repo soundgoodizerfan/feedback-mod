@@ -396,7 +396,7 @@ public class ElectrolyserBlockEntity extends ElectricNode implements ThermalBody
     private void seep(FluidTank tank, boolean moved) {
         if (moved || tank.getFluidAmount() < tank.getCapacity() / 2)
             return;
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(tank.getFluid().getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(tank.getFluid().getFluid());
         int toxic = m == null ? 0 : Fumes.level(m);
         if (toxic <= 0)
             return;

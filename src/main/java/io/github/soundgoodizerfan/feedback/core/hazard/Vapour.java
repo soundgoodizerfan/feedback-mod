@@ -73,7 +73,7 @@ public final class Vapour {
     // --- what makes a source ----------------------------------------------------------------
 
     private static Optional<Material.Combustion> combustion(FluidStack stack) {
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(stack.getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(stack.getFluid());
         return m == null ? Optional.empty() : m.combustion();
     }
 

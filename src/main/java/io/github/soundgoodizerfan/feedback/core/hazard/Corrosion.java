@@ -22,7 +22,7 @@ public final class Corrosion {
     public static boolean corrosive(FluidStack stack) {
         if (stack.isEmpty())
             return false;
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(stack.getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(stack.getFluid());
         return m != null && m.traits().contains(Material.Trait.CORROSIVE);
     }
 

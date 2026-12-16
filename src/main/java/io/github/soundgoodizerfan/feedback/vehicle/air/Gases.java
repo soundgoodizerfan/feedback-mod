@@ -18,7 +18,7 @@ public final class Gases {
     private Gases() {}
 
     private static Material of(FluidStack gas) {
-        return gas.isEmpty() ? null : MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(gas.getFluid()));
+        return io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(gas);
     }
 
     /** Mass of one mB of the gas, in Mu. */
@@ -41,9 +41,8 @@ public final class Gases {
         return m.combustion().get().burnTicks().orElse(100);
     }
 
-    /** Whether the fluid is a gas worth holding: anything lighter than a bucket of water. */
+    /** Whether the fluid is a gas: declared so, the one answer pipes and buckets read too. */
     public static boolean isGas(FluidStack gas) {
-        Material m = of(gas);
-        return m != null && m.kind().orElse(null) == Material.Kind.FLUID && m.density().muPerMb() < 0.5f;
+        return io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(gas);
     }
 }
