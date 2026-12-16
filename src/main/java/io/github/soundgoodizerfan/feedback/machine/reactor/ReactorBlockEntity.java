@@ -339,7 +339,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         measureDelta();
         pull();
         for (HeatedTank tank : heatedTanks())
-            tank.relax(getTemperature());
+            tank.relax(this);
         react();
         regenerate();
         // A spatially unstable fluid held at or over its boiling point makes premature transitions, once a second.

@@ -34,6 +34,28 @@ public final class Contents {
         return new ThermalMass(stack.getAmount() * density * heat * ThermalTuning.CONTENTS_WORK_PER_MB);
     }
 
+    /**
+     * What a stack of a material's form weighs thermally: its count times the form's mB (an ingot 144) times the material's density and
+     * specific heat. A stack that is no material counts as {@link #DEFAULT_ITEM_MB} of water, so a stray item still has some mass.
+     */
+    public static ThermalMass mass(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty())
+            return new ThermalMass(0f);
+        var located = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(stack);
+        float density = WATER_DENSITY, heat = WATER_SPECIFIC_HEAT;
+        int mb = DEFAULT_ITEM_MB;
+        if (located.isPresent()) {
+            Material m = located.get().material();
+            density = m.density().muPerMb() > 0f ? m.density().muPerMb() : density;
+            heat = m.thermal().specificHeat().map(c -> c.workPerMuPerTu()).orElse(heat);
+            var type = io.github.soundgoodizerfan.feedback.registry.FormItems.types().get(located.get().form());
+            mb = type == null ? mb : type.mb();
+        }
+        return new ThermalMass(stack.getCount() * mb * density * heat * ThermalTuning.CONTENTS_WORK_PER_MB);
+    }
+
+    public static final int DEFAULT_ITEM_MB = 144;
+
     /** Take {@code work} out of {@code body} (negative to put it in): the one way a phase change is paid for. */
     public static void pay(ThermalBody body, float work) {
         Heat.warm(body, -work);

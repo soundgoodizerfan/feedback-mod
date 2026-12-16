@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.machine.vessel;
 
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
+import io.github.soundgoodizerfan.feedback.core.thermal.Contents;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -197,12 +198,15 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
     }
 
     /** What melting {@code mB} of {@code first}'s material takes out of the vessel, in Tu: its latent heat of fusion over the vessel's thermal mass. */
+    private float fusionWork(ItemStack first, int mB) {
+        return io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(first).map(l ->
+                l.material().thermal().latentHeatFusion().map(h -> h.workPerMu()).orElse(0f)
+                        * mB * l.material().density().muPerMb()).orElse(0f);
+    }
+
+    /** What melting {@code mB} of {@code first} takes out of the vessel, in Tu of this vessel. */
     private float fusionCost(ItemStack first, int mB) {
-        return io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(first).map(l -> {
-            float work = l.material().thermal().latentHeatFusion().map(h -> h.workPerMu()).orElse(0f)
-                    * mB * l.material().density().muPerMb();
-            return work / Math.max(1f, getThermalMass().workPerTu());
-        }).orElse(0f);
+        return fusionWork(first, mB) / Math.max(1f, getThermalMass().workPerTu());
     }
 
     /** How many mB of {@code cut} to boil this tick, given the share-of-the-tank figure {@code wanted}; a boiler spends the heat it has instead. */
@@ -210,9 +214,9 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         return (int) wanted;
     }
 
-    /** What boiling {@code mB} of {@code cut} takes out of the vessel, in Tu. */
-    protected float boilCost(PhaseChange cut, int mB) {
-        return mB * cut.latent() / VesselTuning.VESSEL_BOIL_MASS_WORK_PER_TU;
+    /** What boiling {@code mB} of {@code cut} takes out of the vessel, in Work: paid by {@link Contents#pay}, as every phase change is. */
+    protected float boilWork(PhaseChange cut, int mB) {
+        return mB * cut.latent();
     }
 
     /** How much smoke the vessel gives a cooking food (a smoker's); none by default. */
@@ -274,7 +278,12 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         if (level == null || slot < 0 || slot >= soakFrom.length)
             return new Tu(temperature);
         float dt = Math.max(0L, level.getGameTime() - soakAt[slot]);
-        return new Tu(temperature + (soakFrom[slot] - temperature) * (float) Math.exp(-VesselTuning.CRUCIBLE_SOAK_PER_TICK * dt));
+        // A heavy piece takes longer to come to the vessel's heat: the share closed a tick is the vessel's grip over the piece's own mass.
+        List<ItemStack> held = processSlots();
+        float piece = slot < held.size() ? Contents.mass(held.get(slot)).workPerTu() : 0f;
+        float rate = piece <= 0f ? VesselTuning.CRUCIBLE_SOAK_PER_TICK
+                : Math.min(1f, VesselTuning.CRUCIBLE_SOAK_PER_TICK * VesselTuning.CRUCIBLE_SOAK_REF_MASS.workPerTu() / piece);
+        return new Tu(temperature + (soakFrom[slot] - temperature) * (float) Math.exp(-rate * dt));
     }
 
     /** One held stack for a readout: its name, what it is at, and what it is doing. */
@@ -330,9 +339,13 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
      */
     protected void measureDelta() {
         if (meltDebt > 0f) {
-            float step = Math.min(meltDebt, Math.max(VesselTuning.MELT_DRAW_MIN_TU, meltDebt * VesselTuning.MELT_DRAW_SHARE));
-            temperature = Math.max(AmbientTable.at(level, worldPosition).value(), temperature - step);
-            meltDebt -= step;
+            // The debt is Work; it is drawn over the next ticks in steps of a Tu or a share of what is left, never below the room.
+            float mass = Math.max(1f, getThermalMass().workPerTu());
+            float owedTu = meltDebt / mass;
+            float step = Math.min(owedTu, Math.max(VesselTuning.MELT_DRAW_MIN_TU, owedTu * VesselTuning.MELT_DRAW_SHARE));
+            float drop = Math.min(step, Math.max(0f, temperature - AmbientTable.at(level, worldPosition).value()));
+            Contents.pay(this, drop * mass);
+            meltDebt -= step * mass;
         }
         lastDelta = Float.isNaN(temperatureLastTick) ? 0f : temperature - temperatureLastTick;
         temperatureLastTick = temperature;
@@ -731,7 +744,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             alloy.add(result.getFluid(), Math.min(result.getAmount(), tank.getCapacity() - alloy.amount()));
             // A melt with a hold has paid its latent heat tick by tick (advance); one with none owes it now, drawn over the next ticks.
             if (process.requiredTpu() <= 0f)
-                meltDebt += fusionCost(first, result.getAmount());
+                meltDebt += fusionWork(first, result.getAmount());
             refreshTank();
             // A melt may also leave a solid behind (the slag of smelting an ore): its item result is that byproduct.
             placeHot(process.result().copy());
@@ -843,7 +856,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
                 if (amount <= 0)
                     continue;
                 float at = temperature;
-                temperature -= boilCost(change.get(), amount);
+                Contents.pay(this, boilWork(change.get(), amount));
                 refreshTank();
                 vent(change.get(), amount, at);
                 sync();
@@ -870,7 +883,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             float at = temperature;
             float salinity = held.getOrDefault(FDataComponents.SALINITY.get(), 0f);
             tank.drain(amount, IFluidHandler.FluidAction.EXECUTE);
-            temperature -= boilCost(cut, amount);
+            Contents.pay(this, boilWork(cut, amount));
             // The water that leaves as vapour leaves its salt behind: a crust, a salt item for each SALT_MB_PER_ITEM of sea boiled.
             if (salinity > 0f) {
                 saltOwed += amount * salinity / VesselTuning.SALT_MB_PER_ITEM;

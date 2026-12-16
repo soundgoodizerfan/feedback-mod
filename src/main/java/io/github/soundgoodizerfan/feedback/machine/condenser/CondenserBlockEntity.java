@@ -105,8 +105,8 @@ public class CondenserBlockEntity extends BlockEntity implements io.github.sound
         Heat.tick(this, ambient, ambient, false);
 
         // Contents settle toward the body they sit in.
-        steamTank.relax(getTemperature());
-        waterTank.relax(getTemperature());
+        steamTank.relax(this);
+        waterTank.relax(this);
 
         var change = ThermalProcessTable.get().condensing(steamTank.getFluid());
         setChanged();
