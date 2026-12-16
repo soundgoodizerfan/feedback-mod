@@ -39,6 +39,18 @@ public interface MicroRotation extends Rotatable {
 
     Inertia getInertia();
 
+    /**
+     * Whether this part does something every server tick as a voxel (a pulley's belt, a differential's share, a flywheel's rim): the cell then
+     * calls {@link #microTick} for it, and for no other part. Nothing by default; a shaft or cog is carried by the run and needs no tick.
+     */
+    default boolean ticksAsVoxel() {
+        return false;
+    }
+
+    /** One server tick of this part as the voxel {@code rotor}; the part keeps what it needs between ticks on the rotor. */
+    default void microTick(net.minecraft.world.level.Level level, io.github.soundgoodizerfan.feedback.vehicle.micro.MicroRotor rotor) {
+    }
+
     /** The block's own placement; every {@code Block} already has it. */
     @Nullable
     BlockState getStateForPlacement(BlockPlaceContext context);

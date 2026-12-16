@@ -91,7 +91,7 @@ public final class MicroBelts {
     }
 
     /** One game tick of pulley voxel {@code index}: drives its own run from its partner's, if it has none of its own. */
-    static void step(Level level, MicroCellBlockEntity cell, int index) {
+    public static void step(Level level, MicroCellBlockEntity cell, int index) {
         End far = cell.belt(index);
         MicroRotor own = cell.rotor(index);
         if (far == null || own == null || !level.isLoaded(far.pos()))
