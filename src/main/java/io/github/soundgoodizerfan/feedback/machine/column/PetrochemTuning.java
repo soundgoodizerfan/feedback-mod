@@ -154,7 +154,7 @@ public final class PetrochemTuning {
     public static final Su PUMP_LIFT_SU_PER_BLOCK = new Su(6f);
 
     /** Invented. The derrick: the bit's load, depth one casing reaches (blocks), turns a tick per RPM, drive force, the RPM it is rated for, and force absorbed per RPM beyond it. */
-    public static final Su DERRICK_LOAD_SU = new Su(14f);
+    public static final Su DERRICK_LOAD_SU = new Su(30f);
 
     public static final int DERRICK_CASING_REACH = 8;
 

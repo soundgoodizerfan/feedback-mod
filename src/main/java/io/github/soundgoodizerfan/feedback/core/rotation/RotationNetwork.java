@@ -25,6 +25,13 @@ import net.minecraft.world.level.Level;
 /**
  * One connected run of rotating blocks: its Su ledger, its momentum, and its speed.
  *
+ * <h2>What an Su is</h2>
+ * An Su is a torque, and power is Su times RPM. The ledger is kept in the run's own frame, the shaft the reference
+ * source turns (ratio 1). A member states its figures on its own shaft and {@link #recalculate} refers them here:
+ * a source's capacity and a machine's working draw by |ratio| (power is the same each side of a gear train, and the
+ * member turns |ratio| times as fast), friction and inertia by ratio squared. So gearing a machine up costs the run
+ * more, gearing it down costs less, and nothing gearing does is free.
+ *
  * <h2>Speed lives here, not on the blocks</h2>
  * A rigid shaft run turns as one object, so there is exactly one speed for the whole network and
  * each node simply scales it by its own gear ratio. That is not only simpler than a speed per
@@ -240,7 +247,7 @@ public class RotationNetwork {
      * {@code docs/specs/feedback_vehicles_spec.md} section 5 -- acts on it this tick. Call every tick it
      * should count; like a belt, one that stops calling stops counting at once. Figures add up,
      * and are given in this run's own frame: the caller refers them through its coupling node's
-     * ratio (push by 1/ratio, drag and inertia by ratio squared, as {@link #recalculate} does).
+     * ratio (push, a torque, by |ratio|; drag and inertia by ratio squared, as {@link #recalculate} does).
      *
      * <h3>The push is signed, and its two halves do different things</h3>
      * Positive pushes toward +RPM. A push <em>against</em> the run (see
@@ -453,24 +460,19 @@ public class RotationNetwork {
 
         dropStale(sources);
         for (RotationMember source : sources)
-            newCapacity += source.getCapacitySu().value();
+            newCapacity += source.getCapacitySu().value() * Math.abs(source.getRatio());
 
         dropStale(members);
         for (RotationMember member : members) {
-            // Friction and mass are referred to the network's own shaft through the square of the
-            // gear ratio, which is the standard result and not a fudge: a geared-up branch turns
-            // faster, so its bearings eat more and its mass is harder to accelerate, both by the
-            // same factor twice over. It is also the answer to "does gearing cost anything" --
-            // it does, continuously, without a rule having to say so.
-            //
-            // A machine's working draw is deliberately NOT referred. Referring it would make a
-            // geared-down machine cost the network less -- fewer blows a second is less power --
-            // which is physically right and a real balance decision, since it turns a gear train
-            // into a way of fitting more hammers on one wheel. Left flat for now because 80 Su is
-            // a figure stamped on the block (§17), and a spec that changed with the gearing would
-            // stop being one.
-            float referred = member.getRatio() * member.getRatio();
-            newStaticLoad += member.getLoadSu().value();
+            // Everything is referred to the run's own shaft through the gear ratio. Torque goes by |ratio| (power
+            // is the same each side of a gear train); friction is a torque per rpm and mass is harder to
+            // accelerate, both by the same factor twice over, so those go by ratio squared.
+            float ratio = Math.abs(member.getRatio());
+            float referred = ratio * ratio;
+            // A machine's working draw is a torque on its own shaft. Power is the same on both sides of a gear
+            // train, so the torque the run's shaft carries for it is the machine's torque times |ratio|: a machine
+            // geared up to turn faster costs the run more, and one geared down costs it less.
+            newStaticLoad += member.getLoadSu().value() * ratio;
             newDrag += member.getDragSuPerRpm().suPerRpm() * referred;
             newInertia += member.getInertia().suTicksPerRpm() * referred;
         }

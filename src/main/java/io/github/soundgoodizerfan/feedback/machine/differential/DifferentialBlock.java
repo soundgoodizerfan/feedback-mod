@@ -132,7 +132,7 @@ public class DifferentialBlock extends Block implements EntityBlock, MicroRotati
             wants[outs.size()] = rpm * (1 - share);
             outs.add(b);
         }
-        RotationSplit.drive(in, outs, wants, level.getGameTime());
+        RotationSplit.drive(in, self.getRatio(), outs, wants, level.getGameTime());
         return share;
     }
 

@@ -87,7 +87,7 @@ public class WaterWheelBlockEntity extends RotationNode implements io.github.sou
             return;
         // Water pressing on blades that cannot turn (an overloaded or locked axle) is force that cannot go into the work: it goes into the wheel.
         if (flowingSides > 0 && condition() > CONDITION_FLOOR
-                && Math.abs(getRpm().value()) <= io.github.soundgoodizerfan.feedback.core.rotation.RotationTuning.STOPPED_RPM_THRESHOLD.value()) {
+                && !isTurning()) {
             figures.put("Condition", Math.max(CONDITION_FLOOR, condition() - STALL_WEAR_PER_TICK * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(figures.design())));
             setChanged();
         }

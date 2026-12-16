@@ -349,9 +349,9 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
         Heat.tick(this, fire, ambient, fire.value() > ambient.value());
         if (isEmpty())
             return;
-        float rpm = Math.abs(getRpm().value());
-        if (rpm <= RotationTuning.STOPPED_RPM_THRESHOLD.value())
+        if (!isTurning())
             return;
+        float rpm = Math.abs(getRpm().value());
         float revs = rpm * MachineTuning.STROKES_PER_RPM_PER_TICK;
         turns += revs;
         if (turns > MachineTuning.MIXER_BLEND_TURNS)
@@ -368,7 +368,7 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
      * its tailings, spilling over the rim; the rest stays in the slot to go round again. Nothing is lost on a miss.
      */
     private void wash(ItemStack in, ServerLevel server) {
-        if (Math.abs(getRpm().value()) <= RotationTuning.STOPPED_RPM_THRESHOLD.value() || server.getGameTime() % OreLadder.WASH_INTERVAL_TICKS != 0)
+        if (!isTurning() || server.getGameTime() % OreLadder.WASH_INTERVAL_TICKS != 0)
             return;
         OreLadder.attempt(in, OreLadder.Mode.GRAVITY, server.random).ifPresent(split -> {
             in.shrink(1);

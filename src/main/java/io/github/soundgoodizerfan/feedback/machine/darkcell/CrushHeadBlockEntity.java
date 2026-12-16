@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.darkcell;
 
+import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import io.github.soundgoodizerfan.feedback.core.unit.Su;
@@ -30,7 +31,7 @@ public class CrushHeadBlockEntity extends RotationNode implements KillMethod, He
 
     @Override
     public Su getLoadSu() {
-        return new Su(10f);
+        return MachineTuning.CRUSH_HEAD_LOAD_SU;
     }
 
     @Override
@@ -40,7 +41,7 @@ public class CrushHeadBlockEntity extends RotationNode implements KillMethod, He
 
     @Override
     public boolean ready() {
-        return !head.isEmpty() && Math.abs(getRpm().value()) > 0.5f;
+        return !head.isEmpty() && isTurning();
     }
 
     @Override

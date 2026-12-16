@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.stoker;
 
+import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import java.util.Collections;
 import java.util.Set;
 
@@ -53,7 +54,7 @@ public class StokerBlockEntity extends RotationNode implements Switchable, DataN
 
     @Override
     public Su getLoadSu() {
-        return new Su(3f * getBlockState().getValue(StokerBlock.DRUM));
+        return new Su(MachineTuning.STOKER_LOAD_SU_PER_DRUM.value() * getBlockState().getValue(StokerBlock.DRUM));
     }
 
     public void tickServer() {

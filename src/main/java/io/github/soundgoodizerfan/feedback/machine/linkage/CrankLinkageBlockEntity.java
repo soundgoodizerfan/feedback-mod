@@ -27,6 +27,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * The linkage reports the driven machine's Su as its own, so a hammer's 80 Su appears on the
  * rotation network even though the hammer is not on it. Otherwise a machine could be driven for
  * free simply because a converter sat between it and the shaft.
+ * <p>
+ * The stroke is paid for in torque like everything else on the run. The machine's figure is what the run
+ * must carry; the linkage's own shaft carries it divided by the gear ratio, which the network refers back
+ * by the same ratio, so the run pays the machine's figure whatever the gearing between. A linkage geared
+ * down turns slower under more torque, and the same torque behind each blow is what the gear advantage is.
  */
 public class CrankLinkageBlockEntity extends RotationNode {
 
@@ -129,22 +134,22 @@ public class CrankLinkageBlockEntity extends RotationNode {
         for (Direction from : Direction.values()) {
             if (level.getBlockEntity(machinePos.relative(from)) instanceof CrankLinkageBlockEntity linkage
                     && linkage.getFacing() == from.getOpposite()
-                    && Math.abs(linkage.getRpm().value()) > RotationTuning.STOPPED_RPM_THRESHOLD.value())
+                    && linkage.isTurning())
                 return linkage;
         }
         return null;
     }
 
     /**
-     * How much the gearing between the source and this linkage multiplies the force behind a blow.
+     * How much more torque this linkage's shaft carries than the run's, which is how much the gearing multiplies the force behind a blow.
      *
      * <h2>Why this is the reciprocal of the speed ratio</h2>
-     * A gear train trades speed for force and keeps the product: turn at half the speed and you
-     * turn with twice the torque. The linkage already runs at its own geared speed, so blows fall
-     * half as often on their own -- work per second is unchanged, and what changes is whether any
-     * one blow clears the material's hardness floor at all. That is philosophy §6's second answer
+     * A gear train trades speed for torque and keeps the product: turn at half the speed and the shaft
+     * carries twice the torque ({@code RotationNetwork} refers every Su this way). The linkage runs at its own
+     * geared speed, so blows fall half as often on their own -- work per second is unchanged, and what changes is
+     * whether any one blow clears the material's hardness floor at all. That is philosophy §6's second answer
      * to the force problem: the short throw spends precision, a gear train spends capital and
-     * space.
+     * space. The same figure scales {@link #getLoadSu()}, so the run is charged what the strokes need and no more.
      *
      * <h2>The caveat worth knowing</h2>
      * Ratios are measured against whichever node the run is anchored to, which is the driving
@@ -160,7 +165,8 @@ public class CrankLinkageBlockEntity extends RotationNode {
     @Override
     public Su getLoadSu() {
         Reciprocating driven = getDriven();
-        return driven == null ? NO_SU : driven.getLoadSu();
+        // The machine's figure is a torque on the run's shaft; this shaft carries it times the advantage, and the network refers it back by the ratio.
+        return driven == null ? NO_SU : new Su(driven.getLoadSu().value() * getGearAdvantage());
     }
 
     @Override

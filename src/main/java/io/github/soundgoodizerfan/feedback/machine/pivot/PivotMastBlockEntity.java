@@ -146,6 +146,7 @@ public class PivotMastBlockEntity extends RotationNode implements io.github.soun
             if (!player.getAbilities().instabuild)
                 stack.shrink(1);
             give(player, back);
+            loadChanged();
             return true;
         } else if (stack.getItem() instanceof Mountable instrument && instrument.samplePeriod() == 0) {
             back = sensor;
@@ -160,6 +161,7 @@ public class PivotMastBlockEntity extends RotationNode implements io.github.soun
         if (!player.getAbilities().instabuild)
             stack.shrink(1);
         give(player, back);
+        loadChanged();
         return true;
     }
 
@@ -188,6 +190,7 @@ public class PivotMastBlockEntity extends RotationNode implements io.github.soun
                 for (int i = 1; i <= OUT && out.isEmpty(); i++)
                     out = items.extractItem(i, 64, false);
         }
+        loadChanged();
         return out;
     }
 

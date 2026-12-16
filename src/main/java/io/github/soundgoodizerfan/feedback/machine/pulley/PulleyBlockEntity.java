@@ -210,7 +210,7 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
         if (!level.isLoaded(beltPartner))
             return;
         RotationNetwork theirs;
-        float partnerRpm, partnerRadius;
+        float partnerRpm, partnerRadius, partnerRatio;
         if (beltVoxel >= 0) {
             // The other end is a pulley voxel: a quarter the size, so its radius counts a quarter.
             if (!(level.getBlockEntity(beltPartner) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell)
@@ -223,10 +223,12 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
             var rotor = cell.rotor(beltVoxel);
             theirs = rotor.getNetwork();
             partnerRpm = rotor.getRpm().value();
+            partnerRatio = rotor.getRatio();
             partnerRadius = pb.getRadius() / (float) io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.N;
         } else if (level.getBlockEntity(beltPartner) instanceof PulleyBlockEntity partner) {
             theirs = partner.getNetwork();
             partnerRpm = partner.getRpm().value();
+            partnerRatio = partner.getRatio();
             partnerRadius = partner.getRadius();
         } else {
             beltPartner = null;
@@ -257,7 +259,8 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
         }
 
         own.driveByBelt(new Rpm(desired), new Su(Math.max(demand, capacity)));
-        theirs.loadByBelt(new Su(carried));
+        // The belt's torque on the far run: power is the same at both pulleys, so the torque goes by the diameters and the two gearings.
+        theirs.loadByBelt(new Su(carried * partnerRadius / getRadius() * Math.abs(partnerRatio) / Math.abs(getRatio())));
         transmitting = desired != 0;
     }
 
