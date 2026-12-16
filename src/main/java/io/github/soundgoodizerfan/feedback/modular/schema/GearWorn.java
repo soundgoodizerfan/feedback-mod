@@ -49,13 +49,12 @@ public final class GearWorn {
         float studShare = Math.min(ModularTuning.STUD_MAX, studCount * ModularTuning.STUD_SHARE);
         Material studMat = studs.isEmpty() ? null : studs.getFirst().body(table);
         // shortcut: attunement flaw shift, file marks and a plated coat are stack state a GearBuild does not carry yet; add with the stack data.
-        ModularBake.Zone zone = ModularBake.section(ModularBake.mix(pv.edgeZone(table), edge, studMat, studShare, studShare),
-                pv.section() * (studs.isEmpty() ? 1f : studs.getFirst().view().section()),
-                Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, pv.fill().flaw())));
-        float comp = zone.bite();
+        ModularBake.Zone mixed = ModularBake.mix(pv.edgeZone(table), edge, studMat, studShare, studShare);
+        float thickness = pv.section() * (studs.isEmpty() ? 1f : studs.getFirst().view().section());
+        ModularBake.Zone zone = ModularBake.section(mixed, thickness, Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, pv.fill().flaw())));
+        // plate is not a bite: how well it turns a blow is its competence, and thickness adds to it (below), never takes from it
+        float comp = mixed.bite();
         f.put("corrosion", edge.corrosionResistance().orElse(0f));
-        f.put("durability", (float) Math.max(1, Math.round(ModularTuning.DURABILITY_K * (zone.wear() + ModularTuning.ARMOUR_DURABILITY_FLOOR)
-                * GearBake.number(typeCarry, "wear_litres", 0.375f))));
         f.put("hardness", zone.hardness());
         f.put("edge_toughness", zone.toughness());
 
@@ -64,6 +63,11 @@ public final class GearWorn {
         float canonical = (float) Math.ceil(pv.part().cells());
         float cover = Math.max(0f, pv.cells() * pv.volumeScale() / Math.max(1f, canonical));
         float points = armourMax * share * GearBake.formShare(plate.socket(), pv.fill().form()) * cover;
+        float plateThick = (float) Math.pow(Math.max(thickness, 0.05f), ModularTuning.ARMOUR_SECTION_EXPONENT);
+        points *= plateThick;
+        // the plate's volume wears: a bigger or thicker plate lasts longer, a narrow scrap does not last as long as a full one
+        f.put("durability", (float) Math.max(1, Math.round(ModularTuning.DURABILITY_K * (zone.wear() + ModularTuning.ARMOUR_DURABILITY_FLOOR)
+                * GearBake.number(typeCarry, "wear_litres", 0.375f) * Math.max(cover, 0.05f) * Math.max(thickness, 0.05f))));
         float upgrades = pv.param("upgrades", 1f);
         float total = 0, pierce = 0, toughAdd = 0, durGain = 0, groundGrip = 0, paneArea = 0, paneHold = 0;
         Placed view = null;
@@ -164,7 +168,7 @@ public final class GearWorn {
 
     /** {@code c / (c + half)}: how much of a share a material of competence {@code c} holds. */
     private static float held(float c) {
-        return c / (c + ModularTuning.ARMOUR_HALF_COMPETENCE);
+        return ModularTuning.armourShare(c);
     }
 
     /** Which armour fitting a place is: the fitting its part's features name (an exo addon), else its socket's name. */

@@ -14,6 +14,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
@@ -38,6 +39,7 @@ public final class GearInvariantAudit {
 
     private static final Fig[] TOOL = {Fig.MASS, Fig.SWING, Fig.IMPACT, Fig.DAMAGE, Fig.DIG_SPEED, Fig.DURABILITY, Fig.HARDNESS, Fig.EDGE_TOUGHNESS};
     private static final Fig[] ARMOUR = {Fig.ARMOUR, Fig.ARMOUR_TOUGHNESS, Fig.MASS, Fig.SLOW, Fig.PIERCE_RESIST, Fig.KNOCKBACK_RESISTANCE};
+    private static final Fig[] ARMPART = {Fig.ARMOUR, Fig.MASS, Fig.DURABILITY};
     private static final Fig[] GUN = {Fig.MASS, Fig.KICK, Fig.SPREAD};
 
     private GearInvariantAudit() {
@@ -52,6 +54,7 @@ public final class GearInvariantAudit {
         }
         armour(data, mats, out);
         armourCurve(out);
+        armourParts(data, mats, out);
         for (int m = 0; m <= 200; m += 4)
             out.add("SLOW " + m + " " + WornLoad.slow((float) m));
         guns(data, mats, out);
@@ -143,6 +146,61 @@ public final class GearInvariantAudit {
                 bake(base.get().with("plate", List.of(fill)), data, mats)
                         .ifPresent(f -> out.add("ARMOUR " + t + " " + l.id().getPath() + " " + figs(f, ARMOUR)));
             }
+        }
+    }
+
+    /**
+     * The same plate in other thicknesses, widths and with other linings, gloves and bracers: {@code ARMBUILT work armour mass durability},
+     * {@code ARMWIDTH width armour mass durability} (steel chestplate), and {@code ADDON <what> <material> armour} per material.
+     */
+    private static void armourParts(GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
+        ResourceLocation chest = id("chestplate");
+        GearType type = data.types().get(chest);
+        Optional<GearBuild> base = type == null ? Optional.empty() : PanelAudit.draw(chest, type, Map.of(), data, mats);
+        if (base.isEmpty()) {
+            out.add("ERROR no chestplate to sweep");
+            return;
+        }
+        GearType.Socket socket = type.sockets().get("plate");
+        PartBenchShaping.Option shape = ToolDesigns.shaped(socket) ? ToolDesigns.standard(socket, data.types()) : null;
+        Material.Located steel = ToolDesigns.located(socket, shape, id("steel"), mats).orElse(null);
+        if (steel == null) {
+            out.add("ERROR no steel plate");
+            return;
+        }
+        GearBuild.Fill plate = ToolDesigns.part("plate", socket, steel, shape, 1);
+        for (float work : new float[] {1.5f, 1f, 0.67f}) {
+            GearBuild.Fill f = new GearBuild.Fill(plate.part(), plate.variant(), plate.materials(), plate.form(), plate.count(), plate.axes(), plate.aimed(), work,
+                    plate.flaw(), plate.attuned(), plate.state(), plate.dye(), plate.held());
+            bake(base.get().with("plate", List.of(f)), data, mats).ifPresent(g -> out.add("ARMBUILT " + work + " " + figs(g, ARMPART)));
+        }
+        GearAxis width = shape == null ? null : shape.part().axes().get("width");
+        if (width != null)
+            for (float w : new float[] {width.min(), width.def(), width.max()})
+                bake(base.get().with("plate", List.of(plate.withAxis("width", w))), data, mats).ifPresent(g -> out.add("ARMWIDTH " + w + " " + figs(g, ARMPART)));
+        addon(data, mats, "chestplate", "underlayer", "lining", out);
+        for (String[] c : new String[][] {{"glove", "metacarpal", "glove"}, {"bracer", "bracer_shell", "bracer"}}) {
+            ResourceLocation cid = id(c[0]);
+            GearType ct = data.types().get(cid);
+            if (ct != null)
+                addon(data, mats, c[0], c[1], c[2], out);
+        }
+    }
+
+    private static void addon(GearData data, Map<ResourceLocation, Material> mats, String typeName, String socketName, String tag, List<String> out) {
+        ResourceLocation id = id(typeName);
+        GearType type = data.types().get(id);
+        Optional<GearBuild> base = PanelAudit.draw(id, type, Map.of(), data, mats);
+        GearType.Socket socket = type.sockets().get(socketName);
+        if (base.isEmpty() || socket == null)
+            return;
+        PartBenchShaping.Option shape = ToolDesigns.shaped(socket) ? ToolDesigns.standard(socket, data.types()) : null;
+        for (Material.Located l : ToolDesigns.materials(type, socketName, shape, mats)) {
+            GearBuild.Fill fill = ToolDesigns.part(socketName, socket, l, shape, 1);
+            if (fill == null)
+                continue;
+            bake(base.get().with(socketName, List.of(fill)), data, mats)
+                    .ifPresent(f -> out.add("ADDON " + tag + " " + l.id().getPath() + " armour=" + f.get(Fig.ARMOUR)));
         }
     }
 

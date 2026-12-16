@@ -7,6 +7,7 @@ import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
@@ -122,7 +123,7 @@ final class GearCurio {
         f.put("parry_window", GearTuning.BRACER_WINDOW * hard * shell.param("window", 1f) * worn);
         f.put("weapon_joint", GearTuning.BRACER_JOINT * Math.max(tough, hard * 0.5f) * shell.param("joint", 1f)
                 * reach * (1f + CurioTuning.BRACER_FLARE_JOINT * flare) * worn);
-        f.put("armour", GearTuning.GLOVE_ARMOUR * CurioTuning.BRACER_ARMOUR_SHARE * hard * shell.param("armour", 0f) * reach * worn);
+        f.put("armour", GearTuning.GLOVE_ARMOUR * CurioTuning.BRACER_ARMOUR_SHARE * ModularTuning.armourShare(ModularBake.competence(shell.material())) * shell.param("armour", 0f) * reach * worn);
         // Ticks off a roll's recovery, here below nothing: a flared elbow snags.
         f.put("roll_recovery", -CurioTuning.BRACER_FLARE_SNAG * flare);
     }
@@ -158,7 +159,7 @@ final class GearCurio {
     }
 
     private static float toughness(Material m) {
-        return m.mechanical().toughness().map(t -> t.value()).orElse(0f);
+        return ModularBake.toughness(m);
     }
 
     /** One part as a curio reads it: its socket's name, its view and its material. */
