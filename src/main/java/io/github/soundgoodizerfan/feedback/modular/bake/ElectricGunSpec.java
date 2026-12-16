@@ -170,7 +170,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                 case BARREL -> {
                     bore = p.axis("bore");
                     length = p.axis("length");
-                    loss = Mth.clamp(m.ampacity().orElse(0f) * ModularTuning.EGUN_BARREL_LOSS_PER_AMPACITY, 0f, ModularTuning.EGUN_BARREL_LOSS_MAX);
+                    loss = barrelLoss(m);
                     mass = p.mass();
                     serviceTu = m.thermal().serviceTemperature().map(v -> v.value()).orElse(ModularTuning.EGUN_LIMIT_TU);
                     limitTu = Math.min(serviceTu, io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning.CONTACT_BURN_TU.value());
@@ -480,6 +480,11 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
         return ModularTuning.EGUN_TIER_FRACTION[tier - 1];
     }
 
+    /** The share of a pulse a barrel of {@code m} takes out as heat: its conductor's ampacity, capped. */
+    public static float barrelLoss(Material m) {
+        return Mth.clamp(m.ampacity().orElse(0f) * ModularTuning.EGUN_BARREL_LOSS_PER_AMPACITY, 0f, ModularTuning.EGUN_BARREL_LOSS_MAX);
+    }
+
     /** Work one ordinary pulse holds, before the barrel. */
     public float pulseWork() {
         return ceilWork() * tierFraction() * lensPass;
@@ -516,9 +521,9 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
         return 1f - ModularTuning.EGUN_BORE_SPAN / 2f + ModularTuning.EGUN_BORE_SPAN * boreShare();
     }
 
-    /** Work of {@code drawn} that leave the barrel: the barrel's conductor takes its share out as heat. */
+    /** Work of {@code drawn} that leave the barrel: the barrel's conductor takes its share out as heat, and nothing makes any: the bore shapes the cone, never the work. */
     public float delivered(float drawn) {
-        return drawn * (1f - barrelLoss) * boreFactor();
+        return drawn * (1f - barrelLoss);
     }
 
     /** The hit of a pulse that left the barrel with {@code work}. */
@@ -590,12 +595,11 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
     }
 
     /**
-     * As above, for a pulse that drew {@code work} and hits for {@code hit}: the larger of the figure the draw gives and half of what a
-     * powder round of that hit kicks with (a round's impulse runs about {@code 0.29 hit^1.5}), so a hard-hitting pulse is never a feather.
+     * As above, for a pulse that hits for {@code hit}: its recoil follows the same impulse a powder round's does, {@code sqrt(2 E m)} at the energy
+     * that hit is worth ({@code hit / GUN_DAMAGE_PER_WORK}) and a pulse's {@link ModularTuning#EGUN_PULSE_MU}, so equal hits kick alike.
      */
     public static float impulse(float work, float hit) {
-        float drawn = 0.15f * (float) Math.sqrt(Math.max(0f, work));
-        return Math.max(drawn, ModularTuning.EGUN_RECOIL_PER_HIT * (float) Math.pow(Math.max(0f, hit), 1.5));
+        return (float) Math.sqrt(2f * Math.max(0f, hit) / GunTuning.GUN_DAMAGE_PER_WORK * ModularTuning.EGUN_PULSE_MU);
     }
 
     /**

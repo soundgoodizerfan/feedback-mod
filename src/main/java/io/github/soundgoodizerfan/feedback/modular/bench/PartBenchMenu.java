@@ -996,7 +996,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
             a = (id - BTN_AXIS) / 2;
             if (a >= axes.size() || a >= MAX_AIM)
                 return;
-            value = aim(a) + ((id - BTN_AXIS) % 2 == 1 ? 1 : -1) * axes.get(a).getValue().grain();
+            value = axes.get(a).getValue().stepped(aim(a), (id - BTN_AXIS) % 2 == 1 ? 1 : -1);
         }
         aim[a].set(Math.round(axisOnStock(a).orElse(axes.get(a).getValue()).clamp(value) * 10f));
     }

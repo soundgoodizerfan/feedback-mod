@@ -9,7 +9,7 @@
     "die_stock",
     "alloy"
   ],
-  "hardness": 10,
+  "hardness": 12,
   "density": 8.8,
   "thermal": {
     "expansion": 1.8e-5,
@@ -28,7 +28,7 @@
     "toughness": 50,
     "ductility": 8,
     "work_hardening": 1,
-    "elastic_modulus": 110, "loss_factor": 0.1, "yield_strength": 10,
+    "elastic_modulus": 110, "loss_factor": 0.1, "yield_strength": 8,
     "friction": 0.3,
     "abrasiveness": 0.259
   },

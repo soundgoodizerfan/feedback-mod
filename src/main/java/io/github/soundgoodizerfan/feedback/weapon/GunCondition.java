@@ -47,11 +47,16 @@ public final class GunCondition {
         return Math.max(GunTuning.GUN_CONDITION_FLOOR, 1f - wear(gun));
     }
 
-    /** {@code base} as this gun is now: worn and hot. */
-    public static GunFigures effective(GunFigures base, ItemStack gun, Level level, float ignitionTu) {
+    /** {@code base} with the shrink-fit hoops on this gun's barrel: the chamber rating they give and the mass they carry. The one place a hoop reaches the figures, for the shown prediction and the shot fired alike. */
+    public static GunFigures hooped(GunFigures base, ItemStack gun, Level level) {
         float grip = io.github.soundgoodizerfan.feedback.modular.item.ShrinkFits.grip(gun, level);
         return base.hooped(1f + io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.SHRINK_CHAMBER_GAIN * grip,
-                io.github.soundgoodizerfan.feedback.modular.item.ShrinkFits.mass(gun)).aged(condition(gun), heatFraction(gun, level, ignitionTu));
+                io.github.soundgoodizerfan.feedback.modular.item.ShrinkFits.mass(gun));
+    }
+
+    /** {@code base} as this gun is now: hooped, worn and hot. */
+    public static GunFigures effective(GunFigures base, ItemStack gun, Level level, float ignitionTu) {
+        return hooped(base, gun, level).aged(condition(gun), heatFraction(gun, level, ignitionTu));
     }
 
     /**

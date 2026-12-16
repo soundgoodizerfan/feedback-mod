@@ -64,8 +64,19 @@ public final class GunTuning {
     public static final float GUN_BORE_FIT_MM = 1f, GUN_BORE_LEAK_PER_MM = 0.6f, GUN_BORE_LEAK_FLOOR = 0.3f,
             GUN_BORE_SPREAD_DEG_PER_MM = 3f, GUN_BORE_SQUEEZE_PER_MM = 1.5f;
 
-    /** Propellant gas leaves with the projectile; this much extra momentum, as a fraction of the projectile's. */
-    public static final float GUN_GAS_IMPULSE_FRACTION = 0.25f;
+    /**
+     * The powder is a mass too. Mu of one charge item: the gas it makes shares the push (a bullet takes {@code m / (m + GAS_LAGRANGE x charge)} of the
+     * work, the Lagrange gas-mass factor, so a heavier bullet takes more of it) and leaves with the bullet at {@code GAS_SPEED} times its speed (the
+     * recoil's gas share is that mass over the bullet's, not a fixed fraction of it).
+     */
+    public static final float GUN_CHARGE_MU = 0.0006f, GUN_GAS_LAGRANGE = 1f / 3f, GUN_GAS_SPEED = 1f;
+    /** Bullet mass (Mu) at which air drag is as {@link #GUN_DRAG_PER_TICK} says: a heavier bullet of the same shape sheds less speed (sectional density goes as mass to the third), a lighter one more. */
+    public static final float GUN_DRAG_REF_MASS_MU = 0.0097f;
+    public static final float GUN_DRAG_MASS_MIN = 0.5f, GUN_DRAG_MASS_MAX = 2.5f;
+    /** Momentum (kg m/s) at which a bullet pierces armour by its hardness alone: it pierces by hardness times momentum over this. */
+    public static final float GUN_PIERCE_REF_MOMENTUM = 1.75f;
+    /** Bore wear scales with the bullet's hardness over this, between the floor and the cap: a lead bullet barely scours steel, a tungsten one does. */
+    public static final float GUN_WEAR_REF_HARDNESS = 10f, GUN_WEAR_HARDNESS_MIN = 0.25f, GUN_WEAR_HARDNESS_MAX = 4f;
 
     /** Barrel bands, in metres (spec 3.3): short, medium, long. */
     public static final float GUN_BARREL_SHORT_M = 0.10f, GUN_BARREL_MEDIUM_M = 0.20f, GUN_BARREL_LONG_M = 0.40f;
@@ -357,8 +368,12 @@ public final class GunTuning {
     public static final float GUN_BARREL_ROOT_M = 0.08f, GUN_NOSE_FREE_M = 0.06f, GUN_NOSE_REF_M = 0.2f, GUN_NOSE_MAX = 3f,
             GUN_NOSE_SPREAD = 0.6f, GUN_NOSE_KICK = 0.5f, GUN_NOSE_DRIFT_DEG_PER_S = 2.5f;
 
-    /** Chamber rating a receiver that holds the breech gives, per St of yield; and the wear a shot adds per Tu the barrel runs over the receiver's service temperature. */
-    public static final float GUN_RECEIVER_RATING_PER_ST = 0.5f, GUN_RECEIVER_SOFT_WEAR_PER_TU = 0.0005f;
+    /**
+     * Chamber rating whatever holds the breech gives, per St of yield, at the reference bore: a receiver (a bolt or break action) and a slide (a slide
+     * pistol, whose slide carries it). A wider bore puts more force on it (the pressure times the area), so the rating falls with the bore's area against
+     * the reference's. And the wear a shot adds per Tu the barrel runs over the receiver's service temperature.
+     */
+    public static final float GUN_RECEIVER_RATING_PER_ST = 0.5f, GUN_SLIDE_RATING_PER_ST = 1.2f, GUN_RECEIVER_SOFT_WEAR_PER_TU = 0.0005f;
 
 
 
@@ -459,7 +474,7 @@ public final class GunTuning {
             GUN_FEED_CYCLE_PER_FRICTION = 0.25f, GUN_ACTION_CYCLE_MIN = 0.75f, GUN_ACTION_CYCLE_MAX = 1.5f, GUN_ACTION_REF_DENSITY = 7.8f;
 
     /** The share of a round's work that becomes damage; a point of damage is {@code ParryTuning.WORK_PER_DAMAGE}, one rate everywhere. */
-    public static final float GUN_DAMAGE_EFFICIENCY = 0.3f;
+    public static final float GUN_DAMAGE_EFFICIENCY = 0.41f;
     public static final float GUN_DAMAGE_PER_WORK = GUN_DAMAGE_EFFICIENCY / io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.WORK_PER_DAMAGE;
 
     /** Air drag fraction of speed lost per tick, and in a fluid; gravity in blocks per tick squared (9.8 m/s² over 400). */
