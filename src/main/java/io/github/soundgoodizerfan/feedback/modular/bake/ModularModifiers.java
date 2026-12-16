@@ -415,8 +415,7 @@ public final class ModularModifiers {
             case "overhead" -> new Object[]{n(p(v, "radius", 2.5f)), n(p(v, "sweep_mult", 0.6f) * 100), n(p(v, "wear", 2)),
                     n(p(v, "weak_mult", 0.6f) * 100)};
             case "timber" -> new Object[]{n(p(v, "cap", 24)), n(p(v, "max_radius", 12)), n(p(v, "wear_per_log", 1))};
-            case "throw" -> new Object[]{n(p(v, "min_charge_ticks", 10) / FTuning.TICKS_PER_SECOND), n(p(v, "damage_per_block", 0.35f) * 100),
-                    n(p(v, "max_mult", 2.5f)), n(p(v, "wear", 2))};
+            case "throw" -> new Object[]{n(p(v, "min_charge_ticks", 10) / FTuning.TICKS_PER_SECOND), n(p(v, "wear", 2))};
             case "vein" -> new Object[]{n(p(v, "cap", 8)), n(p(v, "wear_per_block", 1))};
             case "bulwark" -> new Object[]{n(p(v, "capacity_mult", 1.5f) * 100), n(p(v, "slow", 0.25f) * 100), n(p(v, "wear_mult", 1.5f))};
             case "ping" -> new Object[]{n(p(v, "range_per_stick", 4)), n(p(v, "seconds", 6)), n(p(v, "wear", 4)), n(p(v, "cooldown_ticks", 200) / 20f)};

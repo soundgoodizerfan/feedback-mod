@@ -667,6 +667,10 @@ public final class ModularTuning {
      * speed that read the mass was the fixed 2.0 the hatchet had, which a javelin did not share).
      */
     public static final float THROW_SPEED_K = 2.2f;
+    /** Share of speed a thrown weapon loses per tick in air (vanilla arrow inertia 0.99). */
+    public static final float THROW_AIR_DRAG = 0.01f;
+    /** The most a thrown blow is cut to, or grown to, by the energy it arrives with against the reference throw. */
+    public static final float THROW_SHARE_MIN = 0.1f, THROW_SHARE_MAX = 3f;
     public static final float THROW_SPEED_MIN = 0.9f;
     public static final float THROW_SPEED_MAX = 2.8f;
     /** Ticks held for a full-effort throw; an earlier release gives {@code THROW_EFFORT_FLOOR} up to 1 across the span. */

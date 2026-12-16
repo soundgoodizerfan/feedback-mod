@@ -57,6 +57,7 @@ public final class GearInvariantAudit {
         armourCurve(out);
         armourParts(data, mats, out);
         bows(data, mats, out);
+        thrown(data, mats, out);
         for (int m = 0; m <= 200; m += 4)
             out.add("SLOW " + m + " " + WornLoad.slow((float) m));
         guns(data, mats, out);
@@ -241,6 +242,30 @@ public final class GearInvariantAudit {
                         + " strength=" + io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.strength(l.material()) + " mass=" + f.get(Fig.MASS)
                         + " velocity=" + f.get(Fig.VELOCITY) + " draw=" + f.get(Fig.DRAW)));
             }
+        }
+    }
+
+    /** {@code THROWN <material> mass launch damage0 damage32}: an axe head in each material thrown at full effort, the blow arriving at once and after 32 blocks of air. */
+    private static void thrown(GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
+        ResourceLocation id = id("hafted_tool");
+        GearType type = data.types().get(id);
+        Optional<GearBuild> base = type == null ? Optional.empty() : PanelAudit.draw(id, type, Map.of(), data, mats);
+        if (base.isEmpty())
+            return;
+        GearType.Socket head = type.sockets().get("head");
+        PartBenchShaping.Option shape = ToolDesigns.shapes(head, data.types()).stream()
+                .filter(o -> o.partId().getPath().equals("axe_head") && o.variant().name().equals("standard")).findFirst().orElse(null);
+        if (shape == null)
+            return;
+        for (Material.Located l : ToolDesigns.materials(type, "head", shape, mats)) {
+            bake(base.get().with("head", List.of(ToolDesigns.part("head", head, l, shape, 1))), data, mats).ifPresent(f -> {
+                float mass = f.get(Fig.MASS), launch = io.github.soundgoodizerfan.feedback.modular.combat.Throwing.launchSpeed(mass);
+                float dmg = f.get(Fig.DAMAGE);
+                out.add("THROWN " + l.id().getPath() + " mass=" + mass + " launch=" + launch
+                        + " damage0=" + dmg * io.github.soundgoodizerfan.feedback.modular.combat.Throwing.speedShare(launch)
+                        + " damage32=" + dmg * io.github.soundgoodizerfan.feedback.modular.combat.Throwing.speedShare(
+                                io.github.soundgoodizerfan.feedback.modular.combat.Throwing.speedAfter(launch, 32f)));
+            });
         }
     }
 

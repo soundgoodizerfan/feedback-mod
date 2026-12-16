@@ -127,8 +127,6 @@
           "trait": "throw",
           "params": {
             "min_charge_ticks": 10,
-            "damage_per_block": 0.35,
-            "max_mult": 2.5,
             "full_charge_ticks": 20,
             "tumble": 1,
             "return": 0,

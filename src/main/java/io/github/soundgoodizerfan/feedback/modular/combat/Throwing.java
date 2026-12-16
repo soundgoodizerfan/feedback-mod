@@ -45,6 +45,22 @@ public final class Throwing {
         return Mth.clamp(ModularTuning.THROW_SPEED_K / (float) Math.sqrt(Math.max(0.1f, mass)), ModularTuning.THROW_SPEED_MIN, ModularTuning.THROW_SPEED_MAX);
     }
 
+    /** Speed (blocks per tick) left after {@code blocks} of flight through air, which takes {@link ModularTuning#THROW_AIR_DRAG} of it every tick. */
+    public static float speedAfter(float launch, float blocks) {
+        float v = launch, flown = 0f;
+        for (int tick = 0; tick < 400 && flown < blocks && v > 0.01f; tick++) {
+            flown += v;
+            v *= 1f - ModularTuning.THROW_AIR_DRAG;
+        }
+        return v;
+    }
+
+    /** What a throw arrives with, as a share of the reference blow: energy goes as speed squared, over the speed of a reference weapon thrown at full effort. */
+    public static float speedShare(float speed) {
+        float ref = ModularTuning.THROW_SPEED_K;
+        return Mth.clamp(speed * speed / (ref * ref), ModularTuning.THROW_SHARE_MIN, ModularTuning.THROW_SHARE_MAX);
+    }
+
     /**
      * Throws {@code weapon} from {@code player} if the wind-up was long enough.
      *
@@ -52,7 +68,7 @@ public final class Throwing {
      * @return whether it was thrown
      */
     public static boolean release(ItemStack weapon, Level level, Player player, int held, Params params,
-                                  float defaultPerBlock, float defaultMaxMult, int defaultWear) {
+                                  int defaultWear) {
         // A spring on the weapon lets it go quickly, and adds to the throw below.
         SpringPart spring = SpringPart.of(weapon).orElse(null);
         if (spring != null) {
@@ -92,7 +108,7 @@ public final class Throwing {
         returns *= Mth.clamp(1f / (float) Math.sqrt(mass), ModularTuning.RETURN_MASS_MIN, ModularTuning.RETURN_MASS_MAX);
 
         ThrownWeapon.Flight flight = new ThrownWeapon.Flight(figures.get(Fig.DAMAGE) * effort,
-                params.get("damage_per_block", defaultPerBlock) * effort, params.get("max_mult", defaultMaxMult), returns,
+                returns,
                 Math.max(params.get("rope", 0f), lanyard == null ? 0f : lanyard.params().get("rope", 10f)),
                 Math.max(params.get("pull", 0f), lanyard == null ? 0f : lanyard.params().get("pull", 0.3f)),
                 params.get("water_mult", 1f), params.get("tumble", 0f) > 0f,
