@@ -328,7 +328,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
             if (thrown.isPresent())
                 thrown.get().trait().releaseUsing(stack, level, user, Throw.WINDUP - held, thrown.get().params());
             else
-                Throwing.release(stack, level, player, held, new ModularTrait.Params(java.util.Map.of()), 0f, 1f, 1);
+                Throwing.release(stack, level, player, held, new ModularTrait.Params(java.util.Map.of()), 1);
             return;
         }
         if (ModularTraits.useDuration(stack) > 0)
