@@ -257,19 +257,10 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
                     return used;
             }
         }
-        // A metal rod on a Drive Joint voxel fits (or takes back) a drive shaft; on any other voxel it is an ordinary click.
-        if (io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity.rodMetal(stack) != null && level.getBlockEntity(pos) instanceof MicroCellBlockEntity driven) {
-            int p = driven.pick(hit.getLocation(), hit.getDirection());
-            if (p >= 0 && driven.get(p) != null && driven.get(p).getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlock) {
-                if (!level.isClientSide)
-                    io.github.soundgoodizerfan.feedback.vehicle.driveshaft.MicroDriveShafts.use(player, driven, p, stack);
-                return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
-            }
-        }
         if (io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd.metalOf(stack) != null && level.getBlockEntity(pos) instanceof MicroCellBlockEntity sprung) {
             int p = sprung.pick(hit.getLocation(), hit.getDirection());
             if (p >= 0 && sprung.get(p) != null && !level.isClientSide)
-                MicroSprings.use(player, sprung, p, stack);
+                io.github.soundgoodizerfan.feedback.vehicle.spring.SpringPairing.use(player, (net.minecraft.server.level.ServerLevel) level, new io.github.soundgoodizerfan.feedback.core.port.PortAddress(pos, p), stack, io.github.soundgoodizerfan.feedback.vehicle.spring.SpringPairing.Kind.SPRING);
             return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         if (stack.getItem() instanceof JointLinkItem && level.getBlockEntity(pos) instanceof MicroCellBlockEntity linked) {
