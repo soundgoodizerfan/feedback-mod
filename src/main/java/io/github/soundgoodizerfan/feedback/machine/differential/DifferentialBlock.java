@@ -48,6 +48,17 @@ import java.util.List;
  */
 public class DifferentialBlock extends Block implements EntityBlock, MicroRotation {
 
+    @Override
+    public boolean ticksAsVoxel() {
+        return true;
+    }
+
+    @Override
+    public void microTick(Level level, io.github.soundgoodizerfan.feedback.vehicle.micro.MicroRotor rotor) {
+        rotor.setShare(step(level, rotor.port(), rotor.state(), rotor.share()));
+    }
+
+
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final EnumProperty<Direction.Axis> OUT = EnumProperty.create("out", Direction.Axis.class);
     /** 0 open, 1 limited slip, 2 locked. */

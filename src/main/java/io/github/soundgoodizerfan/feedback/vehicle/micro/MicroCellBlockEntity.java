@@ -116,14 +116,8 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     private final net.minecraft.world.item.ItemStack[] hostedItems = new net.minecraft.world.item.ItemStack[VOXELS];
     /** Belts from pulley voxels to pulley voxels (see {@link MicroBelts}), each with its condition. */
     private final it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<MicroBelts.End> belts = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
-    private final float[] beltWear = new float[VOXELS];
-    /** Which voxels are pulleys: only these are looked at for belts. */
-    private long pulleys;
-    /** Which voxels are differentials, and how far each has shared its speed from even. */
-    private long diffs;
-    private final float[] shares = new float[VOXELS];
-    /** Which voxels are flywheels: only these are looked at for rim strain. */
-    private long flywheels;
+    /** Which voxels hold a part that acts every tick ({@link MicroRotation#ticksAsVoxel}); only these are visited. */
+    private long ticking;
     /** Server: rotors taken out since the last {@link #commit}, and whether any came in. */
     private final List<MicroRotor> gone = new ArrayList<>();
     private boolean rotorAdded;
@@ -606,13 +600,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         if (rotors[index] != null)
             rotors[index].setCondition(wear);
         unlinkBelt(index);
-        pulleys = state != null && state.getBlock() instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlock
-                ? pulleys | 1L << index : pulleys & ~(1L << index);
-        diffs = state != null && state.getBlock() instanceof io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock
-                ? diffs | 1L << index : diffs & ~(1L << index);
-        shares[index] = 0;
-        flywheels = state != null && state.getBlock() instanceof io.github.soundgoodizerfan.feedback.machine.shaft.FlywheelBlock
-                ? flywheels | 1L << index : flywheels & ~(1L << index);
+        ticking = rotors[index] != null && rotors[index].part().ticksAsVoxel() ? ticking | 1L << index : ticking & ~(1L << index);
         rotorAdded |= rotors[index] != null;
     }
 
@@ -623,23 +611,26 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
 
     public void setBelt(int index, MicroBelts.End far) {
         belts.put(index, far);
-        beltWear[index] = 1;
+        if (rotors[index] != null)
+            rotors[index].setBeltWear(1);
         syncSpin();
     }
 
     float beltCondition(int index) {
-        return beltWear[index] == 0 ? 1 : beltWear[index];
+        return rotors[index] == null || rotors[index].beltWear() == 0 ? 1 : rotors[index].beltWear();
     }
 
     void wearBelt(int index, float condition) {
-        beltWear[index] = condition;
+        if (rotors[index] != null)
+            rotors[index].setBeltWear(condition);
         setChanged();
     }
 
     /** Drops the belt at voxel {@code index} from both ends; the far end only if it is loaded. */
     public void unlinkBelt(int index) {
         MicroBelts.End far = belts.remove(index);
-        beltWear[index] = 0;
+        if (rotors[index] != null)
+            rotors[index].setBeltWear(0);
         if (far == null)
             return;
         syncSpin();
@@ -1062,8 +1053,6 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         // Staggered, so a build's cells do not all refresh on one tick.
         if (cell.colliderDue || (level.getGameTime() + pos.hashCode()) % MicroColliders.REFRESH == 0)
             cell.applyCollider();
-        if (cell.flywheels != 0 && !level.isClientSide)
-            cell.strainFlywheels();
         if (!cell.springEnds.isEmpty())
             for (var e : cell.springEnds.int2ObjectEntrySet()) {
                 e.getValue().tick();
@@ -1072,14 +1061,11 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
                         && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity.rodMetal(e.getValue().spring()) != null)
                     io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.tickMicro(server, cell, e.getIntKey(), e.getValue());
             }
-        if (cell.pulleys != 0 && !cell.belts.isEmpty() && !level.isClientSide)
-            for (int i : cell.belts.keySet().toIntArray())
-                MicroBelts.step(level, cell, i);
-        if (cell.diffs != 0 && !level.isClientSide)
-            for (long m = cell.diffs; m != 0; m &= m - 1) {
-                int i = Long.numberOfTrailingZeros(m);
-                if (cell.rotors[i] != null && cell.voxels[i] != null)
-                    cell.shares[i] = io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock.step(level, cell.rotors[i].port(), cell.voxels[i], cell.shares[i]);
+        if (cell.ticking != 0 && !level.isClientSide)
+            for (long m = cell.ticking; m != 0; m &= m - 1) {
+                MicroRotor rotor = cell.rotors[Long.numberOfTrailingZeros(m)];
+                if (rotor != null)
+                    rotor.part().microTick(level, rotor);
             }
         if (level instanceof ServerLevel hostedIn && cell.hasHosted())
             cell.tickHosted(hostedIn);
@@ -1120,22 +1106,17 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
      * Rim strain, as {@code ShaftBlockEntity} has it: past the rim speed a flywheel's condition falls, to the
      * floor and never to a burst. A voxel's rim is a quarter of the radius, so it holds {@link #N} times the speed.
      */
-    private void strainFlywheels() {
+    public void strainFlywheel(MicroRotor rotor) {
         Float rim = io.github.soundgoodizerfan.feedback.machine.shaft.RimStrain.castIronRimRpm();
         if (rim == null)
             return;
-        for (long m = flywheels; m != 0; m &= m - 1) {
-            MicroRotor rotor = rotors[Long.numberOfTrailingZeros(m)];
-            if (rotor == null)
-                continue;
-            float worn = io.github.soundgoodizerfan.feedback.machine.shaft.RimStrain.worn(rotor.condition(), rotor.liveRpm(), rim * N, 1f);
-            if (worn != rotor.condition()) {
-                rotor.setCondition(worn);
-                // The run weighs less now: tell it, or its inertia is stale until it is next rebuilt.
-                if (rotor.getNetwork() != null)
-                    rotor.getNetwork().recalculate();
-                setChanged();
-            }
+        float worn = io.github.soundgoodizerfan.feedback.machine.shaft.RimStrain.worn(rotor.condition(), rotor.liveRpm(), rim * N, 1f);
+        if (worn != rotor.condition()) {
+            rotor.setCondition(worn);
+            // The run weighs less now: tell it, or its inertia is stale until it is next rebuilt.
+            if (rotor.getNetwork() != null)
+                rotor.getNetwork().recalculate();
+            setChanged();
         }
     }
 
@@ -1347,12 +1328,9 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         hostedCount = 0;
         // A load is the cell as it stands: its belts are read back below, and the far ends are not touched.
         belts.clear();
-        Arrays.fill(beltWear, 0);
         Arrays.fill(voxels, null);
         Arrays.fill(skins, null);
-        flywheels = 0;
-        diffs = 0;
-        pulleys = 0;
+        ticking = 0;
         filled = 0;
         // A block that no longer exists reads back as air, and a voxel of air is no voxel.
         for (int i = 0; i < Math.min(ids.length, VOXELS); i++) {
@@ -1437,7 +1415,8 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             CompoundTag one = strapped.getCompound(k);
             int i = one.getByte("I") & (VOXELS - 1);
             belts.put(i, new MicroBelts.End(BlockPos.of(one.getLong("P")), one.getInt("J")));
-            beltWear[i] = one.getFloat("C");
+            if (rotors[i] != null)
+                rotors[i].setBeltWear(one.getFloat("C"));
         }
         ListTag worn = tag.getList("Worn", Tag.TAG_COMPOUND);
         for (int k = 0; k < worn.size(); k++) {
