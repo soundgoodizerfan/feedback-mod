@@ -10,12 +10,12 @@ feedback:drive_joint
 
 ## Using it
 
-The joint works as a full-size block and as a voxel of [finespace](Finespace.md).
+The joint works as a full-size block and as a voxel of [finespace](Finespace.md). A joint voxel carries rotation like a full-size joint; the 8 and 10 block figures are in full-size blocks.
 
 1. **Use** a metal rod on one joint: *"First joint picked: use the rod on another joint"*.
-2. **Use** it on a second joint no more than **8 blocks** away: *"Drive shaft fitted"*. One rod is used up.
+2. **Use** it on a second joint no more than **8 blocks** away, a full-size joint or a joint voxel in any mix: *"Drive shaft fitted"*. One rod is used up.
 
-A joint holds one shaft; a joint that already has one says *"That joint already holds a shaft"*. A shaft between joints more than 8 blocks apart is refused with *"Joints too far apart (8 blocks at most)"*. Use a fitted joint with an **empty hand**, at either end, to take the rod back. Breaking either end drops the rod. The rod comes off when the two ends are stretched more than **10 blocks** apart.
+A joint holds one shaft. A shaft between joints more than 8 blocks apart is refused with *"Joints too far apart (8 blocks at most)"*. Use a fitted joint with an **empty hand**, or use a rod on it, at either end, to take the rod back. Breaking either end drops the rod. The rod comes off when the two ends are stretched more than **10 blocks** apart.
 
 ## How it works
 

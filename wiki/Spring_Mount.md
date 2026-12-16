@@ -15,11 +15,11 @@ The mount sits flat on the face you click.
 1. **Use** a metal coil spring on one mount: *"First end picked: use the spring on another mount."*
 2. **Use** it on a second mount no more than **8 blocks** away: *"Spring fitted."* One spring is used up.
 
-A mount holds one spring. **Use** a fitted mount with an **empty hand**, at either end, to take the spring back. Breaking a fitted mount drops the spring too.
+A mount holds one spring. **Use** a fitted mount with an **empty hand**, at either end, to take the spring back; using a coil spring on a mount that holds one gives it back too. Breaking a fitted mount drops the spring.
 
 ### Between voxels
 
-Use a coil spring on a finespace voxel, then on another voxel up to **8 blocks** away. Use a coil spring on a voxel that holds an end to take that spring back. Removing the voxel drops the spring. A spring joins two mounts or two voxels.
+Use a coil spring on a finespace voxel, then on a mount or another voxel up to **8 blocks** away. A spring can join two mounts, two voxels, or a mount and a voxel. Use a coil spring on a voxel that holds an end to take that spring back. Removing the voxel drops the spring.
 
 ## How it works
 

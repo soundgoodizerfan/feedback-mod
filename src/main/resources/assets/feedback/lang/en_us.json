@@ -333,7 +333,6 @@
   "message.feedback.spring.too_far": "Mounts too far apart (8 blocks at most)",
   "message.feedback.drive_shaft.first": "First joint picked: use the rod on another joint",
   "message.feedback.drive_shaft.fitted": "Drive shaft fitted",
-  "message.feedback.drive_shaft.taken": "That joint already holds a shaft",
   "message.feedback.drive_shaft.too_far": "Joints too far apart (8 blocks at most)",
   "feedback.weld.corner": "First corner set: use the other corner",
   "feedback.weld.welded": "Welded %s pieces",
