@@ -80,6 +80,15 @@ public interface DataNode {
     }
 
     default DataNodeRef getNodeRef() {
+        // A machine hosted in a finespace cell stands at the cell's position; its voxel is what tells it from the cell's other hosted nodes.
+        BlockEntity owner = getNodeOwner();
+        if (owner != null && getNodeSide() == null && owner.getLevel() != null
+                && owner.getLevel().getBlockEntity(getNodePos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell
+                && cell != owner) {
+            int voxel = cell.voxelOf(owner);
+            if (voxel >= 0)
+                return new DataNodeRef(getNodePos(), null, voxel);
+        }
         return new DataNodeRef(getNodePos(), getNodeSide());
     }
 
@@ -185,7 +194,12 @@ public interface DataNode {
         if (be == null)
             return null;
         if (ref.isVoxel())
-            return be instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell ? cell.nodeFor(ref.voxel()) : null;
+        {
+            if (!(be instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell))
+                return null;
+            DataNode voxelNode = cell.nodeFor(ref.voxel());
+            return voxelNode != null ? voxelNode : cell.hosted(ref.voxel()) instanceof DataNode hosted ? hosted : null;
+        }
         if (ref.side() == null)
             return be instanceof DataNode node ? node : null;
         if (be instanceof Fittable fittable && fittable.getSidedFitting(ref.side()) instanceof DataNode node)

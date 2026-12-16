@@ -108,8 +108,8 @@ public class InductionCoilBlockEntity extends ElectricNode implements HeatSource
     }
 
     @Override
-    public boolean heats(Level level, BlockPos target) {
-        return charged && target.equals(worldPosition.relative(heatFacing()));
+    public boolean heats(Level level, io.github.soundgoodizerfan.feedback.core.port.PortAddress target) {
+        return charged && target.pos().equals(worldPosition.relative(heatFacing()));
     }
 
     @Override

@@ -596,9 +596,13 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             }
         }
         float wear = rotors[index] != null && state != null && rotors[index].state() == state ? rotors[index].condition() : 1f;
+        // A state change on the same block (clutch toggled, part turned) keeps the differential share; only a real replacement starts it fresh.
+        float share = rotors[index] != null && state != null && rotors[index].state().getBlock() == state.getBlock() ? rotors[index].share() : 0f;
         rotors[index] = state != null && state.getBlock() instanceof MicroRotation ? new MicroRotor(this, index, state) : null;
-        if (rotors[index] != null)
+        if (rotors[index] != null) {
             rotors[index].setCondition(wear);
+            rotors[index].setShare(share);
+        }
         unlinkBelt(index);
         ticking = rotors[index] != null && rotors[index].part().ticksAsVoxel() ? ticking | 1L << index : ticking & ~(1L << index);
         rotorAdded |= rotors[index] != null;
