@@ -31,6 +31,9 @@ final class ArsTuning {
     private ArsTuning() {
     }
 
+    /** Invented. The most torque (Su) a rotation-kick spell can put on a run in the one tick it acts, before amplification: a heavy run is nudged, a light one is thrown. */
+    public static final float TORQUE_KICK_BOUND_SU = 500f;
+
     /** {@code base} scaled by a cast's net amplification: each Amplify adds it again, each Dampen divides it. */
     static float scaled(double amp, float base) {
         return amp >= 0 ? base * (float) (1 + amp) : base / (float) (1 - amp);

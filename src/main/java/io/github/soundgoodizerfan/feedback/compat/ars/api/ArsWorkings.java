@@ -182,7 +182,7 @@ final class ArsWorkings {
     private static Float read(ArsInvert.Cast c, CompoundTag tag) {
         BlockPos pos = posOf(tag);
         if (pos != null) {
-            if (c.level().getBlockEntity(pos) instanceof ThermalBody body)
+            if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(c.level().getBlockEntity(pos)) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body)
                 return body.getTemperature().value();
             return c.level().getFluidState(pos).is(net.minecraft.tags.FluidTags.LAVA) ? ArsTuning.LAVA_TU.value() : null;
         }
@@ -195,7 +195,7 @@ final class ArsWorkings {
     private static float mass(ArsInvert.Cast c, CompoundTag tag) {
         BlockPos pos = posOf(tag);
         if (pos != null)
-            return c.level().getBlockEntity(pos) instanceof ThermalBody body ? Math.max(1f, body.getThermalMass().workPerTu()) : 100000f;
+            return io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(c.level().getBlockEntity(pos)) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body ? Math.max(1f, body.getThermalMass().workPerTu()) : 100000f;
         return entityOf(c, tag) instanceof ItemEntity drop
                 ? ArsTuning.LOOSE_MASS + ArsTuning.LOOSE_MASS_PER_ITEM * drop.getItem().getCount() : 10f;
     }
@@ -203,7 +203,7 @@ final class ArsWorkings {
     private static void write(ArsInvert.Cast c, CompoundTag tag, float tu) {
         BlockPos pos = posOf(tag);
         if (pos != null) {
-            if (c.level().getBlockEntity(pos) instanceof ThermalBody body) {
+            if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(c.level().getBlockEntity(pos)) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body) {
                 body.setTemperature(new Tu(tu));
                 c.level().getBlockEntity(pos).setChanged();
             }
@@ -235,7 +235,7 @@ final class ArsWorkings {
         if (pos == null || !c.allowed(pos))
             return;
         VoltageBand band = VoltageBand.values()[(int) Math.max(0, Math.min(VoltageBand.EHV.ordinal(), Math.round(c.stats().getAmpMultiplier())))];
-        if (c.level().getBlockEntity(pos) instanceof ElectricMember member && member.role() != ElectricMember.Role.SOURCE)
+        if (io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts.at(c.level(), pos) instanceof ElectricMember member && member.role() != ElectricMember.Role.SOURCE)
             member.onResolved(band, ElectricRules.packetEu(band), 1f, 1f, false);
     }
 
@@ -319,7 +319,11 @@ final class ArsWorkings {
                 float rpm = member.getNetwork().getCurrentRpm().value();
                 float way = rpm < 0 ? -1f : 1f;
                 float next = brake ? way * Math.max(0f, Math.abs(rpm) - kick) : rpm + way * kick;
-                member.getNetwork().inheritSpeed(next);
+                // An impulse through the outside-pull rule, never a set speed: sized so an unbounded push moves the run by exactly the kick this tick,
+                // and held to the spell's torque so a heavy run only gives a little.
+                var run = member.getNetwork();
+                run.pull(next, 2f * run.getInertia().suTicksPerRpm() / io.github.soundgoodizerfan.feedback.core.rotation.RotationTuning.INERTIA_RESPONSE,
+                        new io.github.soundgoodizerfan.feedback.core.unit.Su(scaled(c, ArsTuning.TORQUE_KICK_BOUND_SU)));
             }
     }
 
@@ -410,7 +414,7 @@ final class ArsWorkings {
 
     static void threshold(ArsInvert.Cast c) {
         Float truth = null;
-        if (struck(c) != null && c.level().getBlockEntity(struck(c)) instanceof ThermalBody body)
+        if (struck(c) != null && io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(c.level().getBlockEntity(struck(c))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body)
             truth = body.getTemperature().value();
         else if (c.entity() instanceof ItemEntity drop)
             truth = ItemHeat.get(drop.getItem(), c.level()).value();

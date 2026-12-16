@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.cable;
 
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts;
 import org.jetbrains.annotations.Nullable;
 
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
@@ -93,7 +94,7 @@ public class CableBlock extends Block implements EntityBlock {
     /** An arm towards every adjacent electrical member. Looks only: the run joins through {@code ElectricPropagator}. */
     private static BlockState armed(Level level, BlockPos pos, BlockState state) {
         for (Direction d : Direction.values())
-            state = state.setValue(arm(d), level.getBlockEntity(pos.relative(d)) instanceof ElectricNode);
+            state = state.setValue(arm(d), ElectricPorts.at(level, pos.relative(d)) != null);
         return state;
     }
 

@@ -19,10 +19,12 @@
  */
 package io.github.soundgoodizerfan.feedback.vehicle.micro;
 
+import io.github.soundgoodizerfan.feedback.core.port.Place;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 import io.github.soundgoodizerfan.feedback.core.rotation.MicroRotation;
-import io.github.soundgoodizerfan.feedback.core.rotation.PortAddress;
+import io.github.soundgoodizerfan.feedback.core.port.PortAddress;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNetwork;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
@@ -62,7 +64,7 @@ public final class MicroRotor implements RotationPort.Host {
         this.cell = cell;
         this.index = index;
         this.state = state;
-        this.port = new RotationPort(this, new RotationPort.Place() {
+        this.port = new RotationPort(this, new Place() {
             @Override
             public Level level() {
                 return cell.getLevel();

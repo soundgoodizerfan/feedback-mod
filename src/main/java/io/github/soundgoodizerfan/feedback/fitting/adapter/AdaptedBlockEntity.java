@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link io.github.soundgoodizerfan.feedback.core.rotation.RotationPort} (see {@code RotationNode}), and one that is not (a thermal
  * vessel) carries fittings all the same.
  */
-public abstract class AdaptedBlockEntity extends BlockEntity {
+public abstract class AdaptedBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.electric.ElectricHolder {
 
     private final Adapters adapters = new Adapters(this);
 
@@ -33,6 +33,12 @@ public abstract class AdaptedBlockEntity extends BlockEntity {
 
     public Adapters adapters() {
         return adapters;
+    }
+
+    /** The electric ports of the fittings mounted here: each shares this block entity's position and touches the line across its own face. A machine that is also an electric member owns a port of its own and adds it. */
+    @Override
+    public java.util.List<io.github.soundgoodizerfan.feedback.core.electric.ElectricPort> electricPorts() {
+        return adapters.ports();
     }
 
     @Override

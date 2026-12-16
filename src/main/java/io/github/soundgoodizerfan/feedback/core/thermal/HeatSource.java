@@ -343,7 +343,7 @@ public interface HeatSource {
         if (tu <= ThermalTuning.WARM_TU.value() || !source.heats(level, target))
             return;
         BlockEntity be = level.getBlockEntity(target);
-        if (be != null && !(be instanceof ThermalBody) && !be.getBlockState().is(FTags.NO_HEAT_PUSH)) {
+        if (be != null && !(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) != null) && !be.getBlockState().is(FTags.NO_HEAT_PUSH)) {
             IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, target, null);
             if (items != null) {
                 boolean changed = false;

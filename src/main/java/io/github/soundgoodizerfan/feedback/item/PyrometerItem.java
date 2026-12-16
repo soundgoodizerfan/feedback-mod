@@ -56,7 +56,7 @@ public class PyrometerItem extends Item implements Mountable {
         var from = player.getEyePosition();
         var to = from.add(player.getLookAngle().scale(ItemTuning.PYROMETER_RANGE_BLOCKS));
         BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-        if (hit.getType() == HitResult.Type.BLOCK && level.getBlockEntity(hit.getBlockPos()) instanceof ThermalBody body) {
+        if (hit.getType() == HitResult.Type.BLOCK && io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(hit.getBlockPos())) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body) {
             Instrument self = Instruments.fitted(stack, this, level);
             float shown = self.shown(Quantity.TEMPERATURE, body.getTemperature().value());
             io.github.soundgoodizerfan.feedback.net.AimPayloads.dial(player, hit.getBlockPos(), self, Component.translatable("feedback.readout.tu", Math.round(shown)),
@@ -76,7 +76,7 @@ public class PyrometerItem extends Item implements Mountable {
         Vec3 to = from.add(Vec3.atLowerCornerOf(face.getNormal()).scale(ItemTuning.PYROMETER_RANGE_BLOCKS));
         BlockHitResult hit = mount.level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
                 net.minecraft.world.phys.shapes.CollisionContext.empty()));
-        return hit.getType() == HitResult.Type.BLOCK && mount.level().getBlockEntity(hit.getBlockPos()) instanceof ThermalBody body
+        return hit.getType() == HitResult.Type.BLOCK && io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(mount.level().getBlockEntity(hit.getBlockPos())) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body
                 ? body.getTemperature().value() : Float.NaN;
     }
 }

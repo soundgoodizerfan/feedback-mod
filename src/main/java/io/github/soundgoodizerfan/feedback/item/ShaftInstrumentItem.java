@@ -52,7 +52,6 @@ public class ShaftInstrumentItem extends MountedInstrumentItem {
 
     @org.jetbrains.annotations.Nullable
     private static io.github.soundgoodizerfan.feedback.core.rotation.RotationPort port(Mount mount) {
-        var holder = mount.find(io.github.soundgoodizerfan.feedback.core.rotation.RotationHolder.class);
-        return holder == null ? null : holder.rotationPort(io.github.soundgoodizerfan.feedback.core.rotation.PortAddress.WHOLE);
+        return mount.find(io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts::of);
     }
 }

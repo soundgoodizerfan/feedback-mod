@@ -1,6 +1,6 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
-package io.github.soundgoodizerfan.feedback.core.rotation;
+package io.github.soundgoodizerfan.feedback.core.port;
 
 import net.minecraft.core.BlockPos;
 

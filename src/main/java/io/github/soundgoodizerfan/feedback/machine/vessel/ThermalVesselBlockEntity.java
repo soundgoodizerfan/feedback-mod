@@ -41,7 +41,7 @@ import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import io.github.soundgoodizerfan.feedback.core.rotation.PortAddress;
+import io.github.soundgoodizerfan.feedback.core.port.PortAddress;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationHolder;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
 import net.minecraft.core.HolderLookup;
