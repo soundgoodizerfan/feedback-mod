@@ -18,6 +18,7 @@ import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import io.github.soundgoodizerfan.feedback.core.port.PortAddress;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -57,10 +58,9 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class PulleyBlockEntity extends RotationNode implements Wearing, io.github.soundgoodizerfan.feedback.core.hazard.Corrodible {
 
+    /** The other end of this pulley's belt: a pulley block ({@code WHOLE}) or a pulley voxel of the cell at that position; null for none. The same record on both ends and for both sizes. */
     @Nullable
-    private BlockPos beltPartner;
-    /** -1: the partner is the pulley block at {@link #beltPartner}; else the pulley voxel of that index in the micro cell there. */
-    private int beltVoxel = -1;
+    private PortAddress belt;
 
     private float condition = 1f;
 
@@ -76,17 +76,17 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
     }
 
     @Nullable
-    public BlockPos getBeltPartner() {
-        return beltPartner;
+    public PortAddress getBelt() {
+        return belt;
     }
 
-    public int getBeltVoxel() {
-        return beltVoxel;
+    private PortAddress address() {
+        return PortAddress.block(worldPosition);
     }
 
     /** This pulley's partner block moved to {@code pos} (a Lift carried it): the belt keeps it. */
     public void followedTo(BlockPos pos) {
-        beltPartner = pos;
+        belt = new PortAddress(pos, belt == null ? PortAddress.WHOLE : belt.voxel());
         sync();
     }
 
@@ -95,15 +95,15 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
      * and a partner that did not is told this pulley's new one.
      */
     public void retarget(java.util.Map<BlockPos, BlockPos> moves) {
-        if (beltPartner == null || level == null)
+        if (belt == null || level == null)
             return;
-        BlockPos moved = moves.get(beltPartner);
+        BlockPos moved = moves.get(belt.pos());
         if (moved != null) {
-            beltPartner = moved;
-        } else if (level.isLoaded(beltPartner)) {
-            if (beltVoxel >= 0 && level.getBlockEntity(beltPartner) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell)
-                cell.farMovedTo(beltVoxel, worldPosition);
-            else if (level.getBlockEntity(beltPartner) instanceof PulleyBlockEntity other)
+            belt = new PortAddress(moved, belt.voxel());
+        } else if (level.isLoaded(belt.pos())) {
+            if (belt.isVoxel() && level.getBlockEntity(belt.pos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell)
+                cell.farMovedTo(belt.voxel(), worldPosition);
+            else if (level.getBlockEntity(belt.pos()) instanceof PulleyBlockEntity other)
                 other.followedTo(worldPosition);
         }
         sync();
@@ -126,9 +126,8 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
             return false;
         unlinkBelt();
         cell.unlinkBelt(index);
-        beltPartner = cell.getBlockPos();
-        beltVoxel = index;
-        cell.setBelt(index, new io.github.soundgoodizerfan.feedback.vehicle.micro.MicroBelts.End(worldPosition, -1));
+        belt = new PortAddress(cell.getBlockPos(), index);
+        cell.setBelt(index, address());
         sync();
         return true;
     }
@@ -143,10 +142,8 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
             return false;
         unlinkBelt();
         other.unlinkBelt();
-        beltPartner = other.getBlockPos();
-        beltVoxel = -1;
-        other.beltPartner = this.getBlockPos();
-        other.beltVoxel = -1;
+        belt = other.address();
+        other.belt = address();
         sync();
         other.sync();
         return true;
@@ -154,25 +151,24 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
 
     /** Drops this pulley's belt from both ends. The far end is only touched if it is loaded. */
     public void unlinkBelt() {
-        if (beltPartner == null || level == null)
+        if (belt == null || level == null)
             return;
-        if (beltVoxel >= 0) {
-            if (level.isLoaded(beltPartner) && level.getBlockEntity(beltPartner) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell) {
-                var far = cell.belt(beltVoxel);
-                if (far != null && far.index() == -1 && far.pos().equals(worldPosition))
-                    cell.unlinkBelt(beltVoxel);
+        if (belt.isVoxel()) {
+            if (level.isLoaded(belt.pos()) && level.getBlockEntity(belt.pos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell) {
+                var far = cell.belt(belt.voxel());
+                if (far != null && far.equals(address()))
+                    cell.unlinkBelt(belt.voxel());
             }
-            beltPartner = null;
-            beltVoxel = -1;
+            belt = null;
             sync();
             return;
         }
-        if (level.isLoaded(beltPartner) && level.getBlockEntity(beltPartner) instanceof PulleyBlockEntity partner
-                && worldPosition.equals(partner.beltPartner)) {
-            partner.beltPartner = null;
+        if (level.isLoaded(belt.pos()) && level.getBlockEntity(belt.pos()) instanceof PulleyBlockEntity partner
+                && address().equals(partner.belt)) {
+            partner.belt = null;
             partner.sync();
         }
-        beltPartner = null;
+        belt = null;
         sync();
     }
 
@@ -204,34 +200,33 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
 
     public void tickServer() {
         transmitting = false;
-        if (level == null || level.isClientSide || beltPartner == null)
+        if (level == null || level.isClientSide || belt == null)
             return;
         // An unloaded partner is not a missing one: keep the belt, just do nothing this tick.
-        if (!level.isLoaded(beltPartner))
+        if (!level.isLoaded(belt.pos()))
             return;
         RotationNetwork theirs;
         float partnerRpm, partnerRadius, partnerRatio;
-        if (beltVoxel >= 0) {
+        if (belt.isVoxel()) {
             // The other end is a pulley voxel: a quarter the size, so its radius counts a quarter.
-            if (!(level.getBlockEntity(beltPartner) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell)
-                    || cell.rotor(beltVoxel) == null || !(cell.get(beltVoxel).getBlock() instanceof PulleyBlock pb)) {
-                beltPartner = null;
-                beltVoxel = -1;
+            if (!(level.getBlockEntity(belt.pos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell)
+                    || cell.rotor(belt.voxel()) == null || !(cell.get(belt.voxel()).getBlock() instanceof PulleyBlock pb)) {
+                belt = null;
                 sync();
                 return;
             }
-            var rotor = cell.rotor(beltVoxel);
+            var rotor = cell.rotor(belt.voxel());
             theirs = rotor.getNetwork();
             partnerRpm = rotor.getRpm().value();
             partnerRatio = rotor.getRatio();
             partnerRadius = pb.getRadius() / (float) io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.N;
-        } else if (level.getBlockEntity(beltPartner) instanceof PulleyBlockEntity partner) {
+        } else if (level.getBlockEntity(belt.pos()) instanceof PulleyBlockEntity partner) {
             theirs = partner.getNetwork();
             partnerRpm = partner.getRpm().value();
             partnerRatio = partner.getRatio();
             partnerRadius = partner.getRadius();
         } else {
-            beltPartner = null;
+            belt = null;
             sync();
             return;
         }
@@ -280,17 +275,17 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        if (beltPartner != null)
-            tag.putLong("BeltPartner", beltPartner.asLong());
-        tag.putInt("BeltVoxel", beltVoxel);
+        if (belt != null) {
+            tag.putLong("BeltPartner", belt.pos().asLong());
+            tag.putInt("BeltVoxel", belt.voxel());
+        }
         tag.putFloat("Condition", condition);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        beltPartner = tag.contains("BeltPartner") ? BlockPos.of(tag.getLong("BeltPartner")) : null;
-        beltVoxel = tag.contains("BeltVoxel") ? tag.getInt("BeltVoxel") : -1;
+        belt = tag.contains("BeltPartner") ? new PortAddress(BlockPos.of(tag.getLong("BeltPartner")), tag.contains("BeltVoxel") ? tag.getInt("BeltVoxel") : PortAddress.WHOLE) : null;
         condition = tag.contains("Condition") ? tag.getFloat("Condition") : 1f;
     }
 }
