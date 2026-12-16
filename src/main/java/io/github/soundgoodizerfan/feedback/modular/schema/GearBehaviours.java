@@ -448,7 +448,7 @@ public final class GearBehaviours {
             float hard = GearTuning.saturate(plate.hardness().value(), GearTuning.HARDNESS_HALF);
             float cover = plateOn.view().variant().map(v -> v.params().get("armour")).orElse(1f);
             f.put("fist", GearTuning.GLOVE_FIST * worn * plateOn.view().strike() * (hard + GearTuning.saturate(plate.density().muPerMb(), GearTuning.DENSITY_HALF)) / 2f);
-            f.put("armour", GearTuning.GLOVE_ARMOUR * worn * cover * hard);
+            f.put("armour", GearTuning.GLOVE_ARMOUR * worn * cover * held(ModularBake.competence(plate)));
             // The weather reaches the plate as well as the body: each resists for its share of the glove's volume.
             if (bodyOn != null) {
                 float shell = bodyOn.view().volume(), set = plateOn.view().volume();
@@ -469,13 +469,13 @@ public final class GearBehaviours {
                 }
                 case "cuff", "wrist_cuff" -> {
                     float cuffMass = p.view().mass(p.socket(), table);
-                    f.merge("armour", GearTuning.GLOVE_ARMOUR * worn * hard * Math.min(1f, cuffMass * GearTuning.GLOVE_CUFF_ARMOUR_PER_MU), Float::sum);
+                    f.merge("armour", GearTuning.GLOVE_ARMOUR * worn * held(ModularBake.competence(pm)) * Math.min(1f, cuffMass * GearTuning.GLOVE_CUFF_ARMOUR_PER_MU), Float::sum);
                 }
                 // the exo glove's addons: plates over the knuckles and fingers, a seat in the palm, a fixed spike on the forearm
                 case "knuckle_plates" -> f.merge("fist", GearTuning.GLOVE_FIST * ModularTuning.KNUCKLE_PLATES_FIST * hard * worn, Float::sum);
                 case "forearm_spike" -> f.merge("fist", GearTuning.GLOVE_FIST * ModularTuning.FOREARM_SPIKE_FIST * hard * worn, Float::sum);
                 case "finger_plates" -> {
-                    f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.FINGER_PLATES_ARMOUR * hard * worn, Float::sum);
+                    f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.FINGER_PLATES_ARMOUR * held(ModularBake.competence(pm)) * worn, Float::sum);
                     fingers = true;
                 }
                 case "palm_boss" -> f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.PALM_BOSS_ARMOUR * hard * worn, Float::sum);
@@ -518,7 +518,7 @@ public final class GearBehaviours {
     }
 
     static float held(float c) {
-        return c / (c + ModularTuning.ARMOUR_HALF_COMPETENCE);
+        return ModularTuning.armourShare(c);
     }
 
     static float clamp(float v, float lo, float hi) {

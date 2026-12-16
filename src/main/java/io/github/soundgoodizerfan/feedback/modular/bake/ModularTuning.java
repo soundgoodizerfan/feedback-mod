@@ -497,6 +497,8 @@ public final class ModularTuning {
      * Lining shares only; plate points use {@link #armourShare}.
      */
     public static final float ARMOUR_HALF_COMPETENCE = 1.4f;
+    /** Placeholder [OPEN]. Plate points rise as thickness to this power (a thicker plate stops more, at the mass it costs). */
+    public static final float ARMOUR_SECTION_EXPONENT = 0.3f;
     /** The share of the face an exo helm leaves bare with no view fitted: no armour or pierce there, and the helm cannot seal. */
     public static final float OPEN_FACE_SHARE = 0.15f;
     /**
