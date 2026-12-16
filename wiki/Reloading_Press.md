@@ -23,7 +23,7 @@ It looks like an iron frame with a rod through the middle.
 | **Fuse** | optional: a [Fuse](Launcher.md#rounds) made at the part bench, for a shell or rocket |
 | **Round** | where the finished cartridge comes out |
 
-The top of the panel is a rail of sockets with the round being built drawn underneath: its case, powder, bullet, core and payload in the colors of what you seated, and the bullet in its real shape. A lead runs from each socket to its part. Under it the **Bore** stepper runs from 5 to 20 mm in 1 mm steps. Every round you seat comes out at that size, and only guns of that bore (within 1 mm, on a built gun; see [Gun Parts](Gun_Parts.md#hitting-the-target)) take it. The shape is the bullet you seat; see [Bullet shapes](Ammunition.md#bullet-shapes).
+The top of the panel is a rail of sockets with the round being built drawn underneath: its case, powder, bullet, core and payload in the colors of what you seated, and the bullet in its real shape. A lead runs from each socket to its part. Under it the **Bore** stepper steps through the calibres: 5, 6, 8, 9, 10, 12, 15 and 20 mm. Every round you seat comes out at that size, and only guns of that bore (within 1 mm, on a built gun; see [Gun Parts](Gun_Parts.md#hitting-the-target)) take it. The shape is the bullet you seat; see [Bullet shapes](Ammunition.md#bullet-shapes).
 
 Press **Seat** to make one round.
 

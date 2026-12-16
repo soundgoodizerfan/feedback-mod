@@ -48,7 +48,7 @@ The **barrel** sets how the bore is finished.
 | **Smoothbore Barrel** | 1 cell | Bullets scatter more than from a rifled bore |
 | **Rifled Barrel** | 2 cells | A single bullet's spread is x0.6 of a smoothbore's; it cannot fire [shot](Ammunition.md#shot-shells) |
 
-**Bore** is a free measure from **5 to 20 mm** in 1 mm steps, set with a **< >** stepper on the barrel in the Blueprint Table. The round is seated for a bore at the [Reloading Press](Reloading_Press.md); how the real barrel and the round fit is in [Gun Parts](Gun_Parts.md#hitting-the-target).
+**Bore** is one of eight calibres: **5, 6, 8, 9, 10, 12, 15 and 20 mm**, set with a **< >** stepper on the barrel in the Blueprint Table that steps along that list. The [Reloading Press](Reloading_Press.md) seats rounds in the same calibres, so every barrel has a round that fits it; how the real barrel and the round fit is in [Gun Parts](Gun_Parts.md#hitting-the-target).
 
 ### Flintlock
 
@@ -141,7 +141,9 @@ Those figures are for a standard round: the standard [charge](Ammunition.md#char
 
 ## Damage
 
-**Every 33 Work of energy a bullet still carries when it hits is 1 damage** (half a heart). A gun's muzzle energy is that figure at point-blank range.
+**Every 33 Work of energy a bullet still carries when it hits is 1 damage** (half a heart). A gun's muzzle energy is that figure at point-blank range. A standard round from a default steel 9 mm pistol hits for about 6, the damage of a fully drawn vanilla bow.
+
+The bullet's mass changes the shot. The powder's gas shares the push with the bullet, so a heavier bullet takes a larger part of the powder's work and keeps its energy better over distance. Lead and tungsten bullets hit hardest; aluminum is fast and kicks least; gold is heavy but soft.
 
 The damage is the muzzle energy divided as above. A maximum charge in a steel case roughly doubles the energy of a standard one. A brass case is rated 4.5 Pu, and a maximum charge makes 6 Pu, so it is over the case's rating (see [Overpressure](#overpressure)).
 
@@ -174,7 +176,7 @@ A **rangefinder** or **laser sight** is a reflex sight that runs on a [Battery](
 - The rangefinder prints the distance to what the muzzle points at under the crosshair in first person, in whole blocks, or *no return* past 300 blocks.
 - The laser sight throws a red beam from the muzzle to the point aimed at, with a red glowing mote where it lands. Other players see the beam.
 
-**Recoil** throws your view upward. It's the bullet's push (plus a quarter again for the gas) divided by the gun's weight, and scaled by how grippy the grip is (see [Gun Parts](Gun_Parts.md#grip-friction)). Every part adds its weight to the gun, a stock, sight, scope or foregrip included, so fitting one changes the kick at once. A heavy gun with a grippy grip kicks least. Aiming takes 35% off it. A long string of shots climbs up to about twice the first shot's kick by the tenth, and settles when you stop. Gun techniques that fire the gun kick the view the same way (see [Skills](Skills.md)).
+**Recoil** throws your view upward. It's the momentum of the bullet plus that of the powder gas, divided by the gun's weight, and scaled by how grippy the grip is (see [Gun Parts](Gun_Parts.md#grip-friction)). Every part adds its weight to the gun, a stock, sight, scope or foregrip included, so fitting one changes the kick at once. A heavy gun with a grippy grip kicks least. Aiming takes 35% off it. A long string of shots climbs up to about twice the first shot's kick by the tenth, and settles when you stop. Gun techniques that fire the gun kick the view the same way (see [Skills](Skills.md)).
 
 **Strain.** A view only turns so far, so kick that is too much for your hands goes into them. Every shot adds its kick in degrees to your strain (aimed shots add less), and the strain drains at 90 degrees a second while you are not firing. When it passes 90 degrees, a view's worth from level to straight up, **the gun leaves your hand** and drops at your feet. Past 180 degrees it also **hurts you**, more the further over you are, and armor does not help. One huge shot does it alone, and so does a long burst from a gun that is merely hard to hold, and the direction you face does not change the strain. A gun with an **Impulse** grip stays in your hand, and the overshoot throws **you** back along the line of the shot instead.
 
@@ -226,7 +228,7 @@ This is **gun-fu**, and the moves are learned in the [Brute skill tree](Skills.m
 
 ### Hardness: glass, glancing, armor
 
-What the **bullet** is made of matters when it hits something hard. Hardness figures are on the [Metals](Metals.md#every-metal) page: lead 0.5, copper 4, iron 8, steel 15.
+What the **bullet** is made of matters when it hits something hard. Hardness figures are on the [Metals](Metals.md#every-metal) page: lead 0.5, copper 4, iron 8, steel 15. A heavier bullet also pierces armor further: piercing follows the bullet's momentum times its hardness. Steel and tungsten bullets wear the bore faster than soft ones.
 
 - **Blocks that shatter** (glass, obsidian, stone, granite, deepslate) break if the bullet hits with enough momentum, and it carries on, a little slower. The stronger the block, the more momentum it takes: a pistol round breaks glass, a rifle round breaks stone, and granite and tougher blocks need heavier rounds. Blocks that give or bend (dirt, sand, gravel, snow, ice, brick, clay, wood and every metal) stay intact. Protected areas and adventure mode stop this.
 - A bullet **softer than the face it hits**, coming in at a shallow angle (more than about 70° from head-on), **glances off** with half its energy. It can glance twice.
@@ -259,7 +261,7 @@ The bore wears a little with every shot, faster when the barrel is hot and slowe
 
 ## Overpressure
 
-Every gun's chamber has a **rating**: the pressure it holds. It's the barrel metal's strength times the wall, divided by half the bore (see [Gun Parts](Gun_Parts.md#the-chamber)). A steel 9 mm with a 3 mm wall holds **8 Pu**; a standard gunpowder round makes **3 Pu**.
+Every gun's chamber has a **rating**: the pressure it holds. It's the barrel metal's strength times the wall, divided by half the bore, limited by what holds the breech (see [Gun Parts](Gun_Parts.md#the-chamber)). A steel 9 mm with a 3 mm wall holds **8 Pu**; a standard gunpowder round makes **3 Pu**.
 
 Load a round that makes more pressure than the rating, and every shot **damages the gun**: **15% for each whole rating over** (a round at 1.5× the rating costs 7.5% a shot). The tooltip shows *Damaged by overpressure* as a percentage. At 100% the gun is **Spent**: *"the chamber has let go."* It stays in your inventory and cannot fire.
 

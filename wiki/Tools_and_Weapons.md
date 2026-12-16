@@ -62,7 +62,7 @@ A pickaxe, axe, shovel, hoe, sickle, hammer, blade or tool with two heads can ha
 
 ### Brittle heads
 
-A whole diamond head can be made, but diamond is brittle: it keeps only a sixteenth of the durability its hardness suggests. Anything tougher than a fifth of its hardness (iron, stone, steel) is unaffected. A diamond [tip](#tips) leaves the body to take the wear.
+A whole head of a brittle material can be made, but it lasts less than its hardness suggests. The lower a material's toughness against its hardness, the shorter the life: diamond keeps a small fraction, cast iron about 40%, and very hard brittle tools (netherite, tungsten, carbides, hardened steel) last somewhat less than softer tough ones. Tough metals such as wrought iron and steel keep nearly all of it. A diamond [tip](#tips) leaves the body to take the wear.
 
 ### Crossbow
 
