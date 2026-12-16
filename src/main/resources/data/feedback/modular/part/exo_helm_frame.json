@@ -71,7 +71,6 @@
       "cells": 9,
       "params": {
         "pierce": 1.5,
-        "armour_mult": 1.5,
         "upgrades": 2
       },
       "carry": {

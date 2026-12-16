@@ -550,9 +550,9 @@ public final class ModularTuning {
     public static final float TOUGHNESS_HALF = 20f;
     public static final float TOUGHNESS_PIECE_MAX = 5f;
     /** Density above 8 gives knockback resistance (mass is hard to push), to a cap. */
-    public static final float KNOCKBACK_DENSITY_FLOOR = 8f;
-    public static final float KNOCKBACK_PER_DENSITY = 0.02f;
-    public static final float KNOCKBACK_MAX = 0.1f;
+    /** Knockback resistance of a piece is {@code MAX x mass / (mass + HALF_MU)} (Mu of the whole piece) plus its grip: more worn mass, more ground held, and no density cliff. */
+    public static final float KNOCKBACK_HALF_MU = 40f;
+    public static final float KNOCKBACK_MAX = 0.25f;
     /**
      * Boots only: knockback resistance a sound coat adds per unit its friction is over the plate's own
      * (a grippier skin plants the foot, a slicker one gives it up), times how closed the coat is.
@@ -1056,14 +1056,12 @@ public final class ModularTuning {
     public static final float AUTO_OVERSHOOT = 0.2f;
     /** Placeholder [OPEN]. How far the work ratio may stray from 1 before the spread is the poor one, and the spread each flaw adds (share of range). */
     public static final float AXIS_ERROR_RATIO_SPAN = 0.5f, AXIS_ERROR_PER_FLAW = 0.02f;
-    /** Placeholder [OPEN]. The most an armour piece's cover reaches: a tall, wide plate covers more than the canonical one, to this share. */
-    public static final float ARMOUR_COVER_MAX = 1.3f;
     /** Placeholder [OPEN]. A {@code length} axis (cm): metres of reach per unit beyond its default, and the share of that the centre of mass moves. */
     public static final float AXIS_LENGTH_M_PER_UNIT = 0.01f, AXIS_LENGTH_CENTRE_SHARE = 0.5f;
     /** Placeholder [OPEN]. A {@code width} axis scales strike by the square root of its ratio, kept within these. */
     public static final float AXIS_WIDTH_STRIKE_MIN = 0.8f, AXIS_WIDTH_STRIKE_MAX = 1.25f;
-    /** Placeholder [OPEN]. The most pierce damage one piece turns aside, as a share. */
-    public static final float PIERCE_RESIST_MAX = 0.6f;
+    /** Placeholder [OPEN]. Pierce resistance is {@code raw / (raw + this)} of the plate's share x cover x window, so more plate always turns more aside and none reaches all. */
+    public static final float PIERCE_RESIST_HALF = 0.67f;
     /** Placeholder [OPEN]. How much of the whole pierce resistance each worn slot carries: chest, legs, head, feet (they sum to 1). */
     public static final float PIERCE_WEIGHT_CHEST = 0.4f, PIERCE_WEIGHT_LEGS = 0.3f, PIERCE_WEIGHT_HEAD = 0.2f, PIERCE_WEIGHT_FEET = 0.1f;
     /** Placeholder [OPEN]. Heat damage a second per point of fire conduction summed over the worn pieces, while the wearer burns or stands in lava. */
