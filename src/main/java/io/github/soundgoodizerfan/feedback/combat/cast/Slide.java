@@ -63,7 +63,7 @@ final class Slide {
         p.setDeltaMovement(d.x * 0.75, p.getDeltaMovement().y, d.z * 0.75);
         p.hurtMarked = true;
         ServerLevel lv = p.serverLevel();
-        float work = (BodyMass.of(p) + BodyMass.armour(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.0f;
+        float work = (BodyMass.of(p) + BodyMass.worn(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.0f;
         for (LivingEntity e : near(p, p.position().add(d.scale(0.8)), 1.0)) {
             if (!s.swept().add(e.getId()))
                 continue;

@@ -4,7 +4,7 @@
   ],
   "item": "feedback:counterweight",
   "cells": 1,
-  "litres": 0.05,
+  "litres": 0.3,
   "materials": {
     "main": {
       "takes": [

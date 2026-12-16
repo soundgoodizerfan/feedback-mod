@@ -116,7 +116,8 @@ public final class ModularCause {
                     case STAB_FIT, SWING_FIT, HEAD_MASS, FACE_AREA, BENCH_KNIFE, BENCH_HAMMER -> s.equals(wear) || (fig == Fig.STAB_FIT && rod);
                     case COMFORT, WARMTH -> s.equals(ModularBed.MATTRESS) || s.equals(ModularBed.FRAME);
                     case FIST -> s.equals(ModularGlove.PLATE) || s.equals("knuckle_plates") || s.equals("forearm_spike");
-                    case SWING_DRAG -> s.equals(ModularGlove.PLATE) || s.equals("bracer_shell") || s.equals("cuff") || s.equals("wrist_cuff");
+                    // every part of an arm or hand piece weighs on the swing at its lever
+                    case SWING_DRAG -> GearBake.number(GearBake.carry(socket.carry()), "lever", GearBake.number(GearBake.carry(type.carry()), "lever", 0f)) > 0f;
                     // a glove's hold is the body's and the lining's; its padding is the lining's, the plate's weight takes it back
                     case GRIP -> (glove ? s.equals(ModularGlove.BODY) : s.equals(wear))
                             || s.equals("lining") || s.equals("finger_plates");

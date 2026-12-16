@@ -45,8 +45,9 @@ public final class ExoSuit {
             return bay;
         }
 
-        public float slow() {
-            return ExoSuit.slow(head) + ExoSuit.slow(chest) + ExoSuit.slow(legs) + ExoSuit.slow(feet);
+        /** The share of walking speed the suit's own weight costs a wearer carrying {@code total} Mu: what its strength gives back. */
+        public float slow(float total) {
+            return io.github.soundgoodizerfan.feedback.combat.gear.WornLoad.slowOf(total, mass());
         }
 
         public float mass() {
@@ -92,10 +93,6 @@ public final class ExoSuit {
     static float fig(ItemStack stack, Fig fig) {
         ModularFigures f = figures(stack);
         return f == null ? 0f : f.get(fig);
-    }
-
-    static float slow(ItemStack stack) {
-        return fig(stack, Fig.SLOW);
     }
 
     static float mass(ItemStack stack) {

@@ -37,7 +37,7 @@ final class Brace {
         if (!(event.getEntity() instanceof ServerPlayer p) || !braced(p)
                 || !(event.getSource().getEntity() instanceof LivingEntity foe) || foe.distanceToSqr(p) > 36)
             return;
-        float mine = BodyMass.of(p) + BodyMass.armour(p), theirs = BodyMass.of(foe) + BodyMass.armour(foe);
+        float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(foe) + BodyMass.worn(foe);
         // Plate up: worn armour toughness holds as well as its mass.
         if (io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "plate_up"))
             mine += (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS) * PLATE_UP_MU_PER_TOUGHNESS;

@@ -14,23 +14,20 @@ public final class CurioTuning {
     public static final float BELT_TAIL_SNEAK = 0.2f;
 
     /** Bracer: how far length moves the joint share and armour; swing speed the longest costs; the recovery ticks the widest flare adds. */
-    public static final float BRACER_LENGTH_SWING = 0.3f, BRACER_LONG_DRAG = 0.05f, BRACER_FLARE_JOINT = 0.25f, BRACER_FLARE_SNAG = 1.5f;
+    public static final float BRACER_LENGTH_SWING = 0.3f, BRACER_FLARE_JOINT = 0.25f, BRACER_FLARE_SNAG = 1.5f;
     /** Bracer: share of a glove plate's armour a full-length vambrace gives with a perfectly hard shell. */
     public static final float BRACER_ARMOUR_SHARE = 0.5f;
 
-    /** Back plate: the cells of stock the carried mass is counted at, for a slab of the default size. */
-    public static final float BACKPLATE_REF_PLATES = 3f;
-
     /** Cloak: heat and cold share a perfectly insulating cape of the default cut keeps off; the lining's share on top; the most. */
     public static final float CLOAK_HEAT = 0.25f, CLOAK_LINING = 0.15f, CLOAK_HEAT_MAX = 0.4f;
-    /** Cloak: share of fall damage the widest, longest cloak takes off, and the share of walking speed its length and mass may cost. */
-    public static final float CLOAK_FALL = 0.2f, CLOAK_LONG_SLOW = 0.04f, CLOAK_SLOW_PER_MU = 0.01f, CLOAK_SLOW_MAX = 0.1f;
+    /** Cloak: share of fall damage the widest, longest cloak takes off. */
+    public static final float CLOAK_FALL = 0.2f;
     /** Cloak hood addon: heat and cold share a perfectly insulating hood keeps off, on top of the cloak's. */
     public static final float CLOAK_HOOD = 0.04f;
     /** Cowl: heat and cold share a perfectly insulating hood of the default depth keeps off; the lining's share on top; the most. */
     public static final float COWL_HEAT = 0.1f, COWL_LINING = 0.06f, COWL_HEAT_MAX = 0.18f;
-    /** Overgarment: heat and cold share a perfectly insulating tabard of the default length keeps off; the lining's share; the most; the walking speed its length may cost. */
-    public static final float OVERGARMENT_HEAT = 0.1f, OVERGARMENT_LINING = 0.08f, OVERGARMENT_HEAT_MAX = 0.2f, OVERGARMENT_LONG_SLOW = 0.015f;
+    /** Overgarment: heat and cold share a perfectly insulating tabard of the default length keeps off; the lining's share; the most. */
+    public static final float OVERGARMENT_HEAT = 0.1f, OVERGARMENT_LINING = 0.08f, OVERGARMENT_HEAT_MAX = 0.2f;
 
     /** Scarf: heat and cold share a perfect insulator of the default length keeps off; fume share the closest weave cuts; breath it costs. */
     public static final float SCARF_HEAT = 0.12f, SCARF_FUME = 0.3f, SCARF_DRAG = 0.04f;

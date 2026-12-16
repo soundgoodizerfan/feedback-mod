@@ -11,6 +11,8 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearMass;
+import io.github.soundgoodizerfan.feedback.modular.schema.Placed;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
@@ -59,8 +61,6 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
     private static final String BARREL = "barrel", SECOND = "second_barrel", RECEIVER = "receiver", ACTION = "action", TRIGGER = "trigger",
             GRIP = "grip", FEED = "feed", SIGHT = "sight", STOCK = "stock", FOREGRIP = "foregrip";
     private static final List<String> FITTED = List.of("suppressor", "muzzle_brake", "eddy_sleeve", "vent", "shroud");
-    /** Add-ons that are no fitting but still hang their metal on the gun: counterweight, bayonet, bipod, selector, resonance weight. */
-    private static final List<String> HUNG = List.of("counterweight", "bayonet", "bipod", "selector", "resonance");
 
     private static GearData data() {
         return GearData.known();
@@ -157,27 +157,14 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
      *               every other shot is fired down it ({@link #firing}).
      * @param slid   whether the action is a slide that carries the breech (a slide pistol); otherwise the receiver holds it.
      * @param hold   the grip variant's multiplier on the friction the hand gets from the grip.
-     * @param hung   the add-ons that only weigh here (what they do is their trait's).
+     * @param gear   every part but the barrels, each at its real mass and its lever from the grip ({@link GearMass#gun}): the
+     *               stock, sight, foregrip, sleeves and buffer weigh as much as the receiver does.
      */
     public record Parts(ResourceLocation slide, ResourceLocation trigger, ResourceLocation grip, ResourceLocation receiver,
-                        Optional<ResourceLocation> feed, Optional<Second> second, float hold, boolean slid, List<Hung> hung) {
+                        Optional<ResourceLocation> feed, Optional<Second> second, float hold, boolean slid, GearMass gear) {
         Parts withSecond(Optional<Second> s) {
-            return new Parts(slide, trigger, grip, receiver, feed, s, hold, slid, hung);
+            return new Parts(slide, trigger, grip, receiver, feed, s, hold, slid, gear);
         }
-    }
-
-    /** An add-on's metal and how much of it there is. */
-    public record Hung(ResourceLocation material, float metalMb) {
-    }
-
-    private static List<Hung> hung(GearBuild design) {
-        List<Hung> out = new ArrayList<>();
-        for (String socket : HUNG) {
-            GearBuild.Fill p = design.fill(socket);
-            if (p != null)
-                out.add(new Hung(metal(p), GunOptions.ofForm(p.part().getPath()).map(GunOption::metalMb).orElse(GunTuning.GUN_RESONANCE_METAL_MB)));
-        }
-        return out;
     }
 
     /**
@@ -319,6 +306,9 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
                 return Optional.empty();
             other = Optional.of(new Second(metal(second), geometry(second)));
         }
+        List<Placed> placed = Placed.all(design, type, data(), materials);
+        if (placed == null)
+            return Optional.empty();
         GearBuild.Fill sightPart = design.fill(SIGHT);
         Sight sight = sightPart == null ? Sight.IRON : sight(sightPart, materials);
         Map<ResourceLocation, ResourceLocation> fittings = new HashMap<>();
@@ -340,7 +330,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         Parts parts = new Parts(metal(action), metal(trigger), metal(grip), metal(receiver),
                 Optional.ofNullable(feedPart).map(GunSpec::metal), other,
                 (gripView == null ? 1f : gripView.param("friction_mult", 1f)) * wrapGrip(grip, materials),
-                isSlide(action), hung(design));
+                isSlide(action), GearMass.gun(placed, materials));
         return Optional.of(new GunSpec(metal(barrel), geometry(barrel), sight, parts,
                 new GunLayout(kind, act, feed), fittings, ModularTraits.allOf(design, type), hand(design, type, materials)));
     }
@@ -522,8 +512,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
 
     /** What a barrel tube of this shape weighs in {@code m}: outer and inner diameter, a little over its length; 1 m3 = 1000 mB. */
     static float tubeMu(BarrelGeometry g, Material m) {
-        double bore = g.boreMm() / 1000.0, outer = g.outerMm() / 1000.0;
-        return (float) (Math.PI / 4 * (outer * outer - bore * bore) * (g.lengthM() + 0.1) * 1000 * m.density().muPerMb());
+        return g.tubeLitres() * m.density().muPerMb();
     }
 
     /**
@@ -538,17 +527,6 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         return grip.mechanical().friction().orElse(GunTuning.GUN_KICK_REFERENCE_FRICTION);
     }
 
-    /** The feed's own part, in mB of metal; none for any other feed. */
-    private float feedMb() {
-        return switch (layout.feed()) {
-            case CYLINDER -> GunTuning.GUN_CYLINDER_METAL_MB;
-            case TUBE -> GunTuning.GUN_TUBE_METAL_MB;
-            case BELT -> GunTuning.GUN_BELT_METAL_MB;
-            case BOX -> parts.feed().isPresent() ? GunTuning.GUN_BOX_METAL_MB : 0f;
-            default -> 0f;
-        };
-    }
-
     /** What the parts off the barrel weigh, each in its own metal -- the feed's part and a double's other barrel included. */
     private Optional<Frame> frame(Map<ResourceLocation, Material> materials) {
         Material slide = materials.get(parts.slide()), trigger = materials.get(parts.trigger()), grip = materials.get(parts.grip()),
@@ -558,19 +536,10 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
                 || !buildable(slide) || !buildable(trigger) || !gripMaterial(grip) || !receiverMaterial(receiver) || !buildable(feed)
                 || !buildable(other))
             return Optional.empty();
-        float mu = GunTuning.GUN_RECEIVER_METAL_MB * receiver.density().muPerMb()
-                + GunTuning.GUN_SLIDE_METAL_MB * slide.density().muPerMb()
-                + GunTuning.GUN_TRIGGER_METAL_MB * trigger.density().muPerMb()
-                + GunTuning.GUN_GRIP_METAL_MB * grip.density().muPerMb()
-                + feedMb() * feed.density().muPerMb();
+        // Every part off the barrels at its real mass, and a double's other tube.
+        float mu = parts.gear().total();
         if (doubled())
             mu += tubeMu(parts.second().get().built(), other);
-        for (Hung h : parts.hung()) {
-            Material hm = materials.get(h.material());
-            if (hm == null)
-                return Optional.empty();
-            mu += h.metalMb() * hm.density().muPerMb();
-        }
         float eddy = 0;
         java.util.List<FittingPhysics> fits = new java.util.ArrayList<>();
         for (var fitted : fittings.entrySet()) {
@@ -581,12 +550,11 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
             FittingPhysics fp = FittingPhysics.of(option.get(), fm);
             fits.add(fp);
             eddy += fp.eddy();
-            mu += option.get().metalMb() * fm.density().muPerMb();
         }
         return Optional.of(new Frame(mu, gripFriction(grip) * parts.hold(), eddy,
                 parts.slid() ? Float.MAX_VALUE : receiver.mechanical().yieldStrength().map(y -> y.value() * GunTuning.GUN_RECEIVER_RATING_PER_ST).orElse(Float.MAX_VALUE), fits,
                 (1f + GunTuning.GUN_TRIGGER_FLEX_SPREAD * (1f - HandlingPhysics.rigidity(trigger))) * (1f + GunTuning.GUN_FRAME_FLEX_SPREAD * (1f - HandlingPhysics.rigidity(receiver))),
-                GunTuning.GUN_SLIDE_METAL_MB * slide.density().muPerMb() / (GunTuning.GUN_SLIDE_METAL_MB * GunTuning.GUN_ACTION_REF_DENSITY),
+                slide.density().muPerMb() / GunTuning.GUN_ACTION_REF_DENSITY,
                 // rounds slide up the feed: a rough way drags the cycle, a smooth one frees it
                 feed.mechanical().friction().orElse(GunTuning.GUN_KICK_REFERENCE_FRICTION) - GunTuning.GUN_KICK_REFERENCE_FRICTION));
     }

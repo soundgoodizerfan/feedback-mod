@@ -65,8 +65,8 @@ public final class Carrying {
     public static int begin(ServerPlayer kicker, LivingEntity target, Vec3 dir) {
         if (CARRIES.containsKey(kicker.getUUID()))
             return 0;
-        float mine = BodyMass.of(kicker) + BodyMass.armour(kicker);
-        if (BodyMass.of(target) + BodyMass.armour(target) > mine * KickTuning.CARRY_MASS_RATIO) {
+        float mine = BodyMass.of(kicker) + BodyMass.worn(kicker);
+        if (BodyMass.of(target) + BodyMass.worn(target) > mine * KickTuning.CARRY_MASS_RATIO) {
             kicker.setDeltaMovement(dir.scale(-KickTuning.CARRY_REBOUND).add(0, 0.2, 0));
             kicker.hurtMarked = true;
             return -1;

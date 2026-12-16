@@ -4,7 +4,7 @@
   ],
   "item": "feedback:relief_vent",
   "cells": 1,
-  "litres": 0.05,
+  "litres": 0.01,
   "materials": {
     "main": {
       "takes": [

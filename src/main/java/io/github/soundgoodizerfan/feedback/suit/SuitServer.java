@@ -502,8 +502,8 @@ public final class SuitServer {
         UUID src = p.getUUID();
         int maxTicks = 20 * 20;
         if (target != null) {
-            float mt = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(target) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.armour(target);
-            float mp = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(p) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.armour(p);
+            float mt = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(target) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.worn(target);
+            float mp = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(p) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.worn(p);
             float dist = (float) Math.sqrt(best);
             LivingEntity body = mt < mp ? target : p;
             LivingEntity anchor = body == p ? target : p;
@@ -516,7 +516,7 @@ public final class SuitServer {
             var hit = p.pick(range, 1f, false);
             if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || bh.getType() == net.minecraft.world.phys.HitResult.Type.MISS)
                 return false;
-            float mp = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(p) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.armour(p);
+            float mp = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(p) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.worn(p);
             io.github.soundgoodizerfan.feedback.combat.tether.Tethers.add(p, new io.github.soundgoodizerfan.feedback.combat.tether.Tether(src,
                     new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Anchor.OnBlock(bh.getBlockPos()), (float) eye.distanceTo(bh.getLocation()) + 2f,
                     Math.min(speed, force / Math.max(1f, mp)), 1f, new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Release(1.8, maxTicks)));
@@ -655,7 +655,7 @@ public final class SuitServer {
         float dc = rig.drive(SuitModules.STRENGTH), legs = rig.drive(SuitModules.STRIDE);
         // a short stroke is speed, a long one force and carry
         float quick = 1.2f - SuitModules.arg(m, SuitModules.STRENGTH), force = 0.2f + SuitModules.arg(m, SuitModules.STRENGTH);
-        mod(p, Attributes.MOVEMENT_SPEED, SPEED, str ? rig.slow() : 0f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, Attributes.MOVEMENT_SPEED, SPEED, str ? rig.slow(io.github.soundgoodizerfan.feedback.combat.gear.WornLoad.mass(p)) : 0f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, Attributes.ATTACK_DAMAGE, DAMAGE, str ? Math.min(SuitTuning.STRENGTH_DAMAGE_MAX, SuitTuning.STRENGTH_DAMAGE_PER_AMP * dc * quick) : 0f,
                 AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.BLOCK_BREAK_SPEED, BREAK, str ? Math.min(SuitTuning.STRENGTH_BREAK_MAX, SuitTuning.STRENGTH_BREAK_PER_AMP * dc * quick) : 0f,

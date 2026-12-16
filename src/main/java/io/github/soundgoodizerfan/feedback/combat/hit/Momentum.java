@@ -36,7 +36,7 @@ final class Momentum {
             return;
         double speed = Math.hypot(p.getX() - p.xo, p.getZ() - p.zo);
         float speedShare = (float) Math.min(MAX_SPEED, speed / SPRINT);
-        float massShare = Math.max(MIN_MASS, Math.min(MAX_MASS, (BodyMass.of(p) + BodyMass.armour(p)) / REFERENCE_MU));
+        float massShare = Math.max(MIN_MASS, Math.min(MAX_MASS, (BodyMass.of(p) + BodyMass.worn(p)) / REFERENCE_MU));
         event.setAmount(event.getAmount() * (1f + figure * speedShare * massShare));
     }
 }

@@ -97,7 +97,7 @@ final class Shove {
         }
         Vec3 world = body.logicalPose().transformPosition(local), eye = p.getEyePosition();
         Vector3d at = new Vector3d(world.x, world.y, world.z);
-        float mine = BodyMass.of(p) + BodyMass.armour(p);
+        float mine = BodyMass.of(p) + BodyMass.worn(p);
         double ratio = body.getMassTracker().getMass() / mine;
         boolean ok = world.distanceTo(eye) <= ShoveTuning.REACH + ShoveTuning.STRETCH
                 && (ratio <= ShoveTuning.CARRY_RATIO + Skills.modifier(p, SkillTree.Figure.CARRY_RATIO)

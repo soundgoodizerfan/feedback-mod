@@ -94,10 +94,10 @@ public final class ParryTuning {
     private ParryTuning() {
     }
 
-    /** STAND-IN mass of a living thing, Mu: bounding-box volume times {@link #BBOX_DENSITY}. Shared by the parry and the gun bludgeon. A worn back piece adds its mass (a heavier body staggers shorter). */
+    /** STAND-IN mass of a living thing, Mu: bounding-box volume times {@link #BBOX_DENSITY}. Shared by the parry and the gun bludgeon. Everything worn adds its real mass, armour and curios alike (a heavier body staggers shorter). */
     public static float standInMass(net.minecraft.world.entity.LivingEntity who) {
         return io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(who)
-                + io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.of(who).mass();
+                + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.worn(who);
     }
 
     /** Riposte (skill unlock): ticks after a landed parry in which the parrier's next strike is boosted, and the damage multiplier. */

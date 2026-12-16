@@ -79,7 +79,7 @@ final class Dropkick {
             if (p.onGround()) {
                 DIVING.remove(p.getUUID());
                 BOUNCED.remove(p.getUUID());
-                float work = (BodyMass.of(p) + BodyMass.armour(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * 3f;
+                float work = (BodyMass.of(p) + BodyMass.worn(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * 3f;
                 for (LivingEntity e : near(p, p.position(), 2.5)) {
                     e.invulnerableTime = 0;
                     e.hurt(p.damageSources().playerAttack(p), 4f);

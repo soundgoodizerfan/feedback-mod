@@ -37,7 +37,7 @@ final class Stomp {
         }
         if (t == null)
             return false;
-        float mass = BodyMass.of(p) + BodyMass.armour(p);
+        float mass = BodyMass.of(p) + BodyMass.worn(p);
         float damage = (3f + mass / 10f) * (Skills.unlocked(p, "crush") ? 1.5f : 1f);
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), damage);

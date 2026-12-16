@@ -62,7 +62,7 @@ public final class IceAxe implements ModularTrait {
             user.fallDistance = 0;
             if (!level.isClientSide && user.tickCount % 10 == 0) {
                 level.playSound(null, user.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.4f, 1.6f);
-                int wear = Math.max(1, Math.round((BodyMass.of(user) + BodyMass.armour(user)) / 100f * params.get("wear_per_mu", 1f)));
+                int wear = Math.max(1, Math.round((BodyMass.of(user) + BodyMass.worn(user)) / 100f * params.get("wear_per_mu", 1f)));
                 axe.hurtAndBreak(ModularStacks.cap(axe, wear), user,
                         user.getUsedItemHand() == InteractionHand.OFF_HAND ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);
             }

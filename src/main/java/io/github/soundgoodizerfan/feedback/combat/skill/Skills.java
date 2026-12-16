@@ -117,7 +117,7 @@ public final class Skills {
         if (footing <= 0f)
             return lee;
         float body = Math.max(1f, io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(who));
-        return lee * (1f - Math.min(0.7f, footing * (1f + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.armour(who) / body)));
+        return lee * (1f - Math.min(0.7f, footing * (1f + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.worn(who) / body)));
     }
 
     /** Lee side: crouched with a full block against you (at foot or head height), you are sheltered from a pull and a shove. */

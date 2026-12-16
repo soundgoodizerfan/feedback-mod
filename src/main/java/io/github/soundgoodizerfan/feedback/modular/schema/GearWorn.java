@@ -155,7 +155,7 @@ public final class GearWorn {
         // shortcut: a coat's grip on boots waits for the coat (stack data).
         f.put("knockback_resistance", clamp((edge.density().muPerMb() - ModularTuning.KNOCKBACK_DENSITY_FLOOR) * ModularTuning.KNOCKBACK_PER_DENSITY
                 + groundGrip, 0f, ModularTuning.KNOCKBACK_MAX));
-        f.put("slow", clamp(Math.max(0f, total - ModularTuning.SLOW_FREE_MASS) * ModularTuning.SLOW_PER_KG, 0f, ModularTuning.SLOW_MAX));
+        f.put("slow", GearTuning.LOAD_SLOW_PER_MU * total);
         return f;
     }
 

@@ -40,12 +40,17 @@ public record GunFigures(Pu peakPressure, Pu chamberRating, float muzzleSpeed, f
                          Mu projectileMass, Mu gunMass, float impulse, int cycleMs, float spreadDeg,
                          float kickDeg, float report, float heatFactor, float leakFactor) {
 
-    /** These figures with a hoop shrunk on the barrel: the chamber rating times {@code share}, {@code extraMass} kg more to carry. */
+    /** These figures with a hoop shrunk on the barrel: the chamber rating times {@code share}, {@code extraMass} kg more to carry (and less kick for it). */
     public GunFigures hooped(float share, float extraMass) {
         if (share == 1f && extraMass == 0f)
             return this;
         return new GunFigures(peakPressure, new Pu(chamberRating.value() * share), muzzleSpeed, muzzleEnergy, projectileMass,
-                new Mu(gunMass.value() + extraMass), impulse, cycleMs, spreadDeg, kickDeg, report, heatFactor, leakFactor);
+                new Mu(gunMass.value() + extraMass), impulse, cycleMs, spreadDeg, kickDeg * heavier(extraMass), report, heatFactor, leakFactor);
+    }
+
+    /** Kick multiplier of {@code addedMu} more mass behind the same impulse: kick is impulse over the gun's mass. */
+    private float heavier(float addedMu) {
+        return gunMass.value() / Math.max(0.05f, gunMass.value() + addedMu);
     }
 
     /** The gun figures of a baked item, or null if it has none (a pick, or a gun not yet baked). A gun with no chamber (an electric gun) has a muzzle speed and no rating. */
@@ -146,9 +151,10 @@ public record GunFigures(Pu peakPressure, Pu chamberRating, float muzzleSpeed, f
         return withSpread(1 + GunTuning.GUN_ONE_HAND_SPREAD * load).withKick(1 + GunTuning.GUN_ONE_HAND_KICK * load);
     }
 
+    /** These figures with {@code addedMu} more mass in the gun: heavier to carry, the same impulse over more mass kicks less. */
     public GunFigures withMass(float addedMu) {
         return new GunFigures(peakPressure, chamberRating, muzzleSpeed, muzzleEnergy, projectileMass,
-                new Mu(gunMass.value() + addedMu), impulse, cycleMs, spreadDeg, kickDeg, report, heatFactor, leakFactor);
+                new Mu(gunMass.value() + addedMu), impulse, cycleMs, spreadDeg, kickDeg * heavier(addedMu), report, heatFactor, leakFactor);
     }
 
     /** Work to warm the gun's metal by one Tu: what a shot's heat is divided by. */

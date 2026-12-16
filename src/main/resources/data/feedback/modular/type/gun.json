@@ -5,7 +5,8 @@
     "receiver": {
       "wants": "receiver",
       "carry": {
-        "layer": 1
+        "layer": 1,
+        "at": 0.05
       }
     },
     "barrel": {
@@ -38,21 +39,24 @@
       "wants": "action",
       "on": "receiver",
       "carry": {
-        "layer": 2
+        "layer": 2,
+        "at": 0.06
       }
     },
     "trigger": {
       "wants": "trigger_group",
       "on": "receiver",
       "carry": {
-        "layer": 3
+        "layer": 3,
+        "at": 0
       }
     },
     "grip": {
       "wants": "grip",
       "on": "receiver",
       "carry": {
-        "layer": 4
+        "layer": 4,
+        "at": 0
       },
       "reads": {
         "grip_strength": 0
@@ -63,7 +67,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 5
+        "layer": 5,
+        "at": 0.04
       }
     },
     "sight": {
@@ -71,7 +76,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 6
+        "layer": 6,
+        "at": 0.08
       },
       "reads": {
         "zoom": 1
@@ -82,7 +88,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 7
+        "layer": 7,
+        "at": 0.1,
+        "ahead": 1
       }
     },
     "muzzle_brake": {
@@ -90,7 +98,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 7
+        "layer": 7,
+        "at": 0.1,
+        "ahead": 1
       }
     },
     "eddy_sleeve": {
@@ -98,7 +108,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 7
+        "layer": 7,
+        "at": 0.1,
+        "ahead": 0.5
       }
     },
     "thermal_sleeve": {
@@ -106,7 +118,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.1,
+        "ahead": 0.5
       }
     },
     "counterweight": {
@@ -114,7 +128,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": -0.15
       }
     },
     "bipod": {
@@ -122,7 +137,9 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.1,
+        "ahead": 0.8
       }
     },
     "bayonet": {
@@ -130,7 +147,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.1,
+        "ahead": 1
       }
     },
     "selector": {
@@ -138,7 +157,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.03
       }
     },
     "resonance": {
@@ -146,7 +166,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.1,
+        "ahead": 0.5
       }
     },
     "vent": {
@@ -154,7 +176,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 8
+        "layer": 8,
+        "at": 0.1,
+        "ahead": 0.1
       }
     },
     "shroud": {
@@ -162,7 +186,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 9
+        "layer": 9,
+        "at": 0.1,
+        "ahead": 0.5
       }
     },
     "obturator": {
@@ -170,7 +196,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.08
       }
     },
     "hydraulic_buffer": {
@@ -178,7 +205,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": -0.1
       }
     },
     "lit_reticle": {
@@ -186,7 +214,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 6
+        "layer": 6,
+        "at": 0.08
       }
     },
     "magnetic_sear": {
@@ -194,7 +223,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.03
       }
     },
     "stock": {
@@ -202,7 +232,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 4
+        "layer": 4,
+        "at": -0.25
       },
       "reads": {
         "brace": 0
@@ -213,7 +244,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.1,
+        "ahead": 0.6
       },
       "reads": {
         "brace": 0
@@ -226,7 +259,8 @@
       "on": "sight",
       "optional": true,
       "carry": {
-        "layer": 7
+        "layer": 7,
+        "at": 0.08
       }
     },
     "fire_control": {
@@ -236,7 +270,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 8
+        "layer": 8,
+        "at": 0.03
       }
     },
     "spell_core": {
@@ -246,7 +281,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 13
+        "layer": 13,
+        "at": 0.05
       }
     }
   },

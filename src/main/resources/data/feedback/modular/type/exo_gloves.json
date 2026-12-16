@@ -30,7 +30,8 @@
       "on": "underglove",
       "optional": true,
       "carry": {
-        "layer": 3
+        "layer": 3,
+        "lever": 0.45
       }
     },
     "glove_accent": {
@@ -179,6 +180,7 @@
     "defaults": {
       "frame": "feedback:steel",
       "underglove": "feedback:leather"
-    }
+    },
+    "lever": 0.6
   }
 }
