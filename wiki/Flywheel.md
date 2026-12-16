@@ -47,7 +47,7 @@ A flywheel is far heavier than a plain shaft, and the radius, thickness, shape a
 
 Its bearing drags all the time it turns, more for a bigger disc. A bearing addon cuts it, and a [Levitation Sleeve](Levitation.md#levitation-sleeve) cuts it by up to 90 percent while a powered [Electromagnet](Electromagnet.md) touches the flywheel. [Calipers](Instruments.md#printing-a-reading) print the drag in Su per RPM on the flywheel item.
 
-A flywheel that spins past the **rim speed** its own metal and shape allow strains and loses condition, down to a floor. It does not burst. Calipers also print the RPM it strains past.
+A flywheel that spins past the **rim speed** its own metal and shape allow strains and loses condition, down to a floor. It does not burst. Calipers also print the RPM it strains past; for a flywheel in finespace the figure is the finespace one.
 
 The rim of a flywheel in finespace holds **4 times** the full-size speed before it strains. A strained rim loses condition down to a floor of 50% and carries less inertia as it does.
 
