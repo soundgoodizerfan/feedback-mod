@@ -59,9 +59,11 @@ import net.minecraft.world.level.Level;
  * its own load, which is both more honest and more readable than a hard stop.
  *
  * <h2>Outside pushes</h2>
- * Only sources drive a run, except through two per-tick channels that are not members: a belt
- * ({@link #driveByBelt}) and {@link #driveExternally}, a signed push for something that can push
- * back -- a car's wheels rolling it downhill. Both are written each tick and forgotten after it.
+ * Sources and couplings drive a run, by one rule: the fastest target leads and each driver pushes only while the run turns slower than
+ * its own target, so two sources at different speeds share the run instead of jamming it. A {@link Coupling} (a belt, a splitter, a
+ * motor) is a per-tick source that is not a block on the run; {@link #driveExternally} is a signed push for something that can push
+ * back -- a car's wheels rolling it downhill. Both are written each tick and forgotten after it. Targets are read live every tick,
+ * so a source's speed moving never needs a rebuild; a rebuild is topology only.
  * <p>
  * Derived in design from Create's {@code KineticNetwork} (MIT) -- see THIRD-PARTY-LICENSES.md.
  * Create has no inertia; its networks change speed instantly.
@@ -86,8 +88,10 @@ public class RotationNetwork {
     private float dragSuPerRpm;
     private float inertia = RotationTuning.MINIMUM_INERTIA.suTicksPerRpm();
 
-    /** Speed the sources are asking for. Set by {@link RotationPropagator}. */
-    private float targetRpm;
+    /** True when the run's gearing is inconsistent against itself: nothing drives it. Set by {@link RotationPropagator}. */
+    private boolean jammed;
+    /** Speed the run is being driven toward and the |ratio| of the member driving it, read live by {@link #refresh}. */
+    private float driveTarget, driverRatio = 1f;
     /** Speed the network is actually turning at. */
     private float currentRpm;
 
@@ -96,9 +100,9 @@ public class RotationNetwork {
      * these during block entity ticking and {@link #tick} clears them after use, so a belt that
      * stops being written (unlinked, broken, unloaded) stops driving or dragging at once.
      */
-    private float beltCapacitySu;
-    private float beltTargetRpm;
-    private float beltLoadSu;
+    private final List<Coupling> couplings = new ArrayList<>(2);
+    private float couplingTorque;
+    private float carriedSu;
 
     /**
      * What something outside the block network is doing to this run this tick -- see
@@ -204,12 +208,12 @@ public class RotationNetwork {
 
     /** Own sources plus whatever a belt is feeding in. */
     private float totalCapacitySu() {
-        return capacitySu + beltCapacitySu;
+        return capacitySu + couplingTorque;
     }
 
     /** Own machines, whatever a belt is carrying out to another run, and an outside push against it. */
     private float totalStaticLoadSu() {
-        return staticLoadSu + beltLoadSu + (externalPushResists() ? Math.abs(externalPushSu) : 0);
+        return staticLoadSu + carriedSu + (externalPushResists() ? Math.abs(externalPushSu) : 0);
     }
 
     /**
@@ -221,25 +225,23 @@ public class RotationNetwork {
      * With neither, it can only be with the run: a push on a run at rest starts it.
      */
     private boolean externalPushResists() {
-        float drive = capacitySu > 0 ? targetRpm : beltTargetRpm;
+        float drive = driveTarget;
         float direction = drive != 0 ? Math.signum(drive) : Math.signum(currentRpm);
         return externalPushSu * direction < 0;
     }
 
     /**
-     * A belt or a motor drives this run toward {@code rpm} with {@code capacity}. Capacities add
-     * up and the fastest target wins, so two motors on one shaft share its load. The target counts
-     * only on a run with no source of its own; the capacity counts either way.
+     * A coupling (a belt, a splitter, a motor, an adapter) drives this run this tick. Written every tick it should count; capacities
+     * add, and the run's target is the fastest of every driver, source or coupling, see {@link #refresh}.
      */
-    public void driveByBelt(Rpm rpm, Su capacity) {
-        if (Math.abs(rpm.value()) > Math.abs(beltTargetRpm))
-            beltTargetRpm = rpm.value();
-        beltCapacitySu += capacity.value();
+    public void couple(Coupling coupling) {
+        couplings.add(coupling);
+        couplingTorque += coupling.torque().value();
     }
 
-    /** A belt is carrying {@code load} out of this run to the one it drives. */
-    public void loadByBelt(Su load) {
-        beltLoadSu += load.value();
+    /** A coupling is carrying {@code load} out of this run to the one it drives, in this run's frame. */
+    public void carry(Su load) {
+        carriedSu += load.value();
     }
 
     /**
@@ -267,12 +269,82 @@ public class RotationNetwork {
         externalInertia += inertia.suTicksPerRpm();
     }
 
-    public void setTargetRpm(Rpm targetRpm) {
-        this.targetRpm = targetRpm.value();
+    public void setJammed(boolean jammed) {
+        this.jammed = jammed;
+        refresh();
     }
 
+    /** The speed this run's own sources ask for, read live; zero for a run with no source of its own (a coupling may still drive it). */
     public Rpm getTargetRpm() {
-        return new Rpm(targetRpm);
+        return new Rpm(jammed ? 0f : sourceTarget());
+    }
+
+    /** The speed the run is being driven toward by its sources and couplings together. */
+    public Rpm getDriveTargetRpm() {
+        return new Rpm(driveTarget);
+    }
+
+    /**
+     * The |ratio| of the member driving this run, which is the frame a linkage's blow force is measured in: a run driven by a source
+     * is measured against it (ratio 1), one driven only by a coupling against the member it couples through.
+     */
+    public float getDriverRatio() {
+        return driverRatio;
+    }
+
+    private float sourceTarget() {
+        float best = 0;
+        for (RotationMember source : sources) {
+            float r = source.getRatio();
+            if (r == 0 || source.getCapacitySu().value() <= 0)
+                continue;
+            float t = source.getGeneratedRpm().value() / r;
+            if (Math.abs(t) > Math.abs(best))
+                best = t;
+        }
+        return best;
+    }
+
+    /**
+     * Read the drivers live: the run's target is the fastest of every source's own target (its speed over its ratio) and every
+     * coupling's, and {@link #getDriverRatio} the ratio of whichever leads. One rule for all of them, so two sources in one run no longer
+     * jam it and a coupling is no special case; nothing needs a rebuild when a source's speed moves.
+     */
+    private void refresh() {
+        float best = 0, ratio = 1f;
+        if (!jammed) {
+            for (RotationMember source : sources) {
+                float r = source.getRatio();
+                if (r == 0 || source.getCapacitySu().value() <= 0)
+                    continue;
+                float t = source.getGeneratedRpm().value() / r;
+                if (Math.abs(t) > Math.abs(best)) {
+                    best = t;
+                    ratio = Math.abs(r);
+                }
+            }
+            for (Coupling c : couplings)
+                if (c.torque().value() > 0 && Math.abs(c.target().value()) > Math.abs(best)) {
+                    best = c.target().value();
+                    ratio = Math.abs(c.ratio());
+                }
+        }
+        driveTarget = best;
+        driverRatio = best == 0 ? 1f : ratio;
+    }
+
+    /** Torque the drivers can add right now: each only pushes while the run turns slower than its own target. */
+    private float drivingCapacity() {
+        float speed = Math.abs(currentRpm), total = 0;
+        for (RotationMember source : sources) {
+            float r = source.getRatio();
+            if (r != 0 && speed < Math.abs(source.getGeneratedRpm().value() / r))
+                total += source.getCapacitySu().value() * Math.abs(r);
+        }
+        for (Coupling c : couplings)
+            if (speed < Math.abs(c.target().value()))
+                total += c.torque().value();
+        return jammed ? 0f : total;
     }
 
     public Rpm getCurrentRpm() {
@@ -313,9 +385,9 @@ public class RotationNetwork {
         // sees does not depend on which block entity ticked first.
         settledCapacitySu = totalCapacitySu();
         settledLoadSu = liveLoadSu();
-        beltCapacitySu = 0;
-        beltTargetRpm = 0;
-        beltLoadSu = 0;
+        couplings.clear();
+        couplingTorque = 0;
+        carriedSu = 0;
         externalPushSu = 0;
         externalDragSuPerRpm = 0;
         externalInertia = 0;
@@ -329,7 +401,8 @@ public class RotationNetwork {
         if (!members.isEmpty())
             complainIfLabouring(members.iterator().next().getLevel());
 
-        float effectiveTarget = isOverstressed() ? 0 : capacitySu > 0 ? targetRpm : beltTargetRpm;
+        refresh();
+        float effectiveTarget = isOverstressed() ? 0 : driveTarget;
         float liveLoad = liveLoadSu();
         float capacity = totalCapacitySu();
         float staticLoad = totalStaticLoadSu();
@@ -370,7 +443,7 @@ public class RotationNetwork {
         // both more readable and far easier to reason about.
         // The braking floor would fight a gentle outside push, so it only applies without one.
         float force = (speedingUp && !reversing)
-                ? Math.max(0, capacity - staticLoad)
+                ? Math.max(0, drivingCapacity() - staticLoad)
                 : pushed ? liveLoad : Math.max(liveLoad, RotationTuning.MINIMUM_BRAKING_SU.value());
 
         float step = force / totalInertia * RotationTuning.INERTIA_RESPONSE;
@@ -460,21 +533,19 @@ public class RotationNetwork {
 
         dropStale(sources);
         for (RotationMember source : sources)
-            newCapacity += source.getCapacitySu().value() * Math.abs(source.getRatio());
+            newCapacity += Referral.torque(source.getCapacitySu(), source.getRatio()).value();
 
         dropStale(members);
+        refresh();
         for (RotationMember member : members) {
-            // Everything is referred to the run's own shaft through the gear ratio. Torque goes by |ratio| (power
-            // is the same each side of a gear train); friction is a torque per rpm and mass is harder to
-            // accelerate, both by the same factor twice over, so those go by ratio squared.
-            float ratio = Math.abs(member.getRatio());
-            float referred = ratio * ratio;
+            // Everything is referred to the run's own shaft through the gear ratio, by Referral and nowhere else.
+            float ratio = member.getRatio();
             // A machine's working draw is a torque on its own shaft. Power is the same on both sides of a gear
             // train, so the torque the run's shaft carries for it is the machine's torque times |ratio|: a machine
             // geared up to turn faster costs the run more, and one geared down costs it less.
-            newStaticLoad += member.getLoadSu().value() * ratio;
-            newDrag += member.getDragSuPerRpm().suPerRpm() * referred;
-            newInertia += member.getInertia().suTicksPerRpm() * referred;
+            newStaticLoad += Referral.torque(member.getLoadSu(), ratio).value();
+            newDrag += Referral.drag(member.getDragSuPerRpm(), ratio).suPerRpm();
+            newInertia += Referral.inertia(member.getInertia(), ratio).suTicksPerRpm();
         }
 
         inertia = newInertia;

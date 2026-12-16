@@ -262,6 +262,55 @@ public class RotationGameTests {
     }
 
     /**
+     * Su is a torque and power is Su x RPM, through a gear train in either direction. A crank drives a drill press (20 Su on its own shaft)
+     * through a small cog on a large one (the press turns at half the run's speed, ratio -0.5) and, on a second rig, through a large cog
+     * on a small one (twice the speed, ratio -2). The run carries the press's torque times |ratio| (10 Su and 40 Su), and the power at the
+     * press's shaft equals the power the run's shaft delivers: gearing up is no free throughput (40 Su on a 12 Su crank overstresses),
+     * gearing down is no free torque.
+     */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void gearingReferredTorqueKeepsPower(GameTestHelper helper) {
+        float press = io.github.soundgoodizerfan.feedback.machine.MachineTuning.DRILL_PRESS_LOAD_SU.value();
+        BlockPos down = new BlockPos(0, 2, 0), up = new BlockPos(0, 2, 6);
+        HandCrankBlockEntity crankDown = crankRun(helper, down, 0);
+        helper.setBlock(down.east(), alongX(FBlocks.SMALL_COG.get()));
+        helper.setBlock(down.east().above().south(), alongX(FBlocks.LARGE_COG.get()));
+        helper.setBlock(down.east(2).above().south(), alongX(FBlocks.SHAFT.get()));
+        helper.setBlock(down.east(3).above().south(), FBlocks.DRILL_PRESS.get());
+        HandCrankBlockEntity crankUp = crankRun(helper, up, 0);
+        helper.setBlock(up.east(), alongX(FBlocks.LARGE_COG.get()));
+        helper.setBlock(up.east().above().south(), alongX(FBlocks.SMALL_COG.get()));
+        helper.setBlock(up.east(2).above().south(), alongX(FBlocks.SHAFT.get()));
+        helper.setBlock(up.east(3).above().south(), FBlocks.DRILL_PRESS.get());
+        each(helper, () -> {
+            crankDown.turn();
+            crankUp.turn();
+        });
+        helper.runAtTickTime(150, () -> {
+            RotationNode machineDown = node(helper, down.east(3).above().south());
+            RotationNode machineUp = node(helper, up.east(3).above().south());
+            helper.assertTrue(Math.abs(machineDown.getRatio() + 0.5f) < 1e-4 && Math.abs(machineUp.getRatio() + 2f) < 1e-4,
+                    "the rigs gear at -0.5 and -2, got " + machineDown.getRatio() + " and " + machineUp.getRatio());
+            var geared = machineDown.getNetwork();
+            helper.assertTrue(Math.abs(geared.getStaticLoadSu().value() - press * 0.5f) < 1e-3,
+                    "geared down the run carries the press's torque times 0.5, got " + geared.getStaticLoadSu().value());
+            helper.assertTrue(!geared.isOverstressed() && rpm(machineDown) != 0, "10 Su on a 12 Su crank turns");
+            var powerOnPress = io.github.soundgoodizerfan.feedback.core.unit.Power.of(machineDown.getLoadSu(), machineDown.getRpm()).suRpm();
+            var powerOnRun = io.github.soundgoodizerfan.feedback.core.unit.Power.of(geared.getStaticLoadSu(), geared.getCurrentRpm()).suRpm();
+            helper.assertTrue(powerOnPress > 1f && Math.abs(powerOnPress - powerOnRun) < 1e-2f * powerOnPress,
+                    "power at the press's shaft (" + powerOnPress + ") is the power the run delivers (" + powerOnRun + ")");
+            var up2 = machineUp.getNetwork();
+            helper.assertTrue(Math.abs(up2.getStaticLoadSu().value() - press * 2f) < 1e-3,
+                    "geared up the run carries the press's torque times 2, got " + up2.getStaticLoadSu().value());
+            helper.assertTrue(up2.isOverstressed(), "40 Su on a 12 Su crank is overstress: gearing up is no free throughput");
+            for (BlockPos origin : new BlockPos[] {down, up})
+                for (BlockPos p : BlockPos.betweenClosed(origin, origin.offset(3, 1, 1)))
+                    helper.setBlock(p, net.minecraft.world.level.block.Blocks.AIR);
+            done(helper);
+        });
+    }
+
+    /**
      * Two large cogs at right angles, one step along each one's axis, mesh as a bevel pair at 1:1,
      * the sign from the offset: B one east (along A's X) and one down (along B's Y) turns at -1.
      */

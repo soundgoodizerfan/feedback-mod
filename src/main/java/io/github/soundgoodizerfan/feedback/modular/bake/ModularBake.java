@@ -581,7 +581,7 @@ public final class ModularBake {
         int windingStep = nearest(wireCells, ModularTuning.WINDING_CELLS);
         VoltageBand windingBand = ModularTuning.WINDING_BAND[windingStep];
         float ratedRpm = ModularTuning.WINDING_RATED_RPM[windingStep];
-        float suPerAmp = ElectricRules.packetEu(windingBand) / (ElectricTuning.EU_PER_SU_RPM * ratedRpm);
+        float suPerAmp = io.github.soundgoodizerfan.feedback.core.unit.Power.ofEuPerTick(ElectricRules.packetEu(windingBand)).torqueAt(new io.github.soundgoodizerfan.feedback.core.unit.Rpm(ratedRpm)).value();
         GearBuild.Fill bearing = build.fill(S_MACHINE_BEARING);
         GearBake.View bv = view(bearing, data);
         su *= bv == null ? 1f : bv.variant().map(v -> v.params().getOrDefault("su_mult", 1f)).orElse(1f);
