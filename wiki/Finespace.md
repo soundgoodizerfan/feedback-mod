@@ -82,7 +82,7 @@ A block with a joint or a belt cannot be carried: the message says it is tied to
 
 ## Rotation in finespace
 
-A [Shaft](Shaft.md), [Bearing](Bearing.md), [Cog](Cogs.md), Gearbox, [Clutch](Clutch.md#fine-clutch), [Flywheel](Flywheel.md), [Rotary Bearing](Rotary_Bearing.md) or [Ring Gear](Ring_Gear.md) can be a voxel. Hold the part's mote and right-click. A shaft lies along the face you click and joins the voxels it touches end to end. A cog takes the axis of the shaft you click it onto. Cogs mesh by the same rules as full-size [Cogs](Cogs.md), at a quarter of the size.
+A [Shaft](Shaft.md), [Bearing](Bearing.md), [Cog](Cogs.md), Gearbox, [Clutch](Clutch.md#fine-clutch), [Flywheel](Flywheel.md), [Differential](Differential.md), [Pulley](Pulleys.md#pulleys-in-finespace), [Rotary Bearing](Rotary_Bearing.md) or [Ring Gear](Ring_Gear.md) can be a voxel. Hold the part's mote and right-click. A shaft lies along the face you click and joins the voxels it touches end to end. A cog takes the axis of the shaft you click it onto. Cogs mesh by the same rules as full-size [Cogs](Cogs.md), at a quarter of the size.
 
 Only a [Rotation Adapter](Rotation_Adapter.md) joins rotation in finespace to full-size rotation.
 
@@ -104,7 +104,7 @@ A hosted machine weighs a 64th of the mass figure of its design.
 
 A hosted rotation machine, such as a dynamotor on a shaft or a flywheel-driven or water-driven machine, joins the finespace rotation network. It couples to the shafts and cogs beside its voxel by the same shaft and tooth rules as the full-size block, so a finespace shaft can turn it or be turned by it.
 
-Every hosted electric machine is its own point on the cable run. It connects to the voxel beside it, whether that is in the same cell, in the next cell or a whole block's face, so two machines in one cell are each on the line. Every hosted heat source, such as a heater, coil or burner, is likewise its own: two heaters in one cell heat separately. A hosted heat source heats and scorches the space around its own voxel: a vessel or item against its voxel's face is heated, and a block on the far side of the cell is untouched.
+Every hosted electric machine is its own point on the cable run. It connects to the voxel beside it, whether that is in the same cell, in the next cell or a whole block's face, so two machines in one cell are each on the line. Every hosted heat source, such as a heater, coil or burner, is likewise its own: two heaters in one cell heat separately. Two data machines in one cell are likewise linked separately. A hosted heat source heats and scorches the space around its own voxel: a vessel or item against its voxel's face is heated, and a block on the far side of the cell is untouched.
 
 A hosted crucible, boiler or thermal store reads fire from the voxels round it: the voxel beside it, a voxel of the next cell, or a whole burner beside the cell. Only a voxel on the cell's bottom row has lava under it.
 

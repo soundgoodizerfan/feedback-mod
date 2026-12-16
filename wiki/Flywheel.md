@@ -33,7 +33,7 @@ Shape the disc from plate or ingot of the metal you chose at the [Smithing Table
 
 ## Using it
 
-Place it in a shaft line like any shaft. It can also be placed as a voxel of [finespace](Finespace.md).
+Place it in a shaft line like any shaft. It can also be placed as a voxel of [finespace](Finespace.md), where mining it returns its mote.
 
 ## What it does
 

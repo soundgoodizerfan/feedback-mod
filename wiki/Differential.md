@@ -10,7 +10,7 @@ feedback:differential
 
 ## Using it
 
-Place it against the shaft that drives it: the input is the face you placed it against. The two axles come out on either side, across the way you look. It works as a full-size block and as a voxel of [finespace](Finespace.md).
+Place it against the shaft that drives it: the input is the face you placed it against. The two axles come out on either side, across the way you look. It works as a full-size block and as a voxel of [finespace](Finespace.md), where it runs at a quarter of the size and mining it returns its mote. A voxel differential cycles its mode by sneak-click like the block, and keeps its share of the input when a [clutch](Clutch.md) toggles or the block turns.
 
 **Sneak-click** it to change the mode. A strip under the crosshair lists open, limited slip and locked with the current one lit.
 
