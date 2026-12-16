@@ -21,22 +21,22 @@ public class FoodServerData implements IServerDataProvider<BlockAccessor> {
 
     public static final FoodServerData INSTANCE = new FoodServerData();
 
-    static final String VESSEL = "CanningTu", JARS = "CanningJars", SEALING = "CanningSealing", BOX = "IceBoxTu", HOLD = "IceBoxHold", PUMP = "FridgeRunning", ROOM = "FridgeRoom", PAN = "PanTu", PIECES = "PanPieces", POT = "PotTu", POT_FIG = "PotFigures";
+    static final String TEMP = "BodyTu", JARS = "CanningJars", SEALING = "CanningSealing", HOLD = "IceBoxHold", PUMP = "FridgeRunning", ROOM = "FridgeRoom", PIECES = "PanPieces", POT_FIG = "PotFigures";
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
+        // Every body of ours says its temperature the one way; what follows is only each one's own extras.
+        if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody body)
+            data.putFloat(TEMP, body.getTemperature().value());
         if (accessor.getBlockEntity() instanceof PressureVesselBlockEntity vessel) {
-            data.putFloat(VESSEL, vessel.temperature());
             data.putIntArray(JARS, vessel.jarStates());
             data.putFloat(SEALING, vessel.leastSterile());
         }
         if (accessor.getBlockEntity() instanceof IceBoxBlockEntity box) {
-            data.putFloat(BOX, box.boxTu());
             // 2 pumped, 1 melting ice, 0 neither: it is drifting to the room.
             data.putInt(HOLD, box.pumped() ? 2 : box.hasCold() ? 1 : 0);
         }
         if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.machine.skillet.SkilletBlockEntity pan) {
-            data.putFloat(PAN, pan.panTu());
             // Per piece: its heat, cook, moisture, the char on the face down and on the face up (truth tier only; a word otherwise).
             var level = accessor.getLevel();
             java.util.List<Float> out = new java.util.ArrayList<>();
@@ -62,7 +62,6 @@ public class FoodServerData implements IServerDataProvider<BlockAccessor> {
             data.put(PIECES, list);
         }
         if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotBlockEntity pot) {
-            data.putFloat(POT, pot.temperature());
             // Truth tier only: cook, scum, mixed, water, solids.
             var fig = new net.minecraft.nbt.ListTag();
             for (float f : new float[] {pot.cook(), pot.scum(), pot.mixed(), pot.water(), pot.volume() - pot.water()})

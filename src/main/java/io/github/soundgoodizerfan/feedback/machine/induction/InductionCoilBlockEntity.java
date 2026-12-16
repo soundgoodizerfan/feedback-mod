@@ -34,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * is nothing for the field to couple to. The field follows the power the line delivers through a small thermal mass, so a sag lowers
  * it and cutting the supply lets it die away. It draws current only while there is a charge.
  */
-public class InductionCoilBlockEntity extends ElectricNode implements HeatSource {
+public class InductionCoilBlockEntity extends ElectricNode implements HeatSource, io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
 
     private float fieldTu = ThermalTuning.AMBIENT_TU.value();
     private float power;
@@ -86,6 +86,21 @@ public class InductionCoilBlockEntity extends ElectricNode implements HeatSource
         return false;
     }
 
+    @Override
+    public Tu getTemperature() {
+        return new Tu(fieldTu);
+    }
+
+    @Override
+    public void setTemperature(Tu tu) {
+        fieldTu = tu.value();
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.ThermalMass getThermalMass() {
+        return ElectricMachineTuning.INDUCTION_COIL_MASS;
+    }
+
     public void tickServer() {
         if (level == null)
             return;
@@ -97,7 +112,9 @@ public class InductionCoilBlockEntity extends ElectricNode implements HeatSource
         }
         float ambient = AmbientTable.at(level, worldPosition).value();
         float target = charged ? ambient + (ElectricMachineTuning.INDUCTION_CEILING_TU.value() - ambient) * power : ambient;
-        fieldTu = Math.max(ambient, fieldTu + (target - fieldTu) / ElectricMachineTuning.INDUCTION_COIL_MASS.workPerTu());
+        // The field is driven electrically, not by flame: a grip of 1 Work/t/Tu on the target it is driven to.
+        io.github.soundgoodizerfan.feedback.core.thermal.Heat.tick(this, new Tu(target), new Tu(ambient), true, 1f / ThermalTuning.FIRE_CONDUCTANCE.workPerTickPerTu());
+        fieldTu = Math.max(ambient, fieldTu);
     }
 
     // --- HeatSource ---------------------------------------------------------------------------

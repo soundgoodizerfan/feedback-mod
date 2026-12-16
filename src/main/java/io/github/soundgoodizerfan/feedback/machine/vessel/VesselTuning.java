@@ -314,7 +314,13 @@ public final class VesselTuning {
     /** Invented. The ice box: ticks one piece of ice keeps it cold, the temperature it holds while it has any, and the fraction of the way to the room it drifts per second once it has none. */
     public static final float ICEBOX_ICE_TICKS = 12000f;
 
-    public static final float ICEBOX_DRIFT_PER_SECOND = 0.005f;
+    /**
+     * Invented. The ice box as a body: it weighs 100 Work/Tu, so its leak (0.025 Work/t/Tu) takes a share of 0.005 of the gap to the room a
+     * second, and a pump or ice grips it with 1.85 of a fire's contact, which closes 0.2 of the gap to the set point each second.
+     */
+    public static final io.github.soundgoodizerfan.feedback.core.unit.ThermalMass ICEBOX_MASS = new io.github.soundgoodizerfan.feedback.core.unit.ThermalMass(100f);
+
+    public static final float ICEBOX_CHILL_CONTACT = 1.85f;
 
     public static final int REFRIGERATION_LAPSE_TICKS = 30;
 

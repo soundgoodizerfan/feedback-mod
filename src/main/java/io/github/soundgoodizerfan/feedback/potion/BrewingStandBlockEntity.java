@@ -56,7 +56,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * shortcut: nothing is caught up across an unloaded chunk (the pot just waits); the stand takes no water until its bottles are out;
  * dilution (second-slice) is not modelled.
  */
-public class BrewingStandBlockEntity extends BlockEntity {
+public class BrewingStandBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
 
     /**
      * One plant in the water: its family, the stabiliser nudge it gives on each axis at full share, how rotten, the cut's surface, when it went in, and the
@@ -178,6 +178,24 @@ public class BrewingStandBlockEntity extends BlockEntity {
         return queue.size();
     }
 
+    private static final io.github.soundgoodizerfan.feedback.process.Cookware.Fit FIT =
+            io.github.soundgoodizerfan.feedback.process.Cookware.fit(null, PotionTuning.RELAX_PER_TICK);
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Tu getTemperature() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Tu(temperature);
+    }
+
+    @Override
+    public void setTemperature(io.github.soundgoodizerfan.feedback.core.unit.Tu tu) {
+        temperature = tu.value();
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.ThermalMass getThermalMass() {
+        return FIT.mass();
+    }
+
     public float temperature() {
         return temperature;
     }
@@ -250,7 +268,7 @@ public class BrewingStandBlockEntity extends BlockEntity {
         float fire = HeatSource.at(level, worldPosition).value();
         float target = water > 0 ? Math.min(fire, io.github.soundgoodizerfan.feedback.core.FTuning.POT_BOIL_TU.value()) : fire;
         target = Math.max(target, AmbientTable.at(level, worldPosition).value());
-        temperature += (target - temperature) * PotionTuning.RELAX_PER_TICK;
+        io.github.soundgoodizerfan.feedback.core.thermal.Heat.tick(this, new io.github.soundgoodizerfan.feedback.core.unit.Tu(target), io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition), true, FIT.contact());
         if (water <= 0)
             return;
         var map = map();

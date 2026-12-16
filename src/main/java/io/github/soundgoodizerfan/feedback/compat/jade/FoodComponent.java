@@ -31,8 +31,9 @@ public class FoodComponent implements IBlockComponentProvider {
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         CompoundTag data = accessor.getServerData();
-        if (data.contains(FoodServerData.VESSEL)) {
-            tooltip.add(Readout.temperatureReading(new Tu(data.getFloat(FoodServerData.VESSEL))));
+        if (data.contains(FoodServerData.TEMP) && (data.contains(FoodServerData.JARS) || data.contains(FoodServerData.HOLD) || data.contains(FoodServerData.PIECES) || data.contains(FoodServerData.POT_FIG)))
+            tooltip.add(Readout.temperatureReading(new Tu(data.getFloat(FoodServerData.TEMP))));
+        if (data.contains(FoodServerData.JARS)) {
             int[] jars = data.getIntArray(FoodServerData.JARS);
             if (jars.length == 3) {
                 tooltip.add(Component.translatable("feedback.jade.canning.jars", jars[0] + jars[1], PetrochemTuning.CANNING_SLOTS)
@@ -49,12 +50,10 @@ public class FoodComponent implements IBlockComponentProvider {
                         : Component.translatable(sealing < 0.34f ? "feedback.jade.canning.sealing_start"
                                 : sealing < 0.67f ? "feedback.jade.canning.sealing_half" : "feedback.jade.canning.sealing_near"));
         }
-        if (data.contains(FoodServerData.BOX)) {
-            tooltip.add(Readout.temperatureReading(new Tu(data.getFloat(FoodServerData.BOX))));
+        if (data.contains(FoodServerData.HOLD)) {
             tooltip.add(Component.translatable("feedback.jade.icebox.hold." + data.getInt(FoodServerData.HOLD)).withStyle(ChatFormatting.GRAY));
         }
-        if (data.contains(FoodServerData.PAN)) {
-            tooltip.add(Readout.temperatureReading(new Tu(data.getFloat(FoodServerData.PAN))));
+        if (data.contains(FoodServerData.PIECES)) {
             var list = data.getList(FoodServerData.PIECES, net.minecraft.nbt.Tag.TAG_FLOAT);
             boolean exact = Instruments.exact(accessor.getPlayer(), Quantity.FIGURE);
             for (int i = 0; i + 5 < list.size(); i += 6) {
@@ -68,8 +67,7 @@ public class FoodComponent implements IBlockComponentProvider {
                             .withStyle(ChatFormatting.GRAY));
             }
         }
-        if (data.contains(FoodServerData.POT)) {
-            tooltip.add(Readout.temperatureReading(new Tu(data.getFloat(FoodServerData.POT))));
+        if (data.contains(FoodServerData.POT_FIG)) {
             var fig = data.getList(FoodServerData.POT_FIG, net.minecraft.nbt.Tag.TAG_FLOAT);
             if (fig.size() >= 5 && Instruments.exact(accessor.getPlayer(), Quantity.FIGURE))
                 tooltip.add(Component.translatable("feedback.jade.stockpot.figures", Math.round(fig.getFloat(0) * 100f), Math.round(fig.getFloat(1) * 100f),
