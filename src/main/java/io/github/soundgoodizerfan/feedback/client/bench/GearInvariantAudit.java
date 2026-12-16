@@ -37,7 +37,7 @@ import net.minecraft.resources.ResourceLocation;
 public final class GearInvariantAudit {
 
     private static final Fig[] TOOL = {Fig.MASS, Fig.SWING, Fig.IMPACT, Fig.DAMAGE, Fig.DIG_SPEED, Fig.DURABILITY, Fig.HARDNESS, Fig.EDGE_TOUGHNESS};
-    private static final Fig[] ARMOUR = {Fig.ARMOUR, Fig.ARMOUR_TOUGHNESS, Fig.MASS, Fig.SLOW};
+    private static final Fig[] ARMOUR = {Fig.ARMOUR, Fig.ARMOUR_TOUGHNESS, Fig.MASS, Fig.SLOW, Fig.PIERCE_RESIST, Fig.KNOCKBACK_RESISTANCE};
     private static final Fig[] GUN = {Fig.MASS, Fig.KICK, Fig.SPREAD};
 
     private GearInvariantAudit() {
@@ -51,6 +51,7 @@ public final class GearInvariantAudit {
             out.add("TIER " + m.getKey().getPath() + " hardness=" + h + " toughness=" + t + " tier=" + ModularTuning.harvestClass(h, t));
         }
         armour(data, mats, out);
+        armourCurve(out);
         for (int m = 0; m <= 200; m += 4)
             out.add("SLOW " + m + " " + WornLoad.slow((float) m));
         guns(data, mats, out);
@@ -109,6 +110,16 @@ public final class GearInvariantAudit {
     }
 
     // --- armour ------------------------------------------------------------------------------
+
+    /** The attribute ceilings and the damage curve the game really uses: {@code ATTR armor=max toughness=max} and {@code CURVE armour toughness damage after}. */
+    private static void armourCurve(List<String> out) {
+        out.add("ATTR armor=" + ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR.value()).getMaxValue()
+                + " toughness=" + ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS.value()).getMaxValue());
+        for (float armour : new float[] {0, 5, 10, 15, 20, 30, 50, 100, 300})
+            for (float toughness : new float[] {0, 2, 8, 20})
+                for (float damage : new float[] {2, 7, 20, 60})
+                    out.add("CURVE " + armour + " " + toughness + " " + damage + " " + io.github.soundgoodizerfan.feedback.combat.gear.ArmourCurve.after(damage, armour, toughness));
+    }
 
     private static void armour(GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
         for (String t : new String[] {"helmet", "chestplate", "leggings", "boots"}) {
