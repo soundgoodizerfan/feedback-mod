@@ -6,7 +6,7 @@
   ],
   "item": "feedback:magazine_tube",
   "cells": 1,
-  "litres": 0.1,
+  "litres": 0.04,
   "materials": {
     "main": {
       "takes": [
@@ -17,5 +17,8 @@
       ],
       "default_material": "feedback:wrought_iron"
     }
+  },
+  "carry": {
+    "at": 0.2
   }
 }

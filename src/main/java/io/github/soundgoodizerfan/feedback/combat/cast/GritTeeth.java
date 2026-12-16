@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Grit teeth (Proficiency): set the body and take it. Every blow lands lighter, by a share read off
- * the armour worn ({@link BodyMass#armour}): bare skin shrugs off {@link #BASE}, full plate up to {@link #MAX}. The
+ * the armour worn ({@link BodyMass#worn}): bare skin shrugs off {@link #BASE}, full plate up to {@link #MAX}. The
  * price is stamina per blow ({@link #COST}). Always on once owned, not a cast.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -36,7 +36,7 @@ final class GritTeeth {
     }
 
     static float share(ServerPlayer p) {
-        return Math.min(MAX, BASE + BodyMass.armour(p) / MU_PER_SHARE);
+        return Math.min(MAX, BASE + BodyMass.worn(p) / MU_PER_SHARE);
     }
 
     /** Each blow taken while gritted costs this much stamina; with less in the bar the body is not set and the blow lands whole. */

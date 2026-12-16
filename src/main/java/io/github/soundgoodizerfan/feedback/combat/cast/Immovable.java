@@ -29,7 +29,7 @@ public final class Immovable {
     public static void onKnockBack(LivingKnockBackEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, "immovable"))
             return;
-        float mass = Math.max(1f, BodyMass.of(p) + BodyMass.armour(p));
+        float mass = Math.max(1f, BodyMass.of(p) + BodyMass.worn(p));
         float cost = event.getStrength() * STAMINA_PER_STRENGTH * REFERENCE_MASS / mass;
         if (Stamina.spend(p, cost)) {
             event.setCanceled(true);

@@ -5,7 +5,7 @@
   ],
   "item": "feedback:suppressor",
   "cells": 1,
-  "litres": 0.05,
+  "litres": 0.08,
   "materials": {
     "main": {
       "takes": [

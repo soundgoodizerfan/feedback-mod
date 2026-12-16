@@ -13,6 +13,7 @@ import com.google.gson.JsonObject;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.process.Material;
+import io.github.soundgoodizerfan.feedback.weapon.BarrelGeometry;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -68,7 +69,14 @@ public final class GearBake {
         }
 
         public float mass(GearType.Socket socket, Map<ResourceLocation, Material> table) {
-            return volume() * density(part, fill, table) * formShare(socket, fill.form()) * number(shape, "mass", 1f) * fill.built();
+            return litres() * density(part, fill, table) * formShare(socket, fill.form()) * number(shape, "mass", 1f) * fill.built();
+        }
+
+        /** What it weighs by: its volume, or for a barrel the metal in its tube (bore, outer diameter and length are what make it). */
+        private float litres() {
+            if (axes.containsKey(BarrelGeometry.BORE) && axes.containsKey(BarrelGeometry.OUTER) && axes.containsKey(BarrelGeometry.LENGTH))
+                return new BarrelGeometry(axis(BarrelGeometry.BORE), axis(BarrelGeometry.OUTER), axis(BarrelGeometry.LENGTH)).tubeLitres() * fill.count();
+            return volume();
         }
 
         /** Its size in stock cells: its variant's, else its own. */

@@ -8,7 +8,8 @@
         "long_gun"
       ],
       "carry": {
-        "layer": 1
+        "layer": 1,
+        "at": 0.05
       }
     },
     "barrel": {
@@ -29,14 +30,16 @@
       "wants": "trigger_group",
       "on": "receiver",
       "carry": {
-        "layer": 3
+        "layer": 3,
+        "at": 0
       }
     },
     "grip": {
       "wants": "grip",
       "on": "receiver",
       "carry": {
-        "layer": 4
+        "layer": 4,
+        "at": 0
       },
       "reads": {
         "grip_strength": 0
@@ -46,7 +49,8 @@
       "wants": "action",
       "on": "receiver",
       "carry": {
-        "layer": 2
+        "layer": 2,
+        "at": 0.06
       },
       "variants": [
         "flintlock"
@@ -57,7 +61,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 4
+        "layer": 4,
+        "at": -0.25
       },
       "reads": {
         "brace": 0
@@ -70,7 +75,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 5
+        "layer": 5,
+        "at": 0.05
       }
     }
   },

@@ -433,7 +433,6 @@ public final class GearBehaviours {
     private static boolean glove(GearType type, List<Placed> placed, float worn, Map<ResourceLocation, Material> table, Map<String, Float> f) {
         Placed plateOn = at(placed, "metacarpal") != null ? at(placed, "metacarpal") : at(placed, "frame");
         Placed bodyOn = at(placed, "body") != null ? at(placed, "body") : at(placed, "underglove");
-        float plateMass = plateOn == null ? 0f : plateOn.view().mass(plateOn.socket(), table);
         // an exo frame says how many of its upgrade sockets work; a module past them is refused
         List<String> upgrades = type.sockets().keySet().stream().filter(n -> n.startsWith("upgrade")).toList();
         float frameSlots = plateOn == null ? 0f : plateOn.view().param("upgrades", upgrades.size());
@@ -450,7 +449,6 @@ public final class GearBehaviours {
             float cover = plateOn.view().variant().map(v -> v.params().get("armour")).orElse(1f);
             f.put("fist", GearTuning.GLOVE_FIST * worn * plateOn.view().strike() * (hard + GearTuning.saturate(plate.density().muPerMb(), GearTuning.DENSITY_HALF)) / 2f);
             f.put("armour", GearTuning.GLOVE_ARMOUR * worn * cover * hard);
-            f.put("swing_drag", Math.min(GearTuning.GLOVE_DRAG_MAX, plateMass * GearTuning.GLOVE_DRAG_PER_MU));
             // The weather reaches the plate as well as the body: each resists for its share of the glove's volume.
             if (bodyOn != null) {
                 float shell = bodyOn.view().volume(), set = plateOn.view().volume();
@@ -472,8 +470,6 @@ public final class GearBehaviours {
                 case "cuff", "wrist_cuff" -> {
                     float cuffMass = p.view().mass(p.socket(), table);
                     f.merge("armour", GearTuning.GLOVE_ARMOUR * worn * hard * Math.min(1f, cuffMass * GearTuning.GLOVE_CUFF_ARMOUR_PER_MU), Float::sum);
-                    f.put("swing_drag", Math.min(GearTuning.GLOVE_DRAG_MAX,
-                            f.getOrDefault("swing_drag", 0f) + cuffMass * GearTuning.GLOVE_DRAG_PER_MU * GearTuning.GLOVE_CUFF_DRAG_SHARE));
                 }
                 // the exo glove's addons: plates over the knuckles and fingers, a seat in the palm, a fixed spike on the forearm
                 case "knuckle_plates" -> f.merge("fist", GearTuning.GLOVE_FIST * ModularTuning.KNUCKLE_PLATES_FIST * hard * worn, Float::sum);
@@ -496,6 +492,10 @@ public final class GearBehaviours {
                 grip *= 1f - ModularTuning.FINGER_PLATES_GRIP_LOSS;
             f.put("grip", grip * worn);
         }
+        // Everything the glove is made of hangs on the hand: its weight at the hand's lever costs attack speed.
+        GearMass gear = GearMass.worn(placed, GearBake.carry(type.carry()), table);
+        f.put("slow", GearTuning.LOAD_SLOW_PER_MU * gear.total());
+        f.put("swing_drag", Math.min(GearTuning.ARM_DRAG_MAX, GearTuning.ARM_DRAG_PER_MU_M * gear.arm()));
         f.put("pad", Math.max(0f, pad - f.getOrDefault("swing_drag", 0f) * GearTuning.GLOVE_PAD_DRAG_TAKEN) * worn);
         // The plate's variant says how much of its attunement a blow carries; the body's how much heat leaks past it.
         if (plateOn != null)

@@ -55,7 +55,7 @@ public final class Bowling {
             BALLS.remove(p.getUUID());
             return;
         }
-        float mass = BodyMass.of(body) + BodyMass.armour(body);
+        float mass = BodyMass.of(body) + BodyMass.worn(body);
         for (LivingEntity e : near(p, body.getBoundingBox().getCenter(), 1.3)) {
             if (e == body || !b.hit().add(e.getId()))
                 continue;

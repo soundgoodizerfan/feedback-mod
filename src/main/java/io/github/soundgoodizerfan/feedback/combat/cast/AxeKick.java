@@ -31,7 +31,7 @@ final class AxeKick {
         LivingEntity t = ahead(p, 3.2, 0.5);
         if (t == null)
             return false;
-        float mass = BodyMass.of(p) + BodyMass.armour(p);
+        float mass = BodyMass.of(p) + BodyMass.worn(p);
         boolean guarded = t.isBlocking();
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), 3f + mass / 15f);

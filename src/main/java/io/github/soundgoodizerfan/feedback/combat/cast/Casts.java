@@ -265,7 +265,7 @@ public final class Casts {
 
     /** A stagger from {@code work} of impact on {@code target}, by the same ratio a kick uses; true if it landed. */
     static boolean stagger(ServerPlayer p, LivingEntity target, Work work) {
-        int ticks = ParryTuning.staggerTicks(work, BodyMass.of(target) + BodyMass.armour(target));
+        int ticks = ParryTuning.staggerTicks(work, BodyMass.of(target) + BodyMass.worn(target));
         if (ticks <= 0)
             return false;
         CombatTicker.stagger(target, ticks, ParryTuning.STAGGER_SLOW);

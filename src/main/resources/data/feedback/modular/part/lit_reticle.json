@@ -4,7 +4,7 @@
   ],
   "item": "feedback:lit_reticle",
   "cells": 1,
-  "litres": 0.05,
+  "litres": 0.01,
   "materials": {
     "mineral": {
       "takes": [

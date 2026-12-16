@@ -4,7 +4,7 @@
   ],
   "item": "feedback:bayonet",
   "cells": 1,
-  "litres": 0.05,
+  "litres": 0.1,
   "materials": {
     "main": {
       "takes": [

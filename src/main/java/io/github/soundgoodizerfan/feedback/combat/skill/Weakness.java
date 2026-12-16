@@ -506,7 +506,7 @@ public final class Weakness {
                 }
             }
             if (Skills.unlocked(p, "pressure_point") && (words.contains("staggered") || words.contains("just swung"))) {
-                float mass = BodyMass.of(t) + BodyMass.armour(t);
+                float mass = BodyMass.of(t) + BodyMass.worn(t);
                 int ticks = ParryTuning.staggerTicks(new Work(event.getAmount() * mult * PRESSURE_JOULES_PER_DAMAGE), mass);
                 if (ticks > 0) {
                     CombatTicker.stagger(t, ticks, ParryTuning.STAGGER_SLOW);

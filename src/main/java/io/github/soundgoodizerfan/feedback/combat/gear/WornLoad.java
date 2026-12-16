@@ -1,0 +1,107 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.combat.gear;
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+import top.theillusivec4.curios.api.CuriosApi;
+
+/**
+ * What a body carries: the real mass of everything worn (armour, and every curio from a back plate to a ring), summed from each piece's
+ * baked mass, and the one rule that turns it into a slower walk. Momentum, the parry's stagger, an elytra's load and a suit's winch
+ * read {@link #mass}; the walking speed reads {@link #slow}. Gear on the arm and hand also costs attack speed, through its own lever
+ * (see {@code GearMass#arm}), and is not counted here.
+ */
+@EventBusSubscriber(modid = Feedback.MOD_ID)
+public final class WornLoad {
+
+    private static final ResourceLocation LOAD = Feedback.id("worn_load");
+
+    private WornLoad() {
+    }
+
+    /** Mu {@code who} wears: every armour piece and curio by its baked mass; vanilla armour and a mob's armour attribute by their stand-in. */
+    public static float mass(LivingEntity who) {
+        float total = 0f;
+        boolean items = false;
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR)
+                continue;
+            ItemStack stack = who.getItemBySlot(slot);
+            if (stack.isEmpty())
+                continue;
+            items = true;
+            total += of(stack);
+        }
+        if (!items && !(who instanceof Player))
+            total = BodyMass.standIn(who);
+        float[] curios = {0f};
+        CuriosApi.getCuriosInventory(who).ifPresent(inv -> inv.findCurios(s -> !s.isEmpty()).forEach(r -> curios[0] += figure(r.stack())));
+        return total + curios[0];
+    }
+
+    /** Mu of one worn piece: its baked mass; a vanilla armour piece weighs its defence at the stand-in rate. */
+    public static float of(ItemStack stack) {
+        float m = figure(stack);
+        if (m > 0f)
+            return m;
+        return stack.getItem() instanceof ArmorItem a ? a.getDefense() * BodyMass.ARMOUR_MU_PER_POINT : 0f;
+    }
+
+    private static float figure(ItemStack stack) {
+        ModularFigures f = ModularStacks.figures(stack);
+        return f == null ? 0f : f.get(Fig.MASS);
+    }
+
+    /** Share of walking speed a body gives up to carry {@code mu} of worn gear: nothing within what it carries free, then a share per Mu. */
+    public static float slow(float mu) {
+        return Math.min(GearTuning.LOAD_SLOW_MAX, Math.max(0f, mu - GearTuning.LOAD_FREE_MU) * GearTuning.LOAD_SLOW_PER_MU);
+    }
+
+    /** The slow {@code who} has now. */
+    public static float slow(LivingEntity who) {
+        return slow(mass(who));
+    }
+
+    /** The slow {@code piece}'s mass adds to a wearer carrying {@code total}: what taking it off would give back. */
+    public static float slowOf(float total, float piece) {
+        return slow(total) - slow(Math.max(0f, total - piece));
+    }
+
+    /** Puts the load on the walking speed, one modifier for the whole body however many pieces make it. */
+    @SubscribeEvent
+    public static void onTick(PlayerTickEvent.Post event) {
+        Player p = event.getEntity();
+        if (p.level().isClientSide || p.tickCount % 10 != 0)
+            return;
+        AttributeInstance speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null)
+            return;
+        float slow = slow(p);
+        AttributeModifier now = speed.getModifier(LOAD);
+        if (slow <= 0f) {
+            if (now != null)
+                speed.removeModifier(LOAD);
+        } else if (now == null || Math.abs(now.amount() + slow) > 1e-5) {
+            speed.removeModifier(LOAD);
+            speed.addTransientModifier(new AttributeModifier(LOAD, -slow, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        }
+    }
+}

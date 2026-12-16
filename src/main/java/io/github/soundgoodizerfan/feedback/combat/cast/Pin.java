@@ -59,7 +59,7 @@ final class Pin {
         LivingEntity t = ahead(p, REACH, 0.4);
         if (t == null || !(CombatState.of(t).phase() == CombatPhase.STAGGER || t.hasData(FCombat.TETHERS) && !t.getData(FCombat.TETHERS).all().isEmpty()))
             return false;
-        float mine = BodyMass.of(p) + BodyMass.armour(p), theirs = Math.max(1f, BodyMass.of(t) + BodyMass.armour(t));
+        float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = Math.max(1f, BodyMass.of(t) + BodyMass.worn(t));
         float ratio = mine / theirs;
         if (ratio < THROWN_OFF_RATIO) {
             // Too heavy to hold: it shrugs you off.

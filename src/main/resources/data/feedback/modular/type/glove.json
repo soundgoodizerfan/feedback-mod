@@ -29,7 +29,8 @@
       "on": "body",
       "optional": true,
       "carry": {
-        "layer": 3
+        "layer": 3,
+        "lever": 0.45
       }
     },
     "glove_accent": {
@@ -93,6 +94,7 @@
     "primary": "body",
     "defaults": {
       "body": "feedback:leather"
-    }
+    },
+    "lever": 0.6
   }
 }

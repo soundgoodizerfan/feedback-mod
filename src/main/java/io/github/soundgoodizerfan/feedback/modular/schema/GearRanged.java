@@ -38,8 +38,6 @@ final class GearRanged {
 
     /** Fittings that do something of their own (a muzzle device, a vent, a shroud), each one to a slot. */
     private static final List<String> FITTED = List.of("suppressor", "muzzle_brake", "eddy_sleeve", "relief_vent", "barrel_shroud");
-    /** Add-ons that only hang their metal on the gun; what they do is their trait's. */
-    private static final List<String> HUNG = List.of("counterweight", "bayonet", "bipod", "selector_switch", "resonance_weight");
 
     private GearRanged() {
     }
@@ -186,12 +184,9 @@ final class GearRanged {
         Placed sightPart = at(placed, "sight");
         GunSpec.Sight sight = sightPart == null ? GunSpec.Sight.IRON : sight(sightPart, table);
         Map<ResourceLocation, ResourceLocation> fittings = new LinkedHashMap<>();
-        List<GunSpec.Hung> hung = new ArrayList<>();
         for (Placed p : placed) {
             String form = p.view().fill().part().getPath();
             Optional<GunOption> option = GunOptions.ofForm(form);
-            if (HUNG.contains(form))
-                hung.add(new GunSpec.Hung(main(p), option.map(GunOption::metalMb).orElse(GunTuning.GUN_RESONANCE_METAL_MB)));
             if (!FITTED.contains(form))
                 continue;
             if (option.isEmpty() || p.body(table) == null || !FittingPhysics.suits(option.get(), p.body(table)))
@@ -203,7 +198,7 @@ final class GearRanged {
             fittings.put(option.get().id(), main(p));
         }
         GunSpec.Parts parts = new GunSpec.Parts(main(action), main(trigger), main(grip), main(receiver), Optional.ofNullable(feedPart).map(GearRanged::main),
-                other, grip.view().param("friction_mult", 1f) * wrapGrip(grip, table), answers(action, "slide"), hung);
+                other, grip.view().param("friction_mult", 1f) * wrapGrip(grip, table), answers(action, "slide"), GearMass.gun(placed, table));
         return Optional.of(new GunSpec(main(barrel), geometry(barrel), sight, parts, new GunLayout(kind, act, feed), fittings,
                 traits(type, placed), hand(placed, table)));
     }

@@ -27,6 +27,10 @@ final class GearCurio {
         for (Placed p : placed)
             total += p.view().mass(p.socket(), table);
         f.put("mass", total);
+        // Worn weight is felt through the one body load rule ({@code GearTuning.LOAD_FREE_MU}); what hangs on the arm or hand costs a swing too.
+        GearMass gear = GearMass.worn(placed, GearBake.carry(type.carry()), table);
+        f.put("slow", GearTuning.LOAD_SLOW_PER_MU * total);
+        f.put("swing_drag", Math.min(GearTuning.ARM_DRAG_MAX, GearTuning.ARM_DRAG_PER_MU_M * gear.arm()));
         String primary = GearBake.carry(type.carry()).has("primary") ? GearBake.carry(type.carry()).get("primary").getAsString() : "";
         Made main = named(placed, table, primary);
         if (main == null)
@@ -38,16 +42,14 @@ final class GearCurio {
             case "bracer_shell" -> bracer(f, main, worn);
             case "backplate_slab" -> {
                 f.put("water_drag", CurioTuning.BACKPLATE_WATER_DRAG * main.share("span") * worn);
-                f.put("carried_mass", Math.min(GearTuning.MAX_MASS, GearTuning.BACK_MU_PER_DENSITY
-                    * CurioTuning.BACKPLATE_REF_PLATES * main.material().density().muPerMb()
-                    * main.view().volumeScale() * main.kept()));
+                f.put("carried_mass", total);
             }
-            case "cloak_cloth" -> garment(placed, table, f, main, total, worn, "cloak_length", "flare", "cloak_lining",
-                    CurioTuning.CLOAK_HEAT, CurioTuning.CLOAK_LINING, CurioTuning.CLOAK_HEAT_MAX, CurioTuning.CLOAK_FALL, CurioTuning.CLOAK_LONG_SLOW);
-            case "cowl_cloth" -> garment(placed, table, f, main, total, worn, "neck", null, "cowl_lining",
-                    CurioTuning.COWL_HEAT, CurioTuning.COWL_LINING, CurioTuning.COWL_HEAT_MAX, 0f, 0f);
-            case "overgarment_cloth" -> garment(placed, table, f, main, total, worn, "garment_length", null, "overgarment_lining",
-                    CurioTuning.OVERGARMENT_HEAT, CurioTuning.OVERGARMENT_LINING, CurioTuning.OVERGARMENT_HEAT_MAX, 0f, CurioTuning.OVERGARMENT_LONG_SLOW);
+            case "cloak_cloth" -> garment(placed, table, f, main, worn, "cloak_length", "flare", "cloak_lining",
+                    CurioTuning.CLOAK_HEAT, CurioTuning.CLOAK_LINING, CurioTuning.CLOAK_HEAT_MAX, CurioTuning.CLOAK_FALL);
+            case "cowl_cloth" -> garment(placed, table, f, main, worn, "neck", null, "cowl_lining",
+                    CurioTuning.COWL_HEAT, CurioTuning.COWL_LINING, CurioTuning.COWL_HEAT_MAX, 0f);
+            case "overgarment_cloth" -> garment(placed, table, f, main, worn, "garment_length", null, "overgarment_lining",
+                    CurioTuning.OVERGARMENT_HEAT, CurioTuning.OVERGARMENT_LINING, CurioTuning.OVERGARMENT_HEAT_MAX, 0f);
             case "scarf_cloth" -> {
                 float length = main.share("scarf_length");
                 float weave = main.axis("weave");
@@ -68,7 +70,6 @@ final class GearCurio {
                 float room = main.axis("quiver_capacity") * main.param("room", 1f);
                 f.put("quiver_slots", (float) Math.max(1, Math.min(9, Math.round(room))));
                 f.put("quiver_draw", CurioTuning.QUIVER_DRAW * (1f - main.share("quiver_capacity")) * worn);
-                f.put("slow", CurioTuning.CLOAK_SLOW_PER_MU * main.share("quiver_capacity") * 4f);
             }
             case "pendant_setting" -> {
                 Made chain = named(placed, table, "pendant_chain");
@@ -122,19 +123,17 @@ final class GearCurio {
         f.put("weapon_joint", GearTuning.BRACER_JOINT * Math.max(tough, hard * 0.5f) * shell.param("joint", 1f)
                 * reach * (1f + CurioTuning.BRACER_FLARE_JOINT * flare) * worn);
         f.put("armour", GearTuning.GLOVE_ARMOUR * CurioTuning.BRACER_ARMOUR_SHARE * hard * shell.param("armour", 0f) * reach * worn);
-        f.put("swing_drag", CurioTuning.BRACER_LONG_DRAG * length);
         // Ticks off a roll's recovery, here below nothing: a flared elbow snags.
         f.put("roll_recovery", -CurioTuning.BRACER_FLARE_SNAG * flare);
     }
 
     /**
      * A hung cloth garment (cloak, cowl, overgarment): heat kept from the cloth's insulation, cover and length plus its lining's and a
-     * cloak hood's; a fall softened by its flare ({@code fall} 0 for none); walking speed from its length and mass; weight when wet and
-     * a flame risk from the cloth.
+     * cloak hood's; a fall softened by its flare ({@code fall} 0 for none); weight when wet and a flame risk from the cloth.
      */
     private static void garment(List<Placed> placed, Map<ResourceLocation, Material> table, Map<String, Float> f, Made cloth,
-                                float total, float worn, String lengthAxis, String flareAxis, String liningRole,
-                                float heat, float liningHeat, float heatMax, float fall, float longSlow) {
+                                float worn, String lengthAxis, String flareAxis, String liningRole,
+                                float heat, float liningHeat, float heatMax, float fall) {
         float length = cloth.share(lengthAxis);
         float flare = flareAxis == null ? 0f : cloth.share(flareAxis);
         float cover = cloth.param("cover", 1f);
@@ -146,7 +145,6 @@ final class GearCurio {
         f.put("heat_kept", Math.min(heatMax, kept) * worn);
         if (fall > 0f)
             f.put("fall_soften", fall * flare * (0.5f + 0.5f * length) * Math.min(1f, cover) * worn);
-        f.put("slow", Math.min(CurioTuning.CLOAK_SLOW_MAX, longSlow * length + CurioTuning.CLOAK_SLOW_PER_MU * total));
         // Cloth that takes up water (porous, or fibrous at 0.6) is heavier wet; one that burns carries a flame risk; waxed hide and the like shed rain.
         float absorbs = cloth.material().traits().contains(Material.Trait.POROUS) ? 1f : cloth.material().traits().contains(Material.Trait.FIBROUS) ? 0.6f : 0f;
         f.put("wet_weight", CurioTuning.CLOAK_WET * (0.5f + length) * absorbs);

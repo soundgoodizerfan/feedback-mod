@@ -59,6 +59,7 @@
     "defaults": {
       "bracer_shell": "feedback:wrought_iron",
       "bracer_strap": "feedback:leather"
-    }
+    },
+    "lever": 0.45
   }
 }

@@ -70,7 +70,7 @@ public class ModularCurio extends ModularItem {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
-    /** Armour, the speed a heavy or hanging piece takes, and the fall a cloak softens, while worn. */
+    /** Armour, the swing an arm's weight takes, the breath a face piece costs and the fall a cloak softens, while worn; the weight's walking slow is {@code WornLoad}'s, for the whole body. */
     @SubscribeEvent
     public static void onCurioAttributes(CurioAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
@@ -82,7 +82,7 @@ public class ModularCurio extends ModularItem {
         ResourceLocation id = Feedback.id("curio_" + event.getSlotContext().identifier() + "_" + event.getSlotContext().index());
         add(event, id, Attributes.ARMOR, f.get(Fig.ARMOUR), AttributeModifier.Operation.ADD_VALUE);
         add(event, id, Attributes.ATTACK_SPEED, -f.get(Fig.SWING_DRAG), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        add(event, id, Attributes.MOVEMENT_SPEED, -f.get(Fig.SLOW) - f.get(Fig.BREATH_DRAG), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        add(event, id, Attributes.MOVEMENT_SPEED, -f.get(Fig.BREATH_DRAG), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(event, id, net.neoforged.neoforge.common.NeoForgeMod.SWIM_SPEED, -f.get(Fig.WATER_DRAG), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(event, id, Attributes.SNEAKING_SPEED, -f.get(Fig.SNEAK_SLOW), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(event, id, Attributes.FALL_DAMAGE_MULTIPLIER, -f.get(Fig.FALL_SOFTEN), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);

@@ -5,7 +5,8 @@
     "receiver": {
       "wants": "receiver",
       "carry": {
-        "layer": 1
+        "layer": 1,
+        "at": 0.05
       }
     },
     "spell_core": {
@@ -15,7 +16,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 13
+        "layer": 13,
+        "at": 0.05
       }
     },
     "barrel": {
@@ -36,14 +38,16 @@
       "wants": "trigger_group",
       "on": "receiver",
       "carry": {
-        "layer": 3
+        "layer": 3,
+        "at": 0
       }
     },
     "grip": {
       "wants": "grip",
       "on": "receiver",
       "carry": {
-        "layer": 4
+        "layer": 4,
+        "at": 0
       },
       "reads": {
         "grip_strength": 0
@@ -54,7 +58,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 4
+        "layer": 4,
+        "at": -0.25
       },
       "reads": {
         "brace": 0
@@ -65,7 +70,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 6
+        "layer": 6,
+        "at": 0.08
       },
       "reads": {
         "zoom": 1
@@ -76,7 +82,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 6
+        "layer": 6,
+        "at": 0.08
       }
     },
     "suppressor": {
@@ -84,7 +91,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 7
+        "layer": 7,
+        "at": 0.1,
+        "ahead": 1
       }
     },
     "muzzle_brake": {
@@ -92,7 +101,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 7
+        "layer": 7,
+        "at": 0.1,
+        "ahead": 1
       }
     },
     "thermal_sleeve": {
@@ -100,7 +111,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.1,
+        "ahead": 0.5
       }
     },
     "counterweight": {
@@ -108,7 +121,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": -0.15
       }
     },
     "bipod": {
@@ -116,7 +130,9 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.1,
+        "ahead": 0.8
       }
     },
     "bayonet": {
@@ -124,7 +140,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.1,
+        "ahead": 1
       }
     },
     "shroud": {
@@ -132,7 +150,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 9
+        "layer": 9,
+        "at": 0.1,
+        "ahead": 0.5
       }
     },
     "resonance": {
@@ -140,7 +160,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.1,
+        "ahead": 0.5
       }
     },
     "heat_governor": {
@@ -148,7 +170,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 8
+        "layer": 8,
+        "at": 0.05
       }
     },
     "hold_charge": {
@@ -156,7 +179,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 3
+        "layer": 3,
+        "at": 0
       }
     },
     "pump_charge": {
@@ -164,7 +188,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 4
+        "layer": 4,
+        "at": 0.03
       }
     },
     "beam_lens": {
@@ -172,7 +197,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 7
+        "layer": 7,
+        "at": 0.1,
+        "ahead": 1
       }
     },
     "zoom_charge": {
@@ -180,14 +207,16 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 6
+        "layer": 6,
+        "at": 0.05
       }
     },
     "seat": {
       "wants": "pulse_seat",
       "on": "receiver",
       "carry": {
-        "layer": 2
+        "layer": 2,
+        "at": 0.05
       },
       "reads": {
         "shot_energy": 0
@@ -198,7 +227,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 12
+        "layer": 12,
+        "at": 0.05
       }
     },
     "shock_lead": {
@@ -206,7 +236,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 4
+        "layer": 4,
+        "at": 0
       }
     },
     "tether_lead": {
@@ -214,7 +245,8 @@
       "on": "receiver",
       "optional": true,
       "carry": {
-        "layer": 4
+        "layer": 4,
+        "at": 0
       }
     },
     "heat_sink": {
@@ -222,7 +254,9 @@
       "on": "barrel",
       "optional": true,
       "carry": {
-        "layer": 9
+        "layer": 9,
+        "at": 0.1,
+        "ahead": 0.5
       }
     }
   },

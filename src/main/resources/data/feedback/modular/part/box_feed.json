@@ -6,7 +6,7 @@
   ],
   "item": "feedback:box_feed",
   "cells": 1,
-  "litres": 0.1,
+  "litres": 0.04,
   "materials": {
     "main": {
       "takes": [

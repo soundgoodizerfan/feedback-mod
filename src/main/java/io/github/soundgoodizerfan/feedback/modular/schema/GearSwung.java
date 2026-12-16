@@ -10,7 +10,6 @@ import java.util.Map;
 import com.google.gson.JsonObject;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
-import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
@@ -66,40 +65,23 @@ public final class GearSwung {
         f.put("hardness", zone.hardness());
         f.put("edge_toughness", zone.toughness());
 
-        // Where each part hangs: the haft by its length per item, each head at its seat.
-        Map<String, Float> at = new HashMap<>();
-        float rodLength = 0;
-        for (Placed p : placed) {
-            rodLength += GearBake.number(p.carry(), "length", 0f) * p.view().fill().count() + (rod(p) ? p.view().reach() : 0f);
-            at.put(p.name(), "head".equals(p.word()) ? p.read("seat", 0f, table) : GearBake.number(p.carry(), "at", 0f));
-        }
-        float total = 0, feltTotal = 0, inertia = 0, moment = 0, struck = 0, rodMass = 0, reachLength = rodLength;
+        // Mass and lever of every part: the one gear mass figure, each part's real weight at its distance from the hand.
+        GearMass gear = GearMass.hand(placed, table, p -> true);
+        float rodLength = gear.rod(), reachLength = gear.reach();
+        float total = gear.total(), feltTotal = gear.felt(), rodMass = 0, struck = 0;
         Map<String, Float> headMass = new HashMap<>();
         for (Placed p : placed) {
             float m = p.view().mass(p.socket(), table);
-            total += m;
-            // What the hand feels: a featherlight part counts for less; the blow and mass stay real.
-            float felt = m * MaterialPerks.heft(p.view().body(table));
-            feltTotal += felt;
-            if (rod(p)) {
-                inertia += felt * rodLength * rodLength / 3;
-                moment += felt * rodLength / 2;
+            if (rod(p))
                 rodMass += m;
-                continue;
-            }
-            boolean rides = p.carry().has("rides") && p.carry().get("rides").getAsBoolean();
-            float d = at.get(p.name()) + p.view().centre() + (rides ? rodLength : 0);
-            inertia += felt * d * d;
-            moment += felt * d;
-            reachLength = Math.max(reachLength, at.get(p.name()) + p.view().reach() + (rides ? rodLength : 0));
-            if (heads.contains(p)) {
+            else if (heads.contains(p)) {
                 struck += m;
                 headMass.put(p.name(), m);
             }
         }
         if (struck == 0)
             struck = rodMass;
-        float swing = clamp(ModularTuning.SWING_K / (float) Math.pow(inertia + ModularTuning.BALANCE_K * moment, ModularTuning.SWING_EXPONENT),
+        float swing = clamp(ModularTuning.SWING_K / (float) Math.pow(gear.inertia() + ModularTuning.BALANCE_K * gear.lift(), ModularTuning.SWING_EXPONENT),
                 ModularTuning.SWING_MIN, ModularTuning.SWING_MAX);
         float tip = reachLength * swing * (float) Math.PI;
         float bestDamage = -1;
@@ -140,7 +122,7 @@ public final class GearSwung {
         if (bestDamage < 0)
             f.put("damage", 1f);
         f.put("mass", total);
-        f.put("balance", feltTotal > 0 && reachLength > 0 ? Math.min(1f, moment / (feltTotal * reachLength)) : 0f);
+        f.put("balance", feltTotal > 0 && reachLength > 0 ? Math.min(1f, gear.moment() / (feltTotal * reachLength)) : 0f);
         f.put("swing", swing);
         f.put("attack_speed", swing * worn);
         f.put("reach", Math.max(0, reachLength - ModularTuning.REACH_REFERENCE) * ModularTuning.REACH_PER_METRE);
