@@ -161,10 +161,10 @@ public class SteamEngineBlockEntity extends RotationNode implements io.github.so
             exhaust.fill(FluidHeat.stamp(used, out), IFluidHandler.FluidAction.EXECUTE);
         }
 
-        // A band, not a continuous figure: a source is only re-read on a rebuild, which must stay rare.
+        // A band, not a continuous figure: the capacity is re-read in the ledger only when it steps. The speed is read live.
         if (nowBand != band) {
             band = nowBand;
-            RotationPropagator.rebuildFrom(level, worldPosition);
+            loadChanged();
         }
     }
 
