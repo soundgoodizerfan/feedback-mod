@@ -322,7 +322,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         power = 0f;
         setChanged();
         level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 0.6f);
-        RotationPropagator.rebuildFrom(level, pos);
+        loadChanged();
     }
 
     private float opening() {
@@ -343,10 +343,8 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
             return;
         throttle = next;
         setChanged();
-        // The target speed moved with it, not only the curve: recalculate() re-reads capacity but
-        // the target is set by a rebuild, so without one throttle changed only the Su.
-        if (getLevel() != null && !getLevel().isClientSide)
-            RotationPropagator.rebuildFrom(getLevel(), worldPosition);
+        // The target speed moves with it, and the network reads that live; only the capacity needs re-reading.
+        loadChanged();
     }
 
     @Override

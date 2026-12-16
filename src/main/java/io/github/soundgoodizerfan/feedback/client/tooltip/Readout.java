@@ -132,7 +132,7 @@ public final class Readout {
         float stopped = RotationTuning.STOPPED_RPM_THRESHOLD.value();
         float turning = ClientTuning.TURNING_RPM.value();
         float fast = ClientTuning.SPINNING_FAST_RPM.value();
-        if (magnitude < stopped)
+        if (!RotationTuning.turning(rpm))
             return banded(adjective("feedback.readout.stopped"), 0, stopped, "RPM");
         if (magnitude < turning)
             return banded(adjective("feedback.readout.turning_slowly"), stopped, turning, "RPM");

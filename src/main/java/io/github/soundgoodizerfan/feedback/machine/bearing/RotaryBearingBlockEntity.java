@@ -109,8 +109,6 @@ public class RotaryBearingBlockEntity extends RotationNode implements io.github.
 
     /** The coupling's last push on the run, Su along the network's positive sense; server only. */
     private float lastPush;
-    /** The run's speed as this bearing last left it, to tell what the run did to it since. */
-    private float shaftSet;
 
     @Override
     public boolean addUpgrade(io.github.soundgoodizerfan.feedback.fitting.UpgradeFitting upgrade) {
@@ -306,23 +304,22 @@ public class RotaryBearingBlockEntity extends RotationNode implements io.github.
         rebuild |= bearing.tick(level, worldPosition, worldAnchor(), facing(), getRpm().value());
         float sign = facing().getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : -1;
         var net = getNetwork();
-        if (bearing.coupled() && net != null && getRatio() != 0f) {
-            // The body is the flywheel: what the run's sources and loads did to the shaft since last tick is a torque on the body,
-            // and the shaft then reads the body's real spin. Both ways conserve; the shaft never integrates its own speed.
-            float torque = (net.getCurrentRpm().value() - shaftSet) * net.runInertia() / getRatio();
-            bearing.setShaftTorque(torque, sign);
-            lastPush = -torque;
-            shaftSet = bearing.spinRpm(level, worldPosition, facing()) / getRatio();
-            net.inheritSpeed(shaftSet);
-        } else
-            shaftSet = net == null ? 0f : net.getCurrentRpm().value();
-        // What the road does to a wheel on this bearing reaches the run as a push.
-        float road = bearing.takeRoadSu(sign, 1);
-        if (!bearing.coupled())
-            lastPush = road;
-        if (road != 0 && getNetwork() != null)
-            getNetwork().driveExternally(io.github.soundgoodizerfan.feedback.core.rotation.Referral.torque(new io.github.soundgoodizerfan.feedback.core.unit.Su(road), getRatio()),
-                    new Drag(0f), new Inertia(0f));
+        lastPush = 0f;
+        if (net != null && getRatio() != 0f && bearing.held(level) != null) {
+            // The held body acts on the run as a spring toward its own spin, bounded by what the hold carries; the run's speed is never set
+            // from it (RotationNetwork#pull). Coupled, the body is its own flywheel and takes the equal and opposite torque; uncoupled, its
+            // inertia is already on the run and its drive servo does the rest.
+            float ratio = getRatio();
+            float spin = bearing.spinRpm(level, worldPosition, facing()) / ratio;
+            var bound = new io.github.soundgoodizerfan.feedback.core.unit.Su(bearing.torqueBoundSu() * Math.abs(ratio));
+            if (bearing.coupled()) {
+                float run = net.runInertia(), body = bearing.bodyRunInertia();
+                float push = net.pull(spin, run * body / (run + body), bound);
+                bearing.setShaftTorque(-push / ratio, sign);
+                lastPush = push;
+            } else
+                lastPush = net.pull(spin, net.runInertia(), bound);
+        }
         if (rebuild)
             RotationPropagator.rebuildFrom(level, worldPosition);
     }

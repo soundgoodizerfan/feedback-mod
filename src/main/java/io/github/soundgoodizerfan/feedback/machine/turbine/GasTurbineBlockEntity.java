@@ -163,9 +163,9 @@ public class GasTurbineBlockEntity extends RotationNode implements HeatedTanks {
         } else {
             spool = Math.max(0f, spool - PetrochemTuning.TURBINE_COAST_PER_TICK);
         }
-        // A band, not a continuous figure: a source is only re-read on a rebuild, which must stay rare.
+        // A band, not a continuous figure: the capacity is re-read in the ledger only when it steps. The speed is read live.
         if (Math.round(before * 10) != Math.round(spool * 10) || (before > 0f) != (spool > 0f))
-            RotationPropagator.rebuildFrom(level, worldPosition);
+            loadChanged();
     }
 
     private void pull() {

@@ -98,7 +98,7 @@ public class WaterWheelBlockEntity extends RotationNode implements io.github.sou
         int previous = flowingSides;
         flowingSides = countFlowingSides();
         if (previous != flowingSides)
-            RotationPropagator.rebuildFrom(level, worldPosition);
+            loadChanged();
     }
 
     /**

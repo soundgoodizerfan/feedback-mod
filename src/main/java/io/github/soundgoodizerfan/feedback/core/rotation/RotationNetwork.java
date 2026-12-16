@@ -269,6 +269,26 @@ public class RotationNetwork {
         externalInertia += inertia.suTicksPerRpm();
     }
 
+    /**
+     * An outside body that has a speed of its own (a held body turning on a bearing, a tire rolling on the road) acts on this run as a
+     * spring toward that speed: the push is {@link RotationTuning#OUTSIDE_PULL_STIFFNESS} of {@code inertia} times the gap each tick, at most
+     * {@code bound} (the body's torque or grip cap), through {@link #driveExternally}. It never sets the run's speed, only pushes it, so
+     * the run can never be taken past the speed the body itself has.
+     *
+     * @param targetRpm the body's speed in this run's frame (its own speed over the member's ratio).
+     * @param inertia   the inertia the spring is sized against, in the run's frame: the run's own for a body that is not counted on it, the
+     *                  reduced inertia of the pair for one that exchanges momentum with it.
+     * @param bound     the most torque the body can carry, in this run's frame.
+     * @return the push put on the run, Su in the run's positive sense; the body takes the opposite.
+     */
+    public float pull(float targetRpm, float inertia, Su bound) {
+        float push = RotationTuning.OUTSIDE_PULL_STIFFNESS * inertia * (targetRpm - currentRpm);
+        push = Math.max(-bound.value(), Math.min(bound.value(), push));
+        if (push != 0f)
+            driveExternally(new Su(push), new Drag(0f), new Inertia(0f));
+        return push;
+    }
+
     public void setJammed(boolean jammed) {
         this.jammed = jammed;
         refresh();
@@ -531,11 +551,15 @@ public class RotationNetwork {
         float newDrag = 0;
         float newInertia = 0;
 
-        dropStale(sources);
+        dropStale(members);
+        // Whether a member is a source is read live: one that starts or stops turning only has to call recalculate, not rebuild the run.
+        sources.clear();
+        for (RotationMember member : members)
+            if (member.isSource())
+                sources.add(member);
         for (RotationMember source : sources)
             newCapacity += Referral.torque(source.getCapacitySu(), source.getRatio()).value();
 
-        dropStale(members);
         refresh();
         for (RotationMember member : members) {
             // Everything is referred to the run's own shaft through the gear ratio, by Referral and nowhere else.
