@@ -113,12 +113,13 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
 
     /** Whether this node is turning: the one answer to "am I running" for anything on a shaft. */
     public boolean isTurning() {
-        return Math.abs(getRpm().value()) > RotationTuning.STOPPED_RPM_THRESHOLD.value();
+        return RotationTuning.turning(getRpm());
     }
 
     /**
-     * Call when {@link #getLoadSu()} may have changed without anything on the run changing (an arm swapped, a drum cycled,
-     * a bit seated). The network keeps a cached ledger that only {@code recalculate()} refreshes.
+     * Call when {@link #getLoadSu()}, {@link #getCapacitySu()} or whether this node is a source may have changed without anything on the run
+     * changing (an arm swapped, a drum cycled, a bit seated, a source starting or changing band). The network keeps a cached ledger that
+     * only {@code recalculate()} refreshes; a run's speed targets are read live, so none of this needs a rebuild.
      */
     public void loadChanged() {
         if (level != null && !level.isClientSide && network != null)

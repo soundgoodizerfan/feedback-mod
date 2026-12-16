@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.vehicle.micro;
 
+import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
 import dev.ryanhcode.sable.neoforge.event.ForgeSablePrePhysicsTickEvent;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.SubLevel;
@@ -46,6 +47,9 @@ public class TireHubBlockEntity extends RotationNode {
     private volatile Set<SubLevel> vehicle = Set.of();
     private volatile double carried = 1;
     private final double[] contact = new double[7];
+    /** Set by the physics step, read by the game tick: whether the tread is on the road, the speed it rolls at about the axle, and its grip as a torque. */
+    private volatile boolean grounded;
+    private volatile float roadRpm, gripSu;
     /** Client only: the turn a free-rolling tire took from the road (degrees, and degrees per tick), drawn on top of the shaft's own. */
     private float rollAngle, rollRate;
     private Vector3d lastCentre;
@@ -124,6 +128,8 @@ public class TireHubBlockEntity extends RotationNode {
         if (!(level instanceof ServerLevel server))
             return;
         shape = MicroWheels.shapeOf(getBlockState(), false);
+        if (grounded && getNetwork() != null && getRatio() != 0f)
+            getNetwork().pull(roadRpm / getRatio(), getNetwork().runInertia(), new Su(gripSu * Math.abs(getRatio())));
         ServerSubLevel body = Joint.parentOf(server, worldPosition);
         if (body != null && shape != null && ticks++ % 20 == 0) {
             vehicle = new HashSet<SubLevel>(Superobject.of(server, body));
@@ -180,8 +186,20 @@ public class TireHubBlockEntity extends RotationNode {
         Vector3d axis = body.logicalPose().transformNormal(positive);
         Vector3d centre = body.logicalPose().transformPosition(new Vector3d(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5));
         double spin = getRpm().value() * 2 * Math.PI / 60;
-        // shortcut: the road's torque is not fed back to the shaft, as in Simulated's wheel mount. The network takes an assisting push
-        // unbounded (RotationNetwork#driveExternally), which ran a hub's shaft to a million RPM. Bring it back as a bounded load if the motor must feel the road.
         MicroWheels.step(server, body, vehicle, centre, axis, wheel, carried, 0, 1, spin, SLACK, contact, dt);
+        // What the road does to the wheel, as a speed: the tread's rolling speed about the axle (the hub's own speed along the ground over
+        // the radius, the sign the client's free-roll uses), and the most torque the tread can grip with. The run is pulled toward that speed
+        // (RotationNetwork#pull), never set to it, so the road can carry a shaft no faster than the wheel rolls.
+        if (contact[0] > 0) {
+            Vector3d along = axis.cross(new Vector3d(0, -1, 0), new Vector3d());
+            Vector3d v = RigidBodyHandle.of(body).getLinearVelocity(new Vector3d());
+            if (along.lengthSquared() > 0.01) {
+                roadRpm = (float) (-v.dot(along.normalize()) / wheel.radius() * 60 / (2 * Math.PI));
+                gripSu = (float) (wheel.friction() * contact[0] * wheel.radius() * Units.SU_PER_KPG_TORQUE);
+                grounded = true;
+                return;
+            }
+        }
+        grounded = false;
     }
 }
