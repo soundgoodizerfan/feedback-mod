@@ -34,7 +34,7 @@ final class Barge {
         LivingEntity t = ahead(p, 2.8, 0.5);
         if (t == null)
             return false;
-        float mine = BodyMass.of(p) + BodyMass.armour(p), theirs = BodyMass.of(t) + BodyMass.armour(t);
+        float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(t) + BodyMass.worn(t);
         if (!stagger(p, t, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2)))
             return false;
         float v = Mth.clamp(mine / Math.max(1f, theirs) * SPEED_PER_RATIO, 2f, MAX_SPEED);

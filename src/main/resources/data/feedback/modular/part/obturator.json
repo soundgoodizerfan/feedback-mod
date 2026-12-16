@@ -4,7 +4,7 @@
   ],
   "item": "feedback:obturator",
   "cells": 1,
-  "litres": 0.05,
+  "litres": 0.02,
   "materials": {
     "main": {
       "takes": [

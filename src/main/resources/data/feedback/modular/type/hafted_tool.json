@@ -76,7 +76,8 @@
       "wants": "binding",
       "on": "head",
       "carry": {
-        "at": 0.3
+        "at": -0.05,
+        "rides": true
       },
       "reads": {
         "joint_rating": 0
@@ -98,12 +99,19 @@
     "spring": {
       "wants": "spring",
       "on": "head",
-      "optional": true
+      "optional": true,
+      "carry": {
+        "at": 0.08,
+        "rides": true
+      }
     },
     "lanyard": {
       "wants": "lanyard",
       "on": "haft",
-      "optional": true
+      "optional": true,
+      "carry": {
+        "at": 0.1
+      }
     },
     "edge_guard": {
       "wants": "edge_guard",
@@ -111,12 +119,19 @@
       "optional": true,
       "reads": {
         "joint_rating": 0
+      },
+      "carry": {
+        "at": 0.08,
+        "rides": true
       }
     },
     "ratchet": {
       "wants": "ratchet",
       "on": "haft",
-      "optional": true
+      "optional": true,
+      "carry": {
+        "at": 0.12
+      }
     }
   },
   "carry": {

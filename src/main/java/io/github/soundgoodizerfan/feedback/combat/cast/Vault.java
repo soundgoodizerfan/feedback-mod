@@ -37,7 +37,7 @@ final class Vault {
         p.setDeltaMovement(over.x * reach / 8.5, 0.62, over.z * reach / 8.5); // ~16 ticks aloft, air drag 0.91 a tick
         p.hurtMarked = true;
         p.fallDistance = 0f;
-        stagger(p, t, new Work((BodyMass.of(p) + BodyMass.armour(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.2f));
+        stagger(p, t, new Work((BodyMass.of(p) + BodyMass.worn(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.2f));
         ServerLevel lv = p.serverLevel();
         Vec3 shoulders = t.position().add(0, t.getBbHeight(), 0);
         CastFx.pulse(lv, shoulders, Vec3.ZERO, CastFx.GOLD, 1f, 6);

@@ -33,9 +33,9 @@ import top.theillusivec4.curios.api.CuriosApi;
 public final class CombatGear {
 
     /** What worn gear adds, already capped by {@link GearTuning} and {@code CurioTuning}. */
-    public record Figures(float window, float joint, float rollDistance, float recoveryShave, float iFrames, float mass, float fist,
+    public record Figures(float window, float joint, float rollDistance, float recoveryShave, float iFrames, float fist,
                           float heatKept, float fumeCut, float glareCut) {
-        public static final Figures NONE = new Figures(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        public static final Figures NONE = new Figures(0, 0, 0, 0, 0, 0, 0, 0, 0);
 
         /** Whole ticks added to the parry window. */
         public int windowTicks() {
@@ -58,7 +58,7 @@ public final class CombatGear {
 
     /** Sum of every gear curio {@code who} wears, each figure capped. A broken piece gives nothing. */
     public static Figures of(LivingEntity who) {
-        float window = 0, joint = 0, distance = 0, shave = 0, frames = 0, mass = 0, fist = 0, heat = 0, fume = 0, glare = 0;
+        float window = 0, joint = 0, distance = 0, shave = 0, frames = 0, fist = 0, heat = 0, fume = 0, glare = 0;
         for (ItemStack stack : worn(who)) {
             fist += ModularGlove.fist(stack);
             ModularFigures f = stack.getItem() instanceof ModularCurio && !ModularStacks.broken(stack) ? ModularStacks.figures(stack) : null;
@@ -68,7 +68,6 @@ public final class CombatGear {
                 distance += f.get(Fig.ROLL_DISTANCE);
                 shave += f.get(Fig.ROLL_RECOVERY);
                 frames += f.get(Fig.ROLL_DODGE);
-                mass += f.get(Fig.CARRIED_MASS);
                 heat += f.get(Fig.HEAT_KEPT);
                 // two scarves are no filter: the better one counts
                 fume = Math.max(fume, f.get(Fig.FUME_CUT));
@@ -79,7 +78,7 @@ public final class CombatGear {
         return new Figures(Math.min(window, GearTuning.MAX_WINDOW), Math.min(joint, GearTuning.MAX_JOINT),
                 Math.min(distance, GearTuning.MAX_ROLL_DISTANCE),
                 Math.max(-CurioTuning.MAX_RECOVERY_ADDED, Math.min(shave, GearTuning.MAX_RECOVERY_SHAVE)),
-                Math.min(frames, GearTuning.MAX_I_FRAMES), Math.min(mass, GearTuning.MAX_MASS), Math.min(fist, GearTuning.MAX_FIST),
+                Math.min(frames, GearTuning.MAX_I_FRAMES), Math.min(fist, GearTuning.MAX_FIST),
                 Math.min(heat, CurioTuning.MAX_HEAT_KEPT), Math.min(fume, CurioTuning.MAX_FUME_CUT), Math.min(glare, 1f));
     }
 

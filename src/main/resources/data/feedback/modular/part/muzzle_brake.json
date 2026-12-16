@@ -4,7 +4,7 @@
   ],
   "item": "feedback:muzzle_brake",
   "cells": 1,
-  "litres": 0.05,
+  "litres": 0.03,
   "materials": {
     "main": {
       "takes": [

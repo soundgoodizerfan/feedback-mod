@@ -539,10 +539,6 @@ public final class ModularTuning {
      * <b>[OPEN]</b> the size; metals sit at 0.5 to 0.6, so today the spread is small.
      */
     public static final float COAT_GRIP_PER_FRICTION = 0.1f;
-    /** A piece heavier than this many kg slows the wearer, by this share of base speed per kg over. */
-    public static final float SLOW_FREE_MASS = 4f;
-    public static final float SLOW_PER_KG = 0.003f;
-    public static final float SLOW_MAX = 0.1f;
 
     // --- fittings: the half-points of the curves a fitting's metal is read on (x / (x + half)); real figures sit on these scales ---
     /** Yield strength (iron 7.5, steel 12), thermal conductivity (iron 0.02, copper 0.1), ampacity (iron 0.31, copper 1) and service temperature (iron 450, steel 550). */

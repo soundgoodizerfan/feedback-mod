@@ -53,6 +53,7 @@
     "primary": "ring_band",
     "defaults": {
       "ring_band": "feedback:gold"
-    }
+    },
+    "lever": 0.6
   }
 }

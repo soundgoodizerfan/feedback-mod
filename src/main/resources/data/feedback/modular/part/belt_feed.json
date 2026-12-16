@@ -6,7 +6,7 @@
   ],
   "item": "feedback:belt_feed",
   "cells": 1,
-  "litres": 0.1,
+  "litres": 0.05,
   "materials": {
     "main": {
       "takes": [

@@ -157,7 +157,7 @@ public final class Kicking {
         // What the body hits on its way, it takes then.
         Launches.launch(player, target, Skills.unlocked(player, "wall_smash"));
         // A body much heavier than the kicker gives less than it takes: the rest goes back into the kicker.
-        float ratio = (BodyMass.of(target) + BodyMass.armour(target)) / (BodyMass.of(player) + BodyMass.armour(player));
+        float ratio = (BodyMass.of(target) + BodyMass.worn(target)) / (BodyMass.of(player) + BodyMass.worn(player));
         if (ratio >= KickTuning.RECOIL_MASS_RATIO)
             recoil(player, dir, ratio / (1 + ratio), charge);
         (guard ? FeelTuning.HEAVY : FeelTuning.LIGHT).fire(player, target.getBoundingBox().getCenter());
