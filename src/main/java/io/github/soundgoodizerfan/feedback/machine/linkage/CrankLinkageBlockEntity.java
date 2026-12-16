@@ -151,15 +151,14 @@ public class CrankLinkageBlockEntity extends RotationNode {
      * to the force problem: the short throw spends precision, a gear train spends capital and
      * space. The same figure scales {@link #getLoadSu()}, so the run is charged what the strokes need and no more.
      *
-     * <h2>The caveat worth knowing</h2>
-     * Ratios are measured against whichever node the run is anchored to, which is the driving
-     * source whenever there is one. A run with no source at all is coasting, and its anchor is
-     * arbitrary -- so the force behind a blow struck purely on momentum is scaled against nothing
-     * in particular. Left alone: a coasting run is stopping, and nothing is asking it for work.
+     * <h2>What it is measured against</h2>
+     * The gearing is measured against whatever drives the run: its source, or the member a belt, motor or splitter couples through
+     * ({@code RotationNetwork#getDriverRatio}). A run driven only by a coupling is therefore measured against that coupling and not
+     * against an arbitrary node; a run nothing drives is coasting and measured against nothing.
      */
     public float getGearAdvantage() {
         float ratio = Math.abs(getRatio());
-        return ratio == 0 ? 1 : 1 / ratio;
+        return ratio == 0 || network == null ? 1 : network.getDriverRatio() / ratio;
     }
 
     @Override

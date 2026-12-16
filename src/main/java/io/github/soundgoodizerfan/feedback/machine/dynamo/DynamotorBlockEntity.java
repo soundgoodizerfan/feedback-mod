@@ -16,6 +16,8 @@ import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.core.unit.Conductance;
 import io.github.soundgoodizerfan.feedback.core.unit.Rpm;
+import io.github.soundgoodizerfan.feedback.core.unit.Power;
+import io.github.soundgoodizerfan.feedback.core.rotation.Referral;
 import io.github.soundgoodizerfan.feedback.core.unit.Su;
 import io.github.soundgoodizerfan.feedback.core.unit.ThermalMass;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
@@ -76,7 +78,7 @@ import org.jetbrains.annotations.Nullable;
  *
  * <h2>Why it is not a {@link RotationNode}</h2>
  * It is an {@link ElectricNode}, and a block entity can extend only one of the two. It couples to the shaft run on its facing
- * face the way a Pulley's belt couples to a far run, through {@code RotationNetwork.loadByBelt} and {@code driveByBelt}, every
+ * face the way a Pulley's belt couples to a far run, through {@code RotationNetwork.carry} and a {@code Coupling}, every
  * tick, so neither propagator learns that the other exists. Its torque is on the shaft it sits on, so the network is given it times that shaft's |ratio|,
  * as {@code RotationNetwork.recalculate} does for every machine: a generator on a geared-up shaft loads the run no more than the power it makes. It does not spin on screen yet:
  * placeholder art.
@@ -121,7 +123,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
     }
 
     private static float suPerAmp(VoltageBand band, float rpm) {
-        return ElectricRules.packetEu(band) / (ElectricTuning.EU_PER_SU_RPM * rpm);
+        return Power.ofEuPerTick(ElectricRules.packetEu(band)).torqueAt(new Rpm(rpm)).value();
     }
 
     public boolean isJacketed() {
@@ -207,7 +209,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
 
     /** The torque the Eu a tick drawn last tick costs the shaft as a generator, in Su: those Eu over what a shaft turning at this speed carries per Su. */
     public Su getShaftLoad() {
-        return shaftRpm > 0 ? new Su(getAmps() * getPacketEu() / (ElectricTuning.EU_PER_SU_RPM * shaftRpm)) : new Su(0);
+        return Power.ofEuPerTick(getAmps() * getPacketEu()).torqueAt(new Rpm(shaftRpm));
     }
 
     /** The torque the current delivered last tick puts on the shaft as a motor, in Su, as much as the winding's condition lets through. */
@@ -222,11 +224,11 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
             return;
         if (generator()) {
             if (getAmps() > 0)
-                shaft.getNetwork().loadByBelt(new Su(getShaftLoad().value() * Math.abs(shaft.getRatio())));
+                shaft.getNetwork().carry(Referral.torque(getShaftLoad(), shaft.getRatio()));
         } else if (shaft.getRatio() != 0 && getAmps() > 0) {
             // Into the run's own frame through the coupling node's ratio, speed by 1/ratio and torque by |ratio|.
-            shaft.getNetwork().driveByBelt(new Rpm((leftWound() ? -1f : 1f) * noLoadRpm() / shaft.getRatio()),
-                    new Su(getShaftTorque().value() * Math.abs(shaft.getRatio())));
+            shaft.getNetwork().couple(new io.github.soundgoodizerfan.feedback.core.rotation.Coupling(
+                    new Rpm((leftWound() ? -1f : 1f) * noLoadRpm() / shaft.getRatio()), Referral.torque(getShaftTorque(), shaft.getRatio()), shaft.getRatio()));
         }
     }
 

@@ -23,9 +23,9 @@ import java.util.Set;
 /**
  * Where one run feeds several others that the propagator keeps apart: a differential's two axles and
  * a Rotation Adapter's four micro shafts. Each fed run has no source of its own, so it is driven the way
- * a belt drives one ({@link RotationNetwork#driveByBelt}) at the speed the splitter asks of the member
+ * a belt drives one ({@link RotationNetwork#couple}) at the speed the splitter asks of the member
  * beside it, with the splitter's run's capacity, and the Su it carries is charged back to that run
- * ({@link RotationNetwork#loadByBelt}). The propagator never joins them, so each has its own speed,
+ * ({@link RotationNetwork#carry}). The propagator never joins them, so each has its own speed,
  * its own load and its own overstress.
  */
 public final class RotationSplit {
@@ -78,14 +78,14 @@ public final class RotationSplit {
             RotationNetwork run = out.getNetwork();
             if (run == null || run == in || out.getRatio() == 0 || !done.add(run) || run.getTargetRpm().value() != 0)
                 continue;
-            // Both runs turn the same member speed, so the torque between them goes by the two ratios (power is the same).
-            float toRun = Math.abs(out.getRatio()) / Math.abs(inRatio);
-            run.driveByBelt(new Rpm(wants[i] / out.getRatio()), new Su(capacity * toRun));
+            // Both members turn the same speed, so the torque between the runs goes by the two ratios (power is the same).
+            Su toRun = Referral.across(new Su(capacity), inRatio, 1f, out.getRatio(), 1f);
+            run.couple(new Coupling(new Rpm(wants[i] / out.getRatio()), toRun, out.getRatio()));
             run.markFed(in, now);
-            carried += Math.min(run.getSettledLoadSu().value(), capacity * toRun) / toRun;
+            carried += Referral.across(new Su(Math.min(run.getSettledLoadSu().value(), toRun.value())), out.getRatio(), 1f, inRatio, 1f).value();
             runs.add(run);
         }
         if (carried > 0)
-            in.loadByBelt(new Su(carried));
+            in.carry(new Su(carried));
     }
 }

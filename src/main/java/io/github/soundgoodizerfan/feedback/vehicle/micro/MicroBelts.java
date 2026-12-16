@@ -123,18 +123,9 @@ public final class MicroBelts {
         RotationNetwork mine = own.getNetwork();
         if (mine == null || yours == null || mine == yours || own.getRatio() == 0 || mine.getCapacitySu().value() > 0)
             return;
-        float desired = theirRpm * theirRadius / radius(cell, index) / own.getRatio();
-        float demand = mine.getLoadSu().value();
-        float condition = cell.beltCondition(index);
-        float capacity = FTuning.BELT_CAPACITY_SU.value() * condition;
-        float carried = Math.min(demand, capacity);
-        if (demand > capacity) {
-            desired *= capacity / demand;
-            cell.wearBelt(index, Math.max(FTuning.BELT_CONDITION_FLOOR, condition - (demand - capacity) * FTuning.BELT_WEAR_PER_SU_SLIPPED));
-        }
-        mine.driveByBelt(new Rpm(desired), new Su(Math.max(demand, capacity)));
-        // Power is the same at both pulleys: the torque goes by the diameters and the two gearings.
-        yours.loadByBelt(new Su(carried * theirRadius / radius(cell, index) * Math.abs(theirRatio) / Math.abs(own.getRatio())));
+        var result = io.github.soundgoodizerfan.feedback.core.rotation.BeltDrive.step(mine, own.getRatio(), radius(cell, index), yours, theirRpm, theirRadius, theirRatio, cell.beltCondition(index));
+        if (result.condition() != cell.beltCondition(index))
+            cell.wearBelt(index, result.condition());
     }
 
     /** The block pulley still names this voxel as its partner. */

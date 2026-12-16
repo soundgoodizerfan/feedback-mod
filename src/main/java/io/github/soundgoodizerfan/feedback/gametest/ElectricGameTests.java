@@ -608,7 +608,7 @@ public class ElectricGameTests {
             helper.assertTrue(dynamo.getBand() == ModularTuning.WINDING_BAND[0],
                     "the winding sets the band, held " + dynamo.getBand());
             helper.assertTrue(Math.abs(magnet.getAmps() - ElectricMachineTuning.ELECTROMAGNET_AMPS) < EPS, "the magnet is delivered what it wants");
-            float expected = ElectricMachineTuning.ELECTROMAGNET_AMPS * ElectricRules.packetEu(dynamo.getBand()) / (ElectricTuning.EU_PER_SU_RPM * rpm);
+            float expected = io.github.soundgoodizerfan.feedback.core.unit.Power.ofEuPerTick(ElectricMachineTuning.ELECTROMAGNET_AMPS * ElectricRules.packetEu(dynamo.getBand())).torqueAt(new io.github.soundgoodizerfan.feedback.core.unit.Rpm(rpm)).value();
             helper.assertTrue(Math.abs(dynamo.getShaftLoad().value() - expected) < 1e-3,
                     "the dynamo loads its shaft with the Eu drawn over what the shaft carries, got " + dynamo.getShaftLoad().value() + ", wanted " + expected);
             for (BlockPos p : BlockPos.betweenClosed(0, 2, 0, 4, 2, 0))

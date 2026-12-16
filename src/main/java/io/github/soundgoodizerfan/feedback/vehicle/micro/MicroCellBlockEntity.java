@@ -1043,7 +1043,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             if (driven && rotor.getNetwork() != null) {
                 float road = e.getValue().takeRoadSu(f.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : -1, 1);
                 if (road != 0)
-                    rotor.getNetwork().driveExternally(new io.github.soundgoodizerfan.feedback.core.unit.Su(road * Math.abs(rotor.getRatio())),
+                    rotor.getNetwork().driveExternally(io.github.soundgoodizerfan.feedback.core.rotation.Referral.torque(new io.github.soundgoodizerfan.feedback.core.unit.Su(road), rotor.getRatio()),
                             new io.github.soundgoodizerfan.feedback.core.unit.Drag(0f), new io.github.soundgoodizerfan.feedback.core.unit.Inertia(0f));
             }
         }
