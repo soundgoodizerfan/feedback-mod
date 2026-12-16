@@ -50,7 +50,7 @@ public class SoulCoilBlockEntity extends BlockEntity implements HeatSource {
 
     @Override
     public Tu getFireTu() {
-        return lit() ? new Tu(GoetyTuning.SOUL_COIL_TU) : AmbientTable.at(level);
+        return lit() ? new Tu(GoetyTuning.SOUL_COIL_TU) : AmbientTable.at(level, worldPosition);
     }
 
     @Override

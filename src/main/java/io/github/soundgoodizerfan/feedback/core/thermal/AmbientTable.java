@@ -14,7 +14,9 @@ import com.mojang.serialization.JsonOps;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -41,10 +43,10 @@ import net.minecraft.world.level.Level;
  * Keyed by dimension id and nothing else, so a modded dimension is a line of JSON and an
  * unlisted one is an ordinary room.
  *
- * <h2>The ceiling on a figure</h2>
- * An entry must not exceed {@link ThermalTuning#WARM_TU}. A workpiece's heat component is cleared when
- * it reads at or below that, and one whose room is warmer would never read cold: every ingot ever
- * heated there would carry a stamp forever and refuse to stack. Rejected at load, with the reason.
+ * <h2>The range of a figure</h2>
+ * An entry may be any temperature from {@link #MIN_TU} to {@link #MAX_TU}: a frozen moon is -150 and an acid cloud 90. What
+ * counts as hot follows the room ({@link ThermalTuning#warmLine}), so a workpiece in a 90 Tu room still reads cold once it is
+ * back to 90 and its heat stamp is dropped.
  *
  * <p>Synced to the client (see {@code AmbientSyncPayload}) because a tooltip reads a workpiece's
  * temperature there and its cooling floor is this figure; nothing on the client simulates with it.
@@ -53,7 +55,10 @@ public class AmbientTable extends SimpleJsonResourceReloadListener {
 
     public static final String DIRECTORY = "ambient_temperature";
 
-    private static final Codec<Float> ENTRY = Codec.floatRange(0f, ThermalTuning.WARM_TU.value())
+    /** Invented. Absolute zero and a furnace-room ceiling: a place may be anywhere between, and what counts as warm there follows it ({@link ThermalTuning#warmLine}). */
+    public static final float MIN_TU = -273f, MAX_TU = 2000f;
+
+    private static final Codec<Float> ENTRY = Codec.floatRange(MIN_TU, MAX_TU)
             .fieldOf("temperature").codec();
 
     private static final AmbientTable INSTANCE = new AmbientTable();
@@ -69,14 +74,50 @@ public class AmbientTable extends SimpleJsonResourceReloadListener {
         return INSTANCE;
     }
 
-    /** Ambient in this level's dimension. A null level -- a block entity not yet placed -- is the default. */
+    /**
+     * What the dimension and the season make of a room, with no place in it: the figure for a null position, an item in a
+     * pocket or a figure a client reads. A null level -- a block entity not yet placed -- is the default. Prefer
+     * {@link #at(Level, BlockPos)} wherever a place is known.
+     */
     public static Tu at(@Nullable Level level) {
         if (level == null)
             return ThermalTuning.AMBIENT_TU;
         Tu base = of(level.dimension().location());
         float shift = SeasonalAmbient.shift(level);
-        // Over WARM_TU an ingot would never read cold, so the season never lifts a room past it; a room is never below 0 Tu.
-        return shift == 0f ? base : new Tu(Math.max(0f, Math.min(ThermalTuning.WARM_TU.value(), base.value() + shift)));
+        return shift == 0f ? base : new Tu(clamp(base.value() + shift));
+    }
+
+    /**
+     * What the air at {@code pos} is at, outside any room a heat pump holds: the dimension's figure, the season, and
+     * (in a dimension the table does not list, an ordinary one) the biome's climate by {@link ProcessTuning#CROP_TU_PER_CLIMATE}.
+     * The one place a temperature of a place is worked out.
+     */
+    public static Tu outside(@Nullable Level level, BlockPos pos) {
+        Tu base = at(level);
+        if (level == null || INSTANCE.byDimension.containsKey(level.dimension().location()))
+            return base;
+        float climate = level.getBiome(pos).value().getBaseTemperature() - 0.8f;
+        return new Tu(clamp(base.value() + climate * ProcessTuning.CROP_TU_PER_CLIMATE));
+    }
+
+    /** {@link #outside}, unless a heat pump's cold room encloses {@code pos}, whose own temperature then stands. */
+    public static Tu at(@Nullable Level level, BlockPos pos) {
+        if (level == null)
+            return ThermalTuning.AMBIENT_TU;
+        Float room = RoomAmbient.at(level, pos);
+        return room != null ? new Tu(room) : outside(level, pos);
+    }
+
+    /** Invented. The room temperature under which a place counts as freezing country: a snowy biome's 0 to 4 Tu, with winter or a frozen moon well under. */
+    public static final float FREEZING_TU = 5f;
+
+    /** Whether the air at {@code pos} is cold enough to snow, by its temperature and not by a biome flag (the one cold-country test). */
+    public static boolean freezing(Level level, BlockPos pos) {
+        return at(level, pos).value() < FREEZING_TU;
+    }
+
+    private static float clamp(float tu) {
+        return Math.max(MIN_TU, Math.min(MAX_TU, tu));
     }
 
     public static Tu of(ResourceLocation dimension) {

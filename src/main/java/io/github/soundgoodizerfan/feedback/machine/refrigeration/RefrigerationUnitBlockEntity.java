@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.core.electric.ElectricRules;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.Refrigerable;
+import io.github.soundgoodizerfan.feedback.core.thermal.RoomAmbient;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.core.unit.Conductance;
 import io.github.soundgoodizerfan.feedback.core.unit.ThermalMass;
@@ -105,12 +106,13 @@ public class RefrigerationUnitBlockEntity extends ElectricNode implements Therma
 
     private void room() {
         long now = level.getGameTime();
-        float outside = AmbientTable.at(level).value();
+        float outside = AmbientTable.outside(level, worldPosition).value();
         if (scan == null || now >= nextFill) {
             scan = ColdRoom.scan(level, worldPosition);
             nextFill = now + PetrochemTuning.ROOM_FILL_TICKS + Math.floorMod(worldPosition.hashCode(), 20);
         }
         if (scan.volume() == 0) {
+            RoomAmbient.forget(level, worldPosition);
             roomTu = outside;
             needAmps = PetrochemTuning.REFRIGERATION_AMPS;
             return;
@@ -130,8 +132,12 @@ public class RefrigerationUnitBlockEntity extends ElectricNode implements Therma
         // The draw follows the leak: what holding the room at its set point asks, shared among the units on it.
         float share = leak * Math.max(0f, outside - set) / ((1 + scan.units().size()) * PetrochemTuning.ROOM_PULL);
         needAmps = Math.min(PetrochemTuning.REFRIGERATION_AMPS * 4f, Math.max(PetrochemTuning.REFRIGERATION_AMPS * 0.25f, PetrochemTuning.REFRIGERATION_AMPS * share));
-        if (Math.abs(roomTu - outside) < 0.5f)
+        // The room's air is what every body in it relaxes towards (AmbientTable.at(level, pos)); a room no colder than outside reports nothing.
+        if (Math.abs(roomTu - outside) < 0.5f) {
+            RoomAmbient.forget(level, worldPosition);
             return;
+        }
+        RoomAmbient.report(level, worldPosition, scan.interior(), roomTu);
         if (pumping > 0)
             for (Refrigerable box : scan.boxes())
                 box.holdCold(new Tu(roomTu));
@@ -139,6 +145,13 @@ public class RefrigerationUnitBlockEntity extends ElectricNode implements Therma
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, bounds))
             if (scan.interior().contains(item.blockPosition().asLong()))
                 Cooking.settle(item.getItem(), level, roomTu);
+    }
+
+    @Override
+    public void setRemoved() {
+        if (level != null)
+            RoomAmbient.forget(level, worldPosition);
+        super.setRemoved();
     }
 
     /** Blocks of air in the room it last found (0 when it faces none, or before its first poll). */

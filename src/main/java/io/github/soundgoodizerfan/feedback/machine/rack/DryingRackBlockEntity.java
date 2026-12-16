@@ -73,7 +73,7 @@ public class DryingRackBlockEntity extends BlockEntity {
     public void tickServer() {
         if (level == null || level.getGameTime() % 20 != 0 || count() == 0)
             return;
-        float room = AmbientTable.at(level).value();
+        float room = AmbientTable.at(level, worldPosition).value();
         float air = Math.max(room, Math.min(HeatSource.at(level, worldPosition).value(), MachineTuning.RACK_MAX_AIR_TU.value()));
         boolean rain = level.isRainingAt(worldPosition.above());
         float dry = rain ? 0f : MachineTuning.RACK_DRY_PER_TICK * FTuning.TICKS_PER_SECOND * Mth.clamp(air / ThermalTuning.AMBIENT_TU.value(), 0f, 4f);

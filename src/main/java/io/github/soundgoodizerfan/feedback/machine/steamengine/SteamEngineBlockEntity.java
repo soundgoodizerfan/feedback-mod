@@ -149,7 +149,7 @@ public class SteamEngineBlockEntity extends RotationNode implements io.github.so
 
         pull();
 
-        var ambient = AmbientTable.at(level);
+        var ambient = AmbientTable.at(level, worldPosition);
         tank.relax(ambient);
         exhaust.relax(ambient);
         int nowBand = hasSteam() ? band() : 0;
@@ -157,7 +157,7 @@ public class SteamEngineBlockEntity extends RotationNode implements io.github.so
             // The steam gives up a fixed drop of its temperature as work and leaves as cooler steam.
             // Whatever does not fit vents: lost water, not a stalled engine.
             FluidStack used = tank.drain(mbPerTick(), IFluidHandler.FluidAction.EXECUTE);
-            float out = Math.max(ambient.value(), FluidHeat.of(used).value() - exhaustDropTu());
+            float out = Math.max(ambient.value(), FluidHeat.of(used, level, worldPosition).value() - exhaustDropTu());
             exhaust.fill(FluidHeat.stamp(used, out), IFluidHandler.FluidAction.EXECUTE);
         }
 
@@ -202,7 +202,7 @@ public class SteamEngineBlockEntity extends RotationNode implements io.github.so
                 continue;
             // Whatever the neighbour offers, if it is steam by tag -- any mod's steam will do.
             FluidStack drained = neighbour.drain(needed, IFluidHandler.FluidAction.SIMULATE);
-            if (drained.isEmpty() || !drained.is(FTags.STEAM) || FluidHeat.of(drained).value() < minTu()
+            if (drained.isEmpty() || !drained.is(FTags.STEAM) || FluidHeat.of(drained, level, worldPosition).value() < minTu()
                     || tank.fill(drained, IFluidHandler.FluidAction.SIMULATE) <= 0)
                 continue;
             drained.setAmount(tank.fill(drained, IFluidHandler.FluidAction.SIMULATE));

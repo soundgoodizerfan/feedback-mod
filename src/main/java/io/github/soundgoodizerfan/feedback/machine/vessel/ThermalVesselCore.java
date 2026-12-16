@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.machine.vessel;
 
 import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -330,7 +331,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
     protected void measureDelta() {
         if (meltDebt > 0f) {
             float step = Math.min(meltDebt, Math.max(VesselTuning.MELT_DRAW_MIN_TU, meltDebt * VesselTuning.MELT_DRAW_SHARE));
-            temperature = Math.max(ThermalTuning.AMBIENT_TU.value(), temperature - step);
+            temperature = Math.max(AmbientTable.at(level, worldPosition).value(), temperature - step);
             meltDebt -= step;
         }
         lastDelta = Float.isNaN(temperatureLastTick) ? 0f : temperature - temperatureLastTick;
@@ -557,12 +558,12 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             if (temperature > food.get().charTemperature().value())
                 states[slot] = ProcessState.CHARRING;
             else if (io.github.soundgoodizerfan.feedback.process.Cooking.current(cooked, food.get(), level,
-                    io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value()).cook() < 1f)
+                    io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition).value()).cook() < 1f)
                 states[slot] = temperature > io.github.soundgoodizerfan.feedback.core.FTuning.FOOD_COOK_TU.value()
                         ? ProcessState.COOKING : ProcessState.NEEDS_HEAT;
             // The food finished into another item (dough to bread): it stacks with a batch of that already held, if a little apart.
             if (cooked.getItem() != input.getItem()) {
-                float env = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value();
+                float env = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition).value();
                 for (int other = 0; other < contents.size(); other++)
                     if (other != slot && io.github.soundgoodizerfan.feedback.process.FoodEvents.mergeNear(contents.get(other), cooked, level, env)) {
                         contents.set(slot, ItemStack.EMPTY);
@@ -774,7 +775,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         if (level != null)
             for (ItemStack existing : contents)
                 if (!existing.isEmpty() && io.github.soundgoodizerfan.feedback.process.FoodEvents.mergeNear(existing, stack, level,
-                        io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value()))
+                        io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition).value()))
                     return;
         for (int slot = 0; slot < contents.size(); slot++) {
             ItemStack existing = contents.get(slot);

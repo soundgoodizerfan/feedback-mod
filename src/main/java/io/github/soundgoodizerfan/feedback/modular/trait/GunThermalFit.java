@@ -23,7 +23,7 @@ public class GunThermalFit implements ModularTrait {
 
     @Override
     public GunFigures gunAimed(Player shooter, ItemStack gun, GunFigures f, Params p) {
-        float ambient = AmbientTable.at(shooter.level()).value();
+        float ambient = AmbientTable.at(shooter.level(), shooter.blockPosition()).value();
         float heat = Math.max(0f, (GunCondition.temperature(gun, shooter.level()).value() - ambient)
                 / (FTuning.GUN_PROPELLANT_IGNITION_TU - ambient));
         heat *= HandlingPhysics.sleeveFollow(GunFitting.of(gun, "thermal_sleeve"));

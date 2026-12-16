@@ -95,7 +95,7 @@ public class InductionCoilBlockEntity extends ElectricNode implements HeatSource
             checkedAt = now;
             charged = holdsMetal(level, worldPosition.relative(heatFacing()));
         }
-        float ambient = AmbientTable.at(level).value();
+        float ambient = AmbientTable.at(level, worldPosition).value();
         float target = charged ? ambient + (ElectricMachineTuning.INDUCTION_CEILING_TU.value() - ambient) * power : ambient;
         fieldTu = Math.max(ambient, fieldTu + (target - fieldTu) / ElectricMachineTuning.INDUCTION_COIL_MASS.workPerTu());
     }

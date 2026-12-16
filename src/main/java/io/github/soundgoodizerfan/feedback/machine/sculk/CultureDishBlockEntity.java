@@ -163,7 +163,7 @@ public class CultureDishBlockEntity extends SculkNodeBlockEntity {
 
     /** The physical conditions a relay organ needs: dark, and an ambient temperature in its band. */
     private boolean organConditions() {
-        float tu = AmbientTable.at(level).value();
+        float tu = AmbientTable.at(level, worldPosition).value();
         return level.getMaxLocalRawBrightness(worldPosition) <= ElectricMachineTuning.CULTURE_ORGAN_MAX_LIGHT
                 && tu >= ElectricMachineTuning.CULTURE_ORGAN_MIN_TU && tu <= ElectricMachineTuning.CULTURE_ORGAN_MAX_TU;
     }

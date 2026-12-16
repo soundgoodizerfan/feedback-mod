@@ -100,7 +100,7 @@ public class BindingBrazierBlockEntity extends BlockEntity implements HeatSource
 
     @Override
     public Tu getFireTu() {
-        return getBlockState().getValue(BlockStateProperties.LIT) || left > 0 && wantsHeat() ? FIRE : AmbientTable.at(level);
+        return getBlockState().getValue(BlockStateProperties.LIT) || left > 0 && wantsHeat() ? FIRE : AmbientTable.at(level, worldPosition);
     }
 
     @Override

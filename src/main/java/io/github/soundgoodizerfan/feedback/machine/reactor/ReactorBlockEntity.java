@@ -327,7 +327,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         if (level == null)
             return;
         Tu fireTu = HeatSource.at(level, worldPosition);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         // No fire reaches it: a cold head against it chills it instead (cryogenic rows).
         if (fireTu.value() <= ambient.value())
             fireTu = HeatSource.coldAt(level, worldPosition);

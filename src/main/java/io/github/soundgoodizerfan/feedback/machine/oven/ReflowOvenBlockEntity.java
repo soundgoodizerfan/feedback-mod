@@ -106,7 +106,7 @@ public class ReflowOvenBlockEntity extends BlockEntity implements ThermalBody {
         for (int i = 0; i < boards.length; i++)
             if (boards[i].isEmpty()) {
                 boards[i] = stack.copyWithCount(1);
-                boardTu[i] = AmbientTable.at(level).value();
+                boardTu[i] = AmbientTable.at(level, worldPosition).value();
                 peak[i] = boardTu[i];
                 dwell[i] = 0;
                 setChanged();
@@ -135,7 +135,7 @@ public class ReflowOvenBlockEntity extends BlockEntity implements ThermalBody {
         if (level == null)
             return;
         Tu fireTu = HeatSource.at(level, worldPosition);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         long away = offline.take(level);
         if (away > 0L)
             Catchup.settle(this, HeatSource.spanAt(level, worldPosition, away), ambient, away);

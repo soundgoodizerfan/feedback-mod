@@ -249,7 +249,7 @@ public class BrewingStandBlockEntity extends BlockEntity {
             return;
         float fire = HeatSource.at(level, worldPosition).value();
         float target = water > 0 ? Math.min(fire, io.github.soundgoodizerfan.feedback.core.FTuning.POT_BOIL_TU.value()) : fire;
-        target = Math.max(target, AmbientTable.at(level).value());
+        target = Math.max(target, AmbientTable.at(level, worldPosition).value());
         temperature += (target - temperature) * PotionTuning.RELAX_PER_TICK;
         if (water <= 0)
             return;

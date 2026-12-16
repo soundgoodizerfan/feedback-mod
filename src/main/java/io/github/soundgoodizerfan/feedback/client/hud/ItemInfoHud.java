@@ -115,7 +115,7 @@ public final class ItemInfoHud {
         List<Component> list = new ArrayList<>();
         if (stack.has(FDataComponents.TEMPERATURE.get()) && Readout.instrumented(Quantity.TEMPERATURE)) {
             Tu tu = ItemHeat.get(stack, player.level());
-            if (tu.value() > ThermalTuning.WARM_TU.value())
+            if (tu.value() > ItemHeat.warmLine(player.level()))
                 list.add(Readout.temperatureReading(tu));
         }
         // Each helper below returns null when no carried instrument covers its quantity.

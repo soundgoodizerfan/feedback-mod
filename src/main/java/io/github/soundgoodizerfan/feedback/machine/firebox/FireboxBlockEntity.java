@@ -279,7 +279,7 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
     @Override
     public Tu getFireTu() {
         if (!isLit())
-            return AmbientTable.at(level);
+            return AmbientTable.at(level, worldPosition);
         // One hearth, one heat: every burning box reads the mean of the burning boxes.
         float sum = 0f;
         int burning = 0;

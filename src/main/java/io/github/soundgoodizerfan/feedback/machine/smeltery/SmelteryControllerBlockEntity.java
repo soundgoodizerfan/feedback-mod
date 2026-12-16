@@ -207,7 +207,7 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
 
     /** Reads the fire reaching each wall and floor cell: the hottest sets the pull, the share of cells it reaches sets the contact. */
     private void readFire() {
-        float ambient = AmbientTable.at(level).value();
+        float ambient = AmbientTable.at(level, worldPosition).value();
         float best = ambient;
         for (int i = 0; i < cellPos.length; i++) {
             float tu = HeatSource.at(level, cellPos[i]).value();
@@ -327,7 +327,7 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
             if (formed)
                 readFire();
         }
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         if (!formed) {
             Heat.tick(this, ambient, ambient, false);
             measureDelta();

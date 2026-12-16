@@ -245,7 +245,7 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
     @Override
     public Tu getFireTu() {
         if (fuelTicksLeft <= 0)
-            return AmbientTable.at(level);
+            return AmbientTable.at(level, worldPosition);
         // Air multiplies the fuel's own flame temperature rather than replacing it -- see
         // FireboxBlockEntity for why a cool fuel blown hard is still a cool fire.
         float blown = Mth.clamp(draught / VesselTuning.FIREBOX_AIR_PER_TICK.value(), 0f, 1f);
@@ -305,7 +305,7 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
             // advances a process -- the contents resume where they were, at the temperature they
             // now have.
             air = 0f;
-            Catchup.settle(this, burnAcross(away), AmbientTable.at(level), away);
+            Catchup.settle(this, burnAcross(away), AmbientTable.at(level, worldPosition), away);
             if (temperature > kind.ceilingTu())
                 temperature = kind.ceilingTu();
         }
@@ -323,8 +323,8 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
         // A Coil Fitting on a face is a second fire: the hotter of the two heats the chamber, fuel or none.
         // So is a flame lit on the vessel from outside.
         float element = Math.max(adapters().elementTu(), io.github.soundgoodizerfan.feedback.core.thermal.GrantedFlame.tu(this));
-        boolean electric = element > fireTu.value() && element > AmbientTable.at(level).value();
-        Heat.tick(this, electric ? new Tu(element) : fireTu, AmbientTable.at(level), lit || electric);
+        boolean electric = element > fireTu.value() && element > AmbientTable.at(level, worldPosition).value();
+        Heat.tick(this, electric ? new Tu(element) : fireTu, AmbientTable.at(level, worldPosition), lit || electric);
         // A clamp, not a leak, on purpose: the smoker's low ceiling is the vessel's material limit
         // (philosophy §19, "built as one wall"), and heat past it is lost through a box that
         // cannot hold more. See VesselTuning.SMOKER_CEILING_TU.

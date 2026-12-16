@@ -141,7 +141,7 @@ public class SkilletBlockEntity extends BlockEntity {
             wake();
         io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.enter(piece, level);
         pieces[at] = piece;
-        foodTu[at] = AmbientTable.at(level).value();
+        foodTu[at] = AmbientTable.at(level, worldPosition).value();
         otherChar[at] = 0f;
         setChanged();
         sync(true);
@@ -232,7 +232,7 @@ public class SkilletBlockEntity extends BlockEntity {
         long now = level.getGameTime();
         float fire = HeatSource.at(level, worldPosition).value();
         if (panStamp == 0L) {
-            panTu = AmbientTable.at(level).value();
+            panTu = AmbientTable.at(level, worldPosition).value();
             panStamp = now;
         }
         long gap = now - panStamp;
@@ -260,7 +260,7 @@ public class SkilletBlockEntity extends BlockEntity {
             }
             return;
         }
-        float ambient = AmbientTable.at(level).value();
+        float ambient = AmbientTable.at(level, worldPosition).value();
         float target = lifted() ? ambient : HeatSource.at(level, worldPosition).value();
         panTu += (target - panTu) * relax();
         panStamp = now;

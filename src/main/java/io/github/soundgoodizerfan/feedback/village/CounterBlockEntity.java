@@ -345,7 +345,7 @@ public class CounterBlockEntity extends BlockEntity {
      * excess. A shelf by a fire ruins bread and one by cold keeps it, with no rule: the stack's own spoilage clock reads this when it is settled.
      */
     private float shelfTu() {
-        float amb = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value();
+        float amb = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition).value();
         float env = amb;
         for (Direction d : Direction.values())
             if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(worldPosition.relative(d))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort tb) {

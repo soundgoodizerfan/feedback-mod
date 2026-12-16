@@ -324,11 +324,11 @@ public final class SuitServer {
             r.pending = Math.max(r.pending - star * SuitTuning.REACTOR_EU, BatteryStack.charge(bt) - BatteryStack.effectiveCapacity(bt));
 
         // heat: waste in, the world takes it out
-        float amb = AmbientTable.at(p.level()).value();
+        float amb = AmbientTable.at(p.level(), p.blockPosition()).value();
         float heat = r.heat <= 0f ? amb : r.heat;
         heat += waste * SuitTuning.HEAT_PER_WASTE + star * SuitTuning.REACTOR_HEAT;
         if (p.tickCount % 20 == 0)
-            r.coldMult = p.level().getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition()) ? SuitTuning.COOL_COLD : 1f;
+            r.coldMult = AmbientTable.freezing(p.level(), p.blockPosition()) ? SuitTuning.COOL_COLD : 1f;
         float mult = p.isInWater() ? SuitTuning.COOL_WATER : p.isInWaterOrRain() ? SuitTuning.COOL_RAIN : r.coldMult;
         // the coolant loop is the heat pump's: it needs the pump fitted and the suit powered
         float loop = powered ? SuitModules.loop(full.mod(), r.pas) : 0f;
@@ -452,7 +452,7 @@ public final class SuitServer {
                 power *= flame * throat;
             }
             case VENT -> {
-                float amb = AmbientTable.at(p.level()).value();
+                float amb = AmbientTable.at(p.level(), p.blockPosition()).value();
                 r.heat = amb + Math.max(0f, r.heat - amb) * (1f - Math.min(0.9f, SuitTuning.VENT_SHARE * power));
                 if (r.cut && r.heat < SuitTuning.RESUME_TU)
                     r.cut = false;
