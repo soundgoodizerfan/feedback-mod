@@ -150,8 +150,10 @@ public final class GearWorn {
         respire(f, placed, worn, table);
         f.put("fire_conduct", edge.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(0f) * pv.volume());
         f.put("armour", points * worn);
-        f.put("armour_toughness", ModularTuning.TOUGHNESS_MAX * Math.max(0f,
-                (share - ModularTuning.TOUGHNESS_FROM_SHARE) / (1 - ModularTuning.TOUGHNESS_FROM_SHARE)) + toughAdd);
+        float matTough = ModularBake.toughness(edge);
+        f.put("armour_toughness", Math.min(ModularTuning.TOUGHNESS_PIECE_MAX, ModularTuning.TOUGHNESS_MAX
+                * Math.max(0f, (share - ModularTuning.TOUGHNESS_FROM_SHARE) / (1 - ModularTuning.TOUGHNESS_FROM_SHARE))
+                * (matTough / (matTough + ModularTuning.TOUGHNESS_HALF)) + toughAdd));
         // shortcut: a coat's grip on boots waits for the coat (stack data).
         f.put("knockback_resistance", clamp((edge.density().muPerMb() - ModularTuning.KNOCKBACK_DENSITY_FLOOR) * ModularTuning.KNOCKBACK_PER_DENSITY
                 + groundGrip, 0f, ModularTuning.KNOCKBACK_MAX));
