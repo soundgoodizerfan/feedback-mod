@@ -184,7 +184,7 @@ public final class GiveCommands {
     }
 
     private static int round(CommandContext<CommandSourceStack> c, boolean shot) throws CommandSyntaxException {
-        int bore = IntegerArgumentType.getInteger(c, "bore");
+        int bore = io.github.soundgoodizerfan.feedback.weapon.Calibres.nearest(IntegerArgumentType.getInteger(c, "bore"));
         ItemStack rounds = GunAmmo.loose(shot ? Cartridge.referenceShot(bore) : Cartridge.reference(bore)).copyWithCount(16);
         GunAmmo.give(c.getSource().getPlayerOrException(), rounds.copy());
         return FCommands.say(c, "part", rounds.getCount(), rounds.getHoverName());
@@ -197,7 +197,7 @@ public final class GiveCommands {
         ItemStack mag = new ItemStack(FWeapons.MAGAZINE_ITEM.get());
         mag.set(FWeapons.MAGAZINE_SIZE.get(), size);
         mag.set(FWeapons.MAGAZINE.get(), new Magazine(Collections.nCopies(size.capacity(),
-                Cartridge.reference(IntegerArgumentType.getInteger(c, "bore")))));
+                Cartridge.reference(io.github.soundgoodizerfan.feedback.weapon.Calibres.nearest(IntegerArgumentType.getInteger(c, "bore"))))));
         GunAmmo.give(c.getSource().getPlayerOrException(), mag.copy());
         return FCommands.say(c, "part", 1, mag.getHoverName());
     }

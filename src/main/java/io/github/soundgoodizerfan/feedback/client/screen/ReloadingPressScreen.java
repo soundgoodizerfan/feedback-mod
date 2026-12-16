@@ -61,7 +61,7 @@ public class ReloadingPressScreen extends SkinnedScreen<ReloadingPressMenu> {
     protected void init() {
         super.init();
         addRenderableWidget(GuiStyle.stepper(skin, leftPos + 16, topPos + 130, 150, 14, "<", ">",
-                () -> bore + " mm", dir -> setBore(bore + dir), true, FSounds.UI_DETENT::get));
+                () -> bore + " mm", dir -> setBore(io.github.soundgoodizerfan.feedback.weapon.Calibres.next(bore, dir)), true, FSounds.UI_DETENT::get));
         addRenderableWidget(GuiStyle.primary(skin, Component.translatable("gui.feedback.reloading_press.seat"), b -> {
                     if (gauge < 0)
                         skin.cue(GuiSkin.Cue.REJECT);
@@ -75,7 +75,7 @@ public class ReloadingPressScreen extends SkinnedScreen<ReloadingPressMenu> {
     }
 
     private void setBore(int value) {
-        bore = Mth.clamp(value, io.github.soundgoodizerfan.feedback.weapon.GunSpec.MIN_BORE_MM, io.github.soundgoodizerfan.feedback.weapon.GunSpec.MAX_BORE_MM);
+        bore = io.github.soundgoodizerfan.feedback.weapon.Calibres.nearest(value);
         send(false);
     }
 

@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.combat.kick;
 
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
-import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularConvert;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -37,7 +36,7 @@ public record Boot(float mass, float hardness) {
         ItemStack read = modular(stack);
         ModularFigures figures = ModularStacks.figures(read);
         float mass = figures != null ? figures.get(ModularFigures.Fig.MASS)
-                : armour.getDefense() * BodyMass.ARMOUR_MU_PER_POINT;
+                : io.github.soundgoodizerfan.feedback.combat.gear.WornLoad.of(stack);
         // A spent boot still weighs what it did, and keeps the foot off nothing.
         return new Boot(mass, ModularStacks.broken(stack) ? KickTuning.FOOT_HARDNESS
                 : Math.max(KickTuning.FOOT_HARDNESS, plate(read)));
