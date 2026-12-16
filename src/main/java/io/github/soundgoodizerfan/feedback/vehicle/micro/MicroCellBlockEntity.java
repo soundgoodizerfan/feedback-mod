@@ -1040,11 +1040,11 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             rebuild |= e.getValue().tick(server, pos, cell.faceCentre(e.getIntKey(), f), f,
                     driven ? rotor.getRpm().value() : cell.levels[e.getIntKey()]);
             e.getValue().setBrake(cell.brakes[e.getIntKey()]);
-            if (driven && rotor.getNetwork() != null) {
-                float road = e.getValue().takeRoadSu(f.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : -1, 1);
-                if (road != 0)
-                    rotor.getNetwork().driveExternally(io.github.soundgoodizerfan.feedback.core.rotation.Referral.torque(new io.github.soundgoodizerfan.feedback.core.unit.Su(road), rotor.getRatio()),
-                            new io.github.soundgoodizerfan.feedback.core.unit.Drag(0f), new io.github.soundgoodizerfan.feedback.core.unit.Inertia(0f));
+            if (driven && rotor.getNetwork() != null && rotor.getRatio() != 0f && e.getValue().held(server) != null) {
+                // The same rule as a coarse bearing: the held body pulls the run toward its own spin, bounded by what the hold carries.
+                var net = rotor.getNetwork();
+                float spin = e.getValue().spinRpm(server, pos, f) / rotor.getRatio();
+                net.pull(spin, net.runInertia(), new io.github.soundgoodizerfan.feedback.core.unit.Su(e.getValue().torqueBoundSu() * Math.abs(rotor.getRatio())));
             }
         }
         if (rebuild) {

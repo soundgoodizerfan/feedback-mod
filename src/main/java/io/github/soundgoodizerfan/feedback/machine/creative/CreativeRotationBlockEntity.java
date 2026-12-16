@@ -62,8 +62,7 @@ public class CreativeRotationBlockEntity extends RotationNode implements Creativ
         this.capacity = CreativeSource.clamp(p.get(1), values[1]);
         this.inertia = CreativeSource.clamp(p.get(2), values[2]);
         sync();
-        if (level != null)
-            RotationPropagator.rebuildFrom(level, worldPosition);
+        loadChanged();
     }
 
     @Override

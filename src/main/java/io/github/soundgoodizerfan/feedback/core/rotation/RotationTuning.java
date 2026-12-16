@@ -60,6 +60,11 @@ public final class RotationTuning {
      */
     public static final Rpm STOPPED_RPM_THRESHOLD = new Rpm(0.05f);
 
+    /** The one answer to "is anything turning at this speed": above {@link #STOPPED_RPM_THRESHOLD}, either direction. */
+    public static boolean turning(Rpm speed) {
+        return Math.abs(speed.value()) > STOPPED_RPM_THRESHOLD.value();
+    }
+
     /**
      * Fraction of capacity above which a network reads as "straining".
      *
@@ -71,4 +76,10 @@ public final class RotationTuning {
      * <em>where to look</em> without handing over the Su figures that calipers are for.
      */
     public static final float STRAINING_LOAD_FRACTION = 0.9f;
+
+    /**
+     * Placeholder. The share of the gap between a run and an outside body (a held body, a tire on the road) that the push closes each
+     * tick: under 1 it never overshoots, so the body can pull the run toward its own speed and not past it.
+     */
+    public static final float OUTSIDE_PULL_STIFFNESS = 0.5f;
 }

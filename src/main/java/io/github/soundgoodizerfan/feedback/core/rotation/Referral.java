@@ -31,6 +31,11 @@ public final class Referral {
         return new Su(ratio == 0f ? 0f : onRun.value() / Math.abs(ratio));
     }
 
+    /** A signed torque on a member's own shaft (positive along the member's own turning), as the run's shaft carries it: the sign follows the ratio's. */
+    public static Su push(Su onShaft, float ratio) {
+        return new Su(onShaft.value() * ratio);
+    }
+
     public static Drag drag(Drag onShaft, float ratio) {
         return new Drag(onShaft.suPerRpm() * ratio * ratio);
     }

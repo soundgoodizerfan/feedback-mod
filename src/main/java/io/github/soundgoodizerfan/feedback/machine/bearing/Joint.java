@@ -138,7 +138,6 @@ public final class Joint {
     private int strainRun;
     /** How the body sat against its parent when the constraint was made, in the parent's frame (ball swing zero). */
     private final Quaterniond relative0 = new Quaterniond();
-    private double roadImpulse;
     /**
      * 0 for a plain bearing (the body rides the run as a flywheel); above 0 a coupling sleeve locks body to shaft, and this is the
      * share of the torque cap its metal carries. Set each game tick, read by the physics step.
@@ -337,6 +336,19 @@ public final class Joint {
 
     public BlockPos homeTo() {
         return homeTo;
+    }
+
+    /** The body's inertia in the network's unit, whether or not it is counted on the run. */
+    public float bodyRunInertia() {
+        double inertia = bodyInertia > 0 ? bodyInertia : MachineTuning.ROTARY_BEARING_MIN_INERTIA;
+        return (float) inertia * MachineTuning.ROTARY_BEARING_INERTIA_PER_KPG_BLOCK2;
+    }
+
+    /** The most torque the hold carries, in Su: its cap, less what a worn joint or a loose coupling sleeve lets through. */
+    public float torqueBoundSu() {
+        float grip = coupling;
+        return (float) (MachineTuning.ROTARY_BEARING_MAX_TORQUE * condition * (grip > 0f ? grip : 1f)
+                * io.github.soundgoodizerfan.feedback.core.unit.Units.SU_PER_KPG_TORQUE);
     }
 
     /** The body's inertia counted on the run, in the network's unit. */
@@ -626,26 +638,6 @@ public final class Joint {
         brake = Math.clamp(level, 0f, 1f);
     }
 
-    /**
-     * The road's torque on the wheel this game tick, in Su, along the rotation network's positive sense,
-     * and the sum cleared. The network feels it as a push: a wheel the road drives faster than the shaft
-     * helps it, one the road holds back loads it.
-     */
-    public float takeRoadSu(float facingSign, double ticks) {
-        double impulse;
-        synchronized (this) {
-            impulse = roadImpulse;
-            roadImpulse = 0;
-        }
-        double seconds = Math.max(ticks / FTuning.TICKS_PER_SECOND, 1e-6);
-        // Coupled: the shaft takes its speed from the body, so road and weight reach it through the body's own spin.
-        // shortcut: an uncoupled arm's weight does not load the shaft. Pushing it in unbounded spun a stuck arm's run to
-        // hundreds of thousands of RPM; bring it back only as a load the run's own solver bounds.
-        if (coupling > 0f)
-            return 0f;
-        return (float) (facingSign * (impulse / seconds) * io.github.soundgoodizerfan.feedback.core.unit.Units.SU_PER_KPG_TORQUE);
-    }
-
     /** The body's spin about the facing relative to its parent's, rad/s (positive about the positive axis). */
     private double relativeSpin(ServerSubLevel s, @Nullable ServerSubLevel p, Direction facing) {
         Vector3d axis = toWorld(p, normal(facing), false);
@@ -682,11 +674,8 @@ public final class Joint {
         MicroWheels.Shape wh = wheel;
         if (wh != null) {
             Vector3d centre = s.logicalPose().transformPosition(new Vector3d(plotAnchor), new Vector3d());
-            double road = MicroWheels.step(level, s, vehicle, centre, axis, wh, carried, brake * pad, tread, contact, dt);
-            if (road != 0)
-                synchronized (this) {
-                    roadImpulse += road * dt;
-                }
+            // The road reaches the run through the body's own spin (RotaryBearingBlockEntity pulls the run toward it), not through a torque sum.
+            MicroWheels.step(level, s, vehicle, centre, axis, wh, carried, brake * pad, tread, contact, dt);
         }
         double w = h.getAngularVelocity(new Vector3d()).dot(axis) - (hp == null ? 0 : hp.getAngularVelocity(new Vector3d()).dot(axis));
         // Distance rolled on the ground wears the tread, softer rubber faster; sliding past the grip wears it more.
