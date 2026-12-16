@@ -560,14 +560,13 @@ public final class ModularStacks {
                 speed.merge(ResourceLocation.withDefaultNamespace("mineable/" + mined), best, Math::max);
         }
         List<Tool.Rule> rules = new ArrayList<>();
-        if (hardness < ModularTuning.DIAMOND_CLASS_HARDNESS)
+        // The class of block the edge takes drops: see ModularTuning.harvestClass (a brittle edge is hard enough for the iron class and shatters on it).
+        int tier = ModularTuning.harvestClass(hardness, toughness);
+        if (tier < 3)
             rules.add(Tool.Rule.deniesDrops(blocks("minecraft:needs_diamond_tool")));
-        // A brittle edge (stone) is hard enough for the iron class and shatters on it; only a
-        // diamond-hard one gets by without the toughness.
-        if (hardness < ModularTuning.IRON_CLASS_HARDNESS
-                || (toughness < ModularTuning.IRON_CLASS_TOUGHNESS && hardness < ModularTuning.DIAMOND_CLASS_HARDNESS))
+        if (tier < 2)
             rules.add(Tool.Rule.deniesDrops(blocks("minecraft:needs_iron_tool")));
-        if (hardness < ModularTuning.STONE_CLASS_HARDNESS)
+        if (tier < 1)
             rules.add(Tool.Rule.deniesDrops(blocks("minecraft:needs_stone_tool")));
         speed.forEach((tag, v) -> rules.add(Tool.Rule.minesAndDrops(TagKey.create(Registries.BLOCK, tag), v)));
         // A blade head cuts webs and bamboo as a sword does, whatever else the tool has on its other heads.
