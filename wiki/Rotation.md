@@ -40,7 +40,7 @@ Every source turns with a certain amount of **torque**, and every machine takes 
 
 A water wheel carries three hammers (240 Su) but not four.
 
-Sources on the same network add their capacity together.
+Sources on the same network add their capacity together. When they turn at different speeds, the run follows the fastest source. A slower source adds its torque only while the run turns below its own speed, so a source added to a running line shares the load. A turbine spooling up or a steam engine changing band moves the run's speed smoothly with it. [Belts](Pulleys.md), motors, [Rotation Adapters](Rotation_Adapter.md) and the outputs of a [Differential](Differential.md) drive a run by the same rule.
 
 ## Overload
 
@@ -71,7 +71,7 @@ So twenty shafts at 16 RPM cost 32 Su, half a steam engine. A network speeds up 
 
 ## Gearing
 
-Gearing trades speed for torque. Slow a line down with [cogs](Cogs.md) and each turn pushes harder; speed it up and each turn pushes softer. A machine geared up to turn faster takes more of the run's torque, and one geared down takes less. A source geared down gives more torque at a lower speed. For the hammer that's the difference between a blow that shapes steel and one that does nothing. See [Crank Linkage](Crank_Linkage.md#gearing).
+Gearing trades speed for torque. Slow a line down with [cogs](Cogs.md) and each turn pushes harder; speed it up and each turn pushes softer. A machine geared up to turn faster takes more of the run's torque, and one geared down takes less. A source geared down gives more torque at a lower speed. Where a belt, an adapter, a [Freewheel](Clutch.md#freewheel) or a splitter joins runs of different gearing, the torque crossing between them follows the same rule: the power stays the same, so the side turning slower carries more torque. For the hammer that's the difference between a blow that shapes steel and one that does nothing. See [Crank Linkage](Crank_Linkage.md#gearing).
 
 ## Stopping things
 

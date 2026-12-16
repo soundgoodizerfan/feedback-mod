@@ -20,7 +20,7 @@ The belt item isn't used up. Linking a pulley to a new partner replaces its old 
 
 ## Speed
 
-A large pulley driving a small one speeds things up, and a small one driving a large one slows them down, by less than a pair of cogs would.
+A large pulley driving a small one speeds things up, and a small one driving a large one slows them down, by less than a pair of cogs would. The torque follows the radii the other way: a small pulley driving a large one gives it more torque at less speed, and the driven side's load on the driving run scales with the radius ratio.
 
 ## Slipping
 

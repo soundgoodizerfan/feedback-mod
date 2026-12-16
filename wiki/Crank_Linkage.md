@@ -32,7 +32,7 @@ The two throws make **different products**: on soft metal, a short throw oversho
 
 ## Gearing
 
-Gearing between your source and the linkage changes how hard each stroke lands too. A slower, geared-down shaft hits harder but less often; a faster shaft hits softer but more often. Gearing down 2:1 doubles the strength and halves the rate.
+Gearing between whatever drives the run (a source, a belt or a motor) and the linkage changes how hard each stroke lands too. A slower, geared-down shaft hits harder but less often; a faster shaft hits softer but more often. Gearing down 2:1 doubles the strength and halves the rate.
 
 The linkage makes one stroke a second at **8 RPM**, four at a hand crank's 32. Use it together with the throw to reach the strength a metal needs. See [Cogs](Cogs.md).
 
