@@ -79,8 +79,8 @@ public class InductionStoveBlockEntity extends ElectricNode implements HeatSourc
     }
 
     @Override
-    public boolean heats(Level level, BlockPos target) {
-        return target.equals(worldPosition.above()) && Induction.isMagnetic(cookware(level, target));
+    public boolean heats(Level level, io.github.soundgoodizerfan.feedback.core.port.PortAddress target) {
+        return target.pos().equals(worldPosition.above()) && Induction.isMagnetic(cookware(level, target.pos()));
     }
 
     @Override
