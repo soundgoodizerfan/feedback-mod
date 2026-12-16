@@ -127,6 +127,19 @@ public final class Mount implements SensorFitting, ChannelSource {
         return type.isInstance(other) ? type.cast(other) : null;
     }
 
+    /** As {@link #find(Class)}, for a thing a block entity exposes through a lookup (a port) rather than is: the first non-null answer, the host's then the one ahead. */
+    @Nullable
+    public <T> T find(java.util.function.Function<BlockEntity, T> lookup) {
+        if (aim == null) {
+            T own = lookup.apply(level.getBlockEntity(pos));
+            if (own != null)
+                return own;
+            if (!onCarrier())
+                return null;
+        }
+        return lookup.apply(level.getBlockEntity(ahead()));
+    }
+
     @SuppressWarnings("unchecked")
     @Nullable
     public <T> T memory(Class<T> type) {

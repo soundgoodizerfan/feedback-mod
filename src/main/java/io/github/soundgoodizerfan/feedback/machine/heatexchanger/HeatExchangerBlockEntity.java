@@ -115,9 +115,9 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
 
         Direction axis = getBlockState().getValue(HeatExchangerBlock.FACING);
 
-        if (!(level.getBlockEntity(worldPosition.relative(axis)) instanceof ThermalBody a))
+        if (!(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(worldPosition.relative(axis))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort a))
             return;
-        if (!(level.getBlockEntity(worldPosition.relative(axis.getOpposite())) instanceof ThermalBody b))
+        if (!(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(worldPosition.relative(axis.getOpposite()))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort b))
             return;
 
         if (level.getGameTime() % 20 == 0 && condition > CONDITION_FLOOR) {
@@ -135,6 +135,6 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
             condition = Math.max(CONDITION_FLOOR, condition - SHOCK_WEAR_PER_TICK * Math.min(2f, gap / SHOCK_TU - 1f) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(this));
             setChanged();
         }
-        Heat.exchange(a, b, new Conductance(figures.get("Conductance", FTuning.HEAT_EXCHANGER_CONDUCTANCE.workPerTickPerTu()) * condition));
+        Heat.exchange(a.host(), b.host(), new Conductance(figures.get("Conductance", FTuning.HEAT_EXCHANGER_CONDUCTANCE.workPerTickPerTu()) * condition));
     }
 }

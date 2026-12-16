@@ -43,17 +43,20 @@ import net.minecraft.world.level.block.state.BlockState;
  * three floats and is not synced to clients -- an instrument composes its figure on the server,
  * where it is true, and a client copy would be stale by construction.
  */
-public abstract class ElectricNode extends BlockEntity implements ElectricMember, DataNode {
+public abstract class ElectricNode extends BlockEntity implements ElectricMember, ElectricHolder, DataNode {
 
 
-    @Nullable
-    private ElectricRun run;
+    /** This node's place in an electrical run: what the propagator and the run count. The node answers for it ({@link ElectricMember}). */
+    private final ElectricPort port = new ElectricPort(this, this);
 
-    private VoltageBand band = VoltageBand.LV;
-    private float seenEu;
-    private float amps;
-    private float wanted;
-    private boolean blocked;
+    public ElectricPort electricPort() {
+        return port;
+    }
+
+    @Override
+    public java.util.List<ElectricPort> electricPorts() {
+        return java.util.List.of(port);
+    }
 
 
     /** When this was last saved, so a load can say how long it was away. See {@link Catchup}. */
@@ -65,90 +68,66 @@ public abstract class ElectricNode extends BlockEntity implements ElectricMember
 
     // --- mounted as a fitting -------------------------------------------------------------------
 
-    @Nullable
-    private Direction mountFace;
-
-    /**
-     * Marks this node as an adapter fitting on a machine ({@code fitting/adapter/Adapters}): it shares the host's position and joins
-     * the line only across {@code face}.
-     */
+    /** See {@link ElectricPort#mount}. */
     public void mount(Direction face) {
-        mountFace = face;
+        port.mount(face);
     }
 
-    /** The one face a fitted node touches the line across; null for a block, which touches on all six. */
     @Nullable
     public Direction mountFace() {
-        return mountFace;
+        return port.mountFace();
     }
 
     // --- the reading --------------------------------------------------------------------------
 
-    /** The run's band at this node; LV when nothing arrives (read with {@link #getPacketEu}). */
     public VoltageBand getBand() {
-        return band;
+        return port.getBand();
     }
 
-    /** Eu in the packet at this node: on a wire, what is left after the loss behind it; at a sink, what it receives; at a source, what it sends. */
     public float getPacketEu() {
-        return seenEu;
+        return port.getPacketEu();
     }
 
     /** Whether any packet reaches this node. */
     public boolean isLive() {
-        return seenEu > 0f;
+        return port.hasPacket();
     }
 
-    /**
-     * The band a bare hand would meet on this block, or null where a casing or insulation covers it,
-     * which is almost everywhere. A conductor whose insulation has gone, and a vessel
-     * whose terminals are exposed, say what they hold. {@code Shock} turns it into a hurt, and a
-     * glove or its absence decides who pays.
-     */
     @Nullable
+    @Override
     public VoltageBand touchBand() {
         return null;
     }
 
-    /** Current through a wire, delivered to a sink, or drawn from a source. */
     public float getAmps() {
-        return amps;
+        return port.getAmps();
     }
 
-    /** SINK: the current it asked for. A reading below this is a starved sink. */
     public float getWantedAmps() {
-        return wanted;
+        return port.getWantedAmps();
     }
 
-    /** SOURCE: active but outbid by a higher voltage on its run, so supplying nothing. */
     public boolean isBlocked() {
-        return blocked;
+        return port.isBlocked();
     }
 
+    /**
+     * Called by the port after it has stored the run's answer. The first resolve after a load: if this node holds a temperature, it was not
+     * ticked while its chunk was away, and nothing was driving it either -- so it has been cooling. Every subclass calls this first, so its
+     * own step starts from the temperature it should have.
+     */
     @Override
     public void onResolved(VoltageBand band, float eu, float amps, float wanted, boolean blocked) {
-        // The first resolve after a load: if this node holds a temperature, it was not ticked while
-        // its chunk was away, and nothing was driving it either -- so it has been cooling. Every
-        // subclass calls this first, so its own step starts from the temperature it should have.
         if (level != null && this instanceof ThermalBody body) {
             long gap = catchup.take(level);
             if (gap > 0)
                 Catchup.settle(body, FireSpan.NONE, AmbientTable.at(level), gap);
         }
-        this.band = band;
-        this.seenEu = eu;
-        this.amps = amps;
-        this.wanted = wanted;
-        this.blocked = blocked;
     }
 
     @Nullable
     public ElectricRun getRun() {
-        return run;
-    }
-
-    void setRun(@Nullable ElectricRun run) {
-        this.run = run;
+        return port.getRun();
     }
 
     // --- lifecycle ----------------------------------------------------------------------------
@@ -162,7 +141,8 @@ public abstract class ElectricNode extends BlockEntity implements ElectricMember
 
     private boolean unloaded;
 
-    boolean isGone() {
+    @Override
+    public boolean isGone() {
         return unloaded || isRemoved();
     }
 
@@ -178,7 +158,7 @@ public abstract class ElectricNode extends BlockEntity implements ElectricMember
         // The rebuild never loads a chunk (it checks isLoaded first), which is what made the
         // rotation propagator avoid it on unload.
         if (level != null && !level.isClientSide)
-            ElectricPropagator.onRemoved(level, worldPosition, this);
+            ElectricPropagator.onRemoved(level, worldPosition, port);
         super.setRemoved();
     }
 

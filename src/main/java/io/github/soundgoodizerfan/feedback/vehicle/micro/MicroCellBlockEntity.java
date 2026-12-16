@@ -19,11 +19,13 @@
  */
 package io.github.soundgoodizerfan.feedback.vehicle.micro;
 
+import io.github.soundgoodizerfan.feedback.core.port.Place;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 import dev.ryanhcode.sable.api.block.BlockEntitySubLevelActor;
 import io.github.soundgoodizerfan.feedback.core.rotation.MicroRotation;
-import io.github.soundgoodizerfan.feedback.core.rotation.PortAddress;
+import io.github.soundgoodizerfan.feedback.core.port.PortAddress;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationPropagator;
 import io.github.soundgoodizerfan.feedback.machine.bearing.Joint;
@@ -78,7 +80,8 @@ import java.util.function.Consumer;
  * {@link MicroRotor}, a rotation network member held here: no block entity per voxel. The cell
  * tells the propagator when rotors come and go, and saves and syncs their speed and angle.
  */
-public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubLevelActor, io.github.soundgoodizerfan.feedback.core.rotation.RotationHolder {
+public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubLevelActor, io.github.soundgoodizerfan.feedback.core.rotation.RotationHolder,
+        io.github.soundgoodizerfan.feedback.core.electric.ElectricHolder, io.github.soundgoodizerfan.feedback.core.thermal.ThermalHolder {
 
     /** Voxels along one edge of a cell: each is a quarter block. */
     public static final int N = 4;
@@ -340,8 +343,12 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             if (!level.isClientSide)
                 RotationPropagator.queue(level, worldPosition);
         }
-        if (be instanceof io.github.soundgoodizerfan.feedback.core.electric.ElectricNode && !level.isClientSide)
-            io.github.soundgoodizerfan.feedback.core.electric.ElectricPropagator.requeue(level, worldPosition);
+        var electric = io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts.of(be);
+        if (electric != null) {
+            electric.moveTo(hostedPlace(index, be), new PortAddress(getBlockPos(), index));
+            if (!level.isClientSide)
+                io.github.soundgoodizerfan.feedback.core.electric.ElectricPropagator.requeue(level, worldPosition);
+        }
     }
 
     private int hostedCount;
@@ -401,18 +408,30 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         return found;
     }
 
+    /** The thermal port of the machine hosted in voxel {@code voxel}, answering at that voxel of this cell; the cell itself holds no temperature. */
+    @Nullable
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort thermalPort(int voxel) {
+        if (voxel < 0 || voxel >= VOXELS || !(hosted[voxel] instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody body))
+            return null;
+        return new io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort(body, hostedPlace(voxel, hosted[voxel]), new PortAddress(getBlockPos(), voxel));
+    }
+
     /** The machine in voxel {@code index}, or null. */
     @Nullable
     public net.minecraft.world.level.block.entity.BlockEntity hosted(int index) {
         return hosted[index];
     }
 
-    /** Every hosted machine that is an electric node: each is a node of its own on the electric network, found by its voxel. */
-    public List<io.github.soundgoodizerfan.feedback.core.electric.ElectricNode> hostedElectrics() {
-        List<io.github.soundgoodizerfan.feedback.core.electric.ElectricNode> out = new ArrayList<>();
-        for (var be : hosted)
-            if (be instanceof io.github.soundgoodizerfan.feedback.core.electric.ElectricNode node)
-                out.add(node);
+    /** Every hosted machine's electric port: each answers at its own voxel of this cell (its address), and is a member of its own on the electric network. */
+    @Override
+    public List<io.github.soundgoodizerfan.feedback.core.electric.ElectricPort> electricPorts() {
+        List<io.github.soundgoodizerfan.feedback.core.electric.ElectricPort> out = new ArrayList<>();
+        for (var be : hosted) {
+            var port = io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts.of(be);
+            if (port != null)
+                out.add(port);
+        }
         return out;
     }
 
@@ -668,10 +687,9 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     /** Hosted machines that are rotation nodes, by voxel index: the network is shown these in place of the machines. */
     private final RotationPort[] hostedPorts = new RotationPort[VOXELS];
 
-    /** A hosted machine's own port now answers at voxel {@code index} of this cell, which is where it stands for liveness and state. */
-    private void hostPort(int index, net.minecraft.world.level.block.entity.BlockEntity node) {
-        RotationPort port = io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts.of(node);
-        port.moveTo(new RotationPort.Place() {
+    /** Where a machine hosted in voxel {@code index} stands, for any of its ports: that voxel of this cell, live while it is still hosted there. */
+    private Place hostedPlace(int index, net.minecraft.world.level.block.entity.BlockEntity node) {
+        return new Place() {
             @Override
             public Level level() {
                 return MicroCellBlockEntity.this.getLevel();
@@ -685,10 +703,16 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             @Override
             public boolean live() {
                 Level level = MicroCellBlockEntity.this.getLevel();
-                return level != null && !MicroCellBlockEntity.this.isRemoved() && hostedPorts[index] == port
+                return level != null && !MicroCellBlockEntity.this.isRemoved() && hosted[index] == node
                         && level.getBlockEntity(getBlockPos()) == MicroCellBlockEntity.this;
             }
-        }, new PortAddress(getBlockPos(), index));
+        };
+    }
+
+    /** A hosted machine's own port now answers at voxel {@code index} of this cell, which is where it stands for liveness and state. */
+    private void hostPort(int index, net.minecraft.world.level.block.entity.BlockEntity node) {
+        RotationPort port = io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts.of(node);
+        port.moveTo(hostedPlace(index, node), new PortAddress(getBlockPos(), index));
         hostedPorts[index] = port;
     }
 
@@ -803,7 +827,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         gone.clear();
         rotorAdded = false;
         // A voxel edit can open or close the gap a bare wire arcs over (arcs are found only when a run is rebuilt).
-        if (!level.isClientSide && hostedCount > 0 && !hostedElectrics().isEmpty())
+        if (!level.isClientSide && hostedCount > 0 && !electricPorts().isEmpty())
             io.github.soundgoodizerfan.feedback.core.electric.ElectricPropagator.requeue(level, worldPosition);
         int lit = light();
         boolean relit = lit != light;
@@ -836,7 +860,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         rotorAdded = false;
         if (level != null && !level.isClientSide && !rotationPorts().isEmpty())
             RotationPropagator.queue(level, worldPosition);
-        if (level != null && !level.isClientSide && !hostedElectrics().isEmpty())
+        if (level != null && !level.isClientSide && !electricPorts().isEmpty())
             io.github.soundgoodizerfan.feedback.core.electric.ElectricPropagator.requeue(level, worldPosition);
     }
 
@@ -1395,6 +1419,9 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             hostedCount++;
             if (io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts.of(be) != null)
                 hostPort(i, be);
+            var loadedElectric = io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts.of(be);
+            if (loadedElectric != null)
+                loadedElectric.moveTo(hostedPlace(i, be), new PortAddress(getBlockPos(), i));
         }
         for (var left : kept)
             if (left != null)

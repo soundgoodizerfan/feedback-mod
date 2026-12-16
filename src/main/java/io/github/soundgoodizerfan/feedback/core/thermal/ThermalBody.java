@@ -2,7 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.thermal;
 
+import io.github.soundgoodizerfan.feedback.core.port.PortAddress;
 import io.github.soundgoodizerfan.feedback.core.unit.Conductance;
+
+import org.jetbrains.annotations.Nullable;
 import io.github.soundgoodizerfan.feedback.core.unit.ThermalMass;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 
@@ -23,7 +26,15 @@ import io.github.soundgoodizerfan.feedback.core.unit.Tu;
  * stay consistent -- two implementations of Newton's law drift apart the first time one of them
  * is tuned.
  */
-public interface ThermalBody {
+public interface ThermalBody extends ThermalHolder {
+
+    /** A body that is a block entity owns the port at its own block; a micro cell answers for the ports of the machines it hosts. */
+    @Nullable
+    @Override
+    default ThermalPort thermalPort(int voxel) {
+        return voxel == PortAddress.WHOLE && this instanceof net.minecraft.world.level.block.entity.BlockEntity be ? new ThermalPort(this, be) : null;
+    }
+
 
     /** Current temperature. */
     Tu getTemperature();

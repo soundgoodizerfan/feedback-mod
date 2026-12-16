@@ -56,6 +56,15 @@ public final class Adapters {
         return m == null ? ItemStack.EMPTY : m.stack;
     }
 
+    /** The electric ports of the live fittings. */
+    public java.util.List<io.github.soundgoodizerfan.feedback.core.electric.ElectricPort> ports() {
+        java.util.List<io.github.soundgoodizerfan.feedback.core.electric.ElectricPort> out = new java.util.ArrayList<>(mounts.size());
+        for (Mounted m : mounts.values())
+            if (m.node != null)
+                out.add(m.node.electricPort());
+        return out;
+    }
+
     /** The live node of the fitting on {@code side}, or null (nothing there, or the client). */
     public ElectricNode node(Direction side) {
         Mounted m = mounts.get(side);

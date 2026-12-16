@@ -5,7 +5,8 @@ package io.github.soundgoodizerfan.feedback.item;
 import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
 import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricMember;
-import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPort;
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
@@ -76,7 +77,8 @@ public class GalvanometerItem extends Item implements Mountable {
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (player == null || !(level.getBlockEntity(context.getClickedPos()) instanceof ElectricNode node))
+        ElectricPort node = ElectricPorts.of(level.getBlockEntity(context.getClickedPos()));
+        if (player == null || node == null)
             return InteractionResult.PASS;
 
         if (!level.isClientSide) {
@@ -95,14 +97,14 @@ public class GalvanometerItem extends Item implements Mountable {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    private static Component read(Instrument self, ElectricNode node) {
+    private static Component read(Instrument self, ElectricPort node) {
         Component amps = amps(self, node);
-        return self.canRead(Quantity.BAND) && node.isLive()
+        return self.canRead(Quantity.BAND) && node.hasPacket()
                 ? Component.empty().append(amps).append(", ").append(Component.translatable("feedback.readout.band", Component.translatable(node.getBand().key())))
                 : amps;
     }
 
-    private static Component amps(Instrument self, ElectricNode node) {
+    private static Component amps(Instrument self, ElectricPort node) {
         float delivered = self.shown(Quantity.CURRENT, node.getAmps());
         if (node.role() == ElectricMember.Role.SINK) {
             float wanted = self.shown(Quantity.CURRENT, node.getWantedAmps());
@@ -119,16 +121,21 @@ public class GalvanometerItem extends Item implements Mountable {
 
     @Override
     public boolean reads(Mount mount, Quantity quantity) {
-        return mount.find(ElectricNode.class) != null;
+        return port(mount) != null;
     }
 
     @Override
     public float truth(Mount mount, Quantity quantity, int channel) {
-        ElectricNode node = mount.find(ElectricNode.class);
+        ElectricPort node = port(mount);
         if (node == null)
             return Float.NaN;
         if (quantity == Quantity.BAND)
-            return node.isLive() ? node.getBand().ordinal() : Float.NaN;
+            return node.hasPacket() ? node.getBand().ordinal() : Float.NaN;
         return node.getAmps();
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static ElectricPort port(Mount mount) {
+        return mount.find(ElectricPorts::of);
     }
 }

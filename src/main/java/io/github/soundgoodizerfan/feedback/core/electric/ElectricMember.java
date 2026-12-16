@@ -102,6 +102,19 @@ public interface ElectricMember {
         return 0;
     }
 
+    /** True once the owner is unloaded or removed. */
+    default boolean isGone() {
+        return false;
+    }
+
+    /**
+     * The band a bare hand would meet here, or null where a casing or insulation covers it. {@code Shock} turns it into a hurt.
+     */
+    @Nullable
+    default VoltageBand touchBand() {
+        return null;
+    }
+
     /**
      * The resolver's answer, once per tick, for every member of the run (zeros included, so a run
      * that lost its source reads zero rather than keeping its last figure).

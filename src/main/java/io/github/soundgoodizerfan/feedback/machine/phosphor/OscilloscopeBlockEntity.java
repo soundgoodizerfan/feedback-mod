@@ -66,12 +66,14 @@ public class OscilloscopeBlockEntity extends BlockEntity implements Instrument {
     public void tickServer() {
         if (level == null || level.getGameTime() % ElectricMachineTuning.SCOPE_SAMPLE_TICKS != 0)
             return;
-        ElectricNode line = null;
-        for (Direction side : Direction.values())
-            if (level.getBlockEntity(worldPosition.relative(side)) instanceof ElectricNode node) {
+        io.github.soundgoodizerfan.feedback.core.electric.ElectricPort line = null;
+        for (Direction side : Direction.values()) {
+            var node = io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts.at(level, worldPosition.relative(side));
+            if (node != null) {
                 line = node;
                 break;
             }
+        }
         float amps = line == null ? 0f : Math.min(ElectricMachineTuning.SCOPE_FULL_SCALE_AMPS, Math.max(0f, line.getAmps()));
         history[head] = amps;
         head = (head + 1) % history.length;

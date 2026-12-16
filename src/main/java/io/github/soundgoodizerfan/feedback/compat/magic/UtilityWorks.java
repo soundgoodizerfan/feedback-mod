@@ -100,7 +100,7 @@ public final class UtilityWorks {
     /** One beat of channelled charge into the electric block looked at: a packet, in a band that rises with the cast's power. */
     public static void sparkCharge(Work w) {
         Looked l = look(w);
-        if (!l.hit() || !(w.level().getBlockEntity(l.pos()) instanceof ElectricMember member) || member.role() == ElectricMember.Role.SOURCE)
+        if (!l.hit() || !(io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts.at(w.level(), l.pos()) instanceof ElectricMember member) || member.role() == ElectricMember.Role.SOURCE)
             return;
         VoltageBand band = VoltageBand.values()[Math.max(0, Math.min(VoltageBand.EHV.ordinal(), (int) w.power() - 1))];
         member.onResolved(band, ElectricRules.packetEu(band), 1f, 1f, false);

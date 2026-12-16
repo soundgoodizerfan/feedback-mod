@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.rotation;
 
+import io.github.soundgoodizerfan.feedback.core.port.PortAddress;
+
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
