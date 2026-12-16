@@ -118,7 +118,7 @@ final class Flurry {
     /** The last blow on an airborne pin: sends it the way the player looks (down included), lighter bodies faster. */
     private static void launch(ServerPlayer p, LivingEntity t, Vec3 look) {
         t.setNoGravity(false);
-        double ratio = Math.min(1.5, BodyMass.of(p) / Math.max(1f, BodyMass.of(t) + BodyMass.armour(t)));
+        double ratio = Math.min(1.5, BodyMass.of(p) / Math.max(1f, BodyMass.of(t) + BodyMass.worn(t)));
         t.setDeltaMovement(look.scale(PIN_LAUNCH * ratio));
         t.hurtMarked = true;
     }

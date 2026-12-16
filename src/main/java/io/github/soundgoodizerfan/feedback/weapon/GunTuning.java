@@ -349,15 +349,17 @@ public final class GunTuning {
      * each in its own material (spec 2, "a gun is parts"). They were one 0.3 mB frame in the
      * barrel's metal, and still add up to it.
      */
-    /** Balance: the share of a barrel's mass ahead of the grip; the front/back ratio above 1 is the nose-heaviness (capped), which adds this much spread and kick per unit, and sinks the view this many degrees a second. */
-    public static final float GUN_BARREL_FRONT_SHARE = 0.85f, GUN_NOSE_MAX = 3f, GUN_NOSE_SPREAD = 0.6f, GUN_NOSE_KICK = 0.5f,
-            GUN_NOSE_DRIFT_DEG_PER_S = 2.5f, GUN_STOCK_BACK_MU = 0.8f;
+    /**
+     * Balance: metres from the grip to the receiver's front, where a barrel begins; the centre of mass within this many metres ahead of the grip is
+     * balanced, and each {@code GUN_NOSE_REF_M} past that is one unit of nose-heaviness (capped), which adds this much spread and kick per unit, and
+     * sinks the view this many degrees a second.
+     */
+    public static final float GUN_BARREL_ROOT_M = 0.08f, GUN_NOSE_FREE_M = 0.06f, GUN_NOSE_REF_M = 0.2f, GUN_NOSE_MAX = 3f,
+            GUN_NOSE_SPREAD = 0.6f, GUN_NOSE_KICK = 0.5f, GUN_NOSE_DRIFT_DEG_PER_S = 2.5f;
 
     /** Chamber rating a receiver that holds the breech gives, per St of yield; and the wear a shot adds per Tu the barrel runs over the receiver's service temperature. */
     public static final float GUN_RECEIVER_RATING_PER_ST = 0.5f, GUN_RECEIVER_SOFT_WEAR_PER_TU = 0.0005f;
 
-    public static final float GUN_RECEIVER_METAL_MB = 0.08f, GUN_SLIDE_METAL_MB = 0.07f, GUN_TRIGGER_METAL_MB = 0.03f,
-            GUN_GRIP_METAL_MB = 0.12f;
 
 
     // --- Fittings are data: data/feedback/gun_option/*.json (spec 2, 11 step 7). Placeholders. ---
@@ -414,12 +416,6 @@ public final class GunTuning {
 
     /** Placeholder. A report at or above this is thunderous: sculk hears it from twice as far as a loud one. */
     public static final float GUN_THUNDEROUS_REPORT = 0.95f;
-
-    /** Metal in a resonance weight, in mB: it has no gun option to state it. */
-    public static final float GUN_RESONANCE_METAL_MB = 0.12f;
-
-    /** Metal in a revolver's cylinder and in a tube magazine, in mB: the feed's own part, when it has one. */
-    public static final float GUN_CYLINDER_METAL_MB = 0.06f, GUN_TUBE_METAL_MB = 0.04f, GUN_BELT_METAL_MB = 0.05f, GUN_BOX_METAL_MB = 0.04f;
 
     /** Cycle time: a fixed action plus time per unit of impulse (kg m/s), in ms. */
     public static final int GUN_CYCLE_BASE_MS = 90;

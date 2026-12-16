@@ -73,12 +73,12 @@ final class ShoulderCharge {
         d = d.normalize();
         p.setDeltaMovement(d.x * SPEED, p.getDeltaMovement().y, d.z * SPEED);
         p.hurtMarked = true;
-        float mine = BodyMass.of(p) + BodyMass.armour(p);
+        float mine = BodyMass.of(p) + BodyMass.worn(p);
         ServerLevel lv = p.serverLevel();
         for (LivingEntity e : near(p, p.position().add(d.scale(REACH * 0.7)).add(0, 0.9, 0), REACH)) {
             if (!run.hit().add(e.getUUID()))
                 continue;
-            float theirs = Math.max(1f, BodyMass.of(e) + BodyMass.armour(e));
+            float theirs = Math.max(1f, BodyMass.of(e) + BodyMass.worn(e));
             float ratio = mine / theirs;
             CastFx.debris(lv, e.position(), 6, 0.3);
             CastFx.sound(lv, e.position(), FSounds.CAST_PUNCH.get(), 1f, 0.7f);

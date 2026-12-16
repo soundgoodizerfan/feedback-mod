@@ -30,7 +30,7 @@ public final class PushThrough implements ModularTrait {
         if (stuck.lengthSqr() < 1.0e-9)
             return;
         float share = Math.min(params.get("max", 0.8f),
-                (BodyMass.of(wearer) + BodyMass.armour(wearer)) / params.get("ref_mu", 200f));
+                (BodyMass.of(wearer) + BodyMass.worn(wearer)) / params.get("ref_mu", 200f));
         wearer.stuckSpeedMultiplier = new Vec3(stuck.x + (1 - stuck.x) * share, stuck.y + (1 - stuck.y) * share, stuck.z + (1 - stuck.z) * share);
         UUID id = wearer.getUUID();
         long now = wearer.level().getGameTime();

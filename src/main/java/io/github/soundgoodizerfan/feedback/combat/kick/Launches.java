@@ -230,7 +230,7 @@ public final class Launches {
         LivingEntity body = f.body;
         float mass = ParryTuning.standInMass(body);
         float work = work(mass, blocked.length());
-        float armour = f.smash ? BodyMass.armour(body) * KickTuning.WALL_JOULES_PER_ARMOUR_MU : 0f;
+        float armour = f.smash ? BodyMass.worn(body) * KickTuning.WALL_JOULES_PER_ARMOUR_MU : 0f;
         Feedback.LOGGER.info("[kick] wall hit body={} speed={} work={} smash={}", body.getScoreboardName(), blocked.length(), work, f.smash);
         Vec3 delta = body.getDeltaMovement();
         body.setDeltaMovement(blocked.x != 0 ? 0 : delta.x, delta.y, blocked.z != 0 ? 0 : delta.z);

@@ -55,7 +55,7 @@ public final class ElytraEvents {
         if (p.level().isClientSide || !p.isFallFlying())
             return;
         float density = Math.min(1f, AirDensityTable.at(p.level(), p.getY()) / SuitTuning.REF_AIR_DENSITY);
-        float over = BodyMass.armour(p) / ParryTuning.PLAYER_MASS;
+        float over = BodyMass.worn(p) / ParryTuning.PLAYER_MASS;
         ItemStack wing = p.getItemBySlot(EquipmentSlot.CHEST);
         float worn = wing.isDamageableItem() ? wing.getDamageValue() / (float) wing.getMaxDamage() : 0f;
         float sink = VehicleTuning.ELYTRA_THIN_AIR_SINK * (1f - density) + VehicleTuning.ELYTRA_LOAD_SINK * over

@@ -73,7 +73,7 @@ final class ShieldWall {
                 continue;
             double speed = e.getDeltaMovement().multiply(1, 0, 1).length();
             // STAND-IN: work from mass and a speed term; to be felt in play.
-            stagger(p, e, new Work((BodyMass.of(e) + BodyMass.armour(e)) * (5f + 40f * (float) speed)));
+            stagger(p, e, new Work((BodyMass.of(e) + BodyMass.worn(e)) * (5f + 40f * (float) speed)));
             e.push(look.x * 0.9, 0.2, look.z * 0.9);
             e.hurtMarked = true;
             Vec3 hit = e.getBoundingBox().getCenter();

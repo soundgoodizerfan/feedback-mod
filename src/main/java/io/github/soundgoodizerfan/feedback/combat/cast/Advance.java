@@ -60,10 +60,10 @@ final class Advance {
         Vec3 d = look.normalize();
         p.setDeltaMovement(d.x * 0.16, p.getDeltaMovement().y, d.z * 0.16);
         p.hurtMarked = true;
-        float mine = BodyMass.of(p) + BodyMass.armour(p);
+        float mine = BodyMass.of(p) + BodyMass.worn(p);
         ServerLevel lv = p.serverLevel();
         for (LivingEntity e : near(p, p.position().add(d.scale(1.2)).add(0, 0.9, 0), 1.2)) {
-            float theirs = Math.max(1f, BodyMass.of(e) + BodyMass.armour(e));
+            float theirs = Math.max(1f, BodyMass.of(e) + BodyMass.worn(e));
             double shove = Mth.clamp(mine / theirs, 0.2, 2.0) * 0.35;
             e.push(d.x * shove, 0.05, d.z * shove);
             e.hurtMarked = true;

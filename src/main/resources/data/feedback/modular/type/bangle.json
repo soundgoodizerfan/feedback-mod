@@ -53,6 +53,7 @@
     "primary": "bangle_band",
     "defaults": {
       "bangle_band": "feedback:gold"
-    }
+    },
+    "lever": 0.5
   }
 }

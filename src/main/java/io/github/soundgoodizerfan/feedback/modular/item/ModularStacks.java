@@ -461,7 +461,6 @@ public final class ModularStacks {
                     attrs.add(Attributes.ARMOR, new AttributeModifier(id, f.get(Fig.ARMOUR), AttributeModifier.Operation.ADD_VALUE), group);
                     attrs.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, f.get(Fig.ARMOUR_TOUGHNESS), AttributeModifier.Operation.ADD_VALUE), group);
                     attrs.add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id, f.get(Fig.KNOCKBACK_RESISTANCE), AttributeModifier.Operation.ADD_VALUE), group);
-                    attrs.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id, -f.get(Fig.SLOW), AttributeModifier.Operation.ADD_MULTIPLIED_BASE), group);
                 }
                 GearBuild.Fill plate = build.fill(type.wearing());
                 if (plate != null)

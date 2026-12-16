@@ -51,11 +51,11 @@ public final class LandOn {
      */
     public static boolean land(LivingEntity lander, float distance, double radius, float extraMu) {
         AABB feet = radius > 0 ? lander.getBoundingBox().inflate(radius, 0.5, radius) : lander.getBoundingBox().move(0, -0.5, 0);
-        float mine = BodyMass.of(lander) + BodyMass.armour(lander) + extraMu;
+        float mine = BodyMass.of(lander) + BodyMass.worn(lander) + extraMu;
         boolean any = false;
         for (LivingEntity under : lander.level().getEntitiesOfClass(LivingEntity.class, feet,
                 e -> e != lander && e.isAlive() && !e.isSpectator() && !lander.isAlliedTo(e))) {
-            float theirs = BodyMass.of(under) + BodyMass.armour(under);
+            float theirs = BodyMass.of(under) + BodyMass.worn(under);
             under.invulnerableTime = 0;
             under.hurt(lander.damageSources().fall(), (distance - 1f) * mine / (mine + theirs));
             int ticks = ParryTuning.staggerTicks(new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2 * distance), theirs);

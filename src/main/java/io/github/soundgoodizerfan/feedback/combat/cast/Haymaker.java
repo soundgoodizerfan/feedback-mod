@@ -47,7 +47,7 @@ final class Haymaker {
                 CastFx.sound(lv, hand, FSounds.CAST_WHOOSH.get(), 0.8f, 0.7f);
                 return;
             }
-            float mine = BodyMass.of(p) + BodyMass.armour(p), theirs = Math.max(1f, BodyMass.of(t) + BodyMass.armour(t));
+            float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = Math.max(1f, BodyMass.of(t) + BodyMass.worn(t));
             Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize();
             double shove = Mth.clamp(mine / theirs, 0.2, 2.0) * 0.9;
             t.invulnerableTime = 0;

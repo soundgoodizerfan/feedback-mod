@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearMass;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
@@ -9,87 +10,49 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 /**
- * A gun's balance: the mass ahead of the grip against the mass behind it. A barrel, a muzzle device, a shroud and a
- * tube magazine are ahead; a grip, a trigger group, a stock and a buffer are behind; a receiver, slide, box magazine and
- * cylinder straddle the grip and count half each way. A gun heavier in front than behind is nose-heavy: the hand has to
- * hold the muzzle up, so the view sinks slowly while it is held ({@link #drift}), and spread and kick grow
- * ({@link #apply}). The figure is felt, never printed. Only a one-handed gun feels it; a two-handed gun holds the muzzle up with the other hand. A bipod braced on the ground takes the front's weight off the hand.
+ * A gun's balance: where its centre of mass sits against the grip, from the one gear mass figure ({@link GearMass}): every part at its
+ * real mass and its lever from the grip, the barrels at their tubes. A gun whose centre sits farther ahead of the grip than a palm's
+ * width is nose-heavy: the hand has to hold the muzzle up, so the view sinks slowly while it is held ({@link #drift}), and spread and
+ * kick grow ({@link #apply}). The figure is felt, never printed. Only a one-handed gun feels it; a two-handed gun holds the muzzle up
+ * with the other hand. A bipod braced on the ground takes the front's weight off the hand.
  */
 public final class GunBalance {
 
     private GunBalance() {
     }
 
-    /** Front mass and back mass of {@code spec}, in Mu; empty if a part's material is unknown. */
-    public static Optional<float[]> masses(GunSpec spec, Map<ResourceLocation, Material> materials) {
-        GunSpec.Parts p = spec.parts();
-        Material barrel = materials.get(spec.material()), slide = materials.get(p.slide()), trigger = materials.get(p.trigger()),
-                grip = materials.get(p.grip()), receiver = materials.get(p.receiver());
-        if (barrel == null || slide == null || trigger == null || grip == null || receiver == null)
+    /** The gun as one mass figure: its parts (stock, sight, sleeves, buffer and the rest) and its barrels at their tubes. Empty if a part's material is unknown. */
+    public static Optional<GearMass> mass(GunSpec spec, Map<ResourceLocation, Material> materials) {
+        Material barrel = materials.get(spec.material());
+        if (barrel == null)
             return Optional.empty();
-        float front = GunSpec.tubeMu(spec.barrel(), barrel) * GunTuning.GUN_BARREL_FRONT_SHARE;
-        float back = GunSpec.tubeMu(spec.barrel(), barrel) * (1 - GunTuning.GUN_BARREL_FRONT_SHARE);
-        if (p.second().isPresent()) {
-            Material other = materials.get(p.second().get().material());
-            if (other != null) {
-                float tube = GunSpec.tubeMu(p.second().get().built(), other);
-                front += tube * GunTuning.GUN_BARREL_FRONT_SHARE;
-                back += tube * (1 - GunTuning.GUN_BARREL_FRONT_SHARE);
-            }
+        List<GearMass.Part> tubes = new ArrayList<>();
+        float root = GunTuning.GUN_BARREL_ROOT_M;
+        float mu = GunSpec.tubeMu(spec.barrel(), barrel);
+        tubes.add(new GearMass.Part("barrel", mu, mu, root + spec.barrel().lengthM() / 2f, 0f));
+        if (spec.parts().second().isPresent()) {
+            Material other = materials.get(spec.parts().second().get().material());
+            if (other == null)
+                return Optional.empty();
+            GunSpec.Second second = spec.parts().second().get();
+            float tube = GunSpec.tubeMu(second.built(), other);
+            tubes.add(new GearMass.Part("second_barrel", tube, tube, root + second.built().lengthM() / 2f, 0f));
         }
-        float half = (GunTuning.GUN_RECEIVER_METAL_MB * receiver.density().muPerMb() + GunTuning.GUN_SLIDE_METAL_MB * slide.density().muPerMb()) / 2;
-        front += half;
-        back += half + GunTuning.GUN_TRIGGER_METAL_MB * trigger.density().muPerMb() + GunTuning.GUN_GRIP_METAL_MB * grip.density().muPerMb();
-        if (p.feed().isPresent()) {
-            Material feed = materials.get(p.feed().get());
-            if (feed != null) {
-                float mb = switch (spec.layout().feed()) {
-                    case CYLINDER -> GunTuning.GUN_CYLINDER_METAL_MB;
-                    case TUBE -> GunTuning.GUN_TUBE_METAL_MB;
-                    case BELT -> GunTuning.GUN_BELT_METAL_MB;
-                    case BOX -> GunTuning.GUN_BOX_METAL_MB;
-                    default -> 0f;
-                };
-                float mu = mb * feed.density().muPerMb();
-                if (spec.layout().feed() == GunLayout.Feed.TUBE) {
-                    front += mu * GunTuning.GUN_BARREL_FRONT_SHARE;
-                    back += mu * (1 - GunTuning.GUN_BARREL_FRONT_SHARE);
-                } else {
-                    front += mu / 2;
-                    back += mu / 2;
-                }
-            }
-        }
-        for (var fitted : spec.fittings().entrySet()) {
-            Material fm = materials.get(fitted.getValue());
-            Optional<GunOption> option = GunOptions.find(fitted.getKey());
-            if (fm == null || option.isEmpty())
-                continue;
-            float mu = option.get().metalMb() * fm.density().muPerMb();
-            float ahead = switch (option.get().slot()) {
-                case "muzzle", "lug", "shroud", "sleeve", "bipod" -> 1f;
-                case "buffer" -> 0f;
-                default -> 0.5f;
-            };
-            front += mu * ahead;
-            back += mu * (1 - ahead);
-        }
-        if (spec.has("gun_braced"))
-            back += GunTuning.GUN_STOCK_BACK_MU;
-        return Optional.of(new float[] {front, back});
+        return Optional.of(spec.parts().gear().with(tubes));
     }
 
-    /** How nose-heavy the gun is: 0 when the back weighs at least the front, 1 when the front weighs twice the back, and on. */
+    /** How nose-heavy the gun is: 0 while the centre of mass is within a palm of the grip, 1 at {@link GunTuning#GUN_NOSE_REF_M} past that, and on. */
     public static float nose(GunSpec spec) {
-        Optional<float[]> m = masses(spec, io.github.soundgoodizerfan.feedback.process.ClientMaterials.known());
+        Optional<GearMass> m = mass(spec, io.github.soundgoodizerfan.feedback.process.ClientMaterials.known());
         if (m.isEmpty())
             return 0f;
-        float front = m.get()[0], back = Math.max(0.01f, m.get()[1]);
-        return Math.min(GunTuning.GUN_NOSE_MAX, Math.max(0f, front / back - 1f));
+        return Math.min(GunTuning.GUN_NOSE_MAX, Math.max(0f, (m.get().centre() - GunTuning.GUN_NOSE_FREE_M) / GunTuning.GUN_NOSE_REF_M));
     }
 
     /** The nose-heaviness {@code shooter} feels from {@code gun}: none while a bipod holds the muzzle up. */
