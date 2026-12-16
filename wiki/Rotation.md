@@ -40,7 +40,7 @@ Every source turns with a certain amount of **torque**, and every machine takes 
 
 A water wheel carries three hammers (240 Su) but not four.
 
-Sources on the same network add their capacity together. When they turn at different speeds, the run follows the fastest source. A slower source adds its torque only while the run turns below its own speed, so a source added to a running line shares the load. A turbine spooling up or a steam engine changing band moves the run's speed smoothly with it. [Belts](Pulleys.md), motors, [Rotation Adapters](Rotation_Adapter.md) and the outputs of a [Differential](Differential.md) drive a run by the same rule.
+Sources on the same network add their capacity together. When they turn at different speeds, the run follows the fastest source. A slower source adds its torque only while the run turns below its own speed, so a source added to a running line shares the load. A source starting, stopping or changing throttle or band moves the run's speed smoothly, and the run keeps its momentum when a source stops. A [bearing](Rotary_Bearing.md) holding a spinning body, a finespace bearing and a tire on the road pull the run toward their own speed the same way. [Belts](Pulleys.md), motors, [Rotation Adapters](Rotation_Adapter.md) and the outputs of a [Differential](Differential.md) drive a run by the same rule.
 
 ## Overload
 
