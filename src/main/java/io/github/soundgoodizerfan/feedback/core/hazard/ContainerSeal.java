@@ -65,7 +65,7 @@ public final class ContainerSeal {
             FluidStack fluid = handler.getFluidInTank(tank);
             if (fluid.isEmpty())
                 continue;
-            Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(fluid.getFluid()));
+            Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(fluid.getFluid());
             if (m != null)
                 worst = Math.max(worst, Fumes.level(m));
         }

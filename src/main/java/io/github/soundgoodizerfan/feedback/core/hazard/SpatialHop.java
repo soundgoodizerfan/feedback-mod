@@ -33,7 +33,7 @@ public final class SpatialHop {
     public static boolean spatial(FluidStack fluid) {
         if (fluid.isEmpty())
             return false;
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(fluid.getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(fluid.getFluid());
         return m != null && m.traits().contains(Material.Trait.SPATIAL);
     }
 
@@ -41,7 +41,7 @@ public final class SpatialHop {
     public static boolean boiling(FluidStack fluid, float tu) {
         if (!spatial(fluid))
             return false;
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(fluid.getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(fluid.getFluid());
         return m.thermal().boilingPoint().map(b -> tu >= b.value()).orElse(false);
     }
 

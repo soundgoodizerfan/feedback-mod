@@ -34,6 +34,7 @@ import io.github.soundgoodizerfan.feedback.machine.bearing.Joint;
 import io.github.soundgoodizerfan.feedback.machine.bearing.JointBlock;
 import io.github.soundgoodizerfan.feedback.machine.bearing.JointPart;
 import io.github.soundgoodizerfan.feedback.machine.bearing.RotaryBearingBlock;
+import io.github.soundgoodizerfan.feedback.machine.bearing.Turns;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -364,7 +365,7 @@ public final class MicroBearings {
         // joint can have turned about any axis, so its whole rotation is snapped to the nearest of the 24.
         boolean hinge = joint.kind() == Joint.Kind.HINGE;
         int k = hinge ? Math.floorMod(Math.round(sign * joint.turned(s, Joint.parentOf(level, cell.getBlockPos()), f) / 90f), 4) : 0;
-        int[][] snapped = hinge ? null : snap(s, Joint.parentOf(level, cell.getBlockPos()));
+        int[][] turn = hinge ? Turns.about(axis, k) : Turns.snap(s, Joint.parentOf(level, cell.getBlockPos()));
         BlockPos b = voxel(cell.getBlockPos(), index);
         BlockPos offset = joint.homeTo().subtract(joint.homeFrom());
         Map<BlockPos, BlockState> moves = new LinkedHashMap<>();
@@ -379,8 +380,8 @@ public final class MicroBearings {
             if (level.getBlockEntity(p) instanceof MicroCellBlockEntity inBody)
                 for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++)
                     if (inBody.get(i) != null) {
-                        BlockPos to = hinge ? turn(voxel(p.offset(offset), i), b, axis, k) : turn(voxel(p.offset(offset), i), b, snapped);
-                        moves.put(to, hinge ? turn(inBody.get(i), axis, k) : turn(inBody.get(i), snapped));
+                        BlockPos to = Turns.turn(voxel(p.offset(offset), i), b, turn);
+                        moves.put(to, Turns.turn(inBody.get(i), turn));
                         weldMoves.put(to, inBody.weld(i));
                         orderMoves.put(to, inBody.order(i));
                         if (inBody.springTag(i) != null)
@@ -393,13 +394,13 @@ public final class MicroBearings {
                     }
         // The full-size blocks of the body: each lands on the grid only if the turn puts its voxels on whole cells; else it must be turned back first.
         Map<BlockPos, BlockPos> fullTargets = new LinkedHashMap<>();
-        java.util.function.UnaryOperator<BlockState> stateTurn = st -> hinge ? turn(st, axis, k) : turn(st, snapped);
+        java.util.function.UnaryOperator<BlockState> stateTurn = st -> Turns.turn(st, turn);
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
             BlockState st = level.getBlockState(p);
             if (st.isAir() || st instanceof BlockState && st.getBlock() instanceof MicroCellBlock)
                 continue;
             BlockPos q = p.offset(offset), lo = new BlockPos(q.getX() * N, q.getY() * N, q.getZ() * N), hi = lo.offset(N - 1, N - 1, N - 1);
-            BlockPos a = hinge ? turn(lo, b, axis, k) : turn(lo, b, snapped), c2 = hinge ? turn(hi, b, axis, k) : turn(hi, b, snapped);
+            BlockPos a = Turns.turn(lo, b, turn), c2 = Turns.turn(hi, b, turn);
             int mx = Math.min(a.getX(), c2.getX()), my = Math.min(a.getY(), c2.getY()), mz = Math.min(a.getZ(), c2.getZ());
             if (Math.floorMod(mx, N) != 0 || Math.floorMod(my, N) != 0 || Math.floorMod(mz, N) != 0)
                 return "misaligned";
@@ -473,101 +474,5 @@ public final class MicroBearings {
 
     /** What a world cell carries besides its voxels, kept across its being made anew. */
     private record Carried(it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<Joint> bearings, int clear, long hinge) {
-    }
-
-    /**
-     * The turn of body {@code s} against {@code parent} (null: the world) as the nearest of the 24
-     * cube rotations: a signed permutation matrix, row i the axis and sign that world axis i comes from.
-     * A body assembled from rest sits at its parent's pose, so the relative turn is the whole turn.
-     */
-    static int[][] snap(ServerSubLevel s, @Nullable ServerSubLevel parent) {
-        org.joml.Quaterniond rel = new org.joml.Quaterniond(s.logicalPose().orientation());
-        if (parent != null)
-            rel = new org.joml.Quaterniond(parent.logicalPose().orientation()).conjugate().mul(rel);
-        org.joml.Matrix3d r = new org.joml.Matrix3d().set(rel);
-        double[][] a = {{r.m00, r.m10, r.m20}, {r.m01, r.m11, r.m21}, {r.m02, r.m12, r.m22}};
-        int[][] m = new int[3][3];
-        boolean[] used = new boolean[3];
-        for (int i = 0; i < 3; i++) {
-            int best = -1;
-            for (int j = 0; j < 3; j++)
-                if (!used[j] && (best < 0 || Math.abs(a[i][j]) > Math.abs(a[i][best])))
-                    best = j;
-            used[best] = true;
-            m[i][best] = a[i][best] < 0 ? -1 : 1;
-        }
-        // A reflection is not a turn: flip one row's sign to make the determinant +1.
-        int det = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
-                + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
-        if (det < 0)
-            for (int j = 0; j < 3; j++)
-                m[2][j] = -m[2][j];
-        return m;
-    }
-
-    /** Voxel {@code v} turned about the centre of voxel {@code b} by the rotation {@code m} (rows from {@link #snap}). */
-    static BlockPos turn(BlockPos v, BlockPos b, int[][] m) {
-        int x = 2 * (v.getX() - b.getX()), y = 2 * (v.getY() - b.getY()), z = 2 * (v.getZ() - b.getZ());
-        int nx = m[0][0] * x + m[0][1] * y + m[0][2] * z, ny = m[1][0] * x + m[1][1] * y + m[1][2] * z, nz = m[2][0] * x + m[2][1] * y + m[2][2] * z;
-        return new BlockPos(b.getX() + nx / 2, b.getY() + ny / 2, b.getZ() + nz / 2);
-    }
-
-    /** {@code state} turned by {@code m}: its axis and Direction properties. */
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    static BlockState turn(BlockState state, int[][] m) {
-        for (Property<?> property : state.getProperties()) {
-            Object value = state.getValue(property);
-            Direction d = value instanceof Direction dir ? dir : value instanceof Direction.Axis a ? Direction.get(Direction.AxisDirection.POSITIVE, a) : null;
-            if (d == null)
-                continue;
-            int x = d.getStepX(), y = d.getStepY(), z = d.getStepZ();
-            Direction to = Direction.fromDelta(m[0][0] * x + m[0][1] * y + m[0][2] * z, m[1][0] * x + m[1][1] * y + m[1][2] * z,
-                    m[2][0] * x + m[2][1] * y + m[2][2] * z);
-            Object turned = to == null ? null : value instanceof Direction ? to : to.getAxis();
-            if (turned != null && property.getPossibleValues().contains(turned))
-                state = state.setValue((Property) property, (Comparable) turned);
-        }
-        return state;
-    }
-
-    /** Voxel {@code v} turned {@code k} quarter turns about {@code axis} through the centre of voxel {@code b}, right-handed. */
-    public static BlockPos turn(BlockPos v, BlockPos b, Direction.Axis axis, int k) {
-        // Doubled coordinates, so the centre line is on the integer grid and the turn is exact.
-        int x = 2 * (v.getX() - b.getX()), y = 2 * (v.getY() - b.getY()), z = 2 * (v.getZ() - b.getZ());
-        for (int i = 0; i < k; i++) {
-            int t;
-            switch (axis) {
-                case X -> { t = y; y = -z; z = t; }
-                case Y -> { t = z; z = -x; x = t; }
-                case Z -> { t = x; x = -y; y = t; }
-            }
-        }
-        return new BlockPos(b.getX() + x / 2, b.getY() + y / 2, b.getZ() + z / 2);
-    }
-
-    /** {@code state} turned {@code k} quarter turns about {@code axis}: its axis and Direction properties. */
-    public static BlockState turn(BlockState state, Direction.Axis axis, int k) {
-        if (k == 0)
-            return state;
-        for (Property<?> property : state.getProperties())
-            state = turnProperty(state, property, axis, k);
-        return state;
-    }
-
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static BlockState turnProperty(BlockState state, Property property, Direction.Axis axis, int k) {
-        Object value = state.getValue(property);
-        Object turned;
-        if (value instanceof Direction d) {
-            BlockPos n = turn(new BlockPos(d.getStepX(), d.getStepY(), d.getStepZ()), BlockPos.ZERO, axis, k);
-            turned = Direction.fromDelta(n.getX(), n.getY(), n.getZ());
-        } else if (value instanceof Direction.Axis a) {
-            Direction d = Direction.get(Direction.AxisDirection.POSITIVE, a);
-            BlockPos n = turn(new BlockPos(d.getStepX(), d.getStepY(), d.getStepZ()), BlockPos.ZERO, axis, k);
-            Direction to = Direction.fromDelta(n.getX(), n.getY(), n.getZ());
-            turned = to == null ? null : to.getAxis();
-        } else
-            return state;
-        return turned != null && property.getPossibleValues().contains(turned) ? state.setValue(property, (Comparable) turned) : state;
     }
 }

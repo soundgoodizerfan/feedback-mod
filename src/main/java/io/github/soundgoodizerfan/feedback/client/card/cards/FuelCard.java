@@ -54,7 +54,7 @@ public record FuelCard(ResourceLocation id, Material material) implements CardVi
     /** The liquid (not gas) a material is, by its id, or null: a fuel with no item form is poured, not stoked. */
     private static Fluid liquid(ResourceLocation id) {
         var fluid = net.minecraft.core.registries.BuiltInRegistries.FLUID.get(id);
-        return fluid == Fluids.EMPTY || fluid.getFluidType().isLighterThanAir() ? null : fluid;
+        return fluid == Fluids.EMPTY || io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(fluid) ? null : fluid;
     }
 
     @Override

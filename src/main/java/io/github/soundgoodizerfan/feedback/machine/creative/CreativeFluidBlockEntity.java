@@ -90,7 +90,7 @@ public class CreativeFluidBlockEntity extends BlockEntity implements CreativeSou
     private static java.util.List<net.minecraft.world.level.material.Fluid> gases() {
         if (gases == null) {
             gases = net.minecraft.core.registries.BuiltInRegistries.FLUID.stream()
-                    .filter(f -> f.isSource(f.defaultFluidState()) && f.getFluidType().getDensity() < 0)
+                    .filter(f -> f.isSource(f.defaultFluidState()) && io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(f))
                     .sorted(java.util.Comparator.comparing(f -> net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(f)))
                     .toList();
         }

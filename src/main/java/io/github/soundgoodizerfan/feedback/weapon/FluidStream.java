@@ -74,7 +74,7 @@ public final class FluidStream {
     /** The material of {@code fluid}, or null if it has none. */
     private static Material material(FluidStack fluid) {
         Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
-        return materials.get(BuiltInRegistries.FLUID.getKey(fluid.getFluid()));
+        return io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(fluid.getFluid());
     }
 
     /** Whether a combustion is a fuel: it states how hot or how long it burns. An oxidiser (oxygen, air) states neither and is no fuel. */
