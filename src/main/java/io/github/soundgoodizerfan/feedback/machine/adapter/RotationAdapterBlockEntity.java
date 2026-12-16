@@ -80,11 +80,12 @@ public class RotationAdapterBlockEntity extends RotationNode {
                 if (feeder != null && feeder != own && run.getSettledCapacitySu().value() > 0 && outs.get(k).getRatio() != 0 && getRatio() != 0) {
                     float sign = wants[k] == 0 || rpm == 0 ? 1f : Math.signum(wants[k] / rpm);
                     // The micro run's torque, referred through the two gearings (power is the same each side).
-                    float toOwn = Math.abs(getRatio()) / Math.abs(outs.get(k).getRatio());
-                    own.driveByBelt(new io.github.soundgoodizerfan.feedback.core.unit.Rpm(outs.get(k).getRpm().value() * sign / getRatio()),
-                            new io.github.soundgoodizerfan.feedback.core.unit.Su(run.getSettledCapacitySu().value() * toOwn));
+                    var toOwn = io.github.soundgoodizerfan.feedback.core.rotation.Referral.across(run.getSettledCapacitySu(), outs.get(k).getRatio(), 1f, getRatio(), 1f);
+                    own.couple(new io.github.soundgoodizerfan.feedback.core.rotation.Coupling(
+                            new io.github.soundgoodizerfan.feedback.core.unit.Rpm(outs.get(k).getRpm().value() * sign / getRatio()), toOwn, getRatio()));
                     own.markFed(run, now);
-                    run.loadByBelt(new io.github.soundgoodizerfan.feedback.core.unit.Su(Math.min(own.getSettledLoadSu().value() / toOwn, run.getSettledCapacitySu().value())));
+                    run.carry(io.github.soundgoodizerfan.feedback.core.rotation.Referral.across(
+                            new io.github.soundgoodizerfan.feedback.core.unit.Su(Math.min(own.getSettledLoadSu().value(), toOwn.value())), getRatio(), 1f, outs.get(k).getRatio(), 1f));
                     return;
                 }
             }

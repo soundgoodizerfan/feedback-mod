@@ -36,9 +36,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * do that -- it sheds excess load by slipping, leaving the driving side turning. That is a second
  * network with an independent speed, not a gear ratio inside one network, so a belt pair is
  * deliberately never flood-filled together. Instead, once a tick, whichever pulley's own network
- * has no source of its own is driven through {@link RotationNetwork#driveByBelt} at its partner's
+ * has no source of its own is driven through {@link RotationNetwork#couple} at its partner's
  * live speed times the diameter ratio, with the belt's capacity, and the Su it carries is charged
- * to the partner's network through {@link RotationNetwork#loadByBelt}. No rebuild, no merge, and
+ * to the partner's network through {@link RotationNetwork#carry}. No rebuild, no merge, and
  * the propagator never has to know belts exist.
  *
  * <h2>Slip conserves power</h2>
@@ -244,24 +244,13 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
         if (own.getCapacitySu().value() > 0)
             return;
 
-        // Partner's own speed (its gear ratio included), across the diameters, then back to this
-        // network's reference through this pulley's ratio -- sign carried throughout.
-        float desired = partnerRpm * partnerRadius / getRadius() / getRatio();
-
-        float demand = own.getLoadSu().value();
-        float capacity = FTuning.BELT_CAPACITY_SU.value() * condition;
-        float carried = Math.min(demand, capacity);
-        if (demand > capacity) {
-            desired *= capacity / demand;
-            condition = Math.max(FTuning.BELT_CONDITION_FLOOR,
-                    condition - (demand - capacity) * FTuning.BELT_WEAR_PER_SU_SLIPPED);
+        // The belt in one place: follows the partner's speed across the diameters, slips and wears past its capacity, loads the far run.
+        var result = io.github.soundgoodizerfan.feedback.core.rotation.BeltDrive.step(own, getRatio(), getRadius(), theirs, partnerRpm, partnerRadius, partnerRatio, condition);
+        if (result.condition() != condition) {
+            condition = result.condition();
             setChanged();
         }
-
-        own.driveByBelt(new Rpm(desired), new Su(Math.max(demand, capacity)));
-        // The belt's torque on the far run: power is the same at both pulleys, so the torque goes by the diameters and the two gearings.
-        theirs.loadByBelt(new Su(carried * partnerRadius / getRadius() * Math.abs(partnerRatio) / Math.abs(getRatio())));
-        transmitting = desired != 0;
+        transmitting = result.transmitting();
     }
 
     // Condition rides on the dropped item (loot table copy_components), so mining a worn machine
