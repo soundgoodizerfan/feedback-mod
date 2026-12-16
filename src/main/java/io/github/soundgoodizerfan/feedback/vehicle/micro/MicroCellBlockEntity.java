@@ -329,6 +329,9 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         }
         be.setLevel(level);
         install(index, be, machine.item());
+        // It is a block entity placed in the world as far as it can tell, so it hears that it was.
+        if (!level.isClientSide)
+            be.onLoad();
         return true;
     }
 
@@ -858,6 +861,11 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         super.onLoad();
         gone.clear();
         rotorAdded = false;
+        // The machines hear it too (as they hear an unload), so whatever a node starts in its own onLoad is started.
+        if (level != null && !level.isClientSide)
+            for (var be : hosted)
+                if (be != null)
+                    be.onLoad();
         if (level != null && !level.isClientSide && !rotationPorts().isEmpty())
             RotationPropagator.queue(level, worldPosition);
         if (level != null && !level.isClientSide && !electricPorts().isEmpty())
@@ -1113,18 +1121,16 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
      * floor and never to a burst. A voxel's rim is a quarter of the radius, so it holds {@link #N} times the speed.
      */
     private void strainFlywheels() {
-        var iron = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(io.github.soundgoodizerfan.feedback.Feedback.id("cast_iron"));
-        if (iron == null)
+        Float rim = io.github.soundgoodizerfan.feedback.machine.shaft.RimStrain.castIronRimRpm();
+        if (rim == null)
             return;
-        float rim = io.github.soundgoodizerfan.feedback.machine.shaft.ShaftBlockEntity.rimLimitRpm(iron).value() * N;
         for (long m = flywheels; m != 0; m &= m - 1) {
             MicroRotor rotor = rotors[Long.numberOfTrailingZeros(m)];
             if (rotor == null)
                 continue;
-            float over = Math.abs(rotor.liveRpm()) / rim - 1f;
-            if (over > 0f && rotor.condition() > io.github.soundgoodizerfan.feedback.core.FTuning.FLYWHEEL_CONDITION_FLOOR) {
-                rotor.setCondition(Math.max(io.github.soundgoodizerfan.feedback.core.FTuning.FLYWHEEL_CONDITION_FLOOR,
-                        rotor.condition() - io.github.soundgoodizerfan.feedback.core.FTuning.FLYWHEEL_WEAR_PER_OVER * over));
+            float worn = io.github.soundgoodizerfan.feedback.machine.shaft.RimStrain.worn(rotor.condition(), rotor.liveRpm(), rim * N, 1f);
+            if (worn != rotor.condition()) {
+                rotor.setCondition(worn);
                 // The run weighs less now: tell it, or its inertia is stale until it is next rebuilt.
                 if (rotor.getNetwork() != null)
                     rotor.getNetwork().recalculate();

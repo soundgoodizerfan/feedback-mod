@@ -130,8 +130,7 @@ public class ArcHeadBlockEntity extends ElectricNode implements HeatSource, Wear
         super.onResolved(band, eu, amps, wanted, blocked);
         int n = fitted();
         powered = n > 0 && eu > 0f && amps > 0f;
-        float full = ElectricMachineTuning.ARC_FULL_EU_PER_TICK * n / MachineTuning.ARC_ELECTRODE_SLOTS;
-        power = powered && full > 0f ? Math.min(1f, eu * amps / full) : 0f;
+        power = powered ? io.github.soundgoodizerfan.feedback.core.electric.ElectricRules.rate(eu, amps, wantedAmps(), ratedBand()) : 0f;
     }
 
     // --- the tick -------------------------------------------------------------------------------
