@@ -46,16 +46,11 @@ import java.util.List;
  * {@link MachineTuning#DIFFERENTIAL_SLIP_LIMIT}; a locked one is a solid axle. Which of the three is the
  * block's {@link #MODE}, cycled by a sneak-click: a named choice, not a dial.
  */
-public class DifferentialBlock extends Block implements EntityBlock, MicroRotation {
+public class DifferentialBlock extends Block implements EntityBlock, MicroRotation, io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.Routed {
 
     @Override
-    public boolean ticksAsVoxel() {
+    public boolean hosted() {
         return true;
-    }
-
-    @Override
-    public void microTick(Level level, io.github.soundgoodizerfan.feedback.vehicle.micro.MicroRotor rotor) {
-        rotor.setShare(step(level, rotor.port(), rotor.state(), rotor.share()));
     }
 
 
@@ -164,7 +159,11 @@ public class DifferentialBlock extends Block implements EntityBlock, MicroRotati
 
     private static void cycle(Level level, BlockPos pos, BlockState state, Player player) {
         BlockState next = state.setValue(MODE, (state.getValue(MODE) + 1) % 3);
-        level.setBlock(pos, next, Block.UPDATE_ALL);
+        // Through the machine's own write, so a differential hosted in a finespace voxel changes its voxel's state and not the cell's block.
+        if (level.getBlockEntity(pos) instanceof BlockEntity be)
+            io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.setState(be, next, Block.UPDATE_ALL);
+        else
+            level.setBlock(pos, next, Block.UPDATE_ALL);
         io.github.soundgoodizerfan.feedback.net.AimPayloads.modes(player, state.getBlock().getName(), io.github.soundgoodizerfan.feedback.net.AimPayloads.keys("message.feedback.differential.short.", "0", "1", "2"),
                 next.getValue(MODE), Component.translatable("message.feedback.differential.mode." + next.getValue(MODE)));
     }
