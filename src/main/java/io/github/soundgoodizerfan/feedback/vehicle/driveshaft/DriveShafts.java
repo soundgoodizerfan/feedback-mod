@@ -33,16 +33,10 @@ public final class DriveShafts {
     /** Longest a rod is fitted, anchor to anchor, in blocks; and how far a fitted one may be stretched before it comes off. */
     public static final double REACH = 8, LIMIT = 10;
 
-    /** Who owns a micro voxel's link in {@link RotationNetworks}: the cell and the voxel. */
-    public record MicroOwner(BlockPos cell, int index) {
-    }
-
     /** The link an owner end has published now. */
     public static final class Published {
         private RotationNetworks.Link link;
     }
-
-    private static final Map<SpringEnd, Published> MICRO = Collections.synchronizedMap(new WeakHashMap<>());
 
     private DriveShafts() {
     }
@@ -53,13 +47,7 @@ public final class DriveShafts {
 
     @Nullable
     private static Ref ref(SpringEnd.Host host) {
-        if (host instanceof DriveJointBlockEntity joint)
-            return new Ref(joint.getBlockPos(), -1, joint.getBlockState());
-        if (host instanceof MicroCellBlockEntity.SpringHost voxel) {
-            BlockState state = voxel.cell().get(voxel.index());
-            return state != null && state.getBlock() instanceof DriveJointBlock ? new Ref(voxel.cell().getBlockPos(), voxel.index(), state) : null;
-        }
-        return null;
+        return host instanceof DriveJointBlockEntity joint ? new Ref(joint.getBlockPos(), joint.address().voxel(), joint.getBlockState()) : null;
     }
 
     /** The positive sense of the end's turn (RPM is read about it) in the world now. */
@@ -85,7 +73,7 @@ public final class DriveShafts {
         return (worldAxis(server, a).dot(rod) < 0 ? -1f : 1f) * (worldAxis(server, b).dot(rod) < 0 ? -1f : 1f);
     }
 
-    /** One game tick of an owner end {@code end}: publish its link, withdraw it, or let the rod come off. {@code owner} keys the link. */
+    /** One game tick of an owner end {@code end}: publish its link, withdraw it, or let the rod come off. {@code owner} (the joint's address) keys the link. */
     public static void tick(ServerLevel server, SpringEnd end, Object owner, Published published) {
         SpringEnd far = end.spring().isEmpty() ? null : end.other();
         Ref a = ref(end.host()), b = far == null ? null : ref(far.host());
@@ -100,14 +88,6 @@ public final class DriveShafts {
             return;
         }
         publish(server, owner, published, new RotationNetworks.Link(a.pos, b.pos, ratio(server, end, a, far, b), a.index, b.index));
-    }
-
-    /** The published state of a micro voxel's end, with the link taken back if its cell goes. */
-    public static void tickMicro(ServerLevel server, MicroCellBlockEntity cell, int index, SpringEnd end) {
-        Published published = MICRO.computeIfAbsent(end, e -> new Published());
-        MicroOwner owner = new MicroOwner(cell.getBlockPos(), index);
-        end.onUnload(() -> withdraw(server, owner, published, false));
-        tick(server, end, owner, published);
     }
 
     private static void publish(Level level, Object owner, Published published, @Nullable RotationNetworks.Link next) {

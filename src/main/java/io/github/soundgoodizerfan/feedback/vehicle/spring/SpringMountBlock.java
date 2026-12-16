@@ -45,12 +45,6 @@ public class SpringMountBlock extends BaseEntityBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final MapCodec<SpringMountBlock> CODEC = simpleCodec(SpringMountBlock::new);
-    /** Longest a spring is fitted, anchor to anchor, in blocks. */
-    private static final double REACH = 8;
-
-    /** The first mount each player has picked. */
-    private static final Map<UUID, GlobalPos> PENDING = new HashMap<>();
-
     public SpringMountBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
@@ -104,33 +98,9 @@ public class SpringMountBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (SpringEnd.metalOf(stack) == null)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof SpringMountBlockEntity here)
-            player.displayClientMessage(Component.translatable("message.feedback.spring." + pick(server, here, stack, player)), true);
+        if (level instanceof ServerLevel server)
+            SpringPairing.use(player, server, io.github.soundgoodizerfan.feedback.core.port.PortAddress.block(pos), stack, SpringPairing.Kind.SPRING);
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    private static String pick(ServerLevel level, SpringMountBlockEntity here, ItemStack coil, Player player) {
-        if (!here.free())
-            return "taken";
-        GlobalPos first = PENDING.remove(player.getUUID());
-        if (first == null || first.dimension() != level.dimension() || first.pos().equals(here.getBlockPos())
-                || !(level.getBlockEntity(first.pos()) instanceof SpringMountBlockEntity start) || !start.free()) {
-            PENDING.put(player.getUUID(), GlobalPos.of(level.dimension(), here.getBlockPos()));
-            return "first";
-        }
-        double length = world(level, start).distance(world(level, here));
-        if (length > REACH)
-            return "too_far";
-        start.end().fit(here.end(), coil, length);
-        if (!player.isCreative())
-            coil.shrink(1);
-        return "fitted";
-    }
-
-    private static Vector3d world(ServerLevel level, SpringMountBlockEntity mount) {
-        Vector3d a = mount.anchor();
-        var body = io.github.soundgoodizerfan.feedback.machine.bearing.Joint.parentOf(level, mount.getBlockPos());
-        return body == null ? a : body.logicalPose().transformPosition(a);
     }
 
     @Override
@@ -138,9 +108,7 @@ public class SpringMountBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof SpringMountBlockEntity mount) || mount.free())
             return InteractionResult.PASS;
         if (!level.isClientSide) {
-            ItemStack spring = mount.end().unfit();
-            if (!spring.isEmpty() && !player.isCreative() && !player.getInventory().add(spring))
-                player.drop(spring, false);
+            SpringPairing.takeBack(player, mount.end());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
