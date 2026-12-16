@@ -361,7 +361,7 @@ Use an [Endernet Upgrade](Endernet_Upgrade.md) in the air while wearing the suit
 
 ## Weight and heat
 
-The suit's mass slows you like heavy armor; strength cancels the slowdown.
+The suit's mass counts toward the walking slowdown of [worn armor](Armor.md#what-it-gives); strength cancels it.
 
 Modules waste a share of what they draw as heat, and the suit warms. It sheds heat to the air, faster in water, rain and cold biomes, slower in the Nether. Above **110 Tu** the modules cut out until the suit falls under **80 Tu**; see [Heat](Heat.md).
 

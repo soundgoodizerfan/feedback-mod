@@ -48,7 +48,7 @@ The Crafting Table assembles the tools below except the crossbow. The Engineerin
 
 You can add:
 
-- A hafted tool needs a **binding** (leather, string or wire) where head meets haft: a head alone, or a head and a handle, does not assemble. The binding's **wraps** axis (1 to 3) sets how many turns: more wraps and a stronger binding give a stronger joint and a longer-lasting tool. It may also add a **guard**, a **pommel**, a weight behind the hand (its **weight** axis, 1 to 3: the light knob up to the heavy counterweight). A heavier pommel behind the hand brings the head round faster. A **tip**'s **thickness** is an axis too. The wrap on each of these is a standard leather ([Composed Parts](Composed_Parts.md)).
+- A hafted tool needs a **binding** (leather, string or wire) where head meets haft: a head alone, or a head and a handle, does not assemble. The binding's **wraps** axis (1 to 3) sets how many turns: more wraps and a stronger binding give a stronger joint and a longer-lasting tool. It may also add a **guard**, a **pommel**, a weight behind the hand (its **weight** axis, 1 to 3: the light knob up to the heavy counterweight). A pommel's weight sits behind the hand and slows the swing, more the heavier it is. A binding, spring, edge guard and lanyard sit at their own places on the tool and change the swing by their weight and distance from the hand. A **tip**'s **thickness** is an axis too. The wrap on each of these is a standard leather ([Composed Parts](Composed_Parts.md)).
 - A **tip** part, below.
 - Armor and shields can take a **grip** or **lining**.
 
