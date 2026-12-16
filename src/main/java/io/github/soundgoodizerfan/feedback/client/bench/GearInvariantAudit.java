@@ -38,7 +38,7 @@ import net.minecraft.resources.ResourceLocation;
  */
 public final class GearInvariantAudit {
 
-    private static final Fig[] TOOL = {Fig.MASS, Fig.SWING, Fig.IMPACT, Fig.DAMAGE, Fig.DIG_SPEED, Fig.DURABILITY, Fig.HARDNESS, Fig.EDGE_TOUGHNESS};
+    private static final Fig[] TOOL = {Fig.MASS, Fig.SWING, Fig.IMPACT, Fig.DAMAGE, Fig.DIG_SPEED, Fig.DURABILITY, Fig.HARDNESS, Fig.EDGE_TOUGHNESS, Fig.REACH, Fig.BALANCE};
     private static final Fig[] ARMOUR = {Fig.ARMOUR, Fig.ARMOUR_TOUGHNESS, Fig.MASS, Fig.SLOW, Fig.PIERCE_RESIST, Fig.KNOCKBACK_RESISTANCE};
     private static final Fig[] ARMPART = {Fig.ARMOUR, Fig.MASS, Fig.DURABILITY};
     private static final Fig[] GUN = {Fig.MASS, Fig.KICK, Fig.SPREAD};
@@ -94,6 +94,18 @@ public final class GearInvariantAudit {
                 out.add("TOOL " + face.getKey() + " " + l.id().getPath() + " " + figs(f.get(), TOOL) + " tier="
                         + ModularTuning.harvestClass(f.get().get(Fig.HARDNESS), f.get().get(Fig.EDGE_TOUGHNESS)));
             }
+            // one forging flaw on a steel blade: the tier must hold
+            ResourceLocation steelId = ResourceLocation.parse("feedback:steel");
+            ToolDesigns.located(head, shape, steelId, mats).ifPresent(sl0 -> {
+                GearBuild.Fill plain = ToolDesigns.part("head", head, sl0, shape, 1);
+                for (int flaw = 0; flaw <= 2; flaw++) {
+                    GearBuild.Fill flawed = new GearBuild.Fill(plain.part(), plain.variant(), plain.materials(), plain.form(), plain.count(), plain.axes(),
+                            plain.aimed(), plain.work(), flaw, plain.attuned(), plain.state(), plain.dye(), plain.held());
+                    int n = flaw;
+                    bake(base.get().with("head", List.of(flawed)), data, mats).ifPresent(f -> out.add("FLAW " + face.getKey() + " steel " + n + " "
+                            + figs(f, TOOL) + " tier=" + ModularTuning.harvestClass(f.get(Fig.HARDNESS), f.get(Fig.EDGE_TOUGHNESS))));
+                }
+            });
             // one material, the head grown: the blade's length and thickness, the pick's head size
             ResourceLocation steel = ResourceLocation.parse("feedback:steel");
             Optional<Material.Located> sl = ToolDesigns.located(head, shape, steel, mats);
