@@ -5,7 +5,6 @@ package io.github.soundgoodizerfan.feedback.modular.trait;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 
-import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,14 +27,14 @@ public final class Pierce implements ModularTrait {
     /** The blow ignores {@code share} of the target's armour and toughness, and dents what it goes through for {@code dentTicks}. */
     public static void apply(LivingIncomingDamageEvent event, LivingEntity attacker, float share, int dentTicks) {
         LivingEntity target = event.getEntity();
-        float armor = target.getArmorValue();
+        float armor = (float) target.getAttributeValue(Attributes.ARMOR);
         if (armor <= 0)
             return;
         float toughness = (float) target.getAttributeValue(Attributes.ARMOR_TOUGHNESS);
         float keep = 1f - share;
         float amount = event.getAmount();
-        float with = CombatRules.getDamageAfterAbsorb(target, amount, event.getSource(), armor, toughness);
-        float without = CombatRules.getDamageAfterAbsorb(target, amount, event.getSource(), armor * keep, toughness * keep);
+        float with = io.github.soundgoodizerfan.feedback.combat.gear.ArmourCurve.after(amount, armor, toughness);
+        float without = io.github.soundgoodizerfan.feedback.combat.gear.ArmourCurve.after(amount, armor * keep, toughness * keep);
         if (with > 0)
             event.setAmount(amount * without / with);
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, dentTicks, 0), attacker);
