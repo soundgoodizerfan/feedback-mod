@@ -136,10 +136,10 @@ public class DerrickBaseBlockEntity extends RotationNode implements Part {
         return taken;
     }
 
-    private void loadChanged() {
+    @Override
+    public void loadChanged() {
         setChanged();
-        if (network != null)
-            network.recalculate();
+        super.loadChanged();
     }
 
     // --- boring ----------------------------------------------------------------------------

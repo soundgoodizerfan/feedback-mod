@@ -180,7 +180,7 @@ public class ShaftBlockEntity extends RotationNode implements Wearing, io.github
     /** A turning flywheel is working and cannot be measured, like any machine (philosophy 10). */
     @Override
     public boolean isRunning() {
-        return Math.abs(getRpm().value()) > RotationTuning.STOPPED_RPM_THRESHOLD.value();
+        return isTurning();
     }
 
     @Override

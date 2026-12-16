@@ -118,8 +118,8 @@ public final class MachineTuning {
     /** Invented. The density the base cog inertia figures are for (a wooden cog): a cog cut from a denser metal has inertia in proportion. */
     public static final float COG_REFERENCE_DENSITY = 0.7f;
 
-    /** Invented. Su the Gear Cutter's wheel draws while turning. */
-    public static final io.github.soundgoodizerfan.feedback.core.unit.Su GEAR_CUTTER_LOAD_SU = new io.github.soundgoodizerfan.feedback.core.unit.Su(30f);
+    /** Invented. Torque the Gear Cutter's wheel draws while turning: a slow, light feed cut. */
+    public static final io.github.soundgoodizerfan.feedback.core.unit.Su GEAR_CUTTER_LOAD_SU = new io.github.soundgoodizerfan.feedback.core.unit.Su(24f);
 
     /** Invented. The hardest plate the Gear Cutter's wheel bites; a harder one wears the machine by the excess. */
     public static final io.github.soundgoodizerfan.feedback.core.unit.St GEAR_CUTTER_ST = new io.github.soundgoodizerfan.feedback.core.unit.St(30f);
@@ -261,8 +261,11 @@ public final class MachineTuning {
 
     public static final float HAMMER_THROW_SHARE_LONG = 0.125f;
 
-    /** SLICE: 80 Su, against the water wheel's 256. Three hammers fit; four do not. */
+    /** SLICE: 80 Su, against the water wheel's 256. Three hammers fit; four do not. An impact tool on a crank throw: the benchmark the other loads are set against. */
     public static final Su HAMMER_LOAD_SU = new Su(80f);
+
+    /** Invented. The kiln zone's feed screw, the stoker's screw per drum size, and the crush head's grinding stroke: torque on their own shafts. */
+    public static final Su KILN_ZONE_LOAD_SU = new Su(6f), STOKER_LOAD_SU_PER_DRUM = new Su(3f), CRUSH_HEAD_LOAD_SU = new Su(40f);
 
     /**
      * How much condition one St of wasted force costs the machine that absorbed it.
@@ -325,9 +328,9 @@ public final class MachineTuning {
      * ignorance. */
     public static final float WIRE_SNAP_CHANCE = 0.05f;
 
-    public static final Su WIRE_DRAWER_LOAD_SU = new Su(30f);
+    public static final Su WIRE_DRAWER_LOAD_SU = new Su(36f);
 
-    public static final Su ROLLING_MILL_LOAD_SU = new Su(50f);
+    public static final Su ROLLING_MILL_LOAD_SU = new Su(64f);
 
     /**
      * [OPEN] Roll cladding: a skin plate lays this much of its metal (Qu) on the base plate. Between the plating
@@ -338,8 +341,8 @@ public final class MachineTuning {
     /** [OPEN] Both plates must be past their anneal point to bond (solid-state, no flux); a skin past this share of its melting point is overrun and burnt. */
     public static final float CLAD_OVERRUN_MELT_SHARE = 0.9f;
 
-    // The Press has no St of its own: it lands the seated head's full ceiling each stroke.
-    public static final Su MECHANICAL_PRESS_LOAD_SU = new Su(90f);
+    // The Press has no St of its own: it lands the seated head's full ceiling each stroke. A slow squeeze through the whole stroke, so more torque than a hammer.
+    public static final Su MECHANICAL_PRESS_LOAD_SU = new Su(110f);
 
     /** Invented. Condition a machine-shop body loses per St it absorbs, and where it bottoms out --
      * the Hammer's own figures, shared by every {@code ShopMachineBlockEntity}, since the rule is
@@ -374,11 +377,11 @@ public final class MachineTuning {
      * alone would be a lock; this is a genuine risk instead). */
     public static final float BIT_SNAP_CHANCE = 0.05f;
 
-    public static final Su DRILL_PRESS_LOAD_SU = new Su(35f);
+    public static final Su DRILL_PRESS_LOAD_SU = new Su(20f);
 
     /** Invented. The threshing drum's load; it threshes from {@link #THRESHER_MIN_RPM}, one plant a {@link #THRESHER_TICKS_PER_PLANT} ticks at {@link #THRESHER_REFERENCE_RPM}
      * (faster in proportion), and flings its seed out of the tray past {@link #THRESHER_FLING_RPM}. */
-    public static final Su THRESHER_LOAD_SU = new Su(40f);
+    public static final Su THRESHER_LOAD_SU = new Su(32f);
     public static final io.github.soundgoodizerfan.feedback.core.unit.Rpm THRESHER_MIN_RPM = new io.github.soundgoodizerfan.feedback.core.unit.Rpm(16f),
             THRESHER_REFERENCE_RPM = new io.github.soundgoodizerfan.feedback.core.unit.Rpm(32f),
             THRESHER_FLING_RPM = new io.github.soundgoodizerfan.feedback.core.unit.Rpm(64f);
@@ -396,7 +399,7 @@ public final class MachineTuning {
 
     public static final St LATHE_ST_HEAVY = new St(40f);
 
-    public static final Su LATHE_LOAD_SU = new Su(40f);
+    public static final Su LATHE_LOAD_SU = new Su(28f);
 
     /**
      * Invented. The off-measure share of a Lathe's cut with no screw seated: none, a bare carriage cuts as it always did. A seated screw feeds
@@ -411,7 +414,7 @@ public final class MachineTuning {
     public static final St SCREW_REFERENCE_HARDNESS = new St(15f);
     public static final float SCREW_METAL_SCALE_MIN = 0.5f, SCREW_METAL_SCALE_MAX = 2f;
 
-    public static final Su GRINDING_WHEEL_LOAD_SU = new Su(45f);
+    public static final Su GRINDING_WHEEL_LOAD_SU = new Su(30f);
 
     /**
      * Invented. Condition lost per Wu ground, under *correct* use -- the stated exception to the
@@ -543,7 +546,7 @@ public final class MachineTuning {
     public static final float MIXER_BLEND_TURNS = 40f, MIXER_SEGREGATE_TURNS = 60f, MIXER_UNIFORMITY_FLOOR = 0.5f,
             MIXER_FRICTION_TU = 0.5f;
 
-    public static final Su MIXER_LOAD_SU = new Su(20f);
+    public static final Su MIXER_LOAD_SU = new Su(24f);
 
     /** The drum as a thermal body: its mass, and its leak (an open drum loses heat faster than a closed vessel). Invented. */
     public static final ThermalMass MIXER_MASS = new ThermalMass(20f);
@@ -694,7 +697,7 @@ public final class MachineTuning {
 
     public static final int CENTRIFUGE_BATCH_INGOTS = 4, CENTRIFUGE_HF_MB = 50, CENTRIFUGE_BATCH_TICKS = 1200, CENTRIFUGE_HF_TANK_MB = 400;
 
-    public static final Su CENTRIFUGE_LOAD_SU = new Su(60f);
+    public static final Su CENTRIFUGE_LOAD_SU = new Su(36f);
 
     /**
      * Placeholder. Scrubbing bed (flux in Thaumaturge's own units): flux a seated bed of full activity takes out of its chunk a second, flux it

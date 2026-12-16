@@ -63,7 +63,7 @@ public final class TubeTuning {
     /** A vacuum pump removes this many mB of air a tick per RPM from the run in front of it; invented. */
     public static final float VACUUM_MB_PER_RPM = 0.4f;
 
-    public static final Su VACUUM_LOAD_SU = new Su(25f);
+    public static final Su VACUUM_LOAD_SU = new Su(20f);
 
     /** Current (A) a linear-motor ring asks at MV; invented. */
     public static final float LINEAR_MOTOR_AMPS = 2f;

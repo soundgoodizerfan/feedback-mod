@@ -502,7 +502,7 @@ public final class VesselTuning {
 
     public static final Conductance PUDDLING_FURNACE_LEAK = new Conductance(0.015f);
 
-    public static final Su PUDDLING_FURNACE_LOAD_SU = new Su(60f);
+    public static final Su PUDDLING_FURNACE_LOAD_SU = new Su(80f);
 
     /**
      * What a full draught of air multiplies a fuel's flame temperature by.
@@ -576,13 +576,13 @@ public final class VesselTuning {
     public static final Mb BELLOWS_AIR_LONG = new Mb(30f);
 
     /**
-     * SLICE: 40 Su, half a hammer.
+     * SLICE: 24 Su, under a third of a hammer.
      * <p>
      * Which is what makes the convergence tight. Beat 1's water wheel carries 256 Su; a hammer
      * fast enough to forge steel, a bellows keeping the fire in, and the shafting to reach both
      * is the first time the slice asks for most of that budget at once.
      */
-    public static final Su BELLOWS_LOAD_SU = new Su(40f);
+    public static final Su BELLOWS_LOAD_SU = new Su(24f);
 
     /**
      * The most air one stroke can move, which is the long throw's figure and deliberately so.

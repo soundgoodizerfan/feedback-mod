@@ -86,7 +86,7 @@ public class FreewheelBlock extends Block implements EntityBlock, Rotatable {
         // engaged: the input turns the output's way and faster; otherwise the output is free
         if (want == 0f || Math.signum(want) != Math.signum(have) && have != 0f || Math.abs(want) < Math.abs(have))
             return;
-        RotationSplit.drive(in, List.of(out), new float[] {want}, level.getGameTime());
+        RotationSplit.drive(in, self.getRatio(), List.of(out), new float[] {want}, level.getGameTime());
     }
 
     @Nullable

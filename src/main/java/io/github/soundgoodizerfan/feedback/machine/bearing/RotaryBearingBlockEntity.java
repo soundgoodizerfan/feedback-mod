@@ -321,7 +321,7 @@ public class RotaryBearingBlockEntity extends RotationNode implements io.github.
         if (!bearing.coupled())
             lastPush = road;
         if (road != 0 && getNetwork() != null)
-            getNetwork().driveExternally(new io.github.soundgoodizerfan.feedback.core.unit.Su(road),
+            getNetwork().driveExternally(new io.github.soundgoodizerfan.feedback.core.unit.Su(road * Math.abs(getRatio())),
                     new Drag(0f), new Inertia(0f));
         if (rebuild)
             RotationPropagator.rebuildFrom(level, worldPosition);
