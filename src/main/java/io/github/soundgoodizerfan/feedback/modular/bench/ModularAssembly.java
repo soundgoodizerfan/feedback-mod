@@ -346,6 +346,15 @@ public final class ModularAssembly {
         return best;
     }
 
+    /** What a fill adds to its socket's size: a shaped part, the cells it covers; plain stock, its count. The part count itself stays the number of parts. */
+    public static int units(GearBuild.Fill fill, GearData data) {
+        GearPart part = data.parts().get(fill.part());
+        if (part == null || part.item().isEmpty())
+            return Math.max(1, fill.count());
+        float cells = part.variants().stream().filter(v -> v.name().equals(fill.variant())).findFirst().map(GearPart.Variant::cells).filter(c -> c > 0f).orElse(part.cells());
+        return Math.max(1, Math.round(cells)) * Math.max(1, fill.count());
+    }
+
     private static boolean assign(GearType type, GearData data, List<ItemStack> merged, List<Integer> used, List<Material.Located> what, int i,
                                   List<String> names, Map<String, Integer> filled, String[] chosen, int[] spent, GearBuild.Fill[] fills,
                                   boolean spare, boolean fine, List<List<String>> zoneRoles, int[] slotOf) {
@@ -364,8 +373,8 @@ public final class ModularAssembly {
             GearBuild.Fill fill = fillFor(socket, data, stack, l, spare, fine, cost);
             if (fill == null)
                 continue;
-            // A socket's count is in the units its fill carries (a bow's limbs are three cells, one part), so a fill adds its own count.
-            int added = Math.max(1, fill.count());
+            // A socket's size is in cells: a shaped part fills its cells (a bow's limbs are three cells, one part, count 1), stock fills its count.
+            int added = units(fill, data);
             filled.merge(name, added, Integer::sum);
             chosen[i] = name;
             fills[i] = fill;

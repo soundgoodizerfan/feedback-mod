@@ -12,8 +12,8 @@ import net.minecraft.world.level.Level;
  * Throwing a held weapon (spec 5.4): a sneaking use winds up, release throws (the hafted tool holds it). The flight is
  * {@link Throwing}'s and {@link io.github.soundgoodizerfan.feedback.modular.combat.ThrownWeapon}'s; this
  * trait only says that the item is held out and thrown on release, and what that costs. Params:
- * {@code min_charge_ticks}, {@code full_charge_ticks}, {@code damage_per_block} and {@code max_mult}
- * (the blow grows with the distance flown, to a cap), {@code wear} per throw, {@code tumble} (end over
+ * {@code min_charge_ticks}, {@code full_charge_ticks}, and {@code wear}
+ * (the blow is the weapon's damage times the energy it arrives with, so it falls with distance), {@code wear} per throw, {@code tumble} (end over
  * end rather than point first), {@code return} (a loyalty-style return rate). A trident-shaped weapon
  * throws the same way through {@code ModularSpear}, whatever its own trait is.
  */
@@ -25,6 +25,6 @@ public final class Throw implements ModularTrait {
     @Override
     public void releaseUsing(ItemStack weapon, Level level, LivingEntity user, int remaining, Params params) {
         if (user instanceof Player player)
-            Throwing.release(weapon, level, player, WINDUP - remaining, params, 0.35f, 2.5f, 2);
+            Throwing.release(weapon, level, player, WINDUP - remaining, params, 2);
     }
 }

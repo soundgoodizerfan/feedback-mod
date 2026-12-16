@@ -31,13 +31,13 @@ public final class ModularTuning {
     // --- swing: how a wielder moves what they hold -------------------------------------------
 
     /** Swings per second at an inertia of one kg m^2. Set so a steel sword swings about 1.5 a second. */
-    public static final float SWING_K = 1.56f;
+    public static final float SWING_K = 1.58f;
     /**
      * Swing rate falls with the inertia to this power. The blow's impact goes as {@code mass * inertia^(-2 * exponent)}, so at 0.5 mass cancels out of impact
      * entirely and a heavier head only swung slower; at 0.3 a heavier head hits harder (impact rises as about mass^0.4) while a light, near-hand blade is
      * still clearly quicker than a heavy head. {@code scripts/check_gear_invariants.py} holds both.
      */
-    public static final float SWING_EXPONENT = 0.3f;
+    public static final float SWING_EXPONENT = 0.25f;
     /** Each step of forging flaw takes this share of the edge's toughness. */
     public static final float FLAW_TOUGHNESS_LOSS = 0.15f;
 
@@ -101,7 +101,7 @@ public final class ModularTuning {
     /** A converted trident's blade (cm long, cm wide) and tines, its haft's sticks and its pommel's weight: slim, so it balances for the hand and throws. */
     public static final float TRIDENT_LENGTH = 16f, TRIDENT_WIDTH = 2.5f, TRIDENT_TINES = 3f, TRIDENT_WEIGHT = 3f;
     /** The bounds a face's own litres scale its wear by. */
-    public static final float WEAR_VOLUME_MIN = 1f, WEAR_VOLUME_MAX = 2f;
+    public static final float WEAR_VOLUME_MIN = 0.1f, WEAR_VOLUME_MAX = 2f;
     /** Blocks about a body the utility knife finds a hook's grip on it within. */
     public static final float CORD_REACH = 1.5f;
     /** The share of damage a blow delivered the way the build cannot do at all keeps. */
@@ -423,7 +423,7 @@ public final class ModularTuning {
     public static final float IRON_CLASS_HARDNESS = 6f;
     public static final float DIAMOND_CLASS_HARDNESS = 40f;
     /** Toughness the iron class also asks, unless diamond-hard: stone is hard and brittle, so a bronze edge out-reaches it. */
-    public static final float IRON_CLASS_TOUGHNESS = 50f;
+    public static final float IRON_CLASS_TOUGHNESS = 30f;
     /** Toughness the diamond class asks of an edge that is hard but not extremely so: stone and obsidian shatter on it. A gem harder than {@link #BRITTLE_PASS_HARDNESS} holds without it. */
     public static final float DIAMOND_CLASS_TOUGHNESS = 10f;
     public static final float BRITTLE_PASS_HARDNESS = 150f;
@@ -482,13 +482,15 @@ public final class ModularTuning {
     /** A string holds this many times its own strength before it is the limit; limbs beyond that strain it. */
     public static final float STRING_SHARE = 2f;
     /** The draw strength vanilla's bow is, and the ticks it takes. */
-    public static final float DRAW_REFERENCE_STRENGTH = 3f;
+    public static final float DRAW_REFERENCE_STRENGTH = 2f;
+    /** Placeholder [OPEN]. A limb that is heavier than a plain wood one moves more of itself with the string: speed falls as {@code sqrt((1 + share) / (1 + share x mass / ref))}. */
+    public static final float LIMB_MASS_SHARE = 0.1f, LIMB_REF_MU = 0.13f;
     public static final float DRAW_REFERENCE_TICKS = 20f;
     public static final float DRAW_MIN_TICKS = 14f;
     public static final float DRAW_MAX_TICKS = 60f;
     public static final float VELOCITY_EXPONENT = 0.4f;
     public static final float VELOCITY_MIN = 0.6f;
-    public static final float VELOCITY_MAX = 1.9f;
+    public static final float VELOCITY_MAX = 3f;
 
     // --- armour -------------------------------------------------------------------------------
 
@@ -497,6 +499,8 @@ public final class ModularTuning {
      * Lining shares only; plate points use {@link #armourShare}.
      */
     public static final float ARMOUR_HALF_COMPETENCE = 1.4f;
+    /** Placeholder [OPEN]. Plate points rise as thickness to this power (a thicker plate stops more, at the mass it costs). */
+    public static final float ARMOUR_SECTION_EXPONENT = 0.3f;
     /** The share of the face an exo helm leaves bare with no view fitted: no armour or pierce there, and the helm cannot seal. */
     public static final float OPEN_FACE_SHARE = 0.15f;
     /**
@@ -663,6 +667,10 @@ public final class ModularTuning {
      * speed that read the mass was the fixed 2.0 the hatchet had, which a javelin did not share).
      */
     public static final float THROW_SPEED_K = 2.2f;
+    /** Share of speed a thrown weapon loses per tick in air (vanilla arrow inertia 0.99). */
+    public static final float THROW_AIR_DRAG = 0.01f;
+    /** The most a thrown blow is cut to, or grown to, by the energy it arrives with against the reference throw. */
+    public static final float THROW_SHARE_MIN = 0.1f, THROW_SHARE_MAX = 3f;
     public static final float THROW_SPEED_MIN = 0.9f;
     public static final float THROW_SPEED_MAX = 2.8f;
     /** Ticks held for a full-effort throw; an earlier release gives {@code THROW_EFFORT_FLOOR} up to 1 across the span. */
