@@ -28,7 +28,7 @@ The mill has three places: the **roll**, the **workpiece**, and a **skin** for [
 
 Rod and pipe are the last forms, so a piece left in the mill keeps its shape. The mill keeps rolling, though, and **rolling a finished rod or pipe wears the roll**. So does rolling a piece that is cold-worked to its limit; anneal it first ([Work hardening](Metalworking.md#work-hardening)). Take it out promptly, or use a hopper.
 
-The roll's material, mass and diameter set how hard the mill rolls; a roll strong enough works steel (heat steel to 900–1100 Tu first; see [Metalworking](Metalworking.md#hot-metal)). It's a **50 Su** load.
+The roll's material, mass and diameter set how hard the mill rolls; a roll strong enough works steel (heat steel to 900–1100 Tu first; see [Metalworking](Metalworking.md#hot-metal)). It's a **64 Su** load.
 
 ## Grinding to dust
 

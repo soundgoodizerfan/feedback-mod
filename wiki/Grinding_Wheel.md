@@ -14,7 +14,7 @@ The wheel is a [machine head](Machine_Heads.md): draw it at the Blueprint Table 
 
 ## Using it
 
-It sits **directly on a shaft line**; connect it from any side. Faster turning grinds faster. It's a **45 Su** load.
+It sits **directly on a shaft line**; connect it from any side. Faster turning grinds faster. It's a **30 Su** load.
 
 The wheel's **grit hardness** decides what it cuts: everything softer than its grit, quartz and amethyst (108) and cermet (177) included. Titanium carbide and boron (294) need harder grit, such as diamond. The wheel's grit axis and shape set how hard the machine may drive it.
 

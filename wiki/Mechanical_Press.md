@@ -23,7 +23,7 @@ It sits **directly on a shaft line**; connect it from any side. It presses once 
 - Steel still has to be hot.
 - A stroke that carries the piece past its mark leaves it overworked; see [Worked past its mark](Metalworking.md#worked-past-its-mark).
 - A stroke that achieves nothing (metal too cold, scrap already) wears the **head** (not the press); replace a spent head to reset it. **Ward** on the head slows that wear and **Edge** raises the stroke by 25% a level ([Enchanting Table](Enchanting_Table.md#on-a-machine)).
-- It's a **90 Su** load, one of the heaviest you can put on a shaft network.
+- It's a **110 Su** load, one of the heaviest you can put on a shaft network.
 
 ## Pressing powder
 
