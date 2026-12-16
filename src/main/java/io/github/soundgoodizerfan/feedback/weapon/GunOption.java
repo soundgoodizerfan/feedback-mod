@@ -19,13 +19,12 @@ import net.minecraft.resources.ResourceLocation;
  * @param form    the part form it is machined as: what an assembly or a refit looks for.
  * @param slot    options in one slot exclude each other: one muzzle device, one vent. The Stand draws a row per slot.
  * @param part    the Stand part whose rows it appears under.
- * @param metalMb the metal in it, in mB: what it weighs and costs.
  * @param trait   a trait the fitting adds to the gun, by id in {@code ModularTraits} (a selector switch giving select fire, a
  *                bipod giving braced); empty for a fitting that only changes figures.
  * @param params  the geometry, by name: {@code port_area} (a brake's or vent's ports against a reference), {@code fin_area}
  *                (a shroud's), {@code eddy} (an eddy sleeve's coupling), and what the fitting's trait reads.
  */
-public record GunOption(ResourceLocation id, String form, String slot, String part, float metalMb, String trait,
+public record GunOption(ResourceLocation id, String form, String slot, String part, String trait,
                         java.util.Map<String, Float> params) {
 
     public static final Codec<GunOption> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -33,7 +32,6 @@ public record GunOption(ResourceLocation id, String form, String slot, String pa
             Codec.STRING.fieldOf("form").forGetter(GunOption::form),
             Codec.STRING.fieldOf("slot").forGetter(GunOption::slot),
             Codec.STRING.fieldOf("part").forGetter(GunOption::part),
-            Codec.floatRange(0, 100).fieldOf("metal_mb").forGetter(GunOption::metalMb),
             Codec.STRING.optionalFieldOf("trait", "").forGetter(GunOption::trait),
             Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("params", java.util.Map.of()).forGetter(GunOption::params)
     ).apply(i, GunOption::new));
@@ -48,14 +46,25 @@ public record GunOption(ResourceLocation id, String form, String slot, String pa
                 ByteBufCodecs.STRING_UTF8.encode(buf, o.form);
                 ByteBufCodecs.STRING_UTF8.encode(buf, o.slot);
                 ByteBufCodecs.STRING_UTF8.encode(buf, o.part);
-                ByteBufCodecs.FLOAT.encode(buf, o.metalMb);
                 ByteBufCodecs.STRING_UTF8.encode(buf, o.trait);
                 PARAMS.encode(buf, o.params);
             },
             buf -> new GunOption(ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
                     ByteBufCodecs.STRING_UTF8.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
-                    ByteBufCodecs.FLOAT.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
+                    ByteBufCodecs.STRING_UTF8.decode(buf),
                     PARAMS.decode(buf)));
+
+    /**
+     * The metal in it, in mB: what it weighs and costs. It is its modular part's volume (the part named by {@code form}), the one source of the
+     * fitting's mass: {@code GearMass} weighs the part in the gun, and the physics here reads the same litres.
+     */
+    public float metalMb() {
+        io.github.soundgoodizerfan.feedback.modular.schema.GearPart p = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().parts()
+                .get(io.github.soundgoodizerfan.feedback.Feedback.id(form));
+        if (p == null)
+            throw new IllegalStateException("gun option " + id + ": form " + form + " is no modular part, so it has no mass");
+        return p.litres() * p.cells();
+    }
 
     public String langKey() {
         return "gun.feedback.fitting." + id.getPath();

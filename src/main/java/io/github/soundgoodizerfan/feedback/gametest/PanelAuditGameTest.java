@@ -37,4 +37,12 @@ public class PanelAuditGameTest {
         Files.write(Path.of(System.getProperty("feedback.partLimits", "part_limits.txt")), lines);
         helper.succeed();
     }
+
+    /** The real bake's figures for the physics invariants; {@code scripts/check_gear_invariants.py} reads the report. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void gearInvariants(GameTestHelper helper) throws IOException {
+        List<String> lines = io.github.soundgoodizerfan.feedback.client.bench.GearInvariantAudit.run(io.github.soundgoodizerfan.feedback.modular.schema.GearData.get(), MaterialTable.get().materials());
+        Files.write(Path.of(System.getProperty("feedback.gearInvariants", "gear_invariants.txt")), lines);
+        helper.succeed();
+    }
 }

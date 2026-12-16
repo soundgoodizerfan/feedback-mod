@@ -30,15 +30,14 @@ public final class ModularTuning {
 
     // --- swing: how a wielder moves what they hold -------------------------------------------
 
-    /** Swings per second at an inertia of one kg m^2. */
-    public static final float SWING_K = 1.6f;
+    /** Swings per second at an inertia of one kg m^2. Set so a steel sword swings about 1.5 a second. */
+    public static final float SWING_K = 1.56f;
     /**
-     * Swing rate falls with the square root of the inertia (a constant torque turns a pendulum's period
-     * with it). It was the fourth root, which made a rapier barely quicker than a machete; at the
-     * square root a light, near-hand blade is far quicker and a heavy head is slower, and a sword
-     * still swings as it did.
+     * Swing rate falls with the inertia to this power. The blow's impact goes as {@code mass * inertia^(-2 * exponent)}, so at 0.5 mass cancels out of impact
+     * entirely and a heavier head only swung slower; at 0.3 a heavier head hits harder (impact rises as about mass^0.4) while a light, near-hand blade is
+     * still clearly quicker than a heavy head. {@code scripts/check_gear_invariants.py} holds both.
      */
-    public static final float SWING_EXPONENT = 0.5f;
+    public static final float SWING_EXPONENT = 0.3f;
     /** Each step of forging flaw takes this share of the edge's toughness. */
     public static final float FLAW_TOUGHNESS_LOSS = 0.15f;
 
@@ -57,13 +56,7 @@ public final class ModularTuning {
 
     // --- what a blow does ---------------------------------------------------------------------
 
-    /**
-     * Damage per unit of blow ({@code bite x sqrt(impact)}), fitted to the vanilla diamond designs as
-     * this mod converts them: a diamond-tipped steel head, not a whole diamond (which is brittle and
-     * shatters, so is no yardstick). At 1.8 that sword lands 6.7 (vanilla 7), the pick 5.4 (5), the
-     * shovel 5.3 (5.5), and the iron sword 5.2 (6) and netherite 7.2 (8) follow from their own
-     * materials with nothing set for them. It was 1.4, fitted to nothing: an iron sword was 4.3.
-     */
+    /** Damage per unit of blow ({@code bite x sqrt(impact)}): a steel sword lands about 5.9, a diamond-tipped steel one about 6.7; the figures are held by {@code scripts/check_gear_invariants.py}, not by comment. */
     public static final float DAMAGE_K = 1.8f;
     /*
      * The fits of a pointed head (combat/hit/Strike), placeholders. Stab: the point (the section under which it is fully a
@@ -121,7 +114,7 @@ public final class ModularTuning {
 
     /** Invented. A specimen broken on the Impact Pendulum (sneak-use) is read this share of the ordinary step: breaking it shows the true toughness a pass of the bob only brackets. */
     public static final float PENDULUM_BREAK_STEP_SHARE = 0.2f;
-    /** Dig speed per unit of blow, fitted to an iron pickaxe that digs near 6. */
+    /** Dig speed per unit of blow. */
     public static final float DIG_K = 2f;
     /** Durability per (edge competence x litre of wearing edge). */
     public static final float DURABILITY_K = 96f;
@@ -429,6 +422,23 @@ public final class ModularTuning {
     public static final float DIAMOND_CLASS_HARDNESS = 40f;
     /** Toughness the iron class also asks, unless diamond-hard: stone is hard and brittle, so a bronze edge out-reaches it. */
     public static final float IRON_CLASS_TOUGHNESS = 50f;
+    /** Toughness the diamond class asks of an edge that is hard but not extremely so: stone and obsidian shatter on it. A gem harder than {@link #BRITTLE_PASS_HARDNESS} holds without it. */
+    public static final float DIAMOND_CLASS_TOUGHNESS = 10f;
+    public static final float BRITTLE_PASS_HARDNESS = 150f;
+
+    /**
+     * The harvest class of an edge: 0 digs nothing hard, 1 stone-class blocks, 2 iron class, 3 diamond class. The one rule {@code ModularStacks.tool},
+     * {@code WeaponUses} and the invariant audit all read.
+     */
+    public static int harvestClass(float hardness, float toughness) {
+        if (hardness < STONE_CLASS_HARDNESS)
+            return 0;
+        if (hardness < IRON_CLASS_HARDNESS || (toughness < IRON_CLASS_TOUGHNESS && hardness < DIAMOND_CLASS_HARDNESS))
+            return 1;
+        if (hardness < DIAMOND_CLASS_HARDNESS || (toughness < DIAMOND_CLASS_TOUGHNESS && hardness < BRITTLE_PASS_HARDNESS))
+            return 2;
+        return 3;
+    }
 
     // --- misuse -------------------------------------------------------------------------------
 
@@ -526,9 +536,17 @@ public final class ModularTuning {
     public static final float BORE_FLOOR = 0.5f;
     /** The grade a drawing assumes for a support it does not have: a middling one. */
     public static final float DRAWN_SUPPORT_GRADE = 0.5f;
-    /** Plate this saturated gives armour toughness, running 0 to 3 over the last tenth: steel a little, diamond and netherite most. */
-    public static final float TOUGHNESS_FROM_SHARE = 0.9f;
-    public static final float TOUGHNESS_MAX = 3f;
+    /**
+     * A plate's armour toughness is its material toughness (saturated at {@link #TOUGHNESS_HALF}) times its strength share (how far the plate's
+     * saturation is past {@link #TOUGHNESS_FROM_SHARE}), times {@link #TOUGHNESS_MAX}: a soft metal folds whatever its toughness (gold, copper), a brittle
+     * gem is hard but shatters (diamond), steel and the tempered alloys are both strong and tough. A piece is capped at {@link #TOUGHNESS_PIECE_MAX}, so a
+     * full set cannot pass the attribute's 20.
+     */
+    public static final float TOUGHNESS_FROM_SHARE = 0.7f;
+    public static final float TOUGHNESS_MAX = 6f;
+    /** Material toughness at which a plate holds half of what its toughness can give. */
+    public static final float TOUGHNESS_HALF = 20f;
+    public static final float TOUGHNESS_PIECE_MAX = 5f;
     /** Density above 8 gives knockback resistance (mass is hard to push), to a cap. */
     public static final float KNOCKBACK_DENSITY_FLOOR = 8f;
     public static final float KNOCKBACK_PER_DENSITY = 0.02f;

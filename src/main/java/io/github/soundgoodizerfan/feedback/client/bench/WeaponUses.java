@@ -189,12 +189,7 @@ final class WeaponUses {
                 hardness = face(f, i, Fig.HARDNESS);
                 toughness = face(f, i, Fig.EDGE_TOUGHNESS);
             }
-        if (hardness < ModularTuning.STONE_CLASS_HARDNESS)
-            return new Harvest(0, toughness);
-        if (hardness < ModularTuning.IRON_CLASS_HARDNESS
-                || (toughness < ModularTuning.IRON_CLASS_TOUGHNESS && hardness < ModularTuning.DIAMOND_CLASS_HARDNESS))
-            return new Harvest(1, toughness);
-        return new Harvest(hardness < ModularTuning.DIAMOND_CLASS_HARDNESS ? 2 : 3, toughness);
+        return new Harvest(ModularTuning.harvestClass(hardness, toughness), toughness);
     }
 
     /** What the digging edge takes: the class (-1 for none) and the toughness of the face that does it, which the chip rule reads. */
