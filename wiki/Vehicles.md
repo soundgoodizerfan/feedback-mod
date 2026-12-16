@@ -96,7 +96,7 @@ The tire has no collision box of its own; the wheel rides on the ground below it
 - **Radius.** The hub's size sets the wheel's radius, from the axle to the tread.
 - **Grip.** The tire pushes the vehicle as hard as the tire's friction against the ground's allows. A wheel pushed past its grip slips.
 - **Rolling resistance.** Rolling costs speed: a soft tire and loose or sinking ground roll harder, and ice wastes none.
-- **Drive.** The road's torque on the wheel loads the shaft, or helps it turn when the vehicle rolls downhill. All driven wheels on one shaft run at the same speed; a [Differential](Differential.md) lets two wheels turn at different speeds.
+- **Drive.** The road pulls the shaft toward the wheel's rolling speed, limited by grip: a stuck or slow vehicle brakes the line, and a vehicle rolling downhill turns the shaft. All driven wheels on one shaft run at the same speed; a [Differential](Differential.md) lets two wheels turn at different speeds.
 
 Finespace wheels also have these:
 

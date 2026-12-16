@@ -43,7 +43,7 @@ The tire is drawn as a true cylinder about the axle, with darker stripes across 
 
 ### Full-size hub
 
-A hub placed as a block is a [rotation](Rotation.md) part: a shaft joins either end of its axle. With a tire fitted, on a physics body, it rolls on the ground at the shaft's speed and drives that body, with no bearing. A hub whose shaft reads 0 RPM rolls freely, and an unpowered tire on the ground turns with the road. The vehicle rides on a spring that takes hold about 0.5 blocks beyond the tread, so it can sit that much higher than the radius. An axle standing upright has no tread on the ground. A full-size hub has no brake and its tread does not wear.
+A hub placed as a block is a [rotation](Rotation.md) part: a shaft joins either end of its axle. With a tire fitted, on a physics body, it drives that body on the ground, with no bearing. The road pulls the shaft toward the wheel's rolling speed, limited by grip: a shaft cannot run above the speed the wheel rolls at, a stuck or slow vehicle brakes the line, and a vehicle rolling downhill with the engine off turns the shaft with the wheel. The vehicle rides on a spring that takes hold about 0.5 blocks beyond the tread, so it can sit that much higher than the radius. An axle standing upright has no tread on the ground. A full-size hub has no brake and its tread does not wear.
 
 ### Finespace hub
 
