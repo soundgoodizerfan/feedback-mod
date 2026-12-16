@@ -148,7 +148,7 @@ public class RotationPropagator {
     }
 
     /**
-     * @param culprit the block just placed, destroyed if it completes a source conflict. Null when
+     * @param culprit the block just placed, destroyed if it completes a gearing conflict. Null when
      *                the rebuild was caused by something else (a removal, a clutch toggle): then
      *                the starting node is innocent, so the run jams at zero speed instead.
      */
@@ -173,7 +173,7 @@ public class RotationPropagator {
         ratios.defaultReturnValue(Float.NaN);
         boolean jammed = !assignRatios(level, reference, ratios);
         if (jammed && culprit != null) {
-            // Two sources are fighting over the same run. Something has to give, and it is the
+            // The gearing locks against itself (two routes disagree about a ratio). Something has to give, and it is the
             // block that was just placed to complete the conflict.
             level.destroyBlock(culprit, true);
             return List.of();
@@ -208,7 +208,7 @@ public class RotationPropagator {
         }
         network.inheritSpeed(inheritedRpm.value());
         network.inheritPhase(inheritedPhase);
-        network.setTargetRpm(strongest != null && !jammed ? strongest.getGeneratedRpm() : STOPPED);
+        network.setJammed(jammed);
         network.recalculate();
 
         // Tell every client unconditionally. A rebuild often settles on exactly the speed the
@@ -251,13 +251,6 @@ public class RotationPropagator {
                         return false;
                     continue;
                 }
-
-                // A second source in the same run only survives if it happens to want exactly
-                // the speed this one is already giving it. Checked in RPM rather than ratio,
-                // because a ratio means nothing without a reference speed to apply it to.
-                if (neighbour.isSource() && reference.getGeneratedRpm().value() != 0
-                        && Math.abs(neighbour.getGeneratedRpm().value() - conveyed * reference.getGeneratedRpm().value()) > 1e-4f)
-                    return false;
 
                 ratios.put(neighbour, conveyed);
                 queue.add(neighbour);

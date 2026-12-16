@@ -292,8 +292,8 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
                 Material vm = vp == null ? null : mat(vp, data, materials);
                 float volute = vm == null ? 1f : 1f + ModularTuning.VOLUTE_GAIN * (1f - share(vm.mechanical().friction().orElse(ModularTuning.VOLUTE_REF_FRICTION), ModularTuning.VOLUTE_REF_FRICTION));
                 out.putFloat("MbPerRpm", 0.5f * d * d * flow * volute);
-                out.putFloat("Load", 8f * d * d * flow * volute);
-                out.putFloat("Lift", 6f / ModularBake.param(type, part, "lift", 1f));
+                out.putFloat("Load", io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning.PUMP_LOAD_SU.value() * d * d * flow * volute);
+                out.putFloat("Lift", io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning.PUMP_LIFT_SU_PER_BLOCK.value() / ModularBake.param(type, part, "lift", 1f));
             }
             // Note block: the body is cut to a pitch; each noisemaker is an instrument (its shape) whose material sets how loud it rings (harder is louder)
             // and which way it is pitched (a heavy one plays lower). The per-voice figures start with an underscore, so the item's tooltip lists the count only.
@@ -339,7 +339,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
             case "compressor" -> {
                 float d = role.axis("diameter") / 40f;
                 out.putFloat("MbPerRpm", 0.4f * d * d * ModularBake.param(type, part, "flow", 1f));
-                out.putFloat("Load", 30f * d * d * ModularBake.param(type, part, "load", 1f));
+                out.putFloat("Load", io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning.COMPRESSOR_LOAD_SU.value() * d * d * ModularBake.param(type, part, "load", 1f));
                 out.putFloat("Heat", 60f * ModularBake.param(type, part, "heat", 1f) * intercooler(design, data, materials));
             }
             // Nozzle: fuel burned goes with the bore area; the variant trades burn against flame temperature; a flame holder (an addon) steadies the flame a little hotter.
