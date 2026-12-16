@@ -33,6 +33,6 @@ public class DifferentialBlockEntity extends RotationNode {
 
     public void tickServer() {
         if (level != null && !level.isClientSide)
-            share = DifferentialBlock.step(level, this, getBlockState(), share);
+            share = DifferentialBlock.step(level, rotationPort(), getBlockState(), share);
     }
 }

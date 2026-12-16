@@ -56,7 +56,7 @@ public class RotationAdapterBlockEntity extends RotationNode {
         if (face == null || !level.isLoaded(worldPosition.relative(face))
                 || !(level.getBlockEntity(worldPosition.relative(face)) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell))
             return;
-        java.util.List<io.github.soundgoodizerfan.feedback.core.rotation.RotationMember> outs = new java.util.ArrayList<>(4);
+        java.util.List<io.github.soundgoodizerfan.feedback.core.rotation.RotationPort> outs = new java.util.ArrayList<>(4);
         float[] wants = new float[4];
         float rpm = getRpm().value();
         for (int i : io.github.soundgoodizerfan.feedback.core.rotation.RotationPropagator.centralFace(face.getOpposite())) {
@@ -67,7 +67,7 @@ public class RotationAdapterBlockEntity extends RotationNode {
             if (sign == 0)
                 continue;
             wants[outs.size()] = rpm * sign;
-            outs.add(rotor);
+            outs.add(rotor.port());
         }
         long now = level.getGameTime();
         var own = getNetwork();

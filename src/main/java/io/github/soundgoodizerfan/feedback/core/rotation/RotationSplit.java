@@ -38,22 +38,19 @@ public final class RotationSplit {
      * the full-size node in the next block, or the voxel in the next place on the quarter grid.
      */
     @Nullable
-    public static RotationMember across(Level level, RotationMember member, Direction face) {
-        if (member instanceof MicroRotor rotor) {
-            int x = rotor.index() & 3, y = rotor.index() >> 2 & 3, z = rotor.index() >> 4;
+    public static RotationPort across(Level level, RotationPort member, Direction face) {
+        RotationPort other;
+        if (member.address().isVoxel()) {
+            int index = member.address().voxel();
+            int x = index & 3, y = index >> 2 & 3, z = index >> 4;
             int n = MicroCellBlockEntity.N;
             int nx = x + face.getStepX(), ny = y + face.getStepY(), nz = z + face.getStepZ();
-            BlockPos at = rotor.getBlockPos().offset(Math.floorDiv(nx, n), Math.floorDiv(ny, n), Math.floorDiv(nz, n));
-            BlockEntity be = at.equals(rotor.getBlockPos()) ? rotor.cell() : level.isLoaded(at) ? level.getBlockEntity(at) : null;
-            if (!(be instanceof MicroCellBlockEntity cell))
-                return null;
-            MicroRotor other = cell.rotor(MicroCellBlockEntity.index(Math.floorMod(nx, n), Math.floorMod(ny, n), Math.floorMod(nz, n)));
-            return other != null && faces(level, other.getBlockPos(), other.state(), face.getOpposite()) ? other : null;
+            BlockPos at = member.getBlockPos().offset(Math.floorDiv(nx, n), Math.floorDiv(ny, n), Math.floorDiv(nz, n));
+            other = RotationPorts.at(level, new PortAddress(at, MicroCellBlockEntity.index(Math.floorMod(nx, n), Math.floorMod(ny, n), Math.floorMod(nz, n))));
+        } else {
+            other = RotationPorts.at(level, member.getBlockPos().relative(face));
         }
-        BlockPos next = member.getBlockPos().relative(face);
-        if (!level.isLoaded(next) || !(level.getBlockEntity(next) instanceof RotationNode other))
-            return null;
-        return faces(level, next, other.getBlockState(), face.getOpposite()) ? other : null;
+        return other != null && faces(level, other.getBlockPos(), other.state(), face.getOpposite()) ? other : null;
     }
 
     private static boolean faces(Level level, BlockPos pos, BlockState state, Direction face) {
@@ -66,7 +63,7 @@ public final class RotationSplit {
      * has a source of its own, or a zero ratio, is left alone. {@code inRatio} is the input member's ratio: the torque each side
      * carries is referred through it and the output's, so a split into a geared-up run is no free throughput.
      */
-    public static void drive(RotationNetwork in, float inRatio, List<RotationMember> outs, float[] wants, long now) {
+    public static void drive(RotationNetwork in, float inRatio, List<RotationPort> outs, float[] wants, long now) {
         if (inRatio == 0)
             return;
         Set<RotationNetwork> done = new HashSet<>();
@@ -74,7 +71,7 @@ public final class RotationSplit {
         float capacity = in.getSettledCapacitySu().value();
         float carried = 0;
         for (int i = 0; i < outs.size(); i++) {
-            RotationMember out = outs.get(i);
+            RotationPort out = outs.get(i);
             RotationNetwork run = out.getNetwork();
             if (run == null || run == in || out.getRatio() == 0 || !done.add(run) || run.getTargetRpm().value() != 0)
                 continue;

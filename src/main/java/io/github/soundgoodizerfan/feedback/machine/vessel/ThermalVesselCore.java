@@ -63,7 +63,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * <p>The tank is a view of the ledger only while a melt is in it. A vessel's tank may hold a foreign fluid too (a crude, a gas for an
  * atmosphere); a melt then stays solid rather than mixing into it.
  */
-public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedback.core.rotation.RotationNode implements ThermalBody, MoltenVessel, Fittable {
+public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity implements ThermalBody, MoltenVessel, Fittable {
 
     /** One slot per face, a sensor or an adapter, never both. Indexed by {@link Direction#get3DDataValue()}. */
     protected final SidedFitting[] fittings = new SidedFitting[Direction.values().length];

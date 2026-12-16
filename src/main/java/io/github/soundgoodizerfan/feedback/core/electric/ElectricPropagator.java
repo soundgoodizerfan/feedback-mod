@@ -227,7 +227,7 @@ public final class ElectricPropagator {
                 add(out, node);
         else if (be instanceof ElectricNode node)
             add(out, node);
-        else if (be instanceof RotationNode host)
+        else if (be instanceof io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity host)
             for (Direction side : host.adapters().sides()) {
                 ElectricNode fitted = host.adapters().node(side);
                 if (fitted != null)
@@ -274,7 +274,7 @@ public final class ElectricPropagator {
                         add(out, other);
         } else if (be instanceof ElectricNode other)
             add(out, other);
-        else if (be instanceof RotationNode host) {
+        else if (be instanceof io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity host) {
             // A fitting on the face of a machine that looks this way.
             ElectricNode fitted = host.adapters().node(face.getOpposite());
             if (fitted != null)

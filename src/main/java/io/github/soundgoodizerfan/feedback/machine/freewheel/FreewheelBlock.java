@@ -7,7 +7,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import io.github.soundgoodizerfan.feedback.core.rotation.Rotatable;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationMember;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNetwork;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationSplit;
 
@@ -73,11 +73,11 @@ public class FreewheelBlock extends Block implements EntityBlock, Rotatable {
     }
 
     /** One step: drives the run across the output face at the input's speed while the input is the faster. */
-    public static void step(Level level, RotationMember self, BlockState state) {
+    public static void step(Level level, RotationPort self, BlockState state) {
         RotationNetwork in = self.getNetwork();
         if (in == null || self.getRpm().value() == 0f)
             return;
-        RotationMember out = RotationSplit.across(level, self, state.getValue(FACING).getOpposite());
+        RotationPort out = RotationSplit.across(level, self, state.getValue(FACING).getOpposite());
         if (out == null || out.getNetwork() == null)
             return;
         float want = self.getRpm().value(), have = out.getRpm().value();

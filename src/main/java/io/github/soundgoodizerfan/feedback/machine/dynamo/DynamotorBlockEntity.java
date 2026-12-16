@@ -10,7 +10,8 @@ import io.github.soundgoodizerfan.feedback.core.electric.ElectricRules;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.core.rotation.Rotatable;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
@@ -76,10 +77,12 @@ import org.jetbrains.annotations.Nullable;
  * condition, and so does running past the housing's service temperature. Condition stops at
  * {@link ElectricMachineTuning#MACHINE_CONDITION_FLOOR}; it never refuses a line and is never destroyed.
  *
- * <h2>Why it is not a {@link RotationNode}</h2>
- * It is an {@link ElectricNode}, and a block entity can extend only one of the two. It couples to the shaft run on its facing
- * face the way a Pulley's belt couples to a far run, through {@code RotationNetwork.carry} and a {@code Coupling}, every
- * tick, so neither propagator learns that the other exists. Its torque is on the shaft it sits on, so the network is given it times that shaft's |ratio|,
+ * <h2>Why it owns no rotation port</h2>
+ * It is an {@link ElectricNode} and stands beside a shaft, not in it. It asks {@link RotationPorts} for the {@link RotationPort} on its
+ * facing face (or the machine it is fitted to) and couples to that port's run the way a Pulley's belt couples to a far run, through
+ * {@code RotationNetwork.carry} and a {@code Coupling}, every tick: its speed target and torque follow the amps every tick, which is
+ * what a {@code Coupling} is for, whereas a port is a standing member of the run (ratio, drag, inertia) and the shaft it turns already
+ * has those, so neither propagator learns that the other exists. Its torque is on the shaft it sits on, so the network is given it times that shaft's |ratio|,
  * as {@code RotationNetwork.recalculate} does for every machine: a generator on a geared-up shaft loads the run no more than the power it makes. It does not spin on screen yet:
  * placeholder art.
  */
@@ -218,7 +221,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
     }
 
     public void tickServer() {
-        RotationNode shaft = shaft();
+        RotationPort shaft = shaft();
         shaftRpm = shaft == null ? 0 : Math.abs(shaft.getRpm().value());
         if (shaft == null || shaft.getNetwork() == null)
             return;
@@ -243,15 +246,15 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
 
     /** The rotation node on the shaft face whose own axle points at this block, or null. */
     /** The machine this motor is flanged onto as a Motor Fitting; null for a placed block. */
-    private RotationNode host;
+    private RotationPort host;
 
     /** Makes this a motor fitted to {@code machine}: it turns that shaft and the run's resolve steps it. */
-    public void mountedOn(RotationNode machine) {
-        host = machine;
+    public void mountedOn(io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity machine) {
+        host = RotationPorts.of(machine);
     }
 
     @Nullable
-    private RotationNode shaft() {
+    private RotationPort shaft() {
         if (level == null)
             return null;
         if (host != null)
@@ -261,9 +264,8 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
         if (!level.isLoaded(at))
             return null;
         BlockState state = level.getBlockState(at);
-        return state.getBlock() instanceof Rotatable rotatable
-                && rotatable.hasShaftTowards(level, at, state, facing.getOpposite())
-                && level.getBlockEntity(at) instanceof RotationNode node ? node : null;
+        return state.getBlock() instanceof Rotatable rotatable && rotatable.hasShaftTowards(level, at, state, facing.getOpposite())
+                ? RotationPorts.of(level.getBlockEntity(at)) : null;
     }
 
     // --- Wearing, ThermalBody -------------------------------------------------------------------

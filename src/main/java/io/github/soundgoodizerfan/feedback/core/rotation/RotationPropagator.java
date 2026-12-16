@@ -46,7 +46,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * visits each node once and cannot loop at all.
  *
  * <h2>Members smaller than a block</h2>
- * A member is a {@link RotationMember}: a full-size {@link RotationNode}, or a {@link MicroRotor},
+ * A member is a {@link RotationPort}: a full-size {@link RotationNode}, or a {@link MicroRotor},
  * one rotation voxel in a micro cell. Neighbours are found on the quarter grid between rotors, and
  * across a cell face between a Rotation Adapter's micro face and the central rotors of that face --
  * the only full-size block that links to a cell -- see
@@ -79,10 +79,6 @@ public class RotationPropagator {
      * times, and rebuilding each one floods the whole run every time -- O(n²) on world load.
      * {@link #flushAdded} rebuilds each run once at the start of the next tick.
      */
-    public static void onAdded(Level level, BlockPos pos, RotationNode node) {
-        queue(level, pos);
-    }
-
     /** Queue every member at {@code pos} for next tick's rebuild: a node, or all of a micro cell's rotors. */
     public static void queue(Level level, BlockPos pos) {
         if (!level.isClientSide)
@@ -91,16 +87,16 @@ public class RotationPropagator {
 
     /** Rebuilds every run something was added to since last tick, once per run. */
     static void flushAdded(Level level, Set<BlockPos> added) {
-        Set<RotationMember> covered = new HashSet<>();
+        Set<RotationPort> covered = new HashSet<>();
         for (BlockPos pos : added)
-            for (RotationMember start : membersAt(level, pos))
+            for (RotationPort start : membersAt(level, pos))
                 if (!covered.contains(start))
-                    // Only a full-size node is destroyed for completing a source conflict: a rotor's
-                    // block is its whole cell, every voxel in it, so a rotor's run jams instead.
-                    covered.addAll(rebuild(level, start, start instanceof RotationNode ? pos : null));
+                    // Only a whole-block port is destroyed for completing a source conflict: a voxel's
+                    // block is its whole cell, every voxel in it, so a voxel's run jams instead.
+                    covered.addAll(rebuild(level, start, start.address().isVoxel() ? null : pos));
     }
 
-    public static void onRemoved(Level level, BlockPos pos, RotationNode removed) {
+    public static void onRemoved(Level level, BlockPos pos, RotationPort removed) {
         if (level.isClientSide)
             return;
         if (removed.getNetwork() != null)
@@ -108,7 +104,7 @@ public class RotationPropagator {
         // The run may have been cut in two. Rebuild from each side; a neighbour now in a
         // separate component simply flood fills a smaller set. Neighbours still joined to each
         // other share a component, so skip any that the previous rebuild already covered.
-        Set<RotationMember> covered = new HashSet<>();
+        Set<RotationPort> covered = new HashSet<>();
         for (Direction face : Direction.values())
             rebuildUncovered(level, membersAt(level, pos.relative(face)), covered);
         // A rod to a shaft elsewhere is a neighbour too (RotationNetworks.Link).
@@ -120,11 +116,11 @@ public class RotationPropagator {
      * Rotors left their cell (a voxel taken out, the cell broken). Each leaves its network, and the
      * rest of that network is rebuilt from wherever it still stands, since the cut may have split it.
      */
-    public static void onRemoved(Level level, List<? extends RotationMember> gone) {
+    public static void onRemoved(Level level, List<? extends RotationPort> gone) {
         if (level.isClientSide || gone.isEmpty())
             return;
-        List<RotationMember> rest = new ArrayList<>();
-        for (RotationMember member : gone) {
+        List<RotationPort> rest = new ArrayList<>();
+        for (RotationPort member : gone) {
             RotationNetwork network = member.getNetwork();
             if (network == null)
                 continue;
@@ -136,8 +132,8 @@ public class RotationPropagator {
         rebuildUncovered(level, rest, new HashSet<>());
     }
 
-    private static void rebuildUncovered(Level level, List<? extends RotationMember> starts, Set<RotationMember> covered) {
-        for (RotationMember start : starts)
+    private static void rebuildUncovered(Level level, List<? extends RotationPort> starts, Set<RotationPort> covered) {
+        for (RotationPort start : starts)
             if (!covered.contains(start) && start.isLive())
                 covered.addAll(rebuild(level, start, null));
     }
@@ -152,11 +148,11 @@ public class RotationPropagator {
      *                the rebuild was caused by something else (a removal, a clutch toggle): then
      *                the starting node is innocent, so the run jams at zero speed instead.
      */
-    private static List<RotationMember> rebuild(Level level, RotationMember start, @Nullable BlockPos culprit) {
-        List<RotationMember> component = floodFill(level, start);
+    private static List<RotationPort> rebuild(Level level, RotationPort start, @Nullable BlockPos culprit) {
+        List<RotationPort> component = floodFill(level, start);
 
-        RotationMember strongest = null;
-        for (RotationMember node : component)
+        RotationPort strongest = null;
+        for (RotationPort node : component)
             if (node.isSource() && (strongest == null
                     || Math.abs(node.getGeneratedRpm().value())
                             > Math.abs(strongest.getGeneratedRpm().value())))
@@ -165,11 +161,11 @@ public class RotationPropagator {
         // Ratios are measured against a reference node. The driving source is the natural
         // choice; with nothing driving, any node will do, since the run still has to keep its
         // relative speeds straight while it coasts.
-        RotationMember reference = strongest != null ? strongest : start;
+        RotationPort reference = strongest != null ? strongest : start;
 
         // NaN default so a lookup can tell "never assigned" from "assigned zero" without a
         // second containsKey call -- and so ratios never boxes a Float per node.
-        Object2FloatMap<RotationMember> ratios = new Object2FloatOpenHashMap<>();
+        Object2FloatMap<RotationPort> ratios = new Object2FloatOpenHashMap<>();
         ratios.defaultReturnValue(Float.NaN);
         boolean jammed = !assignRatios(level, reference, ratios);
         if (jammed && culprit != null) {
@@ -193,14 +189,14 @@ public class RotationPropagator {
         // forever alongside the new one.
         RotationNetworks registry = RotationNetworks.of(level);
         Set<Long> retired = new HashSet<>();
-        for (RotationMember node : component) {
+        for (RotationPort node : component) {
             RotationNetwork previous = node.getNetwork();
             if (previous != null && retired.add(previous.id))
                 registry.discard(previous.id);
         }
 
         RotationNetwork network = registry.create();
-        for (RotationMember node : component) {
+        for (RotationPort node : component) {
             float r = ratios.getFloat(node);
             node.setRatio(Float.isNaN(r) ? 0f : r);
             node.setNetwork(network);
@@ -215,7 +211,7 @@ public class RotationPropagator {
         // run was already at, and the tick loop only syncs on a CHANGE -- so without this the
         // client never hears the speed at all, and a perfectly good shaft sits there reporting
         // its RPM while refusing to turn.
-        for (RotationMember node : component)
+        for (RotationPort node : component)
             node.syncSpeedNow();
         return component;
     }
@@ -225,22 +221,22 @@ public class RotationPropagator {
      *
      * @return false if two sources demand incompatible speeds of the same node.
      */
-    private static boolean assignRatios(Level level, RotationMember reference, Object2FloatMap<RotationMember> ratios) {
+    private static boolean assignRatios(Level level, RotationPort reference, Object2FloatMap<RotationPort> ratios) {
         ratios.put(reference, 1f);
 
-        Deque<RotationMember> queue = new ArrayDeque<>();
+        Deque<RotationPort> queue = new ArrayDeque<>();
         queue.add(reference);
         // One buffer, refilled per node rather than allocated per node -- see floodFill for why.
-        List<RotationMember> neighbours = new ArrayList<>(6);
+        List<RotationPort> neighbours = new ArrayList<>(6);
         FloatArrayList gearings = new FloatArrayList(6);
 
         while (!queue.isEmpty()) {
-            RotationMember current = queue.poll();
+            RotationPort current = queue.poll();
             float currentRatio = ratios.getFloat(current);
 
             connectedNeighbours(level, current, neighbours, gearings);
             for (int i = 0; i < neighbours.size(); i++) {
-                RotationMember neighbour = neighbours.get(i);
+                RotationPort neighbour = neighbours.get(i);
                 float conveyed = currentRatio * gearings.getFloat(i);
 
                 float existing = ratios.getFloat(neighbour);
@@ -260,24 +256,24 @@ public class RotationPropagator {
     }
 
     /** Every rotation member reachable from {@code start} through shaft connections. */
-    private static List<RotationMember> floodFill(Level level, RotationMember start) {
-        List<RotationMember> found = new ArrayList<>();
+    private static List<RotationPort> floodFill(Level level, RotationPort start) {
+        List<RotationPort> found = new ArrayList<>();
         // By identity, not position: a cell's rotors share one block position.
-        Set<RotationMember> seen = new HashSet<>();
-        Deque<RotationMember> queue = new ArrayDeque<>();
+        Set<RotationPort> seen = new HashSet<>();
+        Deque<RotationPort> queue = new ArrayDeque<>();
         // Reused across every node visited, instead of a fresh ArrayList<>(6) each time --
         // connectedNeighbours only needs its result for the body of this loop, never after.
-        List<RotationMember> neighbours = new ArrayList<>(6);
+        List<RotationPort> neighbours = new ArrayList<>(6);
         FloatArrayList gearings = new FloatArrayList(6);
 
         queue.add(start);
         seen.add(start);
 
         while (!queue.isEmpty()) {
-            RotationMember current = queue.poll();
+            RotationPort current = queue.poll();
             found.add(current);
             connectedNeighbours(level, current, neighbours, gearings);
-            for (RotationMember neighbour : neighbours)
+            for (RotationPort neighbour : neighbours)
                 if (seen.add(neighbour))
                     queue.add(neighbour);
         }
@@ -285,83 +281,72 @@ public class RotationPropagator {
     }
 
     /** Every rotation member standing in block {@code pos}: a node, a micro cell's rotors, or none. */
-    public static List<? extends RotationMember> membersAt(Level level, BlockPos pos) {
-        if (!level.isLoaded(pos))
-            return List.of();
-        BlockEntity be = level.getBlockEntity(pos);
-        if (be instanceof RotationNode node)
-            return List.of(node);
-        if (be instanceof MicroCellBlockEntity cell)
-            return cell.rotationMembers();
-        return List.of();
+    public static List<RotationPort> membersAt(Level level, BlockPos pos) {
+        return RotationPorts.allAt(level, pos);
     }
 
     /**
      * Fills {@code out} with every member coupled to {@code member}, and {@code gearings} with the
      * speed multiplier to each, index for index. Clears both first.
      */
-    private static void connectedNeighbours(Level level, RotationMember member, List<RotationMember> out, FloatArrayList gearings) {
+    private static void connectedNeighbours(Level level, RotationPort member, List<RotationPort> out, FloatArrayList gearings) {
         out.clear();
         gearings.clear();
-        if (member instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.FineMember voxel) {
-            rotorNeighbours(level, voxel, out, gearings);
+        if (member.address().isVoxel()) {
+            rotorNeighbours(level, member, out, gearings);
             return;
         }
-        if (!(member instanceof RotationNode node))
-            return;
-        BlockPos pos = node.getBlockPos();
+        BlockPos pos = member.getBlockPos();
         RotationNetworks networks = RotationNetworks.of(level);
         for (Direction face : Direction.values()) {
             BlockPos next = pos.relative(face);
             if (!level.isLoaded(next))
                 continue;
-            BlockEntity be = level.getBlockEntity(next);
-            if (be instanceof RotationNode other) {
+            RotationPort other = RotationPorts.of(level.getBlockEntity(next));
+            if (other != null) {
                 float linked = networks.linkRatio(pos, next);
                 add(out, gearings, other, linked != 0 ? linked
-                        : ratioBetween(level, pos, node.getBlockState(), next, other.getBlockState(), face));
+                        : ratioBetween(level, pos, member.state(), next, other.state(), face));
             }
             // An adapter's micro face is not coupled here: it feeds the cell's four central voxels run by run (RotationSplit).
         }
-        BlockState state = node.getBlockState();
+        BlockState state = member.state();
         if (state.getBlock() instanceof Rotatable rotatable && rotatable.meshesDiagonally(state))
             for (Vec3i offset : EDGE_DIAGONALS) {
                 BlockPos at = pos.offset(offset);
                 // Full-size teeth mesh full-size teeth only: a cell's rotors are never found here.
-                if (level.isLoaded(at) && level.getBlockEntity(at) instanceof RotationNode other)
-                    add(out, gearings, other, rotatable.meshRatioAt(state, offset, other.getBlockState()));
+                RotationPort other = RotationPorts.at(level, at);
+                if (other != null)
+                    add(out, gearings, other, rotatable.meshRatioAt(state, offset, other.state()));
             }
         for (RotationNetworks.Link link : networks.linksAt(pos)) {
             if (!link.at(pos, -1))
                 continue;
-            RotationMember other = linked(level, link.farPos(pos, -1), link.farIndex(pos, -1));
-            if (other != null && other != node && !out.contains(other))
+            RotationPort other = linked(level, link.farPos(pos, -1), link.farIndex(pos, -1));
+            if (other != null && other != member && !out.contains(other))
                 add(out, gearings, other, link.ratioFrom(pos, -1));
         }
     }
 
     /** The member a link ends at: the block's node (index -1), or that voxel of the micro cell there; null if it is not there. */
     @Nullable
-    private static RotationMember linked(Level level, BlockPos pos, int index) {
+    private static RotationPort linked(Level level, BlockPos pos, int index) {
         if (!level.isLoaded(pos))
             return null;
-        BlockEntity be = level.getBlockEntity(pos);
-        if (index < 0)
-            return be instanceof RotationNode node ? node : null;
-        return be instanceof MicroCellBlockEntity cell ? cell.member(index) : null;
+        return RotationPorts.at(level, new PortAddress(pos, index));
     }
 
     /**
      * A rotor's neighbours: the voxel one step each way on the quarter grid, in its own cell or the
      * next; and, from a central voxel of a cell face, a Rotation Adapter whose micro face meets it.
      */
-    private static void rotorNeighbours(Level level, io.github.soundgoodizerfan.feedback.vehicle.micro.FineMember rotor, List<RotationMember> out, FloatArrayList gearings) {
+    private static void rotorNeighbours(Level level, RotationPort rotor, List<RotationPort> out, FloatArrayList gearings) {
         BlockPos pos = rotor.getBlockPos();
-        int x = rotor.index() & 3, y = rotor.index() >> 2 & 3, z = rotor.index() >> 4;
+        int x = rotor.address().voxel() & 3, y = rotor.address().voxel() >> 2 & 3, z = rotor.address().voxel() >> 4;
         BlockState state = rotor.state();
         if (state.getBlock() instanceof Rotatable rotatable && rotatable.meshesDiagonally(state))
             for (Vec3i offset : EDGE_DIAGONALS) {
-                io.github.soundgoodizerfan.feedback.vehicle.micro.FineMember other = rotorAt(level, rotor, x + offset.getX(), y + offset.getY(), z + offset.getZ());
+                RotationPort other = rotorAt(level, rotor, x + offset.getX(), y + offset.getY(), z + offset.getZ());
                 if (other != null)
                     add(out, gearings, other, rotatable.meshRatioAt(state, offset, other.state()));
             }
@@ -371,20 +356,17 @@ public class RotationPropagator {
             BlockPos next = inside ? pos : pos.relative(face);
             if (!inside && !level.isLoaded(next))
                 continue;
-            BlockEntity be = inside ? rotor.cell() : level.getBlockEntity(next);
-            if (be instanceof MicroCellBlockEntity cell) {
-                io.github.soundgoodizerfan.feedback.vehicle.micro.FineMember other = cell.member(MicroCellBlockEntity.index(Math.floorMod(nx, N), Math.floorMod(ny, N), Math.floorMod(nz, N)));
-                if (other != null)
-                    add(out, gearings, other, ratioBetween(level, pos, rotor.state(), next, other.state(), face));
-            }
+            RotationPort other = RotationPorts.at(level, new PortAddress(next, MicroCellBlockEntity.index(Math.floorMod(nx, N), Math.floorMod(ny, N), Math.floorMod(nz, N))));
+            if (other != null)
+                add(out, gearings, other, ratioBetween(level, pos, rotor.state(), next, other.state(), face));
         }
         // A rod (a drive shaft) to a block or another voxel elsewhere.
         for (RotationNetworks.Link link : RotationNetworks.of(level).linksAt(pos)) {
-            if (!link.at(pos, rotor.index()))
+            if (!link.at(pos, rotor.address().voxel()))
                 continue;
-            RotationMember other = linked(level, link.farPos(pos, rotor.index()), link.farIndex(pos, rotor.index()));
+            RotationPort other = linked(level, link.farPos(pos, rotor.address().voxel()), link.farIndex(pos, rotor.address().voxel()));
             if (other != null && other != rotor && !out.contains(other))
-                add(out, gearings, other, link.ratioFrom(pos, rotor.index()));
+                add(out, gearings, other, link.ratioFrom(pos, rotor.address().voxel()));
         }
     }
 
@@ -393,15 +375,12 @@ public class RotationPropagator {
      * in that cell or any cell round it; null if none or not loaded.
      */
     @Nullable
-    private static io.github.soundgoodizerfan.feedback.vehicle.micro.FineMember rotorAt(Level level, io.github.soundgoodizerfan.feedback.vehicle.micro.FineMember rotor, int x, int y, int z) {
+    private static RotationPort rotorAt(Level level, RotationPort rotor, int x, int y, int z) {
         BlockPos at = rotor.getBlockPos().offset(Math.floorDiv(x, N), Math.floorDiv(y, N), Math.floorDiv(z, N));
-        BlockEntity be = at.equals(rotor.getBlockPos()) ? rotor.cell() : level.isLoaded(at) ? level.getBlockEntity(at) : null;
-        return be instanceof MicroCellBlockEntity cell
-                ? cell.member(MicroCellBlockEntity.index(Math.floorMod(x, N), Math.floorMod(y, N), Math.floorMod(z, N)))
-                : null;
+        return RotationPorts.at(level, new PortAddress(at, MicroCellBlockEntity.index(Math.floorMod(x, N), Math.floorMod(y, N), Math.floorMod(z, N))));
     }
 
-    private static void add(List<RotationMember> out, FloatArrayList gearings, RotationMember other, float gearing) {
+    private static void add(List<RotationPort> out, FloatArrayList gearings, RotationPort other, float gearing) {
         if (gearing != 0) {
             out.add(other);
             gearings.add(gearing);

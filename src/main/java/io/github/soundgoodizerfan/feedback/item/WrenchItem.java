@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricPropagator;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
@@ -119,10 +120,10 @@ public class WrenchItem extends Item {
 
     /** The block's runs, and its neighbours', rebuilt round the new orientation. */
     private static void relink(ServerLevel level, BlockPos pos) {
-        if (level.getBlockEntity(pos) instanceof RotationNode) {
+        if (RotationPorts.at(level, pos) != null) {
             RotationPropagator.rebuildFrom(level, pos);
             for (Direction d : Direction.values())
-                if (level.getBlockEntity(pos.relative(d)) instanceof RotationNode)
+                if (RotationPorts.at(level, pos.relative(d)) != null)
                     RotationPropagator.rebuildFrom(level, pos.relative(d));
         }
         if (level.getBlockEntity(pos) instanceof ElectricNode)

@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.fitting.mount;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
+import io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity;
 import io.github.soundgoodizerfan.feedback.fitting.Fittable;
 import io.github.soundgoodizerfan.feedback.net.AimPayloads;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
@@ -48,7 +48,7 @@ public final class InstrumentEvents {
         var be = level.getBlockEntity(pos);
         if (be instanceof Fittable fittable && fittable.hasSidedFitting(face))
             return false;
-        return !(be instanceof RotationNode node) || node.adapters().at(face).isEmpty();
+        return !(be instanceof AdaptedBlockEntity node) || node.adapters().at(face).isEmpty();
     }
 
     @SubscribeEvent
