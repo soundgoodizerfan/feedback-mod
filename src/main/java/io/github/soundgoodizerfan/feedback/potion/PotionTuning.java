@@ -82,7 +82,7 @@ public final class PotionTuning {
     public static final float DRYER_PU_PER_RPM = 0.01f, DRYER_RELAX_PER_TICK = 0.02f;
     public static final int DRYER_TICKS = 200;
     public static final float DRYER_SCORCH_PER_TU_TICK = 0.00005f, DRYER_SCORCH_MAX = 0.8f, DRYER_CRACK_CHANCE = 0.02f;
-    public static final Su DRYER_LOAD_SU = new Su(20f);
+    public static final Su DRYER_LOAD_SU = new Su(12f);
     public static final ThermalMass DRYER_MASS = new ThermalMass(30f);
     public static final Conductance DRYER_LEAK = new Conductance(0.05f);
     /** Reconstituting keeps this fraction of the salt's potency, plus or minus half of this spread at random (the noise floor). */

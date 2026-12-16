@@ -38,7 +38,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * exactly as the powered one does ({@link BellowsBlockEntity#blowAround}).
  *
  * <h2>No shaft, so no load to fail</h2>
- * The powered bellows asks 40 Su of a shaft, which a hand crank cannot give. This one asks a
+ * The powered bellows asks 24 Su of a shaft, which a hand crank cannot give. This one asks a
  * person. The bag takes {@link VesselTuning#HAND_BELLOWS_RECOVER_TICKS} to refill, shown by the
  * {@link #SQUEEZED} state, so a player pumping as fast as they can moves half the air a full
  * fire burns. The state is the whole memory and a scheduled tick reopens it; the block entity is

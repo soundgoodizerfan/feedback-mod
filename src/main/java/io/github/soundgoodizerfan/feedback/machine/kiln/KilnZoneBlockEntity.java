@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.kiln;
 
+import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -121,7 +122,7 @@ public class KilnZoneBlockEntity extends RotationNode implements Switchable, Dat
 
     @Override
     public Su getLoadSu() {
-        return new Su(6f);
+        return MachineTuning.KILN_ZONE_LOAD_SU;
     }
 
     public void tickServer() {
@@ -132,7 +133,7 @@ public class KilnZoneBlockEntity extends RotationNode implements Switchable, Dat
         for (int i = 0; i < 4; i++)
             run(i, ambient + (zone - ambient) * ZONE_SHARE[i]);
         float rpm = Math.abs(getRpm().value());
-        if (!engaged || rpm < 0.5f)
+        if (!engaged || !isTurning())
             return;
         stepProgress += rpm / 16f;
         if (stepProgress < STEP_TICKS)

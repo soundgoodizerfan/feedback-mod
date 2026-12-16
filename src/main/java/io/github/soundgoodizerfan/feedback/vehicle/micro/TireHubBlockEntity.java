@@ -88,7 +88,7 @@ public class TireHubBlockEntity extends RotationNode {
         rollAngle = (rollAngle + rollRate) % 360f;
         MicroWheels.Shape wheel = MicroWheels.shapeOf(getBlockState(), false);
         var body = level == null ? null : dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.getContaining(level, net.minecraft.world.phys.Vec3.atCenterOf(worldPosition));
-        if (wheel == null || body == null || Math.abs(getRpm().value()) >= 0.01f) {
+        if (wheel == null || body == null || isTurning()) {
             rollRate = 0;
             lastCentre = null;
             return;

@@ -77,8 +77,8 @@ import org.jetbrains.annotations.Nullable;
  * <h2>Why it is not a {@link RotationNode}</h2>
  * It is an {@link ElectricNode}, and a block entity can extend only one of the two. It couples to the shaft run on its facing
  * face the way a Pulley's belt couples to a far run, through {@code RotationNetwork.loadByBelt} and {@code driveByBelt}, every
- * tick, so neither propagator learns that the other exists. The load is flat, not referred through the shaft's gear ratio, the
- * choice {@code RotationNetwork.recalculate} makes for every machine's working draw. It does not spin on screen yet:
+ * tick, so neither propagator learns that the other exists. Its torque is on the shaft it sits on, so the network is given it times that shaft's |ratio|,
+ * as {@code RotationNetwork.recalculate} does for every machine: a generator on a geared-up shaft loads the run no more than the power it makes. It does not spin on screen yet:
  * placeholder art.
  */
 public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, Weldable, io.github.soundgoodizerfan.feedback.core.hazard.Corrodible {
@@ -222,10 +222,11 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
             return;
         if (generator()) {
             if (getAmps() > 0)
-                shaft.getNetwork().loadByBelt(getShaftLoad());
+                shaft.getNetwork().loadByBelt(new Su(getShaftLoad().value() * Math.abs(shaft.getRatio())));
         } else if (shaft.getRatio() != 0 && getAmps() > 0) {
-            // Into the run's own frame through the coupling node's ratio, as a pulley does.
-            shaft.getNetwork().driveByBelt(new Rpm((leftWound() ? -1f : 1f) * noLoadRpm() / shaft.getRatio()), getShaftTorque());
+            // Into the run's own frame through the coupling node's ratio, speed by 1/ratio and torque by |ratio|.
+            shaft.getNetwork().driveByBelt(new Rpm((leftWound() ? -1f : 1f) * noLoadRpm() / shaft.getRatio()),
+                    new Su(getShaftTorque().value() * Math.abs(shaft.getRatio())));
         }
     }
 
