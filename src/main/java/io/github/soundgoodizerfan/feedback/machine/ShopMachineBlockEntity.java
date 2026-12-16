@@ -100,10 +100,6 @@ public abstract class ShopMachineBlockEntity extends RotationNode implements Wel
         return isTurning();
     }
 
-    protected boolean isTurning() {
-        return Math.abs(getRpm().value()) > RotationTuning.STOPPED_RPM_THRESHOLD.value();
-    }
-
     /** Passes made this tick, fraction included, for a continuous cut. Zero while stopped. */
     protected float passesDue() {
         return isTurning() ? Math.abs(getRpm().value()) * MachineTuning.STROKES_PER_RPM_PER_TICK : 0f;

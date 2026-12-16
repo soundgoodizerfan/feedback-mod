@@ -81,13 +81,14 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
         return ZERO_RPM;
     }
 
-    /** Su this node can supply to its network. Meaningless unless {@link #isSource()}. */
+    /** Torque in Su this node can supply on its own shaft; the network refers it by |ratio|. Meaningless unless {@link #isSource()}. */
     public Su getCapacitySu() {
         return NO_SU;
     }
 
     /**
-     * Su this node demands regardless of speed -- a machine's working draw.
+     * Su this node demands regardless of speed -- a machine's working draw, a torque on this node's own shaft.
+     * The network refers it to the run's shaft by |ratio| (power is the same each side of a gear).
      * <p>
      * Split from {@link #getDragSuPerRpm()} so the network can hold one figure for each and
      * recompute live load from speed without walking every member each tick.
@@ -108,6 +109,20 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
 
     public boolean isSource() {
         return getGeneratedRpm().value() != 0;
+    }
+
+    /** Whether this node is turning: the one answer to "am I running" for anything on a shaft. */
+    public boolean isTurning() {
+        return Math.abs(getRpm().value()) > RotationTuning.STOPPED_RPM_THRESHOLD.value();
+    }
+
+    /**
+     * Call when {@link #getLoadSu()} may have changed without anything on the run changing (an arm swapped, a drum cycled,
+     * a bit seated). The network keeps a cached ledger that only {@code recalculate()} refreshes.
+     */
+    public void loadChanged() {
+        if (level != null && !level.isClientSide && network != null)
+            network.recalculate();
     }
 
     // --- speed ------------------------------------------------------------------------------

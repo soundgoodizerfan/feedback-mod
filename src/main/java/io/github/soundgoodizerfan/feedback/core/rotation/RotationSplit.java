@@ -63,9 +63,12 @@ public final class RotationSplit {
     /**
      * Drives each of {@code outs} to its figure in {@code wants} (the RPM that member itself should
      * turn at), once per distinct run, and charges {@code in} for what they carry. A member whose run
-     * has a source of its own, or a zero ratio, is left alone.
+     * has a source of its own, or a zero ratio, is left alone. {@code inRatio} is the input member's ratio: the torque each side
+     * carries is referred through it and the output's, so a split into a geared-up run is no free throughput.
      */
-    public static void drive(RotationNetwork in, List<RotationMember> outs, float[] wants, long now) {
+    public static void drive(RotationNetwork in, float inRatio, List<RotationMember> outs, float[] wants, long now) {
+        if (inRatio == 0)
+            return;
         Set<RotationNetwork> done = new HashSet<>();
         List<RotationNetwork> runs = new ArrayList<>(outs.size());
         float capacity = in.getSettledCapacitySu().value();
@@ -75,9 +78,11 @@ public final class RotationSplit {
             RotationNetwork run = out.getNetwork();
             if (run == null || run == in || out.getRatio() == 0 || !done.add(run) || run.getTargetRpm().value() != 0)
                 continue;
-            run.driveByBelt(new Rpm(wants[i] / out.getRatio()), new Su(capacity));
+            // Both runs turn the same member speed, so the torque between them goes by the two ratios (power is the same).
+            float toRun = Math.abs(out.getRatio()) / Math.abs(inRatio);
+            run.driveByBelt(new Rpm(wants[i] / out.getRatio()), new Su(capacity * toRun));
             run.markFed(in, now);
-            carried += Math.min(run.getSettledLoadSu().value(), capacity);
+            carried += Math.min(run.getSettledLoadSu().value(), capacity * toRun) / toRun;
             runs.add(run);
         }
         if (carried > 0)

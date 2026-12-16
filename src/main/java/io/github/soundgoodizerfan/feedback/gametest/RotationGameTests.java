@@ -128,14 +128,14 @@ public class RotationGameTests {
     public static void loadPastCapacityOverstresses(GameTestHelper helper) {
         BlockPos at = new BlockPos(0, 2, 0);
         HandCrankBlockEntity crank = crankRun(helper, at, 1);
-        helper.setBlock(at.east(2), FBlocks.DRILL_PRESS.get()); // 35 Su against the crank's 12
+        helper.setBlock(at.east(2), FBlocks.DRILL_PRESS.get()); // 20 Su against the crank's 12
         RotationNode shaft = node(helper, at.east());
         each(helper, () -> {
             crank.turn();
             helper.assertTrue(rpm(shaft) == 0, "an overstressed run never turns, got " + rpm(shaft));
         });
         helper.runAtTickTime(60, () -> {
-            helper.assertTrue(shaft.isOverstressed(), "35 Su on a 12 Su crank is overstress");
+            helper.assertTrue(shaft.isOverstressed(), "20 Su on a 12 Su crank is overstress");
             done(helper);
         });
     }
@@ -403,13 +403,13 @@ public class RotationGameTests {
     public static void pushWithARunDoesNotRescueOverstress(GameTestHelper helper) {
         BlockPos at = new BlockPos(0, 2, 0);
         HandCrankBlockEntity crank = crankRun(helper, at, 1);
-        helper.setBlock(at.east(2), FBlocks.DRILL_PRESS.get()); // 35 Su against the crank's 12
+        helper.setBlock(at.east(2), FBlocks.DRILL_PRESS.get()); // 20 Su against the crank's 12
         RotationNode shaft = node(helper, at.east());
         each(helper, () -> {
             crank.turn();
             if (shaft.getNetwork() != null && shaft.getNetwork().getTargetRpm().value() > 0) {
                 push(shaft, 50);
-                helper.assertTrue(shaft.getNetwork().isOverstressed(), "50 Su of push does not pay a drill press's 35");
+                helper.assertTrue(shaft.getNetwork().isOverstressed(), "50 Su of push does not pay a drill press's 20");
             }
         });
         helper.runAtTickTime(60, () -> done(helper));

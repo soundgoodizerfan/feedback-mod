@@ -101,7 +101,7 @@ public class PumpBlockEntity extends RotationNode implements io.github.soundgood
 
     /** Turning with nothing to move or nowhere to put it is misuse: the impeller cavitates or labours against the closed line. */
     private void misuse() {
-        if (condition() > CONDITION_FLOOR && Math.abs(getRpm().value()) > io.github.soundgoodizerfan.feedback.core.rotation.RotationTuning.STOPPED_RPM_THRESHOLD.value()) {
+        if (condition() > CONDITION_FLOOR && isTurning()) {
             figures.put("Condition", Math.max(CONDITION_FLOOR, condition() - MISUSE_WEAR_PER_TICK * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(figures.design())));
             setChanged();
         }

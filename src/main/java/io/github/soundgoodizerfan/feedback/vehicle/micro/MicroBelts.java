@@ -96,7 +96,7 @@ public final class MicroBelts {
         MicroRotor own = cell.rotor(index);
         if (far == null || own == null || !level.isLoaded(far.pos()))
             return;
-        float theirRpm, theirRadius;
+        float theirRpm, theirRadius, theirRatio;
         RotationNetwork yours;
         if (far.index() == -1) {
             // The far end is a pulley block: full size, its radius whole against this voxel's quarter.
@@ -107,6 +107,7 @@ public final class MicroBelts {
             }
             yours = block.getNetwork();
             theirRpm = block.getRpm().value();
+            theirRatio = block.getRatio();
             theirRadius = block.getRadius();
         } else {
             if (!(level.getBlockEntity(far.pos()) instanceof MicroCellBlockEntity other) || !pulley(other, far.index())) {
@@ -116,6 +117,7 @@ public final class MicroBelts {
             MicroRotor theirs = other.rotor(far.index());
             yours = theirs == null ? null : theirs.getNetwork();
             theirRpm = theirs == null ? 0 : theirs.getRpm().value();
+            theirRatio = theirs == null ? 1f : theirs.getRatio();
             theirRadius = radius(other, far.index());
         }
         RotationNetwork mine = own.getNetwork();
@@ -131,7 +133,8 @@ public final class MicroBelts {
             cell.wearBelt(index, Math.max(FTuning.BELT_CONDITION_FLOOR, condition - (demand - capacity) * FTuning.BELT_WEAR_PER_SU_SLIPPED));
         }
         mine.driveByBelt(new Rpm(desired), new Su(Math.max(demand, capacity)));
-        yours.loadByBelt(new Su(carried));
+        // Power is the same at both pulleys: the torque goes by the diameters and the two gearings.
+        yours.loadByBelt(new Su(carried * theirRadius / radius(cell, index) * Math.abs(theirRatio) / Math.abs(own.getRatio())));
     }
 
     /** The block pulley still names this voxel as its partner. */
