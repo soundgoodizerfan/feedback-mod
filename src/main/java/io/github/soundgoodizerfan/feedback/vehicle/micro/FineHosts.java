@@ -56,6 +56,11 @@ public final class FineHosts {
     public static boolean hostable(ItemStack stack) {
         if (isFineWire(stack))
             return true;
+        // A mote of a rotation part that is hosted (a differential): the machine is made from the mote, which is what it gives back.
+        if (stack.getItem() instanceof MoteItem) {
+            BlockState mote = MoteItem.state(stack);
+            return mote != null && mote.getBlock() instanceof MicroRotation part && part.hosted() && mote.getBlock() instanceof EntityBlock;
+        }
         if (!(stack.getItem() instanceof BlockItem item) || !(stack.getItem() instanceof Modular))
             return false;
         var block = item.getBlock();

@@ -37,6 +37,9 @@ public class PulleyRenderer extends RotatingRenderer<PulleyBlockEntity> {
                        int light, int overlay) {
         super.render(pulley, partialTick, pose, buffers, light, overlay);
 
+        // A pulley hosted in a finespace cell has its belt drawn by the cell, in the cell's own space.
+        if (pulley.isFine())
+            return;
         var belt = pulley.getBelt();
         BlockPos partner = belt == null ? null : belt.pos();
         BlockPos here = pulley.getBlockPos();
@@ -62,10 +65,8 @@ public class PulleyRenderer extends RotatingRenderer<PulleyBlockEntity> {
         across = across.normalize();
         Vec3 centre = new Vec3(0.5, 0.5, 0.5);
         double ownRadius = pulley.getRadius() / 16.0;
-        double theirRadius = toVoxel
-                ? (level.getBlockEntity(partner) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell && cell.get(belt.voxel()) != null
-                        && cell.get(belt.voxel()).getBlock() instanceof PulleyBlock micro ? micro.getRadius() / 16.0 / 4 : ownRadius / 4)
-                : level.getBlockEntity(partner) instanceof PulleyBlockEntity other ? other.getRadius() / 16.0 : ownRadius;
+        var far = PulleyBlockEntity.at(level, belt);
+        double theirRadius = far != null ? far.getRadius() / 16.0 : ownRadius;
 
         VertexConsumer consumer = buffers.getBuffer(RenderType.entitySolid(BELT));
         for (int sign = -1; sign <= 1; sign += 2) {
