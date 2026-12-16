@@ -63,7 +63,7 @@ public class SourceHearthBlockEntity extends BlockEntity implements HeatSource {
 
     @Override
     public Tu getFireTu() {
-        return burning > 0 ? SourceTuning.HEARTH_TU : AmbientTable.at(level);
+        return burning > 0 ? SourceTuning.HEARTH_TU : AmbientTable.at(level, worldPosition);
     }
 
     @Override

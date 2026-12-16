@@ -296,7 +296,7 @@ public class CableBlockEntity extends ElectricNode implements ThermalBody {
      * without a source.
      */
     public void step(float amps) {
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         float over = amps - getRatingAmps();
         figures();
         if (quenchDrop >= 0f) {

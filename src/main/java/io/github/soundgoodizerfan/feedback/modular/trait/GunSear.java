@@ -22,7 +22,7 @@ public class GunSear implements ModularTrait {
         var m = GunFitting.of(gun, "magnetic_sear");
         if (m == null || !m.separation().magnetic())
             return f;
-        float ambient = AmbientTable.at(shooter.level()).value();
+        float ambient = AmbientTable.at(shooter.level(), shooter.blockPosition()).value();
         float curie = m.separation().curieTemperature().map(t -> t.value()).orElse(Float.MAX_VALUE);
         float hold = m.separation().magnetism()
                 * Math.max(0f, 1f - (GunCondition.temperature(gun, shooter.level()).value() - ambient) / Math.max(1f, curie - ambient));

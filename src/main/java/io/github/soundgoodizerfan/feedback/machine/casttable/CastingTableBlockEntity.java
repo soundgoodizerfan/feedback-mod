@@ -120,9 +120,9 @@ public class CastingTableBlockEntity extends BlockEntity implements MeltReceiver
     private boolean quench(Player player, net.minecraft.world.InteractionHand hand) {
         if (!(slot.getItem() instanceof MoldItem) || MoldItem.contentOf(slot).isEmpty())
             return false;
-        if (ItemHeat.get(slot, level).value() <= AmbientTable.at(level).value())
+        if (ItemHeat.get(slot, level).value() <= AmbientTable.at(level, worldPosition).value())
             return false;
-        ItemHeat.set(slot, AmbientTable.at(level), level);
+        ItemHeat.set(slot, AmbientTable.at(level, worldPosition), level);
         level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 2.0f);
         if (level instanceof ServerLevel server)
             server.sendParticles(ParticleTypes.LARGE_SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,

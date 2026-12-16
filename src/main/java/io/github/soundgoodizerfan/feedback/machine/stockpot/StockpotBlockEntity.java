@@ -183,7 +183,7 @@ public class StockpotBlockEntity extends BlockEntity {
             return false;
         if (done == null || food.getItem() == entry.cooked().orElse(null))
             done = held;
-        var state = Cooking.current(food, entry, level, AmbientTable.at(level).value());
+        var state = Cooking.current(food, entry, level, AmbientTable.at(level, worldPosition).value());
         float total = volume();
         cook = total + vol <= 0f ? 0f : (cook * total + state.cook() * vol) / (total + vol);
         rawNutrition += held.nutrition();
@@ -222,7 +222,7 @@ public class StockpotBlockEntity extends BlockEntity {
     /** Something at room temperature joins the pot: the heat is shared by mass, and over water the pot cannot be hotter than boiling. */
     private void mix(float mb, boolean isWater) {
         float mass = VesselTuning.POT_EMPTY_MASS_MB + volume();
-        temperature = (temperature * mass + AmbientTable.at(level).value() * mb) / (mass + mb);
+        temperature = (temperature * mass + AmbientTable.at(level, worldPosition).value() * mb) / (mass + mb);
         if (isWater || water > 0f)
             temperature = Math.min(temperature, FTuning.POT_BOIL_TU.value());
     }
@@ -311,7 +311,7 @@ public class StockpotBlockEntity extends BlockEntity {
         var entry = Cooking.findPerishable(level, dish);
         if (entry.isEmpty() || !soakable())
             return false;
-        FoodState s = Cooking.current(dish, entry.get(), level, io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value());
+        FoodState s = Cooking.current(dish, entry.get(), level, io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition).value());
         float level2 = (saltMass + s.salt() * VesselTuning.POT_ITEM_MB) / (volume() + VesselTuning.POT_ITEM_MB);
         float give = s.salt() - level2;
         if (give <= 0.001f)
@@ -359,7 +359,7 @@ public class StockpotBlockEntity extends BlockEntity {
             return;
         float fire = HeatSource.at(level, worldPosition).value();
         float target = water > 0f ? Math.min(fire, FTuning.POT_BOIL_TU.value()) : fire;
-        target = Math.max(target, AmbientTable.at(level).value());
+        target = Math.max(target, AmbientTable.at(level, worldPosition).value());
         if (volume() <= 0f) {
             // An empty pot sleeps: a slow check settles its heat over the ticks it skipped.
             long now = level.getGameTime();

@@ -81,7 +81,7 @@ public final class DamageClass {
             out.add(Kind.PIERCE);
         if (pieces > 0 && wornHardness <= CLOTH_HARDNESS)
             out.add(Kind.SLASH);
-        if (!wet && !t.fireImmune() && (t.getTicksFrozen() > 0 || t.level().getBiome(t.blockPosition()).value().coldEnoughToSnow(t.blockPosition())))
+        if (!wet && !t.fireImmune() && (t.getTicksFrozen() > 0 || io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.freezing(t.level(), t.blockPosition())))
             out.add(Kind.FIRE);
         return out;
     }

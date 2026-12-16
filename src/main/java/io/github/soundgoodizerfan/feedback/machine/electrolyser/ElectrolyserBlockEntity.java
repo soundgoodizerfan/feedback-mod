@@ -378,7 +378,7 @@ public class ElectrolyserBlockEntity extends ElectricNode implements ThermalBody
             return;
         boolean movedAnode = push(front(), anode);
         boolean movedCathode = push(front().getOpposite(), cathode);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         if (temperature > ambient.value() + 0.5f)
             Heat.tick(this, ambient, ambient, false);
         if (level.getGameTime() % 20 == 0) {

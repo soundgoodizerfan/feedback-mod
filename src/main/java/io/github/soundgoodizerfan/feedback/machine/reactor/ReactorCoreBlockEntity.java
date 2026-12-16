@@ -306,7 +306,7 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
             float tau = ReactorTuning.REACTOR_DECAY_TAU_TICKS;
             float decayed = decayWork * (float) Math.exp(-rest / tau);
             Heat.warm(this, decayWork * tau * (1f - (float) Math.exp(-rest / tau)));
-            Tu ambient = AmbientTable.at(server);
+            Tu ambient = AmbientTable.at(server, worldPosition);
             Heat.relax(this, ambient, ambient, false, rest);
             decayWork = decayed;
             power = 0f;
@@ -354,7 +354,7 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
         decayWork = Math.max(decayWork * (1f - 1f / ReactorTuning.REACTOR_DECAY_TAU_TICKS), ReactorTuning.REACTOR_DECAY_SHARE * work);
         Heat.warm(this, work + decayWork);
         coolant();
-        Tu ambient = AmbientTable.at(server);
+        Tu ambient = AmbientTable.at(server, worldPosition);
         Heat.tick(this, ambient, ambient, false);
 
         // Fuel damage: too hot, or far over power. Condition only falls; the rods never refuse to run.
@@ -382,7 +382,7 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
         if (level instanceof ServerLevel server && port.meet(server))
             return;
         if (port.metal() > 0) {
-            float rise = temperature - AmbientTable.at(level).value();
+            float rise = temperature - AmbientTable.at(level, worldPosition).value();
             if (rise > 0f)
                 Heat.warm(this, -port.carry(Math.min(channels * ReactorTuning.REACTOR_CHANNEL_MAX_WORK, channels * ReactorTuning.REACTOR_CHANNEL_CONDUCT * rise), temperature));
             return;

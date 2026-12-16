@@ -85,7 +85,7 @@ public class ThermoelectricGeneratorBlockEntity extends ElectricNode implements 
 
     /** The cold side: a cryocooler's cold head, else the coldest of water or ice touching the block, else the air. */
     private float cold() {
-        float cold = Math.min(HeatSource.coldAt(level, this).value(), AmbientTable.at(level).value());
+        float cold = Math.min(HeatSource.coldAt(level, this).value(), AmbientTable.at(level, worldPosition).value());
         for (Direction side : Direction.values()) {
             BlockPos at = worldPosition.relative(side);
             if (level.getFluidState(at).is(FluidTags.WATER))

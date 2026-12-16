@@ -211,7 +211,7 @@ public class HydrideBedBlockEntity extends BlockEntity implements ThermalBody {
     public void tickServer() {
         if (level == null)
             return;
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         if (ingots.isEmpty()) {
             // Nothing to hold heat: an empty bed is at the room's temperature, not at what it last was.
             temperature = ambient.value();

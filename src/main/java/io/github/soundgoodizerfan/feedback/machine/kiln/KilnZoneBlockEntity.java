@@ -129,7 +129,7 @@ public class KilnZoneBlockEntity extends RotationNode implements Switchable, Dat
         if (level == null)
             return;
         float zone = HeatSource.at(level, worldPosition).value();
-        float ambient = AmbientTable.at(level).value();
+        float ambient = AmbientTable.at(level, worldPosition).value();
         for (int i = 0; i < 4; i++)
             run(i, ambient + (zone - ambient) * ZONE_SHARE[i]);
         float rpm = Math.abs(getRpm().value());

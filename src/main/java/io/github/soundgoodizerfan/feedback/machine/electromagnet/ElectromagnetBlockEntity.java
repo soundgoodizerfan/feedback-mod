@@ -158,7 +158,7 @@ public class ElectromagnetBlockEntity extends ElectricNode implements ThermalBod
             Heat.warm(this, ElectricMachineTuning.ELECTROMAGNET_HEAT_PER_EXCESS * excess);
             setChanged();
         }
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         Heat.tick(this, ambient, ambient, false);
     }
 

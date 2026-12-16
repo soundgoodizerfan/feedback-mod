@@ -100,7 +100,7 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
         if (level == null)
             return;
         if (!pool.isEmpty()) {
-            poolTu += (AmbientTable.at(level).value() - poolTu) * MachineTuning.BASIN_COOL_PER_TICK;
+            poolTu += (AmbientTable.at(level, worldPosition).value() - poolTu) * MachineTuning.BASIN_COOL_PER_TICK;
             setChanged();
         }
         if (level.getBlockEntity(worldPosition.above()) instanceof MoltenVessel source)
@@ -213,7 +213,7 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
         if (level == null)
             return false;
         boolean warm = false;
-        float room = AmbientTable.at(level).value();
+        float room = AmbientTable.at(level, worldPosition).value();
         if (!pool.isEmpty() && poolTu > room) {
             poolTu = room;
             warm = true;

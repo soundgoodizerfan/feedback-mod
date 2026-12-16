@@ -85,7 +85,7 @@ public class FuseBlockEntity extends ElectricNode implements ThermalBody {
     @Override
     public void onResolved(VoltageBand band, float eu, float amps, float wanted, boolean blocked) {
         super.onResolved(band, eu, amps, wanted, blocked);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         float over = amps - getRatingAmps();
         if (wire != null && over > 0f)
             Heat.warm(this, ElectricMachineTuning.FUSE_OVERLOAD_WORK_PER_AMP * over);
@@ -138,7 +138,7 @@ public class FuseBlockEntity extends ElectricNode implements ThermalBody {
             return false;
         stack.shrink(1);
         wire = found.get().id();
-        temperature = AmbientTable.at(level).value();
+        temperature = AmbientTable.at(level, worldPosition).value();
         setChanged();
         showWire();
         if (!level.isClientSide)

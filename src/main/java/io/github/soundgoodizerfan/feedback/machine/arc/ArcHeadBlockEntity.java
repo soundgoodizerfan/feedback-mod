@@ -139,7 +139,7 @@ public class ArcHeadBlockEntity extends ElectricNode implements HeatSource, Wear
         if (!(level instanceof ServerLevel server))
             return;
         HeatSource.radiate(this);
-        Tu ambient = AmbientTable.at(server);
+        Tu ambient = AmbientTable.at(server, worldPosition);
         float target = ambient.value() + (electrodeCeiling() - ambient.value()) * power;
         if (fitted() == 0)
             powered = false;

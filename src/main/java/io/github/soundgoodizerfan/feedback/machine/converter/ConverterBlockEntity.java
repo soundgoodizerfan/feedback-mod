@@ -150,7 +150,7 @@ public class ConverterBlockEntity extends ElectricNode implements ThermalBody, W
         }
         if (level.getGameTime() % ElectricMachineTuning.CONVERTER_SCAN_TICKS == 0)
             sinks = countSinks();
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         Heat.tick(this, ambient, ambient, false);
     }
 
