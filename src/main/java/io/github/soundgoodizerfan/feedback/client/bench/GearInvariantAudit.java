@@ -56,6 +56,7 @@ public final class GearInvariantAudit {
         armour(data, mats, out);
         armourCurve(out);
         armourParts(data, mats, out);
+        bows(data, mats, out);
         for (int m = 0; m <= 200; m += 4)
             out.add("SLOW " + m + " " + WornLoad.slow((float) m));
         guns(data, mats, out);
@@ -208,6 +209,38 @@ public final class GearInvariantAudit {
                 continue;
             bake(base.get().with(socketName, List.of(fill)), data, mats)
                     .ifPresent(f -> out.add("ADDON " + tag + " " + l.id().getPath() + " armour=" + f.get(Fig.ARMOUR)));
+        }
+    }
+
+    /** {@code BOWDEFAULT velocity=} of the bow as the panel draws it, {@code BOW limbs|string <material> strength mass velocity draw} per material. */
+    private static void bows(GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
+        ResourceLocation id = id("bow");
+        GearType type = data.types().get(id);
+        Optional<GearBuild> base = type == null ? Optional.empty() : PanelAudit.draw(id, type, Map.of(), data, mats);
+        if (base.isEmpty()) {
+            out.add("ERROR no bow to sweep");
+            return;
+        }
+        bake(base.get(), data, mats).ifPresent(f -> out.add("BOWDEFAULT velocity=" + f.get(Fig.VELOCITY) + " draw=" + f.get(Fig.DRAW)));
+        // limbs are swept with a string strong enough never to cap them; strings with the default limbs
+        GearBuild strongString = base.get();
+        GearType.Socket stringSocket = type.sockets().get("string");
+        PartBenchShaping.Option stringShape = ToolDesigns.shaped(stringSocket) ? ToolDesigns.standard(stringSocket, data.types()) : null;
+        Material.Located strong = ToolDesigns.located(stringSocket, stringShape, id("aramid"), mats).orElse(null);
+        if (strong != null)
+            strongString = base.get().with("string", List.of(ToolDesigns.part("string", stringSocket, strong, stringShape, 1)));
+        for (String socketName : new String[] {"limbs", "string"}) {
+            GearBuild frame = socketName.equals("limbs") ? strongString : base.get();
+            GearType.Socket socket = type.sockets().get(socketName);
+            PartBenchShaping.Option shape = ToolDesigns.shaped(socket) ? ToolDesigns.standard(socket, data.types()) : null;
+            for (Material.Located l : ToolDesigns.materials(type, socketName, shape, mats)) {
+                GearBuild.Fill fill = ToolDesigns.part(socketName, socket, l, shape, 1);
+                if (fill == null)
+                    continue;
+                bake(frame.with(socketName, List.of(fill)), data, mats).ifPresent(f -> out.add("BOW " + socketName + " " + l.id().getPath()
+                        + " strength=" + io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.strength(l.material()) + " mass=" + f.get(Fig.MASS)
+                        + " velocity=" + f.get(Fig.VELOCITY) + " draw=" + f.get(Fig.DRAW)));
+            }
         }
     }
 

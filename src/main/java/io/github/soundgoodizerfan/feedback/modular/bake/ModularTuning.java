@@ -482,13 +482,15 @@ public final class ModularTuning {
     /** A string holds this many times its own strength before it is the limit; limbs beyond that strain it. */
     public static final float STRING_SHARE = 2f;
     /** The draw strength vanilla's bow is, and the ticks it takes. */
-    public static final float DRAW_REFERENCE_STRENGTH = 3f;
+    public static final float DRAW_REFERENCE_STRENGTH = 2f;
+    /** Placeholder [OPEN]. A limb that is heavier than a plain wood one moves more of itself with the string: speed falls as {@code sqrt((1 + share) / (1 + share x mass / ref))}. */
+    public static final float LIMB_MASS_SHARE = 0.1f, LIMB_REF_MU = 0.13f;
     public static final float DRAW_REFERENCE_TICKS = 20f;
     public static final float DRAW_MIN_TICKS = 14f;
     public static final float DRAW_MAX_TICKS = 60f;
     public static final float VELOCITY_EXPONENT = 0.4f;
     public static final float VELOCITY_MIN = 0.6f;
-    public static final float VELOCITY_MAX = 1.9f;
+    public static final float VELOCITY_MAX = 3f;
 
     // --- armour -------------------------------------------------------------------------------
 
