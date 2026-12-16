@@ -139,9 +139,9 @@ With Legendary Survival Overhaul installed, worn armor also insulates the body (
 
 - **Protection depends on how hard and strong the plate is.** Iron gives what it does in vanilla: six points in a chestplate. Diamond and netherite give more; **gold and leather give much less**, because they're soft. A plate better than iron gives less and less extra, up to a ceiling.
 - **Chain covers less than plate** (three quarters as much).
-- **Armor toughness** only comes from the very best plate (diamond, netherite).
+- **Armor toughness** comes from plate that is both strong and tough: a steel set gives a lot, and hardened steel, tempered steel and netherite give more. Diamond gives little, because it is hard but brittle; gold and copper give none. A piece gives at most 5.
 - **Dense metal resists being pushed.** Heavy metals like gold and netherite give knockback resistance.
-- **Weight slows you.** Armor and every [accessory](Accessories.md) you wear add up to one worn load. The first 16 Mu are free; each Mu beyond that takes 0.4% off your walking speed, up to 40%. A wrought iron set costs about 3%, a gold set about 17%. A piece's tooltip shows its **Slow**, the share its weight adds to the load.
+- **Weight slows you.** Armor and every [accessory](Accessories.md) you wear add up to one worn load. The first 16 Mu are free; each Mu beyond that takes 0.4% off your walking speed, up to 40%. A wrought iron set costs about 3%, a gold set about 17%. A piece's tooltip shows its **Slow**, the share its weight adds to the load. Vanilla armor weighs by its material and counts toward the load the same way; a vanilla diamond set is about 10.5 Mu.
 
 [Fittings](#fittings) and [studs](#studs) show on the piece, each in the color of its own material:
 
