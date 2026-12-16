@@ -71,8 +71,15 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
         super(FBlockEntities.PULLEY.get(), pos, state);
     }
 
-    public int getRadius() {
-        return getBlockState().getBlock() instanceof PulleyBlock pulley ? pulley.getRadius() : 1;
+    /** The radius in block pulley units: a pulley voxel's is a quarter of its block's. */
+    public float getRadius() {
+        float full = getBlockState().getBlock() instanceof PulleyBlock pulley ? pulley.getRadius() : 1;
+        return inVoxel() ? full / io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.N : full;
+    }
+
+    /** Whether this pulley is a voxel of a finespace cell (the cell draws its belt, not this pulley's renderer). */
+    public boolean isFine() {
+        return inVoxel();
     }
 
     @Nullable
@@ -80,19 +87,32 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
         return belt;
     }
 
-    private PortAddress address() {
-        return PortAddress.block(worldPosition);
+    /** Where this pulley is: its block, or its voxel of the cell that hosts it. */
+    public PortAddress address() {
+        return rotationPort().address();
     }
 
-    /** This pulley's partner block moved to {@code pos} (a Lift carried it): the belt keeps it. */
-    public void followedTo(BlockPos pos) {
-        belt = new PortAddress(pos, belt == null ? PortAddress.WHOLE : belt.voxel());
+    /** The pulley at {@code at}, a pulley block or the pulley hosted in a cell's voxel; null if there is none (or that chunk is not loaded). */
+    @Nullable
+    public static PulleyBlockEntity at(net.minecraft.world.level.Level level, PortAddress at) {
+        if (!level.isLoaded(at.pos()))
+            return null;
+        BlockEntity be = level.getBlockEntity(at.pos());
+        if (at.isVoxel())
+            return be instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell
+                    && cell.hosted(at.voxel()) instanceof PulleyBlockEntity pulley ? pulley : null;
+        return be instanceof PulleyBlockEntity pulley ? pulley : null;
+    }
+
+    /** The partner pulley moved (a Lift carried it): the belt keeps it at {@code to}. */
+    public void followedTo(PortAddress to) {
+        belt = to;
         sync();
     }
 
     /**
-     * Blocks moved ({@code moves}, old to new; this pulley among them, now at its position): the partner's address follows if it moved too,
-     * and a partner that did not is told this pulley's new one.
+     * Blocks moved ({@code moves}, old to new; this pulley or its cell among them, now at its position): the partner's address follows if
+     * it moved too, and a partner that did not is told this pulley's new one.
      */
     public void retarget(java.util.Map<BlockPos, BlockPos> moves) {
         if (belt == null || level == null)
@@ -100,45 +120,31 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
         BlockPos moved = moves.get(belt.pos());
         if (moved != null) {
             belt = new PortAddress(moved, belt.voxel());
-        } else if (level.isLoaded(belt.pos())) {
-            if (belt.isVoxel() && level.getBlockEntity(belt.pos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell)
-                cell.farMovedTo(belt.voxel(), worldPosition);
-            else if (level.getBlockEntity(belt.pos()) instanceof PulleyBlockEntity other)
-                other.followedTo(worldPosition);
+        } else {
+            PulleyBlockEntity other = at(level, belt);
+            if (other != null)
+                other.followedTo(address());
         }
         sync();
     }
 
-    /** Links this pulley to pulley voxel {@code index} of {@code cell}, symmetrically, dropping either one's previous belt. */
-    public boolean linkMicro(io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell, int index) {
-        if (level == null || cell.getLevel() != level || cell.get(index) == null
-                || !(cell.get(index).getBlock() instanceof PulleyBlock))
-            return false;
-        var sub = dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.getContaining(level, cell.getBlockPos());
-        net.minecraft.world.phys.Vec3 there = net.minecraft.world.phys.Vec3.atCenterOf(cell.getBlockPos());
-        if (sub != null)
-            there = sub.logicalPose().transformPosition(there);
-        net.minecraft.world.phys.Vec3 here = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
-        var own = dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.getContaining(level, worldPosition);
-        if (own != null)
-            here = own.logicalPose().transformPosition(here);
-        if (there.distanceTo(here) > FTuning.BELT_MAX_LENGTH)
-            return false;
-        unlinkBelt();
-        cell.unlinkBelt(index);
-        belt = new PortAddress(cell.getBlockPos(), index);
-        cell.setBelt(index, address());
-        sync();
-        return true;
+    /** Where this pulley is in the world: its block's centre, through the body it rides in. */
+    private net.minecraft.world.phys.Vec3 centre() {
+        net.minecraft.world.phys.Vec3 at = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
+        var sub = dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.getContaining(level, worldPosition);
+        return sub == null ? at : sub.logicalPose().transformPosition(at);
     }
 
     /**
-     * Links this pulley to {@code other}, symmetrically, dropping either one's previous belt.
-     * Refuses itself, and anything further than {@link FTuning#BELT_MAX_LENGTH}.
+     * Links this pulley to {@code other}, a block or a voxel alike, symmetrically, dropping either one's previous belt. Refuses itself, anything
+     * further than {@link FTuning#BELT_MAX_LENGTH}, and two voxels that are not of one body (the Lift moves both or neither).
      */
     public boolean linkBelt(PulleyBlockEntity other) {
-        if (other == this || level == null || other.level != level
-                || !worldPosition.closerThan(other.worldPosition, FTuning.BELT_MAX_LENGTH))
+        if (other == this || level == null || other.level != level || address().equals(other.address())
+                || centre().distanceTo(other.centre()) > FTuning.BELT_MAX_LENGTH)
+            return false;
+        if (inVoxel() && other.inVoxel() && dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.getContaining(level, worldPosition)
+                != dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.getContaining(level, other.worldPosition))
             return false;
         unlinkBelt();
         other.unlinkBelt();
@@ -153,18 +159,8 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
     public void unlinkBelt() {
         if (belt == null || level == null)
             return;
-        if (belt.isVoxel()) {
-            if (level.isLoaded(belt.pos()) && level.getBlockEntity(belt.pos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell) {
-                var far = cell.belt(belt.voxel());
-                if (far != null && far.equals(address()))
-                    cell.unlinkBelt(belt.voxel());
-            }
-            belt = null;
-            sync();
-            return;
-        }
-        if (level.isLoaded(belt.pos()) && level.getBlockEntity(belt.pos()) instanceof PulleyBlockEntity partner
-                && address().equals(partner.belt)) {
+        PulleyBlockEntity partner = at(level, belt);
+        if (partner != null && address().equals(partner.belt)) {
             partner.belt = null;
             partner.sync();
         }
@@ -174,12 +170,12 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
 
     @Override
     public Drag getDragSuPerRpm() {
-        return MachineTuning.PULLEY_DRAG_SU_PER_RPM;
+        return fitDrag(MachineTuning.PULLEY_DRAG_SU_PER_RPM);
     }
 
     @Override
     public Inertia getInertia() {
-        return MachineTuning.PULLEY_INERTIA;
+        return fitInertia(MachineTuning.PULLEY_INERTIA);
     }
 
     @Override
@@ -205,31 +201,16 @@ public class PulleyBlockEntity extends RotationNode implements Wearing, io.githu
         // An unloaded partner is not a missing one: keep the belt, just do nothing this tick.
         if (!level.isLoaded(belt.pos()))
             return;
-        RotationNetwork theirs;
-        float partnerRpm, partnerRadius, partnerRatio;
-        if (belt.isVoxel()) {
-            // The other end is a pulley voxel: a quarter the size, so its radius counts a quarter.
-            if (!(level.getBlockEntity(belt.pos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell)
-                    || cell.rotor(belt.voxel()) == null || !(cell.get(belt.voxel()).getBlock() instanceof PulleyBlock pb)) {
-                belt = null;
-                sync();
-                return;
-            }
-            var rotor = cell.rotor(belt.voxel());
-            theirs = rotor.getNetwork();
-            partnerRpm = rotor.getRpm().value();
-            partnerRatio = rotor.getRatio();
-            partnerRadius = pb.getRadius() / (float) io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.N;
-        } else if (level.getBlockEntity(belt.pos()) instanceof PulleyBlockEntity partner) {
-            theirs = partner.getNetwork();
-            partnerRpm = partner.getRpm().value();
-            partnerRatio = partner.getRatio();
-            partnerRadius = partner.getRadius();
-        } else {
+        PulleyBlockEntity partner = at(level, belt);
+        if (partner == null) {
             belt = null;
             sync();
             return;
         }
+        RotationNetwork theirs = partner.getNetwork();
+        float partnerRpm = partner.getRpm().value();
+        float partnerRatio = partner.getRatio();
+        float partnerRadius = partner.getRadius();
 
         RotationNetwork own = getNetwork();
         if (own == null || theirs == null || own == theirs || getRatio() == 0)
