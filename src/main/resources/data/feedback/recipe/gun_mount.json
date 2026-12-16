@@ -3,7 +3,7 @@
   "key": {
     "S": { "item": "feedback:steel_plate" },
     "E": { "tag": "feedback:circuits" },
-    "P": { "item": "feedback:slider_spring" },
+    "P": { "type": "feedback:material", "form": "coil_spring" },
     "W": { "item": "feedback:copper_wire" }
   },
   "pattern": [ "SES", "PSP", " W " ],

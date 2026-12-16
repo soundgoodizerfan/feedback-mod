@@ -13,7 +13,7 @@
               "source": "block_entity",
               "include": [
                 "feedback:engine_design",
-                "feedback:modular_design",
+                "feedback:gear_build",
                 "feedback:plug_wear",
                 "feedback:heat_cycle"
               ]

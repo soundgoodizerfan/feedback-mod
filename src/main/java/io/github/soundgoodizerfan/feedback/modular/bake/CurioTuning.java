@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
 /**
- * Every figure of the modular curios ({@link CurioBake}). The shared quality curve and the parry, roll
+ * Every figure of the modular curios ({@code modular/schema/GearCurio}). The shared quality curve and the parry, roll
  * and mass numbers are {@code combat/gear/GearTuning}'s. All placeholder until played.
  */
 public final class CurioTuning {

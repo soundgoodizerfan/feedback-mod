@@ -1721,11 +1721,6 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return Component.translatable("prep.feedback." + (mode == PrepWork.SHAKE ? "shake" : mode == PrepWork.PLACE ? "place" : "pour") + "." + PrepWork.pourClass(strength));
     }
 
-    /** "Light pour": a pour strength in words. Shared with the food's tooltip. */
-    public static net.minecraft.network.chat.MutableComponent pourName(float strength) {
-        return Component.translatable("prep.feedback.pour." + PrepWork.pourClass(strength));
-    }
-
     // --- forging, from the screen --------------------------------------------------------------
 
     /**

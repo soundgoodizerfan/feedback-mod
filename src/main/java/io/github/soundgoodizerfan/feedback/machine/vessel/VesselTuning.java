@@ -86,9 +86,8 @@ public final class VesselTuning {
      * Invented. Capacity of the internal tank every crucible and thermal vessel gets once a
      * {@code ThermalProcess} can melt something into a fluid, in mB.
      * <p>
-     * Not yet a unit (§17's {@code mB} has no {@code core/unit} type -- see TODO's own open item
-     * on retyping the datapack records), so this stays a plain int the same way {@code Fuel}'s
-     * duration does.
+     * A plain int, like the datapack records' volumes it is compared with; {@code core/unit/Mb} wraps it where
+     * a typed volume is passed on.
      */
     public static final int VESSEL_TANK_CAPACITY_MB = 1296;
 

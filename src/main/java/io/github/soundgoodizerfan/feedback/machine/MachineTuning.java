@@ -76,8 +76,8 @@ public final class MachineTuning {
     public static final Drag SHAFT_DRAG_SU_PER_RPM = new Drag(0.1f);
 
     /**
-     * Invented. A bearing is a bushed, greased Shaft variant -- `TODO.md`'s own "obvious first
-     * physical upgrade" and nothing more than that: same block shape and role as a Shaft, lower
+     * Invented. A bearing is a bushed, greased Shaft variant -- the obvious first
+     * physical upgrade and nothing more than that: same block shape and role as a Shaft, lower
      * drag. Philosophy 5: point at the bearing, not a percentage -- so this is a second block and
      * a second constant, not a shaft-wide multiplier that would apply everywhere at once and
      * remove the reason to place one over the other.

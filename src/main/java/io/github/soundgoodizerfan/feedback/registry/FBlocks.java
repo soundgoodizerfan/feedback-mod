@@ -89,7 +89,7 @@ public class FBlocks {
                     .noOcclusion()));
 
     /**
-     * `TODO.md`'s "obvious first physical upgrade" -- a bushed, greased Shaft with a lower Su
+     * The obvious first physical upgrade -- a bushed, greased Shaft with a lower Su
      * loss constant. Same block class as {@link #SHAFT}, per {@code CogBlock}'s own precedent for
      * a family that differs only in the figures stamped on it.
      */

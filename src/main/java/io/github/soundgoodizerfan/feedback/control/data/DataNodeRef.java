@@ -24,8 +24,7 @@ import org.jetbrains.annotations.Nullable;
  * <p>
  * MrCrayfish's Furniture Mod: Refurbished (MIT) keys its electricity nodes by {@code BlockPos}
  * alone -- one node per block entity. Feedback widens that by one field because a fitting is
- * sided and a holder can carry several at once (up to six sensor fittings on one crucible); see
- * {@code TODO.md} for what else was and wasn't taken from that read.
+ * sided and a holder can carry several at once (up to six sensor fittings on one crucible).
  */
 public record DataNodeRef(BlockPos pos, @Nullable Direction side, int voxel) implements Comparable<DataNodeRef> {
 

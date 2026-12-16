@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "feedback:ground_hardened_high_speed_steel",
-      "required": false
-    }
+    "feedback:hardened_high_speed_steel_ground_ingot"
   ]
 }

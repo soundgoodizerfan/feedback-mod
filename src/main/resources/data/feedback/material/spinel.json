@@ -26,9 +26,6 @@
   "separation": {
     "reflectivity": 0.75
   },
-  "forms": {
-    "raw": "feedback:spinel"
-  },
   "exclude": [
     "ingot",
     "crushed",

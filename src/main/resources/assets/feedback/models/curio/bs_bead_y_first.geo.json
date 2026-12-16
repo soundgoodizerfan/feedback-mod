@@ -3,7 +3,7 @@
  "minecraft:geometry": [
   {
    "description": {
-    "identifier": "geometry.feedback.bs_bead_W_first",
+    "identifier": "geometry.feedback.bs_bead_y_first",
     "texture_width": 64,
     "texture_height": 32
    },
@@ -18,9 +18,9 @@
      "cubes": [
       {
        "origin": [
-        5.4,
+        7.85,
         12.75,
-        -3.0999999999999996
+        -1.55
        ],
        "size": [
         1.2,
@@ -28,8 +28,8 @@
         1.2
        ],
        "uv": [
-        60,
-        0
+        12,
+        6
        ],
        "texels": [
         1,

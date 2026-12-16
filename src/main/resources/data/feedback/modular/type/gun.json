@@ -384,15 +384,15 @@
         ]
       },
       "addons": {
-        "i": [
+        "stock": [
           "brace_kick",
           "brace_spread"
         ],
-        "I": [
+        "bipod": [
           "brace_kick",
           "brace_spread"
         ],
-        "S": [
+        "sight": [
           "gun.aim",
           "axis.zoom"
         ]

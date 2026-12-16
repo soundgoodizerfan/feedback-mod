@@ -38,7 +38,7 @@ public class MixtureTable extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
         List<Mixture> loaded = new ArrayList<>();
-        json.forEach((id, element) -> Mixture.CODEC.parse(JsonOps.INSTANCE, element)
+        io.github.soundgoodizerfan.feedback.core.LoadConditions.filter(json).forEach((id, element) -> Mixture.CODEC.parse(JsonOps.INSTANCE, element)
                 .resultOrPartial(error -> Feedback.LOGGER.error("Bad mixture row {}: {}", id, error))
                 .ifPresent(loaded::add));
         entries = List.copyOf(loaded);

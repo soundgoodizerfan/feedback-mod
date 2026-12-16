@@ -170,11 +170,13 @@ public class GearData extends SimpleJsonResourceReloadListener {
         if (!materials.isEmpty())
             io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly.auditGear(this, materials).forEach(problem -> Feedback.LOGGER.error("Modular types: {}", problem));
         // the Blueprint Table's part list shows this line on hover; a socket without one shows nothing
+        // only a client's language holds the mod's lang file: a dedicated server's has vanilla's alone and would flag every socket
         var lang = net.minecraft.locale.Language.getInstance();
-        all.forEach((id, type) -> type.sockets().keySet().forEach(socket -> {
-            if (!lang.has("modular.feedback.role." + socket + ".tip"))
-                Feedback.LOGGER.warn("Modular type {}: socket '{}' has no modular.feedback.role.{}.tip description", id, socket, socket);
-        }));
+        if (!net.neoforged.fml.loading.FMLEnvironment.dist.isDedicatedServer())
+            all.forEach((id, type) -> type.sockets().keySet().forEach(socket -> {
+                if (!lang.has("modular.feedback.role." + socket + ".tip"))
+                    Feedback.LOGGER.warn("Modular type {}: socket '{}' has no modular.feedback.role.{}.tip description", id, socket, socket);
+            }));
         Feedback.LOGGER.info("Loaded the new modular model: {} types, {} dishes, {} parts, {} quantities", types.size(), dishes.size(), parts.size(), quantities.size());
     }
 

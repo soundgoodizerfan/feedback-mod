@@ -3,7 +3,7 @@
  "minecraft:geometry": [
   {
    "description": {
-    "identifier": "geometry.feedback.bs_bead_Y_second",
+    "identifier": "geometry.feedback.bs_bead_y_second",
     "texture_width": 64,
     "texture_height": 32
    },

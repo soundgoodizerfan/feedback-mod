@@ -36,4 +36,4 @@ feedback:electric_programmer
 
 ## Computer
 
-The [Computer](Computer.md) combines an Electric Controller and an Electric Programmer with a Terminal and a graphical desktop.
+The [Computer](Computer.md) combines an Electric Controller and an Electric Programmer with a Terminal; the graphical desktop comes on a researched blob disk.

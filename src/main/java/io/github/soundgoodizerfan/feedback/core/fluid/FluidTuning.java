@@ -19,8 +19,8 @@ public final class FluidTuning {
      * MachineAirHandler#addAir} (GPL-3.0, this project's own licence). Below it: perfectly safe,
      * however long it sits there. This is the hard gate that gives {@code
      * feedback_philosophy.md} §14's named GregTech-boiler-explosion precedent something to
-     * actually happen to, closing the "exploding boiler" open item in {@code TODO.md} §5a for
-     * Feedback's own equipment in general rather than for the Boiler specifically.
+     * actually happen to, for Feedback's own pressure equipment in
+     * general rather than for the Boiler specifically.
      */
     public static final Pu PRESSURE_VESSEL_DANGER_PU = new Pu(5f);
 

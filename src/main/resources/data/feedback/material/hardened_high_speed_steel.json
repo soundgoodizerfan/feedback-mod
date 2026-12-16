@@ -17,8 +17,6 @@
     "hardenable": null
   },
   "forms": {
-    "ingot": "feedback:hardened_high_speed_steel",
-    "ground_ingot": "feedback:ground_hardened_high_speed_steel",
     "swarf": "feedback:high_speed_steel_swarf"
   },
   "exclude": [

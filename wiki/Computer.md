@@ -18,7 +18,7 @@ Its drive bays and editor take the Floppy Disk, and the USB Drive once a USB Por
 
 Right-click it to open the **Terminal**: a full-screen display made only of characters, running the [stash](Stash.md) shell. Without the Desktop installed it has no windows, icons or wallpaper. The phosphor color and screen effects are set with `set` (see [Stash](Stash.md#screen-settings)) and are the same for everyone who opens this Computer.
 
-The Terminal has no inventory slots. The drive bays appear as `/mnt/a` to `/mnt/d`, and the internal disk is the root (see [Internal disk](#internal-disk)). `monitor`, `links`, `eject`, `install`, `print`, `erase` and `set` do there what the desktop's windows do. `edit file` opens the file in **zepto**, a text editor in the style of nano:
+The Terminal has no inventory slots. The drive bays appear as `/mnt/a` to `/mnt/d`, and the internal disk is the root (see [Internal disk](#internal-disk)). `monitor`, `links`, `eject`, `install`, `print`, `erase` and `set` do there what the desktop's windows do. `edit file` opens the file in the editor the Computer has: **zepto**, a text editor in the style of nano, or the [Viz or Edmac editor](Stash.md#editor-disks-viz-and-edmac) when that blob disk is installed. `zepto file` always opens zepto:
 
 - **Ctrl+O** writes the file, **Ctrl+X** exits (it asks first when something is unwritten).
 - **Ctrl+K** cuts the line and **Ctrl+U** pastes it.
@@ -43,7 +43,7 @@ The graphical desktop (windows, drive icons, wallpaper and every blob below) com
 
 Blobs that come on a disk are dormant without the Desktop.
 
-The desktop has no inventory slots. Down the left are icons for **drive bays A: to D:** and **INT**, the internal disk (see [Internal disk](#internal-disk)); each drive icon shows what its medium holds. Click an icon to open its **Drive** window, which shows a memory bar for the medium. Right-click a drive icon for its menu.
+The desktop has no inventory slots. Down the left are icons for **drive bays A: to D:** and **INT**, the internal disk (see [Internal disk](#internal-disk)); each drive icon shows what its medium holds. Click an empty bay or a blob disk's icon to open its **Drive** window, which shows a memory bar for the medium. Click a bay holding a program medium to open Files at that bay (`/mnt/a` to `/mnt/d`), or **INT** to open Files at the root. Right-click a drive icon for its menu; the menu of **INT** has **Open**.
 
 The Drive window offers:
 
@@ -119,8 +119,7 @@ A Computer with power shows sensors linked straight to it (made with the [Data C
 - **Links**: the blocks linked to the Computer, with their names, positions and link colors. Click a name, type a new one and press Enter to rename the link; a program reaches the block by that name.
 - **Diagram**: the [Contraption Diagram](Instruments.md#contraption-diagram) of the vehicle a Flight Sensor is on, for any Flight Sensor mounted on the Computer or joined to it by a [Data Connector](Data_Connector.md). It needs no input of a program. **Next sensor** steps between those sensors; the angle, merge and assembly controls are the same as on the sensor's own screen.
 - **Terminal**: a log of what the Computer did, newest at the bottom: programs started and stopped, things its program switched on and off, switches you flipped over an endernet pair (*flipped over the pair*), power lost and back, media ejected, edited or copied, and media it refused. Below the log is a prompt that runs [stash](Stash.md), a shell for the internal disk, the media and the linked devices.
-- **Files**: in the Menu. Browses the Terminal's filesystem from `/`: the internal disk's files and folders, the drive bays under `/mnt` and linked devices under `/dev`. Click a row to pick it, double-click to open a folder, run a program or edit a text. **Up** goes to the parent folder; the buttons are **Open**, **Run**, **Edit** and **Delete** (it asks first). Right-click a row for **Copy** or **Move**, then right-click in the folder you want and pick **Paste here**. Drag a row onto a folder row to move it there. A drive icon on the wallpaper opens Files at that bay; an empty bay or a blob disk opens its Drive window.
-- **Internal disk**: opened from the **INT** icon. See [Internal disk](#internal-disk).
+- **Files**: in the Menu. Browses the Terminal's filesystem from `/`: the internal disk's files and folders, the drive bays under `/mnt` and linked devices under `/dev`. Click a row to pick it, double-click to open a folder, run a program or edit a text. **Up** goes to the parent folder; the buttons are **Open**, **Run**, **Edit** and **Delete** (it asks first). Right-click a row for **Copy** or **Move**, then right-click in the folder you want and pick **Paste here**. Drag a row onto a folder row to move it there. A drive icon on the wallpaper holding a program medium opens Files at that bay, and **INT** opens Files at the root; an empty bay or a blob disk opens its Drive window.
 - **Settings**: see below.
 
 ### Disk blobs
@@ -147,9 +146,9 @@ The four arcade discs (Arcade, Cabinet, Puzzle Hall and Card Table) each add the
 
 ## Internal disk
 
-Every Computer has an internal disk of **16 files**, each at most **16 KiB**. The files stay with the Computer: break it and place the dropped item again and the files are there; a copy of the Computer gets a copy of the files.
+Every Computer has an internal disk of **16 files**, each at most **16 KiB**. It also holds up to 16 folders, which use no file slot, with 16 entries in each folder and folders nested up to 6 levels deep. The **INT** icon opens it in Files. The files stay with the Computer: break it and place the dropped item again and the files are there; a copy of the Computer gets a copy of the files.
 
-The Internal disk window lists the files, each with a **Run**, **Edit** and **Delete** button. **Edit** opens the program in an Editor window, and closing the Editor saves it back. A right-click menu offers **Copy to** and **Move to** a drive, which needs a blank Floppy Disk (or USB Drive, with a USB Port fitted) alone in that bay. Saving a blob disk to the internal disk installs the blob and leaves the disk blank, and a blob can only be moved back onto a blank disk. A program or blob disk goes onto the internal disk from its drive icon's menu (**Save to internal disk**, **Install on internal disk**). A blob installed on the internal disk runs with no disk in a bay. A program received over the network is kept on the internal disk when there is room.
+Files runs, edits, deletes, copies and moves the internal disk's files like any other folder. Copying or moving to a drive needs a blank Floppy Disk (or USB Drive, with a USB Port fitted) alone in that bay. Saving a blob disk to the internal disk installs the blob and leaves the disk blank, and a blob can only be moved back onto a blank disk. A program or blob disk goes onto the internal disk from its drive icon's menu (**Save to internal disk**, **Install on internal disk**). A blob installed on the internal disk runs with no disk in a bay. A program received over the network is kept on the internal disk when there is room.
 
 Media hold files and folders up to a capacity of 1 entry on a Punch Card, 4 on a USB Drive and 8 on a Floppy Disk; a file or a folder is one entry. The Drive window shows *x of y entries*, and the [stash](Stash.md#media) shell makes folders and files on a medium.
 

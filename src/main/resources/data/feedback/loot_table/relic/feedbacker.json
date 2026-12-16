@@ -17,23 +17,31 @@
             {
               "function": "minecraft:set_components",
               "components": {
-                "feedback:modular_design": {
+                "feedback:gear_build": {
                   "type": "feedback:bracer",
-                  "parts": [
-                    {
-                      "role": "S",
-                      "material": "feedback:feedbacker",
-                      "form": "ingot",
-                      "count": 3,
-                      "kind": "bracer_shell"
-                    },
-                    {
-                      "role": "T",
-                      "material": "feedback:leather",
-                      "form": "leather",
-                      "count": 1
-                    }
-                  ]
+                  "sockets": {
+                    "bracer_shell": [
+                      {
+                        "part": "feedback:bracer_shell",
+                      "variant": "cuff",
+                        "materials": {
+                          "main": "feedback:feedbacker"
+                        },
+                        "form": "ingot",
+                        "count": 3
+                      }
+                    ],
+                    "bracer_strap": [
+                      {
+                        "part": "feedback:bracer_strap",
+                        "materials": {
+                          "main": "feedback:leather"
+                        },
+                        "form": "leather",
+                        "count": 1
+                      }
+                    ]
+                  }
                 }
               }
             },
