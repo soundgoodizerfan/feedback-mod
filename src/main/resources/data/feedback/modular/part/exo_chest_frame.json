@@ -41,7 +41,6 @@
       "cells": 9,
       "params": {
         "pierce": 1.2,
-        "armour_mult": 1.25,
         "upgrades": 1
       },
       "carry": {
@@ -53,7 +52,6 @@
       "name": "exo_chest_tiered",
       "params": {
         "pierce": 1.4,
-        "armour_mult": 1.25,
         "upgrades": 2
       },
       "carry": {
@@ -91,7 +89,6 @@
       "cells": 10,
       "params": {
         "pierce": 1.6,
-        "armour_mult": 1.5,
         "upgrades": 3
       },
       "carry": {

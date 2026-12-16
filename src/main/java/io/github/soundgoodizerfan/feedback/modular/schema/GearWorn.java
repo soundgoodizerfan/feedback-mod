@@ -62,8 +62,8 @@ public final class GearWorn {
         float armourMax = GearBake.number(typeCarry, "armour_max", 0f);
         float share = ModularTuning.armourShare(comp);
         float canonical = (float) Math.ceil(pv.part().cells());
-        float cover = clamp(pv.cells() * pv.volumeScale() / Math.max(1f, canonical), 0f, ModularTuning.ARMOUR_COVER_MAX);
-        float points = armourMax * share * GearBake.formShare(plate.socket(), pv.fill().form()) * cover * pv.param("armour_mult", 1f);
+        float cover = Math.max(0f, pv.cells() * pv.volumeScale() / Math.max(1f, canonical));
+        float points = armourMax * share * GearBake.formShare(plate.socket(), pv.fill().form()) * cover;
         float upgrades = pv.param("upgrades", 1f);
         float total = 0, pierce = 0, toughAdd = 0, durGain = 0, groundGrip = 0, paneArea = 0, paneHold = 0;
         Placed view = null;
@@ -144,7 +144,8 @@ public final class GearWorn {
         boolean sealable = dome > 0f || view != null || !takesView;
         float window = 1f - paneArea * (1f - paneHold);
         points *= window;
-        f.put("pierce_resist", clamp(share * cover * window * pv.param("pierce", 1f) + pierce, 0f, ModularTuning.PIERCE_RESIST_MAX));
+        float pierceRaw = Math.max(0f, share * cover * window * pv.param("pierce", 1f) + pierce);
+        f.put("pierce_resist", pierceRaw / (pierceRaw + ModularTuning.PIERCE_RESIST_HALF));
         f.put("seal", sealable ? pv.param("seal", 0f) : 0f);
         f.put("reactor", pv.param("reactor", 0f));
         respire(f, placed, worn, table);
@@ -155,8 +156,8 @@ public final class GearWorn {
                 * Math.max(0f, (share - ModularTuning.TOUGHNESS_FROM_SHARE) / (1 - ModularTuning.TOUGHNESS_FROM_SHARE))
                 * (matTough / (matTough + ModularTuning.TOUGHNESS_HALF)) + toughAdd));
         // shortcut: a coat's grip on boots waits for the coat (stack data).
-        f.put("knockback_resistance", clamp((edge.density().muPerMb() - ModularTuning.KNOCKBACK_DENSITY_FLOOR) * ModularTuning.KNOCKBACK_PER_DENSITY
-                + groundGrip, 0f, ModularTuning.KNOCKBACK_MAX));
+        // planted weight: the piece's real mass (its material's density over its covered volume), saturating, so a heavy broad plate holds its ground and a thin gold one does not
+        f.put("knockback_resistance", clamp(ModularTuning.KNOCKBACK_MAX * total / (total + ModularTuning.KNOCKBACK_HALF_MU) + groundGrip, 0f, 1f));
         f.put("slow", GearTuning.LOAD_SLOW_PER_MU * total);
         return f;
     }
