@@ -274,7 +274,7 @@ public final class ToolDesigns {
      */
     public static GearBuild.Fill part(String socketName, GearType.Socket socket, Material.Located material, PartBenchShaping.Option shape, int count) {
         if (shape != null)
-            return new GearBuild.Fill(shape.partId(), shape.variant().name(), slots(shape.part(), material.id()), material.form(), shape.cells(), Map.of(), 1f, 0);
+            return new GearBuild.Fill(shape.partId(), shape.variant().name(), slots(shape.part(), material.id()), material.form(), 1, Map.of(), 1f, 0);
         for (Map.Entry<ResourceLocation, GearPart> p : stockOf(socket))
             if (FormShape.fitsAny(p.getValue().stockFills().get().forms(), material.form())) {
                 GearPart part = p.getValue();

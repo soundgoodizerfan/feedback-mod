@@ -16,6 +16,7 @@ import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -178,6 +179,12 @@ public final class GearInvariantAudit {
         if (width != null)
             for (float w : new float[] {width.min(), width.def(), width.max()})
                 bake(base.get().with("plate", List.of(plate.withAxis("width", w))), data, mats).ifPresent(g -> out.add("ARMWIDTH " + w + " " + figs(g, ARMPART)));
+        // the drawing the panel shows weighs the part's real mass: litres x cells x density, once
+        bake(base.get().with("plate", List.of(plate)), data, mats).ifPresent(g -> {
+            GearPart part = data.parts().get(plate.part());
+            float cells = part.variants().stream().filter(v -> v.name().equals(plate.variant())).findFirst().map(GearPart.Variant::cells).filter(c -> c > 0f).orElse(part.cells());
+            out.add("MASSCHK chestplate steel drawn=" + g.get(Fig.MASS) + " expect=" + part.litres() * cells * mats.get(id("steel")).density().muPerMb());
+        });
         addon(data, mats, "chestplate", "underlayer", "lining", out);
         for (String[] c : new String[][] {{"glove", "metacarpal", "glove"}, {"bracer", "bracer_shell", "bracer"}}) {
             ResourceLocation cid = id(c[0]);
@@ -307,27 +314,12 @@ public final class GearInvariantAudit {
         return b.toString().trim();
     }
 
-    /**
-     * The bake of {@code d} as one built item: {@code ToolDesigns.part} draws a shaped part with its stock cell count as the fill's count (the size the
-     * Blueprint panel's ranged sockets read back), and the volume multiplies cells by count, so a drawing weighs a part cells-fold over; a part item the
-     * Engineering Table assembles has count 1. The figures dumped are of the built item.
-     */
+    /** The bake of {@code d} exactly as the Blueprint panel draws it: a drawn part must weigh what its built item does ({@code MASSCHK}). */
     private static Optional<ModularFigures> bake(GearBuild d, GearData data, Map<ResourceLocation, Material> mats) {
-        GearType type = data.types().get(d.type());
-        Map<String, List<GearBuild.Fill>> sockets = new LinkedHashMap<>();
-        d.sockets().forEach((name, fills) -> {
-            GearType.Socket socket = type == null ? null : type.sockets().get(name);
-            sockets.put(name, socket != null && ToolDesigns.shaped(socket) ? fills.stream().map(f -> withCount(f, 1)).toList() : fills);
-        });
         try {
-            return BenchUses.bake(new GearBuild(d.type(), sockets, d.edge(), d.colour(), d.fine()), data, mats, true);
+            return BenchUses.bake(d, data, mats, true);
         } catch (RuntimeException e) {
             return Optional.empty();
         }
-    }
-
-    private static GearBuild.Fill withCount(GearBuild.Fill was, int count) {
-        return new GearBuild.Fill(was.part(), was.variant(), was.materials(), was.form(), count, was.axes(),
-                was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held());
     }
 }
