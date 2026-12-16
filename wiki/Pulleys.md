@@ -30,9 +30,11 @@ A belt **wears** only while slipping. A worn belt carries less and slips sooner,
 
 ## Pulleys in finespace
 
-Both pulley items can be placed as voxels of [finespace](Finespace.md). Use the **Belt** on one pulley voxel and then on another: *"Pulley selected,"* then *"Belt fitted."* Two voxels belt together when they are up to **16 blocks** apart. The belt is drawn as two dark lines. It slips and wears the same way as a full-size belt. A [Lift](Vehicles.md#the-lift) carries its belts along.
+Both pulley items can be placed as voxels of [finespace](Finespace.md). A pulley voxel runs as the full-size pulley at a quarter of the size, and mining it returns its mote.
 
-A pulley in finespace can also be belted to a full-size pulley block: select one, then the other. The belt is drawn through the world. A pulley in finespace counts a quarter of the block pulley's radius, so it turns faster than the block pulley it is belted to.
+Any pulley belts to any other: block to block, block to voxel in either click order, and voxel to voxel in one cell or across cells. Use the **Belt** on one pulley and then on another. Two voxels belt together only when they belong to one build, and the belt is drawn as two dark lines. A voxel pulley counts a quarter of the block pulley's radius, so it turns faster than the block pulley it is belted to. A [Lift](Vehicles.md#the-lift) carries its belts along.
+
+A belt slips and wears the same way at either end, and the wear shows in the pulley's condition. Breaking one pulley frees the other.
 
 ## Limitations
 
