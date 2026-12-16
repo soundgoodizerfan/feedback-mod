@@ -271,7 +271,7 @@ public class RotationGameTests {
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void gearingReferredTorqueKeepsPower(GameTestHelper helper) {
         float press = io.github.soundgoodizerfan.feedback.machine.MachineTuning.DRILL_PRESS_LOAD_SU.value();
-        BlockPos down = new BlockPos(0, 2, 0), up = new BlockPos(0, 2, 6);
+        BlockPos down = new BlockPos(0, 2, 0), up = new BlockPos(0, 6, 0);
         HandCrankBlockEntity crankDown = crankRun(helper, down, 0);
         helper.setBlock(down.east(), alongX(FBlocks.SMALL_COG.get()));
         helper.setBlock(down.east().above().south(), alongX(FBlocks.LARGE_COG.get()));
