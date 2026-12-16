@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 /**
  * One vanilla-style bucket ({@code <fluid>_bucket}) for every liquid this mod registers, made when the item registry fills:
  * fluids register before items, so the fluid registry is complete by then and a new fluid gets its bucket with no further change.
- * Gases (a negative density rises) and the potion fluid (its potion rides on the stack, which a bucket cannot carry) get none.
+ * Gases (declared, {@link FluidPhase#GAS}) and the potion fluid (its potion rides on the stack, which a bucket cannot carry) get none.
  */
 public final class FluidBuckets {
 
@@ -39,7 +39,7 @@ public final class FluidBuckets {
             for (Fluid fluid : BuiltInRegistries.FLUID) {
                 var key = BuiltInRegistries.FLUID.getKey(fluid);
                 if (!key.getNamespace().equals(Feedback.MOD_ID) || !fluid.defaultFluidState().isSource()
-                        || FFluidTypes.isGas(key.getPath()) || key.getPath().equals("potion"))
+                        || io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(fluid) || key.getPath().equals("potion"))
                     continue;
                 Item bucket = new FluidBucketItem(fluid, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
                 helper.register(key.withSuffix("_bucket"), bucket);

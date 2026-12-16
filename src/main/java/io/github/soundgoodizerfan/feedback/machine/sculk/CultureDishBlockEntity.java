@@ -214,9 +214,9 @@ public class CultureDishBlockEntity extends SculkNodeBlockEntity {
             if (neighbour == null)
                 continue;
             FluidStack offered = neighbour.drain(Math.max(1, (int) space), IFluidHandler.FluidAction.SIMULATE);
-            if (offered.isEmpty() || !FluidNetwork.isGas(offered))
+            if (offered.isEmpty() || !io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(offered))
                 continue;
-            var m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(offered.getFluid()));
+            var m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(offered.getFluid());
             float share = m == null ? 0f : m.combustion().map(c -> c.oxygenFraction()).orElse(0f);
             if (share <= 0f)
                 continue;

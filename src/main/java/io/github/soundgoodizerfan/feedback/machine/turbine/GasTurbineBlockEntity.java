@@ -52,7 +52,7 @@ public class GasTurbineBlockEntity extends RotationNode implements HeatedTanks {
     }
 
     private static float flameOf(FluidStack stack) {
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(stack.getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(stack.getFluid());
         return m == null || m.combustion().isEmpty() ? 0f : m.combustion().get().flameTemperature().map(t -> t.value()).orElse(0f);
     }
 

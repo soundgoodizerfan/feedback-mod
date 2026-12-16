@@ -54,13 +54,13 @@ public class TubeNetwork {
     }
 
     public Pu pressure() {
-        return new Pu(ledger.isEmpty() || !FluidNetwork.isGas(ledger.getFluid()) ? 0f
+        return new Pu(ledger.isEmpty() || !io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(ledger.getFluid()) ? 0f
                 : (float) ledger.getFluidAmount() / volume * FluidTuning.PIPE_PU_PER_VOLUME);
     }
 
     /** Takes gas up to one volume, or up to the headroom when {@code compressed}; a liquid is refused (a tube holds air). */
     public int accept(FluidStack resource, boolean compressed, IFluidHandler.FluidAction action) {
-        if (!FluidNetwork.isGas(resource))
+        if (!io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(resource))
             return 0;
         int limit = compressed ? ledger.getCapacity() : volume;
         int room = Math.max(0, limit - ledger.getFluidAmount());

@@ -89,7 +89,7 @@ public final class FuelBlend implements IFluidHandler {
         if (amount <= 0)
             return 0;
         if (action.execute()) {
-            Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(resource.getFluid()));
+            Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(resource.getFluid());
             float density = m == null || m.density().muPerMb() <= 0f ? 1f : m.density().muPerMb();
             float w = amount * density;
             float flame = 0f;

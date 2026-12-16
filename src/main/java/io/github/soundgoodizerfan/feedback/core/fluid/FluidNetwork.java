@@ -61,17 +61,13 @@ public class FluidNetwork {
         });
     }
 
-    public static boolean isGas(FluidStack stack) {
-        return stack.getFluidType().getDensity() < 0;
-    }
-
     public int volume() {
         return volume;
     }
 
     /** Gas pressure: what is held over the run's volume. A liquid run reads zero (no thermal expansion yet). */
     public Pu pressure() {
-        return new Pu(ledger.isEmpty() || !isGas(ledger.getFluid()) ? 0f
+        return new Pu(ledger.isEmpty() || !Fluids.isGas(ledger.getFluid()) ? 0f
                 : (float) ledger.getFluidAmount() / volume * FluidTuning.PIPE_PU_PER_VOLUME);
     }
 
@@ -81,7 +77,7 @@ public class FluidNetwork {
      * neighbouring tank never raises a run past one volume's worth; that takes a compressor.
      */
     public int accept(FluidStack resource, boolean compressed, IFluidHandler.FluidAction action) {
-        int limit = compressed && isGas(resource) ? ledger.getCapacity() : volume;
+        int limit = compressed && Fluids.isGas(resource) ? ledger.getCapacity() : volume;
         int room = Math.max(0, limit - ledger.getFluidAmount());
         return room <= 0 ? 0 : ledger.fill(resource.copyWithAmount(Math.min(room, resource.getAmount())), action);
     }
@@ -91,7 +87,7 @@ public class FluidNetwork {
             return;
         if (hazard(level) || eat(level))
             return;
-        int budget = isGas(ledger.getFluid())
+        int budget = Fluids.isGas(ledger.getFluid())
                 ? Math.min(FluidTuning.PIPE_FLOW_MB_PER_TICK, Math.max(1, Math.round(pressure().value() * FluidTuning.PIPE_GAS_FLOW_PER_PU)))
                 : FluidTuning.PIPE_FLOW_MB_PER_TICK;
         if (!(level instanceof ServerLevel server))

@@ -81,7 +81,7 @@ public class BurnerBlockEntity extends BlockEntity implements HeatSource, io.git
     private Material.Combustion combustion() {
         if (fuel.isEmpty())
             return null;
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(fuel.getFluid().getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(fuel.getFluid().getFluid());
         return m == null ? null : m.combustion().filter(c -> c.flameTemperature().isPresent()).orElse(null);
     }
 

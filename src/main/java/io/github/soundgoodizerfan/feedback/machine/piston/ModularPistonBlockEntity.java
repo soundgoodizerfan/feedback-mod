@@ -313,7 +313,7 @@ public class ModularPistonBlockEntity extends BlockEntity implements Switchable,
             if (handler == null)
                 continue;
             FluidStack probe = handler.drain(mb, IFluidHandler.FluidAction.SIMULATE);
-            if (probe.getAmount() < mb || !FluidNetwork.isGas(probe))
+            if (probe.getAmount() < mb || !io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(probe))
                 continue;
             float fill = 1f;
             if (handler.getTanks() > 0 && handler.getTankCapacity(0) > 0)
