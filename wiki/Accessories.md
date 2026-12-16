@@ -179,7 +179,7 @@ feedback:scarf
 
 - **Scarf cloth** (hide, mat or cord): Wrapped Scarf, Long Scarf, Neckerchief, Fringed Scarf or Draped Scarf. Measures: **length** (40 to 240 cm) and **weave** (1 to 10).
 
-A longer scarf of a poor heat conductor keeps more heat and cold off. A closer weave cuts more of a fume, up to 30%. A weave above 3 costs breath.
+A longer scarf of a poor heat conductor keeps more heat and cold off. A closer weave cuts more of a fume, up to 30%. A weave above 3 slows your walking.
 
 The scarf is drawn at the neck, and length lengthens the Neckerchief and the tails of the other shapes. The Draped Scarf wraps the neck and covers your right shoulder and the top of your arm, and length lengthens how far it hangs, also on the arm cap.
 
@@ -199,7 +199,7 @@ feedback:mask
 
 The **Bandana** is cloth tied over the nose and mouth, below the eyes. Its shell takes only soft, fibrous stock: cloth, wool, carpets and other mats, leather, hide, and string or other fiber cord.
 
-Every shape is drawn taller with more coverage; on the Bandana the cloth hangs lower. More coverage and a poorer heat conductor keep more off. More coverage also costs breath.
+Every shape is drawn taller with more coverage; on the Bandana the cloth hangs lower. More coverage and a poorer heat conductor keep more off. More coverage also slows your walking.
 
 Coverage turns away part of the harmful effects of a thrown or lingering potion that reaches your face, up to 80% on a full-coverage shell (**Splash guard**). Each splash wears the mask.
 
