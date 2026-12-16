@@ -100,7 +100,7 @@ public class ShaftBlockEntity extends RotationNode implements Wearing, io.github
         if (unsupported())
             drag = new Drag(drag.suPerRpm() * MachineTuning.SHAFT_UNSUPPORTED_DRAG_FACTOR);
         float cut = io.github.soundgoodizerfan.feedback.fitting.upgrade.LevitationSleeves.cut(level, worldPosition, this);
-        return cut <= 0f ? drag : new Drag(drag.suPerRpm() * (1f - cut));
+        return fitDrag(cut <= 0f ? drag : new Drag(drag.suPerRpm() * (1f - cut)));
     }
 
     /** A plain shaft in a run of them longer than the support span: no bearing or machine within reach along its axis. A bearing itself is a support. */
@@ -125,9 +125,9 @@ public class ShaftBlockEntity extends RotationNode implements Wearing, io.github
 
     @Override
     public Inertia getInertia() {
-        return getBlockState().getBlock() instanceof ShaftBlock shaft
+        return fitInertia(getBlockState().getBlock() instanceof ShaftBlock shaft
                 ? new Inertia(figures.get("Inertia", shaft.getInertia().suTicksPerRpm()) * condition)
-                : RotationTuning.SHAFT_INERTIA;
+                : RotationTuning.SHAFT_INERTIA);
     }
 
     /** The rim speed, RPM, a flywheel of cast iron holds without strain. */
@@ -152,7 +152,8 @@ public class ShaftBlockEntity extends RotationNode implements Wearing, io.github
     }
 
     public void tickServer() {
-        float worn = RimStrain.worn(condition, getRpm().value(), rim(), io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(figures.design()));
+        // A voxel's rim is a quarter of the radius, so it holds as many times the speed.
+        float worn = RimStrain.worn(condition, getRpm().value(), rim() * (inVoxel() ? io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.N : 1f), io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(figures.design()));
         if (worn != condition) {
             condition = worn;
             setChanged();
