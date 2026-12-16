@@ -598,7 +598,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         float wear = rotors[index] != null && state != null && rotors[index].state() == state ? rotors[index].condition() : 1f;
         // A state change on the same block (clutch toggled, part turned) keeps the differential share; only a real replacement starts it fresh.
         float share = rotors[index] != null && state != null && rotors[index].state().getBlock() == state.getBlock() ? rotors[index].share() : 0f;
-        rotors[index] = state != null && state.getBlock() instanceof MicroRotation ? new MicroRotor(this, index, state) : null;
+        rotors[index] = state != null && state.getBlock() instanceof MicroRotation part && !part.hosted() ? new MicroRotor(this, index, state) : null;
         if (rotors[index] != null) {
             rotors[index].setCondition(wear);
             rotors[index].setShare(share);
@@ -793,7 +793,8 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
                 sum += each.computeIfAbsent(state.getBlock(), b -> voxelKpg(state));
         // A hosted machine weighs what its design says, a 64th of it (a voxel's share), not the stuff its block is made of.
         for (int i = 0; i < VOXELS; i++)
-            if (hosted[i] != null && hostedItems[i] != null && voxels[i] != null) {
+            if (hosted[i] != null && hostedItems[i] != null && voxels[i] != null
+                    && io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(hostedItems[i]) != null) {
                 float design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(hostedItems[i])
                         .get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.MASS);
                 if (design > 0f)

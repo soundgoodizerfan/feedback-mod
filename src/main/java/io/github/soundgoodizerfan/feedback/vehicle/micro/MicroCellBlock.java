@@ -351,20 +351,6 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
             if (used != InteractionResult.PASS)
                 return used;
         }
-        // Sneaking on a differential voxel steps it through open, limited slip and locked.
-        if (i >= 0 && player.isShiftKeyDown() && cell.get(i) != null
-                && cell.get(i).getBlock() instanceof io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock) {
-            if (!level.isClientSide) {
-                BlockState next = cell.get(i).setValue(io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock.MODE,
-                        (cell.get(i).getValue(io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock.MODE) + 1) % 3);
-                cell.set(i, next);
-                cell.commit();
-                int mode = next.getValue(io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock.MODE);
-                io.github.soundgoodizerfan.feedback.net.AimPayloads.modes(player, next.getBlock().getName(), io.github.soundgoodizerfan.feedback.net.AimPayloads.keys("message.feedback.differential.short.", "0", "1", "2"),
-                        mode, Component.translatable("message.feedback.differential.mode." + mode));
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
-        }
         if (i < 0 || cell.get(i) == null || !(cell.get(i).getBlock() instanceof JointPart))
             return InteractionResult.PASS;
         // Sneaking on an assembled joint reads its condition and brake pad instead of putting it back.

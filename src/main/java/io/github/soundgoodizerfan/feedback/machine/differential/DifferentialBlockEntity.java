@@ -23,12 +23,12 @@ public class DifferentialBlockEntity extends RotationNode {
 
     @Override
     public Drag getDragSuPerRpm() {
-        return MachineTuning.GEARBOX_DRAG_SU_PER_RPM;
+        return fitDrag(MachineTuning.GEARBOX_DRAG_SU_PER_RPM);
     }
 
     @Override
     public Inertia getInertia() {
-        return MachineTuning.GEARBOX_INERTIA;
+        return fitInertia(MachineTuning.GEARBOX_INERTIA);
     }
 
     public void tickServer() {

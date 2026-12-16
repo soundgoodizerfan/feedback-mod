@@ -90,6 +90,21 @@ public abstract class RotationNode extends AdaptedBlockEntity implements Rotatio
         return NO_SU;
     }
 
+    /** Whether this node stands in a finespace voxel (its port answers at one): it is then a voxel's share of its full-size figures. */
+    protected final boolean inVoxel() {
+        return port.address().isVoxel();
+    }
+
+    /** {@code full} as this node holds it: scaled to a voxel when hosted in one. */
+    protected final Drag fitDrag(Drag full) {
+        return inVoxel() ? new Drag(full.suPerRpm() * io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning.MICRO_ROTATION_DRAG_SCALE) : full;
+    }
+
+    /** {@code full} as this node holds it: scaled to a voxel when hosted in one. */
+    protected final Inertia fitInertia(Inertia full) {
+        return inVoxel() ? new Inertia(full.suTicksPerRpm() * io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning.MICRO_ROTATION_INERTIA_SCALE) : full;
+    }
+
     /** Su this node demands per RPM: friction, which costs nothing while stopped. */
     @Override
     public Drag getDragSuPerRpm() {
