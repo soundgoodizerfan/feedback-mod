@@ -39,10 +39,10 @@ Alloy mixtures are on [Casting and Alloys](Casting.md#alloys), ores on [Ores](Or
 | Copper | 4 | 8.96 | 3.5 | 1085 Tu | Wire, cable, plates, foil. |
 | Zinc | 3.5 | 7.14 | 5 | 420 Tu | For brass and the [Galvanic Cell](Galvanic_Cell.md). |
 | Brass | 8 | 8.5 | 6 | 930 Tu | 65% copper, 35% zinc. Good cartridge cases. |
-| Bronze | 10 | 8.8 | 10 | 1000 Tu | 90% copper, 10% tin. |
+| Bronze | 12 | 8.8 | 8 | 1000 Tu | 90% copper, 10% tin. |
 | Pure Iron | 8 | 7.87 | 7.5 | 1538 Tu | **Magnetic.** Pure Iron, with its own Pure Iron Ingot, Nugget and Block ([Iron](Iron.md#getting-it)). Softer and weaker than wrought iron. Moves between **900 and 1500 Tu**. |
-| Wrought Iron | 10 | 7.8 | 10 | 1500 Tu | **Magnetic.** Soft, tough. Its own Wrought Iron Ingot, Nugget and Block, plates and rods, and vanilla's iron tools and armor, horse armor, Iron Bars, Door and Trapdoor, chain, anvil, bucket, shears, cauldron, hopper, heavy weighted pressure plate and chainmail. Moves between **900 and 1500 Tu**. Made by hammering the slag out of a bloom ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)). |
-| Cast Iron | 20 | 7.2 | 10 | 1200 Tu | **Magnetic.** Carbon-rich iron: the vanilla Iron Ingot, Nugget and Block. Smelted straight from ore ([Iron](Iron.md#getting-it)). Too brittle for plates, rods or wire; good for steelmaking. |
+| Wrought Iron | 9 | 7.8 | 12 | 1500 Tu | **Magnetic.** Soft, tough. Its own Wrought Iron Ingot, Nugget and Block, plates and rods, and vanilla's iron tools and armor, horse armor, Iron Bars, Door and Trapdoor, chain, anvil, bucket, shears, cauldron, hopper, heavy weighted pressure plate and chainmail. Moves between **900 and 1500 Tu**. Made by hammering the slag out of a bloom ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)). |
+| Cast Iron | 20 | 7.2 | 14 | 1200 Tu | **Magnetic.** Carbon-rich iron: the vanilla Iron Ingot, Nugget and Block. Smelted straight from ore ([Iron](Iron.md#getting-it)). Too brittle for plates, rods or wire; tools made of it chip and last about 60% shorter. Good for steelmaking. |
 | Steel | 15 | 7.85 | 12 | 1450 Tu | **Magnetic.** Only moves between **900 and 1100 Tu**. See [Guide: Making Steel](Guide_Making_Steel.md). |
 | Hardened Steel | 69 | 7.85 | 75 | 1450 Tu | **Magnetic.** Too hard to hammer; see [Hardening](Guide_Heat_Treatment.md#hardening-quenching) for what cuts and grinds it. |
 | Tempered Steel | 44 | 7.85 | 55 | 1450 Tu | **Magnetic.** [Tempered](Guide_Heat_Treatment.md#tempering) hardened steel: tough again. Worked cold only. Springs, blades, gun parts. |

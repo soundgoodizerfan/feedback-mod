@@ -80,7 +80,7 @@ Work per cut is the machine's strength (St) divided by the metal's hardness. For
 
 ### Hitting the target
 
-The blueprint names a target bore (5 to 20 mm), outside diameter and barrel length. Any barrel assembles; one whose size is off the drawing past the tolerance ([Fit and head start](Engineering_Table.md#fit-and-head-start)) gives the gun a fit flaw, a wider spread. What happens in the barrel is about how the cartridge fits:
+The blueprint names a target bore (one of the calibres 5, 6, 8, 9, 10, 12, 15 and 20 mm), outside diameter and barrel length. Any barrel assembles; one whose size is off the drawing past the tolerance ([Fit and head start](Engineering_Table.md#fit-and-head-start)) gives the gun a fit flaw, a wider spread. What happens in the barrel is about how the cartridge fits:
 
 - A round will only **chamber** if its bore is within **1 mm** of the barrel's real bore.
 - **Too loose:** gas leaks past. For every mm loose the round loses 60% of its energy (down to a floor of 30%) and spreads **3° wider**.
@@ -205,7 +205,9 @@ A standard round of gunpowder makes **3 Pu**; a chamber rated under the pressure
 | Tempered Steel | 55 | 36.7 Pu |
 | Steel | 12 | 8 Pu |
 | Iron | 7.5 | 5 Pu |
-| Wrought Iron, Bronze, Cast Iron | 10 | 6.7 Pu |
+| Wrought Iron | 12 | 8 Pu |
+| Cast Iron | 14 | 9.3 Pu |
+| Bronze | 8 | 5.3 Pu |
 | Brass | 6 | 4 Pu |
 | Zinc | 5 | 3.3 Pu |
 | Copper | 3.5 | 2.3 Pu |
@@ -215,8 +217,8 @@ A standard round of gunpowder makes **3 Pu**; a chamber rated under the pressure
 
 Halving the bore doubles the rating; so does going from a 1.5 mm wall to 3 mm. The action then scales it: a bolt's locking lugs rate the same steel 25% higher, a pump or self-loading action holds it as is, a lever rates it 25% lower and a break action 40% lower, so a break gun takes shot and low-pressure rounds while a bolt rifle takes the hot ones.
 
-**The receiver.** On a bolt, lever, pump, break or self-loading gun (any gun without a slide), the receiver holds the breech shut, so it caps the rating at **half its metal's yield strength**, whatever the barrel could take. A stronger receiver metal lifts the cap; a polymer or soft-metal receiver (lead, tin, polyethylene) holds only weak loads, and the chamber figure turns red when a round is over it. A slide pistol is exempt: the slide carries the breech, and the receiver takes none of the pressure.
+**The receiver.** On a bolt, lever, pump, break or self-loading gun (any gun without a slide), the receiver holds the breech shut, so it caps the rating at **half its metal's yield strength**, less as the bore gets wider, whatever the barrel could take. A stronger receiver metal lifts the cap; a polymer or soft-metal receiver (lead, tin, polyethylene) holds only weak loads, and the chamber figure turns red when a round is over it. On a slide pistol the slide carries the breech, so the slide's metal sets the cap (higher per unit of yield than a receiver's, and it also falls as the bore widens) and the receiver takes none of the pressure.
 
-A [Hoop](Hoop.md) shrunk onto the gun raises the rating.
+A [Hoop](Hoop.md) shrunk onto the gun raises the rating, as the Blueprint Table shows and as the gun fires.
 
 **A softening receiver.** Every receiver material has a service temperature, and the barrel's heat reaches the receiver. Polyethylene softens at **80 Tu**. Each shot fired with the barrel above the receiver's service temperature wears the gun faster, more the further over it runs, so a plastic frame wants a cool barrel.
