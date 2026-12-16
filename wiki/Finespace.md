@@ -104,7 +104,7 @@ A hosted machine weighs a 64th of the mass figure of its design.
 
 A hosted rotation machine, such as a dynamotor on a shaft or a flywheel-driven or water-driven machine, joins the finespace rotation network. It couples to the shafts and cogs beside its voxel by the same shaft and tooth rules as the full-size block, so a finespace shaft can turn it or be turned by it.
 
-Every hosted electric machine is its own point on the cable run. It connects to the voxel beside it, whether that is in the same cell, in the next cell or a whole block's face, so two machines in one cell are each on the line. Every hosted heat source, such as a heater, coil or burner, is likewise its own: two heaters in one cell heat separately, and a hosted burner heats the voxel beside it.
+Every hosted electric machine is its own point on the cable run. It connects to the voxel beside it, whether that is in the same cell, in the next cell or a whole block's face, so two machines in one cell are each on the line. Every hosted heat source, such as a heater, coil or burner, is likewise its own: two heaters in one cell heat separately. A hosted heat source heats and scorches the space around its own voxel: a vessel or item against its voxel's face is heated, and a block on the far side of the cell is untouched.
 
 A hosted crucible, boiler or thermal store reads fire from the voxels round it: the voxel beside it, a voxel of the next cell, or a whole burner beside the cell. Only a voxel on the cell's bottom row has lava under it.
 
