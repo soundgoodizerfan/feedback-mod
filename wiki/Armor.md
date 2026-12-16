@@ -141,7 +141,7 @@ With Legendary Survival Overhaul installed, worn armor also insulates the body (
 - **Chain covers less than plate** (three quarters as much).
 - **Armor toughness** only comes from the very best plate (diamond, netherite).
 - **Dense metal resists being pushed.** Heavy metals like gold and netherite give knockback resistance.
-- **Weight slows you.** A chestplate of dense metal (gold is nearly three times iron's weight) makes you a little slower. Iron does not slow you.
+- **Weight slows you.** Armor and every [accessory](Accessories.md) you wear add up to one worn load. The first 16 Mu are free; each Mu beyond that takes 0.4% off your walking speed, up to 40%. A wrought iron set costs about 3%, a gold set about 17%. A piece's tooltip shows its **Slow**, the share its weight adds to the load.
 
 [Fittings](#fittings) and [studs](#studs) show on the piece, each in the color of its own material:
 

@@ -108,7 +108,7 @@ Veil covers staying unseen: rolls, shadow steps, smoke, wall kicks, weapon steal
 | Vanish | 70 | Smoke step | Held cast: true invisibility while you keep still and the light is low. Moving, light or a blow you land ends it. Costs 5 stamina to start and a little for every second held. |
 | Far roll | 25 | Long roll | Roll goes 1 block further |
 | Long shadow | 40 | Vanish | Rider: Vanish also holds while you walk crouched. |
-| Light foot | 30 | Shadow step | Hands back a quarter of the movement-speed penalty your worn armor carries. Armor that slows you less gives less to return. |
+| Light foot | 30 | Shadow step | Hands back a quarter of the movement-speed penalty your worn load carries. A lighter load gives less to return. |
 | Running start | 40 | Light foot | A straight sprint builds speed, up to a quarter faster after three seconds. A hard turn or a stop lets it go. In [roweled spurs](Armor.md#fittings) the start of a sprint also gives a 3 second burst of speed, once every 10 seconds. |
 | Fleet | 60 | Running start | Cast: a burst of speed for two and a half seconds with a trail of dust. Sixty percent faster with no armor speed penalty; the more speed your worn armor costs, the less of the gain you keep, down to a fifth of it. Costs 20 stamina. *(once used, rearms on a landed blow.)* |
 | Wall kick | 70 | Long roll | Tap jump in the air, facing a wall, within 1.2 s of sprinting or rolling on the ground, to kick off it, up and back. Costs 10 stamina; resets fall distance. *(once used, rearms on a timer.)* |

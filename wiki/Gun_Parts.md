@@ -133,7 +133,7 @@ A narrow tube at a strong zoom gives a **dim lens picture** in poor light. The d
 
 ## Fittings
 
-Optional parts change what a gun does. They are machined like other parts and added to a finished gun on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). Each weighs what its metal weighs.
+Optional parts change what a gun does. They are machined like other parts and added to a finished gun on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). Each weighs what its metal and size weigh, and adds that weight to the gun's kick, balance, heat and one-hand limit.
 
 The metal a fitting is machined in decides what it does. A fitting takes only a metal that states what it needs: a suppressor or shroud needs a heat conductivity, an eddy sleeve an electrical conductor, and every fitting needs a service temperature and a melting point.
 

@@ -29,7 +29,7 @@ Most pieces take an optional **accent**, a [Trim Plate](Trim_Plate.md) in the co
 
 ## Using a piece
 
-Put it in its slot. It is drawn on your body, tinted by the materials of its parts. In a pair of slots, the piece in the first one is drawn on the left. A circlet, head ornament, mask or spectacles worn with a helmet is drawn outside it. A circlet or head ornament rises with a tall helmet crown. Under a worn [cowl](#cowl), only horns, antlers, ears and feathers show. A cloak stands off a worn [Backpack](Backpack.md).
+Put it in its slot. Its weight counts toward the one worn load shared with your [armor](Armor.md#what-it-gives). It is drawn on your body, tinted by the materials of its parts. In a pair of slots, the piece in the first one is drawn on the left. A circlet, head ornament, mask or spectacles worn with a helmet is drawn outside it. A circlet or head ornament rises with a tall helmet crown. Under a worn [cowl](#cowl), only horns, antlers, ears and feathers show. A cloak stands off a worn [Backpack](Backpack.md).
 
 For the figures below, a better material gives more, and each effect has a cap. A piece loses wear when what it gives is used, such as a parry, a roll, a fall or a burn. At its last point it gives nothing. See [mending](Tools_and_Weapons.md#when-it-breaks-mending-and-swapping-parts).
 
@@ -74,7 +74,7 @@ A harder shell **widens your parry window** (up to +2 ticks). A tougher or harde
 | Splinted | a narrower window than the cuff; the most taken off the joint; a little armor |
 | Deflector | no parry window against blows and no armor; a little taken off the joint; [turns spells](#deflector-shell) |
 
-A longer shell takes more off the joint and gives more armor, and slows your swing by up to 5%. A wider flare takes more off the joint and lengthens your roll recovery.
+A longer shell takes more off the joint and gives more armor, and is heavier, and the weight out on your forearm slows your swing. A wider flare takes more off the joint and lengthens your roll recovery.
 
 **Vambrace guard:** with your main hand empty, or against a melee blow of 4 damage or less, you take 40% less damage and half the shove. A disarming shot cannot pull away what you hold.
 
@@ -96,7 +96,7 @@ The three [relic bracers](Special_Loot.md#relic-bracers) are bracers with a reli
 
 ## Back plate
 
-A slab on the back that adds **carried mass** (up to 40 Mu). A heavier body staggers for a shorter time.
+A slab on the back that adds **carried mass**, its own weight. A heavier body staggers for a shorter time.
 
 ```recipe
 feedback:back_plate
@@ -112,7 +112,7 @@ Denser, thicker and wider slabs carry more. The Segmented Slab is heavier than t
 
 ## Cloak
 
-Cloth hung from the shoulders, over any armor. It cuts **fire and freezing damage** and softens falls, and it slows your walk.
+Cloth hung from the shoulders, over any armor. It cuts **fire and freezing damage** and softens falls.
 
 ```recipe
 feedback:cloak
@@ -130,7 +130,6 @@ Each cloth shape has its own drawing, and length and flare stretch it. The clasp
 | --- | --- | --- |
 | Less fire and freezing damage | 40% | cloth and lining that conduct heat poorly, length, a fuller cut |
 | Less fall damage | 20% | a wide flare, a long cloth |
-| Slower walk | 10% | length, weight |
 
 Cloth that takes up water is heavy when wet: in water or rain it slows you by up to 8% more (**Wet weight**). Hide and waxed cloth shed rain. Cloth that burns wears the cloak and keeps you alight longer while you are on fire (**Flame risk**).
 
@@ -168,7 +167,7 @@ feedback:overgarment
 - **Lining** (optional; loose fill, cord, mat or hide).
 - **Accent** (optional; a [Trim Plate](Trim_Plate.md)). It is the livery: an emblem on the chest and on the hem, in the plate's pattern.
 
-A longer garment keeps more heat in and slows your walk a little. Cloth that takes up water is heavier when wet, and cloth that burns keeps you alight longer.
+A longer garment keeps more heat in. Cloth that takes up water is heavier when wet, and cloth that burns keeps you alight longer.
 
 ## Scarf
 
@@ -180,7 +179,7 @@ feedback:scarf
 
 - **Scarf cloth** (hide, mat or cord): Wrapped Scarf, Long Scarf, Neckerchief, Fringed Scarf or Draped Scarf. Measures: **length** (40 to 240 cm) and **weave** (1 to 10).
 
-A longer scarf of a poor heat conductor keeps more heat and cold off. A closer weave cuts more of a fume, up to 30%. A weave above 3 costs breath and slows your walk, by up to 4%.
+A longer scarf of a poor heat conductor keeps more heat and cold off. A closer weave cuts more of a fume, up to 30%. A weave above 3 costs breath.
 
 The scarf is drawn at the neck, and length lengthens the Neckerchief and the tails of the other shapes. The Draped Scarf wraps the neck and covers your right shoulder and the top of your arm, and length lengthens how far it hangs, also on the arm cap.
 
@@ -200,7 +199,7 @@ feedback:mask
 
 The **Bandana** is cloth tied over the nose and mouth, below the eyes. Its shell takes only soft, fibrous stock: cloth, wool, carpets and other mats, leather, hide, and string or other fiber cord.
 
-Every shape is drawn taller with more coverage; on the Bandana the cloth hangs lower. More coverage and a poorer heat conductor keep more off. More coverage also slows your walk, by up to 3%.
+Every shape is drawn taller with more coverage; on the Bandana the cloth hangs lower. More coverage and a poorer heat conductor keep more off. More coverage also costs breath.
 
 Coverage turns away part of the harmful effects of a thrown or lingering potion that reaches your face, up to 80% on a full-coverage shell (**Splash guard**). Each splash wears the mask.
 
@@ -242,7 +241,7 @@ feedback:quiver
 
 The Back Tube is a sloped case on a chest sling, the Hip Bag a pouch with a flap on a waist belt, and the Bolt Box a box low on the back on shoulder straps. Capacity grows the case. The accent shows as bands or an outline trim. No arrows show in the case.
 
-Hold the quiver and right-click to open it. It has up to 9 slots, set by the capacity; a Hip Bag holds fewer and a Bolt Box more. A bow or crossbow draws arrows from the worn quiver first. A bigger case slows your walk, by up to 4%. A small case draws bows and crossbows quicker, by a share of the draw time (**Quick draw**).
+Hold the quiver and right-click to open it. It has up to 9 slots, set by the capacity; a Hip Bag holds fewer and a Bolt Box more. A bow or crossbow draws arrows from the worn quiver first. A small case draws bows and crossbows quicker, by a share of the draw time (**Quick draw**).
 
 ## Instrument
 
@@ -522,14 +521,14 @@ The body comes in four shapes. The **standard** body is the base. The **short** 
 
 Suit modules on the hands go in [Exo Gloves](Exosuit.md#exo-gloves).
 
-An optional **cuff** (plate or sheet stock, mounted on the body's wrist) adds armor and weight and does not strike. An optional **accent** (nugget, ingot or gem) changes only how the glove looks.
+An optional **cuff** (plate or sheet stock, mounted on the body's wrist) adds armor and weight, which slows the swing, and does not strike. An optional **accent** (nugget, ingot or gem) changes only how the glove looks.
 
 A **metacarpal plate** (shaped from ingot or plate stock, laid over the back of the hand) turns the glove into a fighting glove. By its hardness and density it:
 
 - adds damage to **barehanded swings only** (weapons get nothing, and the fist moves scale with it);
 - adds **armor** while worn, by hardness;
 - lets a bare hand **parry** a melee blow (the same tight window as the [Feedbacker](Special_Loot.md#feedbacker); projectiles are not parried), wearing the glove as it does;
-- **slows your swing** in proportion to its weight: a heavy plate costs attack speed;
+- **slows your swing** by its weight times how far out on the arm it sits: about 7.8% of attack speed per Mu at the hand, up to 40% (**Swing drag** on the tooltip);
 - puts what is written on the plate (its [attunements](Enchanting_Table.md), using the blade's effect unless the effect has its own plate row) and its material's blow perks on every barehanded hit.
 
 The plate comes in three shapes. The **knuckle plate** (a bar of four ingots) punches much harder but covers little of the hand, so it adds little armor. The **claw plate** (three prongs from six ingots, ground light) weighs little so it slows the swing least and adds almost no armor. Its blow lands a little softer than a plain plate's, but a barehanded hit opens a bleed (1 damage a second for 5 seconds, not stacking) that counts as your damage, kills included. The [Veil](Skills.md#veil) nodes Clawhold and Opening cut and the [Chaos](Skills.md#chaos) nodes Gouge and Tear straps build on claws. The **gauntlet plate** (ten cells of stock) is a set of large jointed plates over the back of the hand and the fingers. It gives the most armor and slows the swing most.
