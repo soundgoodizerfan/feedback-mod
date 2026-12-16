@@ -20,6 +20,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class FlywheelBlock extends ShaftBlock {
 
+    @Override
+    public boolean ticksAsVoxel() {
+        return true;
+    }
+
+    @Override
+    public void microTick(net.minecraft.world.level.Level level, io.github.soundgoodizerfan.feedback.vehicle.micro.MicroRotor rotor) {
+        rotor.cell().strainFlywheel(rotor);
+    }
+
+
     private static final VoxelShape X = box(6, 0, 0, 10, 16, 16);
     private static final VoxelShape Y = box(0, 6, 0, 16, 10, 16);
     private static final VoxelShape Z = box(0, 0, 6, 16, 16, 10);

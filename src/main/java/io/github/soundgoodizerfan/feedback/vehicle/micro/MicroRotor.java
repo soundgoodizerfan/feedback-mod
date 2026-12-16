@@ -57,6 +57,10 @@ public final class MicroRotor implements RotationPort.Host {
 
     /** A flywheel voxel's rim condition, 1 down to {@link FTuning#FLYWHEEL_CONDITION_FLOOR}; a strained rim carries less inertia. */
     private float condition = 1f;
+    /** A differential voxel's share, how far it has moved its speed from even (see {@code DifferentialBlock.step}); zero for any other part. */
+    private float share;
+    /** A pulley voxel's belt condition, 1 down to 0; 0 means unset (read as new). */
+    private float beltWear;
     /** Client: game time the synced figures are from; MIN_VALUE until first drawn. */
     private long syncTick = Long.MIN_VALUE;
 
@@ -101,12 +105,28 @@ public final class MicroRotor implements RotationPort.Host {
         return state;
     }
 
-    private MicroRotation part() {
+    MicroRotation part() {
         return (MicroRotation) state.getBlock();
     }
 
     public float condition() {
         return condition;
+    }
+
+    public float share() {
+        return share;
+    }
+
+    public void setShare(float share) {
+        this.share = share;
+    }
+
+    float beltWear() {
+        return beltWear;
+    }
+
+    void setBeltWear(float wear) {
+        this.beltWear = wear;
     }
 
     void setCondition(float condition) {
