@@ -9,6 +9,9 @@ import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
+import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
+import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.item.Meal;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
@@ -38,7 +41,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import io.github.soundgoodizerfan.feedback.process.CookwareSwing;
+import io.github.soundgoodizerfan.feedback.process.Cookware;
 
 
 import org.jetbrains.annotations.Nullable;
@@ -62,7 +65,7 @@ import java.util.Optional;
  * shortcut: nothing is caught up across an unloaded chunk (the pot just waits), and the dish name
  * is two classes (broth, stew) plus scorched; refine when a dish list is wanted.
  */
-public class StockpotBlockEntity extends BlockEntity {
+public class StockpotBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
 
     private float temperature = ThermalTuning.AMBIENT_TU.value();
     private float water, solid;
@@ -81,7 +84,7 @@ public class StockpotBlockEntity extends BlockEntity {
     private io.github.soundgoodizerfan.feedback.potion.Lacing lacing;
     // What the pot is made of (rides on the item as MadeOf); null counts as wrought iron.
     private @Nullable ResourceLocation material;
-    private float relax;
+    private Cookware.@Nullable Fit fit;
     private int syncKey;
     private long syncTick;
     private long lastSleepTick;
@@ -150,11 +153,27 @@ public class StockpotBlockEntity extends BlockEntity {
         return level != null && level.getGameTime() - stirTick <= 10L && stir > 0f;
     }
 
-    /** The pot's swing per tick: the reference rate scaled by how well its material conducts against how dense it is. */
-    public float relax() {
-        if (relax == 0f)
-            relax = CookwareSwing.relax(material, MachineTuning.POT_RELAX_PER_TICK);
-        return relax;
+    /** What the empty pot is as a body: a mass from its material and how much fire it takes in. */
+    private Cookware.Fit fit() {
+        if (fit == null)
+            fit = Cookware.fit(material, MachineTuning.POT_RELAX_PER_TICK);
+        return fit;
+    }
+
+    @Override
+    public Tu getTemperature() {
+        return new Tu(temperature);
+    }
+
+    @Override
+    public void setTemperature(Tu tu) {
+        temperature = tu.value();
+    }
+
+    /** The shell's mass plus what it holds: the contents weigh in by volume, so a full pot warms slowly and cold water drags it down. */
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.ThermalMass getThermalMass() {
+        return Cookware.loaded(fit(), fit().mass().workPerTu() * volume() / VesselTuning.POT_EMPTY_MASS_MB);
     }
 
     public int items() {
@@ -367,12 +386,12 @@ public class StockpotBlockEntity extends BlockEntity {
                 return;
             long gap = Math.max(1L, now - lastSleepTick);
             lastSleepTick = now;
-            temperature = target + (temperature - target) * (float) Math.pow(1f - relax(), gap);
+            Heat.relax(this, new Tu(target), AmbientTable.at(level, worldPosition), true, gap, fit().contact());
             sync(false);
             return;
         }
         lastSleepTick = level.getGameTime();
-        temperature += (target - temperature) * relax() * VesselTuning.POT_EMPTY_MASS_MB / (VesselTuning.POT_EMPTY_MASS_MB + volume());
+        Heat.tick(this, new Tu(target), AmbientTable.at(level, worldPosition), true, fit().contact());
         // Stirring keeps the bottom from scorching and mixes the pot; it lapses half a second after the last input.
         float stirNow = level.getGameTime() - stirTick <= 10L ? stir : 0f;
         mixed = Mth.clamp(mixed + stirNow * VesselTuning.POT_MIX_PER_TICK - VesselTuning.POT_MIX_DECAY_PER_TICK, 0f, 1f);
@@ -521,7 +540,7 @@ public class StockpotBlockEntity extends BlockEntity {
         GearBuild.Fill made = input.get(FModular.FILL.get());
         if (made != null)
             material = made.material();
-        relax = 0f;
+        fit = null;
     }
 
     @Override
@@ -583,7 +602,7 @@ public class StockpotBlockEntity extends BlockEntity {
             return;
         }
         material = tag.contains("Material") ? ResourceLocation.parse(tag.getString("Material")) : null;
-        relax = 0f;
+        fit = null;
         temperature = tag.contains("Temperature") ? tag.getFloat("Temperature") : ThermalTuning.AMBIENT_TU.value();
         water = tag.getFloat("Water");
         solid = tag.getFloat("Solid");

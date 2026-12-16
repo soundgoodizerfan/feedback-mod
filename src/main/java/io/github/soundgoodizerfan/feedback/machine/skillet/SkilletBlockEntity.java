@@ -7,6 +7,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
+import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
@@ -47,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
  *
  * <p>An empty pan does nothing: its temperature is settled from the time since it was last awake when something is laid in.
  */
-public class SkilletBlockEntity extends BlockEntity {
+public class SkilletBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
 
     public static final int SLOTS = 4;
 
@@ -55,6 +56,7 @@ public class SkilletBlockEntity extends BlockEntity {
     private final float[] foodTu = new float[SLOTS];
     private final float[] otherChar = new float[SLOTS];
     private float panTu;
+    private io.github.soundgoodizerfan.feedback.process.Cookware.@Nullable Fit fit;
     private long panStamp;
     private long liftedThrough = -1L;
     private @Nullable ResourceLocation material;
@@ -87,11 +89,26 @@ public class SkilletBlockEntity extends BlockEntity {
 
     // --- figures ---
 
-    /** The pan's swing per tick: the reference rate scaled up by how well its material conducts and down by how dense it is. */
-    public float relax() {
-        if (relax == 0f)
-            relax = io.github.soundgoodizerfan.feedback.process.CookwareSwing.relax(material, VesselTuning.SKILLET_PAN_RELAX);
-        return relax;
+    /** What the pan is as a body: a mass from its material and how much fire it takes in. */
+    private io.github.soundgoodizerfan.feedback.process.Cookware.Fit fit() {
+        if (fit == null)
+            fit = io.github.soundgoodizerfan.feedback.process.Cookware.fit(material, VesselTuning.SKILLET_PAN_RELAX);
+        return fit;
+    }
+
+    @Override
+    public Tu getTemperature() {
+        return new Tu(panTu());
+    }
+
+    @Override
+    public void setTemperature(Tu tu) {
+        panTu = tu.value();
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.ThermalMass getThermalMass() {
+        return fit().mass();
     }
 
     public @Nullable ResourceLocation material() {
@@ -229,6 +246,19 @@ public class SkilletBlockEntity extends BlockEntity {
 
     /** Bring the pan's temperature up to now: it has been following the fire since it was last awake. */
     private void wake() {
+        if (waking)
+            return;
+        waking = true;
+        try {
+            settle();
+        } finally {
+            waking = false;
+        }
+    }
+
+    private boolean waking;
+
+    private void settle() {
         long now = level.getGameTime();
         float fire = HeatSource.at(level, worldPosition).value();
         if (panStamp == 0L) {
@@ -237,7 +267,7 @@ public class SkilletBlockEntity extends BlockEntity {
         }
         long gap = now - panStamp;
         if (gap > 0)
-            panTu = fire + (panTu - fire) * (float) Math.pow(1f - relax(), gap);
+            Heat.relax(this, new Tu(fire), AmbientTable.at(level, worldPosition), true, gap, fit().contact());
         panStamp = now;
     }
 
@@ -260,9 +290,9 @@ public class SkilletBlockEntity extends BlockEntity {
             }
             return;
         }
-        float ambient = AmbientTable.at(level, worldPosition).value();
-        float target = lifted() ? ambient : HeatSource.at(level, worldPosition).value();
-        panTu += (target - panTu) * relax();
+        Tu ambient = AmbientTable.at(level, worldPosition);
+        // Held up on the spatula the pan gives to the room as it took from the fire.
+        Heat.tick(this, lifted() ? ambient : HeatSource.at(level, worldPosition), ambient, true, fit().contact());
         panStamp = now;
         boolean smoke = false, steam = false;
         float hottest = 0f;
@@ -453,7 +483,7 @@ public class SkilletBlockEntity extends BlockEntity {
             return;
         }
         material = tag.contains("Material") ? ResourceLocation.parse(tag.getString("Material")) : null;
-        relax = 0f;
+        fit = null;
         panTu = tag.getFloat("PanTu");
         panStamp = tag.getLong("PanStamp");
         ListTag list = tag.getList("Pieces", Tag.TAG_COMPOUND);
@@ -472,7 +502,7 @@ public class SkilletBlockEntity extends BlockEntity {
         GearBuild.Fill made = input.get(FModular.FILL.get());
         if (made != null)
             material = made.material();
-        relax = 0f;
+        fit = null;
     }
 
     @Override
