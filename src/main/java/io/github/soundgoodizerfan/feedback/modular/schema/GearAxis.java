@@ -25,9 +25,10 @@ import net.minecraft.resources.ResourceLocation;
  * @param inverse for a measure of spacing: the part's volume follows {@code default / value} instead, so closer is more.
  * @param bands  named ranges of the value, ascending by {@code max}: labels, never switches.
  * @param maxBy  for an axis whose most depends on the part's material: the name of that figure; empty for none.
+ * @param table  the named table of stops the value snaps to ({@code calibre}: {@link io.github.soundgoodizerfan.feedback.weapon.Calibres}); empty for none.
  */
 public record GearAxis(float min, float max, String unit, float def, float step, String when, float atLeast, boolean scales, List<Band> bands,
-                   List<String> variants, boolean inverse, float reach, float centre, String maxBy) {
+                   List<String> variants, boolean inverse, float reach, float centre, String maxBy, String table) {
     public static final Codec<GearAxis> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.FLOAT.fieldOf("min").forGetter(GearAxis::min),
             Codec.FLOAT.fieldOf("max").forGetter(GearAxis::max),
@@ -42,19 +43,20 @@ public record GearAxis(float min, float max, String unit, float def, float step,
             Codec.BOOL.optionalFieldOf("inverse", false).forGetter(GearAxis::inverse),
             Codec.FLOAT.optionalFieldOf("reach", 0f).forGetter(GearAxis::reach),
             Codec.FLOAT.optionalFieldOf("centre", 0f).forGetter(GearAxis::centre),
-            Codec.STRING.optionalFieldOf("max_by", "").forGetter(GearAxis::maxBy)
+            Codec.STRING.optionalFieldOf("max_by", "").forGetter(GearAxis::maxBy),
+            Codec.STRING.optionalFieldOf("table", "").forGetter(GearAxis::table)
     ).apply(instance, GearAxis::new));
 
     /** This axis as a part of {@code material} has it: itself, unless its most is read off the material ({@link #maxBy}) and the material is known. */
     public GearAxis limit(ResourceLocation material) {
         if (maxBy.isEmpty() || material == null)
             return this;
-        Map<ResourceLocation, Material> table = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known();
-        Material m = table.get(material);
+        Map<ResourceLocation, Material> mats = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known();
+        Material m = mats.get(material);
         if (m == null)
             return this;
-        float most = Math.max(min, Math.min(max, io.github.soundgoodizerfan.feedback.modular.bake.MagicGear.axisMost(maxBy, m, table)));
-        return new GearAxis(min, most, unit, def, step, when, atLeast, scales, bands, variants, inverse, reach, centre, maxBy);
+        float most = Math.max(min, Math.min(max, io.github.soundgoodizerfan.feedback.modular.bake.MagicGear.axisMost(maxBy, m, mats)));
+        return new GearAxis(min, most, unit, def, step, when, atLeast, scales, bands, variants, inverse, reach, centre, maxBy, table);
     }
 
     /** What a part's volume is multiplied by at {@code value}: {@code value / default}, or {@code default / value} for an inverse axis. */
@@ -81,6 +83,13 @@ public record GearAxis(float min, float max, String unit, float def, float step,
         return step > 0 ? step : (max - min) / 20f;
     }
 
+    /** The value one stepper press from {@code now}: a grain on, or the next stop of a table (a grain from a stop may snap back to it). */
+    public float stepped(float now, int dir) {
+        if (table.equals("calibre"))
+            return clamp(io.github.soundgoodizerfan.feedback.weapon.Calibres.next(now, dir));
+        return clamp(now + dir * grain());
+    }
+
     public float clamp(float v) {
         return Math.min(max, Math.max(min, v));
     }
@@ -88,6 +97,8 @@ public record GearAxis(float min, float max, String unit, float def, float step,
     /** {@code v} clamped and, for an axis with a {@code step}, snapped to it from {@code min} (a bore lands on a whole eighth of a texel). */
     public float snap(float v) {
         float c = clamp(v);
+        if (table.equals("calibre"))
+            return clamp(io.github.soundgoodizerfan.feedback.weapon.Calibres.nearest(c));
         return step > 0 ? clamp(min + Math.round((c - min) / step) * step) : c;
     }
 

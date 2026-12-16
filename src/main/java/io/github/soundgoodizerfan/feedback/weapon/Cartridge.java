@@ -11,6 +11,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 
 import java.util.List;
 import java.util.Map;
@@ -90,7 +91,7 @@ public record Cartridge(int boreMm, ResourceLocation caseMaterial, List<Charge> 
 
     /** The shape a round had before blends: one propellant and a count. Still read, never written. */
     private static final Codec<Cartridge> LEGACY = RecordCodecBuilder.create(i -> i.group(
-            Codec.intRange(GunSpec.MIN_BORE_MM, GunSpec.MAX_BORE_MM).fieldOf("bore").forGetter(Cartridge::boreMm),
+            Calibres.CODEC.fieldOf("bore").forGetter(Cartridge::boreMm),
             ResourceLocation.CODEC.fieldOf("case").forGetter(Cartridge::caseMaterial),
             ResourceLocation.CODEC.fieldOf("propellant").forGetter(Cartridge::propellant),
             Codec.intRange(1, FTuning.GUN_CHARGE_CEILING).fieldOf("charge").forGetter(Cartridge::charge),
@@ -98,7 +99,7 @@ public record Cartridge(int boreMm, ResourceLocation caseMaterial, List<Charge> 
     ).apply(i, Cartridge::new));
 
     public static final Codec<Cartridge> CODEC = Codec.withAlternative(RecordCodecBuilder.create(i -> i.group(
-            Codec.intRange(GunSpec.MIN_BORE_MM, GunSpec.MAX_BORE_MM).fieldOf("bore").forGetter(Cartridge::boreMm),
+            Calibres.CODEC.fieldOf("bore").forGetter(Cartridge::boreMm),
             ResourceLocation.CODEC.fieldOf("case").forGetter(Cartridge::caseMaterial),
             Charge.CODEC.listOf().fieldOf("charges").forGetter(Cartridge::charges),
             ResourceLocation.CODEC.fieldOf("projectile").forGetter(Cartridge::projectile),
@@ -398,6 +399,9 @@ public record Cartridge(int boreMm, ResourceLocation caseMaterial, List<Charge> 
      */
     public float boreWear(Map<ResourceLocation, Material> materials) {
         float w = shape.wear();
+        // the bullet's hardness scours the bore: a soft lead one barely does, a tungsten one does
+        w *= Mth.clamp(slug(materials).map(Slug::hardness).orElse(GunTuning.GUN_WEAR_REF_HARDNESS) / GunTuning.GUN_WEAR_REF_HARDNESS,
+                GunTuning.GUN_WEAR_HARDNESS_MIN, GunTuning.GUN_WEAR_HARDNESS_MAX);
         Material jacket = materials.get(projectile);
         Material heart = core.map(materials::get).orElse(null);
         if (jacket != null && heart != null && heart.hardness().value() > 0)

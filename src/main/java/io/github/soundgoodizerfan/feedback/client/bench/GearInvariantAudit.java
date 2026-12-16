@@ -146,6 +146,7 @@ public final class GearInvariantAudit {
             return;
         }
         bake(base.get(), data, mats).ifPresent(f -> out.add("GUN bare " + figs(f, GUN)));
+        rounds(data, mats, type, base.get(), out);
         for (String socket : new String[] {"stock", "foregrip", "counterweight", "sight", "suppressor", "bipod", "hydraulic_buffer", "thermal_sleeve"}) {
             GearType.Socket s = type.sockets().get(socket);
             if (s == null)
@@ -157,6 +158,65 @@ public final class GearInvariantAudit {
                 continue;
             GearBuild d = base.get().with(socket, List.of(ToolDesigns.part(socket, s, pick.get(), shape, 1)));
             bake(d, data, mats).ifPresent(f -> out.add("GUN +" + socket + " " + figs(f, GUN)));
+        }
+    }
+
+    /** The calibre table, every bore the barrel can be set to, whether a round fits each, and what bullets do from the default gun. */
+    private static void rounds(GearData data, Map<ResourceLocation, Material> mats, GearType type, GearBuild base, List<String> out) {
+        StringBuilder t = new StringBuilder("CALIBRES");
+        for (int c : io.github.soundgoodizerfan.feedback.weapon.Calibres.MM)
+            t.append(' ').append(c);
+        out.add(t.toString());
+        GearType.Socket barrel = type.sockets().get("barrel");
+        PartBenchShaping.Option shape = ToolDesigns.shaped(barrel) ? ToolDesigns.standard(barrel, data.types()) : null;
+        io.github.soundgoodizerfan.feedback.modular.schema.GearAxis bore = shape == null ? null : shape.part().axes().get("bore");
+        GearBuild.Fill fill = base.fill("barrel");
+        if (bore == null || fill == null) {
+            out.add("ERROR no barrel bore axis");
+            return;
+        }
+        java.util.TreeSet<Float> stops = new java.util.TreeSet<>();
+        for (float v = bore.min(); v <= bore.max() + 1e-4f; v += 0.25f)
+            stops.add(bore.snap(v));
+        for (float b : stops) {
+            Map<String, Float> axes = new java.util.HashMap<>(fill.axes());
+            axes.put("bore", b);
+            axes.put("outer", b + 10f);
+            GearBuild d = base.with("barrel", List.of(withAxes(fill, axes)));
+            Optional<io.github.soundgoodizerfan.feedback.weapon.GunSpec> spec = io.github.soundgoodizerfan.feedback.weapon.GunSpec.of(d, type, mats);
+            int round = Math.round(b);
+            boolean fits = spec.isPresent() && spec.get().bake(mats, io.github.soundgoodizerfan.feedback.weapon.Cartridge.reference(round)).isPresent();
+            out.add("BORE " + b + " round=" + round + " fits=" + (fits ? 1 : 0));
+        }
+        Optional<io.github.soundgoodizerfan.feedback.weapon.GunSpec> spec = io.github.soundgoodizerfan.feedback.weapon.GunSpec.of(base, type, mats);
+        if (spec.isEmpty()) {
+            out.add("ERROR default gun is no powder gun");
+            return;
+        }
+        int bore9 = Math.round(spec.get().boreMmReal());
+        ResourceLocation brass = io.github.soundgoodizerfan.feedback.Feedback.id("brass"), powder = io.github.soundgoodizerfan.feedback.Feedback.id("gunpowder");
+        for (String b : new String[] {"aluminium", "lead", "gold", "copper", "iron", "steel", "tungsten", "osmium"}) {
+            Material m = mats.get(io.github.soundgoodizerfan.feedback.Feedback.id(b));
+            if (m == null)
+                continue;
+            io.github.soundgoodizerfan.feedback.weapon.Cartridge round = new io.github.soundgoodizerfan.feedback.weapon.Cartridge(bore9, brass, powder,
+                    io.github.soundgoodizerfan.feedback.weapon.Cartridge.nominalCharge(bore9), m == null ? null : io.github.soundgoodizerfan.feedback.Feedback.id(b));
+            Optional<io.github.soundgoodizerfan.feedback.weapon.GunFigures> f = spec.get().bake(mats, round);
+            if (f.isEmpty())
+                continue;
+            io.github.soundgoodizerfan.feedback.weapon.GunFigures g = f.get();
+            float speed = g.muzzleSpeed() * 20f, mass = g.projectileMass().value();
+            float momentum = mass * speed;
+            float drag = io.github.soundgoodizerfan.feedback.weapon.GunTuning.GUN_DRAG_PER_TICK * io.github.soundgoodizerfan.feedback.weapon.GunShots.massDrag(mass);
+            float v = 1f;
+            for (int i = 0; i < 64 / Math.max(0.01f, g.muzzleSpeed()); i++)
+                v *= 1f - drag;
+            float hardness = io.github.soundgoodizerfan.feedback.weapon.GunTuning.GUN_WEAR_REF_HARDNESS;
+            out.add("BULLET " + b + " mass=" + mass + " hardness=" + m.hardness().value() + " speed=" + speed + " energy=" + g.muzzleEnergy()
+                    + " damage=" + g.muzzleEnergy() * io.github.soundgoodizerfan.feedback.weapon.GunTuning.GUN_DAMAGE_PER_WORK + " momentum=" + momentum
+                    + " impulse=" + g.impulse() + " kick=" + g.kickDeg() + " keep64=" + v * v
+                    + " pierce=" + io.github.soundgoodizerfan.feedback.weapon.GunShots.pierce(20f * momentum / io.github.soundgoodizerfan.feedback.weapon.GunTuning.GUN_PIERCE_REF_MOMENTUM, 10f)
+                    + " wear=" + round.boreWear(mats));
         }
     }
 
@@ -179,8 +239,9 @@ public final class GearInvariantAudit {
     }
 
     /**
-     * The bake of {@code d} as one built item: {@code ToolDesigns.part} draws a shaped part with its stock cell count as the fill's count, and the volume
-     * multiplies cells by count, so a drawing weighs a part cells-fold over; a part item the Engineering Table assembles has count 1.
+     * The bake of {@code d} as one built item: {@code ToolDesigns.part} draws a shaped part with its stock cell count as the fill's count (the size the
+     * Blueprint panel's ranged sockets read back), and the volume multiplies cells by count, so a drawing weighs a part cells-fold over; a part item the
+     * Engineering Table assembles has count 1. The figures dumped are of the built item.
      */
     private static Optional<ModularFigures> bake(GearBuild d, GearData data, Map<ResourceLocation, Material> mats) {
         GearType type = data.types().get(d.type());

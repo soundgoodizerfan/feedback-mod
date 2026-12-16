@@ -2126,7 +2126,7 @@ public final class BlueprintBoard {
     /** One grain along an axis of {@code role}, up or down: what the stepper does. */
     private void stepAxis(String role, String name, GearAxis dim, int dir) {
         float now = axisValue(role, name, partOf(role, choice(role).orElseThrow(), shapeOf(role), 1));
-        setAxis(role, name, dim, now + dir * dim.grain(), false);
+        setAxis(role, name, dim, dim.stepped(now, dir), false);
     }
 
     /**
@@ -2140,7 +2140,7 @@ public final class BlueprintBoard {
         if (c.isEmpty())
             return;
         GearAxis lim = dim.limit(c.get().id());
-        float next = lim.clamp(lim.min() + Math.round((v - lim.min()) / dim.grain()) * dim.grain());
+        float next = lim.snap(lim.min() + Math.round((v - lim.min()) / dim.grain()) * dim.grain());
         float now = axisValue(role, name, partOf(role, c.get(), shapeOf(role), 1));
         if (pointer) {
             if (Math.abs(next - now) < dim.grain() * 0.01f)

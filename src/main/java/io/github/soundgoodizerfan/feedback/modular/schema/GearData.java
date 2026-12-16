@@ -199,6 +199,8 @@ public class GearData extends SimpleJsonResourceReloadListener {
                     out.add("part " + id + " carries undeclared quantity '" + name + "'");
                 if (!GearPart.Curve.SHAPES.contains(curve.curve()))
                     out.add("part " + id + " quantity '" + name + "' has unknown curve '" + curve.curve() + "'");
+                if (curve.curve().equals("fn") && !GearBake.FUNCTIONS.containsKey(curve.fn()))
+                    out.add("part " + id + " quantity '" + name + "' names function '" + curve.fn() + "', which is not registered in GearBake.FUNCTIONS");
             });
         });
         types.forEach((id, type) -> {

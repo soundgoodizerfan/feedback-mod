@@ -238,8 +238,8 @@ public final class ModularTuning {
     /** How far the bore's width moves a pulse's damage (and its cone) across the bore axis's range: narrow is below 1, wide above. */
     public static final float EGUN_BORE_SPAN = 0.4f;
     /** Damage a work of pulse does, and the work one Eu of a cell's charge is worth. */
-    /** A pulse's recoil impulse per hit damage to the 1.5: half of a powder round's (0.29). */
-    public static final float EGUN_RECOIL_PER_HIT = 0.145f;
+    /** The mass a pulse's recoil is read as having, Mu: a pulse of energy E kicks as a bullet this heavy would at E ({@code sqrt(2 E m)}, the powder gun's rule). A lead pistol round's. */
+    public static final float EGUN_PULSE_MU = 0.0097f;
     /** The share of a pulse's work that becomes damage (a point is {@code ParryTuning.WORK_PER_DAMAGE}); and the work one Eu of a cell's charge is worth. */
     public static final float EGUN_DAMAGE_EFFICIENCY = 0.3f, EGUN_WORK_PER_EU = 0.5f;
     public static final float EGUN_DAMAGE_PER_WORK = EGUN_DAMAGE_EFFICIENCY / io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.WORK_PER_DAMAGE;
@@ -407,8 +407,10 @@ public final class ModularTuning {
     public static final float COAT_HEAT_SHIELD = 0.5f;
     /** Chance, per block mined, that a tool used wet gives up a point to rust, times the share of water it does not resist. */
     public static final float CORRODE_CHANCE = 0.05f;
-    /** A piece made whole of a material tougher than this share of its hardness is not brittle. */
+    /** A coat of a material tougher than this share of its hardness is not brittle: it never chips. */
     public static final float FRACTURE_RATIO = 0.2f;
+    /** Toughness over hardness at which a piece made whole keeps 63% of its competence (see {@code ModularBake.fracture}); well above it, all. */
+    public static final float FRACTURE_SCALE = 0.2f;
 
     // --- the hard gate on what an edge can dig ------------------------------------------------
 

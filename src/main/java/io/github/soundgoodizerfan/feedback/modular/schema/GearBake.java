@@ -229,6 +229,13 @@ public final class GearBake {
 
     /** The named quantity functions parts reference, by name. */
     public static final Map<String, Fn> FUNCTIONS = Map.of(
+            // What a barrel's wall holds: the yield of its metal over its bore's radius, the pressure its hoop carries.
+            "barrel_rating", (v, t) -> {
+                float wall = (v.axis("outer") - v.axis("bore")) / 2f;
+                return wall <= 0f ? 0f : v.body(t).mechanical().yieldStrength().map(y -> y.value()).orElse(0f) * wall / (v.axis("bore") / 2f);
+            },
+            // The share of a pulse the barrel's conductor takes out as heat.
+            "barrel_conductive_loss", (v, t) -> io.github.soundgoodizerfan.feedback.modular.bake.ElectricGunSpec.barrelLoss(v.body(t)),
             "edge_hardness", (v, t) -> v.edgeZone(t).hardness(),
             "edge_toughness", (v, t) -> v.edgeZone(t).toughness(),
             "tip_hardness", (v, t) -> v.body(t).hardness().value(),
