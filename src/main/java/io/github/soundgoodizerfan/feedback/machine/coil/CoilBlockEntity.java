@@ -147,11 +147,11 @@ public class CoilBlockEntity extends ElectricNode implements ThermalBody, HeatSo
             HeatSource.radiate(this);
         Tu ambient = AmbientTable.at(level);
         ThermalBody above = host != null ? host
-                : level.getBlockEntity(worldPosition.relative(heatFacing())) instanceof ThermalBody body ? body : null;
+                : io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(worldPosition.relative(heatFacing()))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body ? body.host() : null;
         // What the body above takes in its own Heat.tick, under the same condition it applies.
-        if (temperature > ambient.value() && above instanceof ThermalBody load)
+        if (temperature > ambient.value() && above != null)
             Heat.warm(this, -ThermalTuning.FIRE_CONDUCTANCE.workPerTickPerTu()
-                    * (temperature - load.getTemperature().value()));
+                    * (temperature - above.getTemperature().value()));
         Heat.tick(this, ambient, ambient, false);
 
         float excess = temperature - serviceTemperature().value();

@@ -215,7 +215,7 @@ public class GaugeGlyph extends AbstractEffect {
 
     /** The temperature of the thermal body at {@code pos}, or null when none stands there. */
     private static Float temperatureAt(Level world, BlockPos pos) {
-        return world.getBlockEntity(pos) instanceof ThermalBody body ? body.getTemperature().value() : null;
+        return io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(world.getBlockEntity(pos)) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body ? body.getTemperature().value() : null;
     }
 
     /** The word a reading without an instrument is given: the adjective the hand would have used. */

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricPropagator;
@@ -126,7 +127,7 @@ public class WrenchItem extends Item {
                 if (RotationPorts.at(level, pos.relative(d)) != null)
                     RotationPropagator.rebuildFrom(level, pos.relative(d));
         }
-        if (level.getBlockEntity(pos) instanceof ElectricNode)
+        if (ElectricPorts.at(level, pos) != null)
             ElectricPropagator.reconnect(level, pos);
     }
 }

@@ -66,8 +66,8 @@ public final class Quench {
                 if (chunk == null)
                     continue;
                 for (BlockEntity be : chunk.getBlockEntities().values())
-                    if (be instanceof ThermalBody body && be.getBlockPos().distToCenterSqr(at) <= r2)
-                        each.accept(body);
+                    if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body && be.getBlockPos().distToCenterSqr(at) <= r2)
+                        each.accept(body.host());
             }
     }
 

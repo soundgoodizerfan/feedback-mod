@@ -98,9 +98,9 @@ final class ArsHeat {
             return false;
         BlockEntity be = level.getBlockEntity(pos);
         // A skillet, a stockpot and their like cook what lies in them by their own count.
-        if (be != null && !(be instanceof ThermalBody) && state.is(FTags.NO_HEAT_PUSH))
+        if (be != null && !(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) != null) && state.is(FTags.NO_HEAT_PUSH))
             return false;
-        if (be instanceof ThermalBody || be != null && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) != null)
+        if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) != null || be != null && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) != null)
             return true;
         if (chill)
             return state.getFluidState().is(FluidTags.WATER) && state.getFluidState().isSource() || state.is(BlockTags.FIRE);
@@ -110,12 +110,12 @@ final class ArsHeat {
     private static void block(Level level, LivingEntity shooter, BlockPos pos, BlockHitResult face, float flame, float work, boolean chill) {
         BlockState state = level.getBlockState(pos);
         BlockEntity be = level.getBlockEntity(pos);
-        if (be instanceof ThermalBody body) {
+        if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body) {
             float now = body.getTemperature().value();
             if (chill ? now > flame : now < flame) {
                 float mass = Math.max(1f, body.getThermalMass().workPerTu());
                 float gain = Math.min(Math.abs(flame - now), work / mass);
-                Heat.warm(body, (chill ? -gain : gain) * mass);
+                Heat.warm(body.host(), (chill ? -gain : gain) * mass);
                 be.setChanged();
             }
             return;

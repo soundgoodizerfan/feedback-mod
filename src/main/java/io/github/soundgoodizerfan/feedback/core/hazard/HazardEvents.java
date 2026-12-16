@@ -99,7 +99,8 @@ public final class HazardEvents {
 
         // A hot block is not a hazard to open; the hot piece taken out burns via onPlayerTick.
         BlockEntity be = event.getLevel().getBlockEntity(event.getPos());
-        if (be instanceof ElectricNode node) {
+        var node = io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts.of(be);
+        if (node != null) {
             if (Shock.apply(player, node.touchBand()))
                 warn(player, "hazard.feedback.shock");
         }

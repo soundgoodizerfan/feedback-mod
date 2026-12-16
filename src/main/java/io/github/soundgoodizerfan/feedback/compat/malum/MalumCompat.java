@@ -116,7 +116,7 @@ public final class MalumCompat {
 
     /** The infernal furnace rite reaches {@code pos}: a thermal vessel there that is already burning warms toward the ceiling. */
     public static void quickenVessel(ServerLevel level, net.minecraft.core.BlockPos pos, float impact) {
-        if (level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody body) {
+        if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(pos)) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body) {
             float now = body.getTemperature().value();
             if (now >= RITE_MIN_TU && now < RITE_CEILING_TU)
                 body.setTemperature(new io.github.soundgoodizerfan.feedback.core.unit.Tu(Math.min(RITE_CEILING_TU, now + RITE_TU_PER_IMPACT * 20f * impact)));

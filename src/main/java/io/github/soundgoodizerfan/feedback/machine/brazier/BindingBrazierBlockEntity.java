@@ -94,7 +94,7 @@ public class BindingBrazierBlockEntity extends BlockEntity implements HeatSource
 
     /** Whether the thing on the heated face is a body still under the flame. */
     private boolean wantsHeat() {
-        return level.getBlockEntity(worldPosition.relative(heatFacing())) instanceof ThermalBody body
+        return io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(worldPosition.relative(heatFacing()))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body
                 && body.getTemperature().value() < FIRE.value() - MARGIN_TU;
     }
 

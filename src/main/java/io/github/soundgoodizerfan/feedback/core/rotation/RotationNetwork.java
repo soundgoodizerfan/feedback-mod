@@ -371,8 +371,8 @@ public class RotationNetwork {
         return new Rpm(currentRpm);
     }
 
-    /** Used when rebuilding a network, so a spinning run does not lose its momentum. */
-    public void inheritSpeed(float rpm) {
+    /** Used when rebuilding a network, so a spinning run does not lose its momentum; package-private so nothing outside the rebuild can set a run's speed. */
+    void inheritSpeed(float rpm) {
         this.currentRpm = rpm;
     }
 

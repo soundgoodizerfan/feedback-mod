@@ -64,7 +64,7 @@ final class ThermalScan {
                 if (chunk == null)
                     continue;
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
-                    if (!(be instanceof ThermalBody body) || out.size() >= cap)
+                    if (!(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body) || out.size() >= cap)
                         continue;
                     BlockPos pos = be.getBlockPos();
                     double dx = pos.getX() + 0.5 - px, dy = pos.getY() + 0.5 - py, dz = pos.getZ() + 0.5 - pz;

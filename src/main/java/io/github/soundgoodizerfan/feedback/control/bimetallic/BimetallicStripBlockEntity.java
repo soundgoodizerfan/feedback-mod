@@ -131,8 +131,8 @@ public class BimetallicStripBlockEntity extends BlockEntity {
         for (Direction face : Direction.values()) {
             BlockEntity be = level.getBlockEntity(worldPosition.relative(face));
             // A sealed vessel cannot be got at, which is the wall the whole beat is built around.
-            if (be instanceof ThermalBody body && body.hasThermowell())
-                return body;
+            if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body && body.hasThermowell())
+                return body.host();
         }
         return null;
     }
