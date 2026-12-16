@@ -290,9 +290,11 @@ public final class GearBehaviours {
     }
 
     private static void bow(List<Placed> placed, Base b, float total, Map<ResourceLocation, Material> table, Map<String, Float> f, GearType type) {
-        float drive = 0, string = 0, bind = 0, drag = 0;
+        float drive = 0, string = 0, bind = 0, drag = 0, limbMass = 0;
         for (Placed p : placed) {
             Material m = p.body(table);
+            if (p.name().equals("limbs") || p.name().equals("prod"))
+                limbMass += p.view().mass(p.socket(), table);
             switch (p.name()) {
                 case "binding" -> bind = GearTuning.saturate(ModularBake.strength(m), ModularTuning.FITTING_STRENGTH_HALF);
                 case "magazine" -> drag = m.mechanical().friction().orElse(0f);
@@ -304,7 +306,8 @@ public final class GearBehaviours {
         }
         float held = Math.min(drive, ModularTuning.STRING_SHARE * string);
         float ratio = held / ModularTuning.DRAW_REFERENCE_STRENGTH;
-        f.put("velocity", clamp((float) Math.pow(ratio, ModularTuning.VELOCITY_EXPONENT) * b.worn(), ModularTuning.VELOCITY_MIN, ModularTuning.VELOCITY_MAX));
+        float limbDrag = (float) Math.sqrt((1f + ModularTuning.LIMB_MASS_SHARE) / (1f + ModularTuning.LIMB_MASS_SHARE * limbMass / ModularTuning.LIMB_REF_MU));
+        f.put("velocity", clamp((float) Math.pow(ratio, ModularTuning.VELOCITY_EXPONENT) * limbDrag * b.worn(), ModularTuning.VELOCITY_MIN, ModularTuning.VELOCITY_MAX));
         f.put("draw", clamp(ModularTuning.DRAW_REFERENCE_TICKS * (float) Math.sqrt(ratio), ModularTuning.DRAW_MIN_TICKS, ModularTuning.DRAW_MAX_TICKS)
                 * (1f + ModularTuning.MAGAZINE_DRAW_PER_FRICTION * drag));
         // A binding that holds the limbs to the riser takes load off the joint; a strong one takes more.
@@ -448,7 +451,7 @@ public final class GearBehaviours {
             float hard = GearTuning.saturate(plate.hardness().value(), GearTuning.HARDNESS_HALF);
             float cover = plateOn.view().variant().map(v -> v.params().get("armour")).orElse(1f);
             f.put("fist", GearTuning.GLOVE_FIST * worn * plateOn.view().strike() * (hard + GearTuning.saturate(plate.density().muPerMb(), GearTuning.DENSITY_HALF)) / 2f);
-            f.put("armour", GearTuning.GLOVE_ARMOUR * worn * cover * hard);
+            f.put("armour", GearTuning.GLOVE_ARMOUR * worn * cover * held(ModularBake.competence(plate)));
             // The weather reaches the plate as well as the body: each resists for its share of the glove's volume.
             if (bodyOn != null) {
                 float shell = bodyOn.view().volume(), set = plateOn.view().volume();
@@ -469,13 +472,13 @@ public final class GearBehaviours {
                 }
                 case "cuff", "wrist_cuff" -> {
                     float cuffMass = p.view().mass(p.socket(), table);
-                    f.merge("armour", GearTuning.GLOVE_ARMOUR * worn * hard * Math.min(1f, cuffMass * GearTuning.GLOVE_CUFF_ARMOUR_PER_MU), Float::sum);
+                    f.merge("armour", GearTuning.GLOVE_ARMOUR * worn * held(ModularBake.competence(pm)) * Math.min(1f, cuffMass * GearTuning.GLOVE_CUFF_ARMOUR_PER_MU), Float::sum);
                 }
                 // the exo glove's addons: plates over the knuckles and fingers, a seat in the palm, a fixed spike on the forearm
                 case "knuckle_plates" -> f.merge("fist", GearTuning.GLOVE_FIST * ModularTuning.KNUCKLE_PLATES_FIST * hard * worn, Float::sum);
                 case "forearm_spike" -> f.merge("fist", GearTuning.GLOVE_FIST * ModularTuning.FOREARM_SPIKE_FIST * hard * worn, Float::sum);
                 case "finger_plates" -> {
-                    f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.FINGER_PLATES_ARMOUR * hard * worn, Float::sum);
+                    f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.FINGER_PLATES_ARMOUR * held(ModularBake.competence(pm)) * worn, Float::sum);
                     fingers = true;
                 }
                 case "palm_boss" -> f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.PALM_BOSS_ARMOUR * hard * worn, Float::sum);
@@ -518,7 +521,7 @@ public final class GearBehaviours {
     }
 
     static float held(float c) {
-        return c / (c + ModularTuning.ARMOUR_HALF_COMPETENCE);
+        return ModularTuning.armourShare(c);
     }
 
     static float clamp(float v, float lo, float hi) {

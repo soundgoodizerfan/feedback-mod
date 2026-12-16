@@ -72,8 +72,6 @@ public class ThrownWeapon extends AbstractArrow {
      * throw ({@link Throwing}).
      *
      * @param damage   the blow at full distance-zero effort, already scaled by effort
-     * @param perBlock damage gained per block flown
-     * @param maxMult  cap on the distance bonus, as a multiple of {@code damage}
      * @param returns  loyalty-style return rate; 0 never returns
      * @param rope     the line's length in blocks; 0 for none
      * @param pull     reel speed in blocks per tick, for a weapon with a rope
@@ -81,9 +79,9 @@ public class ThrownWeapon extends AbstractArrow {
      * @param tumble   turns end over end rather than flying true
      * @param barb     the head's barb axis, 0 for none: a barbed head that holds a target on a line wounds it ({@link ModularTuning#HELD_WOUND_MULT}); a line alone does not
      */
-    public record Flight(float damage, float perBlock, float maxMult, float returns, float rope, float pull,
+    public record Flight(float damage, float returns, float rope, float pull,
                          float waterMult, boolean tumble, float barb) {
-        static final Flight NONE = new Flight(0f, 0f, 1f, 0f, 0f, 0f, 1f, false, 0f);
+        static final Flight NONE = new Flight(0f, 0f, 0f, 0f, 1f, false, 0f);
     }
 
     private static final EntityDataAccessor<ItemStack> DATA_STACK = SynchedEntityData.defineId(ThrownWeapon.class, EntityDataSerializers.ITEM_STACK);
@@ -398,8 +396,8 @@ public class ThrownWeapon extends AbstractArrow {
         Entity owner = getOwner();
         struck.add(target.getId());
         float turn = spin(0f);
-        float distance = (float) position().distanceTo(origin);
-        float damage = Math.min(flight.damage() + flight.perBlock() * distance, flight.damage() * flight.maxMult()) * headFirst(turn);
+        // the blow is the weapon's baked damage times the energy it arrives with: launch speed (arm, mass, spring, lanyard) less what the air took, so a longer flight never hits harder
+        float damage = flight.damage() * io.github.soundgoodizerfan.feedback.modular.combat.Throwing.speedShare((float) getDeltaMovement().length()) * headFirst(turn);
         DamageSource source = tumbles() ? damageSources().thrown(this, owner == null ? this : owner)
                 : damageSources().trident(this, owner == null ? this : owner);
         if (level() instanceof ServerLevel server)
@@ -483,8 +481,6 @@ public class ThrownWeapon extends AbstractArrow {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putFloat("damage_f", flight.damage());
-        tag.putFloat("per_block", flight.perBlock());
-        tag.putFloat("max_mult", flight.maxMult());
         tag.putFloat("returns", flight.returns());
         tag.putFloat("rope", flight.rope());
         tag.putFloat("pull", flight.pull());
@@ -504,7 +500,7 @@ public class ThrownWeapon extends AbstractArrow {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        flight = new Flight(tag.getFloat("damage_f"), tag.getFloat("per_block"), tag.getFloat("max_mult"),
+        flight = new Flight(tag.getFloat("damage_f"),
                 tag.getFloat("returns"), tag.getFloat("rope"), tag.getFloat("pull"), tag.getFloat("water_mult"),
                 tag.getBoolean("tumble"), tag.getFloat("barb"));
         spent = tag.getBoolean("spent");

@@ -252,8 +252,8 @@
       "default": 90,
       "step": 1,
       "scales": true,
-      "reach": 0.003,
-      "centre": 0.003,
+      "reach": 0.005,
+      "centre": 0.0015,
       "bands": [
         {
           "name": "tiny",
@@ -369,7 +369,7 @@
   "carry": {
     "face": {
       "family": "blade",
-      "strike": 1.0,
+      "strike": 0.75,
       "wear_litres": 0.25,
       "measures": {
         "show": [
