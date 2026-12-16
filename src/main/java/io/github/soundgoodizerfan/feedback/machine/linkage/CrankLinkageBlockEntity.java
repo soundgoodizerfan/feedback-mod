@@ -158,7 +158,7 @@ public class CrankLinkageBlockEntity extends RotationNode {
      */
     public float getGearAdvantage() {
         float ratio = Math.abs(getRatio());
-        return ratio == 0 || network == null ? 1 : network.getDriverRatio() / ratio;
+        return ratio == 0 || getNetwork() == null ? 1 : getNetwork().getDriverRatio() / ratio;
     }
 
     @Override

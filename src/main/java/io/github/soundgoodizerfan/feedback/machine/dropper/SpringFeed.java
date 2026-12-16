@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.dropper;
 
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 
 import net.minecraft.core.BlockPos;
@@ -51,12 +52,14 @@ final class SpringFeed {
         BlockState state = level.getBlockState(pos);
         if (!state.is(block) || state.getValue(COCKED))
             return;
-        for (Direction d : Direction.values())
-            if (level.getBlockEntity(pos.relative(d)) instanceof RotationNode node && node.getRpm().value() != 0f) {
+        for (Direction d : Direction.values()) {
+            var port = RotationPorts.at(level, pos.relative(d));
+            if (port != null && port.getRpm().value() != 0f) {
                 level.setBlock(pos, state.setValue(COCKED, true), Block.UPDATE_ALL);
                 level.playSound(null, pos, SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.BLOCKS, 0.6f, 1.1f);
                 return;
             }
+        }
         level.scheduleTick(pos, block, POLL);
     }
 }

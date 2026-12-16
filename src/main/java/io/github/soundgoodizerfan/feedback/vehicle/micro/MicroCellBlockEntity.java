@@ -23,6 +23,8 @@ import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 import dev.ryanhcode.sable.api.block.BlockEntitySubLevelActor;
 import io.github.soundgoodizerfan.feedback.core.rotation.MicroRotation;
+import io.github.soundgoodizerfan.feedback.core.rotation.PortAddress;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationPropagator;
 import io.github.soundgoodizerfan.feedback.machine.bearing.Joint;
 import io.github.soundgoodizerfan.feedback.machine.bearing.JointPart;
@@ -47,6 +49,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -75,7 +78,7 @@ import java.util.function.Consumer;
  * {@link MicroRotor}, a rotation network member held here: no block entity per voxel. The cell
  * tells the propagator when rotors come and go, and saves and syncs their speed and angle.
  */
-public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubLevelActor {
+public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubLevelActor, io.github.soundgoodizerfan.feedback.core.rotation.RotationHolder {
 
     /** Voxels along one edge of a cell: each is a quarter block. */
     public static final int N = 4;
@@ -332,8 +335,8 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         hostedCount++;
         setChanged();
         level.invalidateCapabilities(worldPosition);
-        if (be instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode node) {
-            hostedRotors[index] = new HostedRotor(this, index, node);
+        if (io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts.of(be) != null) {
+            hostPort(index, be);
             if (!level.isClientSide)
                 RotationPropagator.queue(level, worldPosition);
         }
@@ -491,12 +494,12 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             FineHosts.unscaled(item);
         }
         // A rotation machine leaves its network as the stand-in the network knows it by, before it is removed itself.
-        var rotor = hostedRotors[index];
+        var rotor = hostedPorts[index];
         if (rotor != null) {
             if (level != null && !level.isClientSide)
                 RotationPropagator.onRemoved(level, List.of(rotor));
             rotor.setNetwork(null);
-            hostedRotors[index] = null;
+            hostedPorts[index] = null;
         }
         // Out of the cell before it is removed, so a run rebuilt as it goes cannot find it again.
         hosted[index] = null;
@@ -663,19 +666,47 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     }
 
     /** Hosted machines that are rotation nodes, by voxel index: the network is shown these in place of the machines. */
-    private final HostedRotor[] hostedRotors = new HostedRotor[VOXELS];
+    private final RotationPort[] hostedPorts = new RotationPort[VOXELS];
 
-    /** The rotation member in voxel {@code index}: its rotor, or a hosted machine's stand-in; null if there is none. */
-    @Nullable
-    public FineMember member(int index) {
-        return rotors[index] != null ? rotors[index] : hostedRotors[index];
+    /** A hosted machine's own port now answers at voxel {@code index} of this cell, which is where it stands for liveness and state. */
+    private void hostPort(int index, net.minecraft.world.level.block.entity.BlockEntity node) {
+        RotationPort port = io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts.of(node);
+        port.moveTo(new RotationPort.Place() {
+            @Override
+            public Level level() {
+                return MicroCellBlockEntity.this.getLevel();
+            }
+
+            @Override
+            public BlockState state() {
+                return node.getBlockState();
+            }
+
+            @Override
+            public boolean live() {
+                Level level = MicroCellBlockEntity.this.getLevel();
+                return level != null && !MicroCellBlockEntity.this.isRemoved() && hostedPorts[index] == port
+                        && level.getBlockEntity(getBlockPos()) == MicroCellBlockEntity.this;
+            }
+        }, new PortAddress(getBlockPos(), index));
+        hostedPorts[index] = port;
     }
 
-    /** Every rotation member in this cell: its rotors and its hosted rotation machines. */
-    public List<FineMember> rotationMembers() {
-        List<FineMember> out = new ArrayList<>();
+    /** The rotation port in voxel {@code index}: its rotor's, or a hosted machine's own; null if there is none. */
+    @Nullable
+    @Override
+    public RotationPort rotationPort(int index) {
+        if (index < 0)
+            return null;
+        return rotors[index] != null ? rotors[index].port() : hostedPorts[index];
+    }
+
+    /** Every rotation port in this cell: its rotors' and its hosted rotation machines'. */
+    @Override
+    public List<RotationPort> rotationPorts() {
+        List<RotationPort> out = new ArrayList<>();
         for (int i = 0; i < VOXELS; i++) {
-            FineMember m = member(i);
+            RotationPort m = rotationPort(i);
             if (m != null)
                 out.add(m);
         }
@@ -765,7 +796,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             return;
         // Before the cell can go: a removed rotor's run is rebuilt without it, an added one queued.
         if (!level.isClientSide) {
-            RotationPropagator.onRemoved(level, List.copyOf(gone));
+            RotationPropagator.onRemoved(level, gone.stream().map(MicroRotor::port).toList());
             if (rotorAdded)
                 RotationPropagator.queue(level, worldPosition);
         }
@@ -803,7 +834,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         super.onLoad();
         gone.clear();
         rotorAdded = false;
-        if (level != null && !level.isClientSide && !rotationMembers().isEmpty())
+        if (level != null && !level.isClientSide && !rotationPorts().isEmpty())
             RotationPropagator.queue(level, worldPosition);
         if (level != null && !level.isClientSide && !hostedElectrics().isEmpty())
             io.github.soundgoodizerfan.feedback.core.electric.ElectricPropagator.requeue(level, worldPosition);
@@ -839,7 +870,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             if (hosted[i] != null) {
                 if (unloaded) {
                     // Kept in place: the chunk is saved with its machines and they are loaded back with it.
-                    var standIn = hostedRotors[i];
+                    var standIn = hostedPorts[i];
                     if (standIn != null && standIn.getNetwork() != null) {
                         standIn.getNetwork().remove(standIn);
                         standIn.setNetwork(null);
@@ -853,11 +884,11 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             }
         if (level != null && !level.isClientSide) {
             if (!unloaded)
-                RotationPropagator.onRemoved(level, rotors());
+                RotationPropagator.onRemoved(level, rotors().stream().map(MicroRotor::port).toList());
             else
                 for (MicroRotor rotor : rotors())
                     if (rotor.getNetwork() != null)
-                        rotor.getNetwork().remove(rotor);
+                        rotor.getNetwork().remove(rotor.port());
         }
         super.setRemoved();
     }
@@ -1016,7 +1047,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             for (long m = cell.diffs; m != 0; m &= m - 1) {
                 int i = Long.numberOfTrailingZeros(m);
                 if (cell.rotors[i] != null && cell.voxels[i] != null)
-                    cell.shares[i] = io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock.step(level, cell.rotors[i], cell.voxels[i], cell.shares[i]);
+                    cell.shares[i] = io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock.step(level, cell.rotors[i].port(), cell.voxels[i], cell.shares[i]);
             }
         if (level instanceof ServerLevel hostedIn && cell.hasHosted())
             cell.tickHosted(hostedIn);
@@ -1282,7 +1313,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         var keptItems = hostedItems.clone();
         Arrays.fill(hosted, null);
         Arrays.fill(hostedItems, null);
-        Arrays.fill(hostedRotors, null);
+        Arrays.fill(hostedPorts, null);
         hostedCount = 0;
         // A load is the cell as it stands: its belts are read back below, and the far ends are not touched.
         belts.clear();
@@ -1362,8 +1393,8 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             hosted[i] = be;
             hostedItems[i] = item;
             hostedCount++;
-            if (be instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode node)
-                hostedRotors[i] = new HostedRotor(this, i, node);
+            if (io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts.of(be) != null)
+                hostPort(i, be);
         }
         for (var left : kept)
             if (left != null)

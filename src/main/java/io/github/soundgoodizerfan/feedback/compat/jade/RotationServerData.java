@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.jade;
 
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNetwork;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
@@ -43,7 +45,8 @@ public class RotationServerData implements IServerDataProvider<BlockAccessor> {
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
-        if (!(accessor.getBlockEntity() instanceof RotationNode node))
+        RotationPort node = RotationPorts.of(accessor.getBlockEntity());
+        if (node == null)
             return;
 
         RotationNetwork network = node.getNetwork();

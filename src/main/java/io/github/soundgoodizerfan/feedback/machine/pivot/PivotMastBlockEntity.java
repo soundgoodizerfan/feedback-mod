@@ -226,7 +226,7 @@ public class PivotMastBlockEntity extends RotationNode implements io.github.soun
     }
 
     private void trackArm() {
-        float shaft = network == null ? visualAngle : network.getPhase() * ratio;
+        float shaft = rotationPort().livePhase();
         if (!Float.isNaN(lastShaft))
             armDeg = ((armDeg + (((shaft - lastShaft) % 360f + 540f) % 360f - 180f) * ElectricMachineTuning.PIVOT_GEAR) % 360f + 360f) % 360f;
         lastShaft = shaft;
@@ -240,7 +240,7 @@ public class PivotMastBlockEntity extends RotationNode implements io.github.soun
 
     /** The arm's angle at a point partway through the tick, for drawing. */
     public float armAngle(float partialTick) {
-        return armDeg + (getVisualAngle(partialTick) - visualAngle) * ElectricMachineTuning.PIVOT_GEAR;
+        return armDeg + (getVisualAngle(partialTick) - getVisualAngle()) * ElectricMachineTuning.PIVOT_GEAR;
     }
 
     /** The cell the arm tip stands over, `radius` blocks out at `degrees`. */

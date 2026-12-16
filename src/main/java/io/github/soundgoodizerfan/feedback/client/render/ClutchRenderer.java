@@ -73,8 +73,9 @@ public class ClutchRenderer implements BlockEntityRenderer<ClutchBlockEntity> {
         float angle = clutch.getVisualAngle(partialTick);
         float drivenAngle = angle;
         if (!engaged) {
-            BlockEntity downstream = clutch.getLevel() == null ? null : clutch.getLevel().getBlockEntity(clutch.getBlockPos().relative(facing));
-            drivenAngle = downstream instanceof RotationNode node ? node.getVisualAngle(partialTick) : 0f;
+            var downstream = clutch.getLevel() == null ? null
+                    : io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts.at(clutch.getLevel(), clutch.getBlockPos().relative(facing));
+            drivenAngle = downstream != null ? downstream.getVisualAngle(partialTick) : 0f;
         }
         // The models face north (output toward -Z); turn them about the block's centre so the output points along the facing.
         // Their +Z then points along the positive axis for a negative facing and against it for a positive one.

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.vehicle.transmission;
 
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
@@ -123,8 +124,8 @@ public class TransmissionBlockEntity extends BlockEntity implements Analog, Data
         if (level == null)
             return 0;
         Direction out = getBlockState().getValue(TransmissionBlock.FACING);
-        return level.getBlockEntity(worldPosition.relative(out.getOpposite())) instanceof RotationNode node
-                ? Math.abs(node.getRpm().value()) : 0;
+        var behind = RotationPorts.at(level, worldPosition.relative(out.getOpposite()));
+        return behind != null ? Math.abs(behind.getRpm().value()) : 0;
     }
 
     /** Moves the shifter (wrapping), grinding the teeth if the input is turning. */

@@ -490,7 +490,7 @@ public interface HeatSource {
             best = Math.max(best, ambient.value() + share * (fire - ambient.value()));
         }
         // An element clamped onto this machine (a Coil Fitting) reaches it whole.
-        if (voxel < 0 && level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode fitted)
+        if (voxel < 0 && level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity fitted)
             best = Math.max(best, fitted.adapters().elementTu());
         if (voxel < 0)
             best = Math.max(best, GrantedFlame.tu(level.getBlockEntity(pos)));

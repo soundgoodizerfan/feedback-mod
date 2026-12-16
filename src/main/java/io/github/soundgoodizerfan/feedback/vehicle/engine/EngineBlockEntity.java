@@ -458,8 +458,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         if (Math.abs(su - reportedSu) < RECALC_SU)
             return;
         reportedSu = su;
-        if (network != null)
-            network.recalculate();
+        loadChanged();
     }
 
     /** Puts the design's mass on the vehicle this engine is part of, once its box is in Sable. */
