@@ -41,6 +41,9 @@ import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import io.github.soundgoodizerfan.feedback.core.rotation.PortAddress;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationHolder;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -90,7 +93,8 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * vessel actually is, physically.
  */
 public class ThermalVesselBlockEntity extends ThermalVesselCore
-        implements Container, MenuProvider, HeatSource, Blown, io.github.soundgoodizerfan.feedback.machine.Reachable {
+        implements Container, MenuProvider, HeatSource, Blown, io.github.soundgoodizerfan.feedback.machine.Reachable,
+        RotationPort.Host, RotationHolder {
 
     public static final int SLOTS = 9;
     public static final int SLOT_FUEL = SLOTS;
@@ -118,12 +122,76 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
     private float draught;
 
     private final VesselKind kind;
+    /** The shaft that turns the rabble: only a vessel whose kind rotates ({@link VesselKind#rotates()}) has one; every other vessel is not on a shaft run at all. */
+    @org.jetbrains.annotations.Nullable
+    private final RotationPort port;
     /** Fuel-left, fuel-duration, temperature (whole Tu) -- what the screen actually needs. */
     private final ContainerData data = new SimpleContainerData(6);
 
     public ThermalVesselBlockEntity(BlockPos pos, BlockState state, VesselKind kind) {
         super(FBlockEntities.THERMAL_VESSEL.get(), pos, state);
         this.kind = kind;
+        this.port = kind.rotates() ? new RotationPort(this, this) : null;
+    }
+
+    @org.jetbrains.annotations.Nullable
+    @Override
+    public RotationPort rotationPort(int voxel) {
+        return voxel == PortAddress.WHOLE ? port : null;
+    }
+
+    @Override
+    public java.util.List<RotationPort> rotationPorts() {
+        return port == null ? java.util.List.of() : java.util.List.of(port);
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Rpm getGeneratedRpm() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Rpm(0);
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Su getCapacitySu() {
+        return NO_SU;
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Drag getDragSuPerRpm() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Drag(0);
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Inertia getInertia() {
+        return io.github.soundgoodizerfan.feedback.core.rotation.RotationTuning.SHAFT_INERTIA;
+    }
+
+    private static final io.github.soundgoodizerfan.feedback.core.unit.Su NO_SU = new io.github.soundgoodizerfan.feedback.core.unit.Su(0);
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (port != null)
+            port.added();
+    }
+
+    @Override
+    protected void leaveGrids() {
+        if (port != null)
+            port.removed(unloaded);
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        super.handleUpdateTag(tag, registries);
+        if (port != null)
+            io.github.soundgoodizerfan.feedback.client.BlockLoops.whir(this, port);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection net, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
+        super.onDataPacket(net, packet, registries);
+        if (port != null)
+            io.github.soundgoodizerfan.feedback.client.BlockLoops.whir(this, port);
     }
 
     @Override
@@ -171,7 +239,7 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
 
     @Override
     protected float rabbleRpm() {
-        return kind.rotates() ? Math.abs(getRpm().value()) : 0f;
+        return port != null ? Math.abs(port.getRpm().value()) : 0f;
     }
 
     @Override
@@ -450,6 +518,8 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (port != null)
+            port.save(tag);
         ContainerHelper.saveAllItems(tag, items, true, registries);
         saveCore(tag);
         tag.putInt("FuelTicksLeft", fuelTicksLeft);
@@ -466,6 +536,8 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (port != null)
+            port.load(tag);
         items.clear();
         ContainerHelper.loadAllItems(tag, items, registries);
         loadCore(tag);

@@ -34,7 +34,7 @@ public class ShaftInstrumentItem extends MountedInstrumentItem {
 
     @Override
     protected boolean claims(Mount mount) {
-        return mount.find(RotationNode.class) != null;
+        return port(mount) != null;
     }
 
     @Override
@@ -44,9 +44,15 @@ public class ShaftInstrumentItem extends MountedInstrumentItem {
 
     @Override
     public float truth(Mount mount, Quantity asked, int channel) {
-        RotationNode node = mount.find(RotationNode.class);
-        if (node == null)
+        var port = port(mount);
+        if (port == null)
             return Float.NaN;
-        return asked == Quantity.SPEED ? Math.abs(node.getRpm().value()) : node.getNetworkLoadSu().value();
+        return asked == Quantity.SPEED ? Math.abs(port.getRpm().value()) : port.getNetworkLoadSu().value();
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static io.github.soundgoodizerfan.feedback.core.rotation.RotationPort port(Mount mount) {
+        var holder = mount.find(io.github.soundgoodizerfan.feedback.core.rotation.RotationHolder.class);
+        return holder == null ? null : holder.rotationPort(io.github.soundgoodizerfan.feedback.core.rotation.PortAddress.WHOLE);
     }
 }

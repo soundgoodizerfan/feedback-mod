@@ -5,7 +5,6 @@ package io.github.soundgoodizerfan.feedback.fitting.adapter;
 import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
 
 import net.minecraft.core.Direction;
@@ -31,15 +30,15 @@ public abstract class AdapterFittingItem extends Item {
     }
 
     /** Whether {@code host} can take this fitting on {@code side}. */
-    protected abstract boolean fits(Level level, RotationNode host, Direction side);
+    protected abstract boolean fits(Level level, AdaptedBlockEntity host, Direction side);
 
     /** A fresh node for this fitting on {@code side} of {@code host}, with the stack's figures on it. Not yet in a level. */
-    abstract ElectricNode createNode(RotationNode host, Direction side, ItemStack stack);
+    abstract ElectricNode createNode(AdaptedBlockEntity host, Direction side, ItemStack stack);
 
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
-        if (!(level.getBlockEntity(context.getClickedPos()) instanceof RotationNode host))
+        if (!(level.getBlockEntity(context.getClickedPos()) instanceof AdaptedBlockEntity host))
             return InteractionResult.PASS;
         Direction side = context.getClickedFace();
         if (!io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentEvents.faceFree(level, context.getClickedPos(), side) || !fits(level, host, side))

@@ -14,7 +14,7 @@ import io.github.soundgoodizerfan.feedback.core.electric.ElectricRules;
 import io.github.soundgoodizerfan.feedback.core.hazard.FumeCloud;
 import io.github.soundgoodizerfan.feedback.core.hazard.Radiation;
 import io.github.soundgoodizerfan.feedback.core.hazard.Shroud;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationMember;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPort;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
@@ -315,7 +315,7 @@ final class ArsWorkings {
         boolean brake = InvertAugment.on(c.stats());
         var kicked = new java.util.HashSet<>();
         for (BlockPos pos : c.blocks())
-            if (c.level().getBlockEntity(pos) instanceof RotationMember member && member.getNetwork() != null && kicked.add(member.getNetwork())) {
+            if (io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts.at(c.level(), pos) instanceof RotationPort member && member.getNetwork() != null && kicked.add(member.getNetwork())) {
                 float rpm = member.getNetwork().getCurrentRpm().value();
                 float way = rpm < 0 ? -1f : 1f;
                 float next = brake ? way * Math.max(0f, Math.abs(rpm) - kick) : rpm + way * kick;

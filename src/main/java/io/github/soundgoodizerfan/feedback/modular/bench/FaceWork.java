@@ -115,7 +115,7 @@ public final class FaceWork {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (level.getBlockEntity(context.getClickedPos()) instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode host
+        if (level.getBlockEntity(context.getClickedPos()) instanceof io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity host
                 && !host.adapters().at(side).isEmpty()) {
             if (!level.isClientSide) {
                 Block.popResource(level, context.getClickedPos().relative(side), host.adapters().remove(side));

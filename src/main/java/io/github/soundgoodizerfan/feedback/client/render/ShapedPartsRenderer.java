@@ -117,8 +117,9 @@ public final class ShapedPartsRenderer {
         public void render(DynamotorBlockEntity dynamotor, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             Direction facing = dynamotor.getBlockState().getValue(DynamotorBlock.FACING);
             float angle = 0;
-            if (dynamotor.getLevel() != null
-                    && dynamotor.getLevel().getBlockEntity(dynamotor.getBlockPos().relative(facing)) instanceof RotationNode shaft)
+            var shaft = dynamotor.getLevel() == null ? null
+                    : io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts.at(dynamotor.getLevel(), dynamotor.getBlockPos().relative(facing));
+            if (shaft != null)
                 angle = shaft.getVisualAngle(partialTick);
             if (facing.getAxisDirection() == Direction.AxisDirection.NEGATIVE)
                 angle = -angle;

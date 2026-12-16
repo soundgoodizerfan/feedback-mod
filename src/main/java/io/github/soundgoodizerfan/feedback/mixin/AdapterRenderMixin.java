@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.mixin;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import io.github.soundgoodizerfan.feedback.client.render.FittingRenderer;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
+import io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity;
 
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -30,7 +30,7 @@ public class AdapterRenderMixin {
     @Inject(method = "setupAndRender", at = @At("TAIL"))
     private static <T extends BlockEntity> void feedback$adapters(BlockEntityRenderer<T> renderer, T holder, float partialTick, PoseStack pose,
             MultiBufferSource buffers, CallbackInfo info) {
-        if (holder instanceof RotationNode host && !host.adapters().isEmpty() && host.getLevel() != null)
+        if (holder instanceof AdaptedBlockEntity host && !host.adapters().isEmpty() && host.getLevel() != null)
             FittingRenderer.drawAdapters(host, pose, buffers, LevelRenderer.getLightColor(host.getLevel(), host.getBlockPos().above()),
                     OverlayTexture.NO_OVERLAY);
     }

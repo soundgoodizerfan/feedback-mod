@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.jade;
 
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationPorts;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
@@ -38,10 +39,10 @@ public class RotationComponent implements IBlockComponentProvider {
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-        if (!(accessor.getBlockEntity() instanceof RotationNode node))
+        if (RotationPorts.of(accessor.getBlockEntity()) == null)
             return;
 
-        if (node instanceof CrankLinkageBlockEntity linkage) {
+        if (accessor.getBlockEntity() instanceof CrankLinkageBlockEntity linkage) {
             tooltip.add(Component.translatable("feedback.spec.throw",
                     Component.translatable("feedback.throw." + linkage.getThrow().getSerializedName())));
         }

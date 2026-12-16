@@ -7,7 +7,6 @@ import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import io.github.soundgoodizerfan.feedback.machine.coil.CoilBlockEntity;
 
 import net.minecraft.core.Direction;
@@ -21,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
  * The adapter fittings on one machine: at most one a face, each the fitting item as it was mounted and, on the server, the electrical
  * node it stands for. The node is an ordinary block entity of the part it was made from (a Heating Coil, a motor), never placed in the
  * world: it shares the host's position, joins the line only across its own face ({@link ElectricNode#mountFace}) and is stepped by the
- * run's resolve, so the part keeps its own figures, heat and wear. Held by {@link RotationNode}, which every host is.
+ * run's resolve, so the part keeps its own figures, heat and wear. Held by {@link AdaptedBlockEntity}, which every host is.
  */
 public final class Adapters {
 
@@ -39,11 +38,11 @@ public final class Adapters {
         }
     }
 
-    private final RotationNode host;
+    private final AdaptedBlockEntity host;
     private final Map<Direction, Mounted> mounts = new EnumMap<>(Direction.class);
     private boolean live;
 
-    public Adapters(RotationNode host) {
+    public Adapters(AdaptedBlockEntity host) {
         this.host = host;
     }
 

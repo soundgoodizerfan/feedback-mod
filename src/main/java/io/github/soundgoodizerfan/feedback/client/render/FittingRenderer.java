@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.render;
 
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
+import io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -101,7 +101,7 @@ public class FittingRenderer implements BlockEntityRenderer<BlockEntity> {
      */
     @Override
     public net.minecraft.world.phys.AABB getRenderBoundingBox(BlockEntity holder) {
-        boolean adapted = holder instanceof RotationNode host && !host.adapters().isEmpty();
+        boolean adapted = holder instanceof AdaptedBlockEntity host && !host.adapters().isEmpty();
         if (!adapted && (!(holder instanceof Fittable fittable) || !fittable.hasFittings()))
             return NO_BOX;
         if (holder != boxHolder || !holder.getBlockPos().equals(boxPos)) {
@@ -158,7 +158,7 @@ public class FittingRenderer implements BlockEntityRenderer<BlockEntity> {
      * A machine's adapter fittings, each standing out of its face. They need no anchors row: any machine can carry one, so they take the
      * face's own placement.
      */
-    public static void drawAdapters(RotationNode host, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    public static void drawAdapters(AdaptedBlockEntity host, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         for (Direction side : host.adapters().sides()) {
             pose.pushPose();
             turnOntoFace(pose, side);

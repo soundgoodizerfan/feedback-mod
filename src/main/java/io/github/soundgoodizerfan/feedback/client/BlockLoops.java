@@ -39,8 +39,8 @@ public final class BlockLoops {
     private static final double WHIR_SPACING_SQ = 5 * 5;
 
     /** A shaft, cog, gearbox or other passive turning part: a rumble that rises with speed. */
-    public static void whir(RotationNode node) {
-        double rpm = Math.abs(node.getRpm().value());
+    public static void whir(net.minecraft.world.level.block.entity.BlockEntity node, io.github.soundgoodizerfan.feedback.core.rotation.RotationPort port) {
+        double rpm = Math.abs(port.getRpm().value());
         if (rpm < 1 || has(node, "whir"))
             return;
         for (Loop other : ACTIVE)
@@ -48,8 +48,8 @@ public final class BlockLoops {
                     && other.be.getBlockPos().distSqr(node.getBlockPos()) < WHIR_SPACING_SQ)
                 return;
         start(new Loop(node, "whir", SoundEvents.MINECART_RIDING,
-                () -> Mth.clamp(Math.abs(node.getRpm().value()) / 150, 0, 1) * 0.3,
-                () -> Mth.clamp(0.5 + Math.abs(node.getRpm().value()) / 200, 0.5, 1.5)));
+                () -> Mth.clamp(Math.abs(port.getRpm().value()) / 150, 0, 1) * 0.3,
+                () -> Mth.clamp(0.5 + Math.abs(port.getRpm().value()) / 200, 0.5, 1.5)));
     }
 
     /** A running engine: every layer that has weight at the current revs. */

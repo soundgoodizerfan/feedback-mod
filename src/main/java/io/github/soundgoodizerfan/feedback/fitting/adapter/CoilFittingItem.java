@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.fitting.adapter;
 
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import io.github.soundgoodizerfan.feedback.machine.boiler.BoilerBlockEntity;
 import io.github.soundgoodizerfan.feedback.machine.coil.CoilBlockEntity;
 import io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleBlockEntity;
@@ -24,13 +23,13 @@ public class CoilFittingItem extends AdapterFittingItem {
     }
 
     @Override
-    protected boolean fits(Level level, RotationNode host, Direction side) {
+    protected boolean fits(Level level, AdaptedBlockEntity host, Direction side) {
         // The vessels whose tick reads a fitted element: the furnaces, the crucible and the boiler.
         return host instanceof ThermalVesselBlockEntity || host instanceof CrucibleBlockEntity || host instanceof BoilerBlockEntity;
     }
 
     @Override
-    ElectricNode createNode(RotationNode host, Direction side, ItemStack stack) {
+    ElectricNode createNode(AdaptedBlockEntity host, Direction side, ItemStack stack) {
         var state = FBlocks.HEATING_COIL.get().defaultBlockState().setValue(BlockStateProperties.FACING, side.getOpposite());
         CoilBlockEntity coil = new CoilBlockEntity(host.getBlockPos(), state);
         coil.applyComponentsFromItemStack(stack);
