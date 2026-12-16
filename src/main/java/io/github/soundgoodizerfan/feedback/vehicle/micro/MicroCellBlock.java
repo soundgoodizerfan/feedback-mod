@@ -280,9 +280,9 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
         }
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.item.BeltItem && level.getBlockEntity(pos) instanceof MicroCellBlockEntity belted) {
             int p = belted.pick(hit.getLocation(), hit.getDirection());
-            if (p >= 0 && belted.get(p) != null && belted.get(p).getBlock() instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlock) {
+            if (p >= 0 && belted.hosted(p) instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity pulley) {
                 if (!level.isClientSide)
-                    MicroBelts.select(player, belted, p);
+                    io.github.soundgoodizerfan.feedback.machine.pulley.BeltLinkManager.get().onPulleyInteract(player, level, pulley);
                 return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
         }
@@ -350,20 +350,6 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
             var used = FineHosts.useWithoutItem(cell, i, level, player, hit);
             if (used != InteractionResult.PASS)
                 return used;
-        }
-        // Sneaking on a differential voxel steps it through open, limited slip and locked.
-        if (i >= 0 && player.isShiftKeyDown() && cell.get(i) != null
-                && cell.get(i).getBlock() instanceof io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock) {
-            if (!level.isClientSide) {
-                BlockState next = cell.get(i).setValue(io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock.MODE,
-                        (cell.get(i).getValue(io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock.MODE) + 1) % 3);
-                cell.set(i, next);
-                cell.commit();
-                int mode = next.getValue(io.github.soundgoodizerfan.feedback.machine.differential.DifferentialBlock.MODE);
-                io.github.soundgoodizerfan.feedback.net.AimPayloads.modes(player, next.getBlock().getName(), io.github.soundgoodizerfan.feedback.net.AimPayloads.keys("message.feedback.differential.short.", "0", "1", "2"),
-                        mode, Component.translatable("message.feedback.differential.mode." + mode));
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (i < 0 || cell.get(i) == null || !(cell.get(i).getBlock() instanceof JointPart))
             return InteractionResult.PASS;

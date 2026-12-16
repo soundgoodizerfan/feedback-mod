@@ -105,7 +105,7 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
         float s = 1f / N;
         // A belt: two lines from this pulley to the midpoint between the pulleys; the far end draws the other half.
         for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++) {
-            var far = cell.belt(i);
+            var far = cell.hosted(i) instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity pulley ? pulley.getBelt() : null;
             // A belt to a pulley block is drawn by that block's renderer, through the world.
             if (far == null || !far.isVoxel())
                 continue;

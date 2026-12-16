@@ -31,14 +31,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class PulleyBlock extends RotatedPillarBlock implements EntityBlock, io.github.soundgoodizerfan.feedback.core.rotation.MicroRotation {
 
     @Override
-    public boolean ticksAsVoxel() {
+    public boolean hosted() {
         return true;
-    }
-
-    @Override
-    public void microTick(Level level, io.github.soundgoodizerfan.feedback.vehicle.micro.MicroRotor rotor) {
-        if (rotor.cell().belt(rotor.index()) != null)
-            io.github.soundgoodizerfan.feedback.vehicle.micro.MicroBelts.step(level, rotor.cell(), rotor.index());
     }
 
 

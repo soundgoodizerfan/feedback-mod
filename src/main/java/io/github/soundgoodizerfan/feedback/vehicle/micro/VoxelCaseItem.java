@@ -53,7 +53,7 @@ public class VoxelCaseItem extends Item {
         if (cell.holdsBearing())
             return true;
         for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++)
-            if (cell.belt(i) != null)
+            if (cell.hosted(i) instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity pulley && pulley.getBelt() != null)
                 return true;
         return false;
     }

@@ -114,10 +114,6 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     /** Machines hosted in voxels (docs/specs/finespace_hosting_spec.md): the block entity of a modular machine, and the item it came from (its figures unscaled), by voxel index. */
     private final net.minecraft.world.level.block.entity.BlockEntity[] hosted = new net.minecraft.world.level.block.entity.BlockEntity[VOXELS];
     private final net.minecraft.world.item.ItemStack[] hostedItems = new net.minecraft.world.item.ItemStack[VOXELS];
-    /** Belts from pulley voxels to pulley voxels (see {@link MicroBelts}), each with its condition. */
-    private final it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<PortAddress> belts = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
-    /** Which voxels hold a part that acts every tick ({@link MicroRotation#ticksAsVoxel}); only these are visited. */
-    private long ticking;
     /** Server: rotors taken out since the last {@link #commit}, and whether any came in. */
     private final List<MicroRotor> gone = new ArrayList<>();
     private boolean rotorAdded;
@@ -517,6 +513,9 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             rotor.setNetwork(null);
             hostedPorts[index] = null;
         }
+        // A pulley lets go of its belt, and its partner forgets it.
+        if (be instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity pulley)
+            pulley.unlinkBelt();
         // Out of the cell before it is removed, so a run rebuilt as it goes cannot find it again.
         hosted[index] = null;
         hostedItems[index] = null;
@@ -596,62 +595,10 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             }
         }
         float wear = rotors[index] != null && state != null && rotors[index].state() == state ? rotors[index].condition() : 1f;
-        // A state change on the same block (clutch toggled, part turned) keeps the differential share; only a real replacement starts it fresh.
-        float share = rotors[index] != null && state != null && rotors[index].state().getBlock() == state.getBlock() ? rotors[index].share() : 0f;
-        rotors[index] = state != null && state.getBlock() instanceof MicroRotation ? new MicroRotor(this, index, state) : null;
-        if (rotors[index] != null) {
+        rotors[index] = state != null && state.getBlock() instanceof MicroRotation part && !part.hosted() ? new MicroRotor(this, index, state) : null;
+        if (rotors[index] != null)
             rotors[index].setCondition(wear);
-            rotors[index].setShare(share);
-        }
-        unlinkBelt(index);
-        ticking = rotors[index] != null && rotors[index].part().ticksAsVoxel() ? ticking | 1L << index : ticking & ~(1L << index);
         rotorAdded |= rotors[index] != null;
-    }
-
-    @Nullable
-    public PortAddress belt(int index) {
-        return belts.get(index);
-    }
-
-    public void setBelt(int index, PortAddress far) {
-        belts.put(index, far);
-        if (rotors[index] != null)
-            rotors[index].setBeltWear(1);
-        syncSpin();
-    }
-
-    float beltCondition(int index) {
-        return rotors[index] == null || rotors[index].beltWear() == 0 ? 1 : rotors[index].beltWear();
-    }
-
-    void wearBelt(int index, float condition) {
-        if (rotors[index] != null)
-            rotors[index].setBeltWear(condition);
-        setChanged();
-    }
-
-    /** Drops the belt at voxel {@code index} from both ends; the far end only if it is loaded. */
-    public void unlinkBelt(int index) {
-        PortAddress far = belts.remove(index);
-        if (rotors[index] != null)
-            rotors[index].setBeltWear(0);
-        if (far == null)
-            return;
-        syncSpin();
-        if (!far.isVoxel()) {
-            // The far end is a pulley block: it forgets this voxel.
-            if (level != null && level.isLoaded(far.pos()) && level.getBlockEntity(far.pos()) instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity block
-                    && new PortAddress(worldPosition, index).equals(block.getBelt()))
-                block.unlinkBelt();
-            return;
-        }
-        if (level != null && level.isLoaded(far.pos()) && level.getBlockEntity(far.pos()) instanceof MicroCellBlockEntity other) {
-            PortAddress back = other.belts.get(far.voxel());
-            if (back != null && back.pos().equals(worldPosition) && back.voxel() == index) {
-                other.belts.remove(far.voxel());
-                other.syncSpin();
-            }
-        }
     }
 
     /** The block voxel {@code index}, a wedge, is made of; null for the stock wedge or a voxel that is not one. */
@@ -793,7 +740,8 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
                 sum += each.computeIfAbsent(state.getBlock(), b -> voxelKpg(state));
         // A hosted machine weighs what its design says, a 64th of it (a voxel's share), not the stuff its block is made of.
         for (int i = 0; i < VOXELS; i++)
-            if (hosted[i] != null && hostedItems[i] != null && voxels[i] != null) {
+            if (hosted[i] != null && hostedItems[i] != null && voxels[i] != null
+                    && io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(hostedItems[i]) != null) {
                 float design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(hostedItems[i])
                         .get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.MASS);
                 if (design > 0f)
@@ -995,30 +943,14 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     }
 
     /**
-     * Blocks moved ({@code moves}, old position to new; this cell among them, now at {@code worldPosition}): each belt's far end follows if it
-     * moved too, and a pulley block that did not is told this cell's new address.
+     * Blocks moved ({@code moves}, old position to new; this cell among them, now at {@code worldPosition}): each hosted pulley's belt keeps its
+     * far end, wherever that went.
      */
     public void retarget(java.util.Map<BlockPos, BlockPos> moves) {
-        for (var e : belts.int2ObjectEntrySet()) {
-            PortAddress far = e.getValue();
-            BlockPos moved = moves.get(far.pos());
-            if (moved != null)
-                e.setValue(new PortAddress(moved, far.voxel()));
-            else if (!far.isVoxel() && level != null && level.isLoaded(far.pos())
-                    && level.getBlockEntity(far.pos()) instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity block
-                    && block.getBelt().equals(new PortAddress(worldPosition, e.getIntKey())))
-                block.followedTo(worldPosition);
-        }
+        for (var machine : hosted)
+            if (machine instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity pulley)
+                pulley.retarget(moves);
         setChanged();
-    }
-
-    /** The block pulley at the far end of voxel {@code index}'s belt moved to {@code pos}. */
-    public void farMovedTo(int index, BlockPos pos) {
-        PortAddress far = belts.get(index);
-        if (far != null) {
-            belts.put(index, new PortAddress(pos, far.voxel()));
-            syncSpin();
-        }
     }
 
     public boolean holdsBearing() {
@@ -1065,12 +997,6 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
                         && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity.rodMetal(e.getValue().spring()) != null)
                     io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.tickMicro(server, cell, e.getIntKey(), e.getValue());
             }
-        if (cell.ticking != 0 && !level.isClientSide)
-            for (long m = cell.ticking; m != 0; m &= m - 1) {
-                MicroRotor rotor = cell.rotors[Long.numberOfTrailingZeros(m)];
-                if (rotor != null)
-                    rotor.part().microTick(level, rotor);
-            }
         if (level instanceof ServerLevel hostedIn && cell.hasHosted())
             cell.tickHosted(hostedIn);
         if (cell.bearings.isEmpty() || !(level instanceof ServerLevel server))
@@ -1103,24 +1029,6 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         if (rebuild) {
             cell.setChanged();
             RotationPropagator.rebuildFrom(server, pos);
-        }
-    }
-
-    /**
-     * Rim strain, as {@code ShaftBlockEntity} has it: past the rim speed a flywheel's condition falls, to the
-     * floor and never to a burst. A voxel's rim is a quarter of the radius, so it holds {@link #N} times the speed.
-     */
-    public void strainFlywheel(MicroRotor rotor) {
-        Float rim = io.github.soundgoodizerfan.feedback.machine.shaft.RimStrain.castIronRimRpm();
-        if (rim == null)
-            return;
-        float worn = io.github.soundgoodizerfan.feedback.machine.shaft.RimStrain.worn(rotor.condition(), rotor.liveRpm(), rim * N, 1f);
-        if (worn != rotor.condition()) {
-            rotor.setCondition(worn);
-            // The run weighs less now: tell it, or its inertia is stale until it is next rebuilt.
-            if (rotor.getNetwork() != null)
-                rotor.getNetwork().recalculate();
-            setChanged();
         }
     }
 
@@ -1262,16 +1170,6 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
                 worn.add(one);
             }
         tag.put("Worn", worn);
-        ListTag strapped = new ListTag();
-        for (var e : belts.int2ObjectEntrySet()) {
-            CompoundTag one = new CompoundTag();
-            one.putByte("I", (byte) e.getIntKey());
-            one.putLong("P", e.getValue().pos().asLong());
-            one.putInt("J", e.getValue().voxel());
-            one.putFloat("C", beltCondition(e.getIntKey()));
-            strapped.add(one);
-        }
-        tag.put("Belts", strapped);
         ListTag skinned = new ListTag();
         for (int i = 0; i < VOXELS; i++)
             if (skins[i] != null) {
@@ -1330,11 +1228,8 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         Arrays.fill(hostedItems, null);
         Arrays.fill(hostedPorts, null);
         hostedCount = 0;
-        // A load is the cell as it stands: its belts are read back below, and the far ends are not touched.
-        belts.clear();
         Arrays.fill(voxels, null);
         Arrays.fill(skins, null);
-        ticking = 0;
         filled = 0;
         // A block that no longer exists reads back as air, and a voxel of air is no voxel.
         for (int i = 0; i < Math.min(ids.length, VOXELS); i++) {
@@ -1414,14 +1309,6 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         for (var left : kept)
             if (left != null)
                 left.setRemoved();
-        ListTag strapped = tag.getList("Belts", Tag.TAG_COMPOUND);
-        for (int k = 0; k < strapped.size(); k++) {
-            CompoundTag one = strapped.getCompound(k);
-            int i = one.getByte("I") & (VOXELS - 1);
-            belts.put(i, new PortAddress(BlockPos.of(one.getLong("P")), one.getInt("J")));
-            if (rotors[i] != null)
-                rotors[i].setBeltWear(one.getFloat("C"));
-        }
         ListTag worn = tag.getList("Worn", Tag.TAG_COMPOUND);
         for (int k = 0; k < worn.size(); k++) {
             MicroRotor rotor = rotors[worn.getCompound(k).getByte("I") & (VOXELS - 1)];
