@@ -16,7 +16,7 @@ public final class BodyMass {
     private BodyMass() {
     }
 
-    /** STAND-IN: Mu per armour point for what has no baked mass (a vanilla armour piece, a mob's armour attribute). */
+    /** STAND-IN: Mu per armour point for a mob that wears no armour items (it has the attribute and no inventory). */
     public static final float ARMOUR_MU_PER_POINT = 2.5f;
 
     /** Mu of everything {@code e} wears, armour and curios, by each piece's real mass ({@link WornLoad#mass}). */

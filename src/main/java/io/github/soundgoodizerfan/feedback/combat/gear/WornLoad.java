@@ -37,7 +37,7 @@ public final class WornLoad {
     private WornLoad() {
     }
 
-    /** Mu {@code who} wears: every armour piece and curio by its baked mass; vanilla armour and a mob's armour attribute by their stand-in. */
+    /** Mu {@code who} wears: every armour piece and curio by its baked mass; vanilla armour by its plate part in its material; only a mob with no armour items (it has the attribute, no inventory figure) by the stand-in. */
     public static float mass(LivingEntity who) {
         float total = 0f;
         boolean items = false;
@@ -62,7 +62,39 @@ public final class WornLoad {
         float m = figure(stack);
         if (m > 0f)
             return m;
-        return stack.getItem() instanceof ArmorItem a ? a.getDefense() * BodyMass.ARMOUR_MU_PER_POINT : 0f;
+        if (!(stack.getItem() instanceof ArmorItem a))
+            return 0f;
+        float real = vanilla(a);
+        return real > 0f ? real : a.getDefense() * BodyMass.ARMOUR_MU_PER_POINT;
+    }
+
+    /** The vanilla armour materials as the Feedback material they are made of (vanilla iron is cast iron), and how much of a plate they hold (chain is rings: a share). */
+    private static final java.util.Map<String, String> VANILLA_MATERIAL = java.util.Map.of("leather", "leather", "chainmail", "cast_iron", "iron", "cast_iron",
+            "gold", "gold", "diamond", "diamond", "netherite", "netherite", "turtle", "leather", "armadillo", "leather");
+    private static final float CHAIN_FORM_SHARE = 0.75f;
+
+    /**
+     * Mu of a vanilla armour piece, by the same figure a modular piece weighs by: the slot's plate part (its litres times cells) in the material the vanilla
+     * piece is made of. 0 for a material this does not know, which then weighs by its defence ({@link BodyMass#ARMOUR_MU_PER_POINT}).
+     */
+    private static float vanilla(ArmorItem a) {
+        ResourceLocation key = net.minecraft.core.registries.BuiltInRegistries.ARMOR_MATERIAL.getKey(a.getMaterial().value());
+        String made = key == null ? null : VANILLA_MATERIAL.get(key.getPath());
+        if (made == null)
+            return 0f;
+        String part = switch (a.getType()) {
+            case HELMET -> "helmet_plate";
+            case CHESTPLATE -> "chestplate_plate";
+            case LEGGINGS -> "leggings_plate";
+            case BOOTS -> "boots_plate";
+            default -> null;
+        };
+        io.github.soundgoodizerfan.feedback.modular.schema.GearPart plate = part == null ? null
+                : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().parts().get(Feedback.id(part));
+        io.github.soundgoodizerfan.feedback.process.Material m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(Feedback.id(made));
+        if (plate == null || m == null)
+            return 0f;
+        return plate.litres() * plate.cells() * m.density().muPerMb() * (key.getPath().equals("chainmail") ? CHAIN_FORM_SHARE : 1f);
     }
 
     private static float figure(ItemStack stack) {
