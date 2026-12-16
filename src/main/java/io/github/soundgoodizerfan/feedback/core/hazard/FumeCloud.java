@@ -124,7 +124,7 @@ public final class FumeCloud {
     public static void vent(Level level, Vec3 at, FluidStack lost) {
         if (lost.isEmpty())
             return;
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(lost.getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(lost.getFluid());
         if (m == null)
             return;
         // A gas denser than air does not hang where it was let go: it sinks to the floor and settles there (chlorine, sulfur dioxide).

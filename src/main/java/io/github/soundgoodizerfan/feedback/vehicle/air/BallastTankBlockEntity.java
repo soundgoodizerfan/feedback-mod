@@ -55,7 +55,7 @@ public class BallastTankBlockEntity extends AnalogPartBlockEntity implements Blo
     private static float muPerMb(FluidStack f) {
         if (f.isEmpty())
             return 0f;
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(f.getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(f.getFluid());
         return m == null ? 1f : m.density().muPerMb();
     }
 

@@ -37,7 +37,7 @@ public class FumePortBlockEntity extends BlockEntity implements KillMethod {
     private static int toxic(net.neoforged.neoforge.fluids.FluidStack fluid) {
         if (fluid.isEmpty())
             return 0;
-        Material m = MaterialTable.get().materials().get(BuiltInRegistries.FLUID.getKey(fluid.getFluid()));
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(fluid.getFluid());
         return m == null ? 0 : Fumes.level(m);
     }
 

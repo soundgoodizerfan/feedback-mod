@@ -107,7 +107,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
     private long lastClickAt = -1000L;
     private static final long CLICK_GAP_TICKS = 20L;
     /** The radiator's coolant: any liquid; it adds thermal mass and carries heat to the fins while a radiator is fitted. */
-    private final FluidTank coolant = new FluidTank(VehicleTuning.ENGINE_COOLANT_MB, fluid -> !fluid.getFluidType().isLighterThanAir()) {
+    private final FluidTank coolant = new FluidTank(VehicleTuning.ENGINE_COOLANT_MB, fluid -> !io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(fluid)) {
         @Override
         protected void onContentsChanged() {
             setChanged();
