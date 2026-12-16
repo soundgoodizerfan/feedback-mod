@@ -280,9 +280,9 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
         }
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.item.BeltItem && level.getBlockEntity(pos) instanceof MicroCellBlockEntity belted) {
             int p = belted.pick(hit.getLocation(), hit.getDirection());
-            if (p >= 0 && belted.get(p) != null && belted.get(p).getBlock() instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlock) {
+            if (p >= 0 && belted.hosted(p) instanceof io.github.soundgoodizerfan.feedback.machine.pulley.PulleyBlockEntity pulley) {
                 if (!level.isClientSide)
-                    MicroBelts.select(player, belted, p);
+                    io.github.soundgoodizerfan.feedback.machine.pulley.BeltLinkManager.get().onPulleyInteract(player, level, pulley);
                 return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
         }
