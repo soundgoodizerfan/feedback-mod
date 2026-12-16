@@ -325,20 +325,51 @@ public interface HeatSource {
         boolean scorch = (level.getGameTime() / ThermalTuning.HEAT_PUSH_INTERVAL) % ThermalTuning.HEAT_SCORCH_EVERY == 0;
         float ambient = AmbientTable.at(level).value();
         Direction face = self.heatFacing();
-        BlockPos at = self.getBlockPos(), front = at.relative(face);
-        reach(level, self, front, 1f, ambient, fire, scorch);
+        BlockPos at = self.getBlockPos();
+        // A source hosted in a finespace cell stands at a voxel, not at the cell's block: what it reaches is the space round that voxel, so a
+        // step that stays inside the cell reaches no block at all (the voxel beside it is the cell's own, which reads the source through
+        // sourceNextTo), and a step that leaves it lands on the block the voxel's face looks out on.
+        int voxel = hostedVoxel(level, self);
+        reach(level, self, shifted(at, voxel, face, null), 1f, ambient, fire, scorch);
         float side = self.sideShare();
         if (side > 0f)
             for (Direction d : DIRS)
                 if (d.getAxis() != face.getAxis()) {
-                    reach(level, self, front.relative(d), side, ambient, fire, scorch);
-                    reach(level, self, at.relative(d), side, ambient, fire, scorch);
+                    reach(level, self, shifted(at, voxel, face, d), side, ambient, fire, scorch);
+                    reach(level, self, shifted(at, voxel, d, null), side, ambient, fire, scorch);
                 }
         if (self.backShare() > 0f)
-            reach(level, self, at.relative(face.getOpposite()), self.backShare(), ambient, fire, scorch);
+            reach(level, self, shifted(at, voxel, face.getOpposite(), null), self.backShare(), ambient, fire, scorch);
     }
 
-    private static void reach(Level level, HeatSource source, BlockPos target, float share, float ambient, float fire, boolean scorch) {
+    /** The voxel of the finespace cell at {@code self}'s position that {@code self} is hosted in, or -1 when it is a whole block. */
+    private static int hostedVoxel(Level level, BlockEntity self) {
+        return level.getBlockEntity(self.getBlockPos()) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell
+                ? cell.voxelOf(self) : -1;
+    }
+
+    /**
+     * The block one step along {@code a} (then {@code b}, if not null) from {@code voxel} of the cell at {@code at}, or from the block {@code at}
+     * itself when {@code voxel} is negative; null when the step stays inside the cell.
+     */
+    @org.jetbrains.annotations.Nullable
+    private static BlockPos shifted(BlockPos at, int voxel, Direction a, @org.jetbrains.annotations.Nullable Direction b) {
+        if (voxel < 0)
+            return b == null ? at.relative(a) : at.relative(a).relative(b);
+        int n = io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.N;
+        int x = (voxel & 3) + a.getStepX(), y = (voxel >> 2 & 3) + a.getStepY(), z = (voxel >> 4) + a.getStepZ();
+        if (b != null) {
+            x += b.getStepX();
+            y += b.getStepY();
+            z += b.getStepZ();
+        }
+        BlockPos block = at.offset(Math.floorDiv(x, n), Math.floorDiv(y, n), Math.floorDiv(z, n));
+        return block.equals(at) ? null : block;
+    }
+
+    private static void reach(Level level, HeatSource source, @org.jetbrains.annotations.Nullable BlockPos target, float share, float ambient, float fire, boolean scorch) {
+        if (target == null)
+            return;
         float tu = ambient + share * (fire - ambient);
         if (tu <= ThermalTuning.WARM_TU.value() || !source.heats(level, target))
             return;

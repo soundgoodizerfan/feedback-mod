@@ -650,9 +650,6 @@ public final class ElectricMachineTuning {
     /** Placeholder. The arc furnace's draw: 42 A at EHV is about 16 kW. */
     public static final float ARC_AMPS = 42f;
 
-    /** Placeholder. Full arc power in Eu per tick; the share of it the line delivers sets how far the plasma climbs. */
-    public static final float ARC_FULL_EU_PER_TICK = ElectricTuning.PACKET_EHV_EU * ARC_AMPS;
-
     /** The hottest the plasma burns whatever the electrode: about 3,500 Tu. */
     public static final Tu ARC_MAX_TU = new Tu(3500f);
 
