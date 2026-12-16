@@ -91,7 +91,7 @@ public final class CropClimate extends SimpleJsonResourceReloadListener {
     /** The weather a plant at {@code pos} feels, Tu. */
     public static float weather(Level level, BlockPos pos) {
         float room = AmbientTable.at(level).value();
-        float outside = room + (level.getBiome(pos).value().getBaseTemperature() - 0.8f) * ProcessTuning.CROP_TU_PER_CLIMATE;
+        float outside = AmbientTable.at(level, pos).value();
         // The soil is the block under the crop; what warms it sits under that.
         float fire = HeatSource.at(level, pos.below()).value();
         return fire > room ? outside + (fire - room) * ProcessTuning.CROP_HEAT_SHARE : outside;

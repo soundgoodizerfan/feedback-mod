@@ -145,7 +145,7 @@ public class CoilBlockEntity extends ElectricNode implements ThermalBody, HeatSo
             return;
         if (host == null)
             HeatSource.radiate(this);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         ThermalBody above = host != null ? host
                 : io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(worldPosition.relative(heatFacing()))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body ? body.host() : null;
         // What the body above takes in its own Heat.tick, under the same condition it applies.

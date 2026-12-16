@@ -81,9 +81,14 @@ public final class Heat {
      * oscillate across it, which {@link #tick} does not model either); it is taken as arriving.
      */
     public static void relax(ThermalBody body, Tu fireTu, Tu ambient, boolean conducted, long ticks) {
+        relax(body, fireTu, ambient, conducted, ticks, 1f);
+    }
+
+    /** {@link #relax} where the fire touches {@code contact} times the usual area, as {@link #tick(ThermalBody, Tu, Tu, boolean, float)}. */
+    public static void relax(ThermalBody body, Tu fireTu, Tu ambient, boolean conducted, long ticks, float contact) {
         if (ticks <= 0)
             return;
-        float fire = conducted ? ThermalTuning.FIRE_CONDUCTANCE.workPerTickPerTu() : 0f;
+        float fire = conducted ? contact * ThermalTuning.FIRE_CONDUCTANCE.workPerTickPerTu() : 0f;
         float leak = AirCoupling.leak(body);
         float total = fire + leak;
         if (total <= 0f)

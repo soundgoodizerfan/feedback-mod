@@ -95,7 +95,7 @@ public class RackBlockEntity extends BlockEntity implements io.github.soundgoodi
         if (!force && now - settledAt < StoreTuning.CLIMATE_SETTLE_TICKS)
             return false;
         settledAt = now;
-        float room = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value();
+        float room = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition).value();
         boolean cold = now < heldUntil;
         boolean changed = false;
         for (Bay b : bays)

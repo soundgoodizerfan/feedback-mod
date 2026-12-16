@@ -327,7 +327,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         if (level == null)
             return;
         Tu fireTu = HeatSource.at(level, worldPosition);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         // No fire reaches it: a cold head against it chills it instead (cryogenic rows).
         if (fireTu.value() <= ambient.value())
             fireTu = HeatSource.coldAt(level, worldPosition);
@@ -339,7 +339,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         measureDelta();
         pull();
         for (HeatedTank tank : heatedTanks())
-            tank.relax(getTemperature());
+            tank.relax(this);
         react();
         regenerate();
         // A spatially unstable fluid held at or over its boiling point makes premature transitions, once a second.

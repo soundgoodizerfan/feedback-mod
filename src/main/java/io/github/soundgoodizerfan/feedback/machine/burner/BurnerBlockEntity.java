@@ -87,7 +87,7 @@ public class BurnerBlockEntity extends BlockEntity implements HeatSource, io.git
 
     @Override
     public Tu getFireTu() {
-        return flameTu > 0f ? new Tu(flameTu) : AmbientTable.at(level);
+        return flameTu > 0f ? new Tu(flameTu) : AmbientTable.at(level, worldPosition);
     }
 
     public void tickServer() {

@@ -84,7 +84,7 @@ public class GasTankBlockEntity extends BlockEntity implements PressureHolder, i
 
     /** The shell's temperature: the room, or a fire under it. */
     private float shellTu() {
-        float ambient = io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning.AMBIENT_TU.value();
+        float ambient = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition).value();
         return level == null ? ambient : Math.max(ambient, io.github.soundgoodizerfan.feedback.core.thermal.HeatSource.at(level, worldPosition).value());
     }
 
@@ -169,7 +169,7 @@ public class GasTankBlockEntity extends BlockEntity implements PressureHolder, i
             }
             return;
         }
-        gas.relax(AmbientTable.at(level));
+        gas.relax(AmbientTable.at(level, worldPosition));
         if (level.getGameTime() % 20 == 0) {
             float lost = hoop.work(figures.design(), shellTu(), getPressure().value() / danger().value());
             if (lost > 0f)

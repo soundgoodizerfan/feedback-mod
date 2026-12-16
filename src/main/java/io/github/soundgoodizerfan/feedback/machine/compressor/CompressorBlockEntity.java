@@ -151,7 +151,7 @@ public class CompressorBlockEntity extends RotationNode implements Fittable, io.
         } else if (back == null || offered.isEmpty() || !io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(offered))
             return;
         IFluidHandler source = fromAir ? airSource : back;
-        FluidStack hot = FluidHeat.stamp(offered, FluidHeat.of(offered).value() + figures.get("Heat", PetrochemTuning.COMPRESSOR_HEAT_TU));
+        FluidStack hot = FluidHeat.stamp(offered, FluidHeat.of(offered, level, worldPosition).value() + figures.get("Heat", PetrochemTuning.COMPRESSOR_HEAT_TU));
 
         BlockPos front = worldPosition.relative(out);
         int fits;
@@ -159,23 +159,23 @@ public class CompressorBlockEntity extends RotationNode implements Fittable, io.
             fits = pipe.compressedFill(hot, IFluidHandler.FluidAction.SIMULATE);
             if (fits > 0)
                 pipe.compressedFill(FluidHeat.stamp(source.drain(offered.copyWithAmount(fits),
-                        IFluidHandler.FluidAction.EXECUTE), FluidHeat.of(hot).value()), IFluidHandler.FluidAction.EXECUTE);
+                        IFluidHandler.FluidAction.EXECUTE), FluidHeat.of(hot, level, worldPosition).value()), IFluidHandler.FluidAction.EXECUTE);
         } else if (level.getBlockEntity(front) instanceof io.github.soundgoodizerfan.feedback.machine.tube.TubeBlockEntity tube) {
             fits = tube.compressedFill(hot, IFluidHandler.FluidAction.SIMULATE);
             if (fits > 0)
                 tube.compressedFill(FluidHeat.stamp(source.drain(offered.copyWithAmount(fits),
-                        IFluidHandler.FluidAction.EXECUTE), FluidHeat.of(hot).value()), IFluidHandler.FluidAction.EXECUTE);
+                        IFluidHandler.FluidAction.EXECUTE), FluidHeat.of(hot, level, worldPosition).value()), IFluidHandler.FluidAction.EXECUTE);
         } else if (level.getBlockEntity(front) instanceof io.github.soundgoodizerfan.feedback.machine.gastank.GasTankBlockEntity tank) {
             fits = tank.compressedFill(hot, IFluidHandler.FluidAction.SIMULATE);
             if (fits > 0)
                 tank.compressedFill(FluidHeat.stamp(source.drain(offered.copyWithAmount(fits),
-                        IFluidHandler.FluidAction.EXECUTE), FluidHeat.of(hot).value()), IFluidHandler.FluidAction.EXECUTE);
+                        IFluidHandler.FluidAction.EXECUTE), FluidHeat.of(hot, level, worldPosition).value()), IFluidHandler.FluidAction.EXECUTE);
         } else {
             IFluidHandler target = level.getCapability(Capabilities.FluidHandler.BLOCK, front, out.getOpposite());
             fits = target == null ? 0 : target.fill(hot, IFluidHandler.FluidAction.SIMULATE);
             if (fits > 0)
                 target.fill(FluidHeat.stamp(source.drain(offered.copyWithAmount(fits), IFluidHandler.FluidAction.EXECUTE),
-                        FluidHeat.of(hot).value()), IFluidHandler.FluidAction.EXECUTE);
+                        FluidHeat.of(hot, level, worldPosition).value()), IFluidHandler.FluidAction.EXECUTE);
         }
         if (fits <= 0) {
             condition = Math.max(PetrochemTuning.COMPRESSOR_CONDITION_FLOOR, condition - PetrochemTuning.COMPRESSOR_SURGE_WEAR_PER_TICK * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(this));

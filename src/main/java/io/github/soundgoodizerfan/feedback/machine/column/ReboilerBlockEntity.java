@@ -188,10 +188,10 @@ public class ReboilerBlockEntity extends io.github.soundgoodizerfan.feedback.mac
             return;
         pull();
         Tu fireTu = HeatSource.at(level, worldPosition);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         Heat.tick(this, fireTu, ambient, fireTu.value() > ambient.value());
         measureDelta();
-        feed.relax(getTemperature());
+        feed.relax(this);
         setChanged();
     }
 
@@ -223,7 +223,7 @@ public class ReboilerBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         FluidStack held = feed.getFluid();
         CrudeGrade grade = CrudeGrade.of(held);
         int n = trays.size();
-        float ambient = AmbientTable.at(level).value();
+        float ambient = AmbientTable.at(level, worldPosition).value();
         float top = Float.isNaN(condenserTu) ? (temperature + ambient) / 2f : condenserTu;
         float[] t = new float[n];
         for (int i = 0; i < n; i++)

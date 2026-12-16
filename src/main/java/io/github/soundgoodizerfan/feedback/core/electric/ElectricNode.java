@@ -121,7 +121,7 @@ public abstract class ElectricNode extends BlockEntity implements ElectricMember
         if (level != null && this instanceof ThermalBody body) {
             long gap = catchup.take(level);
             if (gap > 0)
-                Catchup.settle(body, FireSpan.NONE, AmbientTable.at(level), gap);
+                Catchup.settle(body, FireSpan.NONE, AmbientTable.at(level, worldPosition), gap);
         }
     }
 

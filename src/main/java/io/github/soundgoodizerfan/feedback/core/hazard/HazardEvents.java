@@ -80,7 +80,7 @@ public final class HazardEvents {
             if (tu.value() > limit && HotContact.burn(player, tu)) {
                 warn(player, "hazard.feedback.hot_hand");
                 // The hand takes the heat the piece gives up.
-                ItemHeat.drain(held, player.level(), (tu.value() - AmbientTable.at(player.level()).value()) * HazardTuning.CONTACT_HEAT_TAKEN);
+                ItemHeat.drain(held, player.level(), (tu.value() - AmbientTable.at(player.level(), player.blockPosition()).value()) * HazardTuning.CONTACT_HEAT_TAKEN);
             }
             else if (tu.value() > ThermalTuning.CONTACT_PAIN_TU.value() && tu.value() <= limit && Protection.insulatedFrom(player, tu.value())) {
                 io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(player, "progress/heat/tongs");

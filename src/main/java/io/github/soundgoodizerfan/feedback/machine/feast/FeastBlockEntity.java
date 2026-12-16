@@ -67,7 +67,7 @@ public class FeastBlockEntity extends BlockEntity {
         if (whole == null || !player.canEat(whole.canAlwaysEat()))
             return;
         HotContact.burn(player, ItemHeat.get(dish, level));
-        Cooking.settle(dish, level, AmbientTable.at(level).value());
+        Cooking.settle(dish, level, AmbientTable.at(level, worldPosition).value());
         ItemStack helping = dish.copyWithCount(1);
         FoodProperties part = new FoodProperties(Math.max(1, whole.nutrition() / BITES), whole.saturation() / BITES, whole.canAlwaysEat(),
                 whole.eatSeconds(), whole.usingConvertsTo(), whole.effects());

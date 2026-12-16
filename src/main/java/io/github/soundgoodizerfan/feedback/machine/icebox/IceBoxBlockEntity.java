@@ -10,6 +10,7 @@ import java.util.Set;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.Refrigerable;
+import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -43,7 +44,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>shortcut: every piece of ice lasts the same; weigh it by the material's density or latent
  * heat when blue ice should outlast snow.
  */
-public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refrigerable {
+public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refrigerable, io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
 
     private static final int SIZE = 27;
     private static final java.util.Map<Item, Boolean> coolants = new java.util.concurrent.ConcurrentHashMap<>();
@@ -77,6 +78,21 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refri
         }
     }
 
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Tu getTemperature() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Tu(boxTu);
+    }
+
+    @Override
+    public void setTemperature(io.github.soundgoodizerfan.feedback.core.unit.Tu tu) {
+        boxTu = tu.value();
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.ThermalMass getThermalMass() {
+        return VesselTuning.ICEBOX_MASS;
+    }
+
     public float boxTu() {
         return boxTu;
     }
@@ -103,15 +119,18 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refri
                     cold += VesselTuning.ICEBOX_ICE_TICKS;
                     break;
                 }
-        float room = AmbientTable.at(level).value();
+        var roomTu = AmbientTable.at(level, worldPosition);
+        float room = roomTu.value();
         if (cold > 0f || pumped) {
             if (!pumped)
                 cold -= 20f;
             // Ice holds the chilled figure; a pump holds its own set point (frozen when it has a compressor stage), the colder of the two if both.
             float target = pumped ? (cold > 0f ? Math.min(heldTu, MachineTuning.ICEBOX_COLD_TU.value()) : heldTu) : MachineTuning.ICEBOX_COLD_TU.value();
-            boxTu = Math.min(boxTu, room) + (target - Math.min(boxTu, room)) * 0.2f;
+            // A pump or ice only ever cools a box: it starts from no warmer than the room.
+            boxTu = Math.min(boxTu, room);
+            Heat.relax(this, new Tu(target), roomTu, true, 20L, VesselTuning.ICEBOX_CHILL_CONTACT);
         } else
-            boxTu += (room - boxTu) * VesselTuning.ICEBOX_DRIFT_PER_SECOND;
+            Heat.relax(this, roomTu, roomTu, false, 20L);
         for (ItemStack stack : items)
             if (!stack.isEmpty())
                 Cooking.settle(stack, level, boxTu);

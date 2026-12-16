@@ -349,7 +349,7 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         }
 
         Tu fireTu = HeatSource.at(level, this);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         // An attuned wall fed experience is a small heat source of its own, never above what the wall's level lifts it to.
         if (level.getGameTime() < wallHeatUntil)
             fireTu = new Tu(Math.max(fireTu.value(), ambient.value() + wallHeatTu));

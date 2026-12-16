@@ -118,7 +118,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
 
     private float coldShare() {
         float t = temperature;
-        float room = ThermalTuning.AMBIENT_TU.value();
+        float room = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition).value();
         if (t >= room)
             return 1f;
         return Mth.lerp(Mth.clamp((t - ElectricMachineTuning.BATTERY_DEEP_COLD_TU) / (room - ElectricMachineTuning.BATTERY_DEEP_COLD_TU), 0f, 1f), coldFactor, 1f);
@@ -330,7 +330,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         }
         if (heat > 0f)
             Heat.warm(this, heat);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         Heat.tick(this, ambient, ambient, false);
         if (temperature > ElectricMachineTuning.BATTERY_HOT_TU) {
             condition = Math.max(ElectricMachineTuning.BATTERY_CONDITION_FLOOR,
@@ -430,7 +430,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         Heat.warm(this, work);
         if (!isLive()) {
             // On a line, onResolved cools it; off one, it is cooled here, so a cell cools once a tick either way.
-            Tu ambient = AmbientTable.at(level);
+            Tu ambient = AmbientTable.at(level, worldPosition);
             Heat.tick(this, ambient, ambient, false);
         }
         for (Direction d : Direction.values()) {

@@ -94,7 +94,7 @@ public class CryocoolerBlockEntity extends ElectricNode implements HeatSource {
 
     @Override
     public Tu getFireTu() {
-        return running ? stage.tu() : level == null ? ThermalTuning.AMBIENT_TU : AmbientTable.at(level);
+        return running ? stage.tu() : level == null ? ThermalTuning.AMBIENT_TU : AmbientTable.at(level, worldPosition);
     }
 
     @Override
