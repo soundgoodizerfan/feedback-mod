@@ -34,7 +34,7 @@ A flammable liquid: a lithium salt in an organic carbonate. Make it in a [Reacto
 
 ## Chlorine
 
-A heavy toxic gas from the anode (front) of an Electrolyser running on brine. It is the feed for hydrochloric acid and bleach. A full electrode tank with nowhere for it to go seeps out and poisons anyone nearby.
+A heavy toxic gas from the anode (front) of an Electrolyser running on brine. It is the feed for hydrochloric acid and bleach. It has no bucket: store it in a [Gas Tank](Gas_Tank.md), carry it by [Pipe](Pipe.md) and compress it with a [Gas Compressor](Gas_Compressor.md). Heavier than air, it settles to the floor when loose. A full electrode tank with nowhere for it to go seeps out and poisons anyone nearby.
 
 ## Acids
 
@@ -42,7 +42,7 @@ A heavy toxic gas from the anode (front) of an Electrolyser running on brine. It
 
 ## Sulfur dioxide
 
-A heavy toxic gas. Roasting pyrite in a Reactor gives it, with cast iron nuggets; roasting a sulfide concentrate and smelting galena concentrate give it too ([Ore Processing](Ore_Processing.md#roasting-sulfides)).
+A heavy toxic gas with no bucket. A Gas Tank holds it, a Pipe carries it and a Gas Compressor pressurises it; loose, it settles to the floor. Roasting pyrite in a Reactor gives it, with cast iron nuggets; roasting a sulfide concentrate and smelting galena concentrate give it too ([Ore Processing](Ore_Processing.md#roasting-sulfides)).
 
 ## Carbon dioxide
 
@@ -92,7 +92,7 @@ Store it in a [Gas Tank](Gas_Tank.md) and carry it by [Pipe](Pipe.md) like any g
 
 ## Osmium tetroxide
 
-A volatile, toxic gas made by leaching osmiridium with sulfuric acid and oxygen in a [Reactor](Reactor.md#the-reactions). This is how osmium is extracted from the ore; hydrogen reduces the gas to osmium sponge. Loose in a room it forms a [fume cloud](Hazards.md#fume-clouds).
+A volatile, toxic gas made by leaching osmiridium with sulfuric acid and oxygen in a [Reactor](Reactor.md#the-reactions). This is how osmium is extracted from the ore; hydrogen reduces the gas to osmium sponge. It has no bucket; a Gas Tank holds it, a Pipe carries it and a Gas Compressor pressurises it. It is heavier than air, so loose in a room it forms a [fume cloud](Hazards.md#fume-clouds) that settles to the floor.
 
 ## Ammonia
 
