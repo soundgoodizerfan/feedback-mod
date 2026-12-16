@@ -4836,52 +4836,52 @@
    "side": "second"
   },
   {
-   "extra": "bs_bead_V_first",
+   "extra": "bs_bead_v_first",
    "role": "V",
    "side": "first"
   },
   {
-   "extra": "bs_bead_V_second",
+   "extra": "bs_bead_v_second",
    "role": "V",
    "side": "second"
   },
   {
-   "extra": "bs_bead_W_first",
+   "extra": "bs_bead_w_first",
    "role": "W",
    "side": "first"
   },
   {
-   "extra": "bs_bead_W_second",
+   "extra": "bs_bead_w_second",
    "role": "W",
    "side": "second"
   },
   {
-   "extra": "bs_bead_X_first",
+   "extra": "bs_bead_x_first",
    "role": "X",
    "side": "first"
   },
   {
-   "extra": "bs_bead_X_second",
+   "extra": "bs_bead_x_second",
    "role": "X",
    "side": "second"
   },
   {
-   "extra": "bs_bead_Y_first",
+   "extra": "bs_bead_y_first",
    "role": "Y",
    "side": "first"
   },
   {
-   "extra": "bs_bead_Y_second",
+   "extra": "bs_bead_y_second",
    "role": "Y",
    "side": "second"
   },
   {
-   "extra": "bs_bead_Z_first",
+   "extra": "bs_bead_z_first",
    "role": "Z",
    "side": "first"
   },
   {
-   "extra": "bs_bead_Z_second",
+   "extra": "bs_bead_z_second",
    "role": "Z",
    "side": "second"
   }

@@ -19,7 +19,7 @@ Lay one dough on the board of the Prep tab, pick up the **Hands** tool and click
 - **Hold the left button to press.** Lower on screen is harder. Let go to rest.
 - Pressing builds **gluten**, which is what makes dough smooth and good to eat, but it also **tires** the dough. Tense dough takes work badly, and resting lets it relax.
 - The dough shows its state. It **smooths and turns glossy** as the gluten builds, **reddens and shakes** as it tenses, and **cracks** when it tears. A dry, unworked dough is flaky with crumbs.
-- Press **Done** when you are satisfied. The knead also finishes when the time runs out, or when you leave the dough alone for about 5 seconds after pressing it at least once. The dough rests under a cloth while music plays for how it went, then the cloth lifts.
+- Press **Done** when you are satisfied. The knead also finishes when the time runs out, or when you leave the dough alone for about 5 seconds after pressing it at least once. The dough plays a short flourish on the board. Its grade is not shown there: it shows when the piece goes back to the inventory or is served, and the cloth and music play at Serve.
 
 | Result | What it is | Loaf |
 | :--- | :--- | :--- |

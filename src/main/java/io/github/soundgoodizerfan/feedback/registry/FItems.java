@@ -666,9 +666,8 @@ public class FItems {
     /** Tempering's result -- brittle no longer. See {@code data/feedback/thermal_process/tempered_steel.json}. */
     public static final DeferredItem<Item> TEMPERED_STEEL = ITEMS.registerSimpleItem("tempered_steel");
 
-    // Tin and zinc: no ore, no worldgen yet -- see TODO.md. Registered as plain raw ingots so
-    // bronze and brass's alloy chemistry exists and can be pointed at a real ore later without
-    // touching a single recipe.
+    // Tin and zinc ingots: plain items the ore lines (ore_vein tin, zinc, zinc_blende) smelt into,
+    // and what bronze and brass's alloy chemistry names.
     public static final DeferredItem<Item> TIN_INGOT = ITEMS.registerSimpleItem("tin_ingot");
     public static final DeferredItem<Item> ZINC_INGOT = ITEMS.registerSimpleItem("zinc_ingot");
 

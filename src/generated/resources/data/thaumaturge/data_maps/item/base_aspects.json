@@ -20938,20 +20938,6 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
-    "feedback:electric_gun_barrel": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:aversio"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:machina"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
     "feedback:electromagnet": [
       {
         "amount": 4,
@@ -27062,6 +27048,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_high_speed_steel_ground_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_high_speed_steel_hollow_point_bullet": [
       {
         "amount": 1,
@@ -27077,6 +27077,20 @@
       }
     ],
     "feedback:hardened_high_speed_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_high_speed_steel_ingot": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -34496,16 +34510,6 @@
         "aspect": "thaumaturge:motus"
       }
     ],
-    "feedback:main_spring": [
-      {
-        "amount": 6,
-        "aspect": "thaumaturge:machina"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:motus"
-      }
-    ],
     "feedback:malachite_calcine": [
       {
         "amount": 6,
@@ -37513,20 +37517,6 @@
       },
       {
         "amount": 3,
-        "aspect": "thaumaturge:potentia"
-      }
-    ],
-    "feedback:module_filter": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:machina"
-      },
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 4,
         "aspect": "thaumaturge:potentia"
       }
     ],
@@ -54642,36 +54632,6 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:ordo"
-      }
-    ],
-    "feedback:steam_chest": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:machina"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:motus"
-      }
-    ],
-    "feedback:steam_lagging": [
-      {
-        "amount": 6,
-        "aspect": "thaumaturge:machina"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:motus"
-      }
-    ],
-    "feedback:steam_valve": [
-      {
-        "amount": 6,
-        "aspect": "thaumaturge:machina"
-      },
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:motus"
       }
     ],
     "feedback:steamed_rice": [

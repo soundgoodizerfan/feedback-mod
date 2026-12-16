@@ -160,30 +160,22 @@
   },
   "ui.rite_place": {
     "sounds": [
-      {
-        "name": "feedback:rite/rite_place"
-      }
+      {"name": "minecraft:block.amethyst_cluster.place", "type": "event", "pitch": 1.0}
     ]
   },
   "ui.rite_clear": {
     "sounds": [
-      {
-        "name": "feedback:rite/rite_clear"
-      }
+      {"name": "minecraft:block.amethyst_block.chime", "type": "event", "pitch": 1.0}
     ]
   },
   "ui.rite_cleanse": {
     "sounds": [
-      {
-        "name": "feedback:rite/rite_cleanse"
-      }
+      {"name": "minecraft:block.enchantment_table.use", "type": "event", "pitch": 1.2}
     ]
   },
   "ui.rite_stuck": {
     "sounds": [
-      {
-        "name": "feedback:rite/rite_stuck"
-      }
+      {"name": "minecraft:block.amethyst_block.hit", "type": "event", "pitch": 0.6}
     ]
   },
   "ui.card_deal": {

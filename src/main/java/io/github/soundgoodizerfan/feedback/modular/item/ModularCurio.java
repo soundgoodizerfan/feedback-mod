@@ -39,7 +39,7 @@ import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
 /**
  * A modular curio: any type of the families {@code ACCESSORY}, {@code JEWEL} and {@code ORNAMENT}, worn in the
  * Curios slot its item tag names. The item holds nothing of its own: what it gives is its baked figures
- * ({@code modular/bake/CurioBake}), applied here as attributes and hazard cuts, and read by the combat
+ * ({@code modular/schema/GearCurio}), applied here as attributes and hazard cuts, and read by the combat
  * mechanics through {@link CombatGear}. A relic part in it grants its technique ({@code feedback:grants}).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)

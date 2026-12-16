@@ -243,40 +243,40 @@
         "egun.sight"
       ],
       "addons": {
-        "h": [
+        "hold_charge": [
           "egun.hold"
         ],
-        "p": [
+        "pump_charge": [
           "egun.pump"
         ],
-        "z": [
+        "zoom_charge": [
           "egun.zoom"
         ],
-        "u": [
+        "heat_gauge": [
           "egun.gauge"
         ],
-        "g": [
+        "heat_governor": [
           "egun.sense"
         ],
-        "l": [
+        "beam_lens": [
           "egun.fork",
           "egun.lining",
           "egun.bounces"
         ],
-        "k": [
+        "heat_sink": [
           "egun.sink"
         ],
-        "j": [
+        "shock_lead": [
           "egun.lead"
         ],
-        "t": [
+        "tether_lead": [
           "egun.shots"
         ],
-        "i": [
+        "stock": [
           "brace_kick",
           "brace_spread"
         ],
-        "I": [
+        "bipod": [
           "brace_kick",
           "brace_spread"
         ]

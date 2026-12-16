@@ -13,7 +13,7 @@
               "source": "block_entity",
               "include": [
                 "feedback:block_figures",
-                "feedback:modular_design",
+                "feedback:gear_build",
                 "feedback:modular_figures",
                 "feedback:rack_stock"
               ]

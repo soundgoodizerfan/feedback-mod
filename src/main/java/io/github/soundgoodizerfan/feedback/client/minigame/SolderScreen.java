@@ -91,9 +91,9 @@ public class SolderScreen extends Screen {
         this.offset = new int[pads];
     }
 
-    /** Open on the client from the iron's use; does nothing if the board's solder is not a known alloy. */
+    /** Open on the client from the iron's use; does nothing if the board's solder is not a known alloy. Reads the synced table: a remote client has no server table. */
     public static void open(Board board, float ironTu, boolean lift) {
-        Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
+        Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known();
         ResourceLocation id = board.solder().orElse(null);
         Material solder = id == null ? null : materials.get(id);
         Optional<Soldering.Alloy> alloy = solder == null ? Optional.empty() : Soldering.alloy(solder);

@@ -16,7 +16,7 @@ The **Hammer Head** takes six cells of stock at its standard shape. Its **head s
 
 ## Crafting
 
-The first hammer is a small stone head on a wooden handle.
+The first hammer is a hand-sized cobblestone head on a stick handle, lashed with leather.
 
 ```recipe
 feedback:jei/bootstrap_hammer

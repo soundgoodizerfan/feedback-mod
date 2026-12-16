@@ -13,8 +13,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * What it means for a block to accept fittings -- GTCEu's {@code ICoverable}, split for
- * Feedback's three fitting kinds instead of one. See {@code TODO.md} §4d for the read this came
- * from and what was and wasn't kept.
+ * Feedback's three fitting kinds instead of one (see {@link Fitting} for what was and wasn't kept).
  *
  * <h2>Two storage shapes, because the kinds aren't all sided</h2>
  * A {@link SensorFitting} or {@link AdapterFitting} occupies one face -- at most one of either

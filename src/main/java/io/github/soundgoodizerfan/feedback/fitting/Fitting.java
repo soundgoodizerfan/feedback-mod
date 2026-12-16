@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
  * you could point at," widened to cover the other two shapes that rule turned out to imply.
  *
  * <h2>Not GregTech's cover, on purpose</h2>
- * GTCEu's cover system (read for this, see {@code TODO.md} §4d) is one concept: a sided
+ * GTCEu's cover system (read for this) is one concept: a sided
  * attachment that filters a face's I/O. Feedback needs three, and they don't share a shape:
  * a {@link io.github.soundgoodizerfan.feedback.instrument.Instrument Sensor} is sided and
  * read-only, an {@code Upgrade} is unsided and changes the holder's own numbers, and an

@@ -13,6 +13,6 @@
   "required_tpu": 600,
   "spoil_temperature": 1900,
   "result": {
-    "id": "feedback:spinel"
+    "id": "feedback:spinel_dust"
   }
 }

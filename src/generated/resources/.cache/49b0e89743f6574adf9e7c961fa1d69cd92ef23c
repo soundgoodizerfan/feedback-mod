@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T21:00:34.386106693	Item Models: feedback
+// 1.21.1	2026-12-15T18:55:59.388300416	Item Models: feedback
 65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/acacia_grip.json
 1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/acacia_shaving.json
 bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/acacia_swage_block.json
@@ -2055,8 +2055,10 @@ be332e9acbc9a2151d2b276df09a6b7aef2ca6e0 assets/feedback/models/item/hardened_hi
 40d154a390144f0b116c1a8eb15624ab2fd9bdfa assets/feedback/models/item/hardened_high_speed_steel_flat_nose_bullet.json
 e9a9eb4fafe5e01e0afce221626d7d4966dd24b9 assets/feedback/models/item/hardened_high_speed_steel_flechette.json
 65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/hardened_high_speed_steel_grip.json
+3508f976bea33c0c0db53857e13d1c2ca0abb57d assets/feedback/models/item/hardened_high_speed_steel_ground_ingot.json
 c0d43c2f6da710e361b1d06f8ce409dc1e493dea assets/feedback/models/item/hardened_high_speed_steel_hollow_point_bullet.json
 ae6de718eae8d344af62158328d76a12ae9e33b2 assets/feedback/models/item/hardened_high_speed_steel_hoop.json
+818834fa8233d053be2a56ebd2326b3a619cef53 assets/feedback/models/item/hardened_high_speed_steel_ingot.json
 8587d741223360dedeeecf4241cd6583b681317e assets/feedback/models/item/hardened_high_speed_steel_large_shot.json
 34df19046ba3a048ce15c29330a27ddcd47edf29 assets/feedback/models/item/hardened_high_speed_steel_machine_bolt.json
 fb06b5aefa4539926d784d9bd25e20da947ae459 assets/feedback/models/item/hardened_high_speed_steel_pointed_bullet.json

@@ -53,9 +53,9 @@ public class BootstrapToolRecipe extends CustomRecipe {
     private static final ShapedRecipe GLOVE = shaped(Map.of('L', Ingredient.of(net.neoforged.neoforge.common.Tags.Items.LEATHERS)),
             Items.LEATHER, "L L", "LLL");
 
-    /** A cobblestone head on two sticks:the first hand hammer, a hafted tool whose one face is a hammer's. */
-    private static final ShapedRecipe HAMMER = shaped(Map.of('S', Ingredient.of(Items.COBBLESTONE), 'T', STICK), Items.COBBLESTONE,
-            "SSS", "STS", " T ");
+    /** A cobblestone head on two sticks, lashed with leather where the pickaxe's binding sits: the first hand hammer, a hafted tool whose face is a hammer's. */
+    private static final ShapedRecipe HAMMER = shaped(Map.of('S', Ingredient.of(Items.COBBLESTONE), 'T', STICK, 'B', BINDING), Items.COBBLESTONE,
+            "SSS", "STB", " T ");
 
     /** The first hand hammer's layout, for the recipe browser. */
     public static ShapedRecipe hammerLayout() {
@@ -64,11 +64,30 @@ public class BootstrapToolRecipe extends CustomRecipe {
 
     /** The hand hammer {@link #hammerLayout} crafts, or empty before the types are known. */
     public static ItemStack hammer() {
+        // The stone pickaxe's conversion (stone head, two sticks, leather binding) with the head swapped for a hand-sized hammer face:
+        // the hafted tool has no "hammer" type of its own, its face decides.
         GearData data = GearData.known();
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
-        return ToolDesigns.starter(io.github.soundgoodizerfan.feedback.Feedback.id("hammer"), data, materials)
-                .flatMap(d -> ModularStacks.blank(d.type()).filter(s -> ModularStacks.assemble(s, d, materials)))
-                .orElse(ItemStack.EMPTY);
+        GearBuild pick = ModularStacks.build(ModularConvert.convert(new ItemStack(Items.STONE_PICKAXE), 0L, false));
+        GearType type = pick == null ? null : data.types().get(pick.type());
+        if (type == null)
+            return ItemStack.EMPTY;
+        String head = type.primary();
+        GearType.Socket socket = type.sockets().get(head);
+        GearBuild.Fill old = pick.fill(head);
+        if (socket == null || old == null)
+            return ItemStack.EMPTY;
+        ResourceLocation face = io.github.soundgoodizerfan.feedback.Feedback.id("hammer_head");
+        Optional<PartBenchShaping.Option> shape = ToolDesigns.shapes(socket, data.types()).stream()
+                .filter(o -> o.partId().equals(face) && o.variant().name().equals("standard")).findFirst();
+        if (shape.isEmpty())
+            return ItemStack.EMPTY;
+        // the pickaxe head's own stone and stock, reshaped: the hammer face's stock list never names cobblestone, the bootstrap is the exception
+        GearBuild.Fill made = new GearBuild.Fill(face, shape.get().variant().name(), old.materials(), old.form(), shape.get().cells(), Map.of(), 1f, 0)
+                .withAxis("head_size", io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.HAND_HEAD_SIZE)
+                .withAxis("edge_length", io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.HAND_HEAD_LENGTH);
+        GearBuild out = pick.with(head, List.of(made));
+        return ModularStacks.blank(out.type()).filter(s -> ModularStacks.assemble(s, out, materials)).orElse(ItemStack.EMPTY);
     }
 
     private static void add(Ingredient head, ItemLike pickaxe, ItemLike axe, ItemLike shovel) {

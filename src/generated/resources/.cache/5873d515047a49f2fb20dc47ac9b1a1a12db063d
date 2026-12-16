@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T21:00:34.424901647	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-15T18:55:59.449105066	Tags for minecraft:item mod id feedback
 803f163a6f8dd15ae63f694358034fec873ad9ed data/c/tags/item/bayonet_dies/bronze.json
 bc53525f995332ff20de75cd6b9e6fbe466e190a data/c/tags/item/bayonet_dies/cermet.json
 7c73b5fb58d2c671dcb934a0b62efa40f29a30ed data/c/tags/item/bayonet_dies/chromium.json
@@ -3039,7 +3039,7 @@ cdebb34c16118592be69e71af91d3489f23ac69b data/c/tags/item/ground_ingots/galinsta
 b5aff18452b7d6b26708711a6b86b5d8df9fc3d9 data/c/tags/item/ground_ingots/gold.json
 eaeea8354a8760bfad4c7e91df7f04edcdc89a31 data/c/tags/item/ground_ingots/gravitite.json
 89a8c6c349c153e18ec4625bad6f46b6b7531cad data/c/tags/item/ground_ingots/hallowed_gold.json
-adcf212c6f28d8947ce19262e07251c1e1b92714 data/c/tags/item/ground_ingots/hardened_high_speed_steel.json
+1537de5a1d450e3354b4280004650034d92b1f34 data/c/tags/item/ground_ingots/hardened_high_speed_steel.json
 449e1f6a37a55fb6a0cf2e1869133c8e72d34453 data/c/tags/item/ground_ingots/hardened_steel.json
 0263cfa3fa1d9b73eaa8b2558ebfb7cd2ca10814 data/c/tags/item/ground_ingots/high_speed_steel.json
 dc1d17cdf23d26709e654f29f46f33cfc07e5122 data/c/tags/item/ground_ingots/iesnium.json
@@ -3522,7 +3522,7 @@ d0e8632fdbf408b5977228d3a478b85b8194f438 data/c/tags/item/ingots/galinstan.json
 2e548bf5712310a58dd07f6c8182c8fa8baeacaf data/c/tags/item/ingots/gold.json
 574dccd7acba2e9903f0ec4c84ef0058b6ba07b3 data/c/tags/item/ingots/gravitite.json
 8d8a757fb0a961f8ac7205c5d377538280fc7564 data/c/tags/item/ingots/hallowed_gold.json
-4954fb5b8a264fbe4a98b8bd8c3581cb632ed105 data/c/tags/item/ingots/hardened_high_speed_steel.json
+5f3f9dbf2bd81148155dd498837415395f113072 data/c/tags/item/ingots/hardened_high_speed_steel.json
 6304746e41300554305d6a106063a4c6d08df53a data/c/tags/item/ingots/hardened_steel.json
 9b042877409a7102675714009ec675e16cb46268 data/c/tags/item/ingots/high_speed_steel.json
 a6e8a8a70295735f28ecd152134aabfe31f3b97f data/c/tags/item/ingots/iesnium.json

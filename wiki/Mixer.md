@@ -16,6 +16,8 @@ The Mixer is a drum standing one and a half blocks tall, open at the top. Its ou
 - **Right click empty-handed** opens the screen.
 - **A pipe** fills the drum with any fluid that has a material (molten metals among them). **144 mB** counts as one part, and fluid shares the 40-part limit with items.
 
+The loaded drum takes **20 Su** from the shaft.
+
 The screen has three input slots, an output slot, a **Draw** button, a tank gauge, and readings. Items in the input slots pour in one at a time while there is room. Share bars show what each part makes up of the drum, in quarters. A word reading gives how well it is mixed, and a banded heat gauge shows the drum's temperature (hover for the reading in Tu). A small drum window between the output slot and the heat gauge shows three paddles turning at the drum's real speed over a disc colored by the mix; the paddles stand still when the drum is stopped, and the disc is dim when it is empty.
 
 **Draw** keeps the mixed share of each part (see Turning), then the mixture table decides the result:
