@@ -348,7 +348,7 @@ public class CounterBlockEntity extends BlockEntity {
         float amb = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value();
         float env = amb;
         for (Direction d : Direction.values())
-            if (level.getBlockEntity(worldPosition.relative(d)) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody tb) {
+            if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(worldPosition.relative(d))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort tb) {
                 float pulled = amb + (tb.getTemperature().value() - amb) * VillageTuning.SHELF_HEAT_SHARE;
                 if (Math.abs(pulled - amb) > Math.abs(env - amb))
                     env = pulled;

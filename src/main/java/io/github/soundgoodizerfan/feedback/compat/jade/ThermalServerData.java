@@ -46,7 +46,7 @@ public class ThermalServerData implements IServerDataProvider<BlockAccessor> {
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
         BlockEntity be = accessor.getBlockEntity();
 
-        if (be instanceof ThermalBody body) {
+        if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body) {
             data.putBoolean(THERMAL, true);
             data.putBoolean(READABLE, body.hasThermowell());
             data.putFloat(TEMPERATURE, body.getTemperature().value());

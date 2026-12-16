@@ -4,7 +4,8 @@ package io.github.soundgoodizerfan.feedback.item;
 
 import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
 import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
-import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPort;
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
@@ -57,12 +58,13 @@ public class ElectroscopeItem extends Item implements Mountable {
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (player == null || !(level.getBlockEntity(context.getClickedPos()) instanceof ElectricNode node))
+        ElectricPort node = ElectricPorts.of(level.getBlockEntity(context.getClickedPos()));
+        if (player == null || node == null)
             return InteractionResult.PASS;
 
         if (!level.isClientSide) {
             Instrument self = Instruments.fitted(stack, this, level);
-            if (node.isLive()) {
+            if (node.hasPacket()) {
                 float shown = Instruments.quantise(node.getBand().ordinal(), self.resolution(Quantity.BAND));
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.dial(player, context.getClickedPos(), self,
                         Component.translatable("feedback.readout.band", Component.translatable(node.getBand().key())), Quantity.BAND, shown);
@@ -77,12 +79,17 @@ public class ElectroscopeItem extends Item implements Mountable {
 
     @Override
     public boolean reads(Mount mount, Quantity quantity) {
-        return mount.find(ElectricNode.class) != null;
+        return port(mount) != null;
     }
 
     @Override
     public float truth(Mount mount, Quantity quantity, int channel) {
-        ElectricNode node = mount.find(ElectricNode.class);
-        return node != null && node.isLive() ? node.getBand().ordinal() : Float.NaN;
+        ElectricPort node = port(mount);
+        return node != null && node.hasPacket() ? node.getBand().ordinal() : Float.NaN;
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static ElectricPort port(Mount mount) {
+        return mount.find(ElectricPorts::of);
     }
 }

@@ -8,7 +8,7 @@ import io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricMember;
-import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts;
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableBlockEntity;
@@ -41,7 +41,7 @@ public class ElectricComponent implements IBlockComponentProvider {
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-        if (!(accessor.getBlockEntity() instanceof ElectricNode))
+        if (ElectricPorts.of(accessor.getBlockEntity()) == null)
             return;
         CompoundTag data = accessor.getServerData();
         if (!data.contains(ElectricServerData.ROLE))

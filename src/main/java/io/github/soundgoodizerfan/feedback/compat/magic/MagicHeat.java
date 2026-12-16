@@ -92,7 +92,7 @@ public final class MagicHeat {
             }
         }
         BlockEntity be = w.level().getBlockEntity(pos);
-        if (be instanceof ThermalBody)
+        if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) != null)
             block(w, pos, room, work);
         for (BlockPos near : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 1, 1)))
             if (w.level().getBlockState(near).is(BlockTags.FIRE))
@@ -111,13 +111,13 @@ public final class MagicHeat {
 
     private static void block(Work w, BlockPos pos, float flame, float work) {
         BlockEntity be = w.level().getBlockEntity(pos);
-        if (be instanceof ThermalBody body) {
+        if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body) {
             float now = body.getTemperature().value();
             if (now == flame)
                 return;
             float mass = Math.max(1f, body.getThermalMass().workPerTu());
             float gain = Math.min(Math.abs(flame - now), work / mass);
-            Heat.warm(body, (flame > now ? gain : -gain) * mass);
+            Heat.warm(body.host(), (flame > now ? gain : -gain) * mass);
             be.setChanged();
             return;
         }

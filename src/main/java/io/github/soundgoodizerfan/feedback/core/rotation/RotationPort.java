@@ -19,6 +19,8 @@
  */
 package io.github.soundgoodizerfan.feedback.core.rotation;
 
+import io.github.soundgoodizerfan.feedback.core.port.PortAddress;
+import io.github.soundgoodizerfan.feedback.core.port.Place;
 import io.github.soundgoodizerfan.feedback.core.unit.Drag;
 import io.github.soundgoodizerfan.feedback.core.unit.Inertia;
 import io.github.soundgoodizerfan.feedback.core.unit.Rpm;
@@ -77,37 +79,6 @@ public final class RotationPort {
 
         /** Send the owner's state, speed and angle included, to clients now. */
         void sync();
-    }
-
-    /** Where a port stands: the world around it, the block it is in, whether it still stands there. */
-    public interface Place {
-        @Nullable
-        Level level();
-
-        BlockState state();
-
-        /** False once the port is no longer what stands in the world (broken, replaced by a reload, taken out of its cell). */
-        boolean live();
-
-        /** A block entity standing in its own block. */
-        static Place of(BlockEntity be) {
-            return new Place() {
-                @Override
-                public Level level() {
-                    return be.getLevel();
-                }
-
-                @Override
-                public BlockState state() {
-                    return be.getBlockState();
-                }
-
-                @Override
-                public boolean live() {
-                    return be.getLevel() != null && be.getLevel().getBlockEntity(be.getBlockPos()) == be;
-                }
-            };
-        }
     }
 
     /**

@@ -205,7 +205,7 @@ public class ArcHeadBlockEntity extends ElectricNode implements HeatSource, Wear
     /** The vessel the head faces, seen once a tick. */
     private BlockEntityRef bathAt(ServerLevel server) {
         var be = server.getBlockEntity(worldPosition.relative(heatFacing()));
-        return new BlockEntityRef(be instanceof ThermalBody body ? body : null, be instanceof CrucibleBlockEntity c ? c : null);
+        return new BlockEntityRef(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body ? body.host() : null, be instanceof CrucibleBlockEntity c ? c : null);
     }
 
     private record BlockEntityRef(ThermalBody body, CrucibleBlockEntity crucible) {

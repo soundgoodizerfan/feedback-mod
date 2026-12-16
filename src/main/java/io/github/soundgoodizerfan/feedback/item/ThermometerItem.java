@@ -88,7 +88,7 @@ public class ThermometerItem extends Item implements Mountable {
         Player player = context.getPlayer();
         if (player == null)
             return InteractionResult.PASS;
-        if (!(level.getBlockEntity(context.getClickedPos()) instanceof ThermalBody body)) {
+        if (!(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(context.getClickedPos())) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body)) {
             // A plant has no heat of its own: what the probe reads is the weather it stands in and how that suits it.
             BlockPos pos = context.getClickedPos();
             if (!io.github.soundgoodizerfan.feedback.process.CropClimate.covers(level.getBlockState(pos)))

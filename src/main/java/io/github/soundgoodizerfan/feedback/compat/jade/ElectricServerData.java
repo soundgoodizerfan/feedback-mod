@@ -5,7 +5,8 @@ package io.github.soundgoodizerfan.feedback.compat.jade;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPort;
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableBlockEntity;
 import io.github.soundgoodizerfan.feedback.machine.capacitor.LeydenJarBlockEntity;
 
@@ -36,7 +37,8 @@ public class ElectricServerData implements IServerDataProvider<BlockAccessor> {
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
-        if (!(accessor.getBlockEntity() instanceof ElectricNode node))
+        ElectricPort node = ElectricPorts.of(accessor.getBlockEntity());
+        if (node == null)
             return;
         data.putInt(ROLE, node.role().ordinal());
         data.putFloat(PACKET, node.getPacketEu());
@@ -44,13 +46,13 @@ public class ElectricServerData implements IServerDataProvider<BlockAccessor> {
         data.putFloat(AMPS, node.getAmps());
         data.putFloat(WANTED, node.getWantedAmps());
         data.putBoolean(BLOCKED, node.isBlocked());
-        if (node instanceof CableBlockEntity wire && wire.getInsulation() != null)
+        if (accessor.getBlockEntity() instanceof CableBlockEntity wire && wire.getInsulation() != null)
             data.putByte(INSULATION, (byte) wire.getInsulation().ordinal());
-        if (node instanceof LeydenJarBlockEntity jar) {
+        if (accessor.getBlockEntity() instanceof LeydenJarBlockEntity jar) {
             data.putByte(JAR_BAND, (byte) jar.band().ordinal());
             data.putByte(JAR, (byte) (jar.isSupplying() ? 2 : jar.getAmps() > 0f ? 1 : 0));
         }
-        if (node instanceof io.github.soundgoodizerfan.feedback.machine.battery.BatteryBlockEntity battery) {
+        if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.machine.battery.BatteryBlockEntity battery) {
             data.putByte(BAT, (byte) (battery.isSupplying() ? 2 : battery.getAmps() > 0f ? 1 : 0));
             data.putFloat(BAT_SOC, battery.stateOfCharge());
             data.putFloat(BAT_WATER, battery.water() / io.github.soundgoodizerfan.feedback.core.FTuning.BATTERY_WATER_TANK_MB);

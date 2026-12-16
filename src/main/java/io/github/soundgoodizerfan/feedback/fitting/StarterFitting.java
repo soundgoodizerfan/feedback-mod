@@ -3,7 +3,8 @@
 package io.github.soundgoodizerfan.feedback.fitting;
 
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricMember;
-import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPort;
+import io.github.soundgoodizerfan.feedback.core.electric.ElectricPorts;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricRun;
 import io.github.soundgoodizerfan.feedback.machine.battery.BatteryBlockEntity;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
@@ -51,14 +52,15 @@ public final class StarterFitting implements SidedFitting {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof BatteryBlockEntity battery)
             return battery;
-        if (!(be instanceof ElectricNode node))
+        var node = ElectricPorts.of(be);
+        if (node == null)
             return null;
         ElectricRun run = node.getRun();
         if (run == null)
             return null;
         for (int i = 0; i < run.size(); i++) {
             ElectricMember member = run.member(i);
-            if (member instanceof BatteryBlockEntity battery && battery.getLevel() == level)
+            if (member instanceof ElectricPort port && port.host() instanceof BatteryBlockEntity battery && battery.getLevel() == level)
                 return battery;
         }
         return null;

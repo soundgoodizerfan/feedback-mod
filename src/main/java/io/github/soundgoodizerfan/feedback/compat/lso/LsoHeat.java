@@ -57,7 +57,7 @@ final class LsoHeat {
                         continue;
                     if (be instanceof HeatSource source)
                         tu = source.getFireTu();
-                    else if (be instanceof ThermalBody body)
+                    else if (io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(be) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort body)
                         tu = body.getTemperature();
                     else
                         continue;
