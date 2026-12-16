@@ -107,10 +107,10 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
         for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++) {
             var far = cell.belt(i);
             // A belt to a pulley block is drawn by that block's renderer, through the world.
-            if (far == null || far.index() == -1)
+            if (far == null || !far.isVoxel())
                 continue;
             float ax = (i & 3) * s + s / 2, ay = (i >> 2 & 3) * s + s / 2, az = (i >> 4) * s + s / 2;
-            int j = far.index();
+            int j = far.voxel();
             float bx = (far.pos().getX() - cell.getBlockPos().getX()) + (j & 3) * s + s / 2;
             float by = (far.pos().getY() - cell.getBlockPos().getY()) + (j >> 2 & 3) * s + s / 2;
             float bz = (far.pos().getZ() - cell.getBlockPos().getZ()) + (j >> 4) * s + s / 2;
