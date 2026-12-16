@@ -91,8 +91,8 @@ public final class VesselTuning {
      */
     public static final int VESSEL_TANK_CAPACITY_MB = 1296;
 
-    /** Invented. Hand distillation in a vessel: the share of a cut's mB that boils off each tick, and Work a Tu of the vessel and its charge holds. */
-    public static final float VESSEL_BOIL_PER_TICK = 0.02f, VESSEL_BOIL_MASS_WORK_PER_TU = 40f;
+    /** Invented. Hand distillation in a vessel: the share of a cut's mB that boils off each tick; its latent heat is Work out of the vessel's own thermal mass. */
+    public static final float VESSEL_BOIL_PER_TICK = 0.02f;
 
     /** Invented. How much a held item takes from a vessel's tank per dip, in mB -- a quarter of
      * {@link FTuning#MOLD_CAPACITY_MB}, because a coat is thinner than a cast. See {@code
@@ -706,6 +706,9 @@ public final class VesselTuning {
 
     /** Invented. The share of the gap to the crucible's temperature a laid-in piece closes each tick (about 5 s to settle). */
     public static final float CRUCIBLE_SOAK_PER_TICK = 0.01f;
+
+    /** Invented. The piece that soaks at {@link #CRUCIBLE_SOAK_PER_TICK}: one ingot of iron (144 mB); a heavier piece soaks slower, a lighter one quicker. */
+    public static final io.github.soundgoodizerfan.feedback.core.unit.ThermalMass CRUCIBLE_SOAK_REF_MASS = new io.github.soundgoodizerfan.feedback.core.unit.ThermalMass(144f * 7.8f * 0.46f * io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning.CONTENTS_WORK_PER_MB);
 
     /** Placeholder. The stockpot is a pot of cast iron cookware; there is no pot variant to read a material from. */
     public static final net.minecraft.resources.ResourceLocation POT_MATERIAL = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("feedback", "wrought_iron");

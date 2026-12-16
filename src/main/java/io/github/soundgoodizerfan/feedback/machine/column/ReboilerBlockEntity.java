@@ -191,7 +191,7 @@ public class ReboilerBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         Tu ambient = AmbientTable.at(level, worldPosition);
         Heat.tick(this, fireTu, ambient, fireTu.value() > ambient.value());
         measureDelta();
-        feed.relax(getTemperature());
+        feed.relax(this);
         setChanged();
     }
 

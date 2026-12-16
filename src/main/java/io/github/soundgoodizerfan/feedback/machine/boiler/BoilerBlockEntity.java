@@ -189,8 +189,8 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
 
         setChanged();
         // Contents settle toward the body they sit in.
-        steamTank.relax(getTemperature());
-        tank.relax(getTemperature());
+        steamTank.relax(this);
+        tank.relax(this);
         boilOff();
         holdPressure();
     }
@@ -221,10 +221,10 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     }
 
     @Override
-    protected float boilCost(PhaseChange cut, int mB) {
+    protected float boilWork(PhaseChange cut, int mB) {
         // Water that comes in hot (condensate returned, a preheated line) needs less lifting to the boiling point: cold feed pays for the climb.
         float climb = Math.max(0f, cut.boil().value() - tank.temperature().value());
-        return mB * cut.latent() * (1f + climb * VesselTuning.FEED_SENSIBLE_PER_TU) / (wall() * scale());
+        return mB * cut.latent() * (1f + climb * VesselTuning.FEED_SENSIBLE_PER_TU);
     }
 
     @Override
