@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
  * carries rotation across 1:1, whatever bodies the two sit on. It telescopes, so it never pulls on either body; past
  * {@link DriveShafts#LIMIT} blocks it comes off, and the two joints need only a straight line between them. The pairing is the
  * spring's ({@link SpringEnd}, which makes no hold for an item that is not a coil spring); the joint that was clicked first owns
- * the rod and publishes the link ({@link DriveShafts}). The same joint as a micro voxel is {@code MicroDriveShafts}.
+ * the rod and publishes the link ({@link DriveShafts}). The same joint hosted in a finespace voxel is this same entity at a voxel's scale.
  */
 public class DriveJointBlockEntity extends RotationNode implements SpringEnd.Host {
 
@@ -65,6 +65,26 @@ public class DriveJointBlockEntity extends RotationNode implements SpringEnd.Hos
         return isRemoved();
     }
 
+    /** Where this joint is: its block, or its voxel of the cell that hosts it. */
+    public io.github.soundgoodizerfan.feedback.core.port.PortAddress address() {
+        return rotationPort().address();
+    }
+
+    /** Whether this joint is a voxel of a finespace cell (the cell draws its rod, not this joint's renderer). */
+    public boolean isFine() {
+        return inVoxel();
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Drag getDragSuPerRpm() {
+        return fitDrag(io.github.soundgoodizerfan.feedback.machine.MachineTuning.SHAFT_DRAG_SU_PER_RPM);
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Inertia getInertia() {
+        return fitInertia(io.github.soundgoodizerfan.feedback.core.rotation.RotationTuning.SHAFT_INERTIA);
+    }
+
     public Direction facing() {
         return getBlockState().getValue(DriveJointBlock.FACING);
     }
@@ -73,8 +93,16 @@ public class DriveJointBlockEntity extends RotationNode implements SpringEnd.Hos
     @Override
     public Vector3d anchor() {
         Direction f = facing();
-        return new Vector3d(worldPosition.getX() + 0.5 - 0.28 * f.getStepX(), worldPosition.getY() + 0.5 - 0.28 * f.getStepY(),
-                worldPosition.getZ() + 0.5 - 0.28 * f.getStepZ());
+        // A voxel's yoke sits a quarter as far back from the voxel's centre.
+        double back = inVoxel() ? 0.07 : 0.28;
+        double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 0.5, z = worldPosition.getZ() + 0.5;
+        if (inVoxel()) {
+            int v = address().voxel();
+            x = worldPosition.getX() + ((v & 3) + 0.5) / 4;
+            y = worldPosition.getY() + ((v >> 2 & 3) + 0.5) / 4;
+            z = worldPosition.getZ() + ((v >> 4) + 0.5) / 4;
+        }
+        return new Vector3d(x - back * f.getStepX(), y - back * f.getStepY(), z - back * f.getStepZ());
     }
 
     /** Registers this end on the client, as the server does, so the renderer finds the far joint. */
@@ -87,13 +115,15 @@ public class DriveJointBlockEntity extends RotationNode implements SpringEnd.Hos
     public void tickServer() {
         end.tick();
         if (level instanceof ServerLevel server)
-            DriveShafts.tick(server, end, worldPosition, published);
+            DriveShafts.tick(server, end, address(), published);
     }
 
     /** The world no longer has this joint where its link says: the link goes, rebuilding only when the block was broken or carried off, not on an unload. */
     private void withdraw() {
         if (level != null && !level.isClientSide)
-            DriveShafts.withdraw(level, worldPosition, published, !level.getBlockState(worldPosition).is(getBlockState().getBlock()));
+            DriveShafts.withdraw(level, address(), published, inVoxel()
+                    ? !(level.getBlockEntity(worldPosition) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell && cell.hosted(address().voxel()) == this)
+                    : !level.getBlockState(worldPosition).is(getBlockState().getBlock()));
     }
 
     @Override

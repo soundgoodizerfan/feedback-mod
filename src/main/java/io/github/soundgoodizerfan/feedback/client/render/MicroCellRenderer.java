@@ -92,15 +92,14 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
             var end = e.getValue();
             end.tick();
             SpringRenderer.draw(end, partialTick, poseStack, buffers, light, overlay);
-            // A drive shaft's rod: a shaft's width at a voxel's scale, turning with the voxel.
-            var joint = cell.get(e.getIntKey());
-            var rotor = cell.rotor(e.getIntKey());
-            if (joint != null && rotor != null && joint.getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlock block) {
-                var axis = block.getRotationAxis(joint);
-                DriveShaftRenderer.draw(end, 0.125 / N, new org.joml.Vector3d(axis == Direction.Axis.X ? 1 : 0, axis == Direction.Axis.Y ? 1 : 0, axis == Direction.Axis.Z ? 1 : 0),
-                        rotor.angle(level.getGameTime(), partialTick), partialTick, poseStack, buffers, light, overlay);
-            }
         }
+        // A drive shaft's rod: a shaft's width at a voxel's scale, turning with the voxel's joint.
+        for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++)
+            if (cell.hosted(i) instanceof io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity joint) {
+                var axis = joint.facing().getAxis();
+                DriveShaftRenderer.draw(joint.end(), 0.125 / N, new org.joml.Vector3d(axis == Direction.Axis.X ? 1 : 0, axis == Direction.Axis.Y ? 1 : 0, axis == Direction.Axis.Z ? 1 : 0),
+                        joint.getVisualAngle(partialTick), partialTick, poseStack, buffers, light, overlay);
+            }
         BlockColors colors = Minecraft.getInstance().getBlockColors();
         float s = 1f / N;
         // A belt: two lines from this pulley to the midpoint between the pulleys; the far end draws the other half.
