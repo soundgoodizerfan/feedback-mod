@@ -48,7 +48,7 @@ The die's ceiling is the most a draw can pull with. **Slow** takes about a third
 
 A steel rod takes several draws, and each fast one carries the snapping chance.
 
-The drawer is a **30 Su** load.
+The drawer is a **36 Su** load.
 
 ## Circuit
 

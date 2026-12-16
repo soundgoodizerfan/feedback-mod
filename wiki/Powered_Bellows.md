@@ -41,6 +41,6 @@ A fire needs a steady supply of air to stay hot. Keep the bellows pumping and th
 
 The bellows has **no on/off switch**. It runs whenever its shaft turns. To control it, put a [Clutch](Clutch.md) on its shaft and switch that, by hand or with a [Bimetallic Strip](Bimetallic_Strip.md), [Timer](Timer.md) or [Controller](Controller.md). Or put a [Valve](Valve.md) between it and the fire.
 
-It's a load of **40 Su** on the shaft, half a hammer.
+It's a load of **24 Su** on the shaft.
 
 The bellows only adds heat. A [Damper](Damper.md) takes it away.

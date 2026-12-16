@@ -1,6 +1,6 @@
 # Rotation
 
-Most machines in Feedback run on **rotation**: spinning shafts carrying power from a source to the machines that use it.
+Most machines in Feedback run on **rotation**: spinning shafts carrying torque from a source to the machines that use it.
 
 ## The basics
 
@@ -12,7 +12,7 @@ Everything touching along a shaft line is one **network**, and the whole network
 
 ## Power: Su
 
-Every source can carry a certain load, and every machine adds load. Both are measured in **Su**. The tables below list them. With an [instrument](Instruments.md) that reads speed, Jade shows a network's load against its capacity in Su; without one it shows a word.
+Every source turns with a certain amount of **torque**, and every machine takes some. Both are measured in **Su**. Power is torque times speed, so the same torque costs more at a higher RPM. The tables below list the figures. With an [instrument](Instruments.md) that reads speed, Jade shows a network's torque load against its torque in Su; without one it shows a word.
 
 | Source | Su | Speed |
 | --- | --- | --- |
@@ -25,14 +25,18 @@ Every source can carry a certain load, and every machine adds load. Both are mea
 | --- | --- |
 | [Controller](Controller.md) | 2 |
 | [Pump](Pump.md) | 8 |
-| [Wire Drawer](Wire_Drawer.md) | 30 |
-| [Drill Press](Drill_Press.md) | 35 |
-| [Powered Bellows](Powered_Bellows.md) | 40 |
-| [Lathe](Lathe.md) | 40 |
-| [Grinding Wheel](Grinding_Wheel.md) | 45 |
-| [Rolling Mill](Rolling_Mill.md) | 50 |
+| [Drill Press](Drill_Press.md) | 20 |
+| [Gear Cutter](Gear_Cutter.md) | 24 |
+| [Mixer](Mixer.md) | 24 |
+| [Powered Bellows](Powered_Bellows.md) | 24 |
+| [Lathe](Lathe.md) | 28 |
+| [Grinding Wheel](Grinding_Wheel.md) | 30 |
+| [Threshing Machine](Threshing_Machine.md) | 32 |
+| [Wire Drawer](Wire_Drawer.md) | 36 |
+| [Rolling Mill](Rolling_Mill.md) | 64 |
 | [Mechanical Hammer](Mechanical_Hammer.md) | 80 |
-| [Mechanical Press](Mechanical_Press.md) | 90 |
+| [Puddling Furnace](Puddling_Furnace.md) | 80 |
+| [Mechanical Press](Mechanical_Press.md) | 110 |
 
 A water wheel carries three hammers (240 Su) but not four.
 
@@ -67,7 +71,7 @@ So twenty shafts at 16 RPM cost 32 Su, half a steam engine. A network speeds up 
 
 ## Gearing
 
-Gearing trades speed for force. Slow a line down with [cogs](Cogs.md) and each turn pushes harder; speed it up and each turn pushes softer. For the hammer that's the difference between a blow that shapes steel and one that does nothing. See [Crank Linkage](Crank_Linkage.md#gearing).
+Gearing trades speed for torque. Slow a line down with [cogs](Cogs.md) and each turn pushes harder; speed it up and each turn pushes softer. A machine geared up to turn faster takes more of the run's torque, and one geared down takes less. A source geared down gives more torque at a lower speed. For the hammer that's the difference between a blow that shapes steel and one that does nothing. See [Crank Linkage](Crank_Linkage.md#gearing).
 
 ## Stopping things
 

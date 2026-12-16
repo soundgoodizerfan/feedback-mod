@@ -39,7 +39,7 @@ Every reading has a limit, shown in the last column. Sorted by what they measure
 | [Scintillation Counter](#scintillation-counter) | Radiation, down to faint fields | 0.01 Ru steps |
 | [Fly-Ball Tachometer](#tachometers-and-torque-arm) | Speed of a shaft or machine | 8 RPM steps |
 | [Strobe Tachometer](#tachometers-and-torque-arm) | Speed of a shaft or machine | 0.1 RPM steps |
-| [Torque Arm](#tachometers-and-torque-arm) | Load on a shaft's network | 1 Su steps |
+| [Torque Arm](#tachometers-and-torque-arm) | Torque load on a shaft's network | 1 Su steps |
 | [XP Meter](#xp-meter) | Experience levels and points | Whole levels, points to the nearest 5 |
 | [Survey Meter](#survey-meter) | Ore and oil within 16 blocks | Counts rounded to 8, wobbling |
 | [Mass Probe](#mass-probe) | Metal the Electrolytic Cell plates onto it | Depends on the cut: 0.009 to 0.09 Qu |
@@ -429,7 +429,7 @@ feedback:scintillation_counter
 
 ## Tachometers and Torque Arm
 
-A **Fly-Ball Tachometer** reads how fast a shaft or machine turns in steps of **8 RPM**; a **Strobe Tachometer** reads it in steps of **0.1 RPM**. A **Torque Arm** reads the load the shaft's network carries, in steps of **1 Su**. All three take nothing from the shaft.
+A **Fly-Ball Tachometer** reads how fast a shaft or machine turns in steps of **8 RPM**; a **Strobe Tachometer** reads it in steps of **0.1 RPM**. A **Torque Arm** reads the torque load the shaft's network carries, in steps of **1 Su**. All three take nothing from the shaft.
 
 ```recipe
 feedback:flyball_tachometer

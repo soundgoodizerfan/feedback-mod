@@ -14,7 +14,7 @@ The bit is a [machine head](Machine_Heads.md): draw it at the Blueprint Table an
 
 ## Setting it up
 
-The lathe is a vertical lathe that sits **directly on a shaft line**; connect it from any side. The faster it turns, the faster it cuts. It's a **40 Su** load.
+The lathe is a vertical lathe that sits **directly on a shaft line**; connect it from any side. The faster it turns, the faster it cuts. It's a **28 Su** load.
 
 It has two slots:
 

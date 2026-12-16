@@ -10,7 +10,7 @@ feedback:puddling_furnace
 
 ## Using it
 
-It has a furnace's nine slots, fuel slot, heat gauge and sealed body. Put in an **Iron Ingot** and an oxidizer: **hematite, magnetite, limonite** (lump, crushed, concentrate or dust) or **Burnt Iron**. Run a [Shaft](Shaft.md) into the **back** of the furnace, opposite the door. It adds a load of **60 Su** to the shaft.
+It has a furnace's nine slots, fuel slot, heat gauge and sealed body. Put in an **Iron Ingot** and an oxidizer: **hematite, magnetite, limonite** (lump, crushed, concentrate or dust) or **Burnt Iron**. Run a [Shaft](Shaft.md) into the **back** of the furnace, opposite the door. It adds a load of **80 Su** to the shaft.
 
 - Hold it between **1250 and 1450 Tu**, fastest near 1350.
 - Keep the shaft between **20 and 60 RPM**. Slower or faster and the charge crusts: progress stops.
