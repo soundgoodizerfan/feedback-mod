@@ -42,7 +42,7 @@ public class HeatTooltip {
             return;
 
         Tu tu = ItemHeat.get(stack, level);
-        if (tu.value() <= ThermalTuning.WARM_TU.value())
+        if (tu.value() <= ItemHeat.warmLine(level))
             return;
 
         event.getToolTip().add(Readout.temperatureReading(tu));

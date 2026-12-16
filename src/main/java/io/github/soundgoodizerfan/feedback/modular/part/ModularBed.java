@@ -125,7 +125,7 @@ public class ModularBed extends ModularItem {
     public static void soothe(net.minecraft.server.level.ServerPlayer player, ServerLevel server, ItemStack bed) {
         ModularFigures f = ModularStacks.figures(bed);
         // Cold country takes back what the padding does not keep in.
-        boolean cold = server.getBiome(player.blockPosition()).value().coldEnoughToSnow(player.blockPosition());
+        boolean cold = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.freezing(server, player.blockPosition());
         float comfort = f == null ? 0f : f.get(Fig.COMFORT) * (cold ? f.get(Fig.WARMTH) : 1f);
         comfort = Math.max(0f, comfort + io.github.soundgoodizerfan.feedback.modular.attunement.RestKinds.comfort(bed));
         float warmth = (f == null ? 0f : f.get(Fig.WARMTH)) + io.github.soundgoodizerfan.feedback.modular.attunement.RestKinds.warmth(bed);

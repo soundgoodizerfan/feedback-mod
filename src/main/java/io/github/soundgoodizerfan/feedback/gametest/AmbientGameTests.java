@@ -71,4 +71,35 @@ public class AmbientGameTests {
                 "equilibrium is under the flame");
         helper.succeed();
     }
+
+    /** The space worlds' figures (90 and -150) were rejected at load once, and read as a 20 Tu room. */
+    @GameTest(template = "empty")
+    public static void spaceDimensionsLoadPastTheOldRange(GameTestHelper helper) {
+        helper.assertTrue(AmbientTable.of(Feedback.id("acid_cloud")).value() == 90f, "acid cloud reads 90");
+        helper.assertTrue(AmbientTable.of(Feedback.id("frozen_moon")).value() == -150f, "frozen moon reads -150");
+        helper.assertTrue(ThermalTuning.warmLine(AmbientTable.of(Feedback.id("acid_cloud"))).value() > 90f,
+                "in a 90 Tu room, warm is over the room");
+        helper.assertTrue(ThermalTuning.warmLine(ThermalTuning.AMBIENT_TU).equals(ThermalTuning.WARM_TU),
+                "in the default room, warm is the usual line");
+        helper.assertTrue(ThermalTuning.warmLine(AmbientTable.of(Feedback.id("frozen_moon"))).equals(ThermalTuning.WARM_TU),
+                "a cold room keeps the usual line");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aPumpsRoomIsTheAmbientInsideIt(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var inside = helper.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1));
+        var outside = helper.absolutePos(new net.minecraft.core.BlockPos(3, 1, 3));
+        var pump = helper.absolutePos(new net.minecraft.core.BlockPos(2, 1, 2));
+        var room = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
+        room.add(inside.asLong());
+        float before = AmbientTable.at(level, inside).value();
+        io.github.soundgoodizerfan.feedback.core.thermal.RoomAmbient.report(level, pump, room, -10f);
+        helper.assertTrue(AmbientTable.at(level, inside).value() == -10f, "inside the room reads the room");
+        helper.assertTrue(AmbientTable.at(level, outside).value() == before, "outside it reads the air");
+        io.github.soundgoodizerfan.feedback.core.thermal.RoomAmbient.forget(level, pump);
+        helper.assertTrue(AmbientTable.at(level, inside).value() == before, "a forgotten room is gone");
+        helper.succeed();
+    }
 }

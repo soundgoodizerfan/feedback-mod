@@ -38,7 +38,7 @@ public class GunJacket implements ModularTrait {
         Material.Mechanical.Damping d = jacket == null ? null : jacket.mechanical().damping().orElse(null);
         if (d == null)
             return f;
-        float ambient = AmbientTable.at(shooter.level()).value();
+        float ambient = AmbientTable.at(shooter.level(), shooter.blockPosition()).value();
         float heat = Math.max(0f, (GunCondition.temperature(gun, shooter.level()).value() - ambient)
                 / (FTuning.GUN_PROPELLANT_IGNITION_TU - ambient));
         return f.withSpread(heat < d.spoilAt() ? d.coldSpread()

@@ -342,7 +342,7 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
             if (!in.isEmpty() && pour(in))
                 slots.setChanged();
         }
-        Tu fire = HeatSource.at(level, worldPosition), ambient = AmbientTable.at(server);
+        Tu fire = HeatSource.at(level, worldPosition), ambient = AmbientTable.at(server, worldPosition);
         long away = offline.take(level);
         if (away > 0L)
             Catchup.settle(this, HeatSource.spanAt(level, worldPosition, away), ambient, away);

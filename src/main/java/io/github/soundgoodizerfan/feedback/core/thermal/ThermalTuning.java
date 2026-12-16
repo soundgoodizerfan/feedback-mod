@@ -66,6 +66,24 @@ public final class ThermalTuning {
     public static final Tu WARM_TU = new Tu(60f);
 
     /**
+     * Invented. Work per Tu that one mB of a fluid holds, per unit of (density in Mu per mB times specific heat): the scale that
+     * turns a material's real figures into game Work. Set so 1 mB of water holds 0.05 Work/Tu, which makes a stockpot's 600 mB
+     * of water weigh what the empty pot does, as the pot was tuned before its contents had a mass.
+     */
+    public static final float CONTENTS_WORK_PER_MB = 0.05f / 4.2f;
+
+    /**
+     * Invented. How far over its room a workpiece must read to count as warm: {@link #WARM_TU} less the default room, 40 Tu.
+     * {@link #warmLine} is the line itself, which follows a hotter room so that nothing there is hot for ever.
+     */
+    public static final float WARM_OVER_ROOM = 40f;
+
+    /** The reading over which a workpiece in a room at {@code ambient} counts as warm: {@link #WARM_TU}, or a hotter room's own figure plus {@link #WARM_OVER_ROOM}. */
+    public static Tu warmLine(Tu ambient) {
+        return ambient.value() + WARM_OVER_ROOM > WARM_TU.value() ? new Tu(ambient.value() + WARM_OVER_ROOM) : WARM_TU;
+    }
+
+    /**
      * Invented. How readily heat crosses from a fire into the vessel above it, in Work per tick
      * per Tu of difference.
      *

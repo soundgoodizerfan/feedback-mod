@@ -92,7 +92,7 @@ public class CoolantPortBlockEntity extends BlockEntity {
         var coolant = io.github.soundgoodizerfan.feedback.process.Mixture.fluidMaterial(materials, cold.getFluid()).map(materials::get).orElse(null);
         if (coolant == null)
             return 0f;
-        float inlet = io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.of(cold).value();
+        float inlet = io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.of(cold, level, worldPosition).value();
         float rise = coreTu - inlet;
         float perMb = coolant.thermal().specificHeat().map(h -> h.workPerMuPerTu()).orElse(0f)
                 * coolant.molten().density().orElse(coolant.density()).muPerMb() * rise;

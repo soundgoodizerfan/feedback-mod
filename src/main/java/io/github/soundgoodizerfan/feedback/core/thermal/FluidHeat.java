@@ -29,6 +29,13 @@ public final class FluidHeat {
         return new Tu(stack.getOrDefault(FDataComponents.FLUID_TEMPERATURE.get(), unstamped));
     }
 
+    /** {@link #of(FluidStack)}, but an unstamped fluid (not lava) is the air at {@code pos}, not the default room. */
+    public static Tu of(FluidStack stack, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+        if (stack.is(net.minecraft.tags.FluidTags.LAVA))
+            return of(stack);
+        return new Tu(stack.getOrDefault(FDataComponents.FLUID_TEMPERATURE.get(), AmbientTable.at(level, pos).value()));
+    }
+
     /** {@code stack} stamped at {@code tu} (a copy; rounded to a whole Tu). */
     public static FluidStack stamp(FluidStack stack, float tu) {
         FluidStack out = stack.copy();

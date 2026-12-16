@@ -25,7 +25,7 @@ public class SculkGrowerBlockEntity extends SculkNodeBlockEntity {
     void tickServer() {
         if (level == null || (level.getGameTime() + worldPosition.hashCode()) % ElectricMachineTuning.GROWER_LOOK_TICKS != 0 || network() == null)
             return;
-        float tu = AmbientTable.at(level).value();
+        float tu = AmbientTable.at(level, worldPosition).value();
         if (level.getMaxLocalRawBrightness(worldPosition) > ElectricMachineTuning.CULTURE_ORGAN_MAX_LIGHT
                 || tu < ElectricMachineTuning.CULTURE_ORGAN_MIN_TU || tu > ElectricMachineTuning.CULTURE_ORGAN_MAX_TU)
             return;

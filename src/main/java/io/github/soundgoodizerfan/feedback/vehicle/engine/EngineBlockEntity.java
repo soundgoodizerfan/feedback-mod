@@ -268,7 +268,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         // last step is reused, and a step is forced now and then (and on the first tick after a load, which also settles what a closed chunk cooled).
         if (heatLoaded && !running && !seized && Math.abs(temperature - ambientTu) < 0.5f && level.getGameTime() % 200 != 0)
             return;
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         ambientTu = ambient.value();
         long gap = catchup.take(level);
         heatLoaded = true;

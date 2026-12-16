@@ -61,7 +61,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code CANNING_STERILE_TU} the jars seal; kept hot after that they go to mush (food spec 8). The
  * jars change nothing about the pressure ladder below.
  */
-public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.github.soundgoodizerfan.feedback.core.hazard.PressureHolder, io.github.soundgoodizerfan.feedback.machine.Reachable {
+public class PressureVesselBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody, Blown, io.github.soundgoodizerfan.feedback.core.hazard.PressureHolder, io.github.soundgoodizerfan.feedback.machine.Reachable {
 
     private static final String AMOUNT = "Amount";
 
@@ -163,7 +163,12 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
             return;
         float target = Math.min(HeatSource.at(level, worldPosition).value(),
                 FTuning.POT_BOIL_TU.value() + PetrochemTuning.CANNING_BOIL_PER_PU * getPressure().value());
-        temperature += (target - temperature) * (empty ? 1f - (float) Math.pow(1f - MachineTuning.POT_RELAX_PER_TICK, 20) : MachineTuning.POT_RELAX_PER_TICK);
+        var room = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition);
+        var fire = new io.github.soundgoodizerfan.feedback.core.unit.Tu(target);
+        if (empty)
+            io.github.soundgoodizerfan.feedback.core.thermal.Heat.relax(this, fire, room, true, 20L, FIT.contact());
+        else
+            io.github.soundgoodizerfan.feedback.core.thermal.Heat.tick(this, fire, room, true, FIT.contact());
         // Per second, not per tick: nothing on an item is touched every tick.
         if (level.getGameTime() % 20 != 0 || temperature < PetrochemTuning.CANNING_STERILISE_TU.value())
             return;
@@ -185,6 +190,24 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
         }
         if (changed)
             setChanged();
+    }
+
+    private static final io.github.soundgoodizerfan.feedback.process.Cookware.Fit FIT =
+            io.github.soundgoodizerfan.feedback.process.Cookware.fit(null, MachineTuning.POT_RELAX_PER_TICK);
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Tu getTemperature() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Tu(temperature);
+    }
+
+    @Override
+    public void setTemperature(io.github.soundgoodizerfan.feedback.core.unit.Tu tu) {
+        temperature = tu.value();
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.ThermalMass getThermalMass() {
+        return FIT.mass();
     }
 
     public float temperature() {

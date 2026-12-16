@@ -136,7 +136,7 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
         if (level == null)
             return;
         HeatSource.radiate(this);
-        float ambient = AmbientTable.at(level).value();
+        float ambient = AmbientTable.at(level, worldPosition).value();
         if (Float.isNaN(plasmaTu))
             plasmaTu = ambient;
         boolean held = fieldShare >= MachineTuning.FUSION_HOLD_SHARE;
@@ -178,7 +178,7 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
         setChanged();
         if (condition <= 0f) {
             condition = 0f;
-            plasmaTu = AmbientTable.at(level).value();
+            plasmaTu = AmbientTable.at(level, worldPosition).value();
             level.explode(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
                     MachineTuning.FUSION_BURST_POWER, Level.ExplosionInteraction.BLOCK);
         }
@@ -200,7 +200,7 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
     @Override
     public Tu getFireTu() {
         if (level == null || Float.isNaN(plasmaTu))
-            return level == null ? MachineTuning.FUSION_IGNITION_TU : AmbientTable.at(level);
+            return level == null ? MachineTuning.FUSION_IGNITION_TU : AmbientTable.at(level, worldPosition);
         return new Tu(Math.min(plasmaTu, MachineTuning.FUSION_OUTPUT_TU.value()));
     }
 

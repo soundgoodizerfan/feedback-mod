@@ -61,6 +61,9 @@ public final class ProcessTuning {
 
     public static final float COOKWARE_REF_DENSITY = 7.8f;
 
+    /** Wrought iron's specific heat, the reference a shell's heat capacity is scaled against. */
+    public static final float COOKWARE_REF_SPECIFIC_HEAT = 0.46f;
+
     /** Invented. Heat kills this fraction of a food's live pathogen per tick at full cooking speed. */
     public static final float FOOD_KILL_PER_TICK = 0.03f;
 

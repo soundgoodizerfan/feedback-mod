@@ -196,7 +196,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
             condition = Math.max(ElectricMachineTuning.MACHINE_CONDITION_FLOOR, condition - lost * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(design));
             setChanged();
         }
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         cooling = jacketed && water > 0 && temperature > ambient.value();
         if (cooling && ++coolTicks >= ElectricMachineTuning.JACKET_TICKS_PER_MB) {
             coolTicks = 0;

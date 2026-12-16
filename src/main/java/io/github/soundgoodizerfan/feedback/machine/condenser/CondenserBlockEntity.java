@@ -98,15 +98,15 @@ public class CondenserBlockEntity extends BlockEntity implements io.github.sound
             return;
         pull();
 
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         long away = offline.take(level);
         if (away > 0L)
             Catchup.settle(this, FireSpan.NONE, ambient, away);
         Heat.tick(this, ambient, ambient, false);
 
         // Contents settle toward the body they sit in.
-        steamTank.relax(getTemperature());
-        waterTank.relax(getTemperature());
+        steamTank.relax(this);
+        waterTank.relax(this);
 
         var change = ThermalProcessTable.get().condensing(steamTank.getFluid());
         setChanged();

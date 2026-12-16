@@ -80,6 +80,11 @@ public final class ItemHeat {
                 .map(l -> l.material().looseCooling()).orElse(ThermalTuning.ITEM_COOLING_TU_PER_TICK);
     }
 
+    /** The reading over which a stack counts as hot in this level's rooms. */
+    public static float warmLine(Level level) {
+        return ThermalTuning.warmLine(AmbientTable.at(level)).value();
+    }
+
     /** Stamp a stack as being at this temperature, now. */
     public static void set(ItemStack stack, Tu tu, Level level) {
         // What it cooked on its old stamp is counted before the stamp is overwritten.
@@ -104,7 +109,7 @@ public final class ItemHeat {
         if (!level.isClientSide && stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get()))
             io.github.soundgoodizerfan.feedback.modular.item.BondStrain.heated(stack,
                     stack.has(FDataComponents.TEMPERATURE.get()) ? get(stack, level).value() : AmbientTable.at(level).value(), tu.value());
-        if (tu.value() <= ThermalTuning.WARM_TU.value()) {
+        if (tu.value() <= warmLine(level)) {
             clear(stack);
             return;
         }
@@ -160,12 +165,12 @@ public final class ItemHeat {
     public static Tu feltNoBarrel(ItemStack stack, Level level) {
         Tu t = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.weapon.GunItem
                 ? io.github.soundgoodizerfan.feedback.modular.attunement.HeatKinds.edgeTu(stack) : felt(stack, level);
-        return t != null && t.value() > ThermalTuning.WARM_TU.value() ? t : null;
+        return t != null && t.value() > warmLine(level) ? t : null;
     }
 
     /** {@link #isHot} counting a Heat+ edge. */
     public static boolean isHotFelt(ItemStack stack, Level level) {
-        return felt(stack, level).value() > ThermalTuning.WARM_TU.value();
+        return felt(stack, level).value() > warmLine(level);
     }
 
     /** A skill spends heat: only the real temperature falls (never below ambient); an attuned edge is not used up. */
@@ -181,7 +186,7 @@ public final class ItemHeat {
     }
 
     public static boolean isHot(ItemStack stack, Level level) {
-        return tracked(stack, level) && get(stack, level).value() > ThermalTuning.WARM_TU.value();
+        return tracked(stack, level) && get(stack, level).value() > warmLine(level);
     }
 
     /**
@@ -195,7 +200,7 @@ public final class ItemHeat {
     public static void settle(ItemStack stack, Level level) {
         // A rod that stores heat keeps its stamp when it goes cold: the stamp is how a spent rod is told from one fresh from the world.
         if (stack.has(FDataComponents.TEMPERATURE.get()) && !stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.CHARGED_RODS)
-                && get(stack, level).value() <= ThermalTuning.WARM_TU.value()) {
+                && get(stack, level).value() <= warmLine(level)) {
             io.github.soundgoodizerfan.feedback.process.LooseCooking.bank(stack, level);
             clear(stack);
         }

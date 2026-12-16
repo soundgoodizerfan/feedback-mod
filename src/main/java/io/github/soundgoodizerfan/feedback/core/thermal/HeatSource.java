@@ -73,7 +73,7 @@ public interface HeatSource {
     static float powerAt(Level level, BlockEntity receiver) {
         BlockPos pos = receiver.getBlockPos();
         int voxel = voxelOf(level, receiver);
-        float ambient = AmbientTable.at(level).value();
+        float ambient = AmbientTable.at(level, pos).value();
         float best = 0f, power = 1f;
         for (int i = 0; i < REACH; i++) {
             HeatSource source = reaching(level, pos, voxel, i);
@@ -332,7 +332,7 @@ public interface HeatSource {
         if (fire <= ThermalTuning.WARM_TU.value())
             return;
         boolean scorch = (level.getGameTime() / ThermalTuning.HEAT_PUSH_INTERVAL) % ThermalTuning.HEAT_SCORCH_EVERY == 0;
-        float ambient = AmbientTable.at(level).value();
+        float ambient = AmbientTable.at(level, self.getBlockPos()).value();
         Direction face = self.heatFacing();
         BlockPos at = self.getBlockPos();
         // A source hosted in a finespace cell stands at a voxel, not at the cell's block: what it reaches is the space round that voxel, so a
@@ -437,7 +437,7 @@ public interface HeatSource {
             if (span.litTicks() <= 0L)
                 continue;
             if (ambient == null)
-                ambient = AmbientTable.at(level);
+                ambient = AmbientTable.at(level, pos);
             float tu = ambient.value() + share * (span.tu() - ambient.value());
             if (tu > best.tu())
                 best = new FireSpan(span.litTicks(), tu);
@@ -466,7 +466,7 @@ public interface HeatSource {
     }
 
     private static Tu coldAt(Level level, BlockPos pos, int voxel) {
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, pos);
         float best = ambient.value();
         for (int i = 0; i < REACH; i++) {
             HeatSource source = reaching(level, pos, voxel, i);
@@ -509,7 +509,7 @@ public interface HeatSource {
     }
 
     private static Tu at(Level level, BlockPos pos, int voxel, ReachMemo reach) {
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, pos);
         float best = ambient.value();
         for (int i = 0; i < REACH; i++) {
             HeatSource source = reach == null ? reaching(level, pos, voxel, i) : reach.reaching(level, pos, i);

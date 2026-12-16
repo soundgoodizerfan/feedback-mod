@@ -127,7 +127,7 @@ public class ValveBlockEntity extends BlockEntity implements Blown, Switchable, 
             setEngaged(false);
             return;
         }
-        float tu = io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.of(probe).value();
+        float tu = io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.of(probe, level, worldPosition).value();
         if (tu >= opensAt)
             setEngaged(true);
         else if (tu < opensAt - SPRING_LAG_TU)

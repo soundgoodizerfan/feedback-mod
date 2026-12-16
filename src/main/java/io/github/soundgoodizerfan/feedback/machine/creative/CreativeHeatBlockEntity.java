@@ -37,7 +37,7 @@ public class CreativeHeatBlockEntity extends BlockEntity implements HeatSource, 
 
     @Override
     public Tu getFireTu() {
-        return on ? new Tu(tu) : AmbientTable.at(level);
+        return on ? new Tu(tu) : AmbientTable.at(level, worldPosition);
     }
 
     @Override

@@ -109,7 +109,7 @@ public class HearthBlockEntity extends BlockEntity implements ThermalBody, HeatS
         if (level == null)
             return;
         Tu fireTu = HeatSource.at(level, worldPosition);
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         long away = offline.take(level);
         if (away > 0L)
             Catchup.settle(this, HeatSource.spanAt(level, worldPosition, away), ambient, away);

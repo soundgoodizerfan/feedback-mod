@@ -122,14 +122,14 @@ public class SpentFuelPoolBlockEntity extends BlockEntity implements ThermalBody
 
     public void tickServer() {
         Level lvl = level;
-        if (lvl == null || count() == 0 && temperature <= AmbientTable.at(lvl).value() + 0.01f)
+        if (lvl == null || count() == 0 && temperature <= AmbientTable.at(lvl, worldPosition).value() + 0.01f)
             return;
         float work = 0f;
         for (ItemStack r : rods)
             if (!r.isEmpty())
                 work += decayHeat(r, lvl.getGameTime());
         Heat.warm(this, work);
-        Tu ambient = AmbientTable.at(lvl);
+        Tu ambient = AmbientTable.at(lvl, worldPosition);
         Heat.tick(this, ambient, ambient, false);
         // Over the boiling point the water boils off: the heat it takes with it is what holds the pool there.
         var cut = ThermalProcessTable.get().boiling(new FluidStack(Fluids.WATER, 1)).orElse(null);

@@ -61,7 +61,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * its own, and the pool cools by a fixed share of the gap per tick; give the pool a
  * {@code ThermalBody} mass when a heap's size should matter.
  */
-public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements io.github.soundgoodizerfan.feedback.process.MeltReceiver {
+public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements io.github.soundgoodizerfan.feedback.process.MeltReceiver, io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
 
     public static final int SLOTS = 4;
 
@@ -96,11 +96,34 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
 
     // --- the tick ---------------------------------------------------------------------------
 
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Tu getTemperature() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Tu(poolTu);
+    }
+
+    @Override
+    public void setTemperature(io.github.soundgoodizerfan.feedback.core.unit.Tu tu) {
+        poolTu = tu.value();
+    }
+
+    /** What the pool weighs thermally: its metal's density and specific heat times how much there is. */
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.ThermalMass getThermalMass() {
+        return io.github.soundgoodizerfan.feedback.core.thermal.Contents.mass(pool.getFluid());
+    }
+
+    /** An open pool sheds a fixed share of its heat a tick, whatever its size: its leak is its mass times that share. */
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Conductance getLeak() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Conductance(Math.max(1f, getThermalMass().workPerTu()) * MachineTuning.BASIN_COOL_PER_TICK);
+    }
+
     public void tickServer() {
         if (level == null)
             return;
         if (!pool.isEmpty()) {
-            poolTu += (AmbientTable.at(level).value() - poolTu) * MachineTuning.BASIN_COOL_PER_TICK;
+            var room = AmbientTable.at(level, worldPosition);
+            io.github.soundgoodizerfan.feedback.core.thermal.Heat.tick(this, room, room, false);
             setChanged();
         }
         if (level.getBlockEntity(worldPosition.above()) instanceof MoltenVessel source)
@@ -213,7 +236,7 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
         if (level == null)
             return false;
         boolean warm = false;
-        float room = AmbientTable.at(level).value();
+        float room = AmbientTable.at(level, worldPosition).value();
         if (!pool.isEmpty() && poolTu > room) {
             poolTu = room;
             warm = true;

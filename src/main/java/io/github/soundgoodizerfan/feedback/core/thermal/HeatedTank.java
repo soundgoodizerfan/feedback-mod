@@ -42,9 +42,31 @@ public class HeatedTank extends FluidTank {
 
     /** Pulls the contents toward {@code toward} by a fixed share per tick (a tank in a hot body relaxes to the body, not the room). */
     public void relax(Tu toward) {
+        catchUp(toward);
+        if (!fluid.isEmpty())
+            temperature += (toward.value() - temperature) * ThermalTuning.FLUID_RELAX_PER_TICK;
+    }
+
+    /**
+     * {@link #relax(Tu)} toward a body that pays for it: what the contents gain the body loses, as Work, so 16000 mB of cold water drags a boiler
+     * down where 1 mB barely shows. The share moved never takes the two past meeting.
+     */
+    public void relax(ThermalBody body) {
+        float toward = body.getTemperature().value();
+        catchUp(new Tu(toward));
+        if (fluid.isEmpty())
+            return;
+        float contents = Math.max(1e-3f, Contents.mass(getFluid()).workPerTu());
+        float bodyMass = Math.max(1f, body.getThermalMass().workPerTu());
+        float share = Math.min(ThermalTuning.FLUID_RELAX_PER_TICK, bodyMass / (bodyMass + contents));
+        float gain = (toward - temperature) * share;
+        temperature += gain;
+        Contents.pay(body, gain * contents);
+    }
+
+    /** What sat in a chunk nobody had loaded cooled (or warmed) all the while: close the whole gap at once, as ticks would. */
+    private void catchUp(Tu toward) {
         if (savedAt >= 0L) {
-            // What sat in a chunk nobody had loaded cooled (or warmed) all the while: close the whole gap at once, the
-            // same law a tick applies, solved for the number of ticks away.
             long now = gameTime();
             long gap = now < 0L ? 0L : now - savedAt;
             savedAt = -1L;
@@ -52,8 +74,6 @@ public class HeatedTank extends FluidTank {
                 temperature = toward.value() + (temperature - toward.value())
                         * (float) Math.pow(1f - ThermalTuning.FLUID_RELAX_PER_TICK, gap);
         }
-        if (!fluid.isEmpty())
-            temperature += (toward.value() - temperature) * ThermalTuning.FLUID_RELAX_PER_TICK;
     }
 
     /** The server's game time, or -1 where there is no server (a remote client). */
