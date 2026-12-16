@@ -271,9 +271,10 @@ public class ModularGameTests {
         // The limbs are one shaped part of three cells; the string is three of its own.
         ModularFigures wood = ModularStacks.figures(craft(helper, List.of(partOf(helper, "bow_limbs", Items.STICK, 3), w, w, w)));
         ModularFigures steel = ModularStacks.figures(craft(helper, List.of(partOf(helper, "bow_limbs", steelRod, 3), w, w, w)));
-        helper.assertTrue(wood.get(Fig.VELOCITY) > 0.8f && wood.get(Fig.VELOCITY) < 1.1f, "a wooden bow is near vanilla's speed, got " + wood.get(Fig.VELOCITY));
-        // A string holds only so much: stiff limbs on it shoot no faster, they overload it.
-        helper.assertTrue(Math.abs(steel.get(Fig.VELOCITY) - wood.get(Fig.VELOCITY)) < 1e-3f, "the string caps the speed of steel limbs");
+        helper.assertTrue(wood.get(Fig.VELOCITY) >= 0.95f && wood.get(Fig.VELOCITY) < 1.15f, "a wooden bow is at least vanilla's speed, got " + wood.get(Fig.VELOCITY));
+        // The string still holds only so much (a plain string is overloaded by stiff limbs), and the heavy limb now counts: it draws slower and is not faster.
+        helper.assertTrue(steel.get(Fig.DRAW) >= wood.get(Fig.DRAW) - 1e-3f, "stiff limbs draw no faster: " + steel.get(Fig.DRAW) + " against " + wood.get(Fig.DRAW));
+        helper.assertTrue(steel.get(Fig.VELOCITY) <= wood.get(Fig.VELOCITY) + 1e-3f, "under a plain string heavy steel limbs shoot no faster: " + steel.get(Fig.VELOCITY) + " against " + wood.get(Fig.VELOCITY));
         helper.assertTrue(steel.get(Fig.JOINT) > wood.get(Fig.JOINT) && steel.get(Fig.JOINT) > 1, "a plain string is overloaded by steel limbs");
         helper.succeed();
     }
