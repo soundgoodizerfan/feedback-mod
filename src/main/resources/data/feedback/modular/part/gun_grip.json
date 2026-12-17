@@ -1,27 +1,17 @@
 {
-  "answers": [
-    "grip",
-    "gun_grip",
-    "mount"
-  ],
+  "answers": ["grip", "gun_grip", "mount"],
   "item": "feedback:gun_grip",
   "cells": 1,
   "litres": 0.12,
   "materials": {
     "core": {
-      "takes": [
-        "grip"
-      ],
-      "needs": [
-        "structural"
-      ],
+      "takes": ["grip"],
+      "needs": ["structural"],
       "share": 3,
       "default_material": "feedback:wrought_iron"
     },
     "wrap": {
-      "takes": [
-        "grip"
-      ],
+      "takes": ["grip"],
       "share": 1,
       "optional": true,
       "default_material": "feedback:oak"
@@ -32,6 +22,9 @@
       "name": "straight",
       "params": {
         "friction_mult": 1.0
+      },
+      "carry": {
+        "draw": []
       }
     },
     {
@@ -39,6 +32,9 @@
       "cells": 2,
       "params": {
         "friction_mult": 1.1
+      },
+      "carry": {
+        "draw": []
       }
     },
     {
@@ -46,6 +42,19 @@
       "cells": 2,
       "params": {
         "friction_mult": 1.2
+      },
+      "carry": {
+        "draw": [
+          [
+            "for",
+            "i",
+            3,
+            [
+              ["let", "yy", "y - 0.75 - i * (length - 1.5) / 3"],
+              ["box", -0.6875, "yy - 0.5", "f - 0.25", 0.6875, "yy", "f", "RIBBED"]
+            ]
+          ]
+        ]
       }
     },
     {
@@ -53,6 +62,11 @@
       "cells": 4,
       "params": {
         "friction_mult": 1.4
+      },
+      "carry": {
+        "draw": [
+          ["box", -0.6875, "y - length * 0.8", "z", 0.6875, "y - length * 0.2", "z + 0.5", "GRAIN"]
+        ]
       }
     },
     {
@@ -61,6 +75,9 @@
       "params": {
         "friction_mult": 0.9,
         "mount": 1
+      },
+      "carry": {
+        "draw": []
       }
     }
   ],
