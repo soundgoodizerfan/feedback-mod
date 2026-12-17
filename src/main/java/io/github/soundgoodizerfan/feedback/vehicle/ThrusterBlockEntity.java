@@ -41,7 +41,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the fuel's own {@code oxygen_balance}: a fuel that carries oxygen burns anywhere, and a mixture is
  * judged by the sum. With neither, it makes no thrust: a physical impossibility, not a refusal.
  * There is no wear, because nothing about running it correctly or not damages it yet.
- * [OPEN] nozzle vectoring: thrust is along the facing for now.
+ * [OPEN] nozzle vectoring: thrust is along the facing (todo id:thruster-vectoring).
  */
 public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLevelActor,
         io.github.soundgoodizerfan.feedback.control.Switchable, io.github.soundgoodizerfan.feedback.control.data.DataNode {

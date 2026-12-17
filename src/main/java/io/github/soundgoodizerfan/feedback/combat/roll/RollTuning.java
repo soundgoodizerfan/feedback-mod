@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.roll;
 
 /**
- * The roll's base figures (implementation plan 2.3). Gear and skills will move them later; the base is
+ * The roll's base figures (implementation plan 2.3). Gear and skills move them; the base is
  * free. Ticks are server ticks (20 a second).
  */
 public final class RollTuning {
