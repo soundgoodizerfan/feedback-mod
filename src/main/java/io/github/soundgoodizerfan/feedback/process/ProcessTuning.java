@@ -233,14 +233,6 @@ public final class ProcessTuning {
     public static final float DUST_FUME_PER_FINENESS = 0.05f;
 
     /**
-     * Invented. Where a {@code minecraft:smoking}-classified vanilla-fallback recipe accumulates
-     * TPu fastest, in Tu -- the Smoking thermal hint: food-like, prefers
-     * lower and more stable heat. Sits well inside {@link #FOOD_MAX_TU}'s wall so a hold near
-     * the optimum has real margin before the recipe burns instead of finishing.
-     */
-    public static final Tu SMOKING_OPTIMAL_TU = new Tu(170f);
-
-    /**
      * Invented. Where a generic (non-blasting) metal-classified vanilla-fallback recipe -- the
      * {@code smelting} hint -- accumulates TPu fastest, in Tu. Set just above {@link
      * #METAL_MIN_TU} rather than deep into blasting territory: the Furnace
