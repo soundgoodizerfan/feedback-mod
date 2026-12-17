@@ -47,6 +47,7 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
     private final String label;
 
     private volatile List<T> server = List.of();
+    private volatile List<ResourceLocation> ids = List.of();
     private volatile List<T> client = List.of();
 
     /** A table whose file is one row. */
@@ -73,10 +74,19 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
     protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
         var ops = getRegistryLookup().createSerializationContext(JsonOps.INSTANCE);
         List<T> loaded = new ArrayList<>();
+        List<ResourceLocation> from = new ArrayList<>();
         LoadConditions.filter(json).entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(me -> fileCodec.parse(ops, prepare(me.getKey(), me.getValue()))
                 .resultOrPartial(error -> Feedback.LOGGER.error("Bad {} {}: {}", label, me.getKey(), error))
-                .ifPresent(loaded::addAll));
+                .ifPresent(rows -> {
+                    loaded.addAll(rows);
+                    rows.forEach(r -> from.add(me.getKey()));
+                }));
+        if (order() != null) {
+            loaded.sort(order());
+            from.clear();
+        }
         server = List.copyOf(loaded);
+        ids = List.copyOf(from);
         loaded(server);
         Feedback.LOGGER.info("Loaded {} {}", server.size(), label);
     }
@@ -86,8 +96,31 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
         return file;
     }
 
+    /**
+     * Whether the synced rows also replace the server's on the client. A table that shared logic reads without knowing its side (a skill check run on both
+     * sides) is mirrored: the client's rows are the same rows, so {@link #entries()} serves both. The default keeps the two apart.
+     */
+    protected boolean mirrored() {
+        return false;
+    }
+
+    /** The order the rows are kept in after loading, or null to keep file-id order (a table with an order has no {@link #ids()}). */
+    protected java.util.Comparator<T> order() {
+        return null;
+    }
+
     /** Called after each reload with the rows: work out what is derived from them. */
     protected void loaded(List<T> rows) {
+    }
+
+    /** The file id each of the rows as loaded came from, in the same order (a file that flattens to several rows repeats). */
+    protected List<ResourceLocation> ids() {
+        return ids;
+    }
+
+    /** The rows as loaded, before a subclass's {@link #entries()} turns them into what the table serves. */
+    protected List<T> raw() {
+        return server;
     }
 
     /** The server's rows: for server code only. */
@@ -97,7 +130,7 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
 
     /** The rows this side of {@code level} has: the server's, or on a client the copy it was sent. */
     public List<T> entries(Level level) {
-        return level != null && level.isClientSide ? client : server;
+        return level != null && level.isClientSide ? client : entries();
     }
 
     /** The rows a client holds, for code that has no level in hand (a recipe browser reading on the client thread). */
@@ -111,7 +144,7 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
     }
 
     private Sync payload() {
-        return new Sync(name, server);
+        return new Sync(name, entries());
     }
 
     /** One payload for every table: the table's name, then its rows in its own wire codec. */
@@ -142,6 +175,10 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
             context.enqueueWork(() -> {
                 DataTable table = SYNCED.get(sync.table());
                 table.client = List.copyOf((List) sync.rows());
+                if (table.mirrored()) {
+                    table.server = table.client;
+                    table.loaded(table.server);
+                }
             });
         }
     }
