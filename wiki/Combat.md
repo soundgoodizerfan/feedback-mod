@@ -193,6 +193,10 @@ Weapon skills triggered by how a blow lands (see [Skills](Skills.md)):
 - **Blade flourish** takes 10 ticks off the roll cooldown on a blade hit. **Mace quake**: a blow of 5+ damage shoves and staggers every body within 2.5 blocks of the target. **Spear vault**: a sprinting stab that lands carries you up and over.
 - **Draw switch**: swapping to a weapon of a different kind gives the swing back at once. It rearms on a timer.
 
+## How a blow is worked out
+
+A blow starts from the weapon's base damage. The attacker's flat bonuses are added first: weapon attunements such as extra damage, [material perks](Material_Perks.md) such as Smite, fist and charge bonuses, and weapon and bow traits. The attacker's multipliers then scale that total: where the strike landed, momentum, stance, tempo, backstab, riposte and stab. The defender's reductions come last and scale the whole blow that arrives: wards, deflect, damp, tether vulnerability, Stoneskin, suit modules and armor traits. A perked or attuned weapon therefore gains from backstab and momentum, and every defender ward reduces its bonus along with the rest.
+
 ## Tethers
 
 A **tether** is a line that holds a living thing. A [barbed](Tools_and_Weapons.md#tines-and-barb) blade, a [grapple](Grapple.md) hook and a grab are all tethers. A tethered creature takes extra damage while held, and with several tethers only the **largest** extra applies: two barbs in one mob wound it as much as one. When one lets go, the other's bonus stays.
