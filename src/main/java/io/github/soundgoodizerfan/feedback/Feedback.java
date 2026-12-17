@@ -287,9 +287,6 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.net.GunOptionSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.GunOptionSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.GunOptionSyncPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.AttunementSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.AttunementSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.AttunementSyncPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload::handle)
@@ -603,9 +600,6 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.combat.skill.SkillTreeSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.combat.skill.SkillTreeSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.combat.skill.SkillTreeSyncPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.skill.SkillBuyPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.skill.SkillBuyPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.skill.SkillBuyPayload::handle)
@@ -640,8 +634,6 @@ public class Feedback {
                 io.github.soundgoodizerfan.feedback.weapon.GunOptions.get().options()));
         send(event, new io.github.soundgoodizerfan.feedback.net.CompoundSyncPayload(
                 io.github.soundgoodizerfan.feedback.process.CompoundTable.get().all()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.AttunementSyncPayload(
-                io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().raw()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().listings()));
@@ -649,8 +641,6 @@ public class Feedback {
                 io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().appSubjects()));
         send(event, new io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload(
                 io.github.soundgoodizerfan.feedback.potion.PotionMap.get().effects()));
-        send(event, new io.github.soundgoodizerfan.feedback.combat.skill.SkillTreeSyncPayload(
-                io.github.soundgoodizerfan.feedback.combat.skill.SkillTrees.get().trees()));
     }
 
     private static void send(OnDatapackSyncEvent event,

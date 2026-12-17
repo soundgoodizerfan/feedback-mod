@@ -81,6 +81,10 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
                     loaded.addAll(rows);
                     rows.forEach(r -> from.add(me.getKey()));
                 }));
+        if (order() != null) {
+            loaded.sort(order());
+            from.clear();
+        }
         server = List.copyOf(loaded);
         ids = List.copyOf(from);
         loaded(server);
@@ -90,6 +94,19 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
     /** A file before it is parsed: a table whose rows carry their own file id adds it here. */
     protected JsonElement prepare(ResourceLocation id, JsonElement file) {
         return file;
+    }
+
+    /**
+     * Whether the synced rows also replace the server's on the client. A table that shared logic reads without knowing its side (a skill check run on both
+     * sides) is mirrored: the client's rows are the same rows, so {@link #entries()} serves both. The default keeps the two apart.
+     */
+    protected boolean mirrored() {
+        return false;
+    }
+
+    /** The order the rows are kept in after loading, or null to keep file-id order (a table with an order has no {@link #ids()}). */
+    protected java.util.Comparator<T> order() {
+        return null;
     }
 
     /** Called after each reload with the rows: work out what is derived from them. */
@@ -158,6 +175,10 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
             context.enqueueWork(() -> {
                 DataTable table = SYNCED.get(sync.table());
                 table.client = List.copyOf((List) sync.rows());
+                if (table.mirrored()) {
+                    table.server = table.client;
+                    table.loaded(table.server);
+                }
             });
         }
     }
