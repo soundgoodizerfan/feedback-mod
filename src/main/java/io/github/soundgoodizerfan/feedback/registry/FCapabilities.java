@@ -46,7 +46,7 @@ public class FCapabilities {
                     FDataComponents.RESPIRATOR_AIR, stack, capacity) {
                 @Override
                 public boolean isFluidValid(int tank, net.neoforged.neoforge.fluids.FluidStack fluid) {
-                    return fluid.getFluid() == FFluids.AIR.get();
+                    return fluid.getFluid() == FFluids.source("air").get();
                 }
             };
         }, FModular.RESPIRATOR.get());

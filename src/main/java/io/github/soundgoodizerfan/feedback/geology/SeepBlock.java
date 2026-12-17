@@ -50,7 +50,7 @@ public class SeepBlock extends Block implements io.github.soundgoodizerfan.feedb
 
     /** What a bucket takes from this seep (weathered crude; a soul seep gives soul oil). */
     protected FluidStack scoop() {
-        return CrudeGrade.stamp(new FluidStack(FFluids.CRUDE_OIL.get(), SCOOP_MB), CrudeGrade.WEATHERED);
+        return CrudeGrade.stamp(new FluidStack(FFluids.source("crude_oil").get(), SCOOP_MB), CrudeGrade.WEATHERED);
     }
 
     @Override

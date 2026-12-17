@@ -111,7 +111,7 @@ public class TubeNetwork {
     private void leak() {
         long evacuated = members.stream().filter(TubeBlockEntity::evacuated).count();
         if (evacuated > 0)
-            ledger.fill(new FluidStack(FFluids.AIR.get(), (int) (evacuated * TubeTuning.TUBE_EVAC_LEAK_MB_PER_SECOND)),
+            ledger.fill(new FluidStack(FFluids.source("air").get(), (int) (evacuated * TubeTuning.TUBE_EVAC_LEAK_MB_PER_SECOND)),
                     IFluidHandler.FluidAction.EXECUTE);
     }
 
@@ -148,7 +148,7 @@ public class TubeNetwork {
                     e.hurt(level.damageSources().flyIntoWall(), TubeTuning.TUBE_INRUSH_DAMAGE);
                 }
         }
-        ledger.fill(new FluidStack(FFluids.AIR.get(), Math.max(1, volume - ledger.getFluidAmount())), IFluidHandler.FluidAction.EXECUTE);
+        ledger.fill(new FluidStack(FFluids.source("air").get(), Math.max(1, volume - ledger.getFluidAmount())), IFluidHandler.FluidAction.EXECUTE);
         level.playSound(null, members.iterator().next().getBlockPos(), net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE.value(),
                 net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, 1.6f);
     }

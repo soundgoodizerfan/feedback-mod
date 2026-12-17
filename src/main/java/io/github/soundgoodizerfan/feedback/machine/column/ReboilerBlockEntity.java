@@ -183,7 +183,11 @@ public class ReboilerBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         return MachineTuning.BOILER_LEAK;
     }
 
+    private final io.github.soundgoodizerfan.feedback.core.thermal.Catchup offline = new io.github.soundgoodizerfan.feedback.core.thermal.Catchup();
+
     public void tickServer() {
+        if (level != null)
+            io.github.soundgoodizerfan.feedback.core.thermal.Catchup.resume(offline, this, level, worldPosition);
         if (level == null)
             return;
         pull();
@@ -335,6 +339,7 @@ public class ReboilerBlockEntity extends io.github.soundgoodizerfan.feedback.mac
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        offline.save(tag, level);
         tag.putFloat("Temperature", temperature);
         tag.putInt("Reflux", reflux.ordinal());
         tag.put("Feed", feed.writeToNBT(registries, new CompoundTag()));
@@ -343,6 +348,7 @@ public class ReboilerBlockEntity extends io.github.soundgoodizerfan.feedback.mac
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        offline.load(tag);
         temperature = tag.contains("Temperature") ? tag.getFloat("Temperature") : ThermalTuning.AMBIENT_TU.value();
         reflux = Reflux.values()[Math.floorMod(tag.getInt("Reflux"), Reflux.values().length)];
         if (tag.contains("Feed"))

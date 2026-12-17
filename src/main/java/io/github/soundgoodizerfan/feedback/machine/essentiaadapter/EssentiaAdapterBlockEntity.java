@@ -41,9 +41,9 @@ public class EssentiaAdapterBlockEntity extends BlockEntity {
     }
 
     private static final Map<String, Gas> GAS = Map.of(
-            "aer", new Gas(FFluids.AIR::get, 20f),
-            "aqua", new Gas(FFluids.STEAM::get, 120f),
-            "ignis", new Gas(FFluids.AIR::get, 600f));
+            "aer", new Gas(FFluids.source("air")::get, 20f),
+            "aqua", new Gas(FFluids.source("steam")::get, 120f),
+            "ignis", new Gas(FFluids.source("air")::get, 600f));
 
     private final HeatedTank tank = new HeatedTank(TANK_MB, this::setChanged);
 
