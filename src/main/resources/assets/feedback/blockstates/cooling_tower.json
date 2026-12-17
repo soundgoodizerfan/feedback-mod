@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"feedback:block/cooling_tower"},"facing=east":{"model":"feedback:block/cooling_tower","y":90},"facing=south":{"model":"feedback:block/cooling_tower","y":180},"facing=west":{"model":"feedback:block/cooling_tower","y":270}}}

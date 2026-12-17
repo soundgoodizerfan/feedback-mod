@@ -115,6 +115,7 @@ public class FCapabilities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.EXTRACTION_FEED.get(), (feed, side) -> feed.items());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.FURNACE_HEARTH.get(), (hearth, side) -> hearth.items());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.TUYERE.get(), (tuyere, side) -> tuyere.handler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.COOLING_TOWER.get(), (tower, side) -> tower.handler());
         // Read-only, so Jade and any other reader can see a melt; filling and draining stay the mold's.
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.CRUCIBLE.get(),
                 (vessel, side) -> vessel.isArcHearth() ? new io.github.soundgoodizerfan.feedback.machine.crucible.HearthFluidFace(vessel)

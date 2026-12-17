@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "feedback:steel_plate"
+    },
+    "T": {
+      "item": "feedback:tube"
+    }
+  },
+  "pattern": [
+    "STS",
+    "S S",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:cooling_tower"
+  }
+}

@@ -1444,6 +1444,9 @@ public class FBlocks {
                     .strength(3.0f)
                     .sound(SoundType.METAL)
                     .noOcclusion()));
+    /** The basin of a cooling tower: set in any wall, the open-topped room behind it is the tower. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.coolingtower.CoolingTowerBlock> COOLING_TOWER = BLOCKS.register("cooling_tower",
+            () -> new io.github.soundgoodizerfan.feedback.machine.coolingtower.CoolingTowerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL)));
     /** The hearth of a shaft furnace: ore, fuel and lining in, the metal out. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.shaftfurnace.HearthBlock> FURNACE_HEARTH = BLOCKS.register("furnace_hearth",
             () -> new io.github.soundgoodizerfan.feedback.machine.shaftfurnace.HearthBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5f).sound(SoundType.STONE)));
