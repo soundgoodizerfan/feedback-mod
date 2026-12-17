@@ -45,7 +45,7 @@ public record ComputerActionPayload(BlockPos pos, int action, int drive) impleme
                 case COPY -> computer.copy(payload.drive(), player);
                 case COPY_TO -> computer.copyTo(payload.drive() & 7, payload.drive() >> 3, player);
                 case ERASE -> computer.erase(payload.drive(), player);
-                case FAR_FLIP -> computer.flipFar(payload.drive(), player);
+                case FAR_FLIP -> ComputerNet.flipFar(computer, payload.drive());
                 default -> { }
             }
         });

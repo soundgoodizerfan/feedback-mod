@@ -41,7 +41,7 @@ public record ComputerNetPayload(BlockPos pos, int op, int a, int b, int c, Stri
             if (!(context.player() instanceof ServerPlayer player) || !(player.containerMenu instanceof ComputerMenu menu)
                     || !menu.getPos().equals(payload.pos()) || menu.getComputer() == null)
                 return;
-            menu.getComputer().netAction(payload.op(), payload.a(), payload.b(), payload.c(), payload.text(), player);
+            ComputerNet.act(menu.getComputer(), payload.op(), payload.a(), payload.b(), payload.c(), payload.text());
         });
     }
 }

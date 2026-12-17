@@ -41,7 +41,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         io.github.soundgoodizerfan.feedback.control.endernet.Packets.Node {
 
     private final ControllerCore core = new ControllerCore(this, this::powered, stack -> false).withCircuitSlot(true).builtInCircuit().withEndernet().withUsb().withColour().sizeCap(this::vehicleCap);
-    private final EmbeddedProgrammer programmer = new EmbeddedProgrammer(this, this::takesMedium);
+    final EmbeddedProgrammer programmer =new EmbeddedProgrammer(this, this::takesMedium);
     private final ComputerBays bays = new ComputerBays(this::setChanged, this::takesMedium);
 
     /**
@@ -335,7 +335,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     }
 
     /** A file on the internal disk open in the editor, as an {@code editorDrive} of this much plus its index (a bay is 0 to 3). */
-    private static final int EDIT_INTERNAL = 100;
+    static final int EDIT_INTERNAL = 100;
 
     /** The power state as of the last push to an open desktop. */
     public boolean poweredSeen() {
@@ -478,52 +478,16 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         log(key, arg);
     }
 
-    /** One Network app action. Needs the Network disk and a live upgrade; every figure is checked and clamped here. */
-    public void netAction(int op, int a, int b, int c, String text, ServerPlayer player) {
-        if (!hasApp("network") || core.endernetPair() == null)
-            return;
-        switch (op) {
-            case NET_TUNE_CHANNEL -> core.tuneChannel(a);
-            case NET_TUNE_ADDRESS -> core.tuneAddress(a);
-            case NET_CLEAR_INBOX -> inbox.clear();
-            case NET_SEND_MESSAGE -> report(io.github.soundgoodizerfan.feedback.control.endernet.Packets.sendMessage(this, a, b, text));
-            case NET_SEND_FILE -> {
-                var graph = ComputerDrives.copyable(this, c) ? bays.getItem(c).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "") : null;
-                report(io.github.soundgoodizerfan.feedback.control.endernet.Packets.sendFile(this, a, b, graph));
-            }
-            default -> { }
-        }
+    /** A Network blob action changed what the app shows: refresh it and send it. */
+    void netChanged() {
         refreshNet();
         setChanged();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
-    private void report(io.github.soundgoodizerfan.feedback.control.endernet.Packets.Result r) {
-        log(r.key(), "");
-    }
-
     /** The click's key: the row in the low byte, a hash of the row's place above it, so a list that changed under the click is refused. */
     public static int farKey(int index, BlockPos at) {
         return (index & 0xFF) | ((at.hashCode() & 0x7FFFFF) << 8);
-    }
-
-    /**
-     * The desktop flips the switch of the {@code index}th entry of the list this Computer last sent. The server holds the list and checks it
-     * again (the entry must still be reachable through a live pair, and a switch): a player names a row, never a position.
-     */
-    public void flipFar(int key, ServerPlayer player) {
-        int index = key & 0xFF;
-        if (core.endernetPair() == null || !live() || index >= netState.entries().size())
-            return;
-        var entry = netState.entries().get(index);
-        if (farKey(index, entry.ref().pos()) != key)
-            return;
-        if (io.github.soundgoodizerfan.feedback.control.endernet.Endernet.flip(this, entry.ref())) {
-            log("far_switch", entry.blockKey());
-            refreshNet();
-            setChanged();
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
     }
 
     // --- the internal disk, as the desktop sees it ---------------------------------------------------------
@@ -556,88 +520,8 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         return ComputerStore.get(level.getServer());
     }
 
-    private static void notice(ServerPlayer player, String key, Object... args) {
+    static void notice(ServerPlayer player, String key, Object... args) {
         io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable(key, args));
-    }
-
-    /** Saves the file on the medium in bay {@code drive} to the internal disk. */
-    public void saveToInternal(int drive, ServerPlayer player) {
-        if (drive < 0 || drive >= ComputerBays.SIZE || disk() == null)
-            return;
-        ComputerFile file = ComputerFiles.read(bays.getItem(drive));
-        if (file == null)
-            return;
-        if (file.kind() == ComputerFile.Kind.APP && hasInternalApp(file.name())) {
-            notice(player, "gui.feedback.computer.already_installed");
-            return;
-        }
-        if (!store().put(disk, file)) {
-            notice(player, file.fits() ? "gui.feedback.computer.internal_full" : "gui.feedback.computer.file_too_big");
-            return;
-        }
-        // an app is installed, not copied: the disk is left blank
-        if (file.kind() == ComputerFile.Kind.APP) {
-            bays.setItem(drive, new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.FLOPPY_DISK.get()));
-            bays.setChanged();
-        }
-        log("save", file.name());
-        changedFiles();
-    }
-
-    private boolean hasInternalApp(String id) {
-        for (FileInfo f : internalInfo)
-            if (f.kind() == ComputerFile.Kind.APP && f.name().equals(id))
-                return true;
-        return false;
-    }
-
-    /** The file at {@code index} on the internal disk, or null. */
-    @org.jetbrains.annotations.Nullable
-    private ComputerFile internal(int index) {
-        ComputerStore.Entry entry = diskEntry();
-        return entry == null || index < 0 || index >= entry.files().size() ? null : entry.files().get(index);
-    }
-
-    /** Copies (or, with {@code move}, moves) the internal file at {@code index} onto the blank soft medium in bay {@code drive}. */
-    public void writeFromInternal(int index, int drive, boolean move, ServerPlayer player) {
-        ComputerFile file = internal(index);
-        if (file == null || drive < 0 || drive >= ComputerBays.SIZE)
-            return;
-        // the file the editor has open is addressed by its place in the list: nothing may shift the list meanwhile
-        if (move && editorDrive >= EDIT_INTERNAL)
-            return;
-        // an app is installed once: writing it out moves it, so a researched disk never becomes many
-        if (file.kind() == ComputerFile.Kind.APP && !move) {
-            notice(player, "gui.feedback.computer.app_move_only");
-            return;
-        }
-        if (!ComputerFiles.write(bays.getItem(drive), file)) {
-            notice(player, "gui.feedback.computer.no_blank_there", String.valueOf((char) ('A' + drive)));
-            return;
-        }
-        bays.setChanged();
-        if (move)
-            store().remove(disk, index);
-        log(move ? "move" : "copy", file.name());
-        changedFiles();
-    }
-
-    public void deleteInternal(int index) {
-        if (editorDrive >= EDIT_INTERNAL)
-            return;
-        if (internal(index) != null && store().remove(disk, index)) {
-            log("erase", "internal");
-            changedFiles();
-        }
-    }
-
-    /** Runs the program file at {@code index} as a job. */
-    public void runInternal(int index, ServerPlayer player) {
-        ComputerFile file = internal(index);
-        var graph = file == null ? null : ComputerFiles.graphOf(file);
-        if (graph == null || graph.isEmpty())
-            return;
-        startProgram(file.name(), graph, player);
     }
 
     /** Starts {@code graph} as a job; null when it runs, else the lang key tail saying why not ({@code busy}, {@code refused}, {@code not_program}). */
@@ -655,41 +539,10 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         return null;
     }
 
-    /** Opens the program file at {@code index} in the editor on a floppy made from it; what the editor holds when it closes replaces the file. */
-    public void editInternal(int index, ServerPlayer player) {
-        ComputerFile file = internal(index);
-        var graph = file == null ? null : ComputerFiles.graphOf(file);
-        if (graph == null || graph.isEmpty() || !programmer.getItem(0).isEmpty())
-            return;
-        ItemStack card = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.FLOPPY_DISK.get());
-        card.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), graph);
-        programmer.resetWorking();
-        programmer.setItem(0, ComputerFiles.markTransient(card));
-        editorDrive = EDIT_INTERNAL + index;
+    /** Puts the medium now in the editor in {@code drive}'s name ({@link #EDIT_INTERNAL} plus an index for an internal file) for {@code player}. */
+    void openEditor(int drive, ServerPlayer player) {
+        editorDrive = drive;
         editorOwner = player.getUUID();
-        log("edit", file.name());
-        programmer.sync();
-        setChanged();
-    }
-
-    /** The editor closed on an internal file: its graph (printed, or the working copy) replaces the file. */
-    private void closeInternalEditor(ServerPlayer player) {
-        int index = editorDrive - EDIT_INTERNAL;
-        editorOwner = null;
-        editorDrive = -1;
-        var graph = programmer.getDisplayedSource();
-        programmer.removeItemNoUpdate(0);
-        programmer.resetWorking();
-        ComputerFile old = internal(index);
-        if (old != null && !graph.isEmpty()) {
-            ComputerFile edited = ComputerFiles.program(old.name(), graph);
-            if (edited.fits())
-                store().replace(disk, index, edited);
-            else
-                notice(player, "gui.feedback.computer.file_too_big");
-        }
-        programmer.sync();
-        changedFiles();
     }
 
     /** The id of this Computer's internal disk ({@link ComputerStore}), allocated on first use; null until then. Only the id is saved here. */
@@ -840,7 +693,10 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         if (editorDrive < 0 || editorOwner != null && !editorOwner.equals(player.getUUID()))
             return;
         if (editorDrive >= EDIT_INTERNAL) {
-            closeInternalEditor(player);
+            int index = editorDrive - EDIT_INTERNAL;
+            editorOwner = null;
+            editorDrive = -1;
+            ComputerInternal.closeEditor(this, index, player);
             return;
         }
         editorOwner = null;
