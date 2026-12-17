@@ -389,19 +389,7 @@ final class GunDraw {
         float gs = ga + 0.75f;
         if (v.has("g")) {
             m.part(v, "g");
-            switch (v.variant("g")) {
-                case "forced_vent" -> {
-                    for (int i = 0; i < 3; i++)
-                        m.box(hw + 0.0625f, yg + 0.125f + 0.25f * i, gs, hw + 0.75f, yg + 0.25f + 0.25f * i, Math.min(gs + 0.75f, gb - 0.125f), Tile.BORE);
-                }
-                case "dead_man_cutoff" -> m.colour(0xFFFF4030).glow(hw + 0.0625f, yg + 0.125f, gs, hw + 0.75f, yg + 0.625f, gs + 0.5f, Tile.LAMP);
-                case "surge_shunt" -> {
-                    // A guarded switch: a plate on the flank with an amber toggle lamp.
-                    m.box(hw + 0.0625f, yg + 0.125f, gs, hw + 0.5f, yg + 0.75f, Math.min(gs + 0.75f, gb - 0.125f), Tile.PANEL);
-                    m.colour(0xFFFFB030).glow(hw + 0.5f, yg + 0.25f, gs + 0.125f, hw + 0.75f, yg + 0.5f, Math.min(gs + 0.5f, gb - 0.25f), Tile.LAMP);
-                }
-                default -> m.rod(hw + 0.375f, yg + 0.5f, 0.375f, gs, Math.min(gs + 0.5f, gb), Tile.KNURL);
-            }
+            GunSpec.draw(m, v, v.variant("g"), "fire_rate_throttle", java.util.Map.of("hw", hw, "yg", yg, "gs", gs, "gb", gb));
         }
         if (v.has("u")) {
             // The heat gauge: a dial on the left flank, its needle swinging with the barrel's heat.
@@ -448,37 +436,7 @@ final class GunDraw {
         }
         if (v.has("l")) {
             m.part(v, "l");
-            float r = v.r();
-            if (v.variant("l").equals("coherence_lens")) {
-                // A long mirror-lined tube, a bright ring at its mouth.
-                m.rod(0, 0, r + 0.5f, end - 0.5f, end + 1.5f, Tile.BRUSHED);
-                m.colour(0xFFE8F4FF).glow(-r - 0.125f, -r - 0.125f, end + 1.5f, r + 0.125f, r + 0.125f, end + 1.5625f, Tile.LAMP);
-            } else if (v.variant("l").equals("malefic_lens")) {
-                // A collar that narrows to a pinhole with a red spot in it.
-                m.rod(0, 0, r + 0.5f, end - 0.5f, end + 0.5f, Tile.METAL);
-                m.rod(0, 0, Math.max(0.25f, r * 0.5f), end + 0.5f, end + 1.25f, Tile.BORE);
-                m.colour(0xFFFF5030).glow(-0.125f, -0.125f, end + 1.25f, 0.125f, 0.125f, end + 1.3125f, Tile.LAMP);
-            } else if (v.variant("l").equals("arc_fork")) {
-                m.box(-r - 0.75f, -0.25f, end - 1f, -r - 0.25f, 0.25f, end + 0.5f, Tile.METAL);
-                m.box(r + 0.25f, -0.25f, end - 1f, r + 0.75f, 0.25f, end + 0.5f, Tile.METAL);
-                m.colour(0xFF9FD8FF).glow(-r - 0.75f, -0.25f, end - 1.125f, -r - 0.25f, 0.25f, end - 1f, Tile.LAMP);
-                m.colour(0xFF9FD8FF).glow(r + 0.25f, -0.25f, end - 1.125f, r + 0.75f, 0.25f, end - 1f, Tile.LAMP);
-            } else {
-                // A steel frame round the lens (nothing behind it, so a clear lens shows the barrel and the facets), the lens in it.
-                float rr = r + 0.5f, t = 0.25f;
-                m.part(v, "lh");
-                m.box(-rr, rr - t, end - 0.4f, rr, rr, end, Tile.METAL);
-                m.box(-rr, -rr, end - 0.4f, rr, -rr + t, end, Tile.METAL);
-                m.box(-rr, -rr + t, end - 0.4f, -rr + t, rr - t, end, Tile.METAL);
-                m.box(rr - t, -rr + t, end - 0.4f, rr, rr - t, end, Tile.METAL);
-                m.part(v, "l");
-                m.box(-rr + t, -rr + t, end - 0.35f, rr - t, rr - t, end - 0.05f, Tile.METAL);
-                for (int i = 0; i < 3; i++) {
-                    float a = (float) Math.toRadians(120 * i + 90);
-                    m.colour(0xFF9FD8FF).glow((float) Math.cos(a) * (r + 0.25f) - 0.125f, (float) Math.sin(a) * (r + 0.25f) - 0.125f, end - 0.875f,
-                            (float) Math.cos(a) * (r + 0.25f) + 0.125f, (float) Math.sin(a) * (r + 0.25f) + 0.125f, end - 0.75f, Tile.LAMP);
-                }
-            }
+            GunSpec.draw(m, v, v.variant("l"), "beam_splitter", java.util.Map.of("r", v.r(), "end", end));
         }
     }
 
