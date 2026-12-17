@@ -29,7 +29,7 @@ final class Reckoning {
     }
 
     /** The last parried blow's damage, and when it was parried (a new parry replaces it; nothing adds up). */
-    private static final java.util.Map<java.util.UUID, float[]> BANK = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<float[]> BANK = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** A parry landed on {@code p} for {@code amount}: it is the blow Reckoning will send back. */
     static void bank(ServerPlayer p, float amount) {

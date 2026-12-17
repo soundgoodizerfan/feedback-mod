@@ -46,7 +46,7 @@ public final class Stamina {
     private record Level(float value, long lastSpent) {
     }
 
-    private static final Map<UUID, Level> LEVELS = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Level> LEVELS = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     private Stamina() {
     }

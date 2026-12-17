@@ -57,7 +57,7 @@ public final class FistStances {
     private record Last(String move, long tick) {
     }
 
-    private static final Map<UUID, Last> LAST = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Last> LAST = io.github.soundgoodizerfan.feedback.core.Transient.create(200);
     private static boolean inSweep;
 
     private FistStances() {
