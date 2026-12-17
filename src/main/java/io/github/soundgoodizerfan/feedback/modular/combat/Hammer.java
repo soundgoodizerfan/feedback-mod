@@ -82,7 +82,6 @@ public final class Hammer {
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 1), attacker);
     }
 
-    @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getDirectEntity() instanceof LivingEntity attacker) || attacker.level().isClientSide)
             return;

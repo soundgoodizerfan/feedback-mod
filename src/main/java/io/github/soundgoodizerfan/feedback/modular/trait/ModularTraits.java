@@ -629,7 +629,6 @@ public final class ModularTraits {
 
     // --- events ---------------------------------------------------------------------------------
 
-    @SubscribeEvent
     public static void onHurt(LivingIncomingDamageEvent event) {
         if (event.getSource().getEntity() instanceof LivingEntity attacker && !attacker.level().isClientSide
                 && event.getSource().getDirectEntity() == attacker) {
@@ -640,7 +639,6 @@ public final class ModularTraits {
     }
 
     /** After the attacker's own traits have raised the blow, so a worn trait that cuts a bonus sees it. */
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOW)
     public static void onWornHurt(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (wearer.level().isClientSide)

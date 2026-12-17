@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.combat.DamageResolver;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
@@ -21,7 +22,6 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.modular.trait.Billhook;
-import io.github.soundgoodizerfan.feedback.weapon.GunShots;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -88,7 +88,7 @@ public final class FistStances {
     public static void onIncoming(LivingIncomingDamageEvent event) {
         var source = event.getSource();
         if (inSweep || !(source.getEntity() instanceof ServerPlayer p) || source.getDirectEntity() != p
-                || !source.is(DamageTypes.PLAYER_ATTACK) || GunShots.inBullet() || !unarmed(p)
+                || !source.is(DamageTypes.PLAYER_ATTACK) || DamageResolver.bullet() || !unarmed(p)
                 || StrikeSource.hand(source) != InteractionHand.MAIN_HAND && !Stances.bare(p))
             return;
         LivingEntity target = event.getEntity();

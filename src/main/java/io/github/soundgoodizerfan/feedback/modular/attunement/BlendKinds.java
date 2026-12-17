@@ -63,7 +63,6 @@ public final class BlendKinds {
     }
 
     /** A blow taken from a creature under potion effects: a blend plate takes a share of each onto the wearer. */
-    @SubscribeEvent
     public static void onRub(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || event.getEntity().level().isClientSide
                 || attacker.getActiveEffects().isEmpty())

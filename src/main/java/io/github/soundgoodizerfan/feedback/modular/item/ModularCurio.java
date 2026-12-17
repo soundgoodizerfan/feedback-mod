@@ -175,7 +175,6 @@ public class ModularCurio extends ModularItem {
     }
 
     /** A back plate takes a blow's shock and a cloak a fall's: each wears for it. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onSoaked(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide || event.getAmount() <= 0f)
             return;
@@ -186,7 +185,6 @@ public class ModularCurio extends ModularItem {
     }
 
     /** Cloth and a mask keep heat and cold off the wearer; the piece that did takes the wear. */
-    @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHurt(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide
                 || !(event.getSource().is(DamageTypeTags.IS_FIRE) || event.getSource().is(DamageTypeTags.IS_FREEZING)))

@@ -176,7 +176,6 @@ public final class MomentumKinds {
     }
 
     /** Armour with {@code worn_stance} (any piece): standing still builds a cut in damage taken; moving resets it. */
-    @SubscribeEvent
     public static void onWearerHurt(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;

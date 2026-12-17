@@ -44,7 +44,6 @@ public final class StandKinds {
         event.setStrength(event.getStrength() * factor);
     }
 
-    @SubscribeEvent
     public static void onHit(LivingIncomingDamageEvent event) {
         if (event.getEntity().level().isClientSide)
             return;
