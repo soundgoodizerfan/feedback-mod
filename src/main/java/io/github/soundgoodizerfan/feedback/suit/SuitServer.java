@@ -810,8 +810,7 @@ public final class SuitServer {
                     if (!out.isEmpty())
                         ExoSuit.setStar(chest, ItemStack.EMPTY);
                 }
-                if (!out.isEmpty() && !p.getInventory().add(out))
-                    p.drop(out, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(p, out);
             }
             default -> { }
         }

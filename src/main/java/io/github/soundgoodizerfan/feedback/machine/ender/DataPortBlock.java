@@ -44,8 +44,7 @@ public class DataPortBlock extends Block implements EntityBlock {
             if (!level.isClientSide) {
                 ItemStack old = port.circuit().seat(stack);
                 port.setChanged();
-                if (!old.isEmpty() && !player.getInventory().add(old))
-                    player.drop(old, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, old);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -58,8 +57,7 @@ public class DataPortBlock extends Block implements EntityBlock {
             if (!level.isClientSide) {
                 ItemStack out = taking.circuit().take();
                 taking.setChanged();
-                if (!player.getInventory().add(out))
-                    player.drop(out, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

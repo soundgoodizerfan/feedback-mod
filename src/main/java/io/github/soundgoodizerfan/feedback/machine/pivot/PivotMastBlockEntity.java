@@ -166,8 +166,7 @@ public class PivotMastBlockEntity extends RotationNode implements io.github.soun
     }
 
     private static void give(Player player, ItemStack back) {
-        if (!back.isEmpty() && !player.getInventory().add(back))
-            player.drop(back, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, back);
     }
 
     /** One part back out, in the order tip, head, sensor, arm, then the input item. */

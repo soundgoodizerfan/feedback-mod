@@ -51,8 +51,7 @@ public final class LacingEvents {
         food.shrink(1);
         if (food.isEmpty())
             player.setItemInHand(event.getHand(), laced);
-        else if (!player.getInventory().add(laced))
-            player.drop(laced, false);
+        else net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, laced);
         if (!player.getAbilities().instabuild)
             player.setItemInHand(other, new ItemStack(Items.GLASS_BOTTLE));
         event.getLevel().playSound(null, player.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.5f, 1.1f);

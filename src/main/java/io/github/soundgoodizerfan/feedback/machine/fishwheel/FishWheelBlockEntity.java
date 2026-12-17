@@ -76,8 +76,7 @@ public class FishWheelBlockEntity extends WaterWheelBlockEntity {
     public void empty(Player player) {
         for (int i = 0; i < catches.getSlots(); i++) {
             ItemStack s = catches.extractItem(i, 64, false);
-            if (!s.isEmpty() && !player.getInventory().add(s))
-                player.drop(s, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, s);
         }
     }
 

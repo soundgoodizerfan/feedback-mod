@@ -82,8 +82,7 @@ public class RollingMillBlock extends Block implements EntityBlock, Rotatable {
     private static void give(Player player, ItemStack stack) {
         if (stack.isEmpty())
             return;
-        if (!player.getInventory().add(stack))
-            player.drop(stack, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, stack);
     }
 
     @Override

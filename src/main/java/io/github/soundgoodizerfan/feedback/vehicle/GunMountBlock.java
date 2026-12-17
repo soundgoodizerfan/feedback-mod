@@ -85,8 +85,7 @@ public class GunMountBlock extends Block implements EntityBlock {
             return InteractionResult.SUCCESS;
         if (player.isShiftKeyDown() && !mount.gun().isEmpty()) {
             ItemStack out = mount.takeGun();
-            if (!player.getInventory().add(out))
-                player.drop(out, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
             player.displayClientMessage(Component.translatable("message.feedback.gun_mount.emptied"), true);
         } else
             player.displayClientMessage(Component.translatable(mount.gun().isEmpty() ? "message.feedback.gun_mount.empty"

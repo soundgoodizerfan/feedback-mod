@@ -66,8 +66,7 @@ public class ThermalValveBlock extends ValveBlock {
         if (!level.isClientSide) {
             if (!valve.spring().isEmpty()) {
                 ItemStack out = valve.removeSpring();
-                if (!player.getInventory().add(out))
-                    player.drop(out, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
             } else
                 player.displayClientMessage(Component.translatable("message.feedback.thermal_valve.no_spring"), true);
         }

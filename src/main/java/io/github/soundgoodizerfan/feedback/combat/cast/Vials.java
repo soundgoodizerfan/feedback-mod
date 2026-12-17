@@ -84,8 +84,7 @@ public final class Vials {
         FluidStack fluid = PotionFluids.of(bottle.get(FDataComponents.POTION_STATE.get()), PotionTuning.BOTTLE_MB);
         bottle.shrink(1);
         ItemStack glass = new ItemStack(Items.GLASS_BOTTLE);
-        if (!p.getInventory().add(glass))
-            p.drop(glass, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(p, glass);
         return fluid;
     }
 

@@ -74,8 +74,7 @@ public final class ControllerHands {
                 else
                     player.displayClientMessage(Component.translatable("feedback.controller.circuit_needed"), true);
             }
-            if (!taken.isEmpty() && !player.getInventory().add(taken))
-                player.drop(taken, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, taken);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

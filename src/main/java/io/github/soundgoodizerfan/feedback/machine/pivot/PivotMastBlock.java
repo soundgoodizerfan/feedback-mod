@@ -57,8 +57,7 @@ public class PivotMastBlock extends Block implements EntityBlock, Rotatable {
             return InteractionResult.sidedSuccess(level.isClientSide);
         if (player.isShiftKeyDown()) {
             ItemStack out = mast.takeOne();
-            if (!out.isEmpty() && !player.getInventory().add(out))
-                player.drop(out, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
             mast.refresh();
         } else {
             io.github.soundgoodizerfan.feedback.net.AimPayloads.report(player, pos, mast.report());

@@ -64,8 +64,7 @@ public class ReflowOvenBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
         if (!level.isClientSide)
             for (ItemStack out : oven.removeAll())
-                if (!player.getInventory().add(out))
-                    player.drop(out, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 

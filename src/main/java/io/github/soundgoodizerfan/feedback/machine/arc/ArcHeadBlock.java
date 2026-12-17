@@ -71,8 +71,7 @@ public class ArcHeadBlock extends Block implements EntityBlock {
         ItemStack taken = head.pull();
         if (taken.isEmpty())
             return InteractionResult.PASS;
-        if (!player.getInventory().add(taken))
-            player.drop(taken, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, taken);
         return InteractionResult.CONSUME;
     }
 

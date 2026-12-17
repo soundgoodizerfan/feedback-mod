@@ -117,8 +117,7 @@ public class FireboxBlock extends Block implements EntityBlock {
             return InteractionResult.PASS;
         if (!level.isClientSide) {
             ItemStack taken = firebox.getPiece().isEmpty() ? firebox.removeFuel() : firebox.takePiece();
-            if (!taken.isEmpty() && !player.getInventory().add(taken))
-                player.drop(taken, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, taken);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

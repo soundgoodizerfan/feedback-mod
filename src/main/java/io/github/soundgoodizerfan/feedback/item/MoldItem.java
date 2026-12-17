@@ -247,8 +247,7 @@ public class MoldItem extends Item {
             return InteractionResultHolder.fail(stack);
         if (!level.isClientSide) {
             ItemStack result = turnOut(stack);
-            if (!player.getInventory().add(result))
-                player.drop(result, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, result);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

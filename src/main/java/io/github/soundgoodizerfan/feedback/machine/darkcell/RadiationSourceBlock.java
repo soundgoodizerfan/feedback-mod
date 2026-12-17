@@ -46,8 +46,7 @@ public class RadiationSourceBlock extends Block implements EntityBlock, KillMeth
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof RadiationSourceBlockEntity be) {
             ItemStack out = be.unload();
-            if (!out.isEmpty() && !player.getInventory().add(out))
-                player.drop(out, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

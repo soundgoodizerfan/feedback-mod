@@ -75,8 +75,7 @@ public class ThresherBlock extends Block implements EntityBlock, Rotatable {
             boolean jammed = thresher.isJammed();
             ItemStack out = thresher.take();
             if (!out.isEmpty()) {
-                if (!player.getInventory().add(out))
-                    player.drop(out, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
                 if (jammed)
                     player.displayClientMessage(Component.translatable("feedback.thresher.unjammed"), true);
             } else

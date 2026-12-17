@@ -716,8 +716,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         bays.setChanged();
         if (!medium.isEmpty()) {
             log("eject", String.valueOf((char) ('A' + drive)));
-            if (!player.getInventory().add(medium))
-                player.drop(medium, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, medium);
         }
     }
 
@@ -731,8 +730,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
                     bays.setItem(i, medium);
                     return;
                 }
-            if (!player.getInventory().add(medium))
-                player.drop(medium, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, medium);
         }
     }
 

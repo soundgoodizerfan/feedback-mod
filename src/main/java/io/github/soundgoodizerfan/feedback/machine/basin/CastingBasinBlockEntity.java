@@ -231,8 +231,7 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
     }
 
     private static void give(Player player, ItemStack stack) {
-        if (!player.getInventory().add(stack))
-            player.drop(stack, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, stack);
     }
 
     /** Water on a pour: everything in the basin is at the room's temperature at once. */

@@ -137,8 +137,7 @@ public class BeltHeadBlockEntity extends RotationNode implements CargoSave.Holde
             return false;
         if (player.isShiftKeyDown()) {
             moduleDrop().ifPresent(s -> {
-                if (!player.getInventory().add(s))
-                    player.drop(s, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, s);
             });
             module = null;
             changedModule();

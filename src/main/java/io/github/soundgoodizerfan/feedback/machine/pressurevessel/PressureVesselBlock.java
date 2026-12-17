@@ -44,8 +44,7 @@ public class PressureVesselBlock extends Block implements EntityBlock {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof PressureVesselBlockEntity vessel) {
             if (player.isShiftKeyDown() && vessel.jarCount() > 0) {
                 ItemStack out = vessel.takeJar();
-                if (!player.getInventory().add(out))
-                    player.drop(out, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.report(player, pos, status(vessel));
             } else
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.report(player, pos, Units.figure(vessel.getPressure()));

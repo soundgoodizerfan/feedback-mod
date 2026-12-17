@@ -114,8 +114,7 @@ public class StockpotBlock extends BaseEntityBlock {
             if (!meal.isEmpty()) {
                 if (!player.getAbilities().instabuild)
                     held.shrink(1);
-                if (!player.getInventory().add(meal))
-                    player.drop(meal, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, meal);
             }
         }
         return ItemInteractionResult.CONSUME;
@@ -136,8 +135,7 @@ public class StockpotBlock extends BaseEntityBlock {
             int salt = pot.takeSalt();
             if (salt > 0) {
                 ItemStack crust = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.SALT.get(), salt);
-                if (!player.getInventory().add(crust))
-                    player.drop(crust, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, crust);
             } else if (pot.volume() <= 0f)
                 player.displayClientMessage(Component.translatable("feedback.stockpot.empty"), true);
             else {

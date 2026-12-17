@@ -302,7 +302,6 @@ final class ArsInvert {
         ItemStack bottle = new ItemStack(Items.POTION);
         bottle.set(DataComponents.POTION_CONTENTS,
                 new PotionContents(java.util.Optional.empty(), java.util.Optional.empty(), List.of(taken)));
-        if (!player.getInventory().add(bottle))
-            player.drop(bottle, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, bottle);
     }
 }

@@ -85,8 +85,7 @@ public class DryingRackBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof DryingRackBlockEntity rack) {
             ItemStack out = rack.take();
-            if (!out.isEmpty() && !player.getInventory().add(out))
-                player.drop(out, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
             io.github.soundgoodizerfan.feedback.net.AimPayloads.report(player, pos, Component.translatable("feedback.rack.status", rack.count(), MachineTuning.RACK_SLOTS));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

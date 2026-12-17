@@ -130,8 +130,7 @@ public class SkilletBlock extends BaseEntityBlock {
         if (plate) {
             ItemStack piece = pan.take(slot);
             Cooking.served(player, level, piece);
-            if (!piece.isEmpty() && !player.getInventory().add(piece))
-                player.drop(piece, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, piece);
         } else if (pan.lay(slot, held.copyWithCount(1)) && !player.getAbilities().instabuild)
             held.shrink(1);
         return ItemInteractionResult.CONSUME;
@@ -154,8 +153,7 @@ public class SkilletBlock extends BaseEntityBlock {
         if (!piece.isEmpty()) {
             Cooking.served(player, level, piece);
             HotContact.burn(player, new Tu(tu));
-            if (!player.getInventory().add(piece))
-                player.drop(piece, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, piece);
         }
         return InteractionResult.CONSUME;
     }

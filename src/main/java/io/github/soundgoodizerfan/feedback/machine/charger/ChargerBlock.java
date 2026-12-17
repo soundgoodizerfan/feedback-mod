@@ -47,8 +47,7 @@ public class ChargerBlock extends Block implements EntityBlock {
             return InteractionResult.PASS;
         if (!level.isClientSide) {
             ItemStack out = charger.remove();
-            if (!out.isEmpty() && !player.getInventory().add(out))
-                player.drop(out, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
