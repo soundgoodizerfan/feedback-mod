@@ -14,6 +14,8 @@ With Legendary Survival Overhaul installed, food also hydrates and warms or chil
 
 - **Cooking is heat on a food.** A [Furnace, Smoker or Crude Blast Furnace](Furnaces.md) heats whatever food is inside, and a [Campfire](Campfire.md) warms food like a pan. Raw meat first cooks through (the live organisms in it die), then becomes its cooked item. Hot food also [cooks outside a vessel](Heat.md#cooking-outside-a-vessel).
 - **Keep it on and it spoils.** Past done, the water boils off and the food is *dried out*: it keeps the same item but feeds you less. Hotter than it can take and it *chars*: it feeds you almost nothing and can make you sick. The Smoker's low ceiling keeps food in the good window; a hot furnace left unattended takes it past.
+- **Food changes temperature at its own pace.** A heavier piece warms and cools more slowly than a light one, toward the room it sits in. A chilled food holds its own temperature after leaving the cold and warms back toward the room; spoilage follows the food's own temperature. A drink from an Ice Box is back to room temperature in about a minute, and a 90 Tu dish takes about three minutes and keeps cooking for about a minute after leaving the heat.
+- **Modded foods cook too.** A food from another mod with a smelting, smoking or campfire recipe cooks in a pot or skillet on the same scale as the foods above: it cooks into the recipe's result, dries out, chars, rots and spoils.
 - **Wet food heats slowly.** A wet food takes more heat to warm than a dry one, so it comes up to temperature more slowly in the same pan.
 - **Thick cuts cook slowly.** A big piece (raw beef, pork, mutton) takes longer to cook and to dry through than a small one, in a furnace, a campfire, a rack or a [Skillet](Skillet.md), where its core also lags the pan longer. Low and slow suits it; a hot fast pan chars the outside before the middle is done.
 - **Raw food is a risk.** Raw chicken, pork and rabbit carry something live that hunger-poisons you; cook it through. A raw food's tooltip says *Raw*; whether something live is still in it you learn by the [bite](#reading-what-you-made).
@@ -60,7 +62,7 @@ To seal it, put it in a [Pressure Vessel](Pressure_Vessel.md) on a fire. The ves
 
 ## Freezing
 
-Food last held at or under 0 Tu is **Frozen solid** (the tooltip says so). It does not rot. It thaws about a minute after it has sat above 0 Tu. Eating it while it is frozen deals 1 cold damage. A [Refrigeration Unit](Refrigeration_Unit.md) with a [Condenser](Condenser.md) against it holds an [Ice Box](Ice_Box.md) or a [Cold Room](Cold_Room.md) at -18 Tu, cold enough to freeze food.
+Food at or under 0 Tu is **Frozen solid** (the tooltip says so). It does not rot. It thaws when its own temperature climbs back above 0 Tu: a piece taken out of a -18 Tu freezer passes 0 Tu after about a minute and reaches room temperature in a couple of minutes. Eating it while it is frozen deals 1 cold damage. A [Refrigeration Unit](Refrigeration_Unit.md) with a [Condenser](Condenser.md) against it holds an [Ice Box](Ice_Box.md) or a [Cold Room](Cold_Room.md) at -18 Tu, cold enough to freeze food.
 
 ## Lidded Pot
 
