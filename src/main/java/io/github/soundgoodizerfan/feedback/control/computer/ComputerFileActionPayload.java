@@ -42,12 +42,12 @@ public record ComputerFileActionPayload(BlockPos pos, int op, int index, int dri
                 return;
             ComputerBlockEntity computer = menu.getComputer();
             switch (payload.op()) {
-                case SAVE -> computer.saveToInternal(payload.drive(), player);
-                case COPY -> computer.writeFromInternal(payload.index(), payload.drive(), false, player);
-                case MOVE -> computer.writeFromInternal(payload.index(), payload.drive(), true, player);
-                case DELETE -> computer.deleteInternal(payload.index());
-                case RUN -> computer.runInternal(payload.index(), player);
-                case EDIT -> computer.editInternal(payload.index(), player);
+                case SAVE -> ComputerInternal.save(computer, payload.drive(), player);
+                case COPY -> ComputerInternal.writeOut(computer, payload.index(), payload.drive(), false, player);
+                case MOVE -> ComputerInternal.writeOut(computer, payload.index(), payload.drive(), true, player);
+                case DELETE -> ComputerInternal.delete(computer, payload.index());
+                case RUN -> ComputerInternal.run(computer, payload.index(), player);
+                case EDIT -> ComputerInternal.edit(computer, payload.index(), player);
                 default -> { }
             }
         });
