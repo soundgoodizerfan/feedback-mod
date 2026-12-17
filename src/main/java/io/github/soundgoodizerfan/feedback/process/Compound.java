@@ -20,10 +20,11 @@ import net.minecraft.resources.ResourceLocation;
  * @param ticksPerStrength how long a full-strength dose lasts, before fat and fibre stretch it.
  * @param crash           what follows when it ends, if the dose came on fast: the overrun of a buff.
  * @param taste           three figures (sweet, bitter, pungent) a potion's taste is averaged from (potions spec 7); empty is tasteless.
+ * @param name            the file name, which a food's {@code compounds} uses; the table adds it when it loads the file.
  * @param color           the class's colour ("#rrggbb" in data), for a plant family's key and a dud draught's tint; absent for none.
  */
 public record Compound(Optional<ResourceLocation> effect, int amplifier, int ticksPerStrength, Optional<Crash> crash,
-                       List<Float> taste, Optional<Integer> color) {
+                       List<Float> taste, Optional<Integer> color, String name) {
 
     /** A weak effect after a fast dose wears off. */
     public record Crash(ResourceLocation effect, int ticks) {
@@ -39,6 +40,7 @@ public record Compound(Optional<ResourceLocation> effect, int amplifier, int tic
             Codec.intRange(20, 36000).optionalFieldOf("ticks_per_strength", 600).forGetter(Compound::ticksPerStrength),
             Crash.CODEC.optionalFieldOf("crash").forGetter(Compound::crash),
             Codec.FLOAT.listOf(3, 3).optionalFieldOf("taste", List.of()).forGetter(Compound::taste),
-            Material.HEX.optionalFieldOf("color").forGetter(Compound::color)
+            Material.HEX.optionalFieldOf("color").forGetter(Compound::color),
+            Codec.STRING.fieldOf("name").forGetter(Compound::name)
     ).apply(instance, Compound::new));
 }

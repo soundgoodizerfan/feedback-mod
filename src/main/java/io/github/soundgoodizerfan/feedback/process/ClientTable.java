@@ -11,7 +11,6 @@ import java.util.List;
 public final class ClientTable<T> {
 
     public static final ClientTable<io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.Entry> RESEARCH = new ClientTable<>();
-    public static final ClientTable<io.github.soundgoodizerfan.feedback.worldgen.OreVein> ORE_VEINS = new ClientTable<>();
     public static final ClientTable<io.github.soundgoodizerfan.feedback.potion.PotionFeature.Effect> POTION_EFFECTS = new ClientTable<>();
 
 

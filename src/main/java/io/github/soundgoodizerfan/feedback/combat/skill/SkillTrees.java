@@ -21,16 +21,14 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 /**
  * Loads every {@link SkillTree} from {@code data/<ns>/skill_tree/*.json}. The loaded list is also what
- * the client holds after {@link SkillTreeSyncPayload} (the client needs it to predict a roll and to draw
+ * the client holds after the table sync (the client needs it to predict a roll and to draw
  * the screen); on a single-player world both sides share this JVM and the same data.
  */
-public class SkillTrees extends SimpleJsonResourceReloadListener {
+public class SkillTrees extends io.github.soundgoodizerfan.feedback.core.DataTable<SkillTree> {
 
-    public static final String DIRECTORY = "skill_tree";
 
     private static final SkillTrees INSTANCE = new SkillTrees();
 
-    private List<SkillTree> trees = List.of();
 
     /** What a node that unlocks a move is: the tree it sits in and the node, found by the move's id. */
     public record Unlocker(String tree, SkillTree.Node node) {
@@ -39,7 +37,7 @@ public class SkillTrees extends SimpleJsonResourceReloadListener {
     private Map<String, List<Unlocker>> byUnlock = Map.of();
 
     private SkillTrees() {
-        super(new GsonBuilder().create(), DIRECTORY);
+        super("skill_tree", SkillTree.CODEC, SkillTree.CODEC, "skill trees");
     }
 
     public static SkillTrees get() {
@@ -47,19 +45,22 @@ public class SkillTrees extends SimpleJsonResourceReloadListener {
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        List<SkillTree> loaded = new ArrayList<>();
-        json.forEach((id, element) -> SkillTree.CODEC.parse(JsonOps.INSTANCE, element)
-                .resultOrPartial(error -> Feedback.LOGGER.error("Bad skill tree {}: {}", id, error))
-                .ifPresent(loaded::add));
-        loaded.sort(Comparator.comparing(SkillTree::tree));
-        trees = List.copyOf(loaded);
-        index();
-        Feedback.LOGGER.info("Loaded {} skill trees", trees.size());
+    protected boolean mirrored() {
+        return true;
+    }
+
+    @Override
+    protected java.util.Comparator<SkillTree> order() {
+        return Comparator.comparing(SkillTree::tree);
+    }
+
+    @Override
+    protected void loaded(List<SkillTree> rows) {
+        index(rows);
         checkKeys();
     }
 
-    private void index() {
+    private void index(List<SkillTree> trees) {
         Map<String, List<Unlocker>> map = new java.util.HashMap<>();
         for (SkillTree t : trees)
             for (SkillTree.Node n : t.nodes())
@@ -88,15 +89,10 @@ public class SkillTrees extends SimpleJsonResourceReloadListener {
     }
 
     public List<SkillTree> trees() {
-        return trees;
-    }
-
-    public void set(List<SkillTree> incoming) {
-        trees = List.copyOf(incoming);
-        index();
+        return entries();
     }
 
     public Optional<SkillTree> find(String tree) {
-        return trees.stream().filter(t -> t.tree().equals(tree)).findFirst();
+        return entries().stream().filter(t -> t.tree().equals(tree)).findFirst();
     }
 }

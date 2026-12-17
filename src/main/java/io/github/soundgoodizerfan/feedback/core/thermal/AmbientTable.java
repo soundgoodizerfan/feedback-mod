@@ -51,15 +51,18 @@ import net.minecraft.world.level.Level;
  * <p>Synced to the client (see {@code AmbientSyncPayload}) because a tooltip reads a workpiece's
  * temperature there and its cooling floor is this figure; nothing on the client simulates with it.
  */
-public class AmbientTable extends SimpleJsonResourceReloadListener {
+public class AmbientTable extends io.github.soundgoodizerfan.feedback.core.DataTable<AmbientTable.Entry> {
 
-    public static final String DIRECTORY = "ambient_temperature";
+    /** One dimension's ambient figure, in Tu as a float (the unit rule: a held wrapper outlives its method). */
+    public record Entry(ResourceLocation dimension, float temperature) {
+        static final Codec<Entry> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.create(i -> i.group(
+                ResourceLocation.CODEC.fieldOf("dimension").forGetter(Entry::dimension),
+                Codec.floatRange(MIN_TU, MAX_TU).fieldOf("temperature").forGetter(Entry::temperature)).apply(i, Entry::new));
+    }
+
 
     /** Invented. Absolute zero and a furnace-room ceiling: a place may be anywhere between, and what counts as warm there follows it ({@link ThermalTuning#warmLine}). */
     public static final float MIN_TU = -273f, MAX_TU = 2000f;
-
-    private static final Codec<Float> ENTRY = Codec.floatRange(MIN_TU, MAX_TU)
-            .fieldOf("temperature").codec();
 
     private static final AmbientTable INSTANCE = new AmbientTable();
 
@@ -67,7 +70,7 @@ public class AmbientTable extends SimpleJsonResourceReloadListener {
     private Map<ResourceLocation, Float> byDimension = Map.of();
 
     private AmbientTable() {
-        super(new GsonBuilder().create(), DIRECTORY);
+        super("ambient_temperature", Entry.CODEC, Entry.CODEC, "ambient temperatures");
     }
 
     public static AmbientTable get() {
@@ -126,21 +129,21 @@ public class AmbientTable extends SimpleJsonResourceReloadListener {
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
+    protected boolean mirrored() {
+        return true;
+    }
+
+    @Override
+    protected com.google.gson.JsonElement prepare(ResourceLocation id, com.google.gson.JsonElement file) {
+        if (file.isJsonObject())
+            file.getAsJsonObject().addProperty("dimension", id.toString());
+        return file;
+    }
+
+    @Override
+    protected void loaded(java.util.List<Entry> rows) {
         Map<ResourceLocation, Float> loaded = new HashMap<>();
-        json.forEach((id, element) -> ENTRY.parse(JsonOps.INSTANCE, element)
-                .resultOrPartial(error -> Feedback.LOGGER.error("Bad ambient temperature {}: {}", id, error))
-                .ifPresent(tu -> loaded.put(id, tu)));
+        rows.forEach(e -> loaded.put(e.dimension(), e.temperature()));
         byDimension = Map.copyOf(loaded);
-        Feedback.LOGGER.info("Loaded {} ambient temperatures", byDimension.size());
-    }
-
-    public Map<ResourceLocation, Float> entries() {
-        return byDimension;
-    }
-
-    /** Client side of the sync. */
-    public void set(Map<ResourceLocation, Float> incoming) {
-        byDimension = Map.copyOf(incoming);
     }
 }
