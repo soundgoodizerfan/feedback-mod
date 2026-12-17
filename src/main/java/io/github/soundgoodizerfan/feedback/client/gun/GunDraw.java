@@ -81,7 +81,7 @@ final class GunDraw {
     }
 
     /** The grip both tools hold by, hung under the body at z 5.25 to 7.25 with a guard in front of it, in the receiver's material. */
-    private static void toolGrip(GunMesh m, GunView v, float bodyBottom) {
+    static void toolGrip(GunMesh m, GunView v, float bodyBottom) {
         m.part(v, "S");
         m.box(-0.625f, -4.25f, 5.25f, 0.625f, bodyBottom, 7.25f, Tile.PANEL);
         m.box(-0.375f, -2.75f, 3.25f, 0.375f, -2.5f, 5.25f, Tile.METAL);
@@ -124,56 +124,8 @@ final class GunDraw {
         float tankLen = v.len2(), tankR = v.r2(), outR = v.r();
         float zTip = -v.len();
         String frame = v.variant("S");
-        float py, zBase, zTankFront;
-        if (frame.equals("lance_frame")) {
-            py = 1.5f;
-            zBase = 0.5f;
-            zTankFront = zBase - tankLen;
-            m.part(v, "S");
-            m.box(-0.875f, -0.75f, 0.5f, 0.875f, 2.5f, 8f, Tile.PANEL); // the frame
-            toolGrip(m, v, -0.75f);
-            m.box(-0.5f, -0.5f, 8f, 0.5f, 2.25f, 13.5f, Tile.PANEL); // the stock
-            m.box(-0.625f, -1.25f, 13.5f, 0.625f, 2.75f, 14.25f, Tile.KNURL);
-            m.rod(0, py, 1.0f, zBase - 0.5f, zBase - 5.5f, Tile.VENT); // the heat shroud round the pipe's root
-            m.part(v, "T");
-            float ty = py - 0.5f - tankR - 0.0625f;
-            m.rod(0, ty, tankR, zTankFront, zBase, Tile.BRUSHED);
-            m.rod(0, ty, tankR - 0.25f, zTankFront - 0.25f, zTankFront, Tile.METAL);
-            m.rings(0, ty, tankR + 0.125f, zTankFront + 0.5f, zBase - 0.5f, 2, 0.5f, Tile.RIBBED);
-            m.box(-0.375f, ty - tankR - 0.25f, zBase - 2f, 0.375f, ty - tankR, zBase - 1f, Tile.KNURL); // the filler under
-        } else if (frame.equals("backpack_frame")) {
-            py = 0.25f;
-            zBase = -1f;
-            zTankFront = 9.5f;
-            m.part(v, "S");
-            m.box(-0.875f, -1.25f, -1f, 0.875f, 1.75f, 8f, Tile.PANEL);
-            toolGrip(m, v, -1.25f);
-            m.box(-1.75f, -1.25f, 9f, 1.75f, 3.25f, 9.5f, Tile.PANEL); // the back plate
-            m.box(-1.75f, 2.5f, 9.5f, -1.5f, 3.25f, 9.5f + tankLen, Tile.KNURL); // its straps
-            m.box(1.5f, 2.5f, 9.5f, 1.75f, 3.25f, 9.5f + tankLen, Tile.KNURL);
-            m.part(v, "T");
-            float ty = 1f;
-            m.rod(0, ty, tankR + 0.25f, 9.5f, 9.5f + tankLen, Tile.BRUSHED);
-            m.rod(0, ty, tankR, 9.5f + tankLen, 9.75f + tankLen, Tile.METAL);
-            m.rings(0, ty, tankR + 0.375f, 10f, 9f + tankLen, 2, 0.5f, Tile.RIBBED);
-            m.part(v, "V");
-            m.rod(0, py, 0.375f, 8f, 9.5f, Tile.KNURL); // the hose
-        } else {
-            py = 0.25f;
-            zBase = -1f;
-            float axis = 1.75f + tankR;
-            zTankFront = 7f - tankLen;
-            m.part(v, "S");
-            m.box(-0.875f, -1.25f, -1f, 0.875f, 1.75f, 8f, Tile.PANEL);
-            toolGrip(m, v, -1.25f);
-            m.box(-0.75f, 0.25f, 8f, 0.75f, 1.75f, 8.75f, Tile.KNURL); // the rear plate
-            m.part(v, "T");
-            m.rod(0, axis, tankR, zTankFront, 7f, Tile.BRUSHED);
-            m.rod(0, axis, tankR - 0.25f, zTankFront - 0.25f, zTankFront, Tile.METAL); // the domed ends
-            m.rod(0, axis, tankR - 0.25f, 7f, 7.25f, Tile.METAL);
-            m.rings(0, axis, tankR + 0.125f, zTankFront + 0.75f, 6.5f, 2, 0.5f, Tile.RIBBED); // the straps
-            m.rod(0, axis + tankR, 0.375f, 5.5f, 6.5f, Tile.KNURL); // the filler cap
-        }
+        java.util.Map<String, Float> body = GunSpec.draw(m, v, frame, "squirt_frame", java.util.Map.of("tankLen", tankLen, "tankR", tankR));
+        float py = body.get("py"), zBase = body.get("zBase"), zTankFront = body.get("zTankFront");
         m.part(v, "V");
         float zv = zTip + 3.5f; // the valve sits on the pipe behind the nozzle
         m.box(-0.375f, py, zv, 0.375f, py + 1.25f, zv + 1f, Tile.METAL);
@@ -708,39 +660,18 @@ final class GunDraw {
     /** The action's visible bits on a long gun: a bolt handle, a lever loop, a charging handle, a top lever. */
     private static void action(GunMesh m, GunView v, GunMotion.Parts p, float hw, float hi, float back) {
         m.part(v, v.has("A") ? "A" : "K");
-        switch (v.action()) {
-            case "bolt" -> {
-                // Lifts a quarter turn about the bore, then draws back.
-                m.push();
-                m.move(0, 0, p.boltBack() * 2.5f);
-                m.turnZ(-65f * p.boltLift(), 0, 0);
-                m.box(hw - 0.125f, -0.125f, back - 1.5f, hw + 1f, 0.125f, back - 1.25f, Tile.METAL);
-                m.box(hw + 0.75f, -0.25f, back - 1.625f, hw + 1.25f, 0.25f, back - 1.125f, Tile.KNURL);
-                m.pop();
-            }
-            case "lever" -> {
-                float z = back * 0.45f;
-                m.push();
-                m.turnX(45f * p.lever(), -1f, z);
-                m.box(-0.125f, -2.25f, z - 0.25f, 0.125f, -1f, z, Tile.METAL);
-                m.box(-0.125f, -2.5f, z - 0.25f, 0.125f, -2.25f, z + 3f, Tile.METAL);
-                m.box(-0.125f, -2.25f, z + 2.75f, 0.125f, -1.25f, z + 3f, Tile.METAL);
-                m.pop();
-            }
-            case "break" -> m.box(-0.125f, hi, back - 1f, 0.125f, hi + 0.125f, back + 0.25f, Tile.KNURL); // top lever
-            case "self_loading", "automatic" -> {
-                float travel = v.type() == GunLayout.Type.MACHINE_GUN ? 2.5f : 2f;
-                m.push();
-                m.move(0, 0, p.slide() * travel);
-                if (v.has("A") && v.type() != GunLayout.Type.MACHINE_GUN)
-                    m.box(-0.5f, hi, 0f, 0.5f, hi + 0.5f, back - 0.5f, Tile.METAL); // carrier cover
-                m.box(hw, 0f, back * 0.55f, hw + 0.5f, 0.25f, back * 0.55f + 0.5f, Tile.KNURL); // charging handle
-                m.box(hw, -0.25f, 0.75f, hw + 0.03125f, 0.5f, 2.75f, Tile.BRUSHED); // bolt face in the port
-                m.pop();
-            }
-            default -> {
-            }
-        }
+        java.util.Map<String, Float> env = new java.util.HashMap<>();
+        env.put("hw", hw);
+        env.put("hi", hi);
+        env.put("back", back);
+        env.put("machine", v.type() == GunLayout.Type.MACHINE_GUN ? 1f : 0f);
+        env.put("hasA", v.has("A") ? 1f : 0f);
+        env.put("boltBack", p.boltBack());
+        env.put("boltLift", p.boltLift());
+        env.put("lever", p.lever());
+        env.put("slide", p.slide());
+        // A bolt lifts a quarter turn about the bore then draws back; a lever swings its loop; a break action has its top lever; a self-loader's slide works.
+        GunSpec.draw(m, v, v.action(), null, env);
     }
 
     /** What feeds the gun below or beside the receiver: a box magazine, a fixed box, a belt and its can. */
