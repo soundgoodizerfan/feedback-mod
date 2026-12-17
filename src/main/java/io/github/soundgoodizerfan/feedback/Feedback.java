@@ -255,9 +255,6 @@ public class Feedback {
                         DeformationSyncPayload::handle)
                 .playToClient(RemovalSyncPayload.TYPE, RemovalSyncPayload.STREAM_CODEC,
                         RemovalSyncPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload::handle)
@@ -287,9 +284,6 @@ public class Feedback {
                         io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload::handle)
                 .playToClient(ThermalProcessSyncPayload.TYPE, ThermalProcessSyncPayload.STREAM_CODEC,
                         ThermalProcessSyncPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.GunOptionSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.GunOptionSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.GunOptionSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.AttunementSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.AttunementSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.AttunementSyncPayload::handle)
@@ -639,15 +633,12 @@ public class Feedback {
         send(event, new DeformationSyncPayload(DeformationTable.get().entries()));
         send(event, new RemovalSyncPayload(RemovalTable.get().entries()));
         send(event, new ThermalProcessSyncPayload(ThermalProcessTable.get().syncEntries()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.GunOptionSyncPayload(
-                io.github.soundgoodizerfan.feedback.weapon.GunOptions.get().options()));
         send(event, new io.github.soundgoodizerfan.feedback.net.CompoundSyncPayload(
                 io.github.soundgoodizerfan.feedback.process.CompoundTable.get().all()));
         send(event, new io.github.soundgoodizerfan.feedback.net.AttunementSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().raw()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().listings()));
         send(event, new io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().appSubjects()));
         send(event, new io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload(io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().entries()));

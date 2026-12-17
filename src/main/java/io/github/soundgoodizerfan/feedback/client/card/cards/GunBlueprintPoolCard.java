@@ -18,7 +18,7 @@ import net.minecraft.network.chat.Component;
  * The gun blueprints that turn up in chests, in a grid of slots, and (on their own cards) the early guns skeletons carry. A source chip says which, and
  * its hover says where to look. At most {@link #PER_CARD} to a card.
  */
-public record GunBlueprintPoolCard(List<GunBlueprintPool.Listing> entries, boolean skeletons) implements CardView {
+public record GunBlueprintPoolCard(List<GunBlueprintPool.Entry> entries, boolean skeletons) implements CardView {
 
     public static final int PER_CARD = 18, COLUMNS = 9;
     private static final int WIDTH = 168, HEIGHT = 54, GRID_Y = 14;
@@ -31,10 +31,10 @@ public record GunBlueprintPoolCard(List<GunBlueprintPool.Listing> entries, boole
     }
 
     /** Chest cards for every listing, then skeleton cards for the early ones, each at most {@link #PER_CARD} slots. */
-    public static List<GunBlueprintPoolCard> cards(List<GunBlueprintPool.Listing> listings) {
+    public static List<GunBlueprintPoolCard> cards(List<GunBlueprintPool.Entry> listings) {
         List<GunBlueprintPoolCard> out = new ArrayList<>();
         for (boolean skeletons : new boolean[] {false, true}) {
-            List<GunBlueprintPool.Listing> pool = listings.stream().filter(l -> !skeletons || l.early()).toList();
+            List<GunBlueprintPool.Entry> pool = listings.stream().filter(l -> !skeletons || l.early()).toList();
             for (int i = 0; i < pool.size(); i += PER_CARD)
                 out.add(new GunBlueprintPoolCard(pool.subList(i, Math.min(pool.size(), i + PER_CARD)), skeletons));
         }
