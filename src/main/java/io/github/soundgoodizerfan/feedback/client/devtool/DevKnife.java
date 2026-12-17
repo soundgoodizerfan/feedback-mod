@@ -24,6 +24,7 @@ final class DevKnife {
 
     static void give(ServerPlayer player) {
         var data = GearData.get();
+        // table-side-ok: runs for a ServerPlayer, on the server
         var materials = MaterialTable.get().materials();
         ResourceLocation id = Feedback.id("hafted_tool");
         var starter = ToolDesigns.starter(id, data, materials);
