@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -71,9 +73,9 @@ public final class ChargeKinds {
         for (ItemStack worn : GearKinds.worn(wearer))
             for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn))
                 if (a.kind().equals("capacitor"))
-                    n += a.level() * a.material().ampacity().orElse(0f);
+                    n += a.level() * a.material().get(MaterialFacets.AMPACITY).orElse(0f);
                 else if (a.kind().equals("shunt"))
-                    n -= a.level() * a.material().ampacity().orElse(1f);
+                    n -= a.level() * a.material().get(MaterialFacets.AMPACITY).orElse(1f);
         return Math.max(MIN_BAR, n);
     }
 

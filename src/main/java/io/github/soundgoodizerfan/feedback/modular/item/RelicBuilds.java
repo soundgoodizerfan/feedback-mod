@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -42,7 +44,7 @@ public final class RelicBuilds {
     private static final String RELIC_FORM = "ingot";
 
     public static Made make(ResourceLocation relicId, Material relic, GearData data, Map<ResourceLocation, Material> materials) {
-        Optional<Material.Build> authored = relic.relic().flatMap(Material.Relic::build);
+        Optional<Material.Build> authored = relic.get(MaterialFacets.RELIC).flatMap(Material.Relic::build);
         if (authored.isEmpty())
             return new Made(Optional.empty(), List.of());
         List<String> problems = new ArrayList<>();
@@ -53,7 +55,7 @@ public final class RelicBuilds {
             return new Made(Optional.empty(), List.of(at + "build type " + build.type() + " is not a modular type"));
         if (!BuiltInRegistries.ITEM.containsKey(build.type()))
             problems.add(at + "build type " + build.type() + " has no item");
-        String form = relic.relic().get().form();
+        String form = relic.get(MaterialFacets.RELIC).get().form();
         ResourceLocation relicPart = Feedback.id(form);
         if (!data.parts().containsKey(relicPart))
             problems.add(at + "relic form " + form + " is not a modular part");
@@ -172,12 +174,12 @@ public final class RelicBuilds {
         Map<ResourceLocation, Material> all = new java.util.TreeMap<>(materials);
         io.github.soundgoodizerfan.feedback.process.MaterialTable.skippedRelics().forEach(all::putIfAbsent);
         all.forEach((id, m) -> {
-            if (m.relic().isEmpty())
+            if (m.get(MaterialFacets.RELIC).isEmpty())
                 return;
             Made made = make(id, m, data, all);
             made.problems().forEach(p -> out.add(p));
             // A relic that accepts foreign items must be built: the item becomes exactly that, never a roll.
-            if (m.relic().get().build().isEmpty() && !m.accepts().isEmpty())
+            if (m.get(MaterialFacets.RELIC).get().build().isEmpty() && !m.get(MaterialFacets.ACCEPTS).isEmpty())
                 out.add("relic " + id + ": accepts items but has no build");
         });
         return out;
@@ -185,7 +187,7 @@ public final class RelicBuilds {
 
     /** The build a found item becomes when a relic accepts it, if that relic has an authored build that holds. */
     public static Optional<GearBuild> forItem(Material.Located located, GearData data, Map<ResourceLocation, Material> materials) {
-        if (located.material().relic().flatMap(Material.Relic::build).isEmpty())
+        if (located.material().get(MaterialFacets.RELIC).flatMap(Material.Relic::build).isEmpty())
             return Optional.empty();
         Made made = make(located.id(), located.material(), data, materials);
         made.problems().forEach(p -> Feedback.LOGGER.error("Modular types: {}", p));

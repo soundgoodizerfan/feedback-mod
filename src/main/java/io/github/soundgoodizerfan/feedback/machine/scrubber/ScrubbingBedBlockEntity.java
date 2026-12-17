@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.scrubber;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.compat.thaumaturge.ThaumaturgeFlux;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
@@ -51,7 +53,7 @@ public class ScrubbingBedBlockEntity extends BlockEntity {
     public static Material.Catalyst catalystOf(ItemStack stack) {
         if (stack.isEmpty())
             return null;
-        return Material.find(MaterialTable.get().materials(), stack.getItem()).flatMap(l -> l.material().catalyst()).orElse(null);
+        return Material.find(MaterialTable.get().materials(), stack.getItem()).flatMap(l -> l.material().get(MaterialFacets.CATALYST)).orElse(null);
     }
 
     public static boolean isBed(ItemStack stack) {

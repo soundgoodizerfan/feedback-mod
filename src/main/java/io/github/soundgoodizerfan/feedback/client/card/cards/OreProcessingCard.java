@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.card.cards;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -50,7 +52,7 @@ public record OreProcessingCard(ResourceLocation id, Material material) implemen
     }
 
     private static float share(Material m) {
-        return m.bears().values().stream().max(Float::compare).orElse(1f);
+        return m.get(MaterialFacets.BEARS).values().stream().max(Float::compare).orElse(1f);
     }
 
     /** The row that takes this ore's concentrate and does chemistry or smelting to it, if any. */

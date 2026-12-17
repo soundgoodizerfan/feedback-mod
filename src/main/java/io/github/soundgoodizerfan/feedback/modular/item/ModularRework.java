@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -86,7 +88,7 @@ public final class ModularRework {
         // A relic is not made of stock: its own list of repair items puts back an eighth of the life each.
         if (mode.mend && wearing != null) {
             Material wornMaterial = materials.get(wearing.material());
-            var relic = wornMaterial == null ? java.util.Optional.<Material.Relic>empty() : wornMaterial.relic();
+            var relic = wornMaterial == null ? java.util.Optional.<Material.Relic>empty() : wornMaterial.get(MaterialFacets.RELIC);
             if (relic.isPresent() && !relic.get().repair().isEmpty()) {
                 if (tool.getDamageValue() == 0 || !stock.stream().allMatch(o -> relic.get().repair().contains(BuiltInRegistries.ITEM.getKey(o.getItem()))))
                     return Optional.empty();

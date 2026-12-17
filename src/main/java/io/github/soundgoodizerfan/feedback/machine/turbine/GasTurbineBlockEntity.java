@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.turbine;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning;
@@ -53,7 +55,7 @@ public class GasTurbineBlockEntity extends RotationNode implements HeatedTanks {
 
     private static float flameOf(FluidStack stack) {
         Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(stack.getFluid());
-        return m == null || m.combustion().isEmpty() ? 0f : m.combustion().get().flameTemperature().map(t -> t.value()).orElse(0f);
+        return m == null || m.get(MaterialFacets.COMBUSTION).isEmpty() ? 0f : m.get(MaterialFacets.COMBUSTION).get().flameTemperature().map(t -> t.value()).orElse(0f);
     }
 
     public HeatedTank getFuel() {

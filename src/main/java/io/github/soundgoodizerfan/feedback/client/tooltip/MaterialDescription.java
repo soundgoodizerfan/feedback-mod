@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.tooltip;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+import io.github.soundgoodizerfan.feedback.compat.irons.IronsFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -32,14 +35,14 @@ public final class MaterialDescription {
         m.kind().ifPresent(k -> row(out, 0, "kind", lower(k)));
         if (!m.traits().isEmpty())
             row(out, 0, "traits", String.join(", ", m.traits().stream().map(MaterialDescription::lower).toList()));
-        m.perks().forEach((perk, level) -> out.add(new Row(0, Component.literal(lower(perk).replace('_', ' ')), String.valueOf(level),
+        m.get(MaterialFacets.PERKS).forEach((perk, level) -> out.add(new Row(0, Component.literal(lower(perk).replace('_', ' ')), String.valueOf(level),
                 Component.translatable("screen.feedback.probe.row.perk.tip"))));
         if (m.density().muPerMb() > 0)
             row(out, 0, "density", num(m.density().muPerMb()) + " Mu/mB");
         row(out, 0, "hardness", num(m.hardness().value()));
-        m.toxicity().ifPresent(v -> row(out, 0, "toxicity", num(v)));
-        m.corrosivity().filter(v -> v > 0f).ifPresent(v -> row(out, 0, "corrosivity", num(v)));
-        m.ph().ifPresent(v -> row(out, 0, "ph", num(v)));
+        m.get(MaterialFacets.TOXICITY).ifPresent(v -> row(out, 0, "toxicity", num(v)));
+        m.get(MaterialFacets.CORROSIVITY).filter(v -> v > 0f).ifPresent(v -> row(out, 0, "corrosivity", num(v)));
+        m.get(MaterialFacets.PH).ifPresent(v -> row(out, 0, "ph", num(v)));
         if (m.minTemperature().value() > 0)
             row(out, 0, "work_min", num(m.minTemperature().value()) + " Tu");
         if (m.maxTemperature().value() < Float.MAX_VALUE)
@@ -57,7 +60,7 @@ public final class MaterialDescription {
         t.specificHeat().ifPresent(v -> row(out, 1, "specific_heat", num(v.workPerMuPerTu()) + " Wu/Mu/Tu"));
         t.latentHeatFusion().ifPresent(v -> row(out, 1, "latent_fusion", num(v.workPerMu()) + " Wu/Mu"));
         t.latentHeatVaporisation().ifPresent(v -> row(out, 1, "latent_vaporisation", num(v.workPerMu()) + " Wu/Mu"));
-        m.combustion().ifPresent(c -> c.flameTemperature().ifPresent(f -> c.burnTicks().ifPresent(n ->
+        m.get(MaterialFacets.COMBUSTION).ifPresent(c -> c.flameTemperature().ifPresent(f -> c.burnTicks().ifPresent(n ->
                 row(out, 1, "flame", num(f.value()) + " Tu, " + n + " t"))));
 
         Material.Mechanical k = m.mechanical();
@@ -74,7 +77,7 @@ public final class MaterialDescription {
             row(out, 2, "additive_draft", num(add.draft()) + " mB");
         if (add.purify() > 0f)
             row(out, 2, "additive_purify", num(add.purify()));
-        m.conduit().ifPresent(v -> row(out, 2, v > 0f ? "conduit" : "conduit_resist", percent(Math.abs(v))));
+        m.get(IronsFacets.CONDUIT).ifPresent(v -> row(out, 2, v > 0f ? "conduit" : "conduit_resist", percent(Math.abs(v))));
         row(out, 2, "quench", Component.translatable(k.hardenable() ? "screen.feedback.probe.hardens" : "screen.feedback.probe.cools").getString());
 
         m.molten().viscosity().ifPresent(v -> row(out, 3, "viscosity", num(v) + "x water"));
@@ -93,7 +96,7 @@ public final class MaterialDescription {
             row(out, 4, "diamagnetism", percent(s.diamagnetism()) + " of bismuth");
         s.reflectivity().ifPresent(v -> row(out, 4, "reflectivity", percent(v)));
 
-        m.ampacity().ifPresent(v -> row(out, 5, "ampacity", num(v) + "x copper"));
+        m.get(MaterialFacets.AMPACITY).ifPresent(v -> row(out, 5, "ampacity", num(v) + "x copper"));
         m.electrical().drop().ifPresent(v -> row(out, 5, "drop", num(v * io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning.CABLE_LOSS_EU_PER_DROP) + " Eu"));
         m.electrical().electrodePotential().ifPresent(v -> row(out, 5, "electrode", Component.translatable(v > 0f ? "screen.feedback.probe.noble" : "screen.feedback.probe.base").getString()));
         m.electrical().insulation().ifPresent(b -> row(out, 5, "insulation", b.name()));
@@ -106,7 +109,7 @@ public final class MaterialDescription {
             row(out, 5, "oxygen", Component.translatable(p.oxygenBalance() > 0 ? "screen.feedback.probe.spare"
                     : p.oxygenBalance() < 0 ? "screen.feedback.probe.short" : "screen.feedback.probe.own").getString());
         });
-        if (!m.composition().isEmpty())
+        if (!m.get(MaterialFacets.COMPOSITION).isEmpty())
             row(out, 5, "alloy", String.join(", ", m.constituents(id).entrySet().stream()
                     .map(e -> percent(e.getValue()) + " " + e.getKey().getPath().replace('_', ' ')).toList()));
         if (!m.forms().isEmpty())

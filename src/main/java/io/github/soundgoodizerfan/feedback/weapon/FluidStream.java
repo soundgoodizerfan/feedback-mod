@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -85,15 +87,15 @@ public final class FluidStream {
     /** Whether {@code fluid} feeds a fire without being fuel: it carries oxygen (its {@code oxygen_fraction}) and burns itself not at all. */
     public static boolean oxidiser(FluidStack fluid) {
         Material m = material(fluid);
-        return m != null && m.combustion().map(c -> !isFuel(c) && c.oxygenFraction() > 0f).orElse(false);
+        return m != null && m.get(MaterialFacets.COMBUSTION).map(c -> !isFuel(c) && c.oxygenFraction() > 0f).orElse(false);
     }
 
     /** Whether {@code fluid} burns as it flows: it is a fuel and is at or over its flash point. */
     public static boolean burnable(FluidStack fluid) {
         Material m = material(fluid);
-        if (m == null || m.combustion().isEmpty() || !isFuel(m.combustion().get()))
+        if (m == null || m.get(MaterialFacets.COMBUSTION).isEmpty() || !isFuel(m.get(MaterialFacets.COMBUSTION).get()))
             return false;
-        return m.combustion().get().flashPoint().map(f -> FluidHeat.of(fluid).value() >= f.value()).orElse(true);
+        return m.get(MaterialFacets.COMBUSTION).get().flashPoint().map(f -> FluidHeat.of(fluid).value() >= f.value()).orElse(true);
     }
 
     /**
@@ -266,18 +268,18 @@ public final class FluidStream {
         static Figures of(Material m, float tu, float density, boolean water) {
             if (m == null)
                 return new Figures(tu, density, water, false, false, CasterTuning.IGNITE_SECONDS, 0f, 0f, 0f, 0f, 0f, 0f, false, 0);
-            Optional<Material.Combustion> c = m.combustion();
+            Optional<Material.Combustion> c = m.get(MaterialFacets.COMBUSTION);
             boolean gas = m.thermal().boilingPoint().map(b -> tu > b.value()).orElse(false);
             float burn = c.flatMap(Material.Combustion::burnTicks)
                     .map(t -> Math.max(CasterTuning.BURN_SECONDS_MIN, Math.min(CasterTuning.BURN_SECONDS_MAX, t / 20f))).orElse(CasterTuning.IGNITE_SECONDS);
             float flame = c.flatMap(Material.Combustion::flameTemperature).map(t -> t.value()).orElse(0f);
             float oxygen = c.map(Material.Combustion::oxygenFraction).orElse(0f);
-            float tox = m.toxicity().orElse(0f);
-            int fume = m.perks().getOrDefault(Material.Perk.TOXIC, 0);
+            float tox = m.get(MaterialFacets.TOXICITY).orElse(0f);
+            int fume = m.get(MaterialFacets.PERKS).getOrDefault(Material.Perk.TOXIC, 0);
             if (fume == 0 && tox >= CasterTuning.GAS_CLOUD_MIN_TOXICITY)
                 fume = Math.min(CasterTuning.GAS_CLOUD_MAX, Math.round(tox));
             return new Figures(tu, density, water, gas, c.map(FluidStream::isFuel).orElse(false), burn, flame, oxygen, m.molten().viscosity().orElse(0f), tox,
-                    m.corrosivity().orElse(0f), m.radioactivity().map(r -> r.value()).orElse(0f), m.traits().contains(Material.Trait.SPATIAL), fume);
+                    m.get(MaterialFacets.CORROSIVITY).orElse(0f), m.get(MaterialFacets.RADIOACTIVITY).map(r -> r.value()).orElse(0f), m.traits().contains(Material.Trait.SPATIAL), fume);
         }
     }
 

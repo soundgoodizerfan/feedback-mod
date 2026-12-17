@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -305,9 +307,9 @@ public final class AttunementField {
      * more than half of it.
      */
     public static boolean isNull(Material material, AttunementElement element, Map<ResourceLocation, Material> materials) {
-        if (material.nullElements().contains(element))
+        if (material.get(MaterialFacets.NULL_ELEMENTS).contains(element))
             return true;
-        Map<ResourceLocation, Float> composition = material.composition();
+        Map<ResourceLocation, Float> composition = material.get(MaterialFacets.COMPOSITION);
         if (composition.isEmpty())
             return false;
         float total = 0f;
@@ -317,7 +319,7 @@ public final class AttunementField {
         float nulled = 0f;
         for (Map.Entry<ResourceLocation, Float> e : composition.entrySet()) {
             Material part = materials.get(e.getKey());
-            if (part != null && part.nullElements().contains(element))
+            if (part != null && part.get(MaterialFacets.NULL_ELEMENTS).contains(element))
                 nulled += e.getValue() * scale;
         }
         return nulled > 0.5f;
@@ -338,9 +340,9 @@ public final class AttunementField {
     public static float lean(Material material, AttunementElement element, Map<ResourceLocation, Material> materials) {
         if (isNull(material, element, materials))
             return 0f;
-        Map<ResourceLocation, Float> composition = material.composition();
-        if (!material.attuningElements().containsKey(element)
-                && composition.keySet().stream().map(materials::get).anyMatch(m -> m != null && m.attuningElements().containsKey(element))) {
+        Map<ResourceLocation, Float> composition = material.get(MaterialFacets.COMPOSITION);
+        if (!material.get(MaterialFacets.ATTUNING_ELEMENTS).containsKey(element)
+                && composition.keySet().stream().map(materials::get).anyMatch(m -> m != null && m.get(MaterialFacets.ATTUNING_ELEMENTS).containsKey(element))) {
             float total = 0f;
             for (float share : composition.values())
                 total += share;
@@ -362,15 +364,15 @@ public final class AttunementField {
 
     /** {@link #lean} by the material's own file alone, no composition. */
     public static float ownLean(Material m, AttunementElement element) {
-        if (m.nullElements().contains(element))
+        if (m.get(MaterialFacets.NULL_ELEMENTS).contains(element))
             return 0f;
-        Integer stated = m.attuningElements().get(element);
+        Integer stated = m.get(MaterialFacets.ATTUNING_ELEMENTS).get(element);
         return stated != null ? stated / 100f : derived(m, element);
     }
 
     /** {@link #capacity} by the material's own file alone, no composition. */
     public static int own(Material m, AttunementElement element, boolean mirror) {
-        return m.nullElements().contains(element) ? 0 : side(ownLean(m, element), mirror);
+        return m.get(MaterialFacets.NULL_ELEMENTS).contains(element) ? 0 : side(ownLean(m, element), mirror);
     }
 
     /**
@@ -412,10 +414,10 @@ public final class AttunementField {
                             ratio(thermal.conductivity().map(Unit::raw), ModularTuning.ATTUNE_CARRY_THERMAL))
                     - (metal ? 0f : both(insulates(m), 1f - ratio(thermal.conductivity().map(Unit::raw), ModularTuning.ATTUNE_CARRY_THERMAL)));
             case ANIMA -> (living(m) ? ModularTuning.ATTUNE_PLAIN_LIFE * both(moisture(m), nourishment(m)) : 0f)
-                    - both(m.soul().orElse(0f), m.corrosionResistance().orElse(ModularTuning.ATTUNE_SOUL_KEPT));
+                    - both(m.get(MaterialFacets.SOUL).orElse(0f), m.corrosionResistance().orElse(ModularTuning.ATTUNE_SOUL_KEPT));
             case MOROS -> emits(m) ? -thelema(m)
                     : both(Math.max(m.corrosionResistance().map(r -> 1f - r).orElse(0f),
-                                    ratio(m.corrosivity(), ModularTuning.ATTUNE_MOROS_CORROSIVE)),
+                                    ratio(m.get(MaterialFacets.CORROSIVITY), ModularTuning.ATTUNE_MOROS_CORROSIVE)),
                             share(ModularTuning.ATTUNE_MOROS_WEIGHTLESS + m.density().raw() / ModularTuning.ATTUNE_MOROS_HEAVY))
                     - thelema(m);
         };
@@ -433,7 +435,7 @@ public final class AttunementField {
 
     /** How much of a fuel it is: its flame's heat, else a flat figure for what is only marked flammable. */
     private static float fuel(Material m) {
-        var flame = m.combustion().flatMap(c -> c.flameTemperature());
+        var flame = m.get(MaterialFacets.COMBUSTION).flatMap(c -> c.flameTemperature());
         if (flame.isPresent())
             return share(flame.get().raw() / ModularTuning.ATTUNE_EMBER_FLAME);
         return m.traits().contains(Material.Trait.FLAMMABLE) ? ModularTuning.ATTUNE_EMBER_MARKED : 0f;
@@ -441,7 +443,7 @@ public final class AttunementField {
 
     /** How readily it takes light: from its flash point where it has one, else from how fast its fire spreads. */
     private static float ease(Material m) {
-        var burn = m.combustion();
+        var burn = m.get(MaterialFacets.COMBUSTION);
         var flash = burn.flatMap(c -> c.flashPoint());
         if (flash.isPresent())
             return share(1f - flash.get().raw() / ModularTuning.ATTUNE_EMBER_FLASH);
@@ -470,7 +472,7 @@ public final class AttunementField {
     }
 
     private static float order(Material m) {
-        float order = m.structuralOrder().orElseGet(() -> m.kind().orElse(null) == Material.Kind.CRYSTAL
+        float order = m.get(MaterialFacets.STRUCTURAL_ORDER).orElseGet(() -> m.kind().orElse(null) == Material.Kind.CRYSTAL
                 ? ModularTuning.ATTUNE_DESMOS_CRYSTAL + ModularTuning.ATTUNE_DESMOS_HARD * share(m.hardness().raw() / ModularTuning.ATTUNE_DESMOS_HARDNESS)
                 : 0f);
         return Math.max(order, share(m.separation().magnetism()));
@@ -483,16 +485,16 @@ public final class AttunementField {
     }
 
     private static float moisture(Material m) {
-        return m.food().map(food -> food.moisture()).orElse(m.traits().contains(Material.Trait.WOODY) ? ModularTuning.ATTUNE_ANIMA_SAP : 0f);
+        return m.get(MaterialFacets.FOOD).map(food -> food.moisture()).orElse(m.traits().contains(Material.Trait.WOODY) ? ModularTuning.ATTUNE_ANIMA_SAP : 0f);
     }
 
     private static float nourishment(Material m) {
-        return m.food().map(food -> share(ModularTuning.ATTUNE_ANIMA_FOOD + food.fat() + food.fibre()))
+        return m.get(MaterialFacets.FOOD).map(food -> share(ModularTuning.ATTUNE_ANIMA_FOOD + food.fat() + food.fibre()))
                 .orElse(m.traits().contains(Material.Trait.WOODY) ? ModularTuning.ATTUNE_ANIMA_GRAIN : 0f);
     }
 
     private static boolean emits(Material m) {
-        return m.radioactivity().map(r -> r.raw() > 0f).orElse(false);
+        return m.get(MaterialFacets.RADIOACTIVITY).map(r -> r.raw() > 0f).orElse(false);
     }
 
     /** How far a material's own make weathers, on the experience level's scale: it corrodes and lets things in. What makes a store leak. */
@@ -504,22 +506,22 @@ public final class AttunementField {
     /** Magic's own stuff, 0 to 1: a crystal by how it bends light and how hard it is, an emitter by its dose rate and weight. */
     private static float thelema(Material m) {
         if (emits(m))
-            return both(ratio(m.radioactivity().map(Unit::raw), ModularTuning.ATTUNE_THELEMA_DOSE),
+            return both(ratio(m.get(MaterialFacets.RADIOACTIVITY).map(Unit::raw), ModularTuning.ATTUNE_THELEMA_DOSE),
                     share(ModularTuning.ATTUNE_THELEMA_WEIGHTLESS + m.density().raw() / ModularTuning.ATTUNE_THELEMA_HEAVY));
         if (m.kind().orElse(null) != Material.Kind.CRYSTAL)
             return 0f;
-        float refraction = m.refractiveIndex().orElse(ModularTuning.ATTUNE_THELEMA_CRYSTAL_INDEX);
+        float refraction = m.get(MaterialFacets.REFRACTIVE_INDEX).orElse(ModularTuning.ATTUNE_THELEMA_CRYSTAL_INDEX);
         return both(share((refraction - 1f) / ModularTuning.ATTUNE_THELEMA_INDEX_SPAN), share(m.hardness().raw() / ModularTuning.ATTUNE_DESMOS_HARDNESS));
     }
 
     /** How much mana a magic part of {@code m} holds: the file's figure, else the mean of every capacity of every element. */
     public static float manaCapacity(Material m, Map<ResourceLocation, Material> materials) {
-        return m.manaCapacity().orElseGet(() -> meanCapacity(m, materials));
+        return m.get(MaterialFacets.MANA_CAPACITY).orElseGet(() -> meanCapacity(m, materials));
     }
 
     /** How fast a magic part of {@code m} passes mana: the file's figure, else as {@link #manaCapacity}'s derivation. */
     public static float manaFlow(Material m, Map<ResourceLocation, Material> materials) {
-        return m.manaFlow().orElseGet(() -> meanCapacity(m, materials));
+        return m.get(MaterialFacets.MANA_FLOW).orElseGet(() -> meanCapacity(m, materials));
     }
 
     /** How strongly a material leans at all, on the mana figures' scale: from the mean distance from the middle over every pair, a null one counting as none. */

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.jei;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard;
 import io.github.soundgoodizerfan.feedback.client.card.cards.ResearchCard;
 import io.github.soundgoodizerfan.feedback.client.card.cards.BrewingIngredientCard;
@@ -317,7 +319,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.RESEARCH_TABLE_ITEM.get(), "research_table");
         for (var form : io.github.soundgoodizerfan.feedback.registry.FormItems.all()) {
             var made = io.github.soundgoodizerfan.feedback.registry.FormItems.materials().get(form.material());
-            if (made != null && made.food().isPresent())
+            if (made != null && made.get(MaterialFacets.FOOD).isPresent())
                 registration.addIngredientInfo(form.item().get(), Component.translatable("feedback.jei.info.food_form"));
             if (io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.isFastenerForm(form.form()))
                 registration.addIngredientInfo(form.item().get(), Component.translatable("feedback.jei.info.fastener"));

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.registry;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -133,9 +135,9 @@ public final class FormItems {
                     DeferredBlock<FormBlock> block = blocks.register(path, () -> form.equals("pipe")
                             ? new io.github.soundgoodizerfan.feedback.machine.pipe.PipeBlock(id)
                             : form.equals("block") && material.kind().filter(k -> k == io.github.soundgoodizerfan.feedback.process.Material.Kind.GLASS).isPresent()
-                            ? (material.radioactivity().isPresent() ? new io.github.soundgoodizerfan.feedback.machine.glow.GlowGlassBlock(id, form)
+                            ? (material.get(MaterialFacets.RADIOACTIVITY).isPresent() ? new io.github.soundgoodizerfan.feedback.machine.glow.GlowGlassBlock(id, form)
                                     : new io.github.soundgoodizerfan.feedback.machine.glow.GlassBlock(id, form))
-                            : new FormBlock(id, form, material.food().isPresent()));
+                            : new FormBlock(id, form, material.get(MaterialFacets.FOOD).isPresent()));
                     DeferredItem<BlockItem> item = items.register(path,
                             () -> new FormBlock.FormBlockItem(block.get(), proof(edible(new Item.Properties(), material, form), material)));
                     ALL.add(new Generated(id, form, item, block));
@@ -164,7 +166,7 @@ public final class FormItems {
     }
 
     private static Item.Properties edible(Item.Properties props, Material material, String form) {
-        ResourceLocation raw = material.food().isPresent() ? material.forms().get("raw") : null;
+        ResourceLocation raw = material.get(MaterialFacets.FOOD).isPresent() ? material.forms().get("raw") : null;
         FoodProperties base = raw == null ? null : BuiltInRegistries.ITEM.getOptional(raw).map(i -> i.components().get(DataComponents.FOOD)).orElse(null);
         if (base == null)
             return props;

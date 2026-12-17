@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -211,7 +213,7 @@ public final class ModularTraits {
             io.github.soundgoodizerfan.feedback.process.Material m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(GearBake.main(part, GearData.known()));
             if (m == null)
                 continue;
-            for (io.github.soundgoodizerfan.feedback.process.Material.Perk perk : m.perks().keySet())
+            for (io.github.soundgoodizerfan.feedback.process.Material.Perk perk : m.get(MaterialFacets.PERKS).keySet())
                 if (perk.isTrait() && out.stream().noneMatch(o -> o.id().equals(perk.getSerializedName())))
                     out.add(new Active(perk.getSerializedName(), REGISTRY.get(perk.getSerializedName()), new ModularTrait.Params(Map.of())));
         }

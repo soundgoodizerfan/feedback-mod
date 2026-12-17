@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon.spell;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
@@ -28,7 +30,7 @@ public record SpellSide(AttunementElement element, boolean mirror, Source source
         int held = AttunementField.capacity(material, element, mirror, materials);
         if (source == Source.ANY)
             return held;
-        boolean emits = material.radioactivity().map(r -> r.raw() > 0f).orElse(false);
+        boolean emits = material.get(MaterialFacets.RADIOACTIVITY).map(r -> r.raw() > 0f).orElse(false);
         int floor = Math.min(held, ModularTuning.ATTUNE_DERIVED_MIN);
         if (source == Source.EMITTED)
             return emits ? held : floor;
