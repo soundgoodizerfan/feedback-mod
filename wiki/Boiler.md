@@ -43,7 +43,7 @@ A [Hoop](Hoop.md) can be shrunk onto the boiler before it is placed. Bands whose
 2. **Fill it with water**: right-click it with a Water Bucket, or feed it with a [Pump](Pump.md). At scale 1 it holds 4000 mB of water and 4000 mB of steam.
 3. Once it reaches **120 Tu**, it starts turning water into steam.
 
-Water that is already hot, such as condensate returned from a [Condenser](Condenser.md), needs less heat to boil than cold water: cold feed costs about a sixth more over its climb to 100 Tu.
+Water that is already hot, such as condensate returned from a [Condenser](Condenser.md), needs less heat to boil than cold water: cold feed costs about a sixth more over its climb to 100 Tu, and a large cold feed pulls the boiler's temperature down.
 
 A boiler starts boiling well below a red glow, far cooler than metalwork needs, so a modest fire runs it.
 

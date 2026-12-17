@@ -51,7 +51,11 @@ A [Firebox](Firebox.md), [Fluid Burner](Fluid_Burner.md), [Heating Coil](Heating
 How fast something heats up and cools down depends on how heavy it is. A vessel's weight is its walls **plus what it holds**: a full crucible heats slower than an empty one, and metal (heavy, but easy to warm) and water (slow to warm) weigh in by how much heat they soak up per Mu ([specific heat](Materials.md#heat-and-other-figures)).
 
 - A **light** vessel (a two-slot crucible with a thin wall) moves fast: it closes most of the gap to its fire in about **2 seconds**. It responds quickly, but it's twitchy and overshoots.
-- A **heavy** vessel (a many-slot crucible with a thick wall) takes about **20 seconds** for the same. It's hard to get going and hard to stop, but it holds a temperature almost by itself. A [Refractory Lining](Refractory_Lining.md) doubles a light crucible's sluggishness.
+- A **heavy** vessel (a many-slot crucible with a thick wall) takes about **20 seconds** for the same. It's hard to get going and hard to stop, but it holds a temperature almost by itself. A [Refractory Lining](Refractory_Lining.md) doubles a light crucible's sluggishness. Heavy pieces in a crucible take longer to heat.
+
+Cookware has heat mass too: a [Skillet](Skillet.md), [Stockpot](Stockpot.md), [Pressure Vessel](Pressure_Vessel.md), [Brewing Stand](Brewing_Stand.md), [Ice Box](Ice_Box.md), [Casting Basin](Casting.md#casting-basin) and [Induction Coil](Induction.md#induction-coil) heat by the mass of their material and how well it conducts. A copper pan heats faster than an iron one and a stone one slower. Cookware settles a little under the fire's temperature. The [Thermometer](Instruments.md#thermometer), [Pyrometer](Optics.md#pyrometer) and thermal vision read it.
+
+Melting and boiling take heat out of the vessel by its real mass. Boilers, condensers, reboilers and reactors are cooled by what is in them: a large cold feed pulls the temperature down.
 
 Some processes care how **fast** the temperature is changing as well as what it is (JEI shows this as *Max rate*). Steel allows 5 Tu a tick. A light crucible on a full blown fire is still climbing at about 9 Tu a tick inside steel's band, so it cannot make steel at full blast; a heavy one climbs at under 1 Tu a tick.
 
@@ -147,7 +151,13 @@ A hot enough crucible, furnace or casting basin that holds metal gives off real 
 
 ## Room temperature
 
-Everything cools toward the room's temperature: **20 Tu** in the Overworld, **40 Tu** in the Nether. A vessel loses heat to the room through the air, so thin air slows its cooling and in a vacuum it keeps all its heat; a [Radiator Panel](Radiator_Panel.md) sheds it. With Serene Seasons installed the Overworld's room follows the season ([Serene Seasons](Mod_Serene_Seasons.md)). With Legendary Survival Overhaul installed the room also sets the player's body temperature ([Legendary Survival Overhaul](Mod_Legendary_Survival_Overhaul.md)).
+Everything cools toward the temperature of the place it is in: **20 Tu** in the Overworld, **40 Tu** in the Nether, **90 Tu** on the acid cloud world and **-150 Tu** on the frozen moon. In the Overworld the biome shifts it (a snowy plain is colder, a desert warmer) and, with the season, so does the time of year. A walled room held by a [Refrigeration Unit](Refrigeration_Unit.md) (a [Cold Room](Cold_Room.md)) has the temperature the unit holds, and everything inside settles to it.
+
+A workpiece counts as hot when it reads more than 40 Tu over its room, so an ingot in a 90 Tu room is hot only above 130 Tu.
+
+Country below **5 Tu** is **freezing**: snowy biomes, winter and the frozen moon, but not taiga. Crops, a [bed's](Bed.md) warmth and the cold on a [suit](Exosuit.md) follow the temperature of the place.
+
+A vessel loses heat to the room through the air, so thin air slows its cooling and in a vacuum it keeps all its heat; a [Radiator Panel](Radiator_Panel.md) sheds it. With Serene Seasons installed the season shift follows that mod ([Serene Seasons](Mod_Serene_Seasons.md)). With Legendary Survival Overhaul installed the room also sets the player's body temperature ([Legendary Survival Overhaul](Mod_Legendary_Survival_Overhaul.md)).
 
 ## Processes
 
