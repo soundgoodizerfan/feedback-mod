@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.machine.firebox;
 import io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule;
 import io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure;
 import io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks;
-import io.github.soundgoodizerfan.feedback.core.multiblock.Part;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Joinable;
 import io.github.soundgoodizerfan.feedback.core.multiblock.Structure;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 
@@ -64,7 +64,7 @@ import java.util.Optional;
  * which is a fact about a furnace and carries no temperature. An item whose material has no
  * combustion figures will not light.
  */
-public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown, Part {
+public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown, Joinable {
 
     private ItemStack fuel = ItemStack.EMPTY;
     /** A piece set in the flame to heat (taken in and out with the hand or tongs), never burnt. */
@@ -142,16 +142,11 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
     private java.util.List<FireboxBlockEntity> hearth() {
         var found = new java.util.ArrayList<FireboxBlockEntity>();
         found.add(this);
-        if (structure != null)
-            for (Part p : structure.members())
+        if (structure instanceof JoinedStructure j)
+            for (Joinable p : j.cells())
                 if (p != this && p instanceof FireboxBlockEntity box)
                     found.add(box);
         return found;
-    }
-
-    @Override
-    public String role() {
-        return "firebox";
     }
 
     @Override

@@ -3,6 +3,11 @@
 package io.github.soundgoodizerfan.feedback.machine.cell;
 
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricRules;
+import io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule;
+import io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Joinable;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Structure;
 
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 
@@ -38,7 +43,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * voltage. An ingot of the anode metal used on the block restores part of it, so the running cost is
  * a real item. The remaining anode travels with the mined block.
  */
-public class GalvanicCellBlockEntity extends ElectricNode implements io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
+public class GalvanicCellBlockEntity extends ElectricNode implements Joinable, io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
 
     @Override
     public FigureStore figures() {
@@ -55,10 +60,10 @@ public class GalvanicCellBlockEntity extends ElectricNode implements io.github.s
         return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
-    private int figuresGeneration = -1;
-    private boolean paired;
-    private VoltageBand pairBand = VoltageBand.LV;
     private float anode = 1f;
+    /** The nobility gap of the pair as built, from the baked design, or of the block's own pair when none was baked; cached against the material generation. */
+    private int figuresGeneration = -1;
+    private float gap;
 
     private final FigureStore figures = new FigureStore();
 
@@ -66,6 +71,135 @@ public class GalvanicCellBlockEntity extends ElectricNode implements io.github.s
         super(FBlockEntities.GALVANIC_CELL.get(), pos, state);
     }
 
+    // --- joined: a bank of cells ------------------------------------------------------------
+
+    private static final JoinRule JOIN = JoinRule.all(ElectricMachineTuning.GALVANIC_MAX_CELLS, JoinedStructure::new);
+    private Structure structure;
+
+    @Override
+    public JoinRule join() {
+        return JOIN;
+    }
+
+    @Override
+    public Structure structure() {
+        return structure;
+    }
+
+    @Override
+    public void setStructure(Structure structure) {
+        if (this.structure != structure) {
+            this.structure = structure;
+            bankAt = -1L;
+            // The run re-reads who the source is: the first cell of a bank is the bank's one source.
+            if (level != null && !level.isClientSide)
+                io.github.soundgoodizerfan.feedback.core.electric.ElectricPropagator.rebuildFrom(level, worldPosition);
+        }
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        Multiblocks.load(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        Multiblocks.remove(this);
+        super.setRemoved();
+    }
+
+    private JoinedStructure joined() {
+        return structure instanceof JoinedStructure j && !j.cells().isEmpty() ? j : null;
+    }
+
+    /** Whether this cell is the one the bank answers through, the first of it (a lone cell is its own). */
+    private boolean leads() {
+        JoinedStructure j = joined();
+        return j == null || j.leads(this);
+    }
+
+    private java.util.List<GalvanicCellBlockEntity> cells() {
+        JoinedStructure j = joined();
+        if (j == null)
+            return java.util.List.of(this);
+        var out = new java.util.ArrayList<GalvanicCellBlockEntity>();
+        for (Joinable c : j.cells())
+            if (c instanceof GalvanicCellBlockEntity b)
+                out.add(b);
+        return out;
+    }
+
+    public boolean reversed() {
+        return getBlockState().hasProperty(GalvanicCellBlock.REVERSED) && getBlockState().getValue(GalvanicCellBlock.REVERSED);
+    }
+
+    /** This cell's own electrode gap (0 when it holds nothing: unpaired, same metal, or its anode spent). */
+    private float ownGap() {
+        if (figuresGeneration != MaterialTable.generation()) {
+            figuresGeneration = MaterialTable.generation();
+            gap = figures.get("Gap", -1f);
+            if (gap < 0f) {
+                gap = 0f;
+                if (getBlockState().getBlock() instanceof GalvanicCellBlock block) {
+                    var materials = MaterialTable.get().materials();
+                    Material anode = materials.get(block.anode());
+                    Material cathode = materials.get(block.cathode());
+                    if (anode != null && cathode != null
+                            && anode.electrical().electrodePotential().isPresent()
+                            && cathode.electrical().electrodePotential().isPresent())
+                        gap = Math.abs(cathode.electrical().electrodePotential().get() - anode.electrical().electrodePotential().get());
+                }
+            }
+        }
+        return anode <= 0f ? 0f : gap;
+    }
+
+    /** A stack (one column of the bank, bottom to top): its summed signed gap, and the current its weakest cell passes. A reversed cell subtracts. */
+    private record Column(java.util.List<GalvanicCellBlockEntity> cells, float gap, float amps) {
+        boolean live() {
+            return gap > 0f && amps > 0f;
+        }
+    }
+
+    private long bankAt = -1L;
+    private java.util.List<Column> bank = java.util.List.of();
+
+    /** The bank's columns, read once a tick: every vertical stack is one series string, and the strings stand in parallel. */
+    private java.util.List<Column> columns() {
+        long now = level == null ? 0L : level.getGameTime();
+        if (bankAt == now)
+            return bank;
+        bankAt = now;
+        var byColumn = new java.util.TreeMap<Long, java.util.List<GalvanicCellBlockEntity>>();
+        for (GalvanicCellBlockEntity c : cells())
+            byColumn.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(c.worldPosition.getX(), c.worldPosition.getZ()), k -> new java.util.ArrayList<>()).add(c);
+        var out = new java.util.ArrayList<Column>();
+        for (var stack : byColumn.values()) {
+            float sum = 0f, amps = Float.MAX_VALUE;
+            for (GalvanicCellBlockEntity c : stack) {
+                sum += c.reversed() ? -c.ownGap() : c.ownGap();
+                amps = Math.min(amps, c.anode <= 0f ? 0f : c.figures.get("Supply", ElectricMachineTuning.GALVANIC_CELL_AMPS));
+            }
+            out.add(new Column(stack, sum, amps));
+        }
+        bank = out;
+        return out;
+    }
+
+    /** The bank's voltage: the mean of its live strings. Mismatched strings are not refused, they drain the stronger into the weaker ({@link #tickServer}). */
+    private float bankGap() {
+        float sum = 0f;
+        int n = 0;
+        for (Column c : columns())
+            if (c.live()) {
+                sum += c.gap();
+                n++;
+            }
+        return n == 0 ? 0f : sum / n;
+    }
+
+    /** The one source a bank is to the electric network: this cell if it is the first, else nothing. */
     @Override
     public Role role() {
         return Role.SOURCE;
@@ -73,35 +207,52 @@ public class GalvanicCellBlockEntity extends ElectricNode implements io.github.s
 
     @Override
     public VoltageBand sourceBand() {
-        if (figuresGeneration != MaterialTable.generation()) {
-            figuresGeneration = MaterialTable.generation();
-            paired = false;
-            if (getBlockState().getBlock() instanceof GalvanicCellBlock block) {
-                var materials = MaterialTable.get().materials();
-                Material anode = materials.get(block.anode());
-                Material cathode = materials.get(block.cathode());
-                if (anode != null && cathode != null
-                        && anode.electrical().electrodePotential().isPresent()
-                        && cathode.electrical().electrodePotential().isPresent()) {
-                    // The nobility gap is read as a step: close pair LV, wide pair MV; each cells-per-band in series raises one more.
-                    float gap = Math.abs(cathode.electrical().electrodePotential().get() - anode.electrical().electrodePotential().get());
-                    paired = gap > 0f;
-                    int step = (gap >= ElectricMachineTuning.GALVANIC_WIDE_GAP ? 1 : 0)
-                            + (block.series() - 1) / ElectricMachineTuning.GALVANIC_CELLS_PER_BAND;
-                    pairBand = VoltageBand.values()[Math.min(VoltageBand.values().length - 1, step + VoltageBand.LV.ordinal())];
-                }
-            }
-        }
-        return anode <= 0f || !paired ? null : pairBand;
+        return leads() ? ElectricMachineTuning.galvanicBand(bankGap()) : null;
+    }
+
+    /** The band a lone cell of this one's pair would be: what its packet is when its anode wears. */
+    private VoltageBand ownBand() {
+        VoltageBand b = ElectricMachineTuning.galvanicBand(gap);
+        return b == null ? VoltageBand.LV : b;
     }
 
     @Override
     public void onResolved(VoltageBand band, float eu, float amps, float wanted, boolean blocked) {
         super.onResolved(band, eu, amps, wanted, blocked);
-        if (amps > 0f && anode > 0f) {
-            anode = Math.max(0f, anode - amps * eu / figures.get("AnodeEu", ElectricMachineTuning.GALVANIC_ANODE_EU));
+        if (!leads() || amps <= 0f)
+            return;
+        // The current splits over the live strings by what each can pass; every cell in a string carries all of that string's current, a reversed one included (its anode still wears).
+        float total = 0f;
+        for (Column c : columns())
+            if (c.live())
+                total += c.amps();
+        if (total <= 0f)
+            return;
+        for (Column c : columns())
+            if (c.live())
+                for (GalvanicCellBlockEntity cell : c.cells())
+                    cell.wear(amps * c.amps() / total * ElectricRules.packetEu(cell.ownBand()) / cell.figures.get("AnodeEu", ElectricMachineTuning.GALVANIC_ANODE_EU));
+    }
+
+    private void wear(float share) {
+        if (share > 0f && anode > 0f) {
+            anode = Math.max(0f, anode - share);
             setChanged();
         }
+    }
+
+    /** Mismatched strings in a bank run a current between them with no load: each string over the bank's mean wears its anodes in proportion to how far over. */
+    public void tickServer() {
+        if (level == null || level.getGameTime() % 20 != 0 || !leads() || joined() == null)
+            return;
+        float mean = bankGap();
+        var cols = columns();
+        if (cols.stream().filter(Column::live).count() < 2)
+            return;
+        for (Column c : cols)
+            if (c.live() && c.gap() > mean + 1e-4f)
+                for (GalvanicCellBlockEntity cell : c.cells())
+                    cell.wear((c.gap() - mean) * ElectricMachineTuning.GALVANIC_CIRCULATION_PER_TICK * 20f);
     }
 
     /** How much of the anode is left, 0 to 1. */
@@ -120,7 +271,13 @@ public class GalvanicCellBlockEntity extends ElectricNode implements io.github.s
 
     @Override
     public float sourceAmps() {
-        return figures.get("Supply", ElectricMachineTuning.GALVANIC_CELL_AMPS);
+        if (!leads())
+            return 0f;
+        float sum = 0f;
+        for (Column c : columns())
+            if (c.live())
+                sum += c.amps();
+        return sum;
     }
 
     @Override

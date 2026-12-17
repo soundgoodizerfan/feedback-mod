@@ -3,6 +3,12 @@
 package io.github.soundgoodizerfan.feedback.machine.boiler;
 
 import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule;
+import io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Pooled;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Structure;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Joinable;
 import io.github.soundgoodizerfan.feedback.core.fluid.FluidTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
@@ -64,7 +70,7 @@ import io.github.soundgoodizerfan.feedback.process.ThermalProcessTable;
  * {@link FTuning#BOILER_RELIEF_PU}, below the seep line, so it never reaches the danger line; the
  * price is the steam and a scald. Unfitted, the seams are the only relief.
  */
-public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselCore implements io.github.soundgoodizerfan.feedback.core.thermal.HeatedTanks, io.github.soundgoodizerfan.feedback.core.hazard.PressureHolder, io.github.soundgoodizerfan.feedback.machine.Reachable, io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
+public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselCore implements Pooled, io.github.soundgoodizerfan.feedback.core.thermal.HeatedTanks, io.github.soundgoodizerfan.feedback.core.hazard.PressureHolder, io.github.soundgoodizerfan.feedback.machine.Reachable, io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
 
     /** Away-time bookkeeping: see {@link Catchup}. */
     private final Catchup offline = new Catchup();
@@ -80,13 +86,6 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
         super.applyImplicitComponents(input);
         figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.BUILD.get()), input.get(FModular.FIGURES.get()));
         hoop.set(input.get(FDataComponents.SHRINK_FIT.get()), input.get(FDataComponents.HEAT_CYCLE.get()));
-        resize();
-    }
-
-    /** The tanks are as big as the design's scale says, once the design is known (placing, loading). */
-    private void resize() {
-        tank.setCapacity(VesselTuning.BOILER_WATER_TANK_MB * scale());
-        steamTank.setCapacity(VesselTuning.BOILER_STEAM_TANK_MB * scale());
     }
 
     @Override
@@ -102,8 +101,23 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     }
 
     /** How sound the shell is, 1 as built: it wears above its danger line, and a worn shell's lines are lower ({@code MachineKinds#vessel}). */
-    private float shellCondition() {
+    private float ownCondition() {
         return figures.get("Condition", 1f);
+    }
+
+    /** The joined vessel is as sound as its worst member. */
+    private float shellCondition() {
+        float worst = 1f;
+        for (BoilerBlockEntity m : members())
+            worst = Math.min(worst, m.ownCondition());
+        return worst;
+    }
+
+    /** Wear is a change in the weakest member's condition, shared by every block of the vessel. */
+    private void setCondition(float to) {
+        float by = to - shellCondition();
+        for (BoilerBlockEntity m : members())
+            m.figures.put("Condition", Math.max(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.BOND_CONDITION_FLOOR, Math.min(1f, m.ownCondition() + by)));
     }
 
     @Override
@@ -111,12 +125,27 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
         return Reach.pressure(dangerPu());
     }
 
+    /** The vessel bursts as one, at the line of its weakest member (a thinner shell or a different metal sets it). */
     private float dangerPu() {
-        return figures.get("Danger", FluidTuning.PRESSURE_VESSEL_DANGER_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition()) * hoop.lines(figures.design(), temperature);
+        float weakest = Float.MAX_VALUE;
+        for (BoilerBlockEntity m : members())
+            weakest = Math.min(weakest, m.ownDangerPu());
+        return weakest;
     }
 
     private float criticalPu() {
-        return figures.get("Critical", FluidTuning.PRESSURE_VESSEL_CRITICAL_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition()) * hoop.lines(figures.design(), temperature);
+        float weakest = Float.MAX_VALUE;
+        for (BoilerBlockEntity m : members())
+            weakest = Math.min(weakest, m.ownCriticalPu());
+        return weakest;
+    }
+
+    private float ownDangerPu() {
+        return figures.get("Danger", FluidTuning.PRESSURE_VESSEL_DANGER_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(ownCondition()) * hoop.lines(figures.design(), temperature);
+    }
+
+    private float ownCriticalPu() {
+        return figures.get("Critical", FluidTuning.PRESSURE_VESSEL_CRITICAL_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(ownCondition()) * hoop.lines(figures.design(), temperature);
     }
 
     /** The shell's danger line over the fixed one: a stronger shell lifts the pressure its valve and seams are set at with it. */
@@ -128,9 +157,89 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
         super(FBlockEntities.BOILER.get(), pos, state);
     }
 
-    /** How many plain boilers this one is, read off the stored design: mass, steam a tick, tanks and the fire it stands on all scale with it. */
-    private int scale() {
-        return Math.max(1, Math.round(figures.get("Scale", 1f)));
+    // --- joined ----------------------------------------------------------------------------
+
+    private static final JoinRule JOIN = JoinRule.all(VesselTuning.JOINED_MAX_BLOCKS, JoinedStructure::new);
+    private Structure structure;
+
+    @Override
+    public JoinRule join() {
+        return JOIN;
+    }
+
+    @Override
+    public Structure structure() {
+        return structure;
+    }
+
+    @Override
+    public void setStructure(Structure structure) {
+        this.structure = structure;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        Multiblocks.load(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        Multiblocks.remove(this);
+        super.setRemoved();
+    }
+
+    private JoinedStructure joined() {
+        return structure instanceof JoinedStructure j && !j.cells().isEmpty() ? j : null;
+    }
+
+    /** The boiler that runs the joined vessel (the first block of it), this one when alone. */
+    private BoilerBlockEntity lead() {
+        JoinedStructure j = joined();
+        return j != null && j.leader() instanceof BoilerBlockEntity b ? b : this;
+    }
+
+    /** How many blocks the vessel is: its water and steam space and its mass. */
+    private int size() {
+        JoinedStructure j = joined();
+        return j == null ? 1 : j.size();
+    }
+
+    /** Blocks in the bottom layer, the heated area: wide and flat boils fast, tall and narrow holds more steam. */
+    private int footprint() {
+        JoinedStructure j = joined();
+        return j == null ? 1 : j.footprint();
+    }
+
+    private java.util.List<BoilerBlockEntity> members() {
+        JoinedStructure j = joined();
+        if (j == null)
+            return java.util.List.of(this);
+        var out = new ArrayList<BoilerBlockEntity>();
+        for (Joinable p : j.cells())
+            if (p instanceof BoilerBlockEntity b)
+                out.add(b);
+        return out;
+    }
+
+    @Override
+    public java.util.List<? extends net.neoforged.neoforge.fluids.capability.templates.FluidTank> pooledTanks() {
+        return java.util.List.of(tank, steamTank);
+    }
+
+    @Override
+    public int baseCapacity(int tank) {
+        return tank == 0 ? VesselTuning.BOILER_WATER_TANK_MB : VesselTuning.BOILER_STEAM_TANK_MB;
+    }
+
+    @Override
+    public float pooledTemperature() {
+        return temperature;
+    }
+
+    @Override
+    public void setPooledTemperature(float tu) {
+        temperature = tu;
     }
 
     /** A boiler holds no workpieces: it is a closed vessel whose contents are the water and the steam. */
@@ -141,18 +250,30 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
 
     @Override
     public java.util.List<HeatedTank> heatedTanks() {
-        return java.util.List.of(tank, steamTank);
+        return java.util.List.of(getWaterTank(), getSteamTank());
     }
 
+    /** The pooled water of the whole joined vessel, whichever block is asked. */
     public HeatedTank getWaterTank() {
-        return tank;
+        return lead().tank;
     }
 
     public HeatedTank getSteamTank() {
-        return steamTank;
+        return lead().steamTank;
     }
 
     // --- thermal ----------------------------------------------------------------------------
+
+    /** One temperature for the whole joined vessel, held by its first block, so a heat exchanger on any block reads and moves the same heat. */
+    @Override
+    public Tu getTemperature() {
+        return new Tu(lead().temperature);
+    }
+
+    @Override
+    public void setTemperature(Tu tu) {
+        lead().temperature = tu.value();
+    }
 
     /** The boiler's walls as Work per Tu: a wrought iron tank of 90 Mu, about the 40 it always had. */
     private static float wall() {
@@ -161,12 +282,14 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
 
     @Override
     public ThermalMass getThermalMass() {
-        return new ThermalMass(wall() * scale());
+        return new ThermalMass(wall() * size());
     }
 
+    /** Heat leaks by the faces that touch no other member (square-cube law): a cube keeps its heat, a long run loses it. */
     @Override
     public Conductance getLeak() {
-        return new Conductance(MachineTuning.BOILER_LEAK.workPerTickPerTu() * (float) Math.cbrt((double) scale() * scale()));
+        JoinedStructure j = joined();
+        return new Conductance(MachineTuning.BOILER_LEAK.workPerTickPerTu() * (j == null ? 1f : j.exposed() / 6f));
     }
 
     public TuRate getHeatingRate() {
@@ -176,15 +299,32 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     // --- the tick ---------------------------------------------------------------------------
 
     public void tickServer() {
-        if (level == null)
+        if (level == null || lead() != this)
             return;
 
-        Tu fireTu = HeatSource.at(level, this);
         Tu ambient = AmbientTable.at(level, worldPosition);
+        Tu fireTu = ambient;
+        float contact = 0f;
+        // Fire is per footprint cell: each block of the bottom layer is heated by what stands under it, so a part-lit footprint gives part output.
+        java.util.List<Float> fires = new ArrayList<>();
+        for (BoilerBlockEntity m : bottomBoilers()) {
+            float f = HeatSource.at(level, m).value();
+            fires.add(f);
+            if (f > fireTu.value())
+                fireTu = new Tu(f);
+        }
+        for (float f : fires)
+            if (fireTu.value() > ambient.value())
+                contact += Math.max(0f, Math.min(1f, (f - ambient.value()) / (fireTu.value() - ambient.value())));
         long away = offline.take(level);
-        if (away > 0L)
-            Catchup.settle(this, HeatSource.spanAt(level, this, away), ambient, away);
-        Heat.tick(this, fireTu, ambient, fireTu.value() > ambient.value(), scale());
+        if (away > 0L) {
+            // shortcut: away-time heat uses the leader's own fire span over the whole footprint; upgrade when a part-lit boiler left running matters.
+            var span = HeatSource.spanAt(level, this, away);
+            long lit = Math.min(span.litTicks(), away);
+            Heat.relax(this, new Tu(span.tu()), ambient, true, lit, footprint());
+            Heat.relax(this, ambient, ambient, false, away - lit);
+        }
+        Heat.tick(this, fireTu, ambient, fireTu.value() > ambient.value(), contact);
         measureDelta();
 
         setChanged();
@@ -193,6 +333,17 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
         tank.relax(this);
         boilOff();
         holdPressure();
+    }
+
+    private java.util.List<BoilerBlockEntity> bottomBoilers() {
+        JoinedStructure j = joined();
+        if (j == null)
+            return java.util.List.of(this);
+        var out = new ArrayList<BoilerBlockEntity>();
+        for (Joinable p : j.bottom())
+            if (p instanceof BoilerBlockEntity b)
+                out.add(b);
+        return out;
     }
 
     /** The water's boiling point, from the phase-change table; the working temperature when none applies. */
@@ -216,8 +367,8 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     /** Only the heat above the boiling point can boil anything, and a boiler turns a fixed quantity a tick, not a share of its tank. */
     @Override
     protected int boilAmount(PhaseChange cut, float wanted) {
-        int affordable = (int) ((temperature - cut.boil().value()) * wall() * scale() / cut.latent());
-        return Math.min(VesselTuning.BOILER_STEAM_PER_TICK_MB * scale(), affordable);
+        int affordable = (int) ((temperature - cut.boil().value()) * wall() * size() / cut.latent());
+        return Math.min(VesselTuning.BOILER_STEAM_PER_TICK_MB * footprint(), affordable);
     }
 
     @Override
@@ -256,8 +407,11 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
      */
     @Override
     public Pu getPressure() {
-        float held = steamTank.getFluidAmount() / (VesselTuning.BOILER_STEAM_MB_PER_PU * scale());
-        boolean trapped = steamTank.getSpace() <= VesselTuning.BOILER_STEAM_PER_TICK_MB * scale();
+        BoilerBlockEntity lead = lead();
+        if (lead != this)
+            return lead.getPressure();
+        float held = steamTank.getFluidAmount() / (VesselTuning.BOILER_STEAM_MB_PER_PU * size());
+        boolean trapped = steamTank.getSpace() <= VesselTuning.BOILER_STEAM_PER_TICK_MB * footprint();
         float over = trapped ? Math.max(0f, temperature - workingTu()) : 0f;
         return new Pu(held + over * VesselTuning.BOILER_PU_PER_TU_OVER);
     }
@@ -278,7 +432,7 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
         if (level.getGameTime() % 20 == 0) {
             float lost = hoop.work(figures.design(), temperature, pressure.value() / dangerPu());
             if (lost > 0f)
-                figures.put("Condition", Math.max(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.BOND_CONDITION_FLOOR, shellCondition() - lost));
+                setCondition(shellCondition() - lost);
         }
         float relief = pressure.value() - FTuning.BOILER_RELIEF_PU.value() * shellScale();
         if (relief > 0f && hasReliefValve()) {
@@ -310,18 +464,23 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
         }
         float worn = io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.vessel(level, worldPosition, figures.design(), shellCondition(), pressure.value(), dangerPu(), criticalPu());
         if (worn != shellCondition())
-            figures.put("Condition", worn);
+            setCondition(worn);
         if (PressureBurst.fails(pressure, new Pu(dangerPu()), new Pu(criticalPu()), level.random)) {
             steamTank.setFluid(FluidStack.EMPTY);
             tank.setFluid(FluidStack.EMPTY);
-            PressureBurst.burst(level, worldPosition, MachineTuning.BOILER_BURST_POWER * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.blastShare(figures.design()));
+            // Energy is pressure times volume: the blast grows with the cube root of the blocks, and the whole vessel goes.
+            var all = members();
+            for (BoilerBlockEntity m : all)
+                if (m != this)
+                    level.removeBlock(m.worldPosition, false);
+            PressureBurst.burst(level, worldPosition, MachineTuning.BOILER_BURST_POWER * (float) Math.cbrt(all.size()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.blastShare(figures.design()));
         }
     }
 
     // --- fitting ----------------------------------------------------------------------------
 
     private boolean hasReliefValve() {
-        return upgrades.stream().anyMatch(ReliefValveFitting.class::isInstance);
+        return members().stream().anyMatch(m -> m.upgrades.stream().anyMatch(ReliefValveFitting.class::isInstance));
     }
 
     /** No faces yet: a boiler takes Upgrades only. */
@@ -355,7 +514,7 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
         tag.putFloat("Temperature", temperature);
         tag.put("WaterTank", tank.writeToNBT(registries, new CompoundTag()));
         tag.put("SteamTank", steamTank.writeToNBT(registries, new CompoundTag()));
-        tag.putBoolean("ReliefValve", hasReliefValve());
+        tag.putBoolean("ReliefValve", upgrades.stream().anyMatch(ReliefValveFitting.class::isInstance));
         offline.save(tag, level);
     }
 
@@ -364,7 +523,6 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
         super.loadAdditional(tag, registries);
         figures.load(tag, registries);
         hoop.load(tag);
-        resize();
         temperature = tag.contains("Temperature") ? tag.getFloat("Temperature") : ThermalTuning.AMBIENT_TU.value();
         if (tag.contains("WaterTank"))
             tank.readFromNBT(registries, tag.getCompound("WaterTank"));

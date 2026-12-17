@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * is whatever the fire's contact, the leak to air and the boiler's own losses leave, which is poor by construction. It cannot get
  * hotter than what charges it, and it cools toward ambient at {@link VesselTuning#THERMAL_STORE_LEAK}.
  */
-public class ThermalStoreBlockEntity extends BlockEntity implements ThermalBody, HeatSource {
+public class ThermalStoreBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.multiblock.Pooled, ThermalBody, HeatSource {
 
     private float temperature = ThermalTuning.AMBIENT_TU.value();
     private final Catchup offline = new Catchup();
@@ -53,24 +53,103 @@ public class ThermalStoreBlockEntity extends BlockEntity implements ThermalBody,
         super(FBlockEntities.THERMAL_STORE.get(), pos, state);
     }
 
+    /** One temperature for the whole joined store, held by its first block. */
     @Override
     public Tu getTemperature() {
-        return new Tu(temperature);
+        return new Tu(lead().temperature);
     }
 
     @Override
     public void setTemperature(Tu tu) {
-        temperature = tu.value();
+        lead().temperature = tu.value();
     }
 
+    /** Volume stores heat: the members' masses add. */
     @Override
     public ThermalMass getThermalMass() {
-        return new ThermalMass(figures.get("Mass", VesselTuning.THERMAL_STORE_MASS.workPerTu()));
+        float sum = 0f;
+        for (ThermalStoreBlockEntity m : members())
+            sum += m.figures.get("Mass", VesselTuning.THERMAL_STORE_MASS.workPerTu());
+        return new ThermalMass(sum);
+    }
+
+    /** Surface loses it: the mean block's leak over the exposed faces, so a cube keeps heat and a long run leaks. */
+    @Override
+    public Conductance getLeak() {
+        float sum = 0f;
+        var all = members();
+        for (ThermalStoreBlockEntity m : all)
+            sum += m.figures.get("Leak", VesselTuning.THERMAL_STORE_LEAK.workPerTickPerTu());
+        return new Conductance(sum / all.size() * area());
+    }
+
+    // --- joined ----------------------------------------------------------------------------
+
+    private static final io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule JOIN = io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule.all(
+            io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning.JOINED_MAX_BLOCKS, io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure::new);
+    private io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure;
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule join() {
+        return JOIN;
     }
 
     @Override
-    public Conductance getLeak() {
-        return new Conductance(figures.get("Leak", VesselTuning.THERMAL_STORE_LEAK.workPerTickPerTu()));
+    public io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure() {
+        return structure;
+    }
+
+    @Override
+    public void setStructure(io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure) {
+        this.structure = structure;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks.load(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks.remove(this);
+        super.setRemoved();
+    }
+
+    private io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure joined() {
+        return structure instanceof io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure j && !j.cells().isEmpty() ? j : null;
+    }
+
+    private ThermalStoreBlockEntity lead() {
+        var j = joined();
+        return j != null && j.leader() instanceof ThermalStoreBlockEntity b ? b : this;
+    }
+
+    private java.util.List<ThermalStoreBlockEntity> members() {
+        var j = joined();
+        if (j == null)
+            return java.util.List.of(this);
+        var out = new java.util.ArrayList<ThermalStoreBlockEntity>();
+        for (var p : j.cells())
+            if (p instanceof ThermalStoreBlockEntity b)
+                out.add(b);
+        return out;
+    }
+
+    /** Faces touching no other member, over six: 1 alone, and the square-cube law's surface for a joined body. */
+    private float area() {
+        var j = joined();
+        return j == null ? 1f : j.exposed() / 6f;
+    }
+
+    @Override
+    public float pooledTemperature() {
+        return temperature;
+    }
+
+    @Override
+    public void setPooledTemperature(float tu) {
+        temperature = tu;
     }
 
     @Override
@@ -79,14 +158,26 @@ public class ThermalStoreBlockEntity extends BlockEntity implements ThermalBody,
     }
 
     public void tickServer() {
-        if (level == null)
+        if (level == null || lead() != this)
             return;
-        Tu fireTu = HeatSource.at(level, this);
         Tu ambient = AmbientTable.at(level, worldPosition);
+        // Charged by whatever heats any member: the hottest reaches it, and the area it touches is how many blocks are reached.
+        Tu fireTu = ambient;
+        var all = members();
+        float[] fires = new float[all.size()];
+        for (int i = 0; i < fires.length; i++) {
+            fires[i] = HeatSource.at(level, all.get(i)).value();
+            if (fires[i] > fireTu.value())
+                fireTu = new Tu(fires[i]);
+        }
+        float contact = 0f;
+        for (float f : fires)
+            if (fireTu.value() > ambient.value())
+                contact += Math.max(0f, Math.min(1f, (f - ambient.value()) / (fireTu.value() - ambient.value())));
         long away = offline.take(level);
         if (away > 0L)
             Catchup.settle(this, HeatSource.spanAt(level, this, away), ambient, away);
-        Heat.tick(this, fireTu, ambient, fireTu.value() > ambient.value());
+        Heat.tick(this, fireTu, ambient, fireTu.value() > ambient.value(), contact);
         setChanged();
     }
 

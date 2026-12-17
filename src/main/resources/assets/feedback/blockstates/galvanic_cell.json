@@ -1,5 +1,6 @@
 {
   "variants": {
-    "": { "model": "feedback:block/galvanic_cell" }
+    "reversed=false": { "model": "feedback:block/galvanic_cell" },
+    "reversed=true": { "model": "feedback:block/galvanic_cell", "x": 180 }
   }
 }

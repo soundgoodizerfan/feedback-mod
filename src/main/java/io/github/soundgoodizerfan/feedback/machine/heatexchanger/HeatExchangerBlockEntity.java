@@ -37,7 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * to stand it between -- philosophy 3's "shafts and pipes are still real blocks... a genuine
  * spatial and budgetary puzzle" applied to a wall instead of a pipe.
  */
-public class HeatExchangerBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.machine.Mendable, io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
+public class HeatExchangerBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.multiblock.Joinable, io.github.soundgoodizerfan.feedback.machine.Mendable, io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
 
     @Override
     public FigureStore figures() {
@@ -109,13 +109,67 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
         super(FBlockEntities.HEAT_EXCHANGER.get(), pos, state);
     }
 
+    // --- joined: a run of exchangers along its axis is one longer exchanger -----------------------
+
+    private static final io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule JOIN = io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule.all(
+            io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning.JOINED_MAX_BLOCKS, io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure::new);
+    private io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure;
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule join() {
+        return JOIN;
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure() {
+        return structure;
+    }
+
+    @Override
+    public void setStructure(io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure) {
+        this.structure = structure;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks.load(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks.remove(this);
+        super.setRemoved();
+    }
+
+    /** Blocks of the run along {@code axis}, from the structure's extent (1 alone). */
+    private int runLength(Direction axis) {
+        if (!(structure instanceof io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure j) || j.cells().isEmpty())
+            return 1;
+        return switch (axis.getAxis()) {
+            case X -> j.width();
+            case Y -> j.height();
+            case Z -> j.depth();
+        };
+    }
+
+    private boolean member(BlockPos at) {
+        return structure != null && level.getBlockEntity(at) instanceof io.github.soundgoodizerfan.feedback.core.multiblock.Joinable p && p.structure() == structure;
+    }
+
     public void tickServer() {
         if (level == null)
             return;
 
         Direction axis = getBlockState().getValue(HeatExchangerBlock.FACING);
 
-        if (!(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(worldPosition.relative(axis))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort a))
+        // A run is one exchanger: its first block (the one whose far side is free and near side is another member) carries the whole length, to the port beyond the last.
+        boolean forward = member(worldPosition.relative(axis)), back = member(worldPosition.relative(axis.getOpposite()));
+        if (forward && back || back)
+            return;
+        int length = forward ? runLength(axis) : 1;
+        BlockPos far = worldPosition.relative(axis, length - 1);
+        if (!(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(far.relative(axis))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort a))
             return;
         if (!(io.github.soundgoodizerfan.feedback.core.thermal.ThermalPorts.of(level.getBlockEntity(worldPosition.relative(axis.getOpposite()))) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalPort b))
             return;
@@ -135,6 +189,6 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
             condition = Math.max(CONDITION_FLOOR, condition - SHOCK_WEAR_PER_TICK * Math.min(2f, gap / SHOCK_TU - 1f) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(this));
             setChanged();
         }
-        Heat.exchange(a.host(), b.host(), new Conductance(figures.get("Conductance", FTuning.HEAT_EXCHANGER_CONDUCTANCE.workPerTickPerTu()) * condition));
+        Heat.exchange(a.host(), b.host(), new Conductance(figures.get("Conductance", FTuning.HEAT_EXCHANGER_CONDUCTANCE.workPerTickPerTu()) * condition * length));
     }
 }

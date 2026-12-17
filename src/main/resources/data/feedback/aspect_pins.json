@@ -170,7 +170,6 @@
     "feedback:electrolyser": [{"aspect":"thaumaturge:potentia","amount":5},{"aspect":"thaumaturge:alkimia","amount":6},{"aspect":"thaumaturge:machina","amount":4},{"aspect":"thaumaturge:aqua","amount":3}],
     "feedback:cable": [{"aspect":"thaumaturge:potentia","amount":2},{"aspect":"thaumaturge:metallum","amount":2},{"aspect":"thaumaturge:vinculum","amount":1}],
     "feedback:galvanic_cell": [{"aspect":"thaumaturge:potentia","amount":4},{"aspect":"thaumaturge:alkimia","amount":3},{"aspect":"thaumaturge:metallum","amount":2}],
-    "feedback:galvanic_cell_pack": [{"aspect":"thaumaturge:potentia","amount":8},{"aspect":"thaumaturge:alkimia","amount":4},{"aspect":"thaumaturge:metallum","amount":5}],
     "feedback:battery": [{"aspect":"thaumaturge:potentia","amount":7},{"aspect":"thaumaturge:alkimia","amount":3},{"aspect":"thaumaturge:vinculum","amount":2}],
     "feedback:leyden_jar": [{"aspect":"thaumaturge:potentia","amount":5},{"aspect":"thaumaturge:vitreus","amount":4},{"aspect":"thaumaturge:vinculum","amount":3}],
     "feedback:electromagnet": [{"aspect":"thaumaturge:potentia","amount":4},{"aspect":"thaumaturge:motus","amount":5},{"aspect":"thaumaturge:metallum","amount":4}],

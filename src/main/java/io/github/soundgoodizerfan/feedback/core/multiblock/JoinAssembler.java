@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 /**
- * Join mode: blocks of one kind ({@link Part#join()} instances equal) that touch become one
+ * Join mode: blocks of one kind ({@link Joinable#join()} instances equal) that touch become one
  * {@link JoinedStructure}, but only as a full cuboid (Create's tank rule), so footprint and height
  * stay readable. {@link #group} floods the touching blocks; {@link #cuboids} cuts the group into
  * cuboids, greedily from the lowest, north-west block: along x, then z, then y, each step only
@@ -27,20 +27,20 @@ final class JoinAssembler {
     }
 
     /** Every block of the seed's kind connected to it across the rule's joining faces. */
-    static List<Part> group(Part seed, Function<BlockPos, Part> partAt) {
+    static List<Joinable> group(Joinable seed, Function<BlockPos, Joinable> partAt) {
         JoinRule rule = seed.join();
-        List<Part> out = new ArrayList<>();
-        Map<Part, Boolean> seen = new HashMap<>();
-        ArrayDeque<Part> queue = new ArrayDeque<>();
+        List<Joinable> out = new ArrayList<>();
+        Map<Joinable, Boolean> seen = new HashMap<>();
+        ArrayDeque<Joinable> queue = new ArrayDeque<>();
         seen.put(seed, true);
         queue.add(seed);
         while (!queue.isEmpty()) {
-            Part at = queue.poll();
+            Joinable at = queue.poll();
             out.add(at);
             for (Direction d : Direction.values()) {
                 if (rule.horizontalOnly && d.getAxis().isVertical())
                     continue;
-                Part n = partAt.apply(at.pos().relative(d));
+                Joinable n = partAt.apply(at.pos().relative(d));
                 if (n != null && n.join() == rule && seen.put(n, true) == null)
                     queue.add(n);
             }
@@ -48,15 +48,15 @@ final class JoinAssembler {
         return out;
     }
 
-    static List<List<Part>> cuboids(List<Part> group, JoinRule rule) {
-        Map<Long, Part> free = new HashMap<>();
-        for (Part p : group)
+    static List<List<Joinable>> cuboids(List<Joinable> group, JoinRule rule) {
+        Map<Long, Joinable> free = new HashMap<>();
+        for (Joinable p : group)
             free.put(p.pos().asLong(), p);
-        List<Part> order = new ArrayList<>(group);
-        order.sort(Comparator.<Part>comparingInt(p -> p.pos().getY())
+        List<Joinable> order = new ArrayList<>(group);
+        order.sort(Comparator.<Joinable>comparingInt(p -> p.pos().getY())
                 .thenComparingInt(p -> p.pos().getZ()).thenComparingInt(p -> p.pos().getX()));
-        List<List<Part>> out = new ArrayList<>();
-        for (Part first : order) {
+        List<List<Joinable>> out = new ArrayList<>();
+        for (Joinable first : order) {
             if (!free.containsKey(first.pos().asLong()))
                 continue;
             BlockPos o = first.pos();
@@ -67,7 +67,7 @@ final class JoinAssembler {
                 dz++;
             while (!rule.horizontalOnly && dx * dz * (dy + 1) <= rule.cap && full(free, o, dx, dz, dy + 1, dy, 0))
                 dy++;
-            List<Part> cut = new ArrayList<>();
+            List<Joinable> cut = new ArrayList<>();
             for (int y = 0; y < dy; y++)
                 for (int z = 0; z < dz; z++)
                     for (int x = 0; x < dx; x++)
@@ -78,7 +78,7 @@ final class JoinAssembler {
     }
 
     /** Whether the new layer or row (the one at {@code y0}, or at {@code z0} in the first layer) is entirely free. */
-    private static boolean full(Map<Long, Part> free, BlockPos o, int dx, int dz, int dy, int y0, int z0) {
+    private static boolean full(Map<Long, Joinable> free, BlockPos o, int dx, int dz, int dy, int y0, int z0) {
         int yFrom = dy > 1 ? y0 : 0;
         int zFrom = dy > 1 ? 0 : z0;
         int zTo = dy > 1 ? dz : z0 + 1;
@@ -89,11 +89,14 @@ final class JoinAssembler {
         return true;
     }
 
-    static JoinedStructure build(List<Part> cut, JoinRule rule) {
-        cut.sort(Comparator.<Part>comparingInt(p -> p.pos().getY())
+    static JoinedStructure build(List<Joinable> cut, JoinRule rule) {
+        cut.sort(Comparator.<Joinable>comparingInt(p -> p.pos().getY())
                 .thenComparingInt(p -> p.pos().getZ()).thenComparingInt(p -> p.pos().getX()));
         JoinedStructure s = rule.factory.get();
-        s.members.addAll(cut);
+        s.cells.addAll(cut);
+        for (Joinable c : cut)
+            if (c instanceof Part part)
+                s.members.add(part);
         s.formed = true;
         s.bounds();
         return s;

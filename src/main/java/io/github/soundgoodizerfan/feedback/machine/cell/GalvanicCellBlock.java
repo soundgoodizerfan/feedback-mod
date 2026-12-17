@@ -8,6 +8,12 @@ import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -25,28 +31,39 @@ import net.minecraft.world.level.block.state.BlockState;
  * metals. The block is given the two electrodes it is built from and nothing else; the voltage is
  * read from their material files ({@code electrical.electrode_potential}), so no cell names a
  * figure and a different pair is one more registration line (chemical to
- * {@code Eu} at one block you can point at).
+ * {@code Eu} at one block you can point at). Cells touching join into one bank
+ * ({@link GalvanicCellBlockEntity}): stacked is series, side by side parallel.
  */
 public class GalvanicCellBlock extends Block implements EntityBlock {
 
+    /** Set at placing: placed looking up, the cell stands upside down (its terminal post points down) and works against the stack it is in. Visible on the model. */
+    public static final BooleanProperty REVERSED = BooleanProperty.create("reversed");
+
     private final ResourceLocation anode;
     private final ResourceLocation cathode;
-    private final int series;
 
     public GalvanicCellBlock(Properties properties, ResourceLocation anode, ResourceLocation cathode) {
-        this(properties, anode, cathode, 1);
-    }
-
-    /** A pack of {@code series} cells in series: its voltage is the pair's times that, a pre-built block per band (ruled 2026-10-23). */
-    public GalvanicCellBlock(Properties properties, ResourceLocation anode, ResourceLocation cathode, int series) {
         super(properties);
         this.anode = anode;
         this.cathode = cathode;
-        this.series = series;
+        registerDefaultState(stateDefinition.any().setValue(REVERSED, false));
     }
 
-    public int series() {
-        return series;
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(REVERSED);
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(REVERSED, context.getNearestLookingVerticalDirection() == Direction.UP);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide ? null : (l, p, s, be) -> ((GalvanicCellBlockEntity) be).tickServer();
     }
 
     public ResourceLocation anode() {

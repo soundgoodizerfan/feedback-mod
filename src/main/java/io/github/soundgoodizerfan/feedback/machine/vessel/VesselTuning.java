@@ -176,9 +176,8 @@ public final class VesselTuning {
 
     public static final int BOILER_STEAM_TANK_MB = 4000;
 
-    /** Invented. The Large Boiler is ten Boilers in one: ten times the mass, steam a tick and tanks, standing on ten times the fire. */
-    /** The most plain boilers one boiler block can be (the boiler shell's {@code scale} axis). */
-    public static final int BOILER_LARGE_SCALE = 10;
+    /** Invented. The most blocks one joined vessel (boiler, gas tank, pressure vessel, condenser, thermal store, heat exchanger, icebox) may be. */
+    public static final int JOINED_MAX_BLOCKS = 64;
 
 
     // --- the steam engine (steam -> rotation) ------------------------------------------------

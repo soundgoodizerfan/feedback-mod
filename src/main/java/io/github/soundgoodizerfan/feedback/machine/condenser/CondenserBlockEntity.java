@@ -46,7 +46,7 @@ import io.github.soundgoodizerfan.feedback.process.ThermalProcessTable;
  * pump, a bucket, a pipe.
  */
 public class CondenserBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.thermal.HeatedTanks, ThermalBody,
-        io.github.soundgoodizerfan.feedback.core.multiblock.Part {
+        io.github.soundgoodizerfan.feedback.core.multiblock.Pooled, io.github.soundgoodizerfan.feedback.core.multiblock.Part {
 
     private float temperature = ThermalTuning.AMBIENT_TU.value();
     /** Away-time bookkeeping: see {@link Catchup}. */
@@ -62,39 +62,103 @@ public class CondenserBlockEntity extends BlockEntity implements io.github.sound
 
     @Override
     public java.util.List<HeatedTank> heatedTanks() {
-        return java.util.List.of(steamTank, waterTank);
+        return java.util.List.of(getSteamTank(), getWaterTank());
     }
 
+    /** The pooled steam of the whole joined condenser, whichever block is asked. */
     public HeatedTank getSteamTank() {
-        return steamTank;
+        return lead().steamTank;
     }
 
     public HeatedTank getWaterTank() {
-        return waterTank;
+        return lead().waterTank;
+    }
+
+    // --- joined: side by side or stacked, condensers pool one body ------------------------------
+
+    private static final io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule JOIN = io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule.all(
+            io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning.JOINED_MAX_BLOCKS, io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure::new);
+
+    /** A condenser on top of a column's trays is that column's top, not a joined one. */
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule join() {
+        return rule() == null ? JOIN : null;
+    }
+
+    private io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure joined() {
+        return structure instanceof io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure j && !j.cells().isEmpty() ? j : null;
+    }
+
+    private CondenserBlockEntity lead() {
+        var j = joined();
+        return j != null && j.leader() instanceof CondenserBlockEntity b ? b : this;
+    }
+
+    private java.util.List<CondenserBlockEntity> members() {
+        var j = joined();
+        if (j == null)
+            return java.util.List.of(this);
+        var out = new java.util.ArrayList<CondenserBlockEntity>();
+        for (var p : j.cells())
+            if (p instanceof CondenserBlockEntity b)
+                out.add(b);
+        return out;
+    }
+
+    /** Faces of the joined body that touch no other member, over six: the area that rejects heat. */
+    private float area() {
+        var j = joined();
+        return j == null ? 1f : j.exposed() / 6f;
+    }
+
+    @Override
+    public java.util.List<? extends net.neoforged.neoforge.fluids.capability.templates.FluidTank> pooledTanks() {
+        return java.util.List.of(steamTank, waterTank);
+    }
+
+    @Override
+    public int baseCapacity(int tank) {
+        return PetrochemTuning.CONDENSER_TANK_MB;
+    }
+
+    @Override
+    public float pooledTemperature() {
+        return temperature;
+    }
+
+    @Override
+    public void setPooledTemperature(float tu) {
+        temperature = tu;
     }
 
     @Override
     public Tu getTemperature() {
-        return new Tu(temperature);
+        return new Tu(lead().temperature);
     }
 
     @Override
     public void setTemperature(Tu tu) {
-        temperature = tu.value();
+        lead().temperature = tu.value();
     }
 
     @Override
     public ThermalMass getThermalMass() {
-        return PetrochemTuning.condenserMass();
+        return new ThermalMass(PetrochemTuning.condenserMass().workPerTu() * mass());
     }
 
+    private int mass() {
+        var j = joined();
+        return j == null ? 1 : j.size();
+    }
+
+    /** The joined body rejects heat over its exposed faces, so a bigger one sheds more (and a cube sheds less per block than a row). */
     @Override
     public Conductance getLeak() {
-        return PetrochemTuning.CONDENSER_LEAK;
+        return new Conductance(PetrochemTuning.CONDENSER_LEAK.workPerTickPerTu() * area());
     }
 
     public void tickServer() {
-        if (level == null)
+        if (level == null || lead() != this)
             return;
         pull();
 
@@ -118,8 +182,8 @@ public class CondenserBlockEntity extends BlockEntity implements io.github.sound
             return;
         // Only the room left below boiling can take latent heat, and taking it spends that room.
         float boil = change.get().boil().value();
-        int affordable = (int) ((boil - temperature) * PetrochemTuning.condenserMass().workPerTu() / change.get().latent());
-        int amount = Math.min(Math.min(PetrochemTuning.CONDENSER_MB_PER_TICK, affordable),
+        int affordable = (int) ((boil - temperature) * getThermalMass().workPerTu() / change.get().latent());
+        int amount = Math.min(Math.min(Math.round(PetrochemTuning.CONDENSER_MB_PER_TICK * area()), affordable),
                 Math.min(steamTank.getFluidAmount(), waterTank.getSpace()));
         if (amount <= 0)
             return;
@@ -133,20 +197,24 @@ public class CondenserBlockEntity extends BlockEntity implements io.github.sound
     /** The engine's pull, for condensable steam. See {@code SteamEngineBlockEntity#pull}. */
     private void pull() {
         int needed = steamTank.getSpace();
-        for (Direction face : Direction.values()) {
-            if (needed <= 0)
-                return;
-            IFluidHandler neighbour = level.getCapability(Capabilities.FluidHandler.BLOCK,
-                    worldPosition.relative(face), face.getOpposite());
-            if (neighbour == null)
-                continue;
-            FluidStack offered = neighbour.drain(needed, IFluidHandler.FluidAction.SIMULATE);
-            int fits = offered.isEmpty() ? 0 : steamTank.fill(offered, IFluidHandler.FluidAction.SIMULATE);
-            if (fits <= 0)
-                continue;
-            FluidStack taken = neighbour.drain(offered.copyWithAmount(fits), IFluidHandler.FluidAction.EXECUTE);
-            needed -= steamTank.fill(taken, IFluidHandler.FluidAction.EXECUTE);
-        }
+        var all = members();
+        for (CondenserBlockEntity m : all)
+            for (Direction face : Direction.values()) {
+                if (needed <= 0)
+                    return;
+                var at = m.worldPosition.relative(face);
+                if (level.getBlockEntity(at) instanceof CondenserBlockEntity other && all.contains(other))
+                    continue;
+                IFluidHandler neighbour = level.getCapability(Capabilities.FluidHandler.BLOCK, at, face.getOpposite());
+                if (neighbour == null)
+                    continue;
+                FluidStack offered = neighbour.drain(needed, IFluidHandler.FluidAction.SIMULATE);
+                int fits = offered.isEmpty() ? 0 : steamTank.fill(offered, IFluidHandler.FluidAction.SIMULATE);
+                if (fits <= 0)
+                    continue;
+                FluidStack taken = neighbour.drain(offered.copyWithAmount(fits), IFluidHandler.FluidAction.EXECUTE);
+                needed -= steamTank.fill(taken, IFluidHandler.FluidAction.EXECUTE);
+            }
     }
 
     /** Steam in, water out -- the boiler's handler the other way round. */
@@ -167,9 +235,12 @@ public class CondenserBlockEntity extends BlockEntity implements io.github.sound
         return face == net.minecraft.core.Direction.DOWN;
     }
 
+    /** The column's rule when a column part stands under it; otherwise it is a plain condenser and joins its kind. */
     @Override
     public io.github.soundgoodizerfan.feedback.core.multiblock.RoleRule rule() {
-        return io.github.soundgoodizerfan.feedback.machine.column.ColumnStructure.RULE;
+        return level != null && level.getBlockEntity(worldPosition.below()) instanceof io.github.soundgoodizerfan.feedback.core.multiblock.Part p
+                && p.rule() == io.github.soundgoodizerfan.feedback.machine.column.ColumnStructure.RULE
+                ? io.github.soundgoodizerfan.feedback.machine.column.ColumnStructure.RULE : null;
     }
 
     @org.jetbrains.annotations.Nullable
@@ -204,32 +275,32 @@ public class CondenserBlockEntity extends BlockEntity implements io.github.sound
 
             @Override
             public FluidStack getFluidInTank(int t) {
-                return t == 0 ? steamTank.getFluid() : waterTank.getFluid();
+                return t == 0 ? getSteamTank().getFluid() : getWaterTank().getFluid();
             }
 
             @Override
             public int getTankCapacity(int t) {
-                return t == 0 ? steamTank.getCapacity() : waterTank.getCapacity();
+                return t == 0 ? getSteamTank().getCapacity() : getWaterTank().getCapacity();
             }
 
             @Override
             public boolean isFluidValid(int t, FluidStack stack) {
-                return t == 0 && steamTank.isFluidValid(stack);
+                return t == 0 && getSteamTank().isFluidValid(stack);
             }
 
             @Override
             public int fill(FluidStack resource, FluidAction action) {
-                return steamTank.fill(resource, action);
+                return getSteamTank().fill(resource, action);
             }
 
             @Override
             public FluidStack drain(FluidStack resource, FluidAction action) {
-                return waterTank.drain(resource, action);
+                return getWaterTank().drain(resource, action);
             }
 
             @Override
             public FluidStack drain(int maxDrain, FluidAction action) {
-                return waterTank.drain(maxDrain, action);
+                return getWaterTank().drain(maxDrain, action);
             }
         };
     }
