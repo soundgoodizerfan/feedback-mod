@@ -42,7 +42,6 @@ public final class HeatWard {
             p.setTicksFrozen(Math.min(p.getTicksRequiredToFreeze() + 20, p.getTicksFrozen() + 1));
     }
 
-    @SubscribeEvent
     public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity who = event.getEntity();
         if (event.getSource().is(DamageTypes.FREEZE) && who.hasEffect(FEffects.HEAT_WARD))

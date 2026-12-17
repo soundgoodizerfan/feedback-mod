@@ -80,7 +80,6 @@ public final class CreeperEvents {
         CreeperBlast.explode(level, item.position(), units, false);
     }
 
-    @SubscribeEvent
     public static void onCarrierHurt(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player) || !(player.level() instanceof ServerLevel level))
             return;

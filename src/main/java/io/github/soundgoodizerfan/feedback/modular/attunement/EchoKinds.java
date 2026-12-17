@@ -118,7 +118,6 @@ public final class EchoKinds {
         return n;
     }
 
-    @SubscribeEvent
     public static void onHit(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (replaying || wearer.level().isClientSide || event.getAmount() <= 0f)

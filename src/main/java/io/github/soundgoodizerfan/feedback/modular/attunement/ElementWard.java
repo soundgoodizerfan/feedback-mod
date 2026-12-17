@@ -30,7 +30,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * taken down by each modular armour piece whose plate material is null to the element. Types also tagged {@code feedback:element/mundane}
  * (fire, frost, lightning and the like of the plain world) are left alone.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class ElementWard {
 
     private static final EquipmentSlot[] ARMOUR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -60,7 +59,6 @@ public final class ElementWard {
                 io.github.soundgoodizerfan.feedback.weapon.spell.SpellSide.Source.ANY));
     }
 
-    @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (wearer.level().isClientSide || event.getSource().is(MUNDANE))

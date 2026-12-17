@@ -632,7 +632,6 @@ public final class SuitModules {
 
     // --- events ------------------------------------------------------------------------------------------------------
 
-    @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer pl))
             return;

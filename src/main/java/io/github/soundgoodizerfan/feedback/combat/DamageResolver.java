@@ -24,6 +24,39 @@ import io.github.soundgoodizerfan.feedback.combat.skill.QuietHand;
 import io.github.soundgoodizerfan.feedback.combat.skill.Tipping;
 import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
+import io.github.soundgoodizerfan.feedback.machine.creeper.CreeperEvents;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AdaptKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.BaneKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.BlendKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.ChargeKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.ConductKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.EchoKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.EdgeKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.ElementWard;
+import io.github.soundgoodizerfan.feedback.modular.attunement.HeatKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.ImpulseKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.MarkKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.MomentumKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.PackKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.RingKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.StandKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.WagerKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.WardKinds;
+import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
+import io.github.soundgoodizerfan.feedback.modular.combat.BladeCharge;
+import io.github.soundgoodizerfan.feedback.modular.combat.Hammer;
+import io.github.soundgoodizerfan.feedback.modular.combat.RangedDispatch;
+import io.github.soundgoodizerfan.feedback.modular.combat.ShieldHeat;
+import io.github.soundgoodizerfan.feedback.modular.item.ArmourSplit;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
+import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
+import io.github.soundgoodizerfan.feedback.potion.HeatWard;
+import io.github.soundgoodizerfan.feedback.potion.ImbueEvents;
+import io.github.soundgoodizerfan.feedback.potion.Stoneskin;
+import io.github.soundgoodizerfan.feedback.potion.WardEvents;
+import io.github.soundgoodizerfan.feedback.process.BuffEvents;
+import io.github.soundgoodizerfan.feedback.suit.SuitModules;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -41,8 +74,9 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * <p>
  * The phases, in order: {@link Phase#AVOID} (the blow is cancelled: roll, staff guard, charm, parry), {@link Phase#REDIRECT} (the blow is moved or
  * absorbed: shields, braces, marks, weakness, the parry's answer), {@link Phase#BLOW} (attacker and defender multipliers and flats, then the floor),
- * {@link Phase#AFTER} (jewel states) and {@link Phase#LAST} (what must see the final amount). Anything outside combat (modular traits, attunements,
- * potions, suits) keeps its own subscribers and runs around these by event priority; {@code ArmourCurve} stays its own subscriber on the armour reduction.
+ * {@link Phase#AFTER} (jewel states) and {@link Phase#LAST} (what must see the final amount). The non-combat contributors (modular traits, attunements,
+ * perks, potions, suit modules, buffs, the creeper carrier) are in the same lists after the combat ones, in the phase of the priority they had; {@code ArmourCurve}
+ * stays its own subscriber on the armour reduction.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class DamageResolver {
@@ -64,11 +98,62 @@ public final class DamageResolver {
             Pavise::onIncoming, Weakness::onDamage, Parrying::onAnswer);
     private static final List<Consumer<LivingIncomingDamageEvent>> BLOW = List.of(Strike::onIncoming, Momentum::onDamage, FistStances::onIncoming,
             MeleeStances::onIncoming, RisingTempo::onBlow, Backstabs::onIncoming, BowCraft::onIncoming, Tipping::onBlow, Tethers::onIncomingDamage,
-            WitherCore::onDamage, GritTeeth::onIncoming, Parrying::onRiposte);
-    private static final List<Consumer<LivingIncomingDamageEvent>> AFTER = List.of(JewelStates::onIncoming);
-    private static final List<Consumer<LivingIncomingDamageEvent>> LAST = List.of(QuietHand::onBlow);
+            WitherCore::onDamage, GritTeeth::onIncoming, Parrying::onRiposte,
+            CreeperEvents::onCarrierHurt,
+            AdaptKinds::onHit,
+            BaneKinds::onKinHit,
+            BaneKinds::onWard,
+            BlendKinds::onRub,
+            ChargeKinds::onHit,
+            ConductKinds::onDamage,
+            EchoKinds::onHit,
+            EdgeKinds::onDeflect,
+            EdgeKinds::onCatch,
+            ElementWard::onIncoming,
+            HeatKinds::onFire,
+            ImpulseKinds::onKickHit,
+            ImpulseKinds::onReflect,
+            ImpulseKinds::onDrawIn,
+            ImpulseKinds::onDamp,
+            MarkKinds::onBranded,
+            MarkKinds::onMarked,
+            MomentumKinds::onWearerHurt,
+            PackKinds::onGuard,
+            PiezoKinds::onWornHit,
+            RingKinds::onHurt,
+            StandKinds::onHit,
+            WagerKinds::onHit,
+            WardKinds::onGive,
+            WardKinds::onIncoming,
+            MaterialPerks::onHurt,
+            MaterialPerks::onWornHit,
+            BladeCharge.Events::onStab,
+            Hammer::onIncoming,
+            RangedDispatch::onArrowHit,
+            ShieldHeat::onFire,
+            ArmourSplit::onPierce,
+            HeatWard::onDamage,
+            ImbueEvents::onStrike,
+            Stoneskin::onDamage,
+            WardEvents::onDamage,
+            BuffEvents::onDamage,
+            SuitModules::onIncoming,
+            ModularTraits::onHurt);
+    private static final List<Consumer<LivingIncomingDamageEvent>> AFTER = List.of(JewelStates::onIncoming,
+            ModularCurio::onHurt,
+            ModularTraits::onWornHurt);
+    private static final List<Consumer<LivingIncomingDamageEvent>> LAST = List.of(QuietHand::onBlow,
+            ModularCurio::onSoaked);
 
     private DamageResolver() {
+    }
+
+    /**
+     * Whether the blow being resolved is a gun's bullet (or a pulse's hit): a contributor that means only melee, or only a thrown or cast thing, asks this and
+     * nowhere else, so the one switch into the weapon code sits here.
+     */
+    public static boolean bullet() {
+        return io.github.soundgoodizerfan.feedback.weapon.GunShots.inBullet();
     }
 
     private static void run(List<Consumer<LivingIncomingDamageEvent>> phase, LivingIncomingDamageEvent event) {

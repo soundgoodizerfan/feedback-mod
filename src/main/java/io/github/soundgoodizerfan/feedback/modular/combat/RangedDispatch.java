@@ -131,7 +131,6 @@ public final class RangedDispatch {
         return f == null ? Float.MAX_VALUE : f.get(ModularFigures.Fig.CAPACITY) * ShieldHeat.hold(holder.level(), shield);
     }
 
-    @SubscribeEvent
     public static void onArrowHit(LivingIncomingDamageEvent event) {
         if (event.getSource().getDirectEntity() instanceof AbstractArrow arrow && !arrow.level().isClientSide) {
             ItemStack weapon = arrow.getWeaponItem();

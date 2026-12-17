@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.parry;
 
+import io.github.soundgoodizerfan.feedback.combat.DamageResolver;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
@@ -202,7 +203,7 @@ public final class Parrying {
             return;
         // A bullet arrives as a plain attack by the shooter; read as melee it would stagger and shove the
         // shooter. Only the gauntlet turns a bullet (catchBullet); a weapon parry lets it through.
-        if (GunShots.inBullet() || !parryable(source))
+        if (DamageResolver.bullet() || !parryable(source))
             return;
         Optional<ParryStats> stats = ParryStats.of(defender);
         Entity direct = source.getDirectEntity();
@@ -303,7 +304,7 @@ public final class Parrying {
     public static void onRiposte(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         if (!(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() != player
-                || !source.is(DamageTypes.PLAYER_ATTACK) || GunShots.inBullet())
+                || !source.is(DamageTypes.PLAYER_ATTACK) || DamageResolver.bullet())
             return;
         Long until = RIPOSTE_UNTIL.remove(player.getUUID());
         if (until == null || player.level().getGameTime() > until)
@@ -399,7 +400,7 @@ public final class Parrying {
             java.util.function.Predicate<Float> pay) {
         DamageSource source = event.getSource();
         boolean spell = magic(source);
-        if (spell ? !turnsSpells : GunShots.inBullet() || !parryable(source))
+        if (spell ? !turnsSpells : DamageResolver.bullet() || !parryable(source))
             return false;
         Optional<ParryStats> stats = ParryStats.of(defender.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND);
         Entity direct = source.getDirectEntity();

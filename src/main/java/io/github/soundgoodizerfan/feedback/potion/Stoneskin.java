@@ -16,12 +16,10 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * Stoneskin: incoming damage is cut to a fraction (never nothing). Knockback resistance and the slowing (the price of a heavy body) are attribute
  * modifiers on the effect itself ({@link FEffects#STONESKIN}), so they scale per level and vanish with it.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Stoneskin {
 
     private Stoneskin() {}
 
-    @SubscribeEvent
     public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity who = event.getEntity();
         MobEffectInstance e = who.getEffect(FEffects.STONESKIN);

@@ -16,7 +16,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * {@code worn_aloof}: a new type is cut, a repeat hurts more. The memory is two values on the entity ({@link #TYPE}, {@link #WHEN}) and is
  * only kept for an entity that wears or holds one of the two. Nothing wears.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class AdaptKinds {
 
     private static final String TYPE = "feedback_adapt_type", WHEN = "feedback_adapt_when";
@@ -37,7 +36,6 @@ public final class AdaptKinds {
         return n;
     }
 
-    @SubscribeEvent
     public static void onHit(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (wearer.level().isClientSide)
