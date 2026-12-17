@@ -24,7 +24,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.Level;
 
 /**
- * The temperature everything decays towards, by dimension. Loaded from
+ * The temperature everything decays towards: by dimension from this table, then by season, biome and cold room
+ * ({@link #at(Level, BlockPos)}, the one owner of a place's temperature). Loaded from
  * {@code data/<namespace>/ambient_temperature/<path>.json}, where {@code <namespace>:<path>} is
  * the dimension's own id -- {@code data/minecraft/ambient_temperature/the_nether.json} is the
  * Nether -- holding {@code {"temperature": <Tu>}}.
@@ -48,7 +49,7 @@ import net.minecraft.world.level.Level;
  * counts as hot follows the room ({@link ThermalTuning#warmLine}), so a workpiece in a 90 Tu room still reads cold once it is
  * back to 90 and its heat stamp is dropped.
  *
- * <p>Synced to the client (see {@code AmbientSyncPayload}) because a tooltip reads a workpiece's
+ * <p>Mirrored to the client (a {@code DataTable}) because a tooltip reads a workpiece's
  * temperature there and its cooling floor is this figure; nothing on the client simulates with it.
  */
 public class AmbientTable extends io.github.soundgoodizerfan.feedback.core.DataTable<AmbientTable.Entry> {
