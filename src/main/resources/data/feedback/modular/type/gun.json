@@ -1029,6 +1029,18 @@
       "g": "thermal_fitting",
       "h": "fire_control",
       "x": "spell_core"
-    }
+    },
+    "gun_kind": "powder",
+    "hot": [
+      "barrel",
+      "second_barrel",
+      "suppressor",
+      "muzzle_brake",
+      "eddy_sleeve",
+      "thermal_sleeve",
+      "resonance",
+      "vent",
+      "shroud"
+    ]
   }
 }

@@ -83,7 +83,7 @@ final class BenchUses {
     private static List<Use> family(GearBuild d, GearType t) {
         Map<net.minecraft.resources.ResourceLocation, Material> mats = ClientMaterials.get();
         GearData data = GearData.known();
-        String kind = t.behaviour().equals("ranged") && t.sockets().containsKey("seat") ? "electric_gun" : t.behaviour();
+        String kind = io.github.soundgoodizerfan.feedback.weapon.GunKind.PULSE.is(t) ? "electric_gun" : t.behaviour();
         return switch (kind) {
             case "cell" -> ModularBake.cell(d, data, mats).<List<Use>>map(c -> List.of(
                     round("cell.cells", c.cells()), band("cell.band", c.caseBand()), round("cell.capacity", c.cells() * c.capacity()))).orElse(List.of());

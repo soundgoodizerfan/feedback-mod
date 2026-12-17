@@ -122,15 +122,6 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         }
     }
 
-    /** The barrel and what sits on it: the parts that take the bore's heat and glow with it. */
-    private static final java.util.Set<String> HOT = java.util.Set.of("B", "D", "M", "N", "Q", "Z", "P", "V", "H", "J", "k");
-
-    /** The role letters of the types whose data names none ({@code carry.letters}): the drawing's layers are keyed by them. */
-    private static final Map<String, Map<String, String>> OLD_LETTERS = Map.of(
-            "launcher", Map.of("B", "barrel", "S", "receiver", "P", "piston", "W", "seat", "F", "fuse_control", "x", "spell_core", "G", "grip"),
-            "caster", Map.of("T", "tank", "N", "nozzle", "S", "receiver", "V", "valve", "D", "drive", "F", "pilot", "G", "grip"),
-            "flintlock", Map.of("R", "receiver", "B", "barrel", "T", "trigger", "G", "grip", "K", "action", "i", "stock", "x", "spell_core"));
-
     /**
      * The layer letter of the part in {@code socket}: the type's letter for the socket, told apart by the part where one socket holds
      * several old roles (a slide or a bolt in the action, a cylinder, tube, belt or box in the feed).
@@ -153,9 +144,6 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
             for (var e : carried.getAsJsonObject("letters").entrySet())
                 if (e.getValue().getAsString().equals(socket))
                     return e.getKey();
-        for (var e : OLD_LETTERS.getOrDefault(design.type().getPath(), Map.of()).entrySet())
-            if (e.getValue().equals(socket))
-                return e.getKey();
         return socket;
     }
 
@@ -172,6 +160,10 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         Map<String, Surface> surfaces = new HashMap<>();
         Map<String, ResourceLocation> woods = new HashMap<>();
         Map<ResourceLocation, Material> materials = ClientMaterials.get();
+        // The sockets that take the bore's heat and glow with it: the type's own list.
+        java.util.Set<String> hot = new java.util.HashSet<>();
+        if (type.carried().has("hot"))
+            type.carried().getAsJsonArray("hot").forEach(e -> hot.add(e.getAsString()));
         var level = Minecraft.getInstance().level;
         float tu = level == null ? 0f : GunCondition.temperature(stack, level).value();
         int glow = Incandescence.light(tu);
@@ -188,7 +180,7 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
                     woods.put(role, bark);
             }
             int rgb = MaterialColors.of(p);
-            if (glow > 0 && HOT.contains(role) && material != null && Incandescence.glows(material))
+            if (glow > 0 && hot.contains(entry.getKey()) && material != null && Incandescence.glows(material))
                 rgb = GlowColours.heated(rgb, tu);
             colours.put(role, 0xFF000000 | rgb);
             GearPart def = data.parts().get(p.part());
@@ -227,7 +219,9 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
             colours.put("lh", housing == null ? 0xFF8A8F96 : 0xFF000000 | MaterialColors.of(housing));
             surfaces.put("lh", Surface.METAL);
         }
-        String tool = type.sockets().containsKey("piston") ? "launcher" : type.sockets().containsKey("tank") ? "caster" : null;
+        io.github.soundgoodizerfan.feedback.weapon.GunKind declared = io.github.soundgoodizerfan.feedback.weapon.GunKind.of(type);
+        String tool = declared == io.github.soundgoodizerfan.feedback.weapon.GunKind.LAUNCHER ? "launcher"
+                : declared == io.github.soundgoodizerfan.feedback.weapon.GunKind.CASTER ? "caster" : null;
         GunLayout.Type kind = tool != null ? GunLayout.Type.LONG_GUN : GunLayout.Type.of(variants.getOrDefault("R", ""));
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularElectricGun) {
             // A pulse gun has no action and no slide: a frame, a cell bay, a seat, and a pulse barrel.

@@ -167,10 +167,9 @@ public final class ModularModifiers {
         return out;
     }
 
-    /** A powder gun: the ranged type with neither a seat, a tank nor a piston. */
+    /** A powder gun, as its type declares ({@code GunKind}). */
     private static boolean isGun(GearType type) {
-        return type.behaviour().equals("ranged") && !type.sockets().containsKey("tank") && !type.sockets().containsKey("piston")
-                && !type.sockets().containsKey("seat");
+        return io.github.soundgoodizerfan.feedback.weapon.GunKind.POWDER.is(type);
     }
 
     /** The trait a type gives by itself ({@code carry.trait}, its numbers in {@code carry.trait_params}), if any. */
