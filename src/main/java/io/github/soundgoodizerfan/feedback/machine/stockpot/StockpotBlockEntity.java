@@ -173,7 +173,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     /** The shell's mass plus what it holds: the contents weigh in by volume, so a full pot warms slowly and cold water drags it down. */
     @Override
     public io.github.soundgoodizerfan.feedback.core.unit.ThermalMass getThermalMass() {
-        return Cookware.loaded(fit(), fit().mass().workPerTu() * volume() / VesselTuning.POT_EMPTY_MASS_MB);
+        return Cookware.loaded(fit(), io.github.soundgoodizerfan.feedback.core.thermal.Contents.water(volume()).workPerTu());
     }
 
     public int items() {
@@ -240,8 +240,9 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
 
     /** Something at room temperature joins the pot: the heat is shared by mass, and over water the pot cannot be hotter than boiling. */
     private void mix(float mb, boolean isWater) {
-        float mass = VesselTuning.POT_EMPTY_MASS_MB + volume();
-        temperature = (temperature * mass + AmbientTable.at(level, worldPosition).value() * mb) / (mass + mb);
+        float mass = getThermalMass().workPerTu();
+        float added = io.github.soundgoodizerfan.feedback.core.thermal.Contents.water(mb).workPerTu();
+        temperature = (temperature * mass + AmbientTable.at(level, worldPosition).value() * added) / (mass + added);
         if (isWater || water > 0f)
             temperature = Math.min(temperature, FTuning.POT_BOIL_TU.value());
     }

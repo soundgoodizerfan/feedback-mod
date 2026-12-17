@@ -107,7 +107,11 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refri
         return cold > 0f;
     }
 
+    private final io.github.soundgoodizerfan.feedback.core.thermal.Catchup offline = new io.github.soundgoodizerfan.feedback.core.thermal.Catchup();
+
     public void tickServer() {
+        if (level != null)
+            io.github.soundgoodizerfan.feedback.core.thermal.Catchup.resume(offline, this, level, worldPosition);
         if (level == null || level.getGameTime() % 20 != 0)
             return;
         // A running pump stands in for the ice: none is spent and none of the reserve is burned.
@@ -165,6 +169,7 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refri
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        offline.save(tag, level);
         ContainerHelper.saveAllItems(tag, items, registries);
         tag.putFloat("Cold", cold);
         tag.putFloat("BoxTu", boxTu);
@@ -173,6 +178,7 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refri
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        offline.load(tag);
         items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, items, registries);
         cold = tag.getFloat("Cold");

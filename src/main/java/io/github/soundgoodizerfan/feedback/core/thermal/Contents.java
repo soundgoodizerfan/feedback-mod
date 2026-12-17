@@ -56,6 +56,11 @@ public final class Contents {
 
     public static final int DEFAULT_ITEM_MB = 144;
 
+    /** What {@code mB} of water, or of a mash that weighs like it (a pot's stock and solids), weighs thermally. */
+    public static ThermalMass water(float mB) {
+        return new ThermalMass(Math.max(0f, mB) * WATER_DENSITY * WATER_SPECIFIC_HEAT * ThermalTuning.CONTENTS_WORK_PER_MB);
+    }
+
     /** Take {@code work} out of {@code body} (negative to put it in): the one way a phase change is paid for. */
     public static void pay(ThermalBody body, float work) {
         Heat.warm(body, -work);

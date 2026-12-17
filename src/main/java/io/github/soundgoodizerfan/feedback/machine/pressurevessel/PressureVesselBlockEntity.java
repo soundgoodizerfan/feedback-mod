@@ -109,7 +109,11 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
         return io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(condition) * hoop.lines(design, temperature);
     }
 
+    private final io.github.soundgoodizerfan.feedback.core.thermal.Catchup offline = new io.github.soundgoodizerfan.feedback.core.thermal.Catchup();
+
     public void tickServer() {
+        if (level != null)
+            io.github.soundgoodizerfan.feedback.core.thermal.Catchup.resume(offline, this, level, worldPosition);
         if (level == null || level.isClientSide)
             return;
 
@@ -323,6 +327,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        offline.save(tag, level);
         tag.putFloat(AMOUNT, amount);
         writeFigures(tag);
         hoop.save(tag);
@@ -338,6 +343,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        offline.load(tag);
         amount = tag.getFloat(AMOUNT);
         readFigures(tag);
         hoop.load(tag);

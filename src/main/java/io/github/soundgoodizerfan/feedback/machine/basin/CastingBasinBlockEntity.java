@@ -118,7 +118,11 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
         return new io.github.soundgoodizerfan.feedback.core.unit.Conductance(Math.max(1f, getThermalMass().workPerTu()) * MachineTuning.BASIN_COOL_PER_TICK);
     }
 
+    private final io.github.soundgoodizerfan.feedback.core.thermal.Catchup offline = new io.github.soundgoodizerfan.feedback.core.thermal.Catchup();
+
     public void tickServer() {
+        if (level != null)
+            io.github.soundgoodizerfan.feedback.core.thermal.Catchup.resume(offline, this, level, worldPosition);
         if (level == null)
             return;
         if (!pool.isEmpty()) {
@@ -292,6 +296,7 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        offline.save(tag, level);
         ContainerHelper.saveAllItems(tag, items, registries);
         tag.put("Pool", pool.writeToNBT(registries, new CompoundTag()));
         tag.putFloat("PoolTu", poolTu);
@@ -300,6 +305,7 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        offline.load(tag);
         items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, items, registries);
         pool.readFromNBT(registries, tag.getCompound("Pool"));

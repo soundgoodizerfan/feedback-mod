@@ -262,9 +262,6 @@ public final class VesselTuning {
     /** Invented. The skillet pan follows the fire (or the room, when lifted) by this share of the gap per tick, for a pan of the reference material (wrought iron): about a second and a half to close most of it. */
     public static final float SKILLET_PAN_RELAX = 1f / 30f;
 
-    /** Invented. The empty pot's own thermal mass, as mB of water it weighs the same as: contents add to it, so a full pot warms slowly and cold water or food cools a hot one when added. */
-    public static final float POT_EMPTY_MASS_MB = 600f;
-
     /** Invented. mB of water boiled off per tick, per Tu the fire is over {@link FTuning#POT_BOIL_TU}. */
     public static final float POT_EVAPORATION_MB_PER_TU_TICK = 0.00167f;
 

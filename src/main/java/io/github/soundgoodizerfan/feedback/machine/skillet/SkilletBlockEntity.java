@@ -303,7 +303,10 @@ public class SkilletBlockEntity extends BlockEntity implements io.github.soundgo
             var entry = Cooking.find(level, stack);
             if (entry.isEmpty())
                 continue;
-            foodTu[i] = SkilletBlock.warm(foodTu[i], panTu, entry.get().food().mass());
+            // The pan and the piece trade Work by their masses: a thick piece's core lags, and a cold piece takes some of the pan's heat.
+            var held = io.github.soundgoodizerfan.feedback.core.thermal.Contents.mass(stack);
+            foodTu[i] = io.github.soundgoodizerfan.feedback.core.thermal.Contents.exchange(this, foodTu[i], held,
+                    held.workPerTu() / (VesselTuning.SKILLET_LAG_TICKS * entry.get().food().mass()));
             FoodState before = Cooking.state(stack, entry.get());
             Cooking.Doneness was = Cooking.doneness(entry.get(), before);
             pieces[i] = Cooking.tick(stack, entry.get(), new Tu(foodTu[i]), 0f, level, "fried");
