@@ -53,6 +53,14 @@ public final class ThermalTuning {
     public static final TuRate ITEM_COOLING_TU_PER_TICK = new TuRate(1.5f);
 
     /**
+     * Invented. The Work a loose piece of food trades with the room each tick, whatever its size: its own cooling or warming rate is this over its thermal mass
+     * ({@code Contents.mass}: count, volume, density and specific heat), so a heavy or wet stack changes temperature slowly and a lone dry piece quickly, and
+     * a stack of sixteen takes sixteen times as long. With 144 mB of a water-like food (7.2 Work/Tu) that is about 0.014 Tu a tick: a chilled drink
+     * takes over a minute to warm to the room, and a frozen cut about 50 seconds to thaw.
+     */
+    public static final float FOOD_ROOM_TRADE_WORK_PER_TICK = 0.1f;
+
+    /**
      * Invented. Below this, a workpiece is close enough to ambient to stop being described as hot,
      * and its heat components are dropped.
      *
