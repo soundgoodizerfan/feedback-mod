@@ -446,7 +446,7 @@ public final class ModularTraits {
     /** As {@link #allOf(ItemStack)} for a build and its type: what the bake of a gun applies. */
     public static List<Active> allOf(GearBuild design, GearType type) {
         Map<String, Active> out = new java.util.LinkedHashMap<>();
-        boolean powder = !type.sockets().containsKey("tank") && !type.sockets().containsKey("piston") && !type.sockets().containsKey("seat");
+        boolean powder = io.github.soundgoodizerfan.feedback.weapon.GunKind.POWDER.is(type);
         for (String key : primaryFirst(type)) {
             GearBuild.Fill fill = design.fill(key);
             GearBake.View view = fill == null ? null : GearBake.View.of(fill, data());
