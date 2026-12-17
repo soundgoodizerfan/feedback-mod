@@ -11,7 +11,7 @@ import io.github.soundgoodizerfan.feedback.client.card.CardView;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
-import io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload;
+import io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +43,7 @@ public record ResearchCard(School school, int volume, ResourceLocation effect, S
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
     /** Every volume with the types it takes, then every attunement (each is researched into a rite, again for a better one). */
-    public static List<ResearchCard> cards(List<ResearchSyncPayload.Entry> first, Map<ResourceLocation, Attunements.Effect> effects) {
+    public static List<ResearchCard> cards(List<ResearchPlans.Subject> first, Map<ResourceLocation, Attunements.Effect> effects) {
         List<ResearchCard> out = new ArrayList<>();
         for (School school : School.values())
             for (int v = 1; v <= school.volumes(); v++)

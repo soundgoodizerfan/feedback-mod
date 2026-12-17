@@ -24,7 +24,6 @@ import io.github.soundgoodizerfan.feedback.control.programmer.ProgrammerCommitPa
 import io.github.soundgoodizerfan.feedback.net.DeformationSyncPayload;
 import io.github.soundgoodizerfan.feedback.net.MaterialSyncPayload;
 import io.github.soundgoodizerfan.feedback.net.RemovalSyncPayload;
-import io.github.soundgoodizerfan.feedback.net.ThermalProcessSyncPayload;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.process.CastingTable;
 import io.github.soundgoodizerfan.feedback.process.DeformationTable;
@@ -252,9 +251,6 @@ public class Feedback {
                         DeformationSyncPayload::handle)
                 .playToClient(RemovalSyncPayload.TYPE, RemovalSyncPayload.STREAM_CODEC,
                         RemovalSyncPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.VillagerStatePayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.VillagerStatePayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.VillagerStatePayload::handle)
@@ -273,11 +269,6 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload::handle)
-                .playToClient(ThermalProcessSyncPayload.TYPE, ThermalProcessSyncPayload.STREAM_CODEC,
-                        ThermalProcessSyncPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload::handle)
@@ -616,13 +607,8 @@ public class Feedback {
         send(event, new MaterialSyncPayload(MaterialTable.get().materials()));
         send(event, new DeformationSyncPayload(DeformationTable.get().entries()));
         send(event, new RemovalSyncPayload(RemovalTable.get().entries()));
-        send(event, new ThermalProcessSyncPayload(ThermalProcessTable.get().syncEntries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().raw()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload(
-                io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().appSubjects()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload(
-                io.github.soundgoodizerfan.feedback.potion.PotionMap.get().effects()));
     }
 
     private static void send(OnDatapackSyncEvent event,

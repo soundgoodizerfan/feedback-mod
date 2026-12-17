@@ -26,7 +26,6 @@ import io.github.soundgoodizerfan.feedback.core.unit.TuRate;
 import io.github.soundgoodizerfan.feedback.process.ClientDeformations;
 import io.github.soundgoodizerfan.feedback.process.ClientRemovals;
 import io.github.soundgoodizerfan.feedback.process.ClientTable;
-import io.github.soundgoodizerfan.feedback.process.ClientThermalProcesses;
 import io.github.soundgoodizerfan.feedback.process.Deformation;
 import io.github.soundgoodizerfan.feedback.process.Removal;
 import io.github.soundgoodizerfan.feedback.process.ThermalProcess;
@@ -299,7 +298,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipes(VillagerTradeCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.CardKinds.villagerTrades());
         registration.addRecipes(GunOptionCategory.TYPE, io.github.soundgoodizerfan.feedback.weapon.GunOptions.get().clientEntries());
         registration.addRecipes(GunBlueprintPoolCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.GunBlueprintPoolCard.cards(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().clientEntries()));
-        registration.addRecipes(ResearchCategory.TYPE, ResearchCard.cards(ClientTable.RESEARCH.get(),
+        registration.addRecipes(ResearchCategory.TYPE, ResearchCard.cards(io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().projected(),
                 io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));
         registration.addRecipes(OreVeinCategory.TYPE, io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().clientEntries());
         registration.addRecipes(BasinCategory.TYPE, io.github.soundgoodizerfan.feedback.geology.BasinTable.get().clientEntries());

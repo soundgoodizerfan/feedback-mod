@@ -17,7 +17,25 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 
 /** The research plans the server has loaded ({@code data/feedback/research}), by path: {@code weapons_2}, {@code attunement/bane}, {@code app/scope}. */
-public final class ResearchPlans extends SimpleJsonResourceReloadListener {
+public final class ResearchPlans extends io.github.soundgoodizerfan.feedback.core.DataTable<ResearchPlans.Row> {
+
+    /** One file as loaded: its path under {@code research/} and its body, which {@link ResearchPlan#parse} reads by hand. */
+    public record Row(String key, JsonElement body) {
+        static final com.mojang.serialization.Codec<Row> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.create(i -> i.group(
+                com.mojang.serialization.Codec.STRING.fieldOf("key").forGetter(Row::key),
+                net.minecraft.util.ExtraCodecs.JSON.fieldOf("body").forGetter(Row::body)).apply(i, Row::new));
+    }
+
+    /** The types (modular type paths) a volume of a school takes as its specimen: what the client's recipe browser is sent. */
+    public record Subject(String school, int volume, java.util.List<String> types) {
+        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Subject> CODEC =
+                net.minecraft.network.codec.StreamCodec.composite(
+                        net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8, Subject::school,
+                        net.minecraft.network.codec.ByteBufCodecs.VAR_INT, Subject::volume,
+                        net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8.apply(net.minecraft.network.codec.ByteBufCodecs.list()), Subject::types,
+                        Subject::new);
+    }
+
 
     private static final ResearchPlans INSTANCE = new ResearchPlans();
 
@@ -26,7 +44,7 @@ public final class ResearchPlans extends SimpleJsonResourceReloadListener {
     private Map<String, java.util.Set<String>> schoolTraits = Map.of();
 
     private ResearchPlans() {
-        super(new GsonBuilder().create(), "research");
+        super("research", Row.CODEC, Subject.CODEC, "research files");
     }
 
     public static ResearchPlans get() {
@@ -66,34 +84,47 @@ public final class ResearchPlans extends SimpleJsonResourceReloadListener {
     }
 
     /** The apps' subjects for the client's recipe browser: school {@code app}, the app id and its subject in {@code types}. */
-    public java.util.List<io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.Entry> appSubjects() {
-        java.util.List<io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.Entry> out = new java.util.ArrayList<>();
+    @Override
+    protected java.util.List<?> syncRows() {
+        return appSubjects();
+    }
+
+    public java.util.List<Subject> appSubjects() {
+        java.util.List<Subject> out = new java.util.ArrayList<>();
         for (String app : io.github.soundgoodizerfan.feedback.control.computer.ComputerApps.DISK_APPS) {
             ResearchPlan plan = app(app);
             if (plan != null && !plan.subject.isEmpty())
-                out.add(new io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.Entry("app", 0, java.util.List.of(app, plan.subject)));
+                out.add(new Subject("app", 0, java.util.List.of(app, plan.subject)));
         }
         return out;
     }
 
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
+    protected JsonElement prepare(ResourceLocation id, JsonElement file) {
+        JsonObject wrapped = new JsonObject();
+        wrapped.addProperty("key", id.getPath());
+        wrapped.add("body", file);
+        return wrapped;
+    }
+
+    @Override
+    protected void loaded(java.util.List<Row> rows) {
         Map<String, ResearchPlan> out = new HashMap<>();
         Map<String, java.util.Set<String>> schools = new HashMap<>();
-        for (var e : files.entrySet()) {
+        for (Row row : rows) {
             try {
-                String key = e.getKey().getPath();
+                String key = row.key();
                 if (key.startsWith("school/")) {
                     java.util.Set<String> traits = new java.util.LinkedHashSet<>();
-                    for (JsonElement t : ((JsonObject) e.getValue()).getAsJsonArray("traits"))
+                    for (JsonElement t : ((JsonObject) row.body()).getAsJsonArray("traits"))
                         traits.add(t.getAsString());
                     schools.put(key.substring("school/".length()), traits);
                     continue;
                 }
-                out.put(key, ResearchPlan.parse(key, (JsonObject) e.getValue()));
+                out.put(key, ResearchPlan.parse(key, (JsonObject) row.body()));
             } catch (RuntimeException ex) {
-                io.github.soundgoodizerfan.feedback.Feedback.LOGGER.warn("Bad research plan {}: {}", e.getKey(), ex.toString());
+                io.github.soundgoodizerfan.feedback.Feedback.LOGGER.warn("Bad research plan {}: {}", row.key(), ex.toString());
             }
         }
         plans = Map.copyOf(out);
