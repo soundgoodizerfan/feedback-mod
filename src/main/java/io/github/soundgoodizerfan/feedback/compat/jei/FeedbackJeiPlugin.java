@@ -295,14 +295,14 @@ public class FeedbackJeiPlugin implements IModPlugin {
         examples.addAll(CodeRecipeExamples.examples(materials));
         registration.addRecipes(RecipeTypes.CRAFTING, examples);
         registerModular(registration);
-        registration.addRecipes(MixtureCategory.TYPE, ClientTable.MIXTURES.get());
+        registration.addRecipes(MixtureCategory.TYPE, io.github.soundgoodizerfan.feedback.process.MixtureTable.get().clientEntries());
         registration.addRecipes(VillagerTradeCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.CardKinds.villagerTrades());
         registration.addRecipes(GunOptionCategory.TYPE, ClientTable.GUN_OPTIONS.get());
         registration.addRecipes(GunBlueprintPoolCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.GunBlueprintPoolCard.cards(ClientTable.GUN_BLUEPRINTS.get()));
         registration.addRecipes(ResearchCategory.TYPE, ResearchCard.cards(ClientTable.RESEARCH.get(),
                 io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));
         registration.addRecipes(OreVeinCategory.TYPE, ClientTable.ORE_VEINS.get());
-        registration.addRecipes(BasinCategory.TYPE, ClientTable.BASINS.get());
+        registration.addRecipes(BasinCategory.TYPE, io.github.soundgoodizerfan.feedback.geology.BasinTable.get().clientEntries());
     }
 
     @Override

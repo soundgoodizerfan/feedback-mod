@@ -170,7 +170,7 @@ public record Mixture(Map<ResourceLocation, Range> parts, float stray, ItemStack
 
     /** The table a machine asks on this side of the wire: the server's, or the browser's copy. */
     public static List<Mixture> table(Level level) {
-        return level != null && level.isClientSide ? ClientTable.MIXTURES.get() : MixtureTable.get().entries();
+        return MixtureTable.get().entries(level);
     }
 
     /** The first row {@code parts} fall under; empty leaves the mixture generic. */

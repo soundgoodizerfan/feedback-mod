@@ -247,24 +247,20 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.net.SurveyPinPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.SurveyPinPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.SurveyPinPayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.core.DataTable.Sync.TYPE, io.github.soundgoodizerfan.feedback.core.DataTable.Sync.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.core.DataTable.Sync::handle)
                 .playToClient(MaterialSyncPayload.TYPE, MaterialSyncPayload.STREAM_CODEC,
                         MaterialSyncPayload::handle)
                 .playToClient(DeformationSyncPayload.TYPE, DeformationSyncPayload.STREAM_CODEC,
                         DeformationSyncPayload::handle)
                 .playToClient(RemovalSyncPayload.TYPE, RemovalSyncPayload.STREAM_CODEC,
                         RemovalSyncPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.GoodsSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.GoodsSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.GoodsSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.AgeSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.AgeSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.AgeSyncPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.BuysSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.BuysSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.BuysSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload::handle)
@@ -286,9 +282,6 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.MixtureSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.MixtureSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.MixtureSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload::handle)
@@ -644,6 +637,7 @@ public class Feedback {
         send(event, new AmbientSyncPayload(AmbientTable.get().entries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.FittingLookSyncPayload(
                 io.github.soundgoodizerfan.feedback.fitting.FittingLooks.models(), io.github.soundgoodizerfan.feedback.fitting.FittingLooks.anchors()));
+        io.github.soundgoodizerfan.feedback.core.DataTable.payloads().forEach(p -> send(event, p));
         send(event, new MaterialSyncPayload(MaterialTable.get().materials()));
         send(event, new DeformationSyncPayload(DeformationTable.get().entries()));
         send(event, new RemovalSyncPayload(RemovalTable.get().entries()));
@@ -656,16 +650,11 @@ public class Feedback {
                 io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().raw()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.MixtureSyncPayload(io.github.soundgoodizerfan.feedback.process.MixtureTable.get().entries()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.GoodsSyncPayload(io.github.soundgoodizerfan.feedback.village.GoodsTable.get().entries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().listings()));
         send(event, new io.github.soundgoodizerfan.feedback.net.AgeSyncPayload(io.github.soundgoodizerfan.feedback.process.Ages.get().all()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.BuysSyncPayload(io.github.soundgoodizerfan.feedback.village.BuysTable.get().entries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().appSubjects()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload(
-                io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().entries(),
-                io.github.soundgoodizerfan.feedback.geology.BasinTable.get().entries()));
+        send(event, new io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload(io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().entries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload(
                 io.github.soundgoodizerfan.feedback.potion.PotionMap.get().effects()));
         send(event, new io.github.soundgoodizerfan.feedback.combat.skill.SkillTreeSyncPayload(
