@@ -99,7 +99,7 @@ public final class SuitMounts {
         GearType t = d == null ? null : GearData.known().types().get(d.type());
         if (t == null)
             return "";
-        if (t.sockets().containsKey("piston"))
+        if (io.github.soundgoodizerfan.feedback.weapon.GunKind.LAUNCHER.is(t))
             return "launcher";
         GearBuild.Fill receiver = d.fill("receiver");
         return receiver == null ? "" : shape(receiver);
@@ -109,7 +109,7 @@ public final class SuitMounts {
     public static boolean electric(ItemStack gun) {
         GearBuild d = ModularStacks.build(gun);
         GearType t = d == null ? null : GearData.known().types().get(d.type());
-        return t != null && t.sockets().containsKey("seat") && t.behaviour().equals("ranged");
+        return io.github.soundgoodizerfan.feedback.weapon.GunKind.PULSE.is(t);
     }
 
     /** One mounted gun: where it sits, and where to write it back. */

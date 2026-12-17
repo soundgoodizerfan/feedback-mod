@@ -633,6 +633,16 @@
       "j": "shock_lead",
       "t": "tether_lead",
       "k": "heat_sink"
-    }
+    },
+    "gun_kind": "pulse",
+    "hot": [
+      "barrel",
+      "suppressor",
+      "muzzle_brake",
+      "thermal_sleeve",
+      "resonance",
+      "shroud",
+      "heat_sink"
+    ]
   }
 }

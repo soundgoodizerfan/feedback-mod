@@ -208,8 +208,7 @@ public final class ModularAssembly {
             ItemStack hurt = ItemStack.EMPTY;
             // The primary part brings the rarity, affixes, sockets and gems it was taken apart with (Apotheosis; nothing without it).
             ItemStack primaryPart = ItemStack.EMPTY;
-            boolean gun = type.behaviour().equals("ranged") && !type.sockets().containsKey("tank") && !type.sockets().containsKey("piston")
-                    && !type.sockets().containsKey("seat");
+            boolean gun = io.github.soundgoodizerfan.feedback.weapon.GunKind.POWDER.is(type);
             for (int i = 0; i < used.size(); i++) {
                 String socket = best.sockets[i];
                 ItemStack stack = merged.get(used.get(i));
