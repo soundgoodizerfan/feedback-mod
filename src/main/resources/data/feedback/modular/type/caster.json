@@ -126,6 +126,21 @@
       "valve": "feedback:brass",
       "drive": "feedback:wrought_iron",
       "pilot": "feedback:copper"
+    },
+    "gun_kind": "caster",
+    "hot": [
+      "nozzle",
+      "valve",
+      "drive"
+    ],
+    "letters": {
+      "T": "tank",
+      "N": "nozzle",
+      "S": "receiver",
+      "V": "valve",
+      "D": "drive",
+      "F": "pilot",
+      "G": "grip"
     }
   }
 }

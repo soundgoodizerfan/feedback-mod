@@ -311,13 +311,15 @@ public final class ModularBake {
 
     private static String behaviour(GearType type) {
         if (type.behaviour().equals("ranged")) {
-            if (type.sockets().containsKey("piston"))
-                return "air_gun";
-            if (type.sockets().containsKey("tank"))
-                return "caster";
-            if (type.sockets().containsKey("seat"))
-                return "electric_gun";
-            return "gun";
+            var kind = io.github.soundgoodizerfan.feedback.weapon.GunKind.of(type);
+            if (kind == null)
+                return "gun";
+            return switch (kind) {
+                case LAUNCHER -> "air_gun";
+                case CASTER -> "caster";
+                case PULSE -> "electric_gun";
+                case POWDER -> "gun";
+            };
         }
         return type.behaviour();
     }

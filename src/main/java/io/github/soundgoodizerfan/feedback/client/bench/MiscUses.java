@@ -80,7 +80,7 @@ final class MiscUses {
         // a shape whose whole effect is what it is: say it
         word(d, t, "charge_casing", "charge.shaped", out);
         word(d, t, "machine_winding", "machine.winding", out);
-        if (t.behaviour().equals("ranged") && t.sockets().containsKey("seat"))
+        if (io.github.soundgoodizerfan.feedback.weapon.GunKind.PULSE.is(t))
             word(d, t, "sight", "egun.sight", out);
         if (voices != null)
             out.add(line("noise.voice", rank, key("noise.voice", voices), List.of()));

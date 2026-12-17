@@ -71,8 +71,11 @@ final class WeaponUses {
         Map<ResourceLocation, Material> mats = ClientMaterials.get();
         return switch (t.behaviour()) {
             case "swung" -> hafted(d, t, mats);
-            case "ranged" -> t.sockets().containsKey("tank") || t.sockets().containsKey("seat") ? List.of()
-                    : t.sockets().containsKey("piston") ? spring(d, t, mats) : gun(d, t, mats);
+            case "ranged" -> switch (io.github.soundgoodizerfan.feedback.weapon.GunKind.of(t)) {
+                case LAUNCHER -> spring(d, t, mats);
+                case POWDER -> gun(d, t, mats);
+                case null, default -> List.of();
+            };
             case "charge" -> charge(d, t, mats);
             case "shield" -> shield(d, t, mats);
             case "bow", "crossbow" -> bow(d, t, mats);

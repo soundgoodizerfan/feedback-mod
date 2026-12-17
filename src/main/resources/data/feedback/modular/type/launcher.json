@@ -125,6 +125,20 @@
       "receiver": "feedback:oak",
       "piston": "feedback:wrought_iron",
       "seat": "feedback:steel"
+    },
+    "gun_kind": "launcher",
+    "hot": [
+      "barrel",
+      "piston"
+    ],
+    "letters": {
+      "B": "barrel",
+      "S": "receiver",
+      "P": "piston",
+      "W": "seat",
+      "F": "fuse_control",
+      "x": "spell_core",
+      "G": "grip"
     }
   }
 }

@@ -63,7 +63,7 @@ public final class GearBehaviours {
                 List<Placed> placed = Placed.all(build, type, data, table);
                 if (placed == null)
                     yield Map.of();
-                if (!type.sockets().containsKey("seat") && !type.sockets().containsKey("tank"))
+                if (io.github.soundgoodizerfan.feedback.weapon.GunKind.POWDER.is(type))
                     yield GearRanged.bake(type, placed, table);
                 Map<String, Float> f = new LinkedHashMap<>();
                 Base b = base(type, placed, table, step, f);

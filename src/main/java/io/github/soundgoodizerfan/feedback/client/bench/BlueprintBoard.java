@@ -488,13 +488,13 @@ public final class BlueprintBoard {
         return out;
     }
 
-    /** The old GUN family: a ranged type with no tank, piston or seat. */
+    /** A powder gun, as its type declares ({@code GunKind}). */
     private static boolean isGun(GearType t) {
-        return t.behaviour().equals("ranged") && !t.sockets().containsKey("tank") && !t.sockets().containsKey("piston") && !t.sockets().containsKey("seat");
+        return io.github.soundgoodizerfan.feedback.weapon.GunKind.POWDER.is(t);
     }
 
     private static boolean isElectricGun(GearType t) {
-        return t.behaviour().equals("ranged") && t.sockets().containsKey("seat");
+        return io.github.soundgoodizerfan.feedback.weapon.GunKind.PULSE.is(t);
     }
 
     private static boolean ranged(GearType.Socket s) {
@@ -1268,7 +1268,7 @@ public final class BlueprintBoard {
                 return out;
             }
         }
-        if (t.behaviour().equals("ranged") && t.sockets().containsKey("tank")) {
+        if (io.github.soundgoodizerfan.feedback.weapon.GunKind.CASTER.is(t)) {
             // The parts are all there but the tank's metal states no yield strength, so its walls hold no pressure.
             out.add(new Fault(List.of("tank"), Component.translatable("message.feedback.blueprint_table.fault.caster_tank")));
             return out;
