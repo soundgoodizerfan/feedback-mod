@@ -55,7 +55,7 @@ public record Fuel(int duration, Tu temperature, float spread, boolean poor) {
     /** Burns by the material's combustion, scaled by how much stuff the form is. A melt (a lava bucket) has none: it is hot, not fuel. */
     static Optional<Fuel> of(Material.Located at) {
         Material m = at.material();
-        return m.combustion().flatMap(c -> c.flameTemperature().flatMap(t -> c.burnTicks().flatMap(n -> {
+        return m.get(MaterialFacets.COMBUSTION).flatMap(c -> c.flameTemperature().flatMap(t -> c.burnTicks().flatMap(n -> {
             int ticks = Math.round(n * pieces(at.form()));
             return ticks > 0 ? Optional.of(new Fuel(ticks, t, c.spread(), c.oxygenBalance() < 0f)) : Optional.empty();
         })));

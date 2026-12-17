@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.tooltip;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -40,10 +42,10 @@ public final class SpectrumTooltip {
         Material.find(materials, event.getItemStack()).ifPresent(found -> {
             Material m = found.material();
             List<Component> lines = new ArrayList<>();
-            if (!m.composition().isEmpty())
-                lines.add(Readout.reading(Quantity.COMPOSITION, "feedback.readout.makeup", shares(m.composition(), materials)));
-            else if (!m.bears().isEmpty())
-                lines.add(Readout.reading(Quantity.COMPOSITION, "feedback.readout.bears", shares(m.bears(), materials)));
+            if (!m.get(MaterialFacets.COMPOSITION).isEmpty())
+                lines.add(Readout.reading(Quantity.COMPOSITION, "feedback.readout.makeup", shares(m.get(MaterialFacets.COMPOSITION), materials)));
+            else if (!m.get(MaterialFacets.BEARS).isEmpty())
+                lines.add(Readout.reading(Quantity.COMPOSITION, "feedback.readout.bears", shares(m.get(MaterialFacets.BEARS), materials)));
             lines.forEach(l -> event.getToolTip().add(l.copy().withStyle(ChatFormatting.GRAY)));
         });
         if (ModList.get().isLoaded("thaumaturge")) {

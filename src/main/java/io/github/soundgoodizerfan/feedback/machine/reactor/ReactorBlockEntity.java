@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.reactor;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.fluid.FluidTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
@@ -211,7 +213,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
     private io.github.soundgoodizerfan.feedback.process.Material.Catalyst catalyst() {
         return hasBed() ? io.github.soundgoodizerfan.feedback.process.Material.find(
                 io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), bed.getItem())
-                .flatMap(l -> l.material().catalyst()).orElse(null) : null;
+                .flatMap(l -> l.material().get(MaterialFacets.CATALYST)).orElse(null) : null;
     }
 
     private float regenTu() {
@@ -256,9 +258,9 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
             if (tank.isEmpty())
                 continue;
             var m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(tank.getFluid().getFluid());
-            if (m == null || m.combustion().isEmpty())
+            if (m == null || m.get(MaterialFacets.COMBUSTION).isEmpty())
                 continue;
-            float balance = m.combustion().get().oxygenBalance();
+            float balance = m.get(MaterialFacets.COMBUSTION).get().oxygenBalance();
             int used = tank.drain((int) ReactorTuning.REACTOR_REGEN_MB_PER_TICK, IFluidHandler.FluidAction.SIMULATE).getAmount();
             if (balance > 0f && loss(FDataComponents.BED_COKE.get()) > 0f) {
                 tank.drain(used, IFluidHandler.FluidAction.EXECUTE);

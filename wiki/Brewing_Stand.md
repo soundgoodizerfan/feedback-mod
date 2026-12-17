@@ -142,7 +142,7 @@ Open a Brewing Stand. The bowl sits at the bottom left, under the **Tip out** an
 4. **Smash.** Grab the pestle anywhere on it. It is one solid stone block and heavy. Pound it down fast onto a plant to smash it. A hard fall when you let go over a plant also counts.
 5. **Grind.** While the pestle is pressed on a plant, rub it side to side to grind. Gentle rubbing gives a finer, more precise crush.
 6. **Read the progress.** Each plant shows its crushed percentage at its foot, beside a shrinking icon with a gold arc.
-7. **Take plants out.** Release a plant outside the bowl, over the inventory or anywhere else, to take it out at its current crushed percentage. Closing the screen returns everything, each plant with its percentage. A crushed plant can be put back in and ground further.
+7. **Take plants out.** Release a plant outside the bowl, over the inventory or anywhere else, to take it out at its current crushed percentage. Closing the screen returns everything, each plant with its percentage. A crushed plant can be put back in and ground further. The percentage a plant leaves with is limited by how long it sat in the bowl: it gains at most 5% a tick (a whole plant takes at least a second).
 
 Crushed percentages move in 5% steps. Stacks with different percentages do not merge. Anything that has been ground shows **Ground N%** in its tooltip, wherever it is.
 

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.modular.attunement.WardKinds;
 import java.util.ArrayList;
@@ -298,8 +300,8 @@ public final class ModularStacks {
         float load = 0f;
         for (GearBuild.Fill f : build.fills()) {
             Material m = materials.get(GearBake.main(f, data));
-            if (m != null && m.food().isPresent())
-                load = Math.max(load, DishBake.stateOf(f, m.food().get()).pathogen());
+            if (m != null && m.get(MaterialFacets.FOOD).isPresent())
+                load = Math.max(load, DishBake.stateOf(f, m.get(MaterialFacets.FOOD).get()).pathogen());
         }
         float kept = load > 0f ? Math.min(1f, after.pathogen() / load) : 1f;
         float dry = Math.min(1f, after.moisture() / Math.max(0.01f, figures.moisture()));
@@ -308,11 +310,11 @@ public final class ModularStacks {
             List<GearBuild.Fill> out = new ArrayList<>();
             for (GearBuild.Fill f : e.getValue()) {
                 Material m = materials.get(GearBake.main(f, data));
-                if (m == null || m.food().isEmpty()) {
+                if (m == null || m.get(MaterialFacets.FOOD).isEmpty()) {
                     out.add(f);
                     continue;
                 }
-                FoodState st = DishBake.stateOf(f, m.food().get());
+                FoodState st = DishBake.stateOf(f, m.get(MaterialFacets.FOOD).get());
                 Map<String, Float> state = new java.util.HashMap<>(f.state());
                 state.putAll(DishBake.stateOf(new FoodState(1f, st.moisture() * dry, st.pathogen() * kept, st.toxin(), Math.max(st.charred(), after.charred()),
                         st.rot(), 0L, st.envTu(), st.smoke(), st.salt())));
@@ -500,7 +502,7 @@ public final class ModularStacks {
     private static void grants(ItemStack stack, GearBuild build, GearType type) {
         GearData data = GearData.known();
         List<ResourceLocation> out = new ArrayList<>(build.fills().stream().map(f -> MaterialTable.get().materials().get(GearBake.main(f, data)))
-                .filter(java.util.Objects::nonNull).flatMap(m -> m.relic().stream()).flatMap(r -> r.grants().stream()).distinct().toList());
+                .filter(java.util.Objects::nonNull).flatMap(m -> m.get(MaterialFacets.RELIC).stream()).flatMap(r -> r.grants().stream()).distinct().toList());
         // a ring or bangle whose stone is attuned grants the cast of it
         for (ResourceLocation cast : io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.grantsOf(build))
             if (!out.contains(cast))
@@ -553,7 +555,7 @@ public final class ModularStacks {
         // A versatile material's part digs every tool's blocks at the best speed the tool has anywhere; the classes below still gate what drops.
         if (!speed.isEmpty() && build.fills().stream().anyMatch(p -> {
             Material m = MaterialTable.get().materials().get(GearBake.main(p, data));
-            return m != null && m.perks().containsKey(Material.Perk.VERSATILE);
+            return m != null && m.get(MaterialFacets.PERKS).containsKey(Material.Perk.VERSATILE);
         })) {
             float best = speed.values().stream().max(Float::compare).get();
             for (String mined : List.of("pickaxe", "axe", "shovel", "hoe"))

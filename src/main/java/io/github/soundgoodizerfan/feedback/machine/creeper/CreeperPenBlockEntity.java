@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.creeper;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
 import io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning;
@@ -125,7 +127,7 @@ public class CreeperPenBlockEntity extends BlockEntity implements GameEventListe
         var found = Material.find(MaterialTable.get().materials(), stack);
         if (found.isEmpty())
             return 0;
-        var combustion = found.get().material().combustion().orElse(null);
+        var combustion = found.get().material().get(MaterialFacets.COMBUSTION).orElse(null);
         if (combustion == null)
             return 0;
         // A propellant (gunpowder) is a ready mix of both halves; any other material is the half its balance says.

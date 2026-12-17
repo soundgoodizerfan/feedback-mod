@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.bench;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -80,13 +82,13 @@ final class PrepCutPanel implements PiecePanel {
         var menu = host.menu();
         ItemStack stack = menu.piece(cell).copyWithCount(1);
         Optional<Material.Located> what = Material.find(ClientMaterials.on(host.level()), stack);
-        if (what.isEmpty() || what.get().material().food().isEmpty() || !menu.preparable(host.level(), PrepCounter.KIND_CUT, cell))
+        if (what.isEmpty() || what.get().material().get(MaterialFacets.FOOD).isEmpty() || !menu.preparable(host.level(), PrepCounter.KIND_CUT, cell))
             return false;
         PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, PrepCounter.KIND_CUT, cell));
         io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: cut begins on cell {}", cell);
         food = stack;
         piece = cell;
-        figures = what.get().material().food().get();
+        figures = what.get().material().get(MaterialFacets.FOOD).get();
         rgb = MaterialColors.of(what.get().id());
         edge = PrepWork.Edge.of(menu.hammer());
         count = 0;

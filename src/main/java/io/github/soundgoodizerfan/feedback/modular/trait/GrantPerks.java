@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import java.util.EnumMap;
@@ -55,7 +57,7 @@ public final class GrantPerks {
         for (GearBuild.Fill part : design.fills()) {
             Material m = MaterialTable.get().materials().get(GearBake.main(part, GearData.known()));
             if (m != null)
-                out = Math.max(out, m.perks().getOrDefault(perk, 0));
+                out = Math.max(out, m.get(MaterialFacets.PERKS).getOrDefault(perk, 0));
         }
         return out;
     }

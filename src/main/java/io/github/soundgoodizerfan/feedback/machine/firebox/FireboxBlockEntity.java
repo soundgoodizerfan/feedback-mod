@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.firebox;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
@@ -113,7 +115,7 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
     private static boolean oxidising(ItemStack stack) {
         return !stack.isEmpty() && io.github.soundgoodizerfan.feedback.process.Material.find(
                 io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), stack.getItem())
-                .flatMap(l -> l.material().combustion()).map(c -> c.oxygenBalance() > 0f).orElse(false);
+                .flatMap(l -> l.material().get(MaterialFacets.COMBUSTION)).map(c -> c.oxygenBalance() > 0f).orElse(false);
     }
 
     /** The air, in mB, one piece of {@code stack} gives the fire it is burned in (a material's {@code draft} additive), 0 for anything else. */
@@ -425,7 +427,7 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
         burnTu = burning.temperature().value() * roll;
         burnOxygen = io.github.soundgoodizerfan.feedback.process.Material.find(
                 io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), fuel.getItem())
-                .flatMap(l -> l.material().combustion()).map(c -> c.oxygenBalance()).orElse(0f);
+                .flatMap(l -> l.material().get(MaterialFacets.COMBUSTION)).map(c -> c.oxygenBalance()).orElse(0f);
         // Read before shrinking: once the stack is empty its remainder is gone too.
         ItemStack remainder = fuel.getCraftingRemainingItem();
         fuel.shrink(1);

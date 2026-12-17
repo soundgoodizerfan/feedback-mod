@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.schema;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -242,7 +244,7 @@ public final class GearWorn {
         else if (k.containsKey("insulate"))
             power = k.get("insulate") / Math.max(0.01f, m.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(1f));
         else if (k.containsKey("electric"))
-            power = m.ampacity().orElse(0f) / k.get("electric");
+            power = m.get(MaterialFacets.AMPACITY).orElse(0f) / k.get("electric");
         else if (k.containsKey("magnetic"))
             power = net.minecraft.util.Mth.lerp(m.separation().magnetism(), ModularTuning.NONMAGNETIC_CORE, 1f);
         else if (k.containsKey("inert"))

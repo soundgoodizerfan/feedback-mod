@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -75,7 +77,7 @@ public final class HeatKinds {
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack)) {
             if (!a.kind().equals("ignite_target"))
                 continue;
-            Tu t = a.material().combustion().flatMap(Material.Combustion::flameTemperature)
+            Tu t = a.material().get(MaterialFacets.COMBUSTION).flatMap(Material.Combustion::flameTemperature)
                     .orElse(new Tu(ModularTuning.ENCHANT_BURN_FALLBACK_TU));
             if (hottest == null || t.value() > hottest.value())
                 hottest = t;
@@ -102,7 +104,7 @@ public final class HeatKinds {
                         attacker.getTicksRequiredToFreeze() + FREEZE_OVERSTACK));
         });
         // A part that burns the wielder (fire aspect on a handle) burns at its flame temperature, else a fixed heat.
-        onFlame("burn_wielder", a -> a.material().combustion().flatMap(Material.Combustion::flameTemperature)
+        onFlame("burn_wielder", a -> a.material().get(MaterialFacets.COMBUSTION).flatMap(Material.Combustion::flameTemperature)
                 .orElse(new Tu(ModularTuning.ENCHANT_BURN_FALLBACK_TU)));
     }
 

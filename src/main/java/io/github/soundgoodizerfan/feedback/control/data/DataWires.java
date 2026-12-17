@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.control.data;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.control.ControlTuning;
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -129,10 +131,10 @@ public final class DataWires {
         for (ItemStack stack : player.getInventory().items)
             if (stack.is(tag(grade))) {
                 var found = io.github.soundgoodizerfan.feedback.process.Material.find(io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), stack.getItem());
-                if (found.isPresent() && found.get().material().ampacity().orElse(0f) > 0f) {
+                if (found.isPresent() && found.get().material().get(MaterialFacets.AMPACITY).orElse(0f) > 0f) {
                     float thick = io.github.soundgoodizerfan.feedback.registry.FormItems.volume(found.get().form())
                             / (float) Math.max(1, io.github.soundgoodizerfan.feedback.registry.FormItems.volume("wire"));
-                    return Math.max(1, Math.round(found.get().material().ampacity().orElse(0f) * ControlTuning.WIRE_LINKS_PER_AMPACITY * thick
+                    return Math.max(1, Math.round(found.get().material().get(MaterialFacets.AMPACITY).orElse(0f) * ControlTuning.WIRE_LINKS_PER_AMPACITY * thick
                             * coldGain(player.level())));
                 }
                 break;
@@ -354,7 +356,7 @@ public final class DataWires {
         return io.github.soundgoodizerfan.feedback.process.Material.find(
                         io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), stack.getItem())
                 .filter(l -> l.form().equals("fibre"))
-                .flatMap(l -> l.material().attenuation());
+                .flatMap(l -> l.material().get(MaterialFacets.ATTENUATION));
     }
 
     /** The loss budget in dB of a fibre between two ends: the base budget scaled by the weaker crystal and lengthened by the larger circuit gain. */

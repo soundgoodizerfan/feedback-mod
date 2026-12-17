@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.suit;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -590,7 +592,7 @@ public final class SuitServer {
             if (h == null || h.getTanks() == 0 || h.getFluidInTank(0).isEmpty())
                 continue;
             var m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(h.getFluidInTank(0).getFluid());
-            var fire = m == null ? null : m.combustion().orElse(null);
+            var fire = m == null ? null : m.get(MaterialFacets.COMBUSTION).orElse(null);
             float flame = fire == null ? 0f : fire.flameTemperature().map(t -> t.value()).orElse(0f);
             if (flame <= 0f || !air && fire.oxygenBalance() <= 0f)
                 continue;

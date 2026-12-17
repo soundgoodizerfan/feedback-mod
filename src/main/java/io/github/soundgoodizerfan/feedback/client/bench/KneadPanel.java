@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.bench;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -99,9 +101,9 @@ final class KneadPanel implements PiecePanel {
         var menu = host.menu();
         ItemStack stack = menu.piece(cell).copyWithCount(1);
         Optional<Material.Located> what = Material.find(ClientMaterials.on(host.level()), stack);
-        if (what.isEmpty() || what.get().material().food().isEmpty() || !menu.preparable(host.level(), PrepCounter.KIND_KNEAD, cell))
+        if (what.isEmpty() || what.get().material().get(MaterialFacets.FOOD).isEmpty() || !menu.preparable(host.level(), PrepCounter.KIND_KNEAD, cell))
             return false;
-        Material.Food figures = what.get().material().food().get();
+        Material.Food figures = what.get().material().get(MaterialFacets.FOOD).get();
         PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, PrepCounter.KIND_KNEAD, cell));
         Feedback.LOGGER.debug("prep counter: knead begins on cell {}", cell);
         piece = cell;
