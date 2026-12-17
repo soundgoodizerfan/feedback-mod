@@ -76,7 +76,7 @@ public final class MagicHeat {
             struck.clearFire();
             struck.setTicksFrozen(Math.min(struck.getTicksRequiredToFreeze() * 2, struck.getTicksFrozen() + 80));
         }
-        float room = AmbientTable.at(w.level()).value();
+        float room = AmbientTable.at(w.level(), pos).value();
         for (ItemEntity drop : w.level().getEntitiesOfClass(ItemEntity.class, new AABB(at, at).inflate(1.0))) {
             ItemStack stack = drop.getItem();
             float now = ItemHeat.get(stack, w.level()).value();

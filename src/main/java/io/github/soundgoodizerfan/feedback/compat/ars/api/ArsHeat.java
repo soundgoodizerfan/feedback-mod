@@ -51,7 +51,7 @@ final class ArsHeat {
         double amp = stats.getAmpMultiplier();
         int reach = (int) Math.round(stats.getAoeMultiplier()) + stats.getBuffCount(AugmentPierce.INSTANCE);
         float flame = chill
-                ? Math.max(0f, AmbientTable.at(level).value() - ArsTuning.scaled(amp, ArsTuning.CHILL_TU.value()))
+                ? Math.max(0f, AmbientTable.at(level, hit.getLocation() == null ? shooter.blockPosition() : BlockPos.containing(hit.getLocation())).value() - ArsTuning.scaled(amp, ArsTuning.CHILL_TU.value()))
                 : Math.min(ArsTuning.HEAT_FLAME_MAX_TU.value(),
                         amp >= 0 ? ArsTuning.HEAT_FLAME_TU.value() + ArsTuning.HEAT_FLAME_PER_AMP_TU.value() * (float) amp
                                 : ArsTuning.scaled(amp, ArsTuning.HEAT_FLAME_TU.value()));

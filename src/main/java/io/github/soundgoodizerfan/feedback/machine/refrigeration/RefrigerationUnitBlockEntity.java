@@ -75,7 +75,7 @@ public class RefrigerationUnitBlockEntity extends ElectricNode implements Therma
         if (level == null)
             return;
         running = ElectricRules.rate(eu, amps, wanted, ratedBand()) > 0f;
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         Heat.tick(this, running ? PetrochemTuning.REFRIGERATION_HOT_TU : ambient, ambient, running);
         setChanged();
     }
