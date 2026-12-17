@@ -7,8 +7,6 @@ import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
@@ -17,8 +15,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * mass over {@link #REFERENCE_MU}, so a charge in plate hits harder than a standing swing and a light body gains
  * little. Mass and speed only, never identity.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
-final class Momentum {
+public final class Momentum {
 
     /** STAND-IN: blocks per tick of a sprint; Mu of an average body with light armour; caps on each factor. */
     static final double SPRINT = 0.28;
@@ -27,8 +24,8 @@ final class Momentum {
     private Momentum() {
     }
 
-    @SubscribeEvent
-    static void onDamage(LivingIncomingDamageEvent event) {
+    /** Run by {@code DamageResolver}, in its phase. */
+    public static void onDamage(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p)
             return;
         float figure = Skills.modifier(p, SkillTree.Figure.MOMENTUM_HIT);

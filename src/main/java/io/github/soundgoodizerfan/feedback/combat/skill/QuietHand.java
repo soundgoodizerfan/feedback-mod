@@ -64,7 +64,7 @@ public final class QuietHand {
     }
 
     /** Hush the kill: a blow that will kill an unaware creature, from a stealthy weapon, makes no vibration. */
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onBlow(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p
                 || !Skills.unlocked(p, SkillKey.HUSH_THE_KILL))

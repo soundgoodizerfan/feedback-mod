@@ -18,8 +18,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
@@ -29,7 +27,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * is also how fire and other contact ticks are ignored (user ruling, plan 5.7) -- except what
  * bypasses invulnerability altogether (the void, /kill).
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Rolling {
 
     private Rolling() {
@@ -72,7 +69,7 @@ public final class Rolling {
         return new Vec3(x, 0, z).normalize();
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         LivingEntity who = event.getEntity();
         if (!who.level().isClientSide && who.hasData(FCombat.STATE) && CombatState.of(who).iFrames() > 0

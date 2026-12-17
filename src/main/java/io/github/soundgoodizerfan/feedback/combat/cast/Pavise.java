@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * not turned. The shield wears for the energy it stopped; you cannot move off the spot.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-final class Pavise {
+public final class Pavise {
 
     private Pavise() {
     }
@@ -56,7 +56,7 @@ final class Pavise {
                 : p.getOffhandItem().getUseAnimation() == UseAnim.BLOCK ? p.getOffhandItem() : ItemStack.EMPTY;
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !PLANTS.containsKey(p.getUUID()))
             return;

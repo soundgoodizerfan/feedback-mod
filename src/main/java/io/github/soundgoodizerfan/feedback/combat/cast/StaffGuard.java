@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
  * is the whole of its state, so every watcher draws the spin ({@code client/combat/StaffSpin}).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-final class StaffGuard {
+public final class StaffGuard {
 
     static final Casts.Hold HOLD = new Casts.Hold(CastTuning.GUARD_DRAIN, StaffGuard::tick, StaffGuard::drop);
 
@@ -71,7 +71,7 @@ final class StaffGuard {
     }
 
     /** Ahead of anything that reads the hurt; no timed parry can be open while the guard is up ({@code Parrying.begin}). */
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || event.isCanceled() || !p.getData(FCombat.STAFF_GUARD)
                 || !Features.has(p, "staff"))
