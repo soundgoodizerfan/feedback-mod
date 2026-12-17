@@ -73,7 +73,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * adding it to its phase's list; do not subscribe to the event from combat code.
  * <p>
  * The phases, in order: {@link Phase#AVOID} (the blow is cancelled: roll, staff guard, charm, parry), {@link Phase#REDIRECT} (the blow is moved or
- * absorbed: shields, braces, marks, weakness, the parry's answer), {@link Phase#BLOW} (attacker and defender multipliers and flats, then the floor),
+ * absorbed: shields, braces, marks, weakness, the parry's answer), {@link Phase#BLOW} (the attacker's flats, then the attacker's multipliers and armour-through, then the defender's side),
  * {@link Phase#AFTER} (jewel states) and {@link Phase#LAST} (what must see the final amount). The non-combat contributors (modular traits, attunements,
  * perks, potions, suit modules, buffs, the creeper carrier) are in the same lists after the combat ones, in the phase of the priority they had; {@code ArmourCurve}
  * stays its own subscriber on the armour reduction.
@@ -96,15 +96,35 @@ public final class DamageResolver {
             JewelCharms::onHurt);
     private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(HumanShield::onIncoming, Brace::onBraced, MarkAndFire::onDamage,
             Pavise::onIncoming, Weakness::onDamage, Parrying::onAnswer);
-    private static final List<Consumer<LivingIncomingDamageEvent>> BLOW = List.of(Strike::onIncoming, Momentum::onDamage, FistStances::onIncoming,
-            MeleeStances::onIncoming, RisingTempo::onBlow, Backstabs::onIncoming, BowCraft::onIncoming, Tipping::onBlow, Tethers::onIncomingDamage,
-            WitherCore::onDamage, GritTeeth::onIncoming, Parrying::onRiposte,
+    /**
+     * The blow, in three groups whose order is the rule (multipliers commute, flats and the armour-through ones do not): first what the attacker
+     * adds to the blow as flat damage (fist, charge, weapon attunements and perks, weapon and bow traits), as vanilla adds Sharpness before the
+     * critical multiplier; then the attacker's multipliers (where the strike landed, speed, stance, tempo, backstab, riposte, the stab) and the
+     * armour-through ones, which recompute the whole blow against armour; then everything on the defender's side (states, wards, cuts, soaks),
+     * so a defender's cut scales the whole blow that arrives. Within a group order does not change the figure.
+     */
+    private static final List<Consumer<LivingIncomingDamageEvent>> BLOW = List.of(
+            // the attacker's flats
+            FistStances::onIncoming,
+            ChargeKinds::onHit,
+            MaterialPerks::onHurt,
+            ModularTraits::onHurt,
+            RangedDispatch::onArrowHit,
+            ImbueEvents::onStrike,
+            // the attacker's multipliers, then armour-through
+            Strike::onIncoming, Momentum::onDamage, MeleeStances::onIncoming, RisingTempo::onBlow, Backstabs::onIncoming, BowCraft::onIncoming,
+            Parrying::onRiposte,
+            BladeCharge.Events::onStab,
+            BuffEvents::onDamage,
+            Tipping::onBlow,
+            Hammer::onIncoming,
+            // the defender's side
+            Tethers::onIncomingDamage, WitherCore::onDamage, GritTeeth::onIncoming,
             CreeperEvents::onCarrierHurt,
             AdaptKinds::onHit,
             BaneKinds::onKinHit,
             BaneKinds::onWard,
             BlendKinds::onRub,
-            ChargeKinds::onHit,
             ConductKinds::onDamage,
             EchoKinds::onHit,
             EdgeKinds::onDeflect,
@@ -125,20 +145,13 @@ public final class DamageResolver {
             WagerKinds::onHit,
             WardKinds::onGive,
             WardKinds::onIncoming,
-            MaterialPerks::onHurt,
             MaterialPerks::onWornHit,
-            BladeCharge.Events::onStab,
-            Hammer::onIncoming,
-            RangedDispatch::onArrowHit,
             ShieldHeat::onFire,
             ArmourSplit::onPierce,
             HeatWard::onDamage,
-            ImbueEvents::onStrike,
             Stoneskin::onDamage,
             WardEvents::onDamage,
-            BuffEvents::onDamage,
-            SuitModules::onIncoming,
-            ModularTraits::onHurt);
+            SuitModules::onIncoming);
     private static final List<Consumer<LivingIncomingDamageEvent>> AFTER = List.of(JewelStates::onIncoming,
             ModularCurio::onHurt,
             ModularTraits::onWornHurt);

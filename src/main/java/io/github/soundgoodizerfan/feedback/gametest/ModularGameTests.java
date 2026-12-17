@@ -418,4 +418,40 @@ public class ModularGameTests {
         helper.assertTrue(bad.isEmpty(), "planks that make no bed frame: " + bad);
         helper.succeed();
     }
+
+    /**
+     * The blow phase's order (DamageResolver): the attacker's flats go on before any defender cut, so a defender's multiplier scales the whole
+     * blow. A silver pick's smite flat on an undead target held by a tether (a defender multiplier listed before the weapon perks until
+     * 2026-12-17) must come out exactly the tether's multiple of the same blow untethered.
+     */
+    @GameTest(template = "empty")
+    public static void blowFlatsBeforeDefenderCuts(GameTestHelper helper) {
+        var silver = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(Feedback.id("silver"));
+        Item ingot = silver == null ? null : silver.item(Feedback.id("silver"), "ingot").orElse(null);
+        if (ingot == null) {
+            helper.fail("silver should have an ingot");
+            return;
+        }
+        ItemStack pick = pickaxe(helper, ingot);
+        var attacker = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 2, 1);
+        attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, pick);
+        var target = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, 3, 2, 1);
+        float free = blow(attacker, target);
+        float vulnerability = 2f;
+        io.github.soundgoodizerfan.feedback.combat.tether.Tethers.add(target, new io.github.soundgoodizerfan.feedback.combat.tether.Tether(
+                java.util.UUID.randomUUID(), new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Anchor.AtPoint(target.position()), 4f, 0f,
+                vulnerability, new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Release(0d, 200)));
+        float held = blow(attacker, target);
+        helper.assertTrue(free > 4f, "the silver pick's smite should add to a 4-point blow on a zombie, got " + free);
+        helper.assertTrue(Math.abs(held - free * vulnerability) < 1e-3f,
+                "a tether's " + vulnerability + "x should scale the whole blow with its smite flat: free " + free + ", held " + held);
+        helper.succeed();
+    }
+
+    private static float blow(net.minecraft.world.entity.LivingEntity attacker, net.minecraft.world.entity.LivingEntity target) {
+        var event = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(target,
+                new net.neoforged.neoforge.common.damagesource.DamageContainer(attacker.damageSources().mobAttack(attacker), 4f));
+        io.github.soundgoodizerfan.feedback.combat.DamageResolver.blow(event);
+        return event.getAmount();
+    }
 }
