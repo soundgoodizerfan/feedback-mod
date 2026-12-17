@@ -187,6 +187,21 @@ public class Feedback {
      * client computes with them.
      */
     private static void onAddReloadListeners(AddReloadListenerEvent event) {
+        reloadListeners().forEach(event::addListener);
+    }
+
+    /**
+     * Every datapack table. {@link #registerPayloads} also calls this on both sides at startup: a synced
+     * {@code DataTable} registers its name when its class loads, and a client joining a remote server never fires
+     * {@code AddReloadListenerEvent}, so a table no client code touches would be unknown to the sync packet's decoder.
+     */
+    private static java.util.List<net.minecraft.server.packs.resources.PreparableReloadListener> reloadListeners() {
+        var all = new java.util.ArrayList<net.minecraft.server.packs.resources.PreparableReloadListener>();
+        var event = new Object() {
+            void addListener(net.minecraft.server.packs.resources.PreparableReloadListener listener) {
+                all.add(listener);
+            }
+        };
         event.addListener(AmbientTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.fitting.FittingLooks.Models.get());
         event.addListener(io.github.soundgoodizerfan.feedback.fitting.FittingLooks.Anchors.get());
@@ -217,9 +232,11 @@ public class Feedback {
         event.addListener(io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get());
         event.addListener(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get());
         event.addListener(io.github.soundgoodizerfan.feedback.combat.skill.SkillTrees.get());
+        return all;
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
+        reloadListeners();
         io.github.soundgoodizerfan.feedback.net.AimPayloads.register(event.registrar("3"));
         event.registrar("3")
                 .playToClient(io.github.soundgoodizerfan.feedback.net.DataSelectionPayload.TYPE,
