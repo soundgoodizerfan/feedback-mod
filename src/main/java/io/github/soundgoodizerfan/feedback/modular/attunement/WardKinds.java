@@ -20,7 +20,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * {@link AttunementKinds} for the three shared moments, and subscribes to any other event itself, reading a part's
  * attunements through {@link MaterialPerks#attunements}.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class WardKinds {
 
     /** Give, the flip of soak: extra points of wear a level costs a part per point, and the share of a blow a level takes off the wearer (the most the outfit can), which the parts wear for. [OPEN] until played */
@@ -80,7 +79,6 @@ public final class WardKinds {
     }
 
     /** A part that gives: the blow is turned off the wearer by a share and the part wears for it. */
-    @SubscribeEvent
     public static void onGive(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (wearer.level().isClientSide)
@@ -113,7 +111,6 @@ public final class WardKinds {
      * The written damage ward: a damage type tagged {@code feedback:element/<element>} (or {@code <element>_mirror}) is cut by the
      * levels of kind {@code ward_<tag>} on the worn armour and a raised shield, from the plain world and from spells alike.
      */
-    @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (wearer.level().isClientSide)

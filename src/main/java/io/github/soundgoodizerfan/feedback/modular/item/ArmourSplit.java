@@ -52,7 +52,6 @@ public final class ArmourSplit {
         };
     }
 
-    @SubscribeEvent
     public static void onPierce(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (wearer.level().isClientSide || !event.getSource().is(DamageTypeTags.IS_PROJECTILE))

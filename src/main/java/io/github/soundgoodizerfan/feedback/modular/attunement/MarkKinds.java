@@ -62,7 +62,6 @@ public final class MarkKinds {
     }
 
     /** Brand, the + side worn: whoever strikes the wearer is marked, glowing, and the next blow on them does extra. */
-    @SubscribeEvent
     public static void onBranded(LivingIncomingDamageEvent event) {
         if (event.getEntity().level().isClientSide || !(event.getSource().getEntity() instanceof LivingEntity attacker))
             return;
@@ -88,7 +87,6 @@ public final class MarkKinds {
     }
 
     /** The next blow on a marked target, from anyone, does extra and spends the mark. */
-    @SubscribeEvent
     public static void onMarked(LivingIncomingDamageEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide)

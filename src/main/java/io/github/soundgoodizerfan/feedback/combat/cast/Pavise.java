@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.DamageResolver;
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.weapon.GunShots;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -62,7 +62,7 @@ public final class Pavise {
             return;
         Plant plant = PLANTS.get(p.getUUID());
         var source = event.getSource();
-        if (!source.is(DamageTypeTags.IS_PROJECTILE) && !GunShots.inBullet())
+        if (!source.is(DamageTypeTags.IS_PROJECTILE) && !DamageResolver.bullet())
             return;
         Vec3 from = source.getSourcePosition();
         Vec3 look = p.getLookAngle().multiply(1, 0, 1);

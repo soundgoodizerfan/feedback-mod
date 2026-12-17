@@ -205,7 +205,6 @@ public final class ShieldHeat {
      * by vanilla, so it does not reach {@link #onBlock}; a raised shield still sits in it, and its
      * face warms towards the source. It is not stopped: a shield is no fire screen.
      */
-    @SubscribeEvent
     public static void onFire(LivingIncomingDamageEvent event) {
         LivingEntity entity = event.getEntity();
         ItemStack shield = raised(entity);

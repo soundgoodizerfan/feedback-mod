@@ -101,7 +101,6 @@ public final class BaneKinds {
     }
 
     /** The kin trade: a quarry that does hit a kin-attuned wearer, or one that was calmed, hits harder. */
-    @SubscribeEvent
     public static void onKinHit(LivingIncomingDamageEvent event) {
         Entity attacker = event.getSource().getEntity();
         if (!quarry(attacker))
@@ -112,7 +111,6 @@ public final class BaneKinds {
             event.setAmount(event.getAmount() * (1f + level * KIN_DAMAGE_PER_LEVEL));
     }
 
-    @SubscribeEvent
     public static void onWard(LivingIncomingDamageEvent event) {
         if (!quarry(event.getSource().getEntity()))
             return;

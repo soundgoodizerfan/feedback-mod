@@ -15,7 +15,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * instead. {@code gamble_ward} on a plate or studs: a coin flip per hit taken (once, however many parts carry it),
  * double damage or nothing. Level does not move the odds. No wear of its own.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class WagerKinds {
 
     /** Chance the coin lands in the wearer's or wielder's favour for a blow (double) and for a hit taken (nullified). [OPEN] until played. */
@@ -51,7 +50,6 @@ public final class WagerKinds {
         return random.nextFloat() < WIN_BLOW ? DOUBLE : 0f;
     }
 
-    @SubscribeEvent
     public static void onHit(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (wearer.level().isClientSide || event.getAmount() <= 0f)

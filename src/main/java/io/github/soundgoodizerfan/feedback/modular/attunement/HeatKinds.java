@@ -112,7 +112,6 @@ public final class HeatKinds {
      * Fire on a wearer or holder of Cold (insulate) parts: each turns away a share, weighted by how poor a conductor its material is; worn
      * Heat (burn_wielder) gear adds a share instead.
      */
-    @SubscribeEvent
     public static void onFire(LivingIncomingDamageEvent event) {
         if (!event.getSource().is(DamageTypeTags.IS_FIRE))
             return;

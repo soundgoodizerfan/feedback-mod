@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.combat.DamageResolver;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
@@ -16,7 +17,6 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
-import io.github.soundgoodizerfan.feedback.weapon.GunShots;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -54,7 +54,7 @@ public final class MeleeStances {
     public static void onIncoming(LivingIncomingDamageEvent event) {
         var source = event.getSource();
         if (!(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() != player
-                || !source.is(DamageTypes.PLAYER_ATTACK) || GunShots.inBullet()
+                || !source.is(DamageTypes.PLAYER_ATTACK) || DamageResolver.bullet()
                 || StrikeSource.hand(source) != InteractionHand.MAIN_HAND)
             return;
         LivingEntity target = event.getEntity();

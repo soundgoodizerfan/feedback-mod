@@ -22,7 +22,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * and {@code lone_guard} are the mirror: the same, but only with no ally near. Counted at the moment of the blow, so
  * nothing runs per tick.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class PackKinds {
 
     /** Blocks around the holder an ally counts from. [OPEN] until played. */
@@ -108,7 +107,6 @@ public final class PackKinds {
     }
 
     /** Worn pack and lone parts act on the hit the wearer takes. */
-    @SubscribeEvent
     public static void onGuard(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (wearer.level().isClientSide)
