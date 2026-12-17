@@ -51,6 +51,7 @@ public class FeedbackJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(BeltServerData.INSTANCE, io.github.soundgoodizerfan.feedback.logistics.belt.BeltBlockEntity.class);
         registration.registerBlockDataProvider(BeltServerData.INSTANCE, io.github.soundgoodizerfan.feedback.logistics.belt.BeltHeadBlockEntity.class);
         registration.registerBlockDataProvider(SmelteryServerData.INSTANCE, io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryControllerBlockEntity.class);
+        registration.registerBlockDataProvider(SmelteryServerData.INSTANCE, io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenControllerBlockEntity.class);
         registration.registerBlockDataProvider(PenServerData.INSTANCE, io.github.soundgoodizerfan.feedback.machine.creeper.CreeperPenBlockEntity.class);
         registration.registerBlockDataProvider(AirServerData.INSTANCE, io.github.soundgoodizerfan.feedback.vehicle.air.GasCellBlockEntity.class);
         registration.registerBlockDataProvider(AirServerData.INSTANCE, io.github.soundgoodizerfan.feedback.vehicle.air.BallastTankBlockEntity.class);

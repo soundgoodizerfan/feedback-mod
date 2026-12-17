@@ -27,6 +27,8 @@ Build an open-topped box and set the controller into one of its walls with its f
 
 When the box is not whole, the controller does not run and Jade names what is missing.
 
+The [Coke Oven](Coke_Oven.md) is a closed box built the same way, for charcoal and coke.
+
 ## Using it
 
 - **Right-click the controller with an empty hand** to open its screen, laid out like the [Crucible](Crucible.md#using-it): charge slots, a heat gauge and a tank gauge. The tank gauge shows a [layered melt](Casting.md#layered-melts) the same way.

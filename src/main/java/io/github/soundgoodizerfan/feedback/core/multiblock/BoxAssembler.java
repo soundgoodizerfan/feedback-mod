@@ -18,6 +18,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * air to the first non-air block each way, then a layer counts toward the height while every cell of its four walls and its floor
  * passes the test. Edges and corners are not tested, only the six-sided faces (a wall's corner may be anything).
  * <p>
+ * A closed box ({@code closedRoof}) turns the open top round: the layer above the last wall layer must be wall too, over the whole interior,
+ * and its cells are returned with the walls (a roof is wall: it leaks and wears like the rest).
+ * <p>
  * Never refused, like {@link Structure}: a box that is too small, holed or roofed still returns what it found, with {@code formed}
  * false and {@link Structure.Flaw}s naming the cells at fault.
  * <p>
@@ -72,6 +75,12 @@ public final class BoxAssembler {
      * and {@code maxHeight} the height.
      */
     public static <W> Box<W> scan(Level level, BlockPos start, int minSide, int maxSide, int minHeight, int maxHeight, WallTest<W> test) {
+        return scan(level, start, minSide, maxSide, minHeight, maxHeight, test, false);
+    }
+
+    /** {@link #scan(Level, BlockPos, int, int, int, int, WallTest)} that may require a roof instead of an open top. */
+    public static <W> Box<W> scan(Level level, BlockPos start, int minSide, int maxSide, int minHeight, int maxHeight, WallTest<W> test,
+                                  boolean closedRoof) {
         List<Structure.Flaw> flaws = new ArrayList<>();
         if (!level.getBlockState(start).isAir())
             return new Box<>(false, start, start, List.of(), List.of(new Structure.Flaw(start, "not open air")));
@@ -115,9 +124,10 @@ public final class BoxAssembler {
                 }
             // A layer with any missing wall face ends the box: the top of the wall is where the box stops.
             if (!ok || !layerFlaws.isEmpty()) {
-                if (layers == 0)
+                // A closed box also names the hole that stopped a wall short of the roof (the roof layer's own cells are "obstructed", not holes).
+                if (layers == 0 || closedRoof)
                     for (Structure.Flaw f : layerFlaws)
-                        if (flaws.size() < MAX_FLAWS)
+                        if (flaws.size() < MAX_FLAWS && (layers == 0 || !"obstructed".equals(f.what())))
                             flaws.add(f);
                 break;
             }
@@ -131,6 +141,16 @@ public final class BoxAssembler {
         if (!sized && flaws.size() < MAX_FLAWS)
             flaws.add(new Structure.Flaw(start, "box is " + width + "x" + depth + "x" + layers + ", wants "
                     + minSide + " to " + maxSide + " wide and deep and " + minHeight + " to " + maxHeight + " high"));
+        if (closedRoof) {
+            // Closed top: the layer just above the last wall layer is wall over the whole interior, or the box is not sealed.
+            if (layers > 0)
+                for (int x = minX; x <= maxX; x++)
+                    for (int z = minZ; z <= maxZ; z++)
+                        wall(level, new BlockPos(x, floorY + 1 + layers, z), test, walls, flaws);
+            if (start.getY() > floorY + layers && flaws.size() < MAX_FLAWS)
+                flaws.add(new Structure.Flaw(start, "above the top of the wall"));
+            return new Box<>(sized && flaws.isEmpty(), min, max, walls, flaws);
+        }
         // Open top: the layer just above the last wall layer must be air over the whole interior.
         boolean open = true;
         if (layers > 0)

@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * A wall block that offers the smeltery's melt at its outer face. It counts as a wall and never limits one. It pours nothing itself: a
  * {@link SmelteryFaucetBlock} set against it reads the melt through it ({@link SmelteryDrainBlockEntity}).
  */
-public class SmelteryDrainBlock extends Block implements EntityBlock {
+public class SmelteryDrainBlock extends Block implements EntityBlock, SmelteryWalls.Fitting {
 
     public SmelteryDrainBlock(Properties properties) {
         super(properties);

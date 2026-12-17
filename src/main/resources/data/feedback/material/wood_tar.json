@@ -1,0 +1,39 @@
+{
+  "color": "#3a2412",
+  "kind": "fluid",
+  "traits": [
+    "flammable"
+  ],
+  "hardness": 1,
+  "density": 1.1,
+  "composition": {
+    "feedback:oak": 1.0
+  },
+  "thermal": {
+    "cooling_rate": 0.7,
+    "conductivity": 3.2e-05,
+    "melting_point": 10,
+    "boiling_point": 280,
+    "specific_heat": 1.9,
+    "latent_heat_fusion": 110,
+    "latent_heat_vaporisation": 450
+  },
+  "combustion": {
+    "flame_temperature": 1000,
+    "burn_ticks": 900,
+    "spread": 0.2
+  },
+  "molten": {
+    "viscosity": 400,
+    "shear_thickening": 0
+  },
+  "toxicity": 0.2,
+  "corrosivity": 0.3,
+  "separation": {
+    "reflectivity": 0.05
+  },
+  "corrosion_resistance": 1.0,
+  "attuning_elements": {
+    "ember": 25
+  }
+}

@@ -16004,6 +16004,30 @@
         "aspect": "thaumaturge:machina"
       }
     ],
+    "feedback:coke": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:coke_dust": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:collagen_glue": [
       {
         "amount": 4,

@@ -1541,6 +1541,22 @@ public class FBlocks {
             () -> new io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryDrainBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(3.5f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
 
+    /** The block set into a coke oven's wall: it finds the closed box behind its face and is the vessel (see {@code machine/cokeoven}). */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenControllerBlock> COKE_OVEN_CONTROLLER = BLOCKS.register("coke_oven_controller",
+            () -> new io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops()
+                    .lightLevel(s -> s.getValue(io.github.soundgoodizerfan.feedback.core.thermal.Incandescence.GLOW))));
+
+    /** A wall block that hands a coke oven's charge to a hopper or belt. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenPortBlock> COKE_OVEN_HATCH = BLOCKS.register("coke_oven_hatch",
+            () -> new io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenPortBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops(), false));
+
+    /** A wall block that hands what a coke oven's charge gave off (tar) to a pipe. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenPortBlock> COKE_OVEN_TAP = BLOCKS.register("coke_oven_tap",
+            () -> new io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenPortBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops(), true));
+
     /** What a spilled melt sets into ({@code process/MoltenBlock}): inert, no value. */
     public static final DeferredBlock<Block> SLAG = BLOCKS.registerSimpleBlock("slag_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5f, 3.0f).sound(SoundType.NETHER_BRICKS).requiresCorrectToolForDrops());

@@ -40,9 +40,9 @@ Every vanilla (and modded) smelting, smoking and blasting recipe still works, in
 
 In vanilla any furnace smelts a log into charcoal. In Feedback charcoal is wood heated **without air**.
 
-Only the **Kiln** and the **Annealing Furnace** are air-tight enough. Put logs in one, keep it between **300 and 500 Tu** (fastest near 400), and each log slowly becomes one charcoal (about a minute at the best temperature). Above **700 Tu** the logs are ruined into [Charred Remains](Heat.md#failed-batches). Blowing a [Powered Bellows](Powered_Bellows.md) into the furnace lets air in and stalls the batch. In any other furnace, or a [Crucible](Crucible.md), logs just sit there.
+Only the **Kiln** and the **Annealing Furnace** are air-tight enough. Put logs in one, keep it between **300 and 500 Tu** (fastest near 400), and each log slowly becomes one charcoal (about a minute at the best temperature) and gives 20 mB of [Wood Tar](Coke_Oven.md#wood-tar) into the furnace's tank. Above **700 Tu** the logs are ruined into [Charred Remains](Heat.md#failed-batches). Blowing a [Powered Bellows](Powered_Bellows.md) into the furnace lets air in and stalls the batch. In any other furnace, or a [Crucible](Crucible.md), logs just sit there.
 
-Before you have bricks, bury a [Campfire](Campfire.md): cover it on every side, put logs on it, and the smoldering fire (420 Tu) chars them the same way.
+For charcoal by the stack, build a [Coke Oven](Coke_Oven.md). Before you have bricks, bury a [Campfire](Campfire.md): cover it on every side, put logs on it, and the smoldering fire (420 Tu) chars them the same way.
 
 The Annealing Furnace tops out at 380 Tu, so it can't overshoot; the Kiln needs watching. JEI shows the condition as *Atmosphere: Sealed: no air*.
 

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T18:55:59.449105066	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-17T14:17:51.86831502	Tags for minecraft:item mod id feedback
 803f163a6f8dd15ae63f694358034fec873ad9ed data/c/tags/item/bayonet_dies/bronze.json
 bc53525f995332ff20de75cd6b9e6fbe466e190a data/c/tags/item/bayonet_dies/cermet.json
 7c73b5fb58d2c671dcb934a0b62efa40f29a30ed data/c/tags/item/bayonet_dies/chromium.json
@@ -1887,6 +1887,7 @@ dccc7a09599ff22960585695a54a59f923bd4a71 data/c/tags/item/dusts/chromium.json
 be35df5eeb8eacac06297d23f7b7a71eeef0f184 data/c/tags/item/dusts/coal.json
 5166f7ea57902594805eac541f74f1bcc6adfb01 data/c/tags/item/dusts/cobalt.json
 4a21c7b01ada88f6ca2d5c55c7ad6d9c3663e98e data/c/tags/item/dusts/cobaltite.json
+835ebdd4189dc06fccca0427e5262cc7d0b38ba6 data/c/tags/item/dusts/coke.json
 a0eba1475130f2e66f96c5bc79f8a8afe0a3d72d data/c/tags/item/dusts/concrete.json
 feec5236d93f93b5546b3074e1c896cf697524cc data/c/tags/item/dusts/constantan.json
 157c7d299e3d750576361d515cfd7de3f1f221a4 data/c/tags/item/dusts/copper.json
@@ -3944,6 +3945,7 @@ abd828c38073beb06a0ef0774587f98ef4d0cd7d data/c/tags/item/lumps/chalcopyrite.jso
 d961612c2e536c117eedb2f2cad58b4e264110ee data/c/tags/item/lumps/cinnabar.json
 a6750c1e74defc63d9bce73e43023ae09fb3b3d8 data/c/tags/item/lumps/coal.json
 86a6b465b004f6b964bb495b663253693997fdaa data/c/tags/item/lumps/cobaltite.json
+6e9ec152a4ffd9d0aa9c86be8e2a548b619a3ffc data/c/tags/item/lumps/coke.json
 c4bcf45fd1192f0f3a8d3ad94fa1a7c759d4b766 data/c/tags/item/lumps/cryolite.json
 7a447ed7c4853d53266ea5dd17d31cb84f100590 data/c/tags/item/lumps/cuprite.json
 7e9fdf30eab9d5b099a6acc941d28c8fb3312977 data/c/tags/item/lumps/diamond.json

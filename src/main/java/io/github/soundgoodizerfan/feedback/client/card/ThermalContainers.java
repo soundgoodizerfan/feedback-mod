@@ -64,6 +64,9 @@ public final class ThermalContainers {
             float need = p.minTemperature().value();
             boolean rabble = p.rabble().isPresent();
             vessels(out, need, p.airless(), rabble);
+            // A coke oven is sealed with no gas to give it: a one-input airless row with no atmosphere runs there, a stack at a time.
+            if (p.airless() && p.inputs().size() == 1 && !rabble && p.atmosphere().isEmpty() && p.fire().isEmpty())
+                out.add(FItems.COKE_OVEN_CONTROLLER.get());
             if (p.inputs().size() == 1 && !rabble) {
                 // The kiln zone runs one-piece rows in open air, into items only.
                 if (!p.airless() && !p.hasFluidResult() && p.fire().isEmpty() && p.atmosphere().isEmpty())
