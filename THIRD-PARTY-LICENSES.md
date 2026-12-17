@@ -586,9 +586,9 @@ fitted upgrades' `ControllerLimits`), and every asset. The comments at the code 
 `LabelAccess`: here the Controller's links and `DataRequest`); a binding tool with an active tag, toggle and pick-cycle (`LabelGunActions`: here the Data Connector's
 paint mode, with the dye in the other hand as the active color); lints for a request that matches nothing. **Rejected:** free-text string labels (a kind is a
 block tag and a color one of sixteen dyes), position maps and disk push/pull snapshots (links live in `DataLinkStore`, keyed by node and kept live), capability
-probing as what a block is (a data block declares its signals and kinds), a silent unordered union of matches (a Sensor card combines matches with a stated
-`Reduction`; an actuator drives every match and never falls back), slot and side qualifiers, round-robin as a default, and every asset. The code sites are
-`DataRequest`, `DataSpec` and `ControllerCore`.
+probing as what a block is (a data block declares its signals and kinds), a silent unordered union of matches (a program names each
+device it reads or drives), slot and side qualifiers, round-robin as a default, and every asset. The code sites are
+`DataRequest.Candidate`, `DataSpec` and `ControllerCore`.
 
 ## PowerGrid (vacuum tubes, 2026-11-16)
 

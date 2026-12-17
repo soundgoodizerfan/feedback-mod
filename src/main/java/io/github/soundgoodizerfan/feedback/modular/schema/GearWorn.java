@@ -140,9 +140,9 @@ public final class GearWorn {
         float dome = pv.param("glass_area", 0f);
         boolean takesView = type.sockets().containsKey("view");
         if (dome > 0f)
-            paneArea = paneHold == 0f ? 0f : clamp(dome / 100f, 0f, 1f);
+            paneArea = paneHold == 0f ? 0f : net.minecraft.util.Mth.clamp(dome / 100f, 0f, 1f);
         else if (view != null)
-            paneArea = clamp((view.view().axes().containsKey("glass_area") ? view.view().axis("glass_area") : view.view().param("glass_area", 0f)) / 100f, 0f, 1f);
+            paneArea = net.minecraft.util.Mth.clamp((view.view().axes().containsKey("glass_area") ? view.view().axis("glass_area") : view.view().param("glass_area", 0f)) / 100f, 0f, 1f);
         else if (takesView) {
             paneArea = ModularTuning.OPEN_FACE_SHARE;
             paneHold = 0f;
@@ -163,7 +163,7 @@ public final class GearWorn {
                 * (matTough / (matTough + ModularTuning.TOUGHNESS_HALF)) + toughAdd));
         // shortcut: a coat's grip on boots waits for the coat (stack data).
         // planted weight: the piece's real mass (its material's density over its covered volume), saturating, so a heavy broad plate holds its ground and a thin gold one does not
-        f.put("knockback_resistance", clamp(ModularTuning.KNOCKBACK_MAX * total / (total + ModularTuning.KNOCKBACK_HALF_MU) + groundGrip, 0f, 1f));
+        f.put("knockback_resistance", net.minecraft.util.Mth.clamp(ModularTuning.KNOCKBACK_MAX * total / (total + ModularTuning.KNOCKBACK_HALF_MU) + groundGrip, 0f, 1f));
         f.put("slow", GearTuning.LOAD_SLOW_PER_MU * total);
         return f;
     }
@@ -211,10 +211,10 @@ public final class GearWorn {
             k.put("porous", ModularTuning.BED_POROUS_REFERENCE);
         else if (k.getOrDefault("module", 0f) <= 0f && !k.containsKey("competence") && !k.containsKey("stiff") && !k.containsKey("grip") && !k.containsKey("thermal"))
             return;
-        float power = clamp(power(k, m, v, table), ModularTuning.SUIT_POWER_MIN, ModularTuning.SUIT_POWER_MAX);
+        float power = net.minecraft.util.Mth.clamp(power(k, m, v, table), ModularTuning.SUIT_POWER_MIN, ModularTuning.SUIT_POWER_MAX);
         String axis = name.equals("filter") ? "bed" : io.github.soundgoodizerfan.feedback.suit.SuitModules.passiveAxis(name);
         var tuned = axis.isEmpty() ? null : v.axes().get(axis);
-        float arg = tuned == null || tuned.max() <= tuned.min() ? 0f : clamp((v.axis(axis) - tuned.min()) / (tuned.max() - tuned.min()), 0f, 1f);
+        float arg = tuned == null || tuned.max() <= tuned.min() ? 0f : net.minecraft.util.Mth.clamp((v.axis(axis) - tuned.min()) / (tuned.max() - tuned.min()), 0f, 1f);
         String prefix = switch (name) {
             case "filter" -> "bed";
             case "module_spring" -> "spring";
@@ -278,7 +278,4 @@ public final class GearWorn {
         return m == null ? fallback : m;
     }
 
-    private static float clamp(float v, float lo, float hi) {
-        return Math.min(hi, Math.max(lo, v));
-    }
 }

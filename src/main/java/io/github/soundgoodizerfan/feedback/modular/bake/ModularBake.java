@@ -716,7 +716,4 @@ public final class ModularBake {
                 zone.wear() * (1f - ModularTuning.FLAW_DURABILITY_LOSS * flaw));
     }
 
-    private static float clamp(float v, float lo, float hi) {
-        return Math.min(hi, Math.max(lo, v));
-    }
 }
