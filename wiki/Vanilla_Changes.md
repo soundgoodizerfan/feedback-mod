@@ -24,7 +24,7 @@ Any vanilla bed that turns up in a world, village or structure, or that is place
 - **Mattress:** a flat mattress with a cover of wool, coated cloth or leather, over padding of wool, feather down, short grass, tall grass or rabbit hide.
 - **Color:** the cover keeps the color the vanilla bed had.
 
-A placed bed cannot be dyed. Take it up and rework its parts to change the cover. Breaking a found bed returns it as one item with its parts, as with any placed bed.
+A placed bed cannot be dyed. Take it up and dye it in a crafting grid ([Dyeing cloth parts](Materials.md#dyeing-cloth-parts)), or rework its parts to change the cover. Breaking a found bed returns it as one item with its parts, as with any placed bed.
 
 ## Blaze powder and blaze rods
 

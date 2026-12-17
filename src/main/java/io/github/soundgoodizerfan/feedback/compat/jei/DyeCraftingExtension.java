@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
-/** A cloth part with a red and a blue dye, the part coming out purple: every part item cycles through, since any of them can be cloth. */
+/** A cloth part with a red and a blue dye, the part coming out purple: every part item cycles through, since any of them can be cloth, and a finished bed has its mattress dyed. */
 public class DyeCraftingExtension implements ICraftingCategoryExtension<DyeRecipe> {
 
     @Override
@@ -34,6 +34,12 @@ public class DyeCraftingExtension implements ICraftingCategoryExtension<DyeRecip
             part.set(FModular.FILL.get(), GearBuild.Fill.stock(Feedback.id("wool"), "cloth", 1));
             parts.add(part);
             outputs.add(DyeRecipe.dyed(part, dyes));
+        }
+        // A finished bed too: its mattress takes the dye.
+        ItemStack bed = io.github.soundgoodizerfan.feedback.modular.part.BedPool.draw(0L, net.minecraft.world.item.DyeColor.WHITE);
+        if (!bed.isEmpty() && DyeRecipe.dyeable(bed)) {
+            parts.add(bed);
+            outputs.add(DyeRecipe.dyed(bed, dyes));
         }
         grid.createAndSetInputs(builder, List.of(parts, List.of(new ItemStack(Items.RED_DYE)), List.of(new ItemStack(Items.BLUE_DYE))), 2, 2);
         grid.createAndSetOutputs(builder, outputs);
