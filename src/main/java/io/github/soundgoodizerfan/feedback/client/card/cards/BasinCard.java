@@ -76,7 +76,7 @@ public record BasinCard(Basin basin) implements CardView {
 
     private CardScale volume() {
         float lo = basin.volumeMb(), hi = lo;
-        for (Basin other : ClientTable.BASINS.get()) {
+        for (Basin other : io.github.soundgoodizerfan.feedback.geology.BasinTable.get().clientEntries()) {
             lo = Math.min(lo, other.volumeMb());
             hi = Math.max(hi, other.volumeMb());
         }
