@@ -285,15 +285,19 @@ final class CodeRecipeExamples {
         // Bootstrap tools: vanilla's layouts, a leather binding, a modular tool out.
         for (var layout : io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.tools()) {
             ItemStack made = io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.tool(layout);
-            if (made.isEmpty() || made.is(layout.getResultItem(null).getItem()))
+            if (made.isEmpty() || made.is(layout.getResultItem(null).getItem())) {
+                Feedback.LOGGER.warn("JEI bootstrap card skipped for {}: conversion gave {}", layout.getResultItem(null).getItem(), made);
                 continue;
+            }
             List<List<ItemStack>> in = layout.getIngredients().stream()
                     .map(i -> i.isEmpty() ? (List<ItemStack>) null : List.of(i.getItems())).toList();
             out.add(holder("bootstrap_" + BuiltInRegistries.ITEM.getKey(layout.getResultItem(null).getItem()).getPath(),
                     in, layout.getWidth(), layout.getHeight(), List.of(made)));
         }
         ItemStack firstHammer = io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.hammer();
-        if (!firstHammer.isEmpty()) {
+        if (firstHammer.isEmpty())
+            Feedback.LOGGER.warn("JEI bootstrap hammer card skipped: BootstrapToolRecipe.hammer() is empty (gear data or materials not loaded yet?)");
+        else {
             var layout = io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.hammerLayout();
             out.add(holder("bootstrap_hammer", layout.getIngredients().stream()
                     .map(i -> i.isEmpty() ? (List<ItemStack>) null : List.of(i.getItems())).toList(), layout.getWidth(), layout.getHeight(), List.of(firstHammer)));

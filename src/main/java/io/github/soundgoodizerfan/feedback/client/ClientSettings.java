@@ -52,6 +52,21 @@ public final class ClientSettings {
             .comment("Size of the readings, needles, mode strips and link chips drawn by the crosshair.")
             .defineEnum("aimHudSize", AimSize.SMALL);
 
+    /** How the cast HUD (stamina bar and cast slots) is laid out. */
+    public enum CastLayout { CARD, BAR, STRIP }
+
+    private static final ModConfigSpec.EnumValue<CastLayout> CAST_LAYOUT = B
+            .comment("Cast HUD layout: CARD (top-right card), BAR (chips above the hotbar), STRIP (bare row, top right).")
+            .defineEnum("castLayout", CastLayout.CARD);
+
+    private static final ModConfigSpec.DoubleValue CAST_IDLE_OPACITY = B
+            .comment("Opacity of the cast HUD when out of combat: 1 never fades, 0 hides it.")
+            .defineInRange("castIdleOpacity", 1.0, 0.0, 1.0);
+
+    private static final ModConfigSpec.IntValue CAST_FADE_DELAY = B
+            .comment("Seconds after the last blow, cast or stamina spent before the cast HUD fades.")
+            .defineInRange("castFadeDelay", 5, 0, 60);
+
     private static final ModConfigSpec.BooleanValue FIRST_LAUNCH = B
             .comment("True until the first-launch screen (preferred settings of the other installed mods) has been answered. Either answer sets it false.")
             .define("firstLaunch", true);
@@ -86,6 +101,18 @@ public final class ClientSettings {
         if (!now.contains(pack)) now.add(pack);
         PREFERRED_PACKS.set(now);
         PREFERRED_PACKS.save();
+    }
+
+    public static CastLayout castLayout() {
+        return SPEC.isLoaded() ? CAST_LAYOUT.get() : CastLayout.CARD;
+    }
+
+    public static float castIdleOpacity() {
+        return SPEC.isLoaded() ? CAST_IDLE_OPACITY.get().floatValue() : 1f;
+    }
+
+    public static int castFadeDelay() {
+        return SPEC.isLoaded() ? CAST_FADE_DELAY.get() : 5;
     }
 
     public static float aimScale() {

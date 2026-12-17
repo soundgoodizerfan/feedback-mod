@@ -108,6 +108,8 @@ A refusal or result inside an open screen (the Mixer, a part bench filing, the e
 
 The card takes the look of the tool in your hand (brass and wood, forge iron, lab enamel, console, mystic). The **aimHudSize** option in `feedback-client.toml` sets the size of the crosshair elements: small, medium or large.
 
+The cast slots and stamina bar have three layouts, set by **castLayout** in `feedback-client.toml`: `CARD` (the top-right card), `BAR` (three chips and a stamina bar above the hotbar) and `STRIP` (a bare row, top right). **castIdleOpacity** (1 never fades, 0 hides) is how visible they stay when you have not struck, been struck, cast or spent stamina for **castFadeDelay** seconds.
+
 ## Printing a reading
 
 Hold the instrument in your main hand and a made thing in your off hand, then use it. The figures are printed on that item's tooltip, as *"Measured ..."* lines, and a message says how many were stamped. If the instrument has nothing to read there, the message is *"Hold something made in the other hand."* While an instrument is in your main hand, a one-handed gun in the off hand does not fire.
