@@ -252,9 +252,6 @@ public class Feedback {
                         DeformationSyncPayload::handle)
                 .playToClient(RemovalSyncPayload.TYPE, RemovalSyncPayload.STREAM_CODEC,
                         RemovalSyncPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.VillagerStatePayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.VillagerStatePayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.VillagerStatePayload::handle)
@@ -616,8 +613,6 @@ public class Feedback {
         send(event, new ThermalProcessSyncPayload(ThermalProcessTable.get().syncEntries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().raw()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload(
-                io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().appSubjects()));
     }
 
     private static void send(OnDatapackSyncEvent event,
