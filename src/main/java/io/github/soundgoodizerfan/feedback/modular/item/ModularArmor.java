@@ -89,7 +89,7 @@ public class ModularArmor extends net.minecraft.world.item.ArmorItem implements 
             return 0;
         if (entity != null && !entity.level().isClientSide)
             ModularStacks.struck(stack, amount * ModularTuning.COAT_ARMOUR_STRAIN);
-        return ModularStacks.cap(stack, amount + (entity == null ? 0 : ModularStacks.rust(stack, entity)));
+        return ModularStacks.cap(stack, amount + ModularStacks.shatter(stack, amount) + (entity == null ? 0 : ModularStacks.rust(stack, entity)));
     }
 
     @Override
