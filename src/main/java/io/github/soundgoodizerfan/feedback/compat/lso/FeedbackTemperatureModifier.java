@@ -26,6 +26,6 @@ final class FeedbackTemperatureModifier extends ModifierBase {
     public float getWorldInfluence(@Nullable Player player, Level level, BlockPos pos) {
         float theirs = TemperatureModifierRegistry.DIMENSION.get().getWorldInfluence(player, level, pos)
                 + TemperatureModifierRegistry.SERENE_SEASONS.get().getWorldInfluence(player, level, pos);
-        return AmbientTable.at(level).value() - theirs + LsoHeat.near(level, pos);
+        return AmbientTable.at(level, pos).value() - theirs + LsoHeat.near(level, pos);
     }
 }

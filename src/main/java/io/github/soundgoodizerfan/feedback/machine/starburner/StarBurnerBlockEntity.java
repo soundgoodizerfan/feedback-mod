@@ -70,7 +70,7 @@ public class StarBurnerBlockEntity extends BlockEntity implements HeatSource {
 
     @Override
     public Tu getFireTu() {
-        return seated ? MachineTuning.STAR_BURNER_TU : AmbientTable.at(level);
+        return seated ? MachineTuning.STAR_BURNER_TU : AmbientTable.at(level, worldPosition);
     }
 
     @Override
