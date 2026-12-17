@@ -1,0 +1,143 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.core;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.JsonOps;
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+/**
+ * A table of rows read from {@code data/<namespace>/<folder>/*.json}, with everything every table needs written once: the reload (files whose
+ * {@code neoforge:conditions} fail are dropped, rows parse with registry-aware ops), the copy the client holds (one {@link Sync} payload for every table),
+ * and a side-aware read: {@link #entries(Level)} answers from the server's rows on the server and from the synced copy on a client, so a screen or a card
+ * cannot read the other side's table by picking the wrong accessor. A client-side class reads {@code entries(level)} only, never {@link #entries()}
+ * (the checker {@code check_table_sides.py} flags it).
+ * <p>
+ * A table is a singleton subclass that gives its folder, its file codec and how a file becomes rows; {@link #loaded} lets it work out anything derived.
+ * Add it to {@link #ALL} (through the constructor) and to {@code Feedback}'s reload listeners; it syncs when it was given a wire codec.
+ */
+public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
+
+    /** Every table that syncs, in the order they were made; the sync payload names one by {@link #name}. */
+    private static final Map<String, DataTable<?>> SYNCED = new java.util.LinkedHashMap<>();
+
+    private final String name;
+    private final Codec<List<T>> fileCodec;
+    private final Codec<T> wire;
+    private final String label;
+
+    private volatile List<T> server = List.of();
+    private volatile List<T> client = List.of();
+
+    /** A table whose file is one row. */
+    protected DataTable(String folder, Codec<T> row, Codec<T> wire, String label) {
+        this(folder, row.xmap(List::of, rows -> rows.get(0)), wire, label, true);
+    }
+
+    /** A table whose file holds several rows ({@code file} reads it and {@code flatten} lists them). */
+    protected <F> DataTable(String folder, Codec<F> file, Function<F, List<T>> flatten, Codec<T> wire, String label) {
+        this(folder, file.flatXmap(f -> DataResult.success(flatten.apply(f)), rows -> DataResult.error(() -> "tables are not written back")), wire, label, true);
+    }
+
+    private DataTable(String folder, Codec<List<T>> fileCodec, Codec<T> wire, String label, boolean marker) {
+        super(new GsonBuilder().create(), folder);
+        this.name = folder;
+        this.fileCodec = fileCodec;
+        this.wire = wire;
+        this.label = label;
+        if (wire != null)
+            SYNCED.put(name, this);
+    }
+
+    @Override
+    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
+        var ops = getRegistryLookup().createSerializationContext(JsonOps.INSTANCE);
+        List<T> loaded = new ArrayList<>();
+        LoadConditions.filter(json).entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(me -> fileCodec.parse(ops, me.getValue())
+                .resultOrPartial(error -> Feedback.LOGGER.error("Bad {} {}: {}", label, me.getKey(), error))
+                .ifPresent(loaded::addAll));
+        server = List.copyOf(loaded);
+        loaded(server);
+        Feedback.LOGGER.info("Loaded {} {}", server.size(), label);
+    }
+
+    /** Called after each reload with the rows: work out what is derived from them. */
+    protected void loaded(List<T> rows) {
+    }
+
+    /** The server's rows: for server code only. */
+    public List<T> entries() {
+        return server;
+    }
+
+    /** The rows this side of {@code level} has: the server's, or on a client the copy it was sent. */
+    public List<T> entries(Level level) {
+        return level != null && level.isClientSide ? client : server;
+    }
+
+    /** The rows a client holds, for code that has no level in hand (a recipe browser reading on the client thread). */
+    public List<T> clientEntries() {
+        return client;
+    }
+
+    /** Every synced table's payload, for the datapack sync to send. */
+    public static List<CustomPacketPayload> payloads() {
+        return SYNCED.values().stream().<CustomPacketPayload>map(DataTable::payload).toList();
+    }
+
+    private Sync payload() {
+        return new Sync(name, server);
+    }
+
+    /** One payload for every table: the table's name, then its rows in its own wire codec. */
+    public record Sync(String table, List<?> rows) implements CustomPacketPayload {
+
+        public static final Type<Sync> TYPE = new Type<>(Feedback.id("table_sync"));
+
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        public static final StreamCodec<RegistryFriendlyByteBuf, Sync> STREAM_CODEC = StreamCodec.of(
+                (buf, sync) -> {
+                    buf.writeUtf(sync.table());
+                    DataTable table = SYNCED.get(sync.table());
+                    ByteBufCodecs.fromCodecWithRegistries(table.wire.listOf()).encode(buf, sync.rows());
+                },
+                buf -> {
+                    String name = buf.readUtf();
+                    DataTable<?> table = SYNCED.get(name);
+                    return new Sync(name, ByteBufCodecs.fromCodecWithRegistries(table.wire.listOf()).decode(buf));
+                });
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        public static void handle(Sync sync, IPayloadContext context) {
+            context.enqueueWork(() -> {
+                DataTable table = SYNCED.get(sync.table());
+                table.client = List.copyOf((List) sync.rows());
+            });
+        }
+    }
+}

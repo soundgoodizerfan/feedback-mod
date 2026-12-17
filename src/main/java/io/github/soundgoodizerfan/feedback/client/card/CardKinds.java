@@ -39,14 +39,14 @@ public final class CardKinds {
             Map.entry("feedback:ore_processing", () -> OreProcessingCard.cards(ClientMaterials.get())),
             Map.entry("feedback:potion_shape", () -> PotionShapeCard.cards(ClientMaterials.get())),
             Map.entry("feedback:reloading_press", () -> CardSources.pressCards(ClientMaterials.get())),
-            Map.entry("feedback:mixture", () -> wrap(ClientTable.MIXTURES.get(), MixtureCard::new)),
+            Map.entry("feedback:mixture", () -> wrap(io.github.soundgoodizerfan.feedback.process.MixtureTable.get().clientEntries(), MixtureCard::new)),
             Map.entry("feedback:villager_trade", CardKinds::villagerTrades),
             Map.entry("feedback:gun_option", () -> wrap(ClientTable.GUN_OPTIONS.get(), GunOptionCard::new)),
             Map.entry("feedback:gun_blueprint_pool", () -> new java.util.ArrayList<CardView>(GunBlueprintPoolCard.cards(ClientTable.GUN_BLUEPRINTS.get()))),
             Map.entry("feedback:research", () -> ResearchCard.cards(ClientTable.RESEARCH.get(),
                     io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects())),
             Map.entry("feedback:ore_vein", () -> wrap(ClientTable.ORE_VEINS.get(), OreVeinCard::new)),
-            Map.entry("feedback:basin", () -> wrap(ClientTable.BASINS.get(), BasinCard::new)),
+            Map.entry("feedback:basin", () -> wrap(io.github.soundgoodizerfan.feedback.geology.BasinTable.get().clientEntries(), BasinCard::new)),
             Map.entry("feedback:tool_table_part", () -> wrap(io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(
                     io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()), PartBenchPartCard::new)),
             Map.entry("feedback:tool_table_tool", CardKinds::tools));
@@ -60,8 +60,8 @@ public final class CardKinds {
 
     /** Both sides of a trade: what villagers sell, then what they buy. */
     public static List<CardView> villagerTrades() {
-        List<CardView> out = wrap(ClientTable.GOODS.get(), GoodsCard::new);
-        out.addAll(wrap(ClientTable.BUYS.get(), BuysCard::new));
+        List<CardView> out = wrap(io.github.soundgoodizerfan.feedback.village.GoodsTable.get().clientEntries(), GoodsCard::new);
+        out.addAll(wrap(io.github.soundgoodizerfan.feedback.village.BuysTable.get().clientEntries(), BuysCard::new));
         return out;
     }
 

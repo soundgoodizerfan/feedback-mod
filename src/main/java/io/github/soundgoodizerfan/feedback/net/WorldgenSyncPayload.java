@@ -15,14 +15,12 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Ships the ore-vein and basin tables so a recipe browser can list where things occur -- {@link DipSyncPayload}'s reasoning. */
-public record WorldgenSyncPayload(List<OreVein> veins, List<Basin> basins) implements CustomPacketPayload {
+public record WorldgenSyncPayload(List<OreVein> veins) implements CustomPacketPayload {
 
     public static final Type<WorldgenSyncPayload> TYPE = new Type<>(Feedback.id("worldgen_sync"));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, WorldgenSyncPayload> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.fromCodecWithRegistries(OreVein.CODEC.listOf()), WorldgenSyncPayload::veins,
-            ByteBufCodecs.fromCodecWithRegistries(Basin.CODEC.listOf()), WorldgenSyncPayload::basins,
-            WorldgenSyncPayload::new);
+    public static final StreamCodec<RegistryFriendlyByteBuf, WorldgenSyncPayload> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(OreVein.CODEC.listOf())
+            .map(WorldgenSyncPayload::new, WorldgenSyncPayload::veins);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {
@@ -30,9 +28,6 @@ public record WorldgenSyncPayload(List<OreVein> veins, List<Basin> basins) imple
     }
 
     public static void handle(WorldgenSyncPayload payload, IPayloadContext context) {
-        context.enqueueWork(() -> {
-            ClientTable.ORE_VEINS.set(payload.veins());
-            ClientTable.BASINS.set(payload.basins());
-        });
+        context.enqueueWork(() -> ClientTable.ORE_VEINS.set(payload.veins()));
     }
 }
