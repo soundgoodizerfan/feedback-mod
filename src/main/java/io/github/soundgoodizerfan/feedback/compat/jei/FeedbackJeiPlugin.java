@@ -397,6 +397,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(FItems.ARC_HEAD.get(), Component.translatable("feedback.jei.info.arc_head"));
         registration.addIngredientInfo(FItems.STAR_BURNER.get(), Component.translatable("feedback.jei.info.star_burner"));
         registration.addIngredientInfo(FItems.FUSION_CHAMBER.get(), Component.translatable("feedback.jei.info.fusion_chamber"));
+        registration.addIngredientInfo(FItems.FIELD_COIL.get(), Component.translatable("feedback.jei.info.field_coil"));
         registration.addIngredientInfo(FItems.FISSION_DEVICE.get(), Component.translatable("feedback.jei.info.fission_device"));
         registration.addIngredientInfo(FItems.REACTOR_CORE.get(), Component.translatable("feedback.jei.info.reactor_core"));
         registration.addIngredientInfo(FItems.FUEL_CHANNEL.get(), Component.translatable("feedback.jei.info.fuel_channel"));
@@ -554,6 +555,17 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.CREEPER_PEN.get().asItem(), "creeper_pen");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.DERRICK_BASE.get().asItem(), "derrick_base");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.DERRICK_CASING.get().asItem(), "derrick_casing");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.EXTRACTION_FEED.get().asItem(), "extraction_feed");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.EXTRACTION_STAGE.get().asItem(), "extraction_stage");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.TURBINE_STAGE.get().asItem(), "turbine_stage");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.FURNACE_HEARTH.get().asItem(), "furnace_hearth");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.FURNACE_BOSH.get().asItem(), "furnace_bosh");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.FURNACE_SHAFT.get().asItem(), "furnace_shaft");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.TUYERE.get().asItem(), "tuyere");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.COOLING_TOWER.get().asItem(), "cooling_tower");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.TURBINE_HOUSE.get().asItem(), "turbine_house");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.PENSTOCK.get().asItem(), "penstock");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.DAM_INTAKE.get().asItem(), "dam_intake");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.FURNACE.get().asItem(), "furnace");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.FUSE.get().asItem(), "fuse");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.GEARBOX.get().asItem(), "gearbox");
