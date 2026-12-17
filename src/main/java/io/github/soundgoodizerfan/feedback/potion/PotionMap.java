@@ -19,14 +19,17 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 
 /** Loads every {@link PotionFeature} from {@code data/<namespace>/potion_effect/*.json}, keyed by id. Server only: the screen is sent the parts of the map its player may see. */
-public final class PotionMap extends SimpleJsonResourceReloadListener {
+public final class PotionMap extends io.github.soundgoodizerfan.feedback.core.DataTable<PotionFeature> {
 
     private static final PotionMap INSTANCE = new PotionMap();
 
     private Map<ResourceLocation, PotionFeature> features = Map.of();
 
     private PotionMap() {
-        super(new GsonBuilder().create(), "potion_effect");
+        super("potion_effect", PotionFeature.CODEC, file -> java.util.Optional.of(file)
+                .filter(f -> f.kind() != PotionFeature.Kind.EFFECT || f.effect().isPresent())
+                .filter(f -> f.kind() != PotionFeature.Kind.VORTEX || f.destination().isPresent()).stream().toList(),
+                net.minecraft.network.codec.ByteBufCodecs.fromCodecWithRegistries(PotionFeature.Effect.CODEC), "potion map features");
     }
 
     public static PotionMap get() {
@@ -34,24 +37,17 @@ public final class PotionMap extends SimpleJsonResourceReloadListener {
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        Map<ResourceLocation, PotionFeature> loaded = new TreeMap<>();
-        json.forEach((id, element) -> { if (conditionsMet(element)) PotionFeature.CODEC.parse(JsonOps.INSTANCE, element)
-                .resultOrPartial(error -> Feedback.LOGGER.error("Bad potion feature {}: {}", id, error))
-                .filter(f -> f.kind() != PotionFeature.Kind.EFFECT || f.effect().isPresent())
-                .filter(f -> f.kind() != PotionFeature.Kind.VORTEX || f.destination().isPresent())
-                .ifPresent(f -> loaded.put(id, f)); });
-        features = Map.copyOf(loaded);
-        Feedback.LOGGER.info("Loaded {} potion map features", features.size());
+    protected void loaded(List<PotionFeature> rows) {
+        Map<ResourceLocation, PotionFeature> map = new TreeMap<>();
+        for (int i = 0; i < rows.size(); i++)
+            map.put(ids().get(i), rows.get(i));
+        features = Map.copyOf(map);
     }
 
-    /** A row may carry {@code neoforge:conditions} (a node for another mod's effect exists only with that mod). */
-    private static boolean conditionsMet(JsonElement element) {
-        if (!element.isJsonObject() || !element.getAsJsonObject().has("neoforge:conditions"))
-            return true;
-        return net.neoforged.neoforge.common.conditions.ICondition.CODEC.listOf()
-                .parse(JsonOps.INSTANCE, element.getAsJsonObject().get("neoforge:conditions")).result()
-                .map(list -> list.stream().allMatch(c -> c.test(net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY))).orElse(false);
+    /** What the client is sent: only the effect nodes' figures, never where a node stands. */
+    @Override
+    protected List<?> syncRows() {
+        return effects();
     }
 
     /** Every feature on a base's map, in id order. */
