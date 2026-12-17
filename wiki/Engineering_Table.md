@@ -62,6 +62,8 @@ Taking an assembled item can start a hand-work game. A build the plain [Crafting
 - **Rivet.** Played when the work takes rivets only, once per rivet. Hold the mouse to raise the hammer and let go to strike. A strike in the **green band** sets a tight domed head; lighter leaves the head loose, harder flattens it, and harder still splits it. Soft metal (lead, copper) forgives a wide band at a light blow; hard metal (steel, titanium) wants a harder blow in a narrower band. A better fastener widens the band.
 - **Fitting.** Played for a tool with a mace, war hammer, butcher or bardiche head, and for dynamotors. The bench plays a sequence of tool strokes (file, tap, turn, press), each lit on its tool with a sound; repeat it by clicking the tools or pressing 1 to 4. Harder stock makes a longer sequence, tougher stock slows the strokes down and forgives a slip. A wrong stroke ends the fitting and the item is made; how far you got sets how well the assembly starts. A dynamotor built after it starts at a condition the score sets: 80% at the lowest score, 120% at a perfect one (see [Dynamotor](Dynamotor.md#heat-and-wear)).
 
+A play that finishes faster than the game allows scores 0.
+
 Press Esc to back out; the craft stays offered. A **blueprint** in the blueprint slot skips the game and counts as a small bonus.
 
 ## Fit and head start
