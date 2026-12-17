@@ -15,7 +15,6 @@ import io.github.soundgoodizerfan.feedback.client.card.CardSlot;
 import io.github.soundgoodizerfan.feedback.client.card.CardText;
 import io.github.soundgoodizerfan.feedback.client.card.CardView;
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
-import io.github.soundgoodizerfan.feedback.process.ClientThermalProcesses;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.OreLadder;
 import io.github.soundgoodizerfan.feedback.process.ThermalProcess;
@@ -68,7 +67,7 @@ public record OreProcessingCard(ResourceLocation id, Material material) implemen
     }
 
     private static Optional<ThermalProcess> takes(ItemStack stack) {
-        return ClientThermalProcesses.get().stream()
+        return io.github.soundgoodizerfan.feedback.process.ThermalProcessTable.get().<ThermalProcess>projected().stream()
                 .filter(p -> p.reaction().isPresent() && !p.inputs().isEmpty() && p.inputs().stream().anyMatch(i -> i.test(stack)))
                 .findFirst();
     }

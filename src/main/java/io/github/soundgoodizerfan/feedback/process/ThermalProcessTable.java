@@ -35,9 +35,7 @@ import net.minecraft.world.item.crafting.Ingredient;
  * single record carrying every field either could want, most of them absent. Shaped the same
  * because the next one, whatever it is, should cost an afternoon.
  */
-public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
-
-    public static final String DIRECTORY = "thermal_process";
+public class ThermalProcessTable extends io.github.soundgoodizerfan.feedback.core.DataTable<ThermalProcess> {
 
     private static final ThermalProcessTable INSTANCE = new ThermalProcessTable();
 
@@ -55,28 +53,28 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
     private boolean dirty = true;
 
     private ThermalProcessTable() {
-        super(new GsonBuilder().create(), DIRECTORY);
+        super("thermal_process", ThermalProcess.CODEC, ThermalProcess.STREAM_CODEC, "thermal process entries");
     }
 
     public static ThermalProcessTable get() {
         return INSTANCE;
     }
 
+    /** What the client's recipe browser is sent (see {@link #syncEntries()}). */
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        // Most inputs first, then by id: find takes the first match, and contents satisfying a
-        // two-input process (iron + coal) also satisfy any one-input process among them, so the
-        // more specific must be tried first -- and the order must not depend on HashMap iteration.
-        Map<ResourceLocation, ThermalProcess> loaded = new TreeMap<>();
-        // Registry-aware ops: a components ingredient (the superconductor anneals) names its item through the registry.
-        var ops = getRegistryLookup().createSerializationContext(JsonOps.INSTANCE);
-        io.github.soundgoodizerfan.feedback.core.LoadConditions.filter(json).forEach((id, element) -> ThermalProcess.CODEC.parse(ops, element)
-                .resultOrPartial(error -> Feedback.LOGGER.error("Bad thermal process {}: {}", id, error))
-                .ifPresent(process -> loaded.put(id, process)));
+    protected List<?> syncRows() {
+        return syncEntries();
+    }
+
+    @Override
+    protected void loaded(List<ThermalProcess> rows) {
+        // Rows arrive in file-id order, which must not depend on HashMap iteration: find takes the first match, and contents satisfying a
+        // two-input process (iron + coal) also satisfy any one-input process among them, so the more specific is sorted first below.
+        List<ThermalProcess> loaded = new ArrayList<>(rows);
+        var tableMaterials = MaterialTable.get().materials();
         List<PhaseChange> boils = new ArrayList<>();
         List<ThermalProcess> boilRows = new ArrayList<>();
-        var tableMaterials = MaterialTable.get().materials();
-        loaded.values().removeIf(row -> {
+        loaded.removeIf(row -> {
             row.phase().ifPresent(p -> {
                 boils.add(PhaseChange.of(row, p, tableMaterials));
                 boilRows.add(row);
@@ -84,14 +82,14 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
             return row.phase().isPresent();
         });
         List<ThermalProcess> quenches = new ArrayList<>();
-        loaded.values().removeIf(row -> {
+        loaded.removeIf(row -> {
             if (row.quench())
                 quenches.add(row);
             return row.quench();
         });
         quenchRows = List.copyOf(quenches);
         List<ThermalProcess> dipping = new ArrayList<>();
-        loaded.values().removeIf(row -> {
+        loaded.removeIf(row -> {
             if (row.dip().isPresent())
                 dipping.add(row);
             return row.dip().isPresent();
@@ -99,7 +97,7 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
         dipRows = List.copyOf(dipping);
         dips = dipping.stream().map(r -> r.dip().get()).toList();
         List<ThermalProcess> splitting = new ArrayList<>();
-        loaded.values().removeIf(row -> {
+        loaded.removeIf(row -> {
             if (row.electrolysis().isPresent())
                 splitting.add(row);
             return row.electrolysis().isPresent();
@@ -108,11 +106,10 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
         electrolyses = splitting.stream().map(r -> r.electrolysis().get()).toList();
         phases = List.copyOf(boils);
         phaseRows = List.copyOf(boilRows);
-        List<ThermalProcess> sorted = new ArrayList<>(loaded.values());
+        List<ThermalProcess> sorted = new ArrayList<>(loaded);
         sorted.sort(Comparator.comparingInt((ThermalProcess p) -> p.inputs().size()).reversed());
         authored = List.copyOf(sorted);
         dirty = true;
-        Feedback.LOGGER.info("Loaded {} thermal process entries", authored.size());
     }
 
     void invalidate() {

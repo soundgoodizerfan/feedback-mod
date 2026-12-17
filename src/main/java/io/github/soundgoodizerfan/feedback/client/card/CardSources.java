@@ -23,7 +23,6 @@ import io.github.soundgoodizerfan.feedback.core.unit.TuRate;
 import io.github.soundgoodizerfan.feedback.process.ClientDeformations;
 import io.github.soundgoodizerfan.feedback.process.ClientRemovals;
 import io.github.soundgoodizerfan.feedback.process.ClientTable;
-import io.github.soundgoodizerfan.feedback.process.ClientThermalProcesses;
 import io.github.soundgoodizerfan.feedback.process.Deformation;
 import io.github.soundgoodizerfan.feedback.process.Removal;
 import io.github.soundgoodizerfan.feedback.process.ThermalProcess;
@@ -104,7 +103,7 @@ public final class CardSources {
 
     /** The authored rows and the pooled cooking recipes, as one list. */
     public static List<ThermalProcess> thermalCards() {
-        List<ThermalProcess> handAuthored = ClientThermalProcesses.get();
+        List<ThermalProcess> handAuthored = io.github.soundgoodizerfan.feedback.process.ThermalProcessTable.get().<ThermalProcess>projected();
         List<ThermalProcess> merged = new ArrayList<>(handAuthored);
         merged.addAll(pooled(handAuthored));
         return merged;
