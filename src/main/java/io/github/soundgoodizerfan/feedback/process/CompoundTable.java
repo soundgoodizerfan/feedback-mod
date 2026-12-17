@@ -7,25 +7,23 @@ import java.util.Optional;
 import java.util.TreeMap;
 
 import com.google.gson.JsonElement;
-import com.mojang.serialization.JsonOps;
 
-import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.core.DataTable;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
-import net.minecraft.util.profiling.ProfilerFiller;
 
-/** Loads every {@link Compound} from {@code data/<namespace>/compound/*.json}, keyed by file name (the name a food's {@code compounds} uses). Meal effects are applied on the server; the direction, taste and pull ship to the client ({@code CompoundSyncPayload}) for the brewing preview. */
-public class CompoundTable extends SimpleJsonResourceReloadListener {
+/**
+ * Every {@link Compound} from {@code data/<namespace>/compound/*.json}, keyed by file name (the name a food's {@code compounds} uses). Meal effects are applied on
+ * the server and the brewing screen previews with the same table, so it is mirrored: both sides read one set of rows.
+ */
+public class CompoundTable extends DataTable<Compound> {
 
     private static final CompoundTable INSTANCE = new CompoundTable();
 
-    private Map<String, Compound> compounds = Map.of();
-    private static Map<String, Compound> client = Map.of();
+    private Map<String, Compound> byName = Map.of();
 
     private CompoundTable() {
-        super(new com.google.gson.GsonBuilder().create(), "compound");
+        super("compound", Compound.CODEC, Compound.CODEC, "compounds");
     }
 
     public static CompoundTable get() {
@@ -33,25 +31,30 @@ public class CompoundTable extends SimpleJsonResourceReloadListener {
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        Map<String, Compound> loaded = new TreeMap<>();
-        json.forEach((id, element) -> Compound.CODEC.parse(JsonOps.INSTANCE, element)
-                .resultOrPartial(error -> Feedback.LOGGER.error("Bad compound {}: {}", id, error))
-                .ifPresent(c -> loaded.put(id.getPath(), c)));
-        compounds = Map.copyOf(loaded);
-        Feedback.LOGGER.info("Loaded {} compounds", compounds.size());
+    protected boolean mirrored() {
+        return true;
     }
 
-    /** The compound a name stands for: the client's copy when it has one (the brewing screen previews with it), else the server's. */
+    @Override
+    protected JsonElement prepare(ResourceLocation id, JsonElement file) {
+        if (file.isJsonObject())
+            file.getAsJsonObject().addProperty("name", id.getPath());
+        return file;
+    }
+
+    @Override
+    protected void loaded(java.util.List<Compound> rows) {
+        Map<String, Compound> map = new TreeMap<>();
+        rows.forEach(c -> map.put(c.name(), c));
+        byName = java.util.Collections.unmodifiableMap(map);
+    }
+
+    /** The compound a name stands for. */
     public Optional<Compound> find(String name) {
-        return Optional.ofNullable((client.isEmpty() ? compounds : client).get(name));
+        return Optional.ofNullable(byName.get(name));
     }
 
     public Map<String, Compound> all() {
-        return client.isEmpty() ? compounds : client;
-    }
-
-    public static void setClient(Map<String, Compound> incoming) {
-        client = Map.copyOf(incoming);
+        return byName;
     }
 }

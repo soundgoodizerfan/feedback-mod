@@ -24,7 +24,6 @@ import io.github.soundgoodizerfan.feedback.control.programmer.ProgrammerCommitPa
 import io.github.soundgoodizerfan.feedback.net.DeformationSyncPayload;
 import io.github.soundgoodizerfan.feedback.net.MaterialSyncPayload;
 import io.github.soundgoodizerfan.feedback.net.RemovalSyncPayload;
-import io.github.soundgoodizerfan.feedback.net.AmbientSyncPayload;
 import io.github.soundgoodizerfan.feedback.net.ThermalProcessSyncPayload;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.process.CastingTable;
@@ -239,8 +238,6 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.net.SkillWispPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.SkillWispPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.SkillWispPayload::handle)
-                .playToClient(AmbientSyncPayload.TYPE, AmbientSyncPayload.STREAM_CODEC,
-                        AmbientSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.FittingLookSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.FittingLookSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.FittingLookSyncPayload::handle)
@@ -555,9 +552,6 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.StandInputPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.StandInputPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.StandInputPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.CompoundSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.CompoundSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.CompoundSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.StandStatePayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.StandStatePayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.StandStatePayload::handle)
@@ -622,7 +616,6 @@ public class Feedback {
      * A null player means this was a {@code /reload} rather than a login, so everybody gets it.
      */
     private static void onDatapackSync(OnDatapackSyncEvent event) {
-        send(event, new AmbientSyncPayload(AmbientTable.get().entries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.FittingLookSyncPayload(
                 io.github.soundgoodizerfan.feedback.fitting.FittingLooks.models(), io.github.soundgoodizerfan.feedback.fitting.FittingLooks.anchors()));
         io.github.soundgoodizerfan.feedback.core.DataTable.payloads().forEach(p -> send(event, p));
@@ -632,8 +625,6 @@ public class Feedback {
         send(event, new ThermalProcessSyncPayload(ThermalProcessTable.get().syncEntries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GunOptionSyncPayload(
                 io.github.soundgoodizerfan.feedback.weapon.GunOptions.get().options()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.CompoundSyncPayload(
-                io.github.soundgoodizerfan.feedback.process.CompoundTable.get().all()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().raw()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().listings()));
