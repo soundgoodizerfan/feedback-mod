@@ -62,7 +62,7 @@ public final class FoodEvents {
                 int birds = Math.max(1, event.getLevel().getEntitiesOfClass(Chicken.class, item.getBoundingBox().inflate(ProcessTuning.EGG_CROWD_RADIUS)).size());
                 float pathogen = Math.min(ProcessTuning.EGG_CROWD_PATHOGEN_MAX, ProcessTuning.EGG_FREE_RANGE_PATHOGEN + ProcessTuning.EGG_CROWD_PATHOGEN * (birds - 1));
                 fresh = new FoodState(fresh.cook(), fresh.moisture(), pathogen, fresh.toxin(), fresh.charred(), fresh.rot(), fresh.stamp(),
-                        fresh.envTu(), fresh.smoke(), fresh.salt());
+                        fresh.tempTu(), fresh.smoke(), fresh.salt());
             }
             stack.set(FDataComponents.FOOD_STATE.get(), fresh);
             Cooking.apply(stack, entry, fresh);
@@ -121,7 +121,7 @@ public final class FoodEvents {
     static FoodState lowest(FoodState a, FoodState b) {
         return new FoodState(Math.min(a.cook(), b.cook()), Math.min(a.moisture(), b.moisture()), Math.min(a.pathogen(), b.pathogen()),
                 Math.min(a.toxin(), b.toxin()), Math.min(a.charred(), b.charred()), Math.min(a.rot(), b.rot()), Math.max(a.stamp(), b.stamp()),
-                Math.min(a.envTu(), b.envTu()), Math.min(a.smoke(), b.smoke()), Math.min(a.salt(), b.salt()));
+                Math.min(a.tempTu(), b.tempTu()), Math.min(a.smoke(), b.smoke()), Math.min(a.salt(), b.salt()));
     }
 
     /**
@@ -131,7 +131,7 @@ public final class FoodEvents {
      * counts add. Returns whether it merged; on false nothing is changed. A machine calls it when a process finishes beside a
      * stack of the same food, so dips and cooking do not leave a row of near-identical stacks.
      */
-    public static boolean mergeNear(ItemStack existing, ItemStack incoming, net.minecraft.world.level.Level level, float envTu) {
+    public static boolean mergeNear(ItemStack existing, ItemStack incoming, net.minecraft.world.level.Level level, float heldTu) {
         if (existing.isEmpty() || incoming.isEmpty() || existing.getItem() != incoming.getItem()
                 || existing.getCount() + incoming.getCount() > existing.getMaxStackSize())
             return false;
@@ -140,8 +140,8 @@ public final class FoodEvents {
             return false;
         ItemStack a = existing.copy();
         ItemStack b = incoming.copy();
-        Cooking.settle(a, level, envTu);
-        Cooking.settle(b, level, envTu);
+        Cooking.settle(a, level, heldTu);
+        Cooking.settle(b, level, heldTu);
         FoodState x = a.get(FDataComponents.FOOD_STATE.get());
         FoodState y = b.get(FDataComponents.FOOD_STATE.get());
         if (x == null || y == null || !close(x, y))
@@ -320,7 +320,7 @@ public final class FoodEvents {
         }
         if (hazard.equals("spoiled") || hazard.equals("burnt"))
             io.github.soundgoodizerfan.feedback.core.Awards.give(player, "progress/joke/burnt_offering");
-        else if (hazard.equals("fine") && stack.get(FDataComponents.FOOD_STATE.get()) instanceof FoodState kept && kept.envTu() < 8f)
+        else if (hazard.equals("fine") && stack.get(FDataComponents.FOOD_STATE.get()) instanceof FoodState kept && kept.tempTu() < 8f)
             // Kept cold and still sound: an Ice Box or Cold Room did the work.
             io.github.soundgoodizerfan.feedback.core.Awards.give(player, "progress/survival/winter_store");
         Component said = Component.translatable("message.feedback.bite." + hazard);

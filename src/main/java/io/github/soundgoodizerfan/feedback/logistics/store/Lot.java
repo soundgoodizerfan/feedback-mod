@@ -40,12 +40,12 @@ public final class Lot {
     }
 
     /**
-     * Rot brought up to now in surroundings of {@code envTu} (the food's own stamp keeps its clock), and a heat stamp dropped
+     * Rot brought up to now in surroundings of {@code heldTu} (the food's own stamp keeps its clock), and a heat stamp dropped
      * once the goods are cool. Returns whether the stack changed.
      */
-    public boolean advance(net.minecraft.world.level.Level level, float envTu) {
+    public boolean advance(net.minecraft.world.level.Level level, float heldTu) {
         ItemStack before = item.copy();
-        io.github.soundgoodizerfan.feedback.process.Cooking.settle(item, level, envTu);
+        io.github.soundgoodizerfan.feedback.process.Cooking.settle(item, level, heldTu);
         io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.settle(item, level);
         return !ItemStack.isSameItemSameComponents(before, item);
     }

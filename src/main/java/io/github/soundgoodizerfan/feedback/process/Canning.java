@@ -69,7 +69,7 @@ public final class Canning {
         Cooking.find(level, in).ifPresentOrElse(entry -> {
             Cooking.settle(in, level, AmbientTable.at(level).value());
             FoodState s = Cooking.state(in, entry);
-            FoodState clean = new FoodState(s.cook(), s.moisture(), 0f, s.toxin(), s.charred(), s.rot(), s.stamp(), s.envTu(), s.smoke(), s.salt());
+            FoodState clean = new FoodState(s.cook(), s.moisture(), 0f, s.toxin(), s.charred(), s.rot(), s.stamp(), s.tempTu(), s.smoke(), s.salt());
             in.set(FDataComponents.FOOD_STATE.get(), clean);
             Cooking.apply(in, entry, clean);
         }, () -> {

@@ -337,7 +337,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         if (give <= 0.001f)
             return false;
         saltMass += give * VesselTuning.POT_ITEM_MB;
-        FoodState now = new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(), s.stamp(), s.envTu(), s.smoke(), level2);
+        FoodState now = new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(), s.stamp(), s.tempTu(), s.smoke(), level2);
         dish.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.FOOD_STATE.get(), now);
         Cooking.apply(dish, entry.get(), now);
         changed();

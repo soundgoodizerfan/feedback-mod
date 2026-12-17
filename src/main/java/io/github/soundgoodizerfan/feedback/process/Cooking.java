@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
+import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -230,16 +231,18 @@ public final class Cooking {
     /**
      * The state as it is now, spoilage advanced across the time since its stamp (the lazy clock, food
      * spec 4.2): nothing is ticked, so a food in a chest, a pocket or an unloaded chunk spoils correctly.
-     * Rot runs at a rate set by the surroundings (the mean of then and {@code envTu} now; cold stops it)
+     * Rot runs at a rate set by the food's own temperature (the mean of then ({@link FoodState#tempTu}) and now; cold stops it): a chilled or frozen
+     * item is read from its {@link ItemHeat} stamp, which warms back toward the room at the item's cooling rate; any other item sits in {@code surroundTu}
      * and by how wet the food is, and raises the pathogen, then the toxin. Never mutates; the caller
      * decides whether to write it back.
      */
-    public static FoodState current(ItemStack stack, Entry entry, Level level, float envTu) {
+    public static FoodState current(ItemStack stack, Entry entry, Level level, float surroundTu) {
+        float tempNow = ItemHeat.isChilled(stack, level) ? ItemHeat.get(stack, level).value() : surroundTu;
         FoodState s = state(stack, entry);
         long now = FoodClock.now(level);
         if (s.stamp() <= 0L || now <= s.stamp())
-            return s.stamp() <= 0L ? new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(), now, envTu, s.smoke(), s.salt()) : s;
-        float temp = Mth.clamp((s.envTu() + envTu) * 0.5f / ThermalTuning.AMBIENT_TU.value(), 0f, 1.5f);
+            return s.stamp() <= 0L ? new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(), now, tempNow, s.smoke(), s.salt()) : s;
+        float temp = Mth.clamp((s.tempTu() + tempNow) * 0.5f / ThermalTuning.AMBIENT_TU.value(), 0f, 1.5f);
         float wet = Mth.clamp(s.moisture() / Math.max(0.05f, entry.food().moisture()), 0f, 1f);
         // A cut food has more surface open to the air, so it spoils faster.
         float cutRot = 1f + ProcessTuning.CUT_ROT_PER_LEVEL * cutOf(stack).level();
@@ -256,26 +259,29 @@ public final class Cooking {
         float toxin = rot > ProcessTuning.FOOD_ROT_TOXIC_AT
                 ? Math.max(s.toxin(), (rot - ProcessTuning.FOOD_ROT_TOXIC_AT) / (1f - ProcessTuning.FOOD_ROT_TOXIC_AT) * ProcessTuning.FOOD_ROT_TOXIN)
                 : s.toxin();
-        return new FoodState(s.cook(), s.moisture(), pathogen, toxin, s.charred(), rot, now, envTu, smoke, s.salt());
+        return new FoodState(s.cook(), s.moisture(), pathogen, toxin, s.charred(), rot, now, tempNow, smoke, s.salt());
     }
 
-    /** Bring this stack's spoilage up to now in surroundings of {@code envTu}, stamping it if it never was, and write it back. */
-    public static void settle(ItemStack stack, Level level, float envTu) {
+    /**
+     * Bring this stack's spoilage up to now while its holder keeps it at {@code heldTu} (a box, a shelf, the room), stamping it if it never was, and write it back.
+     * A holder colder than the room chills the item itself first ({@link ItemHeat#setWorked}); it warms back by its own cooling rate once it is taken out.
+     */
+    public static void settle(ItemStack stack, Level level, float heldTu) {
         findPerishable(level, stack).ifPresent(entry -> {
-            FoodState now = current(stack, entry, level, envTu);
+            if (heldTu < AmbientTable.at(level).value() - ItemHeat.COLD_EPS)
+                ItemHeat.setWorked(stack, new io.github.soundgoodizerfan.feedback.core.unit.Tu(heldTu), level);
+            FoodState now = current(stack, entry, level, heldTu);
             stack.set(FDataComponents.FOOD_STATE.get(), now);
             apply(stack, entry, now);
         });
     }
 
     /**
-     * Frozen solid: its last surroundings were at or under {@link ProcessTuning#FROZEN_AT} and it has sat
-     * no longer than {@link ProcessTuning#FROZEN_THAW_TICKS} since it was last settled. Derived from the
-     * stamp and the last surroundings it already carries, so it thaws lazily with nothing ticked.
+     * Frozen solid: the stack's own temperature is at or under {@link ProcessTuning#FROZEN_AT}. It thaws as the stack warms back toward the room at its
+     * cooling rate ({@link ItemHeat#get}), so nothing is ticked and nothing else is stored.
      */
     public static boolean frozen(ItemStack stack, Level level) {
-        FoodState s = stack.get(FDataComponents.FOOD_STATE.get());
-        return s != null && s.stamp() > 0L && s.envTu() <= ProcessTuning.FROZEN_AT.value() && FoodClock.now(level) - s.stamp() < ProcessTuning.FROZEN_THAW_TICKS;
+        return ItemHeat.isChilled(stack, level) && ItemHeat.get(stack, level).value() <= ProcessTuning.FROZEN_AT.value();
     }
 
     /** 0 fresh, 1 going off, 2 rotten. */
@@ -463,7 +469,7 @@ public final class Cooking {
     /** One food salted: its salt at 1 and the water the salt drew out gone. The item count is the caller's. */
     public static FoodState salted(FoodState s) {
         return new FoodState(s.cook(), Math.max(0f, s.moisture() - ProcessTuning.SALT_DRAW), s.pathogen(), s.toxin(), s.charred(), s.rot(),
-                s.stamp(), s.envTu(), s.smoke(), 1f);
+                s.stamp(), s.tempTu(), s.smoke(), 1f);
     }
 
     /** What eating this much live organism, stable toxin and char does: Hunger, Poison and Nausea, by concentration over a tolerance. */
