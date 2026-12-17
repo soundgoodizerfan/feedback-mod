@@ -1,30 +1,17 @@
 {
-  "answers": [
-    "housing",
-    "pulse_seat"
-  ],
+  "answers": ["housing", "pulse_seat"],
   "item": "feedback:pulse_seat",
   "cells": 2,
   "litres": 0.15,
   "materials": {
     "conductor": {
-      "takes": [
-        "ingot",
-        "plate",
-        "rod"
-      ],
-      "needs": [
-        "electric_conduction>=good"
-      ],
+      "takes": ["ingot", "plate", "rod"],
+      "needs": ["electric_conduction>=good"],
       "share": 3,
       "default_material": "feedback:copper"
     },
     "dielectric": {
-      "takes": [
-        "ingot",
-        "plate",
-        "rod"
-      ],
+      "takes": ["ingot", "plate", "rod"],
       "share": 1,
       "optional": true,
       "default_material": "feedback:bakelite"
@@ -36,12 +23,90 @@
       "cells": 3,
       "params": {
         "flux": 0
+      },
+      "carry": {
+        "draw": [
+          ["part", "s"],
+          ["let", "r", "min(hh - 0.125, span / 2 - 0.125)"],
+          ["let", "half", "hw - 0.125"],
+          ["let", "ring", "r * 0.6"],
+          ["let", "l", 0.1875],
+          ["push"],
+          ["turnY", 90, 0, "zc"],
+          ["rod", 0, "yc", "r", "zc - half", "zc + half", "BRUSHED"],
+          ["push"],
+          ["turnZ", "angle", 0, "yc"],
+          [
+            "for",
+            "i",
+            6,
+            [
+              ["let", "lx", "ring * cosd(60 * i)"],
+              ["let", "ly", "yc + ring * sind(60 * i)"],
+              [
+                "for",
+                "k",
+                2,
+                [
+                  ["let", "za", 0],
+                  [
+                    "if",
+                    "k",
+                    [
+                      ["let", "za", "zc + half"]
+                    ],
+                    [
+                      ["let", "za", "zc - half - 0.0625"]
+                    ]
+                  ],
+                  [
+                    "if",
+                    "i < round(lit)",
+                    [
+                      ["chargeColour", "FF40FF60"],
+                      ["glow", "lx - l", "ly - l", "za", "lx + l", "ly + l", "za + 0.0625", "LAMP"]
+                    ],
+                    [
+                      ["colour", "FF202428"],
+                      ["box", "lx - l", "ly - l", "za", "lx + l", "ly + l", "za + 0.0625", "LAMP"]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          ["pop"],
+          ["pop"]
+        ]
       }
     },
     {
       "name": "flux_cycler",
       "params": {
         "flux": 1
+      },
+      "carry": {
+        "draw": [
+          ["part", "s"],
+          ["let", "out", "max(hw, gunr) + 0.5"],
+          ["let", "ymid", "(ry0 + ry1) / 2"],
+          [
+            "for",
+            "i",
+            2,
+            [
+              ["let", "zA", "z0 + 0.5 + i"],
+              ["let", "zB", "max(bare - 0.5 - 0.75 * i, front + 0.5)"],
+              ["let", "yL", "-gunr - 0.75 - 0.5 * i"],
+              ["let", "t", 0.125],
+              ["box", "hw - 0.0625", "ymid - t", "zA - t", "out + t", "ymid + t", "zA + t", "KNURL"],
+              ["box", "out - t", "yL - t", "zA - t", "out + t", "ymid + t", "zA + t", "METAL"],
+              ["box", "out - t", "yL - t", "zB - t", "out + t", "yL + t", "zA + t", "METAL"],
+              ["box", "out - t", "yL - t", "zB - t", "out + t", "t", "zB + t", "METAL"],
+              ["box", "gunr - 0.0625", "-t", "zB - t", "out + t", "t", "zB + t", "KNURL"]
+            ]
+          ]
+        ]
       }
     },
     {
@@ -50,6 +115,36 @@
       "params": {
         "bank": 1,
         "big": 1
+      },
+      "carry": {
+        "draw": [
+          ["part", "s"],
+          ["let", "rr", "min(hh - 0.375, 0.625)"],
+          ["let", "yr", "wy1 - rr - 0.0625"],
+          ["rod", 0, "yr", "rr", "z0", "z1", "METAL"],
+          ["rings", 0, "yr", "rr + 0.0625", "z0 + 0.5", "z1 - 0.5", 3, 0.25, "BRUSHED"],
+          ["let", "step", "(span - 1) / 6"],
+          [
+            "for",
+            "i",
+            6,
+            [
+              ["let", "z", "z0 + 0.5 + i * step"],
+              [
+                "if",
+                "i < round(lit)",
+                [
+                  ["chargeColour", "FF40C8FF"],
+                  ["glow", -0.125, "wy0 + 0.0625", "z", 0.125, "wy0 + 0.3125", "z + step - 0.125", "LAMP"]
+                ],
+                [
+                  ["colour", "FF202428"],
+                  ["box", -0.125, "wy0 + 0.0625", "z", 0.125, "wy0 + 0.3125", "z + step - 0.125", "LAMP"]
+                ]
+              ]
+            ]
+          ]
+        ]
       }
     },
     {
@@ -59,6 +154,50 @@
         "bank": 1,
         "big": 1,
         "burst": 1
+      },
+      "carry": {
+        "draw": [
+          ["let", "yt", "ry1 - 0.625"],
+          ["let", "rt", 0.3125],
+          ["let", "pitch", "span / 3"],
+          [
+            "for",
+            "i",
+            3,
+            [
+              ["let", "zt", "z0 + pitch * (i + 0.5)"],
+              ["part", "s"],
+              ["push"],
+              ["turnY", 90, 0, "zt"],
+              ["rod", 0, "yt", "rt", "zt - hw - 0.0625", "zt + hw + 0.0625", "METAL"],
+              ["pop"],
+              ["colour", "FF202428"],
+              ["box", "hw + 0.0625", "yt - 0.1875", "zt - 0.1875", "hw + 0.09375", "yt + 0.1875", "zt + 0.1875", "BORE"],
+              ["box", "-hw - 0.09375", "yt - 0.1875", "zt - 0.1875", "-hw - 0.0625", "yt + 0.1875", "zt + 0.1875", "BORE"]
+            ]
+          ],
+          ["let", "step", "(span - 1) / 6"],
+          [
+            "for",
+            "i",
+            6,
+            [
+              ["let", "z", "z0 + 0.5 + i * step"],
+              [
+                "if",
+                "i < round(lit)",
+                [
+                  ["chargeColour", "FF40C8FF"],
+                  ["glow", -0.125, "top", "z", 0.125, "top + 0.0625", "z + step - 0.125", "LAMP"]
+                ],
+                [
+                  ["colour", "FF202428"],
+                  ["box", -0.125, "top", "z", 0.125, "top + 0.0625", "z + step - 0.125", "LAMP"]
+                ]
+              ]
+            ]
+          ]
+        ]
       }
     },
     {
@@ -67,6 +206,43 @@
       "params": {
         "core": 1,
         "big": 1
+      },
+      "carry": {
+        "draw": [
+          ["part", "s"],
+          ["let", "r", "min(0.34, hh / 2 - 0.04)"],
+          [
+            "for",
+            "i",
+            2,
+            [
+              ["let", "y", "yc + (1 - 2 * i) * (r + 0.04)"],
+              [
+                "if",
+                "hot",
+                [
+                  ["colour", "FFFF4A20"],
+                  ["glow", "-r", "y - r", "z0", "r", "y + r", "z1", "LAMP"]
+                ],
+                [
+                  ["rod", 0, "y", "r", "z0", "z1", "METAL"],
+                  [
+                    "if",
+                    "lit >= 1",
+                    [
+                      ["chargeColour", "FFFFA040"]
+                    ],
+                    [
+                      ["colour", "FF202428"]
+                    ]
+                  ],
+                  ["glow", -0.125, "y + r - 0.0625", "z0 + 0.25", 0.125, "y + r + 0.0625", "z1 - 0.25", "LAMP"]
+                ]
+              ],
+              ["rings", 0, "y", "r + 0.0625", "z0 + 0.5", "z1 - 0.5", 2, 0.25, "BRUSHED"]
+            ]
+          ]
+        ]
       }
     },
     {
@@ -75,12 +251,47 @@
       "params": {
         "wheel": 1,
         "big": 1
+      },
+      "carry": {
+        "draw": [
+          ["part", "s"],
+          ["let", "r", "min(1.75, span / 2 - 0.125)"],
+          ["let", "cy", "ry1 + r * 0.4"],
+          ["push"],
+          ["turnY", 90, 0, "zc"],
+          ["rod", 0, "cy", "r", "zc - 0.25", "zc + 0.25", "BRUSHED"],
+          ["rod", 0, "cy", 0.375, "zc - 0.375", "zc + 0.375", "METAL"],
+          ["push"],
+          ["turnZ", "angle", 0, "cy"],
+          [
+            "for",
+            "i",
+            4,
+            [
+              ["let", "lx", "(r - 0.5) * cosd(90 * i)"],
+              ["let", "ly", "cy + (r - 0.5) * sind(90 * i)"],
+              ["colour", "FFE0E0E8"],
+              ["glow", "lx - 0.25", "ly - 0.25", "zc + 0.25", "lx + 0.25", "ly + 0.25", "zc + 0.3125", "LAMP"],
+              ["glow", "lx - 0.25", "ly - 0.25", "zc - 0.3125", "lx + 0.25", "ly + 0.25", "zc - 0.25", "LAMP"]
+            ]
+          ],
+          ["pop"],
+          ["pop"]
+        ]
       }
     },
     {
       "name": "recoil_dynamo",
       "params": {
         "dynamo": 1
+      },
+      "carry": {
+        "draw": [
+          ["part", "s"],
+          ["let", "rr", "min(hh * 0.4, 0.5)"],
+          ["rod", 0, "yc", "rr", "z0", "z1", "METAL"],
+          ["rings", 0, "yc", "rr + 0.125", "z0 + 0.25", "z1 - 0.25", "max(4, trunc(span / 0.75))", 0.25, "COIL"]
+        ]
       }
     },
     {
@@ -89,6 +300,15 @@
       "params": {
         "pile": 1,
         "big": 1
+      },
+      "carry": {
+        "draw": [
+          ["part", "s"],
+          ["let", "rr", "min(0.4, hh / 2 - 0.0625)"],
+          ["rod", 0, "yc + hh / 2", "rr", "z0", "z1", "METAL"],
+          ["rod", 0, "yc - hh / 2", "rr", "z0", "z1", "BRUSHED"],
+          ["rings", 0, "yc", "hh / 2 + rr", "z0 + 0.5", "z1 - 0.5", 3, 0.25, "RIBBED"]
+        ]
       }
     }
   ],
@@ -119,9 +339,7 @@
       "unit": "",
       "default": 6,
       "step": 1,
-      "variants": [
-        "cylinder"
-      ]
+      "variants": ["cylinder"]
     },
     "capacitance": {
       "min": 2,
@@ -129,10 +347,7 @@
       "unit": "x",
       "default": 3,
       "step": 0.5,
-      "variants": [
-        "capacitor_bank",
-        "burst_bank"
-      ]
+      "variants": ["capacitor_bank", "burst_bank"]
     },
     "flywheel_mass": {
       "min": 50,
@@ -140,9 +355,7 @@
       "unit": "%",
       "default": 100,
       "step": 10,
-      "variants": [
-        "flywheel"
-      ]
+      "variants": ["flywheel"]
     }
   },
   "quantities": {

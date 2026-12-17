@@ -1,74 +1,66 @@
 {
-  "answers": [
-    "action",
-    "bolt",
-    "working_face"
-  ],
+  "answers": ["action", "bolt", "working_face"],
   "item": "feedback:bolt",
   "cells": 1,
   "litres": 0.04,
   "materials": {
     "main": {
-      "takes": [
-        "rod",
-        "ingot"
-      ],
-      "needs": [
-        "structural"
-      ],
+      "takes": ["rod", "ingot"],
+      "needs": ["structural"],
       "default_material": "feedback:steel"
     }
   },
   "variants": [
     {
       "name": "bolt",
-      "features": [
-        "lockup",
-        "manual_cycle",
-        "closed_bolt"
-      ],
+      "features": ["lockup", "manual_cycle", "closed_bolt"],
       "params": {
         "rating_mult": 1.25,
         "spread_mult": 0.8
+      },
+      "carry": {
+        "draw": [
+          ["push"],
+          ["move", 0, 0, "boltBack * 2.5"],
+          ["turnZ", "-65 * boltLift", 0, 0],
+          ["box", "hw - 0.125", -0.125, "back - 1.5", "hw + 1", 0.125, "back - 1.25", "METAL"],
+          ["box", "hw + 0.75", -0.25, "back - 1.625", "hw + 1.25", 0.25, "back - 1.125", "KNURL"],
+          ["pop"]
+        ]
       }
     },
     {
       "name": "flintlock",
-      "features": [
-        "hammer",
-        "manual_cycle"
-      ]
+      "features": ["hammer", "manual_cycle"]
     },
     {
       "name": "lever",
       "cells": 2,
-      "features": [
-        "lockup",
-        "hammer",
-        "manual_cycle",
-        "closed_bolt"
-      ],
+      "features": ["lockup", "hammer", "manual_cycle", "closed_bolt"],
       "params": {
         "rating_mult": 0.75
+      },
+      "carry": {
+        "draw": [
+          ["let", "z", "back * 0.45"],
+          ["push"],
+          ["turnX", "45 * lever", -1, "z"],
+          ["box", -0.125, -2.25, "z - 0.25", 0.125, -1, "z", "METAL"],
+          ["box", -0.125, -2.5, "z - 0.25", 0.125, -2.25, "z + 3", "METAL"],
+          ["box", -0.125, -2.25, "z + 2.75", 0.125, -1.25, "z + 3", "METAL"],
+          ["pop"]
+        ]
       }
     },
     {
       "name": "pump",
       "cells": 2,
-      "features": [
-        "hammer",
-        "manual_cycle",
-        "closed_bolt"
-      ]
+      "features": ["hammer", "manual_cycle", "closed_bolt"]
     },
     {
       "name": "single_action",
       "cells": 2,
-      "features": [
-        "lockup",
-        "hammer",
-        "manual_cycle"
-      ],
+      "features": ["lockup", "hammer", "manual_cycle"],
       "params": {
         "rating_mult": 1.0,
         "spread_mult": 0.85
@@ -77,10 +69,7 @@
     {
       "name": "double_action",
       "cells": 3,
-      "features": [
-        "lockup",
-        "hammer"
-      ],
+      "features": ["lockup", "hammer"],
       "params": {
         "rating_mult": 0.9,
         "spread_mult": 1.2
@@ -89,33 +78,78 @@
     {
       "name": "break",
       "cells": 3,
-      "features": [
-        "lockup",
-        "hammer",
-        "manual_cycle"
-      ],
+      "features": ["lockup", "hammer", "manual_cycle"],
       "params": {
         "rating_mult": 0.6
       },
-      "answers": [
-        "break_action"
-      ]
+      "answers": ["break_action"],
+      "carry": {
+        "draw": [
+          ["box", -0.125, "hi", "back - 1", 0.125, "hi + 0.125", "back + 0.25", "KNURL"]
+        ]
+      }
     },
     {
       "name": "self_loading",
       "cells": 3,
-      "features": [
-        "gas_operated",
-        "closed_bolt"
-      ]
+      "features": ["gas_operated", "closed_bolt"],
+      "carry": {
+        "draw": [
+          [
+            "if",
+            "machine",
+            [
+              ["let", "travel", 2.5]
+            ],
+            [
+              ["let", "travel", 2]
+            ]
+          ],
+          ["push"],
+          ["move", 0, 0, "slide * travel"],
+          [
+            "if",
+            "hasA * (1 - machine)",
+            [
+              ["box", -0.5, "hi", 0, 0.5, "hi + 0.5", "back - 0.5", "METAL"]
+            ]
+          ],
+          ["box", "hw", 0, "back * 0.55", "hw + 0.5", 0.25, "back * 0.55 + 0.5", "KNURL"],
+          ["box", "hw", -0.25, 0.75, "hw + 0.03125", 0.5, 2.75, "BRUSHED"],
+          ["pop"]
+        ]
+      }
     },
     {
       "name": "automatic",
       "cells": 4,
-      "features": [
-        "gas_operated",
-        "closed_bolt"
-      ]
+      "features": ["gas_operated", "closed_bolt"],
+      "carry": {
+        "draw": [
+          [
+            "if",
+            "machine",
+            [
+              ["let", "travel", 2.5]
+            ],
+            [
+              ["let", "travel", 2]
+            ]
+          ],
+          ["push"],
+          ["move", 0, 0, "slide * travel"],
+          [
+            "if",
+            "hasA * (1 - machine)",
+            [
+              ["box", -0.5, "hi", 0, 0.5, "hi + 0.5", "back - 0.5", "METAL"]
+            ]
+          ],
+          ["box", "hw", 0, "back * 0.55", "hw + 0.5", 0.25, "back * 0.55 + 0.5", "KNURL"],
+          ["box", "hw", -0.25, 0.75, "hw + 0.03125", 0.5, 2.75, "BRUSHED"],
+          ["pop"]
+        ]
+      }
     }
   ]
 }

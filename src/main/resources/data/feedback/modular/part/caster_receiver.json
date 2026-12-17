@@ -1,21 +1,12 @@
 {
-  "answers": [
-    "caster_receiver",
-    "housing"
-  ],
+  "answers": ["caster_receiver", "housing"],
   "item": "feedback:caster_receiver",
   "cells": 2,
   "litres": 0.1,
   "materials": {
     "main": {
-      "takes": [
-        "@lump",
-        "@sheet",
-        "@board"
-      ],
-      "needs": [
-        "load_bearing"
-      ],
+      "takes": ["@lump", "@sheet", "@board"],
+      "needs": ["load_bearing"],
       "default_material": "feedback:steel"
     }
   },
@@ -27,6 +18,24 @@
         "spread": 1.0,
         "capacity": 1.0,
         "line": 1.0
+      },
+      "carry": {
+        "draw": [
+          ["let", "py", 0.25],
+          ["let", "zBase", -1],
+          ["let", "axis", "1.75 + tankR"],
+          ["let", "zTankFront", "7 - tankLen"],
+          ["part", "S"],
+          ["box", -0.875, -1.25, -1, 0.875, 1.75, 8, "PANEL"],
+          ["toolGrip", -1.25],
+          ["box", -0.75, 0.25, 8, 0.75, 1.75, 8.75, "KNURL"],
+          ["part", "T"],
+          ["rod", 0, "axis", "tankR", "zTankFront", 7, "BRUSHED"],
+          ["rod", 0, "axis", "tankR - 0.25", "zTankFront - 0.25", "zTankFront", "METAL"],
+          ["rod", 0, "axis", "tankR - 0.25", 7, 7.25, "METAL"],
+          ["rings", 0, "axis", "tankR + 0.125", "zTankFront + 0.75", 6.5, 2, 0.5, "RIBBED"],
+          ["rod", 0, "axis + tankR", 0.375, 5.5, 6.5, "KNURL"]
+        ]
       }
     },
     {
@@ -37,6 +46,25 @@
         "spread": 0.7,
         "capacity": 1.25,
         "line": 1.0
+      },
+      "carry": {
+        "draw": [
+          ["let", "py", 1.5],
+          ["let", "zBase", 0.5],
+          ["let", "zTankFront", "zBase - tankLen"],
+          ["part", "S"],
+          ["box", -0.875, -0.75, 0.5, 0.875, 2.5, 8, "PANEL"],
+          ["toolGrip", -0.75],
+          ["box", -0.5, -0.5, 8, 0.5, 2.25, 13.5, "PANEL"],
+          ["box", -0.625, -1.25, 13.5, 0.625, 2.75, 14.25, "KNURL"],
+          ["rod", 0, "py", 1, "zBase - 0.5", "zBase - 5.5", "VENT"],
+          ["part", "T"],
+          ["let", "ty", "py - 0.5 - tankR - 0.0625"],
+          ["rod", 0, "ty", "tankR", "zTankFront", "zBase", "BRUSHED"],
+          ["rod", 0, "ty", "tankR - 0.25", "zTankFront - 0.25", "zTankFront", "METAL"],
+          ["rings", 0, "ty", "tankR + 0.125", "zTankFront + 0.5", "zBase - 0.5", 2, 0.5, "RIBBED"],
+          ["box", -0.375, "ty - tankR - 0.25", "zBase - 2", 0.375, "ty - tankR", "zBase - 1", "KNURL"]
+        ]
       }
     },
     {
@@ -47,6 +75,26 @@
         "spread": 1.0,
         "capacity": 2.0,
         "line": 0.85
+      },
+      "carry": {
+        "draw": [
+          ["let", "py", 0.25],
+          ["let", "zBase", -1],
+          ["let", "zTankFront", 9.5],
+          ["part", "S"],
+          ["box", -0.875, -1.25, -1, 0.875, 1.75, 8, "PANEL"],
+          ["toolGrip", -1.25],
+          ["box", -1.75, -1.25, 9, 1.75, 3.25, 9.5, "PANEL"],
+          ["box", -1.75, 2.5, 9.5, -1.5, 3.25, "9.5 + tankLen", "KNURL"],
+          ["box", 1.5, 2.5, 9.5, 1.75, 3.25, "9.5 + tankLen", "KNURL"],
+          ["part", "T"],
+          ["let", "ty", 1],
+          ["rod", 0, "ty", "tankR + 0.25", 9.5, "9.5 + tankLen", "BRUSHED"],
+          ["rod", 0, "ty", "tankR", "9.5 + tankLen", "9.75 + tankLen", "METAL"],
+          ["rings", 0, "ty", "tankR + 0.375", 10, "9 + tankLen", 2, 0.5, "RIBBED"],
+          ["part", "V"],
+          ["rod", 0, "py", 0.375, 8, 9.5, "KNURL"]
+        ]
       }
     }
   ]

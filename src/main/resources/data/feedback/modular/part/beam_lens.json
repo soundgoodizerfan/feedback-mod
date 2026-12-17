@@ -1,30 +1,17 @@
 {
-  "answers": [
-    "beam_lens"
-  ],
+  "answers": ["beam_lens"],
   "item": "feedback:beam_lens",
   "cells": 1,
   "litres": 0.05,
   "materials": {
     "lens": {
-      "takes": [
-        "lens",
-        "@sheet",
-        "@gem",
-        "ingot",
-        "rod"
-      ],
-      "kinds": [
-        "glass",
-        "crystal"
-      ],
+      "takes": ["lens", "@sheet", "@gem", "ingot", "rod"],
+      "kinds": ["glass", "crystal"],
       "share": 3,
       "default_material": "feedback:glass"
     },
     "housing": {
-      "takes": [
-        "plate"
-      ],
+      "takes": ["plate"],
       "share": 1,
       "fixed": "feedback:steel"
     }
@@ -35,6 +22,28 @@
       "cells": 2,
       "params": {
         "splitter": 1
+      },
+      "carry": {
+        "draw": [
+          ["let", "rr", "r + 0.5"],
+          ["let", "t", 0.25],
+          ["part", "lh"],
+          ["box", "-rr", "rr - t", "end - 0.4", "rr", "rr", "end", "METAL"],
+          ["box", "-rr", "-rr", "end - 0.4", "rr", "-rr + t", "end", "METAL"],
+          ["box", "-rr", "-rr + t", "end - 0.4", "-rr + t", "rr - t", "end", "METAL"],
+          ["box", "rr - t", "-rr + t", "end - 0.4", "rr", "rr - t", "end", "METAL"],
+          ["part", "l"],
+          ["box", "-rr + t", "-rr + t", "end - 0.35", "rr - t", "rr - t", "end - 0.05", "METAL"],
+          [
+            "for",
+            "i",
+            3,
+            [
+              ["colour", "FF9FD8FF"],
+              ["glow", "cosd(120 * i + 90) * (r + 0.25) - 0.125", "sind(120 * i + 90) * (r + 0.25) - 0.125", "end - 0.875", "cosd(120 * i + 90) * (r + 0.25) + 0.125", "sind(120 * i + 90) * (r + 0.25) + 0.125", "end - 0.75", "LAMP"]
+            ]
+          ]
+        ]
       }
     },
     {
@@ -42,6 +51,16 @@
       "cells": 2,
       "params": {
         "fork": 1
+      },
+      "carry": {
+        "draw": [
+          ["box", "-r - 0.75", -0.25, "end - 1", "-r - 0.25", 0.25, "end + 0.5", "METAL"],
+          ["box", "r + 0.25", -0.25, "end - 1", "r + 0.75", 0.25, "end + 0.5", "METAL"],
+          ["colour", "FF9FD8FF"],
+          ["glow", "-r - 0.75", -0.25, "end - 1.125", "-r - 0.25", 0.25, "end - 1", "LAMP"],
+          ["colour", "FF9FD8FF"],
+          ["glow", "r + 0.25", -0.25, "end - 1.125", "r + 0.75", 0.25, "end - 1", "LAMP"]
+        ]
       }
     },
     {
@@ -49,6 +68,13 @@
       "cells": 3,
       "params": {
         "coherence": 1
+      },
+      "carry": {
+        "draw": [
+          ["rod", 0, 0, "r + 0.5", "end - 0.5", "end + 1.5", "BRUSHED"],
+          ["colour", "FFE8F4FF"],
+          ["glow", "-r - 0.125", "-r - 0.125", "end + 1.5", "r + 0.125", "r + 0.125", "end + 1.5625", "LAMP"]
+        ]
       }
     },
     {
@@ -56,6 +82,14 @@
       "cells": 3,
       "params": {
         "malefic": 1
+      },
+      "carry": {
+        "draw": [
+          ["rod", 0, 0, "r + 0.5", "end - 0.5", "end + 0.5", "METAL"],
+          ["rod", 0, 0, "max(0.25, r * 0.5)", "end + 0.5", "end + 1.25", "BORE"],
+          ["colour", "FFFF5030"],
+          ["glow", -0.125, -0.125, "end + 1.25", 0.125, 0.125, "end + 1.3125", "LAMP"]
+        ]
       }
     },
     {

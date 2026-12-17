@@ -1,28 +1,17 @@
 {
-  "answers": [
-    "gun_stock",
-    "mount"
-  ],
+  "answers": ["gun_stock", "mount"],
   "item": "feedback:gun_stock",
   "cells": 2,
   "litres": 0.15,
   "materials": {
     "core": {
-      "takes": [
-        "plate",
-        "@board"
-      ],
-      "needs": [
-        "structural"
-      ],
+      "takes": ["plate", "@board"],
+      "needs": ["structural"],
       "share": 3,
       "default_material": "feedback:oak"
     },
     "pad": {
-      "takes": [
-        "plate",
-        "@board"
-      ],
+      "takes": ["plate", "@board"],
       "share": 1,
       "optional": true,
       "default_material": "feedback:oak"
@@ -31,31 +20,101 @@
   "variants": [
     {
       "name": "fixed",
-      "features": [
-        "gun_braced"
-      ],
+      "features": ["gun_braced"],
       "params": {
         "length": 1.0
+      },
+      "carry": {
+        "draw": [
+          [
+            "if",
+            "wrist",
+            [],
+            [
+              ["push"],
+              ["turnX", -12, "lo", "back"],
+              ["box", -0.625, "lo - 1.25", "back", 0.625, "hi - 0.5", "back + 2.75", "GRAIN"],
+              ["pop"]
+            ]
+          ],
+          ["let", "butt", "back + 9.5"],
+          [
+            "if",
+            "wrist",
+            [
+              ["let", "zA", "back - 0.75"],
+              ["let", "zB", "back"]
+            ],
+            [
+              ["let", "zA", "back + 2.25"],
+              ["let", "zB", "back + 3"]
+            ]
+          ],
+          ["box", -0.75, -0.75, "zA", 0.75, 0.5, "butt", "GRAIN"],
+          ["push"],
+          ["turnX", 6, -0.75, "butt"],
+          ["box", -0.6875, -3.25, "zB", 0.6875, -0.75, "butt", "GRAIN"],
+          ["pop"],
+          ["darkColour", "i"],
+          ["box", -0.8125, -3.25, "butt", 0.8125, 0.5, "butt + 0.5", "RUBBER"],
+          ["let", "whw", 0.75],
+          ["let", "wy0", -0.75],
+          ["let", "wy1", 0.5],
+          ["let", "wz0", "zA + 1"],
+          ["let", "wz1", "butt - 1"],
+          ["call", "wrap_bands"]
+        ]
       }
     },
     {
       "name": "skeleton",
       "cells": 1,
-      "features": [
-        "gun_braced"
-      ],
+      "features": ["gun_braced"],
       "params": {
         "length": 0.6
+      },
+      "carry": {
+        "draw": [
+          ["let", "butt", "back + 6.5"],
+          ["box", -0.5, 0.25, "back", 0.5, 1, "butt", "BRUSHED"],
+          ["push"],
+          ["turnX", 10, -2, "butt"],
+          ["box", -0.5, -2.5, "back + 1.5", 0.5, -1.875, "butt", "BRUSHED"],
+          ["pop"],
+          ["box", -0.5, -2, "butt - 0.75", 0.5, 0.25, "butt", "METAL"],
+          ["darkColour", "i"],
+          ["box", -0.625, -2.5, "butt", 0.625, 1.25, "butt + 0.5", "RUBBER"],
+          ["let", "whw", 0.5],
+          ["let", "wy0", 0.25],
+          ["let", "wy1", 1],
+          ["let", "wz0", "back + 1.5"],
+          ["let", "wz1", "butt - 1"],
+          ["call", "wrap_bands"]
+        ]
       }
     },
     {
       "name": "folding",
       "cells": 1,
-      "features": [
-        "gun_braced"
-      ],
+      "features": ["gun_braced"],
       "params": {
         "length": 0.45
+      },
+      "carry": {
+        "draw": [
+          ["let", "butt", "back + 7.5"],
+          ["box", -0.5, -0.25, "back", 0.5, 0.75, "back + 0.75", "METAL"],
+          ["box", -0.25, 0.25, "back + 0.75", 0.25, 0.75, "butt", "BRUSHED"],
+          ["box", -0.25, -1.5, "back + 1.5", 0.25, -1, "butt", "BRUSHED"],
+          ["darkColour", "i"],
+          ["box", -0.5, -1.75, "butt", 0.5, 0.75, "butt + 0.5", "RUBBER"],
+          ["let", "whw", 0.25],
+          ["let", "wy0", 0.25],
+          ["let", "wy1", 0.75],
+          ["let", "wz0", "back + 1.5"],
+          ["let", "wz1", "butt - 0.5"],
+          ["call", "wrap_bands"]
+        ]
       }
     }
   ],
@@ -63,6 +122,23 @@
     "brace": {
       "curve": "fn",
       "fn": "stock_brace"
+    }
+  },
+  "carry": {
+    "macros": {
+      "wrap_bands": [
+        [
+          "if",
+          "iw",
+          [
+            ["part", "iw"],
+            ["let", "e", 0.0625],
+            ["box", "-whw - e", "wy0 - e", "wz0", "whw + e", "wy1 + e", "wz0 + 1", "CHECKER"],
+            ["box", "-whw - e", "wy0 - e", "wz1 - 1", "whw + e", "wy1 + e", "wz1", "CHECKER"],
+            ["part", "i"]
+          ]
+        ]
+      ]
     }
   }
 }
