@@ -43,7 +43,7 @@ public final class CardKinds {
             Map.entry("feedback:villager_trade", CardKinds::villagerTrades),
             Map.entry("feedback:gun_option", () -> wrap(io.github.soundgoodizerfan.feedback.weapon.GunOptions.get().clientEntries(), GunOptionCard::new)),
             Map.entry("feedback:gun_blueprint_pool", () -> new java.util.ArrayList<CardView>(GunBlueprintPoolCard.cards(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().clientEntries()))),
-            Map.entry("feedback:research", () -> ResearchCard.cards(ClientTable.RESEARCH.get(),
+            Map.entry("feedback:research", () -> ResearchCard.cards(io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().projected(),
                     io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects())),
             Map.entry("feedback:ore_vein", () -> wrap(io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().clientEntries(), OreVeinCard::new)),
             Map.entry("feedback:basin", () -> wrap(io.github.soundgoodizerfan.feedback.geology.BasinTable.get().clientEntries(), BasinCard::new)),
