@@ -102,7 +102,7 @@ public final class DishBake {
         out.put(ROT, s.rot());
         out.put(SMOKE, s.smoke());
         out.put(SALT, s.salt());
-        out.put(ENV, s.envTu());
+        out.put(ENV, s.tempTu());
         return out;
     }
 
@@ -118,7 +118,7 @@ public final class DishBake {
     public static FoodState stateOf(Fill p, Material.Food food) {
         FoodState f = fresh(food, p.form());
         return new FoodState(p.state(COOK, f.cook()), p.state(MOISTURE, f.moisture()), p.state(PATHOGEN, f.pathogen()),
-                p.state(TOXIN, f.toxin()), p.state(CHARRED, f.charred()), p.state(ROT, f.rot()), 0L, p.state(ENV, f.envTu()), p.state(SMOKE, 0f), p.state(SALT, 0f));
+                p.state(TOXIN, f.toxin()), p.state(CHARRED, f.charred()), p.state(ROT, f.rot()), 0L, p.state(ENV, f.tempTu()), p.state(SMOKE, 0f), p.state(SALT, 0f));
     }
 
     /** How the knead scales a dough part, as {@link Cooking#apply} scales a loaf: its class, or the unskilled floor for dough nobody kneaded; 1 for anything else. */
@@ -250,7 +250,7 @@ public final class DishBake {
             } else if (m.get(MaterialFacets.FOOD).isPresent()) {
                 FoodState own = stateOf(p, m.get(MaterialFacets.FOOD).get());
                 water[foods] = own.moisture();
-                heat[foods] = own.envTu();
+                heat[foods] = own.tempTu();
             } else
                 continue;
             foodFills.add(p);
@@ -319,7 +319,7 @@ public final class DishBake {
             int at = slot.get(p);
             boolean soak = soaked[at];
             // The water that has crept in decides whether it still counts as dried out; the dish keeps its own blend.
-            FoodState wetted = new FoodState(s.cook(), migrated[at], s.pathogen(), s.toxin(), s.charred(), s.rot(), 0L, s.envTu(), s.smoke(), s.salt());
+            FoodState wetted = new FoodState(s.cook(), migrated[at], s.pathogen(), s.toxin(), s.charred(), s.rot(), 0L, s.tempTu(), s.smoke(), s.salt());
             int cutLevel = Math.round(p.state(CUT, 0f));
             cutSum += cutLevel;
             foodParts++;

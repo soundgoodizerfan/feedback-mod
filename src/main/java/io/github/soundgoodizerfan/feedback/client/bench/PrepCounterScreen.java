@@ -523,7 +523,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 if (!asm.get(k).isEmpty()) {
                     at.add(k);
                     var st = asm.get(k).get(FDataComponents.FOOD_STATE.get());
-                    heat.add(st == null ? ThermalTuning.AMBIENT_TU.value() : st.envTu());
+                    heat.add(st == null ? ThermalTuning.AMBIENT_TU.value() : st.tempTu());
                 }
             int[] zone = at.stream().mapToInt(Integer::intValue).toArray();
             float[] values = new float[zone.length];

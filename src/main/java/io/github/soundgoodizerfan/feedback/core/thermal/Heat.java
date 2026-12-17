@@ -174,6 +174,9 @@ public final class Heat {
     public static Tu cooled(Tu fromTu, float ticks, TuRate rate, Tu ambient) {
         if (ticks <= 0)
             return fromTu;
+        // Below the room a body warms back by the same rate a hot one cools: the law is the same either side of ambient.
+        if (fromTu.value() < ambient.value())
+            return new Tu(Math.min(ambient.value(), fromTu.value() + ticks * rate.tuPerTick()));
         return new Tu(Math.max(ambient.value(),
                 fromTu.value() - ticks * rate.tuPerTick()));
     }

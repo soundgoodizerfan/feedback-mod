@@ -104,10 +104,8 @@ public final class ProcessTuning {
     /** Invented. Two stacks of one food whose every figure (cook, moisture, pathogen, toxin, char, rot, smoke, salt) is within this of the other count as one food when a process finishes beside them, and stack. */
     public static final float FOOD_MERGE_TOLERANCE = 0.05f;
 
-    /** Invented. Food whose last surroundings were at or under this is frozen solid until it has sat warmer this long; a frozen bite costs this much cold damage. */
+    /** Invented. Food whose own temperature is at or under this is frozen solid until it has warmed back past it; a frozen bite costs this much cold damage. */
     public static final Tu FROZEN_AT = new Tu(0f);
-
-    public static final long FROZEN_THAW_TICKS = 1200L;
 
     public static final float FROZEN_BITE_DAMAGE = 1f;
 

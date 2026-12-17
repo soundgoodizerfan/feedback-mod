@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
+import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -79,7 +80,7 @@ public final class Cooking {
             index = serverIndex;
         }
         Entry entry = index.get(stack.getItem());
-        return entry != null ? Optional.of(entry) : foreign(stack);
+        return entry != null ? Optional.of(entry) : foreign(level, stack);
     }
 
     private static final Map<Item, Entry> FOREIGN = new java.util.concurrent.ConcurrentHashMap<>();
@@ -99,13 +100,14 @@ public final class Cooking {
      * saturation modifier) carries more fat; it has no cooked form; an effect its component carries is read as the perks that grant that effect, at {@code FOREIGN_PERK} times its chance, so it keeps, spoils, feeds and does what its effects say. Cached
      * per item; read from the stack's component so the figures follow whatever that mod gave it. Taken from no mod's code.
      */
-    private static Optional<Entry> foreign(ItemStack stack) {
+    private static Optional<Entry> foreign(Level level, ItemStack stack) {
         FoodProperties food = stack.get(DataComponents.FOOD);
         boolean tagged = isTagged(stack);
-        if (food == null && !tagged)
+        Optional<Item> cooked = cookedByRecipe(level, stack);
+        if (food == null && !tagged && cooked.isEmpty())
             return Optional.empty();
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        if (id.getNamespace().equals("minecraft") || id.getNamespace().equals(io.github.soundgoodizerfan.feedback.Feedback.MOD_ID))
+        if (id.getNamespace().equals(io.github.soundgoodizerfan.feedback.Feedback.MOD_ID) || id.getNamespace().equals("minecraft") && cooked.isEmpty())
             return Optional.empty();
         return Optional.of(FOREIGN.computeIfAbsent(stack.getItem(), item -> {
             int nutrition = food == null ? 2 : food.nutrition();
@@ -124,8 +126,34 @@ public final class Cooking {
                 for (FoodProperties.PossibleEffect effect : food.effects())
                     effect.effect().getEffect().unwrapKey().ifPresent(key -> FoodPerk.get().granting(key.location())
                             .forEach(perk -> perks.merge(perk, effect.probability() * FOREIGN_PERK, Float::sum)));
-            return new Entry(new Material.Food(moisture, 0f, 0f, Optional.empty(), fat, 0.2f, Map.copyOf(compounds), Map.copyOf(perks), 1f, 1f), FTuning.FOOD_CHAR_TU, Optional.empty());
+            return new Entry(new Material.Food(moisture, 0f, 0f, Optional.empty(), fat, 0.2f, Map.copyOf(compounds), Map.copyOf(perks), 1f, 1f), FTuning.FOOD_CHAR_TU, cooked);
         }));
+    }
+
+    private static net.minecraft.world.item.crafting.RecipeManager recipesSeen;
+
+    /**
+     * The food a smelting, smoking or campfire recipe turns {@code stack} into, when that output is itself a food (it carries the food component): the
+     * recipe's result is the entry's cooked form, so a modded raw food cooks, dries, chars and spoils on the ladder like ours. Smelting, smoking and
+     * campfire are one path here, not three rows; the recipe's own time and heat figures are not read, the food's water and the pot's heat set the cook.
+     */
+    private static Optional<Item> cookedByRecipe(Level level, ItemStack stack) {
+        var manager = level.getRecipeManager();
+        if (manager != recipesSeen) {
+            FOREIGN.clear();
+            recipesSeen = manager;
+        }
+        var input = new net.minecraft.world.item.crafting.SingleRecipeInput(stack);
+        for (var type : List.of(net.minecraft.world.item.crafting.RecipeType.SMOKING, net.minecraft.world.item.crafting.RecipeType.CAMPFIRE_COOKING,
+                net.minecraft.world.item.crafting.RecipeType.SMELTING)) {
+            var found = manager.getRecipeFor(type, input, level);
+            if (found.isPresent()) {
+                ItemStack result = found.get().value().getResultItem(level.registryAccess());
+                if (!result.isEmpty() && result.has(DataComponents.FOOD) && result.getItem() != stack.getItem())
+                    return Optional.of(result.getItem());
+            }
+        }
+        return Optional.empty();
     }
 
     /** The common food tags another mod puts on what it adds ({@code c:foods/*}): what a pot or a skillet takes by what the thing is, not by an id. */
@@ -230,16 +258,18 @@ public final class Cooking {
     /**
      * The state as it is now, spoilage advanced across the time since its stamp (the lazy clock, food
      * spec 4.2): nothing is ticked, so a food in a chest, a pocket or an unloaded chunk spoils correctly.
-     * Rot runs at a rate set by the surroundings (the mean of then and {@code envTu} now; cold stops it)
+     * Rot runs at a rate set by the food's own temperature (the mean of then ({@link FoodState#tempTu}) and now; cold stops it): a chilled or frozen
+     * item is read from its {@link ItemHeat} stamp, which warms back toward the room at the item's cooling rate; any other item sits in {@code surroundTu}
      * and by how wet the food is, and raises the pathogen, then the toxin. Never mutates; the caller
      * decides whether to write it back.
      */
-    public static FoodState current(ItemStack stack, Entry entry, Level level, float envTu) {
+    public static FoodState current(ItemStack stack, Entry entry, Level level, float surroundTu) {
+        float tempNow = ItemHeat.isChilled(stack, level) ? ItemHeat.get(stack, level).value() : surroundTu;
         FoodState s = state(stack, entry);
         long now = FoodClock.now(level);
         if (s.stamp() <= 0L || now <= s.stamp())
-            return s.stamp() <= 0L ? new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(), now, envTu, s.smoke(), s.salt()) : s;
-        float temp = Mth.clamp((s.envTu() + envTu) * 0.5f / ThermalTuning.AMBIENT_TU.value(), 0f, 1.5f);
+            return s.stamp() <= 0L ? new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(), now, tempNow, s.smoke(), s.salt()) : s;
+        float temp = Mth.clamp((s.tempTu() + tempNow) * 0.5f / ThermalTuning.AMBIENT_TU.value(), 0f, 1.5f);
         float wet = Mth.clamp(s.moisture() / Math.max(0.05f, entry.food().moisture()), 0f, 1f);
         // A cut food has more surface open to the air, so it spoils faster.
         float cutRot = 1f + ProcessTuning.CUT_ROT_PER_LEVEL * cutOf(stack).level();
@@ -256,26 +286,29 @@ public final class Cooking {
         float toxin = rot > ProcessTuning.FOOD_ROT_TOXIC_AT
                 ? Math.max(s.toxin(), (rot - ProcessTuning.FOOD_ROT_TOXIC_AT) / (1f - ProcessTuning.FOOD_ROT_TOXIC_AT) * ProcessTuning.FOOD_ROT_TOXIN)
                 : s.toxin();
-        return new FoodState(s.cook(), s.moisture(), pathogen, toxin, s.charred(), rot, now, envTu, smoke, s.salt());
+        return new FoodState(s.cook(), s.moisture(), pathogen, toxin, s.charred(), rot, now, tempNow, smoke, s.salt());
     }
 
-    /** Bring this stack's spoilage up to now in surroundings of {@code envTu}, stamping it if it never was, and write it back. */
-    public static void settle(ItemStack stack, Level level, float envTu) {
+    /**
+     * Bring this stack's spoilage up to now while its holder keeps it at {@code heldTu} (a box, a shelf, the room), stamping it if it never was, and write it back.
+     * A holder colder than the room chills the item itself first ({@link ItemHeat#setWorked}); it warms back by its own cooling rate once it is taken out.
+     */
+    public static void settle(ItemStack stack, Level level, float heldTu) {
         findPerishable(level, stack).ifPresent(entry -> {
-            FoodState now = current(stack, entry, level, envTu);
+            if (heldTu < AmbientTable.at(level).value() - ItemHeat.COLD_EPS)
+                ItemHeat.setWorked(stack, new io.github.soundgoodizerfan.feedback.core.unit.Tu(heldTu), level);
+            FoodState now = current(stack, entry, level, heldTu);
             stack.set(FDataComponents.FOOD_STATE.get(), now);
             apply(stack, entry, now);
         });
     }
 
     /**
-     * Frozen solid: its last surroundings were at or under {@link ProcessTuning#FROZEN_AT} and it has sat
-     * no longer than {@link ProcessTuning#FROZEN_THAW_TICKS} since it was last settled. Derived from the
-     * stamp and the last surroundings it already carries, so it thaws lazily with nothing ticked.
+     * Frozen solid: the stack's own temperature is at or under {@link ProcessTuning#FROZEN_AT}. It thaws as the stack warms back toward the room at its
+     * cooling rate ({@link ItemHeat#get}), so nothing is ticked and nothing else is stored.
      */
     public static boolean frozen(ItemStack stack, Level level) {
-        FoodState s = stack.get(FDataComponents.FOOD_STATE.get());
-        return s != null && s.stamp() > 0L && s.envTu() <= ProcessTuning.FROZEN_AT.value() && FoodClock.now(level) - s.stamp() < ProcessTuning.FROZEN_THAW_TICKS;
+        return ItemHeat.isChilled(stack, level) && ItemHeat.get(stack, level).value() <= ProcessTuning.FROZEN_AT.value();
     }
 
     /** 0 fresh, 1 going off, 2 rotten. */
@@ -463,7 +496,7 @@ public final class Cooking {
     /** One food salted: its salt at 1 and the water the salt drew out gone. The item count is the caller's. */
     public static FoodState salted(FoodState s) {
         return new FoodState(s.cook(), Math.max(0f, s.moisture() - ProcessTuning.SALT_DRAW), s.pathogen(), s.toxin(), s.charred(), s.rot(),
-                s.stamp(), s.envTu(), s.smoke(), 1f);
+                s.stamp(), s.tempTu(), s.smoke(), 1f);
     }
 
     /** What eating this much live organism, stable toxin and char does: Hunger, Poison and Nausea, by concentration over a tolerance. */

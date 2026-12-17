@@ -14,7 +14,6 @@ import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
-import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.Level;
 
 /**
@@ -31,7 +30,7 @@ import net.minecraft.world.level.Level;
 public final class VanillaFallback {
 
     private static final List<RecipeType<? extends AbstractCookingRecipe>> TYPES =
-            List.of(RecipeType.SMELTING, RecipeType.BLASTING, RecipeType.SMOKING);
+            List.of(RecipeType.SMELTING, RecipeType.BLASTING);
 
     private VanillaFallback() {
     }
@@ -119,11 +118,7 @@ public final class VanillaFallback {
                     ItemStack result = recipe.getResultItem(level.registryAccess());
                     float hold = recipe.getCookingTime();
                     int before = all.size();
-                    if (recipe instanceof SmokingRecipe)
-                        all.add(new ThermalProcess(inputs, ThermalTuning.AMBIENT_TU, ProcessTuning.SMOKING_OPTIMAL_TU, ProcessTuning.FOOD_MAX_TU, hold,
-                                new io.github.soundgoodizerfan.feedback.core.unit.TuRate(Float.MAX_VALUE), result, ProcessTuning.FOOD_MAX_TU,
-                                ItemStack.EMPTY, net.neoforged.neoforge.fluids.FluidStack.EMPTY, false));
-                    else if (melt(result) instanceof Melt melt)
+                    if (melt(result) instanceof Melt melt)
                         // The result is a form of a material with a molten fluid (a cluster smelted to ingots): it is that metal's melt, at its melting
                         // point, pouring the recipe's count of that form's volume, not an item no metal's melting point ever fixed.
                         all.add(new ThermalProcess(inputs, melt.point(), melt.point(), new Tu(Float.MAX_VALUE), hold,

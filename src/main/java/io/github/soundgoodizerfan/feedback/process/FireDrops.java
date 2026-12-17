@@ -37,7 +37,7 @@ public final class FireDrops {
             if (entry.isEmpty() || entry.get().cooked().isEmpty() || stack.getItem() != entry.get().cooked().get())
                 continue;
             FoodState fresh = Cooking.fresh(entry.get(), level);
-            FoodState done = new FoodState(1f, fresh.moisture(), 0f, fresh.toxin(), 0f, 0f, fresh.stamp(), fresh.envTu(), 0f, 0f);
+            FoodState done = new FoodState(1f, fresh.moisture(), 0f, fresh.toxin(), 0f, 0f, fresh.stamp(), fresh.tempTu(), 0f, 0f);
             stack.set(FDataComponents.FOOD_STATE.get(), done);
             Cooking.apply(stack, entry.get(), done);
         }
