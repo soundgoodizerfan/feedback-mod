@@ -141,9 +141,8 @@ final class MachineUses {
         List<Use> out = new ArrayList<>();
         switch (id) {
             case "boiler" -> {
-                float scale = v(base, "Scale");
-                out.add(block("Steam", VesselTuning.BOILER_STEAM_PER_TICK_MB * scale));
-                out.add(block("Water", VesselTuning.BOILER_WATER_TANK_MB * scale));
+                out.add(block("Steam", VesselTuning.BOILER_STEAM_PER_TICK_MB));
+                out.add(block("Water", VesselTuning.BOILER_WATER_TANK_MB));
             }
             case "gas_tank" -> {
                 float safe = Math.min(v(base, "Capacity"), v(base, "Danger") * v(base, "MbPerPu"));

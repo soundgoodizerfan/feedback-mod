@@ -103,10 +103,24 @@ public final class ElectricMachineTuning {
 
     /**
      * Placeholder. The cell's band is a step, never a figure carried: a pair whose nobility gap (the electrode figures' own units) is under
-     * {@code GALVANIC_WIDE_GAP} is LV, a wider pair MV; each {@code GALVANIC_CELLS_PER_BAND} cells in series past the first raise it one band, like a voltaic pile.
+     * {@code GALVANIC_WIDE_GAP} is LV, a wider pair MV; cells stacked in series add their gaps, and each factor of {@code GALVANIC_BAND_FACTOR} in the summed gap raises the band one more, like a voltaic pile.
      */
     public static final float GALVANIC_WIDE_GAP = 1.5f;
-    public static final int GALVANIC_CELLS_PER_BAND = 4;
+    public static final float GALVANIC_BAND_FACTOR = 4f;
+    /** Placeholder. Most cells one joined bank may hold. */
+    public static final int GALVANIC_MAX_CELLS = 64;
+    /** Placeholder. Anode (share of a full one) a bank column loses per tick per gap unit it stands over the bank's mean: the stronger stack drains into the weaker. */
+    public static final float GALVANIC_CIRCULATION_PER_TICK = 1f / 24000f;
+
+    /** The band a summed electrode gap supplies: under {@link #GALVANIC_WIDE_GAP} LV, then MV, and each factor of {@link #GALVANIC_BAND_FACTOR} past that one band more; null for no gap. */
+    public static VoltageBand galvanicBand(float gap) {
+        if (gap <= 0f)
+            return null;
+        if (gap < GALVANIC_WIDE_GAP)
+            return VoltageBand.LV;
+        int step = 1 + (int) Math.floor(Math.log(gap / GALVANIC_WIDE_GAP) / Math.log(GALVANIC_BAND_FACTOR));
+        return VoltageBand.values()[Math.min(VoltageBand.values().length - 1, VoltageBand.LV.ordinal() + step)];
+    }
 
     /** Placeholder. Work an electrolyser's body warms per Eu it takes in. */
     public static final float ELECTROLYSER_HEAT_PER_EU = 0.05f;

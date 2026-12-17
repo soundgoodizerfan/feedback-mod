@@ -21,10 +21,16 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 public class JoinedStructure extends Structure {
 
     BlockPos min = BlockPos.ZERO, max = BlockPos.ZERO;
+    /** Every block of the cuboid, in order (lowest, then north-west first); {@link #members} holds the ones that are also {@link Part}s. */
+    final List<Joinable> cells = new ArrayList<>();
+
+    public List<Joinable> cells() {
+        return cells;
+    }
 
     void bounds() {
         int x0 = Integer.MAX_VALUE, y0 = x0, z0 = x0, x1 = Integer.MIN_VALUE, y1 = x1, z1 = x1;
-        for (Part p : members) {
+        for (Joinable p : cells) {
             BlockPos b = p.pos();
             x0 = Math.min(x0, b.getX());
             y0 = Math.min(y0, b.getY());
@@ -37,16 +43,16 @@ public class JoinedStructure extends Structure {
         max = new BlockPos(x1, y1, z1);
     }
 
-    public Part leader() {
-        return members.get(0);
+    public Joinable leader() {
+        return cells.get(0);
     }
 
-    public boolean leads(Part p) {
-        return !members.isEmpty() && members.get(0) == p;
+    public boolean leads(Joinable p) {
+        return !cells.isEmpty() && cells.get(0) == p;
     }
 
     public int size() {
-        return members.size();
+        return cells.size();
     }
 
     public int width() {
@@ -72,43 +78,45 @@ public class JoinedStructure extends Structure {
     }
 
     /** The members standing in the lowest layer. */
-    public List<Part> bottom() {
-        List<Part> out = new ArrayList<>();
-        for (Part p : members)
+    public List<Joinable> bottom() {
+        List<Joinable> out = new ArrayList<>();
+        for (Joinable p : cells)
             if (p.pos().getY() == min.getY())
                 out.add(p);
         return out;
     }
 
-    /** Spreads the pool evenly over the members; a broken member's share is lost with it. */
+    /** Spreads the pool over the members by capacity; a broken member's share is lost with it. */
     public void release() {
-        if (members.size() < 2 || !(leader() instanceof Pooled lead))
+        if (cells.size() < 2 || !(leader() instanceof Pooled lead))
             return;
-        int n = members.size();
+        float poolAmount = lead.pooledAmount(), weight = 0f;
+        for (Joinable p : cells)
+            if (p instanceof Pooled m)
+                weight += m.pooledWeight();
+        if (poolAmount != 0f && weight > 0f) {
+            for (Joinable p : cells)
+                if (p != lead && p instanceof Pooled m)
+                    m.setPooledAmount(poolAmount * m.pooledWeight() / weight);
+            lead.setPooledAmount(poolAmount * lead.pooledWeight() / weight);
+        }
         List<? extends FluidTank> pool = lead.pooledTanks();
         for (int i = 0; i < pool.size(); i++) {
             FluidTank held = pool.get(i);
-            int each = held.getFluidAmount() / n;
-            for (Part p : members)
-                if (p != lead && p instanceof Pooled m && each > 0) {
-                    FluidStack share = held.drain(each, IFluidHandler.FluidAction.EXECUTE);
-                    m.pooledTanks().get(i).fill(share, IFluidHandler.FluidAction.EXECUTE);
+            long total = held.getCapacity();
+            int amount = held.getFluidAmount();
+            for (Joinable p : cells)
+                if (p != lead && p instanceof Pooled m && amount > 0) {
+                    int share = (int) (amount * (long) m.baseCapacity(i) / Math.max(1L, total));
+                    if (share > 0)
+                        m.pooledTanks().get(i).fill(held.drain(share, IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
                 }
+            held.setCapacity(lead.baseCapacity(i));
         }
         float tu = lead.pooledTemperature();
-        for (Part p : members)
+        for (Joinable p : cells)
             if (p instanceof Pooled m)
                 m.setPooledTemperature(tu);
-        for (int i = 0; i < pool.size(); i++)
-            pool.get(i).setCapacity(base(lead, i));
-    }
-
-    /** The one-block capacity of tank {@code i}, read off a non-leader of the kind, or the leader's own when alone. */
-    private int base(Pooled lead, int i) {
-        for (Part p : members)
-            if (p != lead && p instanceof Pooled m)
-                return m.pooledTanks().get(i).getCapacity();
-        return lead.pooledTanks().get(i).getCapacity();
     }
 
     /**
@@ -120,15 +128,23 @@ public class JoinedStructure extends Structure {
     public void merge(Collection<Structure> old) {
         if (!(leader() instanceof Pooled lead))
             return;
+        float total = 0f;
+        for (Joinable p : cells)
+            if (p instanceof Pooled m) {
+                total += m.pooledAmount();
+                if (p != lead)
+                    m.setPooledAmount(0f);
+            }
+        lead.setPooledAmount(total);
         List<? extends FluidTank> pool = lead.pooledTanks();
         for (int i = 0; i < pool.size(); i++) {
             int cap = 0;
-            for (Part p : members)
+            for (Joinable p : cells)
                 if (p instanceof Pooled m)
-                    cap += m.pooledTanks().get(i).getCapacity();
+                    cap += m.baseCapacity(i);
             FluidTank into = pool.get(i);
             into.setCapacity(cap);
-            for (Part p : members)
+            for (Joinable p : cells)
                 if (p != lead && p instanceof Pooled m) {
                     FluidTank from = m.pooledTanks().get(i);
                     FluidStack taken = from.drain(from.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
@@ -138,13 +154,13 @@ public class JoinedStructure extends Structure {
         }
         float sum = 0f;
         int n = 0;
-        for (Part p : members)
+        for (Joinable p : cells)
             if (p instanceof Pooled m && !Float.isNaN(m.pooledTemperature())) {
                 sum += m.pooledTemperature();
                 n++;
             }
         if (n > 0)
-            for (Part p : members)
+            for (Joinable p : cells)
                 if (p instanceof Pooled m)
                     m.setPooledTemperature(sum / n);
     }

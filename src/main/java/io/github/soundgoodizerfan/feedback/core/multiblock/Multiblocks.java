@@ -46,14 +46,14 @@ public class Multiblocks {
     }
 
     /** Call from a part's {@code onLoad}. Server side only. */
-    public static void load(Part part) {
+    public static void load(Joinable part) {
         Level level = ((BlockEntity) part).getLevel();
         if (level != null && !level.isClientSide)
             of(level).queue(part.pos());
     }
 
     /** Call from a part's {@code setRemoved} (load or break alike; a reloaded chunk requeues its parts). */
-    public static void remove(Part part) {
+    public static void remove(Joinable part) {
         Level level = ((BlockEntity) part).getLevel();
         if (level == null || level.isClientSide)
             return;
@@ -72,6 +72,12 @@ public class Multiblocks {
     }
 
     @Nullable
+    private static Joinable joinAt(Level level, BlockPos pos) {
+        return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof Joinable p
+                && !((BlockEntity) p).isRemoved() ? p : null;
+    }
+
+    @Nullable
     private static Part partAt(Level level, BlockPos pos) {
         return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof Part p
                 && !((BlockEntity) p).isRemoved() ? p : null;
@@ -84,24 +90,37 @@ public class Multiblocks {
         dirty = new LinkedHashSet<>();
 
         Set<Part> seeds = new LinkedHashSet<>();
+        Set<Joinable> joins = new LinkedHashSet<>();
         for (BlockPos pos : batch) {
             add(seeds, partAt(level, pos));
-            for (Direction d : Direction.values())
+            add(joins, joinAt(level, pos));
+            for (Direction d : Direction.values()) {
                 add(seeds, partAt(level, pos.relative(d)));
+                add(joins, joinAt(level, pos.relative(d)));
+            }
         }
-        // A join part's whole touching group is rebuilt together, since a cuboid cut can move anywhere in it.
-        for (Part p : new ArrayList<>(seeds))
+        // A joining block's whole touching group is rebuilt together, since a cuboid cut can move anywhere in it.
+        for (Joinable p : new ArrayList<>(joins))
             if (p.join() != null)
-                seeds.addAll(JoinAssembler.group(p, pos -> partAt(level, pos)));
+                joins.addAll(JoinAssembler.group(p, pos -> joinAt(level, pos)));
         Set<Structure> old = new LinkedHashSet<>(stale);
         stale.clear();
         for (Part p : seeds)
             if (p.structure() != null)
                 old.add(p.structure());
+        for (Joinable p : joins)
+            if (p.structure() != null)
+                old.add(p.structure());
         for (Structure s : old) {
-            if (s instanceof JoinedStructure j)
-                j.release();
             structures.remove(s);
+            if (s instanceof JoinedStructure j) {
+                j.release();
+                for (Joinable c : j.cells) {
+                    c.setStructure(null);
+                    if (joinAt(level, c.pos()) == c)
+                        joins.add(c);
+                }
+            }
             for (Part p : s.members) {
                 p.setStructure(null);
                 if (partAt(level, p.pos()) == p)
@@ -118,14 +137,15 @@ public class Multiblocks {
                     p.setStructure(s);
                 built.add(s);
             }
-        for (Part seed : seeds)
-            if (seed.join() != null && !seen.contains(seed)) {
-                List<Part> group = JoinAssembler.group(seed, pos -> partAt(level, pos));
-                for (List<Part> cut : JoinAssembler.cuboids(group, seed.join())) {
+        Set<Joinable> joined = new HashSet<>();
+        for (Joinable seed : joins)
+            if (seed.join() != null && !joined.contains(seed)) {
+                List<Joinable> group = JoinAssembler.group(seed, pos -> joinAt(level, pos));
+                for (List<Joinable> cut : JoinAssembler.cuboids(group, seed.join())) {
                     Structure s = JoinAssembler.build(cut, seed.join());
-                    for (Part p : s.members) {
+                    for (Joinable p : cut) {
                         p.setStructure(s);
-                        seen.add(p);
+                        joined.add(p);
                     }
                     built.add(s);
                 }
@@ -159,7 +179,7 @@ public class Multiblocks {
         return s;
     }
 
-    private static void add(Set<Part> set, @Nullable Part p) {
+    private static <T> void add(Set<T> set, @Nullable T p) {
         if (p != null)
             set.add(p);
     }

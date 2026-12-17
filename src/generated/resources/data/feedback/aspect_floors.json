@@ -3222,20 +3222,6 @@
         "aspect": "thaumaturge:lux"
       }
     ],
-    "feedback:galvanic_cell_pack": [
-      {
-        "amount": 8,
-        "aspect": "thaumaturge:potentia"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:alkimia"
-      },
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
     "feedback:galvanometer": [
       {
         "amount": 5,

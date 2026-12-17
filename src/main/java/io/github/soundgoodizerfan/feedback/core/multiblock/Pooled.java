@@ -15,10 +15,30 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * <p>
  * Tanks are listed in a fixed order per kind and must be at their one-block capacity until pooled.
  */
-public interface Pooled extends Part {
+public interface Pooled extends Joinable {
 
     /** This block's own tanks, same order for every part of a kind. */
-    List<? extends FluidTank> pooledTanks();
+    default List<? extends FluidTank> pooledTanks() {
+        return List.of();
+    }
+
+    /** Tank {@code i}'s capacity as one block (what it holds when not pooled). */
+    default int baseCapacity(int tank) {
+        return 0;
+    }
+
+    /** A scalar this kind pools beside its tanks (air held, charge): this block's own amount. */
+    default float pooledAmount() {
+        return 0f;
+    }
+
+    default void setPooledAmount(float amount) {
+    }
+
+    /** What share of the pooled scalar this block carries when it is spread out again (its volume or capacity). */
+    default float pooledWeight() {
+        return 1f;
+    }
 
     /** This block's temperature, or NaN when the kind pools no heat. */
     default float pooledTemperature() {

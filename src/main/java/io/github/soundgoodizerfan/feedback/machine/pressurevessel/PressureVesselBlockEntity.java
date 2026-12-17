@@ -3,6 +3,12 @@
 package io.github.soundgoodizerfan.feedback.machine.pressurevessel;
 
 import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule;
+import io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Joinable;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Structure;
+import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.core.fluid.FluidTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
@@ -61,7 +67,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code CANNING_STERILE_TU} the jars seal; kept hot after that they go to mush (food spec 8). The
  * jars change nothing about the pressure ladder below.
  */
-public class PressureVesselBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody, Blown, io.github.soundgoodizerfan.feedback.core.hazard.PressureHolder, io.github.soundgoodizerfan.feedback.machine.Reachable {
+public class PressureVesselBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.multiblock.Pooled, io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody, Blown, io.github.soundgoodizerfan.feedback.core.hazard.PressureHolder, io.github.soundgoodizerfan.feedback.machine.Reachable {
 
     private static final String AMOUNT = "Amount";
 
@@ -90,23 +96,136 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
 
     @Override
     public void addAir(Mb air) {
-        amount = Math.max(0, amount + air.value());
-        setChanged();
+        PressureVesselBlockEntity lead = lead();
+        lead.amount = Math.max(0, lead.amount + air.value());
+        lead.setChanged();
     }
 
+    /** One pressure for the whole joined vessel: all the air over all the room. */
     @Override
     public Pu getPressure() {
-        return new Pu(amount / volume);
+        return new Pu(lead().amount / volume());
     }
 
     @Override
     public Reach reach() {
-        return Reach.pressure(danger * lines());
+        return Reach.pressure(danger() );
     }
 
     /** What the lines are multiplied by now: the shell's condition, and any hoop on it. */
     private float lines() {
         return io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(condition) * hoop.lines(design, temperature);
+    }
+
+    // --- joined ----------------------------------------------------------------------------
+
+    private static final JoinRule JOIN = JoinRule.all(VesselTuning.JOINED_MAX_BLOCKS, JoinedStructure::new);
+    private Structure structure;
+
+    @Override
+    public JoinRule join() {
+        return JOIN;
+    }
+
+    @Override
+    public Structure structure() {
+        return structure;
+    }
+
+    @Override
+    public void setStructure(Structure structure) {
+        this.structure = structure;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        Multiblocks.load(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        Multiblocks.remove(this);
+        super.setRemoved();
+    }
+
+    @Override
+    public float pooledAmount() {
+        return amount;
+    }
+
+    @Override
+    public void setPooledAmount(float amount) {
+        this.amount = amount;
+    }
+
+    @Override
+    public float pooledWeight() {
+        return volume;
+    }
+
+    private JoinedStructure joined() {
+        return structure instanceof JoinedStructure j && !j.cells().isEmpty() ? j : null;
+    }
+
+    private PressureVesselBlockEntity lead() {
+        JoinedStructure j = joined();
+        return j != null && j.leader() instanceof PressureVesselBlockEntity b ? b : this;
+    }
+
+    private java.util.List<PressureVesselBlockEntity> members() {
+        JoinedStructure j = joined();
+        if (j == null)
+            return java.util.List.of(this);
+        var out = new java.util.ArrayList<PressureVesselBlockEntity>();
+        for (Joinable p : j.cells())
+            if (p instanceof PressureVesselBlockEntity b)
+                out.add(b);
+        return out;
+    }
+
+    private float volume() {
+        float sum = 0f;
+        for (PressureVesselBlockEntity m : members())
+            sum += m.volume;
+        return sum;
+    }
+
+    /** The joined vessel bursts as one, at the line of its weakest member. */
+    private float danger() {
+        float weakest = Float.MAX_VALUE;
+        for (PressureVesselBlockEntity m : members())
+            weakest = Math.min(weakest, m.danger * m.lines());
+        return weakest;
+    }
+
+    private float critical() {
+        float weakest = Float.MAX_VALUE;
+        for (PressureVesselBlockEntity m : members())
+            weakest = Math.min(weakest, m.critical * m.lines());
+        return weakest;
+    }
+
+    private float relief() {
+        float sum = 0f;
+        for (PressureVesselBlockEntity m : members())
+            sum += m.relief;
+        return sum;
+    }
+
+    private float worstCondition() {
+        float worst = 1f;
+        for (PressureVesselBlockEntity m : members())
+            worst = Math.min(worst, m.condition);
+        return worst;
+    }
+
+    private void setCondition(float to) {
+        float by = to - worstCondition();
+        for (PressureVesselBlockEntity m : members()) {
+            m.condition = Math.max(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.BOND_CONDITION_FLOOR, Math.min(1f, m.condition + by));
+            m.setChanged();
+        }
     }
 
     private final io.github.soundgoodizerfan.feedback.core.thermal.Catchup offline = new io.github.soundgoodizerfan.feedback.core.thermal.Catchup();
@@ -117,32 +236,35 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
         if (level == null || level.isClientSide)
             return;
 
-        if (amount > 0) {
-            amount = Math.max(0, amount - PetrochemTuning.PRESSURE_VESSEL_LEAK_PER_TICK.value());
-            setChanged();
-        }
+        if (lead() == this) {
+            // Air leaks through the faces that touch no other member (square-cube law).
+            JoinedStructure j = joined();
+            if (amount > 0) {
+                amount = Math.max(0, amount - PetrochemTuning.PRESSURE_VESSEL_LEAK_PER_TICK.value() * (j == null ? 1f : j.exposed() / 6f));
+                setChanged();
+            }
 
-        // A relief valve opens near the danger line and lets air out faster than a pump usually puts it in.
-        if (relief > 0 && amount > 0 && getPressure().value() > danger * PetrochemTuning.RELIEF_OPENS_AT) {
-            amount = Math.max(0, amount - relief);
-            setChanged();
-        }
-
-        canningTick();
-
-        if (level.getGameTime() % 20 == 0) {
-            float lost = hoop.work(design, temperature, getPressure().value() / (danger * lines()));
-            if (lost > 0f) {
-                condition = Math.max(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.BOND_CONDITION_FLOOR, condition - lost);
+            // A relief valve opens near the danger line and lets air out faster than a pump usually puts it in.
+            if (relief() > 0 && amount > 0 && getPressure().value() > danger() * PetrochemTuning.RELIEF_OPENS_AT) {
+                amount = Math.max(0, amount - relief());
                 setChanged();
             }
         }
-        float lines = lines();
-        float before = condition;
-        condition = io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.vessel(level, worldPosition, design, condition,
-                getPressure().value(), danger * lines, critical * lines);
-        if (condition != before)
-            setChanged();
+
+        canningTick();
+        if (lead() != this)
+            return;
+
+        if (level.getGameTime() % 20 == 0) {
+            float lost = hoop.work(design, temperature, getPressure().value() / danger());
+            if (lost > 0f)
+                setCondition(worstCondition() - lost);
+        }
+        float before = worstCondition();
+        float after = io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.vessel(level, worldPosition, design, before,
+                getPressure().value(), danger(), critical());
+        if (after != before)
+            setCondition(after);
 
         // Read from PneumaticCraft: Repressurized's MachineAirHandler#addAir (GPL-3.0) -- risk
         // climbs linearly across the danger-to-critical band, and critical itself is certain
@@ -150,13 +272,18 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
         // GregTech-boiler precedent, both landing on Feedback's own equipment rather than staying
         // an open item -- see FluidTuning#PRESSURE_VESSEL_DANGER_PU. The ladder itself is shared with
         // the boiler: see PressureBurst.
-        if (PressureBurst.fails(getPressure(), new Pu(danger * lines),
-                new Pu(critical * lines), level.random)) {
+        if (PressureBurst.fails(getPressure(), new Pu(danger()),
+                new Pu(critical()), level.random)) {
             amount = 0;
             setChanged();
             Level level = this.level;
+            // Energy is pressure times volume: the blast grows with the cube root of the blocks, and the whole vessel goes.
+            var all = members();
+            for (PressureVesselBlockEntity m : all)
+                if (m != this)
+                    level.removeBlock(m.worldPosition, false);
             level.explode(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
-                    worldPosition.getZ() + 0.5, 2.0f * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.blastShare(design), Level.ExplosionInteraction.BLOCK);
+                    worldPosition.getZ() + 0.5, 2.0f * (float) Math.cbrt(all.size()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.blastShare(design), Level.ExplosionInteraction.BLOCK);
         }
     }
 

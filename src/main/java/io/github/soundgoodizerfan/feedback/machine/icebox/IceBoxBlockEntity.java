@@ -44,7 +44,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>shortcut: every piece of ice lasts the same; weigh it by the material's density or latent
  * heat when blue ice should outlast snow.
  */
-public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refrigerable, io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
+public class IceBoxBlockEntity extends BaseContainerBlockEntity implements io.github.soundgoodizerfan.feedback.core.multiblock.Pooled, Refrigerable, io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
 
     private static final int SIZE = 27;
     private static final java.util.Map<Item, Boolean> coolants = new java.util.concurrent.ConcurrentHashMap<>();
@@ -72,7 +72,9 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refri
 
     @Override
     public void holdCold(Tu setpoint) {
-        if (level != null) {
+        if (level != null && lead() != this)
+            lead().holdCold(setpoint);
+        else if (level != null) {
             heldUntil = level.getGameTime() + VesselTuning.REFRIGERATION_LAPSE_TICKS;
             heldTu = setpoint.value();
         }
@@ -80,31 +82,116 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refri
 
     @Override
     public io.github.soundgoodizerfan.feedback.core.unit.Tu getTemperature() {
-        return new io.github.soundgoodizerfan.feedback.core.unit.Tu(boxTu);
+        return new io.github.soundgoodizerfan.feedback.core.unit.Tu(lead().boxTu);
     }
 
     @Override
     public void setTemperature(io.github.soundgoodizerfan.feedback.core.unit.Tu tu) {
-        boxTu = tu.value();
+        lead().boxTu = tu.value();
     }
 
     @Override
     public io.github.soundgoodizerfan.feedback.core.unit.ThermalMass getThermalMass() {
-        return VesselTuning.ICEBOX_MASS;
+        return new io.github.soundgoodizerfan.feedback.core.unit.ThermalMass(VesselTuning.ICEBOX_MASS.workPerTu() * members().size());
+    }
+
+    /** Heat creeps in by the faces that touch no other box (square-cube law, in reverse): a cube of boxes keeps its cold. */
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Conductance getLeak() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Conductance(ThermalTuning.VESSEL_LEAK.workPerTickPerTu() * area());
     }
 
     public float boxTu() {
+        return lead().boxTu;
+    }
+
+    @Override
+    public float pooledAmount() {
+        return cold;
+    }
+
+    @Override
+    public void setPooledAmount(float amount) {
+        cold = amount;
+    }
+
+    // --- joined ----------------------------------------------------------------------------
+
+    private static final io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule JOIN = io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule.all(
+            io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning.JOINED_MAX_BLOCKS, io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure::new);
+    private io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure;
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule join() {
+        return JOIN;
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure() {
+        return structure;
+    }
+
+    @Override
+    public void setStructure(io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure) {
+        this.structure = structure;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks.load(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks.remove(this);
+        super.setRemoved();
+    }
+
+    private io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure joined() {
+        return structure instanceof io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure j && !j.cells().isEmpty() ? j : null;
+    }
+
+    private IceBoxBlockEntity lead() {
+        var j = joined();
+        return j != null && j.leader() instanceof IceBoxBlockEntity b ? b : this;
+    }
+
+    private java.util.List<IceBoxBlockEntity> members() {
+        var j = joined();
+        if (j == null)
+            return java.util.List.of(this);
+        var out = new java.util.ArrayList<IceBoxBlockEntity>();
+        for (var p : j.cells())
+            if (p instanceof IceBoxBlockEntity b)
+                out.add(b);
+        return out;
+    }
+
+    /** Faces touching no other member, over six: 1 alone, and the square-cube law's surface for a joined body. */
+    private float area() {
+        var j = joined();
+        return j == null ? 1f : j.exposed() / 6f;
+    }
+
+    @Override
+    public float pooledTemperature() {
         return boxTu;
+    }
+
+    @Override
+    public void setPooledTemperature(float tu) {
+        boxTu = tu;
     }
 
     /** Whether a running pump is holding the box cold right now. */
     public boolean pumped() {
-        return level != null && level.getGameTime() < heldUntil;
+        return level != null && level.getGameTime() < lead().heldUntil;
     }
 
     /** Whether melting ice is still holding it cold. */
     public boolean hasCold() {
-        return cold > 0f;
+        return lead().cold > 0f;
     }
 
     private final io.github.soundgoodizerfan.feedback.core.thermal.Catchup offline = new io.github.soundgoodizerfan.feedback.core.thermal.Catchup();
@@ -112,17 +199,21 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refri
     public void tickServer() {
         if (level != null)
             io.github.soundgoodizerfan.feedback.core.thermal.Catchup.resume(offline, this, level, worldPosition);
-        if (level == null || level.getGameTime() % 20 != 0)
+        if (level == null || level.getGameTime() % 20 != 0 || lead() != this)
             return;
+        var all = members();
         // A running pump stands in for the ice: none is spent and none of the reserve is burned.
         boolean pumped = level.getGameTime() < heldUntil;
         if (cold <= 0f && !pumped)
-            for (ItemStack stack : items)
-                if (!stack.isEmpty() && isCoolant(stack)) {
-                    stack.shrink(1);
-                    cold += VesselTuning.ICEBOX_ICE_TICKS;
-                    break;
-                }
+            find:
+            for (IceBoxBlockEntity m : all)
+                for (ItemStack stack : m.items)
+                    if (!stack.isEmpty() && isCoolant(stack)) {
+                        stack.shrink(1);
+                        m.setChanged();
+                        cold += VesselTuning.ICEBOX_ICE_TICKS;
+                        break find;
+                    }
         var roomTu = AmbientTable.at(level, worldPosition);
         float room = roomTu.value();
         if (cold > 0f || pumped) {
@@ -135,9 +226,10 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements Refri
             Heat.relax(this, new Tu(target), roomTu, true, 20L, VesselTuning.ICEBOX_CHILL_CONTACT);
         } else
             Heat.relax(this, roomTu, roomTu, false, 20L);
-        for (ItemStack stack : items)
-            if (!stack.isEmpty())
-                Cooking.settle(stack, level, boxTu);
+        for (IceBoxBlockEntity m : all)
+            for (ItemStack stack : m.items)
+                if (!stack.isEmpty())
+                    Cooking.settle(stack, level, boxTu);
         setChanged();
     }
 

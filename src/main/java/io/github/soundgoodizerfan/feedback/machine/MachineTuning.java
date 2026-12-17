@@ -554,7 +554,6 @@ public final class MachineTuning {
     public static final Conductance MIXER_LEAK = new Conductance(0.04f);
 
     /** Cells in a galvanic pack (zinc against copper, 1.1 V each): 5.5 V, under the MV reference. */
-    public static final int GALVANIC_PACK_CELLS = 5;
 
     public static final float PLATING_SPALLS_ABOVE_QU = 1.8f;
 

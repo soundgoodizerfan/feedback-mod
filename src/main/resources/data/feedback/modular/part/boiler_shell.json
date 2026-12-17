@@ -56,13 +56,6 @@
       "unit": "cm",
       "default": 5,
       "step": 1
-    },
-    "scale": {
-      "min": 1,
-      "max": 10,
-      "default": 1,
-      "step": 1,
-      "scales": true
     }
   }
 }

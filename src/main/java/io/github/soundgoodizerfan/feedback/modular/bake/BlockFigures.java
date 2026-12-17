@@ -413,6 +413,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
                 float a = role.axis("anode") / 50f, amps = ModularBake.param(type, part, "amps", 1f) * a * cathode(design, data, materials, m);
                 out.putFloat("Supply", amps);
                 out.putFloat("AnodeEu", ElectricMachineTuning.GALVANIC_ANODE_EU * a * ModularBake.param(type, part, "life", 1f));
+                out.putFloat("Gap", galvanicGap(design, data, materials));
             }
             // Two legs of different metals: the voltage a degree of difference drives is the gap between their Seebeck figures (same metal, no gap, no source);
             // the legs' section sets the current, stubby legs carry more and hold less of the temperature difference than slender ones, and the weaker leg's
@@ -447,8 +448,6 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
             }
             // A boiler is a shell like the vessel's: the shell sets the pressure it risks and gives way at, and the pressure its seams weep and its valve opens at follow it.
             case "boiler" -> {
-                // The size is read from the design, not a second block: a boiler of scale n is n plain boilers in one.
-                out.putFloat("Scale", role.axis("scale"));
                 Optional<ModularBake.TankSpec> t = ModularBake.tank(design, data, materials);
                 if (t.isEmpty())
                     return Optional.empty();
@@ -487,20 +486,22 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
 
     /**
      * The band a single galvanic cell of {@code design} supplies: a close pair of electrodes is the lowest band, a pair whose potentials
-     * stand {@code GALVANIC_WIDE_GAP} apart the next one (series cells raise it further, but that is the placed block's). Empty when
+     * stand {@code GALVANIC_WIDE_GAP} apart the next one (cells stacked in series add their gaps, but that is the placed blocks'). Empty when
      * either electrode states no potential or the pair has no gap, which supplies nothing.
      */
     public static Optional<VoltageBand> galvanicBand(GearBuild design, GearData data, Map<ResourceLocation, Material> materials) {
+        return Optional.ofNullable(ElectricMachineTuning.galvanicBand(galvanicGap(design, data, materials)));
+    }
+
+    /** The gap between a cell's electrodes' potentials, 0 when either states none or the pair has no gap. */
+    public static float galvanicGap(GearBuild design, GearData data, Map<ResourceLocation, Material> materials) {
         GearType type = data.types().get(design.type());
         GearBuild.Fill part = type == null ? null : design.fill(type.primary());
         Material anode = mat(part, data, materials);
         Material cathode = part == null ? null : ModularBake.slotMaterial(type.primary(), part, "cathode", materials);
         if (anode == null || cathode == null || anode.electrical().electrodePotential().isEmpty() || cathode.electrical().electrodePotential().isEmpty())
-            return Optional.empty();
-        float gap = Math.abs(cathode.electrical().electrodePotential().get() - anode.electrical().electrodePotential().get());
-        if (gap <= 0f)
-            return Optional.empty();
-        return Optional.of(VoltageBand.values()[VoltageBand.LV.ordinal() + (gap >= ElectricMachineTuning.GALVANIC_WIDE_GAP ? 1 : 0)]);
+            return 0f;
+        return Math.abs(cathode.electrical().electrodePotential().get() - anode.electrical().electrodePotential().get());
     }
 
     /** The material of addon part {@code role}, or null if the design has none (or it is unknown). */
