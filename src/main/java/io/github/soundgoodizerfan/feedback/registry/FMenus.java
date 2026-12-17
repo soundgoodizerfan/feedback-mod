@@ -49,7 +49,7 @@ public class FMenus {
             MENUS.register("programmer",
                     () -> IMenuTypeExtension.create((id, inv, buf) -> new ProgrammerMenu(id, inv, buf.readBlockPos())));
 
-    /** Extended: as the Tool Table's. */
+    /** Extended: as the part benches'. */
     public static final DeferredHolder<MenuType<?>, MenuType<io.github.soundgoodizerfan.feedback.modular.prep.PrepTableMenu>> PREP_TABLE =
             MENUS.register("prep_table",
                     () -> IMenuTypeExtension.create(io.github.soundgoodizerfan.feedback.modular.prep.PrepTableMenu::new));
@@ -64,7 +64,7 @@ public class FMenus {
             MENUS.register("research_table",
                     () -> IMenuTypeExtension.create(io.github.soundgoodizerfan.feedback.modular.research.ResearchTableMenu::new));
 
-    /** Extended: as the Tool Table's; the block at the position says which bench it is. */
+    /** Extended: as the part benches'; the block at the position says which bench it is. */
     public static final DeferredHolder<MenuType<?>, MenuType<io.github.soundgoodizerfan.feedback.modular.bench.StationMenu>> STATION =
             MENUS.register("station",
                     () -> IMenuTypeExtension.create(io.github.soundgoodizerfan.feedback.modular.bench.StationMenu::new));

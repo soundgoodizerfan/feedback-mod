@@ -29,7 +29,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 /**
- * The Tool Table's tool card: one per modular type. A role is a slot cycling through everything that fits it (a part of every material
+ * The Engineering Table's tool card: one per modular type. A role is a slot cycling through everything that fits it (a part of every material
  * for a shaped role, every item of a form it takes for stock) with its name and, under the name, a chip: the count ({@code x1-5}) or
  * the optional mark. At most {@link #MAX_SLOTS} roles take a slot, required ones first; an optional role has a slot (dimmed) only when the type has
  * three or fewer of them, else the optional roles, and any required ones past the slots, are a scrolling list of names under the slots

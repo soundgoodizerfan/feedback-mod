@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Where parts of one kind of stock are made: the smithing table, the woodworking table and the stonecutter. The Tool Table's
- * code with a {@link Station} filter on the stock. See {@link StationMenu}.
+ * Where parts of one kind of stock are made: the smithing table, the woodworking table and the stonecutter. The part benches'
+ * shared code with a {@link Station} filter on the stock. See {@link StationMenu}.
  */
 public class StationBlock extends PartBenchBlock {
 

@@ -340,7 +340,7 @@ public final class FModular {
                             .sound(net.minecraft.world.level.block.SoundType.WOOD)));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> TREATISE_SHELF_ITEM = ITEMS.registerSimpleBlockItem(TREATISE_SHELF);
 
-    /** Where dishes are made: the Tool Table's code with the dish filter and a knife slot (dish spec 3). */
+    /** Where dishes are made: the part benches' code with the dish filter and a knife slot (dish spec 3). */
     public static final net.neoforged.neoforge.registries.DeferredBlock<io.github.soundgoodizerfan.feedback.modular.prep.PrepTableBlock> PREP_TABLE =
             BLOCKS.register("prep_table", () -> new io.github.soundgoodizerfan.feedback.modular.prep.PrepTableBlock(
                     net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
@@ -364,7 +364,7 @@ public final class FModular {
                             .sound(net.minecraft.world.level.block.SoundType.WOOD)));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> RESEARCH_TABLE_ITEM = ITEMS.registerSimpleBlockItem(RESEARCH_TABLE);
 
-    /** The part-making benches: the Tool Table's code with a stock filter. The first two replace vanilla's smithing table and stonecutter. */
+    /** The part-making benches: the part benches' code with a stock filter. The first two replace vanilla's smithing table and stonecutter. */
     public static final net.neoforged.neoforge.registries.DeferredBlock<io.github.soundgoodizerfan.feedback.modular.bench.StationBlock> SMITHING_TABLE =
             BLOCKS.register("smithing_table", () -> new io.github.soundgoodizerfan.feedback.modular.bench.StationBlock(
                     net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
@@ -501,7 +501,7 @@ public final class FModular {
             com.mojang.serialization.MapCodec<io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.Loot>> TREATISE_LOOT =
             LOOT_MODIFIERS.register("treatise", () -> io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.Loot.CODEC);
 
-    /** A suit upgrade module (family {@code suit_module}): built at the Tool Table from a casing, wiring and a core, then held whole in an armour piece's upgrade role. */
+    /** A suit upgrade module (family {@code suit_module}): built at the Engineering Table from a casing, wiring and a core, then held whole in an armour piece's upgrade role. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.item.ModularItem> SUIT_MODULE = ITEMS.register("suit_module",
             () -> new io.github.soundgoodizerfan.feedback.modular.item.ModularItem(new Item.Properties().stacksTo(1)));
 
@@ -519,7 +519,7 @@ public final class FModular {
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.item.ModularElement> LATTICE = ITEMS.register("lattice",
             () -> new io.github.soundgoodizerfan.feedback.modular.item.ModularElement(new Item.Properties().stacksTo(1)));
 
-    /** A robot (family {@code robot}): built at the Tool Table from a chassis, a drive and a tool head; placed from the hand as a {@code RobotEntity}. */
+    /** A robot (family {@code robot}): built at the Engineering Table from a chassis, a drive and a tool head; placed from the hand as a {@code RobotEntity}. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.robot.RobotItem> ROBOT = ITEMS.register("robot",
             () -> new io.github.soundgoodizerfan.feedback.robot.RobotItem(new Item.Properties().stacksTo(1)));
 
@@ -532,7 +532,7 @@ public final class FModular {
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.XpContainerItem> XP_CONTAINER = ITEMS.register("xp_container",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.XpContainerItem(new Item.Properties().stacksTo(1)));
 
-    /** The lead-acid battery (roadmap E4): a Tool Table build that places as the {@code battery} block. */
+    /** The lead-acid battery (roadmap E4): an Engineering Table build that places as the {@code battery} block. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.BatteryItem> BATTERY = ITEMS.register("battery",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.BatteryItem(FBlocks.BATTERY.get(), new Item.Properties().stacksTo(1)));
 
@@ -597,11 +597,11 @@ public final class FModular {
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem> FLYWHEEL = ITEMS.register("flywheel",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem(FBlocks.FLYWHEEL.get(), new Item.Properties().stacksTo(1)));
 
-    /** The pressure vessel: a Tool Table build that places as the {@code pressure_vessel} block. */
+    /** The pressure vessel: an Engineering Table build that places as the {@code pressure_vessel} block. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.PressureVesselItem> PRESSURE_VESSEL = ITEMS.register("pressure_vessel",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.PressureVesselItem(FBlocks.PRESSURE_VESSEL.get(), new Item.Properties().stacksTo(1)));
 
-    /** The motor and dynamo (roadmap E5): a Tool Table build that places as the {@code dynamotor} block. */
+    /** The motor and dynamo (roadmap E5): an Engineering Table build that places as the {@code dynamotor} block. */
     /** A built Heating Coil or motor made up to mount on a machine's face (fitting/adapter); it carries the part's design and figures. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.fitting.adapter.CoilFittingItem> COIL_FITTING = ITEMS.register("coil_fitting",
             () -> new io.github.soundgoodizerfan.feedback.fitting.adapter.CoilFittingItem(new Item.Properties().stacksTo(1)));
@@ -611,7 +611,7 @@ public final class FModular {
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.DynamotorItem> DYNAMOTOR = ITEMS.register("dynamotor",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.DynamotorItem(FBlocks.DYNAMOTOR.get(), new Item.Properties().stacksTo(1)));
 
-    /** The conveyor belt: a Tool Table build that places as the {@code conveyor_belt} block. See {@code logistics/belt}. */
+    /** The conveyor belt: an Engineering Table build that places as the {@code conveyor_belt} block. See {@code logistics/belt}. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.BeltItem> CONVEYOR_BELT = ITEMS.register("conveyor_belt",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.BeltItem(FLogistics.BELT.get(), new Item.Properties().stacksTo(16)));
 

@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.Block;
 import com.mojang.serialization.MapCodec;
 
 /**
- * A brick pan. Set it on a firebox and a Tool Table beside it; see {@link HearthBlockEntity}.
+ * A brick pan. Set it on a firebox and a part bench beside it; see {@link HearthBlockEntity}.
  * Nothing to click: it has no contents and no screen.
  */
 public class HearthBlock extends BaseEntityBlock {

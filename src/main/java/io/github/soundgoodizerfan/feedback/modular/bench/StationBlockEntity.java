@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** What a part-making bench holds: the Tool Table's contents, under the name of the block it sits in. */
+/** What a part-making bench holds: the part benches' contents, under the name of the block it sits in. */
 public class StationBlockEntity extends PartBenchBlockEntity {
 
     public StationBlockEntity(BlockPos pos, BlockState state) {

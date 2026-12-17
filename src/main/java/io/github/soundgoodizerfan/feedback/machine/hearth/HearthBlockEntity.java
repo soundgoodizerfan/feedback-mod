@@ -44,7 +44,7 @@ import java.util.Optional;
  * {@code HotContact} burns a bare hand on it with no code here.
  *
  * <h2>It reheats stock; it never makes a part hotter than itself</h2>
- * Each tick, every piece of stock in the cells of a Tool Table touching it moves
+ * Each tick, every piece of stock in the cells of a part bench touching it moves
  * {@link ThermalTuning#HEARTH_STOCK_GRIP} of the way to the pan's temperature, if the pan is hotter. That
  * is the same law as the fire on a crucible, so a cold ingot is reheated quickly and one nearly
  * at the pan's heat barely at all, and it can never overshoot the pan. {@link ItemHeat} still does
@@ -65,7 +65,7 @@ import java.util.Optional;
  * its temperature by a figure anyone could read), and stock is not reheated across a gap the chunk
  * was unloaded for; the pan itself is caught up ({@link Catchup}).
  * <p>
- * The Tool Table does not ask the pan anything: the pan reaches into the table's cells, so the
+ * The bench does not ask the pan anything: the pan reaches into the table's cells, so the
  * table, which is a bench and not a machine, has no thermal code. This is philosophy 5's shape
  * again -- a source publishes how hot it is; whoever sits beside it uses that.
  */

@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * A skeleton that sometimes spawns holding an early gun. The gun is
- * drawn from {@link GunBlueprintPool}, built by the Tool Table's own path ({@link ToolDesigns#build}), loaded
+ * drawn from {@link GunBlueprintPool}, built by the Engineering Table's own path ({@link ToolDesigns#build}), loaded
  * to its capacity and given {@link GunTuning#SKELETON_GUN_SPARE} more rounds. Entity type is the only gate, as
  * vanilla gates a bow; which guns qualify is {@link GunBlueprintPool#early}. Nothing is infinite: the rounds
  * are spent for real, and what is left drops with it.

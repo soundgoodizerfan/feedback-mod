@@ -22,7 +22,7 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * Hand forging as a rhythm (spec 4.1): stock, hot, is struck in the pattern of the variant wanted
- * at the Tool Table, and comes out that variant with as many flaws as the playing was sloppy. This is
+ * at the Engineering Table, and comes out that variant with as many flaws as the playing was sloppy. This is
  * the pure half -- what the beat is, what a hit is worth, how heat limits it -- so the server
  * judges exactly what the screen showed and nothing here touches a world.
  *
