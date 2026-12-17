@@ -301,7 +301,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipes(GunBlueprintPoolCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.GunBlueprintPoolCard.cards(ClientTable.GUN_BLUEPRINTS.get()));
         registration.addRecipes(ResearchCategory.TYPE, ResearchCard.cards(ClientTable.RESEARCH.get(),
                 io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));
-        registration.addRecipes(OreVeinCategory.TYPE, ClientTable.ORE_VEINS.get());
+        registration.addRecipes(OreVeinCategory.TYPE, io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().clientEntries());
         registration.addRecipes(BasinCategory.TYPE, io.github.soundgoodizerfan.feedback.geology.BasinTable.get().clientEntries());
     }
 

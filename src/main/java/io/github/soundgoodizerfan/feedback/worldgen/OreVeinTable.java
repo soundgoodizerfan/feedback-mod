@@ -10,18 +10,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
-import com.mojang.serialization.JsonOps;
+import io.github.soundgoodizerfan.feedback.core.DataTable;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
-import net.minecraft.util.profiling.ProfilerFiller;
 
 /**
  * Loads every {@link OreVein} from {@code data/<namespace>/ore_vein/*.json} (mechanics §9.2).
@@ -30,23 +25,20 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * <p>A file that sets no {@code weight} is drawn by the abundance of the material its ore belongs to. Material and vein
  * tables reload in no fixed order, so the figure is worked out on first use after either changed, not at load.
  */
-public class OreVeinTable extends SimpleJsonResourceReloadListener {
-
-    public static final String DIRECTORY = "ore_vein";
+public class OreVeinTable extends DataTable<OreVein> {
 
     /** Weight per tenfold of abundance (ppm); with a deposit's {@code share} it is the whole conversion. Invented. */
     public static final float WEIGHT_PER_DECADE = 6f;
 
     private static final OreVeinTable INSTANCE = new OreVeinTable();
 
-    private Map<ResourceLocation, OreVein> raw = Map.of();
     private volatile Resolved resolved;
 
     /** The deposits with their draw weights, and the loaded-materials generation they were worked out against. */
     private record Resolved(int generation, List<OreVein> entries, Map<ResourceLocation, OreVein> byId) {}
 
     private OreVeinTable() {
-        super(new GsonBuilder().create(), DIRECTORY);
+        super("ore_vein", OreVein.CODEC, OreVein.CODEC, "ore veins");
     }
 
     public static OreVeinTable get() {
@@ -54,17 +46,12 @@ public class OreVeinTable extends SimpleJsonResourceReloadListener {
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        Map<ResourceLocation, OreVein> loaded = new TreeMap<>();
-        json.forEach((id, element) -> OreVein.CODEC.parse(JsonOps.INSTANCE, element)
-                .resultOrPartial(error -> Feedback.LOGGER.error("Bad ore vein {}: {}", id, error))
-                .ifPresent(vein -> loaded.put(id, vein)));
-        raw = loaded;
+    protected void loaded(List<OreVein> rows) {
         resolved = null;
-        Feedback.LOGGER.info("Loaded {} ore veins", loaded.size());
     }
 
     /** Every deposit, each carrying the weight it is drawn by; a deposit with no weight and no material abundance is left out. */
+    @Override
     public List<OreVein> entries() {
         return resolve().entries();
     }
@@ -93,21 +80,25 @@ public class OreVeinTable extends SimpleJsonResourceReloadListener {
             Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
             List<OreVein> list = new ArrayList<>();
             Map<ResourceLocation, OreVein> byId = new HashMap<>();
-            raw.forEach((id, vein) -> {
+            List<OreVein> rows = raw();
+            List<ResourceLocation> from = ids();
+            for (int i = 0; i < rows.size(); i++) {
+                ResourceLocation id = from.get(i);
+                OreVein vein = rows.get(i);
                 int weight = vein.weight();
                 if (weight <= 0) {
                     Float ppm = vein.material().map(m -> materials.get(m)).filter(java.util.Objects::nonNull)
                             .flatMap(m -> m.get(MaterialFacets.ABUNDANCE)).orElse(abundanceByOre.get(vein.ore()));
                     if (ppm == null) {
                         Feedback.LOGGER.error("Ore vein {} sets no weight and its material has no abundance (ore {})", id, vein.ore());
-                        return;
+                        continue;
                     }
                     weight = Math.max(1, Math.round(WEIGHT_PER_DECADE * (float) Math.log10(1.0 + ppm) * vein.share()));
                 }
                 OreVein v = vein.resolved(id, weight);
                 list.add(v);
                 byId.put(id, v);
-            });
+            }
             r = new Resolved(generation, List.copyOf(list), Map.copyOf(byId));
             resolved = r;
             return r;
