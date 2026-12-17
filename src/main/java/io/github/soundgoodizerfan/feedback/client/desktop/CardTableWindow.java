@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.desktop;
 
+import io.github.soundgoodizerfan.feedback.control.computer.ArcadeGame;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -234,7 +235,7 @@ final class CardTableWindow extends DesktopWindow {
     }
 
     private void sendSolitaire() {
-        send(ComputerDataPayload.SOLITAIRE, placed(), ctx.computer() == null ? 0 : ctx.computer().solitaireBest());
+        send(ComputerDataPayload.SOLITAIRE, placed(), ctx.computer() == null ? 0 : ctx.computer().best(ArcadeGame.SOLITAIRE));
     }
 
     /** The y of card {@code k} of column {@code col}, squeezed so the whole column fits above {@code limit}. */
@@ -438,7 +439,7 @@ final class CardTableWindow extends DesktopWindow {
         ui.text(0, y, Component.translatable("gui.feedback.computer.placed", placed()), skin.ink());
         if (placed() == 52)
             ui.text(70, y, Component.translatable("gui.feedback.computer.cleared"), skin.accent());
-        ui.right(width, y, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.solitaireBest()).getString(), skin.dim());
+        ui.right(width, y, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.best(ArcadeGame.SOLITAIRE)).getString(), skin.dim());
     }
 
     // --- blackjack --------------------------------------------------------------------------
@@ -477,7 +478,7 @@ final class CardTableWindow extends DesktopWindow {
     }
 
     private void sendChips() {
-        send(ComputerDataPayload.BLACKJACK, chips, ctx.computer() == null ? 0 : ctx.computer().blackjackBest());
+        send(ComputerDataPayload.BLACKJACK, chips, ctx.computer() == null ? 0 : ctx.computer().best(ArcadeGame.BLACKJACK));
     }
 
     private void dealHand() {
@@ -573,7 +574,7 @@ final class CardTableWindow extends DesktopWindow {
         int y = contentH() - 10;
         flush(ui, skin);
         ui.text(0, y, Component.translatable("gui.feedback.computer.chips", chips), skin.ink());
-        ui.right(width, y, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.blackjackBest()).getString(), skin.dim());
+        ui.right(width, y, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.best(ArcadeGame.BLACKJACK)).getString(), skin.dim());
     }
 
     // --- shared -----------------------------------------------------------------------------

@@ -72,7 +72,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     private ComputerSettings settings = ComputerSettings.DEFAULT;
     /** The Notes app's text, the arcade's best scores (longest snake, fastest mine field in seconds, 0 for none). */
     private String notes = "";
-    private int snakeBest, minesBest, pongBest, breakoutBest, twentyBest, cratesBest, solitaireBest, blackjackBest;
+    private final java.util.EnumMap<ArcadeGame, Integer> best = new java.util.EnumMap<>(ArcadeGame.class);
     /** The cable's figures at the last push, for the Power app. */
     private float packetSeen, ampsSeen, wantedSeen;
     private VoltageBand bandSeen = VoltageBand.LV;
@@ -379,66 +379,20 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         setChanged();
     }
 
-    public int snakeBest() {
-        return snakeBest;
+    /** The best score the Computer has seen for {@code game}; 0 for none. */
+    public int best(ArcadeGame game) {
+        return best.getOrDefault(game, 0);
     }
 
-    public int minesBest() {
-        return minesBest;
-    }
-
-    /** The longest Pong rally the Cabinet has seen. */
-    public int pongBest() {
-        return pongBest;
-    }
-
-    /** The most bricks the Cabinet's Breakout has cleared in one game. */
-    public int breakoutBest() {
-        return breakoutBest;
-    }
-
-    /** The highest 2048 total the Puzzle Hall has seen. */
-    public int twentyBest() {
-        return twentyBest;
-    }
-
-    /** The most crate rooms the Puzzle Hall has seen cleared in one run. */
-    public int cratesBest() {
-        return cratesBest;
-    }
-
-    /** The most cards the Card Table's solitaire has sent to the foundations in one deal. */
-    public int solitaireBest() {
-        return solitaireBest;
-    }
-
-    /** The most chips the Card Table's blackjack has held. */
-    public int blackjackBest() {
-        return blackjackBest;
-    }
-
-    /** A finished game: snake is better higher, mines (seconds) better lower. Clamped; purely a bragging figure. */
-    public void score(int game, int value) {
+    /** A finished game: {@link ArcadeGame#better} decides if it is a best. Clamped; purely a bragging figure. */
+    public void score(ArcadeGame game, int value) {
         if (!hasApp("arcade") && !hasApp("cabinet") && !hasApp("puzzlehall") && !hasApp("cardtable"))
             return;
-        if (game == 0 && value > snakeBest)
-            snakeBest = Math.min(value, 9999);
-        else if (game == 1 && value > 0 && (minesBest == 0 || value < minesBest))
-            minesBest = Math.min(value, 99999);
-        else if (game == 2 && value > pongBest)
-            pongBest = Math.min(value, 9999);
-        else if (game == 3 && value > breakoutBest)
-            breakoutBest = Math.min(value, 9999);
-        else if (game == 4 && value > twentyBest)
-            twentyBest = Math.min(value, 999999);
-        else if (game == 5 && value > cratesBest)
-            cratesBest = Math.min(value, 99);
-        else if (game == 6 && value > solitaireBest)
-            solitaireBest = Math.min(value, 52);
-        else if (game == 7 && value > blackjackBest)
-            blackjackBest = Math.min(value, 9999);
-        else
+        int old = best(game);
+        int now = game.better(old, value);
+        if (now == old)
             return;
+        best.put(game, now);
         setChanged();
         if (level != null && !level.isClientSide)
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -1270,16 +1224,11 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             dir.add(c);
         }
         tag.put("Directory", dir);
+        CompoundTag bests = new CompoundTag();
+        best.forEach((game, value) -> bests.putInt(game.id, value));
+        tag.put("Best", bests);
         tag.put("Settings", settings.save());
         tag.putString("Notes", notes);
-        tag.putInt("SnakeBest", snakeBest);
-        tag.putInt("MinesBest", minesBest);
-        tag.putInt("PongBest", pongBest);
-        tag.putInt("BreakoutBest", breakoutBest);
-        tag.putInt("TwentyBest", twentyBest);
-        tag.putInt("CratesBest", cratesBest);
-        tag.putInt("SolitaireBest", solitaireBest);
-        tag.putInt("BlackjackBest", blackjackBest);
         tag.putFloat("Packet", packetSeen);
         tag.putInt("Band", bandSeen.ordinal());
         tag.putFloat("Amps", ampsSeen);
@@ -1352,16 +1301,13 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             flight.add(io.github.soundgoodizerfan.feedback.control.data.DataNodeRef.fromTag((CompoundTag) t));
         flightSensors = flight;
         poweredSeen = tag.getBoolean("PoweredSeen");
+        best.clear();
+        CompoundTag bests = tag.getCompound("Best");
+        for (ArcadeGame game : ArcadeGame.values())
+            if (bests.getInt(game.id) > 0)
+                best.put(game, bests.getInt(game.id));
         settings = ComputerSettings.load(tag.getCompound("Settings"));
         notes = tag.getString("Notes");
-        snakeBest = tag.getInt("SnakeBest");
-        minesBest = tag.getInt("MinesBest");
-        pongBest = tag.getInt("PongBest");
-        breakoutBest = tag.getInt("BreakoutBest");
-        twentyBest = tag.getInt("TwentyBest");
-        cratesBest = tag.getInt("CratesBest");
-        solitaireBest = tag.getInt("SolitaireBest");
-        blackjackBest = tag.getInt("BlackjackBest");
         packetSeen = tag.getFloat("Packet");
         bandSeen = VoltageBand.values()[Math.max(0, Math.min(VoltageBand.values().length - 1, tag.getInt("Band")))];
         ampsSeen = tag.getFloat("Amps");

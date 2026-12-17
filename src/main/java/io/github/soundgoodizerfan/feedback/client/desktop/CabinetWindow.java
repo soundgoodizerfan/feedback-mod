@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.desktop;
 
+import io.github.soundgoodizerfan.feedback.control.computer.ArcadeGame;
 import java.util.List;
 import java.util.Random;
 
@@ -126,7 +127,7 @@ final class CabinetWindow extends DesktopWindow {
             hitR = age;
         } else if (bx < -BALL) {
             pongOver = true;
-            send(ComputerDataPayload.PONG, rally, ctx.computer() == null ? 0 : ctx.computer().pongBest());
+            send(ComputerDataPayload.PONG, rally, ctx.computer() == null ? 0 : ctx.computer().best(ArcadeGame.PONG));
         } else if (bx > FW) {
             serve();
             pbx = bx;
@@ -184,12 +185,12 @@ final class CabinetWindow extends DesktopWindow {
             cleared++;
             if (cleared == brick.length) {
                 breakWon = true;
-                send(ComputerDataPayload.BREAKOUT, cleared, ctx.computer() == null ? 0 : ctx.computer().breakoutBest());
+                send(ComputerDataPayload.BREAKOUT, cleared, ctx.computer() == null ? 0 : ctx.computer().best(ArcadeGame.BREAKOUT));
             }
         }
         if (ky > FH) {
             breakOver = true;
-            send(ComputerDataPayload.BREAKOUT, cleared, ctx.computer() == null ? 0 : ctx.computer().breakoutBest());
+            send(ComputerDataPayload.BREAKOUT, cleared, ctx.computer() == null ? 0 : ctx.computer().best(ArcadeGame.BREAKOUT));
         }
     }
 
@@ -300,7 +301,7 @@ final class CabinetWindow extends DesktopWindow {
             if (plus < 1f)
                 ui.text(Math.round(ox + plusX), Math.round(TOP + plusY - 10 * Motion.out(plus)), "+1", Motion.fade(skin.accent(), 1f - plus));
             ui.text(0, TOP + FH + 6, Component.translatable("gui.feedback.computer.rally", rally), skin.ink());
-            ui.right(w, TOP + FH + 6, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.pongBest()).getString(), skin.dim());
+            ui.right(w, TOP + FH + 6, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.best(ArcadeGame.PONG)).getString(), skin.dim());
             Component hint = pongOver ? Component.translatable("gui.feedback.computer.game_over") : !pongStarted ? Component.translatable("gui.feedback.computer.pong_hint") : null;
             if (hint != null)
                 ui.text(ox + (FW - ui.font().width(hint)) / 2, TOP + FH / 2 - 14, hint, pongOver ? skin.warn() : skin.dim());
@@ -332,7 +333,7 @@ final class CabinetWindow extends DesktopWindow {
         if (plus < 1f)
             ui.text(Math.round(ox + plusX) - 4, Math.round(TOP + plusY - 10 * Motion.out(plus)), "+1", Motion.fade(skin.accent(), 1f - plus));
         ui.text(0, TOP + FH + 6, Component.translatable("gui.feedback.computer.bricks", cleared), skin.ink());
-        ui.right(w, TOP + FH + 6, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.breakoutBest()).getString(), skin.dim());
+        ui.right(w, TOP + FH + 6, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.best(ArcadeGame.BREAKOUT)).getString(), skin.dim());
         Component hint = breakOver ? Component.translatable("gui.feedback.computer.game_over") : breakWon ? Component.translatable("gui.feedback.computer.cleared")
                 : !breakStarted ? Component.translatable("gui.feedback.computer.breakout_hint") : null;
         if (hint != null)
