@@ -195,8 +195,7 @@ public final class RecallKinds {
             return;
         ItemStack head = headed.getHead().take();
         at.setChanged();
-        if (!to.getInventory().add(head))
-            to.drop(head, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(to, head);
     }
 
     /** A machine broken by hand gives its recalling head to the one who broke it. */

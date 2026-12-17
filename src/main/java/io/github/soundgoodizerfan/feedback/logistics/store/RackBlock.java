@@ -130,8 +130,7 @@ public class RackBlock extends Block implements EntityBlock {
                 b.treatment = Fitting.PALLET;
             else
                 b.fitting = Fitting.PALLET;
-            if (!player.getInventory().add(out))
-                player.drop(out, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
             rack.changed();
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1f, 0.8f);
             return InteractionResult.CONSUME;

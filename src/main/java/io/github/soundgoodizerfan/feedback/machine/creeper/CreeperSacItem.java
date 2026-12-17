@@ -49,8 +49,7 @@ public class CreeperSacItem extends Item {
             other.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND
                     ? net.minecraft.world.entity.EquipmentSlot.OFFHAND : net.minecraft.world.entity.EquipmentSlot.MAINHAND);
             ItemStack out = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.CREEPER_CHARGE.get(), count);
-            if (!player.getInventory().add(out))
-                player.drop(out, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
         }
         sac.shrink(1);
         return InteractionResultHolder.sidedSuccess(sac, level.isClientSide);

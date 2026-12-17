@@ -45,8 +45,7 @@ public class PotionSaltItem extends Item {
             bottle.set(FDataComponents.POTION_STATE.get(), wet);
             if (!player.getAbilities().instabuild)
                 stack.shrink(1);
-            if (!player.getInventory().add(bottle))
-                player.drop(bottle, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, bottle);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

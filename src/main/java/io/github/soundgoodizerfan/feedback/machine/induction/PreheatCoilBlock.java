@@ -56,8 +56,7 @@ public class PreheatCoilBlock extends Block implements EntityBlock {
         }
         if (!level.isClientSide) {
             ItemStack taken = coil.take();
-            if (!player.getInventory().add(taken))
-                player.drop(taken, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, taken);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

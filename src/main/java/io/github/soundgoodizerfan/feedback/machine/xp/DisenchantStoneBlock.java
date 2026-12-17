@@ -83,8 +83,7 @@ public class DisenchantStoneBlock extends Block {
             stack.shrink(1);
             if (stack.isEmpty())
                 player.setItemInHand(hand, one);
-            else if (!player.getInventory().add(one))
-                player.drop(one, false);
+            else net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, one);
         }
         int refund = Math.max(1, Math.round(ModularTuning.ENCHANT_XP_COST.value() * XpTuning.UNATTUNE_REFUND));
         int left = refund;

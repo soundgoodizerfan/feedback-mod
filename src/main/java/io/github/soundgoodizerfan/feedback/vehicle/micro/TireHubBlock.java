@@ -176,8 +176,7 @@ public class TireHubBlock extends Block implements EntityBlock, io.github.soundg
         if (mat == null)
             return;
         mat.stack(id, "tire").ifPresent(back -> {
-            if (!player.getInventory().add(back))
-                player.drop(back, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, back);
         });
     }
 

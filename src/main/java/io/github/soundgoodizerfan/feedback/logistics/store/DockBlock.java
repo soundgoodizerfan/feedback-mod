@@ -78,8 +78,7 @@ public class DockBlock extends Block implements EntityBlock {
             if (head != null) {
                 if (player.isShiftKeyDown()) {
                     ItemStack out = new ItemStack(FLogistics.MODULE_ITEMS.get(head.module).get());
-                    if (!player.getInventory().add(out))
-                        player.drop(out, false);
+                    net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
                 }
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1f, 1f);
                 return InteractionResult.CONSUME;

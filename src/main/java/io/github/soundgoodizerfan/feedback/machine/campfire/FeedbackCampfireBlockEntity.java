@@ -114,8 +114,7 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
             ItemHeat.set(stack, new Tu(tu[i]), level);
             tpu[i] = 0f;
             getItems().set(i, ItemStack.EMPTY);
-            if (!player.getInventory().add(stack))
-                player.drop(stack, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, stack);
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
             setChanged();
             return;

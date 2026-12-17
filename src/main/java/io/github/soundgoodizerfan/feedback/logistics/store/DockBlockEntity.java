@@ -493,8 +493,7 @@ public class DockBlockEntity extends ElectricNode
         if (intake.isEmpty())
             return false;
         for (ItemStack s : intake)
-            if (!player.getInventory().add(s))
-                player.drop(s, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, s);
         intake.clear();
         noRoom = false;
         setChanged();

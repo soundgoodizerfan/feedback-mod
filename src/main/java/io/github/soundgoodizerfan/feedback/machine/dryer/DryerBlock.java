@@ -75,8 +75,7 @@ public class DryerBlock extends Block implements EntityBlock, Rotatable {
         if (!level.isClientSide) {
             ItemStack out = dryer.take();
             if (!out.isEmpty()) {
-                if (!player.getInventory().add(out))
-                    player.drop(out, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
             } else {
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.report(player, pos, Component.translatable("feedback.dryer.readout", Math.round(dryer.getTemperature().value()),
                         String.format("%.2f", dryer.getPressure().value()), Math.round(dryer.progress() * 100f)));

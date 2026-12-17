@@ -135,8 +135,7 @@ public abstract class HeadedShopMachineBlockEntity extends ShopMachineBlockEntit
     public static void give(net.minecraft.world.entity.player.Player player, ItemStack stack) {
         if (stack.isEmpty())
             return;
-        if (!player.getInventory().add(stack))
-            player.drop(stack, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, stack);
     }
 
     /** Seats one of {@code stack}; the head it replaces comes back. */

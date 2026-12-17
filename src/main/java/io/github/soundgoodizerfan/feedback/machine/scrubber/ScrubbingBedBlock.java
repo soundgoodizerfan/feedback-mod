@@ -37,8 +37,7 @@ public class ScrubbingBedBlock extends Block implements EntityBlock {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide) {
             ItemStack old = bed.seat(stack);
-            if (!old.isEmpty() && !player.getInventory().add(old))
-                player.drop(old, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, old);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }

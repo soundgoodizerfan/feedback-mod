@@ -46,8 +46,7 @@ public class CrushHeadBlock extends Block implements EntityBlock, Rotatable, Kil
                 ItemStack back = be.getHead().swap(stack.copy());
                 if (!player.getAbilities().instabuild)
                     stack.shrink(1);
-                if (!back.isEmpty() && !player.getInventory().add(back))
-                    player.drop(back, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, back);
                 be.setChanged();
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -59,8 +58,7 @@ public class CrushHeadBlock extends Block implements EntityBlock, Rotatable, Kil
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof CrushHeadBlockEntity be) {
             ItemStack out = be.getHead().take();
-            if (!out.isEmpty() && !player.getInventory().add(out))
-                player.drop(out, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
             be.setChanged();
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

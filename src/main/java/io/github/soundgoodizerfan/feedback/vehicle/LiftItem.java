@@ -97,8 +97,7 @@ public class LiftItem extends BlockItem {
         one.set(DataComponents.MAX_STACK_SIZE, 1); // a stack of carrying lifts would copy the creation
         if (stack.isEmpty())
             player.setItemInHand(ctx.getHand(), one);
-        else if (!player.getInventory().add(one))
-            player.drop(one, false);
+        else net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, one);
         player.displayClientMessage(Component.translatable("message.feedback.lift.picked_up", creation.getInt("Count")), true);
     }
 

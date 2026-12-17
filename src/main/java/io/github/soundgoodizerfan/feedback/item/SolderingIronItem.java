@@ -196,8 +196,7 @@ public class SolderingIronItem extends Item implements ItemHeat.Cooling {
                 : Component.translatable("feedback.board.result", Component.translatable(graded.joint().translationKey())), true);
         Fumes.release(level, player.position(), Fumes.level(solder));
         board.shrink(1);
-        if (!result.isEmpty() && !player.getInventory().add(result))
-            player.drop(result, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, result);
     }
 
     /**
@@ -229,7 +228,6 @@ public class SolderingIronItem extends Item implements ItemHeat.Cooling {
     }
 
     private static void give(ServerPlayer player, ItemStack stack) {
-        if (!stack.isEmpty() && !player.getInventory().add(stack))
-            player.drop(stack, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, stack);
     }
 }

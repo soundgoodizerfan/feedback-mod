@@ -482,8 +482,7 @@ public final class MicroPlacer {
         if (!player.isCreative() && (anyTool || !was.requiresCorrectToolForDrops() || player.hasCorrectToolForDrops(was)) && MoteItem.eligible(was)) {
             // A voxel comes back as the mote it was.
             ItemStack back = MoteItem.of(was.getBlock(), 1);
-            if (!player.getInventory().add(back))
-                player.drop(back, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, back);
         }
         return true;
     }

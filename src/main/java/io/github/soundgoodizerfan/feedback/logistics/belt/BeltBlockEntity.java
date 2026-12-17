@@ -318,8 +318,7 @@ public class BeltBlockEntity extends ElectricNode implements Wearing, io.github.
         if (player.isShiftKeyDown()) {
             if (module != null) {
                 moduleDrop().ifPresent(s -> {
-                    if (!player.getInventory().add(s))
-                        player.drop(s, false);
+                    net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, s);
                 });
                 module = null;
                 changedModule();
@@ -333,8 +332,7 @@ public class BeltBlockEntity extends ElectricNode implements Wearing, io.github.
         if (hit.getDirection() == Direction.UP) {
             ItemStack taken = BeltRuns.of(level).takeNear(worldPosition, hit.getLocation());
             if (!taken.isEmpty()) {
-                if (!player.getInventory().add(taken))
-                    player.drop(taken, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, taken);
                 return true;
             }
         }

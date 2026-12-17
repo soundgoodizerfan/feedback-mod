@@ -69,7 +69,6 @@ public final class UnifiedTheory {
             return;
         player.setData(GIVEN, true);
         ItemStack book = new ItemStack(FItems.UNIFIED_THEORY.get());
-        if (!player.getInventory().add(book))
-            player.drop(book, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, book);
     }
 }

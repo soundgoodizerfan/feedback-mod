@@ -83,8 +83,7 @@ public class StarBurnerBlock extends Block implements EntityBlock {
         // The hand pays: the star is as hot as the furnace it feeds.
         HotContact.burn(player, MachineTuning.STAR_BURNER_TU);
         ItemStack taken = burner.unseat();
-        if (!player.getInventory().add(taken))
-            player.drop(taken, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, taken);
         return InteractionResult.CONSUME;
     }
 

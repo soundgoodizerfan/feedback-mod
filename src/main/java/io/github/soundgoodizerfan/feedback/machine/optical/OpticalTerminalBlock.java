@@ -43,8 +43,7 @@ public class OpticalTerminalBlock extends Block implements EntityBlock {
         if (!level.isClientSide) {
             ItemStack old = circuit ? terminal.circuit().seat(stack) : terminal.seatCrystal(stack);
             terminal.setChanged();
-            if (!old.isEmpty() && !player.getInventory().add(old))
-                player.drop(old, false);
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, old);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -59,8 +58,7 @@ public class OpticalTerminalBlock extends Block implements EntityBlock {
                 return InteractionResult.PASS;
             if (!level.isClientSide) {
                 terminal.setChanged();
-                if (!player.getInventory().add(out))
-                    player.drop(out, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, out);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

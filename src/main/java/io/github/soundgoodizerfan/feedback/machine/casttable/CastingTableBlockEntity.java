@@ -134,8 +134,7 @@ public class CastingTableBlockEntity extends BlockEntity implements MeltReceiver
     }
 
     private static void give(Player player, ItemStack stack) {
-        if (!player.getInventory().add(stack))
-            player.drop(stack, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, stack);
     }
 
     // --- the pour ----------------------------------------------------------------------------

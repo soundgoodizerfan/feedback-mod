@@ -83,8 +83,7 @@ public class ChurnBlock extends Block {
             } else {
                 level.setBlock(pos, state.setValue(FILLED, false).setValue(STROKES, 0), 3);
                 ItemStack butter = new ItemStack(FItems.BUTTER.get(), BUTTER_PER_BUCKET);
-                if (!player.getInventory().add(butter))
-                    player.drop(butter, false);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, butter);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

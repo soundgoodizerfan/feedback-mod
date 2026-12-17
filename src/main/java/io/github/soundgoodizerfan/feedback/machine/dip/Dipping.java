@@ -219,8 +219,7 @@ public class Dipping {
         ItemHeat.set(result, vessel.getTemperature(), level);
         scorch(result, vessel.getTemperature());
         Player player = event.getEntity();
-        if (!player.getInventory().add(result))
-            player.drop(result, false);
+        net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, result);
 
         level.playSound(null, event.getPos(), SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.6f, 1.4f);
 
