@@ -22,7 +22,7 @@ import io.github.soundgoodizerfan.feedback.client.gun.GunMesh.Tile;
  * <p>Also {@code ["let", name, expr]}, {@code ["if", cond, [then ops], [else ops]]} (a nonzero cond) and {@code ["call", macro]} (a part's {@code carry.macros}).
  * Ops: {@code ["box", x0, y0, z0, x1, y1, z1, "TILE"]}, {@code ["glow", ...]} (same), {@code ["rod", x, y, r, z0, z1, "TILE"]},
  * {@code ["rings", x, y, r, z0, z1, count, width, "TILE"]}, {@code ["bar", x, y, halfWidth, halfHeight, z0, z1, "TILE"]},
- * {@code ["part", "R"]}, {@code ["push"]}, {@code ["pop"]}, {@code ["move", x, y, z]}, {@code ["turnX"|"turnY"|"turnZ", deg, a, b]}, {@code ["for", var, count, [ops]]}, {@code ["colour", "AARRGGBB"]}, {@code ["chargeColour", "AARRGGBB"]}.
+ * {@code ["part", "R"]}, {@code ["push"]}, {@code ["pop"]}, {@code ["move", x, y, z]}, {@code ["turnX"|"turnY"|"turnZ", deg, a, b]}, {@code ["for", var, count, [ops]]}, {@code ["colour", "AARRGGBB"]}, {@code ["pane", x0, y0, z0, x1, y1, z1, "AARRGGBB", lit]} (and {@code "lampPane"}, whose colour is the reticle lamp's under the string's alpha), {@code ["tube", y, r, wall, z0, z1, "TILE"]}, {@code ["scopeView", y]}, {@code ["chargeColour", "AARRGGBB"]}.
  * Comparisons give 1 or 0; functions are min, max, round, trunc, cosd and sind (degrees).
  * A variant with no spec of its own is drawn by the spec named as the part's default.
  */
@@ -202,6 +202,30 @@ final class GunSpec {
             case "darkColour" -> {
                 String role = a.get(1).getAsString();
                 yield (m, v, env) -> m.colour(GunDraw.darken(v.colour(role)));
+            }
+            case "pane", "lampPane" -> {
+                Num[] n = nums(a, 1, 6);
+                int argb = (int) Long.parseLong(a.get(7).getAsString(), 16);
+                boolean lit = a.get(8).getAsInt() != 0, lamp = name.equals("lampPane");
+                yield (m, v, env) -> m.pane(n[0].at(env), n[1].at(env), n[2].at(env), n[3].at(env), n[4].at(env), n[5].at(env),
+                        // A lampPane takes its colour from the reticle's lamp, the string's alpha over it.
+                        lamp ? GunDraw.lamp(v) & 0xFFFFFF | argb : argb, lit);
+            }
+            case "tube" -> {
+                // A hollow square tube of half-width r about the sight line at height y: four walls, so the view down it is clear.
+                Num[] n = nums(a, 1, 5);
+                Tile t = Tile.valueOf(a.get(6).getAsString());
+                yield (m, v, env) -> {
+                    float y = n[0].at(env), r = n[1].at(env), wall = n[2].at(env), z0 = n[3].at(env), z1 = n[4].at(env);
+                    m.box(-r, y + r - wall, z0, r, y + r, z1, t);
+                    m.box(-r, y - r, z0, r, y - r + wall, z1, t);
+                    m.box(-r, y - r + wall, z0, -r + wall, y + r - wall, z1, t);
+                    m.box(r - wall, y - r + wall, z0, r, y + r - wall, z1, t);
+                };
+            }
+            case "scopeView" -> {
+                Num y = expr(a.get(1));
+                yield (m, v, env) -> GunDraw.scopeView(m, v, y.at(env), GunDraw.lamp(v));
             }
             case "push" -> (m, v, env) -> m.push();
             case "pop" -> (m, v, env) -> m.pop();
