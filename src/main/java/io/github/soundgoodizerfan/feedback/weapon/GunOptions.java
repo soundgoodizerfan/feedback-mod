@@ -2,52 +2,60 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
-import com.mojang.serialization.JsonOps;
-import io.github.soundgoodizerfan.feedback.Feedback;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
-import net.minecraft.util.profiling.ProfilerFiller;
-
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+
+import io.github.soundgoodizerfan.feedback.core.DataTable;
+
+import net.minecraft.resources.ResourceLocation;
+
 /**
- * Loads every {@link GunOption} from {@code data/<namespace>/gun_option/*.json}, and keeps the
- * client's copy ({@code GunOptionSyncPayload}) beside it: the bake runs on both sides (the
- * Stand, the Engineering Table and a tooltip all ask what a gun does).
+ * Every {@link GunOption} from {@code data/<namespace>/gun_option/*.json}, synced to the client: the bake runs on both sides (the Stand, the
+ * Engineering Table and a tooltip all ask what a gun does).
  */
-public class GunOptions extends SimpleJsonResourceReloadListener {
+public final class GunOptions extends DataTable<GunOption> {
 
     public static final String DIRECTORY = "gun_option";
 
     private static final GunOptions INSTANCE = new GunOptions();
 
-    private static Map<ResourceLocation, GunOption> client = Map.of();
-    private Map<ResourceLocation, GunOption> options = Map.of();
+    /** The rows {@link #known} last indexed, and the index: the bake asks for an option on every part, so the map is built once per set of rows. */
+    private record Index(List<GunOption> rows, Map<ResourceLocation, GunOption> byId) {
+    }
+
+    private static volatile Index index = new Index(null, Map.of());
 
     private GunOptions() {
-        super(new GsonBuilder().create(), DIRECTORY);
+        super(DIRECTORY, GunOption.CODEC, GunOption.CODEC, "gun options");
     }
 
     public static GunOptions get() {
         return INSTANCE;
     }
 
-    public static void setClient(Map<ResourceLocation, GunOption> incoming) {
-        client = Map.copyOf(incoming);
-    }
-
-    public Map<ResourceLocation, GunOption> options() {
-        return new TreeMap<>(options);
+    /** A file does not write its id: it is the file's. */
+    @Override
+    protected JsonElement prepare(ResourceLocation id, JsonElement file) {
+        JsonObject object = file.getAsJsonObject().deepCopy();
+        object.addProperty("id", id.toString());
+        return object;
     }
 
     /** The options this JVM knows: the client's copy when it has one, else the server's. */
     public static Map<ResourceLocation, GunOption> known() {
-        return client.isEmpty() ? INSTANCE.options : client;
+        List<GunOption> rows = INSTANCE.clientEntries().isEmpty() ? INSTANCE.entries() : INSTANCE.clientEntries();
+        Index seen = index;
+        if (seen.rows() == rows)
+            return seen.byId();
+        Map<ResourceLocation, GunOption> byId = new TreeMap<>();
+        rows.forEach(o -> byId.put(o.id(), o));
+        index = new Index(rows, Map.copyOf(byId));
+        return index.byId();
     }
 
     public static Optional<GunOption> find(ResourceLocation id) {
@@ -57,19 +65,5 @@ public class GunOptions extends SimpleJsonResourceReloadListener {
     /** The option machined as {@code form}, if any. */
     public static Optional<GunOption> ofForm(String form) {
         return known().values().stream().filter(o -> o.form().equals(form)).findFirst();
-    }
-
-    @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        Map<ResourceLocation, GunOption> loaded = new TreeMap<>();
-        json.forEach((id, element) -> {
-            var object = element.getAsJsonObject();
-            object.addProperty("id", id.toString());
-            GunOption.CODEC.parse(JsonOps.INSTANCE, object)
-                    .resultOrPartial(error -> Feedback.LOGGER.error("Bad gun option {}: {}", id, error))
-                    .ifPresent(option -> loaded.put(id, option));
-        });
-        options = Map.copyOf(loaded);
-        Feedback.LOGGER.info("Loaded {} gun options", options.size());
     }
 }
