@@ -8,26 +8,46 @@
   "relic": {
     "form": "sickle_head",
     "build": {
-      "type": "hafted_tool",
+      "type": "feedback:hafted_tool",
       "sockets": {
-        "head": {
-          "axes": {
-            "edge_length": 44
+        "head": [
+          {
+            "form": "ingot",
+            "axes": {
+              "edge_length": 44.0
+            },
+            "part": "feedback:sickle_head",
+            "variant": "standard",
+            "materials": {
+              "body": "feedback:death_scythe",
+              "edge": "feedback:death_scythe"
+            }
           }
-        },
-        "haft": {
-          "part": "handle",
-          "material": "bone",
-          "count": 4
-        },
-        "binding": {
-          "part": "tool_binding",
-          "material": "leather",
-          "dye": "#6c6f5e",
-          "axes": {
-            "wraps": 2
+        ],
+        "haft": [
+          {
+            "form": "bone",
+            "count": 4,
+            "part": "feedback:handle",
+            "materials": {
+              "main": "feedback:bone"
+            }
           }
-        }
+        ],
+        "binding": [
+          {
+            "dye": 7106398,
+            "form": "strip",
+            "axes": {
+              "wraps": 2.0
+            },
+            "part": "feedback:tool_binding",
+            "materials": {
+              "wrap": "feedback:leather",
+              "metal": "feedback:leather"
+            }
+          }
+        ]
       }
     }
   },
@@ -76,7 +96,15 @@
   },
   "ampacity": 0.3,
   "corrosion_resistance": 0.9,
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 60},
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": 0,
+    "fulgur": 0,
+    "anima": 0,
+    "moros": 60
+  },
   "perks": {
     "death_slash": 1
   },
