@@ -12,7 +12,7 @@ public final class GunFuTuning {
 
     /** Muzzle Stagger: ticks after a whip lands in which a point-blank shot at the same target counts, and how close (blocks) is point blank. */
     public static final int MUZZLE_TICKS = 12;
-    /** Factor Heavy Butt puts on a pistol-whip's knockback; [OPEN] stand-in until played. */
+    /** Factor Heavy Butt puts on a pistol-whip's knockback; [OPEN] a stand-in figure. */
     public static final float HEAVY_BUTT_KNOCK = 1.5f;
     public static final double MUZZLE_RANGE = 3.0;
     /** STAND-IN: work of stagger-impact a kg m/s of the round's impulse carries (the kick's own impact over mass then reads it). */

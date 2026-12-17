@@ -10,7 +10,7 @@
  * quantities shared one spelling; several of them sat two lines apart in {@code FTuning}; and the
  * arithmetic that mixes them is four or five lines long in each system. The mistake would not
  * have been caught by a test, because a swapped coefficient still produces a plausible curve --
- * it would have been caught by a playtest, weeks later, as "the crucible feels wrong" or "the
+ * it would have been caught by a playtest, weeks on, as "the crucible feels wrong" or "the
  * water wheel is twitchy".
  *
  * <h2>What a unit type does and deliberately does not do</h2>
