@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.roll;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -65,10 +66,10 @@ public final class WallKicking {
         Long last = MOMENTUM.get(player.getUUID());
         if (last == null || player.level().getGameTime() - last > WallKickTuning.MOMENTUM_TICKS
                 || player.onGround() || !facingWall(player) || player.isSpectator() || player.isPassenger()
-                || !Skills.unlocked(player, "wall_kick") || !Stamina.spend(player, WallKickTuning.STAMINA))
+                || !Skills.unlocked(player, SkillKey.WALL_KICK) || !Stamina.spend(player, WallKickTuning.STAMINA))
             return;
         // Wall Rebound: the kick keeps its momentum for one more kick off a second wall before the ground is touched.
-        if (Skills.unlocked(player, "wall_rebound") && REBOUNDED.add(player.getUUID()))
+        if (Skills.unlocked(player, SkillKey.WALL_REBOUND) && REBOUNDED.add(player.getUUID()))
             MOMENTUM.put(player.getUUID(), player.level().getGameTime());
         else
             MOMENTUM.remove(player.getUUID());

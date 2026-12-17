@@ -42,7 +42,7 @@ public final class Backstabs {
             return;
         LivingEntity target = event.getEntity();
         if (!(Weakness.unaware(target) || Weakness.backTurned(p, target))
-                || WeaponProfile.meleeOf(p).stealth() < QuietHand.HUSH_KILL_STEALTH || !Skills.unlocked(p, "backstab"))
+                || WeaponProfile.meleeOf(p).stealth() < QuietHand.HUSH_KILL_STEALTH || !Skills.unlocked(p, SkillKey.BACKSTAB))
             return;
         lastMult = p.isShiftKeyDown() ? MULT * SNEAK_MULT : MULT;
         lastTarget = target;

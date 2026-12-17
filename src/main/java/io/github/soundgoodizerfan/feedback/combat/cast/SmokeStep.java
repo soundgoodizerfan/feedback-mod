@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -46,7 +47,7 @@ final class SmokeStep {
         BlockState ground = p.level().getBlockState(p.blockPosition().below());
         if (p.isPassenger() || look.lengthSqr() < 1e-6 || !p.onGround() || ground.isAir())
             return false;
-        boolean thick = Skills.unlocked(p, "thick_smoke");
+        boolean thick = Skills.unlocked(p, SkillKey.THICK_SMOKE);
         float loose = ground.getDestroySpeed(p.level(), p.blockPosition().below()) <= LOOSE_HARDNESS ? 1f : CastTuning.HARD_SHARE;
         double radius = (CastTuning.CLOUD_RADIUS + (thick ? CastTuning.CLOUD_THICK_RADIUS : 0)) * (loose == 1f ? CastTuning.LOOSE_RADIUS : loose);
         int ticks = Math.round((CastTuning.CLOUD_TICKS + (thick ? CastTuning.CLOUD_THICK_TICKS : 0)) * (loose == 1f ? CastTuning.LOOSE_TICKS : loose));

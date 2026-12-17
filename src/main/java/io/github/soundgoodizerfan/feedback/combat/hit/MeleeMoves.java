@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import java.util.HashMap;
@@ -55,13 +56,13 @@ public final class MeleeMoves {
             return;
         LivingEntity target = event.getEntity();
         String shape = WeaponProfile.shape(player.getMainHandItem());
-        if ("blade".equals(shape) && Skills.unlocked(player, "blade_flourish")) {
+        if ("blade".equals(shape) && Skills.unlocked(player, SkillKey.BLADE_FLOURISH)) {
             CombatState s = CombatState.of(player);
             if (s.phase() == CombatPhase.IDLE && s.ticksLeft() > 0)
                 CombatState.set(player, new CombatState(CombatPhase.IDLE, Math.max(0, s.ticksLeft() - MeleeTuning.FLOURISH_SHAVE), 0, s.iFrames()));
         }
         // Any blow that carries the energy, not a mace in particular: a maul, a greatsword, a gauntlet, a gun's butt.
-        if (event.getNewDamage() >= MeleeTuning.QUAKE_MIN_DAMAGE && Skills.unlocked(player, "mace_quake")) {
+        if (event.getNewDamage() >= MeleeTuning.QUAKE_MIN_DAMAGE && Skills.unlocked(player, SkillKey.MACE_QUAKE)) {
             float impact = event.getNewDamage() * ParryTuning.WORK_PER_DAMAGE;
             for (LivingEntity near : target.level().getEntitiesOfClass(LivingEntity.class,
                     target.getBoundingBox().inflate(MeleeTuning.QUAKE_RADIUS),
@@ -73,7 +74,7 @@ public final class MeleeMoves {
         }
         if (Strike.stabs(player, player.getMainHandItem()) && player.isSprinting() && player.onGround()
                 && player.level().getGameTime() >= NEXT_VAULT.getOrDefault(player.getUUID(), 0L)
-                && Skills.unlocked(player, "spear_vault")) {
+                && Skills.unlocked(player, SkillKey.SPEAR_VAULT)) {
             NEXT_VAULT.put(player.getUUID(), player.level().getGameTime() + MeleeTuning.VAULT_COOLDOWN);
             Vec3 fwd = player.getLookAngle().multiply(1, 0, 1).normalize();
             player.setDeltaMovement(fwd.x * MeleeTuning.VAULT_FORWARD, MeleeTuning.VAULT_UP, fwd.z * MeleeTuning.VAULT_FORWARD);

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -85,7 +86,7 @@ public final class OffhandStrike {
             last = null;
         // Feint: the main hand is mid-swing, and the off hand cuts in at once at full strength instead of waiting out its own clock.
         boolean feint = Wielding.dualWielding(player) && player.getAttackStrengthScale(0f) < 0.9f
-                && Skills.unlocked(player, "feint") && Rearms.ready(player, "feint");
+                && Skills.unlocked(player, SkillKey.FEINT) && Rearms.ready(player, "feint");
         if (!feint && last != null && now - last < cooldown * 0.5)
             return;
         float charge = feint || last == null ? 1f : Mth.clamp((float) ((now - last) / cooldown), 0f, 1f);

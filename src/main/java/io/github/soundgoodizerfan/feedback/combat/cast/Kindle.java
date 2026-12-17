@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -74,7 +75,7 @@ final class Kindle {
             return false;
         ServerLevel lv = p.serverLevel();
         Vec3 spot = p.position().add(0, 0.3, 0).add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(REACH));
-        float seconds = (3 + tu.value() / 300f) * (Skills.unlocked(p, "scorch") ? 2f : 1f);
+        float seconds = (3 + tu.value() / 300f) * (Skills.unlocked(p, SkillKey.SCORCH) ? 2f : 1f);
         int lit = 0;
         for (LivingEntity e : near(p, spot, RADIUS)) {
             Disorder.ignite(p, e, seconds);
@@ -92,7 +93,7 @@ final class Kindle {
             }
         }
         // Burning ground: the fire is laid on any floor, not only on what burns, and kept up for as long as the heat lasts.
-        if (Skills.unlocked(p, "burning_ground")) {
+        if (Skills.unlocked(p, SkillKey.BURNING_GROUND)) {
             long until = lv.getGameTime() + (long) (seconds * FTuning.TICKS_PER_SECOND);
             for (BlockPos pos : BlockPos.betweenClosed(c.offset(-2, -1, -2), c.offset(2, 1, 2))) {
                 if (pos.distToCenterSqr(spot) > RADIUS * RADIUS || !lv.mayInteract(p, pos))

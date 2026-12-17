@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
@@ -28,7 +29,7 @@ final class Reprisal {
 
     /** A parry landed on {@code p}: answer {@code source}'s attacker if Reprisal is up. */
     static void answer(ServerPlayer p, net.minecraft.world.damagesource.DamageSource source) {
-        if (source.getEntity() instanceof LivingEntity foe && foe != p && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "reprisal") && foe.distanceToSqr(p) < 49) {
+        if (source.getEntity() instanceof LivingEntity foe && foe != p && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.REPRISAL) && foe.distanceToSqr(p) < 49) {
             float damage = (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE);
             foe.invulnerableTime = 0;
             foe.hurt(p.damageSources().playerAttack(p), damage);

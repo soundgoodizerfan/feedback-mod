@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -95,7 +96,7 @@ final class MarkAndFire {
 
     /** Whether {@code p} may pick a part: Soft spot is owned. */
     private static boolean parts(ServerPlayer p) {
-        return Skills.unlocked(p, "soft_spot");
+        return Skills.unlocked(p, SkillKey.SOFT_SPOT);
     }
 
     static boolean act(ServerPlayer p) {

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.core.FTuning;
@@ -38,7 +39,7 @@ final class Stomp {
         if (t == null)
             return false;
         float mass = BodyMass.of(p) + BodyMass.worn(p);
-        float damage = (3f + mass / 10f) * (Skills.unlocked(p, "crush") ? 1.5f : 1f);
+        float damage = (3f + mass / 10f) * (Skills.unlocked(p, SkillKey.CRUSH) ? 1.5f : 1f);
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), damage);
         stagger(p, t, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.5f));
