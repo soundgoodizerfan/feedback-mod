@@ -19,7 +19,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The Engineering Table's hand-work games on the client: game id to the screen that plays it. A game screen is a plain
  * {@code Screen} opened over the table's screen ({@code parent}), plays its rounds, sends ONE
- * {@link io.github.soundgoodizerfan.feedback.net.MinigameResultPayload} through {@link #report} and returns to the parent with
+ * {@link io.github.soundgoodizerfan.feedback.net.MinigameSamplesPayload} through {@link #report} and returns to the parent with
  * {@code setScreen(parent)} once its {@code Opening} is shut. Add a game: {@link #register} it below and give the server side an
  * {@link EngineeringMinigames} id.
  */
@@ -92,9 +92,16 @@ public final class MinigameScreens {
         openResearch(parent, new io.github.soundgoodizerfan.feedback.net.ResearchOpenPayload(PRACTICE, plan, 0, seed, kind, 1, ""));
     }
 
-    /** Sends the one result of a game: a score in 0..1. */
+    /** Sends the one result of a game: its raw inputs, which the server grades ({@code EngineeringGames}). */
+    static void report(int container, float[] samples) {
+        java.util.List<Float> list = new java.util.ArrayList<>(samples.length);
+        for (float v : samples)
+            list.add(v);
+        PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.net.MinigameSamplesPayload(container, list));
+    }
+
+    /** Sends the notes game's score, the one result the server takes on trust (it is never a gate). */
     static void report(int container, float score) {
-        PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.net.MinigameResultPayload(container,
-                Math.round(Math.max(0f, Math.min(1f, score)) * 100f)));
+        report(container, new float[] { Math.max(0f, Math.min(1f, score)) });
     }
 }
