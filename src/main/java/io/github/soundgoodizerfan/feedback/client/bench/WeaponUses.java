@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.bench;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -260,7 +262,7 @@ final class WeaponUses {
                 Material m = fitted(d, mats, "lit_reticle");
                 if (m == null)
                     continue;
-                float spread = a.params().get("spread_cut", 0.2f) * m.luminance().orElse(0) / 15f;
+                float spread = a.params().get("spread_cut", 0.2f) * m.get(MaterialFacets.LUMINANCE).orElse(0) / 15f;
                 out.add(two("gun.reticle", spread, Math.round(a.params().get("dark_at", 7f)), Math.round(spread * 100)));
             }
         }

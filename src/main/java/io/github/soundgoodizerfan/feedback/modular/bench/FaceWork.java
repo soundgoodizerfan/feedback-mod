@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bench;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -164,7 +166,7 @@ public final class FaceWork {
         Map<ResourceLocation, Material> materials = MaterialIngredient.materialsNow();
         var found = Material.find(materials, new ItemStack(level.getBlockState(pos).getBlock()));
         Vec3 spot = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(context.getClickedFace().getNormal()).scale(0.52));
-        var bears = found.map(f -> f.material().bears()).orElse(Map.of());
+        var bears = found.map(f -> f.material().get(MaterialFacets.BEARS)).orElse(Map.of());
         if (bears.isEmpty()) {
             server.sendParticles(ParticleTypes.POOF, spot.x, spot.y, spot.z, 3, 0.15, 0.15, 0.15, 0.01);
             level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.5f, 0.8f);

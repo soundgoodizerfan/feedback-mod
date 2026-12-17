@@ -8,26 +8,45 @@
   "relic": {
     "form": "hammer_head",
     "build": {
-      "type": "hafted_tool",
+      "type": "feedback:hafted_tool",
       "sockets": {
-        "head": {
-          "variant": "broad_face",
-          "axes": {
-            "head_size": 22,
-            "edge_length": 14
+        "head": [
+          {
+            "form": "ingot",
+            "axes": {
+              "edge_length": 14.0,
+              "head_size": 22.0
+            },
+            "part": "feedback:hammer_head",
+            "variant": "broad_face",
+            "materials": {
+              "body": "feedback:stormlander",
+              "edge": "feedback:stormlander"
+            }
           }
-        },
-        "haft": {
-          "part": "handle",
-          "material": "wood",
-          "count": 3,
-          "dye": "#5c3a14"
-        },
-        "binding": {
-          "part": "tool_binding",
-          "material": "leather",
-          "dye": "#1a7f7a"
-        }
+        ],
+        "haft": [
+          {
+            "dye": 6044180,
+            "form": "stick",
+            "count": 3,
+            "part": "feedback:handle",
+            "materials": {
+              "main": "feedback:wood"
+            }
+          }
+        ],
+        "binding": [
+          {
+            "dye": 1736570,
+            "form": "strip",
+            "part": "feedback:tool_binding",
+            "materials": {
+              "wrap": "feedback:leather",
+              "metal": "feedback:leather"
+            }
+          }
+        ]
       }
     }
   },
@@ -76,7 +95,15 @@
   },
   "ampacity": 0.3,
   "corrosion_resistance": 0.9,
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 100, "anima": 0, "moros": 0},
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": 0,
+    "fulgur": 100,
+    "anima": 0,
+    "moros": 0
+  },
   "perks": {
     "arc": 1
   },

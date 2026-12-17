@@ -54,6 +54,7 @@ public class Feedback {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Feedback(IEventBus modBus, ModContainer container) {
+        io.github.soundgoodizerfan.feedback.process.MaterialFacets.init();
         io.github.soundgoodizerfan.feedback.core.EventTrigger.register(modBus);
         io.github.soundgoodizerfan.feedback.robot.RobotChannel.declareSignals();
         io.github.soundgoodizerfan.feedback.suit.WearerChannel.declareSignals();

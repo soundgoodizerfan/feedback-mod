@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.hazard;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.HashMap;
@@ -70,7 +72,7 @@ public final class Radiation {
     /** The activity of one item, in Ru, by material: its material's figure times its form's volume. */
     private static synchronized PerItem sources(Map<ResourceLocation, Material> materials) {
         if (sources == null || sources.from != materials)
-            sources = new PerItem(materials, l -> l.material().radioactivity().map(ru -> ru.value() * FormItems.volume(l.form()) / 144f).orElse(0f));
+            sources = new PerItem(materials, l -> l.material().get(MaterialFacets.RADIOACTIVITY).map(ru -> ru.value() * FormItems.volume(l.form()) / 144f).orElse(0f));
         return sources;
     }
 
@@ -83,14 +85,14 @@ public final class Radiation {
         if (made != null) {
             Material m = materials.get(made.material());
             if (m != null)
-                each += m.radioactivity().map(ru -> ru.value() * made.count()).orElse(0f);
+                each += m.get(MaterialFacets.RADIOACTIVITY).map(ru -> ru.value() * made.count()).orElse(0f);
         }
         GearBuild design = ModularStacks.build(stack);
         if (design != null)
             for (GearBuild.Fill part : design.fills()) {
                 Material m = materials.get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
                 if (m != null)
-                    each += m.radioactivity().map(ru -> ru.value() * part.count() * FormItems.volume(part.form()) / 144f).orElse(0f);
+                    each += m.get(MaterialFacets.RADIOACTIVITY).map(ru -> ru.value() * part.count() * FormItems.volume(part.form()) / 144f).orElse(0f);
             }
         if (Boolean.TRUE.equals(stack.get(FDataComponents.CONTAMINATED.get())))
             each += HazardTuning.CONTAMINATED_DROP_RU;
@@ -129,7 +131,7 @@ public final class Radiation {
             if (seen == null) {
                 if (RADIOACTIVE_SEEN.size() > 3)
                     RADIOACTIVE_SEEN.clear();
-                seen = materials.values().stream().anyMatch(m -> m.radioactivity().isPresent());
+                seen = materials.values().stream().anyMatch(m -> m.get(MaterialFacets.RADIOACTIVITY).isPresent());
                 RADIOACTIVE_SEEN.put(materials, seen);
             }
             return seen;
@@ -238,7 +240,7 @@ public final class Radiation {
         float density = 0f;
         for (var part : design.fills()) {
             Material m = materials.get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
-            if (m != null && m.perks().containsKey(Material.Perk.NUCLEAR_WEAVE))
+            if (m != null && m.get(MaterialFacets.PERKS).containsKey(Material.Perk.NUCLEAR_WEAVE))
                 density += m.density().muPerMb();
         }
         return density;

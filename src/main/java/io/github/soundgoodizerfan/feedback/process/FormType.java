@@ -111,10 +111,10 @@ public record FormType(List<Material.Kind> kinds, List<Material.Trait> traits, b
             return material.forms().containsKey("green_compact") && material.exclude().contains("ingot");
         // A roasted form (calcine) is for the ore that burns in air: a non-metal bearer with an oxidation temperature (a sulfide).
         if (roasted)
-            return !material.bears().isEmpty() && material.thermal().oxidationTemperature().isPresent()
+            return !material.get(MaterialFacets.BEARS).isEmpty() && material.thermal().oxidationTemperature().isPresent()
                     && material.kind().map(k -> k != Material.Kind.METAL).orElse(false);
         if (bearing)
-            return !material.bears().isEmpty() || ored && material.forms().containsKey("ore");
+            return !material.get(MaterialFacets.BEARS).isEmpty() || ored && material.forms().containsKey("ore");
         return material.kind().map(kinds::contains).orElse(false) || traits.stream().anyMatch(material.traits()::contains);
     }
 }

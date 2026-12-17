@@ -1,6 +1,8 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.card.cards;
+
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 import io.github.soundgoodizerfan.feedback.client.card.CardLayout;
 import io.github.soundgoodizerfan.feedback.client.card.CardSlot;
 import io.github.soundgoodizerfan.feedback.client.card.CardView;
@@ -34,7 +36,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
     public static List<BrewingIngredientCard> cards(Map<ResourceLocation, Material> materials) {
         List<BrewingIngredientCard> out = new ArrayList<>();
         materials.forEach((id, m) -> {
-            if (m.potion().isPresent() && !m.shownStacks(id).isEmpty())
+            if (m.get(MaterialFacets.POTION).isPresent() && !m.shownStacks(id).isEmpty())
                 out.add(new BrewingIngredientCard(id, m));
         });
         return out;
@@ -85,7 +87,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
     }
 
     private List<io.github.soundgoodizerfan.feedback.client.card.CardChip> chips() {
-        Material.Potion plant = material.potion().orElseThrow();
+        Material.Potion plant = material.get(MaterialFacets.POTION).orElseThrow();
         List<io.github.soundgoodizerfan.feedback.client.card.CardChip> out = new ArrayList<>();
         if (plant.pull().isPresent())
             out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.icon(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.GAUGE, 68, ROW_Y + 5,
@@ -95,7 +97,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
 
     @Override
     public List<Component> tooltipAt(int mouseX, int mouseY) {
-        Material.Potion plant = material.potion().orElseThrow();
+        Material.Potion plant = material.get(MaterialFacets.POTION).orElseThrow();
         if (mouseX >= 1 && mouseX <= 21 && mouseY >= ROW_Y - 1 && mouseY <= ROW_Y + 18)
             return List.of(Component.translatable("feedback.jei.brewing_ingredient.heading", Component.translatable("feedback.jei.heading." + point(plant.heading()))));
         return io.github.soundgoodizerfan.feedback.client.card.CardChip.hover(chips(), mouseX, mouseY);
@@ -122,7 +124,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
         graphics.drawString(font, Component.translatable("material." + card.id().getNamespace() + "." + card.id().getPath())
                 .getString().toUpperCase(Locale.ROOT), 1, 1, 0xFF3F3F3F, false);
         graphics.fill(1, 20, WIDTH - 1, 21, 0x40000000);
-        Material.Potion plant = card.material().potion().orElseThrow();
+        Material.Potion plant = card.material().get(MaterialFacets.POTION).orElseThrow();
         int y = 25;
         graphics.drawString(font, Component.translatable("feedback.jei.brewing_ingredient.family"), 1, y, 0xFF7A7A7A, false);
         Component family = Component.translatable("compound.feedback." + plant.family());

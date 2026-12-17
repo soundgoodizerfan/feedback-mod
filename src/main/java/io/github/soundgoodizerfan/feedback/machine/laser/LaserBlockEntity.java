@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.laser;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.control.ChannelSource;
 import io.github.soundgoodizerfan.feedback.control.RemoteChannels;
 import io.github.soundgoodizerfan.feedback.control.Switchable;
@@ -79,7 +81,7 @@ public class LaserBlockEntity extends ElectricNode implements Switchable, Channe
     private static Optional<Material> lasing(ItemStack stack) {
         if (stack.isEmpty())
             return Optional.empty();
-        return Material.find(MaterialTable.get().materials(), stack).map(Material.Located::material).filter(Material::phosphor);
+        return Material.find(MaterialTable.get().materials(), stack).map(Material.Located::material).filter(m -> m.get(MaterialFacets.PHOSPHOR));
     }
 
     /** Whether a hand's stack can be seated as the crystal. */

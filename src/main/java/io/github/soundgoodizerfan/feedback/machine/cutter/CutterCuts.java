@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.cutter;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -51,7 +53,7 @@ final class CutterCuts {
         Material m = what.material();
         return switch (head) {
             case SAW -> Station.STONECUTTING.accepts(m);
-            case PLASMA -> what.form().equals("plate") && (m.ampacity().isPresent() || m.kind().filter(k -> k == Material.Kind.METAL).isPresent());
+            case PLASMA -> what.form().equals("plate") && (m.get(MaterialFacets.AMPACITY).isPresent() || m.kind().filter(k -> k == Material.Kind.METAL).isPresent());
             // A jet of water and abrasive cuts cold: cold stock as a saw does and any plate as a plasma head does, needing no current.
             case WATERJET -> Station.STONECUTTING.accepts(m) || what.form().equals("plate");
         };

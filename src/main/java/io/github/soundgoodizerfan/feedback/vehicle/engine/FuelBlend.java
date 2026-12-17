@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.vehicle.engine;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -93,13 +95,13 @@ public final class FuelBlend implements IFluidHandler {
             float density = m == null || m.density().muPerMb() <= 0f ? 1f : m.density().muPerMb();
             float w = amount * density;
             float flame = 0f;
-            if (m != null && m.combustion().isPresent())
-                flame = m.combustion().get().flameTemperature().map(t -> t.value()).orElse(0f);
+            if (m != null && m.get(MaterialFacets.COMBUSTION).isPresent())
+                flame = m.get(MaterialFacets.COMBUSTION).get().flameTemperature().map(t -> t.value()).orElse(0f);
             mb += amount;
             mass += w;
             flameMass += w * flame;
-            if (m != null && m.combustion().isPresent())
-                oxygenMass += w * m.combustion().get().oxygenBalance();
+            if (m != null && m.get(MaterialFacets.COMBUSTION).isPresent())
+                oxygenMass += w * m.get(MaterialFacets.COMBUSTION).get().oxygenBalance();
             if (flame > 0f && m.thermal().oxidationTemperature().isPresent()) {
                 ignitionMass += w * m.thermal().oxidationTemperature().get().value();
                 ignitionWeight += w;

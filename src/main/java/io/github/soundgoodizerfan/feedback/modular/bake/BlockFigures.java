@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
@@ -44,7 +46,7 @@ public final class BlockFigures {
                 case "piston/sticky_face" -> material.traits().contains(Material.Trait.STICKY);
                 case "thermal_store/lagging" -> true;
                 case "thermal_store/salt_fill" -> material.density().muPerMb() > 0;
-                case "leyden_jar/foil" -> material.ampacity().isPresent();
+                case "leyden_jar/foil" -> material.get(MaterialFacets.AMPACITY).isPresent();
                 case "leyden_jar/outer_sleeve" -> material.electrical().insulation().isPresent();
                 case "antenna/loading_coil" -> material.electrical().conductivity().isPresent();
                 case "pallet_rack/rack_shelf" -> material.density().muPerMb() > 0 && material.mechanical().yieldStrength().isPresent() && serviceTu(material) > 0f;
@@ -63,10 +65,10 @@ public final class BlockFigures {
             case "galvanic_cell" -> material.kind().orElse(null) == Material.Kind.METAL && material.density().muPerMb() > 0;
             case "thermoelectric_generator", "thermocouple_probe" -> material.kind().orElse(null) == Material.Kind.METAL && material.density().muPerMb() > 0
                     && material.thermal().serviceTemperature().or(material::failureTemperature).isPresent();
-            case "lamp" -> material.ampacity().isPresent();
-            case "linear_motor" -> material.kind().orElse(null) == Material.Kind.METAL && material.density().muPerMb() > 0 && material.ampacity().isPresent();
+            case "lamp" -> material.get(MaterialFacets.AMPACITY).isPresent();
+            case "linear_motor" -> material.kind().orElse(null) == Material.Kind.METAL && material.density().muPerMb() > 0 && material.get(MaterialFacets.AMPACITY).isPresent();
             case "heating_coil" -> material.kind().orElse(null) == Material.Kind.METAL && material.density().muPerMb() > 0 && material.thermal().serviceTemperature().isPresent()
-                    && material.ampacity().isPresent();
+                    && material.get(MaterialFacets.AMPACITY).isPresent();
             case "tray" -> material.kind().orElse(null) == Material.Kind.METAL && material.density().muPerMb() > 0;
             case "note_block" -> material.density().muPerMb() > 0;
             case "piston" -> material.kind().orElse(null) == Material.Kind.METAL && material.density().muPerMb() > 0 && material.mechanical().yieldStrength().isPresent();
@@ -87,7 +89,7 @@ public final class BlockFigures {
      * What every wound or filament part is rated for at most, the same figure a cable of the metal carries.
      */
     private static float carries(Material m, float section) {
-        return m.ampacity().orElse(0f) * ElectricMachineTuning.WIRE_AMPS_PER_AMPACITY * section;
+        return m.get(MaterialFacets.AMPACITY).orElse(0f) * ElectricMachineTuning.WIRE_AMPS_PER_AMPACITY * section;
     }
 
     /** {@code v} over {@code ref}, held to 0..1: how much of a reference property a part's metal has. */
@@ -271,15 +273,15 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
                 // foil (an addon) carries the discharge, as much as its ampacity allows; an outer sleeve (an addon) is a second insulator
                 GearBuild.Fill foil = design.fill("foil"), sleeve = design.fill("outer_sleeve");
                 Material fm = foil == null ? null : mat(foil, data, materials);
-                if (fm != null && fm.ampacity().isPresent())
-                    burst *= Math.max(0.5f, Math.min(3f, fm.ampacity().get() / ModularTuning.JAR_REF_AMPACITY));
+                if (fm != null && fm.get(MaterialFacets.AMPACITY).isPresent())
+                    burst *= Math.max(0.5f, Math.min(3f, fm.get(MaterialFacets.AMPACITY).get() / ModularTuning.JAR_REF_AMPACITY));
                 // the sleeve cuts the leak the more, the higher the band its own insulation holds off
                 Material sl = sleeve == null ? null : mat(sleeve, data, materials);
                 if (sl != null)
                     leak *= net.minecraft.util.Mth.lerp((float) sl.electrical().insulation().map(Enum::ordinal).orElse(0) / (VoltageBand.values().length - 1),
                             ModularTuning.JAR_SLEEVE_LEAK_POOR, ModularTuning.JAR_SLEEVE_LEAK);
                 // a radioactive glass ionises the gas in the jar, which carries charge across it
-                leak *= 1f + ModularTuning.JAR_IONISATION_LEAK * m.radioactivity().map(r -> r.value()).orElse(0f);
+                leak *= 1f + ModularTuning.JAR_IONISATION_LEAK * m.get(MaterialFacets.RADIOACTIVITY).map(r -> r.value()).orElse(0f);
                 out.putFloat("Seep", leak);
                 out.putFloat("BurstAmps", burst);
             }
@@ -393,7 +395,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
                 float n = role.axis("turns") / 100f;
                 // The winding is the part's own metal: it draws with its turns, and carries what its ampacity allows; past that the magnet is held to it.
                 float drawn = n;
-                if (m.ampacity().isPresent()) {
+                if (m.get(MaterialFacets.AMPACITY).isPresent()) {
                     float carries = carries(m, 1f);
                     out.putFloat("Ampacity", carries);
                     drawn = Math.min(n, carries);

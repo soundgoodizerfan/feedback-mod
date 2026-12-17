@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.reactor;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -44,7 +46,7 @@ final class Neutrons {
     static synchronized Optional<Material.Neutron> of(Item item) {
         Map<ResourceLocation, Material> materials = materials();
         sync(materials);
-        return NEUTRONS.computeIfAbsent(item, i -> Material.find(materials, i).flatMap(l -> l.material().neutron()));
+        return NEUTRONS.computeIfAbsent(item, i -> Material.find(materials, i).flatMap(l -> l.material().get(MaterialFacets.NEUTRON)));
     }
 
     static Optional<Material.Neutron> of(BlockState state) {

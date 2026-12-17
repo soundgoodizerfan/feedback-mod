@@ -16,7 +16,7 @@ import net.minecraft.util.StringRepresentable;
  * without the figure (an unfinished file, or a phase that has none) matches no range.
  */
 public enum MaterialProperty implements StringRepresentable {
-    AMPACITY("ampacity", "ampacity", m -> m.ampacity()),
+    AMPACITY("ampacity", "ampacity", m -> m.get(MaterialFacets.AMPACITY)),
     HARDNESS("hardness", "hardness", m -> Optional.of(m.hardness().value())),
     DENSITY("density", "density", m -> Optional.of(m.density().muPerMb())),
     MELTING_POINT("melting_point", "melting point", m -> m.thermal().meltingPoint().map(t -> t.value())),

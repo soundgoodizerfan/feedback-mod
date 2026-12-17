@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.village;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -66,13 +68,13 @@ public final class VillageHints {
         if (share && !high)
             return List.of();
         java.util.function.ToDoubleFunction<Material> key = m -> switch (f) {
-            case FAT -> m.food().get().fat();
-            case FIBRE -> m.food().get().fibre();
-            case DISH_MOISTURE -> m.food().get().moisture();
+            case FAT -> m.get(MaterialFacets.FOOD).get().fat();
+            case FIBRE -> m.get(MaterialFacets.FOOD).get().fibre();
+            case DISH_MOISTURE -> m.get(MaterialFacets.FOOD).get().moisture();
             default -> 0d;
         };
         return MaterialTable.get().materials().entrySet().stream()
-                .filter(e -> e.getValue().food().isPresent() && e.getValue().kind().orElse(null) != Material.Kind.DISH && pick.test(e.getValue()))
+                .filter(e -> e.getValue().get(MaterialFacets.FOOD).isPresent() && e.getValue().kind().orElse(null) != Material.Kind.DISH && pick.test(e.getValue()))
                 .sorted(Comparator.<Map.Entry<ResourceLocation, Material>>comparingDouble(e -> high ? -key.applyAsDouble(e.getValue()) : key.applyAsDouble(e.getValue()))
                         .thenComparing(e -> e.getKey().toString()))
                 .limit(MAX_NAMED)

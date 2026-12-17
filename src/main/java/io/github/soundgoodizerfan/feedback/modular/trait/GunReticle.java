@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
 
 import net.minecraft.world.entity.player.Player;
@@ -19,6 +21,6 @@ public class GunReticle implements ModularTrait {
         var m = GunFitting.of(gun, "lit_reticle");
         if (m == null || !io.github.soundgoodizerfan.feedback.weapon.GunSwitches.reticleOpen(gun) || shooter.level().getMaxLocalRawBrightness(shooter.blockPosition()) > p.get("dark_at", 7f))
             return f;
-        return f.withSpread(1f - p.get("spread_cut", 0.2f) * m.luminance().orElse(0) / 15f);
+        return f.withSpread(1f - p.get("spread_cut", 0.2f) * m.get(MaterialFacets.LUMINANCE).orElse(0) / 15f);
     }
 }

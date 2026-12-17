@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.irons;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.io.IOException;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
@@ -155,10 +157,10 @@ public final class IronsCompat {
         for (GearBuild.Fill part : build.sockets().getOrDefault("underlayer", java.util.List.of())) {
             Material m = MaterialTable.get().materials().get(GearBake.main(part, data));
             if (m != null)
-                weave += m.perks().getOrDefault(Material.Perk.NUCLEAR_WEAVE, 0) * Math.max(1, part.count());
-            if (m == null || m.conduit().isEmpty())
+                weave += m.get(MaterialFacets.PERKS).getOrDefault(Material.Perk.NUCLEAR_WEAVE, 0) * Math.max(1, part.count());
+            if (m == null || m.get(IronsFacets.CONDUIT).isEmpty())
                 continue;
-            double c = m.conduit().get() * Math.max(1, part.count());
+            double c = m.get(IronsFacets.CONDUIT).get() * Math.max(1, part.count());
             if (c > 0)
                 regen += c;
             else

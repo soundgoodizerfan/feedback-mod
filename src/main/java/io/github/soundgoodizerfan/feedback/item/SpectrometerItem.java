@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
 import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -52,7 +54,7 @@ public class SpectrometerItem extends io.github.soundgoodizerfan.feedback.fittin
         if (found == null)
             return Float.NaN;
         var material = found.material();
-        var parts = !material.composition().isEmpty() ? material.composition() : material.bears();
+        var parts = !material.get(MaterialFacets.COMPOSITION).isEmpty() ? material.get(MaterialFacets.COMPOSITION) : material.get(MaterialFacets.BEARS);
         if (parts.isEmpty())
             return channel == 0 ? 100f : 0f;
         var shares = parts.values().stream().map(Number::floatValue).sorted(java.util.Comparator.reverseOrder()).toList();

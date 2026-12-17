@@ -8,41 +8,71 @@
   "relic": {
     "form": "blade",
     "build": {
-      "type": "hafted_tool",
+      "type": "feedback:hafted_tool",
       "sockets": {
-        "head": {
-          "variant": "tapered",
-          "axes": {
-            "length": 110,
-            "width": 1.5,
-            "thickness": 3
+        "head": [
+          {
+            "form": "ingot",
+            "axes": {
+              "width": 1.5,
+              "length": 110.0,
+              "thickness": 3.0
+            },
+            "part": "feedback:blade",
+            "variant": "tapered",
+            "materials": {
+              "body": "feedback:amethyst_rapier",
+              "edge": "feedback:amethyst_rapier"
+            }
           }
-        },
-        "haft": {
-          "part": "handle",
-          "material": "wood",
-          "count": 1,
-          "dye": "#15122e"
-        },
-        "binding": {
-          "part": "tool_binding",
-          "material": "leather",
-          "dye": "#3e3958"
-        },
-        "guard": {
-          "part": "sword_guard",
-          "variant": "knuckle",
-          "material": "cast_iron",
-          "dye": "#241f43"
-        },
-        "pommel": {
-          "part": "tool_pommel",
-          "material": "cast_iron",
-          "axes": {
-            "weight": 1
-          },
-          "dye": "#241f43"
-        }
+        ],
+        "haft": [
+          {
+            "dye": 1380910,
+            "form": "stick",
+            "part": "feedback:handle",
+            "materials": {
+              "main": "feedback:wood"
+            }
+          }
+        ],
+        "guard": [
+          {
+            "dye": 2367299,
+            "form": "nugget",
+            "part": "feedback:sword_guard",
+            "variant": "knuckle",
+            "materials": {
+              "wrap": "feedback:leather",
+              "metal": "feedback:cast_iron"
+            }
+          }
+        ],
+        "pommel": [
+          {
+            "dye": 2367299,
+            "form": "nugget",
+            "axes": {
+              "weight": 1.0
+            },
+            "part": "feedback:tool_pommel",
+            "materials": {
+              "wrap": "feedback:leather",
+              "metal": "feedback:cast_iron"
+            }
+          }
+        ],
+        "binding": [
+          {
+            "dye": 4077912,
+            "form": "strip",
+            "part": "feedback:tool_binding",
+            "materials": {
+              "wrap": "feedback:leather",
+              "metal": "feedback:leather"
+            }
+          }
+        ]
       }
     }
   },
@@ -91,7 +121,15 @@
   },
   "ampacity": 0.3,
   "corrosion_resistance": 0.9,
-  "attuning_elements": {"ember": 40, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 100, "moros": 0},
+  "attuning_elements": {
+    "ember": 40,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": 0,
+    "fulgur": 0,
+    "anima": 100,
+    "moros": 0
+  },
   "attuning": {
     "temperature": 700,
     "lock": 520,

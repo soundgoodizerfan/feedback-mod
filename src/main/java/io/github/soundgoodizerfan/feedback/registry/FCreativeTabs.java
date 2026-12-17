@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.registry;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableGauge;
@@ -420,7 +422,7 @@ public class FCreativeTabs {
                 }
         });
         // One of each relic part: a part that is its own thing, in no stock form, so no per-material loop above reaches it.
-        io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().forEach((id, m) -> m.relic().ifPresent(relic ->
+        io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().forEach((id, m) -> m.get(MaterialFacets.RELIC).ifPresent(relic ->
                 FModular.PARTS.stream().filter(p -> p.getId().getPath().equals(relic.form())).findFirst()
                         .ifPresent(item -> out.accept(madeOf(item, id, "ingot")))));
         // One saw head per material hard enough to be one, then a plasma head for those that carry current.
@@ -429,7 +431,7 @@ public class FCreativeTabs {
                 out.accept(madeOf(FItems.SAW_HEAD, id, "ingot"));
         });
         forMaterials((id, m) -> {
-            if (isHard(m) && m.ampacity().isPresent())
+            if (isHard(m) && m.get(MaterialFacets.AMPACITY).isPresent())
                 out.accept(madeOf(FItems.PLASMA_HEAD, id, "ingot"));
         });
         // A waterjet nozzle per hard material (it carries no current, so any hard one).
@@ -458,7 +460,7 @@ public class FCreativeTabs {
         all(out, ELECTRICAL);
         // One cable per conductor: every material that states an ampacity; bare, coated per band, other gauges, a post.
         forMaterials((id, m) -> {
-            if (m.ampacity().isEmpty())
+            if (m.get(MaterialFacets.AMPACITY).isEmpty())
                 return;
             out.accept(CableItem.of(id, 1));
             for (VoltageBand band : VoltageBand.values())

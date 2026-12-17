@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.battery;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning;
@@ -513,7 +515,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         if (acid > 0f && electrolyte != null)
             return id.equals(electrolyte);
         io.github.soundgoodizerfan.feedback.process.Material m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(id);
-        return m != null && m.traits().contains(io.github.soundgoodizerfan.feedback.process.Material.Trait.ELECTROLYTE) && m.ph().isPresent() != sealed;
+        return m != null && m.traits().contains(io.github.soundgoodizerfan.feedback.process.Material.Trait.ELECTROLYTE) && m.get(MaterialFacets.PH).isPresent() != sealed;
     }
 
     /** Condition lost per second to the electrolyte eating the plates: its pH distance from neutral, the plates' shortfall in resistance, and a base biting a share of an acid. */
@@ -521,9 +523,9 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         if (acid <= 0f || electrolyte == null)
             return 0f;
         io.github.soundgoodizerfan.feedback.process.Material m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(electrolyte);
-        if (m == null || m.ph().isEmpty())
+        if (m == null || m.get(MaterialFacets.PH).isEmpty())
             return 0f;
-        float ph = m.ph().get();
+        float ph = m.get(MaterialFacets.PH).get();
         return io.github.soundgoodizerfan.feedback.core.hazard.Corrosion.wearPerSecond(plateResistance) * Math.abs(ph - 7f) / 7f
                 * (ph > 7f ? ElectricMachineTuning.BATTERY_BASE_BITE : 1f);
     }
