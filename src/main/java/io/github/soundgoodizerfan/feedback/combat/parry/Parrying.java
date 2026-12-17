@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.parry;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import java.util.Optional;
@@ -357,7 +358,7 @@ public final class Parrying {
     public static void freeParry(LivingEntity defender, DamageSource source, float amount) {
         io.github.soundgoodizerfan.feedback.combat.cast.CastFx.parry(defender, magic(source));
         Rearms.on(defender, Rearm.PARRY);
-        if (defender instanceof ServerPlayer p && Skills.unlocked(p, "riposte"))
+        if (defender instanceof ServerPlayer p && Skills.unlocked(p, SkillKey.RIPOSTE))
             RIPOSTE_UNTIL.put(p.getUUID(), p.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
         if (source.getEntity() instanceof LivingEntity living && source.getDirectEntity() == living) {
             ModularFigures held = ModularStacks.figures(living.getMainHandItem());
@@ -438,19 +439,19 @@ public final class Parrying {
         io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.parried(defender, source);
         Rearms.on(defender, Rearm.PARRY);
         io.github.soundgoodizerfan.feedback.combat.cast.Casts.parried(defender, source, amount);
-        if (Skills.unlocked(defender, "answer") && Rearms.ready(defender, "answer"))
+        if (Skills.unlocked(defender, SkillKey.ANSWER) && Rearms.ready(defender, "answer"))
             ANSWER_UNTIL.put(defender.getUUID(), defender.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
         // Slip: caught on the very last tick, the blow whiffs and the parrier steps through to behind the attacker.
-        if (late && direct == attacker && attacker instanceof LivingEntity foe && Skills.unlocked(defender, "slip")
+        if (late && direct == attacker && attacker instanceof LivingEntity foe && Skills.unlocked(defender, SkillKey.SLIP)
                 && Rearms.ready(defender, "slip") && stepBehind(defender, foe)) {
             Rearms.spend(defender, "slip");
             return;
         }
         float impact = amount * ParryTuning.WORK_PER_DAMAGE;
-        if (defender instanceof ServerPlayer p && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "riposte"))
+        if (defender instanceof ServerPlayer p && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.RIPOSTE))
             RIPOSTE_UNTIL.put(p.getUUID(), p.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
         // Roll With It: on the last tick the blow lands on the flat, and the excess goes into the attacker, not the weapon.
-        boolean flat = late && Skills.unlocked(defender, "roll_with_it") && Rearms.ready(defender, "roll_with_it");
+        boolean flat = late && Skills.unlocked(defender, SkillKey.ROLL_WITH_IT) && Rearms.ready(defender, "roll_with_it");
         float rating = ParryTuning.rating(stats.mass());
         if (attacker instanceof LivingEntity living) {
             ModularFigures held = ModularStacks.figures(living.getMainHandItem());
@@ -467,7 +468,7 @@ public final class Parrying {
                 }
                 // Throwback: with the off hand empty the stagger comes back doubled (the riposte window is the free counter).
                 if (stats.hand() == net.minecraft.world.InteractionHand.MAIN_HAND && defender.getOffhandItem().isEmpty()
-                        && Skills.unlocked(defender, "throwback") && Rearms.ready(defender, "throwback")) {
+                        && Skills.unlocked(defender, SkillKey.THROWBACK) && Rearms.ready(defender, "throwback")) {
                     ticks *= 2;
                     Rearms.spend(defender, "throwback");
                 }
@@ -490,7 +491,7 @@ public final class Parrying {
                     .fire(player, player.getEyePosition().add(player.getLookAngle()));
 
         // Return fire: turning an arrow or a thrown thing back is trained; a deflecting shield does it by its shape. A bullet is too fast for any weapon.
-        if (direct instanceof Projectile projectile && (stats.projectilesOnly() || Skills.unlocked(defender, "gun_fu_return_fire"))) {
+        if (direct instanceof Projectile projectile && (stats.projectilesOnly() || Skills.unlocked(defender, SkillKey.GUN_FU_RETURN_FIRE))) {
             turn(defender, projectile, Math.max(0.5f, (float) projectile.getDeltaMovement().length()) * stats.redirect());
         }
     }

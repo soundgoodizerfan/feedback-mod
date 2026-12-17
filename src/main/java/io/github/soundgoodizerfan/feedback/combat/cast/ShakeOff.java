@@ -3,6 +3,7 @@
 
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
@@ -38,7 +39,7 @@ final class ShakeOff {
     }
 
     static boolean act(ServerPlayer p) {
-        if (!(Skills.unlocked(p, "break_free") && freeOf(p, p))) {
+        if (!(Skills.unlocked(p, SkillKey.BREAK_FREE) && freeOf(p, p))) {
             if (!shake(p))
                 return false;
         }

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -26,7 +27,7 @@ public final class PinDown {
 
     /** A round of {@code shooter} flew {@code from} to {@code to}: anything it passed close to is pinned if Pin Down is up. Called by the shot's step. */
     public static void flyby(ServerLevel level, LivingEntity shooter, Vec3 from, Vec3 to) {
-        if (!Skills.unlocked(shooter, "pin_down"))
+        if (!Skills.unlocked(shooter, SkillKey.PIN_DOWN))
             return;
         double near = 1.8;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(from, to).inflate(near),

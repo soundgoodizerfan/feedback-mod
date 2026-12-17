@@ -251,11 +251,11 @@ public final class Weakness {
             words.add("staggered");
             sum += 0.3f;
         }
-        if (Skills.unlocked(p, "tell") && recovering(t)) {
+        if (Skills.unlocked(p, SkillKey.TELL) && recovering(t)) {
             words.add("just swung");
             sum += 0.3f;
         }
-        if (Skills.unlocked(p, "culling") && t.getHealth() < t.getMaxHealth() * WOUNDED) {
+        if (Skills.unlocked(p, SkillKey.CULLING) && t.getHealth() < t.getMaxHealth() * WOUNDED) {
             words.add("nearly dead");
             sum += 0.2f;
         }
@@ -293,7 +293,7 @@ public final class Weakness {
     // --- casts -----------------------------------------------------------------------------------
 
     private static void read(ServerPlayer p, LivingEntity t) {
-        int ticks = READ_TICKS * (Skills.unlocked(p, "pattern") && known(p, t) >= KNOWN_KILLS ? 2 : 1);
+        int ticks = READ_TICKS * (Skills.unlocked(p, SkillKey.PATTERN) && known(p, t) >= KNOWN_KILLS ? 2 : 1);
         READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + ticks);
     }
 
@@ -304,7 +304,7 @@ public final class Weakness {
             return false;
         read(p, t);
         io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/size_up");
-        if (Skills.unlocked(p, "herd_read"))
+        if (Skills.unlocked(p, SkillKey.HERD_READ))
             for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, t.getBoundingBox().inflate(HERD), e -> e != p && e != t && e.isAlive() && e.getType() == t.getType()))
                 read(p, e);
         push(p);
@@ -319,9 +319,9 @@ public final class Weakness {
     /** The openings of {@code t} for {@code p} as the bit set {@code SizeUpPayload} carries. */
     private static int maskOf(ServerPlayer p, LivingEntity t) {
         List<String> words = openings(p, t, new float[1]);
-        if (t instanceof Player other && Skills.unlocked(p, "read_the_room"))
+        if (t instanceof Player other && Skills.unlocked(p, SkillKey.READ_THE_ROOM))
             words.addAll(gunWords(other));
-        if (Skills.unlocked(p, "right_tool"))
+        if (Skills.unlocked(p, SkillKey.RIGHT_TOOL))
             for (DamageClass.Kind k : weaknesses(t))
                 words.add("weak to " + k.name().toLowerCase(java.util.Locale.ROOT));
         int mask = 0;
@@ -351,7 +351,7 @@ public final class Weakness {
             int flags = armed != null && armed > now ? 1 : 0;
             if (spot != null && spot[0].equals(t.getUUID()) && (Long) spot[2] > now)
                 flags |= ((Integer) spot[3] + 1) << 1;
-            boolean known = Skills.unlocked(p, "pattern") && known(p, t) >= KNOWN_KILLS;
+            boolean known = Skills.unlocked(p, SkillKey.PATTERN) && known(p, t) >= KNOWN_KILLS;
             if (known)
                 flags |= 16;
             out.add(new io.github.soundgoodizerfan.feedback.net.SizeUpPayload.Entry(t.getId(), (int) Math.max(0, mine.get(t.getUUID()) - now),
@@ -435,9 +435,9 @@ public final class Weakness {
             for (var e : READ.entrySet()) {
                 Long until = e.getValue().get(t.getUUID());
                 var who = t.level().getServer() == null ? null : t.level().getServer().getPlayerList().getPlayer(e.getKey());
-                if (until != null && until > t.level().getGameTime() && who != null && Skills.unlocked(who, "conductor")
+                if (until != null && until > t.level().getGameTime() && who != null && Skills.unlocked(who, SkillKey.CONDUCTOR)
                         && (t.isInWaterOrRain() || t.getArmorValue() >= HEAVY_ARMOUR)) {
-                    event.setAmount(event.getAmount() * (1 + CONDUCT + (Skills.unlocked(who, "right_tool") && t.isInWaterOrRain() ? RIGHT_TOOL : 0f)));
+                    event.setAmount(event.getAmount() * (1 + CONDUCT + (Skills.unlocked(who, SkillKey.RIGHT_TOOL) && t.isInWaterOrRain() ? RIGHT_TOOL : 0f)));
                     break;
                 }
             }
@@ -452,34 +452,34 @@ public final class Weakness {
         boolean read = reading(p, t);
         long now = p.level().getGameTime();
         if (read) {
-            if (Skills.unlocked(p, "hardness_gap")) {
+            if (Skills.unlocked(p, SkillKey.HARDNESS_GAP)) {
                 mult += gap(p, t);
                 if (gap(p, t) > 0f)
                     io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/right_tool");
             }
             float[] share = new float[1];
             List<String> words = openings(p, t, share);
-            if (Skills.unlocked(p, "opening"))
+            if (Skills.unlocked(p, SkillKey.OPENING))
                 mult += share[0];
             Object[] spot = SPOT.get(p.getUUID());
-            if (spot != null && spot[0].equals(t.getUUID()) && (Long) spot[2] > now && Skills.unlocked(p, "soft_spot")) {
+            if (spot != null && spot[0].equals(t.getUUID()) && (Long) spot[2] > now && Skills.unlocked(p, SkillKey.SOFT_SPOT)) {
                 mult += (Float) spot[1];
                 SPOT.remove(p.getUUID());
                 // Thread the gap: a precise weapon's soft spot blow also staggers, longer the more precise it is.
                 float precision = io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.meleeOf(p).precision();
-                if (Skills.unlocked(p, "thread_the_gap") && precision >= Tipping.MIN_PRECISION)
+                if (Skills.unlocked(p, SkillKey.THREAD_THE_GAP) && precision >= Tipping.MIN_PRECISION)
                     CombatTicker.stagger(t, Math.round(THREAD_TICKS * precision), ParryTuning.STAGGER_SLOW);
                 io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/soft_spot");
             }
             Long armed = ARMED.get(p.getUUID());
-            if (armed != null && armed > now && Skills.unlocked(p, "exploit")) {
-                mult += EXPLOIT + (Skills.unlocked(p, "opening") ? share[0] : 0f);
+            if (armed != null && armed > now && Skills.unlocked(p, SkillKey.EXPLOIT)) {
+                mult += EXPLOIT + (Skills.unlocked(p, SkillKey.OPENING) ? share[0] : 0f);
                 ARMED.remove(p.getUUID());
                 io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/exploit");
                 READ.getOrDefault(p.getUUID(), Map.of()).remove(t.getUUID());
                 p.serverLevel().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 18, 0.3, 0.4, 0.3, 0.5);
             }
-            if (Skills.unlocked(p, "right_tool")) {
+            if (Skills.unlocked(p, SkillKey.RIGHT_TOOL)) {
                 DamageClass.Kind kind = DamageClass.of(event.getSource(), p);
                 if (kind != null && weaknesses(t).contains(kind)) {
                     mult += RIGHT_TOOL;
@@ -487,7 +487,7 @@ public final class Weakness {
                     p.serverLevel().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 6, 0.25, 0.3, 0.25, 0.3);
                 }
             }
-            if (Skills.unlocked(p, "edge") && edge(t, p)) {
+            if (Skills.unlocked(p, SkillKey.EDGE) && edge(t, p)) {
                 mult += EDGE;
                 Vec3 away = t.position().subtract(p.position()).multiply(1, 0, 1);
                 if (away.lengthSqr() > 1.0E-4) {
@@ -495,7 +495,7 @@ public final class Weakness {
                     t.hurtMarked = true;
                 }
             }
-            if (Skills.unlocked(p, "quench") && t.isInWaterOrRain()) {
+            if (Skills.unlocked(p, SkillKey.QUENCH) && t.isInWaterOrRain()) {
                 ItemStack held = p.getMainHandItem();
                 float temp = ItemHeat.felt(held, p.level()).value() - ThermalTuning.WARM_TU.value();
                 if (temp > 0f) {
@@ -505,7 +505,7 @@ public final class Weakness {
                     p.serverLevel().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.8f, 1.2f);
                 }
             }
-            if (Skills.unlocked(p, "pressure_point") && (words.contains("staggered") || words.contains("just swung"))) {
+            if (Skills.unlocked(p, SkillKey.PRESSURE_POINT) && (words.contains("staggered") || words.contains("just swung"))) {
                 float mass = BodyMass.of(t) + BodyMass.worn(t);
                 int ticks = ParryTuning.staggerTicks(new Work(event.getAmount() * mult * PRESSURE_JOULES_PER_DAMAGE), mass);
                 if (ticks > 0) {
@@ -514,7 +514,7 @@ public final class Weakness {
                 }
             }
         }
-        if (Skills.unlocked(p, "case_file"))
+        if (Skills.unlocked(p, SkillKey.CASE_FILE))
             mult += Math.min(FILE_CAP, known(p, t) * FILE_PER_KILL);
         if (mult > 1f) {
             event.setAmount(event.getAmount() * mult);
@@ -525,7 +525,7 @@ public final class Weakness {
 
     @SubscribeEvent
     static void onKill(LivingDeathEvent event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, "case_file"))
+        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, SkillKey.CASE_FILE))
             return;
         CompoundTag file = p.getPersistentData().getCompound("feedback_case_file");
         String type = event.getEntity().getType().builtInRegistryHolder().key().location().toString();

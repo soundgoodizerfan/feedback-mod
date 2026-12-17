@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure;
@@ -113,7 +114,7 @@ final class Pace {
         long now = p.level().getGameTime();
         if ((now + p.getId()) % 20 == 0) { // the skill lookups walk every tree: twice a second is plenty
             s.light = Skills.modifier(p, Figure.LIGHT_FOOT);
-            s.runner = Skills.unlocked(p, "running_start");
+            s.runner = Skills.unlocked(p, SkillKey.RUNNING_START);
         }
         float lightGain = s.light > 0f ? s.light * slow(p, s) : 0f;
         // Spurred heels give a practised runner a kick off the mark.

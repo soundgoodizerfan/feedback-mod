@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
@@ -59,7 +60,7 @@ final class WallRun {
         if (p.isPassenger() || !p.isSprinting() && p.onGround() || !wallBeside(p) || along(p).equals(Vec3.ZERO))
             return false;
         // Clawhold: claws bite wood, dirt and leaves, and the run lasts twice as long on them.
-        int ticks = Skills.unlocked(p, "clawhold") && ModularGlove.claws(CombatGear.platedGlove(p)) && softWallBeside(p) ? 36 : 18;
+        int ticks = Skills.unlocked(p, SkillKey.CLAWHOLD) && ModularGlove.claws(CombatGear.platedGlove(p)) && softWallBeside(p) ? 36 : 18;
         RUNS.put(p.getUUID(), new long[]{p.level().getGameTime() + ticks, 0});
         Vec3 d = along(p);
         p.setDeltaMovement(d.x * 0.6, 0.3, d.z * 0.6);

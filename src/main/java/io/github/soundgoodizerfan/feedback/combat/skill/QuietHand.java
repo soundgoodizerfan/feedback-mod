@@ -44,7 +44,7 @@ public final class QuietHand {
     }
 
     /** Per player: the game tick of a blow that is meant to kill an unaware creature quietly (Hush the kill). */
-    private static final java.util.Map<java.util.UUID, Long> HUSHED_BLOW = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> HUSHED_BLOW = io.github.soundgoodizerfan.feedback.core.Transient.create(40);
 
     /** Stealth share a weapon needs for Hush the kill, the hush a dull edge gives a blow, and the hardness under which an edge is dull ([OPEN]). */
     static final float HUSH_KILL_STEALTH = 0.5f, DULL_HUSH = 0.2f, DULL_HARDNESS = 2.5f;
@@ -55,7 +55,7 @@ public final class QuietHand {
             return 0f;
         if (HUSHED_BLOW.getOrDefault(player.getUUID(), -1L) == player.level().getGameTime())
             return 1f;
-        if (Skills.unlocked(player, "dull_edge")) {
+        if (Skills.unlocked(player, SkillKey.DULL_EDGE)) {
             var f = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(player.getMainHandItem());
             if (f != null && f.get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.HARDNESS) < DULL_HARDNESS)
                 return DULL_HUSH;
@@ -67,7 +67,7 @@ public final class QuietHand {
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void onBlow(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p
-                || !Skills.unlocked(p, "hush_the_kill"))
+                || !Skills.unlocked(p, SkillKey.HUSH_THE_KILL))
             return;
         var target = event.getEntity();
         if (event.getAmount() >= target.getHealth() && Weakness.unaware(target)

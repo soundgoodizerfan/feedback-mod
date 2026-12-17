@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
@@ -62,15 +63,15 @@ public final class MeleeStances {
         ItemStack weapon = player.getMainHandItem();
         var figures = ModularStacks.figures(weapon);
 
-        if (dist >= reach * MeleeTuning.FAR_FRACTION && Skills.unlocked(player, "far_end")) {
+        if (dist >= reach * MeleeTuning.FAR_FRACTION && Skills.unlocked(player, SkillKey.FAR_END)) {
             float balance = figures == null ? 0.5f : Mth.clamp(figures.get(Fig.BALANCE), 0f, 1f);
             event.setAmount(event.getAmount() * (1 + MeleeTuning.FAR_BONUS * (0.5f + balance)));
-        } else if (dist <= reach * MeleeTuning.CLOSE_FRACTION && Skills.unlocked(player, "close_work")) {
+        } else if (dist <= reach * MeleeTuning.CLOSE_FRACTION && Skills.unlocked(player, SkillKey.CLOSE_WORK)) {
             // Vanilla resets the swing clock after the blow is dealt, so the shave goes in once that is done.
             player.getServer().execute(() -> player.attackStrengthTicker += MeleeTuning.CLOSE_SHAVE);
         }
 
-        if (Skills.unlocked(player, "pry_open") && Rearms.ready(player, "pry_open")
+        if (Skills.unlocked(player, SkillKey.PRY_OPEN) && Rearms.ready(player, "pry_open")
                 && (target.isBlocking() || CombatState.of(target).phase() == CombatPhase.STAGGER)) {
             float soft = figures(target) == null ? 1f
                     : Mth.clamp(ModularTuning.IRON_CLASS_HARDNESS / Math.max(0.1f, figures(target).get(Fig.HARDNESS)), 0.5f, 2f);
@@ -90,7 +91,7 @@ public final class MeleeStances {
     private record Held(ItemStack stack, String family) {
     }
 
-    private static final java.util.Map<java.util.UUID, Held> HELD = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Held> HELD = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /**
      * Draw Switch: swapping to a weapon of a different baked family or way of striking gives the swing back at once, where vanilla
@@ -104,7 +105,7 @@ public final class MeleeStances {
         Held prev = HELD.get(p.getUUID());
         if (prev != null && !ItemStack.matches(prev.stack(), now)) {
             String fam = kind(now);
-            if (fam != null && prev.family() != null && !fam.equals(prev.family()) && Skills.unlocked(p, "draw_switch")
+            if (fam != null && prev.family() != null && !fam.equals(prev.family()) && Skills.unlocked(p, SkillKey.DRAW_SWITCH)
                     && Rearms.ready(p, "draw_switch")) {
                 p.attackStrengthTicker = (int) Math.ceil(p.getCurrentItemAttackStrengthDelay());
                 Rearms.spend(p, "draw_switch");

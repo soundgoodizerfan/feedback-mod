@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -70,7 +71,7 @@ public final class CoinShot {
     /** Whether a flip now would be the second press of a Second Mark pair: one coin up, the skill owned. */
     public static boolean followUp(ServerPlayer p) {
         List<Coin> up = COINS.get(p.getUUID());
-        return up != null && up.size() == 1 && Skills.unlocked(p, "second_mark");
+        return up != null && up.size() == 1 && Skills.unlocked(p, SkillKey.SECOND_MARK);
     }
 
     /**
@@ -122,7 +123,7 @@ public final class CoinShot {
      */
     public static boolean flip(ServerPlayer p) {
         List<Coin> up = COINS.computeIfAbsent(p.getUUID(), k -> new ArrayList<>());
-        boolean ok = !p.isSpectator() && Skills.unlocked(p, "coin_flip") && (up.isEmpty() || followUp(p));
+        boolean ok = !p.isSpectator() && Skills.unlocked(p, SkillKey.COIN_FLIP) && (up.isEmpty() || followUp(p));
         var materials = MaterialTable.get().materials();
         for (int i = 0; ok && i < p.getInventory().getContainerSize(); i++) {
             ItemStack stack = p.getInventory().getItem(i);
@@ -261,7 +262,7 @@ public final class CoinShot {
             if (to.lengthSqr() > 1e-4 && clear(level, point, o.at(now)))
                 return to.normalize();
         }
-        double range = GunFuTuning.COIN_RANGE_BLOCKS * (Skills.unlocked(shooter, "round_the_corner") ? 3 : 1);
+        double range = GunFuTuning.COIN_RANGE_BLOCKS * (Skills.unlocked(shooter, SkillKey.ROUND_THE_CORNER) ? 3 : 1);
         List<LivingEntity> found = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class,
                 new net.minecraft.world.phys.AABB(point, point).inflate(range),
                 e -> e != shooter && e.isAlive() && !e.isSpectator() && !shooter.isAlliedTo(e)));

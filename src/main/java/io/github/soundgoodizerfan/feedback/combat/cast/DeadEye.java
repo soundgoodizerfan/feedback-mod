@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -35,6 +36,6 @@ public final class DeadEye {
         if (until != null && p.level().getGameTime() <= until)
             return true;
         // Innate: a shot taken crouched and still is exact.
-        return Skills.unlocked(p, "dead_eye") && p.isShiftKeyDown() && p.getDeltaMovement().horizontalDistanceSqr() < 1e-3;
+        return Skills.unlocked(p, SkillKey.DEAD_EYE) && p.isShiftKeyDown() && p.getDeltaMovement().horizontalDistanceSqr() < 1e-3;
     }
 }

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.grab;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
@@ -35,7 +36,7 @@ public final class Throwing {
      * @return whether the throw happened
      */
     public static boolean attempt(LivingEntity thrower, LivingEntity target) {
-        if (!(thrower instanceof ServerPlayer p) || !Skills.unlocked(p, "throw") || !Rearms.ready(p, "throw")
+        if (!(thrower instanceof ServerPlayer p) || !Skills.unlocked(p, SkillKey.THROW) || !Rearms.ready(p, "throw")
                 || CombatState.of(target).phase() != CombatPhase.STAGGER)
             return false;
         Vec3 dir = p.getLookAngle().multiply(1, 0, 1);
@@ -44,7 +45,7 @@ public final class Throwing {
                 GrabTuning.THROW_MIN, GrabTuning.THROW_MAX);
         target.setDeltaMovement(dir.x * speed, GrabTuning.THROW_UP, dir.z * speed);
         target.hurtMarked = true;
-        if (Skills.unlocked(p, "bowling"))
+        if (Skills.unlocked(p, SkillKey.BOWLING))
             io.github.soundgoodizerfan.feedback.combat.cast.Bowling.launch(p, target);
         CombatState s = CombatState.of(p);
         CombatState.set(p, new CombatState(CombatPhase.PARRY_RECOVERY, GrabTuning.THROW_RECOVERY, 0, s.iFrames()));

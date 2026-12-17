@@ -38,7 +38,7 @@ public final class Concealment {
             askedTick = now;
             askedPlayer = p.getUUID();
             double hide = 1.0;
-            if (Skills.unlocked(p, "concealed_carry") && !ItemHeat.isHot(held, p.level())) {
+            if (Skills.unlocked(p, SkillKey.CONCEALED_CARRY) && !ItemHeat.isHot(held, p.level())) {
                 float stealth = WeaponProfile.of(held).stealth();
                 if (stealth >= MIN_STEALTH)
                     hide = 1.0 - MAX_HIDE * stealth;

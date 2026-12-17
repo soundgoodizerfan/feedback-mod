@@ -3,6 +3,7 @@
 
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -63,7 +64,7 @@ final class BloodUp {
         if (event.getEntity() instanceof ServerPlayer hurt)
             RUNS.remove(hurt.getUUID()); // a run is clean or it is nothing
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p
-                || !event.getSource().is(DamageTypes.PLAYER_ATTACK) || !Skills.unlocked(p, "blood_up"))
+                || !event.getSource().is(DamageTypes.PLAYER_ATTACK) || !Skills.unlocked(p, SkillKey.BLOOD_UP))
             return;
         long now = p.level().getGameTime();
         Run r = RUNS.get(p.getUUID());
@@ -82,7 +83,7 @@ final class BloodUp {
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, "breather"))
+        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, SkillKey.BREATHER))
             return;
         ModularFigures f = ModularStacks.figures(p.getMainHandItem());
         if (f == null || f.mass().value() <= 0f)
