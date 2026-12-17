@@ -343,135 +343,26 @@ final class GunDraw {
         float[] sz = seatZ(v), ry = recvY(v);
         float z0 = sz[0], z1 = sz[1], zc = (z0 + z1) / 2f, span = z1 - z0;
         float wy0 = ry[0] + 0.25f, wy1 = ry[1] - 0.25f, yc = (wy0 + wy1) / 2f, hh = (wy1 - wy0) / 2f;
-        switch (v.variant("s")) {
-            case "flywheel" -> {
-                // A disc standing in a slot cut through the receiver's top, turning along the bore, its upper arc clear of the frame.
-                m.part(v, "s");
-                float r = Math.min(1.75f, span / 2f - 0.125f), cy = ry[1] + r * 0.4f;
-                m.push();
-                m.turnY(90f, 0, zc);
-                m.rod(0, cy, r, zc - 0.25f, zc + 0.25f, Tile.BRUSHED);
-                m.rod(0, cy, 0.375f, zc - 0.375f, zc + 0.375f, Tile.METAL);
-                m.push();
-                m.turnZ(pulse.angle(), 0, cy);
-                for (int i = 0; i < 4; i++) {
-                    float a = (float) Math.toRadians(90 * i);
-                    float lx = (r - 0.5f) * (float) Math.cos(a), ly = cy + (r - 0.5f) * (float) Math.sin(a);
-                    m.colour(0xFFE0E0E8);
-                    m.glow(lx - 0.25f, ly - 0.25f, zc + 0.25f, lx + 0.25f, ly + 0.25f, zc + 0.3125f, Tile.LAMP);
-                    m.glow(lx - 0.25f, ly - 0.25f, zc - 0.3125f, lx + 0.25f, ly + 0.25f, zc - 0.25f, Tile.LAMP);
-                }
-                m.pop();
-                m.pop();
-            }
-            case "flux_cycler" -> {
-                // Two tubes leave the receiver's right side, hang down like wires, run forward and plug into the bare barrel.
-                m.part(v, "s");
-                float r = v.r(), out = Math.max(hw, r) + 0.5f, ymid = (ry[0] + ry[1]) / 2f;
-                float bare = v.type() == GunLayout.Type.HANDGUN ? -3.5f : -exposed(v);
-                for (int i = 0; i < 2; i++) {
-                    float zA = z0 + 0.5f + i, zB = Math.max(bare - 0.5f - 0.75f * i, front(v) + 0.5f), yL = -r - 0.75f - 0.5f * i;
-                    float t = 0.125f;
-                    m.box(hw - 0.0625f, ymid - t, zA - t, out + t, ymid + t, zA + t, Tile.KNURL);
-                    m.box(out - t, yL - t, zA - t, out + t, ymid + t, zA + t, Tile.METAL);
-                    m.box(out - t, yL - t, zB - t, out + t, yL + t, zA + t, Tile.METAL);
-                    m.box(out - t, yL - t, zB - t, out + t, t, zB + t, Tile.METAL);
-                    m.box(r - 0.0625f, -t, zB - t, out + t, t, zB + t, Tile.KNURL);
-                }
-            }
-            case "thermopile" -> {
-                // Two legs of different metal in the receiver's window, banded where they join.
-                m.part(v, "s");
-                float rr = Math.min(0.4f, hh / 2f - 0.0625f);
-                m.rod(0, yc + hh / 2f, rr, z0, z1, Tile.METAL);
-                m.rod(0, yc - hh / 2f, rr, z0, z1, Tile.BRUSHED);
-                m.rings(0, yc, hh / 2f + rr, z0 + 0.5f, z1 - 0.5f, 3, 0.25f, Tile.RIBBED);
-            }
-            case "core_breech" -> {
-                // Two heat cores stacked in the receiver's window, ringed; cool they carry a lamp strip, hot they glow red end to end.
-                m.part(v, "s");
-                float r = Math.min(0.34f, hh / 2f - 0.04f);
-                for (int i = 0; i < 2; i++) {
-                    float y = yc + (i == 0 ? 1 : -1) * (r + 0.04f);
-                    if (pulse.hot())
-                        m.colour(0xFFFF4A20).glow(-r, y - r, z0, r, y + r, z1, Tile.LAMP);
-                    else {
-                        m.rod(0, y, r, z0, z1, Tile.METAL);
-                        m.colour(pulse.lit() >= 1f ? chargeColour(pulse, 0xFFFFA040) : 0xFF202428).glow(-0.125f, y + r - 0.0625f, z0 + 0.25f, 0.125f, y + r + 0.0625f, z1 - 0.25f, Tile.LAMP);
-                    }
-                    m.rings(0, y, r + 0.0625f, z0 + 0.5f, z1 - 0.5f, 2, 0.25f, Tile.BRUSHED);
-                }
-            }
-            case "capacitor_bank" -> {
-                // A rod in the receiver's long window, ringed, with a strip of six charge lamps below it.
-                m.part(v, "s");
-                float rr = Math.min(hh - 0.375f, 0.625f), yr = wy1 - rr - 0.0625f;
-                m.rod(0, yr, rr, z0, z1, Tile.METAL);
-                m.rings(0, yr, rr + 0.0625f, z0 + 0.5f, z1 - 0.5f, 3, 0.25f, Tile.BRUSHED);
-                float step = (span - 1f) / 6f;
-                for (int i = 0; i < 6; i++) {
-                    float z = z0 + 0.5f + i * step;
-                    if (i < Math.round(pulse.lit()))
-                        m.colour(chargeColour(pulse, 0xFF40C8FF)).glow(-0.125f, wy0 + 0.0625f, z, 0.125f, wy0 + 0.3125f, z + step - 0.125f, Tile.LAMP);
-                    else
-                        m.colour(0xFF202428).box(-0.125f, wy0 + 0.0625f, z, 0.125f, wy0 + 0.3125f, z + step - 0.125f, Tile.LAMP);
-                }
-            }
-            case "burst_bank" -> {
-                // Three tubes through the receiver, their ends showing flush on both sides; the charge in six lamps along the top.
-                float yt = ry[1] - 0.625f, rt = 0.3125f, pitch = span / 3f;
-                for (int i = 0; i < 3; i++) {
-                    float zt = z0 + pitch * (i + 0.5f);
-                    m.part(v, "s");
-                    m.push();
-                    m.turnY(90f, 0, zt);
-                    m.rod(0, yt, rt, zt - hw - 0.0625f, zt + hw + 0.0625f, Tile.METAL);
-                    m.pop();
-                    m.colour(0xFF202428);
-                    m.box(hw + 0.0625f, yt - 0.1875f, zt - 0.1875f, hw + 0.09375f, yt + 0.1875f, zt + 0.1875f, Tile.BORE);
-                    m.box(-hw - 0.09375f, yt - 0.1875f, zt - 0.1875f, -hw - 0.0625f, yt + 0.1875f, zt + 0.1875f, Tile.BORE);
-                }
-                float top = v.type() == GunLayout.Type.HANDGUN ? 1.25f : v.top(), step = (span - 1f) / 6f;
-                for (int i = 0; i < 6; i++) {
-                    float z = z0 + 0.5f + i * step;
-                    if (i < Math.round(pulse.lit()))
-                        m.colour(chargeColour(pulse, 0xFF40C8FF)).glow(-0.125f, top, z, 0.125f, top + 0.0625f, z + step - 0.125f, Tile.LAMP);
-                    else
-                        m.colour(0xFF202428).box(-0.125f, top, z, 0.125f, top + 0.0625f, z + step - 0.125f, Tile.LAMP);
-                }
-            }
-            case "recoil_dynamo" -> {
-                // A coil of rings on its rod, in the receiver's long window.
-                m.part(v, "s");
-                float rr = Math.min(hh * 0.4f, 0.5f);
-                m.rod(0, yc, rr, z0, z1, Tile.METAL);
-                m.rings(0, yc, rr + 0.125f, z0 + 0.25f, z1 - 0.25f, Math.max(4, (int) (span / 0.75f)), 0.25f, Tile.COIL);
-            }
-            default -> {
-                // Cylinder: a drum of six chambers in the receiver's window, turned about a sideways axis, the charged ones lit on both faces.
-                m.part(v, "s");
-                float r = Math.min(hh - 0.125f, span / 2f - 0.125f), half = hw - 0.125f, ring = r * 0.6f, l = 0.1875f;
-                m.push();
-                m.turnY(90f, 0, zc);
-                m.rod(0, yc, r, zc - half, zc + half, Tile.BRUSHED);
-                m.push();
-                m.turnZ(pulse.angle(), 0, yc);
-                for (int i = 0; i < 6; i++) {
-                    float a = (float) Math.toRadians(60 * i);
-                    float lx = ring * (float) Math.cos(a), ly = yc + ring * (float) Math.sin(a);
-                    boolean on = i < Math.round(pulse.lit());
-                    for (int side = -1; side <= 1; side += 2) {
-                        float za = side > 0 ? zc + half : zc - half - 0.0625f;
-                        if (on)
-                            m.colour(chargeColour(pulse, 0xFF40FF60)).glow(lx - l, ly - l, za, lx + l, ly + l, za + 0.0625f, Tile.LAMP);
-                        else
-                            m.colour(0xFF202428).box(lx - l, ly - l, za, lx + l, ly + l, za + 0.0625f, Tile.LAMP);
-                    }
-                }
-                m.pop();
-                m.pop();
-            }
-        }
+        java.util.Map<String, Float> env = new java.util.HashMap<>();
+        env.put("hw", hw);
+        env.put("z0", z0);
+        env.put("z1", z1);
+        env.put("zc", zc);
+        env.put("span", span);
+        env.put("ry0", ry[0]);
+        env.put("ry1", ry[1]);
+        env.put("wy0", wy0);
+        env.put("wy1", wy1);
+        env.put("yc", yc);
+        env.put("hh", hh);
+        env.put("gunr", v.r());
+        env.put("bare", v.type() == GunLayout.Type.HANDGUN ? -3.5f : -exposed(v));
+        env.put("front", front(v));
+        env.put("angle", pulse.angle());
+        env.put("lit", pulse.lit());
+        env.put("hot", pulse.hot() ? 1f : 0f);
+        env.put("top", v.type() == GunLayout.Type.HANDGUN ? 1.25f : v.top());
+        GunSpec.draw(m, v, v.variant("s"), "cylinder", env);
     }
 
     /** The colour of a seat's lit lamps: its own, or the hold or pump charge's state when one is fitted ({@link ChargeColour}). */
