@@ -113,7 +113,7 @@ public class FVehicles {
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.vehicle.micro.VoxelCaseItem> VOXEL_CASE = ITEMS.register("voxel_case",
             () -> new io.github.soundgoodizerfan.feedback.vehicle.micro.VoxelCaseItem(new Item.Properties()));
 
-    // --- Engines (spec section 6, a modular build at the Tool Table) ----------------------------------------------
+    // --- Engines (spec section 6, a modular build at the Engineering Table) ----------------------------------------------
 
     /** What an engine's parts bake to, on an Engine. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<EngineDesign>> ENGINE_DESIGN =
@@ -222,7 +222,7 @@ public class FVehicles {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.vehicle.air.BallastTankBlockEntity>> BALLAST_TANK_ENTITY =
             BLOCK_ENTITIES.register("ballast_tank", () -> BlockEntityType.Builder.of(io.github.soundgoodizerfan.feedback.vehicle.air.BallastTankBlockEntity::new, BALLAST_TANK.get()).build(null));
 
-    // --- Transmissions (spec section 6, a modular build at the Tool Table) -----------------------
+    // --- Transmissions (spec section 6, a modular build at the Engineering Table) -----------------------
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.vehicle.transmission.TransmissionDesign>> TRANSMISSION_DESIGN =
             COMPONENTS.register("transmission_design", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.vehicle.transmission.TransmissionDesign>builder()

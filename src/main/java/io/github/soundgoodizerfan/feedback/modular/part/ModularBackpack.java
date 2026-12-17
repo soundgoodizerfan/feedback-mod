@@ -53,7 +53,7 @@ import top.theillusivec4.curios.api.event.CurioChangeEvent;
 
 /**
  * A pack worn in the Curios {@code back} slot. The shell's shape fixes the slots, the strap's strength fixes the carry rating, and the
- * contents sit in the vanilla container component on the stack. Fittings added at the Tool Table take mounting points (the shell's, plus
+ * contents sit in the vanilla container component on the stack. Fittings added at the Engineering Table take mounting points (the shell's, plus
  * the frame's): a frame, a padded panel and a hip belt raise the carry rating; a holster, bottle loops, a bedroll lashing and a bandolier add
  * a row of typed slots under the fixed ones (see {@link PackMenu}); a crafting pad opens the 3x3 grid on firm ground. Mass is the pack plus
  * what it holds (nothing else the wearer carries); over the rating the wearer is slowed and cannot sprint, the strap wears while it stays

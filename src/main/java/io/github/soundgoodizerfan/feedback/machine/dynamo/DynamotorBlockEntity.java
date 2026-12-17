@@ -49,12 +49,12 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The motor and the dynamo as one placed machine (roadmap E5), built at the Tool Table from a frame, a winding, a core and a
+ * The motor and the dynamo as one placed machine (roadmap E5), built at the Engineering Table from a frame, a winding, a core and a
  * housing ({@code ModularBake#machine}); the figures are copied into the block at build and ride the item and the block alike
  * ({@link FDataComponents#DYNAMOTOR}).
  *
  * <h2>A band set by the winding, Eu from the shaft</h2>
- * The winding picks the band the machine puts on a line and the speed it is built for (a discrete choice made at the Tool Table).
+ * The winding picks the band the machine puts on a line and the speed it is built for (a discrete choice made at the Engineering Table).
  * As a generator it offers that band whenever the shaft turns, and the Eu a tick it can give is the shaft's power: its torque
  * ceiling times its RPM times {@link ElectricTuning#EU_PER_SU_RPM}, so a slow shaft offers fewer packets a tick and never a smaller
  * packet. What the line draws loads the shaft the other way, {@code Eu/t / (EU_PER_SU_RPM x RPM)} Su: a dynamo that is not drawn from
@@ -88,7 +88,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, Weldable, io.github.soundgoodizerfan.feedback.core.hazard.Corrodible {
 
-    // Figures baked at the Tool Table; the defaults are the smallest, coarsest machine, for a block placed with none.
+    // Figures baked at the Engineering Table; the defaults are the smallest, coarsest machine, for a block placed with none.
     private float frameSu = FTuning.FRAME_SU_SMALL;
     private float ratedRpm = ModularTuning.WINDING_RATED_RPM[0];
     private float ratedAmps = Math.min(FTuning.FRAME_SU_SMALL / suPerAmp(ModularTuning.WINDING_BAND[0], ModularTuning.WINDING_RATED_RPM[0]), FTuning.WINDING_AMPS_PER_AMPACITY);

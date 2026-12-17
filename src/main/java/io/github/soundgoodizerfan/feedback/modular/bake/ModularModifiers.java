@@ -43,7 +43,7 @@ import org.jetbrains.annotations.Nullable;
  * source, as one list (spec 5.4): the <b>adjectives</b> the figures earn (head-heavy, keen,
  * brittle), the <b>trait</b> the main part's variant or the type names (the katana's dash,
  * the spear's charge) and the <b>shape</b> that part was made in (claymore, rapier). The tooltip,
- * its Shift glossary, the blueprint paper and the Tool Table's part hover all read this list, so a
+ * its Shift glossary, the blueprint paper and the Engineering Table's part hover all read this list, so a
  * new modifier is one entry here and a lang key, not a change in four places.
  *
  * <p>Names are {@code modular.feedback.modifier.<kind>.<id>}; the gloss of an adjective is
@@ -220,7 +220,7 @@ public final class ModularModifiers {
     }
 
     /**
-     * What a Tool Table option gives: for a standard part, the trait of the first type that uses
+     * What an Engineering Table option gives: for a standard part, the trait of the first type that uses
      * the part (the spear head shows the charge); for a variant, as {@link #forVariant}.
      */
     public static List<Modifier> forPart(PartBenchShaping.Option o) {

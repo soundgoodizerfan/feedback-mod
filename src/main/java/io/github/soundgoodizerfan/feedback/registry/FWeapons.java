@@ -226,7 +226,7 @@ public class FWeapons {
     /** A gun: a modular item of the gun type, its parts and figures the core's (modular spec 8.3). */
     public static final DeferredItem<FirearmItem> GUN = ITEMS.register("gun", () -> new FirearmItem(new Item.Properties()));
 
-    /** A flintlock: the gun type that needs no blueprint, made at the Tool Table from forged parts. */
+    /** A flintlock: the gun type that needs no blueprint, made at the Engineering Table from forged parts. */
     public static final DeferredItem<FirearmItem> FLINTLOCK = ITEMS.register("flintlock", () -> new FirearmItem(new Item.Properties()));
 
     /** Spell gun parts, one core role to a weapon: Ars Nouveau's, Iron's Spells' and Goety's. Hidden without their mod ({@code compat/Interop}). */

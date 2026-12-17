@@ -17,7 +17,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
  * The blows struck, in ticks from the start of the pattern ({@link ForgeBeginPayload}), for the
- * Tool Table the player has open. The menu judges them against the pattern and the stock's own heat,
+ * Engineering Table the player has open. The menu judges them against the pattern and the stock's own heat,
  * makes the part with the flaws the playing earned and hands it over ({@link PartBenchMenu#finishForge}):
  * it checks the table is still stocked, the hammer is in, and the result did not come faster than
  * the pattern runs. One that sends perfect hits is not caught -- the part is its own player's to

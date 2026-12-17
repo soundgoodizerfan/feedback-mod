@@ -93,26 +93,7 @@ final class GunDraw {
      * spring tube is), a trigger block and grip under, a shoulder stock behind, sights, the piston's cocking handle along the side.
      */
     private static void launcher(GunMesh m, GunView v) {
-        float len = v.len(), r = Math.max(v.r(), 0.625f) + 0.125f, y = 1.5f;
-        m.part(v, "B");
-        m.rod(0, y, r, -len, 0.5f, Tile.BRUSHED);
-        m.rod(0, y, r + 0.375f, -len, -len + 0.75f, Tile.RIBBED); // the muzzle's flare
-        m.rod(0, y, Math.max(0.125f, v.bore()), -len - 0.0625f, -len + 0.25f, Tile.BORE);
-        m.box(-0.125f, y + r, -len + 0.75f, 0.125f, y + r + 0.5f, -len + 1.25f, Tile.METAL); // the front sight
-        m.part(v, "S");
-        m.rod(0, y, 1.5f, -0.25f, 0.5f, Tile.RIBBED); // the collar the barrel is screwed into
-        m.box(-0.875f, -0.75f, 0.5f, 0.875f, 0f, 8f, Tile.PANEL);
-        toolGrip(m, v, -0.75f);
-        // The stock and its butt plate.
-        m.box(-0.5f, -0.5f, 8f, 0.5f, 2.25f, 13.5f, Tile.PANEL);
-        m.box(-0.625f, -1.25f, 13.5f, 0.625f, 2.75f, 14.25f, Tile.KNURL);
-        m.box(-0.125f, 3f, 7f, 0.125f, 3.5f, 7.75f, Tile.METAL); // the rear sight
-        m.part(v, "W");
-        GunSpec.draw(m, v, v.variant("W"), "spring_seat", java.util.Map.of("y", y));
-        m.part(v, "P");
-        // The cocking handle: a slide along the side of the tube with a knob.
-        m.rod(1.875f, y, 0.25f, 1f, 6f, Tile.BRUSHED);
-        m.box(1.5f, y - 0.5f, 6f, 2.5f, y + 0.5f, 6.75f, Tile.KNURL);
+        GunSpec.draw(m, v, "launcher_body", "launcher_body", java.util.Map.of("vlen", v.len(), "vr", v.r(), "vbore", v.bore()));
     }
 
     /**

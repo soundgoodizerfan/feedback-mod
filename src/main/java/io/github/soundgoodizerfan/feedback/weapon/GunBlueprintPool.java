@@ -37,7 +37,7 @@ import java.util.TreeMap;
  * {@code data/<namespace>/gun_blueprint_pool/*.json}: each file is one {@link GearBuild}, the
  * same thing a held blueprint carries. A chest draws from all of it ({@link Loot}); a skeleton draws
  * from the entries that {@link #early} passes, so the line between them is a read of the design and
- * never a list of ids. An entry that is not a gun the Tool Table can make is logged and dropped.
+ * never a list of ids. An entry that is not a gun the Engineering Table can assemble is logged and dropped.
  */
 public final class GunBlueprintPool extends DataTable<GunBlueprintPool.Entry> {
 
@@ -57,7 +57,7 @@ public final class GunBlueprintPool extends DataTable<GunBlueprintPool.Entry> {
                 GearBuild.CODEC.fieldOf("design").forGetter(File::design)).apply(i, File::new));
     }
 
-    /** A build that is not a gun the Tool Table makes is dropped (the error is logged by the table). */
+    /** A build that is not a gun the Engineering Table assembles is dropped (the error is logged by the table). */
     private static final Codec<Entry> ROW = File.CODEC.flatXmap(GunBlueprintPool::entry, e -> DataResult.error(() -> "tables are not written back"));
 
     /** What crosses the wire: the id, the design and the early flag. */
@@ -82,7 +82,7 @@ public final class GunBlueprintPool extends DataTable<GunBlueprintPool.Entry> {
         GearBuild design = file.design();
         Optional<GunSpec> spec = GunSpec.of(design, types.types().get(design.type()), materials);
         if (spec.isEmpty() || ToolDesigns.make(design, types, materials).isEmpty())
-            return DataResult.error(() -> "not a gun the Tool Table makes");
+            return DataResult.error(() -> "not a gun the Engineering Table assembles");
         Optional<Cartridge> round = early(spec.get(), materials);
         return DataResult.success(new Entry(file.id(), design, round.isPresent(), round));
     }
