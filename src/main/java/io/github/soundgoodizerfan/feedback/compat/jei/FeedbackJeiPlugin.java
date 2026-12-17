@@ -901,6 +901,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         List<ItemStack> fresh = outs.stream().filter(s -> !s.isEmpty()
                 && !net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("minecraft")
                 && have.stream().noneMatch(h -> ItemStack.isSameItemSameComponents(h, s))).toList();
+        Feedback.LOGGER.info("JEI bootstrap outputs: {} built, {} new to the ingredient list ({})", outs.size(), fresh.size(), outs);
         if (!fresh.isEmpty())
             manager.addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, fresh);
     }

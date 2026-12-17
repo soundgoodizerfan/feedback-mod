@@ -25,7 +25,7 @@ public final class GearTuning {
      * The body's load: Mu of worn gear (armour and every curio, by its real mass) the body carries free, the share of walking speed
      * each Mu past that costs, and the most the load can slow the wearer. One rule for every slot.
      */
-    public static final float LOAD_FREE_MU = 16f, LOAD_SLOW_PER_MU = 0.004f, LOAD_SLOW_MAX = 0.4f;
+    public static final float LOAD_FREE_MU = 32f, LOAD_SLOW_PER_MU = 0.002f, LOAD_SLOW_MAX = 0.6f;
     /**
      * Mass on the arm and hand: share of attack speed each Mu m (a worn mass times its lever, metres from the trunk) costs, and the most
      * arm gear can cost. A glove plate of 1 Mu at the hand (0.6 m) costs about 8%.

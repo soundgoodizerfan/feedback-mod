@@ -77,6 +77,20 @@ public final class FormTint {
                 .map(l -> io.github.soundgoodizerfan.feedback.core.thermal.Incandescence.glows(l.material())).orElse(false);
     }
 
+    /** The handler already registered for {@code item}, or null. ItemColors has no getter for it, so its private id map is read. */
+    private static net.minecraft.client.color.item.ItemColor handlerOf(net.minecraft.client.color.item.ItemColors colors, Item item) {
+        try {
+            var field = net.minecraft.client.color.item.ItemColors.class.getDeclaredField("itemColors");
+            field.setAccessible(true);
+            @SuppressWarnings("unchecked")
+            var map = (net.minecraft.core.IdMapper<net.minecraft.client.color.item.ItemColor>) field.get(colors);
+            return map.byId(BuiltInRegistries.ITEM.getId(item));
+        } catch (ReflectiveOperationException e) {
+            Feedback.LOGGER.warn("Cannot read the item colour handler of {}", item, e);
+            return null;
+        }
+    }
+
     private FormTint() {
         // static only
     }
@@ -190,11 +204,15 @@ public final class FormTint {
         for (Item item : BuiltInRegistries.ITEM) {
             // Our own items carry their own tint (a modular piece's handler answers -1 for a blank stack, so the probe below cannot see it,
             // and a white handler here would blank every modular item): only foreign items get this one.
-            if (colors.containsKey(item) || Feedback.MOD_ID.equals(BuiltInRegistries.ITEM.getKey(item).getNamespace())
-                    || event.getItemColors().getColor(new net.minecraft.world.item.ItemStack(item), 0) != -1)
+            if (colors.containsKey(item) || Feedback.MOD_ID.equals(BuiltInRegistries.ITEM.getKey(item).getNamespace()))
                 continue;
-            event.register((stack, layer) -> layer != 0 || !tracked(stack) || !foreignGlows(stack.getItem())
-                    ? 0xFFFFFFFF : 0xFF000000 | GlowColours.heated(0xFFFFFF, stack), item);
+            // The other mod's own handler stays: a blank stack can answer white (Thaumaturge's vis crystal does) and so looks untinted to a probe.
+            net.minecraft.client.color.item.ItemColor prior = handlerOf(event.getItemColors(), item);
+            event.register((stack, layer) -> {
+                int base = prior == null ? 0xFFFFFFFF : prior.getColor(stack, layer);
+                return layer != 0 || !tracked(stack) || !foreignGlows(stack.getItem())
+                        ? base : 0xFF000000 | GlowColours.heated(base & 0xFFFFFF, stack);
+            }, item);
         }
         // A cable's metal rides on the stack, so its tint cannot be fixed per item.
         event.register((stack, layer) -> {
