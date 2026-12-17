@@ -39,7 +39,7 @@ import net.minecraft.world.phys.Vec3;
 public final class GunBludgeon {
 
     /** Earliest game tick each player's hand may swing again; [main, off]. */
-    private static final Map<UUID, long[]> NEXT_TICK = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<long[]> NEXT_TICK = io.github.soundgoodizerfan.feedback.core.Transient.create(1200);
 
     private GunBludgeon() {
     }
@@ -84,7 +84,7 @@ public final class GunBludgeon {
     public record Whip(UUID target, long until) {
     }
 
-    private static final Map<UUID, Whip> WHIPPED = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Whip> WHIPPED = io.github.soundgoodizerfan.feedback.core.Transient.create(200);
 
     /** The whip {@code shooter} landed lately, if still live. */
     public static Whip whip(LivingEntity shooter) {

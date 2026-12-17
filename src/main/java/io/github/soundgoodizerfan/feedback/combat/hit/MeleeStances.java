@@ -91,7 +91,7 @@ public final class MeleeStances {
     private record Held(ItemStack stack, String family) {
     }
 
-    private static final java.util.Map<java.util.UUID, Held> HELD = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Held> HELD = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /**
      * Draw Switch: swapping to a weapon of a different baked family or way of striking gives the swing back at once, where vanilla

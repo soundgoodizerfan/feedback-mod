@@ -43,7 +43,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 public final class MeleeMoves {
 
     /** Earliest game tick each player may vault again. */
-    private static final Map<UUID, Long> NEXT_VAULT = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> NEXT_VAULT = io.github.soundgoodizerfan.feedback.core.Transient.create(1200);
 
     private MeleeMoves() {
     }

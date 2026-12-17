@@ -30,7 +30,7 @@ public final class Tipping {
     /** STAND-INS ([OPEN]): precision share needed, the share of the armour a tip blow goes past. */
     static final float MIN_PRECISION = 0.5f, IGNORED = 0.25f;
 
-    private static final Map<UUID, Long> TIPPED = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> TIPPED = io.github.soundgoodizerfan.feedback.core.Transient.create(40);
 
     /** Share of a blow that gets through {@code armor} and {@code toughness} (vanilla's formula). */
     private static float through(float damage, float armor, float toughness) {

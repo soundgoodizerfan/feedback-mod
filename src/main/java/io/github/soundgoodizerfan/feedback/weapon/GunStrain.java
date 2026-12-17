@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class GunStrain {
 
-    private static final Map<UUID, float[]> STRAIN = new HashMap<>(); // {strain, last tick}
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<float[]> STRAIN = io.github.soundgoodizerfan.feedback.core.Transient.create(); // {strain, last tick}
 
     private GunStrain() {
     }
