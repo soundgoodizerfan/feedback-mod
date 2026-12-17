@@ -51,8 +51,7 @@ public final class BuildNames {
 
     /** Whether the type is a powder gun (named by {@code GunDesignation}). */
     private static boolean powderGun(GearType type) {
-        return type.behaviour().equals("ranged") && !type.sockets().containsKey("tank") && !type.sockets().containsKey("piston")
-                && !type.sockets().containsKey("seat");
+        return io.github.soundgoodizerfan.feedback.weapon.GunKind.POWDER.is(type);
     }
 
     /** Whether {@code type} names its builds this way: it lists designations, or its wearing part has axes whose bands make size words. */

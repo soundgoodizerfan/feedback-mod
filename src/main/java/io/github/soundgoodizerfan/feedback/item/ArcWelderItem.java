@@ -81,7 +81,7 @@ public class ArcWelderItem extends Item {
             return null;
         float max = stack.getOrDefault(FDataComponents.MAX_CONDITION.get(), 1f);
         ResourceLocation filler = wearMaterial(level, stack);
-        if (type.behaviour().equals("ranged") && !type.sockets().containsKey("tank") && !type.sockets().containsKey("piston") && !type.sockets().containsKey("seat"))
+        if (io.github.soundgoodizerfan.feedback.weapon.GunKind.POWDER.is(type))
             return new Job(max, 1f - GunCondition.wear(stack) < max - EPS, filler, m -> {
                 stack.set(FWeapons.GUN_WEAR.get(), 1f - m);
                 stack.set(FDataComponents.MAX_CONDITION.get(), m);

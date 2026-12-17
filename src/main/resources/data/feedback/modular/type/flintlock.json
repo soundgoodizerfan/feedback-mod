@@ -182,6 +182,19 @@
           }
         }
       ]
+    },
+    "gun_kind": "powder",
+    "hot": [
+      "barrel"
+    ],
+    "letters": {
+      "R": "receiver",
+      "B": "barrel",
+      "T": "trigger",
+      "G": "grip",
+      "K": "action",
+      "i": "stock",
+      "x": "spell_core"
     }
   }
 }
