@@ -1450,6 +1450,9 @@ public class FBlocks {
     /** One length of penstock: every block of it is a block of head. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock> PENSTOCK = BLOCKS.register("penstock",
             () -> new io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion(), io.github.soundgoodizerfan.feedback.machine.dam.DamStructure.PENSTOCK, () -> io.github.soundgoodizerfan.feedback.machine.dam.DamStructure.RULE, false));
+    /** A magnet coil of the fusion ring: coils joined round a chamber set its field. */
+    public static final DeferredBlock<Block> FIELD_COIL = BLOCKS.register("field_coil",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL)));
     /** The intake at the top of a penstock: it needs water against it. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock> DAM_INTAKE = BLOCKS.register("dam_intake",
             () -> new io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion(), io.github.soundgoodizerfan.feedback.machine.dam.DamStructure.INTAKE, () -> io.github.soundgoodizerfan.feedback.machine.dam.DamStructure.RULE, false));

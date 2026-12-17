@@ -87,6 +87,8 @@ public final class FTags {
     public static final TagKey<Block> COLUMN_CONDENSER = TagKey.create(Registries.BLOCK, Feedback.id("column/condenser"));
 
     /** Reactor shell and lattice roles, so a pack's own trip, reflector or coolant channel works in a core. */
+    /** Magnet coils: joined round a fusion chamber they hold its plasma. */
+    public static final TagKey<Block> FIELD_COILS = TagKey.create(Registries.BLOCK, Feedback.id("field_coils"));
     public static final TagKey<Block> REACTOR_SCRAM_TRIP = TagKey.create(Registries.BLOCK, Feedback.id("reactor/scram_trip"));
     public static final TagKey<Block> REACTOR_REFLECTOR = TagKey.create(Registries.BLOCK, Feedback.id("reactor/reflector"));
     public static final TagKey<Block> REACTOR_COOLANT_CHANNEL = TagKey.create(Registries.BLOCK, Feedback.id("reactor/coolant_channel"));

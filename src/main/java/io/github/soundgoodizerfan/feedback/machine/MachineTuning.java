@@ -724,7 +724,7 @@ public final class MachineTuning {
             FUSION_PLASMA_TU = new io.github.soundgoodizerfan.feedback.core.unit.Tu(9000f),
             FUSION_OUTPUT_TU = new io.github.soundgoodizerfan.feedback.core.unit.Tu(4500f);
     public static final float FUSION_PLASMA_MASS = 200f, FUSION_BURN_MB_PER_TICK = 2f, FUSION_HELIUM_PER_HYDROGEN = 0.25f,
-            FUSION_FIELD_AMPS = 12f, FUSION_HOLD_SHARE = 0.9f, FUSION_WALL_WEAR_PER_TICK = 0.0008f, FUSION_BURST_POWER = 6f;
+            FUSION_FIELD_AMPS = 12f, FUSION_RING_MIN_COILS = 8f, FUSION_RING_MAX_SIDE = 8f, FUSION_HOLD_SHARE = 0.9f, FUSION_WALL_WEAR_PER_TICK = 0.0008f, FUSION_BURST_POWER = 6f;
 
     /** Placeholder [OPEN]. A control surface's full deflection, in radians (about 29 degrees); the arm's force limit is the driver's (STEER_ARM_SU). */
     public static final float SURFACE_MAX_ANGLE = 0.5f;

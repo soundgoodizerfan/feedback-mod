@@ -4,11 +4,14 @@
   "key": {
     "S": {
       "item": "feedback:steel_plate"
+    },
+    "T": {
+      "item": "feedback:tube"
     }
   },
   "pattern": [
     "S S",
-    "S S",
+    "STS",
     "S S"
   ],
   "result": {
