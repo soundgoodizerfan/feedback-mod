@@ -81,7 +81,7 @@ public final class GearSwung {
         }
         if (struck == 0)
             struck = rodMass;
-        float swing = clamp(ModularTuning.SWING_K / (float) Math.pow(gear.inertia() + ModularTuning.BALANCE_K * gear.lift(), ModularTuning.SWING_EXPONENT),
+        float swing = net.minecraft.util.Mth.clamp(ModularTuning.SWING_K / (float) Math.pow(gear.inertia() + ModularTuning.BALANCE_K * gear.lift(), ModularTuning.SWING_EXPONENT),
                 ModularTuning.SWING_MIN, ModularTuning.SWING_MAX);
         float tip = reachLength * swing * (float) Math.PI;
         float bestDamage = -1;
@@ -104,7 +104,7 @@ public final class GearSwung {
             if (faced) {
                 // Each face lasts as long as its own edge and stock do; the bar follows the most worn one.
                 float litres = (i == 0 ? wearLitres : GearBake.number(face, "wear_litres", wearLitres))
-                        * clamp(head.view().volumeScale(), ModularTuning.WEAR_VOLUME_MIN, ModularTuning.WEAR_VOLUME_MAX);
+                        * net.minecraft.util.Mth.clamp(head.view().volumeScale(), ModularTuning.WEAR_VOLUME_MIN, ModularTuning.WEAR_VOLUME_MAX);
                 f.put(i == 0 ? "durability" : i == 1 ? "durability_b" : "durability_c",
                         (float) Math.max(1, Math.round(ModularTuning.DURABILITY_K * z.wear() * litres)));
                 // A hammer face lands the hand's blow; how much of it the head's size allows is the bench fit, below.
@@ -204,16 +204,16 @@ public final class GearSwung {
         float width = v.axes().containsKey("width") ? v.axis("width") : 4f;
         float thickness = v.axes().containsKey("thickness") ? v.axis("thickness") : 5f;
         float point = Math.min(1f, (float) Math.sqrt(ModularTuning.STAB_SECTION / Math.max(0.1f, width * thickness))) * v.param("stab", 1f);
-        float behind = ModularTuning.STAB_HAFT_FLOOR + (1f - ModularTuning.STAB_HAFT_FLOOR) * clamp(haft / ModularTuning.STAB_HAFT_FULL, 0f, 1f);
+        float behind = ModularTuning.STAB_HAFT_FLOOR + (1f - ModularTuning.STAB_HAFT_FLOOR) * net.minecraft.util.Mth.clamp(haft / ModularTuning.STAB_HAFT_FULL, 0f, 1f);
         float stab = point * ModularTuning.STAB_HEAD_MU / (ModularTuning.STAB_HEAD_MU + mass) * behind
                 * ModularTuning.STAB_EDGE_CM / (ModularTuning.STAB_EDGE_CM + edge);
         float balance = f.getOrDefault("balance", 0f);
         float swing = ModularTuning.SWING_SCALE * edge / (ModularTuning.SWING_EDGE_CM + edge)
                 * (ModularTuning.SWING_BALANCE_FLOOR + (1f - ModularTuning.SWING_BALANCE_FLOOR) * balance) * v.param("swing", 1f);
-        float long_ = clamp((haft - ModularTuning.KNIFE_HAFT_FROM) / (ModularTuning.KNIFE_HAFT_TO - ModularTuning.KNIFE_HAFT_FROM), 0f, 1f);
+        float long_ = net.minecraft.util.Mth.clamp((haft - ModularTuning.KNIFE_HAFT_FROM) / (ModularTuning.KNIFE_HAFT_TO - ModularTuning.KNIFE_HAFT_FROM), 0f, 1f);
         f.put("bench_knife", fade(edge, ModularTuning.KNIFE_FULL_CM, ModularTuning.KNIFE_NONE_CM) * (1f - ModularTuning.KNIFE_HAFT_LOSS * long_));
-        f.put("stab_fit", clamp(stab, 0.01f, 1f));
-        f.put("swing_fit", clamp(swing, 0.01f, 1f));
+        f.put("stab_fit", net.minecraft.util.Mth.clamp(stab, 0.01f, 1f));
+        f.put("swing_fit", net.minecraft.util.Mth.clamp(swing, 0.01f, 1f));
     }
 
     /** Shears: how they clip (long blades cut wide, short ones fine), and how long a pivoted pair lasts on its pin. */
@@ -235,10 +235,7 @@ public final class GearSwung {
 
     /** 1 up to {@code full}, falling to 0 at {@code none}. */
     private static float fade(float value, float full, float none) {
-        return clamp((none - value) / (none - full), 0f, 1f);
+        return net.minecraft.util.Mth.clamp((none - value) / (none - full), 0f, 1f);
     }
 
-    private static float clamp(float v, float lo, float hi) {
-        return Math.min(hi, Math.max(lo, v));
-    }
 }

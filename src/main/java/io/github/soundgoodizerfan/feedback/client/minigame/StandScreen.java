@@ -656,9 +656,6 @@ public class StandScreen extends SkinnedScreen<BrewingStandMenu> {
     }
 
     private static int lerp(int a, int b, float t) {
-        t = Mth.clamp(t, 0f, 1f);
-        int al = (int) Mth.lerp(t, a >>> 24, b >>> 24), r = (int) Mth.lerp(t, a >> 16 & 255, b >> 16 & 255),
-                gg = (int) Mth.lerp(t, a >> 8 & 255, b >> 8 & 255), bl = (int) Mth.lerp(t, a & 255, b & 255);
-        return al << 24 | r << 16 | gg << 8 | bl;
+        return io.github.soundgoodizerfan.feedback.client.gui.GuiSkin.lerp(a, b, Mth.clamp(t, 0f, 1f));
     }
 }

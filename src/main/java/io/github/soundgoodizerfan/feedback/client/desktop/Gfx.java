@@ -71,10 +71,7 @@ final class Gfx {
 
     /** {@code a} toward {@code b} by {@code t} (0 to 1), per channel including alpha. */
     static int lerp(int a, int b, float t) {
-        int out = 0;
-        for (int shift = 0; shift <= 24; shift += 8)
-            out |= Math.round(((a >>> shift) & 0xFF) * (1 - t) + ((b >>> shift) & 0xFF) * t) << shift;
-        return out;
+        return io.github.soundgoodizerfan.feedback.client.gui.GuiSkin.lerp(a, b, t);
     }
 
     /** True when {@code colour} is nearer black than white (by perceived brightness). */

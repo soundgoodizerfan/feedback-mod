@@ -46,7 +46,7 @@ final class GearModule {
         if (module == null)
             return false;
         float amps = wiring.body(table).get(MaterialFacets.AMPACITY).orElse(0f) * wiring.view().stock();
-        float fed = GearBehaviours.clamp(amps / ModularTuning.MECHANISM_AMPS, ModularTuning.WIRING_FED_FLOOR, 1f);
+        float fed = net.minecraft.util.Mth.clamp(amps / ModularTuning.MECHANISM_AMPS, ModularTuning.WIRING_FED_FLOOR, 1f);
         // Each held support's grade comes off its item; a drawing holds none and reads the drawn grade.
         Map<String, Float> supports = new HashMap<>();
         for (String need : new String[] {"controller", "cell", "motor"}) {
@@ -73,17 +73,17 @@ final class GearModule {
         String axis = SuitModules.argAxis(module);
         var tuned = axis.isEmpty() ? null : v.axes().get(axis);
         if (tuned != null && tuned.max() > tuned.min())
-            f.put("suit_arg_1", GearBehaviours.clamp((v.axis(axis) - tuned.min()) / (tuned.max() - tuned.min()), 0f, 1f));
+            f.put("suit_arg_1", net.minecraft.util.Mth.clamp((v.axis(axis) - tuned.min()) / (tuned.max() - tuned.min()), 0f, 1f));
         int held = (supports.getOrDefault("controller", 0f) > 0f ? ModularFigures.Fig.SUP_CONTROLLER : 0)
                 | (supports.getOrDefault("cell", 0f) > 0f ? ModularFigures.Fig.SUP_CELL : 0)
                 | (supports.getOrDefault("motor", 0f) > 0f ? ModularFigures.Fig.SUP_MOTOR : 0);
         f.put("suit_sup_1", (float) held);
         f.put("suit_att_1", (float) module);
-        f.put("suit_pow_1", GearBehaviours.clamp(power * supported * fed, ModularTuning.SUIT_POWER_MIN, ModularTuning.SUIT_POWER_MAX));
+        f.put("suit_pow_1", net.minecraft.util.Mth.clamp(power * supported * fed, ModularTuning.SUIT_POWER_MIN, ModularTuning.SUIT_POWER_MAX));
         f.put("suit_wir_1", ModularTuning.WIRING_WORST + (ModularTuning.WIRING_BEST - ModularTuning.WIRING_WORST) * (amps / (amps + ModularTuning.WIRING_HALF_AMPS)));
         // a motor held in the module falls short of its rating as waste heat; a module with none loses the floor
         float grade = at(placed, "motor") == null ? 1f : supports.getOrDefault("motor", 0f);
-        f.put("suit_loss", GearBehaviours.clamp(ModularTuning.SUIT_LOSS_FLOOR + (1f - grade) * ModularTuning.SUIT_LOSS_PER_GRADE_SHORT, 0f, ModularTuning.SUIT_LOSS_MAX));
+        f.put("suit_loss", net.minecraft.util.Mth.clamp(ModularTuning.SUIT_LOSS_FLOOR + (1f - grade) * ModularTuning.SUIT_LOSS_PER_GRADE_SHORT, 0f, ModularTuning.SUIT_LOSS_MAX));
         // the optic's thermal sensor: fibre cells, the lead carrying the signal further each cell
         if (module == SuitModules.OPTIC)
             for (Placed p : placed)
@@ -94,7 +94,7 @@ final class GearModule {
         if (module == SuitModules.WINCH) {
             Material line = material(v, "line", m, table);
             float st = line.mechanical().yieldStrength().map(s -> s.value()).orElse(ModularTuning.GRAPPLE_FALLBACK_ST);
-            f.put("suit_xtr_1", GearBehaviours.clamp(st * ModularTuning.GRAPPLE_RATING_PER_ST / ModularTuning.SUIT_LINE_REFERENCE, 0.2f, 1.5f));
+            f.put("suit_xtr_1", net.minecraft.util.Mth.clamp(st * ModularTuning.GRAPPLE_RATING_PER_ST / ModularTuning.SUIT_LINE_REFERENCE, 0.2f, 1.5f));
         }
         // a blade's edge: the harder its material, the more of a blow it carries
         if (module == SuitModules.BLADE)
@@ -115,7 +115,7 @@ final class GearModule {
         switch (name) {
             case "controller" -> {
                 io.github.soundgoodizerfan.feedback.process.Circuit c = io.github.soundgoodizerfan.feedback.process.Circuit.of(held);
-                return c.live() ? GearBehaviours.clamp(c.speed() * (1f - c.noise()), 0f, 1f) : 0f;
+                return c.live() ? net.minecraft.util.Mth.clamp(c.speed() * (1f - c.noise()), 0f, 1f) : 0f;
             }
             case "cell" -> {
                 net.minecraft.nbt.CompoundTag t = io.github.soundgoodizerfan.feedback.machine.battery.BatteryStack.state(held);

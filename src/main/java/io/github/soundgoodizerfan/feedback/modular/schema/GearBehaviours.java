@@ -309,8 +309,8 @@ public final class GearBehaviours {
         float held = Math.min(drive, ModularTuning.STRING_SHARE * string);
         float ratio = held / ModularTuning.DRAW_REFERENCE_STRENGTH;
         float limbDrag = (float) Math.sqrt((1f + ModularTuning.LIMB_MASS_SHARE) / (1f + ModularTuning.LIMB_MASS_SHARE * limbMass / ModularTuning.LIMB_REF_MU));
-        f.put("velocity", clamp((float) Math.pow(ratio, ModularTuning.VELOCITY_EXPONENT) * limbDrag * b.worn(), ModularTuning.VELOCITY_MIN, ModularTuning.VELOCITY_MAX));
-        f.put("draw", clamp(ModularTuning.DRAW_REFERENCE_TICKS * (float) Math.sqrt(ratio), ModularTuning.DRAW_MIN_TICKS, ModularTuning.DRAW_MAX_TICKS)
+        f.put("velocity", net.minecraft.util.Mth.clamp((float) Math.pow(ratio, ModularTuning.VELOCITY_EXPONENT) * limbDrag * b.worn(), ModularTuning.VELOCITY_MIN, ModularTuning.VELOCITY_MAX));
+        f.put("draw", net.minecraft.util.Mth.clamp(ModularTuning.DRAW_REFERENCE_TICKS * (float) Math.sqrt(ratio), ModularTuning.DRAW_MIN_TICKS, ModularTuning.DRAW_MAX_TICKS)
                 * (1f + ModularTuning.MAGAZINE_DRAW_PER_FRICTION * drag));
         // A binding that holds the limbs to the riser takes load off the joint; a strong one takes more.
         f.put("joint", string > 0 ? drive / (ModularTuning.STRING_SHARE * string) * (1f - ModularTuning.BINDING_JOINT_RELIEF * bind) : 0f);
@@ -428,7 +428,7 @@ public final class GearBehaviours {
         float pass = padding == null ? ModularTuning.BED_WARM_HALF_CONDUCTIVITY * 10f
                 : padding.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(ModularTuning.BED_WARM_HALF_CONDUCTIVITY * 10f);
         float keeps = ModularTuning.BED_WARM_HALF_CONDUCTIVITY / (ModularTuning.BED_WARM_HALF_CONDUCTIVITY + pass);
-        f.put("warmth", clamp(worn * keeps * (float) Math.sqrt(thick) * (1f + ModularTuning.BED_LIFT_COMFORT * lift), 0f, 1f));
+        f.put("warmth", net.minecraft.util.Mth.clamp(worn * keeps * (float) Math.sqrt(thick) * (1f + ModularTuning.BED_LIFT_COMFORT * lift), 0f, 1f));
     }
 
     /**
@@ -526,7 +526,4 @@ public final class GearBehaviours {
         return ModularTuning.armourShare(c);
     }
 
-    static float clamp(float v, float lo, float hi) {
-        return Math.min(hi, Math.max(lo, v));
-    }
 }

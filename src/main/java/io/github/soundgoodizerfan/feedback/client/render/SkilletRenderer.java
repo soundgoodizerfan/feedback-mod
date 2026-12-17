@@ -146,10 +146,6 @@ public class SkilletRenderer implements BlockEntityRenderer<SkilletBlockEntity> 
     }
 
     static int lerp(int a, int b, float t) {
-        t = Mth.clamp(t, 0f, 1f);
-        int r = (int) (Mth.lerp(t, a >> 16 & 255, b >> 16 & 255));
-        int g = (int) (Mth.lerp(t, a >> 8 & 255, b >> 8 & 255));
-        int bl = (int) (Mth.lerp(t, a & 255, b & 255));
-        return r << 16 | g << 8 | bl;
+        return io.github.soundgoodizerfan.feedback.client.gui.GuiSkin.lerp(a, b, Mth.clamp(t, 0f, 1f)) & 0xFFFFFF;
     }
 }
