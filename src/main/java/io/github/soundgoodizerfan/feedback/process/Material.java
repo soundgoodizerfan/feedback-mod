@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.LinkedHashMap;
@@ -923,15 +924,6 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         }
     }, rgb -> String.format("#%06x", rgb & 0xFFFFFF));
 
-    /** An id whose namespace may be left out ({@code feedback}). */
-    private static final Codec<ResourceLocation> FEEDBACK_ID = Codec.STRING.comapFlatMap(str -> {
-        try {
-            return DataResult.success(str.contains(":") ? ResourceLocation.parse(str) : ResourceLocation.fromNamespaceAndPath("feedback", str));
-        } catch (RuntimeException e) {
-            return DataResult.error(() -> "not an id: " + str);
-        }
-    }, id -> id.getNamespace().equals("feedback") ? id.getPath() : id.toString());
-
     /** Hardness divides, so zero or less is refused at load rather than turning into Infinity Wu. */
     static final Codec<St> HARDNESS_CODEC = Units.codec(St::new).validate(st -> st.value() > 0
             ? DataResult.success(st) : DataResult.error(() -> "hardness must be positive: " + st.value()));
@@ -970,11 +962,13 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     }
 
     /**
-     * What a relic file is: the part it is, and the techniques a built thing holding that part grants. A file with nothing to grant
-     * writes the form alone ({@code "relic": "blade"}). {@code repair} lists the items that mend a worn part of it, an eighth of its life each
-     * (the Engineering Table's Repair tab); empty, nothing mends it.
+     * What a relic file is: the part it is, the techniques a built thing holding that part grants, and the one finished item it becomes. A file with
+     * nothing to grant writes the form alone ({@code "relic": "blade"}). {@code repair} lists the items that mend a worn part of it, an eighth of its
+     * life each (the Engineering Table's Repair tab); empty, nothing mends it. {@code build} is a complete {@link GearBuild} in the format every other
+     * build uses: the socket that holds the relic's own part ({@code form}) names this relic as the material of every slot of it
+     * ({@code modular/item/RelicBuilds} checks it).
      */
-    public record Relic(String form, List<ResourceLocation> grants, List<ResourceLocation> repair, Optional<Build> build) {
+    public record Relic(String form, List<ResourceLocation> grants, List<ResourceLocation> repair, Optional<GearBuild> build) {
         public Relic(String form, List<ResourceLocation> grants, List<ResourceLocation> repair) {
             this(form, grants, repair, Optional.empty());
         }
@@ -983,49 +977,9 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Codec.STRING.fieldOf("form").forGetter(Relic::form),
                 ResourceLocation.CODEC.listOf().optionalFieldOf("grants", List.of()).forGetter(Relic::grants),
                 ResourceLocation.CODEC.listOf().optionalFieldOf("repair", List.of()).forGetter(Relic::repair),
-                Build.CODEC.optionalFieldOf("build").forGetter(Relic::build)
+                // lazy: the build format reads materials by id only, but a relic is a material, so the two classes must not initialise each other
+                Codec.lazyInitialized(() -> GearBuild.CODEC).optionalFieldOf("build").forGetter(Relic::build)
         ).apply(i, Relic::new)), Codec.STRING.xmap(form -> new Relic(form, List.of(), List.of()), Relic::form));
-    }
-
-    /**
-     * The one finished item a found relic becomes ({@code modular/item/RelicBuilds}): its type and what fills each socket, authored so the
-     * relic is a specific named thing and never a roll of its family's shapes. The socket with no {@code part} holds the relic part itself
-     * (its part is the relic's {@code form}, its material the relic); an optional socket not listed is left empty.
-     *
-     * @param type    the modular type id.
-     * @param sockets socket name to what fills it.
-     */
-    public record Build(ResourceLocation type, Map<String, BuildSocket> sockets) {
-        static final Codec<Build> CODEC = RecordCodecBuilder.create(i -> i.group(
-                FEEDBACK_ID.fieldOf("type").forGetter(Build::type),
-                Codec.unboundedMap(Codec.STRING, BuildSocket.CODEC).fieldOf("sockets").forGetter(Build::sockets)
-        ).apply(i, Build::new));
-    }
-
-    /**
-     * One socket of a {@link Build}.
-     *
-     * @param part      the part id (the stock part for a socket of raw stock); absent for the relic part's own socket.
-     * @param variant   the variant by name; empty for the part's first (a part with none is made one way).
-     * @param axes      measured axes, in the axis's own unit; each must lie within its range and apply to the variant.
-     * @param material  the material every slot of the part is made of; absent for the relic's own socket (the relic).
-     * @param materials slots overriding {@code material} (a part's edge or lining), by slot name.
-     * @param count     how many (lengths of haft, studs); within the socket's count.
-     * @param dye       the RGB the part is dyed or painted, any part.
-     * @param form      the stock form the part was cut from (the relic's own part: {@code ingot} unless it is cloth, {@code string}); absent, the first form the socket takes.
-     */
-    public record BuildSocket(Optional<ResourceLocation> part, String variant, Map<String, Float> axes, Optional<ResourceLocation> material,
-                              Map<String, ResourceLocation> materials, int count, Optional<Integer> dye, Optional<String> form) {
-        static final Codec<BuildSocket> CODEC = RecordCodecBuilder.create(i -> i.group(
-                FEEDBACK_ID.optionalFieldOf("part").forGetter(BuildSocket::part),
-                Codec.STRING.optionalFieldOf("variant", "").forGetter(BuildSocket::variant),
-                Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("axes", Map.of()).forGetter(BuildSocket::axes),
-                FEEDBACK_ID.optionalFieldOf("material").forGetter(BuildSocket::material),
-                Codec.unboundedMap(Codec.STRING, FEEDBACK_ID).optionalFieldOf("materials", Map.of()).forGetter(BuildSocket::materials),
-                Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(BuildSocket::count),
-                HEX.optionalFieldOf("dye").forGetter(BuildSocket::dye),
-                Codec.STRING.optionalFieldOf("form").forGetter(BuildSocket::form)
-        ).apply(i, BuildSocket::new));
     }
 
     /**

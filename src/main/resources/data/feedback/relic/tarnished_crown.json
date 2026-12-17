@@ -8,22 +8,34 @@
   "relic": {
     "form": "circlet_band",
     "build": {
-      "type": "circlet",
+      "type": "feedback:circlet",
       "sockets": {
-        "circlet_band": {
-          "variant": "pointed_crown",
-          "axes": {
-            "crown_height": 5,
-            "points": 5
+        "circlet_band": [
+          {
+            "form": "ingot",
+            "axes": {
+              "points": 5.0,
+              "crown_height": 5.0
+            },
+            "part": "feedback:circlet_band",
+            "variant": "pointed_crown",
+            "materials": {
+              "main": "feedback:tarnished_crown"
+            }
           }
-        },
-        "circlet_stone": {
-          "part": "circlet_stone",
-          "material": "quartz",
-          "axes": {
-            "stone_size": 6
+        ],
+        "circlet_stone": [
+          {
+            "form": "gem",
+            "axes": {
+              "stone_size": 6.0
+            },
+            "part": "feedback:circlet_stone",
+            "materials": {
+              "main": "feedback:quartz"
+            }
           }
-        }
+        ]
       }
     }
   },
@@ -72,7 +84,15 @@
   },
   "ampacity": 0.3,
   "corrosion_resistance": 0.9,
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 60},
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": 0,
+    "fulgur": 0,
+    "anima": 0,
+    "moros": 60
+  },
   "perks": {
     "mana_well": 4,
     "mana_flow": 5,

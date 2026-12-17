@@ -26,8 +26,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * The finished item a found relic becomes: the {@code build} of its relic file ({@link Material.Build}) read against the modular data and
- * turned into a {@link GearBuild}. A relic is a specific named thing, so its shape is authored, never rolled. A build that names something
+ * The finished item a found relic becomes: the {@code build} of its relic file (a plain {@link GearBuild}) checked against the modular data. A relic is a specific named thing, so its shape is authored, never rolled. A build that names something
  * the data does not have, or does not bake, is a load-time error naming the relic file; {@link #audit} reports every relic, as
  * {@code Modular types: ...} lines the gear audit check reads.
  */
@@ -40,15 +39,12 @@ public final class RelicBuilds {
     public record Made(Optional<GearBuild> build, List<String> problems) {
     }
 
-    /** The form a relic's own part is made from when its file does not name one. */
-    private static final String RELIC_FORM = "ingot";
-
     public static Made make(ResourceLocation relicId, Material relic, GearData data, Map<ResourceLocation, Material> materials) {
-        Optional<Material.Build> authored = relic.get(MaterialFacets.RELIC).flatMap(Material.Relic::build);
+        Optional<GearBuild> authored = relic.get(MaterialFacets.RELIC).flatMap(Material.Relic::build);
         if (authored.isEmpty())
             return new Made(Optional.empty(), List.of());
         List<String> problems = new ArrayList<>();
-        Material.Build build = authored.get();
+        GearBuild build = authored.get();
         String at = "relic " + relicId + ": ";
         GearType type = data.types().get(build.type());
         if (type == null)
@@ -61,111 +57,63 @@ public final class RelicBuilds {
             problems.add(at + "relic form " + form + " is not a modular part");
         build.sockets().keySet().stream().filter(s -> !type.sockets().containsKey(s))
                 .forEach(s -> problems.add(at + "type " + build.type() + " has no socket " + s));
-        long own = build.sockets().values().stream().filter(s -> s.part().isEmpty()).count();
+        long own = build.sockets().values().stream().flatMap(List::stream).filter(f -> f.part().equals(relicPart)).count();
         if (own != 1)
-            problems.add(at + "exactly one socket leaves out its part (the relic's own), found " + own);
-        Map<String, List<GearBuild.Fill>> parts = new LinkedHashMap<>();
+            problems.add(at + "exactly one fill is the relic's own part " + relicPart + ", found " + own);
         for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
-            Material.BuildSocket entry = build.sockets().get(e.getKey());
+            List<GearBuild.Fill> fills = build.sockets().getOrDefault(e.getKey(), List.of());
             GearType.Socket socket = e.getValue();
-            if (entry == null) {
+            if (fills.isEmpty()) {
                 if (!socket.optional() && socket.min() > 0)
                     problems.add(at + "required socket " + e.getKey() + " is not filled");
                 continue;
             }
-            if (entry.count() < 1 || entry.count() > Math.max(1, socket.max()))
-                problems.add(at + "socket " + e.getKey() + " count " + entry.count() + " is outside " + socket.min() + " to " + socket.max());
-            GearBuild.Fill fill = fill(at, relicId, relic, e.getKey(), socket, entry, relicPart, form, data, materials, problems);
-            if (fill != null)
-                parts.put(e.getKey(), List.of(fill));
+            for (GearBuild.Fill fill : fills)
+                check(at + "socket " + e.getKey() + ": ", relicId, socket, fill, relicPart, data, materials, problems);
         }
         if (!problems.isEmpty())
             return new Made(Optional.empty(), problems);
-        GearBuild out = new GearBuild(build.type(), parts);
         try {
-            if (GearBehaviours.bake(out, data, materials, 0, Edge.STANDARD, false).isEmpty())
+            if (GearBehaviours.bake(build, data, materials, 0, Edge.STANDARD, false).isEmpty())
                 return new Made(Optional.empty(), List.of(at + "the build does not bake"));
         } catch (RuntimeException ex) {
             return new Made(Optional.empty(), List.of(at + "the build does not bake (" + ex + ")"));
         }
-        return new Made(Optional.of(out), List.of());
+        return new Made(Optional.of(build), List.of());
     }
 
-    private static GearBuild.Fill fill(String at, ResourceLocation relicId, Material relic, String name, GearType.Socket socket,
-                                       Material.BuildSocket entry, ResourceLocation relicPart, String relicForm, GearData data,
-                                       Map<ResourceLocation, Material> materials, List<String> problems) {
-        String where = at + "socket " + name + ": ";
-        boolean own = entry.part().isEmpty();
-        ResourceLocation partId = own ? relicPart : entry.part().get();
-        GearPart part = data.parts().get(partId);
+    /** One authored fill against the data: its part fits the socket, its slots and axes exist and its materials are known; the relic's own part is made of this relic alone. */
+    private static void check(String where, ResourceLocation relicId, GearType.Socket socket, GearBuild.Fill fill, ResourceLocation relicPart,
+                              GearData data, Map<ResourceLocation, Material> materials, List<String> problems) {
+        GearPart part = data.parts().get(fill.part());
         if (part == null) {
-            problems.add(where + "unknown part " + partId);
-            return null;
+            problems.add(where + "unknown part " + fill.part());
+            return;
         }
-        if (!socket.wants().answeredBy(part)) {
-            problems.add(where + "part " + partId + " does not fit it");
-            return null;
-        }
-        PartBenchShaping.Option shape = null;
-        if (ToolDesigns.shaped(socket)) {
-            List<PartBenchShaping.Option> ofPart = ToolDesigns.shapes(socket, data.types()).stream().filter(o -> o.partId().equals(partId)).toList();
-            shape = entry.variant().isEmpty() ? ofPart.stream().findFirst().orElse(null)
-                    : ofPart.stream().filter(o -> o.variant().name().equals(entry.variant())).findFirst().orElse(null);
-            if (shape == null) {
-                problems.add(where + "part " + partId + " has no variant '" + entry.variant() + "' this socket takes (it has "
-                        + ofPart.stream().map(o -> o.variant().name()).toList() + ")");
-                return null;
-            }
-            if (entry.count() > 1)
-                problems.add(where + "a shaped part is one; count applies to raw stock");
-        } else if (!entry.variant().isEmpty())
-            problems.add(where + "raw stock has no variants");
-        ResourceLocation id = own ? relicId : entry.material().orElse(null);
-        if (id == null) {
-            problems.add(where + "names no material");
-            return null;
-        }
-        Material m = own ? relic : materials.get(id);
-        if (m == null) {
-            problems.add(where + "unknown material " + id);
-            return null;
-        }
-        Optional<Material.Located> located = own ? Optional.of(new Material.Located(id, m, entry.form().orElse(RELIC_FORM))) : ToolDesigns.located(socket, shape, id, materials);
-        if (located.isEmpty()) {
-            problems.add(where + "material " + id + " cannot fill it as " + partId + (shape == null ? "" : "/" + shape.variant().name()));
-            return null;
-        }
-        GearBuild.Fill made = ToolDesigns.part(name, socket, located.get(), shape, entry.count());
-        if (!made.part().equals(partId) && shape == null && !own)
-            problems.add(where + "raw stock fills it as " + made.part() + ", not " + partId);
-        Map<String, ResourceLocation> slots = new LinkedHashMap<>(made.materials());
-        for (Map.Entry<String, ResourceLocation> o : entry.materials().entrySet()) {
-            if (!part.materials().containsKey(o.getKey())) {
-                problems.add(where + "part " + partId + " has no material slot " + o.getKey() + " (it has " + part.materials().keySet() + ")");
-                continue;
-            }
-            if (!materials.containsKey(o.getValue()))
+        if (!socket.wants().answeredBy(part))
+            problems.add(where + "part " + fill.part() + " does not fit it");
+        if (fill.count() < 1)
+            problems.add(where + "count " + fill.count() + " is below 1");
+        for (Map.Entry<String, ResourceLocation> o : fill.materials().entrySet()) {
+            if (!part.materials().containsKey(o.getKey()))
+                problems.add(where + "part " + fill.part() + " has no material slot " + o.getKey() + " (it has " + part.materials().keySet() + ")");
+            else if (!materials.containsKey(o.getValue()))
                 problems.add(where + "unknown material " + o.getValue() + " in slot " + o.getKey());
-            slots.put(o.getKey(), o.getValue());
+            else if (fill.part().equals(relicPart) && !o.getValue().equals(relicId))
+                problems.add(where + "the relic's own part must be made of the relic, slot " + o.getKey() + " names " + o.getValue());
         }
-        made = made.withMaterials(slots);
-        String variant = made.variant();
-        Map<String, Float> axes = new LinkedHashMap<>();
-        for (Map.Entry<String, Float> a : entry.axes().entrySet()) {
+        for (String slot : part.materials().keySet())
+            if (!fill.materials().containsKey(slot))
+                problems.add(where + "part " + fill.part() + " has no material in slot " + slot);
+        for (Map.Entry<String, Float> a : fill.axes().entrySet()) {
             GearAxis axis = part.axes().get(a.getKey());
             if (axis == null)
-                problems.add(where + "part " + partId + " has no axis " + a.getKey() + " (it has " + part.axes().keySet() + ")");
-            else if (!axis.applies(variant))
-                problems.add(where + "axis " + a.getKey() + " does not apply to variant '" + variant + "'");
+                problems.add(where + "part " + fill.part() + " has no axis " + a.getKey() + " (it has " + part.axes().keySet() + ")");
+            else if (!axis.applies(fill.variant()))
+                problems.add(where + "axis " + a.getKey() + " does not apply to variant '" + fill.variant() + "'");
             else if (a.getValue() < axis.min() || a.getValue() > axis.max())
                 problems.add(where + "axis " + a.getKey() + " " + a.getValue() + " is outside " + axis.min() + " to " + axis.max());
-            else
-                axes.put(a.getKey(), a.getValue());
         }
-        made = made.withAxes(axes);
-        if (entry.dye().isPresent())
-            made = made.withDye(entry.dye().get());
-        return made;
     }
 
     /** Every relic with a build: its problems, as lines for the gear audit. */
