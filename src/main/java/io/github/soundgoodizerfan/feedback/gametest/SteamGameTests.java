@@ -37,7 +37,7 @@ public class SteamGameTests {
         helper.setBlock(condenserAt, FBlocks.CONDENSER.get());
         SteamEngineBlockEntity engine = (SteamEngineBlockEntity) helper.getBlockEntity(engineAt);
         CondenserBlockEntity condenser = (CondenserBlockEntity) helper.getBlockEntity(condenserAt);
-        engine.getTank().fill(io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.stamp(new FluidStack(FFluids.STEAM.get(), VesselTuning.STEAM_ENGINE_TANK_MB), 150f), IFluidHandler.FluidAction.EXECUTE);
+        engine.getTank().fill(io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.stamp(new FluidStack(FFluids.source("steam").get(), VesselTuning.STEAM_ENGINE_TANK_MB), 150f), IFluidHandler.FluidAction.EXECUTE);
 
         helper.runAtTickTime(60, () -> {
             int water = condenser.getWaterTank().getFluidAmount();

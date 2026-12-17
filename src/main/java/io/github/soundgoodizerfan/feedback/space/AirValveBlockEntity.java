@@ -23,7 +23,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  */
 public class AirValveBlockEntity extends BlockEntity {
 
-    private final FluidTank tank = new FluidTank(SpaceTuning.AIR_VALVE_TANK_MB, s -> s.getFluid() == FFluids.AIR.get()) {
+    private final FluidTank tank = new FluidTank(SpaceTuning.AIR_VALVE_TANK_MB, s -> s.getFluid() == FFluids.source("air").get()) {
         @Override
         protected void onContentsChanged() {
             setChanged();

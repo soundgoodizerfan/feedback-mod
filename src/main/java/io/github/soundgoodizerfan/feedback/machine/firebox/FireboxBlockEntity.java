@@ -82,7 +82,7 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
     private ItemStack oxidiser = ItemStack.EMPTY;
     private final net.neoforged.neoforge.fluids.capability.templates.FluidTank oxygen =
             new net.neoforged.neoforge.fluids.capability.templates.FluidTank(VesselTuning.FIREBOX_OXYGEN_TANK_MB,
-                    s -> s.getFluid() == io.github.soundgoodizerfan.feedback.registry.FFluids.OXYGEN.get()) {
+                    s -> s.getFluid() == io.github.soundgoodizerfan.feedback.registry.FFluids.source("oxygen").get()) {
                 @Override
                 protected void onContentsChanged() {
                     setChanged();
