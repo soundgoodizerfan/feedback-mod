@@ -678,6 +678,27 @@ public final class ModularStacks {
         return piece;
     }
 
+    /**
+     * The durability a hit takes from a plate beyond its wear, when the hit is bigger than the plate's toughness holds: a brittle plate (toughness
+     * small against its hardness: gems, cast iron) cracks, taking a chunk of its whole durability that grows with how far the hit passes what it
+     * holds; a tough plate never does. {@code wear} is what vanilla charges the piece for the hit ({@code ARMOUR_DAMAGE_PER_WEAR} damage a point).
+     */
+    public static int shatter(float toughness, float hardness, int maxDamage, int wear) {
+        float hit = wear * ModularTuning.ARMOUR_DAMAGE_PER_WEAR;
+        float hold = Math.max(0.01f, toughness) * ModularTuning.SHATTER_HOLD_PER_TOUGHNESS;
+        if (hit <= hold)
+            return 0;
+        float brittle = 1f - io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.fracture(toughness, hardness);
+        float over = Math.min(1f, (hit - hold) / hold);
+        return (int) Math.ceil(maxDamage * ModularTuning.SHATTER_CHUNK * brittle * over);
+    }
+
+    /** {@link #shatter(float, float, int, int)} for a worn plate stack, from the plate's own figures. */
+    public static int shatter(ItemStack stack, int wear) {
+        ModularFigures f = figures(stack);
+        return f == null ? 0 : shatter(f.get(Fig.EDGE_TOUGHNESS), f.get(Fig.HARDNESS), stack.getMaxDamage(), wear);
+    }
+
     /** Never lets a hit spend the last point: broken, not destroyed. */
     public static int cap(ItemStack stack, int amount) {
         return Math.max(0, Math.min(WardKinds.soak(stack, amount), stack.getMaxDamage() - 1 - stack.getDamageValue()));

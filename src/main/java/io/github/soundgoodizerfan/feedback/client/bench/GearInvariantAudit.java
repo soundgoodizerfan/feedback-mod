@@ -134,6 +134,12 @@ public final class GearInvariantAudit {
 
     // --- armour ------------------------------------------------------------------------------
 
+    /** The share of a plate's whole durability one hit of {@code wear} points cracks off it ({@code ModularStacks.shatter}). */
+    private static float shatterShare(ModularFigures f, int wear) {
+        int max = Math.max(1, Math.round(f.get(Fig.DURABILITY)));
+        return io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.shatter(f.get(Fig.EDGE_TOUGHNESS), f.get(Fig.HARDNESS), max, wear) / (float) max;
+    }
+
     /** The attribute ceilings and the damage curve the game really uses: {@code ATTR armor=max toughness=max} and {@code CURVE armour toughness damage after}. */
     private static void armourCurve(List<String> out) {
         out.add("ATTR armor=" + ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR.value()).getMaxValue()
@@ -164,7 +170,9 @@ public final class GearInvariantAudit {
                 if (fill == null)
                     continue;
                 bake(base.get().with("plate", List.of(fill)), data, mats)
-                        .ifPresent(f -> out.add("ARMOUR " + t + " " + l.id().getPath() + " " + figs(f, ARMOUR)));
+                        .ifPresent(f -> out.add("ARMOUR " + t + " " + l.id().getPath() + " " + figs(f, ARMOUR)
+                                + " durability=" + f.get(Fig.DURABILITY)
+                                + " shatter_light=" + shatterShare(f, 1) + " shatter_big=" + shatterShare(f, 5)));
             }
         }
     }
