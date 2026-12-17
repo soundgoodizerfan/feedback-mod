@@ -3,10 +3,13 @@
 package io.github.soundgoodizerfan.feedback.weapon;
 
 import com.google.gson.JsonElement;
-import com.mojang.serialization.JsonOps;
+import com.google.gson.JsonObject;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.core.DataTable;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -36,51 +39,61 @@ import java.util.TreeMap;
  * from the entries that {@link #early} passes, so the line between them is a read of the design and
  * never a list of ids. An entry that is not a gun the Tool Table can make is logged and dropped.
  */
-public final class GunBlueprintPool extends SimpleJsonResourceReloadListener {
+public final class GunBlueprintPool extends DataTable<GunBlueprintPool.Entry> {
 
     public static final String DIRECTORY = "gun_blueprint_pool";
 
+    /**
+     * One pool entry. {@code early} is whether a skeleton may carry it; {@code round} is the round it is given, worked out on the server when the file
+     * loads (a client holds the design and the flag, all a recipe browser needs, and an empty round).
+     */
+    public record Entry(ResourceLocation id, GearBuild design, boolean early, Optional<Cartridge> round) {
+    }
+
+    /** A file as the loader hands it over: its id beside the one {@link GearBuild} it holds. */
+    private record File(ResourceLocation id, GearBuild design) {
+        static final Codec<File> CODEC = RecordCodecBuilder.create(i -> i.group(
+                ResourceLocation.CODEC.fieldOf("id").forGetter(File::id),
+                GearBuild.CODEC.fieldOf("design").forGetter(File::design)).apply(i, File::new));
+    }
+
+    /** A build that is not a gun the Tool Table makes is dropped (the error is logged by the table). */
+    private static final Codec<Entry> ROW = File.CODEC.flatXmap(GunBlueprintPool::entry, e -> DataResult.error(() -> "tables are not written back"));
+
+    /** What crosses the wire: the id, the design and the early flag. */
+    private static final Codec<Entry> WIRE = RecordCodecBuilder.create(i -> i.group(
+            ResourceLocation.CODEC.fieldOf("id").forGetter(Entry::id),
+            GearBuild.CODEC.fieldOf("design").forGetter(Entry::design),
+            Codec.BOOL.fieldOf("early").forGetter(Entry::early)).apply(i, (id, design, early) -> new Entry(id, design, early, Optional.empty())));
+
     private static final GunBlueprintPool INSTANCE = new GunBlueprintPool();
 
-    /** @param round the round a skeleton carrying this gun is given, present only if the design is an early gun. */
-    public record Entry(ResourceLocation id, GearBuild design, Optional<Cartridge> round) {
-    }
-
-    /** What a recipe browser needs of an entry: the design and whether a skeleton may carry it. */
-    public record Listing(GearBuild design, boolean early) {
-        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Listing> STREAM_CODEC =
-                net.minecraft.network.codec.StreamCodec.composite(
-                        GearBuild.STREAM_CODEC, Listing::design,
-                        net.minecraft.network.codec.ByteBufCodecs.BOOL, Listing::early,
-                        Listing::new);
-    }
-
-    private List<Entry> entries = List.of();
-
     private GunBlueprintPool() {
-        super(new com.google.gson.GsonBuilder().create(), DIRECTORY);
+        super(DIRECTORY, ROW, WIRE, "gun blueprints");
     }
 
     public static GunBlueprintPool get() {
         return INSTANCE;
     }
 
-    @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
+    private static DataResult<Entry> entry(File file) {
         var types = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
         var materials = MaterialTable.get().materials();
-        List<Entry> loaded = new ArrayList<>();
-        new TreeMap<>(json).forEach((id, element) -> GearBuild.CODEC.parse(JsonOps.INSTANCE, element)
-                .resultOrPartial(error -> Feedback.LOGGER.error("Bad gun blueprint {}: {}", id, error))
-                .ifPresent(design -> {
-                    Optional<GunSpec> spec = GunSpec.of(design, types.types().get(design.type()), materials);
-                    if (spec.isEmpty() || ToolDesigns.make(design, types, materials).isEmpty())
-                        Feedback.LOGGER.error("Gun blueprint {} is not a gun the Tool Table makes", id);
-                    else
-                        loaded.add(new Entry(id, design, early(spec.get(), materials)));
-                }));
-        entries = List.copyOf(loaded);
-        Feedback.LOGGER.info("Loaded {} gun blueprints ({} early)", entries.size(), entries.stream().filter(e -> e.round().isPresent()).count());
+        GearBuild design = file.design();
+        Optional<GunSpec> spec = GunSpec.of(design, types.types().get(design.type()), materials);
+        if (spec.isEmpty() || ToolDesigns.make(design, types, materials).isEmpty())
+            return DataResult.error(() -> "not a gun the Tool Table makes");
+        Optional<Cartridge> round = early(spec.get(), materials);
+        return DataResult.success(new Entry(file.id(), design, round.isPresent(), round));
+    }
+
+    /** A file is one build; the loader gives it its id. */
+    @Override
+    protected JsonElement prepare(ResourceLocation id, JsonElement file) {
+        JsonObject wrapped = new JsonObject();
+        wrapped.addProperty("id", id.toString());
+        wrapped.add("design", file);
+        return wrapped;
     }
 
     /**
@@ -103,34 +116,30 @@ public final class GunBlueprintPool extends SimpleJsonResourceReloadListener {
                 .map(f -> round);
     }
 
-    public List<Listing> listings() {
-        return entries.stream().map(e -> new Listing(e.design(), e.round().isPresent())).toList();
-    }
-
     /** The design of the pool entry called {@code id}, if there is one. */
     public Optional<GearBuild> design(ResourceLocation id) {
-        return entries.stream().filter(e -> e.id().equals(id)).map(Entry::design).findFirst();
+        return entries().stream().filter(e -> e.id().equals(id)).map(Entry::design).findFirst();
     }
 
     /** A random blueprint from the whole pool, or empty if the pool is. */
     public Optional<ItemStack> draw(RandomSource random) {
-        return entries.isEmpty() ? Optional.empty() : Optional.of(blueprint(entries.get(random.nextInt(entries.size())).design()));
+        return entries().isEmpty() ? Optional.empty() : Optional.of(blueprint(entries().get(random.nextInt(entries().size())).design()));
     }
 
     /** A random entry a skeleton may carry, or empty if none is. */
     public Optional<Entry> drawEarly(RandomSource random) {
-        List<Entry> early = entries.stream().filter(e -> e.round().isPresent()).toList();
+        List<Entry> early = entries().stream().filter(Entry::early).toList();
         return early.isEmpty() ? Optional.empty() : Optional.of(early.get(random.nextInt(early.size())));
     }
 
     /** The early entries' ids, for a command to suggest. */
     public List<ResourceLocation> earlyIds() {
-        return entries.stream().filter(e -> e.round().isPresent()).map(Entry::id).toList();
+        return entries().stream().filter(e -> e.early()).map(Entry::id).toList();
     }
 
     /** The early entry called {@code id}, if there is one. */
     public Optional<Entry> early(ResourceLocation id) {
-        return entries.stream().filter(e -> e.round().isPresent() && e.id().equals(id)).findFirst();
+        return entries().stream().filter(e -> e.early() && e.id().equals(id)).findFirst();
     }
 
     public static ItemStack blueprint(GearBuild design) {
