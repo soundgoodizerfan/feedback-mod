@@ -493,6 +493,9 @@ public class FItems {
     public static final DeferredItem<BlockItem> FURNACE_SHAFT = ITEMS.registerSimpleBlockItem(FBlocks.FURNACE_SHAFT);
     public static final DeferredItem<BlockItem> TUYERE = ITEMS.registerSimpleBlockItem(FBlocks.TUYERE);
     public static final DeferredItem<BlockItem> COOLING_TOWER = ITEMS.registerSimpleBlockItem(FBlocks.COOLING_TOWER);
+    public static final DeferredItem<BlockItem> TURBINE_HOUSE = ITEMS.registerSimpleBlockItem(FBlocks.TURBINE_HOUSE);
+    public static final DeferredItem<BlockItem> PENSTOCK = ITEMS.registerSimpleBlockItem(FBlocks.PENSTOCK);
+    public static final DeferredItem<BlockItem> DAM_INTAKE = ITEMS.registerSimpleBlockItem(FBlocks.DAM_INTAKE);
     public static final DeferredItem<BlockItem> WELLHEAD = ITEMS.registerSimpleBlockItem(FBlocks.WELLHEAD);
     public static final DeferredItem<Item> GHAST_BLADDER = ITEMS.registerSimpleItem("ghast_bladder");
     /** Netherite as it comes from the mould: soft until it is soul-tempered. */
