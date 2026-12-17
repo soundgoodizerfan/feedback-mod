@@ -569,18 +569,7 @@ final class GunDraw {
             m.part(v, "G");
         } else if (!straight)
             m.box(-0.6875f, y - length + 0.5f, f + 0.25f, 0.6875f, y - 0.5f, z - 0.25f, Tile.CHECKER);
-        switch (shape) {
-            case "finger_groove" -> {
-                // Three ridges down the front, a groove between each for the fingers.
-                for (int i = 0; i < 3; i++) {
-                    float yy = y - 0.75f - i * (length - 1.5f) / 3f;
-                    m.box(-0.6875f, yy - 0.5f, f - 0.25f, 0.6875f, yy, f, Tile.RIBBED);
-                }
-            }
-            case "palm_swell" -> // A bulge behind, filling the palm.
-                m.box(-0.6875f, y - length * 0.8f, z, 0.6875f, y - length * 0.2f, z + 0.5f, Tile.GRAIN);
-            default -> { }
-        }
+        GunSpec.draw(m, v, shape, "pistol_grip", java.util.Map.of("y", y, "length", length, "f", f, "z", z));
         if (well && (v.boxMagazine() || p.magDrop() > 0) && !p.magOut()) {
             float ext = v.magLength();
             m.push();
@@ -720,91 +709,17 @@ final class GunDraw {
         if (!v.has("W") || !v.longGun())
             return;
         m.part(v, "W");
-        switch (v.variant("W")) {
-            case "angled_grip" -> {
-                m.push();
-                m.turnX(28f, y, z); // the post leans forward
-                m.box(-0.5f, y - 3.25f, z - 0.5f, 0.5f, y + 0.25f, z + 0.5f, Tile.PANEL);
-                m.pop();
-            }
-            case "hand_stop" -> {
-                m.box(-0.5f, y - 0.25f, z - 1f, 0.5f, y + 0.25f, z + 1f, Tile.PANEL); // the plate on the forend
-                m.box(-0.625f, y - 1.5f, z - 1.25f, 0.625f, y, z - 0.5f, Tile.PANEL); // the ledge the hand stops against
-            }
-            case "folding_grip" -> {
-                m.box(-0.5f, y - 0.5f, z - 0.75f, 0.5f, y + 0.25f, z + 0.75f, Tile.METAL); // the hinge block
-                m.push();
-                m.turnX(70f, y - 0.5f, z); // swung forward, nearly flat
-                m.box(-0.375f, y - 3.25f, z - 0.375f, 0.375f, y - 0.5f, z + 0.375f, Tile.PANEL);
-                m.pop();
-            }
-            default -> {
-                m.box(-0.5f, y - 3f, z - 0.5f, 0.5f, y + 0.25f, z + 0.5f, Tile.PANEL); // vertical post
-                m.box(-0.5625f, y - 3f, z - 0.5625f, 0.5625f, y - 2.5f, z + 0.5625f, Tile.RUBBER);
-            }
-        }
+        GunSpec.draw(m, v, v.variant("W"), "vertical_grip", java.util.Map.of("y", y, "z", z));
     }
 
     /** The stock part, if the gun has one: fixed (furniture), skeleton (bare rods) or folding (a hinged tube), from {@code back} behind the receiver. */
     private static void stock(GunMesh m, GunView v, float back, float lo, float hi) {
         if (!v.has("i"))
             return;
-        int colour = v.colour("i");
         m.part(v, "i");
-        switch (v.variant("i")) {
-            case "skeleton" -> {
-                float butt = back + 6.5f;
-                m.box(-0.5f, 0.25f, back, 0.5f, 1f, butt, Tile.BRUSHED);
-                m.push();
-                m.turnX(10f, -2f, butt);
-                m.box(-0.5f, -2.5f, back + 1.5f, 0.5f, -1.875f, butt, Tile.BRUSHED);
-                m.pop();
-                m.box(-0.5f, -2f, butt - 0.75f, 0.5f, 0.25f, butt, Tile.METAL);
-                m.colour(darken(colour)).box(-0.625f, -2.5f, butt, 0.625f, 1.25f, butt + 0.5f, Tile.RUBBER);
-                wrapBands(m, v, 0.5f, 0.25f, 1f, back + 1.5f, butt - 1f);
-            }
-            case "folding" -> {
-                float butt = back + 7.5f;
-                m.box(-0.5f, -0.25f, back, 0.5f, 0.75f, back + 0.75f, Tile.METAL); // the hinge block
-                m.box(-0.25f, 0.25f, back + 0.75f, 0.25f, 0.75f, butt, Tile.BRUSHED);
-                m.box(-0.25f, -1.5f, back + 1.5f, 0.25f, -1f, butt, Tile.BRUSHED);
-                m.colour(darken(colour)).box(-0.5f, -1.75f, butt, 0.5f, 0.75f, butt + 0.5f, Tile.RUBBER);
-                wrapBands(m, v, 0.25f, 0.25f, 0.75f, back + 1.5f, butt - 0.5f);
-            }
-            default -> {
-                // Wrist down and back, comb, a butt deepening toward the shoulder, a pad.
-                // A raked grip is the wrist (the stock starts right behind it); a straight grip leaves the stock its own.
-                boolean gripIsWrist = v.longGun() && v.has("G") && !v.variant("G").equals("straight");
-                if (!gripIsWrist) {
-                    m.push();
-                    m.turnX(-12f, lo, back);
-                    m.box(-0.625f, lo - 1.25f, back, 0.625f, hi - 0.5f, back + 2.75f, Tile.GRAIN);
-                    m.pop();
-                }
-                float butt = back + 9.5f;
-                m.box(-0.75f, -0.75f, gripIsWrist ? back - 0.75f : back + 2.25f, 0.75f, 0.5f, butt, Tile.GRAIN);
-                m.push();
-                m.turnX(6f, -0.75f, butt);
-                m.box(-0.6875f, -3.25f, gripIsWrist ? back : back + 3f, 0.6875f, -0.75f, butt, Tile.GRAIN);
-                m.pop();
-                m.colour(darken(colour)).box(-0.8125f, -3.25f, butt, 0.8125f, 0.5f, butt + 0.5f, Tile.RUBBER);
-                wrapBands(m, v, 0.75f, -0.75f, 0.5f, (gripIsWrist ? back - 0.75f : back + 2.25f) + 1f, butt - 1f);
-            }
-        }
-    }
-
-    /**
-     * The stock's wrap: two bands of the pad's own material round the bar of the stock (half-width {@code hw}, from {@code y0} to
-     * {@code y1}) between {@code z0} and {@code z1}, a sixteenth proud of it on every side so no face is shared with the stock's boxes.
-     */
-    private static void wrapBands(GunMesh m, GunView v, float hw, float y0, float y1, float z0, float z1) {
-        if (!v.has("iw"))
-            return;
-        m.part(v, "iw");
-        float e = 0.0625f;
-        m.box(-hw - e, y0 - e, z0, hw + e, y1 + e, z0 + 1f, Tile.CHECKER);
-        m.box(-hw - e, y0 - e, z1 - 1f, hw + e, y1 + e, z1, Tile.CHECKER);
-        m.part(v, "i");
+        // A raked grip is the wrist (the stock starts right behind it); a straight grip leaves the stock its own.
+        boolean gripIsWrist = v.longGun() && v.has("G") && !v.variant("G").equals("straight");
+        GunSpec.draw(m, v, v.variant("i"), "fixed", java.util.Map.of("back", back, "lo", lo, "hi", hi, "wrist", gripIsWrist ? 1f : 0f, "iw", v.has("iw") ? 1f : 0f));
     }
 
     private static void machineGun(GunMesh m, GunView v, GunMotion.Parts p) {
@@ -1357,7 +1272,7 @@ final class GunDraw {
             m.part(v, "d").rod(-hw - 0.25f, base + 0.5f, 0.25f, at + 0.5f, at + 2f, Tile.BRUSHED);
     }
 
-    private static int darken(int argb) {
+    static int darken(int argb) {
         int r = (argb >> 16 & 0xFF) * 6 / 10, g = (argb >> 8 & 0xFF) * 6 / 10, b = (argb & 0xFF) * 6 / 10;
         return 0xFF000000 | r << 16 | g << 8 | b;
     }

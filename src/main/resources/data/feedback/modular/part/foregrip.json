@@ -1,59 +1,73 @@
 {
-  "answers": [
-    "foregrip",
-    "mount"
-  ],
+  "answers": ["foregrip", "mount"],
   "item": "feedback:foregrip",
   "cells": 1,
   "litres": 0.1,
   "materials": {
     "main": {
-      "takes": [
-        "grip"
-      ],
-      "needs": [
-        "structural"
-      ],
+      "takes": ["grip"],
+      "needs": ["structural"],
       "default_material": "feedback:oak"
     }
   },
   "variants": [
     {
       "name": "vertical_grip",
-      "features": [
-        "gun_foregrip"
-      ],
+      "features": ["gun_foregrip"],
       "params": {
         "leverage": 1.0
+      },
+      "carry": {
+        "draw": [
+          ["box", -0.5, "y - 3", "z - 0.5", 0.5, "y + 0.25", "z + 0.5", "PANEL"],
+          ["box", -0.5625, "y - 3", "z - 0.5625", 0.5625, "y - 2.5", "z + 0.5625", "RUBBER"]
+        ]
       }
     },
     {
       "name": "angled_grip",
       "cells": 2,
-      "features": [
-        "gun_foregrip"
-      ],
+      "features": ["gun_foregrip"],
       "params": {
         "leverage": 1.15
+      },
+      "carry": {
+        "draw": [
+          ["push"],
+          ["turnX", 28, "y", "z"],
+          ["box", -0.5, "y - 3.25", "z - 0.5", 0.5, "y + 0.25", "z + 0.5", "PANEL"],
+          ["pop"]
+        ]
       }
     },
     {
       "name": "hand_stop",
-      "features": [
-        "gun_foregrip"
-      ],
+      "features": ["gun_foregrip"],
       "params": {
         "leverage": 0.5
+      },
+      "carry": {
+        "draw": [
+          ["box", -0.5, "y - 0.25", "z - 1", 0.5, "y + 0.25", "z + 1", "PANEL"],
+          ["box", -0.625, "y - 1.5", "z - 1.25", 0.625, "y", "z - 0.5", "PANEL"]
+        ]
       }
     },
     {
       "name": "folding_grip",
       "cells": 2,
-      "features": [
-        "gun_foregrip"
-      ],
+      "features": ["gun_foregrip"],
       "params": {
         "leverage": 0.8
+      },
+      "carry": {
+        "draw": [
+          ["box", -0.5, "y - 0.5", "z - 0.75", 0.5, "y + 0.25", "z + 0.75", "METAL"],
+          ["push"],
+          ["turnX", 70, "y - 0.5", "z"],
+          ["box", -0.375, "y - 3.25", "z - 0.375", 0.375, "y - 0.5", "z + 0.375", "PANEL"],
+          ["pop"]
+        ]
       }
     }
   ],

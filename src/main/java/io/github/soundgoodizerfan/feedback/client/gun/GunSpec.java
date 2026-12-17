@@ -199,6 +199,10 @@ final class GunSpec {
                 int plain = (int) Long.parseLong(a.get(1).getAsString(), 16);
                 yield (m, v, env) -> m.colour(ChargeColour.of((v.pulse() == null ? GunView.Pulse.REST : v.pulse()).charge(), plain));
             }
+            case "darkColour" -> {
+                String role = a.get(1).getAsString();
+                yield (m, v, env) -> m.colour(GunDraw.darken(v.colour(role)));
+            }
             case "push" -> (m, v, env) -> m.push();
             case "pop" -> (m, v, env) -> m.pop();
             case "move" -> {
