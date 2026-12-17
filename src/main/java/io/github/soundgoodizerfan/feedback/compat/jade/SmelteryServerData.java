@@ -19,18 +19,27 @@ public class SmelteryServerData implements IServerDataProvider<BlockAccessor> {
     static final String FLAW = "SmelteryFlaw";
     static final String WALL = "SmelteryWall";
     static final String LIMIT_BLOCK = "SmelteryLimitBlock";
+    /** Set when the box is a coke oven, so the words say oven. */
+    static final String OVEN = "SmelteryOven";
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
-        if (!(accessor.getBlockEntity() instanceof SmelteryControllerBlockEntity smeltery))
-            return;
+        if (accessor.getBlockEntity() instanceof SmelteryControllerBlockEntity smeltery)
+            put(data, accessor, false, smeltery.isFormed(), smeltery.flaws(), smeltery.wallCondition(), smeltery.limitingBlock());
+        else if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenControllerBlockEntity oven)
+            put(data, accessor, true, oven.isFormed(), oven.flaws(), oven.wallCondition(), oven.limitingBlock());
+    }
+
+    private static void put(CompoundTag data, BlockAccessor accessor, boolean oven, boolean formed,
+                            java.util.List<io.github.soundgoodizerfan.feedback.core.multiblock.Structure.Flaw> flaws, float wall,
+                            net.minecraft.core.BlockPos weakest) {
         data.putBoolean(SMELTERY, true);
-        data.putBoolean(FORMED, smeltery.isFormed());
-        if (!smeltery.isFormed() && !smeltery.flaws().isEmpty())
-            data.putString(FLAW, smeltery.flaws().get(0).what());
-        if (smeltery.isFormed()) {
-            data.putFloat(WALL, smeltery.wallCondition());
-            var weakest = smeltery.limitingBlock();
+        data.putBoolean(OVEN, oven);
+        data.putBoolean(FORMED, formed);
+        if (!formed && !flaws.isEmpty())
+            data.putString(FLAW, flaws.get(0).what());
+        if (formed) {
+            data.putFloat(WALL, wall);
             if (weakest != null)
                 data.putString(LIMIT_BLOCK, accessor.getLevel().getBlockState(weakest).getBlock().getDescriptionId());
         }

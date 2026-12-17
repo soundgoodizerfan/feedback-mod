@@ -5,7 +5,7 @@ Steel is iron with carbon: harder and stronger than iron, and the metal of boile
 
 ## Making it
 
-Put an **Iron Ingot** (cast iron) and **Charcoal** in a [Crucible](Crucible.md) and hold it between **1350 and 1410 Tu**; above 1470 Tu the batch spoils to Burnt Iron. A **Wrought Iron Ingot** with charcoal also gives steel, slowly, between **1000 and 1250 Tu**, best near 1100, spoiling above 1400. The full path, with the failure points, is [Guide: Making Steel](Guide_Making_Steel.md).
+Put an **Iron Ingot** (cast iron) and **Charcoal** or **Coke** in a [Crucible](Crucible.md) and hold it between **1350 and 1410 Tu**; above 1470 Tu the batch spoils to Burnt Iron. A **Wrought Iron Ingot** with charcoal also gives steel, slowly, between **1000 and 1250 Tu**, best near 1100, spoiling above 1400. The full path, with the failure points, is [Guide: Making Steel](Guide_Making_Steel.md).
 
 Molten steel is the base of [stainless steel](Stainless_Steel.md), manganese steel and high-speed steel ([Casting](Casting.md#alloys)).
 

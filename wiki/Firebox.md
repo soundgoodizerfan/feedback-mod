@@ -37,6 +37,7 @@ An item burns according to what it's *made of*: logs, stripped logs, wood blocks
 | Logs | 760 Tu | 1140 Tu | 21.5 to 50 s | 12% |
 | Coal | 1180 Tu | 1770 Tu | 2 min | 10% |
 | Charcoal | 1220 Tu | 1830 Tu | 80 s | 6% |
+| Coke | 1350 Tu | 2025 Tu | 2 min 40 s | 5% |
 | Block of Coal | 1180 Tu | 1770 Tu | 18 min | 10% |
 | Blaze Powder | 2000 Tu | 3000 Tu | 20 s | 12% |
 
@@ -47,7 +48,7 @@ An item burns according to what it's *made of*: logs, stripped logs, wood blocks
 
 With neither, the powder smolders. Self-fired vessels have no oxidizer input, so blaze powder in one only smolders.
 
-Wood fires are too cool for any metalwork. Coal and charcoal will melt copper (1085 Tu) and gold (1064 Tu) but **won't reach steel** (1350 Tu) on their own.
+Wood fires are too cool for any metalwork. Coal and charcoal will melt copper (1085 Tu) and gold (1064 Tu) but **won't reach steel** (1350 Tu) on their own. Coke burns at 1350 Tu; it is made in a [Coke Oven](Coke_Oven.md).
 
 Each piece of fuel runs a bit hotter or cooler than the last for its whole burn, by up to the **Varies by** figure.
 

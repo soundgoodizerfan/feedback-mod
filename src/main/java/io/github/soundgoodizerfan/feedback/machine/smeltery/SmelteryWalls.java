@@ -27,6 +27,10 @@ public final class SmelteryWalls {
     public record Wall(float serviceTu, float conductivity) {
     }
 
+    /** Marks a block that is part of a box machine's own wall (a controller, a drain, an oven hatch): it counts as wall and never limits it. */
+    public interface Fitting {
+    }
+
     /** A part of the smeltery that stands in the wall and never limits it. */
     private static final Wall OWN = new Wall(Float.MAX_VALUE, SmelteryTuning.REFERENCE_CONDUCTIVITY.workPerTickPerTu());
 
@@ -38,7 +42,7 @@ public final class SmelteryWalls {
 
     @Nullable
     public static Wall of(Level level, BlockPos pos, BlockState state) {
-        if (state.getBlock() instanceof SmelteryControllerBlock || state.getBlock() instanceof SmelteryDrainBlock)
+        if (state.getBlock() instanceof Fitting)
             return OWN;
         if (state.isAir() || !state.isCollisionShapeFullBlock(level, pos))
             return null;

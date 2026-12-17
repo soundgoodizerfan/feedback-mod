@@ -8,7 +8,7 @@ Check JEI's *Thermal process* page for **Steel Ingot** for the exact figures; th
 
 - A **[Crucible](Crucible.md)** on a **[Firebox](Firebox.md)**. A **small** crucible climbs too fast on a full fire; a **large** one stays in the band (see below).
 - **Charcoal** to burn, and a **[Powered Bellows](Powered_Bellows.md)** on the firebox. Charcoal alone isn't hot enough.
-- An **Iron Ingot** (cast iron; nugget, scrap, swarf or dust also work) and a piece of **Charcoal** to put *in* the crucible. Smelt it from ore ([Other routes](#other-routes)). A **Wrought Iron Ingot** also works, on a [slower, cooler band](#other-routes).
+- An **Iron Ingot** (cast iron; nugget, scrap, swarf or dust also work) and a piece of **Charcoal** or [Coke](Coke_Oven.md) to put *in* the crucible. Smelt it from ore ([Other routes](#other-routes)). A **Wrought Iron Ingot** also works, on a [slower, cooler band](#other-routes).
 - Ideally a **[Thermometer](Instruments.md#thermometer)**.
 
 ## The process

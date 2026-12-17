@@ -546,6 +546,11 @@ public class FItems {
     public static final DeferredItem<BlockItem> CASTING_BASIN = ITEMS.registerSimpleBlockItem(FBlocks.CASTING_BASIN);
     public static final DeferredItem<BlockItem> CASTING_TABLE = ITEMS.registerSimpleBlockItem(FBlocks.CASTING_TABLE);
     public static final DeferredItem<BlockItem> SMELTERY_DRAIN = ITEMS.registerSimpleBlockItem(FBlocks.SMELTERY_DRAIN);
+    public static final DeferredItem<BlockItem> COKE_OVEN_CONTROLLER = ITEMS.registerSimpleBlockItem(FBlocks.COKE_OVEN_CONTROLLER);
+    public static final DeferredItem<BlockItem> COKE_OVEN_HATCH = ITEMS.registerSimpleBlockItem(FBlocks.COKE_OVEN_HATCH);
+    public static final DeferredItem<BlockItem> COKE_OVEN_TAP = ITEMS.registerSimpleBlockItem(FBlocks.COKE_OVEN_TAP);
+    /** Baked coal: the coke oven's product, a hotter and longer fuel than coal and the carbon of later steel ({@code material/coke.json}). */
+    public static final DeferredItem<net.minecraft.world.item.Item> COKE = ITEMS.registerSimpleItem("coke");
     /** Its material (and so its hardness) is stamped on it, as on any tool head. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.derrick.DerrickBitItem> DERRICK_BIT = ITEMS.register("derrick_bit",
             () -> new io.github.soundgoodizerfan.feedback.machine.derrick.DerrickBitItem(new net.minecraft.world.item.Item.Properties().stacksTo(1)));

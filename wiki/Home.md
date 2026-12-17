@@ -92,7 +92,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Shaping metal:** [Hammer](Hammer.md) · [Crank Linkage](Crank_Linkage.md) · [Mechanical Hammer](Mechanical_Hammer.md) · [Tilt Hammer](Tilt_Hammer.md) · [Mechanical Press](Mechanical_Press.md) · [Rolling Mill](Rolling_Mill.md) · [Machine Heads](Machine_Heads.md) · [Wire Drawer](Wire_Drawer.md) · [Drill Press](Drill_Press.md) · [Lathe](Lathe.md) · [Gear Cutter](Gear_Cutter.md) · [Vice](Vice.md) · [Grinding Wheel](Grinding_Wheel.md)
 
-**Heat / Fires and furnaces:** [Firebox](Firebox.md) · [Hearth](Hearth.md) · [Puddling Furnace](Puddling_Furnace.md) · [Arc Furnace](Arc_Furnace.md) · [Induction](Induction.md) · [Heating Coil](Heating_Coil.md) · [Coil Fitting](Coil_Fitting.md) · [Star Burner](Star_Burner.md) · [Fluid Burner](Fluid_Burner.md) · [Powered Bellows](Powered_Bellows.md) · [Hand Bellows](Hand_Bellows.md)
+**Heat / Fires and furnaces:** [Firebox](Firebox.md) · [Coke Oven](Coke_Oven.md) · [Hearth](Hearth.md) · [Puddling Furnace](Puddling_Furnace.md) · [Arc Furnace](Arc_Furnace.md) · [Induction](Induction.md) · [Heating Coil](Heating_Coil.md) · [Coil Fitting](Coil_Fitting.md) · [Star Burner](Star_Burner.md) · [Fluid Burner](Fluid_Burner.md) · [Powered Bellows](Powered_Bellows.md) · [Hand Bellows](Hand_Bellows.md)
 
 **Heat / Vessels and heat flow:** [Crucible](Crucible.md) · [Smeltery](Smeltery.md) · [Casting Table](Casting_Table.md) · [Molten Metal](Molten_Metal.md) · [Boiler](Boiler.md) · [Thermal Store](Thermal_Store.md) · [Heat Exchanger](Heat_Exchanger.md) · [Thermal Valve](Valve.md#thermal-valve) · [Damper](Damper.md) · [Insulation](Insulation.md) · [Refractory Lining](Refractory_Lining.md)
 

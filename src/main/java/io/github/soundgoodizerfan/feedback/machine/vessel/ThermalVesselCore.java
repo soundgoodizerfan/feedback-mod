@@ -137,6 +137,14 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         return noOxygenHere();
     }
 
+    /**
+     * How many pieces of the slot's stack one finished hold converts. One by default: a vessel works through a stack a piece at a time.
+     * A chamber that is heated through the whole charge at once (the coke oven) answers the whole stack, and mass slows its heating.
+     */
+    protected int batchSize(ThermalProcess process, ItemStack held) {
+        return 1;
+    }
+
     /** Whether the air where the vessel stands holds no oxygen (hard vacuum). */
     protected boolean noOxygenHere() {
         return level != null && (!io.github.soundgoodizerfan.feedback.vehicle.AirDensityTable.oxygen(level)
@@ -297,6 +305,11 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             if (!held.get(i).isEmpty())
                 out.add(new Held(held.get(i).getHoverName(), slotTemperature(i), slotState(i)));
         return out;
+    }
+
+    /** Whether the slot's hold has begun: a piece added to a slot already part-way through its hold would ride its progress. */
+    protected final boolean started(int slot) {
+        return slot >= 0 && slot < slotTpu.length && slotTpu[slot] > 0f;
     }
 
     /** A slot's progress belongs to what was in it, not to whatever arrives next. */
@@ -698,8 +711,11 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         if (process.hasFluidResult() && !takesMelt())
             return;
         ItemStack first = assignment.length > 0 ? contents.get(assignment[0]).copy() : ItemStack.EMPTY;
+        // A batch is one input converted piece for piece: a row that spends a gas or fires a coat stays a piece at a time.
+        int batch = slot >= 0 && assignment.length == 1 && process.atmosphere().isEmpty() && process.fire().isEmpty()
+                ? Math.max(1, Math.min(first.getCount(), batchSize(process, first))) : 1;
         for (int held : assignment)
-            contents.get(held).shrink(1);
+            contents.get(held).shrink(batch);
         cleanEmpties(contents);
 
         // A fine form is worse to hold: a toxic dust finishing open to the air throws up its fume.
@@ -738,6 +754,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             // spills its own mix in proportion to make room, so the metal that corrects the ratio always gets in.
             // A metal dust melting in air above its oxidation point loses a share to oxide.
             FluidStack result = meltPour(process, first);
+            result.setAmount(result.getAmount() * batch);
             int overflow = alloy.amount() + result.getAmount() - tank.getCapacity();
             if (overflow > 0 && alloy.top(freeFall()).isEmpty())
                 alloy.remove(Math.min(overflow, alloy.amount()));
@@ -747,11 +764,11 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
                 meltDebt += fusionWork(first, result.getAmount());
             refreshTank();
             // A melt may also leave a solid behind (the slag of smelting an ore): its item result is that byproduct.
-            placeHot(process.result().copy());
+            placeHot(batched(process.result(), batch));
         } else if (process.fire().isPresent())
             placeHot(io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.fired(first, process.fire().get()));
         else
-            placeHot(process.result().copy());
+            placeHot(batched(process.result(), batch));
 
         bankedXp = Math.min(VesselTuning.VESSEL_XP_BANK_MAX, bankedXp
                 + io.github.soundgoodizerfan.feedback.process.VanillaFallback.xpOf(process));
@@ -764,13 +781,22 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         if (assignment == null)
             return;
         ItemStack first = assignment.length > 0 ? contents.get(assignment[0]).copy() : ItemStack.EMPTY;
+        int batch = slot >= 0 && assignment.length == 1 ? Math.max(1, Math.min(first.getCount(), batchSize(process, first))) : 1;
         for (int held : assignment)
-            contents.get(held).shrink(1);
+            contents.get(held).shrink(batch);
         cleanEmpties(contents);
-        placeHot(Failure.ruined(process, first));
+        placeHot(batched(Failure.ruined(process, first), batch));
         setTpu(slot, 0f);
         sync();
         io.github.soundgoodizerfan.feedback.core.Awards.near(level, worldPosition, "progress/joke/overdone");
+    }
+
+    /** {@code one} made {@code times} over, as many stacks' worth as the result's own stack size allows (the rest is lost, as a full vessel loses a melt). */
+    private static ItemStack batched(ItemStack one, int times) {
+        ItemStack out = one.copy();
+        if (!out.isEmpty() && times > 1)
+            out.setCount(Math.min(out.getMaxStackSize(), out.getCount() * times));
+        return out;
     }
 
     private void placeHot(ItemStack stack) {

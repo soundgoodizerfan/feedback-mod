@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T18:55:59.388300416	Item Models: feedback
+// 1.21.1	2026-12-17T14:17:51.826021461	Item Models: feedback
 65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/acacia_grip.json
 1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/acacia_shaving.json
 bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/acacia_swage_block.json
@@ -1208,6 +1208,7 @@ bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/cobalt_swag
 4f96027194ff062abb5eae2aa87a9780c1e9891d assets/feedback/models/item/cobaltite_lump.json
 4e4db6418bc86b3bc438ce254a661b2411f75280 assets/feedback/models/item/cobaltite_tailings.json
 cb609a2e9db394377824ac848138172c5bccbe29 assets/feedback/models/item/cod_rod.json
+94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/coke_dust.json
 6d818901c3d9dc5bc6c64164d20b98beb0c9f864 assets/feedback/models/item/collagen_glue.json
 94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/concrete_dust.json
 da800778ab131933745e289bc479c74f7bf48bfb assets/feedback/models/item/concrete_shard.json

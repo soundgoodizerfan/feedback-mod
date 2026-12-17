@@ -1,0 +1,57 @@
+{
+  "null_elements": [
+    "moros"
+  ],
+  "kind": "mineral",
+  "exclude": [
+    "ingot",
+    "grip",
+    "paper_case"
+  ],
+  "traits": [
+    "flammable",
+    "porous"
+  ],
+  "hardness": 5,
+  "density": 1.0,
+  "thermal": {
+    "expansion": 4e-06,
+    "cooling_rate": 1.4,
+    "conductivity": 9.2e-05,
+    "oxidation_temperature": 600,
+    "melting_point": 3000,
+    "specific_heat": 1.1,
+    "latent_heat_fusion": 300,
+    "boiling_point": 4000,
+    "latent_heat_vaporisation": 6000,
+    "service_temperature": 1000
+  },
+  "mechanical": {
+    "toughness": 0.5,
+    "friction": 0.5,
+    "abrasiveness": 0.2,
+    "yield_strength": 0.5
+  },
+  "separation": {
+    "reflectivity": 0.05
+  },
+  "combustion": {
+    "flame_temperature": 1350,
+    "burn_ticks": 3200,
+    "spread": 0.05
+  },
+  "forms": {
+    "lump": "feedback:coke"
+  },
+  "corrosion_resistance": 0.9,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100,
+    "density": 1.22,
+    "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "ember": 50,
+    "zephyr": 0
+  }
+}

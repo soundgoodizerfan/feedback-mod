@@ -258,6 +258,17 @@ public class FBlockEntities {
                     .of(io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryControllerBlockEntity::new, FBlocks.SMELTERY_CONTROLLER.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenControllerBlockEntity>> COKE_OVEN =
+            BLOCK_ENTITIES.register("coke_oven", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenControllerBlockEntity::new, FBlocks.COKE_OVEN_CONTROLLER.get())
+                    .build(null));
+
+    /** One type for the hatch and the tap: which it is, is the block. */
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenPortBlockEntity>> COKE_OVEN_PORT =
+            BLOCK_ENTITIES.register("coke_oven_port", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenPortBlockEntity::new, FBlocks.COKE_OVEN_HATCH.get(), FBlocks.COKE_OVEN_TAP.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryFaucetBlockEntity>> SMELTERY_FAUCET =
             BLOCK_ENTITIES.register("smeltery_faucet", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryFaucetBlockEntity::new, FBlocks.SMELTERY_FAUCET.get())

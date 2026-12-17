@@ -4,16 +4,17 @@
       "item": "minecraft:coal"
     }
   ],
-  "min_temperature": 450,
-  "optimal_temperature": 600,
-  "max_temperature": 800,
-  "required_tpu": 200,
+  "min_temperature": 900,
+  "optimal_temperature": 1100,
+  "max_temperature": 1300,
+  "required_tpu": 1800,
   "airless": true,
+  "spoil_temperature": 1500,
   "result": {
-    "id": "minecraft:charcoal"
+    "id": "feedback:coke"
   },
   "result_fluid": {
     "id": "feedback:phenolic_resin",
-    "amount": 250
+    "amount": 25
   }
 }

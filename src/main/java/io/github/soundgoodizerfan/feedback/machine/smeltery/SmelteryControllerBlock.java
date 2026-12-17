@@ -33,7 +33,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * The smeltery's controller: set into any wall, face turned out; the cavity is the open air behind it. Empty-handed it opens the vessel
  * screen; an item in hand is put in, a fluid container is poured in, as at a crucible.
  */
-public class SmelteryControllerBlock extends Block implements EntityBlock {
+public class SmelteryControllerBlock extends Block implements EntityBlock, SmelteryWalls.Fitting {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 

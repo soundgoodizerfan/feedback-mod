@@ -86,6 +86,9 @@ public class FCapabilities {
                 (crucible, side) -> new CrucibleItemHandler(crucible));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.SMELTERY.get(),
                 (smeltery, side) -> new CrucibleItemHandler(smeltery));
+        // The coke oven's hatch: whole stacks in and out, and no completion signal, like the crucible's.
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.COKE_OVEN_PORT.get(),
+                (port, side) -> port.isTap() ? null : new io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenItemHandler(port));
 
         // The Mixer's ports: pour and fill in, take the drawn output, never the drum -- a hopper learns nothing of how mixed it is.
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, io.github.soundgoodizerfan.feedback.registry.FWeapons.MIXER_ENTITY.get(), (mixer, side) -> mixer.itemPort());
@@ -112,6 +115,9 @@ public class FCapabilities {
                         : new io.github.soundgoodizerfan.feedback.process.MoltenReadout((io.github.soundgoodizerfan.feedback.process.MoltenVessel) vessel));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.SMELTERY.get(),
                 (smeltery, side) -> new io.github.soundgoodizerfan.feedback.process.MoltenReadout(smeltery));
+        // The coke oven's tap: drain only, what the charge gave off.
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.COKE_OVEN_PORT.get(),
+                (port, side) -> port.isTap() ? new io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenTapHandler(port) : null);
         // The vessel's own face: crude in, the vapour above it out (spec 3.4); a melt is still readable through it.
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.THERMAL_VESSEL.get(),
                 (vessel, side) -> new io.github.soundgoodizerfan.feedback.machine.vessel.VesselFluidHandler(vessel));

@@ -26,13 +26,14 @@ public class SmelteryComponent implements IBlockComponentProvider {
         CompoundTag data = accessor.getServerData();
         if (!data.contains(SmelteryServerData.SMELTERY))
             return;
+        String key = data.getBoolean(SmelteryServerData.OVEN) ? "jade.feedback.coke_oven" : "jade.feedback.smeltery";
         if (!data.getBoolean(SmelteryServerData.FORMED)) {
-            tooltip.add(Component.translatable("jade.feedback.smeltery.unformed").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable(key + ".unformed").withStyle(ChatFormatting.GRAY));
             if (data.contains(SmelteryServerData.FLAW))
                 tooltip.add(Component.literal(data.getString(SmelteryServerData.FLAW)).withStyle(ChatFormatting.DARK_GRAY));
             return;
         }
-        tooltip.add(Component.translatable("jade.feedback.smeltery.formed").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable(key + ".formed").withStyle(ChatFormatting.GRAY));
         if (data.contains(SmelteryServerData.LIMIT_BLOCK))
             tooltip.add(Component.translatable("jade.feedback.smeltery.weakest",
                     Component.translatable(data.getString(SmelteryServerData.LIMIT_BLOCK)),
