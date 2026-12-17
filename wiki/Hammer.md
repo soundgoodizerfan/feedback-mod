@@ -68,7 +68,7 @@ At the [Smithing Table](Smithing_Table.md#work-sessions) a held click charges ea
 
 A swing only moves metal at least as soft as it is strong. The 10 St swing shapes **tin (1), lead (0.5), zinc (3.5), silver and gold (2.5), copper (4), brass (8), nickel (9) and bronze (10)**, and can hammer **nuggets into bullets** (see [Ammunition](Ammunition.md)). Iron (8) and wrought iron (10) are within its strength but need heat, so they are worked at a bench, not in the hand. A head that carries less than all of the swing (bone, copper) lands less.
 
-Steel (15), plain thaumium (14), cast iron (20) and anything harder are out of reach by hand; they need a [Mechanical Hammer](Mechanical_Hammer.md) with the right gearing, and steel only inside its working window of 900 to 1100 Tu ([Metalworking](Metalworking.md#hot-metal)).
+Steel (15), plain thaumium (14), cast iron (14) and anything harder are out of reach by hand; they need a [Mechanical Hammer](Mechanical_Hammer.md) with the right gearing, and steel only inside its working window of 900 to 1100 Tu ([Metalworking](Metalworking.md#hot-metal)).
 
 The same rule holds at the [Smithing Table](Smithing_Table.md) and the [Anvil](Anvil.md), forged shapes included: a hammer in the slot (or a Mechanical Hammer beside the Anvil) must land a swing at least as strong as the metal's hardness, or the bench says *The hammer is too light to move this metal.*
 
