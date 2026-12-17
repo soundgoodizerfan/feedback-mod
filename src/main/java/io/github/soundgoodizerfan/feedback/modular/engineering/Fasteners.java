@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.engineering;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.Set;
 
 import com.mojang.serialization.Codec;
@@ -119,7 +121,7 @@ public final class Fasteners {
         return MaterialIngredient.locate(stack.getItem())
                 .filter(l -> need.accepts(fixingForm(l)))
                 .filter(l -> isFastenerForm(fixingForm(l)))
-                .flatMap(l -> l.material().fastener().map(q -> Math.max(1, Math.min(5, q + bias(fixingForm(l))))))
+                .flatMap(l -> l.material().get(MaterialFacets.FASTENER).map(q -> Math.max(1, Math.min(5, q + bias(fixingForm(l))))))
                 .orElse(0);
     }
 

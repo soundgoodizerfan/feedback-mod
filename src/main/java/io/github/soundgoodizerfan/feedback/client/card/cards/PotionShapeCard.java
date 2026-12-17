@@ -1,6 +1,8 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.card.cards;
+
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 import io.github.soundgoodizerfan.feedback.client.card.CardLayout;
 import io.github.soundgoodizerfan.feedback.client.card.CardSlot;
 import io.github.soundgoodizerfan.feedback.client.card.CardView;
@@ -39,7 +41,7 @@ public record PotionShapeCard(PotionShape.Type type, List<ItemStack> plants) imp
         for (PotionShape.Type type : PotionShape.Type.values()) {
             List<ItemStack> plants = new ArrayList<>();
             materials.forEach((id, m) -> {
-                if (m.potion().isPresent() && m.potion().get().shape().type() == type)
+                if (m.get(MaterialFacets.POTION).isPresent() && m.get(MaterialFacets.POTION).get().shape().type() == type)
                     plants.addAll(m.shownStacks(id));
             });
             out.add(new PotionShapeCard(type, plants));

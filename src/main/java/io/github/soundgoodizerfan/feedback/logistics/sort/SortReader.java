@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.logistics.sort;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.HashMap;
 import java.util.Map;
@@ -97,7 +99,7 @@ public final class SortReader {
      * unless something in them burns (coal).
      */
     static float tell(Material m) {
-        boolean burns = m.combustion().isPresent() || m.traits().contains(Material.Trait.FLAMMABLE);
+        boolean burns = m.get(MaterialFacets.COMBUSTION).isPresent() || m.traits().contains(Material.Trait.FLAMMABLE);
         return switch (kindBand(m)) {
             case METALLIC -> m.hardness().value() < LogisticsTuning.HARDNESS_SOFT_BELOW ? 0f
                     : m.traits().contains(Material.Trait.ALLOY) ? LogisticsTuning.KIND_ALLOY_TELL : 1f;

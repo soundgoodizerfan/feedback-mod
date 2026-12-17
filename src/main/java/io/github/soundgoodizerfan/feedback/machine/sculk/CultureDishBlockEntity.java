@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.sculk;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
@@ -217,7 +219,7 @@ public class CultureDishBlockEntity extends SculkNodeBlockEntity {
             if (offered.isEmpty() || !io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(offered))
                 continue;
             var m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(offered.getFluid());
-            float share = m == null ? 0f : m.combustion().map(c -> c.oxygenFraction()).orElse(0f);
+            float share = m == null ? 0f : m.get(MaterialFacets.COMBUSTION).map(c -> c.oxygenFraction()).orElse(0f);
             if (share <= 0f)
                 continue;
             int want = Math.max(1, (int) (space / share));

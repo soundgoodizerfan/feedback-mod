@@ -1,6 +1,8 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.card.cards;
+
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 import io.github.soundgoodizerfan.feedback.client.card.CardAnchors;
 import io.github.soundgoodizerfan.feedback.client.card.CardLayout;
 import io.github.soundgoodizerfan.feedback.client.card.CardScale;
@@ -88,9 +90,9 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
             return true;
         if (m.thermal().oxidationTemperature().filter(t -> t.value() > 0f && t.value() < melt).isPresent())
             return true;
-        if (m.combustion().flatMap(c -> c.flashPoint()).filter(t -> t.value() > 0f && t.value() < melt).isPresent())
+        if (m.get(MaterialFacets.COMBUSTION).flatMap(c -> c.flashPoint()).filter(t -> t.value() > 0f && t.value() < melt).isPresent())
             return true;
-        return m.food().filter(f -> f.charTemperature().filter(t -> t.value() > 0f && t.value() < melt).isPresent()).isPresent();
+        return m.get(MaterialFacets.FOOD).filter(f -> f.charTemperature().filter(t -> t.value() > 0f && t.value() < melt).isPresent()).isPresent();
     }
 
     private static final Map<Domain, List<Fig>> FIGS = Map.of(
@@ -115,11 +117,11 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
                     new Fig("expansion", m -> ppm(m.thermal().expansion()), false, false)),
             Domain.CHEMICAL, List.of(
                     new Fig("oxidation", m -> unit(m.thermal().oxidationTemperature()), true, false),
-                    new Fig("flame", m -> m.combustion().map(c -> unit(c.flameTemperature())).orElse(null), true, false),
-                    new Fig("flash_point", m -> m.combustion().map(c -> unit(c.flashPoint())).orElse(null), true, false),
+                    new Fig("flame", m -> m.get(MaterialFacets.COMBUSTION).map(c -> unit(c.flameTemperature())).orElse(null), true, false),
+                    new Fig("flash_point", m -> m.get(MaterialFacets.COMBUSTION).map(c -> unit(c.flashPoint())).orElse(null), true, false),
                     new Fig("ignition", m -> m.propellant().map(p -> unit(p.ignitionTemperature())).orElse(null), true, false),
                     new Fig("corrosion", m -> number(m.corrosionResistance()), false, true),
-                    new Fig("ph", m -> number(m.ph()), false, true)),
+                    new Fig("ph", m -> number(m.get(MaterialFacets.PH)), false, true)),
             Domain.ELECTRICAL, List.of(
                     new Fig("electrical_conductivity", m -> number(m.electrical().conductivity()), false, false)));
 
@@ -186,11 +188,11 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
         txt(rows, "crush_energy", m.mechanical().crushEnergy());
         if (m.mechanical().hardenable())
             rows.add(new String[] {"hardenable", Component.translatable("feedback.jei.material.yes").getString()});
-        txt(rows, "toxicity", m.toxicity());
-        txt(rows, "attenuation", m.attenuation());
-        txt(rows, "corrosivity", m.corrosivity());
+        txt(rows, "toxicity", m.get(MaterialFacets.TOXICITY));
+        txt(rows, "attenuation", m.get(MaterialFacets.ATTENUATION));
+        txt(rows, "corrosivity", m.get(MaterialFacets.CORROSIVITY));
         txt(rows, "shear_thickening", m.molten().shearThickening());
-        m.combustion().ifPresent(c -> {
+        m.get(MaterialFacets.COMBUSTION).ifPresent(c -> {
             txt(rows, "burn_ticks", c.burnTicks());
             txt(rows, "oxygen_fraction", Optional.of(c.oxygenFraction()));
         });
@@ -200,9 +202,9 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
             txt(rows, "xp_conductance", Optional.of(x.conductance()));
             txt(rows, "xp_leak", Optional.of(x.leak()));
         });
-        m.catalyst().ifPresent(c -> txt(rows, "catalyst_activity", Optional.of(c.activity())));
-        m.perks().forEach((perk, level) -> rows.add(new String[] {"perk:" + perk.getSerializedName(), String.valueOf(level)}));
-        m.food().ifPresent(f -> {
+        m.get(MaterialFacets.CATALYST).ifPresent(c -> txt(rows, "catalyst_activity", Optional.of(c.activity())));
+        m.get(MaterialFacets.PERKS).forEach((perk, level) -> rows.add(new String[] {"perk:" + perk.getSerializedName(), String.valueOf(level)}));
+        m.get(MaterialFacets.FOOD).ifPresent(f -> {
             share(rows, "moisture", f.moisture());
             share(rows, "fat", f.fat());
             share(rows, "fibre", f.fibre());

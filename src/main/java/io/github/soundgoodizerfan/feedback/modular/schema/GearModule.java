@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.schema;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,7 +45,7 @@ final class GearModule {
         Integer module = MECHANISMS.get(mech.view().part().answers().stream().filter(MECHANISMS::containsKey).findFirst().orElse(""));
         if (module == null)
             return false;
-        float amps = wiring.body(table).ampacity().orElse(0f) * wiring.view().stock();
+        float amps = wiring.body(table).get(MaterialFacets.AMPACITY).orElse(0f) * wiring.view().stock();
         float fed = GearBehaviours.clamp(amps / ModularTuning.MECHANISM_AMPS, ModularTuning.WIRING_FED_FLOOR, 1f);
         // Each held support's grade comes off its item; a drawing holds none and reads the drawn grade.
         Map<String, Float> supports = new HashMap<>();
@@ -87,7 +89,7 @@ final class GearModule {
             for (Placed p : placed)
                 if (p.name().equals("thermal_sensor"))
                     f.merge("suit_sense", p.view().fill().count() * (ModularTuning.SENSE_BASE + ModularTuning.SENSE_PER_AMPACITY
-                            * GearTuning.saturate(p.body(table).ampacity().orElse(0f), ModularTuning.FITTING_AMPACITY_HALF)), Float::sum);
+                            * GearTuning.saturate(p.body(table).get(MaterialFacets.AMPACITY).orElse(0f), ModularTuning.FITTING_AMPACITY_HALF)), Float::sum);
         // a winch's line: its material's strength sets how much load and how far it reels
         if (module == SuitModules.WINCH) {
             Material line = material(v, "line", m, table);

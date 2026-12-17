@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.worldgen;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -83,10 +85,10 @@ public class OreVeinTable extends SimpleJsonResourceReloadListener {
                 return r;
             Map<ResourceLocation, Float> abundanceByOre = new HashMap<>();
             for (Material m : MaterialTable.get().materials().values())
-                if (m.abundance().isPresent()) {
+                if (m.get(MaterialFacets.ABUNDANCE).isPresent()) {
                     ResourceLocation ore = m.forms().get("ore");
                     if (ore != null)
-                        abundanceByOre.put(ore, m.abundance().get());
+                        abundanceByOre.put(ore, m.get(MaterialFacets.ABUNDANCE).get());
                 }
             Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
             List<OreVein> list = new ArrayList<>();
@@ -95,7 +97,7 @@ public class OreVeinTable extends SimpleJsonResourceReloadListener {
                 int weight = vein.weight();
                 if (weight <= 0) {
                     Float ppm = vein.material().map(m -> materials.get(m)).filter(java.util.Objects::nonNull)
-                            .flatMap(Material::abundance).orElse(abundanceByOre.get(vein.ore()));
+                            .flatMap(m -> m.get(MaterialFacets.ABUNDANCE)).orElse(abundanceByOre.get(vein.ore()));
                     if (ppm == null) {
                         Feedback.LOGGER.error("Ore vein {} sets no weight and its material has no abundance (ore {})", id, vein.ore());
                         return;

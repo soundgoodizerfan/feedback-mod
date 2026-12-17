@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
 import java.util.EnumMap;
@@ -341,7 +343,7 @@ public final class ModularBake {
         return switch (kind) {
             case "cell" -> wear ? isElectrode(material) : material.electrical().insulation().isPresent();
             case "machine" -> switch (socket) {
-                case S_MACHINE_WINDING -> material.ampacity().isPresent();
+                case S_MACHINE_WINDING -> material.get(MaterialFacets.AMPACITY).isPresent();
                 case S_MACHINE_HOUSING -> material.thermal().conductivity().isPresent();
                 default -> true;
             };
@@ -352,7 +354,7 @@ public final class ModularBake {
             case "gearbox" -> engineMetal(material);
             // a module's wiring must conduct; its casing and core take any material their shapes accept
             case "held_module" -> switch (socket) {
-                case "wiring" -> material.ampacity().isPresent();
+                case "wiring" -> material.get(MaterialFacets.AMPACITY).isPresent();
                 case "module_heatpump", "module_mask" -> material.thermal().conductivity().isPresent();
                 case "module_winch", "module_blade" -> material.mechanical().yieldStrength().isPresent();
                 default -> true;
@@ -366,10 +368,10 @@ public final class ModularBake {
             case "pressure" -> engineMetal(material) && material.mechanical().yieldStrength().isPresent();
             case "tube" -> TubeDesign.suits(socket, material);
             case "element" -> ElementDesign.suits(socket, material);
-            case "accessory" -> !socket.equals("spectacle_lens") || material.refractiveIndex().isPresent();
-            case "telescope" -> !socket.endsWith("_lens") || material.refractiveIndex().isPresent();
+            case "accessory" -> !socket.equals("spectacle_lens") || material.get(MaterialFacets.REFRACTIVE_INDEX).isPresent();
+            case "telescope" -> !socket.endsWith("_lens") || material.get(MaterialFacets.REFRACTIVE_INDEX).isPresent();
             case "propeller" -> engineMetal(material) && (!socket.equals(S_PROP_BLADES) || material.mechanical().yieldStrength().isPresent());
-            case "electric_gun" -> !socket.equals(ElectricGunSpec.SEAT) || material.ampacity().isPresent();
+            case "electric_gun" -> !socket.equals(ElectricGunSpec.SEAT) || material.get(MaterialFacets.AMPACITY).isPresent();
             case "air_gun" -> socket.equals(LauncherSpec.RECEIVER) || (engineMetal(material)
                     && (!socket.equals(LauncherSpec.SPRING) || material.mechanical().yieldStrength().isPresent()));
             case "caster" -> !socket.equals(CasterSpec.TANK) || material.mechanical().yieldStrength().isPresent();
@@ -578,7 +580,7 @@ public final class ModularBake {
         if (frame == null || winding == null || core == null || housing == null)
             return Optional.empty();
         Material wm = mat(winding, data, materials), cm = mat(core, data, materials), hm = mat(housing, data, materials);
-        if (wm == null || cm == null || hm == null || wm.ampacity().isEmpty() || hm.thermal().conductivity().isEmpty())
+        if (wm == null || cm == null || hm == null || wm.get(MaterialFacets.AMPACITY).isEmpty() || hm.thermal().conductivity().isEmpty())
             return Optional.empty();
         float size = stockCells(view(frame, data));
         float su = interp(size, ModularTuning.FRAME_CELLS, ModularTuning.FRAME_SU);
@@ -596,7 +598,7 @@ public final class ModularBake {
         Material balls = bearing == null ? null : slotMaterial(S_MACHINE_BEARING, bearing, "balls", materials);
         if (balls != null && bearing.materials().containsKey("balls"))
             friction *= balls.mechanical().friction().orElse(ModularTuning.BEARING_REF_FRICTION) / ModularTuning.BEARING_REF_FRICTION;
-        float amps = Math.min(su / suPerAmp, wm.ampacity().get() * wireCells * FTuning.WINDING_AMPS_PER_AMPACITY);
+        float amps = Math.min(su / suPerAmp, wm.get(MaterialFacets.AMPACITY).get() * wireCells * FTuning.WINDING_AMPS_PER_AMPACITY);
         float drop = wm.electrical().drop().orElse(0f) * wireCells * ModularTuning.WINDING_BLOCKS_PER_CELL;
         float leak = hm.thermal().conductivity().get().workPerTickPerTu() * area * ModularTuning.MACHINE_SHED_PER_CONDUCTIVITY;
         GearBuild.Fill cooling = build.fill(S_MACHINE_COOLING);

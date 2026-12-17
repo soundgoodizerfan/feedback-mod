@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
@@ -44,7 +46,7 @@ public record FittingPhysics(float ventYield, float bleed, float gasCut, float b
             return false;
         return switch (option.form()) {
             case "suppressor", "barrel_shroud" -> m.thermal().conductivity().isPresent();
-            case "eddy_sleeve" -> m.ampacity().isPresent();
+            case "eddy_sleeve" -> m.get(MaterialFacets.AMPACITY).isPresent();
             default -> true;
         };
     }
@@ -75,7 +77,7 @@ public record FittingPhysics(float ventYield, float bleed, float gasCut, float b
                 float leak = GunTuning.VENT_LEAK * (1f - 0.7f * GearTuning.saturate(m.hardness().value(), GunTuning.VENT_SEAT_HARD_HALF));
                 yield new FittingPhysics(yield, leak, 0f, 1f, 1f, 1f, 0f, 0f, wear * option.param("port_area", 1f), service, melt);
             }
-            case "eddy_sleeve" -> base.with(0f, 0f, 1f, 1f, 1f, option.param("eddy", 0f) * m.ampacity().orElse(0f), 0f, 0f);
+            case "eddy_sleeve" -> base.with(0f, 0f, 1f, 1f, 1f, option.param("eddy", 0f) * m.get(MaterialFacets.AMPACITY).orElse(0f), 0f, 0f);
             default -> base;
         };
     }

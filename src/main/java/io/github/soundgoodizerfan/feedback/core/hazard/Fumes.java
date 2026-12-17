@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.hazard;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 import net.minecraft.world.effect.MobEffectInstance;
@@ -24,7 +26,7 @@ public final class Fumes {
 
     /** Poison level of a material: its {@code toxic} perk, 0 if it has none. */
     public static int level(Material material) {
-        return material.perks().getOrDefault(Material.Perk.TOXIC, 0);
+        return material.get(MaterialFacets.PERKS).getOrDefault(Material.Perk.TOXIC, 0);
     }
 
     /** Dose everything living within {@link HazardTuning#FUME_RADIUS_BLOCKS} of {@code at}. Server side. */

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
@@ -203,7 +205,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                         case FLYWHEEL -> p.axis("flywheel_mass") / 100f;
                         default -> 1f;
                     };
-                    seatAmp = m.ampacity().orElse(0f);
+                    seatAmp = m.get(MaterialFacets.AMPACITY).orElse(0f);
                     seatDensity = m.density().muPerMb();
                     Material dm = p.slot("dielectric");
                     dielectric = (dm == null ? m : dm).electrical().insulation().orElse(VoltageBand.LV).ordinal();
@@ -219,13 +221,13 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                     lead = true;
                     leadLength = p.axis("line_length") * ModularTuning.EGUN_LEAD_PER_M;
                     Material ln = p.slot("line");
-                    leadAmp = ln == null ? 0f : ln.ampacity().orElse(0f);
+                    leadAmp = ln == null ? 0f : ln.get(MaterialFacets.AMPACITY).orElse(0f);
                 }
                 case "tether_lead" -> {
                     // Resistance of the lead: a poorer conductor, or a thinner one that carries less, loses a bigger share of each shot on the way.
                     Material cb = p.slot("cable");
                     Material cm = cb == null ? m : cb;
-                    float conduct = cm.electrical().conductivity().orElse(0f) * cm.ampacity().orElse(0f);
+                    float conduct = cm.electrical().conductivity().orElse(0f) * cm.get(MaterialFacets.AMPACITY).orElse(0f);
                     tetherLoss = conduct <= 0f ? ModularTuning.EGUN_TETHER_LOSS_MAX
                             : Mth.clamp(ModularTuning.EGUN_TETHER_LOSS / conduct, ModularTuning.EGUN_TETHER_LOSS_MIN, ModularTuning.EGUN_TETHER_LOSS_MAX);
                 }
@@ -264,7 +266,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                     pump = true;
                     // The magneto winding sets the energy of a pump; the lever's metal sets how hard it can be driven before it bends.
                     Material wd = p.slot("winding");
-                    float wamp = wd == null ? 0f : wd.ampacity().orElse(0f);
+                    float wamp = wd == null ? 0f : wd.get(MaterialFacets.AMPACITY).orElse(0f);
                     pumpGain = Mth.clamp(GearTuning.saturate(wamp, ModularTuning.EGUN_ZOOM_AMP_HALF) / GearTuning.saturate(1f, ModularTuning.EGUN_ZOOM_AMP_HALF),
                             ModularTuning.EGUN_ZOOM_GAIN_MIN, ModularTuning.EGUN_ZOOM_GAIN_MAX);
                     pumpLever = io.github.soundgoodizerfan.feedback.weapon.HandlingPhysics.rigidity(p.slot("lever"));
@@ -287,7 +289,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                         // A rod of a material that lases (ruby: chromium in corundum) turns the pulse into a narrower beam: the clearer
                         // the stuff and the longer the rod, the tighter the cone. Glass or a gem that does not lase is only a lens.
                         Material lm = p.slot("lens");
-                        if (lm != null && lm.phosphor())
+                        if (lm != null && lm.get(MaterialFacets.PHOSPHOR))
                             spreadMult *= 1f - ModularTuning.EGUN_LASER_MAX_SPREAD_CUT
                                     * (1f - Mth.clamp(lm.separation().reflectivity().orElse(ModularTuning.LENS_DEFAULT_LOSS), 0f, 1f))
                                     * Mth.clamp(p.axis("rod_length") / ModularTuning.EGUN_LASER_ROD_REF_MM, 0f, 1f);
@@ -298,7 +300,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                     zoom = true;
                     // The winding's conductor sets the field a turn builds.
                     Material w = p.slot("winding");
-                    float amp = w == null ? 0f : w.ampacity().orElse(0f);
+                    float amp = w == null ? 0f : w.get(MaterialFacets.AMPACITY).orElse(0f);
                     Material zc = p.slot("core");
                     float coreGain = Mth.lerp(zc == null ? 0f : zc.separation().magnetism(), ModularTuning.EGUN_ZOOM_NONMAGNETIC_CORE, 1f);
                     zoomGain = coreGain * Mth.clamp(GearTuning.saturate(amp, ModularTuning.EGUN_ZOOM_AMP_HALF) / GearTuning.saturate(1f, ModularTuning.EGUN_ZOOM_AMP_HALF),
@@ -308,7 +310,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                     gauge = true;
                     // The coil's conductor sets how finely the needle can be read.
                     Material gc = p.slot("coil");
-                    gaugeRes = gc == null ? 0.5f : Mth.clamp(GearTuning.saturate(gc.ampacity().orElse(0f), ModularTuning.EGUN_ZOOM_AMP_HALF) / GearTuning.saturate(1f, ModularTuning.EGUN_ZOOM_AMP_HALF), 0.2f, 1f);
+                    gaugeRes = gc == null ? 0.5f : Mth.clamp(GearTuning.saturate(gc.get(MaterialFacets.AMPACITY).orElse(0f), ModularTuning.EGUN_ZOOM_AMP_HALF) / GearTuning.saturate(1f, ModularTuning.EGUN_ZOOM_AMP_HALF), 0.2f, 1f);
                 }
                 case "sight" -> {
                     sight = true;
@@ -482,7 +484,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
 
     /** The share of a pulse a barrel of {@code m} takes out as heat: its conductor's ampacity, capped. */
     public static float barrelLoss(Material m) {
-        return Mth.clamp(m.ampacity().orElse(0f) * ModularTuning.EGUN_BARREL_LOSS_PER_AMPACITY, 0f, ModularTuning.EGUN_BARREL_LOSS_MAX);
+        return Mth.clamp(m.get(MaterialFacets.AMPACITY).orElse(0f) * ModularTuning.EGUN_BARREL_LOSS_PER_AMPACITY, 0f, ModularTuning.EGUN_BARREL_LOSS_MAX);
     }
 
     /** Work one ordinary pulse holds, before the barrel. */

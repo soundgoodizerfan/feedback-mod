@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
@@ -371,7 +373,7 @@ public final class ModularModifiers {
             }
             case "gun_reticle" -> {
                 Material m = slot.apply("lit_reticle", "main");
-                return new Object[]{n(m == null ? 0 : p(v, "spread_cut", 0.2f) * m.luminance().orElse(0) / 15f * 100)};
+                return new Object[]{n(m == null ? 0 : p(v, "spread_cut", 0.2f) * m.get(MaterialFacets.LUMINANCE).orElse(0) / 15f * 100)};
             }
             case "gun_buffer" -> {
                 Material m = slot.apply("hydraulic_buffer", "main");
