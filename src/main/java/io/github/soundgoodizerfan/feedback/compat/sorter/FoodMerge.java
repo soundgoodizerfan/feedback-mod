@@ -42,7 +42,7 @@ public final class FoodMerge {
             return;
         FoodState worst = new FoodState(Math.min(x.cook(), y.cook()), Math.max(x.moisture(), y.moisture()), Math.max(x.pathogen(), y.pathogen()),
                 Math.max(x.toxin(), y.toxin()), Math.max(x.charred(), y.charred()), Math.max(x.rot(), y.rot()), Math.min(x.stamp(), y.stamp()),
-                Math.max(x.envTu(), y.envTu()), Math.min(x.smoke(), y.smoke()), Math.min(x.salt(), y.salt()));
+                Math.max(x.tempTu(), y.tempTu()), Math.min(x.smoke(), y.smoke()), Math.min(x.salt(), y.salt()));
         a.set(FDataComponents.FOOD_STATE.get(), worst);
         b.set(FDataComponents.FOOD_STATE.get(), worst);
     }
@@ -54,7 +54,7 @@ public final class FoodMerge {
                 && Math.abs(x.charred() - y.charred()) <= f && Math.abs(x.rot() - y.rot()) <= f
                 && Math.abs(x.smoke() - y.smoke()) <= f && Math.abs(x.salt() - y.salt()) <= f
                 && Math.abs(x.stamp() - y.stamp()) <= ProcessTuning.SORT_MERGE_STAMP_TICKS
-                && Math.abs(x.envTu() - y.envTu()) <= ProcessTuning.SORT_MERGE_ENV_TU;
+                && Math.abs(x.tempTu() - y.tempTu()) <= ProcessTuning.SORT_MERGE_ENV_TU;
     }
 
     /** A copy without the components a food's own history rewrites. */

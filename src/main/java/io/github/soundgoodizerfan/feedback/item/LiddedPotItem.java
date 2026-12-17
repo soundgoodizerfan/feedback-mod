@@ -86,7 +86,7 @@ public class LiddedPotItem extends Item {
         FoodState s = dish.get(FDataComponents.FOOD_STATE.get());
         if (s != null && s.stamp() > 0L)
             dish.set(FDataComponents.FOOD_STATE.get(), new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(),
-                    s.stamp() + Math.max(0L, FoodClock.now(level) - held.sealed()), s.envTu(), s.smoke(), s.salt()));
+                    s.stamp() + Math.max(0L, FoodClock.now(level) - held.sealed()), s.tempTu(), s.smoke(), s.salt()));
         return dish;
     }
 

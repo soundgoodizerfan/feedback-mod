@@ -317,7 +317,7 @@ public final class ModularStacks {
                 FoodState st = DishBake.stateOf(f, m.get(MaterialFacets.FOOD).get());
                 Map<String, Float> state = new java.util.HashMap<>(f.state());
                 state.putAll(DishBake.stateOf(new FoodState(1f, st.moisture() * dry, st.pathogen() * kept, st.toxin(), Math.max(st.charred(), after.charred()),
-                        st.rot(), 0L, st.envTu(), st.smoke(), st.salt())));
+                        st.rot(), 0L, st.tempTu(), st.smoke(), st.salt())));
                 out.add(f.withState(state));
             }
             cooked = cooked.with(e.getKey(), out);
@@ -431,7 +431,7 @@ public final class ModularStacks {
         FoodState s = d.state(), was = stack.get(FDataComponents.FOOD_STATE.get());
         if (was != null)
             s = new FoodState(Math.max(s.cook(), was.cook()), s.moisture(), Math.max(s.pathogen(), was.pathogen()), Math.max(s.toxin(), was.toxin()), s.charred(),
-                    Math.max(s.rot(), was.rot()), was.stamp(), was.envTu(), s.smoke(), s.salt());
+                    Math.max(s.rot(), was.rot()), was.stamp(), was.tempTu(), s.smoke(), s.salt());
         stack.set(FDataComponents.DISH_FIGURES.get(), figures);
         stack.set(FDataComponents.FOOD_STATE.get(), s);
         stack.set(FDataComponents.MEAL.get(), new Meal("dish", d.pathogen(), d.compounds(), d.fat(), d.fibre(), Map.of()));
