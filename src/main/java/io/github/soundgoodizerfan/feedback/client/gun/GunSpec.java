@@ -22,7 +22,8 @@ import io.github.soundgoodizerfan.feedback.client.gun.GunMesh.Tile;
  * <p>Also {@code ["let", name, expr]}, {@code ["if", cond, [then ops], [else ops]]} (a nonzero cond) and {@code ["call", macro]} (a part's {@code carry.macros}).
  * Ops: {@code ["box", x0, y0, z0, x1, y1, z1, "TILE"]}, {@code ["glow", ...]} (same), {@code ["rod", x, y, r, z0, z1, "TILE"]},
  * {@code ["rings", x, y, r, z0, z1, count, width, "TILE"]}, {@code ["bar", x, y, halfWidth, halfHeight, z0, z1, "TILE"]},
- * {@code ["part", "R"]}, {@code ["push"]}, {@code ["pop"]}, {@code ["move", x, y, z]}, {@code ["turnX"|"turnY"|"turnZ", deg, a, b]}.
+ * {@code ["part", "R"]}, {@code ["push"]}, {@code ["pop"]}, {@code ["move", x, y, z]}, {@code ["turnX"|"turnY"|"turnZ", deg, a, b]}, {@code ["for", var, count, [ops]]}, {@code ["colour", "AARRGGBB"]}, {@code ["chargeColour", "AARRGGBB"]}.
+ * Comparisons give 1 or 0; functions are min, max, round, trunc, cosd and sind (degrees).
  * A variant with no spec of its own is drawn by the spec named as the part's default.
  */
 final class GunSpec {
@@ -178,6 +179,26 @@ final class GunSpec {
                         o.run(m, v, env);
                 };
             }
+            case "for" -> {
+                String var = a.get(1).getAsString();
+                Num count = expr(a.get(2));
+                List<Op> body = compile(a.get(3).getAsJsonArray());
+                yield (m, v, env) -> {
+                    for (int i = 0, n = (int) count.at(env); i < n; i++) {
+                        env.put(var, (float) i);
+                        for (Op o : body)
+                            o.run(m, v, env);
+                    }
+                };
+            }
+            case "colour" -> {
+                int argb = (int) Long.parseLong(a.get(1).getAsString(), 16);
+                yield (m, v, env) -> m.colour(argb);
+            }
+            case "chargeColour" -> {
+                int plain = (int) Long.parseLong(a.get(1).getAsString(), 16);
+                yield (m, v, env) -> m.colour(ChargeColour.of((v.pulse() == null ? GunView.Pulse.REST : v.pulse()).charge(), plain));
+            }
             case "push" -> (m, v, env) -> m.push();
             case "pop" -> (m, v, env) -> m.pop();
             case "move" -> {
@@ -225,7 +246,7 @@ final class GunSpec {
         }
 
         Num parse() {
-            Num n = sum();
+            Num n = compare();
             skip();
             if (i != s.length())
                 throw new IllegalArgumentException("bad draw expression: " + s);
@@ -244,6 +265,23 @@ final class GunSpec {
                 return true;
             }
             return false;
+        }
+
+        private Num compare() {
+            Num l = sum();
+            skip();
+            String op = s.startsWith("<=", i) ? "<=" : s.startsWith(">=", i) ? ">=" : s.startsWith("==", i) ? "==" : s.startsWith("<", i) ? "<" : s.startsWith(">", i) ? ">" : "";
+            if (op.isEmpty())
+                return l;
+            i += op.length();
+            Num a = l, b = sum();
+            return switch (op) {
+                case "<=" -> env -> a.at(env) <= b.at(env) ? 1f : 0f;
+                case ">=" -> env -> a.at(env) >= b.at(env) ? 1f : 0f;
+                case "==" -> env -> a.at(env) == b.at(env) ? 1f : 0f;
+                case "<" -> env -> a.at(env) < b.at(env) ? 1f : 0f;
+                default -> env -> a.at(env) > b.at(env) ? 1f : 0f;
+            };
         }
 
         private Num sum() {
@@ -285,7 +323,7 @@ final class GunSpec {
         private Num atom() {
             skip();
             if (eat('(')) {
-                Num n = sum();
+                Num n = compare();
                 if (!eat(')'))
                     throw new IllegalArgumentException("bad draw expression: " + s);
                 return n;
@@ -302,16 +340,24 @@ final class GunSpec {
             String name = s.substring(start, i);
             if (name.isEmpty())
                 throw new IllegalArgumentException("bad draw expression: " + s);
-            if (name.equals("min") || name.equals("max")) {
-                if (!eat('('))
-                    throw new IllegalArgumentException("bad draw expression: " + s);
-                Num a = sum();
-                if (!eat(','))
-                    throw new IllegalArgumentException("bad draw expression: " + s);
-                Num b = sum();
+            if (eat('(')) {
+                Num a = compare();
+                Num b = null;
+                if (eat(','))
+                    b = compare();
                 if (!eat(')'))
                     throw new IllegalArgumentException("bad draw expression: " + s);
-                return name.equals("min") ? env -> Math.min(a.at(env), b.at(env)) : env -> Math.max(a.at(env), b.at(env));
+                Num y = b;
+                return switch (name) {
+                    case "min" -> env -> Math.min(a.at(env), y.at(env));
+                    case "max" -> env -> Math.max(a.at(env), y.at(env));
+                    case "round" -> env -> (float) Math.round(a.at(env));
+                    case "trunc" -> env -> (float) (int) a.at(env);
+                    // Degrees to a float angle, then the float's sine or cosine: the hand-written (float) Math.cos((float) Math.toRadians(d)).
+                    case "cosd" -> env -> (float) Math.cos((float) Math.toRadians(a.at(env)));
+                    case "sind" -> env -> (float) Math.sin((float) Math.toRadians(a.at(env)));
+                    default -> throw new IllegalArgumentException("unknown draw function " + name);
+                };
             }
             return env -> {
                 Float f = env.get(name);
