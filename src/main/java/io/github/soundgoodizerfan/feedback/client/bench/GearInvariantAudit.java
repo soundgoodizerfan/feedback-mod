@@ -96,6 +96,7 @@ public final class GearInvariantAudit {
                     continue;
                 out.add("TOOL " + face.getKey() + " " + l.id().getPath() + " " + figs(f.get(), TOOL) + " tier="
                         + ModularTuning.harvestClass(f.get().get(Fig.HARDNESS), f.get().get(Fig.EDGE_TOUGHNESS))
+                        + " chip=" + io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.cleanHardness(f.get().get(Fig.EDGE_TOUGHNESS), f.get().get(Fig.HARDNESS), base.get().edge())
                         + " rod=" + (mats.get(l.id()).traits().contains(io.github.soundgoodizerfan.feedback.process.Material.Trait.ASSEMBLY) ? 1 : 0));
             }
             // one forging flaw on a steel blade: the tier must hold

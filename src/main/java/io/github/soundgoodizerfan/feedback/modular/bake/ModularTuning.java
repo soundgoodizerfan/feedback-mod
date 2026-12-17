@@ -411,6 +411,8 @@ public final class ModularTuning {
     public static final float FRACTURE_RATIO = 0.2f;
     /** Toughness over hardness at which a piece made whole keeps 63% of its competence (see {@code ModularBake.fracture}); well above it, all. */
     public static final float FRACTURE_SCALE = 0.2f;
+    /** The least share of its toughness-set clean hardness a fully brittle edge keeps: a carbide still cuts soft blocks, it just chips on hard ones. */
+    public static final float BRITTLE_CHIP_FLOOR = 0.5f;
 
     // --- the hard gate on what an edge can dig ------------------------------------------------
 

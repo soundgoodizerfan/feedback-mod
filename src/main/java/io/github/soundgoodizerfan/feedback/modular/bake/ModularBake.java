@@ -95,12 +95,18 @@ public final class ModularBake {
      * How much of its competence a piece made whole keeps against cracking, a smooth curve of its
      * toughness against its hardness: {@code 1 - exp(-(t / h / FRACTURE_SCALE)^2)}. A tough metal keeps
      * practically all of it, a brittle one (diamond, quartz, cast iron) keeps a fraction, and one near
-     * the line pays a little instead of falling off a cliff. A whole-diamond blade is therefore possible, bites well and shatters in use --
+     * the line pays a little instead of falling off a cliff. Brittleness costs chipping, never slow wear: a hard brittle edge lasts long
+     * against ordinary use and chips on a block harder than its toughness holds ({@code ModularStacks.cleanHardness}). A whole-diamond blade is therefore possible, bites well and chips in use --
      * bad, never forbidden (philosophy 8); a diamond set in tougher metal ({@link #zone}) is not
      * whole, so does not pay it.
      */
     static float fracture(Material m) {
-        float r = toughness(m) / (m.hardness().value() * ModularTuning.FRACTURE_SCALE);
+        return fracture(toughness(m), m.hardness().value());
+    }
+
+    /** {@link #fracture(Material)} on bare figures: what share of its competence a piece of this toughness and hardness keeps against cracking. */
+    public static float fracture(float toughness, float hardness) {
+        float r = toughness / (Math.max(0.01f, hardness) * ModularTuning.FRACTURE_SCALE);
         return 1f - (float) Math.exp(-r * r);
     }
 
@@ -122,7 +128,7 @@ public final class ModularBake {
      * lends only {@code mixShare} of the zone's toughness and wear, because most of it is body.
      */
     public static Zone zone(Material body, Material set, float hardnessShare, float mixShare) {
-        return mix(new Zone(body.hardness().value(), toughness(body), competence(body), competence(body) * fracture(body)),
+        return mix(new Zone(body.hardness().value(), toughness(body), competence(body), competence(body)),
                 body, set, hardnessShare, mixShare);
     }
 

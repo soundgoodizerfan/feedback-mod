@@ -7,7 +7,7 @@
     "die_stock",
     "alloy"
   ],
-  "hardness": 20,
+  "hardness": 14,
   "density": 7.2,
   "thermal": {
     "expansion": 1.1e-05,
