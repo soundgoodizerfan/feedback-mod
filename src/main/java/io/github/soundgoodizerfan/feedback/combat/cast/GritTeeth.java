@@ -18,8 +18,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -28,8 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * the armour worn ({@link BodyMass#worn}): bare skin shrugs off {@link #BASE}, full plate up to {@link #MAX}. The
  * price is stamina per blow ({@link #COST}). Always on once owned, not a cast.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
-final class GritTeeth {
+public final class GritTeeth {
 
     /** STAND-IN: damage share taken off bare and at most; Mu of armour per extra share point. */
     static final float BASE = 0.15f, MAX = 0.55f, MU_PER_SHARE = 125f;
@@ -43,7 +40,7 @@ final class GritTeeth {
     /** Each blow taken while gritted costs this much stamina; with less in the bar the body is not set and the blow lands whole. */
     static final float COST = 10f;
 
-    @SubscribeEvent
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         if (event.getEntity() instanceof ServerPlayer p && Skills.unlocked(p, SkillKey.GRIT_TEETH) && Stamina.spend(p, COST)) {
             event.setAmount(event.getAmount() * (1 - share(p)));

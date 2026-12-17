@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Rising Tempo, always on once owned (not a cast): with empty hands, each blow landed within a second and a half of the last is fifteen percent harder than the one before, to eight deep; a pause breaks it. */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-final class RisingTempo {
+public final class RisingTempo {
 
     private RisingTempo() {
     }
@@ -27,7 +27,7 @@ final class RisingTempo {
     private static final int WINDOW = 30, MAX = 8;
     private static final float PER_BLOW = 0.15f;
 
-    @SubscribeEvent
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onBlow(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p)
             return;

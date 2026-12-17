@@ -172,7 +172,7 @@ public final class UtilityWorks {
         sound(w, read.position(), SoundEvents.HONEY_DRINK, 0.6f);
     }
 
-    /** Temporary rungs up the wall looked at. */
+    /** Short-lived rungs up the wall looked at. */
     public static void phantomRungs(Work w) {
         Looked l = look(w);
         if (!l.hit() || l.struck() != null || l.face().getAxis() == Direction.Axis.Y)

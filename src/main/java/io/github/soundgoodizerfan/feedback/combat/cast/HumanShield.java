@@ -12,13 +12,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /** Human Shield: the body in your hands takes what was meant for you. */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
-final class HumanShield {
+public final class HumanShield {
 
     private HumanShield() {
     }
@@ -35,7 +32,7 @@ final class HumanShield {
         return true;
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !SHIELDING.contains(p.getUUID()))
             return;
