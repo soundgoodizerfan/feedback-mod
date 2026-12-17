@@ -1268,7 +1268,7 @@ public class FBlocks {
      * A controller that needs no power -- a development cheat like {@code DebugHelmetItem}, not
      * real content. See {@code FItems.CREATIVE_CONTROLLER} for why it stays out of the mod's tab.
      */
-    public static final DeferredBlock<CreativeControllerBlock> CREATIVE_CONTROLLER = BLOCKS.register("creative_controller",
+    public static final DeferredBlock<CreativeControllerBlock> CREATIVE_CONTROLLER = BLOCKS.register("creative_controller", // machine-ok: creative-only, no recipe; its page is the Creative tab
             () -> new CreativeControllerBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_GRAY)
                     .strength(1.0f)
@@ -1283,7 +1283,7 @@ public class FBlocks {
                     .sound(SoundType.CHISELED_BOOKSHELF)));
 
     /** Creative sources, one per energy type -- operator tab only. See {@code CreativeSource}. */
-    public static final DeferredBlock<CreativeSourceBlock> CREATIVE_HEAT = BLOCKS.register("creative_heat",
+    public static final DeferredBlock<CreativeSourceBlock> CREATIVE_HEAT = BLOCKS.register("creative_heat", // machine-ok: creative-only, no recipe to explain
             () -> new io.github.soundgoodizerfan.feedback.machine.creative.CreativeHeatBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.FIRE)
                     .strength(-1f, 3600000f)
@@ -1294,7 +1294,7 @@ public class FBlocks {
                     .mapColor(MapColor.COLOR_GRAY)
                     .strength(-1f, 3600000f)
                     .sound(SoundType.METAL)));
-    public static final DeferredBlock<CreativeSourceBlock> CREATIVE_ROTATION = BLOCKS.register("creative_rotation",
+    public static final DeferredBlock<CreativeSourceBlock> CREATIVE_ROTATION = BLOCKS.register("creative_rotation", // machine-ok: creative-only, no recipe to explain
             () -> new io.github.soundgoodizerfan.feedback.machine.creative.CreativeRotationBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .noOcclusion()   // its model is a cabinet with shaft ends, open underneath: without this the world below it culls and shows the void
@@ -1437,7 +1437,7 @@ public class FBlocks {
 
     // --- petrochemistry, phase 1 ---------------------------------------------------------------
 
-    public static final DeferredBlock<CreativeSourceBlock> CREATIVE_FLUID = BLOCKS.register("creative_fluid",
+    public static final DeferredBlock<CreativeSourceBlock> CREATIVE_FLUID = BLOCKS.register("creative_fluid", // machine-ok: creative-only, no recipe to explain
             () -> new io.github.soundgoodizerfan.feedback.machine.creative.CreativeFluidBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WATER)
                     .strength(-1f, 3600000f)
@@ -1495,13 +1495,13 @@ public class FBlocks {
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.combat.tether.SheaveBlock> SHEAVE = BLOCKS.register("sheave",
             () -> new io.github.soundgoodizerfan.feedback.combat.tether.SheaveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f, 4.0f).sound(SoundType.METAL).noOcclusion().noCollission()));
     /** A dish set down to be eaten a helping at a time ({@code machine/feast}); no item, a lidded pot places it. */
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.feast.FeastBlock> FEAST = BLOCKS.register("feast",
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.feast.FeastBlock> FEAST = BLOCKS.register("feast", // machine-ok: placed by serving a dish, never held as an item
             () -> new io.github.soundgoodizerfan.feedback.machine.feast.FeastBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.3f).sound(SoundType.STONE).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     /** A spike driven into a block face; a grapple ties a fixed line between two ({@code combat/tether/FixedLines}). */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.combat.tether.PitonBlock> PITON = BLOCKS.register("piton",
             () -> new io.github.soundgoodizerfan.feedback.combat.tether.PitonBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f, 4.0f).sound(SoundType.METAL).noOcclusion().noCollission()));
     /** A war pick driven into a wall; see {@code combat/tether/PlantedPickBlock}. No item: it is the tool, planted. */
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.combat.tether.PlantedPickBlock> PLANTED_PICK = BLOCKS.register("planted_pick",
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.combat.tether.PlantedPickBlock> PLANTED_PICK = BLOCKS.register("planted_pick", // machine-ok: placed by driving a thrown pick into a block, never held as an item
             () -> new io.github.soundgoodizerfan.feedback.combat.tether.PlantedPickBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f, 4.0f).sound(SoundType.METAL).noOcclusion().noLootTable()));
     /** A drum on a shaft that draws in a fixed line tied to it; see {@code machine/winch/WinchBlockEntity}. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.winch.WinchBlock> WINCH = BLOCKS.register("winch",
