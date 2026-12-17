@@ -25,7 +25,7 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
 /** Brace, always on once owned (a stance, not a cast): while crouched, knockback cannot move you and every blow taken is held by your mass (armour counts) against the attacker's; the held share goes into the attacker as stagger and the held weapon wears for it. */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-final class Brace {
+public final class Brace {
 
     private Brace() {
     }
@@ -33,7 +33,7 @@ final class Brace {
     /** Mass (Mu) each point of worn armour toughness adds to what holds a blow, with Plate up ([OPEN]). */
     private static final float PLATE_UP_MU_PER_TOUGHNESS = 1.5f;
 
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGH)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onBraced(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !braced(p)
                 || !(event.getSource().getEntity() instanceof LivingEntity foe) || foe.distanceToSqr(p) > 36)

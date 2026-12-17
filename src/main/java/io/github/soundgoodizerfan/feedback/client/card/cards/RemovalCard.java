@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
  * <h2>The icon is the waste, not a machine</h2>
  * Three machines answer for this category (Drill Press, Lathe, Grinding Wheel -- see
  * {@code FeedbackJeiPlugin#registerRecipeCatalysts}), and none of them is "the" removal machine.
- * Swarf ({@link the generated {@code feedback:steel_swarf}} for now) is what every one of them actually produces, so it names the family
+ * Swarf ({@link the generated {@code feedback:steel_swarf}}; todo id:swarf-family-name) is what every one of them actually produces, so it names the family
  * without picking a favourite -- the same reasoning that keeps {@code Operation}'s values named
  * after the action rather than the block.
  *

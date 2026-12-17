@@ -97,7 +97,7 @@ public final class WitherCore {
             wither.performRangedAttack(target, 1f);
     }
 
-    @SubscribeEvent
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onDamage(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof WitherBoss wither) || wither.level().isClientSide)
             return;

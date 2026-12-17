@@ -151,7 +151,6 @@ public class Feedback {
         NeoForge.EVENT_BUS.addListener(io.github.soundgoodizerfan.feedback.process.CropClimate::onGrow);
         NeoForge.EVENT_BUS.addListener(io.github.soundgoodizerfan.feedback.modular.item.ModularEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(io.github.soundgoodizerfan.feedback.modular.item.ModularEvents::onEntityJoin);
-        NeoForge.EVENT_BUS.addListener(io.github.soundgoodizerfan.feedback.combat.tether.Tethers::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(io.github.soundgoodizerfan.feedback.modular.item.ModularEvents::onShieldBlock);
         NeoForge.EVENT_BUS.addListener(io.github.soundgoodizerfan.feedback.modular.item.ModularEvents::onGrindstone);
         NeoForge.EVENT_BUS.addListener(io.github.soundgoodizerfan.feedback.modular.item.ModularEvents::onSpectacleReach);

@@ -44,7 +44,7 @@ public final class BaneKinds {
     private BaneKinds() {
     }
 
-    /** [OPEN] the quarry is fixed to undead and arthropods; the table's tag picker is a later design question. */
+    /** [OPEN] the quarry is fixed to undead and arthropods; the table's tag picker is a later design question (todo id:bane-quarry-picker). */
     private static boolean quarry(Entity e) {
         return e != null && (e.getType().is(EntityTypeTags.UNDEAD) || e.getType().is(EntityTypeTags.ARTHROPOD));
     }

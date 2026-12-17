@@ -7,15 +7,12 @@ import io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * Backstab (Veil's root): a melee blow with a quiet weapon on a creature that has not noticed, or has its back turned,
  * lands {@link #MULT} times as hard, more from a crouch. A worn collar takes its share of the extra ({@code Collar}).
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Backstabs {
 
     /** [OPEN] stand-ins. */
@@ -36,7 +33,7 @@ public final class Backstabs {
         return lastMult;
     }
 
-    @SubscribeEvent
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p)
             return;

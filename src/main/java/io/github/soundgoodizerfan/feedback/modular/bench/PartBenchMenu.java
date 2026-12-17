@@ -1183,7 +1183,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 return;
             // A saw's kerf: read before the tool takes its wear, given back below with the spare planks.
             int shavings = saw.isPresent() && PartBenchBlockEntity.isSaw(hammer()) ? WoodCuts.kerfShavings(hammer(), in, saw.get().inputs(in), level) : 0;
-            // A recipe data stick in the off hand records this cut (the stonecutter alone for now; the other benches call the same with their station id).
+            // A recipe data stick in the off hand records this cut (the stonecutter alone, todo id:data-stick-benches; the other benches call the same with their station id).
             if (station == Station.STONECUTTING) {
                 List<ItemStack> made = cuts(level);
                 ItemStack result = saw.map(c -> c.result()).orElse(cutPicked() >= 0 && cutPicked() < made.size() ? made.get(cutPicked()) : ItemStack.EMPTY);

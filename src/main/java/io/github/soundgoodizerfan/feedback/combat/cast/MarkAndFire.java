@@ -47,7 +47,7 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.later;
  * walks slowly while laying it, pays stamina each tick, and has six seconds. Each round is a real round: ammo, heat and cook-off.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-final class MarkAndFire {
+public final class MarkAndFire {
 
     private MarkAndFire() {
     }
@@ -255,7 +255,7 @@ final class MarkAndFire {
     }
 
     /** A round that found its part: that part's damage, Soft spot's armour ignore, and what the part does to the creature. */
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGH)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity t = event.getEntity();
         Pending pend = PENDING.get(t.getUUID());
