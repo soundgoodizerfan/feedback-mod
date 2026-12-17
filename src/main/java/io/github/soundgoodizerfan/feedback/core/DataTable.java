@@ -73,12 +73,17 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
     protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
         var ops = getRegistryLookup().createSerializationContext(JsonOps.INSTANCE);
         List<T> loaded = new ArrayList<>();
-        LoadConditions.filter(json).entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(me -> fileCodec.parse(ops, me.getValue())
+        LoadConditions.filter(json).entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(me -> fileCodec.parse(ops, prepare(me.getKey(), me.getValue()))
                 .resultOrPartial(error -> Feedback.LOGGER.error("Bad {} {}: {}", label, me.getKey(), error))
                 .ifPresent(loaded::addAll));
         server = List.copyOf(loaded);
         loaded(server);
         Feedback.LOGGER.info("Loaded {} {}", server.size(), label);
+    }
+
+    /** A file before it is parsed: a table whose rows carry their own file id adds it here. */
+    protected JsonElement prepare(ResourceLocation id, JsonElement file) {
+        return file;
     }
 
     /** Called after each reload with the rows: work out what is derived from them. */

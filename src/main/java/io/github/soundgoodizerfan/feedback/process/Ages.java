@@ -36,50 +36,33 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * ({@link #MACHINE}). Synced to the client so a tooltip can name an age.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-public class Ages extends SimpleJsonResourceReloadListener {
+public class Ages extends io.github.soundgoodizerfan.feedback.core.DataTable<Age> {
 
     /** The machine age's event: a shop machine cut a part to a measured size (a lathe, drill press or grinding wheel). */
     public static final String MACHINE = "progress/age/machine";
 
     private static final Ages INSTANCE = new Ages();
 
-    private List<Age> ages = List.of();
 
     private Ages() {
-        super(new GsonBuilder().create(), "age");
+        super("age", Age.CODEC, Age.CODEC, "ages");
     }
 
     public static Ages get() {
         return INSTANCE;
     }
 
-    public List<Age> all() {
-        return ages;
-    }
-
-    /** Client side: the server's ages. */
-    public void set(List<Age> incoming) {
-        ages = List.copyOf(incoming);
-    }
-
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        List<Age> loaded = new ArrayList<>();
-        json.forEach((id, element) -> {
-            if (element.isJsonObject())
-                element.getAsJsonObject().addProperty("id", id.toString());
-            Age.CODEC.parse(JsonOps.INSTANCE, element)
-                    .resultOrPartial(error -> Feedback.LOGGER.error("Bad age {}: {}", id, error))
-                    .ifPresent(loaded::add);
-        });
-        ages = List.copyOf(loaded);
-        Feedback.LOGGER.info("Loaded {} ages", ages.size());
+    protected com.google.gson.JsonElement prepare(ResourceLocation id, com.google.gson.JsonElement file) {
+        if (file.isJsonObject())
+            file.getAsJsonObject().addProperty("id", id.toString());
+        return file;
     }
 
     /** The age whose specimen yields this treatise volume ({@code school} id, from 1), if one lists it. */
     public Optional<Age> ofVolume(String school, int volume) {
         String key = school + ":" + volume;
-        return ages.stream().filter(a -> a.volumes().contains(key)).findFirst();
+        return clientEntries().stream().filter(a -> a.volumes().contains(key)).findFirst();
     }
 
     /** The player made {@code stack}: enter the age of each material it is made of, and award a bed built. Server only. */
@@ -87,13 +70,13 @@ public class Ages extends SimpleJsonResourceReloadListener {
         io.github.soundgoodizerfan.feedback.modular.part.ModularBed.made(player, stack);
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularHafted)
             EventTrigger.fire(player, "progress/survival/hafted");
-        if (!(player instanceof ServerPlayer) || stack.isEmpty() || INSTANCE.ages.isEmpty())
+        if (!(player instanceof ServerPlayer) || stack.isEmpty() || INSTANCE.entries().isEmpty())
             return;
         Map<ResourceLocation, Material> table = MaterialTable.get().materials();
         for (ResourceLocation id : materialsOf(stack)) {
             Material m = table.get(id);
             if (m != null)
-                for (Age a : INSTANCE.ages)
+                for (Age a : INSTANCE.entries())
                     if (a.has(id, m))
                         EventTrigger.fire(player, a.event());
         }

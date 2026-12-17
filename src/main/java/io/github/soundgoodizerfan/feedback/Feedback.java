@@ -258,9 +258,6 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.AgeSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.AgeSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.AgeSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload::handle)
@@ -651,7 +648,6 @@ public class Feedback {
         send(event, new io.github.soundgoodizerfan.feedback.net.GearDataSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().raw()));
         send(event, new io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().listings()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.AgeSyncPayload(io.github.soundgoodizerfan.feedback.process.Ages.get().all()));
         send(event, new io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().appSubjects()));
         send(event, new io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload(io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().entries()));
