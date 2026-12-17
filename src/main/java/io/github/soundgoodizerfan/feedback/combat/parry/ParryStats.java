@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.parry;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
@@ -39,7 +40,7 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
     public static Optional<ParryStats> of(LivingEntity who) {
         Optional<ParryStats> main = of(who.getMainHandItem(), InteractionHand.MAIN_HAND);
         Optional<ParryStats> held = main.isPresent() ? main : of(who.getOffhandItem(), InteractionHand.OFF_HAND);
-        if (held.isEmpty() && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(who, "gun_fu_return_fire"))
+        if (held.isEmpty() && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(who, SkillKey.GUN_FU_RETURN_FIRE))
             held = returning(who.getMainHandItem(), InteractionHand.MAIN_HAND).or(() -> returning(who.getOffhandItem(), InteractionHand.OFF_HAND));
         return (held.isPresent() ? held : bare(who))
                 .map(s -> s.worn(who))

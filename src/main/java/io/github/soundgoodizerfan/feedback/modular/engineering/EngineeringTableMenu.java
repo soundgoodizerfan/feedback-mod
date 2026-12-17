@@ -106,6 +106,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     private String gameId = "";
     private long gameStart;
     private int gameRounds;
+    private EngineeringGames.Session game;
 
     /** Client-side open: the position comes in the open packet and the slots start empty. */
     public EngineeringTableMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
@@ -384,22 +385,73 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         gameId = plan.minigame();
         gameRounds = plan.rounds();
         gameStart = now;
-        PacketDistributor.sendToPlayer(server, new MinigameOpenPayload(containerId, gameId, gameRounds, plan.quality(), plan.data()));
+        game = session(gameId, gameRounds, plan.quality(), plan.data());
+        PacketDistributor.sendToPlayer(server, new MinigameOpenPayload(containerId, gameId, gameRounds, plan.quality(), plan.data(), game.seed(),
+                game.hardness(), game.toughness()));
     }
 
     /**
-     * The client's one result for the game this menu asked for: {@code percent} is clamped to 0..100 and scored as nothing when it came faster
-     * than an honest play could ({@link EngineeringMinigames#minTicks}); it moves only the start condition, so no score refuses the craft. The
-     * craft completes here and the output goes to the player's inventory.
+     * What the server decides at the start of a play: the seed and the stock figures the round targets come from, read from the slots here so the
+     * screen never works them out and the grade ({@link EngineeringGames#grade}) uses the same ones.
      */
-    public void finishMinigame(ServerPlayer server, int percent) {
-        if (gameId.isEmpty())
+    private EngineeringGames.Session session(String id, int rounds, int quality, String data) {
+        float hardness = 0f, toughness = 0f;
+        long seed = containerId * 31L + rounds;
+        if (EngineeringMinigames.UPSET.toString().equals(id)) {
+            hardness = 4.5f;
+            for (int i = 0; i < 3; i++) {
+                ItemStack stack = getSlot(slot(EngineeringTableBlockEntity.FASTENERS + i)).getItem();
+                var found = stack.isEmpty() ? java.util.Optional.<io.github.soundgoodizerfan.feedback.process.Material.Located>empty()
+                        : io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(stack.getItem());
+                if (found.isPresent()) {
+                    hardness = found.get().material().hardness().raw();
+                    break;
+                }
+            }
+        } else if (EngineeringMinigames.FITTING.toString().equals(id)) {
+            int[][] rows = FittingOrder.decode(data);
+            int found = 0;
+            for (int[] row : rows) {
+                ItemStack stack = getSlot(slot(EngineeringTableBlockEntity.GRID + row[0])).getItem();
+                var located = stack.isEmpty() ? java.util.Optional.<io.github.soundgoodizerfan.feedback.process.Material.Located>empty()
+                        : io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(stack.getItem());
+                if (located.isPresent()) {
+                    var m = located.get().material();
+                    hardness += m.hardness().value();
+                    toughness += m.mechanical().toughness().map(t -> t.value()).orElse(m.hardness().value());
+                    found++;
+                }
+            }
+            if (found > 0) {
+                hardness /= found;
+                toughness /= found;
+            }
+            seed = containerId * 31L + rows.length * 7L + (long) (hardness * 10f);
+        }
+        int played = EngineeringMinigames.TORQUE.toString().equals(id) ? Math.min(rounds, io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.TORQUE_MAX_PULLS)
+                : EngineeringMinigames.UPSET.toString().equals(id) ? Math.min(rounds, io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.UPSET_MAX_STRIKES) : rounds;
+        return new EngineeringGames.Session(id, Math.max(1, played), Math.max(1, Math.min(5, quality)), data, seed, hardness, toughness);
+    }
+
+    /**
+     * The client's one result for the game this menu asked for: its raw inputs, which {@link EngineeringGames#grade} turns into the score here.
+     * Inputs that cannot belong to the session, and a play that came faster than an honest one could ({@link EngineeringMinigames#minTicks}),
+     * score as nothing; the score moves only the start condition, so none refuses the craft. The craft completes here and the output goes to
+     * the player's inventory.
+     */
+    public void finishMinigame(ServerPlayer server, java.util.List<Float> samples) {
+        if (gameId.isEmpty() || game == null)
             return;
+        float[] raw = new float[samples.size()];
+        for (int i = 0; i < raw.length; i++)
+            raw[i] = samples.get(i);
+        float graded = EngineeringGames.grade(game, raw);
+        game = null;
         String id = gameId;
         int rounds = gameRounds;
         long elapsed = server.level().getGameTime() - gameStart;
         gameId = "";
-        float score = elapsed < EngineeringMinigames.minTicks(id, gameRounds) ? 0f : Math.max(0, Math.min(100, percent)) / 100f;
+        float score = elapsed < EngineeringMinigames.minTicks(id, gameRounds) || graded < 0f ? 0f : graded;
         if (EngineeringMinigames.NOTES.toString().equals(id)) {
             // The learning game: the volume is written with notes as good as the reading, whatever the score (never a gate).
             if (tabs.get() == TAB_TREATISE && EngineeringRework.learnRounds(table, server) == rounds) {
@@ -492,7 +544,8 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         gameId = EngineeringMinigames.NOTES.toString();
         gameRounds = rounds;
         gameStart = now;
-        PacketDistributor.sendToPlayer(server, new MinigameOpenPayload(containerId, gameId, gameRounds, 1, ""));
+        game = session(gameId, gameRounds, 1, "");
+        PacketDistributor.sendToPlayer(server, new MinigameOpenPayload(containerId, gameId, gameRounds, 1, "", game.seed(), 0f, 0f));
         return EngineeringRework.Outcome.of(0);
     }
 

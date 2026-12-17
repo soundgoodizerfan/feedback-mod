@@ -51,6 +51,8 @@ final class TorqueScreen extends Screen {
     private final Screen parent;
     private final int containerId, rounds, quality, seed, rgb;
     private final float[] scores;
+    /** The raw inputs sent to the server: per pull, the torque let go at and 1 if the thread stripped. */
+    private final float[] samples;
     private final Specks specks = new Specks(72);
     private final Component title = Component.translatable("gui.feedback.torque.title");
     private final Component[] words = new Component[5], results = new Component[5];
@@ -69,9 +71,10 @@ final class TorqueScreen extends Screen {
         this.containerId = session.container();
         this.rounds = Math.max(1, Math.min(ModularTuning.TORQUE_MAX_PULLS, session.rounds()));
         this.quality = Mth.clamp(session.quality(), 1, 5);
-        this.seed = containerId * 31 + rounds;
+        this.seed = (int) session.seed();
         this.pawl = session.data().startsWith("ratchet=") ? Float.parseFloat(session.data().substring(8)) : 0f;
         this.scores = new float[rounds];
+        this.samples = new float[rounds * 2];
         this.rgb = fastenerColour(menu);
         for (int i = 0; i < 5; i++) {
             words[i] = Component.translatable("gui.feedback.torque.pull." + i);
@@ -151,6 +154,8 @@ final class TorqueScreen extends Screen {
         float t = stripped ? stripEnd : torque;
         int grade = Torque.grade(t, centre, half, stripped);
         scores[pull] = Torque.score(t, centre, half, stripped);
+        samples[pull * 2] = t;
+        samples[pull * 2 + 1] = stripped ? 1f : 0f;
         ghost = t;
         popGrade = grade;
         popAge = 0;
@@ -185,7 +190,7 @@ final class TorqueScreen extends Screen {
             finalScore = io.github.soundgoodizerfan.feedback.modular.engineering.Upset.mean(scores, rounds);
             if (!sent) {
                 sent = true;
-                MinigameScreens.report(containerId, finalScore);
+                MinigameScreens.report(containerId, samples);
             }
             phase = DONE;
             hold = DONE_TICKS;

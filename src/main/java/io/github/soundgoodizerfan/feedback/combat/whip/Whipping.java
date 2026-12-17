@@ -34,7 +34,7 @@ import net.minecraft.world.item.ItemStack;
 public final class Whipping {
 
     /** Game tick each player last threw: the arm's own cooldown, apart from the fists'. */
-    private static final Map<UUID, Long> LAST = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> LAST = io.github.soundgoodizerfan.feedback.core.Transient.create(1200);
 
     private Whipping() {
     }

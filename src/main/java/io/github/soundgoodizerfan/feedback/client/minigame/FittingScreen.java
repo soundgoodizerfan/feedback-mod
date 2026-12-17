@@ -59,6 +59,8 @@ final class FittingScreen extends Screen {
     private long doneAt;
     private float finalScore, partial;
     private boolean sent;
+    /** The raw inputs sent to the server: the stroke buttons pressed, in order. */
+    private final java.util.List<Float> presses = new java.util.ArrayList<>();
 
     FittingScreen(Screen parent, EngineeringTableMenu menu, MinigameOpenPayload session) {
         super(Component.translatable("gui.feedback.fitting.title"));
@@ -66,27 +68,11 @@ final class FittingScreen extends Screen {
         this.containerId = session.container();
         int[][] rows = FittingOrder.decode(session.data());
         this.n = rows.length;
-        float hardness = 0f, toughness = 0f;
-        int found = 0;
-        for (int[] row : rows) {
-            ItemStack s = menu.getSlot(EngineeringTableMenu.slot(EngineeringTableBlockEntity.GRID + row[0])).getItem();
-            var located = s.isEmpty() ? java.util.Optional.<io.github.soundgoodizerfan.feedback.process.Material.Located>empty()
-                    : MaterialIngredient.locate(s.getItem());
-            if (located.isPresent()) {
-                var m = located.get().material();
-                hardness += m.hardness().value();
-                toughness += m.mechanical().toughness().map(t -> t.value()).orElse(m.hardness().value());
-                found++;
-            }
-        }
-        if (found > 0) {
-            hardness /= found;
-            toughness /= found;
-        }
+        float hardness = session.hardness(), toughness = session.toughness();
         this.length = FittingSequence.length(n, hardness);
         this.stepTicks = FittingSequence.stepTicks(toughness);
         this.slack = FittingSequence.slack(toughness);
-        this.seq = FittingSequence.strokes(containerId * 31L + n * 7L + (long) (hardness * 10f), length);
+        this.seq = FittingSequence.strokes(session.seed(), length);
         this.made = menu.getSlot(EngineeringTableMenu.OUT).getItem().copy();
         for (int i = 0; i < FittingSequence.STROKES; i++)
             strokeNames[i] = Component.translatable("gui.feedback.fitting.stroke." + i);
@@ -135,6 +121,7 @@ final class FittingScreen extends Screen {
     private void press(int k) {
         if (phase != REPEAT || !opening.settled())
             return;
+        presses.add((float) k);
         if (seq[reached] == k) {
             strike(k, true);
             reached++;
@@ -180,7 +167,10 @@ final class FittingScreen extends Screen {
         finalScore = FittingSequence.score(reached, length);
         if (!sent) {
             sent = true;
-            MinigameScreens.report(containerId, finalScore);
+            float[] raw = new float[presses.size()];
+            for (int i = 0; i < raw.length; i++)
+                raw[i] = presses.get(i);
+            MinigameScreens.report(containerId, raw);
         }
         phase = DONE;
         hold = 90;

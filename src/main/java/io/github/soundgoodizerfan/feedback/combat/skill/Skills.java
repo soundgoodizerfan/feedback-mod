@@ -53,11 +53,8 @@ public final class Skills {
 
     /** The feature the node unlocking {@code move} needs, if any. */
     public static java.util.Optional<String> needsFeature(String move) {
-        for (SkillTree t : SkillTrees.get().trees())
-            for (SkillTree.Node n : t.nodes())
-                if (n.effect().unlock().filter(move::equals).isPresent())
-                    return n.needsFeature();
-        return java.util.Optional.empty();
+        var unlockers = SkillTrees.get().unlockers(move);
+        return unlockers.isEmpty() ? java.util.Optional.empty() : unlockers.get(0).node().needsFeature();
     }
 
     /** As {@link #unlocked} but ignoring {@code needs_feature}: the player has the skill (bought or granted), whatever is in their hand. */
@@ -68,10 +65,9 @@ public final class Skills {
                 .granting(who, io.github.soundgoodizerfan.feedback.Feedback.id(move)).isEmpty())
             return true;
         SkillPools pools = SkillPools.of(player);
-        for (SkillTree t : SkillTrees.get().trees())
-            for (SkillTree.Node n : t.nodes())
-                if (n.effect().unlock().filter(move::equals).isPresent() && pools.has(t.tree(), n.id()))
-                    return true;
+        for (SkillTrees.Unlocker u : SkillTrees.get().unlockers(move))
+            if (pools.has(u.tree(), u.node().id()))
+                return true;
         return false;
     }
 

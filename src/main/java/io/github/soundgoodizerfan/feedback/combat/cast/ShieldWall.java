@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -59,7 +60,7 @@ final class ShieldWall {
             CastFx.pulse(p.serverLevel(), p.position().add(look.scale(1.5)).add(0, 1, 0), look, CastFx.ICE, 1.3f, 6);
         // Phalanx: allies standing behind you within three blocks are covered by the wall too.
         java.util.List<LivingEntity> covered = new java.util.ArrayList<>(java.util.List.of(p));
-        if (io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "phalanx"))
+        if (io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.PHALANX))
             for (LivingEntity ally : near(p, p.position(), 3))
                 if (ally instanceof net.minecraft.world.entity.player.Player && p.isAlliedTo(ally)
                         && ally.position().subtract(p.position()).multiply(1, 0, 1).dot(look) < 0)

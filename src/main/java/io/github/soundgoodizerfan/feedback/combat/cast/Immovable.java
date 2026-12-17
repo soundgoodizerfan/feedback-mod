@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
@@ -27,7 +28,7 @@ public final class Immovable {
 
     @SubscribeEvent
     public static void onKnockBack(LivingKnockBackEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, "immovable"))
+        if (!(event.getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, SkillKey.IMMOVABLE))
             return;
         float mass = Math.max(1f, BodyMass.of(p) + BodyMass.worn(p));
         float cost = event.getStrength() * STAMINA_PER_STRENGTH * REFERENCE_MASS / mass;

@@ -140,12 +140,12 @@ With Legendary Survival Overhaul installed, worn armor also insulates the body (
 - **Protection depends on how hard and strong the plate is.** Iron gives what it does in vanilla: six points in a chestplate. Diamond and netherite give more; **gold and leather give much less**, because they're soft. Armor points have no cap: a thicker, harder or broader plate keeps adding points.
 - **Damage reduction follows a curve that flattens as armor grows** and never reaches 100%, for players and mobs alike. An iron or diamond set takes off about what it does in vanilla, within about 7%. Big hits strip armor away, and toughness holds it against them.
 - **Chain covers less than plate** (three quarters as much).
-- **Armor toughness** comes from plate that is both strong and tough: a steel set gives a lot, and hardened steel, tempered steel and netherite give more. Diamond gives little, because it is hard but brittle; gold and copper give none. Toughness has no cap.
+- **Armor toughness** comes from plate that is both strong and tough: a steel set gives a lot, and hardened steel, tempered steel and netherite give more. Diamond gives little, because it is hard but brittle (see [brittle plate](#brittle-plate)); gold and copper give none. Toughness has no cap.
 - **Pierce resistance differs by metal.** A chestplate runs from about 0.46 in gold to about 0.62 in diamond.
 - **Heavy plate holds ground.** Knockback resistance comes from the piece's mass: heavy, broad plate resists most, and a single gold plate gives far less than a full set.
 - **Thickness and width.** A thicker plate protects more and weighs more. A wider plate has more armor, mass and durability. Durability follows the plate's cover times its thickness. The [Blueprint Table](Blueprint_Table.md) panel shows a part's real weight.
 - **One competence curve.** Plate, linings, [exo](Exosuit.md) addons, gloves and bracers all read their metal the same way, so an addon's material changes what it gives.
-- **Weight slows you.** Armor and every [accessory](Accessories.md) you wear add up to one worn load. The first 16 Mu are free; each Mu beyond that takes 0.4% off your walking speed, up to 40%. A wrought iron set costs about 3%, a gold set about 17%. A piece's tooltip shows its **Slow**, the share its weight adds to the load. Vanilla armor weighs by its material and counts toward the load the same way; a vanilla diamond set is about 10.5 Mu.
+- **Weight slows you.** Armor and every [accessory](Accessories.md) you wear add up to one worn load. The first 16 Mu are free; each Mu beyond that takes 0.4% off your walking speed, up to 40%. A wrought iron set costs about 3%, a gold set about 17%. A piece's tooltip shows its **Slow**, the share its weight adds to the load. Vanilla armor weighs like plate of the metal it is made of and counts toward the load the same way: vanilla iron armor weighs as wrought iron, chainmail less, and a vanilla diamond set is about 10.5 Mu. Diamond plate is light, under half the weight of steel plate of the same size.
 
 [Fittings](#fittings) and [studs](#studs) show on the piece, each in the color of its own material:
 
@@ -158,6 +158,10 @@ With Legendary Survival Overhaul installed, worn armor also insulates the body (
 | Spurs | spurs on the boots |
 | Hobnails | nails on the boots |
 | [Accent](#accent) | colored hems, belts and openings, with a pattern |
+
+### Brittle plate
+
+Plate of gems (diamond, ruby, alumina) and cast iron cracks on a big hit and loses a large share of its durability at once, up to 40% of the piece; light hits do no extra harm. Tough plate (steel, titanium, netherite, tungsten carbide) is unaffected. Gem plate lasts much longer between big hits than metal plate of the same size.
 
 ## Elemental protection
 

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -33,10 +34,10 @@ final class PocketSand {
         ServerLevel lv = p.serverLevel();
         BlockState ground = lv.getBlockState(BlockPos.containing(p.getX(), p.getY() - 0.5, p.getZ()));
         int blind = ground.is(BlockTags.SAND) ? 120 : ground.is(BlockTags.DIRT) ? 60
-                : Skills.unlocked(p, "grit") && ground.is(BlockTags.BASE_STONE_OVERWORLD) ? 40 : 0;
+                : Skills.unlocked(p, SkillKey.GRIT) && ground.is(BlockTags.BASE_STONE_OVERWORLD) ? 40 : 0;
         if (blind == 0)
             return false;
-        if (Skills.unlocked(p, "grit"))
+        if (Skills.unlocked(p, SkillKey.GRIT))
             blind += 40;
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
         for (LivingEntity e : near(p, eye.add(look.scale(2)), 3.2)) {

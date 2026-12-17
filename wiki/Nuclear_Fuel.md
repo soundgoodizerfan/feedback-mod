@@ -10,7 +10,7 @@ feedback:thorium_fuel_rod
 feedback:plutonium_fuel_rod
 ```
 
-The rods are radioactive from the moment they are made ([Radiation](Radiation.md)).
+The rods are radioactive from the moment they are made ([Radiation](Radiation.md)). No fuel rod can be made into a tool head or an armor plate.
 
 ## Fuel Rod
 

@@ -62,7 +62,9 @@ A pickaxe, axe, shovel, hoe, sickle, hammer, blade or tool with two heads can ha
 
 ### Brittle heads
 
-A whole head of a brittle material can be made, but it lasts less than its hardness suggests. The lower a material's toughness against its hardness, the shorter the life: diamond keeps a small fraction, cast iron about 40%, and very hard brittle tools (netherite, tungsten, carbides, hardened steel) last somewhat less than softer tough ones. Tough metals such as wrought iron and steel keep nearly all of it. A diamond [tip](#tips) leaves the body to take the wear.
+A very hard head wears slowly even when it is brittle: a tungsten carbide pickaxe lasts roughly nine times as long as a steel one. Brittleness shows as chipping. The lower a material's toughness against its hardness, the softer the hardest block it cuts clean: tungsten carbide, cermet, titanium carbide, netherite and diamond chip on blocks that a tough steel edge cuts without harm. The Blueprint Table's **Cuts clean to** figure shows the limit ([Blueprint Figures](Blueprint_Figures.md)). A diamond [tip](#tips) leaves the body to take the chipping.
+
+Fuel, breeder, spent, plutonium, thorium and enriched fuel rods cannot be made into tool heads.
 
 ### Crossbow
 
@@ -78,14 +80,14 @@ Hold the tool and read the words on its tooltip: *head-heavy*, *light in the han
 - **A heavier head hits harder and swings slower.** Gold is nearly three times iron's weight; a gold pickaxe is slow and hits hard, but gold is soft. A short, light blade swings much faster and hits softer; a heavy osmium weapon hits harder than a steel one.
 - **A longer handle reaches further**, weighs more, shifts the balance and the swing and puts more strain on the joint. One handle is 0.35 m; each added handle adds its length, weight, swing and joint strain: one is a short haft, two a long one, three or more a pole. Reach counts the tool's length beyond 0.9 m, and the handle's material does not change it.
 - **Hardness decides what it can dig.** An edge needs to be at least **3** hardness for iron ore and the stone class, **6** for gold, diamond and redstone ore, and **40** for obsidian and ancient debris. An edge at 40 also needs toughness, unless it is a gem of extreme hardness. So gold, tin and lead can't mine iron ore, copper can't mine gold or diamond ore, and iron can't mine obsidian. Diamond, the carbides, hardened steel and netherite can. Tools of stone, obsidian, andesite, basalt, deepslate, diorite or granite are hard but brittle: they mine what an iron tool mines, including diamond ore, and not obsidian or ancient debris.
-- **How long it lasts** comes from how hard and strong the edge is. Iron lasts about as long as vanilla iron; gold barely lasts; a whole diamond head is [brittle](#brittle-heads).
+- **How long it lasts** comes from how hard and strong the edge is. Iron lasts about as long as vanilla iron; gold barely lasts; a whole diamond head lasts long but chips on hard blocks ([brittle heads](#brittle-heads)).
 - **Enchanting** is done to a **part**, not the finished tool, at the [Enchanting Table](Enchanting_Table.md). A part's material holds a [capacity](Enchanting_Table.md#elements-and-capacity) for each element, which sets the effects it takes.
 
 ### Misuse wear
 
 A tool wears with use, like any hand tool, but misuse costs extra and tells you which kind:
 
-- **An edge on something much harder than it can take chips.** A diamond pickaxe on obsidian wears quickly, because diamond is hard but brittle. A **keen** edge chips sooner; a **blunt** one is tougher.
+- **An edge on something much harder than it can take chips.** A diamond pickaxe on obsidian wears quickly, because diamond is hard but brittle, and the same goes for any brittle edge on a block past its **Cuts clean to** figure. A **keen** edge chips sooner; a **blunt** one is tougher.
 - **A head too heavy for its handle works the joint loose.** Netherite or gold on a wooden handle gets *loose-jointed* and loses a bit more each swing. A stronger handle (bone, a rod) or a binding fixes it.
 - **Wet use rusts.** In rain or in water, loosing a bow or crossbow, landing a blow with a hafted weapon or a punch in a glove, blocking with a shield, stirring or skimming a pot, flipping with a spatula and a stroke at the part bench each give up a point of durability every so often. How often depends on how little the metal and its coat resist water (the **Corrosion** figure). The loss is slow, and repair mends it.
 - **A bow's string is the limit.** Stiff limbs on a weak string shoot faster and draw slower, until the string is the weak point. Wire can be used as the string.
