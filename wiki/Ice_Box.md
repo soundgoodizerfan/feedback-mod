@@ -17,3 +17,7 @@ Put a [Refrigeration Unit](Refrigeration_Unit.md) against any face of the box an
 An Ice Box inside a [Cold Room](Cold_Room.md) settles at the room's temperature. See [Food](Food.md) for how spoilage works.
 
 With Jade, the box shows its air temperature (as a thermometer would read it) and what is holding it cold: melting ice, a Refrigeration Unit, or nothing.
+
+## Joined boxes
+
+Ice Boxes that touch [join](Joined_Blocks.md) into one box with one temperature. The mass adds, and heat creeps in only through the faces that touch nothing, so a cube of boxes keeps its cold better than a row.

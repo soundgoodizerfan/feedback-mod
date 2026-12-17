@@ -19,7 +19,7 @@ A lit firebox smokes and flickers. Whatever sits on top (the fire always radiate
 
 ## Merged hearths
 
-Fireboxes touching side by side join into one **hearth** of up to **16** boxes, and their models join up.
+Fireboxes touching side by side join into one **hearth**, a full rectangle of up to **16** boxes (see [Joined Blocks](Joined_Blocks.md)), and their models join up.
 
 - **Fuel** goes in or comes out through any box. A box that runs out draws a piece from the best stocked box.
 - **Air** from a bellows touching any box is shared across the whole hearth, so a bigger hearth wants more bellows.

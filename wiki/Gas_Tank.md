@@ -30,6 +30,10 @@ A [Hoop](Hoop.md) can be shrunk onto the tank before it is placed. Bands whose e
 
 Over its danger line the tank can burst, the chance climbing as the pressure does. At the critical pressure it is certain. The gas is lost with it, in an explosion. A tank gets past that line when a compressor fills it faster than you draw off. Burning the gas off or using it keeps the pressure down.
 
+## Joined tanks
+
+Gas tanks that touch [join](Joined_Blocks.md) into one tank, of mixed shells if you like. The gas is pooled over the room of all the blocks, so the joined tank has one pressure. It risks letting go at the lowest danger line of its shells, and a burst takes every block, with a blast that grows with the cube root of the number of blocks. Breaking one block loses only that block's share of the gas.
+
 ## Attunements
 
 Wear only builds while the pressure is past the danger line, faster the nearer the critical line. A worn shell bursts at a lower pressure: one worn to its floor lets go at 60% of its rated pressure. **Ward** on the tank shell or its bands slows the wear; **Mend** closes it, paid in experience from a reserve housing or the nearest player within 6 blocks; **Tithe** pays out experience orbs for the wear instead. **Pull** on the shell or bands blunts a burst; **Reservoir**, **Grudge** and **Calm** on the shell hold experience or take a blast. Details and the rest of the effects are on the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

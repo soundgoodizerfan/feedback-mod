@@ -31,7 +31,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The bottom of a shaft furnace and where the burden ends up. Ore goes in slot 0, fuel in slot 1; slot 2 is the metal, slot 3 the lining
  * (any item whose material has a service temperature).
  * <p>
- * The blast decides the metal: an air blast (bellows on the tuyeres) burns the fuel, and a fuel flame over {@code CAST_IRON_FLAME_TU} makes
+ * The blast decides the metal: an air blast (bellows on the tuyeres) burns the fuel, and a fuel flame, raised by the blast as in a firebox, over {@code CAST_IRON_FLAME_TU} makes
  * cast iron; a hydrogen blast reduces the ore in a cooler gas and makes pure iron, with no carbon taken up. The burden's time in the gas is
  * the shaft's height: each course adds to {@code DESCENT} and to the share of the ore that is reduced ({@code 1 - e^(-K x (courses + 1))}).
  * Overrun (more courses than {@code OPTIMAL_COURSES}) takes up carbon: an air blast burns more fuel for every ore. A flame hotter than the
@@ -129,7 +129,9 @@ public class HearthBlockEntity extends BlockEntity implements Part {
         int blown = hydrogen ? h2 : air;
         blasting = blown > 0 && structure.count(ShaftFurnaceStructure.BOSH) > 0;
         ItemStack fuel = items.getStackInSlot(1);
-        float flame = hydrogen ? 0f : flameOf(fuel);
+        // The firebox's law: blown air multiplies the fuel's own flame, up to FULL_AIR_TEMPERATURE_FACTOR at a full blast.
+        float flame = hydrogen ? 0f : flameOf(fuel) * net.minecraft.util.Mth.lerp(Math.min(air, ShaftFurnaceTuning.FULL_BLAST_TUYERES)
+                / (float) ShaftFurnaceTuning.FULL_BLAST_TUYERES, 1f, io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning.FULL_AIR_TEMPERATURE_FACTOR);
         if (!blasting || ore.isEmpty() || (!hydrogen && flame <= 0f)
                 || (!out.isEmpty() && out.getCount() >= out.getMaxStackSize())) {
             return;

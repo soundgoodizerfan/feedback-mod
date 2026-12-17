@@ -50,13 +50,13 @@ feedback:crystal_holder
 
 ## Crystal Bank
 
-A block that seats up to four XP containers as one node on the run. Use a container on it to seat it in the next free slot, an empty hand to take the last one out. The XP stays in the containers.
+A block that seats one XP container. Banks that touch [join](Joined_Blocks.md) into one bank of up to 64 blocks, and the bank is one node on the run. Use a container on the bank to seat it in the next free block, an empty hand to take the last one out. The XP stays in the containers, and breaking a block drops its own container.
 
 ```recipe
 feedback:crystal_bank
 ```
 
-The run sees the bank as one node: the points of its containers add, and so do their capacities. It stands at the containers' common level, because the containers seated in it settle to one level; a fuller vial gives to an emptier one.
+The run sees the whole bank as one node, shown by its first block: the points of its containers add, and so do their capacities. It stands at the containers' common level, because the containers seated in it settle to one level; a fuller vial gives to an emptier one.
 
 ## XP wire
 

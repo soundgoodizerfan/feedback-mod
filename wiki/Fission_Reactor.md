@@ -23,11 +23,11 @@ The parts of the lattice have their own recipes: the [Fuel Channel](#fuel-channe
 <!-- guide-note: 1 3 3 Graphite Moderators slow the neutrons. -->
 <!-- guide-note: 1 1 1 A Coolant Channel. -->
 
-The reactor is a hollow cube **7 blocks on a side**. The core sits in the **middle of the top face**.
+The reactor can be any size. It is a **lattice** of blocks with a **shell** round it, and the core sits in the shell.
 
-- **The shell.** The six faces of the cube must be made of dense material: a block whose material has a **density of 7 or more** (lead, steel and iron do; see the density column of [Metals](Metals.md#every-metal)). The twelve edges of the cube can stay empty or hold anything.
-- **Things that count as shell.** A [Heat Exchanger](Heat_Exchanger.md), a [Boiler](Boiler.md) or any other block with a temperature, and a [Scram Trip](#scram-trip), can stand in a face in place of a wall block. Put a heat exchanger in the lid beside the core, with a boiler on its far side.
-- **The lattice.** The **5 by 5 by 5 space** inside the cube under the core is where the fuel goes. Fill it with [Fuel Channels](#fuel-channel), [Control Rod Assemblies](Control_Rod.md) and [Graphite Moderators](#graphite-moderator), plus [Coolant Channels](#coolant-channels-and-the-coolant-port) and a [Star Seat](#star-seat) if wanted. Any other block of a moderating material counts as moderator; the rest have no effect.
+- **The lattice.** Every block the core touches that does something to neutrons, and every such block touching those, is part of the lattice: [Fuel Channels](#fuel-channel), [Control Rod Assemblies](Control_Rod.md), [Graphite Moderators](#graphite-moderator) (and any other block of a moderating material), [Coolant Channels](#coolant-channels-and-the-coolant-port) and a [Star Seat](#star-seat). The lattice reaches up to 12 blocks from the core along each axis.
+- **The shell.** The layer of blocks just outside each of the six faces of the lattice's bounding box must be dense material: a block whose material has a **density of 7 or more** (lead, steel and iron do; see the density column of [Metals](Metals.md#every-metal)). The edges and corners of the box can stay empty or hold anything. The core counts as one shell block.
+- **Things that count as shell.** A [Heat Exchanger](Heat_Exchanger.md), a [Boiler](Boiler.md) or any other block with a temperature, a [Neutron Reflector](#reflectors), a [Coolant Port](#coolant-channels-and-the-coolant-port) and a [Scram Trip](#scram-trip) can stand in a face in place of a wall block, anywhere in the shell. Put a heat exchanger beside the core, with a boiler on its far side.
 
 The core checks its shell about once a second. Jade shows the core's power, temperature, number of live fuel cells and whether the shell is sealed or has holes. A core with holes in its shell still runs, but it smokes. Jade lists the flaws, up to eight wall positions.
 
@@ -67,13 +67,21 @@ A scram ends the chain reaction. The fuel keeps heating the core as decay heat a
 
 Each fuel cell has a **multiplication**: how many neutrons its fission leaves to cause the next. Jade shows the core's average.
 
-- A uranium rod on its own sits right at **1.0**, the point where the chain just holds. Power appears once the average rises above 1.0 and reaches full at **1.8**.
+- A uranium rod on its own sits right at **1.0**, the point where the chain just holds, before leaks. Power appears once the average rises above 1.0 and reaches full at **1.8**.
 - Every live fuel cell touching a cell raises it a little. A moderator touching a cell raises it more than a neighboring rod does. Pack rods together and put graphite among them to raise the average.
 - [Control rods](Control_Rod.md) pull it down. Rods touching fuel cells take far more off than the same rods elsewhere in the lattice.
 - Power does not jump to its target. It chases it with a lag and overshoots a little, so a change takes several seconds to settle.
 - **Heat throttles it.** Above about 400 Tu the core makes less power the hotter it gets, so a core with its heat carried away runs freely and a core that cannot shed heat eases itself down. Worn fuel also runs the core lower (the mean condition of the rods scales the power).
 
 Power is shown as a percentage of the design output. 100% is full power; the core can be pushed to 150%. At 100% each fuel cell makes heat steadily and burns its rod down in about two hours ([Nuclear Fuel](Nuclear_Fuel.md)).
+
+### Critical size
+
+Each face of a fuel cell that has nothing useful on the far side (air or a bare wall) lets neutrons out and lowers that cell's multiplication. Fuel cells touching other fuel cells, moderators, control assemblies, a star seat, coolant channels, reflectors or a [breeder blanket](#breeder-blanket) lose nothing there. A one-channel or small core leaks on most faces and cannot reach power; a bigger core has fewer exposed faces for its fuel, and reflectors in the shell close the faces that remain.
+
+### Breeder blanket
+
+Blocks of a fertile material (depleted uranium, thorium) touching a fuel cell catch part of the neutrons that would leak, and send a few back. Blanket blocks stacked outward from the fuel count up to 4 deep, each catching more. While the core runs, the blanket slowly breeds: one block at a time turns into a block of plutonium. The more neutrons the blanket catches and the higher the power, the faster. The result is a block of [Plutonium](Metals.md#plutonium).
 
 ### Coolant channels and the Coolant Port
 
@@ -97,7 +105,7 @@ A Coolant Port also takes **molten sodium** (see [Metals](Metals.md#sodium)) by 
 
 ### Reflectors
 
-A **Neutron Reflector** in a shell face counts as a sound wall and sends neutrons back into the fuel cells it touches, raising their multiplication.
+A **Neutron Reflector** in a shell face counts as a sound wall and sends neutrons back into the fuel cells it touches, raising their multiplication. Reflectors make up for the neutrons a small core loses ([Critical size](#critical-size)).
 
 ```recipe
 feedback:neutron_reflector
@@ -114,6 +122,14 @@ feedback:star_seat
 ### Carrying the heat
 
 The core is heavy: it warms and cools slowly. A [Heat Exchanger](Heat_Exchanger.md) touching the core carries its heat to whatever is on the far side, hot to cold. Put a [Boiler](Boiler.md) there with water in it and the boiler makes steam for a [Steam Turbine](Steam_Turbine.md) or a [Steam Engine](Steam_Engine.md). A core with nothing taking its heat keeps climbing (see [Misuse and hazards](#misuse-and-hazards)).
+
+## Containment
+
+A sealed room round the reactor cuts the blast of a burst. The room is the air touching the core's outside, in a space of at most 4000 blocks of air, closed on every side by blocks whose material has a **density of 2 or more** (concrete does).
+
+- The blast is cut by up to **75%**, in proportion to wall thickness: walls **3 blocks thick** give the full cut, thinner walls give less.
+- A burst puts its [Core Slag](#misuse-and-hazards) in the room.
+- A room with a hole, or one larger than the limit, does nothing.
 
 ## Stopping it
 

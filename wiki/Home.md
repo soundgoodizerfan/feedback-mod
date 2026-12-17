@@ -37,6 +37,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 - [Casting and Alloys](Casting.md): molds, pouring and mixing metals
 - [Radiation](Radiation.md)
 - [Optics](Optics.md)
+- [Joined Blocks](Joined_Blocks.md): touching blocks that merge into one machine
 - [Rotation](Rotation.md): shafts, power and gearing
 - [Heat](Heat.md): fires, vessels, processes
 - [Electricity](Electricity.md): bands, amps and overload
@@ -68,7 +69,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 ## Blocks and items
 
-**Power and transmission:** [Hand Crank](Hand_Crank.md) · [Water Wheel](Water_Wheel.md) · [Steam Engine](Steam_Engine.md) · [Steam Turbine](Steam_Turbine.md) · [Gas Turbine](Gas_Turbine.md) · [Engine](Engine.md) · [Differential](Differential.md) · [Shaft](Shaft.md) · [Winch](Winch.md) · [Bearing](Bearing.md) · [Coupling Sleeve](Coupling_Sleeve.md) · [Rotation Adapter](Rotation_Adapter.md) · [Motor Fitting](Motor_Fitting.md) · [Flywheel](Flywheel.md) · [Cogs and Gearbox](Cogs.md) · [Pulleys and Belt](Pulleys.md) · [Clutch](Clutch.md) · [Transmission](Transmission.md)
+**Power and transmission:** [Hand Crank](Hand_Crank.md) · [Water Wheel](Water_Wheel.md) · [Steam Engine](Steam_Engine.md) · [Steam Turbine](Steam_Turbine.md) · [Multistage Turbine](Multistage_Turbine.md) · [Dam and Penstock](Dam_and_Penstock.md) · [Gas Turbine](Gas_Turbine.md) · [Engine](Engine.md) · [Differential](Differential.md) · [Shaft](Shaft.md) · [Winch](Winch.md) · [Bearing](Bearing.md) · [Coupling Sleeve](Coupling_Sleeve.md) · [Rotation Adapter](Rotation_Adapter.md) · [Motor Fitting](Motor_Fitting.md) · [Flywheel](Flywheel.md) · [Cogs and Gearbox](Cogs.md) · [Pulleys and Belt](Pulleys.md) · [Clutch](Clutch.md) · [Transmission](Transmission.md)
 
 **Vehicles / Ground and finespace:** [Creative Physics Wand](Creative_Physics_Wand.md) · [Drive Joint](Drive_Joint.md) · [Finespace](Finespace.md) · [Joints](Joints.md) · [Ring Gear](Ring_Gear.md) · [Rotary Bearing](Rotary_Bearing.md) · [Spring Mount](Spring_Mount.md) · [Tire](Tire.md) · [Vehicles](Vehicles.md) · [Weld Tool](Weld_Tool.md)
 
@@ -92,11 +93,11 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Shaping metal:** [Hammer](Hammer.md) · [Crank Linkage](Crank_Linkage.md) · [Mechanical Hammer](Mechanical_Hammer.md) · [Tilt Hammer](Tilt_Hammer.md) · [Mechanical Press](Mechanical_Press.md) · [Rolling Mill](Rolling_Mill.md) · [Machine Heads](Machine_Heads.md) · [Wire Drawer](Wire_Drawer.md) · [Drill Press](Drill_Press.md) · [Lathe](Lathe.md) · [Gear Cutter](Gear_Cutter.md) · [Vice](Vice.md) · [Grinding Wheel](Grinding_Wheel.md)
 
-**Heat / Fires and furnaces:** [Firebox](Firebox.md) · [Coke Oven](Coke_Oven.md) · [Hearth](Hearth.md) · [Puddling Furnace](Puddling_Furnace.md) · [Arc Furnace](Arc_Furnace.md) · [Induction](Induction.md) · [Heating Coil](Heating_Coil.md) · [Coil Fitting](Coil_Fitting.md) · [Star Burner](Star_Burner.md) · [Fluid Burner](Fluid_Burner.md) · [Powered Bellows](Powered_Bellows.md) · [Hand Bellows](Hand_Bellows.md)
+**Heat / Fires and furnaces:** [Firebox](Firebox.md) · [Coke Oven](Coke_Oven.md) · [Shaft Furnace](Shaft_Furnace.md) · [Hearth](Hearth.md) · [Puddling Furnace](Puddling_Furnace.md) · [Arc Furnace](Arc_Furnace.md) · [Induction](Induction.md) · [Heating Coil](Heating_Coil.md) · [Coil Fitting](Coil_Fitting.md) · [Star Burner](Star_Burner.md) · [Fluid Burner](Fluid_Burner.md) · [Powered Bellows](Powered_Bellows.md) · [Hand Bellows](Hand_Bellows.md)
 
 **Heat / Vessels and heat flow:** [Crucible](Crucible.md) · [Smeltery](Smeltery.md) · [Casting Table](Casting_Table.md) · [Molten Metal](Molten_Metal.md) · [Boiler](Boiler.md) · [Thermal Store](Thermal_Store.md) · [Heat Exchanger](Heat_Exchanger.md) · [Thermal Valve](Valve.md#thermal-valve) · [Damper](Damper.md) · [Insulation](Insulation.md) · [Refractory Lining](Refractory_Lining.md)
 
-**Heat / Cooling:** [Radiator Panel](Radiator_Panel.md) · [Condenser](Condenser.md) · [Cryocooler](Cryocooler.md)
+**Heat / Cooling:** [Radiator Panel](Radiator_Panel.md) · [Condenser](Condenser.md) · [Cooling Tower Basin](Cooling_Tower.md) · [Cryocooler](Cryocooler.md)
 
 **Fluids and chemistry / Fluid handling:** [Pipe](Pipe.md) · [Pump](Pump.md) · [Valve](Valve.md) · [Gas Tank](Gas_Tank.md) · [Creative Air Source](Creative_Air_Source.md) · [Pressure Vessel](Pressure_Vessel.md) · [Gas Compressor](Gas_Compressor.md) · [Hydride Bed](Hydride_Bed.md)
 
@@ -104,7 +105,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Fluids and chemistry / Petroleum:** [Magma Drill](Magma_Drill.md) · [Oil](Oil.md) · [Fuels](Fuels.md) · [Fractionating Column](Fractionating_Column.md) · [Flare Stack](Flare_Stack.md)
 
-**Nuclear:** [Fission Reactor](Fission_Reactor.md) · [Nuclear Fuel](Nuclear_Fuel.md) · [Control Rod Assembly](Control_Rod.md) · [Gas Centrifuge](Gas_Centrifuge.md) · [Fusion Chamber](Fusion_Chamber.md) · [Fission Device](Fission_Device.md)
+**Nuclear:** [Fission Reactor](Fission_Reactor.md) · [Nuclear Fuel](Nuclear_Fuel.md) · [Extraction Column](Extraction_Column.md) · [Control Rod Assembly](Control_Rod.md) · [Gas Centrifuge](Gas_Centrifuge.md) · [Fusion Chamber](Fusion_Chamber.md) · [Fission Device](Fission_Device.md)
 
 **Electricity / Generation and storage:** [Galvanic Cell](Galvanic_Cell.md) · [Battery](Battery.md) · [Charger](Charger.md) · [Leyden Jar](Leyden_Jar.md) · [Dynamotor](Dynamotor.md) · [Rare-Earth Magnet](Rare_Earth_Magnet.md) · [Electrostatic Generator](Electrostatic_Generator.md) · [Rub Generator](Rub_Generator.md) · [Thermoelectric Generator](Thermoelectric_Generator.md)
 

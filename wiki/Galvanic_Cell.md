@@ -1,6 +1,6 @@
 # Galvanic Cell
 
-A zinc–copper battery. It supplies [electricity](Electricity.md) steadily, **1 A in the LV band**, for as long as its anode lasts. Five cells make a pack that gives MV.
+A zinc–copper battery. It supplies [electricity](Electricity.md) steadily, **1 A in the LV band**, for as long as its anode lasts. Cells that touch join into banks that give higher bands or more current.
 
 ## Building it
 
@@ -30,17 +30,12 @@ The band comes from how far apart the two electrode metals sit in nobility: a cl
 
 ## Using several
 
-Cells touching the same line pool together and share the load, so two cells feed two magnets about as well as one cell feeds one. Cells side by side stay in the same band, and a single magnet is only as strong as on one cell.
+Cells that touch [join](Joined_Blocks.md) into one bank of up to **64** cells, of mixed electrode pairs if you like. The bank is one source to the line.
 
-### Cell Pack
-
-Cells in series raise the band: the first cell sets it by its pair, and every 4 cells past the first raise it one band. A **Galvanic Cell Pack** is 5 cells in series, so it is one band up: MV for zinc and copper.
-
-```recipe
-feedback:galvanic_cell_pack
-```
-
-The pack gives the same 1 A, at its higher band. A higher band carries more energy in each packet, so the pack spends its anode faster for the same current.
+- **Stacked cells are in series.** Their electrode gaps add, and the band follows the summed gap: a gap under 1.5 gives LV, then MV, and every factor of 4 in the summed gap raises the band one more. A single zinc and copper cell is LV; a stack of them reaches MV. A higher band carries more energy in each packet, so a stack spends its anodes faster for the same current.
+- **Cells side by side are in parallel.** Each column of the bank is a string. Their voltage is the average of the live strings and their current adds. A string with a spent anode is open and drops out.
+- **A cell placed looking up is reversed.** The block shows it turned over. A reversed cell subtracts its gap from the string it stands in.
+- A stronger string slowly drains into a weaker one, so mixing strings of different strength wastes anode.
 
 If a turning Electrostatic Generator is on the same line, its higher band overrules the cells for as long as the pulse lasts. Jade shows the cells as *"Outbid by a higher band"* during that time.
 

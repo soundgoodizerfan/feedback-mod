@@ -1,6 +1,6 @@
 # Boiler
 
-Turns heat into **steam**. Sits over a fire like a [Crucible](Crucible.md) does. Its steam drives a [Steam Engine](Steam_Engine.md) or, at a high scale, a [Steam Turbine](Steam_Turbine.md).
+Turns heat into **steam**. Sits over a fire like a [Crucible](Crucible.md) does. Its steam drives a [Steam Engine](Steam_Engine.md) or, from a wide boiler, a [Steam Turbine](Steam_Turbine.md).
 
 **A boiler with nowhere to send its steam builds pressure, and can explode.** Read [Pressure](#pressure) before you put a valve on one.
 
@@ -8,14 +8,13 @@ A boiler can take its heat from a [Fission Reactor](Fission_Reactor.md) through 
 
 ## Designing and building
 
-A boiler is a modular build. Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Boiler* in the type row) and print it on paper; drawing it takes Chemical Treatise I ([Treatise](Treatise.md)). It has one part, the **Boiler Shell**, with four choices:
+A boiler is a modular build. Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Boiler* in the type row) and print it on paper; drawing it takes Chemical Treatise I ([Treatise](Treatise.md)). It has one part, the **Boiler Shell**, with three choices:
 
 | Choice | What it sets |
 | --- | --- |
 | **Shape** | Flat, fire tube or water tube. See [Shapes](#shapes). |
 | **Wall** | Thickness from 1 to 20 cm. A thicker wall holds more pressure. |
 | **Metal** | The plate it is made from. A stronger metal holds more. It must be a metal with a measured yield strength. |
-| **Scale** | From 1 to 10 plain boilers in one block. See [Scale](#scale). |
 
 The shell also has a fixed ceramic lining, which costs stock like the rest of the shell (see [Composed Parts](Composed_Parts.md)).
 
@@ -40,7 +39,7 @@ A [Hoop](Hoop.md) can be shrunk onto the boiler before it is placed. Bands whose
 ## Using it
 
 1. Put it on top of a [Firebox](Firebox.md), over lava, or on a [Heating Coil](Heating_Coil.md).
-2. **Fill it with water**: right-click it with a Water Bucket, or feed it with a [Pump](Pump.md). At scale 1 it holds 4000 mB of water and 4000 mB of steam.
+2. **Fill it with water**: right-click it with a Water Bucket, or feed it with a [Pump](Pump.md). Each block holds 4000 mB of water and 4000 mB of steam.
 3. Once it reaches **120 Tu**, it starts turning water into steam.
 
 Water that is already hot, such as condensate returned from a [Condenser](Condenser.md), needs less heat to boil than cold water: cold feed costs about a sixth more over its climb to 100 Tu, and a large cold feed pulls the boiler's temperature down.
@@ -49,7 +48,7 @@ A boiler starts boiling well below a red glow, far cooler than metalwork needs, 
 
 ## How much steam
 
-At scale 1 and full output it makes **10 mB of steam a tick**, using 10 mB of water. That keeps **one Steam Engine** running.
+At full output each block with fire under it makes **10 mB of steam a tick**, using 10 mB of water. One such block keeps **one Steam Engine** running.
 
 Making steam **uses up the boiler's heat**: 20 Work for every mB. A weak fire holds the boiler just at boiling and makes a trickle. Full output needs a fire about **330 Tu hotter** than the boiler, so roughly **450 Tu** or more. A log fire (760 Tu) is enough. A starved engine means the fire is too weak.
 
@@ -81,9 +80,15 @@ Weeping lets a little pressure off, and a boiler only slightly over the line may
 
 A full, idle boiler sits at 4 Pu and weeps a little without damage. A fire under a shut boiler is what bursts it.
 
-## Scale
+## Joined boilers
 
-The **scale** axis (1 to 10) says how many plain boilers the one block is. Mass, tanks, steam a tick and the fire it stands on all multiply by the scale: at scale 10 it holds 40000 mB of water and 40000 mB of steam and makes **100 mB of steam a tick** at full output, enough for a [Steam Turbine](Steam_Turbine.md). A big boiler wants a hotter, bigger fire than a small one. It builds pressure and bursts like any boiler if its line is shut under a real fire.
+Boilers that touch [join](Joined_Blocks.md) into one boiler, of mixed shells if you like. The shape of the group sets what it does:
+
+- **Footprint.** Steam a tick is 10 mB for each block of the bottom layer. Each of those blocks is heated by what stands under it, so a half-lit footprint makes half the steam. A wide, flat boiler makes steam fast: a bottom layer of 10 blocks makes **100 mB a tick**, enough for a [Steam Turbine](Steam_Turbine.md).
+- **Height.** Every block adds 4000 mB of water and 4000 mB of steam and adds mass, so a tall boiler holds more steam and heats slowly.
+- **Leak.** Heat escapes through the faces that touch nothing, so a compact cuboid keeps its heat better than a long run.
+
+The joined boiler has one pressure and one temperature, and it builds pressure and bursts like any boiler if its line is shut under a real fire. It bursts at the lowest danger line of its shells, and the burst takes every block.
 
 ## Notes
 

@@ -52,6 +52,10 @@ An addon is an optional extra part made from raw stock, added when you assemble 
 
 A [Hoop](Hoop.md) can be shrunk onto the vessel before it is placed. Bands whose expansion differs from the shell's [strain the joint](Heat.md#mismatched-joints) when it heats.
 
+## Joined vessels
+
+Pressure vessels that touch [join](Joined_Blocks.md) into one vessel, of mixed shells if you like. The air is pooled over the room of all the blocks, so the joined vessel has one pressure. Air leaks out through the faces that touch nothing, so a compact cuboid leaks less per block than a long row. It risks letting go at the lowest danger line of its shells, and a burst takes every block, with a blast that grows with the cube root of the number of blocks. Breaking one block loses only that block's share of the air.
+
 ## Canning
 
 Set the vessel on a [Firebox](Firebox.md) (or lava) and it can sterilize jars of food (see [Food](Food.md)). Right click with a jarred food to put one in (up to four); sneak with an empty hand to take the last one out; breaking the vessel drops them. Pressure raises the boiling point, so with a fire under it the inside climbs past the 100 Tu a pot tops out at, up to 6 Tu for each Pu. Sterilizing needs 116 Tu, which about 2.7 Pu and a fire that hot give. That pressure has to sit under the vessel's danger line. Jars are unchanged when the vessel bursts.
