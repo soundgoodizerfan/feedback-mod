@@ -488,7 +488,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             case NET_CLEAR_INBOX -> inbox.clear();
             case NET_SEND_MESSAGE -> report(io.github.soundgoodizerfan.feedback.control.endernet.Packets.sendMessage(this, a, b, text));
             case NET_SEND_FILE -> {
-                var graph = copyable(c) ? bays.getItem(c).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "") : null;
+                var graph = ComputerDrives.copyable(this, c) ? bays.getItem(c).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "") : null;
                 report(io.github.soundgoodizerfan.feedback.control.endernet.Packets.sendFile(this, a, b, graph));
             }
             default -> { }
