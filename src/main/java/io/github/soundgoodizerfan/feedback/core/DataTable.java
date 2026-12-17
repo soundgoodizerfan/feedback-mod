@@ -43,12 +43,15 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
 
     private final String name;
     private final Codec<List<T>> fileCodec;
-    private final Codec<T> wire;
+    @SuppressWarnings("rawtypes")
+    private final StreamCodec<RegistryFriendlyByteBuf, ? extends List> wire;
+    private final boolean projecting;
     private final String label;
 
     private volatile List<T> server = List.of();
     private volatile List<ResourceLocation> ids = List.of();
     private volatile List<T> client = List.of();
+    private volatile List<?> projected = List.of();
 
     /** A table whose file is one row. */
     protected DataTable(String folder, Codec<T> row, Codec<T> wire, String label) {
@@ -61,13 +64,44 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
     }
 
     private DataTable(String folder, Codec<List<T>> fileCodec, Codec<T> wire, String label, boolean marker) {
+        this(folder, fileCodec, wire == null ? null : ByteBufCodecs.fromCodecWithRegistries(wire.listOf()), label, false, marker);
+    }
+
+    /**
+     * A table whose client is sent something other than its rows: {@link #syncRows()} lists what is sent, {@code wire} writes one of them, and the client
+     * reads them back with {@link #projected()}. For a table that is only a recipe browser's printout on the client, or whose server rows are derived.
+     */
+    protected <F, W> DataTable(String folder, Codec<F> file, Function<F, List<T>> flatten, StreamCodec<RegistryFriendlyByteBuf, W> wire, String label) {
+        this(folder, file.flatXmap(f -> DataResult.success(flatten.apply(f)), rows -> DataResult.error(() -> "tables are not written back")),
+                wire.apply(ByteBufCodecs.list()), label, true, true);
+    }
+
+    /** As the one-row-per-file projecting constructor. */
+    protected <W> DataTable(String folder, Codec<T> row, StreamCodec<RegistryFriendlyByteBuf, W> wire, String label) {
+        this(folder, row.xmap(List::of, rows -> rows.get(0)), wire.apply(ByteBufCodecs.list()), label, true, true);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private DataTable(String folder, Codec<List<T>> fileCodec, StreamCodec<RegistryFriendlyByteBuf, ? extends List> wire, String label, boolean projecting, boolean marker) {
         super(new GsonBuilder().create(), folder);
         this.name = folder;
         this.fileCodec = fileCodec;
         this.wire = wire;
+        this.projecting = projecting;
         this.label = label;
         if (wire != null)
             SYNCED.put(name, this);
+    }
+
+    /** What a projecting table sends: by default its rows. */
+    protected List<?> syncRows() {
+        return entries();
+    }
+
+    /** What the client was sent by a projecting table. */
+    @SuppressWarnings("unchecked")
+    public <W> List<W> projected() {
+        return (List<W>) projected;
     }
 
     @Override
@@ -144,7 +178,7 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
     }
 
     private Sync payload() {
-        return new Sync(name, entries());
+        return new Sync(name, syncRows());
     }
 
     /** One payload for every table: the table's name, then its rows in its own wire codec. */
@@ -157,12 +191,12 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
                 (buf, sync) -> {
                     buf.writeUtf(sync.table());
                     DataTable table = SYNCED.get(sync.table());
-                    ByteBufCodecs.fromCodecWithRegistries(table.wire.listOf()).encode(buf, sync.rows());
+                    table.wire.encode(buf, (List) sync.rows());
                 },
                 buf -> {
                     String name = buf.readUtf();
                     DataTable<?> table = SYNCED.get(name);
-                    return new Sync(name, ByteBufCodecs.fromCodecWithRegistries(table.wire.listOf()).decode(buf));
+                    return new Sync(name, table.wire.decode(buf));
                 });
 
         @Override
@@ -174,6 +208,10 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
         public static void handle(Sync sync, IPayloadContext context) {
             context.enqueueWork(() -> {
                 DataTable table = SYNCED.get(sync.table());
+                if (table.projecting) {
+                    table.projected = List.copyOf((List) sync.rows());
+                    return;
+                }
                 table.client = List.copyOf((List) sync.rows());
                 if (table.mirrored()) {
                     table.server = table.client;

@@ -273,9 +273,6 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload::handle)
                 .playToClient(ThermalProcessSyncPayload.TYPE, ThermalProcessSyncPayload.STREAM_CODEC,
                         ThermalProcessSyncPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload.TYPE,
@@ -621,8 +618,6 @@ public class Feedback {
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().raw()));
         send(event, new io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().appSubjects()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload(
-                io.github.soundgoodizerfan.feedback.potion.PotionMap.get().effects()));
     }
 
     private static void send(OnDatapackSyncEvent event,
