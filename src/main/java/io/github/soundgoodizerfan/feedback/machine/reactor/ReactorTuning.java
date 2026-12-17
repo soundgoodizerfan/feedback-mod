@@ -42,8 +42,27 @@ public final class ReactorTuning {
     /** Thermal mass of the core, Work per Tu. */
     public static final ThermalMass FISSION_CORE_MASS = new ThermalMass(2000f);
 
-    /** The shell reaches this many blocks from the core sideways, and twice this down; the lattice is one cell inside it. */
-    public static final int REACTOR_SHELL_RADIUS = 3;
+    /** Invented. The farthest from the core (blocks, each axis) a lattice cell is read: the body is the cells the core reaches through its lattice, any size up to this. */
+    public static final int REACTOR_MAX_SIDE = 12;
+
+    /** Invented. Multiplication a fuel cell loses for each face with nothing useful beyond it (air, bare wall): neutrons that leave are lost, so a small core cannot go critical. */
+    public static final float REACTOR_LEAK_LOSS = 0.15f;
+
+    /**
+     * Invented. A fertile blanket block beside a fuel cell: the share of the leaking neutrons each block of its depth catches, the multiplication it sends back
+     * (a reflector's is {@code REACTOR_REFLECTOR_GAIN}, more), the deepest blanket read in blocks, and the breeding per tick at power 1 per unit caught that builds a block of plutonium (1 is one block).
+     */
+    public static final float REACTOR_BLANKET_CAPTURE = 0.35f, REACTOR_BLANKET_RETURN = 0.05f, REACTOR_BLANKET_BREED = 5e-7f;
+
+    public static final int REACTOR_BLANKET_MAX_DEPTH = 4;
+
+    /**
+     * Invented. Containment: the least density (mu per mB) a wall block needs (concrete does), the most air a room may hold, the wall depth in blocks that counts as thick,
+     * the share of a burst's blast a thick sealed room takes, and how many core scans pass between reads of it.
+     */
+    public static final float REACTOR_CONTAINMENT_MIN_DENSITY = 2f, REACTOR_CONTAINMENT_BLAST_CUT = 0.75f;
+
+    public static final int REACTOR_CONTAINMENT_MAX_AIR = 4000, REACTOR_CONTAINMENT_FULL_THICKNESS = 3, REACTOR_CONTAINMENT_SCANS = 5;
 
     /** The least density (mu per mB) a block's material needs to count as a wall cell: steel and lead do, stone does not. */
     public static final float REACTOR_WALL_MIN_DENSITY = 7f;

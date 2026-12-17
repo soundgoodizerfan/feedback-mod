@@ -86,6 +86,11 @@ public final class FTags {
     public static final TagKey<Block> COLUMN_TRAY = TagKey.create(Registries.BLOCK, Feedback.id("column/tray"));
     public static final TagKey<Block> COLUMN_CONDENSER = TagKey.create(Registries.BLOCK, Feedback.id("column/condenser"));
 
+    /** Reactor shell and lattice roles, so a pack's own trip, reflector or coolant channel works in a core. */
+    public static final TagKey<Block> REACTOR_SCRAM_TRIP = TagKey.create(Registries.BLOCK, Feedback.id("reactor/scram_trip"));
+    public static final TagKey<Block> REACTOR_REFLECTOR = TagKey.create(Registries.BLOCK, Feedback.id("reactor/reflector"));
+    public static final TagKey<Block> REACTOR_COOLANT_CHANNEL = TagKey.create(Registries.BLOCK, Feedback.id("reactor/coolant_channel"));
+
     /** Blocks that give under a foot: a kick into one never hurts. */
     public static final TagKey<Block> SOFT_TO_KICK = TagKey.create(Registries.BLOCK, Feedback.id("soft_to_kick"));
     /** Creatures whose own body is hard to the foot (metal or stone), armor or none. */

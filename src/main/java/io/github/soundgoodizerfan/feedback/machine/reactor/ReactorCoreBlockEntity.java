@@ -15,7 +15,10 @@ import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.core.unit.Pu;
 import io.github.soundgoodizerfan.feedback.core.unit.ThermalMass;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
-import io.github.soundgoodizerfan.feedback.machine.heatexchanger.HeatExchangerBlock;
+import io.github.soundgoodizerfan.feedback.core.multiblock.LatticeAssembler;
+import io.github.soundgoodizerfan.feedback.core.multiblock.RoomAssembler;
+import io.github.soundgoodizerfan.feedback.machine.heatexchanger.HeatExchangerBlockEntity;
+import io.github.soundgoodizerfan.feedback.registry.FTags;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FBlocks;
 
@@ -24,6 +27,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -73,6 +77,16 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
     private boolean flowing;
     private boolean starSeated;
     private float coolantAcc;
+    /** Fertile blanket blocks that touch a fuel cell, the share of leaking neutrons they catch (summed over faces), and the breeding done toward the next block. */
+    private final List<BlockPos> blanket = new ArrayList<>();
+    private float blanketCapture;
+    private float bred;
+    /** The sealed room round the reactor, if any: its air, how thick its walls are (blocks, mean) and whether it holds. Re-read every few scans. */
+    private final List<BlockPos> room = new ArrayList<>();
+    private boolean contained;
+    private float wallThickness;
+    private int roomIn;
+    private BlockPos bodyMin = BlockPos.ZERO, bodyMax = BlockPos.ZERO;
 
     public ReactorCoreBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.REACTOR_CORE.get(), pos, state);
@@ -161,67 +175,108 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
 
     // --- the lattice -----------------------------------------------------------------------
 
-    /** Re-reads the shell and the lattice and caches each fuel cell's multiplication. Once a second, not every tick. */
+    /** What a shell cell is: dense wall, a reflector that sends neutrons back, a trip, the coolant port, or an opening a heat loop leaves by. */
+    private enum Shell {
+        WALL, REFLECTOR, TRIP, PORT, OPENING
+    }
+
+    /** A shell cell by what it is to the core: a tag, a block entity's job or a material's density, never a block id. Null if it cannot be wall. */
+    private static Shell shellOf(Level level, BlockPos pos, BlockState state) {
+        if (state.is(FTags.REACTOR_SCRAM_TRIP))
+            return Shell.TRIP;
+        BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof CoolantPortBlockEntity)
+            return Shell.PORT;
+        if (state.is(FTags.REACTOR_REFLECTOR))
+            return Shell.REFLECTOR;
+        if (be instanceof ThermalBody || be instanceof HeatExchangerBlockEntity)
+            return Shell.OPENING;
+        return Neutrons.density(state) >= ReactorTuning.REACTOR_WALL_MIN_DENSITY ? Shell.WALL : null;
+    }
+
+    /** A lattice cell: a block that does something to neutrons inside the body (a rod channel, a control assembly, a seat, a coolant channel, a moderator). */
+    private static boolean latticeCell(Level level, BlockPos pos, BlockState state) {
+        if (state.isAir() || state.is(FTags.REACTOR_REFLECTOR) || state.is(FTags.REACTOR_SCRAM_TRIP))
+            return false;
+        if (state.is(FTags.REACTOR_COOLANT_CHANNEL))
+            return true;
+        BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof FuelChannelBlockEntity || be instanceof ControlAssemblyBlockEntity || be instanceof StarSeatBlockEntity)
+            return true;
+        return Neutrons.of(state).map(n -> n.moderation() > 0f).orElse(false);
+    }
+
+    /** Fertile blocks in a row outward from {@code from} along {@code d}, up to {@code REACTOR_BLANKET_MAX_DEPTH}: how thick the blanket is there. */
+    private static int blanketDepth(Level level, BlockPos from, net.minecraft.core.Direction d) {
+        int depth = 0;
+        BlockPos.MutableBlockPos at = from.mutable();
+        while (depth < ReactorTuning.REACTOR_BLANKET_MAX_DEPTH && level.isLoaded(at) && fertile(level.getBlockState(at))) {
+            depth++;
+            at.move(d);
+        }
+        return depth;
+    }
+
+    /** A block of fertile material that is not itself fuel: it catches a neutron and breeds. Read from the material's figures. */
+    private static boolean fertile(BlockState state) {
+        return Neutrons.of(state).map(n -> n.fertile() > 0f && n.fissile() <= 0f).orElse(false);
+    }
+
+    /**
+     * Re-reads the shell and the lattice and caches each fuel cell's multiplication. Once a second, not every tick. The body is every
+     * lattice cell the core touches or reaches through other lattice cells ({@link LatticeAssembler}), any size; the shell is the layer
+     * just outside its six faces. A face of a fuel cell with nothing useful on the far side leaks neutrons: that is what sets the
+     * critical size.
+     */
     private void scan(ServerLevel level) {
         flaws.clear();
         fuel.clear();
         controls.clear();
         controlFuel.clear();
+        blanket.clear();
         trips = 0;
         sumBase = 0f;
+        blanketCapture = 0f;
         port = null;
         channels = 0;
         starSeated = false;
-        int bad = 0;
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        int r = ReactorTuning.REACTOR_SHELL_RADIUS;
-        for (int dx = -r; dx <= r; dx++)
-            for (int dy = -2 * r; dy <= 0; dy++)
-                for (int dz = -r; dz <= r; dz++) {
-                    int edge = (Math.abs(dx) == r ? 1 : 0) + (Math.abs(dz) == r ? 1 : 0) + (dy == -2 * r || dy == 0 ? 1 : 0);
-                    if (edge != 1 || (dx == 0 && dy == 0 && dz == 0))
-                        continue;
-                    pos.set(worldPosition.getX() + dx, worldPosition.getY() + dy, worldPosition.getZ() + dz);
-                    BlockState state = level.getBlockState(pos);
-                    if (state.is(FBlocks.SCRAM_TRIP.get())) {
-                        trips++;
-                        continue;
-                    }
-                    if (level.getBlockEntity(pos) instanceof CoolantPortBlockEntity p) {
-                        if (port == null)
-                            port = p;
-                        continue;
-                    }
-                    if (state.is(FBlocks.NEUTRON_REFLECTOR.get()))
-                        continue;
-                    if (state.getBlock() instanceof HeatExchangerBlock || level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.machine.boiler.BoilerBlockEntity)
-                        continue;
-                    if (Neutrons.density(state) < ReactorTuning.REACTOR_WALL_MIN_DENSITY) {
-                        bad++;
-                        if (flaws.size() < 8)
-                            flaws.add("wall " + pos.getX() + " " + pos.getY() + " " + pos.getZ());
-                    }
+        var found = LatticeAssembler.scan(level, worldPosition, ReactorTuning.REACTOR_MAX_SIDE, ReactorCoreBlockEntity::latticeCell,
+                ReactorCoreBlockEntity::shellOf);
+        for (var cell : found.shell()) {
+            switch (cell.wall()) {
+                case TRIP -> trips++;
+                case PORT -> {
+                    if (port == null && level.getBlockEntity(cell.pos()) instanceof CoolantPortBlockEntity p)
+                        port = p;
                 }
-        if (bad > flaws.size())
-            flaws.add("and " + (bad - flaws.size()) + " more");
-        formed = bad == 0;
+                default -> {
+                }
+            }
+        }
+        for (var f : found.flaws())
+            flaws.add(f.pos() == null ? f.what() : f.what() + " " + f.pos().getX() + " " + f.pos().getY() + " " + f.pos().getZ());
+        if (found.holes() > found.flaws().size())
+            flaws.add("and " + (found.holes() - found.flaws().size()) + " more");
+        formed = found.formed();
+        bodyMin = found.min();
+        bodyMax = found.max();
+        if (roomIn-- <= 0) {
+            roomIn = ReactorTuning.REACTOR_CONTAINMENT_SCANS;
+            scanRoom(level);
+        }
 
         flowing = port != null && (port.water() > 0 || port.metal() > 0);
-        int in = r - 1;
-        for (int dx = -in; dx <= in; dx++)
-            for (int dy = -2 * r + 1; dy <= -1; dy++)
-                for (int dz = -in; dz <= in; dz++) {
-                    pos.set(worldPosition.getX() + dx, worldPosition.getY() + dy, worldPosition.getZ() + dz);
-                    BlockEntity be = level.getBlockEntity(pos);
-                    if (level.getBlockState(pos).is(FBlocks.COOLANT_CHANNEL.get()))
-                        channels++;
-                    if (be instanceof StarSeatBlockEntity seat && seat.seated())
-                        starSeated = true;
-                    if (be instanceof FuelChannelBlockEntity ch && ch.live())
-                        fuel.add(ch);
-                    else if (be instanceof ControlAssemblyBlockEntity ca)
-                        controls.add(ca);
-                }
+        for (BlockPos at : found.lattice()) {
+            BlockEntity be = level.getBlockEntity(at);
+            if (level.getBlockState(at).is(FTags.REACTOR_COOLANT_CHANNEL))
+                channels++;
+            if (be instanceof StarSeatBlockEntity seat && seat.seated())
+                starSeated = true;
+            if (be instanceof FuelChannelBlockEntity ch && ch.live())
+                fuel.add(ch);
+            else if (be instanceof ControlAssemblyBlockEntity ca)
+                controls.add(ca);
+        }
         float healthSum = 0f;
         for (FuelChannelBlockEntity ch : fuel) {
             float k = 0f;
@@ -230,26 +285,40 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
             for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
                 BlockPos n = at.relative(d);
                 BlockState ns = level.getBlockState(n);
-                if (ns.isAir())
-                    continue;
-                if (level.getBlockEntity(n) instanceof FuelChannelBlockEntity other) {
+                BlockEntity nbe = level.getBlockEntity(n);
+                if (nbe instanceof FuelChannelBlockEntity other) {
                     if (other.live())
                         k += ReactorTuning.REACTOR_FUEL_NEIGHBOUR_GAIN;
                     continue;
                 }
-                if (ns.is(FBlocks.NEUTRON_REFLECTOR.get())) {
+                if (ns.is(FTags.REACTOR_REFLECTOR)) {
                     k += ReactorTuning.REACTOR_REFLECTOR_GAIN;
                     continue;
                 }
-                if (flowing && ns.is(FBlocks.COOLANT_CHANNEL.get())) {
-                    k += ReactorTuning.REACTOR_COOLANT_MODERATION;
-                    slowed = true;
+                if (ns.is(FTags.REACTOR_COOLANT_CHANNEL)) {
+                    if (flowing) {
+                        k += ReactorTuning.REACTOR_COOLANT_MODERATION;
+                        slowed = true;
+                    }
                     continue;
                 }
                 float slow = Neutrons.of(ns).map(m -> m.moderation()).orElse(0f);
-                if (slow > 0f)
+                if (slow > 0f) {
                     slowed = true;
-                k += slow * ReactorTuning.REACTOR_MODERATOR_GAIN;
+                    k += slow * ReactorTuning.REACTOR_MODERATOR_GAIN;
+                    continue;
+                }
+                if (nbe instanceof ControlAssemblyBlockEntity || nbe instanceof StarSeatBlockEntity)
+                    continue;
+                if (fertile(ns)) {
+                    // A blanket catches a share of what leaks, more the thicker it is, and sends only a little back.
+                    int depth = blanketDepth(level, n, d);
+                    blanketCapture += 1f - (float) Math.pow(1f - ReactorTuning.REACTOR_BLANKET_CAPTURE, depth);
+                    k += ReactorTuning.REACTOR_BLANKET_RETURN;
+                    blanket.add(n.immutable());
+                    continue;
+                }
+                k -= ReactorTuning.REACTOR_LEAK_LOSS;
             }
             ch.spectrum(slowed ? ReactorTuning.REACTOR_FAST_MODERATED_SHARE : 1f);
             k += ch.fissile() + (starSeated ? ReactorTuning.REACTOR_STAR_K : 0f);
@@ -264,6 +333,52 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
                     adjacent++;
             controlFuel.add(new float[]{adjacent});
         }
+    }
+
+    /** The containment: the air the core's outside touches, flooded, with every solid cell it meets tested for density. Never required. */
+    private void scanRoom(ServerLevel level) {
+        List<BlockPos> starts = new ArrayList<>();
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values())
+            starts.add(worldPosition.relative(d));
+        var found = RoomAssembler.scan(level, starts, ReactorTuning.REACTOR_CONTAINMENT_MAX_AIR,
+                (l, p, st) -> {
+                    float density = Neutrons.density(st);
+                    return density >= ReactorTuning.REACTOR_CONTAINMENT_MIN_DENSITY ? density : null;
+                },
+                p -> p.getX() >= bodyMin.getX() - 1 && p.getX() <= bodyMax.getX() + 1 && p.getY() >= bodyMin.getY() - 1
+                        && p.getY() <= bodyMax.getY() + 1 && p.getZ() >= bodyMin.getZ() - 1 && p.getZ() <= bodyMax.getZ() + 1);
+        room.clear();
+        contained = found.sealed();
+        wallThickness = 0f;
+        if (!contained)
+            return;
+        room.addAll(found.air());
+        int total = 0;
+        for (var w : found.walls()) {
+            int t = 0;
+            BlockPos.MutableBlockPos at = w.pos().mutable();
+            while (t < ReactorTuning.REACTOR_CONTAINMENT_FULL_THICKNESS && level.isLoaded(at)
+                    && Neutrons.density(level.getBlockState(at)) >= ReactorTuning.REACTOR_CONTAINMENT_MIN_DENSITY) {
+                t++;
+                at.move(w.out());
+            }
+            total += t;
+        }
+        wallThickness = found.walls().isEmpty() ? 0f : (float) total / found.walls().size();
+    }
+
+    /** Whether a sealed containment holds the core in, and how thick its walls are on average (blocks). */
+    public boolean contained() {
+        return contained;
+    }
+
+    public float wallThickness() {
+        return wallThickness;
+    }
+
+    /** Fertile blanket blocks that turn to plutonium as the core runs: breeding progress toward the next, 0 to 1. */
+    public float bred() {
+        return bred;
     }
 
     // --- tick ------------------------------------------------------------------------------
@@ -356,6 +471,13 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
         coolant();
         Tu ambient = AmbientTable.at(server, worldPosition);
         Heat.tick(this, ambient, ambient, false);
+        if (power > 0f && blanketCapture > 0f) {
+            bred += power * blanketCapture * ReactorTuning.REACTOR_BLANKET_BREED;
+            if (bred >= 1f) {
+                bred -= 1f;
+                breedBlanket(server);
+            }
+        }
 
         // Fuel damage: too hot, or far over power. Condition only falls; the rods never refuse to run.
         float over = Math.max(0f, temperature - ReactorTuning.REACTOR_FUEL_DAMAGE_TU) * ReactorTuning.REACTOR_FUEL_DAMAGE_PER_TU
@@ -406,6 +528,19 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
         Heat.warm(this, -moved * cut.latent());
     }
 
+    /** One blanket block that touches the lattice breeds through: it becomes a block of plutonium (a wall as dense as before, now fissile). */
+    private void breedBlanket(ServerLevel server) {
+        if (blanket.isEmpty())
+            return;
+        BlockPos at = blanket.get(server.random.nextInt(blanket.size()));
+        if (!fertile(server.getBlockState(at)))
+            return;
+        var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("feedback", "plutonium");
+        var material = Neutrons.materials().get(id);
+        if (material != null && material.item(id, "block").orElse(null) instanceof net.minecraft.world.item.BlockItem block)
+            server.setBlock(at, block.getBlock().defaultBlockState(), 3);
+    }
+
     /** Warning, then the burst ladder over the core's own pressure. */
     private void hazard(ServerLevel server, long now, boolean replay) {
         float p = getPressure().value();
@@ -418,16 +553,19 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
             breach(server);
     }
 
-    /** The vessel lets go: a steam blast, then slag around the hole that stays radioactive. */
+    /** The vessel lets go: a steam blast, then slag around the hole that stays radioactive. A sealed containment cuts the blast and keeps the slag inside. */
     private void breach(ServerLevel server) {
         BlockPos pos = worldPosition;
-        PressureBurst.burst(server, pos, ReactorTuning.REACTOR_BURST_POWER);
+        float cut = contained ? ReactorTuning.REACTOR_CONTAINMENT_BLAST_CUT
+                * Math.min(1f, wallThickness / ReactorTuning.REACTOR_CONTAINMENT_FULL_THICKNESS) : 0f;
+        PressureBurst.burst(server, pos, ReactorTuning.REACTOR_BURST_POWER * (1f - cut));
         server.setBlock(pos, FBlocks.CORE_SLAG.get().defaultBlockState(), 3);
         if (server.getBlockEntity(pos) instanceof CoreSlagBlockEntity slag)
             slag.stamp(ReactorTuning.REACTOR_SLAG_RU, server.getGameTime());
         int reach = ReactorTuning.REACTOR_SLAG_REACH;
         for (int i = 0; i < ReactorTuning.REACTOR_SLAG_BLOCKS; i++) {
-            BlockPos at = pos.offset(server.random.nextIntBetweenInclusive(-reach, reach),
+            BlockPos at = contained && !room.isEmpty() ? room.get(server.random.nextInt(room.size()))
+                    : pos.offset(server.random.nextIntBetweenInclusive(-reach, reach),
                     server.random.nextIntBetweenInclusive(-reach * 2, 0), server.random.nextIntBetweenInclusive(-reach, reach));
             BlockState here = server.getBlockState(at);
             if (here.isAir() || here.canBeReplaced()) {
@@ -447,6 +585,7 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
         tag.putFloat("Decay", decayWork);
         tag.putLong("Last", last);
         tag.putBoolean("Scrammed", scrammed);
+        tag.putFloat("Bred", bred);
     }
 
     @Override
@@ -458,5 +597,6 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
         decayWork = tag.getFloat("Decay");
         last = tag.contains("Last") ? tag.getLong("Last") : Long.MIN_VALUE;
         scrammed = tag.getBoolean("Scrammed");
+        bred = tag.getFloat("Bred");
     }
 }
