@@ -19,7 +19,7 @@ import io.github.soundgoodizerfan.feedback.client.gun.GunMesh.Tile;
  * and every number in an op is a number or an expression over them ({@code "y + r"}; {@code + - * /}, brackets, unary minus, {@code min}, {@code max}),
  * worked out in float in the order written, so a spec gives the pixels the hand-written call it replaced did.
  *
- * <p>Also {@code ["let", name, expr]}, {@code ["if", cond, [then ops], [else ops]]} (a nonzero cond) and {@code ["call", macro]} (a part's {@code carry.macros}).
+ * <p>Also {@code ["let", name, expr]}, {@code ["if", cond, [then ops], [else ops]]} (a nonzero cond) and {@code ["call", macro]} (a part's or a type's {@code carry.macros}), {@code ["variant", role, default]} (the spec of the variant fitted in a role).
  * Ops: {@code ["box", x0, y0, z0, x1, y1, z1, "TILE"]}, {@code ["glow", ...]} (same), {@code ["rod", x, y, r, z0, z1, "TILE"]},
  * {@code ["rings", x, y, r, z0, z1, count, width, "TILE"]}, {@code ["bar", x, y, halfWidth, halfHeight, z0, z1, "TILE"]},
  * {@code ["part", "R"]}, {@code ["push"]}, {@code ["pop"]}, {@code ["move", x, y, z]}, {@code ["turnX"|"turnY"|"turnZ", deg, a, b]}, {@code ["for", var, count, [ops]]}, {@code ["colour", "AARRGGBB"]}, {@code ["pane", x0, y0, z0, x1, y1, z1, "AARRGGBB", lit]} (and {@code "lampPane"}, whose colour is the reticle lamp's under the string's alpha), {@code ["tube", y, r, wall, z0, z1, "TILE"]}, {@code ["scopeView", y]}, {@code ["chargeColour", "AARRGGBB"]}.
@@ -69,6 +69,9 @@ final class GunSpec {
     static Supplier<Map<String, JsonElement>> fromData() {
         return () -> {
             Map<String, JsonElement> out = new HashMap<>();
+            for (var type : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().values())
+                if (type.carried().has("macros"))
+                    type.carried().getAsJsonObject("macros").entrySet().forEach(e -> out.put(e.getKey(), e.getValue()));
             for (var part : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().parts().values()) {
                 part.carry().filter(c -> c.getAsJsonObject().has("macros")).ifPresent(c -> c.getAsJsonObject().getAsJsonObject("macros").entrySet()
                         .forEach(e -> out.put(e.getKey(), e.getValue())));
@@ -87,6 +90,14 @@ final class GunSpec {
         return () -> {
             Map<String, JsonElement> out = new HashMap<>();
             try {
+                java.nio.file.Path types = java.nio.file.Path.of(GunSpec.class.getResource("/data/feedback/modular/type").toURI());
+                try (var files = java.nio.file.Files.list(types)) {
+                    for (java.nio.file.Path f : (Iterable<java.nio.file.Path>) files.sorted()::iterator) {
+                        var root = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(f)).getAsJsonObject();
+                        if (root.has("carry") && root.getAsJsonObject("carry").has("macros"))
+                            root.getAsJsonObject("carry").getAsJsonObject("macros").entrySet().forEach(e -> out.put(e.getKey(), e.getValue()));
+                    }
+                }
                 java.nio.file.Path dir = java.nio.file.Path.of(GunSpec.class.getResource("/data/feedback/modular/part").toURI());
                 try (var files = java.nio.file.Files.list(dir)) {
                     for (java.nio.file.Path f : (Iterable<java.nio.file.Path>) files.sorted()::iterator) {
@@ -170,6 +181,19 @@ final class GunSpec {
                 List<Op> otherwise = a.size() > 3 ? compile(a.get(3).getAsJsonArray()) : List.of();
                 yield (m, v, env) -> {
                     for (Op o : cond.at(env) != 0f ? then : otherwise)
+                        o.run(m, v, env);
+                };
+            }
+            case "variant" -> {
+                // Draw the spec of the variant fitted in a role ({@code "W"}), or the named default's when it has none.
+                String role = a.get(1).getAsString(), fallback = a.get(2).getAsString();
+                yield (m, v, env) -> {
+                    List<Op> ops = find(v.variant(role));
+                    if (ops == null)
+                        ops = find(fallback);
+                    if (ops == null)
+                        throw new IllegalStateException("no draw spec for " + v.variant(role) + " or " + fallback);
+                    for (Op o : ops)
                         o.run(m, v, env);
                 };
             }
