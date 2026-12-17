@@ -108,35 +108,7 @@ final class GunDraw {
         m.box(-0.625f, -1.25f, 13.5f, 0.625f, 2.75f, 14.25f, Tile.KNURL);
         m.box(-0.125f, 3f, 7f, 0.125f, 3.5f, 7.75f, Tile.METAL); // the rear sight
         m.part(v, "W");
-        switch (v.variant("W")) {
-            case "reservoir_seat" -> {
-                m.rod(0, y, 1.75f, 0.5f, 7.5f, Tile.BRUSHED);
-                m.rod(0, y, 1.25f, 7.5f, 8f, Tile.KNURL);
-                m.rings(0, y, 1.875f, 1f, 7f, 2, 0.5f, Tile.RIBBED);
-                m.box(1.75f, y - 0.5f, 3.25f, 2.25f, y + 0.5f, 4.25f, Tile.LAMP); // the gauge
-                m.rod(0, y + 1.75f, 0.375f, 5.5f, 6.25f, Tile.KNURL); // the fill valve
-                m.box(-0.25f, y + 1.75f, 5.25f, 0.25f, y + 2.25f, 6.5f, Tile.METAL);
-            }
-            case "solenoid_seat" -> {
-                m.rod(0, y, 1.5f, 0.5f, 7.5f, Tile.COIL);
-                m.rod(0, y, 1.625f, 0.5f, 1f, Tile.METAL);
-                m.rod(0, y, 1.625f, 7f, 7.5f, Tile.METAL);
-                m.box(-0.375f, y + 1.5f, 3f, 0.375f, y + 2f, 4.5f, Tile.LAMP); // the cell's contact
-                m.box(-0.125f, y + 2f, 3.5f, 0.125f, y + 2.5f, 4f, Tile.METAL);
-            }
-            case "steam_seat" -> {
-                m.rod(0, y, 1.75f, 0.5f, 7.5f, Tile.BRUSHED);
-                m.rings(0, y, 1.875f, 0.75f, 7.25f, 4, 0.375f, Tile.RIBBED); // lagging bands
-                m.box(-0.5f, y + 1.75f, 1.5f, 0.5f, y + 3.5f, 2.5f, Tile.METAL); // the stack
-                m.box(-0.75f, y + 3.5f, 1.25f, 0.75f, y + 3.75f, 2.75f, Tile.RIBBED);
-                m.box(-1f, -0.75f, 0.75f, 1f, 0f, 4f, Tile.VENT); // the firebox grille
-            }
-            default -> { // spring_seat: the tube, a cap on the rear, a plug the spring is cocked through
-                m.rod(0, y, 1.5f, 0.5f, 7.5f, Tile.BRUSHED);
-                m.rings(0, y, 1.625f, 1.5f, 7f, 3, 0.375f, Tile.RIBBED);
-                m.rod(0, y, 1.125f, 7.5f, 8f, Tile.KNURL);
-            }
-        }
+        GunSpec.draw(m, v, v.variant("W"), "spring_seat", java.util.Map.of("y", y));
         m.part(v, "P");
         // The cocking handle: a slide along the side of the tube with a knob.
         m.rod(1.875f, y, 0.25f, 1f, 6f, Tile.BRUSHED);

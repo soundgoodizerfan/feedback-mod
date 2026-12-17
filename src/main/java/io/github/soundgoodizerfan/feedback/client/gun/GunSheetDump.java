@@ -29,6 +29,7 @@ public final class GunSheetDump {
     }
 
     public static void main(String[] args) throws Exception {
+        GunSpec.source(GunSpec.fromFiles());
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder out = new StringBuilder();
         int n = 0;
