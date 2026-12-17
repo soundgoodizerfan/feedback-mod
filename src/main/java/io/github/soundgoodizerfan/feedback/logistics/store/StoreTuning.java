@@ -8,7 +8,7 @@ public final class StoreTuning {
     /** Longest rail run a dock reads, and how high racks stack beside it. */
     public static final int AISLE_MAX_LENGTH = 64;
     public static final int RACK_MAX_HEIGHT = 8;
-    public static final int BAYS_PER_CELL = 8;
+    public static final int BAYS_PER_CELL = 1;
 
     /** A pallet or bulk bay on the reference shelf: mass cap, and a pallet's count cap. */
     public static final float BAY_MASS_MU = 1024f;

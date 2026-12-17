@@ -26,11 +26,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * One rack cell: eight pallet positions (2 across, 2 up, 2 deep) on a built frame and shelf. It holds stock and never
+ * One rack cell: one bay on a built frame and shelf; racks touching join (one filter across the cuboid). It holds stock and never
  * ticks; the aisle's dock is what moves things in and out. Broken, it keeps its stock on the item.
  */
 public class RackBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder,
-        io.github.soundgoodizerfan.feedback.core.thermal.Refrigerable, io.github.soundgoodizerfan.feedback.core.hazard.RadiationEmitter {
+        io.github.soundgoodizerfan.feedback.core.thermal.Refrigerable, io.github.soundgoodizerfan.feedback.core.hazard.RadiationEmitter, io.github.soundgoodizerfan.feedback.core.multiblock.Joinable {
 
     private final FigureStore figures = new FigureStore();
     private final Bay[] bays = new Bay[StoreTuning.BAYS_PER_CELL];
@@ -58,9 +58,43 @@ public class RackBlockEntity extends BlockEntity implements io.github.soundgoodi
         return filter;
     }
 
+    /** The filter is the rack's, so it is set on every block of the joined rack. */
     void setFilter(@Nullable Band to) {
+        if (structure instanceof io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure j)
+            for (var c : j.cells())
+                if (c instanceof RackBlockEntity r && r != this) {
+                    r.filter = to;
+                    r.changed();
+                }
         filter = to;
         changed();
+    }
+
+    private static final io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule JOIN = io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule.all(
+            io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning.JOINED_MAX_BLOCKS, io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure::new);
+    @Nullable
+    private io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure;
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule join() {
+        return JOIN;
+    }
+
+    @Nullable
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure() {
+        return structure;
+    }
+
+    @Override
+    public void setStructure(@Nullable io.github.soundgoodizerfan.feedback.core.multiblock.Structure structure) {
+        this.structure = structure;
+    }
+
+    @Override
+    public void setRemoved() {
+        io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks.remove(this);
+        super.setRemoved();
     }
 
     /** Whether goods recorded as {@code marks} may be set down here. */
@@ -193,6 +227,7 @@ public class RackBlockEntity extends BlockEntity implements io.github.soundgoodi
     @Override
     public void onLoad() {
         super.onLoad();
+        io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks.load(this);
         AisleChanges.bump();
     }
 

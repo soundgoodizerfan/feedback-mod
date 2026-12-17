@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** The Crystal Bank: use with an XP container to seat it in a free slot, with an empty hand to take the last one out. */
+/** The Crystal Bank: one XP container a block; use with a container to seat it in the first free block of the bank, with an empty hand to take the last one out. */
 public class CrystalBankBlock extends Block implements EntityBlock {
 
     public CrystalBankBlock(Properties properties) {
@@ -50,7 +50,7 @@ public class CrystalBankBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level.getBlockEntity(pos) instanceof CrystalBankBlockEntity bank && bank.seated().stream().anyMatch(s -> !s.isEmpty())) {
+        if (level.getBlockEntity(pos) instanceof CrystalBankBlockEntity bank && bank.anySeated()) {
             if (!level.isClientSide)
                 player.getInventory().placeItemBackInInventory(bank.take());
             return InteractionResult.sidedSuccess(level.isClientSide);
@@ -61,7 +61,7 @@ public class CrystalBankBlock extends Block implements EntityBlock {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof CrystalBankBlockEntity bank)
-            for (ItemStack s = bank.take(); !s.isEmpty(); s = bank.take())
+            for (ItemStack s = bank.takeOwn(); !s.isEmpty(); s = bank.takeOwn())
                 Block.popResource(level, pos, s);
         super.onRemove(state, level, pos, next, moving);
     }
