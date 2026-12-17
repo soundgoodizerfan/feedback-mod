@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.darkcell;
 
+import io.github.soundgoodizerfan.feedback.core.multiblock.RoomAssembler;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning;
@@ -105,7 +106,7 @@ public class DarkCellBlockEntity extends BlockEntity {
 
     // --- scanning -----------------------------------------------------------------------------
 
-    private static boolean open(ServerLevel level, BlockPos p) {
+    private static boolean open(net.minecraft.world.level.Level level, BlockPos p) {
         return level.isLoaded(p) && level.getBlockState(p).getCollisionShape(level, p).isEmpty();
     }
 
@@ -114,48 +115,27 @@ public class DarkCellBlockEntity extends BlockEntity {
         methods.clear();
         wallHardness = 0f;
         dark = true;
-        Set<BlockPos> seen = new HashSet<>();
-        Set<BlockPos> wall = new HashSet<>();
-        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-        for (Direction d : Direction.values()) {
-            BlockPos p = worldPosition.relative(d);
-            if (open(sl, p) && seen.add(p))
-                queue.add(p);
-        }
-        valid = !queue.isEmpty();
-        while (valid && !queue.isEmpty()) {
-            BlockPos cur = queue.poll();
-            interior.add(cur);
-            if (interior.size() > ElectricMachineTuning.DARKCELL_MAX_VOLUME) {
-                valid = false;
+        List<BlockPos> starts = new ArrayList<>();
+        for (Direction d : Direction.values())
+            starts.add(worldPosition.relative(d));
+        var room = RoomAssembler.<BlockState>scan(sl, starts, ElectricMachineTuning.DARKCELL_MAX_VOLUME, (l, p, st) -> st,
+                p -> false, DarkCellBlockEntity::open);
+        interior.addAll(room.air());
+        valid = !interior.isEmpty() && interior.size() <= ElectricMachineTuning.DARKCELL_MAX_VOLUME;
+        for (BlockPos cur : interior)
+            if (sl.getBrightness(LightLayer.BLOCK, cur) > 0 || sl.getBrightness(LightLayer.SKY, cur) > 0) {
+                dark = false;
                 break;
             }
-            if (sl.getBrightness(LightLayer.BLOCK, cur) > 0 || sl.getBrightness(LightLayer.SKY, cur) > 0)
-                dark = false;
-            for (Direction d : Direction.values()) {
-                BlockPos n = cur.relative(d);
-                if (seen.contains(n))
-                    continue;
-                if (open(sl, n)) {
-                    seen.add(n);
-                    queue.add(n);
-                } else {
-                    wall.add(n);
-                }
-            }
-        }
-        wall.remove(worldPosition);
-        wall.add(worldPosition);
         if (!valid || interior.size() < 8) {
             valid = false;
             volume = 0;
             return;
         }
         volume = interior.size();
-        for (BlockPos w : wall) {
-            if (!sl.isLoaded(w))
-                continue;
-            BlockState state = sl.getBlockState(w);
+        for (var wl : room.walls()) {
+            BlockPos w = wl.pos();
+            BlockState state = wl.figure();
             float h = state.getDestroySpeed(sl, w);
             wallHardness += h < 0f ? 50f : Math.max(0.5f, h);
             if (state.getBlock() instanceof KillMethodBlock)

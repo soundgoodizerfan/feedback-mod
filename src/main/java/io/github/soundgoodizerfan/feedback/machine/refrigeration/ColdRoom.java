@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.refrigeration;
 
+import io.github.soundgoodizerfan.feedback.core.multiblock.RoomAssembler;
 import io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -64,39 +65,32 @@ final class ColdRoom {
         int r = PetrochemTuning.ROOM_RADIUS;
         var materials = MaterialTable.get().materials();
         Map<Block, Float> leaks = new HashMap<>();
-        LongOpenHashSet interior = new LongOpenHashSet(), seen = new LongOpenHashSet();
-        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         List<RefrigerationUnitBlockEntity> units = new ArrayList<>();
         List<Refrigerable> boxes = new ArrayList<>();
         List<BlockPos> openingAt = new ArrayList<>();
-        float leak = 0f;
-        int openings = 0;
-        int[] lo = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, hi = {Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
-        queue.add(origin);
-        for (BlockPos cell = queue.poll(); cell != null; cell = queue.poll()) {
-            // A wall beside the unit itself is not a wall of the room.
-            boolean fromUnit = cell.equals(origin);
-            for (Direction d : Direction.values()) {
-                BlockPos n = cell.relative(d);
-                if (n.equals(origin))
-                    continue;
-                if (Math.abs(n.getX() - origin.getX()) > r || Math.abs(n.getY() - origin.getY()) > r || Math.abs(n.getZ() - origin.getZ()) > r) {
-                    openings++;
-                    leak += PetrochemTuning.ROOM_OPENING_LEAK;
-                    if (openingAt.size() < 64)
-                        openingAt.add(n);
-                    continue;
+        float[] leak = {0f};
+        int[] openings = {0};
+        LongOpenHashSet interior = RoomAssembler.flood(level, origin, (lv, from, n) -> {
+            if (Math.abs(n.getX() - origin.getX()) > r || Math.abs(n.getY() - origin.getY()) > r || Math.abs(n.getZ() - origin.getZ()) > r
+                    || !lv.isLoaded(n))
+                return RoomAssembler.Face.OUT;
+            if (wall(lv, n, lv.getBlockState(n)))
+                return RoomAssembler.Face.WALL;
+            return lv.canSeeSky(n) ? RoomAssembler.Face.HOLE : RoomAssembler.Face.ROOM;
+        }, (from, n, kind) -> {
+            switch (kind) {
+                case OUT, HOLE -> {
+                    openings[0]++;
+                    leak[0] += PetrochemTuning.ROOM_OPENING_LEAK;
+                    // An unloaded neighbour is unknown air: counted as a gap, never as a seal.
+                    if ((kind == RoomAssembler.Face.HOLE || level.isLoaded(n)) && openingAt.size() < 64)
+                        openingAt.add(n.immutable());
                 }
-                // An unloaded neighbour is unknown air: counted as a gap, never as a seal.
-                if (!level.isLoaded(n)) {
-                    openings++;
-                    leak += PetrochemTuning.ROOM_OPENING_LEAK;
-                    continue;
-                }
-                BlockState state = level.getBlockState(n);
-                if (wall(level, n, state)) {
-                    if (!fromUnit)
-                        leak += leaks.computeIfAbsent(state.getBlock(), b -> Material.find(materials, b.asItem())
+                case WALL -> {
+                    BlockState state = level.getBlockState(n);
+                    // A wall beside the unit itself is not a wall of the room.
+                    if (!from.equals(origin))
+                        leak[0] += leaks.computeIfAbsent(state.getBlock(), b -> Material.find(materials, b.asItem())
                                 .flatMap(l -> l.material().thermal().conductivity()).map(Conductance::workPerTickPerTu)
                                 .orElse(PetrochemTuning.ROOM_WALL_DEFAULT_LEAK));
                     if (state.hasBlockEntity()) {
@@ -106,29 +100,23 @@ final class ColdRoom {
                         else if (be instanceof Refrigerable box && !boxes.contains(box))
                             boxes.add(box);
                     }
-                    continue;
                 }
-                if (!seen.add(n.asLong()))
-                    continue;
-                if (level.canSeeSky(n)) {
-                    openings++;
-                    leak += PetrochemTuning.ROOM_OPENING_LEAK;
-                    if (openingAt.size() < 64)
-                        openingAt.add(n);
-                    continue;
+                default -> {
                 }
-                interior.add(n.asLong());
-                lo[0] = Math.min(lo[0], n.getX());
-                lo[1] = Math.min(lo[1], n.getY());
-                lo[2] = Math.min(lo[2], n.getZ());
-                hi[0] = Math.max(hi[0], n.getX());
-                hi[1] = Math.max(hi[1], n.getY());
-                hi[2] = Math.max(hi[2], n.getZ());
-                queue.add(n);
             }
+        });
+        int[] lo = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}, hi = {Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+        for (long l : interior) {
+            BlockPos n = BlockPos.of(l);
+            lo[0] = Math.min(lo[0], n.getX());
+            lo[1] = Math.min(lo[1], n.getY());
+            lo[2] = Math.min(lo[2], n.getZ());
+            hi[0] = Math.max(hi[0], n.getX());
+            hi[1] = Math.max(hi[1], n.getY());
+            hi[2] = Math.max(hi[2], n.getZ());
         }
         if (interior.isEmpty())
-            return new Scan(interior, openings, leak, units, boxes, openingAt, origin, origin);
-        return new Scan(interior, openings, leak, units, boxes, openingAt, new BlockPos(lo[0], lo[1], lo[2]), new BlockPos(hi[0], hi[1], hi[2]));
+            return new Scan(interior, openings[0], leak[0], units, boxes, openingAt, origin, origin);
+        return new Scan(interior, openings[0], leak[0], units, boxes, openingAt, new BlockPos(lo[0], lo[1], lo[2]), new BlockPos(hi[0], hi[1], hi[2]));
     }
 }

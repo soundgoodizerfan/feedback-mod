@@ -30,8 +30,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A pallet rack: open shelves two bays across, two up and two deep, reached from the front and the back. A fitting item
- * used on an empty bay installs it; a sneaking empty hand takes it out again; an empty hand reads the bay.
+ * A pallet rack: open shelves holding one bay, reached from the front and the back; racks touching join into one rack
+ * (one filter). A fitting item used on an empty bay installs it; a sneaking empty hand takes it out again; an empty hand reads the bay.
  */
 public class RackBlock extends Block implements EntityBlock {
 
@@ -52,18 +52,9 @@ public class RackBlock extends Block implements EntityBlock {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
-    /**
-     * The bay a hit points at, or -1 for a hit on any face but the front or back. Bays count across (0 to 1, left to
-     * right seen from the front), then up (+2), then back half (+4).
-     */
+    /** The bay a hit points at: a rack block has one bay, whichever face is hit. */
     public static int bayAt(BlockState state, BlockHitResult hit) {
-        Direction facing = state.getValue(FACING);
-        if (hit.getDirection().getAxis() != facing.getAxis())
-            return -1;
-        Vec3 at = hit.getLocation().subtract(Vec3.atCenterOf(hit.getBlockPos()));
-        Direction right = facing.getCounterClockWise();
-        double across = at.x * right.getStepX() + at.z * right.getStepZ();
-        return (across > 0 ? 1 : 0) + (at.y > 0 ? 2 : 0) + (hit.getDirection() == facing ? 0 : 4);
+        return 0;
     }
 
     @Override

@@ -39,6 +39,12 @@ public final class RoomAssembler {
 
     public static <W> Result<W> scan(Level level, Collection<BlockPos> starts, int maxAir, BoxAssembler.WallTest<W> test,
                                      Predicate<BlockPos> ignore) {
+        return scan(level, starts, maxAir, test, ignore, (l, p) -> l.getBlockState(p).isAir());
+    }
+
+    /** As above, with the caller deciding which cells are room: {@code inside} replaces the air test (a cell with no collision, say). */
+    public static <W> Result<W> scan(Level level, Collection<BlockPos> starts, int maxAir, BoxAssembler.WallTest<W> test,
+                                     Predicate<BlockPos> ignore, java.util.function.BiPredicate<Level, BlockPos> inside) {
         Set<BlockPos> air = new HashSet<>();
         Set<BlockPos> tested = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
@@ -46,7 +52,7 @@ public final class RoomAssembler {
         List<Structure.Flaw> flaws = new ArrayList<>();
         boolean sealed = true;
         for (BlockPos s : starts)
-            if (level.isLoaded(s) && level.getBlockState(s).isAir() && air.add(s))
+            if (level.isLoaded(s) && inside.test(level, s) && air.add(s))
                 queue.add(s);
         if (queue.isEmpty())
             return new Result<>(false, List.of(), List.of(), List.of(new Structure.Flaw(null, "no room")));
@@ -67,7 +73,7 @@ public final class RoomAssembler {
                         flaws.add(new Structure.Flaw(n, "not loaded"));
                     continue;
                 }
-                if (level.getBlockState(n).isAir()) {
+                if (inside.test(level, n)) {
                     tested.remove(n);
                     air.add(n);
                     queue.add(n);
@@ -84,5 +90,55 @@ public final class RoomAssembler {
             }
         }
         return new Result<>(sealed, new ArrayList<>(air), walls, flaws);
+    }
+
+    /** What a flood makes of the cell across a face. */
+    public enum Face {
+        /** Beyond the bounds or unloaded: counted at every face that meets it, never entered. */
+        OUT,
+        /** Holds the room in: counted at every face that meets it. */
+        WALL,
+        /** A room cell that leaks (sky above it): counted once, never entered. */
+        HOLE,
+        /** A room cell: entered once. */
+        ROOM
+    }
+
+    @FunctionalInterface
+    public interface Probe {
+        Face face(Level level, BlockPos from, BlockPos across);
+    }
+
+    @FunctionalInterface
+    public interface FaceVisitor {
+        /** Called per face for OUT and WALL, once per cell for HOLE and ROOM (the first face that reaches it). */
+        void visit(BlockPos from, BlockPos across, Face kind);
+    }
+
+    /**
+     * Face mode: floods outward from {@code origin} (not itself counted) by the probe, telling the visitor of every face it meets, so a
+     * caller can sum a leak per wall face and per opening. A gap never stops the flood and never un-forms the room: the caller reads
+     * the openings as it likes. Returns the room cells as packed longs.
+     */
+    public static it.unimi.dsi.fastutil.longs.LongOpenHashSet flood(Level level, BlockPos origin, Probe probe, FaceVisitor visitor) {
+        var interior = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
+        var seen = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        queue.add(origin);
+        for (BlockPos cell = queue.poll(); cell != null; cell = queue.poll())
+            for (Direction d : Direction.values()) {
+                BlockPos n = cell.relative(d);
+                if (n.equals(origin))
+                    continue;
+                Face k = probe.face(level, cell, n);
+                if ((k == Face.ROOM || k == Face.HOLE) && !seen.add(n.asLong()))
+                    continue;
+                visitor.visit(cell, n, k);
+                if (k == Face.ROOM) {
+                    interior.add(n.asLong());
+                    queue.add(n.immutable());
+                }
+            }
+        return interior;
     }
 }

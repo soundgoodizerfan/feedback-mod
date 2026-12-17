@@ -39,9 +39,8 @@ public class RackRenderer implements BlockEntityRenderer<RackBlockEntity> {
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
         for (int i = 0; i < StoreTuning.BAYS_PER_CELL; i++) {
             Bay bay = rack.bay(i);
-            double x = (i & 1) != 0 ? 0.23 : -0.23;
-            double y = (i & 2) != 0 ? 0.06 : -0.40;
-            double z = (i & 4) != 0 ? -0.24 : 0.24;
+            // One bay a block: stand-in position, centred on the shelf (art backlog).
+            double x = 0, y = -0.30, z = 0;
             if (!bay.empty()) {
                 ItemStack shown = bay.lots.get(0).item;
                 pose.pushPose();
