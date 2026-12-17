@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.Radiation;
 import io.github.soundgoodizerfan.feedback.core.hazard.RadiationEmitter;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
+import io.github.soundgoodizerfan.feedback.core.thermal.Catchup;
 import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.core.unit.ThermalMass;
@@ -120,8 +121,39 @@ public class SpentFuelPoolBlockEntity extends BlockEntity implements ThermalBody
         return ReactorTuning.REACTOR_SPENT_HEAT * (float) Math.exp(-age / ReactorTuning.REACTOR_SPENT_TAU_TICKS);
     }
 
+    private final Catchup offline = new Catchup();
+
+    /**
+     * Across a gap the pool was unloaded: the decay heat of the rods is integrated in coarse steps (it falls with the rods' age, so it has no single closed form) and the pool
+     * relaxes to the room between them. Water is not boiled off for a stretch nobody saw, so a wet pool holds at its boiling point at most; a dry one does not.
+     */
+    private void catchUp(Level lvl, long away) {
+        Tu ambient = AmbientTable.at(lvl, worldPosition);
+        var cut = ThermalProcessTable.get().boiling(new FluidStack(Fluids.WATER, 1)).orElse(null);
+        long now = lvl.getGameTime() - away;
+        for (long done = 0L; done < away; done += CATCHUP_STEP) {
+            long step = Math.min(CATCHUP_STEP, away - done);
+            float work = 0f;
+            for (ItemStack r : rods)
+                if (!r.isEmpty())
+                    work += decayHeat(r, now + done);
+            Heat.warm(this, work * step);
+            Heat.relax(this, ambient, ambient, false, step);
+            if (cut != null && water.getFluidAmount() > 0 && temperature > cut.boil().value())
+                temperature = cut.boil().value();
+        }
+    }
+
+    /** Ticks per step of {@link #catchUp}. */
+    private static final long CATCHUP_STEP = 200L;
+
     public void tickServer() {
         Level lvl = level;
+        if (lvl != null) {
+            long away = offline.take(lvl);
+            if (away > 0L)
+                catchUp(lvl, away);
+        }
         if (lvl == null || count() == 0 && temperature <= AmbientTable.at(lvl, worldPosition).value() + 0.01f)
             return;
         float work = 0f;
@@ -171,6 +203,7 @@ public class SpentFuelPoolBlockEntity extends BlockEntity implements ThermalBody
         ContainerHelper.saveAllItems(tag, rods, registries);
         tag.put("Water", water.writeToNBT(registries, new CompoundTag()));
         tag.putFloat("Temperature", temperature);
+        offline.save(tag, level);
     }
 
     @Override
@@ -180,5 +213,6 @@ public class SpentFuelPoolBlockEntity extends BlockEntity implements ThermalBody
         ContainerHelper.loadAllItems(tag, rods, registries);
         water.readFromNBT(registries, tag.getCompound("Water"));
         temperature = tag.contains("Temperature") ? tag.getFloat("Temperature") : ThermalTuning.AMBIENT_TU.value();
+        offline.load(tag);
     }
 }

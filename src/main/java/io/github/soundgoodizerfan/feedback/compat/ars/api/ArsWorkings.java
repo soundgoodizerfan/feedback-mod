@@ -189,7 +189,7 @@ final class ArsWorkings {
         Entity entity = entityOf(c, tag);
         if (entity instanceof ItemEntity drop)
             return ItemHeat.get(drop.getItem(), c.level()).value();
-        return entity instanceof LivingEntity living && fair(c, living) ? AmbientTable.at(c.level()).value() + (living.isOnFire() ? 600f : 20f) : null;
+        return entity instanceof LivingEntity living && fair(c, living) ? AmbientTable.at(c.level(), living.blockPosition()).value() + (living.isOnFire() ? 600f : 20f) : null;
     }
 
     private static float mass(ArsInvert.Cast c, CompoundTag tag) {

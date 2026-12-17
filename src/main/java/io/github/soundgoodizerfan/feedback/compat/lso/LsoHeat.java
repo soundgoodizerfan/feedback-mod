@@ -64,7 +64,7 @@ final class LsoHeat {
                     double dist = Math.sqrt(be.getBlockPos().distSqr(pos));
                     if (dist >= r)
                         continue;
-                    float share = (tu.value() - AmbientTable.at(level).value()) * LsoTuning.HEAT_PER_TU * (float) (1.0 - dist / r);
+                    float share = (tu.value() - AmbientTable.at(level, pos).value()) * LsoTuning.HEAT_PER_TU * (float) (1.0 - dist / r);
                     sum += Mth.clamp(share, -LsoTuning.HEAT_PER_SOURCE_MAX, LsoTuning.HEAT_PER_SOURCE_MAX);
                 }
             }

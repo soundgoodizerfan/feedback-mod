@@ -129,7 +129,7 @@ public class Dipping {
 
         Tu tu;
         if (state.is(FluidTags.WATER))
-            tu = AmbientTable.at(level);
+            tu = AmbientTable.at(level, pos);
         else if (state.is(FluidTags.LAVA))
             tu = ThermalTuning.FIRE_TU_LAVA;
         else

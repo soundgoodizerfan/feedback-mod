@@ -30,7 +30,7 @@ public class HeatProbeBlock extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide)
             return InteractionResult.SUCCESS;
-        float ambient = AmbientTable.at(level).value();
+        float ambient = AmbientTable.at(level, pos).value();
         player.displayClientMessage(Component.translatable("feedback.debug.heat_probe.total",
                 Math.round(HeatSource.at(level, pos).value()), Math.round(ambient)), false);
         for (Direction dir : Direction.values()) {

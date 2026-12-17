@@ -55,7 +55,7 @@ public class FormItem extends Item {
         if (level.isClientSide || entity.tickCount % 20 != 0 || !entity.onGround())
             return false;
         Material m = MaterialTable.get().materials().get(material);
-        if (m == null || m.thermal().meltingPoint().filter(mp -> mp.value() < AmbientTable.at(level).value()).isEmpty())
+        if (m == null || m.thermal().meltingPoint().filter(mp -> mp.value() < AmbientTable.at(level, entity.blockPosition()).value()).isEmpty())
             return false;
         Fluid source = BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath(material.getNamespace(), "molten_" + material.getPath()));
         if (!(source instanceof FlowingFluid flowing))

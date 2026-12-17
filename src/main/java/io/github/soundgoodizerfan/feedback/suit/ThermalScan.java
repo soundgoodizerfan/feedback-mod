@@ -50,7 +50,7 @@ final class ThermalScan {
 
     static void scan(ServerPlayer p, float range, float cosField) {
         ServerLevel level = p.serverLevel();
-        float amb = AmbientTable.at(level).value();
+        float amb = AmbientTable.at(level, p.blockPosition()).value();
         List<Entry> out = new ArrayList<>();
         double rr = (double) range * range;
         double px = p.getX(), py = p.getY(), pz = p.getZ();
