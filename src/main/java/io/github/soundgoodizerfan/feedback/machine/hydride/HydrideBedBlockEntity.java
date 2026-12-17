@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
+import io.github.soundgoodizerfan.feedback.core.thermal.Catchup;
 import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
@@ -208,9 +209,12 @@ public class HydrideBedBlockEntity extends BlockEntity implements ThermalBody {
 
     // --- the tick ---------------------------------------------------------------------------------
 
+    private final Catchup offline = new Catchup();
+
     public void tickServer() {
         if (level == null)
             return;
+        Catchup.resume(offline, this, level, worldPosition);
         Tu ambient = AmbientTable.at(level, worldPosition);
         if (ingots.isEmpty()) {
             // Nothing to hold heat: an empty bed is at the room's temperature, not at what it last was.
@@ -265,6 +269,7 @@ public class HydrideBedBlockEntity extends BlockEntity implements ThermalBody {
         tag.putFloat("Absorbed", absorbed);
         tag.putFloat("Temperature", temperature);
         tag.putFloat("Condition", condition);
+        offline.save(tag, level);
     }
 
     @Override
@@ -277,5 +282,6 @@ public class HydrideBedBlockEntity extends BlockEntity implements ThermalBody {
         if (tag.contains("Temperature"))
             temperature = tag.getFloat("Temperature");
         condition = tag.contains("Condition") ? tag.getFloat("Condition") : 1f;
+        offline.load(tag);
     }
 }

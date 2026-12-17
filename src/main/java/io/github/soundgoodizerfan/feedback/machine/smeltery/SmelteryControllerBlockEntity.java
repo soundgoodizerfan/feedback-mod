@@ -10,6 +10,8 @@ import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
 import io.github.soundgoodizerfan.feedback.core.multiblock.BoxAssembler;
 import io.github.soundgoodizerfan.feedback.core.multiblock.Structure;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
+import io.github.soundgoodizerfan.feedback.core.thermal.Catchup;
+import io.github.soundgoodizerfan.feedback.core.thermal.FireSpan;
 import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
@@ -317,9 +319,32 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
 
     // --- the tick ---------------------------------------------------------------------------
 
+    private final Catchup offline = new Catchup();
+
+    /**
+     * Across a gap the smeltery was unloaded: it relaxes towards the hottest fire its cells held for as long as that fire burned (a lava cell burns the whole gap), then
+     * towards the room. A smeltery that is not formed only cools. The melt is not advanced.
+     */
+    private void catchUp(long away) {
+        Tu ambient = AmbientTable.at(level, worldPosition);
+        FireSpan best = FireSpan.NONE;
+        if (formed) {
+            rescan(); // the cells are read from the world, not saved
+            for (BlockPos cell : cellPos) {
+                FireSpan span = HeatSource.spanAt(level, cell, away);
+                if (span.litTicks() > 0L && (best.litTicks() <= 0L || span.tu() > best.tu()))
+                    best = span;
+            }
+        }
+        Catchup.settle(this, best, ambient, away);
+    }
+
     public void tickServer() {
         if (level == null)
             return;
+        long gone = offline.take(level);
+        if (gone > 0L && !level.isClientSide)
+            catchUp(gone);
         long time = level.getGameTime();
         if (++sinceScan >= SmelteryTuning.RECHECK_TICKS) {
             sinceScan = 0;
@@ -499,6 +524,7 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         tag.putInt("Spilled", spilled);
         if (breach != null)
             tag.putLong("Breach", breach.asLong());
+        offline.save(tag, level);
     }
 
     @Override
@@ -521,5 +547,6 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         spilled = tag.getInt("Spilled");
         breach = tag.contains("Breach") ? BlockPos.of(tag.getLong("Breach")) : null;
         sinceScan = SmelteryTuning.RECHECK_TICKS;
+        offline.load(tag);
     }
 }
