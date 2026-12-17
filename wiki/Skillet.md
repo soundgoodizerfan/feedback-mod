@@ -22,7 +22,7 @@ The three plates are of one metal that conducts heat. The plate metal is the pan
 
 The pan has its own heat, which follows the fire under it. The plate material decides how fast it swings: a conductive, light metal follows the fire quickly, while a dense, poor-conducting one is slow to heat and holds its heat longer.
 
-Each piece has its own heat, which lags behind the pan's by the piece's mass: a thick cut takes longer to warm and longer to cool. Food goes raw, cooked through, dried out, then charred by the same rules as in a [Furnace or Smoker](Furnaces.md); see [Food](Food.md). A [Cook Probe](Instruments.md#cook-probe) used on the pan reads every piece's cooked, charred and water percent.
+Each piece has its own heat, which lags behind the pan's by the piece's mass: a thick cut takes longer to warm and longer to cool. A cold piece laid in takes heat from the pan, so the pan dips and then recovers; a heavy piece dips it more. Food goes raw, cooked through, dried out, then charred by the same rules as in a [Furnace or Smoker](Furnaces.md); see [Food](Food.md). A [Cook Probe](Instruments.md#cook-probe) used on the pan reads every piece's cooked, charred and water percent.
 
 The pan is drawn in its plate metal's color with a wooden handle. Its rim and face glow red-orange as it heats, and an empty hot pan on a fire glows too. Each piece sits in the pan as its item over a patch that browns, then blackens. Steam rises from each piece that is cooking and black smoke from each piece that is charring. A flipped piece pops up and rolls over. A hiss sounds when charring starts and a chime when the piece is cooked through. [Jade](Instruments.md) shows the pan's heat (through instruments) and a doneness word for each piece.
 
