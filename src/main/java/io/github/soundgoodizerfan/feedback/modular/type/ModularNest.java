@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Modular items held in modular items. A family that declares a {@link #nestForm} (a suit module) makes finished
- * items that a role listing that form takes whole: the Tool Table seats the stack, {@link GearBuild.Fill#held} keeps it, and the
+ * items that a role listing that form takes whole: the Engineering Table seats the stack, {@link GearBuild.Fill#held} keeps it, and the
  * holder's bake reads the held item's own baked figures, so a held item's own held items count in turn. Nothing is flattened: the held
  * item keeps its design, wear and attunements and comes out whole when the holder is taken apart.
  *

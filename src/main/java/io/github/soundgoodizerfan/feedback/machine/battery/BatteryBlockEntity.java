@@ -51,7 +51,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * A lead-acid battery: {@code cells} secondary cells in series, built at the Tool Table (roadmap E4), rated the band of its case.
+ * A lead-acid battery: {@code cells} secondary cells in series, built at the Engineering Table (roadmap E4), rated the band of its case.
  * It charges when its band or a higher one is fed to it (a lower band never charges it, and it supplies instead) and supplies its
  * band when nothing at its band or above is on the line, holding its full current until nearly empty. It stores Eu.
  *

@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.machine.pivot;
 /**
  * What the arm does to each cell it sweeps. The tip is a dumb tool: it applies its operation to whatever stands in the cell, ripe or not,
  * and knows no crop, animal or recipe. The cutting, breaking and striking tips take their strength and wear from a seated machine head
- * (the Tool Table's {@code machine_head}); the others need none.
+ * (the Engineering Table's {@code machine_head}); the others need none.
  */
 public enum PivotTip {
     /** Cuts plants, leaves, cane, kelp and the wool of sheep. */

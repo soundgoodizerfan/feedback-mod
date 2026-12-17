@@ -37,7 +37,7 @@ import net.minecraft.world.level.Level;
 import io.github.soundgoodizerfan.feedback.process.FormShape;
 
 /**
- * Making a part at the Tool Table: the shapes it can make, and what stock makes each. This is what
+ * Making a part at a part bench (the smithing table, woodworking table or stonecutter): the shapes it can make, and what stock makes each. This is what
  * {@code ModularPartRecipe} was, as plain functions of a list of stacks rather than a crafting grid
  * -- the rules are the same ones.
  *

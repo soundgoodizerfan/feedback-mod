@@ -68,7 +68,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 /**
  * The Blueprint Table: a drafting board. The design is drawn as an exploded assembly of its own parts in a
  * roomy pan-and-zoom panel, and everything it offers comes from {@link ToolDesigns}, the same model the Tool
- * Table makes things from, so a drawing is exactly what the Tool Table would accept and the figures are the
+ * Table makes things from, so a drawing is exactly what the Engineering Table would accept and the figures are the
  * ones of the item it would make (spec 6, 4.2: the blueprint predicts, instruments measure). Heat and flaws are
  * not drawn: a flaw is what forging adds. The printed paper, the menu and the payload are unchanged.
  *

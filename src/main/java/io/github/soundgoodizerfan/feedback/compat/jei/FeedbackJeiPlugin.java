@@ -924,7 +924,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
     /**
      * The shaped parts (receiver, barrel, heads...) are in no creative tab -- they mean nothing without
      * a material -- so JEI never lists them. One stack per part, made of iron (else copper, else any material with an ingot),
-     * is added once; a lookup on it lands on the Tool Table parts card, which already outputs every part.
+     * is added once; a lookup on it lands on the part cards, which already outputs every part.
      */
     private static void showPartIngredients(Map<ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material> materials) {
         if (runtime == null)
@@ -979,7 +979,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         runtime = null;
     }
 
-            /** One tool card per pattern of each modular type and one part card per shape the Tool Table can make. */
+            /** One tool card per pattern of each modular type and one part card per shape a part bench can make. */
     private static void registerModular(IRecipeRegistration registration) {
         var types = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
         List<PartBenchToolCard> tools = new ArrayList<>();

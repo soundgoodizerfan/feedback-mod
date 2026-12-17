@@ -15,7 +15,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The Prep Table's contents: the Tool Table's, with a knife where the hammer is, and the counter's board after them: {@link #BOARD_SLOTS}
+ * The Prep Table's contents: the part benches', with a knife where the hammer is, and the counter's board after them: {@link #BOARD_SLOTS}
  * cells, each holding a stack of food that is cut, kneaded and ages on its own ({@link PrepCounter}). Like every bench slot the board is kept
  * when the screen closes.
  */

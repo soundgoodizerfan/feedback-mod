@@ -33,7 +33,7 @@ import net.minecraft.resources.ResourceLocation;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 /**
- * The Tool Table's part card: one per part shape. The stock slot cycles every material the shape can be made of, with the stock's
+ * The part benches' part card: one per part shape. The stock slot cycles every material the shape can be made of, with the stock's
  * count on it; the tool slot cycles in step (a hammer for metal, an axe for wood, a saw for stone) and the part slot beside it. A flame
  * badge sits on stock that must be worked hot. A forged shape is played at the table, which the card leaves to the table.
  */

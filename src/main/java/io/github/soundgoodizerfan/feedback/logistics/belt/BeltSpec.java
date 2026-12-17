@@ -8,7 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * What a belt block is made of, baked at the Tool Table from the band's material and its construction.
+ * What a belt block is made of, baked at the Engineering Table from the band's material and its construction.
  *
  * @param material the band's material (shown, tinted, and the repair stuff)
  * @param friction belt-to-cargo grip: the material's {@code mechanical.friction} times the band's texture, plus a cleat's

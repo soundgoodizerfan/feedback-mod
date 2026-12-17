@@ -148,7 +148,7 @@ public final class GiveCommands {
     /** A modular item built exactly to {@code blueprint}'s design, figures baked, under its name. */
     public static ItemStack toolFor(ItemStack blueprint) throws CommandSyntaxException {
         GearBuild design = ModularStacks.build(blueprint);
-        // The item the Tool Table makes from this design's parts: the blueprint and the table cannot disagree.
+        // The item the Engineering Table makes from this design's parts: the blueprint and the table cannot disagree.
         ItemStack out = design == null ? ItemStack.EMPTY
                 : ToolDesigns.build(design, GearData.get(), MaterialTable.get().materials()).orElse(ItemStack.EMPTY);
         if (out.isEmpty())

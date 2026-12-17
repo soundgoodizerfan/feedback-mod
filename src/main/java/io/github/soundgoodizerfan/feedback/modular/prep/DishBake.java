@@ -80,7 +80,7 @@ public final class DishBake {
         return out;
     }
 
-    /** The part state that carries a food's state ({@link FoodState}), written by the Tool Table. */
+    /** The part state that carries a food's state ({@link FoodState}), written by the Prep Table. */
     private static final String COOK = "cook", MOISTURE = "moisture", PATHOGEN = "pathogen", TOXIN = "toxin",
             CHARRED = "charred", ROT = "rot", SMOKE = "smoke", SALT = "salt", ENV = "env",
             HUNGER = "hunger", SATURATION = "saturation", COMPOUND = "c:";
