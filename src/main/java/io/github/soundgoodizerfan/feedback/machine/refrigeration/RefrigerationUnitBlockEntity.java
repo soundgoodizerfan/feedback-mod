@@ -144,7 +144,7 @@ public class RefrigerationUnitBlockEntity extends ElectricNode implements Therma
         AABB bounds = AABB.encapsulatingFullBlocks(scan.min(), scan.max());
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, bounds))
             if (scan.interior().contains(item.blockPosition().asLong()))
-                Cooking.settle(item.getItem(), level, roomTu);
+                Cooking.settle(item.getItem(), level, AmbientTable.at(level, item.blockPosition()).value());
     }
 
     @Override

@@ -52,7 +52,7 @@ public final class FoodEvents {
         if (stack.has(FDataComponents.FOOD_STATE.get())) {
             // A dish dropped before any pack read it starts its clock here.
             if (stack.has(FDataComponents.DISH_FIGURES.get()))
-                Cooking.settle(stack, event.getLevel(), AmbientTable.at(event.getLevel()).value());
+                Cooking.settle(stack, event.getLevel(), AmbientTable.at(event.getLevel(), item.blockPosition()).value());
             return;
         }
         Cooking.find(event.getLevel(), stack).ifPresent(entry -> {

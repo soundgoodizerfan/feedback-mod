@@ -262,7 +262,11 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         return out;
     }
 
+    private final io.github.soundgoodizerfan.feedback.core.thermal.Catchup offline = new io.github.soundgoodizerfan.feedback.core.thermal.Catchup();
+
     public void tickServer() {
+        if (level != null)
+            io.github.soundgoodizerfan.feedback.core.thermal.Catchup.resume(offline, this, level, worldPosition);
         if (level == null)
             return;
         float fire = HeatSource.at(level, worldPosition).value();
@@ -571,6 +575,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        offline.save(tag, level);
         tag.putFloat("Temperature", temperature);
         tag.putInt("Water", water);
         tag.putInt("Consumed", consumed);
@@ -614,6 +619,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        offline.load(tag);
         temperature = tag.contains("Temperature") ? tag.getFloat("Temperature") : io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning.AMBIENT_TU.value();
         water = tag.getInt("Water");
         consumed = tag.getInt("Consumed");
