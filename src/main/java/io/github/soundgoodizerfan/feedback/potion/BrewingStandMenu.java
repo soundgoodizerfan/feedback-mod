@@ -137,6 +137,10 @@ public class BrewingStandMenu extends AbstractContainerMenu {
             });
     }
 
+    /** The game tick each bowl place's plant went in, and the twentieths it was already crushed to then: what the take's claim is bounded by. */
+    private final long[] putTick = new long[MORTAR_SLOTS];
+    private final int[] putSteps = new int[MORTAR_SLOTS];
+
     /** One plant from the inventory slot {@code menuSlot} (or from the cursor if -1) into the first free place in the bowl. Server side. */
     public void mortarPut(int menuSlot) {
         ItemStack from = menuSlot == -1 ? getCarried() : menuSlot >= INV_START && menuSlot < INV_END ? slots.get(menuSlot).getItem() : ItemStack.EMPTY;
@@ -144,7 +148,10 @@ public class BrewingStandMenu extends AbstractContainerMenu {
             return;
         for (int i = 0; i < MORTAR_SLOTS; i++)
             if (mortar.getItem(i).isEmpty()) {
-                mortar.setItem(i, from.split(1));
+                ItemStack one = from.split(1);
+                mortar.setItem(i, one);
+                putTick[i] = player.level().getGameTime();
+                putSteps[i] = Math.round(Math.max(0f, Math.min(1f, one.getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CRUSHED_FRACTION.get(), 0f))) * 20f);
                 if (menuSlot != -1)
                     slots.get(menuSlot).setChanged();
                 return;
@@ -152,14 +159,17 @@ public class BrewingStandMenu extends AbstractContainerMenu {
     }
 
     /**
-     * The player took bowl place {@code place} out, crushed {@code steps} twentieths of the way. The client is not trusted beyond this clamp and the 5% steps:
-     * a cheated fraction only skips some grinding, which costs nothing important, and is accepted.
+     * The player took bowl place {@code place} out, crushed {@code steps} twentieths of the way. The grinding is client physics the server cannot replay,
+     * so the claim is bounded by time: from what the plant already carried when it went in, at most one twentieth a tick (a whole plant takes a second at
+     * the very least). A cheated fraction within that skips only some grinding.
      */
     public void mortarTake(int place, int steps) {
         if (place < 0 || place >= MORTAR_SLOTS || mortar.getItem(place).isEmpty())
             return;
         ItemStack out = mortar.removeItemNoUpdate(place);
-        float fraction = Math.max(0, Math.min(20, steps)) / 20f;
+        long held = player.level().getGameTime() - putTick[place];
+        int allowed = (int) Math.min(20L, putSteps[place] + Math.max(0L, held));
+        float fraction = Math.max(0, Math.min(allowed, steps)) / 20f;
         if (fraction > 0f)
             out.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CRUSHED_FRACTION.get(), fraction);
         player.getInventory().placeItemBackInInventory(out);

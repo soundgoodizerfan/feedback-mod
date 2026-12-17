@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import net.minecraft.server.level.ServerLevel;
@@ -33,7 +34,7 @@ final class Rend {
         Disorder.selfWear(p, struck);
         Disorder.note(p, t, Disorder.Kind.WORN);
         // Tainted wound: the opened armour takes a dose of the pack's potion.
-        if (io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "tainted_wound"))
+        if (io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.TAINTED_WOUND))
             Vials.dose(p, t, Vials.draw(p, io.github.soundgoodizerfan.feedback.potion.PotionTuning.SPRAY_DOSE_MB));
         p.swing(InteractionHand.MAIN_HAND, true);
         ServerLevel lv = p.serverLevel();

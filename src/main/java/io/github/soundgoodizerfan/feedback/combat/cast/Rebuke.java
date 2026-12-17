@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -34,7 +35,7 @@ final class Rebuke {
     public static void onStruck(LivingDamageEvent.Post event) {
         if (returning || !(event.getEntity() instanceof ServerPlayer p) || !(event.getSource().getEntity() instanceof LivingEntity foe)
                 || event.getSource().getDirectEntity() != foe || event.getNewDamage() <= 0f
-                || CombatState.of(p).phase() != CombatPhase.PARRY_ACTIVE || !Skills.unlocked(p, "rebuke")
+                || CombatState.of(p).phase() != CombatPhase.PARRY_ACTIVE || !Skills.unlocked(p, SkillKey.REBUKE)
                 || foe.distanceToSqr(p) > CastTuning.REBUKE_REACH * CastTuning.REBUKE_REACH || !Rearms.ready(p, "rebuke")
                 || !Stamina.spend(p, CastTuning.REBUKE_STAMINA))
             return;

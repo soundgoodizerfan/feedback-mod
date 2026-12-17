@@ -47,7 +47,7 @@ final class DrawDodge {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 2 != 0)
             return;
         Map<UUID, Long> mine = AIMS.get(p.getUUID());
-        if (!Skills.unlocked(p, "read_the_draw")) {
+        if (!Skills.unlocked(p, SkillKey.READ_THE_DRAW)) {
             if (mine != null)
                 AIMS.remove(p.getUUID());
             return;

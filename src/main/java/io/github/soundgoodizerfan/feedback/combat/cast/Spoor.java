@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -86,7 +87,7 @@ final class Spoor {
 
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 5 != 0 || !Skills.owned(p, "spoor"))
+        if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 5 != 0 || !Skills.owned(p, SkillKey.SPOOR))
             return;
         ServerLevel level = p.serverLevel();
         long now = level.getGameTime();

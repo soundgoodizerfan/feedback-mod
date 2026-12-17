@@ -556,9 +556,9 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.ResearchResultPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.ResearchResultPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.ResearchResultPayload::handle)
-                .playToServer(io.github.soundgoodizerfan.feedback.net.MinigameResultPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.MinigameResultPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.MinigameResultPayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.MinigameSamplesPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.MinigameSamplesPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.MinigameSamplesPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.PrepareFinishPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.PrepareFinishPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.PrepareFinishPayload::handle)

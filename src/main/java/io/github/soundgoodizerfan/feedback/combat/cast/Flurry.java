@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
@@ -33,7 +34,7 @@ final class Flurry {
     static boolean act(ServerPlayer p) {
         if (!Stances.mainHand(p).isEmpty())
             return false;
-        LivingEntity ahead = !Skills.unlocked(p, "pummel_pin") ? null : Casts.ahead(p, 3.5, 0.6);
+        LivingEntity ahead = !Skills.unlocked(p, SkillKey.PUMMEL_PIN) ? null : Casts.ahead(p, 3.5, 0.6);
         LivingEntity pinned = ahead != null && Grabbing.canLift(p, ahead) ? ahead : null;
         boolean pinAir = pinned != null && !pinned.onGround();
         if (pinned != null)

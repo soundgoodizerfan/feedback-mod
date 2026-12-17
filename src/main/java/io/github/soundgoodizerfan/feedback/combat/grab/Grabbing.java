@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.grab;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
@@ -103,7 +104,7 @@ public final class Grabbing {
                 Throwing.attempt(player, held);
             return;
         }
-        if (!Skills.unlocked(player, "grab") || !CombatState.of(player).ready() || player.isPassenger() || player.isSpectator()) {
+        if (!Skills.unlocked(player, SkillKey.GRAB) || !CombatState.of(player).ready() || player.isPassenger() || player.isSpectator()) {
             denied(player);
             return;
         }

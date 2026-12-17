@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import java.util.ArrayList;
@@ -209,7 +210,7 @@ public final class Casts {
         // a jewel cast pays, wears and starts its own cooldown inside its act (JewelCasts), a charge at a time
         if (c.rearms() && !followUp && !jewel)
             Rearms.spend(p, c.id()); // after the act, so a stagger it dealt does not rearm it at once
-        if (c.id().equals("cauterize") && Skills.unlocked(p, "sear_shut"))
+        if (c.id().equals("cauterize") && Skills.unlocked(p, SkillKey.SEAR_SHUT))
             Rearms.shorten(p, "cauterize", CastTuning.SEAR_SHUT_REARM);
         if (c.hold() != null) {
             if (h != null)
@@ -336,7 +337,7 @@ public final class Casts {
         Reckoning.bank(p, amount);
         Reprisal.answer(p, source);
         // Wind back: a parry made on a low bar gives breath back.
-        if (Stamina.get(p) < Stamina.LOW && Skills.unlocked(p, "wind_back") && Rearms.ready(p, "wind_back")) {
+        if (Stamina.get(p) < Stamina.LOW && Skills.unlocked(p, SkillKey.WIND_BACK) && Rearms.ready(p, "wind_back")) {
             Stamina.gain(p, WIND_BACK);
             Rearms.spend(p, "wind_back");
             CastFx.sound(p.serverLevel(), p.position(), net.minecraft.sounds.SoundEvents.PLAYER_BREATH, 0.8f, 1.3f);
