@@ -22,18 +22,31 @@ final class StackAssembler {
     /** Builds the structure around {@code seed}, claiming every part in the group. */
     static Structure assemble(Level level, Part seed, Function<net.minecraft.core.BlockPos, Part> partAt, Set<Part> seen) {
         RoleRule rule = seed.rule();
+        // A satellite seed starts from the stack member it hangs on, so the flood finds it as a side part.
+        if (rule.isSatellite(seed.role()))
+            for (Direction d : Direction.values()) {
+                Part n = partAt.apply(seed.pos().relative(d));
+                if (n != null && n.rule() == rule && !rule.isSatellite(n.role()) && !seen.contains(n))
+                    return assemble(level, n, partAt, seen);
+            }
         List<Part> group = new ArrayList<>();
+        List<Part> side = new ArrayList<>();
         ArrayDeque<Part> queue = new ArrayDeque<>();
         seen.add(seed);
         queue.add(seed);
         while (!queue.isEmpty()) {
             Part at = queue.poll();
+            if (rule.isSatellite(at.role())) {
+                side.add(at);
+                continue;
+            }
             group.add(at);
             for (Direction d : Direction.values()) {
-                if (!at.connects(d))
-                    continue;
                 Part n = partAt.apply(at.pos().relative(d));
-                if (n != null && n.rule() == rule && n.connects(d.getOpposite()) && seen.add(n))
+                if (n == null || n.rule() != rule || !n.connects(d.getOpposite()))
+                    continue;
+                // A satellite hangs on the side of any member; ordinary parts need both faces to agree.
+                if ((rule.isSatellite(n.role()) || at.connects(d)) && seen.add(n))
                     queue.add(n);
             }
         }
@@ -44,6 +57,7 @@ final class StackAssembler {
 
         Structure s = rule.factory.get();
         s.members.addAll(group);
+        s.members.addAll(side);
         s.flaws = rule.check(group.stream().map(Part::role).toList());
         s.formed = s.flaws.isEmpty();
         return s;

@@ -359,7 +359,6 @@ public class FItems {
             () -> new io.github.soundgoodizerfan.feedback.machine.cable.CableItem(FBlocks.CABLE.get(), new Item.Properties()));
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.cable.CableItem> FENCE = ITEMS.register("fence",
             () -> new io.github.soundgoodizerfan.feedback.machine.cable.CableItem(FBlocks.FENCE.get(), new Item.Properties()));
-    public static final DeferredItem<BlockItem> GALVANIC_CELL_PACK = ITEMS.registerSimpleBlockItem(FBlocks.GALVANIC_CELL_PACK);
     public static final DeferredItem<BlockItem> INDUCTION_COIL = ITEMS.registerSimpleBlockItem(FBlocks.INDUCTION_COIL);
     public static final DeferredItem<BlockItem> INDUCTION_STOVE = ITEMS.registerSimpleBlockItem(FBlocks.INDUCTION_STOVE);
     public static final DeferredItem<BlockItem> PREHEAT_COIL = ITEMS.registerSimpleBlockItem(FBlocks.PREHEAT_COIL);
@@ -486,6 +485,8 @@ public class FItems {
     public static final DeferredItem<BlockItem> HYDRIDE_BED = ITEMS.registerSimpleBlockItem(FBlocks.HYDRIDE_BED);
     public static final DeferredItem<BlockItem> DERRICK_BASE = ITEMS.registerSimpleBlockItem(FBlocks.DERRICK_BASE);
     public static final DeferredItem<BlockItem> DERRICK_CASING = ITEMS.registerSimpleBlockItem(FBlocks.DERRICK_CASING);
+    public static final DeferredItem<BlockItem> EXTRACTION_FEED = ITEMS.registerSimpleBlockItem(FBlocks.EXTRACTION_FEED);
+    public static final DeferredItem<BlockItem> EXTRACTION_STAGE = ITEMS.registerSimpleBlockItem(FBlocks.EXTRACTION_STAGE);
     public static final DeferredItem<BlockItem> WELLHEAD = ITEMS.registerSimpleBlockItem(FBlocks.WELLHEAD);
     public static final DeferredItem<Item> GHAST_BLADDER = ITEMS.registerSimpleItem("ghast_bladder");
     /** Netherite as it comes from the mould: soft until it is soul-tempered. */

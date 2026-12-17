@@ -29,11 +29,25 @@ public final class RoleRule {
     public final Direction up;
     public final List<Slot> slots;
     final Supplier<Structure> factory;
+    final java.util.Set<String> satellites = new java.util.HashSet<>();
 
     public RoleRule(Direction up, Supplier<Structure> factory, Slot... slots) {
         this.up = up;
         this.factory = factory;
         this.slots = List.of(slots);
+    }
+
+    /**
+     * Roles that attach to any stack member from the side (a tuyere in a furnace wall) instead of standing in the order: they join the
+     * structure's members and are counted by role, but never judged against the slots. Returns this rule.
+     */
+    public RoleRule satellite(String... roles) {
+        satellites.addAll(List.of(roles));
+        return this;
+    }
+
+    public boolean isSatellite(String role) {
+        return satellites.contains(role);
     }
 
     /**
