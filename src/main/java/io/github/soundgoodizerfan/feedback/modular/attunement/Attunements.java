@@ -31,9 +31,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * nothing. Keeps the client's copy ({@code AttunementSyncPayload}) beside the server's: the gauge and the
  * tooltip are drawn there, the bake runs on both.
  */
-public final class Attunements extends SimpleJsonResourceReloadListener {
+public final class Attunements extends io.github.soundgoodizerfan.feedback.core.DataTable<Attunements.Effect> {
 
-    public static final String DIRECTORY = "attunement";
     /** The key an attuned effect has in a part's {@code measures.attuned}: {@code attuned.<path of the effect id>}, the level as its value (negative when it took on the mirror side). */
     public static final String PREFIX = "attuned.";
     /** A row key naming a role class instead of a role: {@code class:working_face} acts on every socket whose part answers that word, tool or machine. */
@@ -133,29 +132,44 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
 
     private static final Attunements INSTANCE = new Attunements();
 
-    private static Map<ResourceLocation, Effect> client = Map.of();
-    private Map<ResourceLocation, Effect> effects = Map.of();
+    private Map<ResourceLocation, Effect> byId = Map.of();
 
     private Attunements() {
-        super(new GsonBuilder().create(), DIRECTORY);
+        super("attunement", Effect.CODEC, Effect.CODEC, "attunement effects");
     }
 
     public static Attunements get() {
         return INSTANCE;
     }
 
-    public static void setClient(Map<ResourceLocation, Effect> incoming) {
-        client = Map.copyOf(incoming);
+    @Override
+    protected boolean mirrored() {
+        return true;
+    }
+
+    @Override
+    protected com.google.gson.JsonElement prepare(ResourceLocation id, com.google.gson.JsonElement file) {
+        if (file.isJsonObject())
+            file.getAsJsonObject().addProperty("id", id.toString());
+        return file;
+    }
+
+    @Override
+    protected void loaded(java.util.List<Effect> rows) {
+        Map<ResourceLocation, Effect> map = new TreeMap<>();
+        rows.forEach(e -> map.put(e.id(), e));
+        byId = java.util.Collections.unmodifiableMap(map);
         AttunementField.clear();
     }
 
+    /** Every effect, by id, in id order. */
     public Map<ResourceLocation, Effect> effects() {
-        return new TreeMap<>(effects);
+        return byId;
     }
 
-    /** The effects this JVM knows: the client's copy when it has one, else the server's. */
+    /** The effects this JVM knows: the server's rows on a server, the synced rows on a client (the table is mirrored). */
     public static Map<ResourceLocation, Effect> known() {
-        return client.isEmpty() ? INSTANCE.effects : client;
+        return INSTANCE.byId;
     }
 
     /** The run level a machine kind must draw at: the {@code draw_level} of the effect that names {@code kind} on a role (the highest if several), 0 when none does. */
@@ -239,23 +253,5 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
         }
         if (out != design)
             ModularStacks.assemble(stack, out, materials);
-    }
-
-    @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        Map<ResourceLocation, Effect> loaded = new TreeMap<>();
-        json.forEach((id, element) -> {
-            var object = element.getAsJsonObject();
-            // An effect that belongs to another mod states it as a load condition.
-            if (!net.neoforged.neoforge.common.conditions.ICondition.conditionsMatched(makeConditionalOps(), object))
-                return;
-            object.addProperty("id", id.toString());
-            Effect.CODEC.parse(JsonOps.INSTANCE, object)
-                    .resultOrPartial(error -> Feedback.LOGGER.error("Bad attunement effect {}: {}", id, error))
-                    .ifPresent(effect -> loaded.put(id, effect));
-        });
-        effects = Map.copyOf(loaded);
-        AttunementField.clear();
-        Feedback.LOGGER.info("Loaded {} attunement effects", effects.size());
     }
 }
