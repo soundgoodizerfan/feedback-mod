@@ -72,7 +72,7 @@ public record OreVeinCard(OreVein vein) implements CardView {
     /** The share of its dimension's slots this vein takes, from the weights the server synced: the constant the rarity word comes from. */
     private static double share(OreVein vein) {
         int total = 0;
-        for (OreVein other : ClientTable.ORE_VEINS.get())
+        for (OreVein other : io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().clientEntries())
             if (!java.util.Collections.disjoint(other.dimensions(), vein.dimensions()))
                 total += other.weight();
         return total <= 0 ? 0 : 100.0 * vein.weight() / total;
@@ -108,7 +108,7 @@ public record OreVeinCard(OreVein vein) implements CardView {
         // What it is found with: the veins it comes alongside.
         int[] placed = {0};
         for (var companion : vein.companions())
-            ClientTable.ORE_VEINS.get().stream().filter(v -> v.id().filter(companion.vein()::equals).isPresent()).findFirst()
+            io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().clientEntries().stream().filter(v -> v.id().filter(companion.vein()::equals).isPresent()).findFirst()
                     .ifPresent(v -> builder.addSlot(CardSlot.Role.CATALYST, 12 + 18 * placed[0]++, SLOTS_Y)
                             .setStandardSlotBackground().addItemStack(stack(v.ore())));
         List<ResourceLocation> signs = vein.indicators();

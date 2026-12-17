@@ -45,7 +45,7 @@ public final class CardKinds {
             Map.entry("feedback:gun_blueprint_pool", () -> new java.util.ArrayList<CardView>(GunBlueprintPoolCard.cards(ClientTable.GUN_BLUEPRINTS.get()))),
             Map.entry("feedback:research", () -> ResearchCard.cards(ClientTable.RESEARCH.get(),
                     io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects())),
-            Map.entry("feedback:ore_vein", () -> wrap(ClientTable.ORE_VEINS.get(), OreVeinCard::new)),
+            Map.entry("feedback:ore_vein", () -> wrap(io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().clientEntries(), OreVeinCard::new)),
             Map.entry("feedback:basin", () -> wrap(io.github.soundgoodizerfan.feedback.geology.BasinTable.get().clientEntries(), BasinCard::new)),
             Map.entry("feedback:tool_table_part", () -> wrap(io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(
                     io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()), PartBenchPartCard::new)),

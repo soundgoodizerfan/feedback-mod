@@ -279,9 +279,6 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload::handle)
@@ -650,7 +647,6 @@ public class Feedback {
         send(event, new io.github.soundgoodizerfan.feedback.net.GunBlueprintPoolSyncPayload(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().listings()));
         send(event, new io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload(
                 io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get().appSubjects()));
-        send(event, new io.github.soundgoodizerfan.feedback.net.WorldgenSyncPayload(io.github.soundgoodizerfan.feedback.worldgen.OreVeinTable.get().entries()));
         send(event, new io.github.soundgoodizerfan.feedback.net.PotionEffectSyncPayload(
                 io.github.soundgoodizerfan.feedback.potion.PotionMap.get().effects()));
         send(event, new io.github.soundgoodizerfan.feedback.combat.skill.SkillTreeSyncPayload(
