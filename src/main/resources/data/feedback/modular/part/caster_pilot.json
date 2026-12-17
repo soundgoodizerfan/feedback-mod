@@ -1,20 +1,12 @@
 {
-  "answers": [
-    "caster_pilot",
-    "working_face"
-  ],
+  "answers": ["caster_pilot", "working_face"],
   "item": "feedback:caster_pilot",
   "cells": 1,
   "litres": 0.02,
   "materials": {
     "main": {
-      "takes": [
-        "rod",
-        "turned_rod"
-      ],
-      "needs": [
-        "hot_structural"
-      ],
+      "takes": ["rod", "turned_rod"],
+      "needs": ["hot_structural"],
       "default_material": "feedback:steel"
     }
   },
@@ -23,6 +15,12 @@
       "name": "pilot",
       "params": {
         "reach": 0.4
+      },
+      "carry": {
+        "draw": [
+          ["rod", 0.875, "py", 0.25, "zn + 0.5", "zTip - 0.25", "METAL"],
+          ["rod", 0.875, "py", 0.375, "zTip + 0.25", "zTip - 0.25", "RIBBED"]
+        ]
       }
     },
     {
@@ -30,6 +28,12 @@
       "cells": 2,
       "params": {
         "reach": 1.2
+      },
+      "carry": {
+        "draw": [
+          ["rod", 0.875, "py", 0.375, "zn + 0.5", "zTip - 0.75", "METAL"],
+          ["rod", 0.875, "py", 0.5, "zTip + 0.25", "zTip - 0.75", "RIBBED"]
+        ]
       }
     }
   ],
