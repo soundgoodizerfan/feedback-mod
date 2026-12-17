@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.desktop;
 
+import io.github.soundgoodizerfan.feedback.control.computer.ArcadeGame;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.List;
@@ -190,7 +191,7 @@ final class PuzzleHallWindow extends DesktopWindow {
     }
 
     private void sendTwenty() {
-        send(ComputerDataPayload.TWENTY48, score, ctx.computer() == null ? 0 : ctx.computer().twentyBest());
+        send(ComputerDataPayload.TWENTY48, score, ctx.computer() == null ? 0 : ctx.computer().best(ArcadeGame.TWENTY48));
     }
 
     // --- crates -----------------------------------------------------------------------------
@@ -274,7 +275,7 @@ final class PuzzleHallWindow extends DesktopWindow {
                 return;
         roomDone = true;
         doneAt = age;
-        send(ComputerDataPayload.CRATES, room + 1, ctx.computer() == null ? 0 : ctx.computer().cratesBest());
+        send(ComputerDataPayload.CRATES, room + 1, ctx.computer() == null ? 0 : ctx.computer().best(ArcadeGame.CRATES));
     }
 
     /** A blocked step nudges the player towards the obstacle and back. */
@@ -429,7 +430,7 @@ final class PuzzleHallWindow extends DesktopWindow {
                     drawTile(ui, skin, bx + i % N * CELL, TOP + i / N * CELL, tile[i], scale);
                 }
             ui.text(0, TOP + FH + 2, Component.translatable("gui.feedback.computer.score", score), skin.ink());
-            ui.right(width, TOP + FH + 2, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.twentyBest()).getString(), skin.dim());
+            ui.right(width, TOP + FH + 2, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.best(ArcadeGame.TWENTY48)).getString(), skin.dim());
             Component hint = twentyOver ? Component.translatable("gui.feedback.computer.game_over") : twentyWon ? Component.translatable("gui.feedback.computer.twenty_won") : null;
             if (hint != null)
                 ui.text(bx + (CELL * N - ui.font().width(hint)) / 2, TOP + FH / 2 - 4, hint, twentyOver ? skin.warn() : skin.accent());
@@ -462,7 +463,7 @@ final class PuzzleHallWindow extends DesktopWindow {
         float swell = 2f * Motion.bump(Motion.prog(now, doneAt, 10));
         Motion.fill(ui, bx + pdx + 3 - swell, by + pdy + 3 - swell, cell - 6 + 2 * swell, cell - 6 + 2 * swell, skin.warn());
         ui.text(0, TOP + FH + 2, Component.translatable("gui.feedback.computer.room", room + 1, ROOMS.length), skin.ink());
-        ui.right(width, TOP + FH + 2, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.cratesBest()).getString(), skin.dim());
+        ui.right(width, TOP + FH + 2, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.best(ArcadeGame.CRATES)).getString(), skin.dim());
         Component hint = roomDone ? Component.translatable(room + 1 == ROOMS.length ? "gui.feedback.computer.cleared" : "gui.feedback.computer.room_done") : null;
         if (hint != null)
             ui.text(ox + (FW - ui.font().width(hint)) / 2, TOP + FH + 12, hint, skin.accent());
