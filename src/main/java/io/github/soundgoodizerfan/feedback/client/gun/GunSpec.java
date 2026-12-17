@@ -40,16 +40,20 @@ final class GunSpec {
         specs = null;
     }
 
-    /** Draw the spec of {@code variant}, or of {@code fallback} when no part has a spec by that name. */
-    static void draw(GunMesh m, GunView v, String variant, String fallback, Map<String, Float> env) {
+    /** Draw the spec of {@code variant}, or of {@code fallback} when no part has a spec by that name (none drawn when it is null); answers the variables as the spec left them. */
+    static Map<String, Float> draw(GunMesh m, GunView v, String variant, String fallback, Map<String, Float> env) {
         List<Op> ops = find(variant);
-        if (ops == null)
+        if (ops == null && fallback != null)
             ops = find(fallback);
-        if (ops == null)
+        if (ops == null) {
+            if (fallback == null)
+                return new HashMap<>(env); // a variant with nothing to draw (no fallback named)
             throw new IllegalStateException("no draw spec for " + variant + " or " + fallback);
+        }
         Map<String, Float> vars = new HashMap<>(env);
         for (Op op : ops)
             op.run(m, v, vars);
+        return vars;
     }
 
     private static synchronized List<Op> find(String variant) {
@@ -226,6 +230,10 @@ final class GunSpec {
             case "scopeView" -> {
                 Num y = expr(a.get(1));
                 yield (m, v, env) -> GunDraw.scopeView(m, v, y.at(env), GunDraw.lamp(v));
+            }
+            case "toolGrip" -> {
+                Num bottom = expr(a.get(1));
+                yield (m, v, env) -> GunDraw.toolGrip(m, v, bottom.at(env));
             }
             case "push" -> (m, v, env) -> m.push();
             case "pop" -> (m, v, env) -> m.pop();
