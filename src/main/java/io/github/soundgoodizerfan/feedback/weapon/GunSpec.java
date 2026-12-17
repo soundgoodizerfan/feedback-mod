@@ -83,10 +83,9 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         return id == null ? null : materials.get(id);
     }
 
-    /** Whether the type is a powder gun: ranged, with no tank, piston or seat to make it a caster, launcher or electric gun. */
+    /** Whether the type is a powder gun, as its file declares ({@link GunKind}). */
     private static boolean powder(GearType type) {
-        return type != null && type.behaviour().equals("ranged") && !type.sockets().containsKey("tank")
-                && !type.sockets().containsKey("piston") && !type.sockets().containsKey("seat");
+        return GunKind.POWDER.is(type);
     }
 
     private static boolean isSlide(GearBuild.Fill action) {

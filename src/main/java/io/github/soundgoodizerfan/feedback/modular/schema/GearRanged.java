@@ -74,7 +74,7 @@ final class GearRanged {
      * shortcut: attunements on the parts (store, release, pulse bank) are stack state a GearBuild does not carry yet; add with the stack data.
      */
     static boolean spec(GearType type, List<Placed> placed, float worn, Map<ResourceLocation, Material> table, Map<String, Float> f) {
-        boolean launcher = type.sockets().containsKey("piston");
+        boolean launcher = io.github.soundgoodizerfan.feedback.weapon.GunKind.LAUNCHER.is(type);
         List<SpecPart> parts = new ArrayList<>();
         float total = 0;
         for (Placed p : placed) {
@@ -98,7 +98,7 @@ final class GearRanged {
             f.put("mass", total);
             return true;
         }
-        if (type.sockets().containsKey("tank")) {
+        if (io.github.soundgoodizerfan.feedback.weapon.GunKind.CASTER.is(type)) {
             Optional<CasterSpec> spec = CasterSpec.of(parts);
             if (spec.isEmpty())
                 return false;

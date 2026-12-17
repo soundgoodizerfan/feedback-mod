@@ -243,7 +243,7 @@ public final class ModularStacks {
 
     private static boolean barred(GearType type) {
         if (type.behaviour().equals("ranged"))
-            return type.sockets().containsKey("seat") || type.sockets().containsKey("tank");
+            return !io.github.soundgoodizerfan.feedback.weapon.GunKind.POWDER.is(type);
         return !UNBARRED.contains(type.behaviour());
     }
 

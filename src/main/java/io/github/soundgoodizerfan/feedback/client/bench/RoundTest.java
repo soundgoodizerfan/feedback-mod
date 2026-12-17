@@ -38,7 +38,7 @@ final class RoundTest {
         if (design.isEmpty() || cartridge == null)
             return List.of();
         GearType type = GearData.known().types().get(design.get().type());
-        if (type == null || !"ranged".equals(type.behaviour()) || type.sockets().containsKey("tank") || type.sockets().containsKey("piston") || type.sockets().containsKey("seat"))
+        if (!io.github.soundgoodizerfan.feedback.weapon.GunKind.POWDER.is(type))
             return List.of();
         var materials = ClientMaterials.get();
         Optional<GunSpec> spec = GunSpec.of(design.get(), type, materials);
