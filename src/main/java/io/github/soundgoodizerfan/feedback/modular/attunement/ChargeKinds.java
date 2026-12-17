@@ -185,7 +185,6 @@ public final class ChargeKinds {
     }
 
     /** An armed release spends the whole charge in the next landed blow. */
-    @SubscribeEvent
     public static void onHit(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof Player wielder) || wielder.level().isClientSide
                 || !wielder.getPersistentData().getBoolean(ARMED))

@@ -379,7 +379,6 @@ public final class BladeCharge {
                 event.setCriticalHit(false);
         }
 
-        @SubscribeEvent
         public static void onStab(LivingIncomingDamageEvent event) {
             if (!charging && !tining && event.getSource().getDirectEntity() instanceof LivingEntity attacker && !attacker.level().isClientSide) {
                 ItemStack weapon = StrikeSource.weapon(attacker, event.getSource());

@@ -167,7 +167,6 @@ public final class PiezoKinds {
             jar.inject(PULSE_SHARE_PER_LEVEL * level * jar.capacity(), JAR_CAP_SHARE);
     }
 
-    @SubscribeEvent
     public static void onWornHit(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
         if (wearer.level().isClientSide || event.getAmount() <= 0f || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))

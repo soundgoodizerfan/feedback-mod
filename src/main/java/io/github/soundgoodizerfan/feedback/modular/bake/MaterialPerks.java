@@ -195,7 +195,6 @@ public final class MaterialPerks {
         return hottest;
     }
 
-    @SubscribeEvent
     public static void onHurt(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker.level().isClientSide)
             return;
@@ -266,7 +265,6 @@ public final class MaterialPerks {
     }
 
     /** An attuned plate worn sets whoever struck the wearer alight. */
-    @SubscribeEvent
     public static void onWornHit(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || event.getEntity().level().isClientSide)
             return;

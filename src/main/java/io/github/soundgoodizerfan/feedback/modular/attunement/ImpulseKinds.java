@@ -129,7 +129,6 @@ public final class ImpulseKinds {
     }
 
     /** The target of a kicked shot is thrown along the arrow's flight, in proportion to the kick, lighter bodies further. */
-    @SubscribeEvent
     public static void onKickHit(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getDirectEntity() instanceof AbstractArrow arrow) || !arrow.getPersistentData().contains(KICK_TAG))
             return;
@@ -140,7 +139,6 @@ public final class ImpulseKinds {
     }
 
     /** Thorns: the wearer's plate returns a share of the blow; a returned blow is never itself returned. */
-    @SubscribeEvent
     public static void onReflect(LivingIncomingDamageEvent event) {
         if (event.getSource().is(DamageTypes.THORNS) || !(event.getSource().getEntity() instanceof LivingEntity attacker))
             return;
@@ -155,7 +153,6 @@ public final class ImpulseKinds {
     }
 
     /** Impulse- worn: whoever strikes the wearer is drawn in toward them, as reflect throws the blow back. */
-    @SubscribeEvent
     public static void onDrawIn(LivingIncomingDamageEvent event) {
         if (event.getEntity().level().isClientSide || !(event.getSource().getEntity() instanceof LivingEntity attacker)
                 || event.getSource().getDirectEntity() != attacker)
@@ -171,7 +168,6 @@ public final class ImpulseKinds {
         attacker.hurtMarked = true;
     }
 
-    @SubscribeEvent
     public static void onDamp(LivingIncomingDamageEvent event) {
         if (!event.getSource().is(DamageTypeTags.IS_EXPLOSION) && !event.getSource().is(DamageTypeTags.IS_FALL))
             return;

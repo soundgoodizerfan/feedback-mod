@@ -154,7 +154,6 @@ public final class BuffEvents {
     }
 
     /** Keen-edge perks hit harder (not over a strength potion) and leave the eater easier to hurt. */
-    @SubscribeEvent
     public static void onDamage(LivingIncomingDamageEvent event) {
         if (event.getSource().getEntity() instanceof ServerPlayer from && !from.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST)) {
             float strike = FoodPerk.trait(from, "strike");

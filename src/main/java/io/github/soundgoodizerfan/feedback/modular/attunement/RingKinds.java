@@ -79,7 +79,6 @@ public final class RingKinds {
             ring(p, n);
     }
 
-    @SubscribeEvent
     public static void onHurt(LivingIncomingDamageEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide || !(victim instanceof Player))

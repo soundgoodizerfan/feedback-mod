@@ -193,7 +193,6 @@ public final class ConductKinds {
         return n;
     }
 
-    @SubscribeEvent
     public static void onDamage(LivingIncomingDamageEvent event) {
         if (!event.getSource().is(DamageTypes.LIGHTNING_BOLT))
             return;

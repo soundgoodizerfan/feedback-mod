@@ -62,7 +62,6 @@ public final class ImbueEvents {
         event.setCancellationResult(InteractionResult.SUCCESS);
     }
 
-    @SubscribeEvent
     public static void onStrike(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker.level().isClientSide
                 || event.getSource().getDirectEntity() != attacker)

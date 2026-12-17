@@ -23,7 +23,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * {@link AttunementKinds} for the three shared moments, and subscribes to any other event itself, reading a part's
  * attunements through {@link MaterialPerks#attunements}.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class EdgeKinds {
 
     /** Share of a projectile's damage one level of a part turns aside, per St of the part's hardness. [OPEN] until played. */
@@ -72,7 +71,6 @@ public final class EdgeKinds {
     }
 
     /** Hardness against hardness: harder plate turns more of an arrow aside. */
-    @SubscribeEvent
     public static void onDeflect(LivingIncomingDamageEvent event) {
         if (!event.getSource().is(DamageTypeTags.IS_PROJECTILE))
             return;
@@ -89,7 +87,6 @@ public final class EdgeKinds {
      * Soft against hard, the flip: a catching plate lets the projectile bury in it. The wearer takes less of it, the plate wears for it, and
      * the arrow is pulled out and handed to the wearer (a creature that cannot take it drops it).
      */
-    @SubscribeEvent
     public static void onCatch(LivingIncomingDamageEvent event) {
         if (!event.getSource().is(DamageTypeTags.IS_PROJECTILE) || event.getEntity().level().isClientSide)
             return;

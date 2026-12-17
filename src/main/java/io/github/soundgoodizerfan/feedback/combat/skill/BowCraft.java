@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
+import io.github.soundgoodizerfan.feedback.combat.DamageResolver;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import java.util.Collections;
@@ -17,7 +18,6 @@ import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.modular.trait.Billhook;
 import io.github.soundgoodizerfan.feedback.weapon.GunFu;
-import io.github.soundgoodizerfan.feedback.weapon.GunShots;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -217,7 +217,7 @@ public final class BowCraft {
     public static void onIncoming(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         if (PINS.isEmpty() || !(source.getEntity() instanceof ServerPlayer p) || source.getDirectEntity() != p
-                || !source.is(DamageTypes.PLAYER_ATTACK) || GunShots.inBullet())
+                || !source.is(DamageTypes.PLAYER_ATTACK) || DamageResolver.bullet())
             return;
         Pin pin = PINS.get(event.getEntity().getUUID());
         if (pin == null || !pin.shooter().equals(p.getUUID()))
