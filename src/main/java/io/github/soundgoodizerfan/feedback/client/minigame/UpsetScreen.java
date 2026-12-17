@@ -51,6 +51,8 @@ final class UpsetScreen extends Screen {
     private final int containerId, rounds, quality, seed, rgb;
     private final float hardShare;
     private final float[] scores;
+    /** The raw inputs sent to the server: per strike, the force at the blow and 1 if the head split. */
+    private final float[] samples;
     private final Specks specks = new Specks(72);
     private final Component title = Component.translatable("gui.feedback.upset.title");
     private final Component[] words = new Component[5], results = new Component[5];
@@ -67,22 +69,21 @@ final class UpsetScreen extends Screen {
         this.containerId = session.container();
         this.rounds = Math.max(1, Math.min(ModularTuning.UPSET_MAX_STRIKES, session.rounds()));
         this.quality = Mth.clamp(session.quality(), 1, 5);
-        this.seed = containerId * 31 + rounds;
+        this.seed = (int) session.seed();
         this.scores = new float[rounds];
+        this.samples = new float[rounds * 2];
         int colour = 0xB8BEC6;
-        float hardness = 4.5f;
         for (int i = 0; i < 3; i++) {
             ItemStack stack = menu.getSlot(EngineeringTableMenu.slot(EngineeringTableBlockEntity.FASTENERS + i)).getItem();
             var found = stack.isEmpty() ? java.util.Optional.<io.github.soundgoodizerfan.feedback.process.Material.Located>empty()
                     : MaterialIngredient.locate(stack.getItem());
             if (found.isPresent()) {
                 colour = MaterialColors.of(found.get().id());
-                hardness = found.get().material().hardness().raw();
                 break;
             }
         }
         this.rgb = colour;
-        this.hardShare = Upset.hardShare(hardness);
+        this.hardShare = Upset.hardShare(session.hardness());
         for (int i = 0; i < 5; i++) {
             words[i] = Component.translatable("gui.feedback.upset.strike." + i);
             results[i] = Component.translatable("gui.feedback.upset.result." + i);
@@ -142,6 +143,8 @@ final class UpsetScreen extends Screen {
         float f = split ? splitEnd : force;
         int grade = Upset.grade(f, centre, half, split);
         scores[strike] = Upset.score(f, centre, half, split);
+        samples[strike * 2] = f;
+        samples[strike * 2 + 1] = split ? 1f : 0f;
         ghost = f;
         headU = split ? 1.2f : f / centre;
         popGrade = grade;
@@ -173,7 +176,7 @@ final class UpsetScreen extends Screen {
             finalScore = Upset.mean(scores, rounds);
             if (!sent) {
                 sent = true;
-                MinigameScreens.report(containerId, finalScore);
+                MinigameScreens.report(containerId, samples);
             }
             phase = DONE;
             hold = DONE_TICKS;

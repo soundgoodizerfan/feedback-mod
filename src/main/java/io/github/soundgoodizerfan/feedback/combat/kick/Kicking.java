@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.kick;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -58,7 +59,7 @@ public final class Kicking {
 
     /** Whether {@code player} may kick now: has the {@code kick} skill (bought, or granted by gear), is free to act, so not mid-parry, mid-roll, staggered or on cooldown, and not holding someone. */
     public static boolean canKick(Player player) {
-        return Skills.unlocked(player, "kick") && free(player);
+        return Skills.unlocked(player, SkillKey.KICK) && free(player);
     }
 
     /** Whether {@code player} is free to begin a kick: neither mid-move, staggered or on cooldown, nor holding someone. */
@@ -145,7 +146,7 @@ public final class Kicking {
             stagger(target, ParryTuning.staggerTicks(new Work(impact), mass), ParryTuning.STAGGER_SLOW);
         Rearms.on(player, Rearm.STAGGER);
         // Breach Kick: kick what is already broken. A target mid-stagger is put down; a steady one only shoves.
-        if (broken && Skills.unlocked(player, "breach_kick")) {
+        if (broken && Skills.unlocked(player, SkillKey.BREACH_KICK)) {
             stagger(target, KickTuning.DOWN_TICKS, KickTuning.DOWN_SLOW);
             target.setDeltaMovement(target.getDeltaMovement().add(0, KickTuning.DOWN_POP, 0));
             target.hurtMarked = true;
@@ -155,7 +156,7 @@ public final class Kicking {
                 .ifPresent(w -> io.github.soundgoodizerfan.feedback.modular.trait.Billhook.open(target, player,
                         w.params().get("bleed_seconds", 4f), w.params().get("bleed_damage", 1f)));
         // What the body hits on its way, it takes then.
-        Launches.launch(player, target, Skills.unlocked(player, "wall_smash"));
+        Launches.launch(player, target, Skills.unlocked(player, SkillKey.WALL_SMASH));
         // A body much heavier than the kicker gives less than it takes: the rest goes back into the kicker.
         float ratio = (BodyMass.of(target) + BodyMass.worn(target)) / (BodyMass.of(player) + BodyMass.worn(player));
         if (ratio >= KickTuning.RECOIL_MASS_RATIO)

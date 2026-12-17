@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import java.util.HashMap;
@@ -40,7 +41,7 @@ final class Vanish {
         Vec3 last = LAST.put(p.getUUID(), p.position());
         double moved = last == null ? 0 : p.position().subtract(last).multiply(1, 0, 1).lengthSqr();
         boolean slow = moved <= CastTuning.VANISH_STILL
-                || p.isCrouching() && moved <= CastTuning.VANISH_CROUCH_WALK && Skills.unlocked(p, "long_shadow");
+                || p.isCrouching() && moved <= CastTuning.VANISH_CROUCH_WALK && Skills.unlocked(p, SkillKey.LONG_SHADOW);
         return slow && !p.isSprinting() && p.level().getMaxLocalRawBrightness(p.blockPosition()) <= CastTuning.VANISH_DARK;
     }
 

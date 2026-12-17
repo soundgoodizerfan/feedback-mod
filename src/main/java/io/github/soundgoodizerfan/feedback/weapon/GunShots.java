@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -662,7 +663,7 @@ public final class GunShots {
         var phase = io.github.soundgoodizerfan.feedback.combat.state.CombatState.of(player);
         if ((phase.phase() == io.github.soundgoodizerfan.feedback.combat.state.CombatPhase.ROLL
                 || phase.phase() == io.github.soundgoodizerfan.feedback.combat.state.CombatPhase.ROLL_RECOVERY)
-                && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(player, "gun_fu_spent_case_draw"))
+                && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(player, SkillKey.GUN_FU_SPENT_CASE_DRAW))
             ms = Math.min(ms, (phase.ticksLeft() + (phase.phase() == io.github.soundgoodizerfan.feedback.combat.state.CombatPhase.ROLL ? phase.then() : 0)) * 50L);
         return ms;
     }

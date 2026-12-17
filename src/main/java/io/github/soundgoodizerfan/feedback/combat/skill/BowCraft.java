@@ -100,7 +100,7 @@ public final class BowCraft {
 
     /** A roll swallowed a blow: Snap shot arms (called from {@code GunFu.dodged}, which the roll already calls). */
     public static void dodged(LivingEntity who) {
-        if (who instanceof ServerPlayer p && Skills.unlocked(p, "snap_shot"))
+        if (who instanceof ServerPlayer p && Skills.unlocked(p, SkillKey.SNAP_SHOT))
             SNAP.put(p.getUUID(), p.level().getGameTime() + SNAP_TICKS);
     }
 
@@ -122,7 +122,7 @@ public final class BowCraft {
 
     @SubscribeEvent
     public static void onHold(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, "held_draw"))
+        if (!(event.getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, SkillKey.HELD_DRAW))
             return;
         var using = p.getUseItem();
         if (!p.isUsingItem() || !(using.getItem() instanceof ProjectileWeaponItem)
@@ -163,9 +163,9 @@ public final class BowCraft {
             Vec3 lead = c.add(t.getDeltaMovement().multiply(1, t.onGround() ? 0 : 1, 1).scale(flight)).add(0, 0.5 * 0.05 * flight * flight, 0);
             arrow.setDeltaMovement(lead.subtract(arrow.position()).normalize().scale(speed));
         }
-        if (Skills.unlocked(p, "braced_draw") && GunFu.braced(p))
+        if (Skills.unlocked(p, SkillKey.BRACED_DRAW) && GunFu.braced(p))
             arrow.setDeltaMovement(p.getLookAngle().scale(arrow.getDeltaMovement().length()));
-        if (Skills.unlocked(p, "far_sight") && arrow.getDeltaMovement().length() >= FLAT_SPEED) {
+        if (Skills.unlocked(p, SkillKey.FAR_SIGHT) && arrow.getDeltaMovement().length() >= FLAT_SPEED) {
             arrow.setNoGravity(true);
             FLAT.add(arrow);
         }
@@ -193,22 +193,22 @@ public final class BowCraft {
         // Observation pays for any projectile weapon's hit at range, the same as a gun's.
         if (dist >= SkillTuning.OBSERVE_RANGE)
             SkillEarning.award(p, SkillEarning.OBSERVATION, target.getStringUUID(), SkillTuning.GUN_HIT);
-        if (dist >= SkillTuning.OBSERVE_RANGE && Skills.unlocked(p, "quarry_mark") && !target.isDeadOrDying()) {
+        if (dist >= SkillTuning.OBSERVE_RANGE && Skills.unlocked(p, SkillKey.QUARRY_MARK) && !target.isDeadOrDying()) {
             Billhook.open(target, p, Math.min(WOUND_MAX_SECONDS, work * WOUND_SECONDS_PER_WORK), WOUND_DAMAGE);
             TRAILS.putIfAbsent(target.getUUID(), new Trail(p.getUUID(), new java.util.ArrayDeque<>(), new java.util.ArrayDeque<>()));
         }
         if (dist <= CLOSE && !target.isDeadOrDying()) {
-            if (Skills.unlocked(p, "point_blank_draw"))
+            if (Skills.unlocked(p, SkillKey.POINT_BLANK_DRAW))
                 CombatTicker.stagger(target, ParryTuning.staggerTicks(new Work(work), ParryTuning.standInMass(target)),
                         ParryTuning.STAGGER_SLOW);
-            if (Skills.unlocked(p, "barbed_shaft")) {
+            if (Skills.unlocked(p, SkillKey.BARBED_SHAFT)) {
                 long now = p.level().getGameTime();
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, PIN_TICKS, PIN_SLOW));
                 PINS.put(target.getUUID(), new Pin(p.getUUID(), now + PIN_TICKS));
                 io.github.soundgoodizerfan.feedback.combat.cast.Disorder.note(p, target, io.github.soundgoodizerfan.feedback.combat.cast.Disorder.Kind.PINNED);
             }
         }
-        if (dist >= SkillTuning.OBSERVE_RANGE && target.isDeadOrDying() && Skills.unlocked(p, "quarry_breath"))
+        if (dist >= SkillTuning.OBSERVE_RANGE && target.isDeadOrDying() && Skills.unlocked(p, SkillKey.QUARRY_BREATH))
             Stamina.gain(p, Math.min(BREATH_MAX, work * BREATH_PER_WORK));
     }
 

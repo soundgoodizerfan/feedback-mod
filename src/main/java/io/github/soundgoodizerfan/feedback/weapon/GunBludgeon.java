@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import java.util.HashMap;
@@ -38,7 +39,7 @@ import net.minecraft.world.phys.Vec3;
 public final class GunBludgeon {
 
     /** Earliest game tick each player's hand may swing again; [main, off]. */
-    private static final Map<UUID, long[]> NEXT_TICK = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<long[]> NEXT_TICK = io.github.soundgoodizerfan.feedback.core.Transient.create(1200);
 
     private GunBludgeon() {
     }
@@ -63,7 +64,7 @@ public final class GunBludgeon {
      * rolling is not staggered again, so one stagger buys one shot.
      */
     private static void freeShot(ServerPlayer player, InteractionHand hand, ItemStack gun, LivingEntity target, float damage) {
-        if (!Skills.unlocked(player, "gun_fu_chamber"))
+        if (!Skills.unlocked(player, SkillKey.GUN_FU_CHAMBER))
             return;
         float raw = ParryTuning.rawStaggerTicks(damage * ParryTuning.WORK_PER_DAMAGE, ParryTuning.standInMass(target));
         if (raw < GunTuning.GUN_BLUDGEON_STAGGER_MIN_TICKS || CombatState.of(target).phase() == CombatPhase.STAGGER)
@@ -83,7 +84,7 @@ public final class GunBludgeon {
     public record Whip(UUID target, long until) {
     }
 
-    private static final Map<UUID, Whip> WHIPPED = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Whip> WHIPPED = io.github.soundgoodizerfan.feedback.core.Transient.create(200);
 
     /** The whip {@code shooter} landed lately, if still live. */
     public static Whip whip(LivingEntity shooter) {
@@ -110,7 +111,7 @@ public final class GunBludgeon {
 
     /** Brand: a whip with the barrel above the burn line sears the target by that temperature, and the barrel gives the heat up. */
     private static void brand(ServerPlayer player, ItemStack gun, LivingEntity target) {
-        if (!Skills.unlocked(player, "gun_fu_brand"))
+        if (!Skills.unlocked(player, SkillKey.GUN_FU_BRAND))
             return;
         var tu = GunCondition.temperature(gun, player.level());
         target.invulnerableTime = 0; // the sear is its own blow, not part of the whip
@@ -128,14 +129,14 @@ public final class GunBludgeon {
         if (f == null || (offHand && !GunItem.offHandFires(player)))
             return;
         // The skill tree gates the moves: the swing itself is pistol_whip, the off-hand swing is dual.
-        if (!Skills.unlocked(player, "gun_fu_pistol_whip") || offHand && !Skills.unlocked(player, "gun_fu_dual")) {
+        if (!Skills.unlocked(player, SkillKey.GUN_FU_PISTOL_WHIP) || offHand && !Skills.unlocked(player, SkillKey.GUN_FU_DUAL)) {
             player.playNotifySound(FSounds.PRESS_DENIED.get(), SoundSource.PLAYERS, FeelTuning.DENY_VOLUME, FeelTuning.DENY_PITCH);
             return;
         }
         // Bayonet Drill: with a bayonet lug fitted the swing is a thrust that rides the gun's own cycle.
-        boolean thrust = Skills.unlocked(player, "gun_fu_bayonet") && GunSpec.of(gun).map(g -> g.has("bayonet")).orElse(false);
+        boolean thrust = Skills.unlocked(player, SkillKey.GUN_FU_BAYONET) && GunSpec.of(gun).map(g -> g.has("bayonet")).orElse(false);
         float dmg = thrust ? bayonetDamage(gun, f) : damage(f);
-        boolean spin = player.isShiftKeyDown() && Skills.unlocked(player, "gun_fu_spin");
+        boolean spin = player.isShiftKeyDown() && Skills.unlocked(player, SkillKey.GUN_FU_SPIN);
         long now = player.level().getGameTime();
         long[] next = NEXT_TICK.computeIfAbsent(player.getUUID(), u -> new long[2]);
         int i = offHand ? 1 : 0;
@@ -157,12 +158,12 @@ public final class GunBludgeon {
             if (!target.hurt(player.damageSources().playerAttack(player), dmg))
                 continue;
             brand(player, gun, target);
-            if (Skills.unlocked(player, "gun_fu_muzzle_stagger"))
+            if (Skills.unlocked(player, SkillKey.GUN_FU_MUZZLE_STAGGER))
                 WHIPPED.put(player.getUUID(), new Whip(target.getUUID(), now + GunFuTuning.MUZZLE_TICKS));
             float yaw = player.getYRot() * Mth.DEG_TO_RAD;
             double dx = spin ? target.getX() - player.getX() : Mth.sin(yaw), dz = spin ? target.getZ() - player.getZ() : -Mth.cos(yaw);
             target.knockback((GunTuning.GUN_BLUDGEON_KNOCKBACK_BASE + GunTuning.GUN_BLUDGEON_KNOCKBACK_PER_MU * f.gunMass().value())
-                    * (Skills.unlocked(player, "gun_fu_heavy_butt") ? GunFuTuning.HEAVY_BUTT_KNOCK : 1f), dx, dz);
+                    * (Skills.unlocked(player, SkillKey.GUN_FU_HEAVY_BUTT) ? GunFuTuning.HEAVY_BUTT_KNOCK : 1f), dx, dz);
             sound = io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_BUTT.get();
             pitch = f.gunMass().value() >= GunTuning.GUN_BLUDGEON_HEAVY_MU ? 0.7f : 1.1f;
             freeShot(player, hand, gun, target, dmg);

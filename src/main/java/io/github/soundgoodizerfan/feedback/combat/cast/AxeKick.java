@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.core.FTuning;
@@ -42,7 +43,7 @@ final class AxeKick {
                 t.stopUsingItem();
             stagger(p, t, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.5f));
         }
-        if (Skills.unlocked(p, "rending_heel") && Disorder.wearArmour(t, Disorder.IRON_HEEL) > 0f)
+        if (Skills.unlocked(p, SkillKey.RENDING_HEEL) && Disorder.wearArmour(t, Disorder.IRON_HEEL) > 0f)
             Disorder.note(p, t, Disorder.Kind.WORN);
         p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         ServerLevel lv = p.serverLevel();

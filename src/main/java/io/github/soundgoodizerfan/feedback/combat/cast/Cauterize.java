@@ -3,6 +3,7 @@
 
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
@@ -43,7 +44,7 @@ final class Cauterize {
             HotContact.Band band = HotContact.band(tu);
             if (band != HotContact.Band.BURN && band != HotContact.Band.SEAR)
                 continue;
-            boolean practised = Skills.unlocked(p, "sear_shut");
+            boolean practised = Skills.unlocked(p, SkillKey.SEAR_SHUT);
             HotContact.burn(p, tu, practised ? CastTuning.SEAR_SHUT_BURN : 1f);
             p.heal(band == HotContact.Band.SEAR ? HEAL_SEAR : HEAL_BURN);
             ItemHeat.drain(stack, p.level(), practised ? SPENT * CastTuning.SEAR_SHUT_SPENT : SPENT);

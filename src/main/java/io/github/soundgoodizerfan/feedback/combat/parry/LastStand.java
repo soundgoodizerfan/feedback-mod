@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.parry;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -36,7 +37,7 @@ public final class LastStand {
     @SubscribeEvent
     public static void onDamaged(LivingDamageEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || event.getNewDamage() <= 0f
-                || p.getHealth() > ParryTuning.LAST_STAND_HEALTH || !Skills.unlocked(p, "last_stand")
+                || p.getHealth() > ParryTuning.LAST_STAND_HEALTH || !Skills.unlocked(p, SkillKey.LAST_STAND)
                 || !Rearms.ready(p, "last_stand"))
             return;
         ARMED.put(p.getUUID(), p.level().getGameTime() + ParryTuning.LAST_STAND_TICKS);

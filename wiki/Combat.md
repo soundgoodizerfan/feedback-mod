@@ -77,7 +77,7 @@ The stamina bar starts at **100** and [grows with training](#training-stamina). 
 
 ### Training stamina
 
-Spending stamina on anything (casts, held casts, kicks, wall kicks) trains the bar. Each point of size it gains takes more spending than the one before, up to a ceiling of **250**. Only the stamina you actually pay counts, so a discounted cost trains by the discounted amount. The action bar reads "Your stamina has grown to" and the size each time it grows. The growth is permanent and survives death.
+Spending stamina on anything (casts, held casts, kicks, wall kicks) trains the bar. Each point of size it gains takes more spending than the one before, up to a ceiling of **250**. Only the stamina you actually pay counts, so a discounted cost trains by the discounted amount. The action bar reads "Your stamina has grown to" and the size each time it grows. The growth is permanent and survives death. The stamina level itself, the held stance and gun strain start fresh after death or logging out.
 
 ## Roll
 

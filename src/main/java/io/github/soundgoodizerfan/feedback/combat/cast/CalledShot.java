@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.weapon.GunAmmo;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import io.github.soundgoodizerfan.feedback.weapon.GunShots;
@@ -25,7 +26,7 @@ final class CalledShot {
         ItemStack gun = p.getMainHandItem();
         // Called draw: with a bow or crossbow in hand the call is made on the creature, and the next arrow flies at where it will be.
         if (gun.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem && !(gun.getItem() instanceof GunItem)
-                && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "called_draw")) {
+                && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.CALLED_DRAW)) {
             LivingEntity mark = ahead(p, 40, 0.97);
             if (mark == null || !p.hasLineOfSight(mark))
                 return false;

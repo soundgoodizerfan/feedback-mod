@@ -20,7 +20,7 @@ Three things decide what a blow does:
 
 The rules:
 
-1. **A blow weaker than the metal's hardness does nothing at all.** A hammer swung by hand (12 St at the very most) cannot shape steel (15) or cast iron (20), and iron and wrought iron need heat, so they are struck at a bench ([Smithing Table](Smithing_Table.md#work-sessions)); the same holds for a hammer at the Smithing Table and the Anvil.
+1. **A blow weaker than the metal's hardness does nothing at all.** A hammer swung by hand (12 St at the very most) cannot shape steel (15) or cast iron (14), and iron and wrought iron need heat, so they are struck at a bench ([Smithing Table](Smithing_Table.md#work-sessions)); the same holds for a hammer at the Smithing Table and the Anvil.
 2. **Each blow does strength ÷ hardness in work**, rounded, with a minimum of 1. A 10 St swing on copper (4) is 3 Wu; a 30 St blow on steel (15) is 2.
 3. **Extra work carries over.** If a blow does more than the step needs, the leftover goes straight into the *next* step. A hard enough blow on a soft enough metal can skip past the thing you wanted entirely.
 
