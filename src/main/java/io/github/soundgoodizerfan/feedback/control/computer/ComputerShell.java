@@ -135,13 +135,9 @@ final class ComputerShell {
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new ComputerEditPayload.Open(abs, text, writable));
     }
 
-    /** A folder of the stash filesystem for the file manager: its path and one row per entry, the type letter then the name. */
-    record DirRows(String path, java.util.List<String> rows) {
-    }
-
-    DirRows stashList(String path) {
+    ComputerBlockEntity.DirRows stashList(String path) {
         if (host.getLevel() == null || host.getLevel().isClientSide || !host.powered())
-            return new DirRows("", java.util.List.of());
+            return new ComputerBlockEntity.DirRows("", java.util.List.of());
         var fs = new StashFs(stashHost);
         try {
             String abs = StashFs.resolve("/", path);
@@ -152,9 +148,9 @@ final class ComputerShell {
                 var st = fs.stat(abs.equals("/") ? "/" + name : abs + "/" + name);
                 rows.add((st == null ? '?' : st.type()) + name);
             }
-            return new DirRows(abs, rows);
+            return new ComputerBlockEntity.DirRows(abs, rows);
         } catch (StashFs.Err e) {
-            return new DirRows("", java.util.List.of());
+            return new ComputerBlockEntity.DirRows("", java.util.List.of());
         }
     }
 
@@ -196,7 +192,7 @@ final class ComputerShell {
     }
 
     public Stash.Completion stashComplete(String line) {
-        return powered() ? shell().complete(line)
+        return host.powered() ? shell().complete(line)
                 : new Stash.Completion(line, java.util.List.of());
     }
 

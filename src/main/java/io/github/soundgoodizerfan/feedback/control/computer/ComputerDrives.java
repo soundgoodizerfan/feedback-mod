@@ -50,7 +50,7 @@ final class ComputerDrives {
     }
 
     /** Whether bay {@code drive} holds a program medium with something written on it. */
-    private static boolean copyable(ComputerBlockEntity host, int drive) {
+    static boolean copyable(ComputerBlockEntity host, int drive) {
         ComputerBays bays = host.bays();
         return drive >= 0 && drive < ComputerBays.SIZE && !bays.getItem(drive).isEmpty() && !ComputerApps.isApp(bays.getItem(drive))
                 && !bays.getItem(drive).getOrDefault(FDataComponents.PROGRAM.get(), "").isEmpty();
