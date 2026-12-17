@@ -8,7 +8,7 @@ A pot that cooks a batch. It is made of a material, and the material sets how fa
 feedback:stockpot
 ```
 
-The plates are all of one heat-conducting material, and each plate material makes its own pot. A heavy material follows its fire slowly; a light, well-conducting one follows it quickly. On an [Induction Stove](Induction.md#induction-stove) only a magnetic material heats.
+The plates are all of one heat-conducting material, and each plate material makes its own pot. The pot's heat follows what is in it: a full pot warms slowly, and cold water or cold food added to it pulls its temperature down. A heavy material follows its fire slowly; a light, well-conducting one follows it quickly. On an [Induction Stove](Induction.md#induction-stove) only a magnetic material heats.
 
 ## Using it
 

@@ -151,7 +151,9 @@ A hot enough crucible, furnace or casting basin that holds metal gives off real 
 
 ## Room temperature
 
-Everything cools toward the temperature of the place it is in: **20 Tu** in the Overworld, **40 Tu** in the Nether, **90 Tu** on the acid cloud world and **-150 Tu** on the frozen moon. In the Overworld the biome shifts it (a snowy plain is colder, a desert warmer) and, with the season, so does the time of year. A walled room held by a [Refrigeration Unit](Refrigeration_Unit.md) (a [Cold Room](Cold_Room.md)) has the temperature the unit holds, and everything inside settles to it.
+Everything cools toward the temperature of the place it is in: **20 Tu** in the Overworld, **40 Tu** in the Nether, **90 Tu** on the acid cloud world and **-150 Tu** on the frozen moon. In the Overworld the biome shifts it (a snowy plain is colder, a desert warmer) and, with the season, so does the time of year. A vessel that was in an unloaded chunk catches up when it loads: a [Pressure Vessel](Pressure_Vessel.md), [Brewing Stand](Brewing_Stand.md), [Ice Box](Ice_Box.md), [Casting Basin](Casting.md) or reboiler has cooled or relaxed toward the room (or, beside a fire, warmed toward it) for the time it was away, and shows that temperature on return.
+
+A walled room held by a [Refrigeration Unit](Refrigeration_Unit.md) (a [Cold Room](Cold_Room.md)) has the temperature the unit holds, and everything inside settles to it.
 
 A workpiece counts as hot when it reads more than 40 Tu over its room, so an ingot in a 90 Tu room is hot only above 130 Tu.
 
