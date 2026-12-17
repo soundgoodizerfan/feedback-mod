@@ -78,31 +78,8 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         colourSeen = colourOf(menu);
         applyEffects();
         desktop = new Desktop(look);
-        desktop.register(new DesktopApp("drive", Component.translatable("gui.feedback.computer.drives"), Glyph.DRIVE, false, () -> new DriveWindow(this)));
-        desktop.register(new DesktopApp("files", Component.translatable("gui.feedback.computer.files"), Glyph.FILES, true, () -> {
-            String manager = ComputerApps.active("files", id -> holds(menu, id));
-            return "commander".equals(manager) ? new FilesPanes(this, FilesPanes.Style.COMMANDER) : "exploder".equals(manager) ? new FilesPanes(this, FilesPanes.Style.EXPLODER)
-                    : "seeker".equals(manager) ? new FilesPanes(this, FilesPanes.Style.SEEKER) : new FilesWindow(this);
-        }));
-        desktop.register(new DesktopApp("monitor", Component.translatable("gui.feedback.computer.monitor"), Glyph.MONITOR, true, () -> new MonitorWindow(this)));
-        desktop.register(new DesktopApp("diagram", Component.translatable("gui.feedback.computer.diagram"), Glyph.DIAGRAM, true, () -> new DiagramWindow(this)));
-        desktop.register(new DesktopApp("links", Component.translatable("gui.feedback.computer.links"), Glyph.LINKS, true, () -> new LinksWindow(this)));
-        desktop.register(new DesktopApp("editor", Component.translatable("gui.feedback.computer.editor"), Glyph.EDITOR, false, () -> new EditorWindow(this)));
-        desktop.register(new DesktopApp("settings", Component.translatable("gui.feedback.computer.settings"), Glyph.SETTINGS, true, () -> new SettingsWindow(this)));
-        desktop.register(new DesktopApp("terminal", Component.translatable("gui.feedback.computer.terminal"), Glyph.TERMINAL, true, () -> new TerminalWindow(this)));
-        desktop.register(new DesktopApp("scope", Component.translatable("gui.feedback.computer.scope_app"), Glyph.SCOPE, true, () -> new ScopeWindow(this), () -> installed("scope")));
-        desktop.register(new DesktopApp("linkmap", Component.translatable("gui.feedback.computer.linkmap"), Glyph.MAP, true, () -> new LinkMapWindow(this), () -> installed("linkmap")));
-        desktop.register(new DesktopApp("notes", Component.translatable("gui.feedback.computer.notes"), Glyph.NOTES, true, () -> new NotesWindow(this), () -> installed("notes")));
-        desktop.register(new DesktopApp("converter", Component.translatable("gui.feedback.computer.converter"), Glyph.CONVERT, true, () -> new ConverterWindow(this), () -> installed("converter")));
-        desktop.register(new DesktopApp("calc", Component.translatable("gui.feedback.computer.calculator"), Glyph.CALC, true, () -> new CalculatorWindow(this), () -> installed("calc")));
-        desktop.register(new DesktopApp("power", Component.translatable("gui.feedback.computer.power"), Glyph.POWER, true, () -> new PowerWindow(this), () -> installed("power")));
-        desktop.register(new DesktopApp("arcade", Component.translatable("gui.feedback.computer.arcade"), Glyph.GAME, true, () -> new ArcadeWindow(this), () -> installed("arcade")));
-        desktop.register(new DesktopApp("cabinet", Component.translatable("gui.feedback.computer.cabinet"), Glyph.GAME, true, () -> new CabinetWindow(this), () -> installed("cabinet")));
-        desktop.register(new DesktopApp("puzzlehall", Component.translatable("gui.feedback.computer.puzzlehall"), Glyph.GAME, true, () -> new PuzzleHallWindow(this), () -> installed("puzzlehall")));
-        desktop.register(new DesktopApp("cardtable", Component.translatable("gui.feedback.computer.cardtable"), Glyph.GAME, true, () -> new CardTableWindow(this), () -> installed("cardtable")));
-        desktop.register(new DesktopApp("edutainment", Component.translatable("gui.feedback.computer.edutainment"), Glyph.LIBRARY, true, () -> new EdutainmentWindow(this), () -> installed("edutainment")));
-        desktop.register(new DesktopApp("blueprint", Component.translatable("gui.feedback.computer.blueprint"), Glyph.BLUEPRINT, true, () -> new BlueprintWindow(this), () -> installed("blueprint")));
-        desktop.register(new DesktopApp("network", Component.translatable("gui.feedback.computer.network"), Glyph.NETWORK, true, () -> new NetworkWindow(this), () -> installed("network")));
+        for (ComputerBlobs.Blob blob : ComputerBlobs.ALL)
+            desktop.register(blob.app(this));
         desktop.tray(new Desktop.Tray() {
             @Override
             public int width() {

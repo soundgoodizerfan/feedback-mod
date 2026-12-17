@@ -93,120 +93,44 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         super(FBlockEntities.COMPUTER.get(), pos, state);
         core.events(this::log);
         core.jobSay(line -> {
-            said(java.util.List.of(line));
-            termChanged();
+            shellSaid(line);
         });
     }
 
-    // --- stash, the shell in the Terminal ----------------------------------------------------------
+    // --- the shell (Terminal session, rc, schedule) lives in ComputerShell -----------------------------
 
-    private final ComputerStashHost stashHost = new ComputerStashHost(this);
-    private io.github.soundgoodizerfan.feedback.control.computer.stash.Stash stash, cronShell;
-    /** What the Terminal shows: the lines of the session, then the live block of a followed command. */
-    private final java.util.ArrayList<Component> term = new java.util.ArrayList<>();
-    private java.util.List<Component> live = java.util.List.of();
-    private String followLine = "", termCwd = "/home";
-    private final java.util.Map<String, Long> cronLast = new java.util.HashMap<>();
+    private final ComputerShell shell = new ComputerShell(this);
 
     public java.util.List<Component> terminalLines() {
-        return term;
+        return shell.terminalLines();
     }
 
     public java.util.List<Component> liveLines() {
-        return live;
+        return shell.live;
     }
 
     public String terminalCwd() {
-        return termCwd;
-    }
-
-    private io.github.soundgoodizerfan.feedback.control.computer.stash.Stash shell() {
-        if (stash == null)
-            stash = new io.github.soundgoodizerfan.feedback.control.computer.stash.Stash(stashHost);
-        return stash;
-    }
-
-    private void said(java.util.List<Component> lines) {
-        term.addAll(lines);
-        while (term.size() > ControlTuning.STASH_SCROLLBACK)
-            term.remove(0);
-    }
-
-    private void termChanged() {
-        setChanged();
-        if (level != null && !level.isClientSide)
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        return shell.termCwd;
     }
 
     /** The Terminal opened: a session starts, with the rc files run. */
     public void stashOpen() {
-        if (level == null || level.isClientSide || !powered())
-            return;
-        followLine = "";
-        live = java.util.List.of();
-        said(shell().startup());
-        termCwd = shell().cwd();
-        termChanged();
+        shell.stashOpen();
     }
-
-    /** The player at the Terminal while a line they typed runs (eject needs someone to hand the medium to); null for the schedule and rc files. */
-    @Nullable
-    private ServerPlayer terminalPlayer;
 
     /** Runs one line a player typed in the Terminal. */
     public void stashLine(ServerPlayer player, String line) {
-        terminalPlayer = player;
-        try {
-            stashLine(line);
-        } finally {
-            terminalPlayer = null;
-        }
+        shell.stashLine(player, line);
     }
 
-    /** {@code eject} from the shell: the medium in a bay goes to the player at the Terminal; null when done, else a lang key tail. */
     @Nullable
     String stashEject(int bay) {
-        if (bay < 0 || bay >= ComputerBays.SIZE || bays.getItem(bay).isEmpty())
-            return "no_such";
-        if (terminalPlayer == null)
-            return "no_player";
-        eject(bay, terminalPlayer);
-        return null;
+        return shell.stashEject(bay);
     }
 
     /** {@code edit path} typed in the Terminal: the file's text goes to the player's editor; a new file starts empty. */
     public void stashEdit(ServerPlayer player, String arg) {
-        if (level == null || level.isClientSide)
-            return;
-        var shell = shell();
-        said(java.util.List.of(Component.literal(termCwd + " $ edit " + arg)));
-        if (!powered()) {
-            said(java.util.List.of(Component.translatable("gui.feedback.stash.unpowered")));
-            termChanged();
-            return;
-        }
-        if (arg.isEmpty()) {
-            said(java.util.List.of(Component.translatable("gui.feedback.stash.err.usage", "edit")));
-            termChanged();
-            return;
-        }
-        String abs = shell.absolute(arg);
-        var fs = new io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs(stashHost);
-        String text = "";
-        boolean writable = !stashHost.locked();
-        try {
-            var st = fs.stat(abs);
-            if (st != null) {
-                text = fs.text(abs);
-                writable &= st.writable();
-            }
-        } catch (io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.Err e) {
-            said(java.util.List.of(Component.translatable("gui.feedback.stash.err." + e.key, "edit", e.arg)));
-            termChanged();
-            return;
-        }
-        termChanged();
-        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new ComputerEditPayload.Open(abs, text, writable));
+        shell.stashEdit(player, arg);
     }
 
     /** A folder of the stash filesystem for the file manager: its path and one row per entry, the type letter then the name. */
@@ -214,115 +138,31 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     }
 
     DirRows stashList(String path) {
-        if (level == null || level.isClientSide || !powered())
-            return new DirRows("", java.util.List.of());
-        var fs = new io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs(stashHost);
-        try {
-            String abs = io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.resolve("/", path);
-            java.util.List<String> rows = new java.util.ArrayList<>();
-            for (String name : fs.list(abs)) {
-                if (rows.size() >= io.github.soundgoodizerfan.feedback.control.ControlTuning.STASH_GLOB_MAX)
-                    break;
-                var st = fs.stat(abs.equals("/") ? "/" + name : abs + "/" + name);
-                rows.add((st == null ? '?' : st.type()) + name);
-            }
-            return new DirRows(abs, rows);
-        } catch (io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.Err e) {
-            return new DirRows("", java.util.List.of());
-        }
+        return shell.stashList(path);
     }
 
     /** The editor writes {@code text} to {@code path}; empty when it went through, else the message. */
     String stashSave(String path, String text) {
-        if (level == null || level.isClientSide || !powered())
-            return Component.translatable("gui.feedback.stash.unpowered").getString();
-        var fs = new io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs(stashHost);
-        try {
-            fs.write(path, text, false);
-            if (!fs.commit())
-                throw new io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.Err("disk_full", path);
-        } catch (io.github.soundgoodizerfan.feedback.control.computer.stash.StashFs.Err e) {
-            return Component.translatable("gui.feedback.stash.err." + e.key, "zepto", e.arg).getString();
-        }
-        return "";
+        return shell.stashSave(path, text);
     }
 
     /** Runs one line typed in the Terminal. */
     public void stashLine(String line) {
-        if (level == null || level.isClientSide)
-            return;
-        if (!powered()) {
-            said(java.util.List.of(Component.translatable("gui.feedback.stash.unpowered")));
-            termChanged();
-            return;
-        }
-        var sh = shell();
-        said(java.util.List.of(Component.literal(termCwd + " $ " + line)));
-        var result = sh.run(line);
-        said(result.lines());
-        if (result.clear())
-            term.clear();
-        followLine = result.follow() == null ? "" : result.follow();
-        live = java.util.List.of();
-        termCwd = sh.cwd();
-        refreshLive();
-        termChanged();
+        shell.stashLine(line);
     }
 
     public io.github.soundgoodizerfan.feedback.control.computer.stash.Stash.Completion stashComplete(String line) {
-        return powered() ? shell().complete(line)
-                : new io.github.soundgoodizerfan.feedback.control.computer.stash.Stash.Completion(line, java.util.List.of());
+        return shell.stashComplete(line);
     }
 
     public void stashStop() {
-        followLine = "";
-        live = java.util.List.of();
-        termChanged();
+        shell.stashStop();
     }
 
-    private void refreshLive() {
-        if (followLine.isEmpty() || !powered()) {
-            live = java.util.List.of();
-            return;
-        }
-        String cwd = shell().cwd();
-        var lines = shell().run(followLine).lines();
-        live = lines.subList(0, Math.min(lines.size(), 30));
-        // a followed command only looks: it never moves the session
-        termCwd = cwd;
-    }
-
-    /** Starts the lines of {@code /etc/rc} (the first {@code STASH_RC_LINES}) as jobs, each time the Computer gets power or loads. */
-    private void autostart() {
-        if (cronShell == null)
-            cronShell = new io.github.soundgoodizerfan.feedback.control.computer.stash.Stash(stashHost);
-        cronShell.detach();
-        for (String line : io.github.soundgoodizerfan.feedback.control.computer.stash.Stash.rc(stashHost)) {
-            cronShell.run(line);
-            if (cronShell.status() != 0)
-                log("cron_fail", line);
-        }
-    }
-
-    /** The schedule: crontab lines whose period has passed run, a couple a pass, only while the Computer is powered. */
-    private void cron() {
-        var due = io.github.soundgoodizerfan.feedback.control.computer.stash.Stash.crontab(stashHost);
-        long now = level.getGameTime();
-        cronLast.keySet().removeIf(k -> due.stream().noneMatch(d -> d.getValue().equals(k)));
-        if (cronShell == null)
-            cronShell = new io.github.soundgoodizerfan.feedback.control.computer.stash.Stash(stashHost);
-        cronShell.detach();
-        int ran = 0;
-        for (var line : due) {
-            long last = cronLast.computeIfAbsent(line.getValue(), k -> now);
-            if (now - last < line.getKey() || ran >= ControlTuning.CRON_PER_PASS)
-                continue;
-            cronLast.put(line.getValue(), now);
-            ran++;
-            cronShell.run(line.getValue());
-            if (cronShell.status() != 0)
-                log("cron_fail", line.getValue());
-        }
+    /** What the console says when the program does: the shell's scrollback gets the line. */
+    void shellSaid(Component line) {
+        shell.said(java.util.List.of(line));
+        shell.termChanged();
     }
 
     // --- the console, notes, scores, power ----------------------------------------------------
@@ -416,56 +256,19 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         return wantedSeen;
     }
 
-    /** Copies the program in bay {@code drive} onto a blank soft medium (Floppy, USB) in another bay. */
+    /** Copies the program in bay {@code drive} onto the first blank soft medium in another bay ({@link ComputerDrives}). */
     public void copy(int drive, ServerPlayer player) {
-        if (!copyable(drive))
-            return;
-        for (int i = 0; i < ComputerBays.SIZE; i++)
-            if (i != drive && blank(bays.getItem(i))) {
-                write(drive, i);
-                return;
-            }
-        io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("gui.feedback.computer.no_blank"));
+        ComputerDrives.copy(this, drive, player);
     }
 
-    /** Copies the program in bay {@code source} onto the blank soft medium in bay {@code target}: the Files app's drag, with the Library disk in. */
+    /** Copies the program in bay {@code source} onto the blank soft medium in bay {@code target}. */
     public void copyTo(int source, int target, ServerPlayer player) {
-        if (!copyable(source) || target < 0 || target >= ComputerBays.SIZE || target == source)
-            return;
-        if (blank(bays.getItem(target)))
-            write(source, target);
-        else
-            io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("gui.feedback.computer.no_blank_there", String.valueOf((char) ('A' + target))));
+        ComputerDrives.copyTo(this, source, target, player);
     }
 
     /** Wipes the program from the medium in bay {@code drive}, leaving it blank to be written again. */
     public void erase(int drive, ServerPlayer player) {
-        if (drive < 0 || drive >= ComputerBays.SIZE || bays.getItem(drive).isEmpty() || ComputerApps.isApp(bays.getItem(drive)))
-            return;
-        bays.getItem(drive).remove(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get());
-        bays.setChanged();
-        log("erase", String.valueOf((char) ('A' + drive)));
-    }
-
-    /** Whether bay {@code drive} holds a program medium with something written on it. */
-    private boolean copyable(int drive) {
-        return drive >= 0 && drive < ComputerBays.SIZE && !bays.getItem(drive).isEmpty() && !ComputerApps.isApp(bays.getItem(drive))
-                && !bays.getItem(drive).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "").isEmpty();
-    }
-
-    /** A lone Floppy or USB drive with nothing on it. */
-    private static boolean blank(ItemStack target) {
-        return target.getCount() == 1 && target.is(FTags.SOFT_CARDS) && !ComputerApps.isApp(target) && target.getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "").isEmpty();
-    }
-
-    private void write(int source, int target) {
-        var graph = bays.getItem(source).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "");
-        ItemStack medium = bays.getItem(target);
-        medium.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), graph);
-        // as a printed card: one of a kind
-        medium.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 1);
-        bays.setChanged();
-        log("copy", String.valueOf((char) ('A' + source)));
+        ComputerDrives.erase(this, drive);
     }
 
     @Override
@@ -515,40 +318,6 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         return flightSensors;
     }
 
-    private java.util.List<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef> readFlightSensors() {
-        if (level == null || !powered())
-            return java.util.List.of();
-        java.util.List<io.github.soundgoodizerfan.feedback.control.data.DataNodeRef> out = new java.util.ArrayList<>();
-        for (var hit : core.bindings())
-            if (hit.node() instanceof io.github.soundgoodizerfan.feedback.fitting.mount.Mount mount
-                    && mount.instrument() instanceof io.github.soundgoodizerfan.feedback.vehicle.FlightSensorItem)
-                out.add(hit.ref());
-        out.sort(java.util.Comparator.naturalOrder());
-        return out;
-    }
-
-    /** Reads every sensor linked to this Computer, as the program's reads would (wire, noise); only a powered Computer reads. */
-    private java.util.List<Attached> readAttached() {
-        if (level == null || !powered())
-            return java.util.List.of();
-        java.util.List<Attached> out = new java.util.ArrayList<>();
-        for (var hit : core.bindings()) {
-            if (out.size() >= ControlTuning.ATTACHED_MAX)
-                break;
-            for (var signal : hit.spec().reads()) {
-                var q = io.github.soundgoodizerfan.feedback.control.data.Signals.quantity(signal);
-                if (q == null)
-                    continue;
-                int channel = hit.node() instanceof io.github.soundgoodizerfan.feedback.control.ChannelSource source ? source.defaultChannel() : 0;
-                float value = core.readOne(hit.node(), signal, channel);
-                if (!Float.isNaN(value))
-                    out.add(new Attached(hit.ref(), q, channel, value));
-            }
-        }
-        out.sort(java.util.Comparator.comparing(Attached::ref));
-        return out;
-    }
-
     public ComputerSettings settings() {
         return settings;
     }
@@ -587,8 +356,8 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             changedFiles();
         watchers = Math.max(0, watchers + delta);
         if (watchers == 0) {
-            followLine = "";
-            live = java.util.List.of();
+            shell.followLine = "";
+            shell.live = java.util.List.of();
         }
     }
 
@@ -693,7 +462,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             return true;
         }
         for (int i = 0; i < ComputerBays.SIZE; i++)
-            if (blank(bays.getItem(i))) {
+            if (ComputerDrives.blank(bays.getItem(i))) {
                 ItemStack medium = bays.getItem(i);
                 medium.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), program);
                 medium.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 1);
@@ -719,7 +488,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             case NET_CLEAR_INBOX -> inbox.clear();
             case NET_SEND_MESSAGE -> report(io.github.soundgoodizerfan.feedback.control.endernet.Packets.sendMessage(this, a, b, text));
             case NET_SEND_FILE -> {
-                var graph = copyable(c) ? bays.getItem(c).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "") : null;
+                var graph = ComputerDrives.copyable(this, c) ? bays.getItem(c).getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get(), "") : null;
                 report(io.github.soundgoodizerfan.feedback.control.endernet.Packets.sendFile(this, a, b, graph));
             }
             default -> { }
@@ -1020,19 +789,19 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
                 rcRan = false;
             else if (!rcRan && disk != null) {
                 rcRan = true;
-                autostart();
+                shell.autostart();
             }
         }
         if (level != null && disk != null && level.getGameTime() % 20 == 0 && powered())
-            cron();
-        if (watchers > 0 && level != null && !followLine.isEmpty() && level.getGameTime() % ControlTuning.STASH_FOLLOW_TICKS == 0)
-            refreshLive();
+            shell.cron();
+        if (watchers > 0 && level != null && !shell.followLine.isEmpty() && level.getGameTime() % ControlTuning.STASH_FOLLOW_TICKS == 0)
+            shell.refreshLive();
         if (watchers > 0 && level != null && level.getGameTime() % 5 == 0) {
             globals = core.jobGlobals(monitorJob);
             lines = core.jobLines(monitorJob);
             linkNames = core.linkNames();
-            attached = readAttached();
-            flightSensors = readFlightSensors();
+            attached = ComputerSensors.attached(this);
+            flightSensors = ComputerSensors.flightSensors(this);
             poweredSeen = powered();
             packetSeen = getPacketEu();
             bandSeen = getBand();
@@ -1243,13 +1012,13 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
         }
         tag.put("Log", lines);
         net.minecraft.nbt.ListTag termList = new net.minecraft.nbt.ListTag(), liveList = new net.minecraft.nbt.ListTag();
-        for (Component c : term)
+        for (Component c : shell.term)
             termList.add(net.minecraft.nbt.StringTag.valueOf(Component.Serializer.toJson(c, registries)));
-        for (Component c : live)
+        for (Component c : shell.live)
             liveList.add(net.minecraft.nbt.StringTag.valueOf(Component.Serializer.toJson(c, registries)));
         tag.put("Term", termList);
         tag.put("Live", liveList);
-        tag.putString("TermCwd", termCwd);
+        tag.putString("TermCwd", shell.termCwd);
         CompoundTag editor = new CompoundTag();
         programmer.saveEmbedded(editor, registries);
         tag.put("Programmer", editor);
@@ -1318,14 +1087,14 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
             CompoundTag line = lines.getCompound(i);
             log.add(new LogEntry(line.getLong("T"), line.getString("K"), line.getString("A")));
         }
-        term.clear();
+        shell.term.clear();
         for (net.minecraft.nbt.Tag t : tag.getList("Term", net.minecraft.nbt.Tag.TAG_STRING))
-            addJson(term, t.getAsString(), registries);
+            addJson(shell.term, t.getAsString(), registries);
         java.util.List<Component> liveNow = new java.util.ArrayList<>();
         for (net.minecraft.nbt.Tag t : tag.getList("Live", net.minecraft.nbt.Tag.TAG_STRING))
             addJson(liveNow, t.getAsString(), registries);
-        live = liveNow;
-        termCwd = tag.contains("TermCwd") ? tag.getString("TermCwd") : "/home";
+        shell.live = liveNow;
+        shell.termCwd = tag.contains("TermCwd") ? tag.getString("TermCwd") : "/home";
         programmer.loadEmbedded(tag.getCompound("Programmer"), registries);
         netState = loadNet(tag.getCompound("Net"));
         inbox.clear();
