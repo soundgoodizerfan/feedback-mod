@@ -59,6 +59,9 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
     private float condition = 1f;
     private float owedHelium;
     private boolean burning;
+    /** The ring of field coils round it: how many coils and the ring's radius, read from {@link io.github.soundgoodizerfan.feedback.core.multiblock.LatticeAssembler}. */
+    private int coils;
+    private int radius;
 
     /** What other blocks see: fuel can be put in, ash taken out, and nothing else crosses. */
     private final IFluidHandler port = new IFluidHandler() {
@@ -115,7 +118,29 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
 
     @Override
     public float wantedAmps() {
-        return MachineTuning.FUSION_FIELD_AMPS;
+        return coils < MachineTuning.FUSION_RING_MIN_COILS ? MachineTuning.FUSION_FIELD_AMPS
+                : MachineTuning.FUSION_FIELD_AMPS * coils / MachineTuning.FUSION_RING_MIN_COILS;
+    }
+
+    /** Re-reads the ring: coils joined to the chamber, any size; a ring of fewer than eight cannot close round it. */
+    private void scanRing(Level level) {
+        var found = io.github.soundgoodizerfan.feedback.core.multiblock.LatticeAssembler.scan(level, worldPosition,
+                (int) MachineTuning.FUSION_RING_MAX_SIDE, (l, p, s) -> s.is(io.github.soundgoodizerfan.feedback.registry.FTags.FIELD_COILS),
+                (l, p, s) -> Boolean.TRUE);
+        coils = found.lattice().size();
+        int span = Math.max(found.max().getX() - found.min().getX(), Math.max(found.max().getY() - found.min().getY(),
+                found.max().getZ() - found.min().getZ())) + 1;
+        radius = coils < MachineTuning.FUSION_RING_MIN_COILS ? 0 : Math.max(1, (span - 1) / 2);
+    }
+
+    /** Coils in the ring, for the readout. */
+    public int coils() {
+        return coils;
+    }
+
+    /** Ring radius in blocks, 0 with no closed ring. */
+    public int ringRadius() {
+        return radius;
     }
 
     @Override
@@ -136,10 +161,12 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
         if (level == null)
             return;
         HeatSource.radiate(this);
+        if (level.getGameTime() % 20 == worldPosition.hashCode() % 20 && !level.isClientSide)
+            scanRing(level);
         float ambient = AmbientTable.at(level, worldPosition).value();
         if (Float.isNaN(plasmaTu))
             plasmaTu = ambient;
-        boolean held = fieldShare >= MachineTuning.FUSION_HOLD_SHARE;
+        boolean held = radius > 0 && fieldShare >= MachineTuning.FUSION_HOLD_SHARE;
         boolean hasFuel = fuel.getFluidAmount() > 0 && ash.getFluidAmount() < MachineTuning.FUSION_TANK_MB;
         boolean lit = plasmaTu >= MachineTuning.FUSION_IGNITION_TU.value();
         // Ignition: something hotter than the ignition temperature beside it, the field up and fuel in the tank.
@@ -162,7 +189,7 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
 
     /** Fuses fuel to ash: helium out for every mB of hydrogen in, leaving no solid waste. */
     private void burn() {
-        int used = fuel.drain((int) MachineTuning.FUSION_BURN_MB_PER_TICK,IFluidHandler.FluidAction.EXECUTE).getAmount();
+        int used = fuel.drain((int) (MachineTuning.FUSION_BURN_MB_PER_TICK * radius),IFluidHandler.FluidAction.EXECUTE).getAmount();
         owedHelium += used * MachineTuning.FUSION_HELIUM_PER_HYDROGEN;
         int whole = (int) owedHelium;
         if (whole > 0) {
@@ -174,7 +201,7 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
 
     /** A plasma the field no longer holds touches the wall: the wall wears, and bursts once it is gone. */
     private void touchWall(Level level) {
-        condition -= MachineTuning.FUSION_WALL_WEAR_PER_TICK;
+        condition -= MachineTuning.FUSION_WALL_WEAR_PER_TICK / Math.max(1, radius);
         setChanged();
         if (condition <= 0f) {
             condition = 0f;
@@ -229,6 +256,8 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
         tag.put("Fuel", fuel.writeToNBT(registries, new CompoundTag()));
         tag.put("Ash", ash.writeToNBT(registries, new CompoundTag()));
         tag.putFloat("Condition", condition);
+        tag.putInt("Coils", coils);
+        tag.putInt("Radius", radius);
         if (!Float.isNaN(plasmaTu))
             tag.putFloat("Plasma", plasmaTu);
     }
@@ -238,6 +267,8 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
         super.loadAdditional(tag, registries);
         fuel.readFromNBT(registries, tag.getCompound("Fuel"));
         ash.readFromNBT(registries, tag.getCompound("Ash"));
+        coils = tag.getInt("Coils");
+        radius = tag.getInt("Radius");
         condition = tag.contains("Condition") ? tag.getFloat("Condition") : 1f;
         plasmaTu = tag.contains("Plasma") ? tag.getFloat("Plasma") : Float.NaN;
     }
