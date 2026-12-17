@@ -34,13 +34,13 @@ import net.minecraft.world.item.ItemStack;
 import io.github.soundgoodizerfan.feedback.process.FormShape;
 
 /**
- * What can be made, in one place (spec 4.2). The Tool Table's assemble tab, the Blueprint Table's screen, menu and printing,
+ * What can be made, in one place (spec 4.2). The Engineering Table's assemble tab, the Blueprint Table's screen, menu and printing,
  * {@code /feedback give build}, the starter build a vanilla item converts to, the JEI tool cards and the load-time consistency check all ask
  * this class, so a type's sockets, a socket's choices and what counts as makeable cannot be said two ways. It is pure: it takes the type and
  * material tables as arguments and touches no world or screen.
  *
  * <h2>The idea</h2>
- * A build is makeable <b>if the Tool Table would accept the parts it names</b>. {@link #make} does not re-state the table's rules: it turns the
+ * A build is makeable <b>if the Engineering Table would accept the parts it names</b>. {@link #make} does not re-state the table's rules: it turns the
  * build into the stacks a player would put in the six slots ({@link #stacks}), packs them into slots by capacity ({@link #layout}), and asks
  * {@link ModularAssembly#infer}. What comes back is the tool, so the blueprint's prediction, the table's output and {@code /feedback give build}
  * are one computation.
@@ -111,7 +111,7 @@ public final class ToolDesigns {
     }
 
     /**
-     * Every shape a socket's part can be made in, in the order of the Tool Table's own list: each part that answers the socket, every variant.
+     * Every shape a socket's part can be made in, in the order of the Engineering Table's own list: each part that answers the socket, every variant.
      * Empty for raw stock.
      */
     public static List<PartBenchShaping.Option> shapes(GearType.Socket socket, Map<ResourceLocation, GearType> types) {
@@ -507,7 +507,7 @@ public final class ToolDesigns {
         return make(design, data.all(), materials);
     }
 
-    /** The item {@code design} makes at the Tool Table, with the edge it was drawn with: what {@code /feedback give build} hands out. */
+    /** The item {@code design} makes at the Engineering Table, with the edge it was drawn with: what {@code /feedback give build} hands out. */
     public static Optional<ItemStack> build(GearBuild design, Map<ResourceLocation, GearType> types, Map<ResourceLocation, Material> materials) {
         return make(design, types, materials).flatMap(m -> {
             GearBuild made = ModularStacks.build(m.tool());
@@ -577,7 +577,7 @@ public final class ToolDesigns {
 
     /**
      * Problems between what can be drawn and what the table makes: the starter build of every type, and a plain drawing of its required sockets
-     * in the first material that fits each, must be read back by the Tool Table as that same type. A fault here is a type whose data the table
+     * in the first material that fits each, must be read back by the Engineering Table as that same type. A fault here is a type whose data the table
      * and the blueprint would disagree about.
      */
     public static List<String> consistency(Map<ResourceLocation, GearType> types, Map<ResourceLocation, Material> materials) {
@@ -589,7 +589,7 @@ public final class ToolDesigns {
                 GearType type = types.get(id);
                 // A type whose defaults do not cover its required sockets just has no starter (it is not handed out bare).
                 starter(id, data, materials).filter(d -> make(d, types, materials).isEmpty()).ifPresent(d ->
-                        out.add(id + "'s starter build is not read back as " + id + " by the Tool Table: " + d.sockets().keySet()));
+                        out.add(id + "'s starter build is not read back as " + id + " by the Engineering Table: " + d.sockets().keySet()));
                 // shortcut: only the required sockets and the extras the type names a default for (a belt's buckle, which a plain band needs) are drawn;
                 // the old audit also tried every combination of optional ones.
                 Set<String> extras = type.carried().has("defaults") ? type.carried().getAsJsonObject("defaults").keySet() : Set.of();
@@ -598,7 +598,7 @@ public final class ToolDesigns {
                 if (d.isEmpty())
                     out.add(id + " " + drawnCounts + " cannot be drawn: some socket has no material or no shape");
                 else if (make(d.get(), types, materials).isEmpty())
-                    out.add(id + " " + drawnCounts + " is drawn but the Tool Table does not read it back as " + id);
+                    out.add(id + " " + drawnCounts + " is drawn but the Engineering Table does not read it back as " + id);
             }
             return out;
         } finally {

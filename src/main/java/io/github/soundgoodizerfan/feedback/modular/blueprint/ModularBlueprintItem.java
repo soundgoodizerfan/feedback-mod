@@ -27,7 +27,7 @@ import net.minecraft.world.item.TooltipFlag;
  * gives the figures every part would make if it came out exactly to drawing, for free, because it
  * is paper. What an item actually has is measured on the item, with an instrument.
  *
- * <p>A type that says {@code blueprint} (the crossbow) takes one of its own in the Tool Table's plan slot to
+ * <p>A type that says {@code blueprint} (the crossbow) takes one of its own in the Engineering Table's plan slot to
  * make it; the table keeps it, as the gun's craft does. Everything else is its parts and needs none.
  */
 public class ModularBlueprintItem extends Item {

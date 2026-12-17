@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Where dishes are made: the Tool Table with the dish filter and a knife slot where the hammer is
+ * Where dishes are made: the part bench with the dish filter and a knife slot where the hammer is
  *. See {@link PrepTableMenu}.
  */
 public class PrepTableBlock extends PartBenchBlock {

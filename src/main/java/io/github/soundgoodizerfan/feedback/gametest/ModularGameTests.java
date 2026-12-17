@@ -28,14 +28,14 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The load-bearing parts of the modular core: a pattern
- * of parts at the Tool Table makes the item, the bake is physics (a heavier head hits harder and swings slower),
+ * of parts at the Engineering Table makes the item, the bake is physics (a heavier head hits harder and swings slower),
  * the hardness gate is arithmetic on the edge, and a worn item is mended by its own stuff.
  */
 @GameTestHolder(Feedback.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ModularGameTests {
 
-    /** What the Tool Table's slots make from these stacks, equal ones stacked in one slot as a player would. */
+    /** What the Engineering Table's slots make from these stacks, equal ones stacked in one slot as a player would. */
     private static ItemStack craft(GameTestHelper helper, List<ItemStack> stacks) {
         List<ItemStack> slots = new ArrayList<>();
         for (ItemStack s : stacks) {
@@ -313,7 +313,7 @@ public class ModularGameTests {
         for (var id : data.all().keySet()) {
             var design = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.starter(id, data, mats);
             if (design.isEmpty() || data.all().get(id).behaviour().equals("dish"))
-                continue; // a dish is cooked, not built at the Tool Table
+                continue; // a dish is cooked, not built at the Engineering Table
             try {
                 ItemStack bp = new ItemStack(FModular.BLUEPRINT.get());
                 bp.set(FModular.BUILD.get(), design.get());

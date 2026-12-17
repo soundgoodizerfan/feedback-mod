@@ -30,7 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The forging rhythm at the Tool Table and the smithing table, ported from the hand hammer's own screen: <b>tap</b> on the
+ * The forging rhythm at the smithing table and the anvil, ported from the hand hammer's own screen: <b>tap</b> on the
  * left lane (left click or Z) and <b>heavy</b> on the right (right click or X) as notes fall to a hit line, the anvil ringing
  * each blow, a metronome clicking every step after a four-click count-in. A note that falls while the stock is out of its
  * window is dim and dead, and the stock's own heat is shown as a glow behind the part. The panel only plays: it sends the

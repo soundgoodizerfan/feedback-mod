@@ -13,7 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * The player began a forging pattern (spec 4.1) in the Tool Table they have open: which menu and
+ * The player began a forging pattern (spec 4.1) in the Engineering Table they have open: which menu and
  * which shape on its list. The menu notes when, and how hot the stock is, so it can later judge the
  * hits against the same heat clock the screen played and refuse a result sent faster than the
  * pattern could be played ({@link PartBenchMenu#beginForge}). A payload naming a menu that is not

@@ -34,7 +34,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * A gun is a modular item like a pick: its figures come out of its
- * parts and their metals with no row anywhere, and the Tool Table's inference reads the parts back as a gun. Tests are built from a design the way a player's parts make one: {@link #steel}, {@link #with}.
+ * parts and their metals with no row anywhere, and the Engineering Table's inference reads the parts back as a gun. Tests are built from a design the way a player's parts make one: {@link #steel}, {@link #with}.
  */
 @GameTestHolder(Feedback.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -116,7 +116,7 @@ public class GunGameTests {
         var materials = MaterialTable.get().materials();
         for (GearBuild d : List.of(steel(), barrel(steel(), "steel", 12, 3, 0.4f))) {
             Optional<ItemStack> built = ToolDesigns.build(d, types, materials);
-            helper.assertTrue(built.isPresent() && built.get().is(FWeapons.GUN.get()), "the Tool Table logic makes a gun of " + d.fills());
+            helper.assertTrue(built.isPresent() && built.get().is(FWeapons.GUN.get()), "the Engineering Table logic makes a gun of " + d.fills());
             GunFigures stacked = GunFigures.of(ModularStacks.figures(built.get()));
             GunFigures direct = bake(ModularStacks.build(built.get()));
             helper.assertTrue(stacked != null && stacked.equals(direct), "the stack carries the reference bake of its parts");

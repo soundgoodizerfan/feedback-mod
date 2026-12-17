@@ -13,7 +13,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A charge made at the Tool Table from a casing and its filler, or designed first at the Blueprint
+ * A charge made at the Engineering Table from a casing and its filler, or designed first at the Blueprint
  * Table: a modular item whose parts are what is packed ({@code modular_type/charge.json}). Placed, it
  * becomes the demolition charge block carrying exactly that filler and casing, unlit.
  */

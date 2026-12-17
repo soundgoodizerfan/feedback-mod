@@ -389,7 +389,7 @@ public class FBlocks {
                     .lightLevel(state -> state.getValue(FireboxBlock.LIT) ? 13 : 0)
                     .noOcclusion()));
 
-    /** A brick pan on a fire that keeps the Tool Table beside it hot (spec 4.2). */
+    /** A brick pan on a fire that keeps the part bench beside it hot (spec 4.2). */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.hearth.HearthBlock> HEARTH = BLOCKS.register("hearth",
             () -> new io.github.soundgoodizerfan.feedback.machine.hearth.HearthBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE)

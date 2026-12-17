@@ -181,7 +181,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         this(type, kind, id, inventory, table, pos, Station.TOOL);
     }
 
-    /** A part-making bench ({@link StationMenu}): the Tool Table's menu with {@code station} filtering the stock. */
+    /** A part-making bench ({@link StationMenu}): the Engineering Table's menu with {@code station} filtering the stock. */
     protected PartBenchMenu(net.minecraft.world.inventory.MenuType<?> type, ModularAssembly.Kind kind, int id, Inventory inventory, Container table, BlockPos pos,
                             Station station) {
         super(type, id);
@@ -612,7 +612,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return list.isEmpty() ? "" : list.get(tabs.get()).id();
     }
 
-    /** The folder tabs of this menu's bench: the Prep Table's menu runs on the Tool Table's stock filter but has its own tabs. */
+    /** The folder tabs of this menu's bench: the Prep Table's menu runs on the Engineering Table's stock filter but has its own tabs. */
     private List<Station.Tab> tabList() {
         return dish ? Station.PREP.tabs() : station.tabs();
     }

@@ -12,7 +12,7 @@ import io.github.soundgoodizerfan.feedback.process.Material;
 import net.minecraft.util.StringRepresentable;
 
 /**
- * Which bench a part is made at, and the descriptor of every station the Tool Table screen
+ * Which bench a part is made at, and the descriptor of every station the Engineering Table screen
  * serves ({@code docs/gui/gui_flow_structure.md}). The three part-making benches split stock by what it is made of, read off the
  * material's kind and never its name, so a pack's own wood or stone is handled the same: metal is smithed, anything
  * organic (wood, bone, leather, fibre) is worked at the woodworking table, and the stonecutter takes any cold stock, organic
