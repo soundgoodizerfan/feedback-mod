@@ -83,8 +83,8 @@ public final class FormTint {
             var field = net.minecraft.client.color.item.ItemColors.class.getDeclaredField("itemColors");
             field.setAccessible(true);
             @SuppressWarnings("unchecked")
-            var map = (net.minecraft.core.IdMapper<net.minecraft.client.color.item.ItemColor>) field.get(colors);
-            return map.byId(BuiltInRegistries.ITEM.getId(item));
+            var map = (Map<Item, net.minecraft.client.color.item.ItemColor>) field.get(colors);
+            return map.get(item);
         } catch (ReflectiveOperationException e) {
             Feedback.LOGGER.warn("Cannot read the item colour handler of {}", item, e);
             return null;
