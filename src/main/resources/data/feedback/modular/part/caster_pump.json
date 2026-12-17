@@ -1,20 +1,12 @@
 {
-  "answers": [
-    "caster_pump",
-    "working_face"
-  ],
+  "answers": ["caster_pump", "working_face"],
   "item": "feedback:caster_pump",
   "cells": 2,
   "litres": 0.08,
   "materials": {
     "main": {
-      "takes": [
-        "rod",
-        "plate"
-      ],
-      "needs": [
-        "structural"
-      ],
+      "takes": ["rod", "plate"],
+      "needs": ["structural"],
       "default_material": "feedback:wrought_iron"
     }
   },
@@ -23,6 +15,31 @@
       "name": "hand_pump",
       "params": {
         "electric": 0
+      },
+      "carry": {
+        "draw": [
+          [
+            "if",
+            "lance",
+            [
+              ["box", -0.75, -2.75, "zTankFront + 1", 0.75, -1.75, "zBase - 1", "RIBBED"]
+            ],
+            [
+              [
+                "if",
+                "backpack",
+                [
+                  ["box", -0.75, -1.25, 8, 0.75, -0.5, 9, "RIBBED"]
+                ],
+                [
+                  ["let", "zs", "min(zTip + 5, -1)"],
+                  ["box", -0.75, -1.75, "zs", 0.75, -0.5, 3, "RIBBED"],
+                  ["rod", 0, -1.1, 0.25, 3, 4, "KNURL"]
+                ]
+              ]
+            ]
+          ]
+        ]
       }
     },
     {
@@ -30,6 +47,39 @@
       "cells": 3,
       "params": {
         "electric": 1
+      },
+      "carry": {
+        "draw": [
+          [
+            "if",
+            "lance",
+            [
+              ["let", "cx", -0.75],
+              ["let", "cy", -2.25],
+              ["let", "cz0", "zTankFront + 1"],
+              ["let", "cz1", "zBase - 1"]
+            ],
+            [
+              [
+                "if",
+                "backpack",
+                [
+                  ["let", "cx", 0],
+                  ["let", "cy", -1.25],
+                  ["let", "cz0", 8],
+                  ["let", "cz1", 9.5]
+                ],
+                [
+                  ["let", "cx", 0],
+                  ["let", "cy", -2.25],
+                  ["let", "cz0", "min(zTip + 5, -1)"],
+                  ["let", "cz1", 3]
+                ]
+              ]
+            ]
+          ],
+          ["call", "motor_can"]
+        ]
       }
     }
   ],
@@ -40,9 +90,7 @@
       "unit": "cm",
       "default": 3,
       "step": 1,
-      "variants": [
-        "hand_pump"
-      ]
+      "variants": ["hand_pump"]
     },
     "motor": {
       "min": 1,
@@ -50,8 +98,17 @@
       "unit": "",
       "default": 3,
       "step": 1,
-      "variants": [
-        "electric_pump"
+      "variants": ["electric_pump"]
+    }
+  },
+  "carry": {
+    "macros": {
+      "motor_can": [
+        ["let", "zm", "(cz0 + cz1) / 2"],
+        ["rod", "cx", "cy", 0.75, "cz0", "cz1", "BRUSHED"],
+        ["rod", "cx", "cy", 0.875, "zm - 1", "zm + 1", "COIL"],
+        ["rod", "cx", "cy", 0.5, "cz1", "cz1 + 0.5", "KNURL"],
+        ["box", "cx - 0.25", "cy - 0.875", "cz0 + 0.5", "cx + 0.25", "cy - 0.75", "cz0 + 1.25", "LAMP"]
       ]
     }
   }

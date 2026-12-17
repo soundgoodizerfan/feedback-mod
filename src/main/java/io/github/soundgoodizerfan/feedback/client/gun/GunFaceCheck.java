@@ -69,6 +69,7 @@ public final class GunFaceCheck {
     private static final float[][] BARRELS = {{2f, 0.5f, 0.25f}, {6f, 0.75f, 0.375f}, {14f, 1.25f, 0.5f}};
 
     public static void main(String[] args) {
+        GunSpec.source(GunSpec.fromFiles());
         // problem key -> the first few guns it shows on
         Map<String, Set<String>> found = new TreeMap<>();
         int guns = 0;

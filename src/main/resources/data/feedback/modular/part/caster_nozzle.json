@@ -1,21 +1,12 @@
 {
-  "answers": [
-    "caster_nozzle",
-    "working_face"
-  ],
+  "answers": ["caster_nozzle", "working_face"],
   "item": "feedback:caster_nozzle",
   "cells": 1,
   "litres": 0.05,
   "materials": {
     "main": {
-      "takes": [
-        "rod",
-        "turned_rod",
-        "ingot"
-      ],
-      "needs": [
-        "structural"
-      ],
+      "takes": ["rod", "turned_rod", "ingot"],
+      "needs": ["structural"],
       "default_material": "feedback:wrought_iron"
     }
   },
@@ -25,6 +16,11 @@
       "params": {
         "spread": 1,
         "atomise": 0
+      },
+      "carry": {
+        "draw": [
+          ["rod", 0, "py", "outR + 0.125", "zn", "zTip", "METAL"]
+        ]
       }
     },
     {
@@ -32,6 +28,12 @@
       "params": {
         "spread": 9,
         "atomise": 0
+      },
+      "carry": {
+        "draw": [
+          ["rod", 0, "py", 0.75, "zn", "zn - 0.75", "METAL"],
+          ["box", -2.25, "py - 0.375", "zTip", 2.25, "py + 0.375", "zn - 0.75", "METAL"]
+        ]
       }
     },
     {
@@ -39,6 +41,12 @@
       "params": {
         "spread": 20,
         "atomise": 0
+      },
+      "carry": {
+        "draw": [
+          ["rod", 0, "py", 0.75, "zn", "zn - 0.75", "METAL"],
+          ["rod", 0, "py", 1.25, "zn - 0.75", "zTip", "VENT"]
+        ]
       }
     },
     {
@@ -47,6 +55,13 @@
       "params": {
         "spread": 14,
         "atomise": 1
+      },
+      "carry": {
+        "draw": [
+          ["rod", 0, "py", 0.75, "zn", "zn - 1", "KNURL"],
+          ["rod", 0, "py", 0.5, "zn - 1", "zTip + 0.5", "METAL"],
+          ["rod", 0, "py", 0.875, "zTip + 0.5", "zTip", "VENT"]
+        ]
       }
     }
   ],
