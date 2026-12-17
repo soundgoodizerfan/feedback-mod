@@ -379,7 +379,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.LAUNCHER.get(), Component.translatable("feedback.jei.info.launcher"));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.ELECTRIC_GUN.get(), Component.translatable("feedback.jei.info.electric_gun"));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.CASTER.get(), Component.translatable("feedback.jei.info.caster"));
-        registration.addIngredientInfo(new FluidStack(io.github.soundgoodizerfan.feedback.registry.FFluids.POTION.get(), 1000),
+        registration.addIngredientInfo(new FluidStack(io.github.soundgoodizerfan.feedback.registry.FFluids.source("potion").get(), 1000),
                 mezz.jei.api.neoforge.NeoForgeTypes.FLUID_STACK,
                 Component.translatable("feedback.jei.info.potion_fluid"));
         registration.addIngredientInfo(FItems.GRAPPLE.get(), Component.translatable("feedback.jei.info.grapple"));

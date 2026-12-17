@@ -14,6 +14,6 @@ public class SoulSeepBlock extends SeepBlock {
 
     @Override
     protected FluidStack scoop() {
-        return new FluidStack(FFluids.SOUL_OIL.get(), 250);
+        return new FluidStack(FFluids.source("soul_oil").get(), 250);
     }
 }

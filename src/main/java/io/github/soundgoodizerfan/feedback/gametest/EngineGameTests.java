@@ -101,7 +101,7 @@ public class EngineGameTests {
         helper.runAfterDelay(5, () -> {
             helper.assertFalse(engine.isEngaged(), "an engine is off when placed");
             helper.assertTrue(shaft.getRpm().value() == 0, "an engine that is off turns nothing");
-            engine.getFuel().fill(new net.neoforged.neoforge.fluids.FluidStack(io.github.soundgoodizerfan.feedback.registry.FFluids.DIESEL.get(), 2000), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            engine.getFuel().fill(new net.neoforged.neoforge.fluids.FluidStack(io.github.soundgoodizerfan.feedback.registry.FFluids.source("diesel").get(), 2000), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
             engine.setLevel(0, 1f); // the throttle rests shut, at idle
             engine.setEngaged(true);
         });

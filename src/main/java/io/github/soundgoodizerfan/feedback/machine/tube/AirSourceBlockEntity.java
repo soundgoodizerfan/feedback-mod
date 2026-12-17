@@ -50,7 +50,7 @@ public class AirSourceBlockEntity extends BlockEntity implements CreativeSource 
             if (budget <= 0)
                 return;
             BlockEntity be = level.getBlockEntity(worldPosition.relative(d));
-            FluidStack air = FluidHeat.stamp(new FluidStack(FFluids.AIR.get(), budget), tu);
+            FluidStack air = FluidHeat.stamp(new FluidStack(FFluids.source("air").get(), budget), tu);
             if (be instanceof TubeBlockEntity t && t.getPressure().value() < pressure)
                 budget -= t.compressedFill(air, IFluidHandler.FluidAction.EXECUTE);
             else if (be instanceof PipeBlockEntity p && p.getPressure().value() < pressure)

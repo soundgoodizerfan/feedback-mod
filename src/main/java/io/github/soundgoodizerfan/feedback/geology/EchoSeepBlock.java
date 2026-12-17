@@ -18,6 +18,6 @@ public class EchoSeepBlock extends SeepBlock {
 
     @Override
     protected FluidStack scoop() {
-        return CrudeGrade.stamp(new FluidStack(FFluids.ECHO_CRUDE.get(), 250), SEEP_GRADE);
+        return CrudeGrade.stamp(new FluidStack(FFluids.source("echo_crude").get(), 250), SEEP_GRADE);
     }
 }

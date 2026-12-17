@@ -141,7 +141,7 @@ public class HydrideBedBlockEntity extends BlockEntity implements ThermalBody {
 
             @Override
             public FluidStack getFluidInTank(int tank) {
-                return absorbed < 1f ? FluidStack.EMPTY : new FluidStack(FFluids.HYDROGEN.get(), (int) absorbed);
+                return absorbed < 1f ? FluidStack.EMPTY : new FluidStack(FFluids.source("hydrogen").get(), (int) absorbed);
             }
 
             @Override
@@ -187,7 +187,7 @@ public class HydrideBedBlockEntity extends BlockEntity implements ThermalBody {
                     spend(give);
                     setChanged();
                 }
-                return new FluidStack(FFluids.HYDROGEN.get(), give);
+                return new FluidStack(FFluids.source("hydrogen").get(), give);
             }
         };
     }

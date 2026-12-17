@@ -338,7 +338,7 @@ final class ArsWorkings {
         if (InvertAugment.on(c.stats()))
             tank.drain(mb, IFluidHandler.FluidAction.EXECUTE);
         else
-            tank.fill(new FluidStack(FFluids.AIR.get(), mb), IFluidHandler.FluidAction.EXECUTE);
+            tank.fill(new FluidStack(FFluids.source("air").get(), mb), IFluidHandler.FluidAction.EXECUTE);
     }
 
     static void miasma(ArsInvert.Cast c) {

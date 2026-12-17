@@ -34,14 +34,14 @@ public final class PotionFluids {
 
     /** {@code amount} mB of the potion {@code state}. */
     public static FluidStack of(PotionState state, int amount) {
-        FluidStack stack = new FluidStack(FFluids.POTION.get(), amount);
+        FluidStack stack = new FluidStack(FFluids.source("potion").get(), amount);
         stack.set(type(), state);
         return stack;
     }
 
     /** Whether {@code stack} is potion fluid. */
     public static boolean is(FluidStack stack) {
-        return !stack.isEmpty() && stack.getFluid() == FFluids.POTION.get();
+        return !stack.isEmpty() && stack.getFluid() == FFluids.source("potion").get();
     }
 
     /** The potion a stack carries, or null for anything that is not a potion fluid. */
