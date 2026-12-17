@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.desktop;
 
+import io.github.soundgoodizerfan.feedback.control.computer.ArcadeGame;
 import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Random;
@@ -119,7 +120,7 @@ final class ArcadeWindow extends DesktopWindow {
             alive = false;
             diedAt = age;
             int score = snake.size() - 3;
-            if (score > 0 && ctx.computer() != null && score > ctx.computer().snakeBest())
+            if (score > 0 && ctx.computer() != null && score > ctx.computer().best(ArcadeGame.SNAKE))
                 PacketDistributor.sendToServer(new ComputerDataPayload(ctx.menu().getPos(), ComputerDataPayload.SNAKE, score, ""));
             return;
         }
@@ -228,7 +229,7 @@ final class ArcadeWindow extends DesktopWindow {
         if (!lost && opened == mine.length - MINES) {
             won = true;
             int seconds = Math.max(1, clock / 20);
-            if (ctx.computer() != null && (ctx.computer().minesBest() == 0 || seconds < ctx.computer().minesBest()))
+            if (ctx.computer() != null && (ctx.computer().best(ArcadeGame.MINES) == 0 || seconds < ctx.computer().best(ArcadeGame.MINES)))
                 PacketDistributor.sendToServer(new ComputerDataPayload(ctx.menu().getPos(), ComputerDataPayload.MINES, seconds, ""));
         }
         return true;
@@ -295,7 +296,7 @@ final class ArcadeWindow extends DesktopWindow {
                 seg++;
             }
             ui.text(0, TOP + SROWS * SCELL + 6, Component.translatable("gui.feedback.computer.score", snake.size() - 3), skin.ink());
-            ui.right(w, TOP + SROWS * SCELL + 6, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.snakeBest()).getString(), skin.dim());
+            ui.right(w, TOP + SROWS * SCELL + 6, Component.translatable("gui.feedback.computer.best", computer == null ? 0 : computer.best(ArcadeGame.SNAKE)).getString(), skin.dim());
             Component hint = !alive ? Component.translatable("gui.feedback.computer.game_over") : !started ? Component.translatable("gui.feedback.computer.snake_hint") : null;
             if (hint != null)
                 ui.text((w - ui.font().width(hint)) / 2, TOP + SROWS * SCELL / 2 - 4, hint, alive ? skin.dim() : skin.warn());
@@ -326,7 +327,7 @@ final class ArcadeWindow extends DesktopWindow {
             Motion.end(ui);
         }
         ui.text(0, TOP + MROWS * MCELL + 6, Component.translatable("gui.feedback.computer.mines_left", MINES - flags), skin.ink());
-        ui.right(w, TOP + MROWS * MCELL + 6, (clock / 20) + "s" + (computer != null && computer.minesBest() > 0 ? "  " + Component.translatable("gui.feedback.computer.best", computer.minesBest() + "s").getString() : ""), skin.dim());
+        ui.right(w, TOP + MROWS * MCELL + 6, (clock / 20) + "s" + (computer != null && computer.best(ArcadeGame.MINES) > 0 ? "  " + Component.translatable("gui.feedback.computer.best", computer.best(ArcadeGame.MINES) + "s").getString() : ""), skin.dim());
         if (lost || won)
             ui.text(0, TOP + MROWS * MCELL + 18, Component.translatable(lost ? "gui.feedback.computer.game_over" : "gui.feedback.computer.cleared"), lost ? skin.warn() : skin.accent());
     }

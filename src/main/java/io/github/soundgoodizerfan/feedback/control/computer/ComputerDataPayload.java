@@ -17,7 +17,9 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  */
 public record ComputerDataPayload(BlockPos pos, int kind, int value, String text) implements CustomPacketPayload {
 
-    public static final int NOTES = 0, SNAKE = 1, MINES = 2, PONG = 3, BREAKOUT = 4, TWENTY48 = 5, CRATES = 6, SOLITAIRE = 7, BLACKJACK = 8;
+    public static final int NOTES = 0, SNAKE = ArcadeGame.SNAKE.kind(), MINES = ArcadeGame.MINES.kind(), PONG = ArcadeGame.PONG.kind(),
+            BREAKOUT = ArcadeGame.BREAKOUT.kind(), TWENTY48 = ArcadeGame.TWENTY48.kind(), CRATES = ArcadeGame.CRATES.kind(),
+            SOLITAIRE = ArcadeGame.SOLITAIRE.kind(), BLACKJACK = ArcadeGame.BLACKJACK.kind();
 
     public static final Type<ComputerDataPayload> TYPE = new Type<>(Feedback.id("computer_data"));
 
@@ -39,15 +41,11 @@ public record ComputerDataPayload(BlockPos pos, int kind, int value, String text
                 return;
             switch (payload.kind()) {
                 case NOTES -> menu.getComputer().setNotes(payload.text());
-                case SNAKE -> menu.getComputer().score(0, payload.value());
-                case MINES -> menu.getComputer().score(1, payload.value());
-                case PONG -> menu.getComputer().score(2, payload.value());
-                case BREAKOUT -> menu.getComputer().score(3, payload.value());
-                case TWENTY48 -> menu.getComputer().score(4, payload.value());
-                case CRATES -> menu.getComputer().score(5, payload.value());
-                case SOLITAIRE -> menu.getComputer().score(6, payload.value());
-                case BLACKJACK -> menu.getComputer().score(7, payload.value());
-                default -> { }
+                default -> {
+                    ArcadeGame game = ArcadeGame.ofKind(payload.kind());
+                    if (game != null)
+                        menu.getComputer().score(game, payload.value());
+                }
             }
         });
     }
