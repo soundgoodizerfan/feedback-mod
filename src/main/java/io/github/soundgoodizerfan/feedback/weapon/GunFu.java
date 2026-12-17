@@ -131,7 +131,7 @@ public final class GunFu {
     public static void onDamaged(LivingDamageEvent.Post event) {
         DamageSource source = event.getSource();
         if (!(source.getEntity() instanceof ServerPlayer p) || source.getDirectEntity() != p
-                || !source.is(DamageTypes.PLAYER_ATTACK) || GunShots.inBullet() || event.getNewDamage() <= 0f
+                || !source.is(DamageTypes.PLAYER_ATTACK) || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() || event.getNewDamage() <= 0f
                 || !Skills.unlocked(p, SkillKey.SEARING_STRIKE))
             return;
         ItemStack held = p.getMainHandItem();
