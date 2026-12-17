@@ -10,7 +10,6 @@ import java.util.List;
  */
 public final class ClientTable<T> {
 
-    public static final ClientTable<io.github.soundgoodizerfan.feedback.net.ResearchSyncPayload.Entry> RESEARCH = new ClientTable<>();
 
 
     private List<T> entries = List.of();
