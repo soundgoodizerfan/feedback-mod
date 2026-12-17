@@ -8,6 +8,8 @@ Raw meat and fish are cooked in a furnace, smoker or campfire into a fixed cooke
 
 ## What Feedback does
 
+A mob that dies while burning drops its meat cooked through, ready to eat.
+
 With Legendary Survival Overhaul installed, food also hydrates and warms or chills the body ([Legendary Survival Overhaul](Mod_Legendary_Survival_Overhaul.md)).
 
 - **Cooking is heat on a food.** A [Furnace, Smoker or Crude Blast Furnace](Furnaces.md) heats whatever food is inside, and a [Campfire](Campfire.md) warms food like a pan. Raw meat first cooks through (the live organisms in it die), then becomes its cooked item. Hot food also [cooks outside a vessel](Heat.md#cooking-outside-a-vessel).
