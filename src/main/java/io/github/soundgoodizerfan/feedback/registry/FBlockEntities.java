@@ -708,10 +708,16 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.turbinestage.TurbineStageBlockEntity>> TURBINE_STAGE =
             BLOCK_ENTITIES.register("turbine_stage", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.turbinestage.TurbineStageBlockEntity::new, FBlocks.TURBINE_STAGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.shaftfurnace.HearthBlockEntity>> FURNACE_HEARTH =
+            BLOCK_ENTITIES.register("furnace_hearth", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.shaftfurnace.HearthBlockEntity::new, FBlocks.FURNACE_HEARTH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.shaftfurnace.TuyereBlockEntity>> TUYERE =
+            BLOCK_ENTITIES.register("tuyere", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.shaftfurnace.TuyereBlockEntity::new, FBlocks.TUYERE.get()).build(null));
     /** Stateless stack parts: a block whose role, rule and faces are all its own block's (extraction stage, penstock, furnace courses). */
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlockEntity>> STACK_PART =
             BLOCK_ENTITIES.register("stack_part", () -> BlockEntityType.Builder
-                    .of(io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlockEntity::new, FBlocks.EXTRACTION_STAGE.get()).build(null));
+                    .of(io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlockEntity::new, FBlocks.EXTRACTION_STAGE.get(), FBlocks.FURNACE_BOSH.get(), FBlocks.FURNACE_SHAFT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlockEntity>> EXTRACTION_FEED =
             BLOCK_ENTITIES.register("extraction_feed", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlockEntity::new, FBlocks.EXTRACTION_FEED.get()).build(null));

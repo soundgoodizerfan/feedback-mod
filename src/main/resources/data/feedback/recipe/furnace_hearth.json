@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "feedback:smeltery_bricks"
+    },
+    "S": {
+      "item": "feedback:steel_plate"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "B B",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:furnace_hearth"
+  }
+}
