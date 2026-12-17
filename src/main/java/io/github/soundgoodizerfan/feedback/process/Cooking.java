@@ -80,7 +80,7 @@ public final class Cooking {
             index = serverIndex;
         }
         Entry entry = index.get(stack.getItem());
-        return entry != null ? Optional.of(entry) : foreign(stack);
+        return entry != null ? Optional.of(entry) : foreign(level, stack);
     }
 
     private static final Map<Item, Entry> FOREIGN = new java.util.concurrent.ConcurrentHashMap<>();
@@ -100,13 +100,14 @@ public final class Cooking {
      * saturation modifier) carries more fat; it has no cooked form; an effect its component carries is read as the perks that grant that effect, at {@code FOREIGN_PERK} times its chance, so it keeps, spoils, feeds and does what its effects say. Cached
      * per item; read from the stack's component so the figures follow whatever that mod gave it. Taken from no mod's code.
      */
-    private static Optional<Entry> foreign(ItemStack stack) {
+    private static Optional<Entry> foreign(Level level, ItemStack stack) {
         FoodProperties food = stack.get(DataComponents.FOOD);
         boolean tagged = isTagged(stack);
-        if (food == null && !tagged)
+        Optional<Item> cooked = cookedByRecipe(level, stack);
+        if (food == null && !tagged && cooked.isEmpty())
             return Optional.empty();
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        if (id.getNamespace().equals("minecraft") || id.getNamespace().equals(io.github.soundgoodizerfan.feedback.Feedback.MOD_ID))
+        if (id.getNamespace().equals(io.github.soundgoodizerfan.feedback.Feedback.MOD_ID) || id.getNamespace().equals("minecraft") && cooked.isEmpty())
             return Optional.empty();
         return Optional.of(FOREIGN.computeIfAbsent(stack.getItem(), item -> {
             int nutrition = food == null ? 2 : food.nutrition();
@@ -125,8 +126,34 @@ public final class Cooking {
                 for (FoodProperties.PossibleEffect effect : food.effects())
                     effect.effect().getEffect().unwrapKey().ifPresent(key -> FoodPerk.get().granting(key.location())
                             .forEach(perk -> perks.merge(perk, effect.probability() * FOREIGN_PERK, Float::sum)));
-            return new Entry(new Material.Food(moisture, 0f, 0f, Optional.empty(), fat, 0.2f, Map.copyOf(compounds), Map.copyOf(perks), 1f, 1f), FTuning.FOOD_CHAR_TU, Optional.empty());
+            return new Entry(new Material.Food(moisture, 0f, 0f, Optional.empty(), fat, 0.2f, Map.copyOf(compounds), Map.copyOf(perks), 1f, 1f), FTuning.FOOD_CHAR_TU, cooked);
         }));
+    }
+
+    private static net.minecraft.world.item.crafting.RecipeManager recipesSeen;
+
+    /**
+     * The food a smelting, smoking or campfire recipe turns {@code stack} into, when that output is itself a food (it carries the food component): the
+     * recipe's result is the entry's cooked form, so a modded raw food cooks, dries, chars and spoils on the ladder like ours. Smelting, smoking and
+     * campfire are one path here, not three rows; the recipe's own time and heat figures are not read, the food's water and the pot's heat set the cook.
+     */
+    private static Optional<Item> cookedByRecipe(Level level, ItemStack stack) {
+        var manager = level.getRecipeManager();
+        if (manager != recipesSeen) {
+            FOREIGN.clear();
+            recipesSeen = manager;
+        }
+        var input = new net.minecraft.world.item.crafting.SingleRecipeInput(stack);
+        for (var type : List.of(net.minecraft.world.item.crafting.RecipeType.SMOKING, net.minecraft.world.item.crafting.RecipeType.CAMPFIRE_COOKING,
+                net.minecraft.world.item.crafting.RecipeType.SMELTING)) {
+            var found = manager.getRecipeFor(type, input, level);
+            if (found.isPresent()) {
+                ItemStack result = found.get().value().getResultItem(level.registryAccess());
+                if (!result.isEmpty() && result.has(DataComponents.FOOD) && result.getItem() != stack.getItem())
+                    return Optional.of(result.getItem());
+            }
+        }
+        return Optional.empty();
     }
 
     /** The common food tags another mod puts on what it adds ({@code c:foods/*}): what a pot or a skillet takes by what the thing is, not by an id. */
