@@ -1,55 +1,72 @@
 {
-  "answers": [
-    "heat_governor"
-  ],
+  "answers": ["heat_governor"],
   "item": "feedback:heat_governor",
   "cells": 1,
   "litres": 0.05,
   "materials": {
     "housing": {
-      "takes": [
-        "plate",
-        "rod"
-      ],
-      "needs": [
-        "structural"
-      ],
+      "takes": ["plate", "rod"],
+      "needs": ["structural"],
       "share": 3,
       "default_material": "feedback:wrought_iron"
     },
     "element": {
-      "takes": [
-        "plate",
-        "wire",
-        "rod"
-      ],
+      "takes": ["plate", "wire", "rod"],
       "share": 1,
       "optional": true,
       "default_material": "feedback:nichrome"
     },
     "contacts": {
-      "takes": [
-        "plate"
-      ],
+      "takes": ["plate"],
       "share": 1,
       "fixed": "feedback:copper"
     }
   },
   "variants": [
     {
-      "name": "fire_rate_throttle"
+      "name": "fire_rate_throttle",
+      "carry": {
+        "draw": [
+          ["rod", "hw + 0.375", "yg + 0.5", 0.375, "gs", "min(gs + 0.5, gb)", "KNURL"]
+        ]
+      }
     },
     {
       "name": "forced_vent",
-      "cells": 2
+      "cells": 2,
+      "carry": {
+        "draw": [
+          [
+            "for",
+            "i",
+            3,
+            [
+              ["box", "hw + 0.0625", "yg + 0.125 + 0.25 * i", "gs", "hw + 0.75", "yg + 0.25 + 0.25 * i", "min(gs + 0.75, gb - 0.125)", "BORE"]
+            ]
+          ]
+        ]
+      }
     },
     {
       "name": "dead_man_cutoff",
-      "cells": 3
+      "cells": 3,
+      "carry": {
+        "draw": [
+          ["colour", "FFFF4030"],
+          ["glow", "hw + 0.0625", "yg + 0.125", "gs", "hw + 0.75", "yg + 0.625", "gs + 0.5", "LAMP"]
+        ]
+      }
     },
     {
       "name": "surge_shunt",
-      "cells": 2
+      "cells": 2,
+      "carry": {
+        "draw": [
+          ["box", "hw + 0.0625", "yg + 0.125", "gs", "hw + 0.5", "yg + 0.75", "min(gs + 0.75, gb - 0.125)", "PANEL"],
+          ["colour", "FFFFB030"],
+          ["glow", "hw + 0.5", "yg + 0.25", "gs + 0.125", "hw + 0.75", "yg + 0.5", "min(gs + 0.5, gb - 0.25)", "LAMP"]
+        ]
+      }
     }
   ]
 }
