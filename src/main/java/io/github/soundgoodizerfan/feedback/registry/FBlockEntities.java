@@ -717,10 +717,13 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.coolingtower.CoolingTowerBlockEntity>> COOLING_TOWER =
             BLOCK_ENTITIES.register("cooling_tower", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.coolingtower.CoolingTowerBlockEntity::new, FBlocks.COOLING_TOWER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.dam.TurbineHouseBlockEntity>> TURBINE_HOUSE =
+            BLOCK_ENTITIES.register("turbine_house", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.dam.TurbineHouseBlockEntity::new, FBlocks.TURBINE_HOUSE.get()).build(null));
     /** Stateless stack parts: a block whose role, rule and faces are all its own block's (extraction stage, penstock, furnace courses). */
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlockEntity>> STACK_PART =
             BLOCK_ENTITIES.register("stack_part", () -> BlockEntityType.Builder
-                    .of(io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlockEntity::new, FBlocks.EXTRACTION_STAGE.get(), FBlocks.FURNACE_BOSH.get(), FBlocks.FURNACE_SHAFT.get()).build(null));
+                    .of(io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlockEntity::new, FBlocks.EXTRACTION_STAGE.get(), FBlocks.FURNACE_BOSH.get(), FBlocks.FURNACE_SHAFT.get(), FBlocks.PENSTOCK.get(), FBlocks.DAM_INTAKE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlockEntity>> EXTRACTION_FEED =
             BLOCK_ENTITIES.register("extraction_feed", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlockEntity::new, FBlocks.EXTRACTION_FEED.get()).build(null));

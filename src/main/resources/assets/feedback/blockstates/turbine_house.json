@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"feedback:block/turbine_house"},"facing=east":{"model":"feedback:block/turbine_house","y":90},"facing=south":{"model":"feedback:block/turbine_house","y":180},"facing=west":{"model":"feedback:block/turbine_house","y":270}}}
