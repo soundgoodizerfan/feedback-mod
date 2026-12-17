@@ -1,4 +1,4 @@
 {
   "all": ["strength>=fair", "toughness>=tough"],
-  "none": ["edible", "propellant", "corrosive", "fluid"]
+  "none": ["edible", "propellant", "corrosive", "fluid", "assembly"]
 }
