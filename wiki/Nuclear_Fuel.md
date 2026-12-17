@@ -49,7 +49,7 @@ A spent rod can be dissolved in a thermal vessel, and two acids give two product
 
 Plutonium Ingots are also the core of the [Fission Device](Fission_Device.md).
 
-A reactor that burns uranium rods can in this way feed itself with plutonium rods from its own spent fuel.
+An [Extraction Column](Extraction_Column.md) recovers more plutonium from each rod with hydrochloric acid. A reactor that burns uranium rods can feed itself with plutonium rods from its own spent fuel.
 
 ## Spent Fuel Rod
 

@@ -10,9 +10,9 @@ feedback:steam_turbine
 
 ## Using it
 
-Place it **touching a [Boiler](Boiler.md)** or a boiler at a high [scale](Boiler.md#scale), or feed it steam from a [Pipe](Pipe.md). It pulls steam in by itself. A shaft connects at either end of its axle.
+Place it **touching a [Boiler](Boiler.md)** or a wide [joined boiler](Boiler.md#joined-boilers), or feed it steam from a [Pipe](Pipe.md). It pulls steam in by itself. A shaft connects at either end of its axle.
 
-When it has steam it runs at a flat **240 RPM** with up to **64 Su** to give, drawing **100 mB of steam a tick**. That is ten boilers' output, or one boiler at scale 10. Its store is 1000 mB.
+When it has steam it runs at a flat **240 RPM** with up to **64 Su** to give, drawing **100 mB of steam a tick**. That is ten boiler blocks' output, or a joined boiler with 10 blocks in its bottom layer. Its store is 1000 mB.
 
 ### Steam heat sets the output
 

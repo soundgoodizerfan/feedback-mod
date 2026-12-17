@@ -20,7 +20,7 @@ A machine is *rated* for a band; feed it a higher band and it wears and warms, f
 | Block / item | What it does |
 | --- | --- |
 | **Sources** | |
-| [Galvanic Cell](Galvanic_Cell.md) | A small, steady supply of 1 A while its anode lasts: LV for a close pair of electrode metals, MV for a wide pair, one band more for a pack of cells. |
+| [Galvanic Cell](Galvanic_Cell.md) | A small, steady supply of 1 A while its anode lasts: LV for a close pair of electrode metals, MV for a wide pair, one band more for each factor of 4 in the summed gap of cells stacked in series. |
 | [Thermoelectric Generator](Thermoelectric_Generator.md) | A trickle of up to 2 A in the LV band from a temperature difference across two metal legs; the gap between the metals sets the voltage. |
 | [Electrostatic Generator](Electrostatic_Generator.md) | A one-second burst each time you turn it: 0.5 A in the HV band. |
 | [Dynamotor](Dynamotor.md) | Shaft in, electricity out, as a generator. The winding sets the band; coarse and fine windings make LV and MV at a steam engine's speed, dense and heavy-dense make UHV and EHV at a turbine's. |

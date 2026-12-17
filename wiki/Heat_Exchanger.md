@@ -44,6 +44,10 @@ It works with anything that has a temperature: [crucibles](Crucible.md), [furnac
 
 It works without power or a switch.
 
+### Joined exchangers
+
+Exchangers placed one after another along their axis act as one longer exchanger: the heat they carry is multiplied by the length of the run, so a run of four carries four times what one does.
+
 ## Uses
 
 - **Waste-heat boiler**: put a boiler on the far side of a hot crucible.

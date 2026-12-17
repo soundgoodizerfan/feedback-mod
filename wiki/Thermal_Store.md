@@ -45,6 +45,10 @@ Set it over a heat source, and set a Boiler on top of it. The store warms toward
 
 A coil can charge the store from spare electricity for a Boiler to draw down at night. See [Heat](Heat.md) for how heat moves between touching blocks.
 
+## Joined stores
+
+Thermal Stores that touch [join](Joined_Blocks.md) into one store with one temperature. The heat masses add, and any block that has a heat source under it charges the whole store. Heat leaks through the faces that touch nothing, so a compact cuboid keeps its heat better than a long row.
+
 ## Attunements
 
 **Spring** on the store core makes the wall hold more heat, **Snap** makes it give its heat up sooner, and **Cold** on the lagging sheds less of it. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

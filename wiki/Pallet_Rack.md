@@ -1,6 +1,6 @@
 # Pallet Rack
 
-A shelf unit of eight bays that holds the stock of a [Warehouse](Warehouse.md) aisle. It is built from a frame and shelves, and their materials set what it bears.
+A shelf block with one bay that holds stock for a [Warehouse](Warehouse.md) aisle. Racks that touch [join](Joined_Blocks.md) into one rack, which the [Warehouse Dock](Warehouse_Dock.md) treats as a single rack. It is built from a frame and shelves, and their materials set what it bears.
 
 ## Designing and building
 
@@ -28,7 +28,7 @@ The mass limit is multiplied by the bay strength.
 
 ## Using it
 
-A rack has two bays across, two up and two deep. The front and back faces each reach the four bays on that half: click the quarter of the face you mean.
+Each rack block has one bay, reached from any face.
 
 - **Right-click** a bay with an empty hand to read its fitting and contents.
 - **Right-click** an empty pallet bay with a fitting to install it.
@@ -96,7 +96,7 @@ Goods on the shelves change with time: hot cargo cools toward room temperature a
 
 ## Filter
 
-A filtered rack takes only goods recorded in one band of one property by the dock's [reader heads](Warehouse_Dock.md#reader-heads). The filter covers all eight bays.
+A filtered rack takes only goods recorded in one band of one property by the dock's [reader heads](Warehouse_Dock.md#reader-heads). The filter covers every bay of the joined rack.
 
 - **Use a reader module on the rack** to filter by the property it reads. Each use steps to the next band of that property. The module stays in your hand.
 - **Sneak and use a reader module** to clear the filter.

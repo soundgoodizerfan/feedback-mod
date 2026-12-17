@@ -26,6 +26,10 @@ Condensing gives heat back. Every mB of steam it condenses warms the condenser, 
 
 So **the heat has to be carried away.** Anything that takes heat out of a block works. A [Heat Exchanger](Heat_Exchanger.md) to something cold does, and so does a Heat Exchanger to the **boiler itself**, which hands the heat back to where it came from.
 
+## Joined condensers
+
+Condensers that touch [join](Joined_Blocks.md) into one condenser. The tanks and mass add, and the rate and the heat it sheds to the air grow with the faces that touch nothing, so a bigger condenser takes more exhaust in a tick. A condenser on top of a column's last tray is that column's top and does not join.
+
 ## Closing the loop
 
 Boiler → Steam Engine → Condenser → Pump → Boiler.
