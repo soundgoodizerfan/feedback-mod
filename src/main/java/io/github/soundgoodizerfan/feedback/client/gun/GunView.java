@@ -147,7 +147,22 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         return socket;
     }
 
+    /** The client's level, in a class of its own so that reading a view with no client (the dev audit) never loads the client's classes. */
+    private static final class Live {
+        static net.minecraft.world.level.Level level() {
+            return Minecraft.getInstance().level;
+        }
+    }
+
     static GunView of(ItemStack stack) {
+        return of(stack, Live.level(), null, ClientMaterials.get(), true);
+    }
+
+    /**
+     * The view of {@code stack} in {@code level} (null: no world, so a cold barrel and a battery with no clock). {@code temperature} overrides the
+     * barrel's heat in Tu when not null, and {@code materials} are the loaded materials, {@code textures} false skips the bark textures: the dev audit reads every gun without a world or a client.
+     */
+    static GunView of(ItemStack stack, net.minecraft.world.level.Level level, Float temperature, Map<ResourceLocation, Material> materials, boolean textures) {
         GearBuild design = ModularStacks.build(stack);
         GearData data = GearData.known();
         GearType type = design == null ? null : data.types().get(design.type());
@@ -159,13 +174,11 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
             return bare(stack, mag, rounds);
         Map<String, Surface> surfaces = new HashMap<>();
         Map<String, ResourceLocation> woods = new HashMap<>();
-        Map<ResourceLocation, Material> materials = ClientMaterials.get();
         // The sockets that take the bore's heat and glow with it: the type's own list.
         java.util.Set<String> hot = new java.util.HashSet<>();
         if (type.carried().has("hot"))
             type.carried().getAsJsonArray("hot").forEach(e -> hot.add(e.getAsString()));
-        var level = Minecraft.getInstance().level;
-        float tu = level == null ? 0f : GunCondition.temperature(stack, level).value();
+        float tu = temperature != null ? temperature : level == null ? 0f : GunCondition.temperature(stack, level).value();
         int glow = Incandescence.light(tu);
         // A part cut from a generic form (a grip) names no tree: it takes the species of the gun's planks (the stock).
         String species = design.fills().stream().map(GearBuild.Fill::form).filter(f -> f.endsWith("_planks")).findFirst().orElse(null);
@@ -175,7 +188,9 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
             Surface surface = Surface.of(material);
             surfaces.put(role, surface);
             if (surface == Surface.WOOD) {
-                ResourceLocation bark = GunWood.texture(material, species != null && !p.form().endsWith("_planks") ? species : p.form());
+                String cut = species != null && !p.form().endsWith("_planks") ? species : p.form();
+                // The audit has no texture manager: the species the bark is cut from stands in for it.
+                ResourceLocation bark = textures ? GunWood.texture(material, cut) : ResourceLocation.fromNamespaceAndPath("audit", cut);
                 if (bark != null)
                     woods.put(role, bark);
             }
