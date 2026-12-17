@@ -68,6 +68,8 @@ public class SteamEngineBlockEntity extends RotationNode implements io.github.so
     protected float exhaustDropTu() { return VesselTuning.STEAM_ENGINE_EXHAUST_DROP_TU; }
     protected Rpm workingRpm() { return VesselTuning.STEAM_ENGINE_RPM; }
     protected Su fullCapacity() { return VesselTuning.STEAM_ENGINE_CAPACITY_SU; }
+    /** Whether this machine can take work from steam at all (a rotor stage with no blades cannot). */
+    protected boolean runs() { return true; }
 
     @Override
     public java.util.List<HeatedTank> heatedTanks() {
@@ -152,7 +154,7 @@ public class SteamEngineBlockEntity extends RotationNode implements io.github.so
         var ambient = AmbientTable.at(level, worldPosition);
         tank.relax(ambient);
         exhaust.relax(ambient);
-        int nowBand = hasSteam() ? band() : 0;
+        int nowBand = hasSteam() && runs() ? band() : 0;
         if (nowBand > 0) {
             // The steam gives up a fixed drop of its temperature as work and leaves as cooler steam.
             // Whatever does not fit vents: lost water, not a stalled engine.

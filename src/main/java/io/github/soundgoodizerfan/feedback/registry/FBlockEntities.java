@@ -705,6 +705,9 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.derrick.DerrickCasingBlockEntity>> DERRICK_CASING =
             BLOCK_ENTITIES.register("derrick_casing", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.derrick.DerrickCasingBlockEntity::new, FBlocks.DERRICK_CASING.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.turbinestage.TurbineStageBlockEntity>> TURBINE_STAGE =
+            BLOCK_ENTITIES.register("turbine_stage", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.turbinestage.TurbineStageBlockEntity::new, FBlocks.TURBINE_STAGE.get()).build(null));
     /** Stateless stack parts: a block whose role, rule and faces are all its own block's (extraction stage, penstock, furnace courses). */
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlockEntity>> STACK_PART =
             BLOCK_ENTITIES.register("stack_part", () -> BlockEntityType.Builder

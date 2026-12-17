@@ -1444,6 +1444,9 @@ public class FBlocks {
                     .strength(3.0f)
                     .sound(SoundType.METAL)
                     .noOcclusion()));
+    /** One rotor stage of a multistage turbine: a steam engine on a shaft that works on cooler steam and takes the previous stage's exhaust. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.turbinestage.TurbineStageBlock> TURBINE_STAGE = BLOCKS.register("turbine_stage",
+            () -> new io.github.soundgoodizerfan.feedback.machine.turbinestage.TurbineStageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL).noOcclusion()));
     /** The bottom of a solvent-extraction column: spent rods and acid in, plutonium out. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlock> EXTRACTION_FEED = BLOCKS.register("extraction_feed",
             () -> new io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4.0f).sound(SoundType.METAL)));
