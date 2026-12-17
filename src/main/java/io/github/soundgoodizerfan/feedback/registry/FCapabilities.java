@@ -109,6 +109,8 @@ public class FCapabilities {
                 (engine, side) -> engine.getInput());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.STEAM_TURBINE.get(),
                 (turbine, side) -> turbine.getInput());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.TURBINE_STAGE.get(),
+                (stage, side) -> stage.getInput());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.EXTRACTION_FEED.get(), (feed, side) -> feed.acid());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.EXTRACTION_FEED.get(), (feed, side) -> feed.items());
         // Read-only, so Jade and any other reader can see a melt; filling and draining stay the mold's.

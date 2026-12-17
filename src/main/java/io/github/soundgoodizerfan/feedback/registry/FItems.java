@@ -418,6 +418,7 @@ public class FItems {
 
     public static final DeferredItem<BlockItem> STEAM_ENGINE = ITEMS.registerSimpleBlockItem(FBlocks.STEAM_ENGINE);
     public static final DeferredItem<BlockItem> STEAM_TURBINE = ITEMS.registerSimpleBlockItem(FBlocks.STEAM_TURBINE);
+    public static final DeferredItem<BlockItem> TURBINE_STAGE = ITEMS.registerSimpleBlockItem(FBlocks.TURBINE_STAGE);
     public static final DeferredItem<BlockItem> CONDENSER = ITEMS.registerSimpleBlockItem(FBlocks.CONDENSER);
     public static final DeferredItem<BlockItem> CRYSTAL_HOLDER = ITEMS.registerSimpleBlockItem(FBlocks.CRYSTAL_HOLDER);
     public static final DeferredItem<BlockItem> CRYSTAL_BANK = ITEMS.registerSimpleBlockItem(FBlocks.CRYSTAL_BANK);

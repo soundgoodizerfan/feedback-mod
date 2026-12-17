@@ -174,7 +174,7 @@ public class FCreativeTabs {
 
     /** Making motion and charge: muscle and water, steam and gas, electric; then storing and converting it. */
     private static final List<DeferredItem<?>> POWER = of(FModular.HAND_CRANK, FModular.WATER_WHEEL,
-            FItems.STEAM_ENGINE, FItems.STEAM_TURBINE, FItems.GAS_TURBINE, FModular.DYNAMOTOR,
+            FItems.STEAM_ENGINE, FItems.STEAM_TURBINE, FItems.TURBINE_STAGE, FItems.GAS_TURBINE, FModular.DYNAMOTOR,
             FModular.GALVANIC_CELL, FModular.THERMOELECTRIC_GENERATOR, FModular.THERMOCOUPLE_PROBE, FItems.ELECTROSTATIC_GENERATOR, FItems.RUB_GENERATOR, FModular.LEYDEN_JAR,
             FModular.BATTERY, FItems.CHARGER, FItems.ENERGY_FITTING, FItems.VIS_TAP, FItems.AMPERELLIA_COLLECTOR, FItems.AMPERELLIA, FItems.ROBOT_DOCK, FItems.ROBOT_MAST, FItems.LOUDSPEAKER, FItems.ROBOT_BOARD, FItems.ROBOT_ARM, FItems.ROBOT_BEACON, FItems.ROBOT_REEL, FItems.ROBOT_TETHER, FItems.CHARGING_GANTRY, FItems.RECTIFIER, FItems.CONVERTER,
             FItems.CONVERTER_TAP, FModular.ELECTROMAGNET, FModular.LAMP, FItems.ELECTROLYTIC_CELL, FItems.ELECTROLYSER);
