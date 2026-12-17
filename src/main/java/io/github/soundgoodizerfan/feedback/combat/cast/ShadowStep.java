@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -102,7 +103,7 @@ final class ShadowStep {
     public static void onAmbush(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
         var src = event.getSource();
         if (!(src.getEntity() instanceof ServerPlayer p) || src.getDirectEntity() != p || event.getNewDamage() <= 0f
-                || !Skills.unlocked(p, "ambush"))
+                || !Skills.unlocked(p, SkillKey.AMBUSH))
             return;
         Long until = AMBUSH.remove(p.getUUID());
         if (until == null || p.level().getGameTime() > until)

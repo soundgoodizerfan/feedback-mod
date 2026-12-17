@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import java.util.HashMap;
@@ -80,7 +81,7 @@ public final class GunFu {
 
     /** The barrel heat fraction the spread reads: a braced Braced Fire shooter keeps only a share of the bloom. */
     public static float bloomHeat(LivingEntity shooter, float heat) {
-        return shooter instanceof Player p && Skills.unlocked(p, "gun_fu_braced_fire") && braced(p)
+        return shooter instanceof Player p && Skills.unlocked(p, SkillKey.GUN_FU_BRACED_FIRE) && braced(p)
                 ? heat * GunFuTuning.BRACED_HEAT_KEEP : heat;
     }
 
@@ -100,7 +101,7 @@ public final class GunFu {
 
     /** Roll with the kick: a trained shooter gives with the recoil, so every shot kicks the view and strains the hand less and spreads less. */
     public static GunFigures rolled(LivingEntity shooter, GunFigures f) {
-        return shooter instanceof Player p && Skills.unlocked(p, "gun_fu_roll_with_kick")
+        return shooter instanceof Player p && Skills.unlocked(p, SkillKey.GUN_FU_ROLL_WITH_KICK)
                 ? f.withKick(GunFuTuning.ROLL_KICK_KEEP).withSpread(GunFuTuning.ROLL_SPREAD_KEEP) : f;
     }
 
@@ -110,12 +111,12 @@ public final class GunFu {
             return;
         var whip = GunBludgeon.whip(p);
         if (whip != null && whip.target().equals(living.getUUID()) && p.distanceTo(living) <= GunFuTuning.MUZZLE_RANGE
-                && Skills.unlocked(p, "gun_fu_muzzle_stagger") && Rearms.ready(p, "gun_fu_muzzle_stagger")) {
+                && Skills.unlocked(p, SkillKey.GUN_FU_MUZZLE_STAGGER) && Rearms.ready(p, "gun_fu_muzzle_stagger")) {
             CombatTicker.stagger(living, ParryTuning.staggerTicks(new Work(impulse * GunFuTuning.MUZZLE_JOULES_PER_IMPULSE),
                     ParryTuning.standInMass(living)), ParryTuning.STAGGER_SLOW);
             Rearms.spend(p, "gun_fu_muzzle_stagger");
         }
-        if (Skills.unlocked(p, "gun_fu_powder_burn") && p.distanceTo(living) <= GunFuTuning.MARK_RANGE) {
+        if (Skills.unlocked(p, SkillKey.GUN_FU_POWDER_BURN) && p.distanceTo(living) <= GunFuTuning.MARK_RANGE) {
             // Real burn: the muzzle flash sets the target alight (fire ticks, not a stored count), so water or fire resistance answers it.
             if (living.getRemainingFireTicks() < GunFuTuning.POWDER_BURN_TICKS)
                 living.setRemainingFireTicks(GunFuTuning.POWDER_BURN_TICKS);
@@ -131,7 +132,7 @@ public final class GunFu {
         DamageSource source = event.getSource();
         if (!(source.getEntity() instanceof ServerPlayer p) || source.getDirectEntity() != p
                 || !source.is(DamageTypes.PLAYER_ATTACK) || GunShots.inBullet() || event.getNewDamage() <= 0f
-                || !Skills.unlocked(p, "searing_strike"))
+                || !Skills.unlocked(p, SkillKey.SEARING_STRIKE))
             return;
         ItemStack held = p.getMainHandItem();
         if (held.isEmpty())
@@ -142,7 +143,7 @@ public final class GunFu {
         LivingEntity target = event.getEntity();
         target.invulnerableTime = 0; // the sear is its own blow
         if (HotContact.burn(target, tu)) {
-            if (Skills.unlocked(p, "scorch"))
+            if (Skills.unlocked(p, SkillKey.SCORCH))
                 target.setRemainingFireTicks(target.getRemainingFireTicks() * 2);
             io.github.soundgoodizerfan.feedback.combat.cast.Disorder.kindled(p, target);
             if (!(held.getItem() instanceof GunItem))
@@ -156,7 +157,7 @@ public final class GunFu {
     public static boolean hotClear(Player p) {
         ItemStack gun = p.getMainHandItem();
         Cartridge round = gun.get(FWeapons.CHAMBER.get());
-        if (round == null || !p.isCrouching() || !Skills.unlocked(p, "gun_fu_hot_clear"))
+        if (round == null || !p.isCrouching() || !Skills.unlocked(p, SkillKey.GUN_FU_HOT_CLEAR))
             return false;
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known();
         var load = round.load(materials);
@@ -173,7 +174,7 @@ public final class GunFu {
     public static void dodged(LivingEntity who, DamageSource source) {
         if (source.getEntity() != null)
             io.github.soundgoodizerfan.feedback.combat.skill.BowCraft.dodged(who);
-        if (!(who instanceof Player p) || source.getEntity() == null || !Skills.unlocked(p, "gun_fu_dodge_charge")
+        if (!(who instanceof Player p) || source.getEntity() == null || !Skills.unlocked(p, SkillKey.GUN_FU_DODGE_CHARGE)
                 || !Rearms.ready(p, "gun_fu_dodge_charge"))
             return;
         GunShots.clearCycle(p);

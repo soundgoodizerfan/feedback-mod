@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.hud;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
@@ -40,7 +41,7 @@ public final class DrawGlow {
     static void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || mc.isPaused() || mc.player.tickCount % 4 != 0
-                || !Skills.unlocked(mc.player, "read_the_draw"))
+                || !Skills.unlocked(mc.player, SkillKey.READ_THE_DRAW))
             return;
         for (LivingEntity e : mc.level.getEntitiesOfClass(LivingEntity.class, mc.player.getBoundingBox().inflate(RANGE),
                 e -> e != mc.player && e.isAlive() && aiming(e) && mc.player.hasLineOfSight(e)))

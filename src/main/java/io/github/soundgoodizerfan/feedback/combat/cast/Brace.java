@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -39,7 +40,7 @@ final class Brace {
             return;
         float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(foe) + BodyMass.worn(foe);
         // Plate up: worn armour toughness holds as well as its mass.
-        if (io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "plate_up"))
+        if (io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.PLATE_UP))
             mine += (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS) * PLATE_UP_MU_PER_TOUGHNESS;
         float held = event.getAmount() * Mth.clamp(mine / (mine + theirs), 0.3f, 0.8f);        event.setAmount(event.getAmount() - held);
         stagger(p, foe, new Work(held * ParryTuning.WORK_PER_DAMAGE));
@@ -55,7 +56,7 @@ final class Brace {
 
     /** Braced is crouching with the skill: the player's own stance, so there is no window or key. */
     private static boolean braced(ServerPlayer p) {
-        return p.isShiftKeyDown() && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "brace");
+        return p.isShiftKeyDown() && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.BRACE);
     }
 
     /** A braced fighter cannot be shoved. */

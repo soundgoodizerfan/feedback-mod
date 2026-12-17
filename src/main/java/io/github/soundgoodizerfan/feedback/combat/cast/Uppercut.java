@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
@@ -52,7 +53,7 @@ final class Uppercut {
             t.hurt(p.damageSources().playerAttack(p), dmg);
             t.setDeltaMovement(t.getDeltaMovement().x, FistTuning.LAUNCH, t.getDeltaMovement().z);
             t.hurtMarked = true;
-            if (crouched && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "rising_uppercut")) {
+            if (crouched && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.RISING_UPPERCUT)) {
                 p.setDeltaMovement(p.getDeltaMovement().x, FistTuning.LAUNCH, p.getDeltaMovement().z);
                 p.hurtMarked = true;
             }

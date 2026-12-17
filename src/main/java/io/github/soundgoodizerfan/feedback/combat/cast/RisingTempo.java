@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import java.util.HashMap;
@@ -30,7 +31,7 @@ final class RisingTempo {
     public static void onBlow(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p)
             return;
-        if (!io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, "rising_tempo")
+        if (!io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.RISING_TEMPO)
                 || io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.meleeOf(p).tempo() < io.github.soundgoodizerfan.feedback.combat.hit.ProfileTuning.TEMPO_MIN)
             return;
         // Innate: the first quick blow, bare-handed or with a quick weapon, starts the chain, so there is nothing to cast.

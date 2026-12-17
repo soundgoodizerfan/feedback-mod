@@ -55,7 +55,7 @@ public final class QuietHand {
             return 0f;
         if (HUSHED_BLOW.getOrDefault(player.getUUID(), -1L) == player.level().getGameTime())
             return 1f;
-        if (Skills.unlocked(player, "dull_edge")) {
+        if (Skills.unlocked(player, SkillKey.DULL_EDGE)) {
             var f = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(player.getMainHandItem());
             if (f != null && f.get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.HARDNESS) < DULL_HARDNESS)
                 return DULL_HUSH;
@@ -67,7 +67,7 @@ public final class QuietHand {
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void onBlow(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p
-                || !Skills.unlocked(p, "hush_the_kill"))
+                || !Skills.unlocked(p, SkillKey.HUSH_THE_KILL))
             return;
         var target = event.getEntity();
         if (event.getAmount() >= target.getHealth() && Weakness.unaware(target)

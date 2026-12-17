@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.cast.Disorder;
@@ -76,7 +77,7 @@ public final class FistStances {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
         var reach = p.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
-        boolean on = unarmed(p) && standing(p) && Skills.unlocked(p, "fist_jab");
+        boolean on = unarmed(p) && standing(p) && Skills.unlocked(p, SkillKey.FIST_JAB);
         if (on && !reach.hasModifier(JAB_REACH))
             reach.addTransientModifier(new AttributeModifier(JAB_REACH, FistTuning.JAB_REACH, AttributeModifier.Operation.ADD_VALUE));
         else if (!on && reach.hasModifier(JAB_REACH))
@@ -111,10 +112,10 @@ public final class FistStances {
         if (plate.containsKey("bleed_damage")) {
             float seconds = plate.getOrDefault("bleed_seconds", 5f), bleed = plate.get("bleed_damage");
             // Opening cut: claws on an unaware or back-turned creature open a bleed twice as deep.
-            if (Skills.unlocked(p, "opening_cut") && (Weakness.unaware(target) || Weakness.backTurned(p, target)))
+            if (Skills.unlocked(p, SkillKey.OPENING_CUT) && (Weakness.unaware(target) || Weakness.backTurned(p, target)))
                 bleed *= FistTuning.OPENING_CUT;
             // Gouge: a claw hit on a creature already bleeding stacks the bleed, and bleeding is a kind of disorder.
-            if (Skills.unlocked(p, "gouge") && Billhook.stack(target, FistTuning.GOUGE_STACKS, seconds)) {
+            if (Skills.unlocked(p, SkillKey.GOUGE) && Billhook.stack(target, FistTuning.GOUGE_STACKS, seconds)) {
                 Disorder.note(p, target, Disorder.Kind.BLEEDING);
                 // The claw runs a half dose of the pack's potion into the stacked wound.
                 io.github.soundgoodizerfan.feedback.combat.cast.Vials.dose(p, target,
@@ -123,7 +124,7 @@ public final class FistStances {
             else
                 Billhook.open(target, p, seconds, bleed);
             // Tear straps: the claws rake the target's armour, and wear on their own points.
-            if (Skills.unlocked(p, "tear_straps")) {
+            if (Skills.unlocked(p, SkillKey.TEAR_STRAPS)) {
                 Disorder.wearArmour(target, ModularTuning.IRON_CLASS_HARDNESS * FistTuning.TEAR_HARDNESS_SHARE);
                 if (glove.isDamageableItem() && glove.getDamageValue() < glove.getMaxDamage() - 1)
                     glove.setDamageValue(glove.getDamageValue() + 1);
@@ -132,13 +133,13 @@ public final class FistStances {
         long now = p.level().getGameTime();
         String move = null;
         Vec3 v = p.getDeltaMovement();
-        if (p.isSprinting() && p.onGround() && Skills.unlocked(p, "fist_lunge"))
+        if (p.isSprinting() && p.onGround() && Skills.unlocked(p, SkillKey.FIST_LUNGE))
             move = "lunge";
-        else if (!p.onGround() && v.y < -FistTuning.AIR_SPEED && Skills.unlocked(p, "fist_chop"))
+        else if (!p.onGround() && v.y < -FistTuning.AIR_SPEED && Skills.unlocked(p, SkillKey.FIST_CHOP))
             move = "chop";
-        else if (standing(p) && Skills.unlocked(p, "fist_sweep"))
+        else if (standing(p) && Skills.unlocked(p, SkillKey.FIST_SWEEP))
             move = "sweep";
-        else if (standing(p) && Skills.unlocked(p, "fist_jab"))
+        else if (standing(p) && Skills.unlocked(p, SkillKey.FIST_JAB))
             move = "jab";
         if (move == null)
             return;

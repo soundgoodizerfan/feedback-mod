@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
@@ -32,7 +33,7 @@ final class Reckoning {
 
     /** A parry landed on {@code p} for {@code amount}: it is the blow Reckoning will send back. */
     static void bank(ServerPlayer p, float amount) {
-        if (!Skills.unlocked(p, "reckoning"))
+        if (!Skills.unlocked(p, SkillKey.RECKONING))
             return;
         long now = p.level().getGameTime();
         float[] bank = BANK.computeIfAbsent(p.getUUID(), k -> new float[]{0, now});

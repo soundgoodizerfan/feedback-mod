@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 
@@ -25,7 +26,7 @@ final class FollowThrough {
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         if (event.getSource().getEntity() instanceof ServerPlayer p && event.getSource().getDirectEntity() == p
-                && Skills.unlocked(p, "follow_through")) {
+                && Skills.unlocked(p, SkillKey.FOLLOW_THROUGH)) {
             // A tick later, so the blow that killed does not reset the swing again after this.
             Casts.later(p, 1, () -> {
                 p.attackStrengthTicker = (int) Math.ceil(p.getCurrentItemAttackStrengthDelay());

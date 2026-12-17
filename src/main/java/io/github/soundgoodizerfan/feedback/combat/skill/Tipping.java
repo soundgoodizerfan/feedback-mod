@@ -41,7 +41,7 @@ public final class Tipping {
     @SubscribeEvent
     public static void onBlow(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p
-                || !event.getSource().is(DamageTypes.PLAYER_ATTACK) || !Skills.unlocked(p, "tipping_point"))
+                || !event.getSource().is(DamageTypes.PLAYER_ATTACK) || !Skills.unlocked(p, SkillKey.TIPPING_POINT))
             return;
         LivingEntity t = event.getEntity();
         double reach = p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE);
