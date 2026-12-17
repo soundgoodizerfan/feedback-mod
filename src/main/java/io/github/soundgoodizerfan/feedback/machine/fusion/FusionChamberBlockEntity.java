@@ -167,7 +167,7 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
         int whole = (int) owedHelium;
         if (whole > 0) {
             owedHelium -= whole;
-            ash.fill(new FluidStack(FFluids.HELIUM.get(), whole), IFluidHandler.FluidAction.EXECUTE);
+            ash.fill(new FluidStack(FFluids.source("helium").get(), whole), IFluidHandler.FluidAction.EXECUTE);
         }
         setChanged();
     }

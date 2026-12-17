@@ -50,7 +50,7 @@ public class CrudePoolBlock extends Block implements Vapour.BurnsOut {
     }
 
     private void register(ServerLevel level, BlockPos pos) {
-        FluidStack crude = CrudeGrade.stamp(new FluidStack(FFluids.CRUDE_OIL.get(), 1000), CrudeGrade.DEFAULT);
+        FluidStack crude = CrudeGrade.stamp(new FluidStack(FFluids.source("crude_oil").get(), 1000), CrudeGrade.DEFAULT);
         Vapour.source(level, pos, Vapour.potency(crude), REFRESH_TICKS * 3, Vapour.burnTicks(crude), true);
     }
 

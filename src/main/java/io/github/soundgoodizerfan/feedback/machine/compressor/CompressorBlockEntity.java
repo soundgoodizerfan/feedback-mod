@@ -77,7 +77,7 @@ public class CompressorBlockEntity extends RotationNode implements Fittable, io.
 
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
-            return new FluidStack(FFluids.AIR.get(), maxDrain);
+            return new FluidStack(FFluids.source("air").get(), maxDrain);
         }
     };
 
@@ -146,7 +146,7 @@ public class CompressorBlockEntity extends RotationNode implements Fittable, io.
             int thin = Math.round(amount * AirDensityTable.at(level));
             if (thin <= 0)
                 return;
-            offered = new FluidStack(FFluids.AIR.get(), thin);
+            offered = new FluidStack(FFluids.source("air").get(), thin);
             fromAir = true;
         } else if (back == null || offered.isEmpty() || !io.github.soundgoodizerfan.feedback.core.fluid.Fluids.isGas(offered))
             return;

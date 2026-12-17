@@ -57,7 +57,7 @@ public class GasCentrifugeBlockEntity extends RotationNode implements io.github.
     private int enriched;
     private int depleted;
     private float progress;
-    private final FluidTank acid = new FluidTank(MachineTuning.CENTRIFUGE_HF_TANK_MB, s -> s.getFluid() == FFluids.HYDROFLUORIC_ACID.get()) {
+    private final FluidTank acid = new FluidTank(MachineTuning.CENTRIFUGE_HF_TANK_MB, s -> s.getFluid() == FFluids.source("hydrofluoric_acid").get()) {
         @Override
         protected void onContentsChanged() {
             setChanged();

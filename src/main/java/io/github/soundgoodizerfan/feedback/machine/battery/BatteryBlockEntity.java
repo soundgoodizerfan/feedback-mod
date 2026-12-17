@@ -486,7 +486,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
             IFluidHandler holder = level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition.relative(d), d.getOpposite());
             if (holder == null)
                 continue;
-            int took = holder.fill(new FluidStack(FFluids.HYDROGEN.get(), (int) gas), IFluidHandler.FluidAction.EXECUTE);
+            int took = holder.fill(new FluidStack(FFluids.source("hydrogen").get(), (int) gas), IFluidHandler.FluidAction.EXECUTE);
             gas -= took;
         }
         gas = Math.max(0f, gas * (1f - ElectricMachineTuning.BATTERY_GAS_LEAK_PER_SECOND));
@@ -500,7 +500,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
 
     /** What the tank shows: the electrolyte the cells hold, sulfuric acid while dry. */
     private Fluid electrolyteFluid() {
-        return electrolyte == null ? FFluids.SULFURIC_ACID.get() : net.minecraft.core.registries.BuiltInRegistries.FLUID.get(electrolyte);
+        return electrolyte == null ? FFluids.source("sulfuric_acid").get() : net.minecraft.core.registries.BuiltInRegistries.FLUID.get(electrolyte);
     }
 
     /**

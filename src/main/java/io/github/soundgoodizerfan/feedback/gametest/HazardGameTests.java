@@ -114,7 +114,7 @@ public class HazardGameTests {
         BlockPos at = new BlockPos(1, 2, 1);
         helper.setBlock(at, FBlocks.BOILER.get());
         BoilerBlockEntity boiler = (BoilerBlockEntity) helper.getBlockEntity(at);
-        boiler.getSteamTank().fill(new FluidStack(FFluids.STEAM.get(), VesselTuning.BOILER_STEAM_TANK_MB),
+        boiler.getSteamTank().fill(new FluidStack(FFluids.source("steam").get(), VesselTuning.BOILER_STEAM_TANK_MB),
                 IFluidHandler.FluidAction.EXECUTE);
 
         boiler.setTemperature(MachineTuning.BOILER_WORKING_TU);

@@ -26,7 +26,7 @@ public class NitrogenSeepBlock extends SeepBlock {
 
     @Override
     protected FluidStack scoop() {
-        return new FluidStack(FFluids.NITROGEN.get(), 250);
+        return new FluidStack(FFluids.source("nitrogen").get(), 250);
     }
 
     @Override

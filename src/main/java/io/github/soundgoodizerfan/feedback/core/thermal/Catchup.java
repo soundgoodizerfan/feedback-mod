@@ -63,6 +63,13 @@ public final class Catchup {
         return gap >= ThermalTuning.CATCHUP_MIN_TICKS ? gap : 0L;
     }
 
+    /** The first call after a load: bring {@code body} up to date across the ticks it was away, fired by what stood beside it, then the room. */
+    public static void resume(Catchup offline, ThermalBody body, Level level, net.minecraft.core.BlockPos pos) {
+        long away = offline.take(level);
+        if (away > 0L && !level.isClientSide)
+            settle(body, HeatSource.spanAt(level, pos, away), AmbientTable.at(level, pos), away);
+    }
+
     /**
      * Advance {@code body} across {@code gap} ticks: towards {@code fire} while it burned, then
      * towards the room for the rest.

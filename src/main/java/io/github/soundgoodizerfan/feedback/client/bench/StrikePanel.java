@@ -363,13 +363,11 @@ final class StrikePanel implements WorkPanel {
     // --- drawing ------------------------------------------------------------------------------------
 
     /** A glow from dull red through orange to yellow-white, by where the stock is against its window. */
+    /** The glow of the piece at {@code temperature}: the one ramp ({@link io.github.soundgoodizerfan.feedback.client.bench.BenchFire#colour}); a cold-worked metal gives a dim steady one. */
     private int glow(float temperature) {
-        float from = Math.max(300f, material.minTemperature().value() - 150f), to = Math.min(1500f, material.minTemperature().value() + 500f);
-        float t = Mth.clamp((temperature - from) / Math.max(1f, to - from), 0f, 1f);
         if (!WorkSession.hot(material))
-            t = 0.12f;
-        int r = 0x40 + (int) (0xBF * t), gr = (int) (0x90 * t * t), b = (int) (0x50 * t * t * t);
-        return r << 16 | gr << 8 | b;
+            return 0x4C0000;
+        return io.github.soundgoodizerfan.feedback.client.bench.BenchFire.colour(temperature);
     }
 
     @Override

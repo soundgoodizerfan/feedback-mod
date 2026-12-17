@@ -35,7 +35,7 @@ public class SkilletRenderer implements BlockEntityRenderer<SkilletBlockEntity> 
     private static final ResourceLocation BODY = ResourceLocation.parse("feedback:block/skillet_body");
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("block/white_concrete");
     private static final int RAW = 0xE08A8A, COOKED = 0x9A5B2E, BURNT = 0x14100C;
-    private static final int GLOW = 0xFF5A1A, HANDLE = 0x4A3524;
+    private static final int HANDLE = 0x4A3524;
     private static final float FLIP_TICKS = 6f;
     private static final float FLOOR = 3f / 16f + 0.002f;
     /** Pan heat (Tu) at which the face is fully glowing; below the room it does not glow at all. */
@@ -58,7 +58,9 @@ public class SkilletRenderer implements BlockEntityRenderer<SkilletBlockEntity> 
         TextureAtlasSprite body = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(BODY);
         VertexConsumer quads = buffers.getBuffer(RenderType.translucent());
         int metal = pan.shownMaterial() == null ? 0x707070 : MaterialColors.of(pan.shownMaterial());
-        int rim = lerp(metal, GLOW, heat * 0.85f);
+        // The one glow ramp (BenchFire.colour, from Incandescence) at the pan's own heat.
+        int glow = io.github.soundgoodizerfan.feedback.client.bench.BenchFire.colour(pan.shownPan());
+        int rim = lerp(metal, glow, heat * 0.85f);
         long now = pan.getLevel() == null ? 0L : pan.getLevel().getGameTime();
 
         pose.pushPose();
@@ -74,7 +76,7 @@ public class SkilletRenderer implements BlockEntityRenderer<SkilletBlockEntity> 
         box(quads, m, body, 14f / 16f, 3f / 16f, 2f / 16f, 15f / 16f, 3.8f / 16f, 14f / 16f, rim, light);
         box(quads, m, sprite, 15f / 16f, 1.6f / 16f, 7.3f / 16f, 23f / 16f, 2.6f / 16f, 8.7f / 16f, HANDLE, light);
         if (heat > 0f)
-            quad(quads, m, sprite, 2f / 16f, 2f / 16f, 14f / 16f, 14f / 16f, FLOOR, GLOW, 0.75f * heat, light);
+            quad(quads, m, sprite, 2f / 16f, 2f / 16f, 14f / 16f, 14f / 16f, FLOOR, glow, 0.75f * heat, light);
         for (int i = 0; i < SkilletBlockEntity.SLOTS; i++) {
             if (pan.shownItem(i) == null)
                 continue;
