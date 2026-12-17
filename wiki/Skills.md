@@ -77,7 +77,7 @@ Anchor covers parries, bracing, taking blows without moving and answering them. 
 | Crank beat | 30 | Plant feet | Each click on a hand crank whose network carries a load keeps it turning 8 ticks longer, so a slow cadence holds the beat. Cranking a loaded crank pays a small trickle of Anchor points. |
 | Bench stance | 30 | Plant feet | Lift the soldering iron crouched and the tip may stray 0.2 of a pad pitch further before a joint bridges. |
 | Advance | 70 | Shield wall | Cast: for three seconds walk forward behind a held guard; everything in front is shoved back by the ratio of your mass to its, and the lighter ones are staggered. Needs a shield-type item. Costs 25 stamina. |
-| Reckoning | 70 | Riposte | Cast: the energy of the last blow you parried, within 5 seconds, goes back through your weapon as one strike at what you face, staggering it by twice that. It is scaled by that blow only: the harder it hit you, the harder it lands. Rearms when you stagger something. Costs 30 stamina. *(once used, rearms on staggering something.)* |
+| Reckoning | 70 | Riposte | Cast: the energy of the last blow you parried, within 5 seconds, goes back through your weapon as one strike at what you face, staggering it by twice that. It is scaled by that blow only: the harder it hit you, the harder it lands. Rearms when you stagger something. The stored blow is lost on death or logging out. Costs 30 stamina. *(once used, rearms on staggering something.)* |
 | Reprisal | 70 | Riposte | Cast: for five seconds every parry you land is answered at once with a blow at whoever struck. Costs 25 stamina. *(once used, rearms on a timer.)* |
 
 ### Veil
