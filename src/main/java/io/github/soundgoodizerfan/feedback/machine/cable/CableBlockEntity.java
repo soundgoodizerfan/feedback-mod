@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.cable;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricTuning;
@@ -121,7 +123,7 @@ public class CableBlockEntity extends ElectricNode implements ThermalBody {
         // A file that lacks the figure is unfinished (the completeness checker lists it): such a material is a wire
         // that carries nothing, which shows on the first current.
         float area = gauge().area();
-        baseRating = material.ampacity().orElse(0f) * ElectricMachineTuning.WIRE_AMPS_PER_AMPACITY * area;
+        baseRating = material.get(MaterialFacets.AMPACITY).orElse(0f) * ElectricMachineTuning.WIRE_AMPS_PER_AMPACITY * area;
         float length = gauge().length();
         baseDrop = material.electrical().drop().orElse(0f) * ElectricMachineTuning.CABLE_LOSS_EU_PER_DROP * length / area;
         quenchDrop = material.electrical().quenchDrop().map(d -> d * ElectricMachineTuning.CABLE_LOSS_EU_PER_DROP * length / area).orElse(-1f);

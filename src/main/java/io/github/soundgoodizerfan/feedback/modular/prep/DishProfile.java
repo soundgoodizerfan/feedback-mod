@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.prep;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -115,7 +117,7 @@ public final class DishProfile {
             if (DishBake.shell(type, socket.getKey(), p, data))
                 continue; // a shaped container is no food
             Material m = MaterialTable.get().materials().get(p.material());
-            if (m == null || m.food().isEmpty())
+            if (m == null || m.get(MaterialFacets.FOOD).isEmpty())
                 continue;
             total++;
             var kind = m.kind().orElse(null);

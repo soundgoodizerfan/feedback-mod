@@ -144,7 +144,7 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
         List<ThermalProcess> out = new ArrayList<>();
         var materials = MaterialTable.get().materials();
         materials.forEach((id, material) -> {
-            var best = material.bears().entrySet().stream().max(java.util.Map.Entry.comparingByValue());
+            var best = material.get(MaterialFacets.BEARS).entrySet().stream().max(java.util.Map.Entry.comparingByValue());
             if (best.isEmpty() || material.traits().contains(Material.Trait.REFRACTORY))
                 return;
             // A native-metal ore (it bears itself) keeps its authored melts for the raw rock; only the ladder's forms are derived.
@@ -171,7 +171,7 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
             });
             Tu melt = material.thermal().meltingPoint().orElse(metal.thermal().meltingPoint().get());
             // A bearer whose second-largest metal is iron (chalcopyrite's iron) sheds it as iron slag, not as its own tailings.
-            boolean ironSecond = material.bears().entrySet().stream().filter(e -> !e.getKey().equals(metalId))
+            boolean ironSecond = material.get(MaterialFacets.BEARS).entrySet().stream().filter(e -> !e.getKey().equals(metalId))
                     .max(java.util.Map.Entry.comparingByValue()).map(e -> e.getKey().getPath().equals("iron")).orElse(false);
             rungs.forEach((recovery, forms) -> out.add(new ThermalProcess(List.of(
                     new MaterialIngredient(Optional.empty(), Optional.empty(), Optional.empty(), Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY,
@@ -219,7 +219,7 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
             }).forEach(forms::add);
             for (String form : forms) {
                 var item = material.items(id).get(form);
-                if (item == null && !(form.equals("crystal") && material.accepts().containsKey(form))
+                if (item == null && !(form.equals("crystal") && material.get(MaterialFacets.ACCEPTS).containsKey(form))
                         || item != null && authored.takesAlone(new ItemStack(item)))
                     continue;
                 // By material and form, not by our item: another mod's ingot tagged c:ingots/<material> melts as ours does.

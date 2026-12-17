@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.schema;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.List;
 import java.util.Map;
 
@@ -62,7 +64,7 @@ final class GearCurio {
                 Made lens = named(placed, table, "spectacle_lens");
                 if (lens == null)
                     return false;
-                float index = lens.material().refractiveIndex().orElse(1.5f);
+                float index = lens.material().get(MaterialFacets.REFRACTIVE_INDEX).orElse(1.5f);
                 float bend = Math.max(0f, Math.min(1f, (index - 1f) / (CurioTuning.SPECTACLE_FULL_INDEX - 1f)));
                 f.put("magnification", 1f + CurioTuning.SPECTACLE_ZOOM * lens.share("focal") * bend * main.param("zoom", 1f) * worn);
                 f.put("glare_cut", CurioTuning.SPECTACLE_GLARE * lens.share("tint"));

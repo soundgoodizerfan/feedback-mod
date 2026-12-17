@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.data;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -184,7 +186,7 @@ public final class FormData {
             Material material = FormItems.materials().get(id);
             var raw = java.util.stream.Stream.of("gem", "raw", "lump").map(f -> material.item(id, f))
                     .flatMap(Optional::stream).findFirst();
-            var metalId = material.bears().entrySet().stream()
+            var metalId = material.get(MaterialFacets.BEARS).entrySet().stream()
                     .max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(id);
             // A refractory ore's metal comes only from its reducing rows, so its loose rock gives no nugget of it.
             var nugget = material.traits().contains(Material.Trait.REFRACTORY) ? Optional.<net.minecraft.world.item.Item>empty()
@@ -287,7 +289,7 @@ public final class FormData {
             });
             // A block of foodstuff is cut with a hoe, as vanilla's soft organic blocks are; the rest are stone and metal.
             FormItems.all().stream().filter(g -> g.block() != null).forEach(g -> {
-                boolean food = FormItems.materials().get(g.material()).food().isPresent();
+                boolean food = FormItems.materials().get(g.material()).get(MaterialFacets.FOOD).isPresent();
                 put(tag(food ? BlockTags.MINEABLE_WITH_HOE : BlockTags.MINEABLE_WITH_PICKAXE), net.minecraft.core.registries.BuiltInRegistries.BLOCK, g.block().get());
             });
             FormItems.all().stream().filter(g -> g.block() != null && g.form().equals("machine_casing")).forEach(g -> put(

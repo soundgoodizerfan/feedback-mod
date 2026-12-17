@@ -76,9 +76,9 @@ public final class VanillaFallback {
             if (stack.is(IRON_BEARERS))
                 return true;
             var ore = Material.find(materials, stack);
-            if (ore.isEmpty() || ore.get().material().bears().isEmpty())
+            if (ore.isEmpty() || ore.get().material().get(MaterialFacets.BEARS).isEmpty())
                 continue;
-            var bears = ore.get().material().bears().entrySet().stream().max(java.util.Map.Entry.comparingByValue()).get().getKey();
+            var bears = ore.get().material().get(MaterialFacets.BEARS).entrySet().stream().max(java.util.Map.Entry.comparingByValue()).get().getKey();
             if (made.isEmpty() || !made.get().id().equals(bears) && !ore.get().id().equals(bears))
                 return true;
         }

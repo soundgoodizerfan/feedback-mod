@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bench;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -787,7 +789,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (card == null)
             return true;
         Optional<Material.Located> what = Material.find(materials, stack);
-        return what.isEmpty() || what.get().material().food().isEmpty() || what.get().material().kind().map(card::takes).orElse(true);
+        return what.isEmpty() || what.get().material().get(MaterialFacets.FOOD).isEmpty() || what.get().material().kind().map(card::takes).orElse(true);
     }
 
     public List<ResourceLocation> dishTypes(Level level) {

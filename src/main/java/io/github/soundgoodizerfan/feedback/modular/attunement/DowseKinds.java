@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
@@ -124,7 +126,7 @@ public final class DowseKinds {
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.bearing(player, false, 0, 0, Component.translatable("feedback.dowse.dead"), NEEDLE_TICKS);
                 return true;
             }
-            BlockPos near = nearest(player.level(), player.blockPosition(), property, RANGE + REACH_PER_LEVEL * a.material().perks().getOrDefault(Material.Perk.DOWSE_REACH, 0));
+            BlockPos near = nearest(player.level(), player.blockPosition(), property, RANGE + REACH_PER_LEVEL * a.material().get(MaterialFacets.PERKS).getOrDefault(Material.Perk.DOWSE_REACH, 0));
             if (near == null) {
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.bearing(player, false, 0, 0, Component.translatable("feedback.dowse.none"), NEEDLE_TICKS);
                 return true;

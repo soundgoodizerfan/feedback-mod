@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
@@ -160,7 +162,7 @@ public final class ModularConvert {
         Map<ResourceLocation, GearType> types = data.types();
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
         // A relic is a specific named thing: its authored build, exactly, never a roll of its family's shapes (a relic with no build keeps the canonical shape).
-        if (located.material().relic().isPresent()) {
+        if (located.material().get(MaterialFacets.RELIC).isPresent()) {
             Optional<GearBuild> authored = RelicBuilds.forItem(located, data, materials);
             if (authored.isPresent()) {
                 GearBuild made = authored.get();
@@ -171,7 +173,7 @@ public final class ModularConvert {
                     made = made.with(madeType.primary(), List.of(made.fill(madeType.primary()).withState("worn", Math.min(0.99f, wear))));
                 return finish(vanilla, made, madeType, made.type(), materials, wear);
             }
-            if (located.material().relic().flatMap(Material.Relic::build).isPresent())
+            if (located.material().get(MaterialFacets.RELIC).flatMap(Material.Relic::build).isPresent())
                 return vanilla;
             roll = false;
         }
@@ -216,7 +218,7 @@ public final class ModularConvert {
                     : defaults.has(role) ? defaults.get(role).getAsString() : null;
             // A default keyed "<vanilla form>:<socket>" beats the socket's own.
             ResourceLocation material = studs ? located.id()
-                    : primary ? (set ? located.material().setIn().orElse(ModularTuning.CRYSTAL_BODY) : located.id()) : own == null ? null : ResourceLocation.parse(own);
+                    : primary ? (set ? located.material().get(MaterialFacets.SET_IN).orElse(ModularTuning.CRYSTAL_BODY) : located.id()) : own == null ? null : ResourceLocation.parse(own);
             // A variant named for the vanilla form (a trident, a mace) is the shape that form was; else the standard.
             List<PartBenchShaping.Option> all = ToolDesigns.shapes(r, types);
             final String face = primary ? hit.face() : null;
@@ -226,7 +228,7 @@ public final class ModularConvert {
             // A role that follows the vanilla material is rolled like the primary one, and falls back to its own default if the stock does not take it.
             boolean same = SAME.equals(material);
             if (same)
-                material = set ? located.material().setIn().orElse(ModularTuning.CRYSTAL_BODY) : located.id();
+                material = set ? located.material().get(MaterialFacets.SET_IN).orElse(ModularTuning.CRYSTAL_BODY) : located.id();
             Material m = material == null ? null : materials.get(material);
             if (m == null) {
                 if (r.optional())

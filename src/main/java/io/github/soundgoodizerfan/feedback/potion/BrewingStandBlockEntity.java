@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.potion;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.ArrayList;
@@ -152,7 +154,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
 
     /** What a stack does on the map: its material's {@code potion} block, found by the material system and never by item. Read client side too, for the screen's preview. */
     public static java.util.Optional<Material.Potion> potionOf(net.minecraft.world.level.Level level, ItemStack stack) {
-        return Material.find(ClientMaterials.on(level), stack).flatMap(l -> l.material().potion());
+        return Material.find(ClientMaterials.on(level), stack).flatMap(l -> l.material().get(MaterialFacets.POTION));
     }
 
     /** How rotten a stack is; a thing that is not perishable food is not. */

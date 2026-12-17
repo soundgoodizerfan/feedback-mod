@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -103,7 +105,7 @@ public class ReloadingPressBlockEntity extends BlockEntity implements Container,
             // An explosive filler is a propellant that carries its own oxidizer: it goes up where the round stops.
             case PAYLOAD -> blob(material, found.get().form()) || rope(material, found.get().form()) || loose && (material.traits().contains(Material.Trait.LUMINOUS)
                     || material.traits().contains(Material.Trait.FLAMMABLE) || material.propellant().isPresent()
-                    || material.perks().keySet().stream().anyMatch(PAYLOAD_PERKS::contains));
+                    || material.get(MaterialFacets.PERKS).keySet().stream().anyMatch(PAYLOAD_PERKS::contains));
             default -> false;
         };
     }

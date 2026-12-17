@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.prep;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -78,7 +80,7 @@ public record DishCard(ResourceLocation type, List<Slot> slots, Map<String, Floa
                 if (DishBake.shell(type, socket.getKey(), p, data))
                     continue;
                 Material m = MaterialTable.get().materials().get(p.material());
-                if (m != null && !m.food().isEmpty() && m.kind().isPresent())
+                if (m != null && !m.get(MaterialFacets.FOOD).isEmpty() && m.kind().isPresent())
                     slots.add(new Slot(socket.getKey(), m.kind().get()));
             }
         if (slots.isEmpty())

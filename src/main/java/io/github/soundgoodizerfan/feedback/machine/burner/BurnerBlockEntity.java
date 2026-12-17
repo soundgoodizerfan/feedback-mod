@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.burner;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
@@ -82,7 +84,7 @@ public class BurnerBlockEntity extends BlockEntity implements HeatSource, io.git
         if (fuel.isEmpty())
             return null;
         Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(fuel.getFluid().getFluid());
-        return m == null ? null : m.combustion().filter(c -> c.flameTemperature().isPresent()).orElse(null);
+        return m == null ? null : m.get(MaterialFacets.COMBUSTION).filter(c -> c.flameTemperature().isPresent()).orElse(null);
     }
 
     @Override

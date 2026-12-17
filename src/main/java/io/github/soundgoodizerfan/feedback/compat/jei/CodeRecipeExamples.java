@@ -3,6 +3,8 @@
 
 package io.github.soundgoodizerfan.feedback.compat.jei;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -267,7 +269,7 @@ final class CodeRecipeExamples {
         // Torch: anything that burns (a material with a flame and a burn time, no chamber) over a stick.
         List<ItemStack> fuels = new ArrayList<>();
         materials.forEach((id, m) -> {
-            if (m.combustion().filter(c -> c.chamber().isEmpty() && c.flameTemperature().isPresent() && c.burnTicks().isPresent()).isEmpty())
+            if (m.get(MaterialFacets.COMBUSTION).filter(c -> c.chamber().isEmpty() && c.flameTemperature().isPresent() && c.burnTicks().isPresent()).isEmpty())
                 return;
             for (ResourceLocation item : m.forms().values()) {
                 ItemStack s = new ItemStack(BuiltInRegistries.ITEM.get(item));

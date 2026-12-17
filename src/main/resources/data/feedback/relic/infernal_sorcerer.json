@@ -8,33 +8,55 @@
   "relic": {
     "form": "chestplate_plate",
     "build": {
-      "type": "chestplate",
+      "type": "feedback:chestplate",
       "sockets": {
-        "plate": {
-          "variant": "robe",
-          "axes": {
-            "width": 44,
-            "torso_length": 62
-          },
-          "form": "string"
-        },
-        "underlayer": {
-          "part": "armour_lining",
-          "material": "leather",
-          "dye": "#792426",
-          "axes": {
-            "thickness": 3
+        "plate": [
+          {
+            "form": "string",
+            "axes": {
+              "width": 44.0,
+              "torso_length": 62.0
+            },
+            "part": "feedback:chestplate_plate",
+            "variant": "robe",
+            "materials": {
+              "main": "feedback:infernal_sorcerer"
+            }
           }
-        },
-        "accent": {
-          "part": "armour_trim",
-          "variant": "coast",
-          "material": "brass"
-        },
-        "pauldron": {
-          "part": "pauldron",
-          "material": "bronze"
-        }
+        ],
+        "underlayer": [
+          {
+            "dye": 7939110,
+            "form": "strip",
+            "axes": {
+              "thickness": 3.0
+            },
+            "part": "feedback:armour_lining",
+            "materials": {
+              "main": "feedback:leather"
+            }
+          }
+        ],
+        "pauldron": [
+          {
+            "form": "fine_wire",
+            "count": 2,
+            "part": "feedback:pauldron",
+            "materials": {
+              "main": "feedback:bronze"
+            }
+          }
+        ],
+        "accent": [
+          {
+            "form": "fine_wire",
+            "part": "feedback:armour_trim",
+            "variant": "coast",
+            "materials": {
+              "main": "feedback:brass"
+            }
+          }
+        ]
       }
     }
   },
@@ -81,7 +103,15 @@
     "insulation": "lv"
   },
   "corrosion_resistance": 0.9,
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 60},
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": 0,
+    "fulgur": 0,
+    "anima": 0,
+    "moros": 60
+  },
   "perks": {
     "mana_well": 4,
     "spell_force": 5,

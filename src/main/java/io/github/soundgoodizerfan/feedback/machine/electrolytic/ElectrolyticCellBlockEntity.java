@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.electrolytic;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
@@ -193,12 +195,12 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
 
     /** What a piece dissolves into: an alloy's composition, or, in an acid or base, the metals an ore bears. */
     private Map<ResourceLocation, Float> shares(Material material, ResourceLocation id) {
-        if (material.composition().isEmpty() && !material.bears().isEmpty() && leaching()) {
+        if (material.get(MaterialFacets.COMPOSITION).isEmpty() && !material.get(MaterialFacets.BEARS).isEmpty() && leaching()) {
             float total = 0f;
-            for (float b : material.bears().values())
+            for (float b : material.get(MaterialFacets.BEARS).values())
                 total += b;
             Map<ResourceLocation, Float> out = new LinkedHashMap<>();
-            for (Map.Entry<ResourceLocation, Float> e : material.bears().entrySet())
+            for (Map.Entry<ResourceLocation, Float> e : material.get(MaterialFacets.BEARS).entrySet())
                 out.put(e.getKey(), e.getValue() / total);
             return out;
         }
@@ -266,7 +268,7 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
             if (material != null) {
                 shares(material, dissolving).forEach((m, share) -> solution.merge(m, share * d, Float::sum));
                 // An ore dissolving in an acid or a base uses the bath up: it turns to the salt of the metal it took.
-                if (!material.bears().isEmpty() && material.composition().isEmpty() && leaching())
+                if (!material.get(MaterialFacets.BEARS).isEmpty() && material.get(MaterialFacets.COMPOSITION).isEmpty() && leaching())
                     water.drain(Math.round(d * ElectricMachineTuning.ELECTROLYSIS_LEACH_MB_PER_QU), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
             }
         }
@@ -281,8 +283,8 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
             if (located.isPresent() && dissolvable(materials, located.get())) {
                 dissolving = located.get().id();
                 dissolvingLeft = quPerItem(located.get().form()).value()
-                        * (located.get().material().bears().isEmpty() || !leaching() ? 1f
-                        : located.get().material().bears().values().stream().reduce(0f, Float::sum)
+                        * (located.get().material().get(MaterialFacets.BEARS).isEmpty() || !leaching() ? 1f
+                        : located.get().material().get(MaterialFacets.BEARS).values().stream().reduce(0f, Float::sum)
                         * io.github.soundgoodizerfan.feedback.process.OreLadder.ORE_CONTENT
                         * io.github.soundgoodizerfan.feedback.process.OreLadder.dissolve(located.get()));
                 return true;

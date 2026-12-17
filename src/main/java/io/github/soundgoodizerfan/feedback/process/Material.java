@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.LinkedHashMap;
@@ -126,25 +127,23 @@ import net.minecraft.world.item.Item;
 public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                        Map<String, ResourceLocation> forms, List<String> exclude, Density density,
                        Optional<Kind> kind, List<Trait> traits, Thermal thermal, Mechanical mechanical,
-                       Molten molten, Separation separation, Optional<Float> ampacity,
-                       Optional<Float> corrosionResistance, Optional<Combustion> combustion,
-                       Electrical electrical, Map<ResourceLocation, Float> composition,
-                       Map<AttunementElement, Integer> attuningElements, Optional<Integer> color,
-                       Map<Perk, Integer> perks, Optional<Attuning> attunement, Optional<Food> food,
-                       Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst,
-                       Optional<Potion> potion, boolean storesXp,
-                       Optional<Integer> luminance, boolean phosphor, Optional<Neutron> neutron, Optional<Integer> fastener,
-                       Optional<Float> toxicity, Optional<Float> corrosivity, Optional<Float> abundance, Optional<Float> ph, Optional<Float> attenuation,
-                       Optional<Float> transition, Optional<Float> refractiveIndex,
-                       Map<String, List<String>> accepts, Optional<String> tag, Optional<Relic> relic,
-                       Optional<ResourceLocation> setIn, Optional<Float> conduit, Optional<Additive> additive,
-                       Optional<Float> manaCapacity, Optional<Float> manaFlow,
-                       Optional<Float> structuralOrder, Optional<Float> soul, List<AttunementElement> nullElements,
-                       Optional<Boolean> dyeable) {
+                       Molten molten, Separation separation, Optional<Float> corrosionResistance,
+                       Electrical electrical, Optional<Integer> color,
+                       Map<MaterialFacet<?>, Object> facets) {
+
+    /**
+     * What one domain says of it: the figure of {@code facet}, or the facet's own {@code none} when the file states nothing. Every figure that
+     * a single domain reads lives in a facet ({@link MaterialFacets}), so the core record stays small and a new figure edits no constructor.
+     */
+    @SuppressWarnings("unchecked")
+    public <T> T get(MaterialFacet<T> facet) {
+        Object value = facets.get(facet);
+        return value == null ? facet.none() : (T) value;
+    }
 
     /** Whether a part of it takes dye: the file's own {@code dyeable} when it says, else whether it is {@link Trait#CLOTH}. */
     public boolean dyes() {
-        return dyeable.orElse(traits.contains(Trait.CLOTH));
+        return get(MaterialFacets.DYEABLE).orElse(traits.contains(Trait.CLOTH));
     }
 
     /**
@@ -164,7 +163,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
 
     /** The additive figures of this material, all zero when it states none. */
     public Additive additiveOrNone() {
-        return additive.orElse(Additive.NONE);
+        return get(MaterialFacets.ADDITIVE).orElse(Additive.NONE);
     }
 
     /**
@@ -173,7 +172,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * names two materials.
      */
     public String tagName(ResourceLocation id) {
-        return tag.orElse(id.getPath());
+        return get(MaterialFacets.TAG).orElse(id.getPath());
     }
 
     /**
@@ -218,7 +217,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * Thelema. Thelema sets the top level and capacitance, Fulgur the conductance, and Moros beyond Thelema the leak.
      */
     public Optional<XpCapacity> xpStore() {
-        if (!storesXp && kind.orElse(null) != Kind.CRYSTAL)
+        if (!get(MaterialFacets.STORES_XP) && kind.orElse(null) != Kind.CRYSTAL)
             return Optional.empty();
         int top = Math.round(ModularTuning.XP_TOP_AT_FULL * Math.max(0f, -AttunementField.ownLean(this, AttunementElement.MOROS)));
         if (top <= 0)
@@ -540,7 +539,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * decompose, so iron scales in lava rather than burning away (author 2026-11-13).
      */
     public Optional<Tu> failureTemperature() {
-        boolean burns = combustion.isPresent() || kind.map(k -> switch (k) {
+        boolean burns = get(MaterialFacets.COMBUSTION).isPresent() || kind.map(k -> switch (k) {
             case ORGANIC, POLYMER, FLOWER, HERB, GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH, DAIRY -> true;
             default -> false;
         }).orElse(false);
@@ -562,7 +561,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * ({@code sublimation_temperature}); a conducting metal (one with an ampacity) boils.
      */
     public Optional<Tu> electrodeLimit() {
-        return thermal().sublimationTemperature().or(() -> ampacity().isPresent() ? thermal().boilingPoint() : Optional.empty());
+        return thermal().sublimationTemperature().or(() -> get(MaterialFacets.AMPACITY).isPresent() ? thermal().boilingPoint() : Optional.empty());
     }
 
     /**
@@ -756,7 +755,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
 
     /** This material as a gun's charge, if it is one: its combustion's chamber. */
     public Optional<Propellant> propellant() {
-        return combustion.flatMap(c -> c.chamber().map(ch -> new Propellant(ch.peakPressure(), ch.burnRate(),
+        return get(MaterialFacets.COMBUSTION).flatMap(c -> c.chamber().map(ch -> new Propellant(ch.peakPressure(), ch.burnRate(),
                 thermal.oxidationTemperature().orElse(new Tu(FTuning.GUN_PROPELLANT_IGNITION_TU)),
                 c.oxygenBalance())));
     }
@@ -925,15 +924,6 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         }
     }, rgb -> String.format("#%06x", rgb & 0xFFFFFF));
 
-    /** An id whose namespace may be left out ({@code feedback}). */
-    private static final Codec<ResourceLocation> FEEDBACK_ID = Codec.STRING.comapFlatMap(str -> {
-        try {
-            return DataResult.success(str.contains(":") ? ResourceLocation.parse(str) : ResourceLocation.fromNamespaceAndPath("feedback", str));
-        } catch (RuntimeException e) {
-            return DataResult.error(() -> "not an id: " + str);
-        }
-    }, id -> id.getNamespace().equals("feedback") ? id.getPath() : id.toString());
-
     /** Hardness divides, so zero or less is refused at load rather than turning into Infinity Wu. */
     static final Codec<St> HARDNESS_CODEC = Units.codec(St::new).validate(st -> st.value() > 0
             ? DataResult.success(st) : DataResult.error(() -> "hardness must be positive: " + st.value()));
@@ -951,99 +941,34 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
             Mechanical.CODEC.optionalFieldOf("mechanical", Mechanical.NONE).forGetter(Material::mechanical),
             Molten.CODEC.optionalFieldOf("molten", Molten.NONE).forGetter(Material::molten),
             Separation.CODEC.optionalFieldOf("separation", Separation.NONE).forGetter(Material::separation),
-            Codec.FLOAT.optionalFieldOf("ampacity").forGetter(Material::ampacity),
             Codec.FLOAT.optionalFieldOf("corrosion_resistance").forGetter(Material::corrosionResistance),
-            Combustion.CODEC.optionalFieldOf("combustion").forGetter(Material::combustion),
-            // Sixteen is RecordCodecBuilder's ceiling, so the last keys ride as one group. The
-            // JSON is unchanged: they stay plain top-level keys.
-            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), new Magic(m.manaCapacity(), m.manaFlow(), m.structuralOrder(), m.soul(), m.nullElements()), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.storesXp(), m.neutron(), m.dyeable(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn(), m.conduit(), m.additive())))
+            Electrical.CODEC.optionalFieldOf("electrical", Electrical.NONE).forGetter(Material::electrical),
+            HEX.optionalFieldOf("color").forGetter(Material::color),
+            // Every figure one domain reads rides as a facet over the same flat keys ({@link MaterialFacets}).
+            MaterialFacet.CODEC.forGetter(Material::facets)
     ).apply(instance, (hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical,
-                       molten, separation, ampacity, corrosion, combustion, tail) -> new Material(
+                       molten, separation, corrosion, electrical, color, facets) -> new Material(
             hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical, molten,
-            separation, ampacity, corrosion, combustion, tail.electrical(), tail.composition(),
-            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.storesXp(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn(), tail.conduit(), tail.additive(), tail.magic().manaCapacity(), tail.magic().manaFlow(), tail.magic().structuralOrder(), tail.magic().soul(), tail.magic().nullElements(), tail.dyeable())));
+            separation, corrosion, electrical, color, withFood(facets, thermal))));
 
-    /**
-     * The keys that did not fit the codec's sixteen.
-     *
-     * @param luminance block light (0 to 15) a lit lamp panel of this phosphor gives at full; absent, none.
-     * @param phosphor  whether it glows under an electric current (an electroluminescent lamp panel can be made of it).
-     * @param fastener coarse quality, 1 to 5, of a screw, bolt or rivet made of it (the Engineering Table's fasteners): strength, corrosion
-     *                 and fit in one figure. Absent for a material that makes no fastener.
-     * @param conduit how well the stuff carries a caster's mana when it lines a worn piece: above 0 it raises the wearer's mana regeneration
-     *                (mithril), below 0 it soaks a spell and raises spell resistance (arcane cloth); absent for nearly everything. Read by the Iron's
-     *                Spells interop ({@code compat/irons}).
-     * @param setIn the metal body a converted vanilla tool or armour of this crystal is made of, the crystal set in it ({@code ModularConvert});
-     *              absent, {@link io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning#CRYSTAL_BODY}. Only read on a crystal-kind material.
-     * @param structuralOrder how ordered and binding its structure is, 0 to 1, for Desmos; absent, read off a crystal's hardness.
-     * @param soul how much of a soul persists in it, 0 to 1, for Eidolon; absent, none.
-     * @param nullElements the elements it takes no part in: it holds neither side of them and resists both.
-     * @param manaCapacity how much mana a magic part of it holds (a spellbook cover), on the attunement capacities' scale; absent, the mean of
-     *                     those capacities ({@code AttunementField.manaCapacity}).
-     * @param manaFlow how fast it passes mana (a spellbook clasp, a staff rod), on the same scale; absent as {@code manaCapacity}.
-     * @param attuningElements where it leans on each element's pair, -100 (wholly the mirror) to 100 ({@code AttunementField.lean});
-     *                       an element not listed is derived from the other figures.
-     */
-    private record Tail(Electrical electrical, Map<ResourceLocation, Float> composition, Map<AttunementElement, Integer> attuningElements,
-                        Magic magic, Optional<Integer> color,
-                        Map<Perk, Integer> perks, Optional<Attuning> attunement, Optional<Food> food,
-                        Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst, Optional<Potion> potion, boolean storesXp,
-                        Optional<Neutron> neutron, Optional<Boolean> dyeable, Extras extras) {
-        Optional<Integer> luminance() { return extras.luminance(); }
-        boolean phosphor() { return extras.phosphor(); }
-        Optional<Integer> fastener() { return extras.fastener(); }
-        Optional<Float> toxicity() { return extras.toxicity(); }
-        Optional<Float> corrosivity() { return extras.corrosivity(); }
-        Optional<Float> abundance() { return extras.abundance(); }
-        Optional<Float> ph() { return extras.ph(); }
-        Optional<Float> attenuation() { return extras.attenuation(); }
-        Optional<Float> transition() { return extras.transition(); }
-        Optional<Float> refractiveIndex() { return extras.refractiveIndex(); }
-        Map<String, List<String>> accepts() { return extras.accepts(); }
-        Optional<String> tag() { return extras.tag(); }
-        Optional<Relic> relic() { return extras.relic(); }
-        Optional<ResourceLocation> setIn() { return extras.setIn(); }
-        Optional<Float> conduit() { return extras.conduit(); }
-        Optional<Additive> additive() { return extras.additive(); }
-
-        static final com.mojang.serialization.MapCodec<Tail> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                Electrical.CODEC.optionalFieldOf("electrical", Electrical.NONE).forGetter(Tail::electrical),
-                Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).optionalFieldOf("composition", Map.of()).forGetter(Tail::composition),
-                Codec.unboundedMap(AttunementElement.CODEC, Codec.intRange(-100, 100)).optionalFieldOf("attuning_elements", Map.of()).forGetter(Tail::attuningElements),
-                Magic.CODEC.forGetter(Tail::magic),
-                HEX.optionalFieldOf("color").forGetter(Tail::color),
-                Codec.unboundedMap(Perk.CODEC, Codec.intRange(1, 5)).optionalFieldOf("perks", Map.of()).forGetter(Tail::perks),
-                Attuning.CODEC.optionalFieldOf("attuning").forGetter(Tail::attunement),
-                Food.CODEC.optionalFieldOf("food").forGetter(Tail::food),
-                Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).optionalFieldOf("bears", Map.of()).forGetter(Tail::bears),
-                Units.codec(Ru::new).optionalFieldOf("radioactivity").forGetter(Tail::radioactivity),
-                Catalyst.CODEC.optionalFieldOf("catalyst").forGetter(Tail::catalyst),
-                Potion.CODEC.optionalFieldOf("potion").forGetter(Tail::potion),
-                Codec.BOOL.optionalFieldOf("stores_xp", false).forGetter(Tail::storesXp),
-                Neutron.CODEC.optionalFieldOf("neutron").forGetter(Tail::neutron),
-                Codec.BOOL.optionalFieldOf("dyeable").forGetter(Tail::dyeable),
-                Extras.CODEC.forGetter(Tail::extras)
-        ).apply(instance, Tail::new));
-    }
-
-    /** The magic figures, grouped only because a record codec stops at sixteen; the JSON keeps them top level. */
-    private record Magic(Optional<Float> manaCapacity, Optional<Float> manaFlow, Optional<Float> structuralOrder, Optional<Float> soul,
-                         List<AttunementElement> nullElements) {
-        static final com.mojang.serialization.MapCodec<Magic> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                Codec.floatRange(0f, 100f).optionalFieldOf("mana_capacity").forGetter(Magic::manaCapacity),
-                Codec.floatRange(0f, 100f).optionalFieldOf("mana_flow").forGetter(Magic::manaFlow),
-                Codec.floatRange(0f, 1f).optionalFieldOf("structural_order").forGetter(Magic::structuralOrder),
-                Codec.floatRange(0f, 1f).optionalFieldOf("soul").forGetter(Magic::soul),
-                AttunementElement.CODEC.listOf().optionalFieldOf("null_elements", List.of()).forGetter(Magic::nullElements)
-        ).apply(instance, Magic::new));
+    /** A food's heat figures read the material's specific heat, which is only known once the whole file is: it is finished here. */
+    private static Map<MaterialFacet<?>, Object> withFood(Map<MaterialFacet<?>, Object> facets, Thermal thermal) {
+        Object food = facets.get(MaterialFacets.FOOD);
+        if (!(food instanceof Optional<?> present) || present.isEmpty())
+            return facets;
+        Map<MaterialFacet<?>, Object> out = new LinkedHashMap<>(facets);
+        out.put(MaterialFacets.FOOD, Optional.of(((Food) present.get()).heated(thermal.specificHeat())));
+        return java.util.Collections.unmodifiableMap(out);
     }
 
     /**
-     * What a relic file is: the part it is, and the techniques a built thing holding that part grants. A file with nothing to grant
-     * writes the form alone ({@code "relic": "blade"}). {@code repair} lists the items that mend a worn part of it, an eighth of its life each
-     * (the Engineering Table's Repair tab); empty, nothing mends it.
+     * What a relic file is: the part it is, the techniques a built thing holding that part grants, and the one finished item it becomes. A file with
+     * nothing to grant writes the form alone ({@code "relic": "blade"}). {@code repair} lists the items that mend a worn part of it, an eighth of its
+     * life each (the Engineering Table's Repair tab); empty, nothing mends it. {@code build} is a complete {@link GearBuild} in the format every other
+     * build uses: the socket that holds the relic's own part ({@code form}) names this relic as the material of every slot of it
+     * ({@code modular/item/RelicBuilds} checks it).
      */
-    public record Relic(String form, List<ResourceLocation> grants, List<ResourceLocation> repair, Optional<Build> build) {
+    public record Relic(String form, List<ResourceLocation> grants, List<ResourceLocation> repair, Optional<GearBuild> build) {
         public Relic(String form, List<ResourceLocation> grants, List<ResourceLocation> repair) {
             this(form, grants, repair, Optional.empty());
         }
@@ -1052,104 +977,9 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Codec.STRING.fieldOf("form").forGetter(Relic::form),
                 ResourceLocation.CODEC.listOf().optionalFieldOf("grants", List.of()).forGetter(Relic::grants),
                 ResourceLocation.CODEC.listOf().optionalFieldOf("repair", List.of()).forGetter(Relic::repair),
-                Build.CODEC.optionalFieldOf("build").forGetter(Relic::build)
+                // lazy: the build format reads materials by id only, but a relic is a material, so the two classes must not initialise each other
+                Codec.lazyInitialized(() -> GearBuild.CODEC).optionalFieldOf("build").forGetter(Relic::build)
         ).apply(i, Relic::new)), Codec.STRING.xmap(form -> new Relic(form, List.of(), List.of()), Relic::form));
-    }
-
-    /**
-     * The one finished item a found relic becomes ({@code modular/item/RelicBuilds}): its type and what fills each socket, authored so the
-     * relic is a specific named thing and never a roll of its family's shapes. The socket with no {@code part} holds the relic part itself
-     * (its part is the relic's {@code form}, its material the relic); an optional socket not listed is left empty.
-     *
-     * @param type    the modular type id.
-     * @param sockets socket name to what fills it.
-     */
-    public record Build(ResourceLocation type, Map<String, BuildSocket> sockets) {
-        static final Codec<Build> CODEC = RecordCodecBuilder.create(i -> i.group(
-                FEEDBACK_ID.fieldOf("type").forGetter(Build::type),
-                Codec.unboundedMap(Codec.STRING, BuildSocket.CODEC).fieldOf("sockets").forGetter(Build::sockets)
-        ).apply(i, Build::new));
-    }
-
-    /**
-     * One socket of a {@link Build}.
-     *
-     * @param part      the part id (the stock part for a socket of raw stock); absent for the relic part's own socket.
-     * @param variant   the variant by name; empty for the part's first (a part with none is made one way).
-     * @param axes      measured axes, in the axis's own unit; each must lie within its range and apply to the variant.
-     * @param material  the material every slot of the part is made of; absent for the relic's own socket (the relic).
-     * @param materials slots overriding {@code material} (a part's edge or lining), by slot name.
-     * @param count     how many (lengths of haft, studs); within the socket's count.
-     * @param dye       the RGB the part is dyed or painted, any part.
-     * @param form      the stock form the part was cut from (the relic's own part: {@code ingot} unless it is cloth, {@code string}); absent, the first form the socket takes.
-     */
-    public record BuildSocket(Optional<ResourceLocation> part, String variant, Map<String, Float> axes, Optional<ResourceLocation> material,
-                              Map<String, ResourceLocation> materials, int count, Optional<Integer> dye, Optional<String> form) {
-        static final Codec<BuildSocket> CODEC = RecordCodecBuilder.create(i -> i.group(
-                FEEDBACK_ID.optionalFieldOf("part").forGetter(BuildSocket::part),
-                Codec.STRING.optionalFieldOf("variant", "").forGetter(BuildSocket::variant),
-                Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("axes", Map.of()).forGetter(BuildSocket::axes),
-                FEEDBACK_ID.optionalFieldOf("material").forGetter(BuildSocket::material),
-                Codec.unboundedMap(Codec.STRING, FEEDBACK_ID).optionalFieldOf("materials", Map.of()).forGetter(BuildSocket::materials),
-                Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(BuildSocket::count),
-                HEX.optionalFieldOf("dye").forGetter(BuildSocket::dye),
-                Codec.STRING.optionalFieldOf("form").forGetter(BuildSocket::form)
-        ).apply(i, BuildSocket::new));
-    }
-
-    /**
-     * The last small keys, grouped only because a record codec stops at sixteen; the JSON keeps them top level.
-     *
-     * @param toxicity how harmful it is swallowed: a log-compressed index of the real oral LD50 in mg/kg (author 2026-11-13);
-     *                 0 is harmless to eat, higher is deadlier. The index and its constants are in {@code docs/material_figures.md}.
-     * @param corrosivity how hard it eats flesh and metal on contact: the distance of a working solution's pH from neutral (7), so
-     *                    0 is neutral and a strong acid or a strong base is about 7. Not how poisonous it is: hydrofluoric acid
-     *                    is a weak acid and a deadly poison. The index is in {@code docs/material_figures.md}.
-     * @param ph the pH of a working aqueous solution, 0 (strong acid) to 14 (strong base), 7 neutral; absent for a fluid that is not a water solution
-     *           (an organic electrolyte, an oil). {@code corrosivity} is its distance from 7; this says which way. A battery's fluid reads it with {@link Trait#ELECTROLYTE}.
-     * @param attenuation how much light a metre of a fibre drawn from it loses, in dB per metre (real: soda-lime glass about 1, optical
-     *                    glass 0.1, silica glass 0.0002); absent means it carries no light (opaque or tinted). Read by the optical
-     *                    terminal's fibre links ({@code control/data/DataWires}).
-     * @param transition the temperature (Tu) at which a shape-memory metal returns to the shape it was set in (real: nitinol about 60 C); absent for
-     *                   a material that has none. Read by the thermal valve's spring.
-     * @param refractiveIndex how strongly it bends light, 1 (vacuum) to about 2.5 (real: glass 1.5, quartz 1.55, diamond 2.42); absent for an
-     *                        opaque material. Read by a telescope's lens parts.
-     * @param accepts foreign items that are this material in a form, by form name: each entry an item id ({@code thaumaturge:cluster_copper}) or a
-     *                {@code #tag}, or an item told apart by a component, {@code item[component={"field":"id"}]} ({@link ComponentItem}), for another
-     *                mod's one item that holds many stuffs (an essentia crystal of each aspect). Only {@link #find}, a derived crystal melt and the recipe browser read it; nothing is generated from it and no step outputs
-     *                it, so it is the compat key for another mod's mercury, cluster or finished gear. An id or tag nothing registers is ignored.
-     * @param relic the shaped part this is (its form, for example {@code blade}, and what it grants) when the file is a relic, loaded from a {@code relic} folder
-     *             instead of {@code material/}: a modular part that is its own thing, not a shape cut from a stock material. It carries the full figure
-     *             set like any material, but has no stock forms, so no picker lists it and no item is generated; the part is found through its {@code MadeOf}.
-     *             Absent for every ordinary material. See {@code docs/specs/relic_parts_spec.md}.
-     * @param abundance how much of the crust is this stuff, in parts per million by mass (Earth's crust, bent for play where
-     *                  the game's rock differs). Only on a material a vein yields: it sets the default weight of that
-     *                  material's deposits ({@code worldgen/OreVein}), so a common ore is common and a rare one rare without a
-     *                  hand-set number per file. Absent on a material that is not mined.
-     */
-    private record Extras(Optional<Integer> luminance, boolean phosphor, Optional<Integer> fastener, Optional<Float> toxicity,
-                          Optional<Float> corrosivity, Optional<Float> abundance, Optional<Float> ph, Optional<Float> attenuation,
-                          Optional<Float> transition, Optional<Float> refractiveIndex,
-                          Map<String, List<String>> accepts, Optional<String> tag, Optional<Relic> relic,
-                          Optional<ResourceLocation> setIn, Optional<Float> conduit, Optional<Additive> additive) {
-        static final com.mojang.serialization.MapCodec<Extras> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                Codec.intRange(0, 15).optionalFieldOf("luminance").forGetter(Extras::luminance),
-                Codec.BOOL.optionalFieldOf("phosphor", false).forGetter(Extras::phosphor),
-                Codec.intRange(1, 5).optionalFieldOf("fastener").forGetter(Extras::fastener),
-                Codec.floatRange(0f, Float.MAX_VALUE).optionalFieldOf("toxicity").forGetter(Extras::toxicity),
-                Codec.floatRange(0f, 14f).optionalFieldOf("corrosivity").forGetter(Extras::corrosivity),
-                Codec.floatRange(0f, 1_000_000f).optionalFieldOf("abundance").forGetter(Extras::abundance),
-                Codec.floatRange(0f, 14f).optionalFieldOf("ph").forGetter(Extras::ph),
-                Codec.floatRange(0f, Float.MAX_VALUE).optionalFieldOf("attenuation").forGetter(Extras::attenuation),
-                Codec.floatRange(-273f, Float.MAX_VALUE).optionalFieldOf("transition").forGetter(Extras::transition),
-                Codec.floatRange(1f, 10f).optionalFieldOf("refractive_index").forGetter(Extras::refractiveIndex),
-                Codec.unboundedMap(Codec.STRING, Codec.STRING.listOf()).optionalFieldOf("accepts", Map.of()).forGetter(Extras::accepts),
-                Codec.STRING.optionalFieldOf("tag").forGetter(Extras::tag),
-                Relic.CODEC.optionalFieldOf("relic").forGetter(Extras::relic),
-                ResourceLocation.CODEC.optionalFieldOf("set_in").forGetter(Extras::setIn),
-                Codec.floatRange(-1f, 1f).optionalFieldOf("conduit").forGetter(Extras::conduit),
-                Additive.CODEC.optionalFieldOf("additive").forGetter(Extras::additive)
-        ).apply(instance, Extras::new));
     }
 
     /**
@@ -1248,7 +1078,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * for all; give a material a {@code attuning} block when it should play differently.
      */
     public Attuning attuning() {
-        return attunement.orElseGet(() -> {
+        return get(MaterialFacets.ATTUNING).orElseGet(() -> {
             float top = minTemperature.value() > 0 ? minTemperature.value()
                     : io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.ENCHANT_COLD_POINT_TU;
             return new Attuning(new Tu(top), new Tu(top - io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.ENCHANT_WINDOW_TU),
@@ -1266,6 +1096,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * write them as fractions or as parts.
      */
     public Map<ResourceLocation, Float> constituents(ResourceLocation id) {
+        Map<ResourceLocation, Float> composition = get(MaterialFacets.COMPOSITION);
         if (composition.isEmpty())
             return Map.of(id, 1f);
         float total = 0f;
@@ -1343,7 +1174,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     /** The stacks {@code accepts} names for {@code form}: plain foreign items, and component-told ones with the component set. */
     public List<net.minecraft.world.item.ItemStack> acceptedStacks(String form) {
         List<net.minecraft.world.item.ItemStack> out = new java.util.ArrayList<>();
-        for (String entry : accepts().getOrDefault(form, List.of())) {
+        for (String entry : get(MaterialFacets.ACCEPTS).getOrDefault(form, List.of())) {
             var keyed = ComponentItem.parse(entry);
             if (keyed.isPresent()) {
                 keyed.get().stack().ifPresent(out::add);
@@ -1362,7 +1193,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         plain.addAll(foreignItems(id));
         List<net.minecraft.world.item.ItemStack> out = new java.util.ArrayList<>();
         plain.forEach(i -> out.add(new net.minecraft.world.item.ItemStack(i)));
-        accepts().values().forEach(entries -> entries.forEach(entry ->
+        get(MaterialFacets.ACCEPTS).values().forEach(entries -> entries.forEach(entry ->
                 ComponentItem.parse(entry).flatMap(ComponentItem::stack).ifPresent(out::add)));
         return out;
     }
@@ -1396,7 +1227,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         // Foreign items a file names under `accepts` come after every own form, so they never displace one.
         Map<Item, List<Keyed>> keyed = new java.util.IdentityHashMap<>();
         for (Map.Entry<ResourceLocation, Material> e : materials.entrySet())
-            e.getValue().accepts().forEach((form, entries) -> {
+            e.getValue().get(MaterialFacets.ACCEPTS).forEach((form, entries) -> {
                 Located at = new Located(e.getKey(), e.getValue(), form);
                 for (String entry : entries) {
                     var component = ComponentItem.parse(entry);
@@ -1488,13 +1319,13 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     }
 
     private boolean componentForm(String form) {
-        return accepts().getOrDefault(form, List.of()).stream().anyMatch(e -> ComponentItem.parse(e).isPresent());
+        return get(MaterialFacets.ACCEPTS).getOrDefault(form, List.of()).stream().anyMatch(e -> ComponentItem.parse(e).isPresent());
     }
 
     /** The forms this material can be stock in: those it has items of, and those that are only a component-told item. */
     public java.util.Set<String> stockForms(ResourceLocation id) {
         java.util.Set<String> out = new java.util.LinkedHashSet<>(items(id).keySet());
-        accepts().keySet().stream().filter(this::componentForm).forEach(out::add);
+        get(MaterialFacets.ACCEPTS).keySet().stream().filter(this::componentForm).forEach(out::add);
         return out;
     }
 
@@ -1517,7 +1348,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         for (String form : tagForms())
             tagItems(out, ResourceLocation.fromNamespaceAndPath("c",
                     io.github.soundgoodizerfan.feedback.data.FormData.tagFolder(form) + "/" + tagName(id, form)));
-        accepts.values().forEach(entries -> {
+        get(MaterialFacets.ACCEPTS).values().forEach(entries -> {
             for (String entry : entries) {
                 boolean tag = entry.startsWith("#");
                 ResourceLocation at = ResourceLocation.tryParse(tag ? entry.substring(1) : entry);

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
@@ -187,7 +189,7 @@ public final class ShrinkFits {
         GearBuild design = ModularStacks.build(piece);
         var haft = design == null ? null : design.fill(inner(GearData.known().types().get(design.type()), Use.COLLAR));
         Material m = haft == null ? null : material(haft.material());
-        if (m == null || m.combustion().isEmpty())
+        if (m == null || m.get(MaterialFacets.COMBUSTION).isEmpty())
             return;
         float burns = m.thermal().oxidationTemperature().map(Tu::value).orElse(Float.MAX_VALUE);
         if (ringTu <= burns)

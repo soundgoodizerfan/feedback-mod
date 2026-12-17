@@ -110,7 +110,7 @@ public final class MaterialNeeds {
             case "magnetic":
                 return m.separation().magnetic();
             case "edible":
-                return m.food().isPresent();
+                return m.get(MaterialFacets.FOOD).isPresent();
             case "propellant":
                 return m.propellant().isPresent();
             case "fluid":
@@ -167,7 +167,7 @@ public final class MaterialNeeds {
             case "toughness" -> m.mechanical().toughness().map(Unit::raw);
             case "weight" -> m.density().muPerMb() > 0 ? Optional.of(m.density().muPerMb()) : Optional.empty();
             case "heat_limit" -> m.thermal().serviceTemperature().map(Unit::raw);
-            case "electric_conduction" -> m.ampacity();
+            case "electric_conduction" -> m.get(MaterialFacets.AMPACITY);
             default -> {
                 warn("figure " + name);
                 yield Optional.empty();

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.logistics.store;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.logistics.sort.Band;
 import io.github.soundgoodizerfan.feedback.modular.bake.FigureStore;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -144,7 +146,7 @@ public class RackBlockEntity extends BlockEntity implements io.github.soundgoodi
         var frame = design == null ? null : design.fill("rack_frame");
         var m = frame == null ? null
                 : io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(frame, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
-        return m != null && (m.combustion().isPresent()
+        return m != null && (m.get(MaterialFacets.COMBUSTION).isPresent()
                 || m.traits().contains(io.github.soundgoodizerfan.feedback.process.Material.Trait.FLAMMABLE));
     }
 

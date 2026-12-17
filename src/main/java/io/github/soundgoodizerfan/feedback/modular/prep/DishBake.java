@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.prep;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.HashMap;
@@ -245,8 +247,8 @@ public final class DishBake {
             if (m.traits().contains(Material.Trait.BROTH)) {
                 water[foods] = ModularTuning.SERVING_MOISTURE;
                 heat[foods] = p.state(ENV, ThermalTuning.AMBIENT_TU.value());
-            } else if (m.food().isPresent()) {
-                FoodState own = stateOf(p, m.food().get());
+            } else if (m.get(MaterialFacets.FOOD).isPresent()) {
+                FoodState own = stateOf(p, m.get(MaterialFacets.FOOD).get());
                 water[foods] = own.moisture();
                 heat[foods] = own.envTu();
             } else
@@ -304,14 +306,14 @@ public final class DishBake {
                 continue;
             }
             // A salt is no food but a seasoning: it feeds nothing, and it raises what the dish tolerates.
-            if (m.food().isEmpty()) {
+            if (m.get(MaterialFacets.FOOD).isEmpty()) {
                 if (!m.traits().contains(Material.Trait.SALINE))
                     return Optional.empty();
                 saltSum += FTuning.DISH_PART_MB;
                 salineMb += FTuning.DISH_PART_MB;
                 continue;
             }
-            Material.Food food = m.food().get();
+            Material.Food food = m.get(MaterialFacets.FOOD).get();
             FoodState s = stateOf(p, food);
             rawest = Math.min(rawest, s.cook());
             int at = slot.get(p);
