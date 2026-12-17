@@ -196,6 +196,8 @@ public abstract class DataTable<T> extends SimpleJsonResourceReloadListener {
                 buf -> {
                     String name = buf.readUtf();
                     DataTable<?> table = SYNCED.get(name);
+                    if (table == null)
+                        throw new IllegalStateException("table_sync names table '" + name + "', which this side has not registered (known: " + SYNCED.keySet() + ")");
                     return new Sync(name, table.wire.decode(buf));
                 });
 
