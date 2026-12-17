@@ -34,7 +34,7 @@ public class TorchRecipe extends CustomRecipe {
         if (stack.isEmpty() || !stack.getCraftingRemainingItem().isEmpty())
             return false;
         return Material.find(MaterialIngredient.materialsNow(), stack)
-                .filter(at -> at.material().combustion().filter(c -> c.chamber().isEmpty()).isPresent())
+                .filter(at -> at.material().get(MaterialFacets.COMBUSTION).filter(c -> c.chamber().isEmpty()).isPresent())
                 .flatMap(Fuel::of).isPresent();
     }
 

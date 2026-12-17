@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -417,6 +419,6 @@ public record Cartridge(int boreMm, ResourceLocation caseMaterial, List<Charge> 
 
     /** What the payload does to a living thing it strikes: the payload material's own perks (poison, chill, cling...), none for no payload. */
     public Map<Material.Perk, Integer> payloadPerks(Map<ResourceLocation, Material> materials) {
-        return payload.map(materials::get).map(Material::perks).orElse(Map.of());
+        return payload.map(materials::get).map(m -> m.get(MaterialFacets.PERKS)).orElse(Map.of());
     }
 }

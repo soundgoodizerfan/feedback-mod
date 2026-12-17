@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.vehicle.air;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -36,9 +38,9 @@ public final class Gases {
     /** Ticks the gas takes to burn out, or 0 when it does not burn. */
     public static int burnTicks(FluidStack gas) {
         Material m = of(gas);
-        if (m == null || m.combustion().isEmpty() || m.combustion().get().flameTemperature().isEmpty())
+        if (m == null || m.get(MaterialFacets.COMBUSTION).isEmpty() || m.get(MaterialFacets.COMBUSTION).get().flameTemperature().isEmpty())
             return 0;
-        return m.combustion().get().burnTicks().orElse(100);
+        return m.get(MaterialFacets.COMBUSTION).get().burnTicks().orElse(100);
     }
 
     /** Whether the fluid is a gas: declared so, the one answer pipes and buckets read too. */

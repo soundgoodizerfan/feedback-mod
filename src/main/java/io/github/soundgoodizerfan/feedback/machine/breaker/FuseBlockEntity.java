@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.breaker;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
@@ -73,7 +75,7 @@ public class FuseBlockEntity extends ElectricNode implements ThermalBody {
 
     public float getRatingAmps() {
         Material m = material();
-        return m == null ? 0f : m.ampacity().orElse(0f) * ElectricMachineTuning.FUSE_AMPS_PER_AMPACITY;
+        return m == null ? 0f : m.get(MaterialFacets.AMPACITY).orElse(0f) * ElectricMachineTuning.FUSE_AMPS_PER_AMPACITY;
     }
 
     @Override
@@ -134,7 +136,7 @@ public class FuseBlockEntity extends ElectricNode implements ThermalBody {
         if (wire != null || level == null)
             return false;
         Optional<Material.Located> found = Material.find(MaterialTable.get().materials(), stack.getItem());
-        if (found.isEmpty() || !found.get().form().equals("fine_wire") || found.get().material().ampacity().isEmpty())
+        if (found.isEmpty() || !found.get().form().equals("fine_wire") || found.get().material().get(MaterialFacets.AMPACITY).isEmpty())
             return false;
         stack.shrink(1);
         wire = found.get().id();

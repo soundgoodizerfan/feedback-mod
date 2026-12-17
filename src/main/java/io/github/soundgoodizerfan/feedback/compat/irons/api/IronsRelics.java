@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.irons.api;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -71,7 +73,7 @@ public final class IronsRelics {
             if (m == null)
                 continue;
             for (var e : SPELLS.entrySet()) {
-                if (!m.perks().containsKey(e.getKey()))
+                if (!m.get(MaterialFacets.PERKS).containsKey(e.getKey()))
                     continue;
                 AbstractSpell spell = SpellRegistry.getSpell(e.getValue().spell());
                 ISpellContainer.set(stack, ISpellContainer.createImbuedContainer(spell, e.getValue().level(), stack));

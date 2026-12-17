@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -313,13 +315,13 @@ public final class PulseShot {
             if (design != null) {
                 for (GearBuild.Fill p : design.fills()) {
                     Material m = materials.get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(p, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
-                    if (m != null && m.ampacity().isPresent() && m.kind().orElse(null) == Material.Kind.METAL)
+                    if (m != null && m.get(MaterialFacets.AMPACITY).isPresent() && m.kind().orElse(null) == Material.Kind.METAL)
                         return true;
                 }
                 continue;
             }
             Optional<Material.Located> found = Material.find(materials, piece);
-            if (found.isPresent() && found.get().material().ampacity().isPresent() && found.get().material().kind().orElse(null) == Material.Kind.METAL)
+            if (found.isPresent() && found.get().material().get(MaterialFacets.AMPACITY).isPresent() && found.get().material().kind().orElse(null) == Material.Kind.METAL)
                 return true;
         }
         return false;

@@ -173,9 +173,9 @@ public final class Cooking {
         Map<Item, Entry> out = new HashMap<>();
         for (Map.Entry<ResourceLocation, Material> me : materials.entrySet()) {
             Material material = me.getValue();
-            if (material.food().isEmpty())
+            if (material.get(MaterialFacets.FOOD).isEmpty())
                 continue;
-            Material.Food food = material.food().get();
+            Material.Food food = material.get(MaterialFacets.FOOD).get();
             Tu burns = food.charTemperature().or(material.thermal()::oxidationTemperature).orElse(FTuning.FOOD_CHAR_TU);
             Optional<Item> cooked = Optional.ofNullable(material.forms().get("cooked")).flatMap(BuiltInRegistries.ITEM::getOptional);
             Optional<Item> dried = Optional.ofNullable(material.forms().get("dried")).flatMap(BuiltInRegistries.ITEM::getOptional);

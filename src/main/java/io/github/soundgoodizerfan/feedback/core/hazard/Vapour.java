@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.hazard;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat;
 import io.github.soundgoodizerfan.feedback.geology.CrudeGrade;
@@ -74,7 +76,7 @@ public final class Vapour {
 
     private static Optional<Material.Combustion> combustion(FluidStack stack) {
         Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(stack.getFluid());
-        return m == null ? Optional.empty() : m.combustion();
+        return m == null ? Optional.empty() : m.get(MaterialFacets.COMBUSTION);
     }
 
     /**

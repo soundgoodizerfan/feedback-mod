@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.valve;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import net.minecraft.world.level.Level;
 import net.minecraft.core.Direction;
 import io.github.soundgoodizerfan.feedback.control.data.DataNodeRef;
@@ -92,7 +94,7 @@ public class ValveBlockEntity extends BlockEntity implements Blown, Switchable, 
         if (located.isEmpty() || !located.get().form().equals("coil_spring"))
             return stack;
         spring = stack.copyWithCount(1);
-        opensAt = located.get().material().transition().orElse(Float.NaN);
+        opensAt = located.get().material().get(MaterialFacets.TRANSITION).orElse(Float.NaN);
         setChanged();
         net.minecraft.world.item.ItemStack rest = stack.copy();
         rest.shrink(1);
@@ -298,7 +300,7 @@ public class ValveBlockEntity extends BlockEntity implements Blown, Switchable, 
         if (!spring.isEmpty())
             io.github.soundgoodizerfan.feedback.process.Material.find(
                     io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), spring.getItem())
-                    .flatMap(l -> l.material().transition()).ifPresent(t -> opensAt = t);
+                    .flatMap(l -> l.material().get(MaterialFacets.TRANSITION)).ifPresent(t -> opensAt = t);
         fittings.load(tag, this);
     }
 

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.data;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -215,12 +217,12 @@ public final class AspectData implements DataProvider {
         if (reflectivity > REFLECTIVE)
             out.put("lux", clamp(2f + (reflectivity - REFLECTIVE) * 20f));
         // A fluid's combustion entry is often what it oxidises with (air, oxygen), so only the flammable trait counts there.
-        if (material.traits().contains(Material.Trait.FLAMMABLE) || (material.combustion().isPresent() && kind != Material.Kind.FLUID))
-            out.put("ignis", clamp(2f + material.combustion().flatMap(Material.Combustion::flameTemperature)
+        if (material.traits().contains(Material.Trait.FLAMMABLE) || (material.get(MaterialFacets.COMBUSTION).isPresent() && kind != Material.Kind.FLUID))
+            out.put("ignis", clamp(2f + material.get(MaterialFacets.COMBUSTION).flatMap(Material.Combustion::flameTemperature)
                     .map(t -> t.value() / 400f).orElse(1.5f)));
         if (material.traits().contains(Material.Trait.WOODY))
             out.putIfAbsent("herba", clamp(2f + density * 3f));
-        float toxicity = material.toxicity().orElse(0f);
+        float toxicity = material.get(MaterialFacets.TOXICITY).orElse(0f);
         if (toxicity > TOXIC)
             out.put("mortuus", clamp(2f + toxicity * 2f));
         if (hardness > HARD || material.traits().contains(Material.Trait.ALLOY))
@@ -240,7 +242,7 @@ public final class AspectData implements DataProvider {
         }
         // Food is life; what it does to the eater (its perks) lays aspects over that, by the hand-edited
         // food_perks table of the pin file, stronger perks heavier.
-        material.food().ifPresent(food -> {
+        material.get(MaterialFacets.FOOD).ifPresent(food -> {
             out.put("victus", clamp(2f + (food.fat() + food.fibre()) * 6f));
             food.perks().forEach((perk, strength) -> FOOD_PERKS.getOrDefault(perk, List.of())
                     .forEach(a -> out.merge(a.id().replace("thaumaturge:", ""), a.amount() + strength * 8f, (x, y) -> clamp(x + y))));

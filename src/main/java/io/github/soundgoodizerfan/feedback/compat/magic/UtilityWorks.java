@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.magic;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -309,7 +311,7 @@ public final class UtilityWorks {
             return;
         }
         MutableComponent line = Component.translatable("spell.feedback.anatomy.of", subject.getHoverName(), materialName(found.get().id()));
-        var parts = found.get().material().composition().entrySet().stream()
+        var parts = found.get().material().get(MaterialFacets.COMPOSITION).entrySet().stream()
                 .sorted((a, b) -> Float.compare(b.getValue(), a.getValue())).toList();
         for (int i = 0; i < parts.size(); i++)
             line.append(i == 0 ? ": " : ", ").append(materialName(parts.get(i).getKey()));

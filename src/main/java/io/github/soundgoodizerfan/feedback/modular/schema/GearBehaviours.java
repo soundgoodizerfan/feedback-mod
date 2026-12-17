@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.schema;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -343,7 +345,7 @@ public final class GearBehaviours {
         // (higher refractive index) holds a sharp view at a higher power: blur = power / (SHARP_POWER_PER_BEND * (n - 1)).
         float power = Math.max(1f, objective.view().axis("magnification"));
         f.put("magnification", power);
-        float n = objective.body(table).refractiveIndex().orElse(1.5f);
+        float n = objective.body(table).get(MaterialFacets.REFRACTIVE_INDEX).orElse(1.5f);
         f.put("telescope_blur", Math.min(ModularTuning.TELESCOPE_BLUR_MAX, power / (ModularTuning.TELESCOPE_SHARP_POWER_PER_BEND * Math.max(0.05f, n - 1f))));
     }
 

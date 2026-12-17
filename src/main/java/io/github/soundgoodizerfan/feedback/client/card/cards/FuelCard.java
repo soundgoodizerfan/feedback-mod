@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.card.cards;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -45,7 +47,7 @@ public record FuelCard(ResourceLocation id, Material material) implements CardVi
     public static List<FuelCard> cards(Map<ResourceLocation, Material> materials) {
         List<FuelCard> out = new ArrayList<>();
         materials.forEach((id, m) -> {
-            if (m.combustion().flatMap(c -> c.flameTemperature()).isPresent() && (!m.shownStacks(id).isEmpty() || liquid(id) != null))
+            if (m.get(MaterialFacets.COMBUSTION).flatMap(c -> c.flameTemperature()).isPresent() && (!m.shownStacks(id).isEmpty() || liquid(id) != null))
                 out.add(new FuelCard(id, m));
         });
         return out;
@@ -83,9 +85,9 @@ public record FuelCard(ResourceLocation id, Material material) implements CardVi
 
     /** The flame temperature on a heat strip against a campfire and lava; its ends are the coolest and hottest fuel loaded. */
     private CardScale strip() {
-        float flame = material.combustion().orElseThrow().flameTemperature().get().value(), lo = flame, hi = flame;
+        float flame = material.get(MaterialFacets.COMBUSTION).orElseThrow().flameTemperature().get().value(), lo = flame, hi = flame;
         for (Material m : io.github.soundgoodizerfan.feedback.process.ClientMaterials.get().values()) {
-            float t = m.combustion().flatMap(c -> c.flameTemperature()).map(v -> v.value()).orElse(0f);
+            float t = m.get(MaterialFacets.COMBUSTION).flatMap(c -> c.flameTemperature()).map(v -> v.value()).orElse(0f);
             if (t > 0f) {
                 lo = Math.min(lo, t);
                 hi = Math.max(hi, t);
@@ -96,7 +98,7 @@ public record FuelCard(ResourceLocation id, Material material) implements CardVi
     }
 
     private List<CardChip> chips() {
-        var c = material.combustion().orElseThrow();
+        var c = material.get(MaterialFacets.COMBUSTION).orElseThrow();
         List<CardChip> out = new ArrayList<>();
         out.add(CardChip.icon(CardChip.Glyph.THERMOMETER, 1, 29, List.of(Component.translatable("feedback.jei.fuel.flame"))));
         if (c.burnTicks().isPresent())

@@ -94,7 +94,7 @@ public final class OreLadder {
     public static float dissolve(Material.Located piece) {
         String form = piece.form();
         // A pure metal's own dust is not ground ore: it pays its one ingot's worth like the metal.
-        if (form.equals("dust") && piece.material().bears().containsKey(piece.id()))
+        if (form.equals("dust") && piece.material().get(MaterialFacets.BEARS).containsKey(piece.id()))
             return MELT;
         return switch (form) {
             case "concentrate", "calcine" -> LEACH;
@@ -179,7 +179,7 @@ public final class OreLadder {
         return Material.find(MaterialIngredient.materialsNow(), stack.getItem())
                 .filter(l -> isFeed(l.form()) && l.material().item(l.id(), "concentrate").isPresent()
                         // A pure metal's own dust (atomised) is not ore: it bears itself and has nothing to separate.
-                        && !(l.form().equals("dust") && l.material().bears().containsKey(l.id())));
+                        && !(l.form().equals("dust") && l.material().get(MaterialFacets.BEARS).containsKey(l.id())));
     }
 
     /**

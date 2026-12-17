@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bench;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -259,7 +261,7 @@ public final class ModularAssembly {
 
     /** Whether {@code stack} is plain stock that may merge with another of its material and form: no shaped part, held item or food state. */
     private static boolean mergeable(ItemStack stack, Material.Located what) {
-        return !stack.has(FModular.FILL.get()) && !ModularNest.holdable(stack) && what.material().food().isEmpty()
+        return !stack.has(FModular.FILL.get()) && !ModularNest.holdable(stack) && what.material().get(MaterialFacets.FOOD).isEmpty()
                 && !what.material().traits().contains(Material.Trait.BROTH) && !stack.has(FDataComponents.PLATING.get());
     }
 
@@ -496,7 +498,7 @@ public final class ModularAssembly {
     private static Map<String, Float> dishState(ItemStack stack, Material.Located what) {
         if (what.material().traits().contains(Material.Trait.BROTH))
             return DishBake.servingState(stack);
-        return what.material().food().isPresent() ? foodStateMap(stack, what) : Map.of();
+        return what.material().get(MaterialFacets.FOOD).isPresent() ? foodStateMap(stack, what) : Map.of();
     }
 
     /** A food's state plus what the Prep Table did to it: its cut level and evenness grade. */
@@ -516,7 +518,7 @@ public final class ModularAssembly {
     /** A food stack's state as it is stored (infer has no level to settle it by), else its material's own: the dish bakes from it. */
     private static io.github.soundgoodizerfan.feedback.process.FoodState foodState(ItemStack stack, Material.Located what) {
         io.github.soundgoodizerfan.feedback.process.FoodState stored = stack.get(FDataComponents.FOOD_STATE.get());
-        return stored != null ? stored : DishBake.fresh(what.material().food().get(), what.form());
+        return stored != null ? stored : DishBake.fresh(what.material().get(MaterialFacets.FOOD).get(), what.form());
     }
 
     // --- what the slots could still become ------------------------------------------------------

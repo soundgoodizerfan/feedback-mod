@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
@@ -77,7 +79,7 @@ public final class MaterialPerks {
                     continue;
                 Material m = MaterialTable.get().materials().get(GearBake.main(part, data));
                 if (m != null)
-                    m.perks().forEach((perk, level) -> out.merge(perk, level, Math::max));
+                    m.get(MaterialFacets.PERKS).forEach((perk, level) -> out.merge(perk, level, Math::max));
             }
         }
         return out;
@@ -179,9 +181,9 @@ public final class MaterialPerks {
                 if (!part.held().isEmpty())
                     continue;
                 Material m = MaterialTable.get().materials().get(GearBake.main(part, GearData.known()));
-                if (m == null || !m.perks().containsKey(Perk.FIRE_ASPECT))
+                if (m == null || !m.get(MaterialFacets.PERKS).containsKey(Perk.FIRE_ASPECT))
                     continue;
-                Tu t = m.combustion().flatMap(Material.Combustion::flameTemperature).orElse(null);
+                Tu t = m.get(MaterialFacets.COMBUSTION).flatMap(Material.Combustion::flameTemperature).orElse(null);
                 if (t != null && (hottest == null || t.value() > hottest.value()))
                     hottest = t;
             }
@@ -253,7 +255,7 @@ public final class MaterialPerks {
             for (Attunement a : written)
                 AttunementKinds.strike(event, new Attunement(a.kind(), (int) Math.ceil(a.level() * share), a.material()));
             Map<Perk, Integer> perks = new EnumMap<>(Perk.class);
-            m.perks().forEach((perk, level) -> perks.put(perk, (int) Math.ceil(level * share)));
+            m.get(MaterialFacets.PERKS).forEach((perk, level) -> perks.put(perk, (int) Math.ceil(level * share)));
             if (perks.isEmpty())
                 continue;
             float bonus = bonus(perks, event.getEntity());
@@ -345,7 +347,7 @@ public final class MaterialPerks {
 
     /** The share of {@code m}'s mass a swing feels: whole unless a featherlight perk takes some off. */
     public static float heft(Material m) {
-        Integer level = m.perks().get(Perk.FEATHERLIGHT);
+        Integer level = m.get(MaterialFacets.PERKS).get(Perk.FEATHERLIGHT);
         return level == null ? 1f : Math.max(ModularTuning.PERK_FEATHER_FLOOR,
                 1f - level * ModularTuning.PERK_FEATHER_PER_LEVEL);
     }

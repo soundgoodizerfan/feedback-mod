@@ -54,7 +54,7 @@ public final class DustHazard {
         if (located.isEmpty())
             return false;
         Material m = located.get().material();
-        return m.combustion().isPresent() && m.kind().filter(k -> k != Material.Kind.METAL).isPresent()
+        return m.get(MaterialFacets.COMBUSTION).isPresent() && m.kind().filter(k -> k != Material.Kind.METAL).isPresent()
                 && m.thermal().oxidationTemperature().filter(t -> temperature >= t.value()).isPresent();
     }
 

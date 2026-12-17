@@ -57,6 +57,7 @@ public final class GearInvariantAudit {
         for (net.minecraft.world.item.Item it : new net.minecraft.world.item.Item[] {net.minecraft.world.item.Items.IRON_CHESTPLATE,
                 net.minecraft.world.item.Items.CHAINMAIL_CHESTPLATE, net.minecraft.world.item.Items.LEATHER_CHESTPLATE, net.minecraft.world.item.Items.DIAMOND_CHESTPLATE})
             out.add("VANILLA " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it).getPath() + " mass=" + WornLoad.of(new net.minecraft.world.item.ItemStack(it)));
+        relics(data, mats, out);
         armourCurve(out);
         armourParts(data, mats, out);
         bows(data, mats, out);
@@ -133,6 +134,28 @@ public final class GearInvariantAudit {
     }
 
     // --- armour ------------------------------------------------------------------------------
+
+    private static final Fig[] RELIC = {Fig.MASS, Fig.DAMAGE, Fig.DURABILITY, Fig.IMPACT, Fig.ARMOUR, Fig.REACH};
+
+    /** {@code RELIC <id> k=v ...}: the figures of every relic's authored build, as the bake reads them, so a relic cannot silently stop baking or move. */
+    private static void relics(GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
+        Map<ResourceLocation, Material> all = new java.util.TreeMap<>(mats);
+        io.github.soundgoodizerfan.feedback.process.MaterialTable.skippedRelics().forEach(all::putIfAbsent);
+        all.forEach((id, m) -> {
+            if (m.get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.RELIC).flatMap(r -> r.build()).isEmpty())
+                return;
+            var made = io.github.soundgoodizerfan.feedback.modular.item.RelicBuilds.make(id, m, data, all);
+            if (made.build().isEmpty()) {
+                out.add("ERROR relic " + id + " does not build: " + made.problems());
+                return;
+            }
+            Optional<ModularFigures> f = bake(made.build().get(), data, all);
+            if (f.isEmpty())
+                out.add("ERROR relic " + id + " does not bake");
+            else
+                out.add("RELIC " + id.getPath() + " " + figs(f.get(), RELIC));
+        });
+    }
 
     /** The share of a plate's whole durability one hit of {@code wear} points cracks off it ({@code ModularStacks.shatter}). */
     private static float shatterShare(ModularFigures f, int wear) {
