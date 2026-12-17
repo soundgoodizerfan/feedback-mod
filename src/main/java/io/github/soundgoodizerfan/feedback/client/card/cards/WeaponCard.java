@@ -184,7 +184,7 @@ public record WeaponCard(ResourceLocation id, Material material, ItemStack sword
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
-        CardText.title(graphics, font, Component.translatable("material." + id.getNamespace() + "." + id.getPath())
+        CardText.title(graphics, font, Material.name(id)
                 .getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 44, TITLE_COLOUR);
         graphics.fill(1, 18, WIDTH - 1, 19, 0x40000000);
         for (int i = 0; i < KEYS.length; i++)

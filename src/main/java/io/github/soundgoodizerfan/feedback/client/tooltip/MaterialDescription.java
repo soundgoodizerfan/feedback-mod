@@ -85,7 +85,7 @@ public final class MaterialDescription {
         m.molten().shearThickening().filter(v -> v > 0f).ifPresent(v -> row(out, 3, "shear_thickening", "x" + num(1f + v) + " at full flow"));
         if (!m.molten().immiscible().isEmpty())
             row(out, 3, "immiscible", m.molten().immiscible().stream()
-                    .map(other -> Component.translatable("material." + other.getNamespace() + "." + other.getPath()).getString())
+                    .map(other -> Material.name(other).getString())
                     .collect(java.util.stream.Collectors.joining(", ")));
 
         Material.Separation s = m.separation();

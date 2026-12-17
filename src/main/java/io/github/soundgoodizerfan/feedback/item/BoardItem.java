@@ -26,7 +26,7 @@ public class BoardItem extends Item {
 
     /** The name of a material as the lang file spells it. */
     public static Component name(ResourceLocation material) {
-        return Component.translatable("material." + material.getNamespace() + "." + material.getPath());
+        return io.github.soundgoodizerfan.feedback.process.Material.name(material);
     }
 
     /** What a board is, one line each, for the tooltip and the component tester. */

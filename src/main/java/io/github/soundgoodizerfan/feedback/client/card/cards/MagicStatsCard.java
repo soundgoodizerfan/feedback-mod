@@ -79,7 +79,7 @@ public record MagicStatsCard(ResourceLocation id, Material material) implements 
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
         var materials = ClientMaterials.get();
-        String name = font.plainSubstrByWidth(Component.translatable("material." + id.getNamespace() + "." + id.getPath()).getString()
+        String name = font.plainSubstrByWidth(Material.name(id).getString()
                 .toUpperCase(Locale.ROOT), WIDTH_PX - 2);
         graphics.drawString(font, name, (WIDTH_PX - font.width(name)) / 2, NAME_TOP, TITLE, false);
         int y = ROWS_TOP;
@@ -163,7 +163,7 @@ public record MagicStatsCard(ResourceLocation id, Material material) implements 
                 Material m = all.get(anchor);
                 AttunementElement e = AttunementElement.values()[rowAt];
                 if (m != null && !AttunementField.isNull(m, e, all) && Math.abs(mouseX - tickX(AttunementField.lean(m, e, all))) <= 1)
-                    return List.of(Component.translatable("feedback.jei.anchor.mark", Component.translatable("material." + anchor.getNamespace() + "." + anchor.getPath())));
+                    return List.of(Component.translatable("feedback.jei.anchor.mark", Material.name(anchor)));
             }
         int row = Math.floorDiv(mouseY - ROWS_TOP, ROW);
         if (row < 0 || row >= AttunementElement.values().length || mouseX < 1 || mouseX >= WIDTH_PX)

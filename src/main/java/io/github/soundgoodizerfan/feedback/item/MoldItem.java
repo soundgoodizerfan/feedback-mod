@@ -198,7 +198,7 @@ public class MoldItem extends Item {
         GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (metal && made != null)
             return Component.translatable("item.feedback.metal_mold.named",
-                    Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()),
+                    io.github.soundgoodizerfan.feedback.process.Material.name(made.material()),
                     impression.get().pattern().getHoverName());
         return Component.translatable("item.feedback.pressed_mold.named", impression.get().pattern().getHoverName());
     }

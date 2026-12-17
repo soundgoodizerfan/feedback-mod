@@ -169,7 +169,7 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
     /** "12 packed, steel casing" -- free to read, the figures of the charge are what is in it. */
     public Component describe() {
         Component case_ = casing == null ? Component.translatable("message.feedback.demolition.bare")
-                : Component.translatable("message.feedback.demolition.casing", Component.translatable("material." + casing.getNamespace() + "." + casing.getPath()));
+                : Component.translatable("message.feedback.demolition.casing", Material.name(casing));
         return Component.translatable("message.feedback.demolition.contents", packed(), GunTuning.DEMO_FILLER_MAX, case_,
                 Component.translatable(fuse >= 0 ? "message.feedback.demolition.fuse_lit" : "message.feedback.demolition.fuse_dark"));
     }

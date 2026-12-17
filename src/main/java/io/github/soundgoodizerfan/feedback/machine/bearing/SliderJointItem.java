@@ -24,7 +24,7 @@ public class SliderJointItem extends BlockItem {
         super.appendHoverText(stack, context, tooltip, flag);
         var metal = stack.get(FDataComponents.SLIDER_SPRING.get());
         if (metal != null)
-            tooltip.add(Component.translatable("tooltip.feedback.slider_spring", Component.translatable("material." + metal.getNamespace() + "." + metal.getPath()),
+            tooltip.add(Component.translatable("tooltip.feedback.slider_spring", io.github.soundgoodizerfan.feedback.process.Material.name(metal),
                     Component.translatable("message.feedback.slider.band." + SliderSpringRecipe.band(metal))));
     }
 }

@@ -135,7 +135,7 @@ final class RecipePanel {
 
     private static Component materialName(String material) {
         ResourceLocation id = ResourceLocation.tryParse(material);
-        return id == null ? Component.empty() : Component.translatable("material." + id.getNamespace() + "." + id.getPath());
+        return id == null ? Component.empty() : Material.name(id);
     }
 
     /** The picture of a material: the item of its first form (its raw one when it has one), kept. */

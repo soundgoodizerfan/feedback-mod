@@ -38,7 +38,7 @@ public class ModularPartItem extends Item {
         Component name = made.variant().isEmpty() || standard
                 ? FormBlock.name(made.material(), BuiltInRegistries.ITEM.getKey(this).getPath())
                 : Component.translatable("modular.feedback.variant_of",
-                        Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()),
+                        io.github.soundgoodizerfan.feedback.process.Material.name(made.material()),
                         Component.translatable("modular.feedback.variant." + made.variant()));
         int flaw = flaw(made);
         if (flaw > 0)
@@ -58,7 +58,7 @@ public class ModularPartItem extends Item {
                 if (!id.equals(made.material()))
                     tooltip.add(Component.translatable("tooltip.feedback.part.slot",
                             Component.translatable("modular.feedback.slot." + name),
-                            Component.translatable("material." + id.getNamespace() + "." + id.getPath()))
+                            io.github.soundgoodizerfan.feedback.process.Material.name(id))
                             .withStyle(net.minecraft.ChatFormatting.GRAY));
             });
         if (made != null)

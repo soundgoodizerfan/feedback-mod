@@ -74,7 +74,7 @@ public final class SpectrumTooltip {
                 out = out.copy().append(", ");
             first = false;
             String shown = Readout.figure(Quantity.COMPOSITION, total <= 0f ? 0f : 100f * e.getValue() / total);
-            out = out.copy().append(Component.translatable("material." + e.getKey().getNamespace() + "." + e.getKey().getPath())).append(" " + shown + "%");
+            out = out.copy().append(Material.name(e.getKey())).append(" " + shown + "%");
         }
         return out;
     }

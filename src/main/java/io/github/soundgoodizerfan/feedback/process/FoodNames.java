@@ -142,7 +142,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             String role = socket.getKey();
             Material m = materials.get(p.material());
             List<Material.Trait> traits = m == null ? List.of() : m.traits();
-            Component pieceName = Component.translatable("material." + p.material().getNamespace() + "." + p.material().getPath());
+            Component pieceName = Material.name(p.material());
             // A serving carries its pot's ingredient shares: the big ones lend their traits and cuisine, the biggest names it.
             if (p.state().keySet().stream().anyMatch(k -> k.startsWith(DishBake.ING))) {
                 traits = new ArrayList<>(traits);

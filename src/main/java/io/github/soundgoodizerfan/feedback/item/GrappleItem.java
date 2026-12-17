@@ -138,7 +138,7 @@ public class GrappleItem extends Item {
         var line = stack.get(FDataComponents.GRAPPLE_LINE.get());
         if (line != null)
             tooltip.add(Component.translatable("tooltip.feedback.grapple.line",
-                    Component.translatable("material." + line.getNamespace() + "." + line.getPath())).withStyle(ChatFormatting.GRAY));
+                    io.github.soundgoodizerfan.feedback.process.Material.name(line)).withStyle(ChatFormatting.GRAY));
         for (GrappleUpgradeRecipe.Fitting f : GrappleUpgradeRecipe.FITTINGS)
             if ((fittings & f.bit()) != 0)
                 tooltip.add(Component.translatable("tooltip.feedback.grapple." + f.name()).withStyle(ChatFormatting.GRAY));

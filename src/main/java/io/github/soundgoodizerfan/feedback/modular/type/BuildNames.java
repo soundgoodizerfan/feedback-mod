@@ -149,7 +149,7 @@ public final class BuildNames {
     }
 
     private static Component materialName(ResourceLocation m) {
-        return Component.translatable("material." + m.getNamespace() + "." + m.getPath());
+        return io.github.soundgoodizerfan.feedback.process.Material.name(m);
     }
 
     /** The name of the build: its designation if it has one, else the automatic name; empty for a build with no plate. */

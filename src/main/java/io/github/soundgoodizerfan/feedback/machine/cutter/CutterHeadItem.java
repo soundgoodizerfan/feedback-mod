@@ -56,7 +56,7 @@ public class CutterHeadItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null)
-            tooltip.add(Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()));
+            tooltip.add(Material.name(made.material()));
         tooltip.add(Component.translatable("tooltip.feedback.cutter_head", Math.round(hardness(stack)),
                 Math.round(stack.getOrDefault(FDataComponents.TOOL_CONDITION.get(), 1f) * 100f)));
     }

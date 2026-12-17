@@ -424,7 +424,7 @@ public final class ThermalCard {
         if (p.phase().isPresent())
             return fluidName(p.phase().get().gasFluid());
         if (p.fire().isPresent())
-            return t("feedback.jei.fire.title", Component.translatable("material." + p.fire().get().metal().getNamespace() + "." + p.fire().get().metal().getPath()));
+            return t("feedback.jei.fire.title", io.github.soundgoodizerfan.feedback.process.Material.name(p.fire().get().metal()));
         var outs = p.reaction().map(ThermalProcess.Reaction::fluidOutputs).orElse(List.of());
         if (!outs.isEmpty())
             return new FluidStack(BuiltInRegistries.FLUID.get(outs.get(0).fluid()), 1).getHoverName().getString();

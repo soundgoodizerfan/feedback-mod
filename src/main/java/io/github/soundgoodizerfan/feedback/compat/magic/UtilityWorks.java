@@ -320,7 +320,7 @@ public final class UtilityWorks {
     }
 
     private static Component materialName(ResourceLocation id) {
-        return Component.translatable("material." + id.getNamespace() + "." + id.getPath());
+        return Material.name(id);
     }
 
     /** Gathers the loose items about the caster's aim into one heap there. */

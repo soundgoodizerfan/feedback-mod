@@ -1141,6 +1141,11 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     /** Where an item sits in the material table: which material, in which form. */
     public record Located(ResourceLocation id, Material material, String form) {}
 
+    /** The display name of material {@code id}: its lang key {@code material.<namespace>.<path>}. */
+    public static net.minecraft.network.chat.MutableComponent name(ResourceLocation id) {
+        return net.minecraft.network.chat.Component.translatable("material." + id.getNamespace() + "." + id.getPath());
+    }
+
     /** The material and form {@code item} is, if any material lists or generated it. */
     public static Optional<Located> find(Map<ResourceLocation, Material> materials, Item item) {
         // A shaped part is one item for every material: it is told by its MadeOf, not its item.

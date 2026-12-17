@@ -80,13 +80,13 @@ public class ElectrodeItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null)
-            tooltip.add(Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()));
+            tooltip.add(Material.name(made.material()));
         GearBuild.Fill tipMade = made != null && !made.variant().isEmpty() ? made : null;
         if (tipMade != null) {
             ResourceLocation tipId = ResourceLocation.tryParse(tipMade.variant());
             if (tipId != null)
                 tooltip.add(Component.translatable("tooltip.feedback.arc_electrode.tip",
-                        Component.translatable("material." + tipId.getNamespace() + "." + tipId.getPath())));
+                        Material.name(tipId)));
         }
         tooltip.add(Component.translatable("tooltip.feedback.arc_electrode", Math.round(limitTu(stack)), Math.round(condition(stack) * 100f)));
     }

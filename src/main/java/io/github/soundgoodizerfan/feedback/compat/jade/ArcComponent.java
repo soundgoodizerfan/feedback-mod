@@ -34,7 +34,7 @@ public class ArcComponent implements IBlockComponentProvider {
             }
             ResourceLocation id = ResourceLocation.parse(entry.getString("Material"));
             tooltip.add(Component.translatable("feedback.jade.arc.electrode", i + 1,
-                    Component.translatable("material." + id.getNamespace() + "." + id.getPath()),
+                    io.github.soundgoodizerfan.feedback.process.Material.name(id),
                     Math.round(entry.getFloat("Condition") * 100f)).withStyle(ChatFormatting.GRAY));
         }
     }

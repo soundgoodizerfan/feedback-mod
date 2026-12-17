@@ -266,7 +266,7 @@ public class CogBlock extends RotatedPillarBlock implements EntityBlock, MicroRo
             return;
         }
         tooltip.add(net.minecraft.network.chat.Component.translatable("feedback.tooltip.cog",
-                net.minecraft.network.chat.Component.translatable("material." + spec.metal().getNamespace() + "." + spec.metal().getPath()),
+                io.github.soundgoodizerfan.feedback.process.Material.name(spec.metal()),
                 spec.teeth()));
     }
 

@@ -30,7 +30,7 @@ public class ShrinkFitTooltip {
         var level = Minecraft.getInstance().level;
         boolean loose = level != null && ShrinkFits.looseness(event.getItemStack(), level) > SAYS_LOOSE;
         event.getToolTip().add(Readout.gloss(Component.translatable(loose ? "shrink_fit.feedback.loose" : "shrink_fit.feedback.tight",
-                Component.translatable("material." + fit.ring().getNamespace() + "." + fit.ring().getPath()))
+                io.github.soundgoodizerfan.feedback.process.Material.name(fit.ring()))
                 .withStyle(loose ? ChatFormatting.YELLOW : ChatFormatting.GRAY), "feedback.gloss.shrink_fit"));
     }
 }

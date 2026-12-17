@@ -77,7 +77,7 @@ public class BimetallicStripBlock extends Block implements EntityBlock {
     }
 
     private static Component name(ResourceLocation material) {
-        return Component.translatable("material." + material.getNamespace() + "." + material.getPath());
+        return io.github.soundgoodizerfan.feedback.process.Material.name(material);
     }
 
     @Nullable

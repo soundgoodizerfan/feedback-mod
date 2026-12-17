@@ -66,7 +66,7 @@ public final class GunTooltip {
     }
 
     public static Component name(ResourceLocation material) {
-        return Component.translatable("material." + material.getNamespace() + "." + material.getPath());
+        return io.github.soundgoodizerfan.feedback.process.Material.name(material);
     }
 
     /**

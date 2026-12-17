@@ -78,7 +78,7 @@ public final class VillageHints {
                 .sorted(Comparator.<Map.Entry<ResourceLocation, Material>>comparingDouble(e -> high ? -key.applyAsDouble(e.getValue()) : key.applyAsDouble(e.getValue()))
                         .thenComparing(e -> e.getKey().toString()))
                 .limit(MAX_NAMED)
-                .map(e -> (Component) Component.translatable("material." + e.getKey().getNamespace() + "." + e.getKey().getPath())).toList();
+                .map(e -> (Component) Material.name(e.getKey())).toList();
     }
 
     private static String name(Fig fig) {

@@ -48,7 +48,7 @@ public class PlatingTooltip {
             return;
         String quality = plating.quality().getSerializedName();
         event.getToolTip().add(Readout.gloss(Component.translatable("plating.feedback." + quality,
-                Component.translatable("material." + plating.metal().getNamespace() + "." + plating.metal().getPath()))
+                io.github.soundgoodizerfan.feedback.process.Material.name(plating.metal()))
                 .withStyle(ChatFormatting.GRAY), "feedback.gloss.plating." + quality,
                 Readout.number(FTuning.PLATING_POROUS_BELOW_QU), Readout.number(MachineTuning.PLATING_SPALLS_ABOVE_QU),
                 Readout.number(ElectricMachineTuning.ELECTROLYTIC_PURE_FRACTION * 100), Readout.number(ElectricMachineTuning.PLATING_BURNT_SHARE * 100)));

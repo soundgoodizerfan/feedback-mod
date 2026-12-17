@@ -420,7 +420,7 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
-        CardText.title(graphics, font, Component.translatable("material." + id.getNamespace() + "." + id.getPath())
+        CardText.title(graphics, font, Material.name(id)
                 .getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 22, TITLE_COLOUR);
         graphics.fill(1, 12, WIDTH - 1, 13, 0x40000000);
         List<Bar> bars = bars(material, domain);

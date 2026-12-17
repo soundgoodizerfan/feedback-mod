@@ -349,7 +349,7 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
     private static Component ask(OrderView o, Order.Ask a) {
         var role = a.role();
         Component what = a.material() != null
-                ? Component.translatable("material." + a.material().getNamespace() + "." + a.material().getPath())
+                ? io.github.soundgoodizerfan.feedback.process.Material.name(a.material())
                 : Component.translatable("village.feedback.ask.class", Component.translatable("feedback.jei.kind." + a.kind().name().toLowerCase(Locale.ROOT)).getString().toLowerCase(Locale.ROOT));
         return Component.translatable("village.feedback.ask", role, what);
     }
