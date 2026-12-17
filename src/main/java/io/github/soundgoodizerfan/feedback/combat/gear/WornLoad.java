@@ -68,19 +68,26 @@ public final class WornLoad {
         return real > 0f ? real : a.getDefense() * BodyMass.ARMOUR_MU_PER_POINT;
     }
 
-    /** The vanilla armour materials as the Feedback material they are made of (vanilla iron is cast iron), and how much of a plate they hold (chain is rings: a share). */
-    private static final java.util.Map<String, String> VANILLA_MATERIAL = java.util.Map.of("leather", "leather", "chainmail", "cast_iron", "iron", "cast_iron",
-            "gold", "gold", "diamond", "diamond", "netherite", "netherite", "turtle", "leather", "armadillo", "leather");
+    /** How much of a plate a chain form holds (chain is rings: a share). */
     private static final float CHAIN_FORM_SHARE = 0.75f;
 
     /**
-     * Mu of a vanilla armour piece, by the same figure a modular piece weighs by: the slot's plate part (its litres times cells) in the material the vanilla
-     * piece is made of. 0 for a material this does not know, which then weighs by its defence ({@link BodyMass#ARMOUR_MU_PER_POINT}).
+     * Mu of a vanilla armour piece, by the same figure a modular piece weighs by: the slot's plate part (its litres times cells) in the material that lists
+     * the item as one of its forms (the same item to material lookup the rest of the mod uses). 0 for an item no material claims, which then weighs by its
+     * defence ({@link BodyMass#ARMOUR_MU_PER_POINT}).
      */
     private static float vanilla(ArmorItem a) {
-        ResourceLocation key = net.minecraft.core.registries.BuiltInRegistries.ARMOR_MATERIAL.getKey(a.getMaterial().value());
-        String made = key == null ? null : VANILLA_MATERIAL.get(key.getPath());
-        if (made == null)
+        ResourceLocation key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(a);
+        io.github.soundgoodizerfan.feedback.process.Material m = null;
+        String form = null;
+        for (java.util.Map.Entry<ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material> e
+                : io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().entrySet())
+            for (java.util.Map.Entry<String, ResourceLocation> f : e.getValue().forms().entrySet())
+                if (f.getValue().equals(key)) {
+                    m = e.getValue();
+                    form = f.getKey();
+                }
+        if (m == null)
             return 0f;
         String part = switch (a.getType()) {
             case HELMET -> "helmet_plate";
@@ -91,10 +98,9 @@ public final class WornLoad {
         };
         io.github.soundgoodizerfan.feedback.modular.schema.GearPart plate = part == null ? null
                 : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().parts().get(Feedback.id(part));
-        io.github.soundgoodizerfan.feedback.process.Material m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(Feedback.id(made));
-        if (plate == null || m == null)
+        if (plate == null)
             return 0f;
-        return plate.litres() * plate.cells() * m.density().muPerMb() * (key.getPath().equals("chainmail") ? CHAIN_FORM_SHARE : 1f);
+        return plate.litres() * plate.cells() * m.density().muPerMb() * (form.startsWith("chainmail_") ? CHAIN_FORM_SHARE : 1f);
     }
 
     private static float figure(ItemStack stack) {

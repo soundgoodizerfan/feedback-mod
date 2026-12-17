@@ -54,6 +54,9 @@ public final class GearInvariantAudit {
             out.add("TIER " + m.getKey().getPath() + " hardness=" + h + " toughness=" + t + " tier=" + ModularTuning.harvestClass(h, t));
         }
         armour(data, mats, out);
+        for (net.minecraft.world.item.Item it : new net.minecraft.world.item.Item[] {net.minecraft.world.item.Items.IRON_CHESTPLATE,
+                net.minecraft.world.item.Items.CHAINMAIL_CHESTPLATE, net.minecraft.world.item.Items.LEATHER_CHESTPLATE, net.minecraft.world.item.Items.DIAMOND_CHESTPLATE})
+            out.add("VANILLA " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it).getPath() + " mass=" + WornLoad.of(new net.minecraft.world.item.ItemStack(it)));
         armourCurve(out);
         armourParts(data, mats, out);
         bows(data, mats, out);
@@ -92,7 +95,9 @@ public final class GearInvariantAudit {
                 if (f.isEmpty())
                     continue;
                 out.add("TOOL " + face.getKey() + " " + l.id().getPath() + " " + figs(f.get(), TOOL) + " tier="
-                        + ModularTuning.harvestClass(f.get().get(Fig.HARDNESS), f.get().get(Fig.EDGE_TOUGHNESS)));
+                        + ModularTuning.harvestClass(f.get().get(Fig.HARDNESS), f.get().get(Fig.EDGE_TOUGHNESS))
+                        + " chip=" + io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.cleanHardness(f.get().get(Fig.EDGE_TOUGHNESS), f.get().get(Fig.HARDNESS), base.get().edge())
+                        + " rod=" + (mats.get(l.id()).traits().contains(io.github.soundgoodizerfan.feedback.process.Material.Trait.ASSEMBLY) ? 1 : 0));
             }
             // one forging flaw on a steel blade: the tier must hold
             ResourceLocation steelId = ResourceLocation.parse("feedback:steel");
@@ -129,6 +134,12 @@ public final class GearInvariantAudit {
 
     // --- armour ------------------------------------------------------------------------------
 
+    /** The share of a plate's whole durability one hit of {@code wear} points cracks off it ({@code ModularStacks.shatter}). */
+    private static float shatterShare(ModularFigures f, int wear) {
+        int max = Math.max(1, Math.round(f.get(Fig.DURABILITY)));
+        return io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.shatter(f.get(Fig.EDGE_TOUGHNESS), f.get(Fig.HARDNESS), max, wear) / (float) max;
+    }
+
     /** The attribute ceilings and the damage curve the game really uses: {@code ATTR armor=max toughness=max} and {@code CURVE armour toughness damage after}. */
     private static void armourCurve(List<String> out) {
         out.add("ATTR armor=" + ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR.value()).getMaxValue()
@@ -159,7 +170,9 @@ public final class GearInvariantAudit {
                 if (fill == null)
                     continue;
                 bake(base.get().with("plate", List.of(fill)), data, mats)
-                        .ifPresent(f -> out.add("ARMOUR " + t + " " + l.id().getPath() + " " + figs(f, ARMOUR)));
+                        .ifPresent(f -> out.add("ARMOUR " + t + " " + l.id().getPath() + " " + figs(f, ARMOUR)
+                                + " durability=" + f.get(Fig.DURABILITY)
+                                + " shatter_light=" + shatterShare(f, 1) + " shatter_big=" + shatterShare(f, 5)));
             }
         }
     }

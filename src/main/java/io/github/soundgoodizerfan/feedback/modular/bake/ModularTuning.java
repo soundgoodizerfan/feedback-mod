@@ -411,6 +411,14 @@ public final class ModularTuning {
     public static final float FRACTURE_RATIO = 0.2f;
     /** Toughness over hardness at which a piece made whole keeps 63% of its competence (see {@code ModularBake.fracture}); well above it, all. */
     public static final float FRACTURE_SCALE = 0.2f;
+    /** Damage a plate holds per point of its material toughness before a single hit cracks it: gem and cast plate (toughness 3) holds 6, steel (50) 100. */
+    public static final float SHATTER_HOLD_PER_TOUGHNESS = 2f;
+    /** The most of a plate's whole durability one cracking hit takes, at a hit twice what the plate holds, in a fully brittle plate. */
+    public static final float SHATTER_CHUNK = 0.4f;
+    /** Damage a worn piece's wear amount stands for: vanilla charges a piece one point per this much damage (Player.hurtArmor). */
+    public static final float ARMOUR_DAMAGE_PER_WEAR = 4f;
+    /** The least share of its toughness-set clean hardness a fully brittle edge keeps: a carbide still cuts soft blocks, it just chips on hard ones. */
+    public static final float BRITTLE_CHIP_FLOOR = 0.5f;
 
     // --- the hard gate on what an edge can dig ------------------------------------------------
 

@@ -113,7 +113,7 @@ final class WeaponUses {
             out.add(new Use("dig.class", Component.translatable(ModularMeasures.langKey("dig.class"),
                     Component.translatable(ModularMeasures.langKey("dig.class") + "." + harvest.rank())), harvest.rank()));
         // The hardest block the edge cuts without chipping: the rule ModularStacks.misuse runs, read for the edge that digs.
-        out.add(fixed("chip.limit", ModularStacks.cleanHardness(harvest.toughness(), d.edge()), "%.3g"));
+        out.add(fixed("chip.limit", ModularStacks.cleanHardness(harvest.toughness(), f.get(Fig.HARDNESS), d.edge()), "%.3g"));
         // What a blow makes of a parry: window, recovery, cone and the Work the weapon takes clean, from the one profile the runtime reads.
         if (ParryStats.melee(d, plan)) {
             ParryTuning.Profile parry = ParryTuning.profile(f.get(Fig.MASS), f.get(Fig.REACH), f.get(Fig.BALANCE));

@@ -678,6 +678,27 @@ public final class ModularStacks {
         return piece;
     }
 
+    /**
+     * The durability a hit takes from a plate beyond its wear, when the hit is bigger than the plate's toughness holds: a brittle plate (toughness
+     * small against its hardness: gems, cast iron) cracks, taking a chunk of its whole durability that grows with how far the hit passes what it
+     * holds; a tough plate never does. {@code wear} is what vanilla charges the piece for the hit ({@code ARMOUR_DAMAGE_PER_WEAR} damage a point).
+     */
+    public static int shatter(float toughness, float hardness, int maxDamage, int wear) {
+        float hit = wear * ModularTuning.ARMOUR_DAMAGE_PER_WEAR;
+        float hold = Math.max(0.01f, toughness) * ModularTuning.SHATTER_HOLD_PER_TOUGHNESS;
+        if (hit <= hold)
+            return 0;
+        float brittle = 1f - io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.fracture(toughness, hardness);
+        float over = Math.min(1f, (hit - hold) / hold);
+        return (int) Math.ceil(maxDamage * ModularTuning.SHATTER_CHUNK * brittle * over);
+    }
+
+    /** {@link #shatter(float, float, int, int)} for a worn plate stack, from the plate's own figures. */
+    public static int shatter(ItemStack stack, int wear) {
+        ModularFigures f = figures(stack);
+        return f == null ? 0 : shatter(f.get(Fig.EDGE_TOUGHNESS), f.get(Fig.HARDNESS), stack.getMaxDamage(), wear);
+    }
+
     /** Never lets a hit spend the last point: broken, not destroyed. */
     public static int cap(ItemStack stack, int amount) {
         return Math.max(0, Math.min(WardKinds.soak(stack, amount), stack.getMaxDamage() - 1 - stack.getDamageValue()));
@@ -686,10 +707,12 @@ public final class ModularStacks {
     /**
      * The hardest block, in block-hardness terms, that an edge of {@code toughness} cuts without chipping: a block's strain on the edge is
      * its hardness times {@code CHIP_STRAIN_PER_HARDNESS} times the edge's chip, and the edge takes {@code toughness * CHIP_SLACK} of it.
-     * {@link #misuse} chips past it and the Blueprint Table prints it, so the figure the player reads is the rule that acts.
+     * {@link #misuse} chips past it and the Blueprint Table prints it, so the figure the player reads is the rule that acts. A brittle edge (toughness
+     * small against its hardness, {@code ModularBake.fracture}) holds only a share of that, down to {@code BRITTLE_CHIP_FLOOR}: brittleness is paid in chipping, not in wear.
      */
-    public static float cleanHardness(float toughness, io.github.soundgoodizerfan.feedback.modular.bench.Edge edge) {
-        return Math.max(0.01f, toughness) * ModularTuning.CHIP_SLACK / (ModularTuning.CHIP_STRAIN_PER_HARDNESS * edge.chip());
+    public static float cleanHardness(float toughness, float hardness, io.github.soundgoodizerfan.feedback.modular.bench.Edge edge) {
+        float keeps = Math.max(ModularTuning.BRITTLE_CHIP_FLOOR, io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.fracture(toughness, hardness));
+        return Math.max(0.01f, toughness) * keeps * ModularTuning.CHIP_SLACK / (ModularTuning.CHIP_STRAIN_PER_HARDNESS * edge.chip());
     }
 
     /**
@@ -712,7 +735,7 @@ public final class ModularStacks {
                 index = i;
                 break;
             }
-        float clean = cleanHardness(headFigure(f, index, Fig.EDGE_TOUGHNESS), b.edge());
+        float clean = cleanHardness(headFigure(f, index, Fig.EDGE_TOUGHNESS), headFigure(f, index, Fig.HARDNESS), b.edge());
         if (hardness > clean)
             extra += Math.min(ModularTuning.CHIP_MAX, (int) (hardness / clean));
         if (f.get(Fig.JOINT) > 1 && level.random.nextFloat() < f.get(Fig.JOINT) - 1)
