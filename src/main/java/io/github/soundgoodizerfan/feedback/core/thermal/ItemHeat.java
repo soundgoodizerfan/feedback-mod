@@ -76,6 +76,12 @@ public final class ItemHeat {
     public static TuRate coolingRate(ItemStack stack) {
         if (stack.getItem() instanceof Cooling c)
             return c.coolingRate(stack);
+        // Food changes temperature by what it weighs thermally, not at the stock workpiece rate: one global room trade over its own mass (never faster than stock).
+        if (stack.has(net.minecraft.core.component.DataComponents.FOOD)) {
+            float mass = Contents.mass(stack).workPerTu();
+            if (mass > 0f)
+                return new TuRate(Math.min(ThermalTuning.ITEM_COOLING_TU_PER_TICK.tuPerTick(), ThermalTuning.FOOD_ROOM_TRADE_WORK_PER_TICK / mass));
+        }
         return io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(stack)
                 .map(l -> l.material().looseCooling()).orElse(ThermalTuning.ITEM_COOLING_TU_PER_TICK);
     }
