@@ -186,7 +186,7 @@ public record SeparationCard(ResourceLocation id, Material material) implements 
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         var font = Minecraft.getInstance().font;
-        CardText.title(graphics, font, Component.translatable("material." + id.getNamespace() + "." + id.getPath()).getString().toUpperCase(Locale.ROOT),
+        CardText.title(graphics, font, Material.name(id).getString().toUpperCase(Locale.ROOT),
                 1, 1, width() - 22, 0xFF3F3F3F);
         if (material.separation().magnetic() && material.separation().curieTemperature().isPresent())
             curie().draw(graphics);

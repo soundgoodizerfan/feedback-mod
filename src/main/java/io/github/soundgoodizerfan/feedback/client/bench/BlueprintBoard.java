@@ -1002,7 +1002,7 @@ public final class BlueprintBoard {
     }
 
     private static Component materialLabel(Material.Located l) {
-        return Component.translatable("material." + l.id().getNamespace() + "." + l.id().getPath());
+        return Material.name(l.id());
     }
 
     private String materialName(String role) {

@@ -102,7 +102,7 @@ public record TransmissionDesign(List<Integer> steps, ResourceLocation material,
     public List<Component> describe(@org.jetbrains.annotations.Nullable Material m) {
         var out = new ArrayList<Component>();
         out.add(Component.translatable("transmission.feedback.settings", gears(),
-                Component.translatable("material." + material.getNamespace() + "." + material.getPath())));
+                Material.name(material)));
         StringBuilder ratios = new StringBuilder();
         for (int g = 1; g <= gears(); g++)
             ratios.append(g > 1 ? "  " : "").append(g).append(": ").append(String.format("%.2f", ratio(g)));

@@ -83,6 +83,6 @@ public class CartridgeItem extends Item {
     }
 
     public static Component name(net.minecraft.resources.ResourceLocation material) {
-        return Component.translatable("material." + material.getNamespace() + "." + material.getPath());
+        return io.github.soundgoodizerfan.feedback.process.Material.name(material);
     }
 }

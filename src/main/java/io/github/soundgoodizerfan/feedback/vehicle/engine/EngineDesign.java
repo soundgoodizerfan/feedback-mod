@@ -190,7 +190,7 @@ public record EngineDesign(int cylinders, int boreMm, int strokeMm, ResourceLoca
     public java.util.List<net.minecraft.network.chat.Component> describe(@org.jetbrains.annotations.Nullable Material m) {
         var out = new java.util.ArrayList<net.minecraft.network.chat.Component>();
         out.add(net.minecraft.network.chat.Component.translatable("engine.feedback.settings", cylinders, boreMm, strokeMm,
-                net.minecraft.network.chat.Component.translatable("material." + material.getNamespace() + "." + material.getPath())));
+                Material.name(material)));
         out.add(net.minecraft.network.chat.Component.translatable("engine.feedback.displacement", String.format("%.2f", displacementMb())));
         if (m == null) {
             out.add(net.minecraft.network.chat.Component.translatable("engine.feedback.unknown_material"));

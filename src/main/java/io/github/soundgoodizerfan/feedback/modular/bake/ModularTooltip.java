@@ -152,7 +152,7 @@ public final class ModularTooltip {
                 named = Component.translatable("modular.feedback.flaw." + p.flaw(), named);
             ResourceLocation material = p.material();
             out.append(Component.translatable("tooltip.feedback.modular.part",
-                    Component.translatable("material." + material.getNamespace() + "." + material.getPath()), named));
+                    io.github.soundgoodizerfan.feedback.process.Material.name(material), named));
         }
         return out;
     }

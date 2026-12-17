@@ -58,7 +58,7 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
         for (Map.Entry<String, List<GearBuild.Fill>> socket : design.sockets().entrySet())
         for (GearBuild.Fill p : socket.getValue()) {
             String role = socket.getKey().equals(type.primary()) ? "container" : socket.getKey().equals(finishSocket) ? "finish" : socket.getKey();
-            Component material = Component.translatable("material." + p.material().getNamespace() + "." + p.material().getPath());
+            Component material = io.github.soundgoodizerfan.feedback.process.Material.name(p.material());
             switch (role) {
                 case "container" -> container = Component.translatable("modular.feedback.container." + DishBake.containerKind(type, p, data));
                 case "finish" -> finish = material;

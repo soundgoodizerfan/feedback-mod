@@ -121,7 +121,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
         var card = this;
 
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, Component.translatable("material." + card.id().getNamespace() + "." + card.id().getPath())
+        graphics.drawString(font, Material.name(card.id())
                 .getString().toUpperCase(Locale.ROOT), 1, 1, 0xFF3F3F3F, false);
         graphics.fill(1, 20, WIDTH - 1, 21, 0x40000000);
         Material.Potion plant = card.material().get(MaterialFacets.POTION).orElseThrow();

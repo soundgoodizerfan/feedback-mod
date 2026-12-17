@@ -172,7 +172,7 @@ public class ArcWelderItem extends Item {
         ItemStack filler = fillerIngot(player, want);
         if (filler.isEmpty()) {
             player.displayClientMessage(Component.translatable("message.feedback.arc_welder.no_filler",
-                    Component.translatable("material." + want.getNamespace() + "." + want.getPath())), true);
+                    Material.name(want)), true);
             return;
         }
         CompoundTag state = battery.get(FDataComponents.BATTERY.get()).copy();

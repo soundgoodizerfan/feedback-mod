@@ -78,7 +78,7 @@ public class ThermalComponent implements IBlockComponentProvider {
                 CompoundTag entry = (CompoundTag) t;
                 var id = ResourceLocation.parse(entry.getString("Material"));
                 tooltip.add(Component.translatable("cartridge.feedback.part", entry.getInt("Count"),
-                        Component.translatable("material." + id.getNamespace() + "." + id.getPath())));
+                        io.github.soundgoodizerfan.feedback.process.Material.name(id)));
             }
             if (!load.isEmpty()) {
                 float u = data.getFloat("MixerUniformity");

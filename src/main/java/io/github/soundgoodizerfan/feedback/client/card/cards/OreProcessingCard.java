@@ -169,7 +169,7 @@ public record OreProcessingCard(ResourceLocation id, Material material) implemen
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         var font = Minecraft.getInstance().font;
-        graphics.drawString(font, Component.translatable("material." + id.getNamespace() + "." + id.getPath()).getString().toUpperCase(Locale.ROOT), 1, 1, 0xFF3F3F3F, false);
+        graphics.drawString(font, Material.name(id).getString().toUpperCase(Locale.ROOT), 1, 1, 0xFF3F3F3F, false);
         Optional<ThermalProcess> row = route(this);
         float[] rec = recoveries(leaches(row));
         int stages = row.isPresent() ? 4 : 3;

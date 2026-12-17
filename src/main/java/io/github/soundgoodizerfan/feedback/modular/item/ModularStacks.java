@@ -844,13 +844,13 @@ public final class ModularStacks {
 
     /** "Iron Sword", or with a set piece "Iron Sword with a Steel Tip". */
     private static Component materialName(GearBuild b, GearType type, GearData data, ResourceLocation main, Component noun) {
-        Component material = main == null ? Component.empty() : Component.translatable("material." + main.getNamespace() + "." + main.getPath());
+        Component material = main == null ? Component.empty() : Material.name(main);
         for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
             GearBuild.Fill f = b.fill(e.getKey());
             if (f != null && GearBake.carry(e.getValue().carry()).has("set")) {
                 ResourceLocation m = GearBake.main(f, data);
                 return Component.translatable("item.feedback.modular_name." + e.getKey(),
-                        Component.translatable("material." + m.getNamespace() + "." + m.getPath()), material, noun);
+                        Material.name(m), material, noun);
             }
         }
         return Component.translatable("item.feedback.modular_name", material, noun);

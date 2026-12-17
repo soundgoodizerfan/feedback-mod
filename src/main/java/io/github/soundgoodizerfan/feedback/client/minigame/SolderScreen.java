@@ -99,7 +99,7 @@ public class SolderScreen extends Screen {
         Optional<Soldering.Alloy> alloy = solder == null ? Optional.empty() : Soldering.alloy(solder);
         if (alloy.isPresent())
             Minecraft.getInstance().setScreen(new SolderScreen(alloy.get(),
-                    Component.translatable("material." + id.getNamespace() + "." + id.getPath()),
+                    Material.name(id),
                     Soldering.pads(board), Soldering.limit(board, materials), ironTu, lift, board.parts()));
     }
 
