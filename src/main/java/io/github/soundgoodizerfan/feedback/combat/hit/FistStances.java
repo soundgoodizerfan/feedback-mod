@@ -84,7 +84,7 @@ public final class FistStances {
             reach.removeModifier(JAB_REACH);
     }
 
-    @SubscribeEvent
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         var source = event.getSource();
         if (inSweep || !(source.getEntity() instanceof ServerPlayer p) || source.getDirectEntity() != p

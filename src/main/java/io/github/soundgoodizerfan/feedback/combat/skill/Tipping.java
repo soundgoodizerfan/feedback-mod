@@ -38,7 +38,7 @@ public final class Tipping {
         return 1f - a / 25f;
     }
 
-    @SubscribeEvent
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onBlow(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p
                 || !event.getSource().is(DamageTypes.PLAYER_ATTACK) || !Skills.unlocked(p, SkillKey.TIPPING_POINT))

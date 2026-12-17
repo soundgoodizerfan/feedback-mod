@@ -190,7 +190,7 @@ public final class Parrying {
         });
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         LivingEntity defender = event.getEntity();
         if (defender.level().isClientSide || !defender.hasData(FCombat.STATE)
@@ -277,7 +277,7 @@ public final class Parrying {
      * fighter lands a blow, so a player who waits has no extra protection. Runs after the parry's own
      * resolution; a blow the parry already cancelled is not heard.
      */
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onAnswer(LivingIncomingDamageEvent event) {
         LivingEntity defender = event.getEntity();
         if (defender.level().isClientSide || ANSWER_UNTIL.isEmpty() || !parryable(event.getSource()))
@@ -299,7 +299,7 @@ public final class Parrying {
      * boosted by {@link ParryTuning#RIPOSTE_MULT} and spends the window. Runs after the parry's own cancel
      * (a cancelled event is not heard), before armour and enchantments reduce the amount.
      */
-    @SubscribeEvent
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onRiposte(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         if (!(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() != player

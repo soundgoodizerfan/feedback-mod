@@ -34,7 +34,7 @@ import top.theillusivec4.curios.api.CuriosApi;
  * or drowning. A guard or movement burst fires on the incoming event, before the damage or landing that set it off.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-final class JewelCharms {
+public final class JewelCharms {
 
     private JewelCharms() {
     }
@@ -74,7 +74,7 @@ final class JewelCharms {
         });
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onHurt(LivingIncomingDamageEvent event) {
         if (event.getEntity() instanceof Player p && event.getAmount() > 0f)
             trigger(p, TALISMAN);

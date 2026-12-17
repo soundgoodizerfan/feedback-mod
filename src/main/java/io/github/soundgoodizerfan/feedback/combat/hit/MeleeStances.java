@@ -50,7 +50,7 @@ public final class MeleeStances {
     private MeleeStances() {
     }
 
-    @SubscribeEvent(priority = EventPriority.NORMAL)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         var source = event.getSource();
         if (!(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() != player

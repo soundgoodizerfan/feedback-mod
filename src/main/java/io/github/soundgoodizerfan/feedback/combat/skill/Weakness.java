@@ -424,8 +424,8 @@ public final class Weakness {
 
     // --- riders ----------------------------------------------------------------------------------------
 
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGH)
-    static void onDamage(LivingIncomingDamageEvent event) {
+    /** Run by {@code DamageResolver}, in its phase. */
+    public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity t = event.getEntity();
         // A creature that swings is, for a moment, open.
         if (event.getSource().getEntity() instanceof LivingEntity swinger && !(swinger instanceof Player))

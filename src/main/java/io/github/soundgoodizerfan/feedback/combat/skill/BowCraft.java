@@ -213,7 +213,7 @@ public final class BowCraft {
     }
 
     /** Barbed shaft: the shooter's own blow on a pinned target pulls the shaft out, and the slowness with it. */
-    @SubscribeEvent
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         if (PINS.isEmpty() || !(source.getEntity() instanceof ServerPlayer p) || source.getDirectEntity() != p

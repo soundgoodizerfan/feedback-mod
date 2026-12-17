@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
  * player is only put there by a cast that obeyed {@code canHarmPlayer} (JewelEffects).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-final class JewelStates {
+public final class JewelStates {
 
     private JewelStates() {
     }
@@ -146,7 +146,7 @@ final class JewelStates {
         put(e, "adapt_" + type.location(), Math.round(guardCut(level, size) * 100f), ticks, -1);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         LivingEntity who = event.getEntity();
         if (who.level().isClientSide)

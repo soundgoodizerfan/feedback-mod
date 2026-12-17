@@ -13,8 +13,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
@@ -23,7 +21,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * way does less, down to {@link ModularTuning#STRIKE_FLOOR}, so auto never costs and forcing does. Everything else only
  * swings. Both sides answer alike: the stance is synced and the fits are baked.
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Strike {
 
     /** Set while a thrust that is no ordinary blow (a charge) is being dealt: it stabs whatever the stance says. */
@@ -78,7 +75,7 @@ public final class Strike {
         }
     }
 
-    @SubscribeEvent
+    /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         if (forced || !(event.getSource().getDirectEntity() instanceof LivingEntity attacker) || attacker.level().isClientSide)
             return;
