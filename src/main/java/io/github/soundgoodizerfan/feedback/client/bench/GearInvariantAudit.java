@@ -58,6 +58,7 @@ public final class GearInvariantAudit {
                 net.minecraft.world.item.Items.CHAINMAIL_CHESTPLATE, net.minecraft.world.item.Items.LEATHER_CHESTPLATE, net.minecraft.world.item.Items.DIAMOND_CHESTPLATE})
             out.add("VANILLA " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it).getPath() + " mass=" + WornLoad.of(new net.minecraft.world.item.ItemStack(it)));
         relics(data, mats, out);
+        gunDraws(data, mats, out);
         armourCurve(out);
         armourParts(data, mats, out);
         bows(data, mats, out);
@@ -134,6 +135,67 @@ public final class GearInvariantAudit {
     }
 
     // --- armour ------------------------------------------------------------------------------
+
+    /**
+     * {@code GUNDRAW <type> <socket> <part> <variant> faces=N hash=H}: every gun type drawn through the real path with each shape of each socket
+     * fitted in turn (and once with every socket fitted), so the data the drawing reads (roles, variants, glowing sockets) is part of the dump.
+     */
+    private static void gunDraws(GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
+        for (String name : List.of("gun", "flintlock", "electric_gun", "launcher", "caster")) {
+            ResourceLocation id = id(name);
+            GearType type = data.types().get(id);
+            if (type == null) {
+                out.add("ERROR no gun type " + name);
+                continue;
+            }
+            Optional<GearBuild> base = PanelAudit.draw(id, type, Map.of(), data, mats);
+            if (base.isEmpty()) {
+                out.add("ERROR gun type " + name + " does not draw");
+                continue;
+            }
+            net.minecraft.world.item.Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+            out.add(io.github.soundgoodizerfan.feedback.client.gun.GunDrawAudit.line(name + " base", stackOf(item, base.get()), mats));
+            GearBuild all = base.get();
+            for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
+                GearType.Socket socket = e.getValue();
+                if (socket.wants().held())
+                    continue;
+                List<PartBenchShaping.Option> shapes = ToolDesigns.shapes(socket, data);
+                if (shapes.isEmpty()) {
+                    List<Material.Located> choices = ToolDesigns.materials(type, e.getKey(), (PartBenchShaping.Option) null, mats);
+                    Optional<Material.Located> pick = ToolDesigns.choose(type, e.getKey(), socket, null, choices, null);
+                    if (pick.isPresent()) {
+                        GearBuild.Fill f = ToolDesigns.part(e.getKey(), socket, pick.get(), null, 1);
+                        GearBuild d = base.get().with(e.getKey(), List.of(f));
+                        out.add(io.github.soundgoodizerfan.feedback.client.gun.GunDrawAudit.line(name + " " + e.getKey() + " " + f.part().getPath() + " stock", stackOf(item, d), mats));
+                        all = all.with(e.getKey(), List.of(f));
+                    }
+                    continue;
+                }
+                boolean first = true;
+                for (PartBenchShaping.Option o : shapes) {
+                    List<Material.Located> choices = ToolDesigns.materials(type, e.getKey(), o, mats);
+                    Optional<Material.Located> pick = ToolDesigns.choose(type, e.getKey(), socket, o, choices, null);
+                    if (pick.isEmpty())
+                        continue;
+                    GearBuild.Fill f = ToolDesigns.part(e.getKey(), socket, pick.get(), o, 1);
+                    GearBuild d = base.get().with(e.getKey(), List.of(f));
+                    out.add(io.github.soundgoodizerfan.feedback.client.gun.GunDrawAudit.line(name + " " + e.getKey() + " " + o.partId().getPath() + " " + o.variant().name(), stackOf(item, d), mats));
+                    if (first) {
+                        all = all.with(e.getKey(), List.of(f));
+                        first = false;
+                    }
+                }
+            }
+            out.add(io.github.soundgoodizerfan.feedback.client.gun.GunDrawAudit.line(name + " all", stackOf(item, all), mats));
+        }
+    }
+
+    private static net.minecraft.world.item.ItemStack stackOf(net.minecraft.world.item.Item item, GearBuild build) {
+        net.minecraft.world.item.ItemStack stack = new net.minecraft.world.item.ItemStack(item);
+        stack.set(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get(), build);
+        return stack;
+    }
 
     private static final Fig[] RELIC = {Fig.MASS, Fig.DAMAGE, Fig.DURABILITY, Fig.IMPACT, Fig.ARMOUR, Fig.REACH};
 
