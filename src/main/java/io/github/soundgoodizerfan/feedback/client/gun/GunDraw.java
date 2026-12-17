@@ -181,62 +181,17 @@ final class GunDraw {
         m.part(v, "N");
         float zn = zTip + 3f; // the nozzle's base
         m.rod(0, py, 0.5f, zn, zBase, Tile.METAL); // the pipe
-        switch (v.variant("N")) {
-            case "fan" -> {
-                m.rod(0, py, 0.75f, zn, zn - 0.75f, Tile.METAL);
-                m.box(-2.25f, py - 0.375f, zTip, 2.25f, py + 0.375f, zn - 0.75f, Tile.METAL); // a flat slot: a sheet, not a jet
-            }
-            case "mist" -> {
-                m.rod(0, py, 0.75f, zn, zn - 0.75f, Tile.METAL);
-                m.rod(0, py, 1.25f, zn - 0.75f, zTip, Tile.VENT); // a rose
-            }
-            case "atomiser" -> {
-                m.rod(0, py, 0.75f, zn, zn - 1f, Tile.KNURL);
-                m.rod(0, py, 0.5f, zn - 1f, zTip + 0.5f, Tile.METAL);
-                m.rod(0, py, 0.875f, zTip + 0.5f, zTip, Tile.VENT); // a swirl cap
-            }
-            default -> m.rod(0, py, outR + 0.125f, zn, zTip, Tile.METAL); // a plain bore
-        }
+        GunSpec.draw(m, v, v.variant("N"), "jet", java.util.Map.of("py", py, "zn", zn, "zTip", zTip, "outR", outR));
         if (v.has("F")) {
             m.part(v, "F");
-            boolean torch = v.variant("F").equals("torch");
-            float r = torch ? 0.375f : 0.25f;
             // A pilot tube on the pipe's side, its orifice just short of the nozzle's tip; a torch is longer and stouter.
-            m.rod(0.875f, py, r, zn + 0.5f, zTip - (torch ? 0.75f : 0.25f), Tile.METAL);
-            m.rod(0.875f, py, r + 0.125f, zTip + 0.25f, zTip - (torch ? 0.75f : 0.25f), Tile.RIBBED);
+            GunSpec.draw(m, v, v.variant("F"), "pilot", java.util.Map.of("py", py, "zn", zn, "zTip", zTip));
         }
         if (v.has("D")) {
             m.part(v, "D");
-            boolean motor = v.variant("D").equals("electric_pump");
-            if (frame.equals("lance_frame")) {
-                if (motor)
-                    motorCan(m, -0.75f, -2.25f, zTankFront + 1f, zBase - 1f); // the motor under the tank
-                else
-                    m.box(-0.75f, -2.75f, zTankFront + 1f, 0.75f, -1.75f, zBase - 1f, Tile.RIBBED); // the pump's slide under the tank
-            } else if (frame.equals("backpack_frame")) {
-                if (motor)
-                    motorCan(m, 0f, -1.25f, 8f, 9.5f); // the motor on the hose
-                else
-                    m.box(-0.75f, -1.25f, 8f, 0.75f, -0.5f, 9f, Tile.RIBBED); // a pump bulb on the hose
-            } else {
-                float zs = Math.min(zTip + 5f, -1f);
-                if (motor) {
-                    motorCan(m, 0f, -2.25f, zs, 3f);
-                } else {
-                    m.box(-0.75f, -1.75f, zs, 0.75f, -0.5f, 3f, Tile.RIBBED); // the pump's slide, forend-shaped
-                    m.rod(0, -1.1f, 0.25f, 3f, 4f, Tile.KNURL);
-                }
-            }
+            GunSpec.draw(m, v, v.variant("D"), "hand_pump", java.util.Map.of("lance", frame.equals("lance_frame") ? 1f : 0f,
+                    "backpack", frame.equals("backpack_frame") ? 1f : 0f, "zTankFront", zTankFront, "zBase", zBase, "zTip", zTip));
         }
-    }
-
-    /** An electric pump's motor: a can with a winding in the middle and a lamp where its cell shows, on the axis (x, y) from z0 to z1. */
-    private static void motorCan(GunMesh m, float x, float y, float z0, float z1) {
-        float zm = (z0 + z1) / 2f;
-        m.rod(x, y, 0.75f, z0, z1, Tile.BRUSHED);
-        m.rod(x, y, 0.875f, zm - 1f, zm + 1f, Tile.COIL);
-        m.rod(x, y, 0.5f, z1, z1 + 0.5f, Tile.KNURL);
-        m.box(x - 0.25f, y - 0.875f, z0 + 0.5f, x + 0.25f, y - 0.75f, z0 + 1.25f, Tile.LAMP);
     }
 
     /** Where a break action hinges: under the barrels at the front of the frame (a revolver's front strap, a shotgun's breech face). */
