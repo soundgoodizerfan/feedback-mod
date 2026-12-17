@@ -1444,6 +1444,18 @@ public class FBlocks {
                     .strength(3.0f)
                     .sound(SoundType.METAL)
                     .noOcclusion()));
+    /** The hearth of a shaft furnace: ore, fuel and lining in, the metal out. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.shaftfurnace.HearthBlock> FURNACE_HEARTH = BLOCKS.register("furnace_hearth",
+            () -> new io.github.soundgoodizerfan.feedback.machine.shaftfurnace.HearthBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5f).sound(SoundType.STONE)));
+    /** The bosh of a shaft furnace, over the hearth: where the tuyeres blow. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock> FURNACE_BOSH = BLOCKS.register("furnace_bosh",
+            () -> new io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0f).sound(SoundType.STONE), io.github.soundgoodizerfan.feedback.machine.shaftfurnace.ShaftFurnaceStructure.BOSH, () -> io.github.soundgoodizerfan.feedback.machine.shaftfurnace.ShaftFurnaceStructure.RULE, false));
+    /** One course of a shaft furnace's shaft: more courses, more time for the burden in the rising gas. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock> FURNACE_SHAFT = BLOCKS.register("furnace_shaft",
+            () -> new io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0f).sound(SoundType.STONE), io.github.soundgoodizerfan.feedback.machine.shaftfurnace.ShaftFurnaceStructure.SHAFT, () -> io.github.soundgoodizerfan.feedback.machine.shaftfurnace.ShaftFurnaceStructure.RULE, false));
+    /** A furnace tuyere: set in the side of any course, blown by a bellows against it or by hydrogen from a pipe. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.shaftfurnace.TuyereBlock> TUYERE = BLOCKS.register("tuyere",
+            () -> new io.github.soundgoodizerfan.feedback.machine.shaftfurnace.TuyereBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0f).sound(SoundType.METAL)));
     /** One rotor stage of a multistage turbine: a steam engine on a shaft that works on cooler steam and takes the previous stage's exhaust. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.turbinestage.TurbineStageBlock> TURBINE_STAGE = BLOCKS.register("turbine_stage",
             () -> new io.github.soundgoodizerfan.feedback.machine.turbinestage.TurbineStageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL).noOcclusion()));
