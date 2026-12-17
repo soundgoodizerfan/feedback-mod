@@ -185,7 +185,7 @@ public class SkilletBlockEntity extends BlockEntity implements io.github.soundgo
         if (entry.isPresent()) {
             FoodState s = Cooking.state(out, entry.get());
             FoodState end = new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), (s.charred() + otherChar[at]) * 0.5f,
-                    s.rot(), s.stamp(), s.envTu(), s.smoke(), s.salt());
+                    s.rot(), s.stamp(), s.tempTu(), s.smoke(), s.salt());
             out.set(FDataComponents.FOOD_STATE.get(), end);
             Cooking.apply(out, entry.get(), end);
         }
@@ -225,7 +225,7 @@ public class SkilletBlockEntity extends BlockEntity implements io.github.soundgo
         FoodState s = Cooking.state(pieces[slot], entry.get());
         float down = s.charred();
         pieces[slot].set(FDataComponents.FOOD_STATE.get(), new FoodState(s.cook(), s.moisture() * (1f - drain), s.pathogen(), s.toxin(), otherChar[slot],
-                s.rot(), s.stamp(), s.envTu(), s.smoke(), s.salt()));
+                s.rot(), s.stamp(), s.tempTu(), s.smoke(), s.salt()));
         otherChar[slot] = down;
         flipSeq[slot]++;
         level.playSound(null, worldPosition, SoundEvents.SLIME_BLOCK_STEP, SoundSource.BLOCKS, 0.6f, 1.3f);

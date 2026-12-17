@@ -31,13 +31,13 @@ public final class Bay {
     }
 
     /**
-     * Brings every lot up to now in surroundings of {@code envTu} (rot, and a heat stamp gone cold), then joins lots that have
+     * Brings every lot up to now in surroundings of {@code heldTu} (rot, and a heat stamp gone cold), then joins lots that have
      * come to match: a hot ingot merges with its cool kin only once their states agree. Returns whether anything changed.
      */
-    public boolean settle(net.minecraft.world.level.Level level, float envTu) {
+    public boolean settle(net.minecraft.world.level.Level level, float heldTu) {
         boolean changed = false;
         for (Lot l : lots)
-            changed |= l.advance(level, envTu);
+            changed |= l.advance(level, heldTu);
         for (int i = 0; i < lots.size(); i++)
             for (int j = lots.size() - 1; j > i; j--)
                 if (lots.get(i).matches(lots.get(j).item)) {

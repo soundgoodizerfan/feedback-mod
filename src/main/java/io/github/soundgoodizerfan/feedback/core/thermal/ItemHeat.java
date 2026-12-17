@@ -109,7 +109,9 @@ public final class ItemHeat {
         if (!level.isClientSide && stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get()))
             io.github.soundgoodizerfan.feedback.modular.item.BondStrain.heated(stack,
                     stack.has(FDataComponents.TEMPERATURE.get()) ? get(stack, level).value() : AmbientTable.at(level).value(), tu.value());
-        if (tu.value() <= warmLine(level)) {
+        // A stamp holds below the room too (a chilled drink, a frozen cut): it is cleared only when it is within COLD_EPS of the room or no hotter than the warm line.
+        float room = AmbientTable.at(level).value();
+        if (tu.value() <= warmLine(level) && tu.value() >= room - COLD_EPS) {
             clear(stack);
             return;
         }
@@ -128,7 +130,15 @@ public final class ItemHeat {
             stack.remove(FDataComponents.LOOSE_COOK.get());
     }
 
-    /** What this stack is at right now, having cooled since it was stamped. */
+    /** How far under the room a stamp must be to be kept: a stack nearer the room than this has nothing to say. */
+    public static final float COLD_EPS = 0.5f;
+
+    /** Whether this stack is colder than the room by more than {@link #COLD_EPS} (held cold, not yet warmed back). */
+    public static boolean isChilled(ItemStack stack, Level level) {
+        return tracked(stack, level) && get(stack, level).value() < AmbientTable.at(level).value() - COLD_EPS;
+    }
+
+    /** What this stack is at right now, having cooled (or, under the room, warmed) since it was stamped. */
     public static Tu get(ItemStack stack, Level level) {
         // A stack still in its heater has no stamp yet; its holder's screen says what it is at.
         Tu live = LiveHeat.of(stack, level);
@@ -200,7 +210,7 @@ public final class ItemHeat {
     public static void settle(ItemStack stack, Level level) {
         // A rod that stores heat keeps its stamp when it goes cold: the stamp is how a spent rod is told from one fresh from the world.
         if (stack.has(FDataComponents.TEMPERATURE.get()) && !stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.CHARGED_RODS)
-                && get(stack, level).value() <= warmLine(level)) {
+                && get(stack, level).value() <= warmLine(level) && !isChilled(stack, level)) {
             io.github.soundgoodizerfan.feedback.process.LooseCooking.bank(stack, level);
             clear(stack);
         }
