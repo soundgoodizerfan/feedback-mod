@@ -86,7 +86,7 @@ public class FCreativeTabs {
             FItems.JAR_BATON, FItems.SOLDERING_IRON, FItems.WICK, FItems.ARC_WELDER, FItems.POWER_CUTTER);
 
     /** Instruments by what they read: size and mass, heat and pressure, light and field, electricity, matter. */
-    private static final List<DeferredItem<?>> INSTRUMENTS = of(FItems.INSTRUMENT_BAG,
+    private static final List<DeferredItem<?>> INSTRUMENTS = of(FItems.INSTRUMENT_BAG, FModular.NOTE_BLOCK,
             FItems.CALIPERS, FItems.INTERFEROMETER, FItems.CLEANING_ROD, FItems.VIS_COIL, FModular.DRAW_GAUGE, FModular.BALANCE_SCALE, FModular.SPECTROMETER, FModular.RADIO_SET, FModular.HAMMER_CAM, FItems.COHERER_CLAPPER, FModular.CAMERA, FItems.SORT_GAUGE,
             FItems.THERMOMETER, FItems.PYROMETER, FItems.PRESSURE_GAUGE, FItems.HYDROMETER, FItems.COOK_PROBE,
             FItems.LIGHT_METER, FItems.REACH_PROBE, FItems.XP_METER, FItems.FLUX_METER,
@@ -182,7 +182,7 @@ public class FCreativeTabs {
     /** Fluids and gases: move, hold, control, treat, then the oil field. */
     private static final List<DeferredItem<?>> FLUIDS = of(FModular.PUMP, FModular.COMPRESSOR, FItems.VACUUM_PUMP,
             FModular.GAS_TANK, FModular.PRESSURE_VESSEL, FItems.VALVE, FItems.THERMAL_VALVE, FItems.RELIEF_VALVE, FItems.AIR_INTAKE, FItems.RADIATOR_PANEL, FItems.AIR_VALVE,
-            FItems.BELLOWS, FItems.HAND_BELLOWS, FItems.DAMPER, FItems.FLARE, FItems.HYDRIDE_BED, FItems.SCRUBBING_BED, FItems.ESSENTIA_VENT, FItems.ESSENTIA_ADAPTER, FItems.CONDENSER, FItems.REBOILER,
+            FItems.BELLOWS, FItems.HAND_BELLOWS, FItems.DAMPER, FItems.FLARE, FItems.HYDRIDE_BED, FItems.SCRUBBING_BED, FItems.ESSENTIA_VENT, FItems.ESSENTIA_ADAPTER, FItems.CONDENSER, FItems.REBOILER, FModular.PISTON,
             FModular.TRAY, FItems.REACTOR, FModular.GAS_CENTRIFUGE,
             FItems.SEEP, FItems.SOUL_SEEP, FItems.ECHO_SEEP, FItems.NITROGEN_SEEP, FItems.DERRICK_BASE, FItems.DERRICK_CASING, FItems.DERRICK_BIT,
             FItems.WELLHEAD);
