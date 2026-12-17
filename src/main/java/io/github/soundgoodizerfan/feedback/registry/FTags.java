@@ -91,6 +91,16 @@ public final class FTags {
     public static final TagKey<Block> REACTOR_REFLECTOR = TagKey.create(Registries.BLOCK, Feedback.id("reactor/reflector"));
     public static final TagKey<Block> REACTOR_COOLANT_CHANNEL = TagKey.create(Registries.BLOCK, Feedback.id("reactor/coolant_channel"));
 
+    /** Fluids a hydrogen user takes (a furnace tuyere, a fusion chamber, a hydride bed). */
+    public static final TagKey<Fluid> HYDROGEN_GASES = TagKey.create(Registries.FLUID, Feedback.id("hydrogen_gases"));
+
+    /** Ores a shaft furnace takes (items of an iron-bearing material), and what a hearth burns for heat is read from the fuel's own combustion figure. */
+    public static final TagKey<Item> IRON_BEARERS = TagKey.create(Registries.ITEM, Feedback.id("iron_bearers"));
+
+    /** Spent reactor rods a reprocessing column takes, and the acid it dissolves them in. */
+    public static final TagKey<Item> SPENT_FUEL = TagKey.create(Registries.ITEM, Feedback.id("spent_fuel"));
+    public static final TagKey<Fluid> REPROCESSING_ACID = TagKey.create(Registries.FLUID, Feedback.id("reprocessing_acid"));
+
     /** Blocks that give under a foot: a kick into one never hurts. */
     public static final TagKey<Block> SOFT_TO_KICK = TagKey.create(Registries.BLOCK, Feedback.id("soft_to_kick"));
     /** Creatures whose own body is hard to the foot (metal or stone), armor or none. */

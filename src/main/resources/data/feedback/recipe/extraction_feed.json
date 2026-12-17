@@ -1,0 +1,40 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "L": {
+      "item": "feedback:lead_plate"
+    },
+    "S": {
+      "item": "feedback:stainless_steel_plate"
+    },
+    "H": {
+      "item": "feedback:hopper"
+    },
+    "T": {
+      "item": "feedback:tube"
+    }
+  },
+  "pattern": [
+    "LSL",
+    "SHS",
+    "STS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:extraction_feed"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 4,
+    "floor": 2,
+    "forms": [
+      "machine_bolt"
+    ]
+  },
+  "school": "chemical:3"
+}

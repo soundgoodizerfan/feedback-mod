@@ -352,7 +352,7 @@ public class FBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GalvanicCellBlockEntity>> GALVANIC_CELL =
             BLOCK_ENTITIES.register("galvanic_cell", () -> BlockEntityType.Builder
-                    .of(GalvanicCellBlockEntity::new, FBlocks.GALVANIC_CELL.get(), FBlocks.GALVANIC_CELL_PACK.get())
+                    .of(GalvanicCellBlockEntity::new, FBlocks.GALVANIC_CELL.get())
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.thermoelectric.ThermoelectricGeneratorBlockEntity>> THERMOELECTRIC_GENERATOR =
@@ -705,6 +705,13 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.derrick.DerrickCasingBlockEntity>> DERRICK_CASING =
             BLOCK_ENTITIES.register("derrick_casing", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.derrick.DerrickCasingBlockEntity::new, FBlocks.DERRICK_CASING.get()).build(null));
+    /** Stateless stack parts: a block whose role, rule and faces are all its own block's (extraction stage, penstock, furnace courses). */
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlockEntity>> STACK_PART =
+            BLOCK_ENTITIES.register("stack_part", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlockEntity::new, FBlocks.EXTRACTION_STAGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlockEntity>> EXTRACTION_FEED =
+            BLOCK_ENTITIES.register("extraction_feed", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlockEntity::new, FBlocks.EXTRACTION_FEED.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.space.AirValveBlockEntity>> AIR_VALVE =
             BLOCK_ENTITIES.register("air_valve", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.space.AirValveBlockEntity::new, FBlocks.AIR_VALVE.get()).build(null));

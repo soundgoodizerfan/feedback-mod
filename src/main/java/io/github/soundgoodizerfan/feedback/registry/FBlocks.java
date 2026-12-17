@@ -853,16 +853,6 @@ public class FBlocks {
                     .sound(SoundType.COPPER)
                     .noOcclusion(), Feedback.id("zinc"), Feedback.id("copper")));
 
-    /**
-     * Cells in series come as a pre-built pack per band, never as a stack of any size (user ruling, 2026-10-23): this
-     * one is {@link MachineTuning#GALVANIC_PACK_CELLS} zinc-copper cells in series, an MV source.
-     */
-    public static final DeferredBlock<GalvanicCellBlock> GALVANIC_CELL_PACK = BLOCKS.register("galvanic_cell_pack",
-            () -> new GalvanicCellBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_ORANGE)
-                    .strength(1.5f)
-                    .sound(SoundType.COPPER), Feedback.id("zinc"), Feedback.id("copper"), MachineTuning.GALVANIC_PACK_CELLS));
-
     /** Two legs of different metals between a hot side and a cold side: a trickle of LV from a temperature difference. See {@code ThermoelectricGeneratorBlockEntity}. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.thermoelectric.ThermoelectricGeneratorBlock> THERMOELECTRIC_GENERATOR =
             BLOCKS.register("thermoelectric_generator",
@@ -1454,6 +1444,12 @@ public class FBlocks {
                     .strength(3.0f)
                     .sound(SoundType.METAL)
                     .noOcclusion()));
+    /** The bottom of a solvent-extraction column: spent rods and acid in, plutonium out. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlock> EXTRACTION_FEED = BLOCKS.register("extraction_feed",
+            () -> new io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionFeedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4.0f).sound(SoundType.METAL)));
+    /** One stage of an extraction column, stacked on the feed: each recovers half of what the one below left. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock> EXTRACTION_STAGE = BLOCKS.register("extraction_stage",
+            () -> new io.github.soundgoodizerfan.feedback.machine.stackpart.StackPartBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL), io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionStructure.STAGE, () -> io.github.soundgoodizerfan.feedback.machine.extraction.ExtractionStructure.RULE, false));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.derrick.WellheadBlock> WELLHEAD = BLOCKS.register("wellhead",
             () -> new io.github.soundgoodizerfan.feedback.machine.derrick.WellheadBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
