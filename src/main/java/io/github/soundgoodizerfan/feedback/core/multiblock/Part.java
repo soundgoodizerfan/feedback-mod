@@ -32,6 +32,12 @@ public interface Part {
         return null;
     }
 
+    /** Join mode: the rule this part joins under with touching parts of its kind; null if it does not join. */
+    @Nullable
+    default JoinRule join() {
+        return null;
+    }
+
     /** The structure currently holding this part, or null. Plain field accessor. */
     @Nullable
     Structure structure();

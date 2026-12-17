@@ -2,6 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.firebox;
 
+import io.github.soundgoodizerfan.feedback.core.multiblock.JoinRule;
+import io.github.soundgoodizerfan.feedback.core.multiblock.JoinedStructure;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Part;
+import io.github.soundgoodizerfan.feedback.core.multiblock.Structure;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
@@ -59,7 +64,7 @@ import java.util.Optional;
  * which is a fact about a furnace and carries no temperature. An item whose material has no
  * combustion figures will not light.
  */
-public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown {
+public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown, Part {
 
     private ItemStack fuel = ItemStack.EMPTY;
     /** A piece set in the flame to heat (taken in and out with the hand or tongs), never burnt. */
@@ -127,30 +132,53 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
 
     // --- the merged hearth ------------------------------------------------------------------
 
-    private java.util.List<FireboxBlockEntity> hearth = java.util.List.of();
-    private long hearthAt = Long.MIN_VALUE;
+    private static final JoinRule JOIN = JoinRule.horizontal(VesselTuning.FIREBOX_MAX_HEARTH, JoinedStructure::new);
+    private Structure structure;
 
     /**
-     * The fireboxes joined to this one side by side (this one first), at most {@link VesselTuning#FIREBOX_MAX_HEARTH}: one fire, which
-     * shares its fuel and its air and burns at one temperature. Read once a tick.
+     * The fireboxes joined to this one side by side (this one first): a full rectangle of at most {@link VesselTuning#FIREBOX_MAX_HEARTH},
+     * one fire, which shares its fuel and its air and burns at one temperature. The structure's members; this box alone before it forms.
      */
     private java.util.List<FireboxBlockEntity> hearth() {
-        if (level == null)
-            return java.util.List.of(this);
-        if (hearth.isEmpty() || level.getGameTime() != hearthAt) {
-            var found = new java.util.ArrayList<FireboxBlockEntity>();
-            found.add(this);
-            for (int i = 0; i < found.size(); i++)
-                for (var side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                    var at = found.get(i).worldPosition.relative(side);
-                    if (found.size() < VesselTuning.FIREBOX_MAX_HEARTH && level.isLoaded(at)
-                            && level.getBlockEntity(at) instanceof FireboxBlockEntity other && !found.contains(other))
-                        found.add(other);
-                }
-            hearth = found;
-            hearthAt = level.getGameTime();
-        }
-        return hearth;
+        var found = new java.util.ArrayList<FireboxBlockEntity>();
+        found.add(this);
+        if (structure != null)
+            for (Part p : structure.members())
+                if (p != this && p instanceof FireboxBlockEntity box)
+                    found.add(box);
+        return found;
+    }
+
+    @Override
+    public String role() {
+        return "firebox";
+    }
+
+    @Override
+    public JoinRule join() {
+        return JOIN;
+    }
+
+    @Override
+    public Structure structure() {
+        return structure;
+    }
+
+    @Override
+    public void setStructure(Structure structure) {
+        this.structure = structure;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        Multiblocks.load(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        Multiblocks.remove(this);
+        super.setRemoved();
     }
 
     @Override

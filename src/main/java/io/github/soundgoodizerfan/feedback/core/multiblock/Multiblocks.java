@@ -89,12 +89,18 @@ public class Multiblocks {
             for (Direction d : Direction.values())
                 add(seeds, partAt(level, pos.relative(d)));
         }
+        // A join part's whole touching group is rebuilt together, since a cuboid cut can move anywhere in it.
+        for (Part p : new ArrayList<>(seeds))
+            if (p.join() != null)
+                seeds.addAll(JoinAssembler.group(p, pos -> partAt(level, pos)));
         Set<Structure> old = new LinkedHashSet<>(stale);
         stale.clear();
         for (Part p : seeds)
             if (p.structure() != null)
                 old.add(p.structure());
         for (Structure s : old) {
+            if (s instanceof JoinedStructure j)
+                j.release();
             structures.remove(s);
             for (Part p : s.members) {
                 p.setStructure(null);
@@ -111,6 +117,18 @@ public class Multiblocks {
                 for (Part p : s.members)
                     p.setStructure(s);
                 built.add(s);
+            }
+        for (Part seed : seeds)
+            if (seed.join() != null && !seen.contains(seed)) {
+                List<Part> group = JoinAssembler.group(seed, pos -> partAt(level, pos));
+                for (List<Part> cut : JoinAssembler.cuboids(group, seed.join())) {
+                    Structure s = JoinAssembler.build(cut, seed.join());
+                    for (Part p : s.members) {
+                        p.setStructure(s);
+                        seen.add(p);
+                    }
+                    built.add(s);
+                }
             }
         for (Part seed : seeds)
             if (seed instanceof Controller c) {
