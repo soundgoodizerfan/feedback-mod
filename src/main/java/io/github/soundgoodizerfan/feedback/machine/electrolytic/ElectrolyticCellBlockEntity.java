@@ -176,7 +176,7 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
                         MassProbeItem.condition(work) - ElectricMachineTuning.MASS_PROBE_WEAR_PER_EXCESS * excess));
             setChanged();
         }
-        Tu ambient = AmbientTable.at(level);
+        Tu ambient = AmbientTable.at(level, worldPosition);
         Heat.tick(this, ambient, ambient, false);
         // An acid or a base in a glass-and-wire cell bites it a little each second (core/hazard/Corrosion).
         if (level.getGameTime() % 20 == 0 && Corrosion.corrosive(water.getFluid())) {
