@@ -28,9 +28,11 @@ Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**,
 | Legs | Slim (2), Strut (2), Heavy (1), Slab (2) | none |
 | Boots | Boot (2), Sealed (1), Heavy (1) | Sealed |
 
-On the helm, **Full** is the base profile: it seals once a view is fitted and carries the **Hidden Eyes** trait, so an enderman does not take your stare as one. **Half** is light and cannot seal. **Fishbowl** is a sealed glass dome with 1 upgrade slot and no deflection. **Trapezoid** is the heaviest and best armored helm, with armor multiplied by 1.5 and no seal; it looks like Fallout-style power armor, with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna. Fishbowl has the best seal.
+On the helm, **Full** is the base profile: it seals once a view is fitted and carries the **Hidden Eyes** trait, so an enderman does not take your stare as one. **Half** is light and cannot seal. **Fishbowl** is a sealed glass dome with 1 upgrade slot and no deflection. **Trapezoid** is the heaviest helm, with the most plate and no seal; it looks like Fallout-style power armor, with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna. Fishbowl has the best seal.
 
-The chest, legs and boots share the same pattern. **Slim** chest and legs and the **Boot** are the base profiles, light and lightly armored. The **Plate** chest has a front breastplate and **Tiered** layered shells, each with armor multiplied by 1.25. The **Rig** is an open harness with the most slots and no seal, and the **Shell** is sealed with a box on the back. **Slab** chest and legs and the **Heavy** boot are the heaviest, with armor multiplied by 1.5. **Strut** legs are open and light. **Sealed** boots seal.
+The chest, legs and boots share the same pattern. **Slim** chest and legs and the **Boot** are the base profiles, light and lightly armored. The **Plate** chest has a front breastplate and **Tiered** layered shells, each with more plate. The **Rig** is an open harness with the most slots and no seal, and the **Shell** is sealed with a box on the back. **Slab** chest and legs and the **Heavy** boot are the heaviest, with the most plate. **Strut** legs are open and light. **Sealed** boots seal.
+
+An exo suit protects more through more and thicker plate, and pays for it in mass and [slow](Armor.md#what-it-gives).
 
 ### Set names
 

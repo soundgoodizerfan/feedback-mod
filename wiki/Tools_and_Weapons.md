@@ -89,6 +89,10 @@ A tool wears with use, like any hand tool, but misuse costs extra and tells you 
 - **A head too heavy for its handle works the joint loose.** Netherite or gold on a wooden handle gets *loose-jointed* and loses a bit more each swing. A stronger handle (bone, a rod) or a binding fixes it.
 - **Wet use rusts.** In rain or in water, loosing a bow or crossbow, landing a blow with a hafted weapon or a punch in a glove, blocking with a shield, stirring or skimming a pot, flipping with a spatula and a stroke at the part bench each give up a point of durability every so often. How often depends on how little the metal and its coat resist water (the **Corrosion** figure). The loss is slow, and repair mends it.
 - **A bow's string is the limit.** Stiff limbs on a weak string shoot faster and draw slower, until the string is the weak point. Wire can be used as the string.
+- **Bow speed.** The default bow shoots at vanilla speed. Heavier limbs shoot slower; stiffer limbs shoot faster with a strong string, and metals do not all top out at one speed. Gold limbs are poor. Draw time rises with stiffness.
+- **Thin parts last less.** A thin part has less durability than a thick one of the same material.
+- **Reach and balance.** A longer blade reaches farther, with its balance nearer the hand. Swords swing faster at similar damage. A sword digs fast only the blocks it already works on; it does not mine stone.
+- **Forging flaws.** One or two flaws in a forged piece do not drop steel a mining class. Amethyst bronze, beryllium copper, duralumin, high-speed steel, rhenium, uranium, redstone chromium and several other alloys reach the iron mining class. Wooden and stone swords do not top the damage-per-second ranking.
 
 A [Hoop](Hoop.md) shrunk onto a handled tool slows its wear. A tip that expands unlike its head [strains the joint](Heat.md#mismatched-joints) when heated.
 
@@ -152,7 +156,7 @@ Hold use with any blade, without sneaking, to level its point and run at things;
 
 ### Throw
 
-**Sneak and hold use**, then release, to throw a blade that is balanced toward the middle of its haft, a blade with a spring fitted, or a **small** axe head. Hold for about half a second at least; a full second throws hardest. A sprung blade leaves almost at once. A small axe head hits harder the farther it flies (up to 2.5 times) and costs 2 durability a throw. A thrown weapon lands as an item to pick up. A head-heavy blade suits charging.
+**Sneak and hold use**, then release, to throw a blade that is balanced toward the middle of its haft, a blade with a spring fitted, or a **small** axe head. Hold for about half a second at least; a full second throws hardest. A sprung blade leaves almost at once. A thrown weapon hits by the speed it arrives with: distance adds no damage, and air takes some speed away over a long flight. A small axe head costs 2 durability a throw. A thrown weapon lands as an item to pick up. A head-heavy blade suits charging.
 
 ### Tines and barb
 
