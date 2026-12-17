@@ -1129,14 +1129,6 @@ final class GunDraw {
         }
     }
 
-    /** A hollow square tube of half-width {@code r} about the sight line at height {@code y}: four walls, so the view down it is clear. */
-    private static void tube(GunMesh m, float y, float r, float wall, float z0, float z1, Tile tile) {
-        m.box(-r, y + r - wall, z0, r, y + r, z1, tile);
-        m.box(-r, y - r, z0, r, y - r + wall, z1, tile);
-        m.box(-r, y - r + wall, z0, -r + wall, y + r - wall, z1, tile);
-        m.box(r - wall, y - r + wall, z0, r, y + r - wall, z1, tile);
-    }
-
     /** The colour an illuminated reticle shines. */
     static int lamp(GunView v) {
         return switch (v.variant("e")) {
@@ -1152,41 +1144,18 @@ final class GunDraw {
             return;
         float top = v.top();
         float z0 = v.opticZ();
-        int lamp = lamp(v);
         m.part(v, "S");
-        if (v.variant("S").equals("scope")) {
-            float zs = z0 - 0.5f, ze = zs + v.scopeLength(), y = v.scopeAxis(), k = v.scopeSize();
-            m.box(-0.25f, top, zs + 0.5f, 0.25f, y, zs + 1f, Tile.METAL);
-            m.box(-0.25f, top, ze - 1f, 0.25f, y, ze - 0.5f, Tile.METAL);
-            tube(m, y, 0.75f * k, 0.125f * k, zs, ze, Tile.BRUSHED);
-            tube(m, y, 0.875f * k, 0.125f * k, zs - 1.25f, zs, Tile.METAL);
-            tube(m, y, 0.875f * k, 0.125f * k, ze, ze + 1f, Tile.METAL);
-            m.box(-0.25f * k, y + 0.375f * k, (zs + ze) / 2 - 0.25f, 0.25f * k, y + 0.75f * k, (zs + ze) / 2 + 0.25f, Tile.KNURL);
-            if (m.sighted)
-                scopeView(m, v, y, lamp);
-            else // the objective's glass, seen from outside
-                m.pane(-0.75f * k, y - 0.75f * k, zs - 1f, 0.75f * k, y + 0.75f * k, zs - 0.9375f, 0x4096C8FF, false);
-        } else if (v.variant("S").equals("rangefinder")) {
-            // A squat box on the rail with the paired windows of a rangefinder on its front face (low z) and a small eyepiece behind.
-            m.box(-0.75f, top, z0, 0.75f, top + 1.125f, z0 + 2f, Tile.METAL);
-            m.box(-0.25f, top + 0.375f, z0 + 2f, 0.25f, top + 0.875f, z0 + 2.25f, Tile.KNURL);
-            m.pane(-0.625f, top + 0.375f, z0 - 0.0625f, -0.125f, top + 0.875f, z0, 0x4096C8FF, false);
-            m.pane(0.125f, top + 0.375f, z0 - 0.0625f, 0.625f, top + 0.875f, z0, 0x4096C8FF, false);
-        } else if (v.variant("S").equals("laser")) {
-            // A small box hung under the barrel with one red window facing forward.
-            float zc = GunView.snap((breech(v) + front(v)) / 2, 0.25f), under = barrelsBottom(v);
-            m.box(-0.375f, under - 0.75f, zc - 0.75f, 0.375f, under, zc + 0.75f, Tile.METAL);
-            m.pane(-0.1875f, under - 0.5625f, zc - 0.8125f, 0.1875f, under - 0.1875f, zc - 0.75f, 0x80FF3030, true);
-        } else {
-            m.box(-0.5f, top, z0, 0.5f, top + 0.25f, z0 + 1.5f, Tile.METAL);
-            m.box(-0.5f, top + 0.25f, z0, -0.375f, top + 1.25f, z0 + 0.5f, Tile.METAL);
-            m.box(0.375f, top + 0.25f, z0, 0.5f, top + 1.25f, z0 + 0.5f, Tile.METAL);
-            m.box(-0.5f, top + 1.25f, z0, 0.5f, top + 1.375f, z0 + 0.5f, Tile.METAL);
-            // See-through: a pale tint on the window, and a lit dot you can look through.
-            m.pane(-0.375f, top + 0.25f, z0 + 0.1875f, 0.375f, top + 1.25f, z0 + 0.25f, 0x2896C8FF, false);
-            if (v.has("e"))
-                m.pane(-0.0625f, top + 0.6875f, z0 + 0.15625f, 0.0625f, top + 0.8125f, z0 + 0.1875f, lamp & 0xFFFFFF | 0x99000000, true);
-        }
+        java.util.Map<String, Float> env = new java.util.HashMap<>();
+        env.put("top", top);
+        env.put("z0", z0);
+        env.put("slen", v.scopeLength());
+        env.put("axis", v.scopeAxis());
+        env.put("size", v.scopeSize());
+        env.put("sighted", m.sighted ? 1f : 0f);
+        env.put("zc", GunView.snap((breech(v) + front(v)) / 2, 0.25f));
+        env.put("under", barrelsBottom(v));
+        env.put("hasE", v.has("e") ? 1f : 0f);
+        GunSpec.draw(m, v, v.variant("S"), "reflex", env);
     }
 
     /**
@@ -1194,7 +1163,7 @@ final class GunDraw {
      * with the reticle across it; round the tube the world shows at the ordinary field of view. Until the
      * first lens frame is ready the window is dark.
      */
-    private static void scopeView(GunMesh m, GunView v, float y, int lamp) {
+    static void scopeView(GunMesh m, GunView v, float y, int lamp) {
         float h = v.lensHalf(), zl = v.lensZ();
         if (GunLens.ready())
             m.lens(-h, y - h, h, y + h, zl, GunLens.shade());
