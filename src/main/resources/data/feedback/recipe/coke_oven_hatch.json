@@ -6,7 +6,7 @@
       "tag": "c:bricks/normal"
     },
     "C": {
-      "item": "minecraft:hopper"
+      "item": "feedback:hopper"
     }
   },
   "pattern": [
