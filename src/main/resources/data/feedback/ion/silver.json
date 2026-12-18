@@ -1,0 +1,19 @@
+{
+  "colour": 15263976,
+  "solubility": -1,
+  "weight": 5.0,
+  "melt": 600,
+  "toxicity": 1.0,
+  "flame_colour": 15263984,
+  "tags": [
+    "soft_metal"
+  ],
+  "material": "feedback:silver",
+  "cation": {
+    "reactivity": -3,
+    "oxide": {
+      "stability": -26,
+      "slope": 0.133
+    }
+  }
+}

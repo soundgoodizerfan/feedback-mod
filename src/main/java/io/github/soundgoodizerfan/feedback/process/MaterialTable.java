@@ -40,6 +40,7 @@ public class MaterialTable extends SimpleJsonResourceReloadListener {
         generation++;
         TreeMap<ResourceLocation, Material> loaded = new TreeMap<>();
         Map<ResourceLocation, JsonElement> all = new TreeMap<>(json);
+        SaltMaterials.addTo(all, SaltMaterials.read(resources));
         relics(resources).forEach((id, element) -> {
             if (all.putIfAbsent(id, element) != null)
                 Feedback.LOGGER.error("Relic {} has the id of a material and is skipped", id);

@@ -1,0 +1,20 @@
+{
+  "colour": 14737632,
+  "solubility": -1,
+  "weight": 6.0,
+  "melt": 500,
+  "toxicity": 3.0,
+  "flame_colour": 9482464,
+  "tags": [
+    "soft_metal",
+    "heavy_soft_metal"
+  ],
+  "material": "feedback:lead",
+  "cation": {
+    "reactivity": 2,
+    "oxide": {
+      "stability": -383,
+      "slope": 0.2
+    }
+  }
+}

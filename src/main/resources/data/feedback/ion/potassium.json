@@ -1,0 +1,21 @@
+{
+  "colour": 15921906,
+  "solubility": 10,
+  "weight": 0.8,
+  "melt": 780,
+  "toxicity": 0.3,
+  "flame_colour": 11567312,
+  "tags": [
+    "alkali"
+  ],
+  "solid_with": {
+    "feedback:nitrate": "feedback:saltpetre"
+  },
+  "cation": {
+    "reactivity": 12,
+    "oxide": {
+      "stability": -644,
+      "slope": 0.3
+    }
+  }
+}

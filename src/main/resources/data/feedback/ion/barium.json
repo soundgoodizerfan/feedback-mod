@@ -1,0 +1,19 @@
+{
+  "colour": 15263976,
+  "solubility": 4,
+  "weight": 4.0,
+  "melt": 950,
+  "toxicity": 2.0,
+  "flame_colour": 9490496,
+  "tags": [
+    "alkaline_earth",
+    "heavy_alkaline_earth"
+  ],
+  "cation": {
+    "reactivity": 10.5,
+    "oxide": {
+      "stability": -1055,
+      "slope": 0.2
+    }
+  }
+}

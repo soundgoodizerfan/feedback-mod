@@ -1,0 +1,26 @@
+{
+  "colour": 15790320,
+  "solubility": 10,
+  "weight": 1.0,
+  "melt": 800,
+  "toxicity": 0.3,
+  "flame_colour": 16764960,
+  "tags": [
+    "alkali"
+  ],
+  "material": "feedback:sodium",
+  "fluid_with": {
+    "feedback:chloride": "feedback:brine",
+    "feedback:hydroxide": "feedback:lye"
+  },
+  "solid_with": {
+    "feedback:chloride": "feedback:salt"
+  },
+  "cation": {
+    "reactivity": 11,
+    "oxide": {
+      "stability": -750,
+      "slope": 0.3
+    }
+  }
+}

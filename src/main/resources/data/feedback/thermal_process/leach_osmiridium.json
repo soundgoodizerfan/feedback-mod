@@ -1,4 +1,5 @@
 {
+  "exception": "ore-specific figures the leach rule has no source for: a byproduct, a vented gas, an oxygen feed, a reagent that is not an acid, or a metal that is a sulfide or a complex",
   "inputs": [
     {
       "item": "feedback:osmiridium_lump"

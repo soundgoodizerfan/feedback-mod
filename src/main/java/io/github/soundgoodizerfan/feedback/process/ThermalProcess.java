@@ -255,16 +255,34 @@ public record ThermalProcess(List<Ingredient> inputs,
      * A fluid quantity in a row: a fluid id (or, written {@code "#ns:path"} in a row, a fluid tag) and millibuckets. A tag input takes any
      * fluid in the tag, so a chemistry that is the same for every strong acid names {@code feedback:strong_acid} and not one acid.
      */
-    public record Amount(ResourceLocation fluid, int mb, boolean tag) {
+    public record Amount(ResourceLocation fluid, int mb, boolean tag, IonLedger ions) {
         public Amount(ResourceLocation fluid, int mb) {
-            this(fluid, mb, false);
+            this(fluid, mb, false, IonLedger.EMPTY);
+        }
+
+        public Amount(ResourceLocation fluid, int mb, boolean tag) {
+            this(fluid, mb, tag, IonLedger.EMPTY);
+        }
+
+        /** A made solution: {@code mb} of {@code feedback:solution} whose ledger is per {@link IonMixing#PER_MB} mB. */
+        public static Amount solution(int mb, IonLedger ions) {
+            return new Amount(IonMixing.SOLUTION, mb, false, ions);
         }
 
         public static final Codec<Amount> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("fluid").forGetter(a -> a.tag ? "#" + a.fluid : a.fluid.toString()),
-                Codec.intRange(1, Integer.MAX_VALUE).fieldOf("mb").forGetter(Amount::mb)
-        ).apply(i, (name, mb) -> name.startsWith("#") ? new Amount(ResourceLocation.parse(name.substring(1)), mb, true)
-                : new Amount(ResourceLocation.parse(name), mb, false)));
+                Codec.intRange(1, Integer.MAX_VALUE).fieldOf("mb").forGetter(Amount::mb),
+                IonLedger.CODEC.optionalFieldOf("ions", IonLedger.EMPTY).forGetter(Amount::ions)
+        ).apply(i, (name, mb, ions) -> name.startsWith("#") ? new Amount(ResourceLocation.parse(name.substring(1)), mb, true, ions)
+                : new Amount(ResourceLocation.parse(name), mb, false, ions)));
+
+        /** The stack this amount makes: a solution carries its ledger. */
+        public FluidStack stack() {
+            FluidStack out = new FluidStack(net.minecraft.core.registries.BuiltInRegistries.FLUID.get(fluid), mb);
+            if (!ions.isEmpty())
+                out.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.SOLUTION.get(), ions);
+            return out;
+        }
 
         /** Whether the fluid registered as {@code id} satisfies this input. */
         public boolean matches(ResourceLocation id) {

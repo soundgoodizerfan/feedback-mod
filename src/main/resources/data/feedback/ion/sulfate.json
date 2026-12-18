@@ -1,0 +1,22 @@
+{
+  "colour": 16777215,
+  "solubility": 4,
+  "weight": 3.0,
+  "melt": 1000,
+  "toxicity": 0.3,
+  "anion": {
+    "acid_strength": 10,
+    "decomposes_at": 600,
+    "decomposes_to": [
+      {
+        "fluid": "feedback:sulfur_dioxide",
+        "mb": 100
+      }
+    ],
+    "oxidiser": 3,
+    "drops_out_with": [
+      "heavy_alkaline_earth",
+      "heavy_soft_metal"
+    ]
+  }
+}

@@ -67,6 +67,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.geology.CrudeGrade.STREAM_CODEC)
                     .build());
 
+    /** What a {@code feedback:solution} has dissolved in it, by ion ({@code IonLedger}); riding on the fluid stack like a crude's grade. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.IonLedger>> SOLUTION =
+            COMPONENTS.register("solution", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.IonLedger>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.process.IonLedger.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.process.IonLedger.STREAM_CODEC)
+                    .build());
+
     /** The salt in water drawn from the sea (0 to 1, the share of the sea's own), riding on the fluid stack like a crude's grade; fresh water carries none. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> SALINITY =
             COMPONENTS.register("salinity", () -> DataComponentType.<Float>builder()

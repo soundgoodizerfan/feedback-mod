@@ -123,6 +123,7 @@ public class ThermalProcessTable extends io.github.soundgoodizerfan.feedback.cor
             List<ThermalProcess> all = new ArrayList<>(authored);
             Index authoredIndex = new Index(authored);
             all.addAll(bearerMelts(authoredIndex));
+            all.addAll(ChemistryRules.rows(authored));
             all.addAll(metalMelts(authoredIndex));
             entries = List.copyOf(all);
             index = new Index(entries);

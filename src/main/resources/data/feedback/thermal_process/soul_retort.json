@@ -1,4 +1,5 @@
 {
+  "exception": "a one-off step of the mod's own materials (an ender, soul or ore-ladder step) with no real analogue the rule families act on",
   "inputs": [
     {
       "tag": "feedback:soul_feedstock"

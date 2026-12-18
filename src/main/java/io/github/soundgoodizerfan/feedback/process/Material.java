@@ -290,7 +290,11 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         /** What an animal gives without dying: milk and what is made of it (butter). Its fat is the useful part. */
         DAIRY,
         /** Plants that carry a path for the brewing stand (potions spec 15): a flower, and a herb or fern. */
-        FLOWER, HERB;
+        FLOWER, HERB,
+        /** A solid made of one cation and one anion (copper sulfate, sodium carbonate): generated from the ion files ({@code SaltMaterials}). */
+        SALT,
+        /** A metal or hydrogen joined to oxygen (copper oxide): generated from the ion files, reduced by the redox rule. */
+        OXIDE;
 
         public static final Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
 

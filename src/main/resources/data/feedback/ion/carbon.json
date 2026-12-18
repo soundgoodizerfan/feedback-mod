@@ -1,0 +1,14 @@
+{
+  "colour": 2105376,
+  "solubility": -99,
+  "ionic": false,
+  "material": "feedback:graphite",
+  "cation": {
+    "reactivity": -1,
+    "oxide": {
+      "stability": -270,
+      "slope": -0.179
+    },
+    "oxide_fluid": "feedback:carbon_dioxide"
+  }
+}
