@@ -115,9 +115,13 @@ public final class GunMesh {
     Probe probe;
     /** Dev export ({@link GunModelExport}): told each box as placed, in the mesh's own model space before the pose. */
     Recorder recorder;
+    /** Set while {@link GunModelFile} draws, so the dev check can tell a box from a file from one placed by code. */
+    boolean fromModel;
+    /** Set with it for a cube the file marks {@code fine}: drawn at the scale of a scope's image, not the gun's texels, so the dev check lets it be thin. */
+    boolean fine;
 
     interface Recorder {
-        void box(String role, Tile tile, float x0, float y0, float z0, float x1, float y1, float z1);
+        void box(String role, Tile tile, float x0, float y0, float z0, float x1, float y1, float z1, boolean fromModel);
     }
 
     /** The role being drawn, for the probe's report; a fixed colour shows as its hex. */
@@ -288,11 +292,6 @@ public final class GunMesh {
         box(x0, y0, z0, x1, y1, z1, t, 0xF000F0);
     }
 
-    /** A box centred on (x, y) across, running z0 to z1 along the bore. */
-    void bar(float x, float y, float hw, float hh, float z0, float z1, Tile t) {
-        box(x - hw, y - hh, Math.min(z0, z1), x + hw, y + hh, Math.max(z0, z1), t);
-    }
-
     /**
      * A rod on the axis (x, y) from z0 to z1, {@code r} from the axis to a face: square, as Minecraft
      * draws round things, with its corners stepped in an eighth of a pixel from 0.75 px up so a thick
@@ -307,17 +306,6 @@ public final class GunMesh {
         float c = r >= 1.25f ? 0.25f : 0.125f;
         box(x - r, y - r + c, lo, x + r, y + r - c, hi, t);
         box(x - r + c, y - r, lo + 0.003f, x + r - c, y + r, hi - 0.003f, t); // inset: shares no cap plane with the first box
-    }
-
-    /** Thin rings round an axis, {@code count} of them from z0 toward z1: fins, windings, lagging. */
-    void rings(float x, float y, float r, float z0, float z1, int count, float width, Tile t) {
-        if (count <= 0)
-            return;
-        float step = (z1 - z0) / count;
-        for (int i = 0; i < count; i++) {
-            float z = z0 + step * (i + 0.5f);
-            rod(x, y, r, z - width / 2, z + width / 2, t);
-        }
     }
 
     private void box(float x0, float y0, float z0, float x1, float y1, float z1, Tile t, int lit) {
@@ -344,7 +332,7 @@ public final class GunMesh {
         if (probe != null)
             probe(p, t, x0, y0, z0, x1, y1, z1);
         if (recorder != null)
-            recorder.box(role, t, x0, y0, z0, x1, y1, z1);
+            recorder.box(role, t, x0, y0, z0, x1, y1, z1, fromModel);
         // A sheet (one extent zero) draws only the faces across that extent; a plane has no sides.
         boolean flatX = x0 == x1, flatY = y0 == y1, flatZ = z0 == z1, flat = flatX || flatY || flatZ;
         // Each face lists its corners counter-clockwise seen from outside (a x b = normal), so culling keeps it.

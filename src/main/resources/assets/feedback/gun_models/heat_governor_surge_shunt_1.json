@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of heat_governor_surge_shunt; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|LAMP|glow", "from": [1.5, 1.25, 1.125], "to": [1.75, 1.5, 0.75]}
+  ],
+  "groups": [
+    {"name": "bind:x0:hw*1@1;bind:y0:yg*1@1;bind:z0:gs*1@1;bind:x1:hw*1@1;bind:y1:yg*1@1;bind:z1:_m1*1@0.75", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

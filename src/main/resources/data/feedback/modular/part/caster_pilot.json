@@ -17,10 +17,7 @@
         "reach": 0.4
       },
       "carry": {
-        "draw": [
-          ["rod", 0.875, "py", 0.25, "zn + 0.5", "zTip - 0.25", "METAL"],
-          ["rod", 0.875, "py", 0.375, "zTip + 0.25", "zTip - 0.25", "RIBBED"]
-        ]
+        "draw": [["model", "caster_pilot_pilot_0", 0, 0, 0, "-", ["py", "py", "zTip", "zTip", "zn", "zn"]]]
       }
     },
     {
@@ -30,10 +27,7 @@
         "reach": 1.2
       },
       "carry": {
-        "draw": [
-          ["rod", 0.875, "py", 0.375, "zn + 0.5", "zTip - 0.75", "METAL"],
-          ["rod", 0.875, "py", 0.5, "zTip + 0.25", "zTip - 0.75", "RIBBED"]
-        ]
+        "draw": [["model", "caster_pilot_torch_0", 0, 0, 0, "-", ["py", "py", "zTip", "zTip", "zn", "zn"]]]
       }
     }
   ],

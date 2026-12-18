@@ -61,8 +61,7 @@ final class GunDraw {
         if (v.longGun() && !v.has("S")) {
             m.part(v, "R");
             float z = v.rearSight();
-            m.box(-0.5f, v.top(), z, -0.125f, v.top() + 0.375f, z + 0.5f, Tile.METAL);
-            m.box(0.125f, v.top(), z, 0.5f, v.top() + 0.375f, z + 0.5f, Tile.METAL);
+            modelAt(m, "rear_notch", 0, v.top(), z, null);
         }
         sides(m, v);
         sight(m, v); // last: its see-through panes and lens go through other buffers
@@ -147,7 +146,7 @@ final class GunDraw {
         m.part(v, "R");
         body(m, v, 0.75f, -1.75f, 1.0f, -3.5f, 1.25f);
         if (!(v.has("s") && v.variant("s").equals("flywheel")))
-            m.box(-0.5f, 1.0f, -3.0f, 0.5f, 1.25f, 0.75f, Tile.BRUSHED); // top rail
+            model(m, "top_rail", 0, 0, null); // top rail
         grip(m, v, p, -1.75f, 1.25f, 3.25f, -28f, 1.75f, false);
         trigger(m, v, -1.75f, -2.75f, -0.25f);
         stock(m, v, 1.5f, -1f, 1f);
@@ -224,22 +223,19 @@ final class GunDraw {
             float x = side * wx, o = side * 0.0625f;
             float xa = Math.min(x, x + o), xb = Math.max(x, x + o);
             if (v.cell() < 0f) {
-                m.plane(x + o, sy0, z0 + margin, x + o, sy1, z1 - margin, Tile.BORE);
+                modelAt(m, "cell_window", x, sy0, z0 + margin, Tile.BORE, "o", o, "h", sy1 - sy0, "l", z1 - z0 - 2 * margin);
                 continue;
             }
-            m.colour(0xFF3A4048).plane(x + o, sy0, z0 + margin, x + o, sy1, z1 - margin, Tile.GLASS);
+            m.colour(0xFF3A4048);
+            modelAt(m, "cell_window", x, sy0, z0 + margin, Tile.GLASS, "o", o, "h", sy1 - sy0, "l", z1 - z0 - 2 * margin);
             // A lamp for each quarter of the charge, from the bottom: green while it is well filled, amber then red as it runs down.
             int lit = Math.round(v.cell() * 4f);
             int colour = v.cell() > 0.5f ? 0xFF40FF60 : v.cell() > 0.2f ? 0xFFFFB030 : 0xFFFF4030;
             float step = (sy1 - sy0) / 4f, zm = (z0 + z1) / 2f, half = (z1 - z0) / 2f - margin - 0.0625f;
-            float la = Math.min(x, x + 2 * o), lb = Math.max(x, x + 2 * o);
-            for (int i = 0; i < 4; i++) {
-                float ya = sy0 + i * step + 0.0625f, yb = sy0 + (i + 1) * step - 0.0625f;
-                if (i < lit)
-                    m.colour(colour).glow(la, ya, zm - half, lb, yb, zm + half, Tile.LAMP);
-                else
-                    m.colour(0xFF202428).box(la, ya, zm - half, lb, yb, zm + half, Tile.LAMP);
-            }
+            if (lit > 0)
+                modelAt(m.colour(colour), "cell_lamp_lit", x, sy0, zm, null, "o", o, "step", step, "half", half, "ext", step * lit, "n", lit);
+            if (lit < 4)
+                modelAt(m.colour(0xFF202428), "cell_lamp_dark", x, sy0 + lit * step, zm, null, "o", o, "step", step, "half", half, "ext", step * (4 - lit), "n", 4 - lit);
         }
     }
 
@@ -256,7 +252,7 @@ final class GunDraw {
         var pulse = v.pulse() == null ? GunView.Pulse.REST : v.pulse();
         m.part(v, "B");
         model(m, "sleeve", 0, breech(v) - 0.5f, Tile.BRUSHED, "length", breech(v) - 0.5f - (end + 0.75f), "outer", r + 0.125f);
-        m.colour(heated(0xFF000000 | pulse.beam(), pulse.heat())).glow(-r - 0.25f, -r - 0.25f, end, r + 0.25f, r + 0.25f, end + 0.5f, Tile.LAMP);
+        modelAt(m.colour(heated(0xFF000000 | pulse.beam(), pulse.heat())), "emitter", 0, 0, end, null, "e", r + 0.25f);
     }
 
     /**
@@ -330,7 +326,7 @@ final class GunDraw {
             modelAt(m, "dial", px, ymid, zc, null, "outer", dr);
             m.push();
             m.turnZ(-120f + 240f * Math.min(1f, pulse.heat()), px, ymid);
-            m.colour(0xFFFF4030).glow(px - 0.0625f, ymid, zc + 0.125f, px + 0.0625f, ymid + dr - 0.125f, zc + 0.25f, Tile.LAMP);
+            modelAt(m.colour(0xFFFF4030), "needle", px, ymid, zc, null, "outer", dr);
             m.pop();
             m.pop();
         }
@@ -384,7 +380,7 @@ final class GunDraw {
             if (!v.has("S")) {
                 model(m, "pistol_sights", 0, 0, null, "slide", sf);
                 if (v.has("e"))
-                    m.colour(0xFF40FF60).glow(-0.0625f, 0.8125f, -sf + 0.1875f, 0.0625f, 0.9375f, -sf + 0.1875f, Tile.LAMP);
+                    modelAt(m.colour(0xFF40FF60), "sight_lamp", 0, 0, -sf + 0.1875f, null);
             }
             m.pop();
             grip(m, v, p, -1.75f, 0.5f, 3.5f, -18f, 2f, true);
@@ -406,8 +402,7 @@ final class GunDraw {
             // The rounds still in the hand: the handful taken from the pouch, one fewer once each has gone in.
             int inHand = p.grab() >= 0.5f && p.grab() < 1.5f || p.feed() >= 0f ? Math.round(p.feedOf() - p.fed() - (p.feed() > 0.5f ? 1 : 0)) : 0;
             for (int i = 0; carry != null && i < Math.min(inHand, 4); i++)
-                m.colour(0xFFD9A441).box(carry[1] - 0.2f + 0.45f * i, carry[2] - 0.2f + (i == 0 ? 0f : 0.25f), carry[3] - 0.375f,
-                        carry[1] + 0.2f + 0.45f * i, carry[2] + 0.2f + (i == 0 ? 0f : 0.25f), carry[3] + 0.375f, Tile.BRUSHED);
+                modelAt(m.colour(0xFFD9A441), "round_in_hand", carry[1] + 0.45f * i, carry[2] + (i == 0 ? 0f : 0.25f), carry[3], null);
             model(m.part(v, "R"), "ejector_rod", 0, -3.5f, null, "length", Math.min(v.len(), 3f)); // ejector rod
         } else {
             model(m, "receiver_block", 0, 0, null, "width", 0.75f, "bottom", 1.75f, "top", 1.0f, "front", 3.5f, "back", 1.25f);
@@ -494,10 +489,10 @@ final class GunDraw {
         for (int i = 0; i < 6; i++) {
             m.push();
             m.turnZ(i * 60f, 0, y);
-            m.plane(-0.125f, y + r * mouth - 0.125f, z0 - 0.0625f, 0.125f, y + r * mouth + 0.125f, z0 - 0.0625f, Tile.BORE);
+            modelAt(m, "chamber_mouth", 0, y + r * mouth, z0 - 0.0625f, null);
             // A round standing in the chamber, seen from the open side: the ones already in, and the one just pushed home.
             if ((p.cylinderOut() > 0 || p.breakOpen() > 0) && p.feedOf() > 0 && i < v.rounds() + p.fed() + (p.feed() > 0.5f ? 1 : 0))
-                m.colour(0xFFD9A441).box(-0.2f, y + r * mouth - 0.2f, z1, 0.2f, y + r * mouth + 0.2f, z1 + 0.375f, Tile.BRUSHED);
+                modelAt(m.colour(0xFFD9A441), "round_in_chamber", 0, y + r * mouth, z1, null);
             m.pop();
         }
         m.pop();
@@ -513,10 +508,7 @@ final class GunDraw {
         if (v.electric() && v.has("s") && v.variant("s").equals("flywheel")) {
             // A slot through the top for the disc: the receiver in two halves along the seat, the disc turning between them.
             float[] z = seatZ(v);
-            m.box(-hw, lo, z0, hw, hi, z[0], Tile.PANEL);
-            m.box(-hw, lo, z[1], hw, hi, back, Tile.PANEL);
-            m.box(-hw, lo, z[0], -0.4375f, hi, z[1], Tile.PANEL);
-            m.box(0.4375f, lo, z[0], hw, hi, z[1], Tile.PANEL);
+            model(m, "flywheel_receiver", 0, 0, null, "hw", hw, "lo", lo, "hi", hi, "z0", z0, "back", back, "za", z[0], "zb", z[1]);
             return;
         }
         if (!v.has("F")) {
@@ -530,14 +522,7 @@ final class GunDraw {
 
     /** A receiver block with a window cut through its width (z wz0 to wz1, y wy0 to wy1): a frame of four boxes. */
     private static void framed(GunMesh m, float hw, float lo, float hi, float z0, float back, float wz0, float wz1, float wy0, float wy1) {
-        if (wz0 > z0)
-            m.box(-hw, lo, z0, hw, hi, wz0, Tile.PANEL);
-        if (back > wz1)
-            m.box(-hw, lo, wz1, hw, hi, back, Tile.PANEL);
-        if (hi > wy1)
-            m.box(-hw, wy1, wz0, hw, hi, wz1, Tile.PANEL);
-        if (lo < wy0)
-            m.box(-hw, lo, wz0, hw, wy0, wz1, Tile.PANEL);
+        model(m, "framed_receiver", 0, 0, null, "hw", hw, "lo", lo, "hi", hi, "z0", z0, "back", back, "wz0", wz0, "wz1", wz1, "wy0", wy0, "wy1", wy1);
     }
 
     private static void longGun(GunMesh m, GunView v, GunMotion.Parts p) {
@@ -1052,20 +1037,14 @@ final class GunDraw {
         if (GunLens.ready())
             m.lens(-h, y - h, h, y + h, zl, GunLens.shade());
         else {
-            m.colour(0xFF121212);
-            m.box(-h, y - h, zl, h, y + h, zl + 0.0625f, Tile.METAL);
+            modelAt(m.colour(0xFF121212), "reticle_back", 0, y, zl + 0.03125f, null, "h", h);
         }
         // Fine hairlines on the lens, lit when the scope has an illuminated reticle.
-        float zr = zl + 0.09375f, t = 0.015625f * h / 0.75f;
-        if (v.has("e")) {
-            m.colour(lamp);
-            m.glow(-h, y - t, zr, h, y + t, zr + 0.03125f, Tile.LAMP);
-            m.glow(-t, y - h, zr, t, y + h, zr + 0.03125f, Tile.LAMP);
-        } else {
-            m.colour(0xFF101010);
-            m.box(-h, y - t, zr, h, y + t, zr + 0.03125f, Tile.LAMP);
-            m.box(-t, y - h, zr, t, y + h, zr + 0.03125f, Tile.LAMP);
-        }
+        float zr = zl + 0.09375f + 0.015625f, t = 0.015625f * h / 0.75f;
+        if (v.has("e"))
+            modelAt(m.colour(lamp), "reticle_lit", 0, y, zr, null, "h", h, "t", t);
+        else
+            modelAt(m.colour(0xFF101010), "reticle_dark", 0, y, zr, null, "h", h, "t", t);
     }
 
     /** On the sides: a selector, a hydraulic buffer. */

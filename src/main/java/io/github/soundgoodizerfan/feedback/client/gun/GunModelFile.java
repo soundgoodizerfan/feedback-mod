@@ -42,16 +42,16 @@ import io.github.soundgoodizerfan.feedback.client.gun.GunMesh.Tile;
 final class GunModelFile {
 
     /** A cube as resolved at some measures, in part space. */
-    record Cube(String group, String label, Tile tile, float x0, float y0, float z0, float x1, float y1, float z1) {
+    record Cube(String group, String label, Tile tile, List<String> tokens, float x0, float y0, float z0, float x1, float y1, float z1) {
         boolean flat() {
             return x0 == x1 || y0 == y1 || z0 == z1;
         }
     }
 
-    private record Job(String kind, String dir, int axis, List<String> measures, List<Float> refs) {
+    private record Job(String kind, String dir, int axis, List<String> measures, List<Float> refs, List<Float> coefs) {
     }
 
-    private record Group(String name, List<Job> jobs, List<float[]> boxes, List<String> labels, List<Tile> tiles) {
+    private record Group(String name, List<Job> jobs, List<float[]> boxes, List<String> labels, List<Tile> tiles, List<List<String>> tokens) {
     }
 
     private static final Map<String, GunModelFile> CACHE = new HashMap<>();
@@ -97,7 +97,7 @@ final class GunModelFile {
                 if (!taken[i])
                     loose.add(i);
             if (!loose.isEmpty()) {
-                Group g = new Group("fixed", jobs("fixed"), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+                Group g = new Group("fixed", jobs("fixed"), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
                 for (int i : loose)
                     cube(g, elements.get(i).getAsJsonObject());
                 f.groups.add(g);
@@ -114,7 +114,7 @@ final class GunModelFile {
             return;
         JsonObject o = g.getAsJsonObject();
         String name = inherited.isEmpty() ? o.get("name").getAsString() : inherited;
-        Group group = new Group(name, jobs(name), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        Group group = new Group(name, jobs(name), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         collect(o, name, elements, taken, group);
         if (!group.boxes.isEmpty())
             into.groups.add(group);
@@ -135,15 +135,15 @@ final class GunModelFile {
         float[] box = new float[6];
         for (int i = 0; i < 3; i++) {
             float lo = a.get(i).getAsFloat(), hi = b.get(i).getAsFloat();
-            box[i] = Math.min(lo, hi);
-            box[i + 3] = Math.max(lo, hi);
+            box[i] = lo; // as authored: a converted cube may run backwards on an axis, and its bindings name its faces
+            box[i + 3] = hi;
         }
-        String label = e.has("name") ? e.get("name").getAsString() : "cube";
-        int bar = label.indexOf('|');
-        Tile tile = bar < 0 ? Tile.METAL : Tile.valueOf(label.substring(bar + 1).trim());
+        String[] parts = (e.has("name") ? e.get("name").getAsString() : "cube").split("\\|");
+        Tile tile = parts.length < 2 ? Tile.METAL : Tile.valueOf(parts[1].trim());
         g.boxes.add(box);
-        g.labels.add(bar < 0 ? label : label.substring(0, bar));
+        g.labels.add(parts[0]);
         g.tiles.add(tile);
+        g.tokens.add(parts.length < 3 ? List.of() : List.of(parts).subList(2, parts.length));
     }
 
     private static List<Job> jobs(String name) {
@@ -157,11 +157,24 @@ final class GunModelFile {
                 case "stretch", "follow", "repeat" -> {
                     if (k[0].equals("repeat")) { // repeat:<dir><axis>:<measure>/<pitch>
                         String[] m = k[2].split("/");
-                        out.add(new Job(k[0], k[1].substring(0, 1), "xyz".indexOf(k[1].charAt(1)), List.of(m[0]), List.of(Float.parseFloat(m[1]))));
+                        boolean counted = !Character.isDigit(m[1].charAt(0)); // repeat:<dir><axis>:<extent>/<count measure>: the count is a measure of its own
+                        out.add(new Job(k[0], k[1].substring(0, 1), "xyz".indexOf(k[1].charAt(1)), counted ? List.of(m[0], m[1]) : List.of(m[0]),
+                                List.of(counted ? 1f : Float.parseFloat(m[1])), null));
                         break;
                     }
                     String[] m = k[2].split("@");
-                    out.add(new Job(k[0], k[1].substring(0, 1), "xyz".indexOf(k[1].charAt(1)), List.of(m[0]), List.of(Float.parseFloat(m[1]))));
+                    out.add(new Job(k[0], k[1].substring(0, 1), "xyz".indexOf(k[1].charAt(1)), List.of(m[0]), List.of(Float.parseFloat(m[1])), null));
+                }
+                case "bind" -> { // bind:<face>:<measure>*<coef>@<ref>[,...]: the face x0 y0 z0 x1 y1 z1 moves by coef times each measure's change
+                    List<String> ms = new ArrayList<>();
+                    List<Float> refs = new ArrayList<>(), coefs = new ArrayList<>();
+                    for (String t : k[2].split(",")) {
+                        String[] a = t.split("[*@]");
+                        ms.add(a[0]);
+                        coefs.add(Float.parseFloat(a[1]));
+                        refs.add(Float.parseFloat(a[2]));
+                    }
+                    out.add(new Job("bind", "", "x0 y0 z0 x1 y1 z1".indexOf(k[1]) / 3, ms, refs, coefs));
                 }
                 case "radial" -> {
                     List<String> ms = new ArrayList<>();
@@ -170,7 +183,7 @@ final class GunModelFile {
                         ms.add(p.split("@")[0]);
                         refs.add(Float.parseFloat(p.split("@")[1]));
                     }
-                    out.add(new Job("radial", "", -1, ms, refs));
+                    out.add(new Job("radial", "", -1, ms, refs, null));
                 }
                 default -> throw new IllegalStateException("gun model group job '" + j + "'");
             }
@@ -194,8 +207,8 @@ final class GunModelFile {
             float[] ext = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
             for (float[] b : g.boxes)
                 for (int i = 0; i < 3; i++) {
-                    ext[i] = Math.min(ext[i], b[i]);
-                    ext[i + 3] = Math.max(ext[i + 3], b[i + 3]);
+                    ext[i] = Math.min(ext[i], Math.min(b[i], b[i + 3]));
+                    ext[i + 3] = Math.max(ext[i + 3], Math.max(b[i], b[i + 3]));
                 }
             for (int n = 0; n < g.boxes.size(); n++) {
                 float[] b = g.boxes.get(n).clone();
@@ -203,8 +216,22 @@ final class GunModelFile {
                 for (Job j : g.jobs)
                     apply(j, b, orig, ext, measures);
                 boolean gone = false;
-                for (int i = 0; i < 3; i++) // collapsed by a stretch or a thin wall, or a solid cube the measures flattened: not drawn, never a plane by accident
-                    gone |= b[i + 3] < b[i] || b[i + 3] == b[i] && g.boxes.get(n)[i + 3] != g.boxes.get(n)[i];
+                for (int i = 0; i < 3; i++) {
+                    // collapsed by a stretch or a thin wall, or a solid cube the measures flattened: not drawn, never a plane by accident
+                    // A bound face may cross its opposite: a cube authored backwards on that axis is only turned the right way round, and one
+                    // authored the right way round that has crossed (or closed up) is a box the spec would not have drawn.
+                    final int axis = i;
+                    boolean bound = g.jobs.stream().anyMatch(j -> j.kind.equals("bind") && j.axis % 3 == axis);
+                    if (bound)
+                        gone |= orig[i] < orig[i + 3] && b[i] >= b[i + 3];
+                    else
+                        gone |= b[i + 3] < b[i] || b[i + 3] == b[i] && orig[i] != orig[i + 3];
+                    if (b[i] > b[i + 3]) {
+                        float t = b[i];
+                        b[i] = b[i + 3];
+                        b[i + 3] = t;
+                    }
+                }
                 if (gone)
                     continue;
                 Job rep = g.jobs.stream().filter(j -> j.kind.equals("repeat")).findFirst().orElse(null);
@@ -212,14 +239,14 @@ final class GunModelFile {
                 float step = 0;
                 if (rep != null) { // cells along the axis, each centred in its share of the measure: the cube is written about the cell's centre
                     float span = measure(measures, rep.measures.get(0));
-                    count = Math.max(1, (int) Math.floor(span / rep.refs.get(0) + 1e-4f));
+                    count = Math.max(1, rep.measures.size() > 1 ? (int) measure(measures, rep.measures.get(1)) : (int) Math.floor(span / rep.refs.get(0) + 1e-4f));
                     step = span / count * (rep.dir.equals("+") ? 1 : -1);
                 }
                 for (int i = 0; i < count; i++) {
                     float[] d = {0, 0, 0};
                     if (rep != null)
-                        d[rep.axis] = Math.round(step * (i + 0.5f) * 8f) / 8f; // on the eighth-pixel grid
-                    out.add(new Cube(g.name, g.labels.get(n), g.tiles.get(n), b[0] + ox + d[0], b[1] + oy + d[1], b[2] + oz + d[2],
+                        d[rep.axis] = g.jobs.stream().anyMatch(j -> j.kind.equals("bind")) ? step * (i + 0.5f) : Math.round(step * (i + 0.5f) * 8f) / 8f; // on the eighth-pixel grid (a bound file follows its measures as they come)
+                    out.add(new Cube(g.name, g.labels.get(n), g.tiles.get(n), g.tokens.get(n), b[0] + ox + d[0], b[1] + oy + d[1], b[2] + oz + d[2],
                             b[3] + ox + d[0], b[4] + oy + d[1], b[5] + oz + d[2]));
                 }
             }
@@ -267,18 +294,61 @@ final class GunModelFile {
             }
             case "repeat" -> {
             }
+            case "bind" -> {
+                for (int i = 0; i < j.measures.size(); i++)
+                    b[j.axis] += j.coefs.get(i) * (measure(measures, j.measures.get(i)) - j.refs.get(i));
+            }
             default -> throw new IllegalStateException(j.kind);
         }
     }
 
-    /** Draws the file at these measures, its origin at (ox, oy, oz), in the mesh's current role; {@code tile} replaces every cube's tile when not null. */
-    static void draw(GunMesh m, String name, Map<String, Float> measures, float ox, float oy, float oz, Tile tile) {
-        for (Cube c : of(name).at(measures, ox, oy, oz)) {
-            Tile t = tile == null ? c.tile() : tile;
-            if (c.flat())
-                m.plane(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), t);
-            else
-                m.box(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), t);
+    /**
+     * Draws the file at these measures, its origin at (ox, oy, oz), in the mesh's current role and colour; {@code tile} replaces every cube's tile when
+     * not null. A cube's name tokens after its tile: {@code glow} (lit whatever the light), {@code pane:AARRGGBB:lit} (see-through, through the translucent
+     * buffer) and {@code fine} (thin on purpose: a reticle seen through a scope's magnification; the dev check lets it be thin), {@code rod} (a round bar along z: chamfered when its radius is 0.75 or more, as {@code GunMesh.rod} does), {@code lamppane:AARRGGBB:lit} (the same, in the reticle lamp's colour under that alpha; {@code lamp} supplies it).
+     */
+    static void draw(GunMesh m, String name, Map<String, Float> measures, float ox, float oy, float oz, Tile tile, java.util.function.IntSupplier lamp) {
+        m.fromModel = true;
+        try {
+            for (Cube c : of(name).at(measures, ox, oy, oz)) {
+                Tile t = tile == null ? c.tile() : tile;
+                m.fine = c.tokens().contains("fine");
+                String special = c.tokens().stream().filter(k -> k.startsWith("pane:") || k.startsWith("lamppane:")).findFirst().orElse(null);
+                if (special != null) {
+                    String[] k = special.split(":");
+                    int argb = (int) Long.parseLong(k[1], 16);
+                    m.pane(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), k[0].equals("lamppane") ? lamp.getAsInt() & 0xFFFFFF | argb : argb, !k[2].equals("0"));
+                } else if (c.tokens().contains("glow"))
+                    m.glow(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), t);
+                else if (c.tokens().contains("rod") && c.x1() - c.x0() == c.y1() - c.y0())
+                    m.rod((c.x0() + c.x1()) / 2, (c.y0() + c.y1()) / 2, (c.x1() - c.x0()) / 2, c.z0(), c.z1(), t);
+                else if (c.flat())
+                    m.plane(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), t);
+                else
+                    m.box(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), t);
+            }
+        } finally {
+            m.fromModel = false;
+            m.fine = false;
         }
+    }
+
+    static void draw(GunMesh m, String name, Map<String, Float> measures, float ox, float oy, float oz, Tile tile) {
+        draw(m, name, measures, ox, oy, oz, tile, null);
+    }
+
+    /** True when a cube follows measures by face (bind), as the files converted from spec geometry do. */
+    boolean bound() {
+        return groups.stream().anyMatch(g -> g.jobs.stream().anyMatch(j -> j.kind.equals("bind")));
+    }
+
+    /** Where each measure the file names starts (its reference), for the check's sweep. */
+    Map<String, Float> measureRefs() {
+        Map<String, Float> out = new java.util.TreeMap<>();
+        for (Group g : groups)
+            for (Job j : g.jobs)
+                for (int i = 0; i < j.measures.size(); i++)
+                    out.putIfAbsent(j.measures.get(i), i < j.refs.size() ? j.refs.get(i) : 1f);
+        return out;
     }
 }

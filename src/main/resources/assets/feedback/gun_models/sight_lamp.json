@@ -1,0 +1,9 @@
+{
+  "__comment": "Pistol's sight groove lamp: a glowing plane at the front sight's foot (origin: its z).",
+  "elements": [
+    {"name": "lamp|LAMP|glow", "from": [-0.0625, 0.8125, 0], "to": [0.0625, 0.9375, 0]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

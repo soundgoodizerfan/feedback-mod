@@ -1,0 +1,17 @@
+{
+  "__comment": "Converted from the spec geometry of pulse_seat_thermopile; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|METAL|rod", "from": [-0.3125, 0.0625, 0.25], "to": [0.3125, 0.6875, 3.25]},
+    {"name": "rod|BRUSHED|rod", "from": [-0.3125, -0.6875, 0.25], "to": [0.3125, -0.0625, 3.25]},
+    {"name": "ring|RIBBED|rod", "from": [-0.6875, -0.6875, 0.958333], "to": [0.6875, 0.6875, 1.208333]},
+    {"name": "ring|RIBBED|rod", "from": [-0.6875, -0.6875, 1.625], "to": [0.6875, 0.6875, 1.875]},
+    {"name": "ring|RIBBED|rod", "from": [-0.6875, -0.6875, 2.291667], "to": [0.6875, 0.6875, 2.541667]}
+  ],
+  "groups": [
+    {"name": "bind:x0:rr*-1@0.3125;bind:y0:hh*0.5@0.75,rr*-1@0.3125,yc*1@0;bind:z0:z0*1@0.25;bind:x1:rr*1@0.3125;bind:y1:hh*0.5@0.75,rr*1@0.3125,yc*1@0;bind:z1:z1*1@3.25", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:rr*-1@0.3125;bind:y0:hh*-0.5@0.75,rr*-1@0.3125,yc*1@0;bind:z0:z0*1@0.25;bind:x1:rr*1@0.3125;bind:y1:hh*-0.5@0.75,rr*1@0.3125,yc*1@0;bind:z1:z1*1@3.25", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:x0:hh*-0.5@0.75,rr*-1@0.3125;bind:y0:hh*-0.5@0.75,rr*-1@0.3125,yc*1@0;bind:z0:z0*0.833333@0.25,z1*0.166667@3.25;bind:x1:hh*0.5@0.75,rr*1@0.3125;bind:y1:hh*0.5@0.75,rr*1@0.3125,yc*1@0;bind:z1:z0*0.833333@0.25,z1*0.166667@3.25", "origin": [0, 0, 0], "children": [2]},
+    {"name": "bind:x0:hh*-0.5@0.75,rr*-1@0.3125;bind:y0:hh*-0.5@0.75,rr*-1@0.3125,yc*1@0;bind:z0:z0*0.5@0.25,z1*0.5@3.25;bind:x1:hh*0.5@0.75,rr*1@0.3125;bind:y1:hh*0.5@0.75,rr*1@0.3125,yc*1@0;bind:z1:z0*0.5@0.25,z1*0.5@3.25", "origin": [0, 0, 0], "children": [3]},
+    {"name": "bind:x0:hh*-0.5@0.75,rr*-1@0.3125;bind:y0:hh*-0.5@0.75,rr*-1@0.3125,yc*1@0;bind:z0:z0*0.166667@0.25,z1*0.833333@3.25;bind:x1:hh*0.5@0.75,rr*1@0.3125;bind:y1:hh*0.5@0.75,rr*1@0.3125,yc*1@0;bind:z1:z0*0.166667@0.25,z1*0.833333@3.25", "origin": [0, 0, 0], "children": [4]}
+  ]
+}

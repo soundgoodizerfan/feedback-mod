@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of caster_receiver_backpack_frame; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|KNURL|rod", "from": [-0.375, -0.125, 8], "to": [0.375, 0.625, 9.5]}
+  ],
+  "groups": [
+    {"name": "bind:y0:py*1@0.25;bind:y1:py*1@0.25", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

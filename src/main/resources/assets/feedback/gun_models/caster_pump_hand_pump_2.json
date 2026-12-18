@@ -1,0 +1,11 @@
+{
+  "__comment": "Converted from the spec geometry of caster_pump_hand_pump; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|RIBBED", "from": [-0.75, -1.75, -12], "to": [0.75, -0.5, 3]},
+    {"name": "rod|KNURL|rod", "from": [-0.25, -1.35, 3], "to": [0.25, -0.85, 4]}
+  ],
+  "groups": [
+    {"name": "bind:z0:zs*1@-12", "origin": [0, 0, 0], "children": [0]},
+    {"name": "fixed", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

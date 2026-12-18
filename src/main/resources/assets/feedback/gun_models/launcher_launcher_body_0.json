@@ -1,0 +1,15 @@
+{
+  "__comment": "Converted from the spec geometry of launcher_launcher_body; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|BRUSHED|rod", "from": [-1.125, 0.375, -1], "to": [1.125, 2.625, 0.5]},
+    {"name": "rod|RIBBED|rod", "from": [-1.5, 0, -1], "to": [1.5, 3, -0.25]},
+    {"name": "rod|BORE|rod", "from": [-1, 0.5, -1.0625], "to": [1, 2.5, -0.75]},
+    {"name": "box|METAL", "from": [-0.125, 2.625, -0.25], "to": [0.125, 3.125, 0.25]}
+  ],
+  "groups": [
+    {"name": "bind:x0:r*-1@1.125;bind:y0:r*-1@1.125,y*1@1.5;bind:z0:vlen*-1@1;bind:x1:r*1@1.125;bind:y1:r*1@1.125,y*1@1.5", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:r*-1@1.125;bind:y0:r*-1@1.125,y*1@1.5;bind:z0:vlen*-1@1;bind:x1:r*1@1.125;bind:y1:r*1@1.125,y*1@1.5;bind:z1:vlen*-1@1", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:x0:_m0*-1@1;bind:y0:_m0*-1@1,y*1@1.5;bind:z0:vlen*-1@1;bind:x1:_m0*1@1;bind:y1:_m0*1@1,y*1@1.5;bind:z1:vlen*-1@1", "origin": [0, 0, 0], "children": [2]},
+    {"name": "bind:y0:r*1@1.125,y*1@1.5;bind:z0:vlen*-1@1;bind:y1:r*1@1.125,y*1@1.5;bind:z1:vlen*-1@1", "origin": [0, 0, 0], "children": [3]}
+  ]
+}
