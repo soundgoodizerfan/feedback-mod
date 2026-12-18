@@ -62,7 +62,7 @@ The mortar is kept. A spent rod heated anywhere between 700 Tu and 1100 Tu (any 
 
 **What vanilla does:** the Iron Ingot, Nugget and Block, and everything made of iron, are one plain iron.
 
-**What Feedback does:** the Iron Ingot, Nugget and Block are **cast iron**: hard and brittle, easy to smelt from ore, and the feed for [steel](Guide_Making_Steel.md). Iron tools, armor and horse armor, Iron Bars, Door and Trapdoor, chain, anvil, bucket, shears, cauldron, hopper, heavy weighted pressure plate and chainmail are **wrought iron**, the soft tough iron that has its own Wrought Iron Ingot, Nugget and Block ([Metals](Metals.md#every-metal)).
+**What Feedback does:** the Iron Ingot, Nugget and Block are **cast iron**: hard and brittle, easy to smelt from ore, and the feed for [steel](Guide_Making_Steel.md). Iron tools, armor and horse armor, Iron Bars, Door and Trapdoor, chain, anvil, bucket, shears, cauldron, heavy weighted pressure plate and chainmail are **wrought iron**, the soft tough iron that has its own Wrought Iron Ingot, Nugget and Block ([Metals](Metals.md#every-metal)).
 
 ## Observer
 

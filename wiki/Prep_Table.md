@@ -68,7 +68,7 @@ A container makes only the dish type it suits. A wrap's container is a food, not
 - **Something live**: one raw part taints the whole dish. Cook the parts first.
 - **Toxin** is a concentration over the whole mixture, not a sum: more food dilutes it without removing it.
 - **Buffs** work as in a stew: the foods' compounds are blended by amount, and fat and fiber delay and stretch them.
-- Eat it like any food.
+- Eat it like any food. Eating it returns the container (bowl, plate, skewer) as the same part in the same material, ready to use again at the Prep Table. It goes to your hand if the stack empties, else to your inventory, else drops at your feet. A loaf of bread leaves nothing behind.
 
 ## Cut, knead, finish
 

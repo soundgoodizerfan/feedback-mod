@@ -15,6 +15,7 @@
 - **Gear is assembled.** Tools, weapons, shields, bows, armor and guns are built from parts shaped at the bench for their stock, and the materials set their figures. Vanilla's tool, weapon and armor recipes are removed.
 - **Combat** has parries, rolls, kicks, grabs and a [skill tree](Skills.md). See [Combat](Combat.md).
 - **Hazards.** Hot metal burns bare hands, a shut boiler bursts and bare wire shocks. See [Hazards](Hazards.md) for the protective gear.
+- **Changelog.** The client setting **Changelog button on title screen** (off by default) adds a button at the top left of the title screen that opens a scrollable list of what changed.
 - **Vehicles** are builds that a [Lift](Vehicles.md#the-lift) turns into moving physics bodies, with engines, tires and drivetrains you design.
 
 Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progression](Guide_Progression.md) lists the order of play. Brewing and attuning are under [Life, food and magic](#life-food-and-magic), and cooking under [Blocks and items](#blocks-and-items).

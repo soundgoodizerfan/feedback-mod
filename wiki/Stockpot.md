@@ -43,4 +43,4 @@ The pot goes on cooking while you work it.
 
 Stirring a pot hotter than the handle stands burns your hand; see [Spoon](Hand_Tools.md#spoon).
 
-A serving is a **Broth** (mostly water), a **Stew**, or a **Scorched Stew**. Eating it gives vanilla hunger and saturation; anything live or toxic left in it gives Hunger or Poison as in raw food.
+A serving is a **Broth** (mostly water), a **Stew**, or a **Scorched Stew**. Eating it gives vanilla hunger and saturation and returns a vanilla bowl; anything live or toxic left in it gives Hunger or Poison as in raw food.
