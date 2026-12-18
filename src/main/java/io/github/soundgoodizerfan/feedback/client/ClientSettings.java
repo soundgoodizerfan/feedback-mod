@@ -37,6 +37,10 @@ public final class ClientSettings {
             .comment("Draw the fluid caster's flame with a noise shader. Off draws the plain flame, which is also used if the shader cannot load (for example under some shader packs).")
             .define("shaderFlame", true);
 
+    private static final ModConfigSpec.BooleanValue CHANGELOG_BUTTON = B
+            .comment("Show a Changelog button on the title screen.")
+            .define("changelogButton", false);
+
     /** How big the crosshair HUD ({@link AimHud}) draws: its dial, needle, mode strip and link chip. */
     public enum AimSize {
         SMALL(1f), MEDIUM(1.5f), LARGE(2f);
@@ -122,6 +126,11 @@ public final class ClientSettings {
     /** True when the player asked for less motion. False before the config has loaded. */
     public static boolean reduceMotion() {
         return SPEC.isLoaded() && REDUCE_MOTION.get();
+    }
+
+    /** True when the player asked for the title screen's Changelog button. False before the config has loaded. */
+    public static boolean changelogButton() {
+        return SPEC.isLoaded() && CHANGELOG_BUTTON.get();
     }
 
     public static boolean shaderFlame() {
