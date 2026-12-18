@@ -258,7 +258,7 @@ public class FCreativeTabs {
             FItems.GOSSAN_RUBBLE);
 
     /** Reagents and refined minerals. */
-    private static final List<DeferredItem<?>> CHEMICALS = of(FItems.SALT, FItems.SALTPETRE, FItems.SOAP, FItems.SULFUR,
+    private static final List<DeferredItem<?>> CHEMICALS = of(FItems.SALT, FItems.SALTPETRE, FItems.SOAP, FItems.SOOT, FItems.SULFUR,
             FItems.GRAPHITE, FItems.KAOLINITE, FItems.ALUMINA, FItems.STRAW, FItems.CHAFF, FItems.HUSK_SAND, FItems.PURIFIED_REDSTONE,
             FItems.DIAMOND_GRIT, FItems.DIAMOND_SEED);
 

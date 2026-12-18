@@ -1,5 +1,7 @@
 {
-  "null_elements": ["moros"],
+  "null_elements": [
+    "moros"
+  ],
   "kind": "mineral",
   "abundance": 2200,
   "exclude": [
@@ -11,7 +13,7 @@
   "hardness": 4,
   "density": 1.35,
   "thermal": {
-    "expansion": 5e-6,
+    "expansion": 5e-06,
     "cooling_rate": 1.65,
     "conductivity": 7.48e-05,
     "oxidation_temperature": 450,
@@ -52,5 +54,6 @@
   "attuning_elements": {
     "ember": 50,
     "zephyr": 0
-  }
+  },
+  "sulfur_content": 0.03
 }
