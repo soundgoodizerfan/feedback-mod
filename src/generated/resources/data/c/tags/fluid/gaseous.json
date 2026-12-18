@@ -22,6 +22,8 @@
     "feedback:helium_flowing",
     "feedback:hydrogen",
     "feedback:hydrogen_flowing",
+    "feedback:hydrogen_sulfide",
+    "feedback:hydrogen_sulfide_flowing",
     "feedback:kerosene_vapour",
     "feedback:kerosene_vapour_flowing",
     "feedback:methane",

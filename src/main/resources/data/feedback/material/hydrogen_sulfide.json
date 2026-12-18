@@ -1,0 +1,27 @@
+{
+  "kind": "fluid",
+  "perks": {
+    "toxic": 1
+  },
+  "hardness": 1,
+  "density": 0.0026,
+  "thermal": {
+    "cooling_rate": 1,
+    "conductivity": 2.49e-06,
+    "melting_point": -86,
+    "boiling_point": -60,
+    "specific_heat": 0.6,
+    "latent_heat_fusion": 115,
+    "latent_heat_vaporisation": 390
+  },
+  "molten": {
+    "viscosity": 0.012,
+    "shear_thickening": 0
+  },
+  "toxicity": 2.5,
+  "corrosivity": 4,
+  "separation": {
+    "reflectivity": 0.02
+  },
+  "corrosion_resistance": 0.5
+}

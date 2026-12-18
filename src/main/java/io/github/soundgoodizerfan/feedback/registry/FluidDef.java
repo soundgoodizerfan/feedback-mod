@@ -87,6 +87,7 @@ public record FluidDef(String name, Kind kind, FluidPhase phase, int density, in
         plain("hypochlorite", FluidPhase.LIQUID, 1100, 1000, 300),
         plain("chlorine", FluidPhase.GAS, 3, 13, 300),
         plain("sulfur_dioxide", FluidPhase.GAS, 3, 13, 300),
+        plain("hydrogen_sulfide", FluidPhase.GAS, 3, 13, 300),
         plain("ammonia", FluidPhase.GAS, -1, 10, 300),
         plain("osmium_tetroxide", FluidPhase.GAS, 4, 20, 300),
         plain("nitrogen", FluidPhase.GAS, -1, 20, 300),

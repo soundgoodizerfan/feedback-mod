@@ -1,0 +1,18 @@
+{
+  "colour": 16777215,
+  "solubility": -6,
+  "weight": 3.0,
+  "melt": 900,
+  "toxicity": 1.0,
+  "anion": {
+    "acid_strength": 0.1,
+    "decomposes_at": 300,
+    "decomposes_to": [
+      {
+        "fluid": "feedback:hydrogen_sulfide",
+        "mb": 100
+      }
+    ],
+    "oxidiser": 0
+  }
+}

@@ -311,6 +311,8 @@ public record ThermalProcess(List<Ingredient> inputs,
      * @param activityFloor bed activity below which the bed does nothing; rate scales with activity above it.
      * @param overTu        what a batch makes instead when held over {@code max_temperature} (coke, char).
      * @param heat          Work per batch, positive for exothermic, only read if present.
+     * @param medium        a fluid that must be in an input tank and is not consumed (a solvent, an acid catalyst).
+     * @param light         the least light level at the vessel (ultraviolet for a halogenation).
      * @param byproducts    further items a finished batch leaves beside {@code result}, each with the chance it appears (a leach's slimes, a roast's sulfur).
      */
     public record Byproduct(ItemStack stack, float chance) {
@@ -322,7 +324,14 @@ public record ThermalProcess(List<Ingredient> inputs,
 
     public record Reaction(List<Amount> fluidInputs, List<Amount> fluidOutputs, Optional<Pu> minPu,
                            Optional<Pu> optimalPu, Optional<TagKey<Item>> catalyst, float activityFloor,
-                           List<Amount> overTu, Optional<Float> heat, List<Byproduct> byproducts, float bedWear) {
+                           List<Amount> overTu, Optional<Float> heat, List<Byproduct> byproducts, float bedWear,
+                           Optional<Amount> medium, int light) {
+        /** A row with neither a medium nor a light condition. */
+        public Reaction(List<Amount> fluidInputs, List<Amount> fluidOutputs, Optional<Pu> minPu, Optional<Pu> optimalPu, Optional<TagKey<Item>> catalyst,
+                        float activityFloor, List<Amount> overTu, Optional<Float> heat, List<Byproduct> byproducts, float bedWear) {
+            this(fluidInputs, fluidOutputs, minPu, optimalPu, catalyst, activityFloor, overTu, heat, byproducts, bedWear, Optional.empty(), 0);
+        }
+
         public static final Codec<Reaction> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Amount.CODEC.listOf().optionalFieldOf("fluid_inputs", List.of()).forGetter(Reaction::fluidInputs),
                 Amount.CODEC.listOf().optionalFieldOf("fluid_outputs", List.of()).forGetter(Reaction::fluidOutputs),
@@ -334,7 +343,10 @@ public record ThermalProcess(List<Ingredient> inputs,
                 Codec.FLOAT.optionalFieldOf("heat").forGetter(Reaction::heat),
                 Byproduct.CODEC.listOf().optionalFieldOf("byproducts", List.of()).forGetter(Reaction::byproducts),
                 // Activity the bed loses for every batch, whatever the feed: a bed that works wears (a seed, not a cracking catalyst).
-                Codec.FLOAT.optionalFieldOf("bed_wear", 0f).forGetter(Reaction::bedWear)
+                Codec.FLOAT.optionalFieldOf("bed_wear", 0f).forGetter(Reaction::bedWear),
+                // Conditions the vessel supplies (spec axes): a fluid that must stand in a tank and is not used up (the solvent, an acid catalyst), and the least light at the vessel.
+                Amount.CODEC.optionalFieldOf("medium").forGetter(Reaction::medium),
+                Codec.intRange(0, 15).optionalFieldOf("light", 0).forGetter(Reaction::light)
         ).apply(i, Reaction::new));
     }
 

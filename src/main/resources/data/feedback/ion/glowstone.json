@@ -1,0 +1,17 @@
+{
+  "colour": 15781984,
+  "flame_colour": 15781984,
+  "solubility": 0,
+  "weight": 3.0,
+  "melt": 900,
+  "toxicity": 0.3,
+  "glow": 12,
+  "material": "feedback:glowstone",
+  "cation": {
+    "reactivity": 5.5,
+    "oxide": {
+      "stability": -600,
+      "slope": 0.2
+    }
+  }
+}

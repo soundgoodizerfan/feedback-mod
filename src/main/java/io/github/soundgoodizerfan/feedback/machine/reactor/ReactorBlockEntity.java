@@ -406,10 +406,13 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         var id = BuiltInRegistries.FLUID.getKey(stack.getFluid());
         if (io.github.soundgoodizerfan.feedback.process.IonTable.get().isIonic(id))
             return true;
-        for (ThermalProcess p : ThermalProcessTable.get().reactions())
+        for (ThermalProcess p : ThermalProcessTable.get().reactions()) {
             for (ThermalProcess.Amount a : p.reaction().get().fluidInputs())
                 if (a.matches(id))
                     return true;
+            if (p.reaction().get().medium().filter(m -> m.matches(id)).isPresent())
+                return true;
+        }
         return false;
     }
 
@@ -420,6 +423,10 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         for (ThermalProcess.Amount a : r.fluidInputs())
             if (ProcessRun.held(List.of(inputs), a) < a.mb())
                 return false;
+        if (r.medium().isPresent() && ProcessRun.held(List.of(inputs), r.medium().get()) < r.medium().get().mb())
+            return false;
+        if (r.light() > 0 && level.getMaxLocalRawBrightness(worldPosition.above()) < r.light())
+            return false;
         return r.catalyst().isEmpty() || (hasBed() && bed.is(r.catalyst().get()));
     }
 
