@@ -36,7 +36,7 @@ JEI's *Thermal process* card lists every liquid it can split, the band it splits
 
 ### Any salt
 
-Any salt solution or melt splits by the metal's place in the reactivity series. A metal low in the series plates as nuggets on the cathode; a more reactive metal leaves hydrogen at the cathode and lye in the cell instead. The anode gives oxygen, or chlorine from a chloride. Copper-type metals split from LV; the band rises with the metal's reactivity, to MV and then HV. JEI's *Thermal process* card gives each band.
+Any salt solution or melt splits by the metal's place in the reactivity series. A metal low in the series plates as nuggets on the cathode; a more reactive metal leaves hydrogen at the cathode and lye in the cell instead. The anode gives oxygen, or chlorine from a chloride. The band rises with how reactive the metal is: a low-reactivity metal such as copper splits on LV, a more reactive one needs MV, and the most reactive need HV. JEI's *Thermal process* card gives each band.
 
 ### Plated metal
 

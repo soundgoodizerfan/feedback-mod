@@ -43,18 +43,10 @@ Some reactions give off heat, which warms the reactor.
 
 | Reaction | Needs | Makes | Window |
 | --- | --- | --- | --- |
-| **Cracking** | 100 mB heavy oil, a catalyst bed | 60 mB diesel and 30 mB naphtha | 380 to 520 Tu, best 440 |
-| **Steam cracking** | 100 mB naphtha vapor | 40 mB [ethylene](Chemicals.md#ethylene) and 20 mB methane; it absorbs heat | 700 to 850 Tu, best 780 |
-| **Reforming** | 100 mB naphtha vapor, a platinum or palladium ingot bed | 30 mB [xylene](Chemicals.md#polyester-chain) and 20 mB hydrogen | 450 to 520 Tu, best 490 |
-| **Oxidize xylene** | 100 mB xylene, 150 mB air, a cobalt or manganese ingot bed | 80 mB [terephthalic acid](Chemicals.md#polyester-chain); held past 240 Tu, 80 mB carbon dioxide and 40 mB water instead | 180 to 240 Tu, best 210 |
-| **Epoxidize ethylene** | 100 mB ethylene, 50 mB oxygen, a silver ingot bed | 80 mB [ethylene oxide](Chemicals.md#polyester-chain) | 220 to 280 Tu, best 250 |
-| **Hydrate ethylene oxide** | 100 mB ethylene oxide, 100 mB water | 100 mB [ethylene glycol](Chemicals.md#polyester-chain) | 100 to 180 Tu, best 140 |
 | **Polycondensation** | 50 mB terephthalic acid, 50 mB ethylene glycol | 20 mB polyester melt and 30 mB water; held past 300 Tu, 10 mB melt and 10 mB [acetaldehyde](Chemicals.md#polyester-chain) instead | 260 to 300 Tu, best 280 |
 | **Polymerization** | 100 mB ethylene, a catalyst bed, **1 Pu** at least (best from 2 Pu) | 10 mB polyethylene melt, and some heat | 120 to 220 Tu, best 160 |
 | **Soul polymerization** | 100 mB soul oil, a catalyst bed, **1 Pu** at least (best from 2 Pu) | 20 mB soul resin melt | 180 to 300 Tu, best 220 |
 | **Soul retort** | one Soul Sand or Soul Soil in the hopper | 60 mB soul oil, 20 mB wisp gas and a **Husk Sand** | 300 to 600 Tu, best 420 |
-| **Ethanol** | one Sugar in the hopper, 100 mB water | 30 mB [ethanol](Chemicals.md#ethanol-and-acetone) | 15 to 40 Tu, best 32 |
-| **Acetone** | one Wheat in the hopper, 200 mB water | 20 mB [acetone](Chemicals.md#ethanol-and-acetone) and 10 mB ethanol | 25 to 42 Tu, best 35 |
 | **Magma settling** | 1000 mB [Magma Melt](Magma_Drill.md#settling-the-melt) | 500 mB molten iron, 60 mB molten nickel, 20 mB molten cobalt and 300 mB molten slag | 1550 Tu or more, best 1700 |
 | **Tan hide** | one Hide Strip and one oak, spruce, birch or dark oak log in the hopper, 250 mB water | one Leather | 30 to 80 Tu, best 50 |
 | **Bayer (bauxite)** | any bauxite item, 250 mB [lye](Chemicals.md#lye) | 2 [alumina](Guide_Making_Aluminum.md) and 200 mB lye back | 150 to 250 Tu, best 200 |
@@ -67,9 +59,6 @@ Some reactions give off heat, which warms the reactor.
 | **Hydrochloric acid** | 100 mB hydrogen, 100 mB chlorine | 100 mB [hydrochloric acid](Chemicals.md#acids), and some heat | 20 to 200 Tu, best 60 |
 | **Hydrofluoric acid** | one Cryolite Ore, 100 mB [sulfuric acid](Chemicals.md#acids) | 200 mB [hydrofluoric acid](Chemicals.md#fluorine-and-ptfe), and some heat | 100 to 250 Tu, best 150 |
 | **Methane** | one Coal, 200 mB hydrogen, a cracking catalyst bed, **1 Pu** at least (best from 2 Pu) | 100 mB [methane](Chemicals.md#fluorine-and-ptfe), and some heat | 500 to 750 Tu, best 600 |
-| **Chloroform** | 100 mB methane, 300 mB chlorine | 100 mB [chloroform](Chemicals.md#fluorine-and-ptfe) and 300 mB hydrochloric acid, and some heat | 250 to 420 Tu, best 320 |
-| **Chlorodifluoromethane** | 100 mB chloroform, 200 mB hydrofluoric acid, **1 Pu** at least (best from 2 Pu) | 100 mB [chlorodifluoromethane](Chemicals.md#fluorine-and-ptfe) and 200 mB hydrochloric acid, and some heat | 60 to 180 Tu, best 100 |
-| **Tetrafluoroethylene** | 200 mB chlorodifluoromethane | 100 mB [tetrafluoroethylene](Chemicals.md#fluorine-and-ptfe) and 100 mB hydrochloric acid, and some heat | 600 to 850 Tu, best 700 |
 | **PTFE powder** | 100 mB tetrafluoroethylene, 100 mB water, **2 Pu** at least (best from 4 Pu) | 4 **PTFE Powder**, and some heat | 40 to 110 Tu, best 70 |
 | **Hypochlorite** | 100 mB chlorine, 100 mB lye | 100 mB [Hypochlorite Bleach](Chemicals.md#hypochlorite-bleach) | 20 to 60 Tu, best 40 |
 | **Nitrogen separation** | 100 mB air, a molecular sieve bed (charcoal) | 78 mB [nitrogen](Chemicals.md#nitrogen) | 20 to 100 Tu, best 40 |
@@ -89,9 +78,7 @@ Some reactions give off heat, which warms the reactor.
 | **Reduce rhenium oxide** | one Rhenium Oxide, 300 mB hydrogen | one **Rhenium Sponge**, and some heat | 300 to 600 Tu, best 400 |
 | **Ammonia** | 100 mB nitrogen, 300 mB hydrogen, a cast iron ingot bed | 200 mB [ammonia](Chemicals.md#ammonia), and some heat | 400 to 500 Tu, best 450 |
 | **Nitric acid** | 100 mB ammonia, 200 mB oxygen | 100 mB [nitric acid](Chemicals.md#nitric-acid), and some heat | 200 to 320 Tu, best 260 |
-| **Nitrate cellulose** | one Paper, 100 mB nitric acid, 100 mB sulfuric acid | one **Nitrocellulose Dust** and 60 mB sulfuric acid returned | 0 to 40 Tu, best 20 |
 | **Glycerol** | one Sugar in the hopper, 100 mB water, 20 mB [lye](Chemicals.md#lye) | 25 mB [glycerol](Chemicals.md#glycerol-nitroglycerin-and-dynamite) | 15 to 40 Tu, best 32 |
-| **Nitroglycerin** | 100 mB glycerol, 100 mB nitric acid, 100 mB sulfuric acid | 80 mB [nitroglycerin](Chemicals.md#glycerol-nitroglycerin-and-dynamite) and 60 mB sulfuric acid returned; above 35 Tu the batch is lost | -5 to 25 Tu, best 5 |
 | **Dynamite Dust** | one Clay Ball or Charcoal, 50 mB nitroglycerin | 2 **Dynamite Dust** | 0 to 30 Tu, best 15 |
 | **Creeper oil** | one Creeper Charge, 100 mB naphtha | 100 mB [creeper oil](Chemicals.md#creeper-oil) | 30 to 90 Tu, best 60 |
 | **Fertilizer** | 200 mB ammonia, 100 mB sulfuric or hydrochloric acid | 2 [Fertilizer](Fertilizer.md) | 20 to 100 Tu, best 50 |
@@ -109,11 +96,11 @@ Some reactions give off heat, which warms the reactor.
 | **Molten cryolite** | one Cryolite Ore | 144 mB [cryolite bath](Chemicals.md#cryolite-bath) | melts at 1010 Tu |
 | **Molten cryolite dust** | one Cryolite Dust | 72 mB cryolite bath | melts at 1010 Tu |
 
-Ionic reactions are not listed above: dissolving salts, leaching ores in acid, decomposition, roasting, reduction, displacement, esters, oxidation and the rest follow the rules in [Chemistry](Chemistry.md), and JEI shows each pair's card. Fluids poured into a tank that already holds a different ionic fluid react in the tank at once, with no row needed.
+Cracking, steam cracking, reforming, the xylene, ethylene oxide and glycol steps, chlorination, nitration and the fermentations of sugar and wheat are made by the organic rules in [Chemistry](Chemistry.md#organic-rules) and have no row above; JEI shows each with its window. Ionic reactions are not listed above: dissolving salts, leaching ores in acid, decomposition, roasting, reduction, displacement, esters, oxidation and the rest follow the rules in [Chemistry](Chemistry.md), and JEI shows each pair's card. Fluids poured into a tank that already holds a different ionic fluid react in the tank at once, with no row needed.
 
 Porous Aggregate, left by the End stone row, is a very light rock that barely conducts heat. End Stone is also a tungsten ore; its lye leach is in [Ore Processing](Ore_Processing.md#leaching-and-winning).
 
-**Leach rows.** Every ore that bears a metal has a leach row in sulfuric, hydrochloric or nitric acid, and every ore concentrate has one that dissolves its metal into a liquor, with a reagent (sulfuric acid, lye, or brine and hypochlorite) and a window of its own, and a row that precipitates a dissolved metal out with hydrogen or sulfur dioxide. They are laid out ore by ore in [Ore Processing](Ore_Processing.md#leaching-and-winning) and listed in JEI.
+**Leach rows.** Every ore that bears a metal has a leach row in sulfuric, hydrochloric or nitric acid, and every ore concentrate has one that dissolves its metal into a liquor, with a reagent (sulfuric acid, lye, or brine and hypochlorite) and a window of its own, and a row that precipitates a dissolved metal out with hydrogen. They are laid out ore by ore in [Ore Processing](Ore_Processing.md#leaching-and-winning) and listed in JEI.
 
 The cold rows need no catalyst bed. Their temperatures are set by the Cryocooler against the reactor. A toxic gas the output tanks have no room for escapes as a [fume cloud](Hazards.md#fume-clouds). JEI shows every row. Polymerization, soul polymerization and polycondensation make the melts that become [Polymers](Polymer_Materials.md); soul oil and wisp gas are fuels ([Soul Oil](Oil.md#soul-oil), [Fuels](Fuels.md)).
 
