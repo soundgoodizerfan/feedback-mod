@@ -18,7 +18,8 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 /**
  * One food and one salt, in any arrangement, make that food salted (food spec 8): its salt goes to 1 and the
  * salt draws water out of it. A food is whatever {@link Cooking#find} indexes and a salt is any material with
- * the {@code saline} trait, so no item is named.
+ * the {@code saline} trait, so no item is named. A container of a pickling fluid ({@code feedback:pickling}, vinegar) does the same: an acid
+ * on food keeps it as salt does.
  */
 public class FoodSaltingRecipe extends CustomRecipe {
 
@@ -39,12 +40,40 @@ public class FoodSaltingRecipe extends CustomRecipe {
             if (stack.isEmpty())
                 continue;
             seen++;
-            if (Material.find(ClientMaterials.on(level), stack).filter(l -> l.material().traits().contains(Material.Trait.SALINE)).isPresent())
+            if (Material.find(ClientMaterials.on(level), stack).filter(l -> l.material().traits().contains(Material.Trait.SALINE)).isPresent() || pickle(stack))
                 salt++;
             else if (Cooking.find(level, stack).isPresent() && food < 0)
                 food = i;
         }
         return seen == 2 && salt == 1 ? food : -1;
+    }
+
+    /** mB of the pickling fluid one food takes. */
+    public static final int PICKLE_MB = 100;
+
+    /** Whether a stack is a container holding a pickling fluid (the fluid tag {@code feedback:pickling}: vinegar, acetic acid): an acid on food does what salt does to its hazards. */
+    private static boolean pickle(ItemStack stack) {
+        return net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(stack)
+                .filter(f -> f.getAmount() >= PICKLE_MB && f.getFluid().builtInRegistryHolder().is(net.minecraft.tags.TagKey.create(
+                        net.minecraft.core.registries.Registries.FLUID, io.github.soundgoodizerfan.feedback.Feedback.id("pickling")))).isPresent();
+    }
+
+    /** The container comes back with the pickling fluid it spent drawn off. */
+    @Override
+    public net.minecraft.core.NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        var out = super.getRemainingItems(input);
+        for (int i = 0; i < input.size(); i++) {
+            ItemStack stack = input.getItem(i);
+            if (pickle(stack)) {
+                ItemStack left = stack.copyWithCount(1);
+                var handler = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(left);
+                if (handler.isPresent()) {
+                    handler.get().drain(PICKLE_MB, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                    out.set(i, handler.get().getContainer());
+                }
+            }
+        }
+        return out;
     }
 
     @Override

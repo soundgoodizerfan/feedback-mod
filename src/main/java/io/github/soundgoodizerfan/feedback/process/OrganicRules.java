@@ -126,6 +126,7 @@ public final class OrganicRules {
             fermentation(o, out);
         }
         esterification(out);
+        hydrolysis(table, out);
     }
 
     /** Alcohol, aldehyde and aromatic methyl groups climb the ladder: each oxidiser that fits, one row; over-oxidation is the next rung. */
@@ -224,7 +225,7 @@ public final class OrganicRules {
 
     /** A fermentable solid (the item tag {@code feedback:group/fermentable}) in water, in the culture's narrow warm window, makes its fluids. */
     private static void fermentation(Organic o, List<ThermalProcess> out) {
-        if (o.ferments().isEmpty() || o.item().isEmpty() || !inItemGroup(BuiltInRegistries.ITEM.get(o.item().get()), "fermentable"))
+        if (o.ferments().isEmpty() || o.item().isEmpty() || !(inItemGroup(BuiltInRegistries.ITEM.get(o.item().get()), "fermentable") || inItemGroup(BuiltInRegistries.ITEM.get(o.item().get()), "renderable")))
             return;
         Organic.Fermentation f = o.ferments().get();
         out.add(process(List.of(Ingredient.of(BuiltInRegistries.ITEM.get(o.item().get()))), f.min(), f.at(), f.max(), f.tpu(), Float.MAX_VALUE, Float.MAX_VALUE, ItemStack.EMPTY, // by-item-ok: sugar and wheat are vanilla items named by the organic file, not material forms
@@ -248,5 +249,16 @@ public final class OrganicRules {
                 out.add(process(List.of(), 60, 80, 120, 120, Float.MAX_VALUE, 300, ItemStack.EMPTY,
                         reaction(List.of(new Amount(acid, UNIT_MB), new Amount(alcohol, UNIT_MB)), List.of(Amount.ester(YIELD_PERCENT, acid, alcohol), fluid("water", 20)),
                                 Optional.empty(), Optional.empty(), Optional.empty(), List.of(), 2, Optional.of(fluid("sulfuric_acid", 50)), 0)));
+    }
+
+    /** Esterification backwards: an ester with lye gives its alcohol back and the acid's salt (soap, for the fatty acid), water-free; the ester is the pair it was made of. */
+    private static void hydrolysis(OrganicTable table, List<ThermalProcess> out) {
+        for (ResourceLocation acid : members("acid")) {
+            ItemStack salt = table.find(acid).flatMap(Organic::saltItem).flatMap(BuiltInRegistries.ITEM::getOptional).map(ItemStack::new).orElse(ItemStack.EMPTY);
+            for (ResourceLocation alcohol : members("alcohol"))
+                out.add(process(List.of(), 60, 80, 110, 120, Float.MAX_VALUE, 300, salt,
+                        reaction(List.of(Amount.ester(UNIT_MB, acid, alcohol), fluid("lye", 50)), List.of(new Amount(alcohol, YIELD_PERCENT)),
+                                Optional.empty(), Optional.empty(), Optional.empty(), List.of(), 2, Optional.empty(), 0)));
+        }
     }
 }

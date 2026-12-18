@@ -17,7 +17,6 @@
     "feedback:chloride": "feedback:salt"
   },
   "cation": {
-    "reactivity": 11,
     "oxide": {
       "stability": -750,
       "slope": 0.3

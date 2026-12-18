@@ -9,7 +9,6 @@
     "feedback:chloride": "feedback:gold_chloride"
   },
   "cation": {
-    "reactivity": -4,
     "oxide": {
       "stability": 10,
       "slope": 0.1

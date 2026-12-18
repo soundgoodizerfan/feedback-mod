@@ -10,7 +10,6 @@
     "feedback:sulfate": "feedback:copper_sulfate"
   },
   "cation": {
-    "reactivity": -2,
     "oxide": {
       "stability": -295,
       "slope": 0.152

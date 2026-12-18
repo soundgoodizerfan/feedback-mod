@@ -10,10 +10,10 @@
     "heavy_alkaline_earth"
   ],
   "cation": {
-    "reactivity": 10.5,
     "oxide": {
       "stability": -1055,
       "slope": 0.2
-    }
+    },
+    "potential": -2.91
   }
 }

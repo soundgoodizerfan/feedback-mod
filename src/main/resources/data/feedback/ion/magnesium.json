@@ -10,7 +10,6 @@
   ],
   "material": "feedback:magnesium",
   "cation": {
-    "reactivity": 9,
     "oxide": {
       "stability": -1145,
       "slope": 0.217

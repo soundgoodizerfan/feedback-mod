@@ -8,10 +8,10 @@
   "glow": 12,
   "material": "feedback:glowstone",
   "cation": {
-    "reactivity": 5.5,
     "oxide": {
       "stability": -600,
       "slope": 0.2
-    }
+    },
+    "potential": -0.6
   }
 }

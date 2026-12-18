@@ -6,7 +6,6 @@
   "toxicity": 0.3,
   "material": "feedback:aluminium",
   "cation": {
-    "reactivity": 8,
     "oxide": {
       "stability": -1060,
       "slope": 0.209

@@ -37,17 +37,17 @@ public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, floa
                   Optional<ResourceLocation> material, Map<ResourceLocation, ResourceLocation> solidWith, Map<ResourceLocation, ResourceLocation> fluidWith, Optional<Cation> cation, Optional<Anion> anion) {
 
     /**
-     * @param reactivity place in the reactivity series (hydrogen is 0): above it displaces hydrogen from an acid and from water.
+     * @param potential  the electrode potential in volts, for a cation that has none in the material tables (the series is {@link IonSeries}, read from the materials' own volts).
      * @param oxide      the oxide's stability line over temperature (the Ellingham line): {@code stability + slope * Tu}, lower is more stable.
      * @param oxideItem  an existing oxide material to use instead of the generated {@code <id>_oxide}.
      * @param oxideFluid the fluid its oxide is when it is a fluid (hydrogen's is water).
      * @param plates     the material that comes out of a solution of it when it is reduced or electrolysed, if not the ion's {@code material} (iron: pure iron, where the material is the cast alloy).
      * @param residue    the item a piece of its material leaves undissolved when it goes into solution (the carbon of cast iron).
      */
-    public record Cation(float reactivity, Oxide oxide, Optional<ResourceLocation> oxideItem, Optional<ResourceLocation> oxideFluid,
+    public record Cation(Optional<Float> potential, Oxide oxide, Optional<ResourceLocation> oxideItem, Optional<ResourceLocation> oxideFluid,
                          Optional<ResourceLocation> plates, Optional<ResourceLocation> residue) {
         public static final Codec<Cation> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.FLOAT.fieldOf("reactivity").forGetter(Cation::reactivity),
+                Codec.FLOAT.optionalFieldOf("potential").forGetter(Cation::potential),
                 Oxide.CODEC.fieldOf("oxide").forGetter(Cation::oxide),
                 ResourceLocation.CODEC.optionalFieldOf("oxide_item").forGetter(Cation::oxideItem),
                 ResourceLocation.CODEC.optionalFieldOf("oxide_fluid").forGetter(Cation::oxideFluid),

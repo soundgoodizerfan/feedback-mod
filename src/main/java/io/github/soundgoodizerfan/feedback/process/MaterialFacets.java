@@ -54,6 +54,8 @@ public final class MaterialFacets {
     /** The dose rate one ingot's volume of it gives at point blank, in Ru. */
     public static final MaterialFacet<Optional<Ru>> RADIOACTIVITY = some("radioactivity", Units.codec(Ru::new));
     /** How strongly it oxidises, 0 to 10, as an anion's `oxidiser` does: it drives the oxidation ladder (blaze powder, like a chlorate). */
+    /** How acidic an oxide is, 0 to 1 (silica 1): an acidic oxide melts with a basic one into slag ({@link ChemistryRules}); a metal oxide's basicity is read from its cation. */
+    public static final MaterialFacet<Optional<Float>> ACIDITY = floating("acidity", 0f, 1f);
     public static final MaterialFacet<Optional<Float>> OXIDISER = floating("oxidiser", 0f, 10f);
     /** What a piece of it does when added to a process: quench, draft, purify. */
     public static final MaterialFacet<Optional<Material.Additive>> ADDITIVE = some("additive", Material.Additive.CODEC);

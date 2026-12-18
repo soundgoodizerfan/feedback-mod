@@ -13,11 +13,11 @@
     "feedback:fluoride": "feedback:hydrofluoric_acid"
   },
   "cation": {
-    "reactivity": 0,
     "oxide": {
       "stability": -460,
       "slope": 0.089
     },
-    "oxide_fluid": "minecraft:water"
+    "oxide_fluid": "minecraft:water",
+    "potential": 0.0
   }
 }

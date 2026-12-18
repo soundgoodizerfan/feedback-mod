@@ -721,6 +721,8 @@ public class FItems {
      * recipe was never locked, no fire is hot enough yet) rather than a mistake to fix. */
     public static final DeferredItem<Item> GRAPHITE = ITEMS.registerSimpleItem("graphite");
     public static final DeferredItem<Item> SALTPETRE = ITEMS.registerSimpleItem("saltpetre");
+    /** The sodium salt of a fatty acid (hydrolysing a fat with lye, {@code OrganicRules}). */
+    public static final DeferredItem<Item> SOAP = ITEMS.registerSimpleItem("soap");
     public static final DeferredItem<Item> SULFUR = ITEMS.registerSimpleItem("sulfur");
 
     /** A full metal, same shape as copper/iron/gold/tin/zinc -- melt, cast, nothing speculative. */

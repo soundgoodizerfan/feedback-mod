@@ -25,11 +25,12 @@ import net.minecraft.resources.ResourceLocation;
  * @param at          the characteristic temperature of each chain step by name ({@code oxidise}, {@code nitrate}, {@code hydrogenate}, {@code epoxidise}, {@code hydrate}).
  * @param halogenates a halogenation of it.
  * @param cracks      what heat splits it into.
- * @param ferments    what a culture makes of the solid in water.
+ * @param ferments    what a culture makes of the solid in water (or a rendering does of fat).
+ * @param saltItem    the item an acid's salt is when lye hydrolyses its ester (stearic acid: soap).
  */
 public record Organic(ResourceLocation id, Optional<ResourceLocation> item, int sites, Optional<ResourceLocation> oxidisesTo,
                       Optional<ResourceLocation> nitratesTo, Optional<ResourceLocation> epoxidises, Optional<ResourceLocation> hydratesTo,
-                      Map<String, Float> at, Optional<Halogenation> halogenates, List<Crack> cracks, Optional<Fermentation> ferments) {
+                      Map<String, Float> at, Optional<Halogenation> halogenates, List<Crack> cracks, Optional<Fermentation> ferments, Optional<ResourceLocation> saltItem) {
 
     /** A yeast or a culture turns the solid in water to fluids, in a narrow warm window. */
     public record Fermentation(int waterMb, List<ThermalProcess.Amount> out, float min, float at, float max, float tpu) {
@@ -88,6 +89,7 @@ public record Organic(ResourceLocation id, Optional<ResourceLocation> item, int 
             Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("at", Map.of()).forGetter(Organic::at),
             Halogenation.CODEC.optionalFieldOf("halogenates").forGetter(Organic::halogenates),
             Crack.CODEC.listOf().optionalFieldOf("cracks", List.of()).forGetter(Organic::cracks),
-            Fermentation.CODEC.optionalFieldOf("ferments").forGetter(Organic::ferments)
+            Fermentation.CODEC.optionalFieldOf("ferments").forGetter(Organic::ferments),
+            ResourceLocation.CODEC.optionalFieldOf("salt_item").forGetter(Organic::saltItem)
     ).apply(i, Organic::new));
 }
