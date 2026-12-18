@@ -1,0 +1,13 @@
+{
+  "halogenates": {
+    "with": "feedback:hydrofluoric_acid",
+    "to": "feedback:chlorodifluoromethane",
+    "gives": "feedback:hydrochloric_acid",
+    "steps": 2,
+    "min": 60,
+    "at": 100,
+    "max": 180,
+    "heat": 6,
+    "pu": 1
+  }
+}

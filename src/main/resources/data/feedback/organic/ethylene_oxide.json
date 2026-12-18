@@ -1,0 +1,6 @@
+{
+  "hydrates_to": "feedback:ethylene_glycol",
+  "at": {
+    "hydrate": 140
+  }
+}

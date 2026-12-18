@@ -337,6 +337,8 @@ public class FClientSetup {
         event.registerFluidType(waterTinted(0xFFE0ECEE), FFluidTypes.type("ethylene_glycol").get());
         event.registerFluidType(waterTinted(0xFFDDE6E8), FFluidTypes.type("polyester_melt").get());
         event.registerFluidType(waterTinted(0x44F0E8D0), FFluidTypes.type("acetaldehyde").get());
+        event.registerFluidType(waterTinted(0xFFE8E4D4), FFluidTypes.type("acetic_acid").get());
+        event.registerFluidType(waterTinted(0xFFE6DFC8), FFluidTypes.type("ester").get());
         event.registerFluidType(waterTinted(0x8869E0E0), FFluidTypes.type("wisp_gas").get());
         event.registerFluidType(waterTinted(0x33DDEEFF), FFluidTypes.type("air").get());
         event.registerFluidType(waterTinted(0x44AADDFF), FFluidTypes.type("oxygen").get());

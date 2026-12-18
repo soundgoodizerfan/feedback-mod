@@ -297,6 +297,7 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
     public void tickServer() {
         if (level == null)
             return;
+        boilDownIons();
 
         long away = offline.take(level);
         if (away > 0L) {

@@ -1,0 +1,13 @@
+{
+  "halogenates": {
+    "with": "feedback:chlorine",
+    "to": "feedback:chloroform",
+    "gives": "feedback:hydrochloric_acid",
+    "steps": 3,
+    "min": 250,
+    "at": 320,
+    "max": 420,
+    "heat": 10,
+    "light": 0
+  }
+}

@@ -255,13 +255,22 @@ public record ThermalProcess(List<Ingredient> inputs,
      * A fluid quantity in a row: a fluid id (or, written {@code "#ns:path"} in a row, a fluid tag) and millibuckets. A tag input takes any
      * fluid in the tag, so a chemistry that is the same for every strong acid names {@code feedback:strong_acid} and not one acid.
      */
-    public record Amount(ResourceLocation fluid, int mb, boolean tag, IonLedger ions) {
+    public record Amount(ResourceLocation fluid, int mb, boolean tag, IonLedger ions, String ester) {
         public Amount(ResourceLocation fluid, int mb) {
-            this(fluid, mb, false, IonLedger.EMPTY);
+            this(fluid, mb, false, IonLedger.EMPTY, "");
         }
 
         public Amount(ResourceLocation fluid, int mb, boolean tag) {
-            this(fluid, mb, tag, IonLedger.EMPTY);
+            this(fluid, mb, tag, IonLedger.EMPTY, "");
+        }
+
+        public Amount(ResourceLocation fluid, int mb, boolean tag, IonLedger ions) {
+            this(fluid, mb, tag, ions, "");
+        }
+
+        /** The ester of an acid and an alcohol: {@code feedback:ester} carrying the pair, named from both. */
+        public static Amount ester(int mb, ResourceLocation acid, ResourceLocation alcohol) {
+            return new Amount(ResourceLocation.fromNamespaceAndPath("feedback", "ester"), mb, false, IonLedger.EMPTY, acid + "|" + alcohol);
         }
 
         /** A made solution: {@code mb} of {@code feedback:solution} whose ledger is per {@link IonMixing#PER_MB} mB. */
@@ -272,15 +281,18 @@ public record ThermalProcess(List<Ingredient> inputs,
         public static final Codec<Amount> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("fluid").forGetter(a -> a.tag ? "#" + a.fluid : a.fluid.toString()),
                 Codec.intRange(1, Integer.MAX_VALUE).fieldOf("mb").forGetter(Amount::mb),
-                IonLedger.CODEC.optionalFieldOf("ions", IonLedger.EMPTY).forGetter(Amount::ions)
-        ).apply(i, (name, mb, ions) -> name.startsWith("#") ? new Amount(ResourceLocation.parse(name.substring(1)), mb, true, ions)
-                : new Amount(ResourceLocation.parse(name), mb, false, ions)));
+                IonLedger.CODEC.optionalFieldOf("ions", IonLedger.EMPTY).forGetter(Amount::ions),
+                Codec.STRING.optionalFieldOf("ester", "").forGetter(Amount::ester)
+        ).apply(i, (name, mb, ions, ester) -> name.startsWith("#") ? new Amount(ResourceLocation.parse(name.substring(1)), mb, true, ions, ester)
+                : new Amount(ResourceLocation.parse(name), mb, false, ions, ester)));
 
         /** The stack this amount makes: a solution carries its ledger. */
         public FluidStack stack() {
             FluidStack out = new FluidStack(net.minecraft.core.registries.BuiltInRegistries.FLUID.get(fluid), mb);
             if (!ions.isEmpty())
                 out.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.SOLUTION.get(), ions);
+            if (!ester.isEmpty())
+                out.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.ESTER.get(), ester);
             return out;
         }
 

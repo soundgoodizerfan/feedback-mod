@@ -341,6 +341,7 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
     public void tickServer() {
         if (level == null)
             return;
+        boilDownIons();
 
         if (++sinceInsulationCheck >= INSULATION_RECHECK_INTERVAL) {
             sinceInsulationCheck = 0;

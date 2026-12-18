@@ -1,0 +1,6 @@
+{
+  "epoxidises_to": "feedback:ethylene_oxide",
+  "at": {
+    "epoxidise": 250
+  }
+}

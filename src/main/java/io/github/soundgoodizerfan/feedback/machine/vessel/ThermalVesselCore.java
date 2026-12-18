@@ -98,6 +98,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
 
     protected ThermalVesselCore(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+        tank.setBlender(this::blendIons);
     }
 
     // --- what a subclass says -------------------------------------------------------------------
@@ -365,6 +366,49 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
     }
 
     // --- the tank -------------------------------------------------------------------------------
+
+    /**
+     * A solution (or stock acid, base, brine) poured onto a different one is summed into one: the ledgers add, the ion grid settles,
+     * the liquid left stays in the tank, a gas goes up as a fume and a solid falls out above the vessel. Not for a vessel holding a melt.
+     */
+    private int blendIons(io.github.soundgoodizerfan.feedback.core.thermal.HeatedTank into, FluidStack incoming, boolean execute) {
+        var table = io.github.soundgoodizerfan.feedback.process.IonTable.get();
+        FluidStack held = into.getFluid();
+        if (level == null || alloy.amount() > 0 || !table.isIonic(net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(held.getFluid()))
+                || !table.isIonic(net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(incoming.getFluid())))
+            return -1;
+        int take = Math.min(incoming.getAmount(), into.getCapacity() - held.getAmount());
+        if (take <= 0 || !execute)
+            return Math.max(take, 0);
+        float tu = io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.merge(into.temperature().value(), held.getAmount(),
+                io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.of(incoming).value(), take);
+        settleIons(java.util.List.of(held.copy(), io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.bare(incoming).copyWithAmount(take)), tu, true);
+        return take;
+    }
+
+    /** Once a second a hot solution boils down: water leaves as steam, what no longer stays dissolved crystallises out above the vessel. */
+    protected void boilDownIons() {
+        if (level == null || level.isClientSide || level.getGameTime() % 20 != 0 || alloy.amount() > 0 || tank.isEmpty()
+                || temperature < io.github.soundgoodizerfan.feedback.process.IonGrid.BOIL_TU
+                || !net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(tank.getFluid().getFluid()).equals(io.github.soundgoodizerfan.feedback.process.IonMixing.SOLUTION))
+            return;
+        settleIons(java.util.List.of(tank.getFluid().copy()), tank.temperature().value(), false);
+    }
+
+    private void settleIons(java.util.List<FluidStack> held, float tu, boolean always) {
+        var plan = always ? io.github.soundgoodizerfan.feedback.process.IonMixing.merge(held, tu)
+                : io.github.soundgoodizerfan.feedback.process.IonMixing.mix(held, tu);
+        if (plan.isEmpty())
+            return;
+        java.util.List<FluidStack> fluids = new ArrayList<>(plan.get().fluids());
+        // The liquid left is the last one the plan lists; every other fluid is a gas or a spill that goes up.
+        FluidStack liquid = fluids.isEmpty() ? FluidStack.EMPTY : fluids.remove(fluids.size() - 1);
+        tank.replace(liquid, tu);
+        for (FluidStack lost : fluids)
+            io.github.soundgoodizerfan.feedback.core.hazard.FumeCloud.vent(level, net.minecraft.world.phys.Vec3.atCenterOf(worldPosition), lost);
+        for (net.minecraft.world.item.ItemStack solid : plan.get().items())
+            net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(), solid);
+    }
 
     @Override
     public FluidTank getTank() {

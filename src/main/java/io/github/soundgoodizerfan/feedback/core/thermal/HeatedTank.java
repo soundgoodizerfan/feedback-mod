@@ -26,6 +26,25 @@ public class HeatedTank extends FluidTank {
     /** Game time this tank was saved at, until the first {@link #relax} after a load spends it (-1 for none). */
     private long savedAt = -1L;
     private final Runnable onChange;
+    /** What takes a fluid that is not the one held (two solutions that become one); absent for a tank that refuses it. */
+    private Blender blender;
+
+    /** Takes {@code incoming} into a tank holding a different fluid: the mB taken, or -1 when this does not blend it. */
+    @FunctionalInterface
+    public interface Blender {
+        int blend(HeatedTank tank, FluidStack incoming, boolean execute);
+    }
+
+    public void setBlender(Blender blender) {
+        this.blender = blender;
+    }
+
+    /** Replaces what is held with a blended result at {@code tu}, as a mix of ions settles into one liquid. */
+    public void replace(FluidStack stack, float tu) {
+        fluid = FluidHeat.bare(stack);
+        temperature = tu;
+        onContentsChanged();
+    }
 
     public HeatedTank(int capacity, Predicate<FluidStack> validator, Runnable onChange) {
         super(capacity, validator);
@@ -101,6 +120,11 @@ public class HeatedTank extends FluidTank {
                 onContentsChanged();
             }
             return filled;
+        }
+        if (blender != null && !FluidStack.isSameFluidSameComponents(ungraded(fluid), ungraded(bare))) {
+            int blended = blender.blend(this, resource, action.execute());
+            if (blended >= 0)
+                return blended;
         }
         // Grades merge by mass (spec 2.4), so two crudes differing only in grade are the same fluid here.
         if (!FluidStack.isSameFluidSameComponents(ungraded(fluid), ungraded(bare)))

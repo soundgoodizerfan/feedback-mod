@@ -41,13 +41,18 @@ public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, floa
      * @param oxide      the oxide's stability line over temperature (the Ellingham line): {@code stability + slope * Tu}, lower is more stable.
      * @param oxideItem  an existing oxide material to use instead of the generated {@code <id>_oxide}.
      * @param oxideFluid the fluid its oxide is when it is a fluid (hydrogen's is water).
+     * @param plates     the material that comes out of a solution of it when it is reduced or electrolysed, if not the ion's {@code material} (iron: pure iron, where the material is the cast alloy).
+     * @param residue    the item a piece of its material leaves undissolved when it goes into solution (the carbon of cast iron).
      */
-    public record Cation(float reactivity, Oxide oxide, Optional<ResourceLocation> oxideItem, Optional<ResourceLocation> oxideFluid) {
+    public record Cation(float reactivity, Oxide oxide, Optional<ResourceLocation> oxideItem, Optional<ResourceLocation> oxideFluid,
+                         Optional<ResourceLocation> plates, Optional<ResourceLocation> residue) {
         public static final Codec<Cation> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.FLOAT.fieldOf("reactivity").forGetter(Cation::reactivity),
                 Oxide.CODEC.fieldOf("oxide").forGetter(Cation::oxide),
                 ResourceLocation.CODEC.optionalFieldOf("oxide_item").forGetter(Cation::oxideItem),
-                ResourceLocation.CODEC.optionalFieldOf("oxide_fluid").forGetter(Cation::oxideFluid)).apply(i, Cation::new));
+                ResourceLocation.CODEC.optionalFieldOf("oxide_fluid").forGetter(Cation::oxideFluid),
+                ResourceLocation.CODEC.optionalFieldOf("plates").forGetter(Cation::plates),
+                ResourceLocation.CODEC.optionalFieldOf("residue").forGetter(Cation::residue)).apply(i, Cation::new));
     }
 
     /** The line of an oxide's stability against temperature; a reducer wins wherever its own line is lower than the metal's. */

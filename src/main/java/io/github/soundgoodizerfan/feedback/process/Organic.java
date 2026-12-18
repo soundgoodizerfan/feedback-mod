@@ -1,0 +1,78 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.process;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * What one organic material can become, from {@code data/<namespace>/organic/<id>.json} (the id is the fluid's, or for a solid the name of the
+ * material). The file holds only the links of the chain (this alcohol oxidises to that aldehyde); {@link OrganicRules} reads the group tags of
+ * the fluid ({@code feedback:group/alcohol} and the rest) to decide which rule applies, and makes the rows.
+ *
+ * @param item        the solid form when the material is an item (paper for cellulose), absent for a fluid.
+ * @param sites       how many hydroxyl, ring or other sites a nitration or an oxidation has to work on: more sites, a stronger nitro product.
+ * @param oxidisesTo  the next rung of the oxidation ladder (alcohol to aldehyde to acid; the top rung burns to carbon dioxide and water).
+ * @param nitratesTo  what nitric acid in sulfuric acid makes of it (a fluid, or an item when this is a solid).
+ * @param epoxidises  the epoxide an alkene makes with oxygen.
+ * @param hydratesTo  what an epoxide makes with water.
+ * @param at          the characteristic temperature of each chain step by name ({@code oxidise}, {@code nitrate}, {@code hydrogenate}, {@code epoxidise}, {@code hydrate}).
+ * @param halogenates a halogenation of it.
+ * @param cracks      what heat splits it into.
+ */
+public record Organic(ResourceLocation id, Optional<ResourceLocation> item, int sites, Optional<ResourceLocation> oxidisesTo,
+                      Optional<ResourceLocation> nitratesTo, Optional<ResourceLocation> epoxidises, Optional<ResourceLocation> hydratesTo,
+                      Map<String, Float> at, Optional<Halogenation> halogenates, List<Crack> cracks) {
+
+    /** {@code steps} of the halogen replace {@code steps} hydrogens: the organic gives {@code to}, and the halogen's acid comes off. */
+    public record Halogenation(ResourceLocation with, ResourceLocation to, ResourceLocation gives, int steps, float min, float at, float max,
+                               float heat, int light, int pu) {
+        public static final Codec<Halogenation> CODEC = RecordCodecBuilder.create(i -> i.group(
+                ResourceLocation.CODEC.fieldOf("with").forGetter(Halogenation::with),
+                ResourceLocation.CODEC.fieldOf("to").forGetter(Halogenation::to),
+                ResourceLocation.CODEC.fieldOf("gives").forGetter(Halogenation::gives),
+                Codec.intRange(1, 8).fieldOf("steps").forGetter(Halogenation::steps),
+                Codec.FLOAT.fieldOf("min").forGetter(Halogenation::min),
+                Codec.FLOAT.fieldOf("at").forGetter(Halogenation::at),
+                Codec.FLOAT.fieldOf("max").forGetter(Halogenation::max),
+                Codec.FLOAT.optionalFieldOf("heat", 0f).forGetter(Halogenation::heat),
+                Codec.intRange(0, 15).optionalFieldOf("light", 0).forGetter(Halogenation::light),
+                Codec.intRange(0, 8).optionalFieldOf("pu", 0).forGetter(Halogenation::pu)
+        ).apply(i, Halogenation::new));
+    }
+
+    /** One way heat splits it: {@code inMb} of the material makes {@code out}. */
+    public record Crack(int inMb, List<ThermalProcess.Amount> out, float min, float at, float max, Optional<ResourceLocation> catalyst, float heat,
+                        float spoil, boolean fouls) {
+        public static final Codec<Crack> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.intRange(1, 10000).fieldOf("in_mb").forGetter(Crack::inMb),
+                ThermalProcess.Amount.CODEC.listOf().fieldOf("out").forGetter(Crack::out),
+                Codec.FLOAT.fieldOf("min").forGetter(Crack::min),
+                Codec.FLOAT.fieldOf("at").forGetter(Crack::at),
+                Codec.FLOAT.fieldOf("max").forGetter(Crack::max),
+                ResourceLocation.CODEC.optionalFieldOf("catalyst").forGetter(Crack::catalyst),
+                Codec.FLOAT.optionalFieldOf("heat", 0f).forGetter(Crack::heat),
+                Codec.FLOAT.optionalFieldOf("spoil", Float.MAX_VALUE).forGetter(Crack::spoil),
+                Codec.BOOL.optionalFieldOf("fouls", false).forGetter(Crack::fouls)
+        ).apply(i, Crack::new));
+    }
+
+    public static final Codec<Organic> CODEC = RecordCodecBuilder.create(i -> i.group(
+            ResourceLocation.CODEC.fieldOf("id").forGetter(Organic::id),
+            ResourceLocation.CODEC.optionalFieldOf("item").forGetter(Organic::item),
+            Codec.intRange(0, 16).optionalFieldOf("sites", 1).forGetter(Organic::sites),
+            ResourceLocation.CODEC.optionalFieldOf("oxidises_to").forGetter(Organic::oxidisesTo),
+            ResourceLocation.CODEC.optionalFieldOf("nitrates_to").forGetter(Organic::nitratesTo),
+            ResourceLocation.CODEC.optionalFieldOf("epoxidises_to").forGetter(Organic::epoxidises),
+            ResourceLocation.CODEC.optionalFieldOf("hydrates_to").forGetter(Organic::hydratesTo),
+            Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("at", Map.of()).forGetter(Organic::at),
+            Halogenation.CODEC.optionalFieldOf("halogenates").forGetter(Organic::halogenates),
+            Crack.CODEC.listOf().optionalFieldOf("cracks", List.of()).forGetter(Organic::cracks)
+    ).apply(i, Organic::new));
+}

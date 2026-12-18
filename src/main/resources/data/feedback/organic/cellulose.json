@@ -1,0 +1,8 @@
+{
+  "item": "minecraft:paper",
+  "sites": 3,
+  "nitrates_to": "feedback:nitrocellulose_dust",
+  "at": {
+    "nitrate": 20
+  }
+}

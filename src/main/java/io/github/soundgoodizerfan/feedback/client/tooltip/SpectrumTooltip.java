@@ -39,6 +39,7 @@ public final class SpectrumTooltip {
         if (!Readout.instrumented(Quantity.COMPOSITION) || Minecraft.getInstance().level == null)
             return;
         var materials = ClientMaterials.on(Minecraft.getInstance().level);
+        dissolved(event);
         Material.find(materials, event.getItemStack()).ifPresent(found -> {
             Material m = found.material();
             List<Component> lines = new ArrayList<>();
@@ -60,6 +61,28 @@ public final class SpectrumTooltip {
                 // Thaumaturge's API changed shape: the spectrometer reads makeup only.
             }
         }
+    }
+
+    /** A container of a solution: which ions are in it and their shares of everything dissolved, to the spectrometer's resolution. */
+    private static void dissolved(ItemTooltipEvent event) {
+        net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(event.getItemStack()).ifPresent(fluid -> {
+            var ledger = fluid.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.SOLUTION.get());
+            if (ledger == null || ledger.isEmpty())
+                return;
+            float total = 0f;
+            for (int v : ledger.ions().values())
+                total += v;
+            Component out = Component.empty();
+            boolean first = true;
+            for (var e : ledger.ions().entrySet()) {
+                if (!first)
+                    out = out.copy().append(", ");
+                first = false;
+                out = out.copy().append(Component.translatable("ion." + e.getKey().getNamespace() + "." + e.getKey().getPath()))
+                        .append(" " + Readout.figure(Quantity.COMPOSITION, 100f * e.getValue() / total) + "%");
+            }
+            event.getToolTip().add(Readout.reading(Quantity.COMPOSITION, "feedback.readout.dissolved", out).copy().withStyle(ChatFormatting.GRAY));
+        });
     }
 
     /** {@code Copper 90%, Tin 10%}: shares of the whole, in the material's own names, to the instrument's resolution. */

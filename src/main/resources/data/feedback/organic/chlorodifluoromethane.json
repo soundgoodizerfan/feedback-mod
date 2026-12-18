@@ -1,0 +1,22 @@
+{
+  "cracks": [
+    {
+      "in_mb": 200,
+      "out": [
+        {
+          "fluid": "feedback:tetrafluoroethylene",
+          "mb": 100
+        },
+        {
+          "fluid": "feedback:hydrochloric_acid",
+          "mb": 100
+        }
+      ],
+      "min": 600,
+      "at": 700,
+      "max": 850,
+      "heat": 12,
+      "spoil": 1000
+    }
+  ]
+}
