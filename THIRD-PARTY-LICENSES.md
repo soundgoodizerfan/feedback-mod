@@ -913,7 +913,7 @@ Not from any source above. Rights: the project's, released under CC0 1.0.
 - Item icons drawn in pxl (`art/simple_items.px.js`): `item/{library_rack,physics_wand,arc_welder}.png`.
 - Instrument icons drawn in pxl (`art/instruments_t2.px.js`): `item/{manometer,bourdon_standard,multimeter,photomultiplier,leaf_detector}.png`.
 - Instrument icons drawn in pxl (`art/instruments_t3.px.js`): `item/{scintillation_counter,analytical_balance,indenter,flyball_tachometer,strobe_tachometer,torque_arm}.png`.
-- Item icons drawn in pxl (`art/batch4_items.px.js`): `item/{spirit_gauge,colour_screen}.png`; (`art/hoop_form.px.js`): `item/form/hoop.png`.
+- Item icons drawn in pxl (`art/batch4_items.px.js`): `item/{vis_coil,spirit_gauge,colour_screen}.png`; (`art/hoop_form.px.js`): `item/form/hoop.png`.
 - Armour layers: `models/armor/modular_layer_1.png`, `models/armor/modular_layer_2.png`.
 - `entity/feedbacker_skin.png` is a supplied Minecraft skin; see Skins below.
 
