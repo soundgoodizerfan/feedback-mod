@@ -23,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
  * @param weight     density it adds to a salt (a salt's is the mean of its two ions').
  * @param melt       melting point it adds to a salt, Tu (the mean again).
  * @param toxicity   toxicity it adds to a salt (the greater of the two).
+ * @param glow       light level (0 to 15) a salt of it gives as a phosphor; 0 for none (glowstone with sulfide, like zinc sulfide).
  * @param ionic      false for an element that has an oxide line but forms no salts here (carbon, a reducer only).
  * @param tags       cation tags an anion's {@code drops_out_with} may name (an override of the score; tags, never ids).
  * @param material   the element it is the ion of (the metal), if any.
@@ -32,7 +33,7 @@ import net.minecraft.resources.ResourceLocation;
  * @param cation     the figures only a cation has.
  * @param anion      the figures only an anion has.
  */
-public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, float solubility, float weight, float melt, float toxicity, boolean ionic, List<String> tags,
+public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, float solubility, float weight, float melt, float toxicity, boolean ionic, int glow, List<String> tags,
                   Optional<ResourceLocation> material, Map<ResourceLocation, ResourceLocation> solidWith, Map<ResourceLocation, ResourceLocation> fluidWith, Optional<Cation> cation, Optional<Anion> anion) {
 
     /**
@@ -74,14 +75,17 @@ public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, floa
      * @param acidStrength  how readily its hydrogen salt gives up the hydrogen: a strong acid displaces a weaker one from its salt, and below
      *                      {@link IonGrid#WEAK_LINE} the hydrogen salt does not stay dissolved at all (water, carbonic acid).
      * @param dropsOutWith  cation tags it falls out of solution with whatever the score says.
+     * @param element       the fluid it leaves at the anode of an electrolysis (chloride gives chlorine); oxygen when absent (water gives it up instead).
      */
-    public record Anion(Optional<Float> decomposesAt, List<Gas> decomposesTo, float oxidiser, float acidStrength, List<String> dropsOutWith) {
+    public record Anion(Optional<Float> decomposesAt, List<Gas> decomposesTo, float oxidiser, float acidStrength, List<String> dropsOutWith,
+                       Optional<ResourceLocation> element) {
         public static final Codec<Anion> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.FLOAT.optionalFieldOf("decomposes_at").forGetter(Anion::decomposesAt),
                 Gas.CODEC.listOf().optionalFieldOf("decomposes_to", List.of()).forGetter(Anion::decomposesTo),
                 Codec.FLOAT.optionalFieldOf("oxidiser", 0f).forGetter(Anion::oxidiser),
                 Codec.FLOAT.fieldOf("acid_strength").forGetter(Anion::acidStrength),
-                Codec.STRING.listOf().optionalFieldOf("drops_out_with", List.of()).forGetter(Anion::dropsOutWith)).apply(i, Anion::new));
+                Codec.STRING.listOf().optionalFieldOf("drops_out_with", List.of()).forGetter(Anion::dropsOutWith),
+                ResourceLocation.CODEC.optionalFieldOf("element").forGetter(Anion::element)).apply(i, Anion::new));
     }
 
     public static final Codec<Ion> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -93,6 +97,7 @@ public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, floa
             Codec.FLOAT.optionalFieldOf("melt", 800f).forGetter(Ion::melt),
             Codec.FLOAT.optionalFieldOf("toxicity", 0.5f).forGetter(Ion::toxicity),
             Codec.BOOL.optionalFieldOf("ionic", true).forGetter(Ion::ionic),
+            Codec.intRange(0, 15).optionalFieldOf("glow", 0).forGetter(Ion::glow),
             Codec.STRING.listOf().optionalFieldOf("tags", List.of()).forGetter(Ion::tags),
             ResourceLocation.CODEC.optionalFieldOf("material").forGetter(Ion::material),
             Codec.unboundedMap(ResourceLocation.CODEC, ResourceLocation.CODEC).optionalFieldOf("solid_with", Map.of()).forGetter(Ion::solidWith),

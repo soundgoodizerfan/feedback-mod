@@ -8,6 +8,7 @@
     "acid_strength": 9,
     "drops_out_with": [
       "soft_metal"
-    ]
+    ],
+    "element": "feedback:chlorine"
   }
 }

@@ -60,6 +60,8 @@ public final class ChemistryRules {
         leaching(table, materials, authored, out);
         decomposing(table, materials, out);
         redox(table, materials, out);
+        displacing(table, materials, out);
+        solutionRedox(table, materials, out);
         return out;
     }
 
@@ -214,5 +216,146 @@ public final class ChemistryRules {
                 out.add(row(inputs, from, from + 100f, to, 300, new ItemStack(ingot), reaction(fluidsIn, fluidsOut, 4f)));
             }
         }
+    }
+
+    /** Hydrogen's reactivity is 0; a metal at or above this displaces it from water as well as from an acid (sodium). */
+    public static final float WATER_LINE = 10f;
+    /** mB of solution a piece of metal makes in an acid. */
+    public static final int DISPLACE_MB = 250;
+    public static final int HYDROGEN_MB = 100;
+    /** mB of a metal's solution that gives one nugget when a reducer takes the metal out of it. */
+    public static final int PLATE_MB = 144;
+    /**
+     * Reactivity above which a metal stays in water and the cathode gives hydrogen instead (aluminium, magnesium, the alkalis). Below it the water's
+     * overvoltage lets the metal plate out, which is why zinc, iron, nickel and cobalt can be electrowon from sulfate at all.
+     */
+    public static final float PLATING_LINE = 7f;
+
+    private static Optional<Item> piece(Map<ResourceLocation, Material> materials, ResourceLocation material, String form) {
+        Material m = materials.get(material);
+        return m == null ? Optional.empty() : Optional.ofNullable(m.items(material).get(form));
+    }
+
+    private static ThermalProcess.Amount hydrogen(int mb) {
+        return new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "hydrogen"), mb);
+    }
+
+    /** A metal above hydrogen in the series displaces it: from a strong acid (giving its salt), and, well above, from water (giving its hydroxide). */
+    private static void displacing(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> out) {
+        var h = table.cations().stream().filter(IonGrid::isHydrogen).findFirst();
+        if (h.isEmpty())
+            return;
+        for (Ion metal : table.cations()) {
+            if (metal.material().isEmpty() || IonGrid.isHydrogen(metal) || metal.cation().get().reactivity() <= 0f)
+                continue;
+            for (String form : List.of("nugget", "swarf", "dust", "ingot")) {
+                var item = piece(materials, metal.material().get(), form);
+                if (item.isEmpty())
+                    continue;
+                Ingredient in = new MaterialIngredient(Optional.of(form), Optional.empty(), Optional.empty(), Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY,
+                        metal.material(), List.of()).toVanilla();
+                if (metal.cation().get().reactivity() >= WATER_LINE) {
+                    for (Ion hydroxide : table.anions())
+                        if (hydroxide.name().equals("hydroxide") && IonGrid.dissolves(metal, hydroxide))
+                            out.add(row(List.of(in), 0, 20, 100, 100, ItemStack.EMPTY,
+                                    reaction(List.of(new ThermalProcess.Amount(ResourceLocation.withDefaultNamespace("water"), DISPLACE_MB)),
+                                            List.of(made(table, new IonTable.Pair(metal, hydroxide), DISPLACE_MB), hydrogen(HYDROGEN_MB)), 6f)));
+                    continue;
+                }
+                for (Ion acid : table.anions()) {
+                    var stock = table.fluidOf(h.get(), acid);
+                    if (acid.anion().get().acidStrength() < STRONG_ACID || stock.isEmpty() || !IonGrid.dissolves(metal, acid))
+                        continue;
+                    out.add(row(List.of(in), 40, 70, 110, 200, ItemStack.EMPTY,
+                            reaction(List.of(new ThermalProcess.Amount(stock.get(), ACID_MB)),
+                                    List.of(made(table, new IonTable.Pair(metal, acid), DISPLACE_MB), hydrogen(HYDROGEN_MB)), 3f)));
+                }
+            }
+        }
+    }
+
+    /**
+     * A metal taken out of its solution: hydrogen does it for a metal below hydrogen (copper, silver, gold), and a more reactive metal does it for any
+     * (zinc dust in copper sulfate, cementation); the reducer goes into solution in its place. The metal comes out as a nugget.
+     */
+    private static void solutionRedox(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> out) {
+        var h = table.cations().stream().filter(IonGrid::isHydrogen).findFirst();
+        if (h.isEmpty())
+            return;
+        for (Ion metal : table.cations()) {
+            if (metal.material().isEmpty() || IonGrid.isHydrogen(metal))
+                continue;
+            var nugget = piece(materials, metal.material().get(), "nugget");
+            if (nugget.isEmpty())
+                continue;
+            for (Ion anion : table.anions()) {
+                var feed = table.fluidOf(metal, anion);
+                if (feed.isEmpty() || !IonGrid.dissolves(metal, anion))
+                    continue;
+                ThermalProcess.Amount in = new ThermalProcess.Amount(feed.get(), PLATE_MB);
+                if (metal.cation().get().reactivity() < 0f) {
+                    var acid = table.fluidOf(h.get(), anion);
+                    out.add(row(List.of(), 20, 60, 100, 200, new ItemStack(nugget.get()),
+                            reaction(List.of(in, hydrogen(200)), acid.map(a -> List.of(new ThermalProcess.Amount(a, PLATE_MB))).orElse(List.of()), 2f)));
+                }
+                for (Ion reducer : table.cations()) {
+                    if (reducer == metal || reducer.material().isEmpty() || IonGrid.isHydrogen(reducer)
+                            || reducer.cation().get().reactivity() <= metal.cation().get().reactivity() || reducer.cation().get().reactivity() >= WATER_LINE
+                            || !IonGrid.dissolves(reducer, anion) || piece(materials, reducer.material().get(), "dust").isEmpty())
+                        continue;
+                    out.add(row(List.of(dust(reducer.material().get())), 20, 60, 100, 200, new ItemStack(nugget.get()),
+                            reaction(List.of(in), List.of(made(table, new IonTable.Pair(reducer, anion), PLATE_MB)), 2f)));
+                }
+            }
+        }
+    }
+
+    /**
+     * Current through a stock pair's solution (reuses {@link Electrolysis}): at the anode the anion's element (oxygen from water when it has none);
+     * at the cathode the metal plates out as nuggets below {@link #PLATING_LINE}, and above it hydrogen comes off and the hydroxide stays. A melt of a
+     * salt above the line gives the metal instead, hot enough to melt the salt. A fluid an authored row already splits is left to it.
+     */
+    public static List<ThermalProcess> electrolysis(List<Electrolysis> authored) {
+        IonTable table = IonTable.get();
+        List<ThermalProcess> out = new ArrayList<>();
+        Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
+        for (IonTable.Pair p : table.pairs()) {
+            var fluid = table.fluidOf(p.cation(), p.anion());
+            if (fluid.isEmpty() || IonGrid.isHydrogen(p.cation()) || p.cation().material().isEmpty())
+                continue;
+            net.minecraft.world.level.material.Fluid feed = BuiltInRegistries.FLUID.get(fluid.get());
+            if (authored.stream().anyMatch(e -> e.splits(new net.neoforged.neoforge.fluids.FluidStack(feed, 1))))
+                continue;
+            ResourceLocation anode = p.anion().anion().get().element().orElse(ResourceLocation.fromNamespaceAndPath("feedback", "oxygen"));
+            var anodeProduct = new Electrolysis.Product(anode, 1, Electrolysis.Electrode.ANODE);
+            var nugget = piece(materials, p.cation().material().get(), "nugget");
+            float reactivity = p.cation().cation().get().reactivity();
+            var ingredient = net.neoforged.neoforge.fluids.crafting.FluidIngredient.single(feed);
+            if (reactivity < PLATING_LINE && nugget.isPresent())
+                out.add(electrolysisRow(new Electrolysis(ingredient, io.github.soundgoodizerfan.feedback.core.unit.VoltageBand.MV, List.of(anodeProduct),
+                        Optional.empty(), 1, false, 0f, Optional.empty(),
+                        Optional.of(new Electrolysis.Deposit(BuiltInRegistries.ITEM.getKey(nugget.get()), 16)))));
+            else if (reactivity >= PLATING_LINE) {
+                Optional<Electrolysis.Residue> residue = table.anions().stream().filter(a -> a.name().equals("hydroxide"))
+                        .map(a -> p.cation().fluidWith().get(a.id())).filter(java.util.Objects::nonNull).findFirst().map(f -> new Electrolysis.Residue(f, 1, 1));
+                out.add(electrolysisRow(new Electrolysis(ingredient, io.github.soundgoodizerfan.feedback.core.unit.VoltageBand.MV,
+                        List.of(new Electrolysis.Product(ResourceLocation.fromNamespaceAndPath("feedback", "hydrogen"), 1, Electrolysis.Electrode.CATHODE), anodeProduct),
+                        Optional.empty(), 1, false, 0f, residue, Optional.empty())));
+                // The melt: the pair's salt held molten, the metal at the cathode.
+                var molten = BuiltInRegistries.FLUID.getOptional(ResourceLocation.fromNamespaceAndPath("feedback", "molten_" + p.cation().material().get().getPath()));
+                var salt = materials.get(p.salt());
+                if (molten.isPresent() && salt != null && salt.thermal().meltingPoint().isPresent())
+                    out.add(electrolysisRow(new Electrolysis(ingredient, io.github.soundgoodizerfan.feedback.core.unit.VoltageBand.MV,
+                            List.of(new Electrolysis.Product(BuiltInRegistries.FLUID.getKey(molten.get()), 1, Electrolysis.Electrode.CATHODE), anodeProduct),
+                            Optional.empty(), 1, true, salt.thermal().meltingPoint().get().value(), Optional.empty(), Optional.empty())));
+            }
+        }
+        return out;
+    }
+
+    private static ThermalProcess electrolysisRow(Electrolysis e) {
+        return new ThermalProcess(List.of(), new Tu(0), new Tu(0), new Tu(Float.MAX_VALUE), -1f, new TuRate(Float.MAX_VALUE), ItemStack.EMPTY,
+                new Tu(Float.MAX_VALUE), ItemStack.EMPTY, net.neoforged.neoforge.fluids.FluidStack.EMPTY, false, Optional.empty(), false, Optional.empty(),
+                new ThermalProcess.Special(Optional.empty(), false, Optional.empty(), Optional.of(e), Optional.empty(), Optional.empty(), Optional.empty(), false));
     }
 }

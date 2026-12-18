@@ -46,6 +46,7 @@ public class ThermalProcessTable extends io.github.soundgoodizerfan.feedback.cor
     private List<ThermalProcess> dipRows = List.of();
     private List<Dip> dips = List.of();
     private List<ThermalProcess> electrolysisRows = List.of();
+    private List<ThermalProcess> authoredElectrolysis = List.of();
     private List<Electrolysis> electrolyses = List.of();
     private List<ThermalProcess> entries = List.of();
     /** Candidate rows of {@link #entries()} by first-input item; rebuilt with it (a datapack or material reload sets {@code dirty}). */
@@ -102,7 +103,8 @@ public class ThermalProcessTable extends io.github.soundgoodizerfan.feedback.cor
                 splitting.add(row);
             return row.electrolysis().isPresent();
         });
-        electrolysisRows = List.copyOf(splitting);
+        authoredElectrolysis = List.copyOf(splitting);
+        electrolysisRows = authoredElectrolysis;
         electrolyses = splitting.stream().map(r -> r.electrolysis().get()).toList();
         phases = List.copyOf(boils);
         phaseRows = List.copyOf(boilRows);
@@ -126,6 +128,10 @@ public class ThermalProcessTable extends io.github.soundgoodizerfan.feedback.cor
             List<ThermalProcess> chemistry = ChemistryRules.rows(authored);
             Feedback.LOGGER.info("Chemistry rules made {} reaction rows", chemistry.size());
             all.addAll(chemistry);
+            List<ThermalProcess> splitting = ChemistryRules.electrolysis(authoredElectrolysis.stream().map(r -> r.electrolysis().get()).toList());
+            Feedback.LOGGER.info("Chemistry rules made {} electrolysis rows: {}", splitting.size(), splitting.stream().map(r -> r.electrolysis().get().feed().toString()).toList());
+            electrolysisRows = java.util.stream.Stream.concat(authoredElectrolysis.stream(), splitting.stream()).toList();
+            electrolyses = electrolysisRows.stream().map(r -> r.electrolysis().get()).toList();
             all.addAll(metalMelts(authoredIndex));
             entries = List.copyOf(all);
             index = new Index(entries);
@@ -312,11 +318,13 @@ public class ThermalProcessTable extends io.github.soundgoodizerfan.feedback.cor
 
     /** Every electrolysis: current through a liquid. */
     public List<Electrolysis> electrolyses() {
+        entries();
         return electrolyses;
     }
 
     /** The row that splits {@code liquid}, if any. */
     public Optional<Electrolysis> electrolysisOf(net.neoforged.neoforge.fluids.FluidStack liquid) {
+        entries();
         return liquid.isEmpty() ? Optional.empty() : electrolyses.stream().filter(e -> e.splits(liquid)).findFirst();
     }
 

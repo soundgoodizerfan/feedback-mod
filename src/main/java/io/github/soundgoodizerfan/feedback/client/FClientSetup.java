@@ -356,6 +356,7 @@ public class FClientSetup {
         event.registerFluidType(waterTinted(0xFFD0E070), FFluidTypes.type("hypochlorite").get());
         event.registerFluidType(waterTinted(0x88C8E060), FFluidTypes.type("chlorine").get());
         event.registerFluidType(waterTinted(0x66E8E8D0), FFluidTypes.type("sulfur_dioxide").get());
+        event.registerFluidType(waterTinted(0x66D8E0A0), FFluidTypes.type("hydrogen_sulfide").get());
         event.registerFluidType(waterTinted(0x44E8F0FF), FFluidTypes.type("ammonia").get());
         event.registerFluidType(waterTinted(0x33CCDDEE), FFluidTypes.type("nitrogen").get());
         event.registerFluidType(waterTinted(0x33DDCCEE), FFluidTypes.type("argon").get());
