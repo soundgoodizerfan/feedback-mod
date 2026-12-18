@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.core.hazard;
 
 import io.github.soundgoodizerfan.feedback.core.multiblock.RoomAssembler;
-import io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -29,7 +28,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * the fire is in a closed room: a room with a gap to the sky or out of reach (a chimney, a door left open) clears it. Sulfur dioxide also
  * scorches crops near the fire.
  * <p>
- * shortcut: the room is a flood fill out to {@link PetrochemTuning#ROOM_RADIUS} blocks (the cold room's), so a very large hall counts as open;
+ * shortcut: the room is a flood fill out to {@link RoomAssembler#ROOM_RADIUS} blocks (the cold room's), so a very large hall counts as open;
  * upgrade if fires need a real air volume.
  */
 public final class Combustion {
@@ -48,6 +47,19 @@ public final class Combustion {
     private static final ResourceLocation CO = ResourceLocation.fromNamespaceAndPath("feedback", "carbon_monoxide");
 
     private Combustion() {}
+
+    /** What a solid does in a burn that needs a partner: fuel (burns), oxidiser (gives oxygen, burns nothing). Chamber materials (powders) are neither. */
+    public enum Role { FUEL, OXIDISER, NONE }
+
+    /** The role of a material, from its combustion figures: one rule for the mixture table's powder rows and a powder's figures. */
+    public static Role role(Material m) {
+        var c = m.get(MaterialFacets.COMBUSTION);
+        if (c.isEmpty() || c.get().chamber().isPresent() || m.kind().filter(k -> k == Material.Kind.FLUID).isPresent())
+            return Role.NONE;
+        if (c.get().oxygenBalance() > 0f && c.get().flameTemperature().isEmpty())
+            return Role.OXIDISER;
+        return c.get().flameTemperature().isPresent() && c.get().burnTicks().isPresent() ? Role.FUEL : Role.NONE;
+    }
 
     /** A piece of {@code fuel} has just been lit at {@code at}; {@code shortOfAir} when it burns smouldering. Server side. */
     public static void lit(Level level, BlockPos at, ItemStack fuel, boolean shortOfAir) {
@@ -73,7 +85,7 @@ public final class Combustion {
 
     /** Whether the room around {@code origin} has no gap to the sky or beyond the cold room's reach. */
     private static boolean closed(Level level, BlockPos origin) {
-        int r = PetrochemTuning.ROOM_RADIUS;
+        int r = RoomAssembler.ROOM_RADIUS;
         int[] gaps = {0};
         RoomAssembler.flood(level, origin, (lv, from, n) -> {
             if (Math.abs(n.getX() - origin.getX()) > r || Math.abs(n.getY() - origin.getY()) > r || Math.abs(n.getZ() - origin.getZ()) > r || !lv.isLoaded(n))

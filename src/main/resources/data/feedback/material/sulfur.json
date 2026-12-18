@@ -31,6 +31,7 @@
   "separation": {
     "reflectivity": 0.4
   },
+  "burn_promoter": 1,
   "combustion": {
     "oxygen_balance": -1
   },

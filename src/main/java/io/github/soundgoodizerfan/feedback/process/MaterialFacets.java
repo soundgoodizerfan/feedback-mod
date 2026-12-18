@@ -53,12 +53,18 @@ public final class MaterialFacets {
     public static final MaterialFacet<Optional<Float>> PH = floating("ph", 0f, 14f);
     /** The dose rate one ingot's volume of it gives at point blank, in Ru. */
     public static final MaterialFacet<Optional<Ru>> RADIOACTIVITY = some("radioactivity", Units.codec(Ru::new));
-    /** How strongly it oxidises, 0 to 10, as an anion's `oxidiser` does: it drives the oxidation ladder (blaze powder, like a chlorate). */
     /** How acidic an oxide is, 0 to 1 (silica 1): an acidic oxide melts with a basic one into slag ({@link ChemistryRules}); a metal oxide's basicity is read from its cation. */
+    public static final MaterialFacet<Optional<Float>> ACIDITY = floating("acidity", 0f, 1f);
     /** Share of a fuel that is sulfur (0 to 1), from what it is made of: burning it gives sulfur dioxide ({@code core/hazard/Combustion}). Coke and charcoal have it cooked out. */
     public static final MaterialFacet<Optional<Float>> SULFUR_CONTENT = floating("sulfur_content", 0f, 1f);
-    public static final MaterialFacet<Optional<Float>> ACIDITY = floating("acidity", 0f, 1f);
+    /** How strongly it oxidises, 0 to 10, as an anion's `oxidiser` does: it drives the oxidation ladder (blaze powder, like a chlorate). */
     public static final MaterialFacet<Optional<Float>> OXIDISER = floating("oxidiser", 0f, 10f);
+    /** How much a share of it speeds a powder's burn, per unit share (sulfur 1): the mixture rules take it as the third part of a powder and {@code weapon/Powder} reads it. */
+    public static final MaterialFacet<Optional<Float>> BURN_PROMOTER = floating("burn_promoter", 0f, 10f);
+    /** On a powder material: the stock mix its chamber figures belong to ({@link PowderReference}). */
+    public static final MaterialFacet<Optional<PowderReference>> POWDER = some("powder", PowderReference.CODEC);
+    /** The molten fluid it forms with a soda and a lime (silica: molten glass): {@link ChemistryRules}'s glass rule. */
+    public static final MaterialFacet<Optional<ResourceLocation>> GLASS_FORMER = some("glass_former", ResourceLocation.CODEC);
     /** What a piece of it does when added to a process: quench, draft, purify. */
     public static final MaterialFacet<Optional<Material.Additive>> ADDITIVE = some("additive", Material.Additive.CODEC);
     /** What a bed of it does as a catalyst. */

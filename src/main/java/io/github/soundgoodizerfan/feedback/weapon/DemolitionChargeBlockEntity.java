@@ -276,7 +276,7 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
             t.putString("id", c.material().toString());
             t.putInt("n", c.count());
             c.powder().ifPresent(p -> {
-                t.putFloat("pressure", p.pressure());
+                t.putFloat("pressure", p.pressure().value());
                 t.putFloat("burn", p.burnRate());
             });
             list.add(t);
@@ -310,7 +310,7 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
         for (Tag t : tag.getList("Filler", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
             filler.add(new Cartridge.Charge(ResourceLocation.parse(c.getString("id")), c.getInt("n"),
-                    c.contains("pressure") ? java.util.Optional.of(new Powder(c.getFloat("pressure"), c.getFloat("burn"))) : java.util.Optional.empty()));
+                    c.contains("pressure") ? java.util.Optional.of(new Powder(new io.github.soundgoodizerfan.feedback.core.unit.Pu(c.getFloat("pressure")), c.getFloat("burn"))) : java.util.Optional.empty()));
         }
         casing = tag.contains("Casing") ? ResourceLocation.parse(tag.getString("Casing")) : null;
         fuse = tag.contains("Fuse") ? tag.getInt("Fuse") : -1;

@@ -25,6 +25,10 @@ import net.minecraft.world.level.Level;
  */
 public final class RoomAssembler {
 
+    /** How far from its origin a room fill reaches before the room counts as open (blocks): the cold room's and a fire's. */
+    public static final int ROOM_RADIUS = 7;
+
+
     private static final int MAX_FLAWS = 8;
 
     /** A wall cell, the direction pointing out of the room through it, and what the test made of it. */

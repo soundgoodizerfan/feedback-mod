@@ -26,6 +26,11 @@
   "separation": {
     "reflectivity": 0.1
   },
+  "powder": {
+    "fuel": "feedback:charcoal",
+    "oxidiser": "feedback:saltpetre",
+    "promoter_share": 0.1
+  },
   "combustion": {
     "oxygen_balance": 0.5,
     "chamber": {

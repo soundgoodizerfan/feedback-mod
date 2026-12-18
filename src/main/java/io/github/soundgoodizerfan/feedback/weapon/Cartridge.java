@@ -301,7 +301,7 @@ public record Cartridge(int boreMm, ResourceLocation caseMaterial, List<Charge> 
                 if (m == null || m.propellant().isEmpty())
                     return Optional.empty();
                 var p = m.propellant().get();
-                potential += c.count() * c.powder().map(Powder::pressure).orElse(p.peakPressure().value()) / GunTuning.GUN_CHARGE_NOMINAL;
+                potential += c.count() * c.powder().map(w -> w.pressure().value()).orElse(p.peakPressure().value()) / GunTuning.GUN_CHARGE_NOMINAL;
                 burnWeighted += c.count() * c.powder().map(Powder::burnRate).orElse(p.burnRate());
                 balance += c.count() * p.oxygenBalance();
                 ignition = Math.min(ignition, p.ignitionTemperature().value());

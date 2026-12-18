@@ -52,9 +52,12 @@ public record Fuel(int duration, Tu temperature, float spread, boolean poor) {
         return Material.find(MaterialTable.get().materials(), stack.getItem()).flatMap(at -> Fuel.of(at).map(f -> carriesOxidiser(stack, at.material()) ? f.carried() : f));
     }
 
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> NITRO =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, io.github.soundgoodizerfan.feedback.Feedback.id("group/nitro"));
+
     /** A fuel that brings its own oxidiser (a nitro compound: the {@code feedback:group/nitro} item tag; a material with an {@code oxidiser} figure, blaze powder) burns without air: it never smoulders. */
     private static boolean carriesOxidiser(ItemStack stack, Material material) {
-        return stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, io.github.soundgoodizerfan.feedback.Feedback.id("group/nitro")))
+        return stack.is(NITRO)
                 || material.get(MaterialFacets.OXIDISER).filter(s -> s > 0f).isPresent();
     }
 
