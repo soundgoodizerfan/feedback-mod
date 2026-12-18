@@ -331,6 +331,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.SPRING_MOUNT.get(), "spring_mount");
         info(registration, FItems.DRIVE_JOINT.get(), "drive_joint");
         info(registration, FItems.PHYSICS_WAND.get(), "physics_wand");
+        chemistryInfo(registration);
         registration.addIngredientInfo(FItems.HOPPER.get(), Component.translatable("feedback.jei.info.hopper"));
         registration.addIngredientInfo(FItems.FERTILISER.get(), Component.translatable("feedback.jei.info.fertiliser"));
         registration.addIngredientInfo(FModular.PISTON.get(), Component.translatable("feedback.jei.info.piston_block"));
@@ -999,4 +1000,36 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipes(PartBenchPartCategory.TYPE, io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(types.all()));
     }
 
-            }
+            
+    /**
+     * The chemistry rules on the reactor's page: one page per rule family with a worked example, and the solubility grid (cations down, anions
+     * across, each cell dissolves or drops out) written out from the ion files.
+     */
+    private static void chemistryInfo(IRecipeRegistration registration) {
+        var table = io.github.soundgoodizerfan.feedback.process.IonTable.get();
+        if (table.cations().isEmpty())
+            return;
+        var grid = Component.translatable("feedback.jei.info.chemistry.grid");
+        for (var cation : table.cations()) {
+            if (io.github.soundgoodizerfan.feedback.process.IonGrid.isHydrogen(cation))
+                continue;
+            var drops = new ArrayList<Component>();
+            var stays = new ArrayList<Component>();
+            for (var anion : table.anions())
+                (io.github.soundgoodizerfan.feedback.process.IonGrid.dissolves(cation, anion) ? stays : drops)
+                        .add(Component.translatable("ion.feedback." + anion.name()));
+            grid.append(Component.literal("\n")).append(Component.translatable("ion.feedback." + cation.name())).append(Component.literal(": "))
+                    .append(Component.translatable("feedback.jei.info.chemistry.dissolves")).append(join(stays))
+                    .append(Component.literal("; ")).append(Component.translatable("feedback.jei.info.chemistry.drops")).append(join(drops));
+        }
+        registration.addIngredientInfo(FItems.REACTOR.get(), Component.translatable("feedback.jei.info.chemistry.ions"),
+                Component.translatable("feedback.jei.info.chemistry.items"), Component.translatable("feedback.jei.info.chemistry.redox"), grid);
+    }
+
+    private static Component join(List<Component> parts) {
+        var out = Component.empty();
+        for (int i = 0; i < parts.size(); i++)
+            out.append(i == 0 ? Component.empty() : Component.literal(", ")).append(parts.get(i));
+        return parts.isEmpty() ? Component.literal("-") : out;
+    }
+}

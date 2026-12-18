@@ -49,7 +49,7 @@ public final class IonMixing {
                 ledger = ledger.plus(scaled(stack));
             } else {
                 var pair = table.pairOf(id);
-                if (pair.isPresent() && !IonGrid.weak(pair.get().anion()))
+                if (pair.isPresent() && !IonGrid.molecular(pair.get()))
                     ledger = ledger.with(pair.get().cation().id(), stack.getAmount()).with(pair.get().anion().id(), stack.getAmount());
             }
         }
@@ -61,7 +61,7 @@ public final class IonMixing {
         List<FluidStack> fluids = new ArrayList<>();
         int solvent = volume;
         for (var e : r.fluids().entrySet()) {
-            if (table.pairOf(e.getKey()).map(p -> IonGrid.weak(p.anion())).orElse(false))
+            if (table.pairOf(e.getKey()).map(IonGrid::molecular).orElse(false))
                 solvent += e.getValue();
             else
                 fluids.add(new FluidStack(BuiltInRegistries.FLUID.get(e.getKey()), e.getValue()));

@@ -220,6 +220,7 @@ public class Feedback {
         event.addListener(ThermalProcessTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.process.Machining.get());
         event.addListener(io.github.soundgoodizerfan.feedback.process.MixtureTable.get());
+        event.addListener(io.github.soundgoodizerfan.feedback.process.IonTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.village.CommissionTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.village.GoodsTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.village.BuysTable.get());
