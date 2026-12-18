@@ -140,7 +140,8 @@ public class ReloadingPressBlockEntity extends BlockEntity implements Container,
         if (row.isPresent() && !row.get().result().isEmpty()) {
             var made = Material.find(materials, row.get().result());
             if (made.isPresent())
-                return java.util.List.of(new Cartridge.Charge(made.get().id(), parts.stream().mapToInt(Cartridge.Charge::count).sum()));
+                return java.util.List.of(new Cartridge.Charge(made.get().id(), parts.stream().mapToInt(Cartridge.Charge::count).sum(),
+                        Powder.of(parts, materials)));
         }
         return parts;
     }
@@ -178,12 +179,13 @@ public class ReloadingPressBlockEntity extends BlockEntity implements Container,
             if (stack.isEmpty())
                 continue;
             var parts = stack.has(FWeapons.MIXTURE.get()) ? partsOf(stack, materials, level)
-                    : java.util.List.of(new Cartridge.Charge(located(materials, stack).get().id(), stack.getCount()));
+                    : java.util.List.of(new Cartridge.Charge(located(materials, stack).get().id(), stack.getCount(),
+                            java.util.Optional.ofNullable(stack.get(FDataComponents.POWDER.get()))));
             for (var part : parts) {
-                var existing = charges.stream().filter(c -> c.material().equals(part.material())).findFirst();
+                var existing = charges.stream().filter(c -> c.material().equals(part.material()) && c.powder().equals(part.powder())).findFirst();
                 if (existing.isPresent()) {
                     charges.set(charges.indexOf(existing.get()),
-                            new Cartridge.Charge(part.material(), existing.get().count() + part.count()));
+                            existing.get().plus(part.count()));
                 } else
                     charges.add(part);
             }

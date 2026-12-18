@@ -7973,6 +7973,16 @@
   "feedback.jei.info.potion_salts": "A potion dried at the Vacuum Dryer that never fades, keeping the effect and strength it had. Use it on a water source to turn it back into a slightly weaker bottle. Wiki: Potion Salts",
   "feedback.jei.info.jar": "A glass jar that holds one food for canning. Put a jar and one food in the crafting grid, then seal the jar in a Pressure Vessel over a hot fire. Wiki: Food (Canning)",
   "feedback.jei.info.jarred_food": "A food in a jar. Sealing it in a Pressure Vessel above boiling kills what is live in it; eating it returns the jar. Wiki: Food (Canning)",
+  "feedback.jei.info.gunpowder": "Mix saltpeter, a fuel and a little sulfur in a Mixer and the powder carries what went in: a hot fuel makes it strong, a quick-burning one makes it fast, more sulfur burns it faster. Charcoal with a tenth of sulfur is the old black powder; sugar gives a fast, weak powder. Powders of the same figures stack; the press and the demolition charge use the figures on the stack, and a powder with none is read as plain gunpowder. A pressure gauge puts a number on its strength.",
+  "feedback.powder.words": "%s, %s",
+  "feedback.powder.speed.fast": "Fast-burning",
+  "feedback.powder.speed.slow": "Slow-burning",
+  "feedback.powder.speed.ordinary": "Ordinary burn",
+  "feedback.powder.strength.strong": "strong",
+  "feedback.powder.strength.weak": "weak",
+  "feedback.powder.strength.ordinary": "ordinary strength",
+  "feedback.powder.peak": "Peak pressure: %s Pu",
+  "feedback.powder.burn": "Burn rate: %s",
   "feedback.jei.info.salt": "Left behind when a Stockpot of sea water boils dry near the ocean, or dug from salt deposits. Put one salt and one food in the crafting grid to make the food keep longer and safer. A copper or brick bucket holding vinegar (acetic acid) in place of the salt pickles the food the same way and comes back 100 mB lighter; a plain bucket cannot, it holds only whole buckets. Wiki: Food (Smoke and salt)",
   "feedback.jei.info.dough": "Wheat and water, made from three wheat and a water bucket. Knead it at the Prep Table, then bake it into a loaf. Wiki: Dough",
   "food.feedback.prefix.hand_cut": "Hand-cut %s",
@@ -15702,5 +15712,6 @@
   "material.feedback.redstone_phosphate_salt": "Redstone Phosphate",
   "material.feedback.silver_phosphate_salt": "Silver Phosphate",
   "material.feedback.sodium_phosphate_salt": "Sodium Phosphate",
-  "material.feedback.zinc_phosphate_salt": "Zinc Phosphate"
+  "material.feedback.zinc_phosphate_salt": "Zinc Phosphate",
+  "ion.feedback.carbon_monoxide": "Carbon Monoxide"
 }

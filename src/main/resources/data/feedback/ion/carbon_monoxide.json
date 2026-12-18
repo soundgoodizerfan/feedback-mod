@@ -1,0 +1,14 @@
+{
+  "colour": 8421504,
+  "solubility": -99,
+  "ionic": false,
+  "material": "feedback:carbon_monoxide",
+  "cation": {
+    "oxide": {
+      "stability": -565,
+      "slope": 0.173
+    },
+    "oxide_fluid": "feedback:carbon_dioxide",
+    "potential": 0.2
+  }
+}

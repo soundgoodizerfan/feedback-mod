@@ -93,13 +93,14 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
                 return Component.translatable("message.feedback.demolition.full", GunTuning.DEMO_FILLER_MAX);
             ResourceLocation id = found.get().id();
             int at = -1;
+            var figures = java.util.Optional.ofNullable(stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.POWDER.get()));
             for (int i = 0; i < filler.size(); i++)
-                if (filler.get(i).material().equals(id))
+                if (filler.get(i).material().equals(id) && filler.get(i).powder().equals(figures))
                     at = i;
             if (at >= 0)
-                filler.set(at, new Cartridge.Charge(id, filler.get(at).count() + taken));
+                filler.set(at, filler.get(at).plus(taken));
             else
-                filler.add(new Cartridge.Charge(id, taken));
+                filler.add(new Cartridge.Charge(id, taken, figures));
             if (!player.getAbilities().instabuild)
                 stack.shrink(taken);
             setChanged();
@@ -155,8 +156,11 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
                 continue;
             var loose = m.items(c.material());
             net.minecraft.world.item.Item item = loose.get("dust");
-            if (item != null)
-                out.add(new ItemStack(item, c.count()));
+            if (item != null) {
+                var back = new ItemStack(item, c.count());
+                c.powder().ifPresent(p -> back.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.POWDER.get(), p));
+                out.add(back);
+            }
         }
         if (casing != null && materials.get(casing) != null) {
             net.minecraft.world.item.Item plate = materials.get(casing).items(casing).get("plate");
@@ -271,6 +275,10 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
             CompoundTag t = new CompoundTag();
             t.putString("id", c.material().toString());
             t.putInt("n", c.count());
+            c.powder().ifPresent(p -> {
+                t.putFloat("pressure", p.pressure());
+                t.putFloat("burn", p.burnRate());
+            });
             list.add(t);
         }
         tag.put("Filler", list);
@@ -301,7 +309,8 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
         filler.clear();
         for (Tag t : tag.getList("Filler", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
-            filler.add(new Cartridge.Charge(ResourceLocation.parse(c.getString("id")), c.getInt("n")));
+            filler.add(new Cartridge.Charge(ResourceLocation.parse(c.getString("id")), c.getInt("n"),
+                    c.contains("pressure") ? java.util.Optional.of(new Powder(c.getFloat("pressure"), c.getFloat("burn"))) : java.util.Optional.empty()));
         }
         casing = tag.contains("Casing") ? ResourceLocation.parse(tag.getString("Casing")) : null;
         fuse = tag.contains("Fuse") ? tag.getInt("Fuse") : -1;

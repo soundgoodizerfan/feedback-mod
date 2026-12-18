@@ -78,16 +78,29 @@ public record Cartridge(int boreMm, ResourceLocation caseMaterial, List<Charge> 
                 Fuse::new);
     }
 
-    /** One component of a charge. */
-    public record Charge(ResourceLocation material, int count) {
+    /**
+     * One component of a charge. {@code powder} is the stack's own figures when it carried them ({@link Powder}); empty reads the material's.
+     */
+    public record Charge(ResourceLocation material, int count, Optional<Powder> powder) {
+        public Charge(ResourceLocation material, int count) {
+            this(material, count, Optional.empty());
+        }
+
+        /** The same charge with more of it. */
+        public Charge plus(int more) {
+            return new Charge(material, count + more, powder);
+        }
+
         public static final Codec<Charge> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("material").forGetter(Charge::material),
-                Codec.intRange(1, FTuning.GUN_CHARGE_CEILING).fieldOf("count").forGetter(Charge::count)
+                Codec.intRange(1, FTuning.GUN_CHARGE_CEILING).fieldOf("count").forGetter(Charge::count),
+                Powder.CODEC.optionalFieldOf("powder").forGetter(Charge::powder)
         ).apply(i, Charge::new));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, Charge> STREAM_CODEC = StreamCodec.composite(
                 ResourceLocation.STREAM_CODEC, Charge::material,
                 ByteBufCodecs.VAR_INT, Charge::count,
+                ByteBufCodecs.optional(Powder.STREAM_CODEC), Charge::powder,
                 Charge::new);
     }
 
@@ -288,8 +301,8 @@ public record Cartridge(int boreMm, ResourceLocation caseMaterial, List<Charge> 
                 if (m == null || m.propellant().isEmpty())
                     return Optional.empty();
                 var p = m.propellant().get();
-                potential += c.count() * p.peakPressure().value() / GunTuning.GUN_CHARGE_NOMINAL;
-                burnWeighted += c.count() * p.burnRate();
+                potential += c.count() * c.powder().map(Powder::pressure).orElse(p.peakPressure().value()) / GunTuning.GUN_CHARGE_NOMINAL;
+                burnWeighted += c.count() * c.powder().map(Powder::burnRate).orElse(p.burnRate());
                 balance += c.count() * p.oxygenBalance();
                 ignition = Math.min(ignition, p.ignitionTemperature().value());
                 total += c.count();

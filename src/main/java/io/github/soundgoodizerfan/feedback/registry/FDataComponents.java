@@ -74,6 +74,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.process.IonLedger.STREAM_CODEC)
                     .build());
 
+    /** What went into a gunpowder stack, as its charge figures ({@code Powder}); absent reads the material's own. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.weapon.Powder>> POWDER =
+            COMPONENTS.register("powder", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.weapon.Powder>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.weapon.Powder.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.weapon.Powder.STREAM_CODEC)
+                    .build());
+
     /** The acid and alcohol an {@code feedback:ester} is made of ({@code acid_id|alcohol_id}), riding on the fluid stack; it names the fluid. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> ESTER =
             COMPONENTS.register("ester", () -> DataComponentType.<String>builder()
