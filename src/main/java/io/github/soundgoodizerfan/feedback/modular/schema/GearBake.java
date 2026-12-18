@@ -281,7 +281,9 @@ public final class GearBake {
         GearPart part = data.parts().get(fill.part());
         if (part == null || part.materials().isEmpty())
             return fill.materials().values().stream().findFirst().orElse(null);
-        return material(part, fill, part.materials().keySet().iterator().next());
+        // Stock (Fill.stock) keeps its one material under "body"; a part whose slot is named otherwise ("main") finds nothing by name.
+        ResourceLocation named = material(part, fill, part.materials().keySet().iterator().next());
+        return named != null ? named : fill.material();
     }
 
     public static ResourceLocation material(GearPart part, GearBuild.Fill fill, String name) {

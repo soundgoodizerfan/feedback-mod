@@ -1,6 +1,13 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/tool_pouch_brown"
+    "layer0": "feedback:item/modular/curio/backpack_0",
+    "layer1": "feedback:item/modular/curio/backpack_1",
+    "layer2": "feedback:item/modular/curio/backpack_2",
+    "layer3": "feedback:item/modular/curio/backpack_3",
+    "layer4": "feedback:item/modular/curio/backpack_4",
+    "layer5": "feedback:item/modular/curio/backpack_5",
+    "layer6": "feedback:item/modular/curio/backpack_6",
+    "layer7": "feedback:item/modular/curio/backpack_7"
   }
 }
