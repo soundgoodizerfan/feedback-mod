@@ -1,0 +1,10 @@
+{
+  "__comment": "A revolver or single-shot hammer, cocked in code about its pivot.",
+  "elements": [
+    {"name": "hammer|METAL", "from": [-0.25, 0.5, 1], "to": [0.25, 1.5, 1.5]},
+    {"name": "spur|KNURL", "from": [-0.25, 1.25, 1.25], "to": [0.25, 1.5, 2]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0, 1]}
+  ]
+}

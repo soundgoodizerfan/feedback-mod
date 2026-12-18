@@ -1,0 +1,9 @@
+{
+  "__comment": "Ventilated handguard round a machine gun's barrel root (origin: breech, y = barrels' bottom); up = how far above that line it reaches.",
+  "elements": [
+    {"name": "guard|VENT", "from": [-0.875, -0.75, -3], "to": [0.875, 1.625, -1]}
+  ],
+  "groups": [
+    {"name": "stretch:-z:front@3;stretch:+y:up@1.625", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

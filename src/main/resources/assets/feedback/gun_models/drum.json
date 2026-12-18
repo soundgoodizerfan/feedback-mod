@@ -1,0 +1,11 @@
+{
+  "__comment": "A drum magazine's disc, axis along z (turned a quarter in code): outer radius and half thickness.",
+  "elements": [
+    {"name": "drum|METAL", "from": [-1.5, -1.25, -0.75], "to": [1.5, 1.25, 0.75]},
+    {"name": "drum|METAL", "from": [-1.25, 1.25, -0.75], "to": [1.25, 1.5, 0.75]},
+    {"name": "drum|METAL", "from": [-1.25, -1.5, -0.75], "to": [1.25, -1.25, 0.75]}
+  ],
+  "groups": [
+    {"name": "radial:outer@1.5;stretch:-z:half@0.75;stretch:+z:half@0.75", "origin": [0, 0, 0], "children": [0, 1, 2]}
+  ]
+}

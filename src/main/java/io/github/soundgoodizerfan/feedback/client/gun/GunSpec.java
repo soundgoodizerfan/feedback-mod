@@ -22,7 +22,7 @@ import io.github.soundgoodizerfan.feedback.client.gun.GunMesh.Tile;
  * <p>Also {@code ["let", name, expr]}, {@code ["if", cond, [then ops], [else ops]]} (a nonzero cond) and {@code ["call", macro]} (a part's or a type's {@code carry.macros}), {@code ["variant", role, default]} (the spec of the variant fitted in a role).
  * Ops: {@code ["box", x0, y0, z0, x1, y1, z1, "TILE"]}, {@code ["glow", ...]} (same), {@code ["rod", x, y, r, z0, z1, "TILE"]},
  * {@code ["rings", x, y, r, z0, z1, count, width, "TILE"]}, {@code ["bar", x, y, halfWidth, halfHeight, z0, z1, "TILE"]},
- * {@code ["part", "R"]}, {@code ["push"]}, {@code ["pop"]}, {@code ["move", x, y, z]}, {@code ["turnX"|"turnY"|"turnZ", deg, a, b]}, {@code ["for", var, count, [ops]]}, {@code ["colour", "AARRGGBB"]}, {@code ["pane", x0, y0, z0, x1, y1, z1, "AARRGGBB", lit]} (and {@code "lampPane"}, whose colour is the reticle lamp's under the string's alpha), {@code ["tube", y, r, wall, z0, z1, "TILE"]}, {@code ["scopeView", y]}, {@code ["chargeColour", "AARRGGBB"]}.
+ * {@code ["model", file, x, y, z, "TILE" or "-", [name, expr, ...]]} (a model file at that origin and measures), {@code ["part", "R"]}, {@code ["push"]}, {@code ["pop"]}, {@code ["move", x, y, z]}, {@code ["turnX"|"turnY"|"turnZ", deg, a, b]}, {@code ["for", var, count, [ops]]}, {@code ["colour", "AARRGGBB"]}, {@code ["pane", x0, y0, z0, x1, y1, z1, "AARRGGBB", lit]} (and {@code "lampPane"}, whose colour is the reticle lamp's under the string's alpha), {@code ["tube", y, r, wall, z0, z1, "TILE"]}, {@code ["scopeView", y]}, {@code ["chargeColour", "AARRGGBB"]}.
  * Comparisons give 1 or 0; functions are min, max, round, trunc, cosd and sind (degrees).
  * A variant with no spec of its own is drawn by the spec named as the part's default.
  */
@@ -149,6 +149,22 @@ final class GunSpec {
                         m.glow(n[0].at(env), n[1].at(env), n[2].at(env), n[3].at(env), n[4].at(env), n[5].at(env), t);
                     else
                         m.box(n[0].at(env), n[1].at(env), n[2].at(env), n[3].at(env), n[4].at(env), n[5].at(env), t);
+                };
+            }
+            case "model" -> {
+                // ["model", file, x, y, z, "TILE" or "-", [name, expr, ...]]: a model file ({@link GunModelFile}) drawn at that origin and those measures.
+                String file = a.get(1).getAsString();
+                Num[] o = nums(a, 2, 3);
+                Tile t = a.get(5).getAsString().equals("-") ? null : Tile.valueOf(a.get(5).getAsString());
+                JsonArray ms = a.get(6).getAsJsonArray();
+                Num[] vals = new Num[ms.size() / 2];
+                for (int i = 0; i < vals.length; i++)
+                    vals[i] = expr(ms.get(i * 2 + 1));
+                yield (m, v, env) -> {
+                    Map<String, Float> measures = new HashMap<>();
+                    for (int i = 0; i < vals.length; i++)
+                        measures.put(ms.get(i * 2).getAsString(), vals[i].at(env));
+                    GunModelFile.draw(m, file, measures, o[0].at(env), o[1].at(env), o[2].at(env), t);
                 };
             }
             case "rod" -> {

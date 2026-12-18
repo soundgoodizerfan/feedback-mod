@@ -1,0 +1,9 @@
+{
+  "__comment": "A revolver's ejector rod under the barrel (origin: the frame's front).",
+  "elements": [
+    {"name": "rod|METAL", "from": [-0.25, -0.875, -3], "to": [0.25, -0.375, 0]}
+  ],
+  "groups": [
+    {"name": "stretch:-z:length@3", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

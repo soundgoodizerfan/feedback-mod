@@ -25,12 +25,31 @@ public final class GunModelCheck {
     /** A quarter of a texel: a texel is half a pixel. */
     static final float MIN_SIDE = 0.125f;
 
-    private static final Map<String, float[]> SWEEP = Map.of(
-            "length", new float[]{1f, 1.5f, 4f, 8f, 14f, 16f, 26f},
-            "outer", new float[]{0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f},
-            "bore", new float[]{0.125f, 0.25f, 0.5f, 0.75f, 1f, 1.25f},
-            "height", new float[]{0.25f, 0.5f, 1f, 2f},
-            "width", new float[]{0.5f, 0.75f, 1f, 1.5f});
+    private static final Map<String, float[]> SWEEP = new java.util.HashMap<>();
+
+    static {
+        SWEEP.put("length", new float[]{1f, 1.5f, 4f, 8f, 14f, 16f, 26f});
+        SWEEP.put("outer", new float[]{0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f});
+        SWEEP.put("bore", new float[]{0.125f, 0.25f, 0.5f, 0.75f, 1f, 1.25f});
+        SWEEP.put("height", new float[]{0.25f, 0.5f, 1f, 2f});
+        SWEEP.put("width", new float[]{0.5f, 0.75f, 1f, 1.5f});
+        SWEEP.put("span", new float[]{0.75f, 1.5f, 2.25f, 4f, 6f});
+        SWEEP.put("top", new float[]{0.5f, 1f, 1.5f});
+        SWEEP.put("bottom", new float[]{0.5f, 1f, 1.5f, 2f});
+        SWEEP.put("front", new float[]{0.5f, 1.5f, 3.5f, 10f});
+        SWEEP.put("back", new float[]{1f, 4f, 9f});
+        SWEEP.put("down", new float[]{0.25f, 1f, 2f});
+        SWEEP.put("at", new float[]{-3f, 0f, 4f});
+        SWEEP.put("rearLen", new float[]{1.25f, 2f, 4f});
+        SWEEP.put("end", new float[]{-4f, -2f, -1.25f});
+        SWEEP.put("up", new float[]{0.5f, 1.625f, 3f});
+        SWEEP.put("slide", new float[]{3f, 4f, 8f});
+        SWEEP.put("depth", new float[]{1.5f, 1.75f, 2f, 3f});
+        SWEEP.put("drop", new float[]{2f, 4f, 5f, 8f});
+        SWEEP.put("half", new float[]{0.5f, 0.75f});
+        SWEEP.put("run", new float[]{1f, 2f, 3f});
+        SWEEP.put("body", new float[]{-4f, -2.5f, -1.5f});
+    }
 
     public static void main(String[] args) {
         List<String> problems = new ArrayList<>();

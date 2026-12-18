@@ -83,9 +83,7 @@ final class GunDraw {
     /** The grip both tools hold by, hung under the body at z 5.25 to 7.25 with a guard in front of it, in the receiver's material. */
     static void toolGrip(GunMesh m, GunView v, float bodyBottom) {
         m.part(v, "S");
-        m.box(-0.625f, -4.25f, 5.25f, 0.625f, bodyBottom, 7.25f, Tile.PANEL);
-        m.box(-0.375f, -2.75f, 3.25f, 0.375f, -2.5f, 5.25f, Tile.METAL);
-        m.box(-0.375f, -2.75f, 3.25f, 0.375f, bodyBottom, 3.5f, Tile.METAL);
+        model(m, "tool_grip", 0, 0, null, "body", bodyBottom);
     }
 
     /**
@@ -109,11 +107,10 @@ final class GunDraw {
         float py = body.get("py"), zBase = body.get("zBase"), zTankFront = body.get("zTankFront");
         m.part(v, "V");
         float zv = zTip + 3.5f; // the valve sits on the pipe behind the nozzle
-        m.box(-0.375f, py, zv, 0.375f, py + 1.25f, zv + 1f, Tile.METAL);
-        m.box(-1f, py + 1.25f, zv - 0.125f, 1f, py + 1.75f, zv + 1.125f, Tile.KNURL); // the handwheel
+        model(m, "valve", py, zv, null);
         m.part(v, "N");
         float zn = zTip + 3f; // the nozzle's base
-        m.rod(0, py, 0.5f, zn, zBase, Tile.METAL); // the pipe
+        model(m, "pipe", py, Math.min(zn, zBase), null, "length", Math.abs(zBase - zn)); // the pipe
         GunSpec.draw(m, v, v.variant("N"), "jet", java.util.Map.of("py", py, "zn", zn, "zTip", zTip, "outR", outR));
         if (v.has("F")) {
             m.part(v, "F");
@@ -221,7 +218,7 @@ final class GunDraw {
         float[] w = wellBox(v);
         float wx = v.halfWidth() - 0.125f, y1 = recvY(v)[0], y0 = y1 - w[2], z0 = w[0], z1 = w[1];
         m.part(v, "R");
-        m.box(-wx, y0, z0, wx, y1, z1, Tile.PANEL);
+        model(m, "receiver_block", 0, 0, null, "width", wx, "bottom", -y0, "top", y1, "front", -z0, "back", z1);
         float margin = z1 - z0 > 1.2f ? 0.25f : 0.125f, sy0 = y0 + 0.25f, sy1 = y1 - 0.25f;
         for (int side = -1; side <= 1; side += 2) {
             float x = side * wx, o = side * 0.0625f;
@@ -258,7 +255,7 @@ final class GunDraw {
         float end = front(v), r = v.r();
         var pulse = v.pulse() == null ? GunView.Pulse.REST : v.pulse();
         m.part(v, "B");
-        m.rod(0, 0, r + 0.125f, breech(v) - 0.5f, end + 0.75f, Tile.BRUSHED);
+        model(m, "sleeve", 0, breech(v) - 0.5f, Tile.BRUSHED, "length", breech(v) - 0.5f - (end + 0.75f), "outer", r + 0.125f);
         m.colour(heated(0xFF000000 | pulse.beam(), pulse.heat())).glow(-r - 0.25f, -r - 0.25f, end, r + 0.25f, r + 0.25f, end + 0.5f, Tile.LAMP);
     }
 
@@ -330,7 +327,7 @@ final class GunDraw {
             float zc = (ga + gb) / 2f, dr = Math.min(0.875f, (gb - ga) / 2f - 0.0625f), px = -hw - 0.125f;
             m.push();
             m.turnY(-90f, px, zc);
-            m.rod(px, ymid, dr, zc - 0.25f, zc + 0.125f, Tile.PANEL);
+            modelAt(m, "dial", px, ymid, zc, null, "outer", dr);
             m.push();
             m.turnZ(-120f + 240f * Math.min(1f, pulse.heat()), px, ymid);
             m.colour(0xFFFF4030).glow(px - 0.0625f, ymid, zc + 0.125f, px + 0.0625f, ymid + dr - 0.125f, zc + 0.25f, Tile.LAMP);
@@ -339,24 +336,23 @@ final class GunDraw {
         }
         if (v.has("h")) {
             m.part(v, "h");
-            m.box(hw, ymid - 0.5f, ga, hw + 0.5f, ymid + 0.5f, ga + 0.5f, Tile.KNURL);
+            model(m, "governor_knob", ymid, ga, null, "width", hw);
         }
         if (v.has("z")) {
             m.part(v, "z");
-            m.rod(0, v.top() + 0.375f, 0.375f, ga, Math.min(ga + 1.5f, gb), Tile.COIL);
+            model(m, "coil", v.top() + 0.375f, ga, null, "length", Math.min(ga + 1.5f, gb) - ga);
         }
         if (v.has("t")) {
             // The tether lead: a socket let into the rear face and a cable that leaves backward and hangs.
             m.part(v, "t");
             float rb = recvBack(v), y = (recvY(v)[0] + recvY(v)[1]) / 2f;
-            m.box(-0.375f, y - 0.375f, rb, 0.375f, y + 0.375f, rb + 0.375f, Tile.PANEL);
-            m.rod(0, y, 0.25f, rb + 0.375f, rb + 3f, Tile.KNURL);
-            m.box(-0.25f, y - 2f, rb + 2.5f, 0.25f, y + 0.25f, rb + 3f, Tile.KNURL);
+            model(m, "tether", y, rb, null);
         }
         if (v.has("j")) {
             // The shock lead's reel: a drum of line low on the right flank, behind the governor.
             m.part(v, "j");
-            m.rod(hw + 0.375f, recvY(v)[0] + 0.5f, 0.375f, Math.min(gs + 1f, gb - 0.5f), Math.min(gs + 1.5f, gb), Tile.COIL);
+            float zr = Math.min(gs + 1f, gb - 0.5f);
+            modelAt(m, "coil", hw + 0.375f, recvY(v)[0] + 0.5f, zr, null, "length", Math.min(gs + 1.5f, gb) - zr);
         }
     }
 
@@ -365,7 +361,7 @@ final class GunDraw {
         float end = front(v);
         if (v.has("p")) {
             m.part(v, "p");
-            m.rod(0, -v.r() - 0.625f, 0.375f, end + 1f, end + 4f, Tile.KNURL);
+            model(m, "slider", -v.r() - 0.625f, end + 4f, null);
         }
         if (v.has("l")) {
             m.part(v, "l");
@@ -378,20 +374,15 @@ final class GunDraw {
         m.part(v, "R");
         if (!v.openFrame()) {
             float sf = v.slideFront();
-            m.box(-0.75f, -1.75f, -sf + 0.75f, 0.75f, -0.75f, 0.5f, Tile.PANEL);
-            m.box(-0.5f, -1.25f, 0.5f, 0.5f, -0.75f, 1.25f, Tile.METAL); // beavertail
+            model(m, "pistol_frame", 0, 0, null, "slide", sf);
             // The slide runs back on the shot and stays back on the last round.
             m.push();
             m.move(0, 0, p.slide() * 1.5f);
             m.part(v, "A");
-            m.box(-0.875f, -0.75f, -sf, 0.875f, 0.75f, 0.75f, Tile.METAL);
-            m.box(-0.9375f, -0.5f, -0.75f, 0.9375f, 0.5f, 0.5f, Tile.RIBBED); // rear serrations
-            m.plane(-0.5f, 0.8125f, -sf + 0.25f, 0.5f, 0.8125f, 0.5f, Tile.BRUSHED); // the top rib: a plane, it is finer than a texel
-            m.plane(0.9375f, -0.25f, -3.25f, 0.9375f, 0.5f, -1.5f, Tile.BORE); // ejection port
+            model(m, "pistol_slide", 0, 0, null, "slide", sf);
+            model(m, "ejection_port", 0, -3.25f, null, "width", 0.875f, "down", 0.25f, "up", 0.5f, "length", 1.75f);
             if (!v.has("S")) {
-                m.box(-0.125f, 0.75f, -sf + 0.25f, 0.125f, 1.0f, -sf + 0.75f, Tile.METAL);
-                m.box(-0.5f, 0.75f, 0f, -0.125f, 1.0f, 0.5f, Tile.METAL);
-                m.box(0.125f, 0.75f, 0f, 0.5f, 1.0f, 0.5f, Tile.METAL);
+                model(m, "pistol_sights", 0, 0, null, "slide", sf);
                 if (v.has("e"))
                     m.colour(0xFF40FF60).glow(-0.0625f, 0.8125f, -sf + 0.1875f, 0.0625f, 0.9375f, -sf + 0.1875f, Tile.LAMP);
             }
@@ -404,14 +395,11 @@ final class GunDraw {
         // Revolver or single-shot frame: the barrel screws into its front at z = -3.5.
         boolean cylinder = v.has("F");
         if (cylinder) {
-            m.box(-0.75f, -1.75f, -3.5f, 0.75f, -1.5f, 1.25f, Tile.PANEL); // bottom strap
-            m.box(-0.875f, -1.5f, -0.25f, 0.875f, 1.0f, 1.25f, Tile.PANEL); // standing breech
+            model(m, "revolver_lower", 0, 0, null);
             // The top strap, the front of the window and the ejector rod are hinged with the barrel on a top-break.
             m.push();
             breakTurn(m, v, p);
-            m.box(-0.625f, 0.5f, -3.5f, 0.625f, 1.0f, -0.25f, Tile.METAL); // top strap
-            m.box(-0.75f, -1.5f, -3.5f, 0.75f, 0.5f, -3.0f, Tile.METAL); // front of the window
-            m.plane(-0.125f, 1.0625f, -1.25f, 0.125f, 1.0625f, -0.25f, Tile.BORE); // sight groove
+            model(m, "revolver_top", 0, 0, null);
             m.pop();
             cylinder(m, v, p, -0.5f, -3.0f, -0.25f, 1.0f, 0.6f);
             float[] carry = handgunSupport(v, p);
@@ -420,9 +408,9 @@ final class GunDraw {
             for (int i = 0; carry != null && i < Math.min(inHand, 4); i++)
                 m.colour(0xFFD9A441).box(carry[1] - 0.2f + 0.45f * i, carry[2] - 0.2f + (i == 0 ? 0f : 0.25f), carry[3] - 0.375f,
                         carry[1] + 0.2f + 0.45f * i, carry[2] + 0.2f + (i == 0 ? 0f : 0.25f), carry[3] + 0.375f, Tile.BRUSHED);
-            m.part(v, "R").box(-0.25f, -0.875f, -3.5f - Math.min(v.len(), 3f), 0.25f, -0.375f, -3.5f, Tile.METAL); // ejector rod
+            model(m.part(v, "R"), "ejector_rod", 0, -3.5f, null, "length", Math.min(v.len(), 3f)); // ejector rod
         } else {
-            m.box(-0.75f, -1.75f, -3.5f, 0.75f, 1.0f, 1.25f, Tile.PANEL);
+            model(m, "receiver_block", 0, 0, null, "width", 0.75f, "bottom", 1.75f, "top", 1.0f, "front", 3.5f, "back", 1.25f);
         }
         // The hammer: cocked back while the action works, down on the shot.
         // A self-loading or automatic action has no hammer trait, so none is drawn.
@@ -430,8 +418,7 @@ final class GunDraw {
             m.part(v, v.has("K") ? "K" : "R");
             m.push();
             m.turnX(-30f * p.hammer(), 0.5f, 1.25f);
-            m.box(-0.25f, 0.5f, 1.0f, 0.25f, 1.5f, 1.5f, Tile.METAL);
-            m.box(-0.25f, 1.25f, 1.25f, 0.25f, 1.5f, 2.0f, Tile.KNURL);
+            model(m, "hammer", 0, 0, null);
             m.pop();
         }
         grip(m, v, p, -1.75f, 1.25f, 3.25f, -28f, 1.75f, false);
@@ -452,14 +439,14 @@ final class GunDraw {
         m.part(v, v.has("G") ? "G" : "R");
         float f = z - depth;
         // Runs up into the frame: the rake swings the grip's front edge down, which would leave a wedge of daylight.
-        m.box(-0.625f, y - length, f, 0.625f, y + 0.75f, z, Tile.PANEL);
+        model(m, "grip_block", y, z, null, "length", length, "depth", depth);
         if (v.has("Gw")) {
             // The wrap: a sleeve over the hand's part of the grip, in its own material.
             m.part(v, "Gw");
-            m.box(-0.6875f, y - length + 0.5f, f + 0.25f, 0.6875f, y - 0.5f, z - 0.25f, Tile.CHECKER);
+            model(m, "grip_wrap", y, z, null, "length", length, "depth", depth);
             m.part(v, "G");
         } else if (!straight)
-            m.box(-0.6875f, y - length + 0.5f, f + 0.25f, 0.6875f, y - 0.5f, z - 0.25f, Tile.CHECKER);
+            model(m, "grip_wrap", y, z, null, "length", length, "depth", depth);
         GunSpec.draw(m, v, shape, "pistol_grip", java.util.Map.of("y", y, "length", length, "f", f, "z", z));
         if (well && (v.boxMagazine() || p.magDrop() > 0) && !p.magOut()) {
             float ext = v.magLength();
@@ -470,12 +457,11 @@ final class GunDraw {
                 m.push();
                 m.move(0, y - length - 1.25f, f + depth / 2);
                 m.pose.mulPose(Axis.YP.rotationDegrees(90));
-                m.rod(0, 0, 1.25f, -0.5f, 0.5f, Tile.METAL);
+                model(m, "drum", 0, 0, null, "outer", 1.25f, "half", 0.5f);
                 m.pop();
             }
             // The body rides inside the grip, seen as it drops out or where an extended one hangs below.
-            m.box(-0.5f, y - length - ext, f + 0.25f, 0.5f, y - 0.25f, z - 0.375f, Tile.RIBBED);
-            m.box(-0.625f, y - length - ext - 0.25f, f + 0.125f, 0.625f, y - length - ext, z - 0.25f, Tile.METAL);
+            model(m, "grip_magazine", y, z, null, "drop", length + ext, "depth", depth);
             m.pop();
         }
         m.pop();
@@ -489,12 +475,11 @@ final class GunDraw {
     /** The guard and blade under {@code y}, from {@code z0} (front) to {@code z1}. */
     private static void trigger(GunMesh m, GunView v, float y, float z0, float z1) {
         m.part(v, v.has("T") ? "T" : "R");
-        m.box(-0.25f, y - 1f, z0, 0.25f, y, z0 + 0.25f, Tile.METAL);
-        m.box(-0.25f, y - 1f, z0, 0.25f, y - 0.75f, z1, Tile.METAL);
+        model(m, "trigger_guard", y, z0, null, "length", z1 - z0);
         float tz = z0 + (z1 - z0) * 0.5f;
         m.push();
         m.turnX(-12f, y, tz);
-        m.box(-0.125f, y - 0.75f, tz - 0.25f, 0.125f, y, tz, Tile.BRUSHED);
+        model(m, "trigger_blade", y, tz, null);
         m.pop();
     }
 
@@ -505,7 +490,7 @@ final class GunDraw {
         m.part(v, "F");
         m.move(-1.25f * p.cylinderOut(), 0, 0);
         m.turnZ(p.cylinderTurn(), 0, y);
-        m.rod(0, y, r, z0, z1, Tile.BRUSHED);
+        model(m, "cylinder_drum", y, z1, null, "outer", r, "length", z1 - z0);
         for (int i = 0; i < 6; i++) {
             m.push();
             m.turnZ(i * 60f, 0, y);
@@ -535,7 +520,7 @@ final class GunDraw {
             return;
         }
         if (!v.has("F")) {
-            m.box(-hw, lo, z0, hw, hi, back, Tile.PANEL);
+            model(m, "receiver_block", 0, 0, null, "width", hw, "bottom", -lo, "top", hi, "front", -z0, "back", back);
             return;
         }
         // A margin keeps the frame's faces off the cylinder's, which would z-fight.
@@ -563,7 +548,7 @@ final class GunDraw {
         m.part(v, "R");
         body(m, v, hw, lo, hi, -0.5f, back);
         if (!v.has("F") && !v.electric())
-            m.plane(hw + 0.0625f, -0.25f, 0.75f, hw + 0.0625f, 0.5f, 2.75f, Tile.BORE); // ejection port
+            model(m, "ejection_port", 0, 0.75f, null, "width", hw, "down", 0.25f, "up", 0.5f, "length", 2f); // ejection port
 
         // Furniture: the forend under the barrel is in the stock's material.
         String furniture = v.has("i") ? "i" : v.has("G") ? "G" : "R";
@@ -573,16 +558,16 @@ final class GunDraw {
             m.push();
             m.move(0, 0, p.pump() * FOREND_TRAVEL);
             m.part(v, "K");
-            m.box(-0.875f, under - 1.25f, -fe, 0.875f, under + 0.25f, -fe * 0.4f, Tile.RIBBED);
+            model(m, "pump_forend", under, 0, null, "front", fe, "end", -GunView.snap(fe * 0.4f, 0.25f));
             m.pop();
-            m.part(v, "R").box(-0.125f, under - 0.25f, -fe * 0.4f, 0.125f, under, -0.5f, Tile.METAL); // action bar
+            model(m.part(v, "R"), "action_bar", under, 0, null, "rearLen", GunView.snap(fe * 0.4f, 0.25f)); // action bar
         } else {
             // The forend hangs on the barrels, so it tips with them on a break action.
             m.push();
             breakTurn(m, v, p);
             // A pulse gun's pump charge works the forend back and forth.
             m.move(0, 0, v.electric() ? p.pump() * FOREND_TRAVEL : 0f);
-            m.part(v, furniture).box(-0.875f, under - 1f, -fe, 0.875f, under + 0.25f, -0.5f, Tile.GRAIN);
+            model(m.part(v, furniture), "forend", under, 0, Tile.GRAIN, "front", fe);
             m.pop();
         }
 
@@ -619,17 +604,17 @@ final class GunDraw {
         m.part(v, "R");
         body(m, v, hw, -1.25f, 1.5f, -1f, back);
         if (!v.has("F") && !v.electric())
-            m.plane(hw + 0.0625f, -0.5f, 0.5f, hw + 0.0625f, 0.5f, 3.5f, Tile.BORE);
+            model(m, "ejection_port", 0, 0.5f, null, "width", hw, "down", 0.5f, "up", 0.5f, "length", 3f);
         // Top cover, hinged at the back; it lifts to lay a belt.
         m.push();
         m.turnX(-55f * p.cover(), 1.5f, 6f);
-        m.box(-hw, 1.5f, 0.5f, hw, 1.75f, 6f, Tile.METAL);
+        model(m, "top_cover", 0, 0, null, "width", hw);
         m.pop();
         stock(m, v, back, -1.25f, 1.5f);
         // Ventilated handguard round the barrel's root.
         float under = barrelsBottom(v);
         float fe = GunView.snap(Math.min(Math.max(v.len() * 0.5f, 3f), 9f), 0.25f);
-        m.part(v, v.has("G") ? "G" : "R").box(-0.875f, under - 0.75f, -fe, 0.875f, 0.875f, -1f, Tile.VENT);
+        model(m.part(v, v.has("G") ? "G" : "R"), "handguard", under, 0, null, "front", fe, "up", 0.875f - under);
         foregrip(m, v, under - 0.5f, -fe * 0.75f);
 
         action(m, v, p, hw, 1.5f, back);
@@ -658,7 +643,7 @@ final class GunDraw {
     /** What feeds the gun below or beside the receiver: a box magazine, a fixed box, a belt and its can. */
     private static void feed(GunMesh m, GunView v, GunMotion.Parts p, float lo, float z0, float z1) {
         if (v.has("b")) {
-            m.part(v, "b").box(-0.625f, lo - 2.5f, z0, 0.625f, lo, z1 + 0.5f, Tile.PANEL);
+            model(m.part(v, "b"), "feed_box", lo, z0, null, "length", z1 + 0.5f - z0);
             return;
         }
         if (v.has("Y") || v.mag() == MagazineSize.BELT) {
@@ -667,8 +652,7 @@ final class GunDraw {
                 m.part(v, "Y");
             else
                 m.colour(magColour());
-            m.box(-hw - 2f, lo - 2.5f, z0 - 0.5f, -hw, lo + 0.5f, z1 + 1f, Tile.PANEL);
-            m.box(-hw - 0.0625f, lo + 0.5f, z0, -hw + 0.25f, lo + 1.25f, z1, Tile.LINKS);
+            model(m, "belt_can", lo, z0, null, "width", hw, "length", z1 + 1f - z0, "run", z1 - z0);
             return;
         }
         if (v.has("F")) {
@@ -686,13 +670,11 @@ final class GunDraw {
             m.push();
             m.move(0, lo - 2f, (z0 + z1) / 2);
             m.pose.mulPose(Axis.YP.rotationDegrees(90));
-            m.rod(0, 0, 1.5f, -0.75f, 0.75f, Tile.METAL);
+            model(m, "drum", 0, 0, null, "outer", 1.5f, "half", 0.75f);
             m.pop();
-            m.box(-0.375f, lo - 0.75f, z0 + 0.25f, 0.375f, lo, z1 - 0.25f, Tile.RIBBED);
-        } else {
-            m.box(-0.4375f, lo - len, z0 + 0.125f, 0.4375f, lo, z1 - 0.125f, Tile.RIBBED);
-            m.box(-0.5f, lo - len - 0.25f, z0, 0.5f, lo - len, z1, Tile.METAL);
-        }
+            model(m, "drum_neck", lo, z0, null, "depth", z1 - z0);
+        } else
+            model(m, "magazine", lo, z0, null, "drop", len, "depth", z1 - z0);
         m.pop();
     }
 
@@ -932,10 +914,15 @@ final class GunDraw {
 
     /** The model file {@code name} drawn at these measures, its origin at (0, oy, oz), in the mesh's current role. */
     private static void model(GunMesh m, String name, float oy, float oz, Tile tile, Object... measures) {
+        modelAt(m, name, 0, oy, oz, tile, measures);
+    }
+
+    /** As {@link #model} with the origin moved across as well. */
+    private static void modelAt(GunMesh m, String name, float ox, float oy, float oz, Tile tile, Object... measures) {
         java.util.Map<String, Float> map = new java.util.HashMap<>();
         for (int i = 0; i < measures.length; i += 2)
             map.put((String) measures[i], ((Number) measures[i + 1]).floatValue());
-        GunModelFile.draw(m, name, map, 0, oy, oz, tile);
+        GunModelFile.draw(m, name, map, ox, oy, oz, tile);
     }
 
     private static void barrels(GunMesh m, GunView v) {
@@ -957,35 +944,27 @@ final class GunDraw {
         if (v.has("Z")) {
             float stop = start - Math.min(len - 0.5f, 6f);
             m.part(v, "Z");
-            m.rings(0, 0, r + 0.25f, start - 0.25f, stop, Math.max(1, (int) ((start - stop) / 0.75f)), 0.25f, Tile.RIBBED);
+            model(m, "rings", 0, start - 0.25f, null, "outer", r + 0.25f, "span", start - 0.25f - stop);
         }
         if (v.has("J"))
             model(m.part(v, "J"), "sleeve", 0, start - len * 0.3f, Tile.PANEL, "length", len * 0.35f, "outer", r + 0.25f);
         if (v.has("k")) {
             // The heat sink: a finned block clamped under the barrel.
-            float s0 = start - 0.5f, s1 = start - Math.min(len - 0.5f, 5f);
+            float span = Math.min(len - 0.5f, 5f) - 0.5f;
             m.part(v, "k");
-            m.box(-r - 0.25f, -r - 0.5f, Math.min(s0, s1), r + 0.25f, -r, Math.max(s0, s1), Tile.METAL);
-            int fins = Math.max(2, (int) (Math.abs(s0 - s1) / 0.75f));
-            for (int i = 0; i < fins; i++) {
-                float z = Math.min(s0, s1) + (Math.abs(s0 - s1) - 0.25f) * i / (fins - 1);
-                m.box(-r - 0.5f, -r - 1.25f, z, r + 0.5f, -r - 0.5f, z + 0.25f, Tile.RIBBED);
-            }
+            model(m, "heat_sink", 0, start - 0.5f, null, "outer", r, "span", Math.max(span, 0.75f));
         }
         if (v.has("Q"))
             model(m.part(v, "Q"), "sleeve", 0, end + Math.min(2.5f, len * 0.4f), Tile.BRUSHED, "length", Math.min(2.5f, len * 0.4f), "outer", r + 0.25f);
         if (v.has("P")) {
             float f = v.variant("P").isEmpty() ? 0.5f : Integer.parseInt(v.variant("P")) / 100f;
             float z = GunView.snap(start - len * f, 0.25f);
-            m.part(v, "P").rod(0, 0, r + 0.25f, z - 0.375f, z + 0.375f, Tile.KNURL);
+            model(m.part(v, "P"), "sleeve", 0, z + 0.375f, Tile.KNURL, "length", 0.75f, "outer", r + 0.25f);
         }
         if (v.has("V")) {
-            m.part(v, "V");
-            for (int i = 0; i < 3; i++) {
-                float z = end + 0.5f + i * 0.75f;
-                if (z < start - 0.5f)
-                    m.box(-0.25f, r, z, 0.25f, r + 0.25f, z + 0.5f, Tile.VENT);
-            }
+            int count = Math.min(3, (int) Math.ceil((len - 1f) / 0.75f - 1e-4f));
+            if (count > 0)
+                model(m.part(v, "V"), "vent", 0, end + 0.375f, null, "outer", r, "span", 0.75f * count);
         }
     }
 
@@ -1007,31 +986,29 @@ final class GunDraw {
         if (v.has("E")) {
             float stop = start - Math.max(Math.min(len * 0.85f, len - 0.5f), 2f);
             m.part(v, "E");
-            m.rod(0, y, 0.375f, start, stop, Tile.METAL);
-            m.rod(0, y, 0.4375f, stop, stop - 0.25f, Tile.KNURL);
+            model(m, "tube_magazine", y, start, null, "length", start - stop);
             y -= 0.75f;
         }
         if (v.has("C"))
-            m.part(v, "C").box(-0.5f, y - 0.75f, end + 0.25f, 0.5f, y + 0.375f, end + 2f, Tile.METAL);
+            model(m.part(v, "C"), "counterweight", y, start, null, "length", len);
         if (v.has("I")) {
             float zc = GunView.snap(end + len * 0.25f, 0.25f);
             m.part(v, "I");
-            m.rod(0, 0, v.r() + 0.125f, zc - 0.25f, zc + 0.25f, Tile.KNURL);
+            model(m, "sleeve", 0, zc + 0.25f, Tile.KNURL, "length", 0.5f, "outer", v.r() + 0.125f);
             for (float side : new float[]{-1f, 1f}) {
                 m.push();
                 m.turnX(8f, under, zc);
-                m.box(side * 0.25f - 0.125f, under - 0.375f, zc - 5f, side * 0.25f + 0.125f, under - 0.125f, zc, Tile.METAL);
-                m.box(side * 0.25f - 0.1875f, under - 0.5f, zc - 5.25f, side * 0.25f + 0.1875f, under - 0.0625f, zc - 4.75f, Tile.RUBBER);
+                modelAt(m, "bipod_leg", side * 0.25f, under, zc, null);
                 m.pop();
             }
         }
         if (v.has("a")) {
             m.part(v, "a");
-            m.rod(0, 0, v.r() + 0.125f, end, end + 0.75f, Tile.METAL);
-            m.box(-0.0625f, under - 0.75f, end - 5.5f, 0.0625f, under - 0.25f, end + 0.5f, Tile.BRUSHED);
+            model(m, "sleeve", 0, end + 0.75f, Tile.METAL, "length", 0.75f, "outer", v.r() + 0.125f);
+            model(m, "bayonet_blade", under, start, null, "length", len);
             m.push();
             m.turnX(-25f, under - 0.25f, end - 5.5f);
-            m.box(-0.0625f, under - 0.5f, end - 6.5f, 0.0625f, under - 0.25f, end - 5.5f, Tile.BRUSHED);
+            model(m, "bayonet_tip", under, start, null, "length", len);
             m.pop();
         }
     }
@@ -1101,9 +1078,9 @@ final class GunDraw {
         };
         float base = v.type() == GunLayout.Type.HANDGUN ? -1.25f : -0.5f;
         if (v.has("L"))
-            m.part(v, "L").box(-hw - 0.125f, base - 0.125f, at - 0.375f, -hw, base + 0.125f, at + 0.375f, Tile.KNURL);
+            model(m.part(v, "L"), "selector", base, at, null, "width", hw);
         if (v.has("d"))
-            m.part(v, "d").rod(-hw - 0.25f, base + 0.5f, 0.25f, at + 0.5f, at + 2f, Tile.BRUSHED);
+            model(m.part(v, "d"), "buffer", base, at, null, "width", hw);
     }
 
     static int darken(int argb) {
