@@ -74,6 +74,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.process.IonLedger.STREAM_CODEC)
                     .build());
 
+    /** The acid and alcohol an {@code feedback:ester} is made of ({@code acid_id|alcohol_id}), riding on the fluid stack; it names the fluid. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> ESTER =
+            COMPONENTS.register("ester", () -> DataComponentType.<String>builder()
+                    .persistent(Codec.STRING)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
+                    .build());
+
     /** The salt in water drawn from the sea (0 to 1, the share of the sea's own), riding on the fluid stack like a crude's grade; fresh water carries none. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> SALINITY =
             COMPONENTS.register("salinity", () -> DataComponentType.<Float>builder()

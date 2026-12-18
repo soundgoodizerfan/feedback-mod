@@ -35,6 +35,15 @@ public final class IonMixing {
      * @return what the mix turns into, or empty when nothing in it reacts (or fewer than two things met and it is not a boiling solution).
      */
     public static Optional<Plan> mix(List<FluidStack> held, float tu) {
+        return mix(held, tu, false);
+    }
+
+    /** Two solutions poured into one vessel always become one: the same sum as {@link #mix}, but a mix that reacts with nothing is the combined solution. */
+    public static Optional<Plan> merge(List<FluidStack> held, float tu) {
+        return mix(held, tu, true);
+    }
+
+    private static Optional<Plan> mix(List<FluidStack> held, float tu, boolean always) {
         IonTable table = IonTable.get();
         if (held.isEmpty() || table.cations().isEmpty())
             return Optional.empty();
@@ -56,8 +65,11 @@ public final class IonMixing {
         if (held.size() < 2 && !(solution && tu >= IonGrid.BOIL_TU))
             return Optional.empty();
         IonGrid.Result r = IonGrid.settle(table, ledger, tu);
-        if (!r.changed())
-            return Optional.empty();
+        if (!r.changed()) {
+            if (!always)
+                return Optional.empty();
+            return Optional.of(new Plan(List.of(remaining(table, ledger, volume)), List.of()));
+        }
         List<FluidStack> fluids = new ArrayList<>();
         int solvent = volume;
         for (var e : r.fluids().entrySet()) {

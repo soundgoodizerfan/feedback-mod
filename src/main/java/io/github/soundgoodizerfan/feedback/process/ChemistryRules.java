@@ -62,6 +62,7 @@ public final class ChemistryRules {
         redox(table, materials, out);
         displacing(table, materials, out);
         solutionRedox(table, materials, out);
+        OrganicRules.rows(table, out);
         return out;
     }
 
@@ -70,7 +71,7 @@ public final class ChemistryRules {
                 Optional.of(material), List.of()).toVanilla();
     }
 
-    private static Ingredient of(ResourceLocation material, List<String> forms) {
+    static Ingredient of(ResourceLocation material, List<String> forms) {
         return new MaterialIngredient(Optional.empty(), Optional.empty(), Optional.empty(), Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY,
                 Optional.of(material), forms).toVanilla();
     }
@@ -231,6 +232,16 @@ public final class ChemistryRules {
      */
     public static final float PLATING_LINE = 7f;
 
+    /** The metal a solution of this cation gives up: its own, unless the file names another (cast iron dissolves, pure iron plates out). */
+    private static Optional<ResourceLocation> plated(Ion metal) {
+        return metal.cation().get().plates().or(metal::material);
+    }
+
+    /** What a piece of the metal leaves undissolved, if the file names it (graphite from cast iron). */
+    private static ItemStack residue(Ion metal) {
+        return metal.cation().get().residue().flatMap(BuiltInRegistries.ITEM::getOptional).map(ItemStack::new).orElse(ItemStack.EMPTY);
+    }
+
     private static Optional<Item> piece(Map<ResourceLocation, Material> materials, ResourceLocation material, String form) {
         Material m = materials.get(material);
         return m == null ? Optional.empty() : Optional.ofNullable(m.items(material).get(form));
@@ -266,7 +277,7 @@ public final class ChemistryRules {
                     var stock = table.fluidOf(h.get(), acid);
                     if (acid.anion().get().acidStrength() < STRONG_ACID || stock.isEmpty() || !IonGrid.dissolves(metal, acid))
                         continue;
-                    out.add(row(List.of(in), 40, 70, 110, 200, ItemStack.EMPTY,
+                    out.add(row(List.of(in), 40, 70, 110, 200, residue(metal),
                             reaction(List.of(new ThermalProcess.Amount(stock.get(), ACID_MB)),
                                     List.of(made(table, new IonTable.Pair(metal, acid), DISPLACE_MB), hydrogen(HYDROGEN_MB)), 3f)));
                 }
@@ -285,7 +296,7 @@ public final class ChemistryRules {
         for (Ion metal : table.cations()) {
             if (metal.material().isEmpty() || IonGrid.isHydrogen(metal))
                 continue;
-            var nugget = piece(materials, metal.material().get(), "nugget");
+            var nugget = piece(materials, plated(metal).get(), "nugget");
             if (nugget.isEmpty())
                 continue;
             for (Ion anion : table.anions()) {
@@ -328,7 +339,7 @@ public final class ChemistryRules {
                 continue;
             ResourceLocation anode = p.anion().anion().get().element().orElse(ResourceLocation.fromNamespaceAndPath("feedback", "oxygen"));
             var anodeProduct = new Electrolysis.Product(anode, 1, Electrolysis.Electrode.ANODE);
-            var nugget = piece(materials, p.cation().material().get(), "nugget");
+            var nugget = piece(materials, plated(p.cation()).get(), "nugget");
             float reactivity = p.cation().cation().get().reactivity();
             var ingredient = net.neoforged.neoforge.fluids.crafting.FluidIngredient.single(feed);
             if (reactivity < PLATING_LINE && nugget.isPresent())

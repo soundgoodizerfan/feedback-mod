@@ -1,0 +1,32 @@
+{
+  "color": "#e8e4d4",
+  "kind": "fluid",
+  "traits": [],
+  "hardness": 1,
+  "density": 1.049,
+  "thermal": {
+    "cooling_rate": 1,
+    "conductivity": 4.2e-05,
+    "oxidation_temperature": 427,
+    "melting_point": 17,
+    "boiling_point": 118,
+    "specific_heat": 2.05,
+    "latent_heat_fusion": 108,
+    "latent_heat_vaporisation": 841
+  },
+  "molten": {
+    "viscosity": 1.2,
+    "shear_thickening": 0
+  },
+  "toxicity": 0.3,
+  "corrosivity": 1.5,
+  "separation": {
+    "reflectivity": 0.0234
+  },
+  "corrosion_resistance": 1.0,
+  "attuning_elements": {
+    "ember": 50,
+    "zephyr": 50,
+    "anima": 25
+  }
+}

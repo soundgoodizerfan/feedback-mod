@@ -14,6 +14,8 @@
     "oxide": {
       "stability": -505,
       "slope": 0.141
-    }
+    },
+    "plates": "feedback:iron",
+    "residue": "feedback:graphite_dust"
   }
 }

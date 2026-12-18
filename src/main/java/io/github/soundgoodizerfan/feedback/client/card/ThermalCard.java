@@ -317,6 +317,12 @@ public final class ThermalCard {
                         Component.translatable("feedback.jei.thermal.reaction_heat"), "feedback.jei.unit.tu_rate");
             p.rabble().ifPresent(b -> flow.add(CardChip.Glyph.WRENCH, Readout.number(b.minRpm()) + "-" + Readout.number(b.maxRpm()), "RPM",
                     Component.translatable("feedback.jei.thermal.rabble"), "feedback.jei.unit.rpm"));
+            if (r.isPresent() && r.get().medium().isPresent())
+                flow.add(CardChip.Glyph.FLASK, fluidName(r.get().medium().get().fluid()) + " " + r.get().medium().get().mb(), "mB",
+                        Component.translatable("feedback.jei.thermal.medium"), null);
+            if (r.isPresent() && r.get().light() > 0)
+                flow.add(CardChip.Glyph.SPARK, Integer.toString(r.get().light()), "",
+                        Component.translatable("feedback.jei.thermal.light", r.get().light()), null);
             if (p.airless())
                 flow.add(CardChip.Glyph.LOCK, "", "", Component.translatable("feedback.jei.thermal.airless"), null);
             p.atmosphere().ifPresent(a -> flow.add(CardChip.Glyph.FLASK,

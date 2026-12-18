@@ -1,0 +1,23 @@
+{
+  "cracks": [
+    {
+      "in_mb": 100,
+      "out": [
+        {
+          "fluid": "feedback:diesel",
+          "mb": 60
+        },
+        {
+          "fluid": "feedback:naphtha",
+          "mb": 30
+        }
+      ],
+      "min": 380,
+      "at": 440,
+      "max": 520,
+      "catalyst": "feedback:cracking_catalysts",
+      "spoil": 900,
+      "fouls": true
+    }
+  ]
+}

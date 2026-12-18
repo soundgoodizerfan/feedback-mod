@@ -1,0 +1,40 @@
+{
+  "color": "#e6dfc8",
+  "kind": "fluid",
+  "traits": [
+    "flammable"
+  ],
+  "hardness": 1,
+  "density": 0.9,
+  "thermal": {
+    "cooling_rate": 1,
+    "conductivity": 4.2e-05,
+    "oxidation_temperature": 363,
+    "melting_point": -80,
+    "boiling_point": 77,
+    "specific_heat": 2.44,
+    "latent_heat_fusion": 108,
+    "latent_heat_vaporisation": 841
+  },
+  "combustion": {
+    "flame_temperature": 1900,
+    "burn_ticks": 400,
+    "spread": 0.05,
+    "flash_point": -4
+  },
+  "molten": {
+    "viscosity": 1.2,
+    "shear_thickening": 0
+  },
+  "toxicity": 0.1,
+  "corrosivity": 0,
+  "separation": {
+    "reflectivity": 0.0234
+  },
+  "corrosion_resistance": 1.0,
+  "attuning_elements": {
+    "ember": 50,
+    "zephyr": 50,
+    "anima": 25
+  }
+}

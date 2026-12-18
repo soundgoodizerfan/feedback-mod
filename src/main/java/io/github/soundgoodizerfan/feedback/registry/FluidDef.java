@@ -65,6 +65,8 @@ public record FluidDef(String name, Kind kind, FluidPhase phase, int density, in
         plain("polyester_melt", FluidPhase.MELT, 1200, 4000, 300),
         plain("acetaldehyde", FluidPhase.GAS, -2, 100, 300),
         plain("ethanol", FluidPhase.LIQUID, 789, 1200, 300),
+        plain("acetic_acid", FluidPhase.LIQUID, 1049, 1200, 300),
+        plain("ester", FluidPhase.LIQUID, 900, 600, 300),
         plain("acetone", FluidPhase.LIQUID, 784, 310, 300),
         plain("glycerol", FluidPhase.LIQUID, 1261, 30000, 300),
         plain("nitroglycerin", FluidPhase.LIQUID, 1600, 36000, 300),

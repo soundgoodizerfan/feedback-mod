@@ -1,0 +1,8 @@
+{
+  "sites": 1,
+  "oxidises_to": "feedback:acetic_acid",
+  "at": {
+    "oxidise": 170,
+    "hydrogenate": 160
+  }
+}

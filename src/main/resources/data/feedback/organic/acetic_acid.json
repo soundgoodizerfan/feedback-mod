@@ -1,0 +1,8 @@
+{
+  "sites": 1,
+  "oxidises_to": "feedback:carbon_dioxide",
+  "at": {
+    "oxidise": 190,
+    "hydrogenate": 190
+  }
+}

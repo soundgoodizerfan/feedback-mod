@@ -1,0 +1,41 @@
+{
+  "cracks": [
+    {
+      "in_mb": 100,
+      "out": [
+        {
+          "fluid": "feedback:ethylene",
+          "mb": 40
+        },
+        {
+          "fluid": "feedback:methane",
+          "mb": 20
+        }
+      ],
+      "min": 700,
+      "at": 780,
+      "max": 850,
+      "heat": -10,
+      "spoil": 1100
+    },
+    {
+      "in_mb": 100,
+      "out": [
+        {
+          "fluid": "feedback:xylene",
+          "mb": 30
+        },
+        {
+          "fluid": "feedback:hydrogen",
+          "mb": 20
+        }
+      ],
+      "min": 450,
+      "at": 490,
+      "max": 520,
+      "catalyst": "feedback:reforming_catalysts",
+      "heat": -6,
+      "spoil": 800
+    }
+  ]
+}

@@ -16,6 +16,21 @@ public class BucketedFluidType extends FluidType {
         super(properties);
     }
 
+    /** An ester is named from the acid and the alcohol it was made of. */
+    @Override
+    public net.minecraft.network.chat.Component getDescription(FluidStack stack) {
+        String pair = stack.get(FDataComponents.ESTER.get());
+        if (pair == null || !pair.contains("|"))
+            return super.getDescription(stack);
+        String[] ids = pair.split("\\|");
+        return net.minecraft.network.chat.Component.translatable("fluid.feedback.ester.named", name(ids[0]), name(ids[1]));
+    }
+
+    private static net.minecraft.network.chat.Component name(String id) {
+        var fluid = net.minecraft.core.registries.BuiltInRegistries.FLUID.get(net.minecraft.resources.ResourceLocation.parse(id));
+        return fluid.getFluidType().getDescription();
+    }
+
     @Override
     public ItemStack getBucket(FluidStack stack) {
         return FluidBuckets.filled(stack.getFluid());

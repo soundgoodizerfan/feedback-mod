@@ -1,0 +1,7 @@
+{
+  "sites": 1,
+  "oxidises_to": "feedback:acetaldehyde",
+  "at": {
+    "oxidise": 150
+  }
+}
