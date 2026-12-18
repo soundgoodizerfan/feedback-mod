@@ -16,7 +16,7 @@ Sorted by name. **Carries** lists the compounds a food gives when eaten; amounts
 | Phantom Membrane | Protein, Sedatives |  |  |
 | Pork | Protein | Bracing | live germs when raw |
 | Rabbit | Protein |  | live germs when raw |
-| Rotten Flesh |  |  | toxin |
+| Rotten Flesh |  |  | live germs and toxin |
 | Spider Eye | Toxins |  | toxin |
 
 Meats also come as [blocks and rods](Food.md#meat-blocks-and-rods). The phantom membrane also has a weapon [perk](Material_Perks.md).
