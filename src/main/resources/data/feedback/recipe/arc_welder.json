@@ -13,12 +13,15 @@
     },
     "S": {
       "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "feedback:copper_wire"
     }
   },
   "pattern": [
     "PC",
     " I",
-    " S"
+    "WS"
   ],
   "result": {
     "count": 1,
