@@ -754,6 +754,12 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:aluminium_carbonate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:aluminium_case": [
       {
         "amount": 1,
@@ -766,6 +772,12 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:aluminium_chloride_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:aluminium_coil_spring": [
@@ -924,6 +936,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:aluminium_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:aluminium_foam_birdshot": [
@@ -1220,6 +1242,12 @@
       {
         "amount": 6,
         "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:aluminium_hydroxide_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:aluminium_large_shot": [
@@ -1920,6 +1948,18 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:aluminium_nitrate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:aluminium_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:aluminium_pipe": [
       {
         "amount": 3,
@@ -2072,6 +2112,12 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:aluminium_sulfate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:aluminium_swage_block": [
@@ -4798,6 +4844,76 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:barium_carbonate_salt_dust": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:barium_chloride_salt_dust": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:barium_fluoride_salt_dust": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:barium_hydroxide_salt_dust": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:barium_nitrate_salt_dust": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:barium_oxide_dust": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:barium_sulfate_salt_dust": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:barrel_shroud": [
@@ -11232,6 +11348,46 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:calcium_chloride_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:calcium_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:calcium_hydroxide_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:calcium_nitrate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:calcium_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:calcium_sulfate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:carbon_carbon_plate": [
       {
         "amount": 5,
@@ -14988,6 +15144,16 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_carbonate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:cobalt_case": [
       {
         "amount": 1,
@@ -15000,6 +15166,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_chloride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:cobalt_coil_spring": [
@@ -15230,6 +15406,16 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:cobalt_foam_die": [
       {
         "amount": 6,
@@ -15370,6 +15556,16 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_hydroxide_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:cobalt_insulation_die": [
       {
         "amount": 6,
@@ -15452,6 +15648,26 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_nitrate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:cobalt_oxide_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:cobalt_pipe": [
@@ -15718,6 +15934,16 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_sulfate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:cobalt_swage_block": [
@@ -16510,6 +16736,16 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:copper_carbonate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:copper_case": [
       {
         "amount": 1,
@@ -16518,6 +16754,16 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:copper_chloride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:copper_coil_spring": [
@@ -16672,6 +16918,16 @@
         "aspect": "thaumaturge:fabrico"
       }
     ],
+    "feedback:copper_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:copper_foil": [
       {
         "amount": 1,
@@ -16722,6 +16978,16 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:copper_hydroxide_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:copper_large_shot": [
       {
         "amount": 1,
@@ -16752,6 +17018,16 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:copper_nitrate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:copper_ore": [
       {
         "amount": 6,
@@ -16760,6 +17036,16 @@
       {
         "amount": 7,
         "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:copper_oxide_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:copper_pipe": [
@@ -16870,6 +17156,16 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:copper_sulfate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:copper_swage_block": [
@@ -25476,6 +25772,12 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:gold_carbonate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:gold_case": [
       {
         "amount": 2,
@@ -25484,6 +25786,12 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:gold_chloride_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:gold_coil_spring": [
@@ -25624,6 +25932,16 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:gold_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:gold_foil": [
       {
         "amount": 2,
@@ -25674,6 +25992,12 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:gold_hydroxide_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:gold_large_shot": [
       {
         "amount": 1,
@@ -25704,6 +26028,12 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:gold_nitrate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:gold_ore": [
       {
         "amount": 10,
@@ -25712,6 +26042,12 @@
       {
         "amount": 6,
         "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:gold_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:gold_pipe": [
@@ -25822,6 +26158,12 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:gold_sulfate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:gold_swage_block": [
@@ -31474,6 +31816,12 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:iron_carbonate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:iron_case": [
       {
         "amount": 1,
@@ -31486,6 +31834,12 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:iron_chloride_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:iron_coil_spring": [
@@ -31678,6 +32032,16 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:iron_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:iron_foil": [
       {
         "amount": 1,
@@ -31748,6 +32112,12 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:iron_hydroxide_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:iron_large_shot": [
       {
         "amount": 1,
@@ -31790,6 +32160,12 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:iron_nitrate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:iron_ore": [
       {
         "amount": 5,
@@ -31802,6 +32178,12 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:iron_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:iron_pipe": [
@@ -31956,6 +32338,12 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:iron_sulfate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:iron_swage_block": [
@@ -32442,6 +32830,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:lead_carbonate_salt_dust": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:lead_case": [
       {
         "amount": 2,
@@ -32450,6 +32848,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lead_chloride_salt_dust": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:lead_coil_spring": [
@@ -32590,6 +32998,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:lead_fluoride_salt_dust": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:lead_foil": [
       {
         "amount": 2,
@@ -32640,6 +33058,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:lead_hydroxide_salt_dust": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:lead_large_shot": [
       {
         "amount": 1,
@@ -32670,6 +33098,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:lead_nitrate_salt_dust": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:lead_ore": [
       {
         "amount": 7,
@@ -32678,6 +33116,16 @@
       {
         "amount": 5,
         "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lead_oxide_dust": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:lead_pipe": [
@@ -32788,6 +33236,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lead_sulfate_salt_dust": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:lead_swage_block": [
@@ -33738,6 +34196,12 @@
         "aspect": "thaumaturge:ignis"
       }
     ],
+    "feedback:magnesium_carbonate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:magnesium_case": [
       {
         "amount": 1,
@@ -33754,6 +34218,12 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:magnesium_chloride_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:magnesium_coil_spring": [
@@ -33958,6 +34428,16 @@
         "aspect": "thaumaturge:ignis"
       }
     ],
+    "feedback:magnesium_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:magnesium_foil": [
       {
         "amount": 1,
@@ -34048,6 +34528,12 @@
         "aspect": "thaumaturge:ignis"
       }
     ],
+    "feedback:magnesium_hydroxide_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:magnesium_large_shot": [
       {
         "amount": 1,
@@ -34082,6 +34568,18 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:magnesium_nitrate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:magnesium_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:magnesium_pipe": [
@@ -34280,6 +34778,12 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:magnesium_sulfate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:magnesium_swage_block": [
@@ -40434,6 +40938,16 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:nickel_carbonate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:nickel_case": [
       {
         "amount": 1,
@@ -40450,6 +40964,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:nickel_chloride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:nickel_coil_spring": [
@@ -40654,6 +41178,16 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:nickel_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:nickel_foil": [
       {
         "amount": 1,
@@ -40744,6 +41278,16 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:nickel_hydroxide_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:nickel_large_shot": [
       {
         "amount": 1,
@@ -40778,6 +41322,26 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:nickel_nitrate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:nickel_oxide_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:nickel_pipe": [
@@ -40976,6 +41540,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:nickel_sulfate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:nickel_swage_block": [
@@ -45184,6 +45758,46 @@
         "aspect": "thaumaturge:ignis"
       }
     ],
+    "feedback:potassium_carbonate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:potassium_chloride_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:potassium_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:potassium_hydroxide_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:potassium_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:potassium_sulfate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:potion": [
       {
         "amount": 3,
@@ -46442,6 +47056,18 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:redstone_carbonate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:redstone_chloride_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:redstone_chromium_birdshot": [
       {
         "amount": 1,
@@ -47400,6 +48026,22 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:redstone_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:redstone_hydroxide_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:redstone_loose_rock": [
       {
         "amount": 6,
@@ -47422,6 +48064,12 @@
         "aspect": "thaumaturge:victus"
       }
     ],
+    "feedback:redstone_nitrate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:redstone_ore": [
       {
         "amount": 6,
@@ -47442,6 +48090,18 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:victus"
+      }
+    ],
+    "feedback:redstone_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:redstone_sulfate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:redstone_superconductor_coil_spring": [
@@ -50262,6 +50922,16 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:silver_carbonate_salt_dust": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:silver_case": [
       {
         "amount": 2,
@@ -50274,6 +50944,16 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:silver_chloride_salt_dust": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:silver_coil_spring": [
@@ -50434,6 +51114,16 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:silver_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:silver_foil": [
       {
         "amount": 2,
@@ -50504,6 +51194,16 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:silver_hydroxide_salt_dust": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:silver_large_shot": [
       {
         "amount": 1,
@@ -50530,6 +51230,26 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:silver_nitrate_salt_dust": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:silver_oxide_dust": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:silver_pipe": [
@@ -50684,6 +51404,16 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:silver_sulfate_salt_dust": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:silver_swage_block": [
@@ -50912,6 +51642,12 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:sodium_carbonate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:sodium_case": [
       {
         "amount": 1,
@@ -51132,6 +51868,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:sodium_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:sodium_foil": [
       {
         "amount": 1,
@@ -51222,6 +51968,12 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:sodium_hydroxide_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:sodium_large_shot": [
       {
         "amount": 1,
@@ -51256,6 +52008,18 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:sodium_nitrate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:sodium_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:sodium_pipe": [
@@ -51454,6 +52218,12 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:sodium_sulfate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:sodium_swage_block": [
@@ -89890,10 +90660,30 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:zinc_carbonate_salt_dust": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:zinc_case": [
       {
         "amount": 1,
         "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:zinc_chloride_salt_dust": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:zinc_coil_spring": [
@@ -89982,6 +90772,16 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:zinc_fluoride_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:zinc_foil": [
       {
         "amount": 1,
@@ -90012,6 +90812,16 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:zinc_hydroxide_salt_dust": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:zinc_large_shot": [
       {
         "amount": 1,
@@ -90030,10 +90840,30 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:zinc_nitrate_salt_dust": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:zinc_ore": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:zinc_oxide_dust": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:zinc_pipe": [
@@ -90100,6 +90930,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:zinc_sulfate_salt_dust": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
       }
     ],
     "feedback:zinc_swage_block": [
