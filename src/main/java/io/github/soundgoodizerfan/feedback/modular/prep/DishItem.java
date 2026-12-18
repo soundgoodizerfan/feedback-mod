@@ -22,6 +22,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -105,6 +106,35 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
             tooltip.add(Component.translatable("modular.feedback.dish.spilling").withStyle(ChatFormatting.RED));
         if (figures.spilled() > 0)
             tooltip.add(Component.translatable("modular.feedback.dish.spilled", Math.round(figures.spilled() * 100)).withStyle(ChatFormatting.GRAY));
+    }
+
+    /**
+     * The shaped container (bowl, plate, skewer) the dish was built on, as the part item it was made from with its material and state, or empty
+     * for a dough container (a loaf is both container and food). The same stack the part bench makes ({@code ToolDesigns.items}).
+     */
+    private static ItemStack container(ItemStack stack, Level level) {
+        GearBuild design = DishBake.buildOf(stack);
+        GearData data = GearData.on(level);
+        GearType type = design == null ? null : data.dishes().get(design.type());
+        GearBuild.Fill fill = type == null ? null : design.fill(type.primary());
+        if (fill == null || !DishBake.shell(type, type.primary(), fill, data))
+            return ItemStack.EMPTY;
+        var back = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.items(fill, io.github.soundgoodizerfan.feedback.process.ClientMaterials.on(level), fill.count());
+        return back.isEmpty() ? ItemStack.EMPTY : back.get(0);
+    }
+
+    /** Eaten whole, the dish leaves its container in the hand, or in the inventory (dropped if full), as a stew leaves its bowl. */
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        ItemStack container = level.isClientSide ? ItemStack.EMPTY : container(stack, level); // read before the dish is consumed
+        ItemStack left = super.finishUsingItem(stack, level, entity);
+        if (container.isEmpty() || entity instanceof Player p && p.getAbilities().instabuild)
+            return left;
+        if (left.isEmpty())
+            return container;
+        if (!(entity instanceof Player player) || !player.getInventory().add(container))
+            entity.spawnAtLocation(container);
+        return left;
     }
 
     @Override
