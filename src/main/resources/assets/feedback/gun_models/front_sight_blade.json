@@ -1,0 +1,9 @@
+{
+  "__comment": "Front sight blade on an open-frame gun: a plane (alpha detail, a quarter texel wide would be a sliver of a box), on top, at the muzzle end.",
+  "elements": [
+    {"name": "blade|METAL", "from": [0, 0.75, -13.75], "to": [0, 1.0, -13.25]}
+  ],
+  "groups": [
+    {"name": "follow:+y:outer@0.75;stretch:+y:height@0.25;follow:-z:length@14", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

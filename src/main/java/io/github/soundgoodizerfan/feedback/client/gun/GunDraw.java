@@ -930,32 +930,37 @@ final class GunDraw {
         return v.has("D") ? -v.r() - 2 * v.r2() : -v.r();
     }
 
+    /** The model file {@code name} drawn at these measures, its origin at (0, oy, oz), in the mesh's current role. */
+    private static void model(GunMesh m, String name, float oy, float oz, Tile tile, Object... measures) {
+        java.util.Map<String, Float> map = new java.util.HashMap<>();
+        for (int i = 0; i < measures.length; i += 2)
+            map.put((String) measures[i], ((Number) measures[i + 1]).floatValue());
+        GunModelFile.draw(m, name, map, 0, oy, oz, tile);
+    }
+
     private static void barrels(GunMesh m, GunView v) {
         float start = breech(v), end = front(v), r = v.r(), len = start - end;
         m.part(v, "B");
-        m.rod(0, 0, r, start, end, Tile.BRUSHED);
+        model(m, "barrel", 0, start, null, "length", len, "outer", r, "bore", v.bore());
         if (v.has("D")) {
-            float y = -r - v.r2(), end2 = start - Math.max(v.len2(), 1f);
+            float y = -r - v.r2(), len2 = Math.max(v.len2(), 1f);
             m.part(v, "D");
-            m.rod(0, y, v.r2(), start, end2, Tile.BRUSHED);
-            float b = Math.max(0.125f, v.r2() - 0.25f);
-            m.box(-b, y - b, end2 - 0.0625f, b, y + b, end2, Tile.BORE);
+            model(m, "barrel", y, start, null, "length", len2, "outer", v.r2(), "bore", Math.max(0.125f, v.r2() - 0.25f));
         }
         // Iron sights: a front post as tall as the rear notch's line, so the two line up when aimed.
-        if (v.longGun() && !v.has("S")) {
-            m.part(v, "B").box(-0.125f, r, end + 0.25f, 0.125f, Math.max(r + 0.5f, v.top() + 0.25f), end + 0.75f, Tile.METAL);
-        }
+        if (v.longGun() && !v.has("S"))
+            model(m.part(v, "B"), "front_sight_post", 0, start, null, "length", len, "outer", r, "height", Math.max(0.5f, v.top() + 0.25f - r));
         if (v.openFrame() && !v.has("S"))
-            m.part(v, "B").box(-0.0625f, r, end + 0.25f, 0.0625f, Math.max(r + 0.25f, v.top() + 0.0625f), end + 0.75f, Tile.METAL);
+            model(m.part(v, "B"), "front_sight_blade", 0, start, null, "length", len, "outer", r, "height", Math.max(0.25f, v.top() + 0.0625f - r));
         if (v.has("H"))
-            m.part(v, "H").rod(0, 0, r + 0.25f, start, start - Math.max(1f, len * 0.7f), Tile.VENT);
+            model(m.part(v, "H"), "sleeve", 0, start, Tile.VENT, "length", Math.max(1f, len * 0.7f), "outer", r + 0.25f);
         if (v.has("Z")) {
             float stop = start - Math.min(len - 0.5f, 6f);
             m.part(v, "Z");
             m.rings(0, 0, r + 0.25f, start - 0.25f, stop, Math.max(1, (int) ((start - stop) / 0.75f)), 0.25f, Tile.RIBBED);
         }
         if (v.has("J"))
-            m.part(v, "J").rod(0, 0, r + 0.25f, start - len * 0.3f, start - len * 0.65f, Tile.PANEL);
+            model(m.part(v, "J"), "sleeve", 0, start - len * 0.3f, Tile.PANEL, "length", len * 0.35f, "outer", r + 0.25f);
         if (v.has("k")) {
             // The heat sink: a finned block clamped under the barrel.
             float s0 = start - 0.5f, s1 = start - Math.min(len - 0.5f, 5f);
@@ -968,7 +973,7 @@ final class GunDraw {
             }
         }
         if (v.has("Q"))
-            m.part(v, "Q").rod(0, 0, r + 0.25f, end, end + Math.min(2.5f, len * 0.4f), Tile.BRUSHED);
+            model(m.part(v, "Q"), "sleeve", 0, end + Math.min(2.5f, len * 0.4f), Tile.BRUSHED, "length", Math.min(2.5f, len * 0.4f), "outer", r + 0.25f);
         if (v.has("P")) {
             float f = v.variant("P").isEmpty() ? 0.5f : Integer.parseInt(v.variant("P")) / 100f;
             float z = GunView.snap(start - len * f, 0.25f);
@@ -986,23 +991,13 @@ final class GunDraw {
 
     /** Devices on the muzzle, front to front: a brake, then a can; the bore's mouth on the last. */
     private static void muzzle(GunMesh m, GunView v) {
-        float z = front(v), r = v.r();
+        float z = front(v), r = v.r(), b = v.bore();
         if (v.has("N")) {
-            m.part(v, "N");
-            m.rod(0, 0, r + 0.125f, z, z - 1.5f, Tile.METAL);
-            m.box(-r - 0.1875f, -r * 0.5f, z - 1.125f, r + 0.1875f, r * 0.5f, z - 0.625f, Tile.BORE);
+            model(m.part(v, "N"), "muzzle_brake", 0, z, null, "outer", r + 0.125f, "bore", b);
             z -= 1.5f;
         }
-        if (v.has("M")) {
-            float rr = Math.max(0.875f, r + 0.375f);
-            m.part(v, "M");
-            m.rod(0, 0, rr, z, z - 4.5f, Tile.BRUSHED);
-            m.rod(0, 0, rr + 0.0625f, z, z - 0.5f, Tile.KNURL);
-            m.rod(0, 0, rr + 0.0625f, z - 4f, z - 4.5f, Tile.KNURL);
-            z -= 4.5f;
-        }
-        float b = v.bore();
-        m.box(-b, -b, z - 0.0625f, b, b, z, Tile.BORE);
+        if (v.has("M"))
+            model(m.part(v, "M"), "suppressor", 0, z, null, "outer", Math.max(0.875f, r + 0.375f), "bore", b);
     }
 
     /** Hung under the barrel: a tube magazine, a counterweight, a bipod, a bayonet. */

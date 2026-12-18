@@ -1,0 +1,251 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.client.gun;
+
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import io.github.soundgoodizerfan.feedback.client.gun.GunMesh.Tile;
+
+/**
+ * A gun part's shape from a model file, {@code assets/feedback/gun_models/<name>.json}: a Java block model as Blockbench exports it
+ * (turn on "Allow modded size", the guns run past 48 units). Units are model pixels, the bore runs along -z, and the file is drawn at the
+ * measures written in its group names, so what Blockbench shows is the part at its reference size. Read from the classpath rather than
+ * the resource manager, so the offline dev tools ({@link GunSheetDump}, {@link GunModelCheck}) load the same files the game does.
+ *
+ * <p>Why a Java block model: it is the one format Blockbench writes with an outliner of named groups ({@code groups}, nested or by cube
+ * index), and a group name is free text, so a group's job rides in its name and survives every save. A cube's name is {@code label|TILE}
+ * ({@link Tile}; metal when absent). A cube with one extent zero is a plane ({@link GunMesh#plane}), how detail under a quarter texel is drawn.
+ *
+ * <p>A group name is jobs joined by {@code ;}, each {@code kind:args@reference}:
+ * <ul>
+ * <li>{@code fixed}: the cubes as written.
+ * <li>{@code stretch:<-|+><axis>:<measure>@<ref>}: the cubes whose face on that side is the group's outermost grow by {@code measure - ref} on that side. The texture repeats
+ * along the longer face ({@link GunMesh}), it is never stretched. {@code stretch:-z:length@14}: grows toward the muzzle.
+ * <li>{@code follow:<-|+><axis>:<measure>@<ref>}: every cube moves by the change of the measure (a front sight follows the barrel's length).
+ * <li>{@code radial:<measure>@<ref>[,<measure>@<ref>]}: about the bore axis (x, y of 0): each x and y coordinate moves outward by the change of the
+ * measure whose reference is nearest its distance from the axis, so a barrel's hole faces ({@code bore}) and wall faces ({@code outer}) each follow their
+ * own measure; a coordinate on the axis stays. A clamp-on attachment is a radial group of its own measure ({@code width}).
+ * </ul>
+ */
+final class GunModelFile {
+
+    /** A cube as resolved at some measures, in part space. */
+    record Cube(String group, String label, Tile tile, float x0, float y0, float z0, float x1, float y1, float z1) {
+        boolean flat() {
+            return x0 == x1 || y0 == y1 || z0 == z1;
+        }
+    }
+
+    private record Job(String kind, String dir, int axis, List<String> measures, List<Float> refs) {
+    }
+
+    private record Group(String name, List<Job> jobs, List<float[]> boxes, List<String> labels, List<Tile> tiles) {
+    }
+
+    private static final Map<String, GunModelFile> CACHE = new HashMap<>();
+
+    private final String name;
+    private final List<Group> groups = new ArrayList<>();
+
+    private GunModelFile(String name) {
+        this.name = name;
+    }
+
+    static synchronized GunModelFile of(String name) {
+        return CACHE.computeIfAbsent(name, GunModelFile::load);
+    }
+
+    /** Every model file there is, for the check. */
+    static List<String> all() {
+        try {
+            java.nio.file.Path dir = java.nio.file.Path.of(GunModelFile.class.getResource("/assets/feedback/gun_models").toURI());
+            try (var files = java.nio.file.Files.list(dir)) {
+                return files.map(f -> f.getFileName().toString()).filter(f -> f.endsWith(".json")).map(f -> f.substring(0, f.length() - 5)).sorted().toList();
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static GunModelFile load(String name) {
+        String path = "/assets/feedback/gun_models/" + name + ".json";
+        try (var in = GunModelFile.class.getResourceAsStream(path)) {
+            if (in == null)
+                throw new IllegalStateException("no gun model file " + path);
+            Reader r = new InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8);
+            JsonObject root = JsonParser.parseReader(r).getAsJsonObject();
+            GunModelFile f = new GunModelFile(name);
+            JsonArray elements = root.getAsJsonArray("elements");
+            boolean[] taken = new boolean[elements.size()];
+            if (root.has("groups"))
+                for (JsonElement g : root.getAsJsonArray("groups"))
+                    f.group(g, "", elements, taken, f);
+            List<Integer> loose = new ArrayList<>();
+            for (int i = 0; i < taken.length; i++)
+                if (!taken[i])
+                    loose.add(i);
+            if (!loose.isEmpty()) {
+                Group g = new Group("fixed", jobs("fixed"), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+                for (int i : loose)
+                    cube(g, elements.get(i).getAsJsonObject());
+                f.groups.add(g);
+            }
+            return f;
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(path, e);
+        }
+    }
+
+    /** A group (or an index into the elements): nested groups add their cubes to the nearest named one, the outermost name giving the jobs. */
+    private void group(JsonElement g, String inherited, JsonArray elements, boolean[] taken, GunModelFile into) {
+        if (!g.isJsonObject())
+            return;
+        JsonObject o = g.getAsJsonObject();
+        String name = inherited.isEmpty() ? o.get("name").getAsString() : inherited;
+        Group group = new Group(name, jobs(name), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        collect(o, name, elements, taken, group);
+        if (!group.boxes.isEmpty())
+            into.groups.add(group);
+    }
+
+    private void collect(JsonObject o, String name, JsonArray elements, boolean[] taken, Group group) {
+        for (JsonElement c : o.getAsJsonArray("children")) {
+            if (c.isJsonPrimitive()) {
+                taken[c.getAsInt()] = true;
+                cube(group, elements.get(c.getAsInt()).getAsJsonObject());
+            } else
+                collect(c.getAsJsonObject(), name, elements, taken, group);
+        }
+    }
+
+    private static void cube(Group g, JsonObject e) {
+        JsonArray a = e.getAsJsonArray("from"), b = e.getAsJsonArray("to");
+        float[] box = new float[6];
+        for (int i = 0; i < 3; i++) {
+            float lo = a.get(i).getAsFloat(), hi = b.get(i).getAsFloat();
+            box[i] = Math.min(lo, hi);
+            box[i + 3] = Math.max(lo, hi);
+        }
+        String label = e.has("name") ? e.get("name").getAsString() : "cube";
+        int bar = label.indexOf('|');
+        Tile tile = bar < 0 ? Tile.METAL : Tile.valueOf(label.substring(bar + 1).trim());
+        g.boxes.add(box);
+        g.labels.add(bar < 0 ? label : label.substring(0, bar));
+        g.tiles.add(tile);
+    }
+
+    private static List<Job> jobs(String name) {
+        List<Job> out = new ArrayList<>();
+        for (String j : name.split(";")) {
+            j = j.trim();
+            if (j.equals("fixed"))
+                continue;
+            String[] k = j.split(":");
+            switch (k[0]) {
+                case "stretch", "follow" -> {
+                    String[] m = k[2].split("@");
+                    out.add(new Job(k[0], k[1].substring(0, 1), "xyz".indexOf(k[1].charAt(1)), List.of(m[0]), List.of(Float.parseFloat(m[1]))));
+                }
+                case "radial" -> {
+                    List<String> ms = new ArrayList<>();
+                    List<Float> refs = new ArrayList<>();
+                    for (String p : k[1].split(",")) {
+                        ms.add(p.split("@")[0]);
+                        refs.add(Float.parseFloat(p.split("@")[1]));
+                    }
+                    out.add(new Job("radial", "", -1, ms, refs));
+                }
+                default -> throw new IllegalStateException("gun model group job '" + j + "'");
+            }
+        }
+        return out;
+    }
+
+    /** The cubes at these measures, shifted by (ox, oy, oz). A cube a stretch has collapsed (no length left) is left out. */
+    List<Cube> at(Map<String, Float> measures, float ox, float oy, float oz) {
+        List<Cube> out = new ArrayList<>();
+        for (Group g : groups) {
+            float[] ext = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
+            for (float[] b : g.boxes)
+                for (int i = 0; i < 3; i++) {
+                    ext[i] = Math.min(ext[i], b[i]);
+                    ext[i + 3] = Math.max(ext[i + 3], b[i + 3]);
+                }
+            for (int n = 0; n < g.boxes.size(); n++) {
+                float[] b = g.boxes.get(n).clone();
+                for (Job j : g.jobs)
+                    apply(j, b, ext, measures);
+                boolean gone = false;
+                for (int i = 0; i < 3; i++)
+                    gone |= b[i + 3] < b[i];
+                if (gone)
+                    continue;
+                out.add(new Cube(g.name, g.labels.get(n), g.tiles.get(n), b[0] + ox, b[1] + oy, b[2] + oz, b[3] + ox, b[4] + oy, b[5] + oz));
+            }
+        }
+        return out;
+    }
+
+    private float measure(Map<String, Float> measures, String m) {
+        Float v = measures.get(m);
+        if (v == null)
+            throw new IllegalStateException("gun model " + name + " wants measure '" + m + "'");
+        return v;
+    }
+
+    private void apply(Job j, float[] b, float[] ext, Map<String, Float> measures) {
+        switch (j.kind) {
+            case "stretch" -> {
+                float d = measure(measures, j.measures.get(0)) - j.refs.get(0);
+                int a = j.axis;
+                if (j.dir.equals("+")) {
+                    if (b[a + 3] == ext[a + 3])
+                        b[a + 3] += d;
+                } else if (b[a] == ext[a])
+                    b[a] -= d;
+            }
+            case "follow" -> {
+                float d = (measure(measures, j.measures.get(0)) - j.refs.get(0)) * (j.dir.equals("+") ? 1 : -1);
+                b[j.axis] += d;
+                b[j.axis + 3] += d;
+            }
+            case "radial" -> {
+                float[] d = new float[j.measures.size()];
+                for (int i = 0; i < d.length; i++)
+                    d[i] = measure(measures, j.measures.get(i)) - j.refs.get(i);
+                for (int i : new int[]{0, 1, 3, 4}) {
+                    float c = b[i];
+                    if (c == 0)
+                        continue;
+                    int best = 0;
+                    for (int k = 1; k < d.length; k++)
+                        if (Math.abs(Math.abs(c) - j.refs.get(k)) < Math.abs(Math.abs(c) - j.refs.get(best)))
+                            best = k;
+                    b[i] += Math.signum(c) * d[best];
+                }
+            }
+            default -> throw new IllegalStateException(j.kind);
+        }
+    }
+
+    /** Draws the file at these measures, its origin at (ox, oy, oz), in the mesh's current role; {@code tile} replaces every cube's tile when not null. */
+    static void draw(GunMesh m, String name, Map<String, Float> measures, float ox, float oy, float oz, Tile tile) {
+        for (Cube c : of(name).at(measures, ox, oy, oz)) {
+            Tile t = tile == null ? c.tile() : tile;
+            if (c.flat())
+                m.plane(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), t);
+            else
+                m.box(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), t);
+        }
+    }
+}

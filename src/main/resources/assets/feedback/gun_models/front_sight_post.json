@@ -1,0 +1,9 @@
+{
+  "__comment": "Front sight post on a long gun's barrel: sits on top (follows outer), as tall as the rear notch (height), at the muzzle end (follows length).",
+  "elements": [
+    {"name": "post|METAL", "from": [-0.125, 0.75, -13.75], "to": [0.125, 1.25, -13.25]}
+  ],
+  "groups": [
+    {"name": "follow:+y:outer@0.75;stretch:+y:height@0.5;follow:-z:length@14", "origin": [0, 0, 0], "children": [0]}
+  ]
+}
