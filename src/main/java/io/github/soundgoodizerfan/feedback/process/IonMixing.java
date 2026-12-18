@@ -98,6 +98,8 @@ public final class IonMixing {
 
     /** The mB of solution a stack's ledger is written per. */
     public static final int PER_MB = 1000;
+    /** Each ion's share of a solution is held to the nearest 10 mB per 1000, so two near-equal solutions are equal and stack and merge. */
+    public static final int COARSE_MB = 10;
 
     /** The liquid left once the ions that fell out are gone: plain water, the stock fluid of the one pair left, or a solution carrying the ledger. */
     private static FluidStack remaining(IonTable table, IonLedger left, int volume) {
@@ -120,7 +122,7 @@ public final class IonMixing {
         FluidStack out = new FluidStack(BuiltInRegistries.FLUID.get(SOLUTION), volume);
         IonLedger per = IonLedger.EMPTY;
         for (var e : left.ions().entrySet())
-            per = per.with(e.getKey(), Math.max(1, Math.round((long) e.getValue() * PER_MB / (float) volume)));
+            per = per.with(e.getKey(), Math.max(COARSE_MB, Math.round((long) e.getValue() * PER_MB / (float) volume / COARSE_MB) * COARSE_MB));
         out.set(FDataComponents.SOLUTION.get(), per);
         return out;
     }

@@ -9,6 +9,9 @@ import java.util.Optional;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.core.unit.Units;
+
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -32,9 +35,10 @@ import net.minecraft.resources.ResourceLocation;
  *                   hydroxide is lye): both a way to put a stock fluid into the ledger and the fluid a solution of only that pair settles back to.
  * @param cation     the figures only a cation has.
  * @param anion      the figures only an anion has.
+ * @param reducer    present when the element takes oxygen off a hotter-held oxide ({@link ChemistryRules#redox}): what it is fed as and what it leaves as.
  */
-public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, float solubility, float weight, float melt, float toxicity, boolean ionic, int glow, List<String> tags,
-                  Optional<ResourceLocation> material, Map<ResourceLocation, ResourceLocation> solidWith, Map<ResourceLocation, ResourceLocation> fluidWith, Optional<Cation> cation, Optional<Anion> anion) {
+public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, float solubility, float weight, Tu melt, float toxicity, boolean ionic, int glow, List<String> tags,
+                  Optional<ResourceLocation> material, Map<ResourceLocation, ResourceLocation> solidWith, Map<ResourceLocation, ResourceLocation> fluidWith, Optional<Cation> cation, Optional<Anion> anion, Optional<Reducer> reducer) {
 
     /**
      * @param potential  the electrode potential in volts, for a cation that has none in the material tables (the series is {@link IonSeries}, read from the materials' own volts).
@@ -53,6 +57,17 @@ public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, floa
                 ResourceLocation.CODEC.optionalFieldOf("oxide_fluid").forGetter(Cation::oxideFluid),
                 ResourceLocation.CODEC.optionalFieldOf("plates").forGetter(Cation::plates),
                 ResourceLocation.CODEC.optionalFieldOf("residue").forGetter(Cation::residue)).apply(i, Cation::new));
+    }
+
+    /**
+     * What a reducer is fed as and gives off, read by the oxide-reduction rule: a fluid in and out (hydrogen to steam, carbon monoxide to carbon dioxide),
+     * and/or an item tag (coals), or neither for a metal fed as its own dust (aluminium).
+     */
+    public record Reducer(Optional<ResourceLocation> fluidIn, Optional<ResourceLocation> fluidOut, Optional<ResourceLocation> itemTag) {
+        public static final Codec<Reducer> CODEC = RecordCodecBuilder.create(i -> i.group(
+                ResourceLocation.CODEC.optionalFieldOf("fluid_in").forGetter(Reducer::fluidIn),
+                ResourceLocation.CODEC.optionalFieldOf("fluid_out").forGetter(Reducer::fluidOut),
+                ResourceLocation.CODEC.optionalFieldOf("item_tag").forGetter(Reducer::itemTag)).apply(i, Reducer::new));
     }
 
     /** The line of an oxide's stability against temperature; a reducer wins wherever its own line is lower than the metal's. */
@@ -80,17 +95,19 @@ public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, floa
      * @param acidStrength  how readily its hydrogen salt gives up the hydrogen: a strong acid displaces a weaker one from its salt, and below
      *                      {@link IonGrid#WEAK_LINE} the hydrogen salt does not stay dissolved at all (water, carbonic acid).
      * @param dropsOutWith  cation tags it falls out of solution with whatever the score says.
+     * @param roastsTo      the gas a salt of it gives when roasted in air, beside the oxide (sulfide gives sulfur dioxide); absent for one that does not roast.
      * @param element       the fluid it leaves at the anode of an electrolysis (chloride gives chlorine); oxygen when absent (water gives it up instead).
      */
-    public record Anion(Optional<Float> decomposesAt, List<Gas> decomposesTo, float oxidiser, float acidStrength, List<String> dropsOutWith,
-                       Optional<ResourceLocation> element) {
+    public record Anion(Optional<Tu> decomposesAt, List<Gas> decomposesTo, float oxidiser, float acidStrength, List<String> dropsOutWith,
+                       Optional<ResourceLocation> element, Optional<ResourceLocation> roastsTo) {
         public static final Codec<Anion> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.FLOAT.optionalFieldOf("decomposes_at").forGetter(Anion::decomposesAt),
+                Units.codec(Tu::new).optionalFieldOf("decomposes_at").forGetter(Anion::decomposesAt),
                 Gas.CODEC.listOf().optionalFieldOf("decomposes_to", List.of()).forGetter(Anion::decomposesTo),
                 Codec.FLOAT.optionalFieldOf("oxidiser", 0f).forGetter(Anion::oxidiser),
                 Codec.FLOAT.fieldOf("acid_strength").forGetter(Anion::acidStrength),
                 Codec.STRING.listOf().optionalFieldOf("drops_out_with", List.of()).forGetter(Anion::dropsOutWith),
-                ResourceLocation.CODEC.optionalFieldOf("element").forGetter(Anion::element)).apply(i, Anion::new));
+                ResourceLocation.CODEC.optionalFieldOf("element").forGetter(Anion::element),
+                ResourceLocation.CODEC.optionalFieldOf("roasts_to").forGetter(Anion::roastsTo)).apply(i, Anion::new));
     }
 
     public static final Codec<Ion> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -99,7 +116,7 @@ public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, floa
             Codec.INT.optionalFieldOf("flame_colour").forGetter(Ion::flame),
             Codec.FLOAT.fieldOf("solubility").forGetter(Ion::solubility),
             Codec.FLOAT.optionalFieldOf("weight", 2f).forGetter(Ion::weight),
-            Codec.FLOAT.optionalFieldOf("melt", 800f).forGetter(Ion::melt),
+            Units.codec(Tu::new).optionalFieldOf("melt", new Tu(800f)).forGetter(Ion::melt),
             Codec.FLOAT.optionalFieldOf("toxicity", 0.5f).forGetter(Ion::toxicity),
             Codec.BOOL.optionalFieldOf("ionic", true).forGetter(Ion::ionic),
             Codec.intRange(0, 15).optionalFieldOf("glow", 0).forGetter(Ion::glow),
@@ -108,7 +125,8 @@ public record Ion(ResourceLocation id, int colour, Optional<Integer> flame, floa
             Codec.unboundedMap(ResourceLocation.CODEC, ResourceLocation.CODEC).optionalFieldOf("solid_with", Map.of()).forGetter(Ion::solidWith),
             Codec.unboundedMap(ResourceLocation.CODEC, ResourceLocation.CODEC).optionalFieldOf("fluid_with", Map.of()).forGetter(Ion::fluidWith),
             Cation.CODEC.optionalFieldOf("cation").forGetter(Ion::cation),
-            Anion.CODEC.optionalFieldOf("anion").forGetter(Ion::anion)).apply(i, Ion::new));
+            Anion.CODEC.optionalFieldOf("anion").forGetter(Ion::anion),
+            Reducer.CODEC.optionalFieldOf("reducer").forGetter(Ion::reducer)).apply(i, Ion::new));
 
     /** The path of the id: {@code copper}, {@code sulfate}. */
     public String name() {

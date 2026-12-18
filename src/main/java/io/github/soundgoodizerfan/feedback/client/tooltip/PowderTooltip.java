@@ -40,7 +40,7 @@ public final class PowderTooltip {
                 Component.translatable("feedback.powder.strength." + powder.strengthWord(p.peakPressure().value()))).withStyle(ChatFormatting.GRAY));
         if (Readout.instrumented(Quantity.PRESSURE))
             event.getToolTip().add(Readout.reading(Quantity.PRESSURE, "feedback.powder.peak",
-                    Readout.figure(Quantity.PRESSURE, powder.pressure())).copy().withStyle(ChatFormatting.GRAY));
+                    Readout.figure(Quantity.PRESSURE, powder.pressure().value())).copy().withStyle(ChatFormatting.GRAY));
         if (Readout.instrumented(Quantity.FIGURE))
             event.getToolTip().add(Readout.reading(Quantity.FIGURE, "feedback.powder.burn",
                     Readout.figure(Quantity.FIGURE, powder.burnRate())).copy().withStyle(ChatFormatting.GRAY));

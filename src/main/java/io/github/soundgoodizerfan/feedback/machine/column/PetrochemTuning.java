@@ -57,7 +57,7 @@ public final class PetrochemTuning {
      * to its target each second, slower the bigger it is. A unit with a compressor stage (a Condenser
      * against it) reaches the frozen set point, any other the chilled one ({@link MachineTuning#ICEBOX_COLD_TU}).
      */
-    public static final int ROOM_RADIUS = 7;
+    public static final int ROOM_RADIUS = io.github.soundgoodizerfan.feedback.core.multiblock.RoomAssembler.ROOM_RADIUS;
 
     public static final int ROOM_FILL_TICKS = 100;
 

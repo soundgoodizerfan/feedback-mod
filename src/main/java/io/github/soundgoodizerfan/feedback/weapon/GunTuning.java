@@ -24,13 +24,11 @@ public final class GunTuning {
     public static final float GUN_PROPELLANT_PEAK_PU = 3f;
 
     /**
-     * A powder's figures by what went in ({@link Powder}): the stock mix is charcoal, saltpetre (oxygen balance 2) and a tenth of
-     * sulfur and gives the gunpowder material's own figures. A fuel's heat scales strength, its burn time the speed (to the
-     * fourth root), sulfur speeds it; factors clamp to a band, figures snap to quarter steps so close mixes stack, and the
+     * A powder's figures by what went in ({@link Powder}): the stock mix gives the powder material's own figures. The reference mix is the powder material's own {@code powder} block. A fuel's heat scales strength, its burn time the speed (to the
+     * fourth root), a burn promoter's share (sulfur) speeds it; factors clamp to a band, figures snap to quarter steps so close mixes stack, and the
      * words call a figure fast or strong at 1.25 times stock, slow or weak at 0.85.
      */
-    public static final net.minecraft.resources.ResourceLocation POWDER_REF_FUEL = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("feedback", "charcoal");
-    public static final float POWDER_REF_OXIDISER = 2f, POWDER_REF_SULFUR = 0.1f, POWDER_SULFUR_SPEED = 2f, POWDER_SPEED_EXPONENT = 0.25f,
+    public static final float POWDER_PROMOTER_SPEED = 2f, POWDER_SPEED_EXPONENT = 0.25f,
             POWDER_FACTOR_MIN = 0.5f, POWDER_FACTOR_MAX = 2f, POWDER_STEP = 0.25f, POWDER_FAST = 1.25f, POWDER_SLOW = 0.85f;
 
     /** Work done on a projectile per Pu over one cubic metre. Anchors Pu to work: 3 Pu is about 100 MPa. */

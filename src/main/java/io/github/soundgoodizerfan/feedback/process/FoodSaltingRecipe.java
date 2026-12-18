@@ -48,6 +48,9 @@ public class FoodSaltingRecipe extends CustomRecipe {
         return seen == 2 && salt == 1 ? food : -1;
     }
 
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.level.material.Fluid> PICKLING =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID, io.github.soundgoodizerfan.feedback.Feedback.id("pickling"));
+
     /** mB of the pickling fluid one food takes. */
     public static final int PICKLE_MB = 100;
 
@@ -57,10 +60,9 @@ public class FoodSaltingRecipe extends CustomRecipe {
      * the copper and brick buckets, which hold any amount, are.
      */
     private static boolean pickle(ItemStack stack) {
-        var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID, io.github.soundgoodizerfan.feedback.Feedback.id("pickling"));
         return net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack.copyWithCount(1))
                 .map(h -> h.drain(PICKLE_MB, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE))
-                .filter(f -> f.getAmount() == PICKLE_MB && f.getFluid().builtInRegistryHolder().is(tag)).isPresent();
+                .filter(f -> f.getAmount() == PICKLE_MB && f.getFluid().builtInRegistryHolder().is(PICKLING)).isPresent();
     }
 
     /** The container comes back with the pickling fluid it spent drawn off. */

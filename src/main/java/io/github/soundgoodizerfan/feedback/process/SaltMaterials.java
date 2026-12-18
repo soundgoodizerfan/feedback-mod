@@ -84,7 +84,7 @@ public final class SaltMaterials {
     }
 
     private static JsonObject salt(Ion c, Ion a) {
-        float melt = (c.melt() + a.melt()) / 2f;
+        float melt = (c.melt().value() + a.melt().value()) / 2f;
         JsonObject o = solid("salt", c.colour(), (c.weight() + a.weight()) / 2f, melt, Math.max(c.toxicity(), a.toxicity()), 2f,
                 IonGrid.dissolves(c, a) ? 0.4f : 0.7f);
         // A glow cation's salts are phosphors, the way zinc sulfide is: they light a lamp panel to the cation's level.

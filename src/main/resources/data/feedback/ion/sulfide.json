@@ -13,6 +13,7 @@
         "mb": 100
       }
     ],
-    "oxidiser": 0
+    "oxidiser": 0,
+    "roasts_to": "feedback:sulfur_dioxide"
   }
 }

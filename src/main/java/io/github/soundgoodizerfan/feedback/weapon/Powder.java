@@ -5,6 +5,9 @@ package io.github.soundgoodizerfan.feedback.weapon;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import io.github.soundgoodizerfan.feedback.core.hazard.Combustion;
+import io.github.soundgoodizerfan.feedback.core.unit.Pu;
+import io.github.soundgoodizerfan.feedback.core.unit.Units;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 
@@ -25,44 +28,50 @@ import java.util.Optional;
  * Stacking: figures are quantised to quarter steps, so mixes that land in the same class are equal and stack.
  * The stock saltpetre, charcoal and tenth-sulfur mix lands exactly on the gunpowder material's own figures.
  */
-public record Powder(float pressure, float burnRate) {
+public record Powder(Pu pressure, float burnRate) {
 
     public static final Codec<Powder> CODEC = RecordCodecBuilder.create(i -> i.group(
-            Codec.FLOAT.fieldOf("pressure").forGetter(Powder::pressure),
+            Units.codec(Pu::new).fieldOf("pressure").forGetter(Powder::pressure),
             Codec.FLOAT.fieldOf("burn_rate").forGetter(Powder::burnRate)).apply(i, Powder::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, Powder> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.FLOAT, Powder::pressure, ByteBufCodecs.FLOAT, Powder::burnRate, Powder::new);
+            ByteBufCodecs.FLOAT.map(Pu::new, Pu::value), Powder::pressure, ByteBufCodecs.FLOAT, Powder::burnRate, Powder::new);
 
-    private static final ResourceLocation SULFUR = ResourceLocation.fromNamespaceAndPath("feedback", "sulfur");
-    private static final ResourceLocation POWDER = ResourceLocation.fromNamespaceAndPath("feedback", "gunpowder");
+    /** The stock powder: the material whose file states its mix ({@code powder} facet) and whose chamber gives the figures. */
+    public static Optional<Map.Entry<ResourceLocation, Material>> stock(Map<ResourceLocation, Material> materials) {
+        return materials.entrySet().stream().filter(e -> e.getValue().get(MaterialFacets.POWDER).isPresent() && e.getValue().propellant().isPresent())
+                .min(Map.Entry.comparingByKey()).map(e -> e);
+    }
 
     /** The figures a mix of these parts burns as, or empty when it is not a fuel with an oxidiser. */
     public static Optional<Powder> of(List<Cartridge.Charge> parts, Map<ResourceLocation, Material> materials) {
-        Material base = materials.get(POWDER);
-        Material charcoal = materials.get(GunTuning.POWDER_REF_FUEL);
-        if (base == null || charcoal == null || base.propellant().isEmpty())
+        var found = stock(materials);
+        if (found.isEmpty())
+            return Optional.empty();
+        var ref = found.get().getValue().get(MaterialFacets.POWDER).get();
+        Material charcoal = materials.get(ref.fuel()), saltpetre = materials.get(ref.oxidiser());
+        if (charcoal == null || saltpetre == null)
             return Optional.empty();
         Cartridge.Charge fuel = null, oxidiser = null;
-        int total = 0, sulfur = 0;
+        int total = 0;
+        float promoted = 0f;
         for (var c : parts) {
             total += c.count();
             Material m = materials.get(c.material());
             if (m == null)
                 continue;
-            if (c.material().equals(SULFUR)) {
-                sulfur += c.count();
-                continue;
-            }
-            var comb = m.get(MaterialFacets.COMBUSTION);
-            if (comb.isEmpty() || comb.get().chamber().isPresent())
-                continue;
-            if (comb.get().oxygenBalance() > 0f && comb.get().flameTemperature().isEmpty()) {
-                if (oxidiser == null || c.count() > oxidiser.count())
-                    oxidiser = c;
-            } else if (comb.get().flameTemperature().isPresent() && comb.get().burnTicks().isPresent()) {
-                if (fuel == null || c.count() > fuel.count())
-                    fuel = c;
+            promoted += c.count() * m.get(MaterialFacets.BURN_PROMOTER).orElse(0f);
+            switch (Combustion.role(m)) {
+                case OXIDISER -> {
+                    if (oxidiser == null || c.count() > oxidiser.count())
+                        oxidiser = c;
+                }
+                case FUEL -> {
+                    if (fuel == null || c.count() > fuel.count())
+                        fuel = c;
+                }
+                default -> {
+                }
             }
         }
         if (fuel == null || oxidiser == null || total <= 0)
@@ -70,13 +79,13 @@ public record Powder(float pressure, float burnRate) {
         var f = materials.get(fuel.material()).get(MaterialFacets.COMBUSTION).get();
         var o = materials.get(oxidiser.material()).get(MaterialFacets.COMBUSTION).get();
         var r = charcoal.get(MaterialFacets.COMBUSTION).get();
-        var stock = base.propellant().get();
+        var stock = found.get().getValue().propellant().get();
         // Hotter fuel gives more gas (strong); a long burner is slow. Both clamped so no fuel runs away.
         float strength = clamp(f.flameTemperature().get().value() / r.flameTemperature().get().value())
-                * clamp(o.oxygenBalance() / GunTuning.POWDER_REF_OXIDISER);
+                * clamp(o.oxygenBalance() / saltpetre.get(MaterialFacets.COMBUSTION).get().oxygenBalance());
         float speed = clamp((float) Math.pow(r.burnTicks().get() / (float) f.burnTicks().get(), GunTuning.POWDER_SPEED_EXPONENT))
-                * (1f + GunTuning.POWDER_SULFUR_SPEED * (sulfur / (float) total - GunTuning.POWDER_REF_SULFUR));
-        return Optional.of(new Powder(quantise(stock.peakPressure().value() * strength), quantise(stock.burnRate() * speed)));
+                * (1f + GunTuning.POWDER_PROMOTER_SPEED * (promoted / total - ref.promoterShare()));
+        return Optional.of(new Powder(new Pu(quantise(stock.peakPressure().value() * strength)), quantise(stock.burnRate() * speed)));
     }
 
     private static float clamp(float x) {
@@ -94,7 +103,7 @@ public record Powder(float pressure, float burnRate) {
     }
 
     public String strengthWord(float stockPressure) {
-        float r = pressure / stockPressure;
+        float r = pressure.value() / stockPressure;
         return r >= GunTuning.POWDER_FAST ? "strong" : r <= GunTuning.POWDER_SLOW ? "weak" : "ordinary";
     }
 }

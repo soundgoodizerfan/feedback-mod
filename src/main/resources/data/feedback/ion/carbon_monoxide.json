@@ -10,5 +10,9 @@
     },
     "oxide_fluid": "feedback:carbon_dioxide",
     "potential": 0.2
+  },
+  "reducer": {
+    "fluid_in": "feedback:carbon_monoxide",
+    "fluid_out": "feedback:carbon_dioxide"
   }
 }

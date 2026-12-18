@@ -49,13 +49,10 @@ public class MixtureTable extends DataTable<Mixture> {
 
     /** Oxygen a unit mass of fuel wants, in the units of a material's {@code oxygen_balance}: fitted so that saltpetre (+2) with a tenth sulfur (-1) is balanced at 75% (black powder). */
     public static final float FUEL_DEMAND = 28f / 3f;
-    /** Share of sulfur the balance assumes, and the width either side of the balanced share of oxidiser that still burns as a powder. */
-    private static final float SULFUR_SHARE = 0.1f, OXIDISER_WIDTH = 0.1f;
+    /** The width either side of the balanced share of oxidiser that still burns as a powder. */
+    private static final float OXIDISER_WIDTH = 0.1f;
     /** The window of fuel any powder takes, as a share of the whole. */
     private static final float FUEL_MIN = 0.05f, FUEL_MAX = 0.25f;
-    /** The powder every balanced mix of fuel and oxidiser resolves to: its figures (chamber pressure and burn rate) live in this material's file, so the guns read figures, never a recipe. */
-    private static final ResourceLocation POWDER = ResourceLocation.fromNamespaceAndPath("feedback", "gunpowder");
-    private static final ResourceLocation SULFUR = ResourceLocation.fromNamespaceAndPath("feedback", "sulfur");
 
     private List<Mixture> derived = List.of();
     private Object derivedFor = null;
@@ -78,38 +75,36 @@ public class MixtureTable extends DataTable<Mixture> {
         return all;
     }
 
-    private static boolean solid(Material m) {
-        return m.kind().filter(k -> k == Material.Kind.FLUID).isEmpty();
-    }
-
     private static List<Mixture> powders(Map<ResourceLocation, Material> materials) {
-        Material powder = materials.get(POWDER);
-        Material sulfur = materials.get(SULFUR);
-        if (powder == null || sulfur == null)
+        var stock = io.github.soundgoodizerfan.feedback.weapon.Powder.stock(materials);
+        var promoter = materials.entrySet().stream().filter(e -> e.getValue().get(MaterialFacets.BURN_PROMOTER).isPresent())
+                .min(Map.Entry.comparingByKey());
+        if (stock.isEmpty() || promoter.isEmpty())
             return List.of();
-        var dust = powder.items(POWDER).get("dust");
+        var dust = stock.get().getValue().items(stock.get().getKey()).get("dust");
         if (dust == null)
             return List.of();
         ItemStack result = new ItemStack(dust);
-        float sulfurNeed = Math.abs(sulfur.get(MaterialFacets.COMBUSTION).map(Material.Combustion::oxygenBalance).orElse(-1f));
+        ResourceLocation sulfur = promoter.get().getKey();
+        float sulfurNeed = Math.abs(promoter.get().getValue().get(MaterialFacets.COMBUSTION).map(Material.Combustion::oxygenBalance).orElse(-1f));
+        float share = stock.get().getValue().get(MaterialFacets.POWDER).get().promoterShare();
         List<ResourceLocation> oxidisers = new ArrayList<>(), fuels = new ArrayList<>();
         materials.forEach((id, m) -> {
-            var c = m.get(MaterialFacets.COMBUSTION);
-            if (c.isEmpty() || !solid(m) || c.get().chamber().isPresent() || id.equals(SULFUR))
-                return;
-            if (c.get().oxygenBalance() > 0f && c.get().flameTemperature().isEmpty())
-                oxidisers.add(id);
-            else if (c.get().flameTemperature().isPresent() && c.get().burnTicks().isPresent())
-                fuels.add(id);
+            switch (io.github.soundgoodizerfan.feedback.core.hazard.Combustion.role(m)) {
+                case OXIDISER -> oxidisers.add(id);
+                case FUEL -> fuels.add(id);
+                default -> {
+                }
+            }
         });
         List<Mixture> out = new ArrayList<>();
         for (ResourceLocation ox : oxidisers) {
             float balance = materials.get(ox).get(MaterialFacets.COMBUSTION).get().oxygenBalance();
-            float centre = (FUEL_DEMAND * (1f - SULFUR_SHARE) + SULFUR_SHARE * sulfurNeed) / (balance + FUEL_DEMAND);
+            float centre = (FUEL_DEMAND * (1f - share) + share * sulfurNeed) / (balance + FUEL_DEMAND);
             float lo = Math.max(0f, centre - OXIDISER_WIDTH), hi = Math.min(1f, centre + OXIDISER_WIDTH);
             for (ResourceLocation fuel : fuels)
                 out.add(new Mixture(Map.of(ox, new Mixture.Range(lo, hi, false), fuel, new Mixture.Range(FUEL_MIN, FUEL_MAX, false),
-                        SULFUR, new Mixture.Range(0f, 0.2f, false)), 0.1f, result, net.neoforged.neoforge.fluids.FluidStack.EMPTY,
+                        sulfur, new Mixture.Range(0f, 0.2f, false)), 0.1f, result, net.neoforged.neoforge.fluids.FluidStack.EMPTY,
                         new io.github.soundgoodizerfan.feedback.core.unit.Tu(-Float.MAX_VALUE), new io.github.soundgoodizerfan.feedback.core.unit.Tu(Float.MAX_VALUE), false));
         }
         return out;

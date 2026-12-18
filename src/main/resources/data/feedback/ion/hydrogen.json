@@ -19,5 +19,9 @@
     },
     "oxide_fluid": "minecraft:water",
     "potential": 0.0
+  },
+  "reducer": {
+    "fluid_in": "feedback:hydrogen",
+    "fluid_out": "feedback:steam"
   }
 }

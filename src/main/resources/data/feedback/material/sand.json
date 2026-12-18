@@ -42,5 +42,6 @@
     "zephyr": 25,
     "moros": 25
   },
-  "acidity": 1.0
+  "acidity": 1.0,
+  "glass_former": "feedback:molten_glass"
 }
