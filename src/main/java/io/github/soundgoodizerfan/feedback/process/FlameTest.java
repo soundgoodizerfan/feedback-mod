@@ -33,36 +33,35 @@ public final class FlameTest {
 
     /** Ticks between puffs of colour from one item. */
     private static final int PERIOD = 6;
-    private static Map<Item, Integer> colours = null;
-    private static int builtFor = -1;
 
     private FlameTest() {}
 
-    /** Dust item of each salt of a cation that burns coloured, to that colour; rebuilt when the ion table reloads. */
-    private static Map<Item, Integer> colours() {
-        IonTable table = IonTable.get();
-        int stamp = System.identityHashCode(table.cations());
-        if (colours == null || stamp != builtFor) {
-            Map<Item, Integer> out = new HashMap<>();
-            for (var pair : table.pairs()) {
-                if (pair.cation().flame().isEmpty())
-                    continue;
-                BuiltInRegistries.ITEM.getOptional(FormItems.itemId(pair.salt(), "dust")).ifPresent(i -> out.put(i, pair.cation().flame().get()));
-                var solid = pair.cation().solidWith().get(pair.anion().id());
-                if (solid != null)
-                    BuiltInRegistries.ITEM.getOptional(FormItems.itemId(solid, "dust")).ifPresent(i -> out.put(i, pair.cation().flame().get()));
+    /** The colour an item burns with: a salt dust by its cation, a container of solution by the strongest coloured cation dissolved in it. */
+    private static Integer colour(net.minecraft.world.item.ItemStack stack) {
+        var pair = SaltItems.pairOf(stack.getItem());
+        if (pair.isPresent())
+            return pair.get().cation().flame().orElse(null);
+        var ledger = net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(stack)
+                .map(f -> f.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.SOLUTION.get())).orElse(null);
+        if (ledger == null)
+            return null;
+        Integer best = null;
+        int most = 0;
+        for (var e : ledger.ions().entrySet()) {
+            var ion = IonTable.get().find(e.getKey());
+            if (ion.isPresent() && ion.get().isCation() && ion.get().flame().isPresent() && e.getValue() > most) {
+                most = e.getValue();
+                best = ion.get().flame().get();
             }
-            colours = out;
-            builtFor = stamp;
         }
-        return colours;
+        return best;
     }
 
     @SubscribeEvent
     public static void onItemTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof ItemEntity item) || !(item.level() instanceof ServerLevel level) || (item.tickCount + item.getId()) % PERIOD != 0)
             return;
-        Integer colour = colours().get(item.getItem().getItem());
+        Integer colour = colour(item.getItem());
         if (colour == null || !onFire(level, item.blockPosition()))
             return;
         Vector3f rgb = new Vector3f((colour >> 16 & 255) / 255f, (colour >> 8 & 255) / 255f, (colour & 255) / 255f);

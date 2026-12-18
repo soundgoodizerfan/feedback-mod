@@ -30,9 +30,6 @@ public final class OrganicRules {
 
     /** Temperature an oxidiser's strength takes off an oxidation's window, per point. */
     public static final float OXIDISER_SHIFT = 15f;
-    /** Strength of the oxidisers that are fluids: air is thin, nitric acid strong (a solid's is its {@link MaterialFacets#OXIDISER}). */
-    public static final float AIR_STRENGTH = 3f;
-    public static final float NITRIC_STRENGTH = 7f;
     /** Share of a feed that a step turns into its product (the rest is lost to side reactions). */
     private static final int YIELD_PERCENT = 80;
     private static final int UNIT_MB = 100;
@@ -90,16 +87,24 @@ public final class OrganicRules {
     /** An oxidiser: its strength, what it costs a batch, and the catalyst it needs. */
     private record Oxidiser(float strength, List<Amount> fluids, List<Ingredient> items, Optional<TagKey<Item>> catalyst, List<Amount> spent) {}
 
+    /**
+     * Every material with an {@code oxidiser} figure ({@link MaterialFacets#OXIDISER}, in its file) is one. A gas (boiling under 0 Tu) is thin and
+     * needs a catalyst bed to oxidise anything; a liquid acid does not, and is spent into water; a solid is one piece of feed.
+     */
     private static List<Oxidiser> oxidisers(Map<ResourceLocation, Material> materials) {
         List<Oxidiser> out = new ArrayList<>();
-        out.add(new Oxidiser(AIR_STRENGTH, List.of(fluid("air", 150)), List.of(), Optional.of(TagKey.create(Registries.ITEM, id("oxidation_catalysts"))), List.of()));
-        out.add(new Oxidiser(NITRIC_STRENGTH, List.of(fluid("nitric_acid", 60)), List.of(), Optional.empty(), List.of(fluid("water", 30))));
         materials.forEach((mid, m) -> {
             Optional<Float> strength = m.get(MaterialFacets.OXIDISER);
             if (strength.isEmpty() || strength.get() <= 0f)
                 return;
-            if (!m.items(mid).isEmpty())
+            if (m.kind().filter(k -> k == Material.Kind.FLUID).isPresent()) {
+                boolean gas = m.thermal().boilingPoint().map(b -> b.value() < 0f).orElse(false);
+                out.add(gas ? new Oxidiser(strength.get(), List.of(new Amount(mid, 150)), List.of(),
+                        Optional.of(TagKey.create(Registries.ITEM, id("oxidation_catalysts"))), List.of())
+                        : new Oxidiser(strength.get(), List.of(new Amount(mid, 60)), List.of(), Optional.empty(), List.of(fluid("water", 30))));
+            } else if (!m.items(mid).isEmpty()) {
                 out.add(new Oxidiser(strength.get(), List.of(), List.of(ChemistryRules.of(mid, List.of())), Optional.empty(), List.of()));
+            }
         });
         return out;
     }
@@ -118,6 +123,7 @@ public final class OrganicRules {
             cracking(o, out);
             epoxidation(o, out);
             hydration(o, out);
+            fermentation(o, out);
         }
         esterification(out);
     }
@@ -214,6 +220,15 @@ public final class OrganicRules {
         out.add(process(List.of(), at - 30, at, at + 30, 200, 6, at + 200, ItemStack.EMPTY,
                 reaction(List.of(new Amount(o.id(), UNIT_MB), fluid("oxygen", 50)), List.of(new Amount(o.epoxidises().get(), YIELD_PERCENT)), Optional.empty(), Optional.empty(),
                         Optional.of(TagKey.create(Registries.ITEM, id("epoxidation_catalysts"))), List.of(), 10, Optional.empty(), 0)));
+    }
+
+    /** A fermentable solid (the item tag {@code feedback:group/fermentable}) in water, in the culture's narrow warm window, makes its fluids. */
+    private static void fermentation(Organic o, List<ThermalProcess> out) {
+        if (o.ferments().isEmpty() || o.item().isEmpty() || !inItemGroup(BuiltInRegistries.ITEM.get(o.item().get()), "fermentable"))
+            return;
+        Organic.Fermentation f = o.ferments().get();
+        out.add(process(List.of(Ingredient.of(BuiltInRegistries.ITEM.get(o.item().get()))), f.min(), f.at(), f.max(), f.tpu(), Float.MAX_VALUE, Float.MAX_VALUE, ItemStack.EMPTY, // by-item-ok: sugar and wheat are vanilla items named by the organic file, not material forms
+                reaction(List.of(new Amount(WATER, f.waterMb())), f.out(), Optional.empty(), Optional.empty(), Optional.empty(), List.of(), 0, Optional.empty(), 0)));
     }
 
     /** An epoxide opens with water. */

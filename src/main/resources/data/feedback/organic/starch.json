@@ -1,0 +1,20 @@
+{
+  "item": "minecraft:wheat",
+  "ferments": {
+    "water_mb": 200,
+    "out": [
+      {
+        "fluid": "feedback:acetone",
+        "mb": 20
+      },
+      {
+        "fluid": "feedback:ethanol",
+        "mb": 10
+      }
+    ],
+    "min": 25,
+    "at": 35,
+    "max": 42,
+    "tpu": 1200
+  }
+}

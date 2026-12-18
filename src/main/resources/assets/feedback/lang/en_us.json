@@ -15679,5 +15679,22 @@
   "material.feedback.redstone_sulfide_salt": "Redstone Sulfide",
   "material.feedback.silver_sulfide_salt": "Silver Sulfide",
   "material.feedback.sodium_sulfide_salt": "Sodium Sulfide",
-  "material.feedback.zinc_sulfide_salt": "Zinc Sulfide"
+  "material.feedback.zinc_sulfide_salt": "Zinc Sulfide",
+  "ion.feedback.phosphate": "Phosphate",
+  "material.feedback.aluminium_phosphate_salt": "Aluminum Phosphate",
+  "material.feedback.barium_phosphate_salt": "Barium Phosphate",
+  "material.feedback.calcium_phosphate_salt": "Calcium Phosphate",
+  "material.feedback.cobalt_phosphate_salt": "Cobalt Phosphate",
+  "material.feedback.copper_phosphate_salt": "Copper Phosphate",
+  "material.feedback.glowstone_phosphate_salt": "Glowstone Phosphate",
+  "material.feedback.gold_phosphate_salt": "Gold Phosphate",
+  "material.feedback.iron_phosphate_salt": "Iron Phosphate",
+  "material.feedback.lead_phosphate_salt": "Lead Phosphate",
+  "material.feedback.magnesium_phosphate_salt": "Magnesium Phosphate",
+  "material.feedback.nickel_phosphate_salt": "Nickel Phosphate",
+  "material.feedback.potassium_phosphate_salt": "Potassium Phosphate",
+  "material.feedback.redstone_phosphate_salt": "Redstone Phosphate",
+  "material.feedback.silver_phosphate_salt": "Silver Phosphate",
+  "material.feedback.sodium_phosphate_salt": "Sodium Phosphate",
+  "material.feedback.zinc_phosphate_salt": "Zinc Phosphate"
 }

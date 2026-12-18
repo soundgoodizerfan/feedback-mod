@@ -63,6 +63,8 @@ public final class ChemistryRules {
         displacing(table, materials, out);
         solutionRedox(table, materials, out);
         OrganicRules.rows(table, out);
+        roasting(table, materials, out);
+        glassColour(table, materials, out);
         return out;
     }
 
@@ -362,6 +364,57 @@ public final class ChemistryRules {
             }
         }
         return out;
+    }
+
+    /** A metal sulfide in air gives its oxide and sulfur dioxide (which the ion grid turns to acid in water). */
+    private static void roasting(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> out) {
+        var sulfide = table.anions().stream().filter(a -> a.name().equals("sulfide")).findFirst();
+        if (sulfide.isEmpty())
+            return;
+        for (Ion metal : table.cations()) {
+            var oxideId = SaltMaterials.oxideId(metal);
+            ResourceLocation salt = new IonTable.Pair(metal, sulfide.get()).salt();
+            if (oxideId.isEmpty() || !materials.containsKey(salt) || !has(FormItems.itemId(salt, "dust")))
+                continue;
+            var oxide = BuiltInRegistries.ITEM.getOptional(FormItems.itemId(oxideId.get(), "dust"));
+            if (oxide.isEmpty())
+                continue;
+            out.add(row(List.of(dust(salt)), 500, 700, 900, 200, new ItemStack(oxide.get()),
+                    reaction(List.of(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "oxygen"), 100)),
+                            List.of(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "sulfur_dioxide"), 100)), 8f)));
+        }
+    }
+
+    /** A coloured cation's oxide stirred into molten glass stains it the dye nearest the cation's colour (cobalt blue, copper green, iron amber). */
+    private static void glassColour(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> out) {
+        for (Ion metal : table.cations()) {
+            var oxideId = SaltMaterials.oxideId(metal);
+            if (oxideId.isEmpty() || !materials.containsKey(oxideId.get()) || !has(FormItems.itemId(oxideId.get(), "dust")))
+                continue;
+            int rgb = metal.colour();
+            int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+            if (Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b)) < 60)
+                continue;
+            net.minecraft.world.item.DyeColor best = null;
+            long near = Long.MAX_VALUE;
+            for (var dye : net.minecraft.world.item.DyeColor.values()) {
+                int c = dye.getTextureDiffuseColor();
+                long d = sq(r - (c >> 16 & 255)) + sq(g - (c >> 8 & 255)) + sq(b - (c & 255));
+                if (d < near) {
+                    near = d;
+                    best = dye;
+                }
+            }
+            var glass = BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace(best.getName() + "_stained_glass"));
+            if (glass.isEmpty())
+                continue;
+            out.add(row(List.of(dust(oxideId.get())), 1000, 1200, 1500, 100, new ItemStack(glass.get()),
+                    reaction(List.of(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "molten_glass"), 144)), List.of(), 0f)));
+        }
+    }
+
+    private static long sq(int v) {
+        return (long) v * v;
     }
 
     private static ThermalProcess electrolysisRow(Electrolysis e) {
