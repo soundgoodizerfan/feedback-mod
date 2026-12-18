@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of caster_receiver_lance_frame; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|PANEL", "from": [-0.875, -0.75, 0.5], "to": [0.875, 2.5, 8]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

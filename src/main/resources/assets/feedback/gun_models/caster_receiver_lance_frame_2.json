@@ -1,0 +1,17 @@
+{
+  "__comment": "Converted from the spec geometry of caster_receiver_lance_frame; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|BRUSHED|rod", "from": [-1, -1.0625, -5.5], "to": [1, 0.9375, 0.5]},
+    {"name": "rod|METAL|rod", "from": [-0.75, -0.8125, -5.75], "to": [0.75, 0.6875, -5.5]},
+    {"name": "ring|RIBBED|rod", "from": [-1.125, -1.1875, -4], "to": [1.125, 1.0625, -3.5]},
+    {"name": "ring|RIBBED|rod", "from": [-1.125, -1.1875, -1.5], "to": [1.125, 1.0625, -1]},
+    {"name": "box|KNURL", "from": [-0.375, -1.3125, -1.5], "to": [0.375, -1.0625, -0.5]}
+  ],
+  "groups": [
+    {"name": "bind:x0:tankR*-1@1;bind:y0:tankR*-1@1,ty*1@-0.0625;bind:z0:zTankFront*1@-5.5;bind:x1:tankR*1@1;bind:y1:tankR*1@1,ty*1@-0.0625;bind:z1:zBase*1@0.5", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:tankR*-1@1;bind:y0:tankR*-1@1,ty*1@-0.0625;bind:z0:zTankFront*1@-5.5;bind:x1:tankR*1@1;bind:y1:tankR*1@1,ty*1@-0.0625;bind:z1:zTankFront*1@-5.5", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:x0:tankR*-1@1;bind:y0:tankR*-1@1,ty*1@-0.0625;bind:z0:zBase*0.25@0.5,zTankFront*0.75@-5.5;bind:x1:tankR*1@1;bind:y1:tankR*1@1,ty*1@-0.0625;bind:z1:zBase*0.25@0.5,zTankFront*0.75@-5.5", "origin": [0, 0, 0], "children": [2]},
+    {"name": "bind:x0:tankR*-1@1;bind:y0:tankR*-1@1,ty*1@-0.0625;bind:z0:zBase*0.75@0.5,zTankFront*0.25@-5.5;bind:x1:tankR*1@1;bind:y1:tankR*1@1,ty*1@-0.0625;bind:z1:zBase*0.75@0.5,zTankFront*0.25@-5.5", "origin": [0, 0, 0], "children": [3]},
+    {"name": "bind:y0:tankR*-1@1,ty*1@-0.0625;bind:z0:zBase*1@0.5;bind:y1:tankR*-1@1,ty*1@-0.0625;bind:z1:zBase*1@0.5", "origin": [0, 0, 0], "children": [4]}
+  ]
+}

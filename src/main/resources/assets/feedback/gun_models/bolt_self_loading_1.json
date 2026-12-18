@@ -1,0 +1,11 @@
+{
+  "__comment": "Converted from the spec geometry of bolt_self_loading; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|KNURL", "from": [1, 0, 2.2], "to": [1.5, 0.25, 2.7]},
+    {"name": "box|BRUSHED", "from": [1.03125, -0.25, 0.75], "to": [1.03125, 0.5, 2.75]}
+  ],
+  "groups": [
+    {"name": "bind:x0:hw*1@1;bind:z0:back*0.55@4;bind:x1:hw*1@1;bind:z1:back*0.55@4", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:hw*1@1;bind:x1:hw*1@1", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

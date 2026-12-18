@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of pulse_seat_capacitor_bank; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|LAMP|glow", "from": [-0.125, -0.6875, 0.75], "to": [0.125, -0.4375, 0.958333]}
+  ],
+  "groups": [
+    {"name": "bind:y0:wy0*1@-0.75;bind:z0:z*1@0.75;bind:y1:wy0*1@-0.75;bind:z1:step*1@0.333333,z*1@0.75", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

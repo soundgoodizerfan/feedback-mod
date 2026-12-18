@@ -1,0 +1,13 @@
+{
+  "__comment": "Converted from the spec geometry of bolt_lever; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|METAL", "from": [-0.125, -2.25, 1.55], "to": [0.125, -1, 1.8]},
+    {"name": "box|METAL", "from": [-0.125, -2.5, 1.55], "to": [0.125, -2.25, 4.8]},
+    {"name": "box|METAL", "from": [-0.125, -2.25, 4.55], "to": [0.125, -1.25, 4.8]}
+  ],
+  "groups": [
+    {"name": "bind:z0:z*1@1.8;bind:z1:z*1@1.8", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:z0:z*1@1.8;bind:z1:z*1@1.8", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:z0:z*1@1.8;bind:z1:z*1@1.8", "origin": [0, 0, 0], "children": [2]}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of pulse_seat_cylinder; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|LAMP|glow", "from": [0.1875, -0.1875, 0], "to": [0.5625, 0.1875, 0]}
+  ],
+  "groups": [
+    {"name": "bind:x0:l*-1@0.1875,lx*1@0.375;bind:y0:l*-1@0.1875,ly*1@0;bind:z0:za*1@0;bind:x1:l*1@0.1875,lx*1@0.375;bind:y1:l*1@0.1875,ly*1@0;bind:z1:za*1@0", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

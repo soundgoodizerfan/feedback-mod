@@ -1,0 +1,11 @@
+{
+  "__comment": "Recoil dynamo: a rod and a winding every rext/n px from z0+0.25 (n windings). Bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|METAL|rod", "from": [-0.3, -0.3, 0.25], "to": [0.3, 0.3, 3.25]},
+    {"name": "ring|COIL|rod", "from": [-0.425, -0.425, 0.375], "to": [0.425, 0.425, 0.625]}
+  ],
+  "groups": [
+    {"name": "bind:x0:rr*-1@0.3;bind:y0:rr*-1@0.3,yc*1@0;bind:z0:z0*1@0.25;bind:x1:rr*1@0.3;bind:y1:rr*1@0.3,yc*1@0;bind:z1:z1*1@3.25", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:rr*-1@0.3;bind:y0:rr*-1@0.3,yc*1@0;bind:x1:rr*1@0.3;bind:y1:rr*1@0.3,yc*1@0;bind:z0:z0*1@0.25;bind:z1:z0*1@0.25;repeat:+z:rext/n", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

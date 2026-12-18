@@ -1,0 +1,9 @@
+{
+  "__comment": "A folding grip's arm, turned about the hinge in the spec.",
+  "elements": [
+    {"name": "arm|PANEL", "from": [-0.375, -3.25, -0.375], "to": [0.375, -0.5, 0.375]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

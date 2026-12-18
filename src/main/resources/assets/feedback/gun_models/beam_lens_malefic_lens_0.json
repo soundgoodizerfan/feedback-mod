@@ -1,0 +1,11 @@
+{
+  "__comment": "Converted from the spec geometry of beam_lens_malefic_lens; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|METAL|rod", "from": [-1.5, -1.5, 0.5], "to": [1.5, 1.5, 1.5]},
+    {"name": "rod|BORE|rod", "from": [-0.5, -0.5, 1.5], "to": [0.5, 0.5, 2.25]}
+  ],
+  "groups": [
+    {"name": "bind:x0:r*-1@1;bind:y0:r*-1@1;bind:z0:end*1@1;bind:x1:r*1@1;bind:y1:r*1@1;bind:z1:end*1@1", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:_m0*-1@0.5;bind:y0:_m0*-1@0.5;bind:z0:end*1@1;bind:x1:_m0*1@0.5;bind:y1:_m0*1@0.5;bind:z1:end*1@1", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of gun_grip_palm_swell; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|GRAIN", "from": [-0.6875, 0.2, 1], "to": [0.6875, 0.8, 1.5]}
+  ],
+  "groups": [
+    {"name": "bind:y0:length*-0.8@1,y*1@1;bind:z0:z*1@1;bind:y1:length*-0.2@1,y*1@1;bind:z1:z*1@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

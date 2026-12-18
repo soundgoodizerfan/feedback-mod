@@ -113,6 +113,17 @@ public final class GunMesh {
 
     /** Dev check ({@link GunFaceCheck}): told every face of every box as drawn, or null. */
     Probe probe;
+    /** Dev export ({@link GunModelExport}): told each box as placed, in the mesh's own model space before the pose. */
+    Recorder recorder;
+    /** Set while {@link GunModelFile} draws, so the dev check can tell a box from a file from one placed by code. */
+    boolean fromModel;
+    /** Set with it for a cube the file marks {@code fine}: drawn at the scale of a scope's image, not the gun's texels, so the dev check lets it be thin. */
+    boolean fine;
+
+    interface Recorder {
+        void box(String role, Tile tile, float x0, float y0, float z0, float x1, float y1, float z1, boolean fromModel);
+    }
+
     /** The role being drawn, for the probe's report; a fixed colour shows as its hex. */
     private String role = "";
     private int boxes;
@@ -268,14 +279,17 @@ public final class GunMesh {
             vertex(p, k[0], k[1], z).setColor(argb).setUv(k[2], k[3]).setOverlay(overlay).setLight(0xF000F0).setNormal(p, 0, 0, 1);
     }
 
+    /**
+     * A flat sheet, one of the box's extents zero: only its two big faces are drawn (seen from both sides). Detail finer than a
+     * quarter texel is a plane, never a thin box, so it has no sides to be under a quarter texel.
+     */
+    void plane(float x0, float y0, float z0, float x1, float y1, float z1, Tile t) {
+        box(x0, y0, z0, x1, y1, z1, t, light);
+    }
+
     /** A box that ignores the world's light: lamps and reticles. */
     void glow(float x0, float y0, float z0, float x1, float y1, float z1, Tile t) {
         box(x0, y0, z0, x1, y1, z1, t, 0xF000F0);
-    }
-
-    /** A box centred on (x, y) across, running z0 to z1 along the bore. */
-    void bar(float x, float y, float hw, float hh, float z0, float z1, Tile t) {
-        box(x - hw, y - hh, Math.min(z0, z1), x + hw, y + hh, Math.max(z0, z1), t);
     }
 
     /**
@@ -292,17 +306,6 @@ public final class GunMesh {
         float c = r >= 1.25f ? 0.25f : 0.125f;
         box(x - r, y - r + c, lo, x + r, y + r - c, hi, t);
         box(x - r + c, y - r, lo + 0.003f, x + r - c, y + r, hi - 0.003f, t); // inset: shares no cap plane with the first box
-    }
-
-    /** Thin rings round an axis, {@code count} of them from z0 toward z1: fins, windings, lagging. */
-    void rings(float x, float y, float r, float z0, float z1, int count, float width, Tile t) {
-        if (count <= 0)
-            return;
-        float step = (z1 - z0) / count;
-        for (int i = 0; i < count; i++) {
-            float z = z0 + step * (i + 0.5f);
-            rod(x, y, r, z - width / 2, z + width / 2, t);
-        }
     }
 
     private void box(float x0, float y0, float z0, float x1, float y1, float z1, Tile t, int lit) {
@@ -328,13 +331,23 @@ public final class GunMesh {
         PoseStack.Pose p = pose.last();
         if (probe != null)
             probe(p, t, x0, y0, z0, x1, y1, z1);
+        if (recorder != null)
+            recorder.box(role, t, x0, y0, z0, x1, y1, z1, fromModel);
+        // A sheet (one extent zero) draws only the faces across that extent; a plane has no sides.
+        boolean flatX = x0 == x1, flatY = y0 == y1, flatZ = z0 == z1, flat = flatX || flatY || flatZ;
         // Each face lists its corners counter-clockwise seen from outside (a x b = normal), so culling keeps it.
-        face(p, t, argb, lit, 1, 0, 0, x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1);
-        face(p, t, argb, lit, -1, 0, 0, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0);
-        face(p, t, argb, lit, 0, 1, 0, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0);
-        face(p, t, argb, lit, 0, -1, 0, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1);
-        face(p, t, argb, lit, 0, 0, 1, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1);
-        face(p, t, argb, lit, 0, 0, -1, x0, y0, z0, x0, y1, z0, x1, y1, z0, x1, y0, z0);
+        if (!flat || flatX) {
+            face(p, t, argb, lit, 1, 0, 0, x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1);
+            face(p, t, argb, lit, -1, 0, 0, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0);
+        }
+        if (!flat || flatY) {
+            face(p, t, argb, lit, 0, 1, 0, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0);
+            face(p, t, argb, lit, 0, -1, 0, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1);
+        }
+        if (!flat || flatZ) {
+            face(p, t, argb, lit, 0, 0, 1, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1);
+            face(p, t, argb, lit, 0, 0, -1, x0, y0, z0, x0, y1, z0, x1, y1, z0, x1, y0, z0);
+        }
     }
 
     /** Tells the probe the box's six faces, transformed by the pose. */
@@ -347,7 +360,11 @@ public final class GunMesh {
                 {{0, -1, 0}, {x0, y0, z0}, {x1, y0, z0}, {x1, y0, z1}, {x0, y0, z1}},
                 {{0, 0, 1}, {x0, y0, z1}, {x1, y0, z1}, {x1, y1, z1}, {x0, y1, z1}},
                 {{0, 0, -1}, {x0, y0, z0}, {x0, y1, z0}, {x1, y1, z0}, {x1, y0, z0}}};
-        for (float[][] f : faces) {
+        boolean flat = x0 == x1 || y0 == y1 || z0 == z1;
+        for (int fi = 0; fi < 6; fi++) {
+            float[][] f = faces[fi];
+            if (flat && !(fi < 2 ? x0 == x1 : fi < 4 ? y0 == y1 : z0 == z1))
+                continue; // a plane has only the faces across its zero extent
             org.joml.Vector3f n = p.normal().transform(new org.joml.Vector3f(f[0][0], f[0][1], f[0][2])).normalize();
             float[][] c = new float[4][];
             for (int i = 0; i < 4; i++) {
@@ -380,13 +397,13 @@ public final class GunMesh {
         int uSeed = Math.floorMod(seed, 31), vSeed = Math.floorMod(seed >> 5, 31);
         float tx = (t.index % 4) * TILE, ty = (t.index / 4) * TILE;
         boolean own = bound != null && bound != GLASS;
-        for (int iu = 0; iu < 3; iu++)
-            for (int iv = 0; iv < 3; iv++) {
+        for (int iu = 0; iu < ub.length - 1; iu++)
+            for (int iv = 0; iv < vb.length - 1; iv++) {
                 float u0 = uMin + ub[iu], u1 = uMin + ub[iu + 1], v0 = vMin + vb[iv], v1 = vMin + vb[iv + 1];
                 if (u1 - u0 < 1e-4f || v1 - v0 < 1e-4f)
                     continue;
                 // An image has no rim texels, so its rim cells are shaded instead: the ends and the underside darker.
-                int cellArgb = own ? shade(argb, (iu != 1 ? 0.82f : 1f) * (iv == 2 ? 0.62f : 1f)) : argb;
+                int cellArgb = own ? shade(argb, (iu == 0 || iu == ub.length - 2 ? 0.82f : 1f) * (iv == vb.length - 2 ? 0.62f : 1f)) : argb;
                 for (int k = 0; k < 4; k++) {
                     // This corner's (u, v) inside the cell, kept on the same side as the face corner it stands for.
                     float cu = us[k] == uMin ? u0 : u1, cv = vs[k] == vMin ? v0 : v1;
@@ -403,8 +420,8 @@ public final class GunMesh {
                         v = whole(cu - uMin, uMax - uMin, uSeed, texelPx);
                         u = whole(cv - vMin, vMax - vMin, vSeed, texelPx);
                     } else {
-                        u = (tx + texel(iu, cu - uMin - ub[iu], ub, uMax - uMin, uSeed, texelPx)) / SHEET;
-                        v = (ty + texel(iv, cv - vMin - vb[iv], vb, vMax - vMin, vSeed, texelPx)) / SHEET;
+                        u = (tx + texel(iu, cu - uMin - ub[iu], ub, uSeed, texelPx)) / SHEET;
+                        v = (ty + texel(iv, cv - vMin - vb[iv], vb, vSeed, texelPx)) / SHEET;
                     }
                     if (sprite != null && !own) {
                         u = sprite.getU(u);
@@ -442,26 +459,35 @@ public final class GunMesh {
         return argb & 0xFF000000 | r << 16 | g << 8 | b;
     }
 
-    /** The four cuts across a face {@code span} long: rim, middle, rim. */
+    /**
+     * The cuts across a face {@code span} long: rim, middle, rim. A middle longer than the tile's interior (30 texels) is cut into
+     * equal pieces that each show a patch of the interior: the texture repeats along a long face, it is never stretched.
+     */
     private static float[] breaks(float span, float texelPx) {
         float rim = Math.min(texelPx, span / 3f);
-        return new float[]{0, rim, span - rim, span};
+        float middle = span - 2 * rim;
+        int pieces = Math.max(1, (int) Math.ceil(middle / ((TILE - 2) * texelPx) - 1e-4f));
+        float[] cuts = new float[pieces + 3];
+        cuts[0] = 0;
+        for (int i = 0; i <= pieces; i++)
+            cuts[i + 1] = rim + middle * i / pieces;
+        cuts[pieces + 2] = span;
+        return cuts;
     }
 
     /**
-     * The tile coordinate (texels from the tile's edge) at {@code into} along piece {@code piece}: the
-     * rims are the tile's outermost texel row or column, the middle a patch of the 30 texels inside,
-     * stretched once the middle is longer than that.
+     * The tile coordinate (texels from the tile's edge) at {@code into} along piece {@code piece}: the rims are the tile's
+     * outermost texel row or column, a middle piece a patch of the 30 texels inside (a different patch for each piece).
      */
-    private static float texel(int piece, float into, float[] cuts, float span, int seed, float texelPx) {
+    private static float texel(int piece, float into, float[] cuts, int seed, float texelPx) {
         float width = cuts[piece + 1] - cuts[piece];
         float f = width <= 0 ? 0 : into / width;
         if (piece == 0)
             return f;
-        if (piece == 2)
+        if (piece == cuts.length - 2)
             return TILE - 1 + f;
         float texels = Math.max(1f, Math.min(width / texelPx, TILE - 2));
-        float start = 1 + Math.floorMod(seed, (int) (TILE - 2 - texels) + 1);
+        float start = 1 + Math.floorMod(seed + 7 * piece, (int) (TILE - 2 - texels) + 1);
         return start + f * texels;
     }
 }

@@ -1,0 +1,11 @@
+{
+  "__comment": "Converted from the spec geometry of gun_stock_wrap_bands; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|CHECKER", "from": [-1.0625, -0.8125, 1], "to": [1.0625, 0.8125, 2]},
+    {"name": "box|CHECKER", "from": [-1.0625, -0.8125, 0], "to": [1.0625, 0.8125, 1]}
+  ],
+  "groups": [
+    {"name": "bind:x0:e*-1@0.0625,whw*-1@1;bind:y0:e*-1@0.0625,wy0*1@-0.75;bind:z0:wz0*1@1;bind:x1:e*1@0.0625,whw*1@1;bind:y1:e*1@0.0625,wy1*1@0.75;bind:z1:wz0*1@1", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:e*-1@0.0625,whw*-1@1;bind:y0:e*-1@0.0625,wy0*1@-0.75;bind:z0:wz1*1@1;bind:x1:e*1@0.0625,whw*1@1;bind:y1:e*1@0.0625,wy1*1@0.75;bind:z1:wz1*1@1", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

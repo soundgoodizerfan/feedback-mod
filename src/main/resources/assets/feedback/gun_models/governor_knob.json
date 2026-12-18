@@ -1,0 +1,9 @@
+{
+  "__comment": "The heat governor's knob on the right flank (origin: its z, y = the flank's middle).",
+  "elements": [
+    {"name": "knob|KNURL", "from": [1.0, -0.5, 0], "to": [1.5, 0.5, 0.5]}
+  ],
+  "groups": [
+    {"name": "follow:+x:width@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}
