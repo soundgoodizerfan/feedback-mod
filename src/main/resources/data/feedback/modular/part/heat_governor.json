@@ -27,7 +27,16 @@
       "name": "fire_rate_throttle",
       "carry": {
         "draw": [
-          ["rod", "hw + 0.375", "yg + 0.5", 0.375, "gs", "min(gs + 0.5, gb)", "KNURL"]
+          ["let", "_m0", "min((gs + 0.5), gb)"],
+          [
+            "model",
+            "heat_governor_fire_rate_throttle_0",
+            0,
+            0,
+            0,
+            "-",
+            ["_m0", "_m0", "gs", "gs", "hw", "hw", "yg", "yg"]
+          ]
         ]
       }
     },
@@ -41,7 +50,16 @@
             "i",
             3,
             [
-              ["box", "hw + 0.0625", "yg + 0.125 + 0.25 * i", "gs", "hw + 0.75", "yg + 0.25 + 0.25 * i", "min(gs + 0.75, gb - 0.125)", "BORE"]
+              ["let", "_m0", "min((gs + 0.75), (gb - 0.125))"],
+              [
+                "model",
+                "heat_governor_forced_vent_0",
+                0,
+                0,
+                0,
+                "-",
+                ["_m0", "_m0", "gs", "gs", "hw", "hw", "i", "i", "yg", "yg"]
+              ]
             ]
           ]
         ]
@@ -53,7 +71,7 @@
       "carry": {
         "draw": [
           ["colour", "FFFF4030"],
-          ["glow", "hw + 0.0625", "yg + 0.125", "gs", "hw + 0.75", "yg + 0.625", "gs + 0.5", "LAMP"]
+          ["model", "heat_governor_dead_man_cutoff_0", 0, 0, 0, "-", ["gs", "gs", "hw", "hw", "yg", "yg"]]
         ]
       }
     },
@@ -62,9 +80,11 @@
       "cells": 2,
       "carry": {
         "draw": [
-          ["box", "hw + 0.0625", "yg + 0.125", "gs", "hw + 0.5", "yg + 0.75", "min(gs + 0.75, gb - 0.125)", "PANEL"],
+          ["let", "_m0", "min((gs + 0.75), (gb - 0.125))"],
+          ["model", "heat_governor_surge_shunt_0", 0, 0, 0, "-", ["_m0", "_m0", "gs", "gs", "hw", "hw", "yg", "yg"]],
           ["colour", "FFFFB030"],
-          ["glow", "hw + 0.5", "yg + 0.25", "gs + 0.125", "hw + 0.75", "yg + 0.5", "min(gs + 0.5, gb - 0.25)", "LAMP"]
+          ["let", "_m1", "min((gs + 0.5), (gb - 0.25))"],
+          ["model", "heat_governor_surge_shunt_1", 0, 0, 0, "-", ["_m1", "_m1", "gs", "gs", "hw", "hw", "yg", "yg"]]
         ]
       }
     }

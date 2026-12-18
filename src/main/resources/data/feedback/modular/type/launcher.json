@@ -71,7 +71,17 @@
   },
   "carry": {
     "measures": {
-      "show": ["velocity", "spring_energy", "air_efficiency", "draw", "joint", "mass", "spring.damage", "axis.length", "axis.bore"],
+      "show": [
+        "velocity",
+        "spring_energy",
+        "air_efficiency",
+        "draw",
+        "joint",
+        "mass",
+        "spring.damage",
+        "axis.length",
+        "axis.bore"
+      ],
       "sort": ["velocity", "spring_energy", "draw", "joint", "mass", "spring.damage"],
       "roles": {
         "barrel": ["velocity", "spring.damage", "mass"],
@@ -106,22 +116,16 @@
         ["let", "y", 1.5],
         ["let", "r", "max(vr, 0.625) + 0.125"],
         ["part", "B"],
-        ["rod", 0, "y", "r", "-vlen", 0.5, "BRUSHED"],
-        ["rod", 0, "y", "r + 0.375", "-vlen", "-vlen + 0.75", "RIBBED"],
-        ["rod", 0, "y", "max(0.125, vbore)", "-vlen - 0.0625", "-vlen + 0.25", "BORE"],
-        ["box", -0.125, "y + r", "-vlen + 0.75", 0.125, "y + r + 0.5", "-vlen + 1.25", "METAL"],
+        ["let", "_m0", "max(0.125, vbore)"],
+        ["model", "launcher_launcher_body_0", 0, 0, 0, "-", ["_m0", "_m0", "r", "r", "vlen", "vlen", "y", "y"]],
         ["part", "S"],
-        ["rod", 0, "y", 1.5, -0.25, 0.5, "RIBBED"],
-        ["box", -0.875, -0.75, 0.5, 0.875, 0, 8, "PANEL"],
+        ["model", "launcher_launcher_body_1", 0, 0, 0, "-", ["y", "y"]],
         ["toolGrip", -0.75],
-        ["box", -0.5, -0.5, 8, 0.5, 2.25, 13.5, "PANEL"],
-        ["box", -0.625, -1.25, 13.5, 0.625, 2.75, 14.25, "KNURL"],
-        ["box", -0.125, 3, 7, 0.125, 3.5, 7.75, "METAL"],
+        ["model", "launcher_launcher_body_2", 0, 0, 0, "-", []],
         ["part", "W"],
         ["variant", "W", "spring_seat"],
         ["part", "P"],
-        ["rod", 1.875, "y", 0.25, 1, 6, "BRUSHED"],
-        ["box", 1.5, "y - 0.5", 6, 2.5, "y + 0.5", 6.75, "KNURL"]
+        ["model", "launcher_launcher_body_3", 0, 0, 0, "-", ["y", "y"]]
       ]
     }
   }

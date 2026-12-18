@@ -1,0 +1,9 @@
+{
+  "__comment": "The dark backing of a scope's eyepiece before the lens image is ready: a plane h either side of the sight line (origin: the sight line at the lens's z).",
+  "elements": [
+    {"name": "back|METAL", "from": [-1, -1, 0], "to": [1, 1, 0]}
+  ],
+  "groups": [
+    {"name": "bind:x0:h*-1@1;bind:x1:h*1@1;bind:y0:h*-1@1;bind:y1:h*1@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

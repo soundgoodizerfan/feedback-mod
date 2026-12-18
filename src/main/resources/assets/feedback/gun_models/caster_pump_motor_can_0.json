@@ -1,0 +1,15 @@
+{
+  "__comment": "Converted from the spec geometry of caster_pump_motor_can; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|BRUSHED|rod", "from": [0.25, 0.25, 1], "to": [1.75, 1.75, 1]},
+    {"name": "rod|COIL|rod", "from": [0.125, 0.125, 0], "to": [1.875, 1.875, 2]},
+    {"name": "rod|KNURL|rod", "from": [0.5, 0.5, 1], "to": [1.5, 1.5, 1.5]},
+    {"name": "box|LAMP", "from": [0.75, 0.125, 1.5], "to": [1.25, 0.25, 2.25]}
+  ],
+  "groups": [
+    {"name": "bind:x0:cx*1@1;bind:y0:cy*1@1;bind:z0:cz0*1@1;bind:x1:cx*1@1;bind:y1:cy*1@1;bind:z1:cz1*1@1", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:cx*1@1;bind:y0:cy*1@1;bind:z0:zm*1@1;bind:x1:cx*1@1;bind:y1:cy*1@1;bind:z1:zm*1@1", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:x0:cx*1@1;bind:y0:cy*1@1;bind:z0:cz1*1@1;bind:x1:cx*1@1;bind:y1:cy*1@1;bind:z1:cz1*1@1", "origin": [0, 0, 0], "children": [2]},
+    {"name": "bind:x0:cx*1@1;bind:y0:cy*1@1;bind:z0:cz0*1@1;bind:x1:cx*1@1;bind:y1:cy*1@1;bind:z1:cz0*1@1", "origin": [0, 0, 0], "children": [3]}
+  ]
+}

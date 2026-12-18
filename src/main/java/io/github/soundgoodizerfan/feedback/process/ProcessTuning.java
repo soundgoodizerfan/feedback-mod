@@ -51,6 +51,12 @@ public final class ProcessTuning {
     /** Invented. Dried means below this fraction of the moisture the food started with. */
     public static final float FOOD_DRIED_FRACTION = 0.6f;
 
+    /** Invented. Moisture, as a share of the fresh food's, under which a food with a {@code dried} form has become it (dried past jerky). */
+    public static final float FOOD_LEATHER_FRACTION = 0.3f;
+
+    /** Invented. What a fully dry food adds to the tolerance of its hazards, as salt does ({@link #SALT_TOLERANCE}); scaled by how much of its water is gone. */
+    public static final float DRY_TOLERANCE = 6f;
+
     /** Invented. The slowest and fastest a pan or pot of any material swings, per tick. */
     public static final float COOKWARE_RELAX_MIN = 1f / 200f;
 

@@ -1,0 +1,11 @@
+{
+  "__comment": "A scope's lit reticle: two hairlines across the lens (h the half size, t a hair's half width); thin on purpose: seen through the scope's magnification (token fine). Origin: the sight line at the hairs' z.",
+  "elements": [
+    {"name": "hair|LAMP|glow|fine", "from": [-1, -0.015625, 0], "to": [1, 0.015625, 0]},
+    {"name": "hair|LAMP|glow|fine", "from": [-0.015625, -1, 0], "to": [0.015625, 1, 0]}
+  ],
+  "groups": [
+    {"name": "bind:x0:h*-1@1;bind:x1:h*1@1;bind:y0:t*-1@0.015625;bind:y1:t*1@0.015625", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:y0:h*-1@1;bind:y1:h*1@1;bind:x0:t*-1@0.015625;bind:x1:t*1@0.015625", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

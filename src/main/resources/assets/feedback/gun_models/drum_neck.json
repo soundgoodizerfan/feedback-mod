@@ -1,0 +1,9 @@
+{
+  "__comment": "The neck joining a drum to the receiver.",
+  "elements": [
+    {"name": "neck|RIBBED", "from": [-0.375, -0.75, 0.25], "to": [0.375, 0, 1.75]}
+  ],
+  "groups": [
+    {"name": "stretch:+z:depth@2", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

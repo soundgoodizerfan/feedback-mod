@@ -5,11 +5,12 @@
   ],
   "forms": {
     "raw": "minecraft:rotten_flesh",
-    "dried": "minecraft:leather"
+    "dried": "feedback:hide_strip"
   },
   "food": {
     "moisture": 0.6,
-    "toxin": 0.08
+    "pathogen": 1,
+    "toxin": 0.4
   },
   "hardness": 1,
   "parent": "_kind_animal",

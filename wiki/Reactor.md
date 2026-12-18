@@ -56,6 +56,7 @@ Some reactions give off heat, which warms the reactor.
 | **Ethanol** | one Sugar in the hopper, 100 mB water | 30 mB [ethanol](Chemicals.md#ethanol-and-acetone) | 15 to 40 Tu, best 32 |
 | **Acetone** | one Wheat in the hopper, 200 mB water | 20 mB [acetone](Chemicals.md#ethanol-and-acetone) and 10 mB ethanol | 25 to 42 Tu, best 35 |
 | **Magma settling** | 1000 mB [Magma Melt](Magma_Drill.md#settling-the-melt) | 500 mB molten iron, 60 mB molten nickel, 20 mB molten cobalt and 300 mB molten slag | 1550 Tu or more, best 1700 |
+| **Tan hide** | one Hide Strip and one oak, spruce, birch or dark oak log in the hopper, 250 mB water | one Leather | 30 to 80 Tu, best 50 |
 | **Dissolve salt** | one Salt, 250 mB water | 250 mB [brine](Chemicals.md#brine) | 20 to 100 Tu, best 60 |
 | **Bayer (bauxite)** | any bauxite item, 250 mB [lye](Chemicals.md#lye) | 2 [alumina](Guide_Making_Aluminum.md) and 200 mB lye back | 150 to 250 Tu, best 200 |
 | **Bayer (lapis)** | one Lapis Lazuli, 250 mB lye | 1 alumina, one Silicate Slag and 200 mB lye back; the lapis' stored experience is lost | 150 to 250 Tu, best 200 |

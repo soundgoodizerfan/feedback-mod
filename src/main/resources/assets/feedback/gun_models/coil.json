@@ -1,0 +1,9 @@
+{
+  "__comment": "A coil or reel of line, a short rod along z.",
+  "elements": [
+    {"name": "coil|COIL", "from": [-0.375, -0.375, 0], "to": [0.375, 0.375, 1.5]}
+  ],
+  "groups": [
+    {"name": "stretch:+z:length@1.5", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

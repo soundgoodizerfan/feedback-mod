@@ -20,9 +20,7 @@ import io.github.soundgoodizerfan.feedback.client.gun.GunMesh.Tile;
  * worked out in float in the order written, so a spec gives the pixels the hand-written call it replaced did.
  *
  * <p>Also {@code ["let", name, expr]}, {@code ["if", cond, [then ops], [else ops]]} (a nonzero cond) and {@code ["call", macro]} (a part's or a type's {@code carry.macros}), {@code ["variant", role, default]} (the spec of the variant fitted in a role).
- * Ops: {@code ["box", x0, y0, z0, x1, y1, z1, "TILE"]}, {@code ["glow", ...]} (same), {@code ["rod", x, y, r, z0, z1, "TILE"]},
- * {@code ["rings", x, y, r, z0, z1, count, width, "TILE"]}, {@code ["bar", x, y, halfWidth, halfHeight, z0, z1, "TILE"]},
- * {@code ["part", "R"]}, {@code ["push"]}, {@code ["pop"]}, {@code ["move", x, y, z]}, {@code ["turnX"|"turnY"|"turnZ", deg, a, b]}, {@code ["for", var, count, [ops]]}, {@code ["colour", "AARRGGBB"]}, {@code ["pane", x0, y0, z0, x1, y1, z1, "AARRGGBB", lit]} (and {@code "lampPane"}, whose colour is the reticle lamp's under the string's alpha), {@code ["tube", y, r, wall, z0, z1, "TILE"]}, {@code ["scopeView", y]}, {@code ["chargeColour", "AARRGGBB"]}.
+ * Ops: {@code ["model", file, x, y, z, "TILE" or "-", [name, expr, ...]]} (a model file at that origin and measures: every box a spec draws is in a file, never an op), {@code ["part", "R"]}, {@code ["push"]}, {@code ["pop"]}, {@code ["move", x, y, z]}, {@code ["turnX"|"turnY"|"turnZ", deg, a, b]}, {@code ["for", var, count, [ops]]}, {@code ["colour", "AARRGGBB"]}, {@code ["scopeView", y]}, {@code ["chargeColour", "AARRGGBB"]}.
  * Comparisons give 1 or 0; functions are min, max, round, trunc, cosd and sind (degrees).
  * A variant with no spec of its own is drawn by the spec named as the part's default.
  */
@@ -140,31 +138,21 @@ final class GunSpec {
     private static Op op(JsonArray a) {
         String name = a.get(0).getAsString();
         return switch (name) {
-            case "box", "glow" -> {
-                Num[] n = nums(a, 1, 6);
-                Tile t = Tile.valueOf(a.get(7).getAsString());
-                boolean glow = name.equals("glow");
+            case "model" -> {
+                // ["model", file, x, y, z, "TILE" or "-", [name, expr, ...]]: a model file ({@link GunModelFile}) drawn at that origin and those measures.
+                String file = a.get(1).getAsString();
+                Num[] o = nums(a, 2, 3);
+                Tile t = a.get(5).getAsString().equals("-") ? null : Tile.valueOf(a.get(5).getAsString());
+                JsonArray ms = a.get(6).getAsJsonArray();
+                Num[] vals = new Num[ms.size() / 2];
+                for (int i = 0; i < vals.length; i++)
+                    vals[i] = expr(ms.get(i * 2 + 1));
                 yield (m, v, env) -> {
-                    if (glow)
-                        m.glow(n[0].at(env), n[1].at(env), n[2].at(env), n[3].at(env), n[4].at(env), n[5].at(env), t);
-                    else
-                        m.box(n[0].at(env), n[1].at(env), n[2].at(env), n[3].at(env), n[4].at(env), n[5].at(env), t);
+                    Map<String, Float> measures = new HashMap<>();
+                    for (int i = 0; i < vals.length; i++)
+                        measures.put(ms.get(i * 2).getAsString(), vals[i].at(env));
+                    GunModelFile.draw(m, file, measures, o[0].at(env), o[1].at(env), o[2].at(env), t, () -> GunDraw.lamp(v));
                 };
-            }
-            case "rod" -> {
-                Num[] n = nums(a, 1, 5);
-                Tile t = Tile.valueOf(a.get(6).getAsString());
-                yield (m, v, env) -> m.rod(n[0].at(env), n[1].at(env), n[2].at(env), n[3].at(env), n[4].at(env), t);
-            }
-            case "rings" -> {
-                Num[] n = nums(a, 1, 7);
-                Tile t = Tile.valueOf(a.get(8).getAsString());
-                yield (m, v, env) -> m.rings(n[0].at(env), n[1].at(env), n[2].at(env), n[3].at(env), n[4].at(env), (int) n[5].at(env), n[6].at(env), t);
-            }
-            case "bar" -> {
-                Num[] n = nums(a, 1, 6);
-                Tile t = Tile.valueOf(a.get(7).getAsString());
-                yield (m, v, env) -> m.bar(n[0].at(env), n[1].at(env), n[2].at(env), n[3].at(env), n[4].at(env), n[5].at(env), t);
             }
             case "part" -> {
                 String role = a.get(1).getAsString();
@@ -230,26 +218,6 @@ final class GunSpec {
             case "darkColour" -> {
                 String role = a.get(1).getAsString();
                 yield (m, v, env) -> m.colour(GunDraw.darken(v.colour(role)));
-            }
-            case "pane", "lampPane" -> {
-                Num[] n = nums(a, 1, 6);
-                int argb = (int) Long.parseLong(a.get(7).getAsString(), 16);
-                boolean lit = a.get(8).getAsInt() != 0, lamp = name.equals("lampPane");
-                yield (m, v, env) -> m.pane(n[0].at(env), n[1].at(env), n[2].at(env), n[3].at(env), n[4].at(env), n[5].at(env),
-                        // A lampPane takes its colour from the reticle's lamp, the string's alpha over it.
-                        lamp ? GunDraw.lamp(v) & 0xFFFFFF | argb : argb, lit);
-            }
-            case "tube" -> {
-                // A hollow square tube of half-width r about the sight line at height y: four walls, so the view down it is clear.
-                Num[] n = nums(a, 1, 5);
-                Tile t = Tile.valueOf(a.get(6).getAsString());
-                yield (m, v, env) -> {
-                    float y = n[0].at(env), r = n[1].at(env), wall = n[2].at(env), z0 = n[3].at(env), z1 = n[4].at(env);
-                    m.box(-r, y + r - wall, z0, r, y + r, z1, t);
-                    m.box(-r, y - r, z0, r, y - r + wall, z1, t);
-                    m.box(-r, y - r + wall, z0, -r + wall, y + r - wall, z1, t);
-                    m.box(r - wall, y - r + wall, z0, r, y + r - wall, z1, t);
-                };
             }
             case "scopeView" -> {
                 Num y = expr(a.get(1));

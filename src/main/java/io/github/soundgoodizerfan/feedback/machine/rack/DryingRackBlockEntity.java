@@ -88,11 +88,11 @@ public class DryingRackBlockEntity extends BlockEntity {
                         s.rot(), s.stamp(), s.tempTu(), s.smoke(), s.salt());
                 stack.set(FDataComponents.FOOD_STATE.get(), now);
                 Cooking.apply(stack, entry, now);
-                if (Cooking.doneness(entry, now) == Cooking.Doneness.DRIED) {
+                if (Cooking.doneness(entry, now) == Cooking.Doneness.DRIED)
                     io.github.soundgoodizerfan.feedback.core.Awards.near(level, worldPosition, "progress/food/dried");
-                    // Dried through, a food whose file names a dried form is that thing now (rotten flesh cures to leather).
-                    entry.dried().ifPresent(item -> items.set(slot, new ItemStack(item, stack.getCount())));
-                }
+                // Left on the rack past dried, a food whose file names a dried form is that thing now (rotten flesh goes to a leathery hide strip).
+                if (Cooking.overrun(entry, now))
+                    items.set(slot, new ItemStack(entry.dried().get(), stack.getCount()));
             });
         }
         setChanged();

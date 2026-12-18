@@ -1,0 +1,12 @@
+{
+  "__comment": "A reflex sight's base, two posts and hood (origin: the receiver's top at the sight's rear); the window pane and the dot lamp are drawn by the spec.",
+  "elements": [
+    {"name": "base|METAL", "from": [-0.5, 0, 0], "to": [0.5, 0.25, 1.5]},
+    {"name": "left post|METAL", "from": [-0.5, 0.25, 0], "to": [-0.375, 1.25, 0.5]},
+    {"name": "right post|METAL", "from": [0.375, 0.25, 0], "to": [0.5, 1.25, 0.5]},
+    {"name": "hood|METAL", "from": [-0.5, 1.25, 0], "to": [0.5, 1.375, 0.5]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0, 1, 2, 3]}
+  ]
+}

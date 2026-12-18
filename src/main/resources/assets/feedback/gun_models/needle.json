@@ -1,0 +1,9 @@
+{
+  "__comment": "Heat gauge needle: glows, as long as the dial's radius less a quarter (origin: the dial's centre; the code swings it).",
+  "elements": [
+    {"name": "needle|LAMP|glow", "from": [-0.0625, 0, 0.125], "to": [0.0625, 0.75, 0.25]}
+  ],
+  "groups": [
+    {"name": "stretch:+y:outer@0.875", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

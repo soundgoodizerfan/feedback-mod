@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of caster_receiver_squirt_frame; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|PANEL", "from": [-0.875, -1.25, -1], "to": [0.875, 1.75, 8]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0]}
+  ]
+}
