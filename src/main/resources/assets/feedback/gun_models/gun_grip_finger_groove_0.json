@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of gun_grip_finger_groove; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|RIBBED", "from": [-0.6875, -0.25, 0.75], "to": [0.6875, 0.25, 1]}
+  ],
+  "groups": [
+    {"name": "bind:y0:yy*1@0.25;bind:z0:f*1@1;bind:y1:yy*1@0.25;bind:z1:f*1@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

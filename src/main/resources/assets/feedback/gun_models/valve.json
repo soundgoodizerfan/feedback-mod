@@ -1,0 +1,10 @@
+{
+  "__comment": "A caster's valve and handwheel on the pipe (origin: valve's rear on the pipe's top line).",
+  "elements": [
+    {"name": "valve|METAL", "from": [-0.375, 0, 0], "to": [0.375, 1.25, 1]},
+    {"name": "handwheel|KNURL", "from": [-1, 1.25, -0.125], "to": [1, 1.75, 1.125]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0, 1]}
+  ]
+}

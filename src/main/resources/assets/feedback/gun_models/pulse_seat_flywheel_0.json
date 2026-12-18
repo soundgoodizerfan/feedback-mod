@@ -1,0 +1,11 @@
+{
+  "__comment": "Converted from the spec geometry of pulse_seat_flywheel; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|BRUSHED|rod", "from": [-1.375, 0.175, 1.5], "to": [1.375, 2.925, 2]},
+    {"name": "rod|METAL|rod", "from": [-0.375, 1.175, 1.375], "to": [0.375, 1.925, 2.125]}
+  ],
+  "groups": [
+    {"name": "bind:x0:r*-1@1.375;bind:y0:cy*1@1.55,r*-1@1.375;bind:z0:zc*1@1.75;bind:x1:r*1@1.375;bind:y1:cy*1@1.55,r*1@1.375;bind:z1:zc*1@1.75", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:y0:cy*1@1.55;bind:z0:zc*1@1.75;bind:y1:cy*1@1.55;bind:z1:zc*1@1.75", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

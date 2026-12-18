@@ -1,0 +1,11 @@
+{
+  "__comment": "Heat sink clamped under the barrel: a block along the span and a fin every 0.75 px; follows the barrel's outer (origin: rear edge).",
+  "elements": [
+    {"name": "block|METAL", "from": [-1.0, -1.25, -4.5], "to": [1.0, -0.75, 0]},
+    {"name": "fin|RIBBED", "from": [-1.25, -2.0, -0.125], "to": [1.25, -1.25, 0.125]}
+  ],
+  "groups": [
+    {"name": "radial:outer@0.75;stretch:-z:span@4.5", "origin": [0, 0, 0], "children": [0]},
+    {"name": "radial:outer@0.75;repeat:-z:span/0.75", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

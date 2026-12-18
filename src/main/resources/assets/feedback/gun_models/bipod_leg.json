@@ -1,0 +1,10 @@
+{
+  "__comment": "One bipod leg and its rubber foot, hinged at the origin (z = the hinge, y = the barrels' bottom); two are drawn, either side of the axis, tipped in code.",
+  "elements": [
+    {"name": "leg|METAL", "from": [-0.125, -0.375, -5], "to": [0.125, -0.125, 0]},
+    {"name": "foot|RUBBER", "from": [-0.1875, -0.5, -5.25], "to": [0.1875, -0.0625, -4.75]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0, 1]}
+  ]
+}

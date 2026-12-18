@@ -18,9 +18,7 @@
         "atomise": 0
       },
       "carry": {
-        "draw": [
-          ["rod", 0, "py", "outR + 0.125", "zn", "zTip", "METAL"]
-        ]
+        "draw": [["model", "caster_nozzle_jet_0", 0, 0, 0, "-", ["outR", "outR", "py", "py", "zTip", "zTip", "zn", "zn"]]]
       }
     },
     {
@@ -30,10 +28,7 @@
         "atomise": 0
       },
       "carry": {
-        "draw": [
-          ["rod", 0, "py", 0.75, "zn", "zn - 0.75", "METAL"],
-          ["box", -2.25, "py - 0.375", "zTip", 2.25, "py + 0.375", "zn - 0.75", "METAL"]
-        ]
+        "draw": [["model", "caster_nozzle_fan_0", 0, 0, 0, "-", ["py", "py", "zTip", "zTip", "zn", "zn"]]]
       }
     },
     {
@@ -43,10 +38,7 @@
         "atomise": 0
       },
       "carry": {
-        "draw": [
-          ["rod", 0, "py", 0.75, "zn", "zn - 0.75", "METAL"],
-          ["rod", 0, "py", 1.25, "zn - 0.75", "zTip", "VENT"]
-        ]
+        "draw": [["model", "caster_nozzle_mist_0", 0, 0, 0, "-", ["py", "py", "zTip", "zTip", "zn", "zn"]]]
       }
     },
     {
@@ -57,11 +49,7 @@
         "atomise": 1
       },
       "carry": {
-        "draw": [
-          ["rod", 0, "py", 0.75, "zn", "zn - 1", "KNURL"],
-          ["rod", 0, "py", 0.5, "zn - 1", "zTip + 0.5", "METAL"],
-          ["rod", 0, "py", 0.875, "zTip + 0.5", "zTip", "VENT"]
-        ]
+        "draw": [["model", "caster_nozzle_atomiser_0", 0, 0, 0, "-", ["py", "py", "zTip", "zTip", "zn", "zn"]]]
       }
     }
   ],

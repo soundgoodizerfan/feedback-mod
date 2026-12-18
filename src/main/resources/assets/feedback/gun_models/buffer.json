@@ -1,0 +1,9 @@
+{
+  "__comment": "A hydraulic buffer clamped on the receiver's left flank: follows the half width.",
+  "elements": [
+    {"name": "buffer|BRUSHED", "from": [-1.5, 0.25, 0.5], "to": [-1.0, 0.75, 2.0]}
+  ],
+  "groups": [
+    {"name": "follow:-x:width@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

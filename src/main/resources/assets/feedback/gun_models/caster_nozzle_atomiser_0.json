@@ -1,0 +1,13 @@
+{
+  "__comment": "Converted from the spec geometry of caster_nozzle_atomiser; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|KNURL|rod", "from": [-0.75, -0.75, -15], "to": [0.75, 0.75, -14]},
+    {"name": "rod|METAL|rod", "from": [-0.5, -0.5, -16.5], "to": [0.5, 0.5, -15]},
+    {"name": "rod|VENT|rod", "from": [-0.875, -0.875, -17], "to": [0.875, 0.875, -16.5]}
+  ],
+  "groups": [
+    {"name": "bind:y0:py*1@0;bind:z0:zn*1@-14;bind:y1:py*1@0;bind:z1:zn*1@-14", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:y0:py*1@0;bind:z0:zTip*1@-17;bind:y1:py*1@0;bind:z1:zn*1@-14", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:y0:py*1@0;bind:z0:zTip*1@-17;bind:y1:py*1@0;bind:z1:zTip*1@-17", "origin": [0, 0, 0], "children": [2]}
+  ]
+}

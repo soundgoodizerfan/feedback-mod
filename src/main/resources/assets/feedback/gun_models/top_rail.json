@@ -1,0 +1,9 @@
+{
+  "__comment": "Top rail of an electric pistol's frame (origin: the gun's).",
+  "elements": [
+    {"name": "rail|BRUSHED", "from": [-0.5, 1.0, -3.0], "to": [0.5, 1.25, 0.75]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

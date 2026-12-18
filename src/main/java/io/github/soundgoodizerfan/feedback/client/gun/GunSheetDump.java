@@ -54,7 +54,7 @@ public final class GunSheetDump {
         System.out.print(out);
     }
 
-    private static GunView parse(String line) {
+    static GunView parse(String line) {
         Map<String, String> kv = new HashMap<>();
         Map<String, String> variants = new HashMap<>();
         for (String tok : line.trim().split("\\s+")) {

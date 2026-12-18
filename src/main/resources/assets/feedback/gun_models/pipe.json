@@ -1,0 +1,9 @@
+{
+  "__comment": "A caster's pipe from the nozzle's base back to the tank (origin: nozzle base, on the axis).",
+  "elements": [
+    {"name": "pipe|METAL", "from": [-0.5, -0.5, 0], "to": [0.5, 0.5, 1]}
+  ],
+  "groups": [
+    {"name": "stretch:+z:length@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

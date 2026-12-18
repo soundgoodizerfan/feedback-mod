@@ -1,0 +1,9 @@
+{
+  "__comment": "A round standing in a chamber, seen from the open side (origin: the chamber's rear face, on its axis).",
+  "elements": [
+    {"name": "round|BRUSHED", "from": [-0.1875, -0.1875, 0], "to": [0.1875, 0.1875, 0.375]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

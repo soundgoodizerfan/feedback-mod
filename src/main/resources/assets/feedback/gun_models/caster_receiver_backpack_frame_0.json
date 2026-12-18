@@ -1,0 +1,13 @@
+{
+  "__comment": "Converted from the spec geometry of caster_receiver_backpack_frame; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|PANEL", "from": [-1.75, -1.25, 9], "to": [1.75, 3.25, 9.5]},
+    {"name": "box|KNURL", "from": [-1.75, 2.5, 9.5], "to": [-1.5, 3.25, 15.5]},
+    {"name": "box|KNURL", "from": [1.5, 2.5, 9.5], "to": [1.75, 3.25, 15.5]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:z1:tankLen*1@6", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:z1:tankLen*1@6", "origin": [0, 0, 0], "children": [2]}
+  ]
+}

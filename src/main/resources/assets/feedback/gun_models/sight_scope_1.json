@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of sight_scope; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "pane|LAMP|pane:4096C8FF:0", "from": [-0.75, 0.25, -1.1875], "to": [0.75, 1.75, -1.1875]}
+  ],
+  "groups": [
+    {"name": "bind:x0:k*-0.75@1;bind:y0:k*-0.75@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:k*0.75@1;bind:y1:k*0.75@1,y*1@1;bind:z1:zs*1@-0.25", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

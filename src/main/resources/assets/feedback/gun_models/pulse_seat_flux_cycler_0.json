@@ -1,0 +1,17 @@
+{
+  "__comment": "Converted from the spec geometry of pulse_seat_flux_cycler; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|KNURL", "from": [0.9375, -0.125, 0.625], "to": [1.625, 0.125, 0.875]},
+    {"name": "box|METAL", "from": [1.375, -1.625, 0.625], "to": [1.625, 0.125, 0.875]},
+    {"name": "box|METAL", "from": [1.375, -1.625, -4.125], "to": [1.625, -1.375, 0.875]},
+    {"name": "box|METAL", "from": [1.375, -1.625, -4.125], "to": [1.625, 0.125, -3.875]},
+    {"name": "box|KNURL", "from": [0.6875, -0.125, -4.125], "to": [1.625, 0.125, -3.875]}
+  ],
+  "groups": [
+    {"name": "bind:x0:hw*1@1;bind:y0:t*-1@0.125,ymid*1@0;bind:z0:t*-1@0.125,zA*1@0.75;bind:x1:out*1@1.5,t*1@0.125;bind:y1:t*1@0.125,ymid*1@0;bind:z1:t*1@0.125,zA*1@0.75", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:out*1@1.5,t*-1@0.125;bind:y0:t*-1@0.125,yL*1@-1.5;bind:z0:t*-1@0.125,zA*1@0.75;bind:x1:out*1@1.5,t*1@0.125;bind:y1:t*1@0.125,ymid*1@0;bind:z1:t*1@0.125,zA*1@0.75", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:x0:out*1@1.5,t*-1@0.125;bind:y0:t*-1@0.125,yL*1@-1.5;bind:z0:t*-1@0.125,zB*1@-4;bind:x1:out*1@1.5,t*1@0.125;bind:y1:t*1@0.125,yL*1@-1.5;bind:z1:t*1@0.125,zA*1@0.75", "origin": [0, 0, 0], "children": [2]},
+    {"name": "bind:x0:out*1@1.5,t*-1@0.125;bind:y0:t*-1@0.125,yL*1@-1.5;bind:z0:t*-1@0.125,zB*1@-4;bind:x1:out*1@1.5,t*1@0.125;bind:y1:t*1@0.125;bind:z1:t*1@0.125,zB*1@-4", "origin": [0, 0, 0], "children": [3]},
+    {"name": "bind:x0:gunr*1@0.75;bind:y0:t*-1@0.125;bind:z0:t*-1@0.125,zB*1@-4;bind:x1:out*1@1.5,t*1@0.125;bind:y1:t*1@0.125;bind:z1:t*1@0.125,zB*1@-4", "origin": [0, 0, 0], "children": [4]}
+  ]
+}
