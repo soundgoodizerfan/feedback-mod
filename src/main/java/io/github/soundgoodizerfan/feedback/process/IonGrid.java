@@ -47,6 +47,11 @@ public final class IonGrid {
         return anion.anion().orElseThrow().acidStrength() < WEAK_LINE;
     }
 
+    /** Whether a pair is a molecule and no two ions: hydrogen with an anion too weak to stay an acid (water). */
+    public static boolean molecular(IonTable.Pair pair) {
+        return isHydrogen(pair.cation()) && weak(pair.anion());
+    }
+
     /** Whether a cation is the hydrogen of the grid: its oxide is a fluid. */
     public static boolean isHydrogen(Ion cation) {
         return cation.cation().map(c -> c.oxideFluid().isPresent()).orElse(false);
