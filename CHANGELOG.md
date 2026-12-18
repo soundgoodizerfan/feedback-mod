@@ -5,7 +5,7 @@ Newest first. Player-facing changes only.
 ## 2026-12-18
 
 - Cooking: eating a dish gives you its bowl, plate or skewer back, the same part in the same material, ready to use again at the Prep Table. Stockpot servings give back a bowl.
-- Hopper: made from iron plate and a chest. The Coke Oven Hatch is made with this hopper.
+- Hopper: made from cast iron ingots and a chest, so it comes before wrought iron. The Coke Oven Hatch is made with this hopper.
 - The title screen can show a Changelog button (off by default; turn it on in the Feedback settings).
 
 ## Where the mod stands
