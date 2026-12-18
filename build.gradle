@@ -297,6 +297,8 @@ tasks.named('processResources', ProcessResources).configure {
             better_combat_version_range: better_combat_version_range,
     ]
     inputs.properties props
+    // The changelog is one hand-written file at the repo root; the title screen's changelog button reads it from the jar.
+    from('CHANGELOG.md') { into 'assets/feedback'; rename { 'changelog.md' } }
     filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
         expand props
     }
