@@ -40,6 +40,7 @@ A built crucible is drawn as a plain square box with straight vertical walls, a 
 ## Using it
 
 - **Right-click with an item** to drop one in. A bucket or other fluid container is poured into the crucible's tank as far as it has room, and the empty bucket comes back (water in the tank is what turns dipped dirt into clay and sets concrete powder into concrete). It holds as many items as it has charge slots.
+- A different ionic fluid poured into a tank that holds one reacts with it, and a hot solution boils down to its salt dust ([Chemistry](Chemistry.md#mixing-solutions)).
 - **Right-click with an empty hand** to open its screen. Its item slots are in rows of three, beside a heat gauge and a tank gauge. Inputs and finished products share the slots: a product lands in a free slot.
 - The **heat gauge** is banded in the same ten bands as the glow of a Thermal Vessel; hover it to read the temperature in Tu.
 - Each charge has [its own temperature](Heat.md#warming-in-a-vessel). Its tooltip also says [what it is doing](Heat.md#what-each-piece-is-doing). Slots holding glowing stock shine with a faint bloom in the glow color of that item's heat, and sparks lift off them, more of them the hotter the item. The chamber gives off a soft, flickering halo as it heats. Once the crucible is above 480 Tu, bubbles rise in the melt in the tank. With reduce motion on, the sparks and bubbles do not appear.

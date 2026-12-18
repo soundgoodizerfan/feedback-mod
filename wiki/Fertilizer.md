@@ -8,6 +8,8 @@ Made in a [Reactor](Reactor.md) from 200 mB [ammonia](Chemicals.md#ammonia) and 
 
 ## Using it
 
+Saltpeter, a potassium salt or a phosphate salt dust feeds a crop the same way.
+
 Right-click a crop block with it. One Fertilizer is used per dose.
 
 - **Unfed crop, young or ripe.** It is fed. Green sparkles show it, and an occasional sparkle keeps showing while the crop grows.

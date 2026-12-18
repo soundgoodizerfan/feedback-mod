@@ -197,7 +197,7 @@ Tells you what an alloy is made of and which metals an ore bears.
 feedback:spectrometer
 ```
 
-Carry it anywhere in your inventory. The tooltip of an alloy gains a line listing its constituents and their shares, like *"Spectrometer: Makeup: Copper 90%, Tin 10%"*. The tooltip of an ore lists the metals it bears and how much of each. Shares are told to the nearest 5%.
+Carry it anywhere in your inventory. The tooltip of an alloy gains a line listing its constituents and their shares, like *"Spectrometer: Makeup: Copper 90%, Tin 10%"*. The tooltip of an ore lists the metals it bears and how much of each. Shares are told to the nearest 5%. Held with a container of solution, it lists the ions the solution carries as shares.
 
 Right-click a block, or a station's piece, with it in hand to read what it is made of on the card. [Sneak-right-click a block face to mount it](#mounting-an-instrument).
 

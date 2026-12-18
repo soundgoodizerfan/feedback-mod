@@ -40,6 +40,18 @@ A heavy toxic gas from the anode (front) of an Electrolyser running on brine. It
 
 **Hydrochloric Acid** is made in a Reactor from hydrogen and chlorine. **Sulfuric Acid** is made from sulfur dioxide, oxygen and water over a catalyst bed. Both work as the electrolyte of a [Battery](Battery.md#the-electrolyte) and of an Electrolytic Cell, where an ore item hung as the anode dissolves as the metals it bears.
 
+## Solution and salts
+
+**Solution** is the fluid a dissolved salt makes. It carries its ions and is tinted by them. Salt dusts, oxide dusts and solutions are covered in [Chemistry](Chemistry.md).
+
+## Acetic acid, esters and stearic acid
+
+**Acetic Acid** (vinegar) is the top of the ethanol oxidation ladder, and pickles food ([Food](Food.md#smoke-and-salt)). An acid with an alcohol and sulfuric acid makes an **Ester**, one fluid named "Ester of X and Y". An ester with lye gives the alcohol back; fat with lye gives soap. **Stearic Acid** comes from a pork chop rendered in water, and makes [Soap](Chemistry.md#organic-rules) with lye.
+
+## Hydrogen sulfide and carbon monoxide
+
+**Hydrogen Sulfide** is a toxic gas that leaves a vessel when a sulfide is heated or meets acid. **Carbon Monoxide** is a poisonous gas from a fire short of air ([Chemistry](Chemistry.md#combustion-fumes)). It reduces metal oxides in the [Reactor](Reactor.md). Both are held in a [Gas Tank](Gas_Tank.md); loose, they make a [fume cloud](Hazards.md#fume-clouds).
+
 ## Sulfur dioxide
 
 A heavy toxic gas with no bucket. A Gas Tank holds it, a Pipe carries it and a Gas Compressor pressurises it; loose, it settles to the floor. Roasting pyrite in a Reactor gives it, with cast iron nuggets; roasting a sulfide concentrate and smelting galena concentrate give it too ([Ore Processing](Ore_Processing.md#roasting-sulfides)).

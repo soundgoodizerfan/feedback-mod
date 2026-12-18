@@ -15,7 +15,7 @@ A crop grows at a fixed chance whatever the weather, in any biome or dimension, 
   - Saplings: cooler and more tolerant.
   - Cactus, sugar cane, cocoa and bamboo: warm weather; they stop growing in the cold much sooner.
   - Sweet berries: cold weather; they are the plant for a snowy biome.
-- **Bonemeal** works in any weather. A crop fed with [Fertilizer](Fertilizer.md) grows faster, and weather still sets each growth step.
+- **Bonemeal** works in any weather. A crop fed with [Fertilizer](Fertilizer.md), saltpeter or a potassium or phosphate salt grows faster, and weather still sets each growth step.
 
 A heat source under the soil (a lit [Firebox](Firebox.md) or lava under a planter) warms the crop above it a little: a few Tu for every hundred the fire holds over the room. That can bring a warm crop through a cold biome, and scorch one in a hot place.
 

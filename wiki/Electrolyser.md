@@ -34,6 +34,10 @@ JEI's *Thermal process* card lists every liquid it can split, the band it splits
 | Lye | MV | 1 mB molten sodium per mB | 1 mB oxygen per mB | needs the lye at **320 Tu** or hotter |
 | Cryolite bath with alumina | MV | 1 mB molten aluminum per unit | 1 mB oxygen per unit | needs the bath at **950 Tu** or hotter |
 
+### Any salt
+
+Any salt solution or melt splits by the metal's place in the reactivity series. A metal low in the series plates as nuggets on the cathode; a more reactive metal leaves hydrogen at the cathode and lye in the cell instead. The anode gives oxygen, or chlorine from a chloride. Copper-type metals split from LV; the band rises with the metal's reactivity, to MV and then HV. JEI's *Thermal process* card gives each band.
+
 ### Plated metal
 
 A sulfate liquor gives up its metal as **nuggets plated on the cathode**, not as a fluid. They collect in the cell: take them with an empty hand, or let a hopper draw them from the **back** (cathode) face. When the plate stack is full the cell stops until they are taken.

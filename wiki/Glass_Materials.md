@@ -23,6 +23,10 @@ Sorted by name. **Hardness** is in St, **density** is Mu per mB, and temperature
 
 Melt sand with a silicon ingot in a crucible at 1500 Tu or more and it makes glass. Crude silicon makes **Silica Glass**; pure silicon makes **Optical Glass**, the clearest glass. Both insulate to HV, cast into ingots, and plates and rods are worked from them. See [Optics](Optics.md).
 
+## Soda-lime glass and stained glass
+
+Sand with sodium carbonate and calcium oxide melts into 144 mB of glass at a lower temperature than sand alone, and gives off carbon dioxide. A dust of a coloured metal oxide added to molten glass gives stained glass of the nearest dye color. See [Chemistry](Chemistry.md#glass-and-slag).
+
 ## Borosilicate, uranium and lumen glass
 
 Glasses that melt from sand and a dust at a high heat:
