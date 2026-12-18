@@ -10,6 +10,7 @@
   "result": {
     "id": "minecraft:leather"
   },
+  "exception": "tanning: tannin cross-links the hide's protein; no rule family covers proteins",
   "reaction": {
     "fluid_inputs": [
       {
