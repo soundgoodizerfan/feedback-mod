@@ -227,10 +227,10 @@ final class GunDraw {
             float x = side * wx, o = side * 0.0625f;
             float xa = Math.min(x, x + o), xb = Math.max(x, x + o);
             if (v.cell() < 0f) {
-                m.box(xa, sy0, z0 + margin, xb, sy1, z1 - margin, Tile.BORE);
+                m.plane(x + o, sy0, z0 + margin, x + o, sy1, z1 - margin, Tile.BORE);
                 continue;
             }
-            m.colour(0xFF3A4048).box(xa, sy0, z0 + margin, xb, sy1, z1 - margin, Tile.GLASS);
+            m.colour(0xFF3A4048).plane(x + o, sy0, z0 + margin, x + o, sy1, z1 - margin, Tile.GLASS);
             // A lamp for each quarter of the charge, from the bottom: green while it is well filled, amber then red as it runs down.
             int lit = Math.round(v.cell() * 4f);
             int colour = v.cell() > 0.5f ? 0xFF40FF60 : v.cell() > 0.2f ? 0xFFFFB030 : 0xFFFF4030;
@@ -386,14 +386,14 @@ final class GunDraw {
             m.part(v, "A");
             m.box(-0.875f, -0.75f, -sf, 0.875f, 0.75f, 0.75f, Tile.METAL);
             m.box(-0.9375f, -0.5f, -0.75f, 0.9375f, 0.5f, 0.5f, Tile.RIBBED); // rear serrations
-            m.box(-0.5f, 0.75f, -sf + 0.25f, 0.5f, 0.8125f, 0.5f, Tile.BRUSHED);
-            m.box(0.875f, -0.25f, -3.25f, 0.9375f, 0.5f, -1.5f, Tile.BORE); // ejection port
+            m.plane(-0.5f, 0.8125f, -sf + 0.25f, 0.5f, 0.8125f, 0.5f, Tile.BRUSHED); // the top rib: a plane, it is finer than a texel
+            m.plane(0.9375f, -0.25f, -3.25f, 0.9375f, 0.5f, -1.5f, Tile.BORE); // ejection port
             if (!v.has("S")) {
                 m.box(-0.125f, 0.75f, -sf + 0.25f, 0.125f, 1.0f, -sf + 0.75f, Tile.METAL);
                 m.box(-0.5f, 0.75f, 0f, -0.125f, 1.0f, 0.5f, Tile.METAL);
                 m.box(0.125f, 0.75f, 0f, 0.5f, 1.0f, 0.5f, Tile.METAL);
                 if (v.has("e"))
-                    m.colour(0xFF40FF60).glow(-0.0625f, 0.8125f, -sf + 0.1875f, 0.0625f, 0.9375f, -sf + 0.25f, Tile.LAMP);
+                    m.colour(0xFF40FF60).glow(-0.0625f, 0.8125f, -sf + 0.1875f, 0.0625f, 0.9375f, -sf + 0.1875f, Tile.LAMP);
             }
             m.pop();
             grip(m, v, p, -1.75f, 0.5f, 3.5f, -18f, 2f, true);
@@ -411,7 +411,7 @@ final class GunDraw {
             breakTurn(m, v, p);
             m.box(-0.625f, 0.5f, -3.5f, 0.625f, 1.0f, -0.25f, Tile.METAL); // top strap
             m.box(-0.75f, -1.5f, -3.5f, 0.75f, 0.5f, -3.0f, Tile.METAL); // front of the window
-            m.box(-0.125f, 1.0f, -1.25f, 0.125f, 1.0625f, -0.25f, Tile.BORE); // sight groove
+            m.plane(-0.125f, 1.0625f, -1.25f, 0.125f, 1.0625f, -0.25f, Tile.BORE); // sight groove
             m.pop();
             cylinder(m, v, p, -0.5f, -3.0f, -0.25f, 1.0f, 0.6f);
             float[] carry = handgunSupport(v, p);
@@ -509,7 +509,7 @@ final class GunDraw {
         for (int i = 0; i < 6; i++) {
             m.push();
             m.turnZ(i * 60f, 0, y);
-            m.box(-0.125f, y + r * mouth - 0.125f, z0 - 0.0625f, 0.125f, y + r * mouth + 0.125f, z0, Tile.BORE);
+            m.plane(-0.125f, y + r * mouth - 0.125f, z0 - 0.0625f, 0.125f, y + r * mouth + 0.125f, z0 - 0.0625f, Tile.BORE);
             // A round standing in the chamber, seen from the open side: the ones already in, and the one just pushed home.
             if ((p.cylinderOut() > 0 || p.breakOpen() > 0) && p.feedOf() > 0 && i < v.rounds() + p.fed() + (p.feed() > 0.5f ? 1 : 0))
                 m.colour(0xFFD9A441).box(-0.2f, y + r * mouth - 0.2f, z1, 0.2f, y + r * mouth + 0.2f, z1 + 0.375f, Tile.BRUSHED);
@@ -563,7 +563,7 @@ final class GunDraw {
         m.part(v, "R");
         body(m, v, hw, lo, hi, -0.5f, back);
         if (!v.has("F") && !v.electric())
-            m.box(hw, -0.25f, 0.75f, hw + 0.0625f, 0.5f, 2.75f, Tile.BORE); // ejection port
+            m.plane(hw + 0.0625f, -0.25f, 0.75f, hw + 0.0625f, 0.5f, 2.75f, Tile.BORE); // ejection port
 
         // Furniture: the forend under the barrel is in the stock's material.
         String furniture = v.has("i") ? "i" : v.has("G") ? "G" : "R";
@@ -619,7 +619,7 @@ final class GunDraw {
         m.part(v, "R");
         body(m, v, hw, -1.25f, 1.5f, -1f, back);
         if (!v.has("F") && !v.electric())
-            m.box(hw, -0.5f, 0.5f, hw + 0.0625f, 0.5f, 3.5f, Tile.BORE);
+            m.plane(hw + 0.0625f, -0.5f, 0.5f, hw + 0.0625f, 0.5f, 3.5f, Tile.BORE);
         // Top cover, hinged at the back; it lifts to lay a belt.
         m.push();
         m.turnX(-55f * p.cover(), 1.5f, 6f);

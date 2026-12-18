@@ -372,7 +372,11 @@ public final class GunMesh {
                 {{0, -1, 0}, {x0, y0, z0}, {x1, y0, z0}, {x1, y0, z1}, {x0, y0, z1}},
                 {{0, 0, 1}, {x0, y0, z1}, {x1, y0, z1}, {x1, y1, z1}, {x0, y1, z1}},
                 {{0, 0, -1}, {x0, y0, z0}, {x0, y1, z0}, {x1, y1, z0}, {x1, y0, z0}}};
-        for (float[][] f : faces) {
+        boolean flat = x0 == x1 || y0 == y1 || z0 == z1;
+        for (int fi = 0; fi < 6; fi++) {
+            float[][] f = faces[fi];
+            if (flat && !(fi < 2 ? x0 == x1 : fi < 4 ? y0 == y1 : z0 == z1))
+                continue; // a plane has only the faces across its zero extent
             org.joml.Vector3f n = p.normal().transform(new org.joml.Vector3f(f[0][0], f[0][1], f[0][2])).normalize();
             float[][] c = new float[4][];
             for (int i = 0; i < 4; i++) {
