@@ -1,0 +1,11 @@
+{
+  "__comment": "Converted from the spec geometry of bolt_bolt; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|METAL", "from": [0.875, -0.125, 2.5], "to": [2, 0.125, 2.75]},
+    {"name": "box|KNURL", "from": [1.75, -0.25, 2.375], "to": [2.25, 0.25, 2.875]}
+  ],
+  "groups": [
+    {"name": "bind:x0:hw*1@1;bind:z0:back*1@4;bind:x1:hw*1@1;bind:z1:back*1@4", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:hw*1@1;bind:z0:back*1@4;bind:x1:hw*1@1;bind:z1:back*1@4", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

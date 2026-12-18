@@ -1,0 +1,9 @@
+{
+  "__comment": "A plane over the battery well's side: the glass or the dark slot (tile given by the caller). Origin: the side's wall x, the slot's bottom y, its rear z; o = its offset out of the wall, h its height, l its length.",
+  "elements": [
+    {"name": "window|BORE", "from": [0, 0, 0], "to": [0, 1, 1]}
+  ],
+  "groups": [
+    {"name": "bind:x0:o*1@0;bind:x1:o*1@0;bind:y1:h*1@1;bind:z1:l*1@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

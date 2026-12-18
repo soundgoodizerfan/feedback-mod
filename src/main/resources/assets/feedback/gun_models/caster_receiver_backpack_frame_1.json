@@ -1,0 +1,15 @@
+{
+  "__comment": "Converted from the spec geometry of caster_receiver_backpack_frame; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|BRUSHED|rod", "from": [-1.25, -0.25, 9.5], "to": [1.25, 2.25, 15.5]},
+    {"name": "rod|METAL|rod", "from": [-1, 0, 15.5], "to": [1, 2, 15.75]},
+    {"name": "ring|RIBBED|rod", "from": [-1.375, -0.375, 11], "to": [1.375, 2.375, 11.5]},
+    {"name": "ring|RIBBED|rod", "from": [-1.375, -0.375, 13.5], "to": [1.375, 2.375, 14]}
+  ],
+  "groups": [
+    {"name": "bind:x0:tankR*-1@1;bind:y0:tankR*-1@1,ty*1@1;bind:x1:tankR*1@1;bind:y1:tankR*1@1,ty*1@1;bind:z1:tankLen*1@6", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:tankR*-1@1;bind:y0:tankR*-1@1,ty*1@1;bind:z0:tankLen*1@6;bind:x1:tankR*1@1;bind:y1:tankR*1@1,ty*1@1;bind:z1:tankLen*1@6", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:x0:tankR*-1@1;bind:y0:tankR*-1@1,ty*1@1;bind:z0:tankLen*0.25@6;bind:x1:tankR*1@1;bind:y1:tankR*1@1,ty*1@1;bind:z1:tankLen*0.25@6", "origin": [0, 0, 0], "children": [2]},
+    {"name": "bind:x0:tankR*-1@1;bind:y0:tankR*-1@1,ty*1@1;bind:z0:tankLen*0.75@6;bind:x1:tankR*1@1;bind:y1:tankR*1@1,ty*1@1;bind:z1:tankLen*0.75@6", "origin": [0, 0, 0], "children": [3]}
+  ]
+}

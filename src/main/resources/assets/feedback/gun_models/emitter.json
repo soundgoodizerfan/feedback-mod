@@ -1,0 +1,9 @@
+{
+  "__comment": "Pulse barrel's emitter lamp at the muzzle: a block as wide as the barrel's outer plus a quarter (e), glowing in the beam's colour. Origin: the muzzle z.",
+  "elements": [
+    {"name": "emitter|LAMP|glow", "from": [-1, -1, 0], "to": [1, 1, 0.5]}
+  ],
+  "groups": [
+    {"name": "bind:x0:e*-1@1;bind:x1:e*1@1;bind:y0:e*-1@1;bind:y1:e*1@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

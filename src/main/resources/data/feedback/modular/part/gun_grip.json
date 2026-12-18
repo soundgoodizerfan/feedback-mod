@@ -51,7 +51,7 @@
             3,
             [
               ["let", "yy", "y - 0.75 - i * (length - 1.5) / 3"],
-              ["box", -0.6875, "yy - 0.5", "f - 0.25", 0.6875, "yy", "f", "RIBBED"]
+              ["model", "gun_grip_finger_groove_0", 0, 0, 0, "-", ["f", "f", "yy", "yy"]]
             ]
           ]
         ]
@@ -64,9 +64,7 @@
         "friction_mult": 1.4
       },
       "carry": {
-        "draw": [
-          ["box", -0.6875, "y - length * 0.8", "z", 0.6875, "y - length * 0.2", "z + 0.5", "GRAIN"]
-        ]
+        "draw": [["model", "gun_grip_palm_swell_0", 0, 0, 0, "-", ["length", "length", "y", "y", "z", "z"]]]
       }
     },
     {

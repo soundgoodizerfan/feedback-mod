@@ -1,0 +1,23 @@
+{
+  "__comment": "Converted from the spec geometry of launcher_seat_steam_seat; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|BRUSHED|rod", "from": [-1.75, -0.75, 0.5], "to": [1.75, 2.75, 7.5]},
+    {"name": "ring|RIBBED|rod", "from": [-1.875, -0.875, 1.375], "to": [1.875, 2.875, 1.75]},
+    {"name": "ring|RIBBED|rod", "from": [-1.875, -0.875, 3], "to": [1.875, 2.875, 3.375]},
+    {"name": "ring|RIBBED|rod", "from": [-1.875, -0.875, 4.625], "to": [1.875, 2.875, 5]},
+    {"name": "ring|RIBBED|rod", "from": [-1.875, -0.875, 6.25], "to": [1.875, 2.875, 6.625]},
+    {"name": "box|METAL", "from": [-0.5, 2.75, 1.5], "to": [0.5, 4.5, 2.5]},
+    {"name": "box|RIBBED", "from": [-0.75, 4.5, 1.25], "to": [0.75, 4.75, 2.75]},
+    {"name": "box|VENT", "from": [-1, -0.75, 0.75], "to": [1, 0, 4]}
+  ],
+  "groups": [
+    {"name": "bind:y0:y*1@1;bind:y1:y*1@1", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:y0:y*1@1;bind:y1:y*1@1", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:y0:y*1@1;bind:y1:y*1@1", "origin": [0, 0, 0], "children": [2]},
+    {"name": "bind:y0:y*1@1;bind:y1:y*1@1", "origin": [0, 0, 0], "children": [3]},
+    {"name": "bind:y0:y*1@1;bind:y1:y*1@1", "origin": [0, 0, 0], "children": [4]},
+    {"name": "bind:y0:y*1@1;bind:y1:y*1@1", "origin": [0, 0, 0], "children": [5]},
+    {"name": "bind:y0:y*1@1;bind:y1:y*1@1", "origin": [0, 0, 0], "children": [6]},
+    {"name": "fixed", "origin": [0, 0, 0], "children": [7]}
+  ]
+}

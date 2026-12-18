@@ -1,0 +1,11 @@
+{
+  "__comment": "Converted from the spec geometry of sight_laser; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|METAL", "from": [-0.375, 0.25, 1], "to": [0.375, 1, 2.5]},
+    {"name": "pane|LAMP|pane:80FF3030:1", "from": [-0.1875, 0.4375, 0.96875], "to": [0.1875, 0.8125, 0.96875]}
+  ],
+  "groups": [
+    {"name": "bind:y0:under*1@1;bind:z0:zc*1@1.75;bind:y1:under*1@1;bind:z1:zc*1@1.75", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:y0:under*1@1;bind:z0:zc*1@1.75;bind:y1:under*1@1;bind:z1:zc*1@1.75", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

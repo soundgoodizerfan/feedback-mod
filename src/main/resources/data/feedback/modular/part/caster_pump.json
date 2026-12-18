@@ -21,21 +21,13 @@
           [
             "if",
             "lance",
-            [
-              ["box", -0.75, -2.75, "zTankFront + 1", 0.75, -1.75, "zBase - 1", "RIBBED"]
-            ],
+            [["model", "caster_pump_hand_pump_0", 0, 0, 0, "-", ["zBase", "zBase", "zTankFront", "zTankFront"]]],
             [
               [
                 "if",
                 "backpack",
-                [
-                  ["box", -0.75, -1.25, 8, 0.75, -0.5, 9, "RIBBED"]
-                ],
-                [
-                  ["let", "zs", "min(zTip + 5, -1)"],
-                  ["box", -0.75, -1.75, "zs", 0.75, -0.5, 3, "RIBBED"],
-                  ["rod", 0, -1.1, 0.25, 3, 4, "KNURL"]
-                ]
+                [["model", "caster_pump_hand_pump_1", 0, 0, 0, "-", []]],
+                [["let", "zs", "min(zTip + 5, -1)"], ["model", "caster_pump_hand_pump_2", 0, 0, 0, "-", ["zs", "zs"]]]
               ]
             ]
           ]
@@ -53,28 +45,13 @@
           [
             "if",
             "lance",
-            [
-              ["let", "cx", -0.75],
-              ["let", "cy", -2.25],
-              ["let", "cz0", "zTankFront + 1"],
-              ["let", "cz1", "zBase - 1"]
-            ],
+            [["let", "cx", -0.75], ["let", "cy", -2.25], ["let", "cz0", "zTankFront + 1"], ["let", "cz1", "zBase - 1"]],
             [
               [
                 "if",
                 "backpack",
-                [
-                  ["let", "cx", 0],
-                  ["let", "cy", -1.25],
-                  ["let", "cz0", 8],
-                  ["let", "cz1", 9.5]
-                ],
-                [
-                  ["let", "cx", 0],
-                  ["let", "cy", -2.25],
-                  ["let", "cz0", "min(zTip + 5, -1)"],
-                  ["let", "cz1", 3]
-                ]
+                [["let", "cx", 0], ["let", "cy", -1.25], ["let", "cz0", 8], ["let", "cz1", 9.5]],
+                [["let", "cx", 0], ["let", "cy", -2.25], ["let", "cz0", "min(zTip + 5, -1)"], ["let", "cz1", 3]]
               ]
             ]
           ],
@@ -105,10 +82,15 @@
     "macros": {
       "motor_can": [
         ["let", "zm", "(cz0 + cz1) / 2"],
-        ["rod", "cx", "cy", 0.75, "cz0", "cz1", "BRUSHED"],
-        ["rod", "cx", "cy", 0.875, "zm - 1", "zm + 1", "COIL"],
-        ["rod", "cx", "cy", 0.5, "cz1", "cz1 + 0.5", "KNURL"],
-        ["box", "cx - 0.25", "cy - 0.875", "cz0 + 0.5", "cx + 0.25", "cy - 0.75", "cz0 + 1.25", "LAMP"]
+        [
+          "model",
+          "caster_pump_motor_can_0",
+          0,
+          0,
+          0,
+          "-",
+          ["cx", "cx", "cy", "cy", "cz0", "cz0", "cz1", "cz1", "zm", "zm"]
+        ]
       ]
     }
   }

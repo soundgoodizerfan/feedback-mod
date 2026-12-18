@@ -33,7 +33,7 @@
           ["let", "l", 0.1875],
           ["push"],
           ["turnY", 90, 0, "zc"],
-          ["rod", 0, "yc", "r", "zc - half", "zc + half", "BRUSHED"],
+          ["model", "pulse_seat_cylinder_0", 0, 0, 0, "-", ["half", "half", "r", "r", "yc", "yc", "zc", "zc"]],
           ["push"],
           ["turnZ", "angle", 0, "yc"],
           [
@@ -49,26 +49,17 @@
                 2,
                 [
                   ["let", "za", 0],
-                  [
-                    "if",
-                    "k",
-                    [
-                      ["let", "za", "zc + half"]
-                    ],
-                    [
-                      ["let", "za", "zc - half - 0.0625"]
-                    ]
-                  ],
+                  ["if", "k", [["let", "za", "zc + half"]], [["let", "za", "zc - half - 0.0625"]]],
                   [
                     "if",
                     "i < round(lit)",
                     [
                       ["chargeColour", "FF40FF60"],
-                      ["glow", "lx - l", "ly - l", "za", "lx + l", "ly + l", "za", "LAMP"]
+                      ["model", "pulse_seat_cylinder_1", 0, 0, 0, "-", ["l", "l", "lx", "lx", "ly", "ly", "za", "za"]]
                     ],
                     [
                       ["colour", "FF202428"],
-                      ["box", "lx - l", "ly - l", "za", "lx + l", "ly + l", "za", "LAMP"]
+                      ["model", "pulse_seat_cylinder_2", 0, 0, 0, "-", ["l", "l", "lx", "lx", "ly", "ly", "za", "za"]]
                     ]
                   ]
                 ]
@@ -99,11 +90,15 @@
               ["let", "zB", "max(bare - 0.5 - 0.75 * i, front + 0.5)"],
               ["let", "yL", "-gunr - 0.75 - 0.5 * i"],
               ["let", "t", 0.125],
-              ["box", "hw - 0.0625", "ymid - t", "zA - t", "out + t", "ymid + t", "zA + t", "KNURL"],
-              ["box", "out - t", "yL - t", "zA - t", "out + t", "ymid + t", "zA + t", "METAL"],
-              ["box", "out - t", "yL - t", "zB - t", "out + t", "yL + t", "zA + t", "METAL"],
-              ["box", "out - t", "yL - t", "zB - t", "out + t", "t", "zB + t", "METAL"],
-              ["box", "gunr - 0.0625", "-t", "zB - t", "out + t", "t", "zB + t", "KNURL"]
+              [
+                "model",
+                "pulse_seat_flux_cycler_0",
+                0,
+                0,
+                0,
+                "-",
+                ["gunr", "gunr", "hw", "hw", "out", "out", "t", "t", "yL", "yL", "ymid", "ymid", "zA", "zA", "zB", "zB"]
+              ]
             ]
           ]
         ]
@@ -121,8 +116,7 @@
           ["part", "s"],
           ["let", "rr", "min(hh - 0.375, 0.625)"],
           ["let", "yr", "wy1 - rr - 0.0625"],
-          ["rod", 0, "yr", "rr", "z0", "z1", "METAL"],
-          ["rings", 0, "yr", "rr + 0.125", "z0 + 0.5", "z1 - 0.5", 3, 0.25, "BRUSHED"],
+          ["model", "pulse_seat_capacitor_bank_0", 0, 0, 0, "-", ["rr", "rr", "yr", "yr", "z0", "z0", "z1", "z1"]],
           ["let", "step", "(span - 1) / 6"],
           [
             "for",
@@ -135,11 +129,11 @@
                 "i < round(lit)",
                 [
                   ["chargeColour", "FF40C8FF"],
-                  ["glow", -0.125, "wy0 + 0.0625", "z", 0.125, "wy0 + 0.3125", "z + step - 0.125", "LAMP"]
+                  ["model", "pulse_seat_capacitor_bank_1", 0, 0, 0, "-", ["step", "step", "wy0", "wy0", "z", "z"]]
                 ],
                 [
                   ["colour", "FF202428"],
-                  ["box", -0.125, "wy0 + 0.0625", "z", 0.125, "wy0 + 0.3125", "z + step - 0.125", "LAMP"]
+                  ["model", "pulse_seat_capacitor_bank_2", 0, 0, 0, "-", ["step", "step", "wy0", "wy0", "z", "z"]]
                 ]
               ]
             ]
@@ -169,11 +163,10 @@
               ["part", "s"],
               ["push"],
               ["turnY", 90, 0, "zt"],
-              ["rod", 0, "yt", "rt", "zt - hw - 0.0625", "zt + hw + 0.0625", "METAL"],
+              ["model", "pulse_seat_burst_bank_0", 0, 0, 0, "-", ["hw", "hw", "rt", "rt", "yt", "yt", "zt", "zt"]],
               ["pop"],
               ["colour", "FF202428"],
-              ["box", "hw + 0.09375", "yt - 0.1875", "zt - 0.1875", "hw + 0.09375", "yt + 0.1875", "zt + 0.1875", "BORE"],
-              ["box", "-hw - 0.09375", "yt - 0.1875", "zt - 0.1875", "-hw - 0.09375", "yt + 0.1875", "zt + 0.1875", "BORE"]
+              ["model", "pulse_seat_burst_bank_1", 0, 0, 0, "-", ["hw", "hw", "yt", "yt", "zt", "zt"]]
             ]
           ],
           ["let", "step", "(span - 1) / 6"],
@@ -188,11 +181,11 @@
                 "i < round(lit)",
                 [
                   ["chargeColour", "FF40C8FF"],
-                  ["glow", -0.125, "top + 0.0625", "z", 0.125, "top + 0.0625", "z + step - 0.125", "LAMP"]
+                  ["model", "pulse_seat_burst_bank_2", 0, 0, 0, "-", ["step", "step", "top", "top", "z", "z"]]
                 ],
                 [
                   ["colour", "FF202428"],
-                  ["box", -0.125, "top + 0.0625", "z", 0.125, "top + 0.0625", "z + step - 0.125", "LAMP"]
+                  ["model", "pulse_seat_burst_bank_3", 0, 0, 0, "-", ["step", "step", "top", "top", "z", "z"]]
                 ]
               ]
             ]
@@ -222,24 +215,15 @@
                 "hot",
                 [
                   ["colour", "FFFF4A20"],
-                  ["glow", "-r", "y - r", "z0", "r", "y + r", "z1", "LAMP"]
+                  ["model", "pulse_seat_core_breech_0", 0, 0, 0, "-", ["r", "r", "y", "y", "z0", "z0", "z1", "z1"]]
                 ],
                 [
-                  ["rod", 0, "y", "r", "z0", "z1", "METAL"],
-                  [
-                    "if",
-                    "lit >= 1",
-                    [
-                      ["chargeColour", "FFFFA040"]
-                    ],
-                    [
-                      ["colour", "FF202428"]
-                    ]
-                  ],
-                  ["glow", -0.125, "y + r - 0.0625", "z0 + 0.25", 0.125, "y + r + 0.0625", "z1 - 0.25", "LAMP"]
+                  ["model", "pulse_seat_core_breech_1", 0, 0, 0, "-", ["r", "r", "y", "y", "z0", "z0", "z1", "z1"]],
+                  ["if", "lit >= 1", [["chargeColour", "FFFFA040"]], [["colour", "FF202428"]]],
+                  ["model", "pulse_seat_core_breech_2", 0, 0, 0, "-", ["r", "r", "y", "y", "z0", "z0", "z1", "z1"]]
                 ]
               ],
-              ["rings", 0, "y", "r + 0.125", "z0 + 0.5", "z1 - 0.5", 2, 0.25, "BRUSHED"]
+              ["model", "pulse_seat_core_breech_3", 0, 0, 0, "-", ["r", "r", "y", "y", "z0", "z0", "z1", "z1"]]
             ]
           ]
         ]
@@ -259,8 +243,7 @@
           ["let", "cy", "ry1 + r * 0.4"],
           ["push"],
           ["turnY", 90, 0, "zc"],
-          ["rod", 0, "cy", "r", "zc - 0.25", "zc + 0.25", "BRUSHED"],
-          ["rod", 0, "cy", 0.375, "zc - 0.375", "zc + 0.375", "METAL"],
+          ["model", "pulse_seat_flywheel_0", 0, 0, 0, "-", ["cy", "cy", "r", "r", "zc", "zc"]],
           ["push"],
           ["turnZ", "angle", 0, "cy"],
           [
@@ -271,8 +254,7 @@
               ["let", "lx", "(r - 0.5) * cosd(90 * i)"],
               ["let", "ly", "cy + (r - 0.5) * sind(90 * i)"],
               ["colour", "FFE0E0E8"],
-              ["glow", "lx - 0.25", "ly - 0.25", "zc + 0.3125", "lx + 0.25", "ly + 0.25", "zc + 0.3125", "LAMP"],
-              ["glow", "lx - 0.25", "ly - 0.25", "zc - 0.3125", "lx + 0.25", "ly + 0.25", "zc - 0.3125", "LAMP"]
+              ["model", "pulse_seat_flywheel_1", 0, 0, 0, "-", ["lx", "lx", "ly", "ly", "zc", "zc"]]
             ]
           ],
           ["pop"],
@@ -289,8 +271,9 @@
         "draw": [
           ["part", "s"],
           ["let", "rr", "min(hh * 0.4, 0.5)"],
-          ["rod", 0, "yc", "rr", "z0", "z1", "METAL"],
-          ["rings", 0, "yc", "rr + 0.125", "z0 + 0.25", "z1 - 0.25", "max(4, trunc(span / 0.75))", 0.25, "COIL"]
+          ["let", "n", "max(4, trunc(span / 0.75))"],
+          ["let", "rext", "z1 - z0 - 0.5"],
+          ["model", "pulse_seat_recoil_dynamo_0", 0, 0, 0, "-", ["n", "n", "rext", "rext", "rr", "rr", "yc", "yc", "z0", "z0", "z1", "z1"]]
         ]
       }
     },
@@ -305,9 +288,15 @@
         "draw": [
           ["part", "s"],
           ["let", "rr", "min(0.4, hh / 2 - 0.0625)"],
-          ["rod", 0, "yc + hh / 2", "rr", "z0", "z1", "METAL"],
-          ["rod", 0, "yc - hh / 2", "rr", "z0", "z1", "BRUSHED"],
-          ["rings", 0, "yc", "hh / 2 + rr", "z0 + 0.5", "z1 - 0.5", 3, 0.25, "RIBBED"]
+          [
+            "model",
+            "pulse_seat_thermopile_0",
+            0,
+            0,
+            0,
+            "-",
+            ["hh", "hh", "rr", "rr", "yc", "yc", "z0", "z0", "z1", "z1"]
+          ]
         ]
       }
     }

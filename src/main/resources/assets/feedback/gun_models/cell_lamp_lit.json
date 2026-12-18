@@ -1,0 +1,9 @@
+{
+  "__comment": "The lit lamps of the battery well's charge column: n lamps, one every step along ext, each glowing (colour by the caller). Origin: the slot's wall x, the first lamp's cell bottom y, the lamps' middle z; o the lamps' depth sign.",
+  "elements": [
+    {"name": "lamp|LAMP|glow", "from": [0, 0.0625, 0], "to": [0, -0.0625, 0]}
+  ],
+  "groups": [
+    {"name": "bind:x1:o*2@0;bind:y0:step*-0.5@0;bind:y1:step*0.5@0;bind:z0:half*-1@0;bind:z1:half*1@0;repeat:+y:ext/n", "origin": [0, 0, 0], "children": [0]}
+  ]
+}
