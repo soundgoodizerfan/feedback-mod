@@ -17,6 +17,10 @@ feedback:firebox
 
 A lit firebox smokes and flickers. Whatever sits on top (the fire always radiates up) climbs toward the fire's temperature. Items in a chest or other inventory above it, and dropped items there, warm too, and anything alive standing in the heat burns. See [Heat](Heat.md#heat-pushed-into-what-it-points-at).
 
+## Fumes
+
+In a closed room, coal gives off sulfur dioxide and a fire short of air gives carbon monoxide ([Chemistry](Chemistry.md#combustion-fumes)). A chimney or an open door clears them. Sugar burns as a fuel; nitro fuels and blaze powder burn without air.
+
 ## Merged hearths
 
 Fireboxes touching side by side join into one **hearth**, a full rectangle of up to **16** boxes (see [Joined Blocks](Joined_Blocks.md)), and their models join up.

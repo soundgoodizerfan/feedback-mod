@@ -81,6 +81,8 @@ Finer forms speed any reaction that accepts more than one form: roasting pyrite 
 
 Leaching dissolves the metal out of a concentrate into a **liquor**, a fluid named for the salt it carries, in the [Reactor](Reactor.md). Each liquor then gives up its metal one of two ways: **electrowinning** in the [Electrolyser](Electrolyser.md#plated-metal), which plates it on the cathode as nuggets, or **precipitation** in the Reactor with a reducing gas. Iron ore also reduces straight to Pure Iron with hydrogen, without a liquor ([Iron](Iron.md#getting-it)).
 
+Any ore that bears a metal also dissolves in sulfuric, hydrochloric or nitric acid into a solution of that metal's salt ([Chemistry](Chemistry.md#rules-the-reactor-runs)); the table gives the liquors the ores usually make.
+
 | Ore, as fed | Reagent | Liquor | Also leaves | Then |
 | --- | --- | --- | --- | --- |
 | Chalcopyrite (roasted) | sulfuric acid | Copper Sulfate | Silicate Slag | electrowin copper |
@@ -88,7 +90,7 @@ Leaching dissolves the metal out of a concentrate into a **liquor**, a fluid nam
 | Sphalerite (roasted), native Zinc | sulfuric acid | Zinc Sulfate | Silicate Slag; sphalerite also a cadmium nugget (10%) and an indium nugget (5%) | electrowin zinc |
 | Pentlandite (roasted) | sulfuric acid | Nickel Sulfate | 2 cobalt nuggets; rarely an Osmiridium lump, a platinum nugget (3%) or a palladium nugget (5%) | electrowin nickel |
 | Cobaltite (roasted) | sulfuric acid | Cobalt Sulfate | Silicate Slag | electrowin cobalt |
-| Gold | brine and hypochlorite | Gold Chloride | 2 silver nuggets | precipitate gold with sulfur dioxide |
+| Gold | brine and hypochlorite | Gold Chloride | 2 silver nuggets | precipitate gold with hydrogen |
 | Argentite (roasted) | brine and hypochlorite | Silver Chloride | a lead nugget | precipitate silver with hydrogen |
 | Cast iron nuggets, swarf, dust | sulfuric acid | Iron Sulfate | hydrogen, graphite dust | electrowin iron |
 | Ilmenite | sulfuric acid | Titanyl Sulfate | 3 iron nuggets (cast iron) | precipitate titanium with hydrogen |

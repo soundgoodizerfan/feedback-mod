@@ -137,6 +137,8 @@ A lithium-ion [Battery](Battery.md#thermal-runaway) that overheats, overcharges 
 
 A toxic gas that has nowhere to go hangs as a **cloud** about 3 blocks across where it was let go. [Osmium tetroxide](Chemicals.md#osmium-tetroxide) makes one when a [Reactor](Reactor.md) has no room for it, when osmium powder is heated without its protective gas (see the [Heavy Core](Heavy_Core.md#making-it)), and when a batch of toxic [dust](Materials.md#dust) finishes in an open vessel, such as [Gold Amalgam](Ore_Processing.md#gold-by-amalgam) retorted in the open. Fine dust of a fuel such as coal or sulfur in an open vessel at its ignition temperature flashes and lights the air above it.
 
+A fire in a closed room also makes fumes: sulfur dioxide from coal and carbon monoxide from a fire short of air ([Chemistry](Chemistry.md#combustion-fumes)).
+
 When a gas denser than air, such as chlorine or sulfur dioxide, is vented from a vessel or [Reactor](Reactor.md), its cloud settles to the floor below.
 
 A [Fluid Caster](Fluid_Caster.md#gases) throwing a toxic fluid hotter than its boiling point leaves the same kind of cloud, and one that burns leaves a vapor a flame sets off.

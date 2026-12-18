@@ -57,7 +57,6 @@ Some reactions give off heat, which warms the reactor.
 | **Acetone** | one Wheat in the hopper, 200 mB water | 20 mB [acetone](Chemicals.md#ethanol-and-acetone) and 10 mB ethanol | 25 to 42 Tu, best 35 |
 | **Magma settling** | 1000 mB [Magma Melt](Magma_Drill.md#settling-the-melt) | 500 mB molten iron, 60 mB molten nickel, 20 mB molten cobalt and 300 mB molten slag | 1550 Tu or more, best 1700 |
 | **Tan hide** | one Hide Strip and one oak, spruce, birch or dark oak log in the hopper, 250 mB water | one Leather | 30 to 80 Tu, best 50 |
-| **Dissolve salt** | one Salt, 250 mB water | 250 mB [brine](Chemicals.md#brine) | 20 to 100 Tu, best 60 |
 | **Bayer (bauxite)** | any bauxite item, 250 mB [lye](Chemicals.md#lye) | 2 [alumina](Guide_Making_Aluminum.md) and 200 mB lye back | 150 to 250 Tu, best 200 |
 | **Bayer (lapis)** | one Lapis Lazuli, 250 mB lye | 1 alumina, one Silicate Slag and 200 mB lye back; the lapis' stored experience is lost | 150 to 250 Tu, best 200 |
 | **Roast pyrite** | one Pyrite or Pyrite Ore | 4 cast iron nuggets and 200 mB [sulfur dioxide](Chemicals.md#sulfur-dioxide) | 500 to 900 Tu, best 700 |
@@ -110,9 +109,11 @@ Some reactions give off heat, which warms the reactor.
 | **Molten cryolite** | one Cryolite Ore | 144 mB [cryolite bath](Chemicals.md#cryolite-bath) | melts at 1010 Tu |
 | **Molten cryolite dust** | one Cryolite Dust | 72 mB cryolite bath | melts at 1010 Tu |
 
+Ionic reactions are not listed above: dissolving salts, leaching ores in acid, decomposition, roasting, reduction, displacement, esters, oxidation and the rest follow the rules in [Chemistry](Chemistry.md), and JEI shows each pair's card. Fluids poured into a tank that already holds a different ionic fluid react in the tank at once, with no row needed.
+
 Porous Aggregate, left by the End stone row, is a very light rock that barely conducts heat. End Stone is also a tungsten ore; its lye leach is in [Ore Processing](Ore_Processing.md#leaching-and-winning).
 
-**Leach rows.** Every ore concentrate has a leach row that dissolves its metal into a liquor, with a reagent (sulfuric acid, lye, or brine and hypochlorite) and a window of its own, and a row that precipitates a dissolved metal out with hydrogen or sulfur dioxide. They are laid out ore by ore in [Ore Processing](Ore_Processing.md#leaching-and-winning) and listed in JEI.
+**Leach rows.** Every ore that bears a metal has a leach row in sulfuric, hydrochloric or nitric acid, and every ore concentrate has one that dissolves its metal into a liquor, with a reagent (sulfuric acid, lye, or brine and hypochlorite) and a window of its own, and a row that precipitates a dissolved metal out with hydrogen or sulfur dioxide. They are laid out ore by ore in [Ore Processing](Ore_Processing.md#leaching-and-winning) and listed in JEI.
 
 The cold rows need no catalyst bed. Their temperatures are set by the Cryocooler against the reactor. A toxic gas the output tanks have no room for escapes as a [fume cloud](Hazards.md#fume-clouds). JEI shows every row. Polymerization, soul polymerization and polycondensation make the melts that become [Polymers](Polymer_Materials.md); soul oil and wisp gas are fuels ([Soul Oil](Oil.md#soul-oil), [Fuels](Fuels.md)).
 

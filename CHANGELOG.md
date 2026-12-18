@@ -4,6 +4,10 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-18
 
+- Chemistry: salts are a metal plus an anion, with generated salt and oxide dusts and a Solution fluid that carries its ions. Reactors and heated vessels mix solutions by the rules (acid and base, precipitates, gases, boiling). Leaching, decomposition, roasting, reduction, displacement, electrolysis of any salt, esters, soap, glass and slag, flame tests and organic chains all follow them (see Chemistry, Reactor and Electrolyser).
+- Fire in a closed room gives off sulfur dioxide from coal and carbon monoxide from a fire short of air (see Chemistry and Hazards).
+- Gunpowder: any fuel with saltpeter and sulfur mixes to powder that carries its burn speed and strength (see Ammunition and Mixer).
+- Fertilizer: saltpeter and potassium or phosphate salts feed crops; vinegar in a copper or brick bucket pickles food (see Fertilizer and Food).
 - Guns: a barrel is a hollow tube, so its bore and outside measure both change how thick it looks; barrel texture, rings, fins and vents repeat along the length, and side-mounted parts sit on the receiver at any width (see Gun Parts). Small details such as pistol serrations, grip wrap, magazines, selectors, bayonet blades, lenses and laser panes are redrawn larger or flat, and rounds are slightly thinner.
 - Rotten flesh: salted, dried and cooked, it is safe and becomes Biltong, a poor food (see Food). Drying any food makes it a little safer. A food dried below 30% moisture becomes a Hide Strip, which tans into leather with a log and water in the Reactor (see Drying Rack and Reactor).
 - Cooking: eating a dish gives you its bowl, plate or skewer back, the same part in the same material, ready to use again at the Prep Table. Stockpot servings give back a bowl.

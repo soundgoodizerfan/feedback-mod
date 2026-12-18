@@ -102,7 +102,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Fluids and chemistry / Fluid handling:** [Pipe](Pipe.md) · [Pump](Pump.md) · [Valve](Valve.md) · [Gas Tank](Gas_Tank.md) · [Creative Air Source](Creative_Air_Source.md) · [Pressure Vessel](Pressure_Vessel.md) · [Gas Compressor](Gas_Compressor.md) · [Hydride Bed](Hydride_Bed.md)
 
-**Fluids and chemistry / Chemistry:** [Chemicals](Chemicals.md) · [Electrolyser](Electrolyser.md) · [Reactor](Reactor.md) · [Mixer](Mixer.md) · [Heavy Water](Heavy_Water.md) · [Shock Capsule](Shock_Capsule.md)
+**Fluids and chemistry / Chemistry:** [Chemicals](Chemicals.md) · [Chemistry](Chemistry.md) · [Electrolyser](Electrolyser.md) · [Reactor](Reactor.md) · [Mixer](Mixer.md) · [Heavy Water](Heavy_Water.md) · [Shock Capsule](Shock_Capsule.md)
 
 **Fluids and chemistry / Petroleum:** [Magma Drill](Magma_Drill.md) · [Oil](Oil.md) · [Fuels](Fuels.md) · [Fractionating Column](Fractionating_Column.md) · [Flare Stack](Flare_Stack.md)
 

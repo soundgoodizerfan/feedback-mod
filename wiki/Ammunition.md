@@ -98,6 +98,8 @@ The standard propellant: **0.75 Pu per item** in a 9 mm case, so a standard four
 minecraft:gunpowder
 ```
 
+Any fuel mixed with saltpeter, and optionally sulfur, in the [Mixer](Mixer.md) gives gunpowder, and the powder carries what went in. Charcoal with a tenth of sulfur is the standard powder above. Sugar makes a fast, weak powder; coke a strong, slow one; more sulfur burns it faster. The tooltip says *Fast-burning*, *Slow-burning* or *Ordinary burn* and how strong it is, a pressure gauge reads its peak pressure, and powders of the same figures stack. Rounds and [demolition charges](Demolition_Charge.md) use the figures on the stack. The figures below are for the standard powder.
+
 ### Creeper Charge
 
 Cut from a [Creeper Sac](Creeper_Pen.md#creeper-sac). It carries its own oxygen, so it burns completely on its own, and its peak pressure is **12 Pu**, four times gunpowder's 3, with a fast burn. A chamber rated below that fails ([Overpressure](Guns.md#overpressure)).
