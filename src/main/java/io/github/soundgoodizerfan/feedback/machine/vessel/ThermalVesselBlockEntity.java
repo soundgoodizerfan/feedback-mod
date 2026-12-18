@@ -399,6 +399,7 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
             return;
 
         Fuel burning = found.get();
+        io.github.soundgoodizerfan.feedback.core.hazard.Combustion.lit(level, worldPosition, fuelStack, Fuel.find(fuelStack).filter(Fuel::poor).isPresent());
         fuelTicksLeft = burning.duration();
         fuelDuration = burning.duration();
         // Rolled once and held for the whole burn -- see FireboxBlockEntity for why per-tick

@@ -51,11 +51,16 @@ public class FoodSaltingRecipe extends CustomRecipe {
     /** mB of the pickling fluid one food takes. */
     public static final int PICKLE_MB = 100;
 
-    /** Whether a stack is a container holding a pickling fluid (the fluid tag {@code feedback:pickling}: vinegar, acetic acid): an acid on food does what salt does to its hazards. */
+    /**
+     * Whether a stack is a container holding a pickling fluid (the fluid tag {@code feedback:pickling}: vinegar, acetic acid) that it can give up
+     * exactly {@link #PICKLE_MB} of: a vanilla bucket holds and gives only a whole 1000 mB, so it is no pickling container (it would come back full, a free pour);
+     * the copper and brick buckets, which hold any amount, are.
+     */
     private static boolean pickle(ItemStack stack) {
-        return net.neoforged.neoforge.fluids.FluidUtil.getFluidContained(stack)
-                .filter(f -> f.getAmount() >= PICKLE_MB && f.getFluid().builtInRegistryHolder().is(net.minecraft.tags.TagKey.create(
-                        net.minecraft.core.registries.Registries.FLUID, io.github.soundgoodizerfan.feedback.Feedback.id("pickling")))).isPresent();
+        var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID, io.github.soundgoodizerfan.feedback.Feedback.id("pickling"));
+        return net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack.copyWithCount(1))
+                .map(h -> h.drain(PICKLE_MB, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE))
+                .filter(f -> f.getAmount() == PICKLE_MB && f.getFluid().builtInRegistryHolder().is(tag)).isPresent();
     }
 
     /** The container comes back with the pickling fluid it spent drawn off. */

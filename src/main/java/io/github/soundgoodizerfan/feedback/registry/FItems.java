@@ -722,6 +722,8 @@ public class FItems {
     public static final DeferredItem<Item> GRAPHITE = ITEMS.registerSimpleItem("graphite");
     public static final DeferredItem<Item> SALTPETRE = ITEMS.registerSimpleItem("saltpetre");
     /** The sodium salt of a fatty acid (hydrolysing a fat with lye, {@code OrganicRules}). */
+    /** What a fire starved of air leaves: unburnt carbon ({@code Combustion}). */
+    public static final DeferredItem<Item> SOOT = ITEMS.registerSimpleItem("soot");
     public static final DeferredItem<Item> SOAP = ITEMS.registerSimpleItem("soap");
     public static final DeferredItem<Item> SULFUR = ITEMS.registerSimpleItem("sulfur");
 

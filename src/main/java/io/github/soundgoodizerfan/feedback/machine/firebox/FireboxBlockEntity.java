@@ -426,6 +426,7 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
             return;
         }
         Fuel burning = maybe.get();
+        boolean starved = false;
         // An oxygen-poor fuel reaches its full flame only with an oxidiser: oxygen gas first, else a piece of saltpetre (a short, violent burn).
         if (burning.poor()) {
             if (oxygen.getFluidAmount() >= VesselTuning.FIREBOX_OXYGEN_MB_PER_PIECE) {
@@ -433,9 +434,13 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
             } else if (!oxidiser.isEmpty() && oxidising(oxidiser)) {
                 oxidiser.shrink(1);
                 burning = new Fuel(Math.max(1, Math.round(burning.duration() * VesselTuning.NITRE_BURST_DURATION)), burning.temperature(), burning.spread(), true);
-            } else
+            } else {
                 burning = burning.smouldering();
+                starved = true;
+            }
         }
+        // No bellows air and a closed room is a fire short of air: Combustion only lets the fumes out when the room is closed.
+        io.github.soundgoodizerfan.feedback.core.hazard.Combustion.lit(level, worldPosition, fuel, starved || draught <= 0f);
 
         // A piece of a draft additive in the oxidiser slot is burned with the fuel: its air is blown through the hearth, so the fire runs hotter.
         if (drafting(oxidiser) > 0f) {

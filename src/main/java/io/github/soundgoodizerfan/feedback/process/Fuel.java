@@ -49,7 +49,17 @@ public record Fuel(int duration, Tu temperature, float spread, boolean poor) {
     public static Optional<Fuel> find(ItemStack stack) {
         if (stack.isEmpty())
             return Optional.empty();
-        return Material.find(MaterialTable.get().materials(), stack.getItem()).flatMap(Fuel::of);
+        return Material.find(MaterialTable.get().materials(), stack.getItem()).flatMap(at -> Fuel.of(at).map(f -> carriesOxidiser(stack, at.material()) ? f.carried() : f));
+    }
+
+    /** A fuel that brings its own oxidiser (a nitro compound: the {@code feedback:group/nitro} item tag; a material with an {@code oxidiser} figure, blaze powder) burns without air: it never smoulders. */
+    private static boolean carriesOxidiser(ItemStack stack, Material material) {
+        return stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, io.github.soundgoodizerfan.feedback.Feedback.id("group/nitro")))
+                || material.get(MaterialFacets.OXIDISER).filter(s -> s > 0f).isPresent();
+    }
+
+    private Fuel carried() {
+        return poor ? new Fuel(duration, temperature, spread, false) : this;
     }
 
     /** Burns by the material's combustion, scaled by how much stuff the form is. A melt (a lava bucket) has none: it is hot, not fuel. */

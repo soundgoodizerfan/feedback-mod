@@ -8,6 +8,8 @@
     "feedback:ammonia_flowing",
     "feedback:argon",
     "feedback:argon_flowing",
+    "feedback:carbon_monoxide",
+    "feedback:carbon_monoxide_flowing",
     "feedback:chlorine",
     "feedback:chlorine_flowing",
     "feedback:chlorodifluoromethane",
