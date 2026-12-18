@@ -1,5 +1,5 @@
 {
   "mb": 144,
-  "kinds": ["metal", "mineral", "crystal", "ceramic", "glass", "metalloid", "granular"],
+  "kinds": ["metal", "mineral", "crystal", "ceramic", "glass", "metalloid", "granular", "salt", "oxide"],
   "grain": 0.05
 }

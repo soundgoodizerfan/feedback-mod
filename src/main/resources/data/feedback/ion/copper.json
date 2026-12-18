@@ -1,0 +1,19 @@
+{
+  "colour": 3112888,
+  "solubility": 0,
+  "weight": 3.8,
+  "melt": 700,
+  "toxicity": 1.5,
+  "flame_colour": 3194992,
+  "material": "feedback:copper",
+  "fluid_with": {
+    "feedback:sulfate": "feedback:copper_sulfate"
+  },
+  "cation": {
+    "reactivity": -2,
+    "oxide": {
+      "stability": -295,
+      "slope": 0.152
+    }
+  }
+}

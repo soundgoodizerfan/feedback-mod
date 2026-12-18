@@ -1,0 +1,11 @@
+{
+  "colour": 16777215,
+  "solubility": 0.0,
+  "weight": 1.8,
+  "melt": 500,
+  "toxicity": 0.3,
+  "anion": {
+    "acid_strength": 0.1,
+    "decomposes_at": 0
+  }
+}

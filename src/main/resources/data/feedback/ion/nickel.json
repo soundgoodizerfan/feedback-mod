@@ -1,0 +1,18 @@
+{
+  "colour": 7321706,
+  "solubility": 0,
+  "weight": 4.0,
+  "melt": 1000,
+  "toxicity": 1.5,
+  "material": "feedback:nickel",
+  "fluid_with": {
+    "feedback:sulfate": "feedback:nickel_sulfate"
+  },
+  "cation": {
+    "reactivity": 4,
+    "oxide": {
+      "stability": -427,
+      "slope": 0.19
+    }
+  }
+}

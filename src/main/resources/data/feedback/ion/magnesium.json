@@ -1,0 +1,19 @@
+{
+  "colour": 15395562,
+  "solubility": 3,
+  "weight": 1.2,
+  "melt": 900,
+  "toxicity": 0.3,
+  "flame_colour": 15790320,
+  "tags": [
+    "alkaline_earth"
+  ],
+  "material": "feedback:magnesium",
+  "cation": {
+    "reactivity": 9,
+    "oxide": {
+      "stability": -1145,
+      "slope": 0.217
+    }
+  }
+}

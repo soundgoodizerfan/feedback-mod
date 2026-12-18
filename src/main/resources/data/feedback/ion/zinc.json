@@ -1,0 +1,19 @@
+{
+  "colour": 15132400,
+  "solubility": 0,
+  "weight": 3.5,
+  "melt": 800,
+  "toxicity": 0.7,
+  "flame_colour": 7393456,
+  "material": "feedback:zinc",
+  "fluid_with": {
+    "feedback:sulfate": "feedback:zinc_sulfate"
+  },
+  "cation": {
+    "reactivity": 6,
+    "oxide": {
+      "stability": -641,
+      "slope": 0.201
+    }
+  }
+}

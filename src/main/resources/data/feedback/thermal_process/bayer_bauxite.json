@@ -1,4 +1,5 @@
 {
+  "exception": "an acid, base or salt step of the ledger that needs a solid or fluid with no ion link (alumina, cryolite, ammonia, flux goo)",
   "inputs": [
     {
       "tag": "feedback:bauxite_bearers"

@@ -1,0 +1,19 @@
+{
+  "colour": 13658762,
+  "solubility": 0,
+  "weight": 4.0,
+  "melt": 1000,
+  "toxicity": 1.5,
+  "flame_colour": 4219088,
+  "material": "feedback:cobalt",
+  "fluid_with": {
+    "feedback:sulfate": "feedback:cobalt_sulfate"
+  },
+  "cation": {
+    "reactivity": 4.2,
+    "oxide": {
+      "stability": -434,
+      "slope": 0.158
+    }
+  }
+}

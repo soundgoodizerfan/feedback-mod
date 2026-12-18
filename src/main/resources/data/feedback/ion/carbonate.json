@@ -1,0 +1,17 @@
+{
+  "colour": 16777215,
+  "solubility": -4,
+  "weight": 2.5,
+  "melt": 900,
+  "toxicity": 0.3,
+  "anion": {
+    "acid_strength": 0.1,
+    "decomposes_at": 400,
+    "decomposes_to": [
+      {
+        "fluid": "feedback:carbon_dioxide",
+        "mb": 100
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "colour": 14741759,
+  "solubility": 10,
+  "weight": 0.1,
+  "melt": 0,
+  "toxicity": 0.2,
+  "material": "feedback:hydrogen",
+  "fluid_with": {
+    "feedback:hydroxide": "minecraft:water",
+    "feedback:chloride": "feedback:hydrochloric_acid",
+    "feedback:sulfate": "feedback:sulfuric_acid",
+    "feedback:nitrate": "feedback:nitric_acid",
+    "feedback:fluoride": "feedback:hydrofluoric_acid"
+  },
+  "cation": {
+    "reactivity": 0,
+    "oxide": {
+      "stability": -460,
+      "slope": 0.089
+    },
+    "oxide_fluid": "minecraft:water"
+  }
+}

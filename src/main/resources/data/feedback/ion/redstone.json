@@ -1,0 +1,16 @@
+{
+  "colour": 11542560,
+  "solubility": 0,
+  "weight": 2.5,
+  "melt": 700,
+  "toxicity": 0.5,
+  "flame_colour": 13643824,
+  "material": "feedback:redstone",
+  "cation": {
+    "reactivity": 0.5,
+    "oxide": {
+      "stability": -300,
+      "slope": 0.2
+    }
+  }
+}

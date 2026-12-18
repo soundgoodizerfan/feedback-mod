@@ -1,0 +1,15 @@
+{
+  "colour": 14474468,
+  "solubility": 0,
+  "weight": 1.5,
+  "melt": 900,
+  "toxicity": 0.3,
+  "material": "feedback:aluminium",
+  "cation": {
+    "reactivity": 8,
+    "oxide": {
+      "stability": -1060,
+      "slope": 0.209
+    }
+  }
+}

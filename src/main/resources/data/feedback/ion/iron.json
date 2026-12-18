@@ -1,0 +1,19 @@
+{
+  "colour": 10469514,
+  "solubility": 0,
+  "weight": 3.5,
+  "melt": 900,
+  "toxicity": 0.4,
+  "flame_colour": 14721088,
+  "material": "feedback:cast_iron",
+  "fluid_with": {
+    "feedback:sulfate": "feedback:iron_sulfate"
+  },
+  "cation": {
+    "reactivity": 5,
+    "oxide": {
+      "stability": -505,
+      "slope": 0.141
+    }
+  }
+}

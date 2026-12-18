@@ -1,4 +1,5 @@
 {
+  "exception": "roasting or smelting of a sulfide or ore by air or carbon: the redox rule reads oxides of the grid, and no sulfide anion or bearer-to-oxide link exists yet",
   "inputs": [
     { "type": "feedback:material", "material": "feedback:stibnite", "forms": ["concentrate"] },
     { "type": "feedback:material", "material": "feedback:iron", "forms": ["nugget", "scrap", "swarf"] },

@@ -1,0 +1,18 @@
+{
+  "colour": 14200880,
+  "solubility": -1,
+  "weight": 8.0,
+  "melt": 500,
+  "toxicity": 0.5,
+  "material": "feedback:gold",
+  "fluid_with": {
+    "feedback:chloride": "feedback:gold_chloride"
+  },
+  "cation": {
+    "reactivity": -4,
+    "oxide": {
+      "stability": 10,
+      "slope": 0.1
+    }
+  }
+}

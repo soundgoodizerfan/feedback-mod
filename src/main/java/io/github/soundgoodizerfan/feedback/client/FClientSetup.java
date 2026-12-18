@@ -374,9 +374,36 @@ public class FClientSetup {
         event.registerFluidType(moltenFluid(0xFFD9541E), FFluidTypes.type("magma_melt").get());
         event.registerFluidType(moltenFluid(0xFFF2902C), FFluidTypes.type("magma_melt_rich").get());
         io.github.soundgoodizerfan.feedback.registry.Liquors.types().forEach((id, type) ->
-                event.registerFluidType(liquorFluid(io.github.soundgoodizerfan.feedback.registry.Liquors.tint(id)), type.get()));
+                event.registerFluidType(id.equals("solution") ? solutionFluid() : liquorFluid(io.github.soundgoodizerfan.feedback.registry.Liquors.tint(id)), type.get()));
         io.github.soundgoodizerfan.feedback.registry.DyeFluids.types().forEach((color, type) ->
                 event.registerFluidType(waterTinted(0xFF000000 | color.getTextureDiffuseColor()), type.get()));
+    }
+
+    /** A mixed solution: the liquor sprite, tinted by the ledger's cations on each stack. */
+    private static IClientFluidTypeExtensions solutionFluid() {
+        return new IClientFluidTypeExtensions() {
+            @Override
+            public ResourceLocation getStillTexture() {
+                return Feedback.id("block/liquor");
+            }
+
+            @Override
+            public ResourceLocation getFlowingTexture() {
+                return Feedback.id("block/liquor");
+            }
+
+            @Override
+            public int getTintColor(net.neoforged.neoforge.fluids.FluidStack stack) {
+                var ledger = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.SOLUTION.get());
+                return 0xFF000000 | io.github.soundgoodizerfan.feedback.process.IonGrid.colour(io.github.soundgoodizerfan.feedback.process.IonTable.get(),
+                        ledger == null ? io.github.soundgoodizerfan.feedback.process.IonLedger.EMPTY : ledger);
+            }
+
+            @Override
+            public int getTintColor() {
+                return 0xFFDDE8F0;
+            }
+        };
     }
 
     /** A leach liquor: the animated grey liquor sprite, tinted by the material's colour. */

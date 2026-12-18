@@ -118,7 +118,11 @@ public final class FormItems {
     /** The jar's materials, read once; the client reads them again for fluid tints. */
     static Map<ResourceLocation, Material> jarMaterials() {
         if (materials.isEmpty())
-            materials = parse("material", io.github.soundgoodizerfan.feedback.process.MaterialTable.resolved(readJson("material")), Material.CODEC);
+        {
+            Map<ResourceLocation, com.google.gson.JsonElement> json = readJson("material");
+            io.github.soundgoodizerfan.feedback.process.SaltMaterials.addTo(json, readJson("ion"));
+            materials = parse("material", io.github.soundgoodizerfan.feedback.process.MaterialTable.resolved(json), Material.CODEC);
+        }
         return materials;
     }
 

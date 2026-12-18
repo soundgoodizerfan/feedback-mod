@@ -1,0 +1,10 @@
+{
+  "colour": 16777215,
+  "solubility": 0,
+  "weight": 2.2,
+  "melt": 1000,
+  "toxicity": 1.5,
+  "anion": {
+    "acid_strength": 4
+  }
+}

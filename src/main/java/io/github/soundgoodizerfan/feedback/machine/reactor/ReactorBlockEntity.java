@@ -343,6 +343,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         for (HeatedTank tank : heatedTanks())
             tank.relax(this);
         react();
+        ions();
         regenerate();
         // A spatially unstable fluid held at or over its boiling point makes premature transitions, once a second.
         if (level.getGameTime() % 20 == 0) {
@@ -403,6 +404,8 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
 
     private static boolean isInput(FluidStack stack) {
         var id = BuiltInRegistries.FLUID.getKey(stack.getFluid());
+        if (io.github.soundgoodizerfan.feedback.process.IonTable.get().isIonic(id))
+            return true;
         for (ThermalProcess p : ThermalProcessTable.get().reactions())
             for (ThermalProcess.Amount a : p.reaction().get().fluidInputs())
                 if (a.matches(id))
@@ -475,7 +478,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
                 if (extra.chance() >= 1f || level.random.nextFloat() < extra.chance())
                     net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(), extra.stack().copy());
         for (ThermalProcess.Amount a : over ? r.overTu() : r.fluidOutputs())
-            emit(FluidHeat.stamp(new FluidStack(BuiltInRegistries.FLUID.get(a.fluid()), a.mb()), temperature));
+            emit(FluidHeat.stamp(a.stack(), temperature));
         if (r.catalyst().isPresent()) {
             addLoss(FDataComponents.BED_POISON.get(), sulfur[0] * ReactorTuning.REACTOR_SULFUR_FOUL_PER_MB
                     / (catalyst() == null ? 1f : Math.max(0.01f, catalyst().sulfurTolerance())));
@@ -483,6 +486,40 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         }
         r.heat().ifPresent(w -> Heat.warm(this, w));
         progress = 0f;
+    }
+
+    /**
+     * Where fluids meet, the ion grid runs (once a second, when no row is running): the stock acids, bases and solutions in the input tanks are
+     * summed into one ledger and settled. A mix that reacts (a precipitate, a neutralisation, a weak acid let go, a boiled solution) is taken
+     * out of the tanks whole and what it made leaves as fluids in the output tanks and dust over the reactor; a mix that does not react is left alone.
+     */
+    private void ions() {
+        if (running != null || level.getGameTime() % 20 != 0)
+            return;
+        var table = io.github.soundgoodizerfan.feedback.process.IonTable.get();
+        List<HeatedTank> taking = new java.util.ArrayList<>();
+        List<FluidStack> held = new java.util.ArrayList<>();
+        int volume = 0;
+        for (HeatedTank tank : inputs)
+            if (!tank.isEmpty() && table.isIonic(BuiltInRegistries.FLUID.getKey(tank.getFluid().getFluid()))) {
+                taking.add(tank);
+                held.add(tank.getFluid().copy());
+                volume += tank.getFluidAmount();
+            }
+        var plan = io.github.soundgoodizerfan.feedback.process.IonMixing.mix(held, temperature);
+        if (plan.isEmpty())
+            return;
+        int room = 0;
+        for (HeatedTank tank : outputs)
+            room += tank.isEmpty() ? tank.getCapacity() : tank.getCapacity() - tank.getFluidAmount();
+        if (plan.get().fluids().stream().mapToInt(FluidStack::getAmount).sum() > room + volume)
+            return;
+        for (HeatedTank tank : taking)
+            tank.drain(tank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
+        for (FluidStack out : plan.get().fluids())
+            emit(FluidHeat.stamp(out, temperature));
+        for (ItemStack solid : plan.get().items())
+            net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(), solid);
     }
 
     /** A product goes to the output tank already holding that fluid, else the first empty one; with neither, or what a full tank cannot take, it is lost (a toxic gas then lets a {@link io.github.soundgoodizerfan.feedback.core.hazard.FumeCloud} go). */

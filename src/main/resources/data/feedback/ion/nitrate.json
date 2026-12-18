@@ -1,0 +1,18 @@
+{
+  "colour": 16777215,
+  "solubility": 10,
+  "weight": 2.3,
+  "melt": 400,
+  "toxicity": 0.5,
+  "anion": {
+    "acid_strength": 8,
+    "decomposes_at": 200,
+    "decomposes_to": [
+      {
+        "fluid": "feedback:oxygen",
+        "mb": 100
+      }
+    ],
+    "oxidiser": 7
+  }
+}
