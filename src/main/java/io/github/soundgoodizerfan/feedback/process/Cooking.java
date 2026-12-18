@@ -389,6 +389,9 @@ public final class Cooking {
             ModularStacks.bakeThrough(stack, after);
             return stack;
         }
+        // Too hot or too long: the food is its overrun form now, with no food state left.
+        if (overrun(entry, after))
+            return new ItemStack(entry.dried().get(), stack.getCount());
         ItemStack out = stack;
         if (done)
             out = stack.transmuteCopy(entry.cooked().get(), stack.getCount());
@@ -452,8 +455,8 @@ public final class Cooking {
             default -> 1f;
         } * (1f - state.rot() * ProcessTuning.FOOD_ROT_NUTRITION_LOSS) * kneaded(stack, entry);
         stack.set(DataComponents.FOOD, new FoodProperties(Math.round(base.nutrition() * scale), base.saturation() * scale,
-                base.canAlwaysEat(), base.eatSeconds(), base.usingConvertsTo(), hazards(state.pathogen() / tolerance(state.salt(), entry.food().actives(), "pathogen"),
-                        state.toxin() / tolerance(state.salt(), entry.food().actives(), "toxin"), state.charred())));
+                base.canAlwaysEat(), base.eatSeconds(), base.usingConvertsTo(), hazards(state.pathogen() / tolerance(state, entry, "pathogen"),
+                        state.toxin() / tolerance(state, entry, "toxin"), state.charred())));
         FoodNames.stamp(stack, entry, state);
     }
 
@@ -491,6 +494,17 @@ public final class Cooking {
     /** As {@link #tolerance(float)}, with the meal's perks: a purge or tolerance perk (garlic, kelp) moves it for that {@code hazard}. */
     public static float tolerance(float salt, Map<String, Float> actives, String hazard) {
         return FoodPerk.get().tolerance(salt, actives, hazard);
+    }
+
+    /** As above for a single food: a dried one tolerates more too, since water is what the live organism and the toxic juices travel in. */
+    public static float tolerance(FoodState state, Entry entry, String hazard) {
+        float dry = Math.max(0f, Math.min(1f, 1f - state.moisture() / Math.max(entry.food().moisture(), 1e-3f)));
+        return tolerance(state.salt(), entry.food().actives(), hazard) * (1f + ProcessTuning.DRY_TOLERANCE * dry);
+    }
+
+    /** Dried to the bone: a food whose file names a {@code dried} form has become that thing (rotten flesh overrun is a leathery hide strip). */
+    public static boolean overrun(Entry entry, FoodState state) {
+        return entry.dried().isPresent() && state.moisture() < entry.food().moisture() * ProcessTuning.FOOD_LEATHER_FRACTION;
     }
 
     /** One food salted: its salt at 1 and the water the salt drew out gone. The item count is the caller's. */
