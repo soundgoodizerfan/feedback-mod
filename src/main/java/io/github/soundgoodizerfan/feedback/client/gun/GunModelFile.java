@@ -171,6 +171,15 @@ final class GunModelFile {
         return out;
     }
 
+    /** The measures the file's groups name (the caller must supply each). */
+    java.util.Set<String> measureNames() {
+        java.util.Set<String> out = new java.util.TreeSet<>();
+        for (Group g : groups)
+            for (Job j : g.jobs)
+                out.addAll(j.measures);
+        return out;
+    }
+
     /** The cubes at these measures, shifted by (ox, oy, oz). A cube a stretch has collapsed (no length left) is left out. */
     List<Cube> at(Map<String, Float> measures, float ox, float oy, float oz) {
         List<Cube> out = new ArrayList<>();
@@ -186,8 +195,8 @@ final class GunModelFile {
                 for (Job j : g.jobs)
                     apply(j, b, ext, measures);
                 boolean gone = false;
-                for (int i = 0; i < 3; i++)
-                    gone |= b[i + 3] < b[i];
+                for (int i = 0; i < 3; i++) // collapsed by a stretch or a thin wall, or a solid cube the measures flattened: not drawn, never a plane by accident
+                    gone |= b[i + 3] < b[i] || b[i + 3] == b[i] && g.boxes.get(n)[i + 3] != g.boxes.get(n)[i];
                 if (gone)
                     continue;
                 out.add(new Cube(g.name, g.labels.get(n), g.tiles.get(n), b[0] + ox, b[1] + oy, b[2] + oz, b[3] + ox, b[4] + oy, b[5] + oz));
