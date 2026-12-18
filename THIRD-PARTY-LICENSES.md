@@ -908,6 +908,7 @@ Not from any source above. Rights: the project's, released under CC0 1.0.
 - Armour item icons: `item/modular/{helmet_0,chestplate_0,leggings_0,boots_0}.png` are Minecraft's own `iron_helmet`, `iron_chestplate`, `iron_leggings` and `iron_boots` item sprites (Mojang, from the 1.21.1 client assets), desaturated to greyscale (luminance, alpha kept) so the modular item model can tint them by the plate's material like the other modular layers. Derived from Mojang's art, not Malcolm Riley's; see the note below.
 - Status effect icons: `mob_effect/{featherstep,heat_ward,quench,second_wind}.png`.
 - Item icons drawn in pxl (`art/simple_items.px.js`): `item/{library_rack,physics_wand,arc_welder}.png`.
+- Instrument icons drawn in pxl (`art/instruments_t2.px.js`): `item/{manometer,bourdon_standard,multimeter,photomultiplier,leaf_detector}.png`.
 - Armour layers: `models/armor/modular_layer_1.png`, `models/armor/modular_layer_2.png`.
 - `entity/feedbacker_skin.png` is a supplied Minecraft skin; see Skins below.
 
