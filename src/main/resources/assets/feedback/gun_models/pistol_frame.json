@@ -1,0 +1,11 @@
+{
+  "__comment": "A self-loading pistol's frame and beavertail; slide = how far the slide reaches forward.",
+  "elements": [
+    {"name": "frame|PANEL", "from": [-0.75, -1.75, -3.25], "to": [0.75, -0.75, 0.5]},
+    {"name": "beavertail|METAL", "from": [-0.5, -1.25, 0.5], "to": [0.5, -0.75, 1.25]}
+  ],
+  "groups": [
+    {"name": "stretch:-z:slide@4", "origin": [0, 0, 0], "children": [0]},
+    {"name": "fixed", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

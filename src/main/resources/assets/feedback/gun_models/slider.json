@@ -1,0 +1,9 @@
+{
+  "__comment": "A pump's slider under a pulse barrel (origin: its rear end, on its axis).",
+  "elements": [
+    {"name": "slider|KNURL", "from": [-0.375, -0.375, -3], "to": [0.375, 0.375, 0]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

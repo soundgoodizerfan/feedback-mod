@@ -1,0 +1,9 @@
+{
+  "__comment": "The bar joining a pump forend to the receiver (origin: breech, y = barrels' bottom); rearLen is how far forward it starts.",
+  "elements": [
+    {"name": "bar|METAL", "from": [-0.125, -0.25, -1.25], "to": [0.125, 0, -0.5]}
+  ],
+  "groups": [
+    {"name": "stretch:-z:rearLen@1.25", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

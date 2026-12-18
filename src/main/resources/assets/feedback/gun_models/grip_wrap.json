@@ -1,0 +1,9 @@
+{
+  "__comment": "The checkered wrap over a pistol grip's hand part, in its own material when it has one.",
+  "elements": [
+    {"name": "wrap|CHECKER", "from": [-0.75, -2.75, -1.5], "to": [0.75, -0.5, -0.25]}
+  ],
+  "groups": [
+    {"name": "stretch:-y:length@3.25;stretch:-z:depth@1.75", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

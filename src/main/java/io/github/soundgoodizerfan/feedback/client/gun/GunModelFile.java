@@ -32,6 +32,8 @@ import io.github.soundgoodizerfan.feedback.client.gun.GunMesh.Tile;
  * <li>{@code stretch:<-|+><axis>:<measure>@<ref>}: the cubes whose face on that side is the group's outermost grow by {@code measure - ref} on that side. The texture repeats
  * along the longer face ({@link GunMesh}), it is never stretched. {@code stretch:-z:length@14}: grows toward the muzzle.
  * <li>{@code follow:<-|+><axis>:<measure>@<ref>}: every cube moves by the change of the measure (a front sight follows the barrel's length).
+ * <li>{@code repeat:<-|+><axis>:<measure>/<pitch>}: the group's cubes, written about the centre of one cell, are copied into {@code floor(measure / pitch)} cells (at least one)
+ * that share the measure evenly, running toward that side from the origin: rings, fins and vents whose count follows a length.
  * <li>{@code radial:<measure>@<ref>[,<measure>@<ref>]}: about the bore axis (x, y of 0): each x and y coordinate moves outward by the change of the
  * measure whose reference is nearest its distance from the axis, so a barrel's hole faces ({@code bore}) and wall faces ({@code outer}) each follow their
  * own measure; a coordinate on the axis stays. A clamp-on attachment is a radial group of its own measure ({@code width}).
@@ -152,7 +154,12 @@ final class GunModelFile {
                 continue;
             String[] k = j.split(":");
             switch (k[0]) {
-                case "stretch", "follow" -> {
+                case "stretch", "follow", "repeat" -> {
+                    if (k[0].equals("repeat")) { // repeat:<dir><axis>:<measure>/<pitch>
+                        String[] m = k[2].split("/");
+                        out.add(new Job(k[0], k[1].substring(0, 1), "xyz".indexOf(k[1].charAt(1)), List.of(m[0]), List.of(Float.parseFloat(m[1]))));
+                        break;
+                    }
                     String[] m = k[2].split("@");
                     out.add(new Job(k[0], k[1].substring(0, 1), "xyz".indexOf(k[1].charAt(1)), List.of(m[0]), List.of(Float.parseFloat(m[1]))));
                 }
@@ -192,14 +199,29 @@ final class GunModelFile {
                 }
             for (int n = 0; n < g.boxes.size(); n++) {
                 float[] b = g.boxes.get(n).clone();
+                float[] orig = g.boxes.get(n);
                 for (Job j : g.jobs)
-                    apply(j, b, ext, measures);
+                    apply(j, b, orig, ext, measures);
                 boolean gone = false;
                 for (int i = 0; i < 3; i++) // collapsed by a stretch or a thin wall, or a solid cube the measures flattened: not drawn, never a plane by accident
                     gone |= b[i + 3] < b[i] || b[i + 3] == b[i] && g.boxes.get(n)[i + 3] != g.boxes.get(n)[i];
                 if (gone)
                     continue;
-                out.add(new Cube(g.name, g.labels.get(n), g.tiles.get(n), b[0] + ox, b[1] + oy, b[2] + oz, b[3] + ox, b[4] + oy, b[5] + oz));
+                Job rep = g.jobs.stream().filter(j -> j.kind.equals("repeat")).findFirst().orElse(null);
+                int count = 1;
+                float step = 0;
+                if (rep != null) { // cells along the axis, each centred in its share of the measure: the cube is written about the cell's centre
+                    float span = measure(measures, rep.measures.get(0));
+                    count = Math.max(1, (int) Math.floor(span / rep.refs.get(0) + 1e-4f));
+                    step = span / count * (rep.dir.equals("+") ? 1 : -1);
+                }
+                for (int i = 0; i < count; i++) {
+                    float[] d = {0, 0, 0};
+                    if (rep != null)
+                        d[rep.axis] = Math.round(step * (i + 0.5f) * 8f) / 8f; // on the eighth-pixel grid
+                    out.add(new Cube(g.name, g.labels.get(n), g.tiles.get(n), b[0] + ox + d[0], b[1] + oy + d[1], b[2] + oz + d[2],
+                            b[3] + ox + d[0], b[4] + oy + d[1], b[5] + oz + d[2]));
+                }
             }
         }
         return out;
@@ -212,15 +234,15 @@ final class GunModelFile {
         return v;
     }
 
-    private void apply(Job j, float[] b, float[] ext, Map<String, Float> measures) {
+    private void apply(Job j, float[] b, float[] orig, float[] ext, Map<String, Float> measures) {
         switch (j.kind) {
             case "stretch" -> {
                 float d = measure(measures, j.measures.get(0)) - j.refs.get(0);
                 int a = j.axis;
                 if (j.dir.equals("+")) {
-                    if (b[a + 3] == ext[a + 3])
+                    if (orig[a + 3] == ext[a + 3])
                         b[a + 3] += d;
-                } else if (b[a] == ext[a])
+                } else if (orig[a] == ext[a])
                     b[a] -= d;
             }
             case "follow" -> {
@@ -242,6 +264,8 @@ final class GunModelFile {
                             best = k;
                     b[i] += Math.signum(c) * d[best];
                 }
+            }
+            case "repeat" -> {
             }
             default -> throw new IllegalStateException(j.kind);
         }

@@ -1,0 +1,9 @@
+{
+  "__comment": "Pump forend: the sliding handle on the barrels (origin: breech, y = barrels' bottom); end = minus where it stops short of the receiver.",
+  "elements": [
+    {"name": "slide|RIBBED", "from": [-0.875, -1.25, -3], "to": [0.875, 0.25, -1.25]}
+  ],
+  "groups": [
+    {"name": "stretch:-z:front@3;stretch:+z:end@-1.25", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

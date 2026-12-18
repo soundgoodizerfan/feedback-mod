@@ -1,0 +1,11 @@
+{
+  "__comment": "Belt can and the belt's links on the receiver's left, follow the half width; length is the can's.",
+  "elements": [
+    {"name": "can|PANEL", "from": [-3, -2.5, -0.5], "to": [-1, 0.5, 3]},
+    {"name": "links|LINKS", "from": [-1.0625, 0.5, 0], "to": [-0.75, 1.25, 2]}
+  ],
+  "groups": [
+    {"name": "follow:-x:width@1;stretch:+z:length@3", "origin": [0, 0, 0], "children": [0]},
+    {"name": "follow:-x:width@1;stretch:+z:length@3", "origin": [0, 0, 0], "children": [1]}
+  ]
+}
