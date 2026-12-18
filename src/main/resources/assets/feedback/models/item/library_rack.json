@@ -1,4 +1,6 @@
 {
   "parent": "item/generated",
-  "textures": { "layer0": "feedback:item/part_punchcard_written_1" }
+  "textures": {
+    "layer0": "feedback:item/library_rack"
+  }
 }

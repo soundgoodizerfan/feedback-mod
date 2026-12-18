@@ -876,6 +876,8 @@ Copied or derived from Minecraft 1.21.1's textures (Mojang AB assets, reused by 
 - `entity/super_mutant.png`: our own pixels, with the light and dark grain of one patch of the vanilla zombie skin.
 - `block/lead_chest.png`: the vanilla chest texture, recoloured.
 - `item/copper_bucket.png`: the vanilla bucket, recoloured.
+- `item/coke.png`: the vanilla coal sprite, recoloured grey with three pores drawn in (`art/coke.py`).
+- `item/clay_blank.png`: the vanilla iron ingot sprite, recoloured to a clay blue-grey, its outline softened and its corners trimmed (`art/clay_blank.py`).
 - `item/form/lump.png`, `item/form/raw.png`: the vanilla raw iron sprite, recoloured (greyscale form sprites tinted at runtime).
 - `item/creeper_sac.png`: `items/mobdrop_venomsac.png` from malcolmriley/unused-textures (CC BY 4.0, Malcolm Riley), recoloured green-grey.
 - `item/material_sulfur.png`, `item/material_saltpetre.png`: `items/material_crystal_sulfur_fancy.png` and `items/material_crystal_salt.png` from malcolmriley/unused-textures (CC BY 4.0, Malcolm Riley), unmodified.
@@ -905,6 +907,7 @@ Not from any source above. Rights: the project's, released under CC0 1.0.
 - Modular layers not from Silent Gear: `item/modular/{bow_0,bow_1,cleaver_0,cleaver_1,crossbow_0,crossbow_1,crossbow_2,crossbow_3,hand_hammer_0,hand_hammer_1,hand_knife_0,hand_knife_1,sawblade_0,shield_0,shield_1,shield_2,spatula_0,spatula_1,spoon_0,spoon_1,twin_0,twin_1,twin_2}.png`.
 - Armour item icons: `item/modular/{helmet_0,chestplate_0,leggings_0,boots_0}.png` are Minecraft's own `iron_helmet`, `iron_chestplate`, `iron_leggings` and `iron_boots` item sprites (Mojang, from the 1.21.1 client assets), desaturated to greyscale (luminance, alpha kept) so the modular item model can tint them by the plate's material like the other modular layers. Derived from Mojang's art, not Malcolm Riley's; see the note below.
 - Status effect icons: `mob_effect/{featherstep,heat_ward,quench,second_wind}.png`.
+- Item icons drawn in pxl (`art/simple_items.px.js`): `item/{library_rack,physics_wand,arc_welder}.png`.
 - Armour layers: `models/armor/modular_layer_1.png`, `models/armor/modular_layer_2.png`.
 - `entity/feedbacker_skin.png` is a supplied Minecraft skin; see Skins below.
 
