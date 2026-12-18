@@ -7,10 +7,10 @@
   "flame_colour": 13643824,
   "material": "feedback:redstone",
   "cation": {
-    "reactivity": 0.5,
     "oxide": {
       "stability": -300,
       "slope": 0.2
-    }
+    },
+    "potential": -0.05
   }
 }

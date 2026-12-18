@@ -12,10 +12,10 @@
     "feedback:carbonate": "feedback:calcite"
   },
   "cation": {
-    "reactivity": 10,
     "oxide": {
       "stability": -1215,
       "slope": 0.2
-    }
+    },
+    "potential": -2.87
   }
 }

@@ -10,7 +10,6 @@
     "feedback:sulfate": "feedback:cobalt_sulfate"
   },
   "cation": {
-    "reactivity": 4.2,
     "oxide": {
       "stability": -434,
       "slope": 0.158

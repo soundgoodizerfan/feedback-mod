@@ -13,10 +13,10 @@
     "feedback:nitrate": "feedback:saltpetre"
   },
   "cation": {
-    "reactivity": 12,
     "oxide": {
       "stability": -644,
       "slope": 0.3
-    }
+    },
+    "potential": -2.93
   }
 }

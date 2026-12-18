@@ -1,0 +1,16 @@
+{
+  "item": "minecraft:porkchop",
+  "ferments": {
+    "water_mb": 100,
+    "out": [
+      {
+        "fluid": "feedback:stearic_acid",
+        "mb": 20
+      }
+    ],
+    "min": 90,
+    "at": 100,
+    "max": 120,
+    "tpu": 600
+  }
+}

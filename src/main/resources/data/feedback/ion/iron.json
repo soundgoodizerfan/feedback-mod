@@ -10,7 +10,6 @@
     "feedback:sulfate": "feedback:iron_sulfate"
   },
   "cation": {
-    "reactivity": 5,
     "oxide": {
       "stability": -505,
       "slope": 0.141

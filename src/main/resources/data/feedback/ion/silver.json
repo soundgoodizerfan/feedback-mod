@@ -10,7 +10,6 @@
   ],
   "material": "feedback:silver",
   "cation": {
-    "reactivity": -3,
     "oxide": {
       "stability": -26,
       "slope": 0.133

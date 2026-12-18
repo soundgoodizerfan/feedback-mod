@@ -9,7 +9,6 @@
     "feedback:sulfate": "feedback:nickel_sulfate"
   },
   "cation": {
-    "reactivity": 4,
     "oxide": {
       "stability": -427,
       "slope": 0.19

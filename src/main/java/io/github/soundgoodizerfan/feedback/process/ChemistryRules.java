@@ -39,7 +39,7 @@ public final class ChemistryRules {
     /** mB of solution a dust makes in water. */
     public static final int DISSOLVE_MB = IonGrid.DUST_MB;
     /** A metal below this in the series needs more than an acid. */
-    public static final float NOBLE = -3.5f;
+    public static final float NOBLE = -1f;
     /** The least acid strength of an acid that leaches an ore. */
     public static final float STRONG_ACID = 8f;
     public static final int ACID_MB = 150;
@@ -65,6 +65,9 @@ public final class ChemistryRules {
         OrganicRules.rows(table, out);
         roasting(table, materials, out);
         glassColour(table, materials, out);
+        slagging(table, materials, out);
+        sodaLimeGlass(table, materials, out);
+        pigments(table, materials, out);
         return out;
     }
 
@@ -118,7 +121,7 @@ public final class ChemistryRules {
             if (best.isEmpty() || material.traits().contains(Material.Trait.REFRACTORY))
                 return;
             var metal = table.cations().stream().filter(c -> c.material().filter(best.get().getKey()::equals).isPresent()).findFirst();
-            if (metal.isEmpty() || metal.get().cation().get().reactivity() < NOBLE)
+            if (metal.isEmpty() || IonSeries.reactivity(metal.get(), materials) < NOBLE)
                 return;
             var items = material.items(id);
             for (String form : List.of("concentrate", "calcine", "tailings")) {
@@ -222,7 +225,7 @@ public final class ChemistryRules {
     }
 
     /** Hydrogen's reactivity is 0; a metal at or above this displaces it from water as well as from an acid (sodium). */
-    public static final float WATER_LINE = 10f;
+    public static final float WATER_LINE = 2.5f;
     /** mB of solution a piece of metal makes in an acid. */
     public static final int DISPLACE_MB = 250;
     public static final int HYDROGEN_MB = 100;
@@ -232,7 +235,7 @@ public final class ChemistryRules {
      * Reactivity above which a metal stays in water and the cathode gives hydrogen instead (aluminium, magnesium, the alkalis). Below it the water's
      * overvoltage lets the metal plate out, which is why zinc, iron, nickel and cobalt can be electrowon from sulfate at all.
      */
-    public static final float PLATING_LINE = 7f;
+    public static final float PLATING_LINE = 1.2f;
 
     /** The metal a solution of this cation gives up: its own, unless the file names another (cast iron dissolves, pure iron plates out). */
     private static Optional<ResourceLocation> plated(Ion metal) {
@@ -259,7 +262,7 @@ public final class ChemistryRules {
         if (h.isEmpty())
             return;
         for (Ion metal : table.cations()) {
-            if (metal.material().isEmpty() || IonGrid.isHydrogen(metal) || metal.cation().get().reactivity() <= 0f)
+            if (metal.material().isEmpty() || IonGrid.isHydrogen(metal) || IonSeries.reactivity(metal, materials) <= 0f)
                 continue;
             for (String form : List.of("nugget", "swarf", "dust", "ingot")) {
                 var item = piece(materials, metal.material().get(), form);
@@ -267,7 +270,7 @@ public final class ChemistryRules {
                     continue;
                 Ingredient in = new MaterialIngredient(Optional.of(form), Optional.empty(), Optional.empty(), Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY,
                         metal.material(), List.of()).toVanilla();
-                if (metal.cation().get().reactivity() >= WATER_LINE) {
+                if (IonSeries.reactivity(metal, materials) >= WATER_LINE) {
                     for (Ion hydroxide : table.anions())
                         if (hydroxide.name().equals("hydroxide") && IonGrid.dissolves(metal, hydroxide))
                             out.add(row(List.of(in), 0, 20, 100, 100, ItemStack.EMPTY,
@@ -306,14 +309,14 @@ public final class ChemistryRules {
                 if (feed.isEmpty() || !IonGrid.dissolves(metal, anion))
                     continue;
                 ThermalProcess.Amount in = new ThermalProcess.Amount(feed.get(), PLATE_MB);
-                if (metal.cation().get().reactivity() < 0f) {
+                if (IonSeries.reactivity(metal, materials) < 0f) {
                     var acid = table.fluidOf(h.get(), anion);
                     out.add(row(List.of(), 20, 60, 100, 200, new ItemStack(nugget.get()),
                             reaction(List.of(in, hydrogen(200)), acid.map(a -> List.of(new ThermalProcess.Amount(a, PLATE_MB))).orElse(List.of()), 2f)));
                 }
                 for (Ion reducer : table.cations()) {
                     if (reducer == metal || reducer.material().isEmpty() || IonGrid.isHydrogen(reducer)
-                            || reducer.cation().get().reactivity() <= metal.cation().get().reactivity() || reducer.cation().get().reactivity() >= WATER_LINE
+                            || IonSeries.reactivity(reducer, materials) <= IonSeries.reactivity(metal, materials) || IonSeries.reactivity(reducer, materials) >= WATER_LINE
                             || !IonGrid.dissolves(reducer, anion) || piece(materials, reducer.material().get(), "dust").isEmpty())
                         continue;
                     out.add(row(List.of(dust(reducer.material().get())), 20, 60, 100, 200, new ItemStack(nugget.get()),
@@ -342,7 +345,7 @@ public final class ChemistryRules {
             ResourceLocation anode = p.anion().anion().get().element().orElse(ResourceLocation.fromNamespaceAndPath("feedback", "oxygen"));
             var anodeProduct = new Electrolysis.Product(anode, 1, Electrolysis.Electrode.ANODE);
             var nugget = piece(materials, plated(p.cation()).get(), "nugget");
-            float reactivity = p.cation().cation().get().reactivity();
+            float reactivity = IonSeries.reactivity(p.cation(), materials);
             var ingredient = net.neoforged.neoforge.fluids.crafting.FluidIngredient.single(feed);
             if (reactivity < PLATING_LINE && nugget.isPresent())
                 out.add(electrolysisRow(new Electrolysis(ingredient, io.github.soundgoodizerfan.feedback.core.unit.VoltageBand.MV, List.of(anodeProduct),
@@ -411,6 +414,77 @@ public final class ChemistryRules {
             out.add(row(List.of(dust(oxideId.get())), 1000, 1200, 1500, 100, new ItemStack(glass.get()),
                     reaction(List.of(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "molten_glass"), 144)), List.of(), 0f)));
         }
+    }
+
+    /**
+     * An acidic oxide (silica: sand) melted with a basic one (lime, soda: the oxide of a reactive metal) is slag; the stronger the base the lower the
+     * melt, which is why a flux is added. The slag is the mod's own {@code molten_slag}.
+     */
+    private static void slagging(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> out) {
+        for (var acid : materials.entrySet()) {
+            float acidity = acid.getValue().get(MaterialFacets.ACIDITY).orElse(0f);
+            if (acidity <= 0f)
+                continue;
+            for (Ion metal : table.cations()) {
+                var oxideId = SaltMaterials.oxideId(metal);
+                float base = IonSeries.basicity(metal, materials);
+                if (oxideId.isEmpty() || base < 0.3f || !materials.containsKey(oxideId.get()) || !has(FormItems.itemId(oxideId.get(), "dust")))
+                    continue;
+                float opt = 1500f - 300f * base * acidity;
+                out.add(row(List.of(of(acid.getKey(), List.of()), dust(oxideId.get())), opt - 150f, opt, opt + 200f, 200, ItemStack.EMPTY,
+                        reaction(List.of(), List.of(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "molten_slag"), 144)), 0f)));
+            }
+        }
+    }
+
+    /** Soda and lime lower silica's melt: sand with a sodium carbonate salt and lime gives molten glass 200 Tu cooler than sand alone, carbon dioxide off. */
+    private static void sodaLimeGlass(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> out) {
+        var sodium = table.cations().stream().filter(c -> c.name().equals("sodium")).findFirst();
+        var calcium = table.cations().stream().filter(c -> c.name().equals("calcium")).findFirst();
+        var carbonate = table.anions().stream().filter(a -> a.name().equals("carbonate")).findFirst();
+        if (sodium.isEmpty() || calcium.isEmpty() || carbonate.isEmpty())
+            return;
+        ResourceLocation soda = new IonTable.Pair(sodium.get(), carbonate.get()).salt();
+        var lime = SaltMaterials.oxideId(calcium.get());
+        if (lime.isEmpty() || !materials.containsKey(soda) || !materials.containsKey(lime.get()) || !materials.containsKey(ResourceLocation.fromNamespaceAndPath("feedback", "sand")))
+            return;
+        out.add(row(List.of(of(ResourceLocation.fromNamespaceAndPath("feedback", "sand"), List.of()), dust(soda), dust(lime.get())), 1000, 1200, 1500, 200, ItemStack.EMPTY,
+                reaction(List.of(), List.of(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "molten_glass"), 144),
+                        new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "carbon_dioxide"), 100)), 0f)));
+    }
+
+    /** The glass-colour mapping again for dyes: ground and wetted, a coloured cation's oxide is the vanilla dye nearest its colour. */
+    private static void pigments(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> out) {
+        for (Ion metal : table.cations()) {
+            var oxideId = SaltMaterials.oxideId(metal);
+            if (oxideId.isEmpty() || !materials.containsKey(oxideId.get()) || !has(FormItems.itemId(oxideId.get(), "dust")))
+                continue;
+            var dye = nearestDye(metal.colour());
+            if (dye == null)
+                continue;
+            var item = BuiltInRegistries.ITEM.getOptional(ResourceLocation.withDefaultNamespace(dye.getName() + "_dye"));
+            if (item.isPresent())
+                out.add(row(List.of(dust(oxideId.get())), 10, 30, 90, 100, new ItemStack(item.get(), 2),
+                        reaction(List.of(new ThermalProcess.Amount(ResourceLocation.withDefaultNamespace("water"), 100)), List.of(), 0f)));
+        }
+    }
+
+    /** The dye nearest an RGB colour, or null for a colour too grey to stain. */
+    private static net.minecraft.world.item.DyeColor nearestDye(int rgb) {
+        int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+        if (Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b)) < 60)
+            return null;
+        net.minecraft.world.item.DyeColor best = null;
+        long near = Long.MAX_VALUE;
+        for (var dye : net.minecraft.world.item.DyeColor.values()) {
+            int c = dye.getTextureDiffuseColor();
+            long d = sq(r - (c >> 16 & 255)) + sq(g - (c >> 8 & 255)) + sq(b - (c & 255));
+            if (d < near) {
+                near = d;
+                best = dye;
+            }
+        }
+        return best;
     }
 
     private static long sq(int v) {

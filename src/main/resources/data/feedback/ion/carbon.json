@@ -4,11 +4,11 @@
   "ionic": false,
   "material": "feedback:graphite",
   "cation": {
-    "reactivity": -1,
     "oxide": {
       "stability": -270,
       "slope": -0.179
     },
-    "oxide_fluid": "feedback:carbon_dioxide"
+    "oxide_fluid": "feedback:carbon_dioxide",
+    "potential": 0.2
   }
 }
