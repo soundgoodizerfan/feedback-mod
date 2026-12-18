@@ -1,0 +1,9 @@
+{
+  "__comment": "Cooling vents along the top of the barrel, one per 0.75 px of span, standing on its top (follows outer); origin at the rear edge of the first cell's left (z of cell centre minus 0.375).",
+  "elements": [
+    {"name": "vent|VENT", "from": [-0.25, 0.75, -0.25], "to": [0.25, 1.0, 0.25]}
+  ],
+  "groups": [
+    {"name": "follow:+y:outer@0.75;repeat:+z:span/0.75", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of beam_lens_coherence_lens; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|LAMP|glow", "from": [-1.125, -1.125, 2.53125], "to": [1.125, 1.125, 2.53125]}
+  ],
+  "groups": [
+    {"name": "bind:x0:r*-1@1;bind:y0:r*-1@1;bind:z0:end*1@1;bind:x1:r*1@1;bind:y1:r*1@1;bind:z1:end*1@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

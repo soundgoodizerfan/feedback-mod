@@ -1,0 +1,11 @@
+{
+  "__comment": "Converted from the spec geometry of pulse_seat_burst_bank; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|BORE", "from": [1.09375, 0.1875, 0.5625], "to": [1.09375, 0.5625, 0.9375]},
+    {"name": "box|BORE", "from": [-1.09375, 0.1875, 0.5625], "to": [-1.09375, 0.5625, 0.9375]}
+  ],
+  "groups": [
+    {"name": "bind:x0:hw*1@1;bind:y0:yt*1@0.375;bind:z0:zt*1@0.75;bind:x1:hw*1@1;bind:y1:yt*1@0.375;bind:z1:zt*1@0.75", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:hw*-1@1;bind:y0:yt*1@0.375;bind:z0:zt*1@0.75;bind:x1:hw*-1@1;bind:y1:yt*1@0.375;bind:z1:zt*1@0.75", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

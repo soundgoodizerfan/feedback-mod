@@ -1,0 +1,9 @@
+{
+  "__comment": "A round held in the loading hand (origin: its middle).",
+  "elements": [
+    {"name": "round|BRUSHED", "from": [-0.1875, -0.1875, -0.375], "to": [0.1875, 0.1875, 0.375]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

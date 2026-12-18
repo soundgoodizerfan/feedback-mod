@@ -1,0 +1,9 @@
+{
+  "__comment": "A selector switch clamped on the receiver's left flank: follows the receiver's half width (origin: z of the switch, y of the flank line).",
+  "elements": [
+    {"name": "selector|KNURL", "from": [-1.25, -0.125, -0.375], "to": [-1.0, 0.125, 0.375]}
+  ],
+  "groups": [
+    {"name": "follow:-x:width@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

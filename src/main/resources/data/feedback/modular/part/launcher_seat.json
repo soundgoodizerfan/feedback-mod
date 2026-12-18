@@ -14,50 +14,27 @@
     {
       "name": "spring_seat",
       "carry": {
-        "draw": [
-          ["rod", 0, "y", 1.5, 0.5, 7.5, "BRUSHED"],
-          ["rings", 0, "y", 1.625, 1.5, 7, 3, 0.375, "RIBBED"],
-          ["rod", 0, "y", 1.125, 7.5, 8, "KNURL"]
-        ]
+        "draw": [["model", "launcher_seat_spring_seat_0", 0, 0, 0, "-", ["y", "y"]]]
       }
     },
     {
       "name": "reservoir_seat",
       "cells": 3,
       "carry": {
-        "draw": [
-          ["rod", 0, "y", 1.75, 0.5, 7.5, "BRUSHED"],
-          ["rod", 0, "y", 1.25, 7.5, 8, "KNURL"],
-          ["rings", 0, "y", 1.875, 1, 7, 2, 0.5, "RIBBED"],
-          ["box", 1.75, "y - 0.5", 3.25, 2.25, "y + 0.5", 4.25, "LAMP"],
-          ["rod", 0, "y + 1.75", 0.375, 5.5, 6.25, "KNURL"],
-          ["box", -0.25, "y + 1.75", 5.25, 0.25, "y + 2.25", 6.5, "METAL"]
-        ]
+        "draw": [["model", "launcher_seat_reservoir_seat_0", 0, 0, 0, "-", ["y", "y"]]]
       }
     },
     {
       "name": "solenoid_seat",
       "carry": {
-        "draw": [
-          ["rod", 0, "y", 1.5, 0.5, 7.5, "COIL"],
-          ["rod", 0, "y", 1.625, 0.5, 1, "METAL"],
-          ["rod", 0, "y", 1.625, 7, 7.5, "METAL"],
-          ["box", -0.375, "y + 1.5", 3, 0.375, "y + 2", 4.5, "LAMP"],
-          ["box", -0.125, "y + 2", 3.5, 0.125, "y + 2.5", 4, "METAL"]
-        ]
+        "draw": [["model", "launcher_seat_solenoid_seat_0", 0, 0, 0, "-", ["y", "y"]]]
       }
     },
     {
       "name": "steam_seat",
       "cells": 3,
       "carry": {
-        "draw": [
-          ["rod", 0, "y", 1.75, 0.5, 7.5, "BRUSHED"],
-          ["rings", 0, "y", 1.875, 0.75, 7.25, 4, 0.375, "RIBBED"],
-          ["box", -0.5, "y + 1.75", 1.5, 0.5, "y + 3.5", 2.5, "METAL"],
-          ["box", -0.75, "y + 3.5", 1.25, 0.75, "y + 3.75", 2.75, "RIBBED"],
-          ["box", -1, -0.75, 0.75, 1, 0, 4, "VENT"]
-        ]
+        "draw": [["model", "launcher_seat_steam_seat_0", 0, 0, 0, "-", ["y", "y"]]]
       }
     }
   ],

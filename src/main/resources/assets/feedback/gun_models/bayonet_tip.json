@@ -1,0 +1,9 @@
+{
+  "__comment": "Bayonet point, tipped down in code about the blade's front; a plane.",
+  "elements": [
+    {"name": "tip|BRUSHED", "from": [0, -0.5, -20.5], "to": [0, -0.25, -19.5]}
+  ],
+  "groups": [
+    {"name": "follow:-z:length@14", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

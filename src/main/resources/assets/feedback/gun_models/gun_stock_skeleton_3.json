@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of gun_stock_skeleton; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|RUBBER", "from": [-0.625, -2.5, 10.5], "to": [0.625, 1.25, 11]}
+  ],
+  "groups": [
+    {"name": "bind:z0:butt*1@10.5;bind:z1:butt*1@10.5", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

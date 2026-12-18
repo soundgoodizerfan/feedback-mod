@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of gun_stock_fixed; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|GRAIN", "from": [-0.6875, -3.25, 4], "to": [0.6875, -0.75, 13.5]}
+  ],
+  "groups": [
+    {"name": "bind:z0:zB*1@4;bind:z1:butt*1@13.5", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

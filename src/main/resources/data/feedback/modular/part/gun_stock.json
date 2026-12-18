@@ -33,7 +33,7 @@
             [
               ["push"],
               ["turnX", -12, "lo", "back"],
-              ["box", -0.625, "lo - 1.25", "back", 0.625, "hi - 0.5", "back + 2.75", "GRAIN"],
+              ["model", "gun_stock_fixed_0", 0, 0, 0, "-", ["back", "back", "hi", "hi", "lo", "lo"]],
               ["pop"]
             ]
           ],
@@ -41,22 +41,16 @@
           [
             "if",
             "wrist",
-            [
-              ["let", "zA", "back - 0.75"],
-              ["let", "zB", "back"]
-            ],
-            [
-              ["let", "zA", "back + 2.25"],
-              ["let", "zB", "back + 3"]
-            ]
+            [["let", "zA", "back - 0.75"], ["let", "zB", "back"]],
+            [["let", "zA", "back + 2.25"], ["let", "zB", "back + 3"]]
           ],
-          ["box", -0.75, -0.75, "zA", 0.75, 0.5, "butt", "GRAIN"],
+          ["model", "gun_stock_fixed_1", 0, 0, 0, "-", ["butt", "butt", "zA", "zA"]],
           ["push"],
           ["turnX", 6, -0.75, "butt"],
-          ["box", -0.6875, -3.25, "zB", 0.6875, -0.75, "butt", "GRAIN"],
+          ["model", "gun_stock_fixed_2", 0, 0, 0, "-", ["butt", "butt", "zB", "zB"]],
           ["pop"],
           ["darkColour", "i"],
-          ["box", -0.8125, -3.25, "butt", 0.8125, 0.5, "butt + 0.5", "RUBBER"],
+          ["model", "gun_stock_fixed_3", 0, 0, 0, "-", ["butt", "butt"]],
           ["let", "whw", 0.75],
           ["let", "wy0", -0.75],
           ["let", "wy1", 0.5],
@@ -76,14 +70,14 @@
       "carry": {
         "draw": [
           ["let", "butt", "back + 6.5"],
-          ["box", -0.5, 0.25, "back", 0.5, 1, "butt", "BRUSHED"],
+          ["model", "gun_stock_skeleton_0", 0, 0, 0, "-", ["back", "back", "butt", "butt"]],
           ["push"],
           ["turnX", 10, -2, "butt"],
-          ["box", -0.5, -2.5, "back + 1.5", 0.5, -1.875, "butt", "BRUSHED"],
+          ["model", "gun_stock_skeleton_1", 0, 0, 0, "-", ["back", "back", "butt", "butt"]],
           ["pop"],
-          ["box", -0.5, -2, "butt - 0.75", 0.5, 0.25, "butt", "METAL"],
+          ["model", "gun_stock_skeleton_2", 0, 0, 0, "-", ["butt", "butt"]],
           ["darkColour", "i"],
-          ["box", -0.625, -2.5, "butt", 0.625, 1.25, "butt + 0.5", "RUBBER"],
+          ["model", "gun_stock_skeleton_3", 0, 0, 0, "-", ["butt", "butt"]],
           ["let", "whw", 0.5],
           ["let", "wy0", 0.25],
           ["let", "wy1", 1],
@@ -103,11 +97,9 @@
       "carry": {
         "draw": [
           ["let", "butt", "back + 7.5"],
-          ["box", -0.5, -0.25, "back", 0.5, 0.75, "back + 0.75", "METAL"],
-          ["box", -0.25, 0.25, "back + 0.75", 0.25, 0.75, "butt", "BRUSHED"],
-          ["box", -0.25, -1.5, "back + 1.5", 0.25, -1, "butt", "BRUSHED"],
+          ["model", "gun_stock_folding_0", 0, 0, 0, "-", ["back", "back", "butt", "butt"]],
           ["darkColour", "i"],
-          ["box", -0.5, -1.75, "butt", 0.5, 0.75, "butt + 0.5", "RUBBER"],
+          ["model", "gun_stock_folding_1", 0, 0, 0, "-", ["butt", "butt"]],
           ["let", "whw", 0.25],
           ["let", "wy0", 0.25],
           ["let", "wy1", 0.75],
@@ -133,8 +125,15 @@
           [
             ["part", "iw"],
             ["let", "e", 0.0625],
-            ["box", "-whw - e", "wy0 - e", "wz0", "whw + e", "wy1 + e", "wz0 + 1", "CHECKER"],
-            ["box", "-whw - e", "wy0 - e", "wz1 - 1", "whw + e", "wy1 + e", "wz1", "CHECKER"],
+            [
+              "model",
+              "gun_stock_wrap_bands_0",
+              0,
+              0,
+              0,
+              "-",
+              ["e", "e", "whw", "whw", "wy0", "wy0", "wy1", "wy1", "wz0", "wz0", "wz1", "wz1"]
+            ],
             ["part", "i"]
           ]
         ]

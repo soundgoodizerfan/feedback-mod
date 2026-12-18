@@ -72,6 +72,8 @@ The drill press makes a Gun Barrel by piercing a turned rod. A fresh barrel is a
 
 The **wall** is what's left between the bore and the outside: (outside − bore) ÷ 2.
 
+On the gun the barrel is a hollow tube: the bore is the hole and the outside sets the thickness of the metal wall, so both change how it looks. Its texture repeats along the length, and rings, fins and vents repeat along it too.
+
 Drill until the wall is under **0.5 mm**, or grind it shorter than **5 cm**, and the barrel is **swarf**.
 
 Work per cut is the machine's strength (St) divided by the metal's hardness. For example, a fast drill feed (48 St) on steel (15) is 3 Wu a push, so each push widens the bore by 0.3 mm.

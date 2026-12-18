@@ -23,8 +23,7 @@
           ["push"],
           ["move", 0, 0, "boltBack * 2.5"],
           ["turnZ", "-65 * boltLift", 0, 0],
-          ["box", "hw - 0.125", -0.125, "back - 1.5", "hw + 1", 0.125, "back - 1.25", "METAL"],
-          ["box", "hw + 0.75", -0.25, "back - 1.625", "hw + 1.25", 0.25, "back - 1.125", "KNURL"],
+          ["model", "bolt_bolt_0", 0, 0, 0, "-", ["back", "back", "hw", "hw"]],
           ["pop"]
         ]
       }
@@ -45,9 +44,7 @@
           ["let", "z", "back * 0.45"],
           ["push"],
           ["turnX", "45 * lever", -1, "z"],
-          ["box", -0.125, -2.25, "z - 0.25", 0.125, -1, "z", "METAL"],
-          ["box", -0.125, -2.5, "z - 0.25", 0.125, -2.25, "z + 3", "METAL"],
-          ["box", -0.125, -2.25, "z + 2.75", 0.125, -1.25, "z + 3", "METAL"],
+          ["model", "bolt_lever_0", 0, 0, 0, "-", ["z", "z"]],
           ["pop"]
         ]
       }
@@ -84,9 +81,7 @@
       },
       "answers": ["break_action"],
       "carry": {
-        "draw": [
-          ["box", -0.125, "hi", "back - 1", 0.125, "hi + 0.125", "back + 0.25", "KNURL"]
-        ]
+        "draw": [["model", "bolt_break_0", 0, 0, 0, "-", ["back", "back", "hi", "hi"]]]
       }
     },
     {
@@ -95,27 +90,11 @@
       "features": ["gas_operated", "closed_bolt"],
       "carry": {
         "draw": [
-          [
-            "if",
-            "machine",
-            [
-              ["let", "travel", 2.5]
-            ],
-            [
-              ["let", "travel", 2]
-            ]
-          ],
+          ["if", "machine", [["let", "travel", 2.5]], [["let", "travel", 2]]],
           ["push"],
           ["move", 0, 0, "slide * travel"],
-          [
-            "if",
-            "hasA * (1 - machine)",
-            [
-              ["box", -0.5, "hi", 0, 0.5, "hi + 0.5", "back - 0.5", "METAL"]
-            ]
-          ],
-          ["box", "hw", 0, "back * 0.55", "hw + 0.5", 0.25, "back * 0.55 + 0.5", "KNURL"],
-          ["box", "hw", -0.25, 0.75, "hw + 0.03125", 0.5, 2.75, "BRUSHED"],
+          ["if", "hasA * (1 - machine)", [["model", "bolt_self_loading_0", 0, 0, 0, "-", ["back", "back", "hi", "hi"]]]],
+          ["model", "bolt_self_loading_1", 0, 0, 0, "-", ["back", "back", "hw", "hw"]],
           ["pop"]
         ]
       }
@@ -126,27 +105,11 @@
       "features": ["gas_operated", "closed_bolt"],
       "carry": {
         "draw": [
-          [
-            "if",
-            "machine",
-            [
-              ["let", "travel", 2.5]
-            ],
-            [
-              ["let", "travel", 2]
-            ]
-          ],
+          ["if", "machine", [["let", "travel", 2.5]], [["let", "travel", 2]]],
           ["push"],
           ["move", 0, 0, "slide * travel"],
-          [
-            "if",
-            "hasA * (1 - machine)",
-            [
-              ["box", -0.5, "hi", 0, 0.5, "hi + 0.5", "back - 0.5", "METAL"]
-            ]
-          ],
-          ["box", "hw", 0, "back * 0.55", "hw + 0.5", 0.25, "back * 0.55 + 0.5", "KNURL"],
-          ["box", "hw", -0.25, 0.75, "hw + 0.03125", 0.5, 2.75, "BRUSHED"],
+          ["if", "hasA * (1 - machine)", [["model", "bolt_self_loading_0", 0, 0, 0, "-", ["back", "back", "hi", "hi"]]]],
+          ["model", "bolt_self_loading_1", 0, 0, 0, "-", ["back", "back", "hw", "hw"]],
           ["pop"]
         ]
       }

@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of beam_lens_malefic_lens; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|LAMP|glow", "from": [-0.125, -0.125, 2.28125], "to": [0.125, 0.125, 2.28125]}
+  ],
+  "groups": [
+    {"name": "bind:z0:end*1@1;bind:z1:end*1@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

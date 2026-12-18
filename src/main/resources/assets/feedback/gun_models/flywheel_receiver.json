@@ -1,0 +1,15 @@
+{
+  "__comment": "An electric receiver with a slot through the top for the flywheel: two halves along the seat (za to zb) with the disc turning between. Origin: the gun's; hw half width, lo bottom y, hi top y, z0 front z, back rear z.",
+  "elements": [
+    {"name": "front|PANEL", "from": [-1, -1, -1], "to": [1, 1, -0.5]},
+    {"name": "back|PANEL", "from": [-1, -1, 0.5], "to": [1, 1, 1]},
+    {"name": "left|PANEL", "from": [-1, -1, -0.5], "to": [-0.4375, 1, 0.5]},
+    {"name": "right|PANEL", "from": [0.4375, -1, -0.5], "to": [1, 1, 0.5]}
+  ],
+  "groups": [
+    {"name": "bind:x0:hw*-1@1;bind:x1:hw*1@1;bind:y0:lo*1@-1;bind:y1:hi*1@1;bind:z0:z0*1@-1;bind:z1:za*1@-0.5", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:x0:hw*-1@1;bind:x1:hw*1@1;bind:y0:lo*1@-1;bind:y1:hi*1@1;bind:z0:zb*1@0.5;bind:z1:back*1@1", "origin": [0, 0, 0], "children": [1]},
+    {"name": "bind:x0:hw*-1@1;bind:y0:lo*1@-1;bind:y1:hi*1@1;bind:z0:za*1@-0.5;bind:z1:zb*1@0.5", "origin": [0, 0, 0], "children": [2]},
+    {"name": "bind:x1:hw*1@1;bind:y0:lo*1@-1;bind:y1:hi*1@1;bind:z0:za*1@-0.5;bind:z1:zb*1@0.5", "origin": [0, 0, 0], "children": [3]}
+  ]
+}

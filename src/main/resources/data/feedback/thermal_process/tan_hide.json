@@ -1,0 +1,23 @@
+{
+  "inputs": [
+    { "item": "feedback:hide_strip" },
+    { "tag": "feedback:tannin_barks" }
+  ],
+  "min_temperature": 30,
+  "optimal_temperature": 50,
+  "max_temperature": 80,
+  "required_tpu": 1200,
+  "result": {
+    "id": "minecraft:leather"
+  },
+  "reaction": {
+    "fluid_inputs": [
+      {
+        "fluid": "minecraft:water",
+        "mb": 250
+      }
+    ],
+    "fluid_outputs": [],
+    "heat": 0
+  }
+}

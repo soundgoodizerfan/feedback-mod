@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of sight_reflex; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "pane|LAMP|pane:2896C8FF:0", "from": [-0.375, 1.25, 0.5], "to": [0.375, 2.25, 0.5]}
+  ],
+  "groups": [
+    {"name": "bind:y0:top*1@1;bind:z0:z0*1@0.25;bind:y1:top*1@1;bind:z1:z0*1@0.25", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

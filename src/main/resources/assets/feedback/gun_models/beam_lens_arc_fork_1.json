@@ -1,0 +1,9 @@
+{
+  "__comment": "Converted from the spec geometry of beam_lens_arc_fork; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "box|LAMP|glow", "from": [-1.75, -0.25, -0.125], "to": [-1.25, 0.25, 0]}
+  ],
+  "groups": [
+    {"name": "bind:x0:r*-1@1;bind:z0:end*1@1;bind:x1:r*-1@1;bind:z1:end*1@1", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

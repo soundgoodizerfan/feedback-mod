@@ -1,0 +1,11 @@
+{
+  "__comment": "Converted from the spec geometry of caster_pilot_torch; bind jobs name the measures each face follows (see GunModelFile).",
+  "elements": [
+    {"name": "rod|METAL|rod", "from": [0.5, -0.375, -17.75], "to": [1.25, 0.375, -13.5]},
+    {"name": "rod|RIBBED|rod", "from": [0.375, -0.5, -17.75], "to": [1.375, 0.5, -16.75]}
+  ],
+  "groups": [
+    {"name": "bind:y0:py*1@0;bind:z0:zTip*1@-17;bind:y1:py*1@0;bind:z1:zn*1@-14", "origin": [0, 0, 0], "children": [0]},
+    {"name": "bind:y0:py*1@0;bind:z0:zTip*1@-17;bind:y1:py*1@0;bind:z1:zTip*1@-17", "origin": [0, 0, 0], "children": [1]}
+  ]
+}

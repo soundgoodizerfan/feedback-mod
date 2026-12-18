@@ -164,6 +164,8 @@ public class FItems {
     public static final DeferredItem<Item> RADIATION_LINED_CLOTH = ITEMS.registerSimpleItem("radiation_lined_cloth");
     /** Leather's cord form: a third of a piece, cut with a knife at the woodworking table (`form_type/strip.json`). */
     public static final DeferredItem<Item> LEATHER_STRIP = ITEMS.registerSimpleItem("leather_strip");
+    /** Rotten flesh dried past jerky: an inedible leathery strip that tans into leather. */
+    public static final DeferredItem<Item> HIDE_STRIP = ITEMS.registerSimpleItem("hide_strip");
 
     /** Crystal plate on a metal backing, hung in the electrolytic cell to read the deposit. */
     public static final DeferredItem<Item> MASS_PROBE = ITEMS.register("mass_probe",

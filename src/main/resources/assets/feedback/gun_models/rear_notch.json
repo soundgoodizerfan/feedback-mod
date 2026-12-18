@@ -1,0 +1,10 @@
+{
+  "__comment": "Rear sight notch on a long gun's receiver: two blades either side of the sight line (origin: the receiver's top, at the notch's rear edge z).",
+  "elements": [
+    {"name": "notch|METAL", "from": [-0.5, 0, 0], "to": [-0.125, 0.375, 0.5]},
+    {"name": "notch|METAL", "from": [0.125, 0, 0], "to": [0.5, 0.375, 0.5]}
+  ],
+  "groups": [
+    {"name": "fixed", "origin": [0, 0, 0], "children": [0, 1]}
+  ]
+}
