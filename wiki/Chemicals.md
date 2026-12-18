@@ -46,7 +46,7 @@ A heavy toxic gas from the anode (front) of an Electrolyser running on brine. It
 
 ## Acetic acid, esters and stearic acid
 
-**Acetic Acid** (vinegar) is the top of the ethanol oxidation ladder, and pickles food ([Food](Food.md#smoke-and-salt)). An acid with an alcohol and sulfuric acid makes an **Ester**, one fluid named "Ester of X and Y". An ester with lye gives the alcohol back; fat with lye gives soap. **Stearic Acid** comes from a pork chop rendered in water, and makes [Soap](Chemistry.md#organic-rules) with lye.
+**Acetic Acid** (vinegar) is the top of the ethanol oxidation ladder, and pickles food ([Food](Food.md#smoke-and-salt)). An acid with an alcohol and sulfuric acid makes an **Ester**, one fluid named "Ester of X and Y". An ester with lye gives the alcohol back; fat with lye gives soap. **Stearic Acid** comes from a pork chop rendered in water. Joined to glycerol by the ester rule it makes a fat; fat with lye gives [Soap](Chemistry.md#organic-rules) and glycerol back.
 
 ## Hydrogen sulfide and carbon monoxide
 
