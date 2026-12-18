@@ -49754,34 +49754,6 @@
         "aspect": "thaumaturge:machina"
       }
     ],
-    "feedback:rotten_flesh_block": [
-      {
-        "amount": 37,
-        "aspect": "thaumaturge:bestia"
-      },
-      {
-        "amount": 18,
-        "aspect": "thaumaturge:victus"
-      },
-      {
-        "amount": 29,
-        "aspect": "thaumaturge:mortuus"
-      }
-    ],
-    "feedback:rotten_flesh_rod": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:bestia"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:victus"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:mortuus"
-      }
-    ],
     "feedback:ruby_calcine": [
       {
         "amount": 10,
