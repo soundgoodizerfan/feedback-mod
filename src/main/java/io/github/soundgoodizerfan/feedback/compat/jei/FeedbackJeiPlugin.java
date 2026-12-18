@@ -497,6 +497,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.JAR.get(), "jar");
         info(registration, FItems.JARRED_FOOD.get(), "jarred_food");
         info(registration, FItems.SALT.get(), "salt");
+        info(registration, net.minecraft.world.item.Items.GUNPOWDER, "gunpowder");
         info(registration, FItems.DOUGH.get(), "dough");
         // Potions: one generic bottle and salts entry each. Per-effect entries would list every node, spoiling the ones not yet made.
         info(registration, FItems.BREWING_STAND.get(), "brewing_stand");

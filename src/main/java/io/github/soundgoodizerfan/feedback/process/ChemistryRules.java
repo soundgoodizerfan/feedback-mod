@@ -172,7 +172,8 @@ public final class ChemistryRules {
     private static void redox(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> out) {
         List<Ion> reducers = new ArrayList<>();
         for (Ion e : table.elements())
-            if (e.id().getPath().equals("hydrogen") || e.id().getPath().equals("carbon") || e.id().getPath().equals("aluminium"))
+            if (e.id().getPath().equals("hydrogen") || e.id().getPath().equals("carbon") || e.id().getPath().equals("carbon_monoxide")
+                    || e.id().getPath().equals("aluminium"))
                 reducers.add(e);
         for (Ion metal : table.cations()) {
             Optional<ResourceLocation> oxideId = SaltMaterials.oxideId(metal);
@@ -210,6 +211,10 @@ public final class ChemistryRules {
                     case "hydrogen" -> {
                         fluidsIn.add(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "hydrogen"), REDUCER_MB));
                         fluidsOut.add(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "steam"), REDUCER_MB));
+                    }
+                    case "carbon_monoxide" -> {
+                        fluidsIn.add(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "carbon_monoxide"), REDUCER_MB));
+                        fluidsOut.add(new ThermalProcess.Amount(ResourceLocation.fromNamespaceAndPath("feedback", "carbon_dioxide"), REDUCER_MB));
                     }
                     case "carbon" -> {
                         inputs.add(Ingredient.of(CARBON));

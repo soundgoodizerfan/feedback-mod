@@ -23,6 +23,8 @@ import io.github.soundgoodizerfan.feedback.process.Mixture;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
 import io.github.soundgoodizerfan.feedback.weapon.Blast;
 import io.github.soundgoodizerfan.feedback.weapon.Cartridge;
+import io.github.soundgoodizerfan.feedback.weapon.Powder;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -296,6 +298,7 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
             }
             if (!row.get().result().isEmpty()) {
                 ItemStack made = row.get().result().copy();
+                Powder.of(table, MaterialTable.get().materials()).ifPresent(p -> made.set(FDataComponents.POWDER.get(), p));
                 made.setCount(Math.min(made.getMaxStackSize(), made.getCount() * parts));
                 return made;
             }

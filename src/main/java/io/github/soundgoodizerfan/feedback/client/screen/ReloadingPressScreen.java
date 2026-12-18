@@ -309,7 +309,8 @@ public class ReloadingPressScreen extends SkinnedScreen<ReloadingPressMenu> {
             }
             var found = ReloadingPressBlockEntity.located(materials, stack);
             if (found.isPresent() && found.get().material().propellant().isPresent())
-                charges.add(new Cartridge.Charge(found.get().id(), Math.min(stack.getCount(), Cartridge.maxCharge(bore))));
+                charges.add(new Cartridge.Charge(found.get().id(), Math.min(stack.getCount(), Cartridge.maxCharge(bore)),
+                        Optional.ofNullable(stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.POWDER.get()))));
         }
         if (cas.isEmpty() || charges.isEmpty()) {
             g.drawString(font, Component.translatable("gui.feedback.reloading_press.idle"), SHEET_X + 6, sy, skin.dim(), false);

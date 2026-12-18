@@ -35,6 +35,11 @@
     "abrasiveness": 0,
     "friction": 0.6
   },
+  "combustion": {
+    "flame_temperature": 1000,
+    "burn_ticks": 200,
+    "spread": 0.1
+  },
   "corrosion_resistance": 0.3,
   "separation": {
     "reflectivity": 0.7
