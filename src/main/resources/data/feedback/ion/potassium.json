@@ -6,7 +6,8 @@
   "toxicity": 0.3,
   "flame_colour": 11567312,
   "tags": [
-    "alkali"
+    "alkali",
+    "nutrient"
   ],
   "solid_with": {
     "feedback:nitrate": "feedback:saltpetre"

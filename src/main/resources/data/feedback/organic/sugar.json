@@ -1,0 +1,16 @@
+{
+  "item": "minecraft:sugar",
+  "ferments": {
+    "water_mb": 100,
+    "out": [
+      {
+        "fluid": "feedback:ethanol",
+        "mb": 30
+      }
+    ],
+    "min": 15,
+    "at": 32,
+    "max": 40,
+    "tpu": 1200
+  }
+}

@@ -1960,6 +1960,12 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:aluminium_phosphate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:aluminium_pipe": [
       {
         "amount": 3,
@@ -4907,6 +4913,16 @@
       }
     ],
     "feedback:barium_oxide_dust": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:barium_phosphate_salt_dust": [
       {
         "amount": 6,
         "aspect": "thaumaturge:mortuus"
@@ -11402,6 +11418,12 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:calcium_phosphate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:calcium_sulfate_salt_dust": [
       {
         "amount": 2,
@@ -15700,6 +15722,16 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:cobalt_phosphate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:cobalt_pipe": [
       {
         "amount": 6,
@@ -17079,6 +17111,16 @@
       }
     ],
     "feedback:copper_oxide_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:copper_phosphate_salt_dust": [
       {
         "amount": 5,
         "aspect": "thaumaturge:mortuus"
@@ -25748,6 +25790,12 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:glowstone_phosphate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:glowstone_sulfate_salt_dust": [
       {
         "amount": 2,
@@ -26151,6 +26199,12 @@
       }
     ],
     "feedback:gold_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:gold_phosphate_salt_dust": [
       {
         "amount": 2,
         "aspect": "thaumaturge:perditio"
@@ -32302,6 +32356,12 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:iron_phosphate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:iron_pipe": [
       {
         "amount": 5,
@@ -33245,6 +33305,16 @@
       }
     ],
     "feedback:lead_oxide_dust": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:lead_phosphate_salt_dust": [
       {
         "amount": 8,
         "aspect": "thaumaturge:mortuus"
@@ -34713,6 +34783,12 @@
       }
     ],
     "feedback:magnesium_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:magnesium_phosphate_salt_dust": [
       {
         "amount": 2,
         "aspect": "thaumaturge:perditio"
@@ -41490,6 +41566,16 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:nickel_phosphate_salt_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:nickel_pipe": [
       {
         "amount": 6,
@@ -45948,6 +46034,12 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:potassium_phosphate_salt_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:potassium_sulfate_salt_dust": [
       {
         "amount": 2,
@@ -48259,6 +48351,12 @@
       }
     ],
     "feedback:redstone_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:redstone_phosphate_salt_dust": [
       {
         "amount": 2,
         "aspect": "thaumaturge:perditio"
@@ -51428,6 +51526,16 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:silver_phosphate_salt_dust": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:silver_pipe": [
       {
         "amount": 6,
@@ -52203,6 +52311,12 @@
       }
     ],
     "feedback:sodium_oxide_dust": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:sodium_phosphate_salt_dust": [
       {
         "amount": 2,
         "aspect": "thaumaturge:perditio"
@@ -91053,6 +91167,16 @@
       }
     ],
     "feedback:zinc_oxide_dust": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:zinc_phosphate_salt_dust": [
       {
         "amount": 3,
         "aspect": "thaumaturge:mortuus"

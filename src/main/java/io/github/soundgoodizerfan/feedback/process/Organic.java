@@ -25,10 +25,24 @@ import net.minecraft.resources.ResourceLocation;
  * @param at          the characteristic temperature of each chain step by name ({@code oxidise}, {@code nitrate}, {@code hydrogenate}, {@code epoxidise}, {@code hydrate}).
  * @param halogenates a halogenation of it.
  * @param cracks      what heat splits it into.
+ * @param ferments    what a culture makes of the solid in water.
  */
 public record Organic(ResourceLocation id, Optional<ResourceLocation> item, int sites, Optional<ResourceLocation> oxidisesTo,
                       Optional<ResourceLocation> nitratesTo, Optional<ResourceLocation> epoxidises, Optional<ResourceLocation> hydratesTo,
-                      Map<String, Float> at, Optional<Halogenation> halogenates, List<Crack> cracks) {
+                      Map<String, Float> at, Optional<Halogenation> halogenates, List<Crack> cracks, Optional<Fermentation> ferments) {
+
+    /** A yeast or a culture turns the solid in water to fluids, in a narrow warm window. */
+    public record Fermentation(int waterMb, List<ThermalProcess.Amount> out, float min, float at, float max, float tpu) {
+        public static final Codec<Fermentation> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.intRange(1, 10000).fieldOf("water_mb").forGetter(Fermentation::waterMb),
+                ThermalProcess.Amount.CODEC.listOf().fieldOf("out").forGetter(Fermentation::out),
+                Codec.FLOAT.fieldOf("min").forGetter(Fermentation::min),
+                Codec.FLOAT.fieldOf("at").forGetter(Fermentation::at),
+                Codec.FLOAT.fieldOf("max").forGetter(Fermentation::max),
+                Codec.FLOAT.fieldOf("tpu").forGetter(Fermentation::tpu)
+        ).apply(i, Fermentation::new));
+    }
+
 
     /** {@code steps} of the halogen replace {@code steps} hydrogens: the organic gives {@code to}, and the halogen's acid comes off. */
     public record Halogenation(ResourceLocation with, ResourceLocation to, ResourceLocation gives, int steps, float min, float at, float max,
@@ -73,6 +87,7 @@ public record Organic(ResourceLocation id, Optional<ResourceLocation> item, int 
             ResourceLocation.CODEC.optionalFieldOf("hydrates_to").forGetter(Organic::hydratesTo),
             Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("at", Map.of()).forGetter(Organic::at),
             Halogenation.CODEC.optionalFieldOf("halogenates").forGetter(Organic::halogenates),
-            Crack.CODEC.listOf().optionalFieldOf("cracks", List.of()).forGetter(Organic::cracks)
+            Crack.CODEC.listOf().optionalFieldOf("cracks", List.of()).forGetter(Organic::cracks),
+            Fermentation.CODEC.optionalFieldOf("ferments").forGetter(Organic::ferments)
     ).apply(i, Organic::new));
 }

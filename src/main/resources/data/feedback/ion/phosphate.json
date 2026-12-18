@@ -1,0 +1,14 @@
+{
+  "colour": 16777215,
+  "solubility": -6,
+  "weight": 2.8,
+  "melt": 1100,
+  "toxicity": 0.2,
+  "tags": [
+    "nutrient"
+  ],
+  "anion": {
+    "acid_strength": 1.5,
+    "oxidiser": 0
+  }
+}

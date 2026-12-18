@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T11:08:20.243791782	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-18T13:02:14.808063531	Tags for minecraft:item mod id feedback
 803f163a6f8dd15ae63f694358034fec873ad9ed data/c/tags/item/bayonet_dies/bronze.json
 bc53525f995332ff20de75cd6b9e6fbe466e190a data/c/tags/item/bayonet_dies/cermet.json
 7c73b5fb58d2c671dcb934a0b62efa40f29a30ed data/c/tags/item/bayonet_dies/chromium.json
@@ -1847,6 +1847,7 @@ e5bcdf7ac84d3713813504d35dcf881f505d4ac4 data/c/tags/item/dusts/aluminium_hydrox
 671ea4f65a91e84d02b9a35dd062d80b2013195b data/c/tags/item/dusts/aluminium_lead.json
 cb8f27e46c21ec08536959a22e535ed981c712ad data/c/tags/item/dusts/aluminium_nitrate_salt.json
 716355ee53dbddeec514a3988a659b87405fbe33 data/c/tags/item/dusts/aluminium_oxide.json
+e3d61bb68c0f6634db1e325d373c88061c7dca6c data/c/tags/item/dusts/aluminium_phosphate_salt.json
 bdec9d38e9f75a0d049baea8dbc6fe11705f47f6 data/c/tags/item/dusts/aluminium_sulfate_salt.json
 7ee08bc854df2188fecdb8d31ee5de87b93f10af data/c/tags/item/dusts/aluminium_sulfide_salt.json
 d800b04bbb7497c301b6652c7138967c56d1f351 data/c/tags/item/dusts/ambrosium.json
@@ -1865,6 +1866,7 @@ e0c3f3c8df483f1677123c7799b4810d1521ef45 data/c/tags/item/dusts/barium_fluoride_
 5d36fefc99c96cb737bc1a24aaee0a85deb093f9 data/c/tags/item/dusts/barium_hydroxide_salt.json
 9619fdb18398982588f0b00af3abe83302e3964b data/c/tags/item/dusts/barium_nitrate_salt.json
 ace2d1ac5e4cc408e6064d799afa511588da1fcd data/c/tags/item/dusts/barium_oxide.json
+9ce7fc444f9b511138f8fc6b4f3f61156d732fd7 data/c/tags/item/dusts/barium_phosphate_salt.json
 3f1dfd622d1706588756e2148eec6dc17575b563 data/c/tags/item/dusts/barium_sulfate_salt.json
 02ac1c055349723cd031dac60f137cfe38b968a3 data/c/tags/item/dusts/barium_sulfide_salt.json
 460744a0f7b5edaa0f2d815d8f04ae8dbc284a46 data/c/tags/item/dusts/basalt.json
@@ -1896,6 +1898,7 @@ ff3443bfeac5d50fcdfb28a886652297c099cdbf data/c/tags/item/dusts/calcium_fluoride
 b42bbb1bb3d7b7892bbfbf9f8641f8b6dd45b731 data/c/tags/item/dusts/calcium_hydroxide_salt.json
 0780be782402f0b9f6a628f1ac964a117bc00567 data/c/tags/item/dusts/calcium_nitrate_salt.json
 51663e32c3e270d7adf13f992a99ff6e43306ad8 data/c/tags/item/dusts/calcium_oxide.json
+cb364435b205fdd17a52c8114d8063c61e61965f data/c/tags/item/dusts/calcium_phosphate_salt.json
 6e63f68f0354781ff7afc235324b167e89ce92da data/c/tags/item/dusts/calcium_sulfate_salt.json
 c0975513b94f7b6d783b6a7647a0bf61ae7969fd data/c/tags/item/dusts/calcium_sulfide_salt.json
 123a488a1566707c1fd5f0da262ee6a2e53e2e31 data/c/tags/item/dusts/cast_netherite.json
@@ -1915,6 +1918,7 @@ cc8ef5b0d522c80e7e0f28fef2859232a3722c22 data/c/tags/item/dusts/cobalt_fluoride_
 5f59327efbd261da67ce21a99a18df1cb3878f8d data/c/tags/item/dusts/cobalt_hydroxide_salt.json
 4e5d64d2393658cfe1d24f775c5bbac3c5a90826 data/c/tags/item/dusts/cobalt_nitrate_salt.json
 bf19bfe882f15aa58b289ce424450376dcbfbef8 data/c/tags/item/dusts/cobalt_oxide.json
+127ef3eefd75fb70ba68c01de85cb14eb9ea5ba2 data/c/tags/item/dusts/cobalt_phosphate_salt.json
 88df6bf3fc9fdf1fe7ee82365b72b8ac9170377e data/c/tags/item/dusts/cobalt_sulfate_salt.json
 6e153da404702b92027591af5a29c942500e92b2 data/c/tags/item/dusts/cobalt_sulfide_salt.json
 4a21c7b01ada88f6ca2d5c55c7ad6d9c3663e98e data/c/tags/item/dusts/cobaltite.json
@@ -1928,6 +1932,7 @@ f1553b1a3599e81b39a39d7873b2c8137adc90c0 data/c/tags/item/dusts/copper_chloride_
 19245766d02741f316692b284a5287c936270fd5 data/c/tags/item/dusts/copper_hydroxide_salt.json
 78a30de5c3716feb4e22183f8af9ba16620f96a6 data/c/tags/item/dusts/copper_nitrate_salt.json
 1ba48d67caf50455c47aa4bd94f00adc713affac data/c/tags/item/dusts/copper_oxide.json
+edb6455fbcbc6d853d81f819fc312b891dc4520b data/c/tags/item/dusts/copper_phosphate_salt.json
 f5c1d56c5b79db632a8241b38dbcd4d8916924df data/c/tags/item/dusts/copper_sulfate_salt.json
 1230386aac29918957e0f0d0ccb881aba764d1aa data/c/tags/item/dusts/copper_sulfide_salt.json
 00c000a1dda94d818ca0e2c12bd66a17cd56b4b2 data/c/tags/item/dusts/creeper_charge.json
@@ -1968,6 +1973,7 @@ f29f92bcb06b5b4e7c7a17eeebc0a62530b759c6 data/c/tags/item/dusts/glowstone_chlori
 eb824946df6900b7967195dc441e12d880f17fe0 data/c/tags/item/dusts/glowstone_hydroxide_salt.json
 ee2826a64e26a44f97a80f68bbf210de5c9676ad data/c/tags/item/dusts/glowstone_nitrate_salt.json
 c17eb4a937d955c9ba114b6567e17f1e5f0ba1da data/c/tags/item/dusts/glowstone_oxide.json
+9091e7b4ead6ec3983ddd4132ca09aa4f1b8b3e5 data/c/tags/item/dusts/glowstone_phosphate_salt.json
 7295d0a91c09e249a25aef2e77b3229e9f6e0e06 data/c/tags/item/dusts/glowstone_sulfate_salt.json
 21f9531145a54ccf48aee32654456999ce84a4ac data/c/tags/item/dusts/glowstone_sulfide_salt.json
 d31ba13b65726810f1fd5a1ed7b32ff26463104d data/c/tags/item/dusts/gold.json
@@ -1978,6 +1984,7 @@ d31ba13b65726810f1fd5a1ed7b32ff26463104d data/c/tags/item/dusts/gold.json
 90d91f6630182b2b44dedebb1c946b85f9448cf0 data/c/tags/item/dusts/gold_hydroxide_salt.json
 a6d8e37d59931ad9a905070268f5e2ded2298671 data/c/tags/item/dusts/gold_nitrate_salt.json
 73e19eb729d74843d096e87629eade731a0563ef data/c/tags/item/dusts/gold_oxide.json
+7e830a39aae4c4195bc7cfad1480670c4ff51bb8 data/c/tags/item/dusts/gold_phosphate_salt.json
 988def694bd10af3d9d7b4e6542c2d1e15bc85e8 data/c/tags/item/dusts/gold_sulfate_salt.json
 93a3388eae7d81e82b9013f33e384beb3360d67f data/c/tags/item/dusts/gold_sulfide_salt.json
 3100a1e9239afaca38aa28dacc585584baf9ddd6 data/c/tags/item/dusts/gossan_rubble.json
@@ -2007,6 +2014,7 @@ cc79bbffaf3c6f0a463ff4dd52505e02c5832ace data/c/tags/item/dusts/iron_fluoride_sa
 582ff02a7b737062e94a4fdfd63b07bda522f8fa data/c/tags/item/dusts/iron_hydroxide_salt.json
 b73bca28b930eca8d44a91f3575dedf5cbcfa956 data/c/tags/item/dusts/iron_nitrate_salt.json
 d770746de2c06b5aebb229cd19b5b1d24b098a9f data/c/tags/item/dusts/iron_oxide.json
+b685ca8346232e4dc46a74791b7a6f7310b8049a data/c/tags/item/dusts/iron_phosphate_salt.json
 dd25eadcf35814c96dce63c33a047aaf24f5db3c data/c/tags/item/dusts/iron_sulfate_salt.json
 f21f2b84b888858425520054511413f4b9f9c3d9 data/c/tags/item/dusts/iron_sulfide_salt.json
 aa89a7d25f699c29c019f20c8adcff5ed88911d6 data/c/tags/item/dusts/jade.json
@@ -2018,6 +2026,7 @@ e9c729b0c278405fa352ad821c8344cd0ebac8c6 data/c/tags/item/dusts/lead_chloride_sa
 b419d719884fb648ff50544ea1147bc7d7dcc6db data/c/tags/item/dusts/lead_hydroxide_salt.json
 1836b8856c9eb52af2d82db72b9701c7d6ec28fe data/c/tags/item/dusts/lead_nitrate_salt.json
 5c67d99be7a872fe3bdc93475a6cd2c6ba634146 data/c/tags/item/dusts/lead_oxide.json
+fbd1be1f855d2e2304d987bc8abbd89e4369372f data/c/tags/item/dusts/lead_phosphate_salt.json
 79a50c8876277cfd2c5acde3915022767a17ffcd data/c/tags/item/dusts/lead_sulfate_salt.json
 f219ead7e7beab52e7253abf19dbbd91bbb3ae54 data/c/tags/item/dusts/lead_sulfide_salt.json
 76fccc892b6df6dd58d906e87f4d12e3aeafb5b5 data/c/tags/item/dusts/limonite.json
@@ -2031,6 +2040,7 @@ cede6fe152c030763aaadaadf2f69bd7981e33ea data/c/tags/item/dusts/magnesium_chlori
 98d52d9fc828435a8a91b0d3ebcd9d143432fac4 data/c/tags/item/dusts/magnesium_hydroxide_salt.json
 f5e644a0df29051ff0a2d23b958e45769ef5091f data/c/tags/item/dusts/magnesium_nitrate_salt.json
 73138ce77314bd30c85729325671b2e8557dafc6 data/c/tags/item/dusts/magnesium_oxide.json
+c4f043232c2fd6f24ec06eeab52e7000f00b5007 data/c/tags/item/dusts/magnesium_phosphate_salt.json
 c8dfabbde2a05e8c498980e7d60f15dc97c75585 data/c/tags/item/dusts/magnesium_sulfate_salt.json
 914e1b7574307e7aa53ea0eab54737f1bff872f9 data/c/tags/item/dusts/magnesium_sulfide_salt.json
 b9d9274e1e7606ceed165374efd4d548ab8a6eb4 data/c/tags/item/dusts/magnetite.json
@@ -2060,6 +2070,7 @@ cc4a0ec75689538c1395b8f2335142517f3ba951 data/c/tags/item/dusts/nickel_fluoride_
 4993eeebb12edc7ea7c59bacd232825986b959f6 data/c/tags/item/dusts/nickel_hydroxide_salt.json
 d8a6b4677939d5491b3201f4eb4f083e334d4056 data/c/tags/item/dusts/nickel_nitrate_salt.json
 710910c139c92e504c8527aa1e3b7e686d7a8d4b data/c/tags/item/dusts/nickel_oxide.json
+4bfbe91b615a2addd4ec52bc9b02c203dc330a9e data/c/tags/item/dusts/nickel_phosphate_salt.json
 48736135698420543193bffc644dc7f74d06ddd9 data/c/tags/item/dusts/nickel_sulfate_salt.json
 2343821ccd76d850fdb78e80ac80d19eabccd169 data/c/tags/item/dusts/nickel_sulfide_salt.json
 5c6fddaed30d44de07337219ed7c939e1371f990 data/c/tags/item/dusts/nitrocellulose.json
@@ -2082,6 +2093,7 @@ b531a7872fe0229417a67430fedfd2a3b7f67926 data/c/tags/item/dusts/potassium_chlori
 24011f80b87af9621ca3a74654290b9ccb863144 data/c/tags/item/dusts/potassium_fluoride_salt.json
 d73c3039634602fb4c22fd362904cd5eb94c1a68 data/c/tags/item/dusts/potassium_hydroxide_salt.json
 0ade62bc7e845470f3c59b86bea97fee380ceb30 data/c/tags/item/dusts/potassium_oxide.json
+6f68b35923dc70a3b7f67597da1aef1cb76b64e4 data/c/tags/item/dusts/potassium_phosphate_salt.json
 e40b100addaa5394f04544453743ffaf657c1a5e data/c/tags/item/dusts/potassium_sulfate_salt.json
 b47e12397a48e414615d4b67ca886f7f0763d590 data/c/tags/item/dusts/potassium_sulfide_salt.json
 dd1eaebb5e508c4f14fdb68b5fc55dc6bc57ef67 data/c/tags/item/dusts/prismarine.json
@@ -2102,6 +2114,7 @@ bb9b60991c817d501a37bce6ae35be5a3c1abf7c data/c/tags/item/dusts/redstone_chromiu
 f648b65c875b5296f5635f04e699af8d962ec177 data/c/tags/item/dusts/redstone_hydroxide_salt.json
 78314aa64a395eaf9bd03bbb3ef63b579ac39b58 data/c/tags/item/dusts/redstone_nitrate_salt.json
 ee5fe32e45a99880fadf32f7d66e7b77d419e35f data/c/tags/item/dusts/redstone_oxide.json
+103afee885b0feacfba7091aa703b65a59dab2c5 data/c/tags/item/dusts/redstone_phosphate_salt.json
 1e161706a8f9b5594aa9c4a951f7d825bdcc19f6 data/c/tags/item/dusts/redstone_sulfate_salt.json
 3fa582b209ee11959117976372c4259ccb49b8ff data/c/tags/item/dusts/redstone_sulfide_salt.json
 75666bb7cf77f60ddf840666604542ff9eb97d3f data/c/tags/item/dusts/rheniite.json
@@ -2125,6 +2138,7 @@ efa9e48e5541602c72e1c0c1498203189025ceac data/c/tags/item/dusts/silver_chloride_
 4de59576a587f3371a38131386cb8e23b3b05667 data/c/tags/item/dusts/silver_hydroxide_salt.json
 c017423440593bb2944f3d9db964f1a1a238065f data/c/tags/item/dusts/silver_nitrate_salt.json
 1337bf5b55a2dc84f371fd755edafd833a7c16b2 data/c/tags/item/dusts/silver_oxide.json
+09d62ae0ce573ae3da32ae63f352983a82370b71 data/c/tags/item/dusts/silver_phosphate_salt.json
 4ff88edf7e911504d8750ea01cf38446643b41c0 data/c/tags/item/dusts/silver_sulfate_salt.json
 0996ce908ddf38ac14c1eab069b5e8fc0cf4da6c data/c/tags/item/dusts/silver_sulfide_salt.json
 9ec559b18b5c31c7e0c7f90a289672df4f48a3f4 data/c/tags/item/dusts/slag.json
@@ -2137,6 +2151,7 @@ a8dedaa184b29f4daa5d341ec729720585078fe3 data/c/tags/item/dusts/slate.json
 db776b489756a4587883c9f499f168207e00d415 data/c/tags/item/dusts/sodium_hydroxide_salt.json
 fe94bafd6843c2defc4710e6b8ec7b2722c435ac data/c/tags/item/dusts/sodium_nitrate_salt.json
 724476fa80a9061325a1e8ffc5348bd82a49b29c data/c/tags/item/dusts/sodium_oxide.json
+ab4f24dc7725fc1adfaf169a43808376562f48ce data/c/tags/item/dusts/sodium_phosphate_salt.json
 2a5eb2b7e0fe0cf5e470f1fcae1c0d153048d157 data/c/tags/item/dusts/sodium_sulfate_salt.json
 dbd3d5e3b970c09b12af81d68585b34d45482095 data/c/tags/item/dusts/sodium_sulfide_salt.json
 0dc9c3e2a8d332a6e4b18c87632313a79c300a73 data/c/tags/item/dusts/solder_free.json
@@ -2232,6 +2247,7 @@ d1d49c8c817756350df294651539e00a5e21688b data/c/tags/item/dusts/zinc_fluoride_sa
 735b5db9bece4c6d4f890b1467399a0b3a33b754 data/c/tags/item/dusts/zinc_hydroxide_salt.json
 3489cd9c5c2f1a0e12cdc86b63d7ec818599ce14 data/c/tags/item/dusts/zinc_nitrate_salt.json
 ef71fdf3e82b1b12a8efd3ec694153b534d4dfa0 data/c/tags/item/dusts/zinc_oxide.json
+7deea28db6c9ecf0c2e7923acebcfb8c4742fd09 data/c/tags/item/dusts/zinc_phosphate_salt.json
 9b17304b47d350552b4485c6c23d23ddbad6b482 data/c/tags/item/dusts/zinc_sulfate_salt.json
 276d623ce55908240eeeea3bab4286007d1fbed2 data/c/tags/item/dusts/zinc_sulfide_salt.json
 818801045a10d881ab19a046edfb40c1079ea6a5 data/c/tags/item/eddy_sleeve_dies/bronze.json
