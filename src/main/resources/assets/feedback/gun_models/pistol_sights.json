@@ -1,12 +1,11 @@
 {
-  "__comment": "Iron sights on a pistol slide: the front post follows the slide's front, the rear notch is fixed.",
+  "__comment": "Iron sights on a pistol slide: the front post (a plane) follows the slide's front; the rear sight is one box whose ends and top are cut out to the notch (NOTCH, NOTCH_TOP).",
   "elements": [
-    {"name": "front|METAL", "from": [-0.125, 0.75, -3.75], "to": [0.125, 1.0, -3.25]},
-    {"name": "rear left|METAL", "from": [-0.5, 0.75, 0], "to": [-0.125, 1.0, 0.5]},
-    {"name": "rear right|METAL", "from": [0.125, 0.75, 0], "to": [0.5, 1.0, 0.5]}
+    {"name": "front|METAL", "from": [0, 0.75, -3.75], "to": [0, 1.25, -3.25]},
+    {"name": "rear|METAL|faces:ends=NOTCH,top=NOTCH_TOP", "from": [-1, 0.75, 0], "to": [1, 1.75, 0.5]}
   ],
   "groups": [
     {"name": "follow:-z:slide@4", "origin": [0, 0, 0], "children": [0]},
-    {"name": "fixed", "origin": [0, 0, 0], "children": [1, 2]}
+    {"name": "fixed", "origin": [0, 0, 0], "children": [1]}
   ]
 }

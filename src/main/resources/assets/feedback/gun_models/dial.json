@@ -1,11 +1,9 @@
 {
-  "__comment": "A dial's face on a receiver flank, axis along z (turned in code to face outward): outer radius.",
+  "__comment": "A dial on a receiver flank, axis along z (turned in code to face outward): outer radius. One box, the gauge painted on its face.",
   "elements": [
-    {"name": "dial|PANEL", "from": [-0.875, -0.75, -0.25], "to": [0.875, 0.75, 0.125]},
-    {"name": "dial|PANEL", "from": [-0.75, 0.75, -0.25], "to": [0.75, 0.875, 0.125]},
-    {"name": "dial|PANEL", "from": [-0.75, -0.875, -0.25], "to": [0.75, -0.75, 0.125]}
+    {"name": "dial|PANEL|faces:ends=DIAL_FACE", "from": [-0.875, -0.875, -0.25], "to": [0.875, 0.875, 0.125]}
   ],
   "groups": [
-    {"name": "radial:outer@0.875", "origin": [0, 0, 0], "children": [0, 1, 2]}
+    {"name": "radial:outer@0.875", "origin": [0, 0, 0], "children": [0]}
   ]
 }
