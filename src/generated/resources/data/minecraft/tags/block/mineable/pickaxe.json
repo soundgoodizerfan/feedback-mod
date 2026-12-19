@@ -1112,6 +1112,7 @@
     "feedback:amethyst_bronze_block",
     "feedback:amethyst_bronze_machine_casing",
     "feedback:amethyst_bronze_pipe",
+    "feedback:ammo_crate",
     "feedback:amperellia_collector",
     {
       "id": "feedback:ancient_metal_machine_casing",

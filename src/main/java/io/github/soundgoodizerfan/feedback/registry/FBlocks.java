@@ -802,6 +802,11 @@ public class FBlocks {
             BLOCKS.register("lead_chest", () -> new io.github.soundgoodizerfan.feedback.machine.leadchest.LeadChestBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6f).sound(SoundType.METAL)));
 
+    /** A box lined with bronze (it throws no spark) that holds loose rounds; village guards fetch rounds from it. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.weapon.AmmoCrateBlock> AMMO_CRATE =
+            BLOCKS.register("ammo_crate", () -> new io.github.soundgoodizerfan.feedback.weapon.AmmoCrateBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f, 6f).sound(SoundType.WOOD)));
+
     private static DeferredBlock<Block> ore(String name, boolean deepslate, boolean experience) {
         return ore(name, deepslate, experience ? xp(0, 2) : null);
     }

@@ -64,6 +64,8 @@ public class FCapabilities {
                 net.minecraft.world.item.Items.GLASS_BOTTLE);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.LEAD_CHEST.get(),
                 (chest, side) -> new net.neoforged.neoforge.items.wrapper.InvWrapper(chest));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.AMMO_CRATE.get(),
+                (crate, side) -> new net.neoforged.neoforge.items.wrapper.InvWrapper(crate));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.POWER_CUTTER.get(),
                 (cutter, side) -> new io.github.soundgoodizerfan.feedback.machine.cutter.CutterItemHandler(cutter));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.POWER_CUTTER.get(), (cutter, side) -> cutter.waterPort());

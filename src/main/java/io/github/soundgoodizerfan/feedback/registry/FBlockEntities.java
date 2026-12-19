@@ -365,6 +365,11 @@ public class FBlockEntities {
                     .of(io.github.soundgoodizerfan.feedback.machine.leadchest.LeadChestBlockEntity::new, FBlocks.LEAD_CHEST.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.weapon.AmmoCrateBlockEntity>> AMMO_CRATE =
+            BLOCK_ENTITIES.register("ammo_crate", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.weapon.AmmoCrateBlockEntity::new, FBlocks.AMMO_CRATE.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LeydenJarBlockEntity>> LEYDEN_JAR =
             BLOCK_ENTITIES.register("leyden_jar", () -> BlockEntityType.Builder
                     .of(LeydenJarBlockEntity::new, FBlocks.LEYDEN_JAR.get())

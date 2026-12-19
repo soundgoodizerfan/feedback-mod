@@ -276,6 +276,11 @@ public class FWeapons {
                     .builder(() -> io.github.soundgoodizerfan.feedback.weapon.ArmedSkeletons.Spares.NONE)
                     .serialize(io.github.soundgoodizerfan.feedback.weapon.ArmedSkeletons.Spares.CODEC).build());
 
+    /** The container a village guard is walking to for rounds; not saved (it looks again after a reload). */
+    public static final java.util.function.Supplier<net.neoforged.neoforge.attachment.AttachmentType<java.util.Optional<net.minecraft.core.BlockPos>>> GUARD_AMMO_RUN =
+            ATTACHMENTS.register("guard_ammo_run", () -> net.neoforged.neoforge.attachment.AttachmentType
+                    .builder(() -> java.util.Optional.<net.minecraft.core.BlockPos>empty()).build());
+
     public static void register(IEventBus modBus) {
         ATTACHMENTS.register(modBus);
         GAME_EVENTS.register(modBus);

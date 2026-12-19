@@ -549,6 +549,19 @@ public final class GunTuning {
     public static final float SKELETON_GUN_AIM_ERROR_DEG = 3f;
 
     /**
+     * How a mob that knows its gun works it ({@link GunUse}): the most rounds of one burst of an automatic action (a bolt or
+     * single-shot action fires one); the share of a jam chance a burst may risk (a box or belt feed that jams often is fired in
+     * shorter bursts); the most a village guard's bash wears its gun. A burst also ends, and the gun rests, by the barrel's own
+     * feel ({@link GunCondition#FEEL_EDGES}): it stops at the hot edge and takes up again below the cool one. Placeholders.
+     */
+    public static final int GUN_BURST_MAX = 5;
+
+    public static final float GUN_BURST_JAM_BUDGET = 0.15f;
+
+    /** How close a target must be, in blocks, before a guard turns its gun round and bashes (gun-bash). */
+    public static final float GUN_BASH_REACH = 2.5f;
+
+    /**
      * The gun-fu melee stance (combat plan section 0, "Gun-fu first move"): a gun swung as a bludgeon. Damage is
      * {@code BASE + PER_MU x gunMass} capped at MAX, so a heavy gun hits harder and nothing is keyed on a
      * gun's identity. The cooldown is {@code TICKS_PER_MU x gunMass} between MIN and MAX ticks: a heavy gun
