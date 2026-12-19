@@ -73,7 +73,8 @@ public final class MicroWheels {
             if (level.getBlockEntity(p) instanceof MicroCellBlockEntity cell)
                 for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++) {
                     BlockState v = cell.get(i);
-                    if (v != null && v.getBlock() instanceof TireHubBlock hub)
+                    // A full-size hub's voxels are one wheel of its own (BigWheel).
+                    if (v != null && cell.weld(i) >= 0 && v.getBlock() instanceof TireHubBlock hub)
                         tally(sum, n, hub.radius(true), TireHubBlock.tire(v));
                 }
         }

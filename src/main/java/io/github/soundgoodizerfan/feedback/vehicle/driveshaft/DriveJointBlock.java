@@ -7,8 +7,6 @@ import io.github.soundgoodizerfan.feedback.core.rotation.Rotatable;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.GlobalPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -33,9 +31,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 
 /**
  * One end of a drive shaft: a universal joint with its yoke out on {@code FACING} and a shaft port on the back. Use a metal
@@ -45,9 +40,6 @@ public class DriveJointBlock extends BaseEntityBlock implements io.github.soundg
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final MapCodec<DriveJointBlock> CODEC = simpleCodec(DriveJointBlock::new);
-
-    /** The first joint each player has picked. */
-    private static final Map<UUID, GlobalPos> PENDING = new HashMap<>();
 
     public DriveJointBlock(Properties properties) {
         super(properties);
@@ -123,51 +115,22 @@ public class DriveJointBlock extends BaseEntityBlock implements io.github.soundg
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (DriveJointBlockEntity.rodMetal(stack) == null)
+        if (!DriveShafts.isShaft(stack))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof DriveJointBlockEntity here)
-            player.displayClientMessage(Component.translatable("message.feedback.drive_shaft." + pick(server, here, stack, player)), true);
+        if (!level.isClientSide)
+            DriveShafts.use(player, level, pos, -1, stack);
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    private static String pick(ServerLevel level, DriveJointBlockEntity here, ItemStack rod, Player player) {
-        if (!here.free())
-            return "taken";
-        GlobalPos first = PENDING.remove(player.getUUID());
-        if (first == null || first.dimension() != level.dimension() || first.pos().equals(here.getBlockPos())
-                || !(level.getBlockEntity(first.pos()) instanceof DriveJointBlockEntity start) || !start.free()) {
-            PENDING.put(player.getUUID(), GlobalPos.of(level.dimension(), here.getBlockPos()));
-            return "first";
-        }
-        String problem = DriveShafts.problem(level, start.end(), here.end(), DriveShafts.REACH);
-        if (problem != null)
-            return problem;
-        start.end().fit(here.end(), rod, start.end().worldAnchor(level).distance(here.end().worldAnchor(level)));
-        if (!player.isCreative())
-            rod.shrink(1);
-        return "fitted";
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof DriveJointBlockEntity joint) || joint.free())
-            return InteractionResult.PASS;
-        if (!level.isClientSide) {
-            ItemStack rod = joint.end().unfit();
-            if (!rod.isEmpty() && !player.isCreative() && !player.getInventory().add(rod))
-                player.drop(rod, false);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return DriveShafts.takeBack(player, level, pos, -1) ? InteractionResult.sidedSuccess(level.isClientSide) : InteractionResult.PASS;
     }
 
     /** Broken by hand: the rod falls from whichever end went. */
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof DriveJointBlockEntity joint && !joint.free()) {
-            ItemStack rod = joint.end().unfit();
-            if (!rod.isEmpty() && !player.isCreative())
-                popResource(level, pos, rod);
-        }
+        DriveShafts.drop(level, pos, player);
         return super.playerWillDestroy(level, pos, state, player);
     }
 }

@@ -92,6 +92,8 @@ public final class Joint {
     private static final Logger LOG = LoggerFactory.getLogger("feedback.joint");
     /** Ticks between diagnostic lines while a bearing holds a body (the frame bearings' cadence). */
     private static final int LOG_EVERY = 40;
+    /** Gravity as Sable's bodies feel it, blocks per second squared. */
+    private static final double ARM_GRAVITY = 11;
     /** Joints with a live constraint, driven by the physics step. Server thread only. */
     private static final Set<Joint> LIVE = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
@@ -164,11 +166,11 @@ public final class Joint {
     @Nullable
     private GenericConstraintHandle generic;
 
-    private final UUID body;
+    private volatile UUID body;
     /** The front face's centre in the body's plot, the axis there, and a direction across it there. */
     private final Vector3d plotAnchor = new Vector3d(), plotAxis = new Vector3d(), plotRef = new Vector3d();
     /** A block of the body in its plot, and where it stood in the world: the way back. */
-    private final BlockPos homeFrom;
+    private BlockPos homeFrom;
     private BlockPos homeTo;
     /** The body's moment of inertia about the axis, kpg x block^2; read when the joint is made. */
     private volatile double bodyInertia;
@@ -284,6 +286,17 @@ public final class Joint {
      * The parent moved by {@code delta} blocks inside its space (a Lift carried it into a body's plot):
      * the way back and the cleared cells follow it.
      */
+    /**
+     * The body this joint holds was welded into {@code newBody}, its blocks carried {@code delta} blocks inside the new plot: hold that one
+     * instead, at the same place. The constraint is made anew on the next tick, from the bodies' poses as they stand.
+     */
+    public void retarget(UUID newBody, BlockPos delta) {
+        letGo();
+        body = newBody;
+        homeFrom = homeFrom.offset(delta);
+        plotAnchor.add(delta.getX(), delta.getY(), delta.getZ());
+    }
+
     public void shift(BlockPos delta) {
         homeTo = homeTo.offset(delta);
         cleared.replaceAll(p -> p.offset(delta));
@@ -695,6 +708,11 @@ public final class Joint {
         // The step toward the target speed, ramped: no faster than the bearing's angular acceleration.
         double step = (targetRadPerS - w) * (1 - Math.exp(-MachineTuning.ROTARY_BEARING_DRIVE_RATE * dt));
         double ramp = MachineTuning.ROTARY_BEARING_MAX_ACCEL * dt;
+        // A drive that cannot hold its own arm up is only a suggestion: the gentle start never goes below the torque the arm's weight asks
+        // (about g times the arm's mass and its radius of gyration, doubled), on the drive and on the reaction it puts on a light parent.
+        double armTorque = 2 * ARM_GRAVITY * Math.sqrt(Math.max(0, s.getMassTracker().getMass() * bodyInertia));
+        if (driveInertia > 0)
+            ramp = Math.max(ramp, armTorque * dt / driveInertia);
         // A tire on the ground is limited by what it can grip, not by an arm's gentle start: that spin-up was less than the tire's rolling
         // resistance, so the car never moved (playtest 2026-12-02).
         if (wh != null && contact[0] > 0)
@@ -707,7 +725,7 @@ public final class Joint {
         // over by its arm starting: the ground's friction and the car's weight hold a gentle twist.
         // A tire on the ground needs no such cap: the road holds the car, and the cap left a driven wheel crawling (playtest 2026-12-02).
         if (p != null && parentInertia > 0 && contact[0] <= 0) {
-            double parentCap = parentInertia * MachineTuning.ROTARY_BEARING_MAX_PARENT_ACCEL * dt;
+            double parentCap = Math.max(parentInertia * MachineTuning.ROTARY_BEARING_MAX_PARENT_ACCEL, armTorque) * dt;
             impulse = Math.max(-parentCap, Math.min(parentCap, impulse));
         }
         // A coupling sleeve carries only the share of the cap its metal holds.

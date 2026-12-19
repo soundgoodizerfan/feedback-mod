@@ -257,12 +257,22 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
                     return used;
             }
         }
-        // A metal rod on a Drive Joint voxel fits (or takes back) a drive shaft; on any other voxel it is an ordinary click.
-        if (io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity.rodMetal(stack) != null && level.getBlockEntity(pos) instanceof MicroCellBlockEntity driven) {
+        // A metal rod on a Drive Joint or Tire Hub voxel fits (or takes back) a drive shaft; on any other voxel it is an ordinary click.
+        if (io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.isShaft(stack) && level.getBlockEntity(pos) instanceof MicroCellBlockEntity driven) {
             int p = driven.pick(hit.getLocation(), hit.getDirection());
-            if (p >= 0 && driven.get(p) != null && driven.get(p).getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlock) {
+            if (p >= 0 && driven.get(p) != null && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.takesRod(driven.get(p).getBlock())) {
+                // A full-size part (BigParts) takes its rod on the one voxel that holds it.
+                if (driven.weld(p) < 0) {
+                    var at = BigParts.voxel(pos, p);
+                    var core = BigParts.core(BigParts.min(level, at), driven.get(p));
+                    var home = BigParts.cell(level, core);
+                    if (home != null) {
+                        driven = home;
+                        p = BigParts.index(core);
+                    }
+                }
                 if (!level.isClientSide)
-                    io.github.soundgoodizerfan.feedback.vehicle.driveshaft.MicroDriveShafts.use(player, driven, p, stack);
+                    io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.use(player, level, driven.getBlockPos(), p, stack);
                 return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
         }
@@ -292,9 +302,22 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
             int h = hubbed.pick(hit.getLocation(), hit.getDirection());
             BlockState hub = h < 0 ? null : hubbed.get(h);
             if (hub != null && hub.getBlock() instanceof TireHubBlock) {
+                // A full-size hub wears its tire on the voxel that drives it.
+                if (hubbed.weld(h) < 0) {
+                    var at = BigParts.voxel(pos, h);
+                    var core = BigParts.core(BigParts.min(level, at), hub);
+                    var home = BigParts.cell(level, core);
+                    if (home != null) {
+                        hubbed = home;
+                        h = BigParts.index(core);
+                        hub = home.get(h);
+                    }
+                }
                 if (!level.isClientSide) {
                     TireHubBlock.giveBack(player, hub);
+                    int part = hubbed.weld(h);
                     hubbed.set(h, TireHubBlock.withTire(hub, tireMaterial));
+                    hubbed.setWeld(h, part);
                     hubbed.commit();
                     if (!player.getAbilities().instabuild)
                         stack.shrink(1);
@@ -346,6 +369,22 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
         if (!(level.getBlockEntity(pos) instanceof MicroCellBlockEntity cell))
             return InteractionResult.PASS;
         int i = cell.pick(hit.getLocation(), hit.getDirection());
+        // Any voxel of a full-size part answers as the one holding its joint.
+        if (i >= 0 && cell.weld(i) < 0) {
+            var at = BigParts.voxel(pos, i);
+            var core = BigParts.core(BigParts.min(level, at), cell.get(i));
+            var home = BigParts.cell(level, core);
+            if (home == null)
+                return InteractionResult.PASS;
+            cell = home;
+            pos = home.getBlockPos();
+            i = BigParts.index(core);
+        }
+        // An empty hand takes a drive shaft back off a joint or hub.
+        if (!player.isShiftKeyDown() && i >= 0 && cell.get(i) != null
+                && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.takesRod(cell.get(i).getBlock())
+                && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.takeBack(player, level, pos, i))
+            return InteractionResult.sidedSuccess(level.isClientSide);
         if (i >= 0 && cell.hosted(i) != null) {
             var used = FineHosts.useWithoutItem(cell, i, level, player, hit);
             if (used != InteractionResult.PASS)
@@ -384,7 +423,9 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
             if (!level.isClientSide) {
                 BlockState next = cell.get(i).getBlock() instanceof JointBlock ? JointBlock.cycled(cell.get(i))
                         : cell.get(i).setValue(RotaryBearingBlock.ROLE, (cell.get(i).getValue(RotaryBearingBlock.ROLE) + 1) % 5);
+                int weld = cell.weld(i);
                 cell.set(i, next);
+                cell.setWeld(i, weld);
                 cell.commit();
                 if (next.getBlock() instanceof JointBlock)
                     io.github.soundgoodizerfan.feedback.net.AimPayloads.modes(player, next.getBlock().getName(), java.util.List.of(Component.literal("1"), Component.literal("2"), Component.literal("3")),

@@ -29,7 +29,7 @@ import java.util.Map;
  * one body. The blocks of one move into the other where they stand now, and the emptied body goes.
  * Bearings on the body that goes come along and keep what they hold. shortcut: the two must already be lined up (turned
  * within about 11 degrees of each other), and the body that goes must not be one a bearing holds (the other is taken
- * instead if it is free).
+ * instead if it is free); a body a bearing holds goes into a body, never into the world, and the bearing then holds that body.
  */
 public final class Glue {
 
@@ -45,6 +45,16 @@ public final class Glue {
         return false;
     }
 
+    /** Whether {@code src}'s voxels can join {@code dst}: none shared, and nothing in {@code src} that is more than a voxel (a machine, belt, spring or bearing). */
+    private static boolean mergeable(MicroCellBlockEntity src, MicroCellBlockEntity dst) {
+        if (src.hasHosted() || src.holdsBearing() || !src.springEnds().isEmpty())
+            return false;
+        for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++)
+            if (src.get(i) != null && (dst.get(i) != null || src.belt(i) != null))
+                return false;
+        return true;
+    }
+
     /** Returns {@code joined}, or {@code same}, {@code has_joint}, {@code misaligned} or {@code blocked}. */
     public static String merge(ServerLevel level, BlockPos a, BlockPos b) {
         ServerSubLevel sa = Joint.parentOf(level, a), sb = Joint.parentOf(level, b);
@@ -58,8 +68,20 @@ public final class Glue {
             into = from;
             from = t;
         }
-        if (held(level, from))
-            return "has_joint";
+        // A body a bearing holds can still be welded into another body: the bearing then holds that one. Not into the world, and not
+        // into the very body the bearing stands in (it would hold its own housing).
+        List<Superobject.Hold> holding = new ArrayList<>();
+        if (held(level, from)) {
+            if (into == null)
+                return "has_joint";
+            for (ServerSubLevel s : Superobject.of(level, from))
+                for (Superobject.Hold h : Superobject.holds(level, s))
+                    if (h.child() == from) {
+                        if (s == into)
+                            return "has_joint";
+                        holding.add(h);
+                    }
+        }
         Quaterniond turn = new Quaterniond(from.logicalPose().orientation());
         if (into != null)
             turn = new Quaterniond(into.logicalPose().orientation()).conjugate().mul(turn);
@@ -78,22 +100,54 @@ public final class Glue {
             where = into.logicalPose().transformPositionInverse(where, new Vector3d());
         BlockPos to = BlockPos.containing(where.x, where.y, where.z);
         var transform = new SubLevelAssemblyHelper.AssemblyTransform(start, to, 0, Rotation.NONE, level);
+        // A micro cell landing on a micro cell is not in the way if their voxels do not overlap: the voxels join the cell that is there.
+        List<BlockPos> merged = new ArrayList<>();
         for (BlockPos p : blocks)
-            if (!level.getBlockState(transform.apply(p)).canBeReplaced())
+            if (!level.getBlockState(transform.apply(p)).canBeReplaced()) {
+                if (level.getBlockEntity(p) instanceof MicroCellBlockEntity src && level.getBlockEntity(transform.apply(p)) instanceof MicroCellBlockEntity dst
+                        && mergeable(src, dst)) {
+                    merged.add(p);
+                    continue;
+                }
+                org.slf4j.LoggerFactory.getLogger("feedback.glue").info("[feedback] glue blocked: {} ({}) would land on {} ({}); moving {} blocks, offset {}, into {}",
+                        p, level.getBlockState(p), transform.apply(p), level.getBlockState(transform.apply(p)), blocks.size(), to.subtract(start), into == null ? "world" : into.getUniqueId());
                 return "blocked";
+            }
+        List<BlockPos> moving = new ArrayList<>(blocks);
+        moving.removeAll(merged);
         Map<BlockPos, BlockPos> moves = new HashMap<>();
         for (BlockPos p : blocks)
             moves.put(p, transform.apply(p));
         DataLinkStore.moved(level, moves);
         BlockMoves.enter();
         try {
-            SubLevelAssemblyHelper.moveBlocks(level, transform, blocks);
+            if (!moving.isEmpty())
+                SubLevelAssemblyHelper.moveBlocks(level, transform, moving);
         } finally {
             BlockMoves.leave();
         }
+        for (BlockPos p : merged) {
+            var src = (MicroCellBlockEntity) level.getBlockEntity(p);
+            var dst = (MicroCellBlockEntity) level.getBlockEntity(transform.apply(p));
+            for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++) {
+                if (src.get(i) == null)
+                    continue;
+                dst.set(i, src.get(i));
+                dst.setSkin(i, src.skin(i));
+                dst.setOrder(i, src.order(i));
+                dst.setWeld(i, src.weld(i));
+            }
+            dst.commit();
+        }
+        // Bearings that held the body now hold the one it went into.
+        for (Superobject.Hold h : holding) {
+            h.joint().retarget(into.getUniqueId(), to.subtract(start));
+            if (level.getBlockEntity(h.pos()) != null)
+                level.getBlockEntity(h.pos()).setChanged();
+        }
         // Bearings the body carried keep what they hold: each joint follows its block into the new plot.
         BlockPos delta = to.subtract(start);
-        for (BlockPos p : blocks) {
+        for (BlockPos p : moving) {
             var put = level.getBlockEntity(transform.apply(p));
             if (put instanceof MicroCellBlockEntity cell) {
                 cell.moved(delta);

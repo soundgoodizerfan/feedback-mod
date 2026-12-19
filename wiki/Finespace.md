@@ -124,6 +124,16 @@ Overload heats it ([Overloading](Copper_Cable.md#overloading)); when it burns ou
 
 The [Ball Joint](Joints.md#ball-joint), [Locked Joint](Joints.md#locked-joint), [Slider Joint](Joints.md#slider-joint), [Piston Joint](Joints.md#piston-joint), Rotary Bearing and Ring Gear are used with an empty hand once placed as voxels. Clicking a joint voxel to choose its joint, or a bearing voxel to choose its role, shows a strip under the crosshair with every option and the current one lit; see [Vehicles](Vehicles.md#joints).
 
+## Full-size joints beside finespace
+
+Right-click finespace, or a block face that touches finespace, with a [Rotary Bearing](Rotary_Bearing.md) or [Drive Joint](Drive_Joint.md) item. It is placed one block in size at **quarter-block steps**, facing out from the face you click and centered on the point you click. It can straddle block edges and share a block with voxels. The 1-block space it takes must be free of voxels, solid blocks, fluids and creatures.
+
+- Finespace rotation drives it, such as a shaft of voxels against its back. A [Rotation Adapter](Rotation_Adapter.md) joins it to full-size rotation.
+- An empty hand on any part of the bearing works as on a [bearing voxel](Rotary_Bearing.md#bearings-in-finespace), [roles](Rotary_Bearing.md#roles) included. It takes the voxels touching its front face and turns them about the middle of that face.
+- A Drive Joint takes a metal rod to fit a [drive shaft](Drive_Joint.md#using-it).
+- Mining any part of it takes all of it and returns one item. A bearing whose piece cannot be put back stays.
+- The [Wrench](Wrench.md) does not turn it.
+
 ## See also
 
 - [Vehicles](Vehicles.md): lifting a build, wheels and wings.

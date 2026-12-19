@@ -48,7 +48,8 @@ public class DriveShaftRenderer implements BlockEntityRenderer<DriveJointBlockEn
                 net.neoforged.neoforge.client.model.data.ModelData.EMPTY, layer);
         pose.popPose();
         Vector3d positive = new Vector3d(Math.abs(joint.facing().getStepX()), Math.abs(joint.facing().getStepY()), Math.abs(joint.facing().getStepZ()));
-        draw(joint.end(), HALF, positive, joint.getVisualAngle(partialTick), partialTick, pose, buffers, light, overlay);
+        for (int s = 0; s < io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.SLOTS; s++)
+            draw(joint.ends().get(s), HALF, positive, joint.getVisualAngle(partialTick), partialTick, pose, buffers, light, overlay);
     }
 
     /**
@@ -57,8 +58,7 @@ public class DriveShaftRenderer implements BlockEntityRenderer<DriveJointBlockEn
      * A voxel end of a micro cell draws it at its own scale.
      */
     public static void draw(SpringEnd end, double half, Vector3d positive, double angle, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        var metal = DriveJointBlockEntity.rodMetal(end.spring());
-        var other = metal == null ? null : end.other();
+        var other = io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.isShaft(end.spring()) ? end.other() : null;
         if (other == null)
             return;
         // Both ends in this block's own space, through the world: either may be on a body (as the spring's coil is drawn).

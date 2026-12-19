@@ -813,6 +813,24 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipeCatalysts(PartBenchPartCategory.TYPE, io.github.soundgoodizerfan.feedback.registry.FModular.SMITHING_TABLE_ITEM.get(), io.github.soundgoodizerfan.feedback.registry.FModular.ANVIL_ITEM.get(), io.github.soundgoodizerfan.feedback.registry.FModular.WOODWORKING_TABLE_ITEM.get(), io.github.soundgoodizerfan.feedback.registry.FModular.STONECUTTER_ITEM.get(), io.github.soundgoodizerfan.feedback.registry.FModular.CREATIVE_TOOL_TABLE_ITEM.get());
     }
 
+    private static List<ItemStack> motes = List.of();
+    private static boolean motesShown, polling;
+    private static int pollTicks;
+
+    /** Shows the motes while the search text contains "mote", hides them again after; checked twice a second. */
+    private static void pollMoteSearch(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        if (runtime == null || motes.isEmpty() || ++pollTicks % 10 != 0)
+            return;
+        boolean want = runtime.getIngredientFilter().getFilterText().toLowerCase(java.util.Locale.ROOT).contains("mote");
+        if (want == motesShown)
+            return;
+        motesShown = want;
+        if (want)
+            runtime.getIngredientManager().addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, motes);
+        else
+            runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, motes);
+    }
+
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
         runtime = jeiRuntime;
@@ -844,6 +862,15 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 .filter(s -> s.is(net.minecraft.world.item.Items.POTION) || s.is(net.minecraft.world.item.Items.SPLASH_POTION)
                         || s.is(net.minecraft.world.item.Items.LINGERING_POTION) || s.is(net.minecraft.world.item.Items.TIPPED_ARROW))
                 .forEach(hidden::add);
+        // Motes (one per cuttable block, hundreds) stay out of the list, and so out of a search by mod, until the search text names them.
+        motes = jeiRuntime.getIngredientManager().getAllIngredients(mezz.jei.api.constants.VanillaTypes.ITEM_STACK).stream()
+                .filter(s -> s.is(FItems.MOTE.get())).toList();
+        hidden.addAll(motes);
+        motesShown = false;
+        if (!polling) {
+            polling = true;
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(FeedbackJeiPlugin::pollMoteSearch);
+        }
         jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(
                 mezz.jei.api.constants.VanillaTypes.ITEM_STACK, hidden);
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
@@ -926,6 +953,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
     @Override
     public void onRuntimeUnavailable() {
         runtime = null;
+        motes = List.of();
+        motesShown = false;
     }
 
             /** One tool card per pattern of each modular type and one part card per shape the Tool Table can make. */

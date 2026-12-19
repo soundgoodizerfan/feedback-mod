@@ -38,6 +38,8 @@ public final class PhysicsWand {
 
     public static final double RANGE = 128;
     private static final double LINEAR_STIFFNESS = 2650, LINEAR_DAMPING = 125, ANGULAR_STIFFNESS = 10000, ANGULAR_DAMPING = 850;
+    /** Simulated's figures suit a body of about this mass (kpg); a lighter one gets them in proportion, so a micro build is not flung. */
+    private static final double FULL_STRENGTH_MASS = 50;
 
     private static final class Drag {
         ServerPlayer player;
@@ -121,11 +123,13 @@ public final class PhysicsWand {
                     new FreeConstraintConfiguration(new Vector3d(), drag.want.anchor(), drag.want.turn()));
             Vector3d goal = new Vector3d(drag.want.goal()).add(drag.player.getX(), drag.player.getEyeY(), drag.player.getZ());
             drag.want.turn().transformInverse(goal);
+            // shortcut: the body's own mass, not the whole vehicle's; a light part dragged by a heavy build is held softly.
+            double strength = Math.clamp(body.getMassTracker().getMass() / FULL_STRENGTH_MASS, 0.005, 1);
             for (ConstraintJointAxis axis : ConstraintJointAxis.ANGULAR)
-                drag.hold.setMotor(axis, 0, ANGULAR_STIFFNESS, ANGULAR_DAMPING, false, 0);
-            drag.hold.setMotor(ConstraintJointAxis.LINEAR_X, goal.x, LINEAR_STIFFNESS, LINEAR_DAMPING, false, 0);
-            drag.hold.setMotor(ConstraintJointAxis.LINEAR_Y, goal.y, LINEAR_STIFFNESS, LINEAR_DAMPING, false, 0);
-            drag.hold.setMotor(ConstraintJointAxis.LINEAR_Z, goal.z, LINEAR_STIFFNESS, LINEAR_DAMPING, false, 0);
+                drag.hold.setMotor(axis, 0, ANGULAR_STIFFNESS * strength, ANGULAR_DAMPING * strength, false, 0);
+            drag.hold.setMotor(ConstraintJointAxis.LINEAR_X, goal.x, LINEAR_STIFFNESS * strength, LINEAR_DAMPING * strength, false, 0);
+            drag.hold.setMotor(ConstraintJointAxis.LINEAR_Y, goal.y, LINEAR_STIFFNESS * strength, LINEAR_DAMPING * strength, false, 0);
+            drag.hold.setMotor(ConstraintJointAxis.LINEAR_Z, goal.z, LINEAR_STIFFNESS * strength, LINEAR_DAMPING * strength, false, 0);
             pipeline.wakeUp(body);
         }
     }

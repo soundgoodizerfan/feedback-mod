@@ -10,7 +10,7 @@ feedback:rotary_bearing
 
 ## Using it
 
-Place it against the end of a [Shaft](Shaft.md), the face of a [Gearbox](Cogs.md#gearbox) or a [Cog](Cogs.md); it points away from the face you click. Its back joins that block the way a shaft end does. Build in front of it with ordinary blocks and [finespace](Finespace.md). The plate on its front turns with the piece it holds, in both sizes.
+Place it against the end of a [Shaft](Shaft.md), the face of a [Gearbox](Cogs.md#gearbox) or a [Cog](Cogs.md); it points away from the face you click. Clicked onto or beside finespace, it goes at a [quarter-block step](Finespace.md#full-size-joints-beside-finespace). Its back joins that block the way a shaft end does. Build in front of it with ordinary blocks and [finespace](Finespace.md). The plate on its front turns with the piece it holds, in both sizes.
 
 - **Right-click it with an empty hand** to take everything built in front of it, joined block to block, as one piece. It turns with the shaft: *"Assembled: it turns with the shaft."* A [welded](Weld_Tool.md#what-a-weld-changes) block in front takes its weld group alone.
 - **Right-click it again** to put the piece back as blocks where it started, at the nearest quarter turn about its axis. A piece made of finespace goes back only unturned: turn it back first, or you are told *"Turn it back first: the blocks on it would not line up with the grid."* A piece that carries another bearing needs that bearing's piece put back first: *"Put back what its bearings carry first."*
@@ -19,7 +19,7 @@ The piece can hold up to 1024 blocks. A bigger build, or one touching the ground
 
 ## How it works
 
-The piece speeds up and slows down with the network: a heavy piece makes the whole line slower to change speed, and the bearing is what holds it to the shaft's turn. A [Coupling Sleeve](Coupling_Sleeve.md) fitted to a full-size bearing takes the piece out of the line's inertia and gears it to the shaft instead, so the piece and the line push on each other. The bearing costs the network **0.2 Su per RPM** of friction. A [Levitation Sleeve](Levitation.md#levitation-sleeve) fitted to it cuts that friction, and a free bearing's damping, by up to 90 percent while a powered [Electromagnet](Electromagnet.md) touches it.
+The piece speeds up and slows down with the network: a heavy piece makes the whole line slower to change speed, and the bearing is what holds it to the shaft's turn. A [Coupling Sleeve](Coupling_Sleeve.md) fitted to a bearing placed on the block grid takes the piece out of the line's inertia and gears it to the shaft instead, so the piece and the line push on each other. The bearing costs the network **0.2 Su per RPM** of friction. A [Levitation Sleeve](Levitation.md#levitation-sleeve) fitted to it cuts that friction, and a free bearing's damping, by up to 90 percent while a powered [Electromagnet](Electromagnet.md) touches it.
 
 A bearing also works on something that moves. Put one on a car or on the arm of another bearing and the part it turns pushes back on what carries it. Put back the outermost arm first.
 

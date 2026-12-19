@@ -10,7 +10,7 @@ feedback:drive_joint
 
 ## Using it
 
-The joint works as a full-size block and as a voxel of [finespace](Finespace.md).
+The joint works as a full-size block and as a voxel of [finespace](Finespace.md). Clicked onto or beside finespace, the full-size joint goes at a [quarter-block step](Finespace.md#full-size-joints-beside-finespace).
 
 1. **Use** a metal rod on one joint: *"First joint picked: use the rod on another joint"*.
 2. **Use** it on a second joint no more than **8 blocks** away: *"Drive shaft fitted"*. One rod is used up.

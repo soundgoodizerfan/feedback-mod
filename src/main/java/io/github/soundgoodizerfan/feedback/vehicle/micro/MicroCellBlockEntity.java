@@ -201,6 +201,16 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
 
         @Override
         public org.joml.Vector3d anchor() {
+            // A full-size part (BigParts) holds its rod where the block would: its middle, or a Drive Joint's yoke.
+            if (welds[index] < 0 && voxels[index] != null) {
+                var min = BigParts.min(level, BigParts.voxel(worldPosition, index));
+                var out = new org.joml.Vector3d(min.getX() / 4.0 + 0.5, min.getY() / 4.0 + 0.5, min.getZ() / 4.0 + 0.5);
+                if (voxels[index].getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlock) {
+                    var f = BigParts.facing(voxels[index]);
+                    out.sub(0.28 * f.getStepX(), 0.28 * f.getStepY(), 0.28 * f.getStepZ());
+                }
+                return out;
+            }
             return new org.joml.Vector3d(worldPosition.getX() + ((index & 3) + 0.5) / 4, worldPosition.getY() + ((index >> 2 & 3) + 0.5) / 4,
                     worldPosition.getZ() + ((index >> 4) + 0.5) / 4);
         }
@@ -218,30 +228,44 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         }
     }
 
-    /** The spring end in voxel {@code index}; made if there is none and {@code make}. */
+    /** The spring end under {@code key} (a voxel index, plus {@code VOXELS} for its second drive shaft); made if there is none and {@code make}. */
     @Nullable
-    public io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd springEnd(int index, boolean make) {
-        var end = springEnds.get(index);
+    public io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd springEnd(int key, boolean make) {
+        var end = springEnds.get(key);
         if (end == null && make)
-            springEnds.put(index, end = new io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd(new SpringHost(index)));
+            springEnds.put(key, end = new io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd(new SpringHost(key & (VOXELS - 1))));
         return end;
+    }
+
+    /** Forgets voxel {@code index}'s ends without dropping what they hold. */
+    public void releaseSprings(int index) {
+        for (int s = 0; s < io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.SLOTS; s++) {
+            var end = springEnds.remove(index + VOXELS * s);
+            if (end != null)
+                end.unload();
+        }
     }
 
     /** What voxel {@code index}'s spring end holds, to be {@link #landSpring landed} where the voxel goes; null if it holds none. */
     @Nullable
     public CompoundTag springTag(int index) {
-        var end = springEnds.get(index);
-        if (end == null || end.free())
-            return null;
         CompoundTag tag = new CompoundTag();
-        end.save(tag, level.registryAccess());
-        return tag;
+        for (int s = 0; s < io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.SLOTS; s++) {
+            var end = springEnds.get(index + VOXELS * s);
+            if (end == null || end.free())
+                continue;
+            CompoundTag one = new CompoundTag();
+            end.save(one, level.registryAccess());
+            tag.put("End" + s, one);
+        }
+        return tag.isEmpty() ? null : tag;
     }
 
     /** Gives voxel {@code index} the spring end {@code tag} was taken from: same id, so the far end still finds it. */
     public void landSpring(int index, CompoundTag tag) {
-        if (voxels[index] != null)
-            springEnd(index, true).load(tag, level.registryAccess());
+        for (int s = 0; s < io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.SLOTS; s++)
+            if (voxels[index] != null && tag.contains("End" + s))
+                springEnd(index + VOXELS * s, true).load(tag.getCompound("End" + s), level.registryAccess());
     }
 
     public Int2ObjectOpenHashMap<io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd> springEnds() {
@@ -525,9 +549,14 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         }
     }
 
-    /** A machine that pushes a body (a thruster) does so through its cell. */
+    /** The full-size tire hubs whose core voxel is here, by that voxel; found again every second. */
+    private final it.unimi.dsi.fastutil.ints.Int2ObjectMap<BigWheel> wheels = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
+
+    /** A machine that pushes a body (a thruster) does so through its cell; so does a full-size wheel. */
     @Override
     public void sable$physicsTick(dev.ryanhcode.sable.sublevel.ServerSubLevel subLevel, dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle handle, double timeStep) {
+        for (BigWheel wheel : wheels.values())
+            wheel.step(subLevel.getLevel(), subLevel, timeStep);
         for (var be : hosted)
             if (be instanceof BlockEntitySubLevelActor actor)
                 actor.sable$physicsTick(subLevel, handle, timeStep);
@@ -550,11 +579,13 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
                 Block.popResource(level, worldPosition, item);
         }
         BlockState was = voxels[index];
-        if (state == null && springEnds.containsKey(index) && level instanceof net.minecraft.server.level.ServerLevel) {
-            var spring = springEnds.remove(index).unfit();
-            if (!spring.isEmpty())
-                Block.popResource(level, worldPosition, spring);
-        }
+        if (state == null && level instanceof net.minecraft.server.level.ServerLevel)
+            for (int s = 0; s < io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.SLOTS; s++) {
+                var end = springEnds.remove(index + VOXELS * s);
+                var spring = end == null ? net.minecraft.world.item.ItemStack.EMPTY : end.unfit();
+                if (!spring.isEmpty())
+                    Block.popResource(level, worldPosition, spring);
+            }
         voxels[index] = state;
         skins[index] = null;
         welds[index] = 0;
@@ -650,6 +681,9 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     }
 
     public void setWeld(int index, int id) {
+        // A negative id is a full-size part's (BigParts): a weld never takes it over.
+        if (welds[index] < 0 && id > 0)
+            return;
         welds[index] = voxels[index] != null ? id : 0;
     }
 
@@ -999,6 +1033,12 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         // Staggered, so a build's cells do not all refresh on one tick.
         if (cell.colliderDue || (level.getGameTime() + pos.hashCode()) % MicroColliders.REFRESH == 0)
             cell.applyCollider();
+        if (!level.isClientSide && (level.getGameTime() + pos.hashCode()) % 20 == 0)
+            for (int i = 0; i < VOXELS; i++)
+                if (!BigWheel.drives(cell, i))
+                    cell.wheels.remove(i);
+                else if (!cell.wheels.containsKey(i))
+                    cell.wheels.put(i, new BigWheel(cell, i));
         if (cell.flywheels != 0 && !level.isClientSide)
             cell.strainFlywheels();
         if (!cell.springEnds.isEmpty())
@@ -1006,7 +1046,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
                 e.getValue().tick();
                 // A drive shaft's rod (not a coil spring) carries rotation between the two voxels.
                 if (level instanceof net.minecraft.server.level.ServerLevel server && !e.getValue().spring().isEmpty()
-                        && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity.rodMetal(e.getValue().spring()) != null)
+                        && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.isShaft(e.getValue().spring()))
                     io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.tickMicro(server, cell, e.getIntKey(), e.getValue());
             }
         if (cell.pulleys != 0 && !cell.belts.isEmpty() && !level.isClientSide)
@@ -1093,12 +1133,32 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
 
     /** The filled voxels as boxes, in the cell's own space: what players walk into and see outlined. */
     VoxelShape shape() {
-        if (shape == null) {
-            shape = merge(filled & ~wedgeBits());
+        long parts = 0;
+        for (int i = 0; i < VOXELS; i++)
+            if (welds[i] < 0)
+                parts |= 1L << i;
+        VoxelShape out = shape;
+        if (out == null) {
+            out = merge(filled & ~wedgeBits() & ~parts);
             for (double[] b : wedgeBoxes())
-                shape = net.minecraft.world.phys.shapes.Shapes.or(shape, net.minecraft.world.phys.shapes.Shapes.box(b[0], b[1], b[2], b[3], b[4], b[5]));
+                out = Shapes.or(out, Shapes.box(b[0], b[1], b[2], b[3], b[4], b[5]));
         }
-        return shape;
+        // A full-size part (BigParts) is hit where its model is, not over its whole 64 voxels. Its corner is found through the
+        // neighbouring cells, which may not be loaded yet, so a cell holding one is not cached.
+        shape = parts == 0 ? out : null;
+        while (parts != 0) {
+            int first = Long.numberOfTrailingZeros(parts);
+            long own = 0;
+            for (int i = first; i < VOXELS; i++)
+                if (welds[i] == welds[first])
+                    own |= 1L << i;
+            parts &= ~own;
+            var min = BigParts.min(level, BigParts.voxel(worldPosition, first));
+            VoxelShape whole = voxels[first].getShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)
+                    .move(min.getX() / 4.0 - worldPosition.getX(), min.getY() / 4.0 - worldPosition.getY(), min.getZ() / 4.0 - worldPosition.getZ());
+            out = Shapes.or(out, Shapes.join(whole, merge(own), net.minecraft.world.phys.shapes.BooleanOp.AND));
+        }
+        return out;
     }
 
     /** Greedy-merges voxels into boxes: runs along x, widened along z, stacked along y. */
@@ -1329,9 +1389,9 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         ListTag springs = tag.getList("Springs", Tag.TAG_COMPOUND);
         for (int k = 0; k < springs.size(); k++) {
             CompoundTag one = springs.getCompound(k);
-            int i = one.getByte("I") & (VOXELS - 1);
-            if (voxels[i] != null)
-                springEnd(i, true).load(one, registries);
+            int key = one.getByte("I") & 127;
+            if (voxels[key & (VOXELS - 1)] != null)
+                springEnd(key, true).load(one, registries);
         }
         ListTag machines = tag.getList("Machines", Tag.TAG_COMPOUND);
         for (int k = 0; k < machines.size(); k++) {

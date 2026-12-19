@@ -30,6 +30,11 @@ public class TireHubRenderer implements BlockEntityRenderer<TireHubBlockEntity> 
         BlockState state = hub.getBlockState();
         if (!(state.getBlock() instanceof TireHubBlock block))
             return;
+        var axle = state.getValue(TireHubBlock.AXIS);
+        for (int s = 0; s < io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.SLOTS; s++)
+            DriveShaftRenderer.draw(hub.ends().get(s), 0.125, new org.joml.Vector3d(axle == net.minecraft.core.Direction.Axis.X ? 1 : 0,
+                    axle == net.minecraft.core.Direction.Axis.Y ? 1 : 0, axle == net.minecraft.core.Direction.Axis.Z ? 1 : 0),
+                    hub.getVisualAngle(partialTick), partialTick, pose, buffers, light, overlay);
         Material tire = TireHubBlock.tire(state);
         if (tire == null)
             return;
@@ -49,6 +54,7 @@ public class TireHubRenderer implements BlockEntityRenderer<TireHubBlockEntity> 
 
     @Override
     public AABB getRenderBoundingBox(TireHubBlockEntity hub) {
-        return new AABB(hub.getBlockPos()).inflate(1.6);
+        // As far as a drive shaft's rod reaches.
+        return new AABB(hub.getBlockPos()).inflate(12);
     }
 }

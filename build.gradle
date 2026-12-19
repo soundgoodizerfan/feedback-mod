@@ -157,6 +157,7 @@ tasks.named('runClient') {
 
 dependencies {
     compileOnly 'org.jetbrains:annotations:26.0.1'
+    compileOnly "dev.emi:emi-neoforge:1.1.24+1.21.1:api"
 
     // Flywheel -- shipped, and the only one of these that is.
     // A spinning shaft is the mod's main sensory channel (philosophy 8: the player's own senses
@@ -347,6 +348,11 @@ repositories {
             includeGroup 'dev.ryanhcode.sable'
             includeGroup 'dev.ryanhcode.sable-companion'
         }
+    }
+    maven {
+        name = 'TerraformersMC'      // EMI's API (compile-only)
+        url = 'https://maven.terraformersmc.com/releases'
+        content { includeGroup 'dev.emi' }
     }
     maven {
         name = 'KosmX'               // playerAnimator

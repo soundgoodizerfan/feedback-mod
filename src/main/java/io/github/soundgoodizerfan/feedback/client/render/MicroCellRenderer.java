@@ -91,11 +91,13 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
             end.tick();
             SpringRenderer.draw(end, partialTick, poseStack, buffers, light, overlay);
             // A drive shaft's rod: a shaft's width at a voxel's scale, turning with the voxel.
-            var joint = cell.get(e.getIntKey());
-            var rotor = cell.rotor(e.getIntKey());
-            if (joint != null && rotor != null && joint.getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlock block) {
+            int voxel = e.getIntKey() & (MicroCellBlockEntity.VOXELS - 1);
+            var joint = cell.get(voxel);
+            var rotor = cell.rotor(voxel);
+            if (joint != null && rotor != null && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.takesRod(joint.getBlock())
+                    && joint.getBlock() instanceof io.github.soundgoodizerfan.feedback.core.rotation.Rotatable block) {
                 var axis = block.getRotationAxis(joint);
-                DriveShaftRenderer.draw(end, 0.125 / N, new org.joml.Vector3d(axis == Direction.Axis.X ? 1 : 0, axis == Direction.Axis.Y ? 1 : 0, axis == Direction.Axis.Z ? 1 : 0),
+                DriveShaftRenderer.draw(end, cell.weld(voxel) < 0 ? 0.125 : 0.125 / N,new org.joml.Vector3d(axis == Direction.Axis.X ? 1 : 0, axis == Direction.Axis.Y ? 1 : 0, axis == Direction.Axis.Z ? 1 : 0),
                         rotor.angle(level.getGameTime(), partialTick), partialTick, poseStack, buffers, light, overlay);
             }
         }
@@ -158,7 +160,8 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
         // A tire fitted to a finespace hub: round, about the voxel's axle, beyond the voxel.
         for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++) {
             BlockState hub = cell.get(i);
-            if (hub == null || !(hub.getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.TireHubBlock block))
+            // A full-size hub (negative weld id) draws its own tire below, at full radius.
+            if (hub == null || cell.weld(i) < 0 || !(hub.getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.TireHubBlock block))
                 continue;
             var tire = io.github.soundgoodizerfan.feedback.vehicle.micro.TireHubBlock.tire(hub);
             if (tire == null)
@@ -179,6 +182,58 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
                     // A hosted machine whose block is drawn by its renderer (not by a model) has no model quads of its own to draw here.
                     if (state.getRenderShape() != RenderShape.MODEL && cell.hosted(MicroCellBlockEntity.index(x, y, z)) != null)
                         continue;
+                    // A full-size part at a quarter step: its core voxel draws the whole block from the part's min corner, its others nothing.
+                    if (cell.weld(MicroCellBlockEntity.index(x, y, z)) < 0) {
+                        var at = io.github.soundgoodizerfan.feedback.vehicle.micro.BigParts.voxel(cell.getBlockPos(), MicroCellBlockEntity.index(x, y, z));
+                        var min = io.github.soundgoodizerfan.feedback.vehicle.micro.BigParts.min(level, at);
+                        var core = io.github.soundgoodizerfan.feedback.vehicle.micro.BigParts.core(min, state);
+                        if (core.equals(at)) {
+                            var facing = io.github.soundgoodizerfan.feedback.vehicle.micro.BigParts.facing(state);
+                            var home = cell;
+                            poseStack.pushPose();
+                            poseStack.translate((x + min.getX() - at.getX()) * s, (y + min.getY() - at.getY()) * s, (z + min.getZ() - at.getZ()) * s);
+                            if (state.getBlock() instanceof io.github.soundgoodizerfan.feedback.machine.bearing.RotaryBearingBlock)
+                                BearingCaps.voxel(cell, home == null ? null : home.bearing(io.github.soundgoodizerfan.feedback.vehicle.micro.BigParts.index(core)),
+                                        facing, partialTick, poseStack, buffers, light, overlay);
+                            BakedModel whole = blocks.getBlockModel(state);
+                            wireTint = 0;
+                            // A shaft, cog, pulley, joint or hub turns about its axle with its core voxel's rotor.
+                            int at0 = io.github.soundgoodizerfan.feedback.vehicle.micro.BigParts.index(core);
+                            MicroRotor turning = home.rotor(at0);
+                            if (turning != null && (state.getBlock() instanceof net.minecraft.world.level.block.RotatedPillarBlock
+                                    || state.getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.TireHubBlock
+                                    || state.getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlock)) {
+                                poseStack.translate(0.5f, 0.5f, 0.5f);
+                                poseStack.mulPose((switch (facing.getAxis()) {
+                                    case X -> Axis.XP;
+                                    case Y -> Axis.YP;
+                                    case Z -> Axis.ZP;
+                                }).rotationDegrees(turning.angle(level.getGameTime(), partialTick)));
+                                poseStack.translate(-0.5f, -0.5f, -0.5f);
+                            }
+                            // A hub wears the core's tire at full radius.
+                            if (state.getBlock() instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.TireHubBlock hub) {
+                                poseStack.translate(0.5f, 0.5f, 0.5f);
+                                BlockState fitted = home.get(at0);
+                                var tire = fitted == null ? null : io.github.soundgoodizerfan.feedback.vehicle.micro.TireHubBlock.tire(fitted);
+                                if (tire != null)
+                                    TireMesh.draw(poseStack, buffers, facing.getAxis(), hub.radius(false), Math.min(0.5, hub.radius(false) * 0.5),
+                                            TireHubRenderer.colour(tire), light);
+                                poseStack.translate(-0.5f, -0.5f, -0.5f);
+                            }
+                            for (RenderType type : whole.getRenderTypes(state, random, ModelData.EMPTY)) {
+                                VertexConsumer out = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(type, false));
+                                for (Direction side : Direction.values()) {
+                                    random.setSeed(42L);
+                                    draw(out, poseStack.last(), colors, level, cell.getBlockPos(), state, whole.getQuads(state, side, random, ModelData.EMPTY, type), light, overlay);
+                                }
+                                random.setSeed(42L);
+                                draw(out, poseStack.last(), colors, level, cell.getBlockPos(), state, whole.getQuads(state, null, random, ModelData.EMPTY, type), light, overlay);
+                            }
+                            poseStack.popPose();
+                        }
+                        continue;
+                    }
                     poseStack.pushPose();
                     poseStack.translate(x * s, y * s, z * s);
                     poseStack.scale(s, s, s);

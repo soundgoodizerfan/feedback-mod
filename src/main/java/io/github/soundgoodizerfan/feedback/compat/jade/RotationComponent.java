@@ -38,10 +38,11 @@ public class RotationComponent implements IBlockComponentProvider {
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-        if (!(accessor.getBlockEntity() instanceof RotationNode node))
+        if (!(accessor.getBlockEntity() instanceof RotationNode)
+                && !(accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity))
             return;
 
-        if (node instanceof CrankLinkageBlockEntity linkage) {
+        if (accessor.getBlockEntity() instanceof CrankLinkageBlockEntity linkage) {
             tooltip.add(Component.translatable("feedback.spec.throw",
                     Component.translatable("feedback.throw." + linkage.getThrow().getSerializedName())));
         }

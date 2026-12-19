@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.compat.jade;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNetwork;
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationMember;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 
 import snownee.jade.api.BlockAccessor;
@@ -43,7 +44,8 @@ public class RotationServerData implements IServerDataProvider<BlockAccessor> {
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
-        if (!(accessor.getBlockEntity() instanceof RotationNode node))
+        RotationMember node = member(accessor);
+        if (node == null)
             return;
 
         RotationNetwork network = node.getNetwork();
@@ -57,8 +59,21 @@ public class RotationServerData implements IServerDataProvider<BlockAccessor> {
         data.putBoolean(OVERSTRESSED, network.isOverstressed());
         // Scaled by the node's own ratio, because target speed is a network figure and what the
         // player is looking at is one block on it.
-        data.putFloat(TARGET_RPM, network.getTargetRpm().value() * node.getRatio());
+        data.putFloat(TARGET_RPM, network.getTargetRpm().value() * (node instanceof RotationNode block ? block.getRatio() : 1f));
         data.putFloat(INERTIA, network.getInertia().suTicksPerRpm());
+    }
+
+    /** The block's own rotation node, or the rotating voxel of a micro cell that the player's cursor is on (null for any other voxel). */
+    @org.jetbrains.annotations.Nullable
+    static RotationMember member(BlockAccessor accessor) {
+        if (accessor.getBlockEntity() instanceof RotationNode node)
+            return node;
+        if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell) {
+            var hit = accessor.getHitResult();
+            int i = cell.pick(hit.getLocation(), hit.getDirection());
+            return i < 0 ? null : cell.member(i);
+        }
+        return null;
     }
 
     @Override

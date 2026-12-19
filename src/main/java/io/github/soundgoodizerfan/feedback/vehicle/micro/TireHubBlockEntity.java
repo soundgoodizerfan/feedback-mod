@@ -33,12 +33,57 @@ import java.util.concurrent.ConcurrentHashMap;
  * shortcut: a coarse hub only (a finespace voxel hub still needs its bearing); the motor's reaction on the frame is not applied.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-public class TireHubBlockEntity extends RotationNode {
+public class TireHubBlockEntity extends RotationNode implements io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.RodEnd {
+
+    /** A drive shaft's rod goes straight onto the hub, as onto a Drive Joint. */
+    private final io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.Ends ends =
+            new io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.Ends(this);
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.Ends ends() {
+        return ends;
+    }
+
+    @Override
+    public net.minecraft.world.level.Level level() {
+        return level;
+    }
+
+    @Override
+    public BlockPos pos() {
+        return worldPosition;
+    }
+
+    @Override
+    public boolean removed() {
+        return isRemoved();
+    }
+
+    @Override
+    public Vector3d anchor() {
+        return new Vector3d(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5);
+    }
+
+    private void removeEnds() {
+        ends.remove(level, worldPosition, level != null && !level.isClientSide && !level.getBlockState(worldPosition).is(getBlockState().getBlock()));
+    }
+
+    @Override
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        ends.save(tag, registries);
+    }
+
+    @Override
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        ends.load(tag, registries);
+    }
 
     /** A wheel's weight against the shaft's speed: heavier than a shaft. Placeholder. */
     private static final Inertia WHEEL_INERTIA = new Inertia(8f);
-    /** How far before the tread touches the road the spring takes hold, blocks (Simulated's suspension reaches past its tire the same way). */
-    private static final double SLACK = 0.5;
+    /** How far before the tread touches the road the spring takes hold, blocks: one pixel, to make up the spring's sag. Half a block left tires hovering (playtest 2026-12-11). */
+    private static final double SLACK = 0.0625;
     private static final Set<TireHubBlockEntity> LIVE = ConcurrentHashMap.newKeySet();
 
     private int ticks;
@@ -69,12 +114,14 @@ public class TireHubBlockEntity extends RotationNode {
     @Override
     public void setRemoved() {
         LIVE.remove(this);
+        removeEnds();
         super.setRemoved();
     }
 
     @Override
     public void onChunkUnloaded() {
         LIVE.remove(this);
+        removeEnds();
         super.onChunkUnloaded();
     }
 
@@ -85,6 +132,7 @@ public class TireHubBlockEntity extends RotationNode {
     @Override
     public void tickClient() {
         super.tickClient();
+        ends.tickClient();
         rollAngle = (rollAngle + rollRate) % 360f;
         MicroWheels.Shape wheel = MicroWheels.shapeOf(getBlockState(), false);
         var body = level == null ? null : dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.getContaining(level, net.minecraft.world.phys.Vec3.atCenterOf(worldPosition));
@@ -123,6 +171,7 @@ public class TireHubBlockEntity extends RotationNode {
     public void tickServer() {
         if (!(level instanceof ServerLevel server))
             return;
+        ends.tickServer(server, worldPosition);
         shape = MicroWheels.shapeOf(getBlockState(), false);
         ServerSubLevel body = Joint.parentOf(server, worldPosition);
         if (body != null && shape != null && ticks++ % 20 == 0) {

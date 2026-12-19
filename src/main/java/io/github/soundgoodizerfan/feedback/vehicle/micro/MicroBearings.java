@@ -106,30 +106,44 @@ public final class MicroBearings {
         // A hinge's variant is its role (0 driven, 1 steers, 2 to 4 control surfaces); another joint's is its named choice.
         int variant = kind == Joint.Kind.HINGE ? VoxelNode.role(cell.get(index))
                 : cell.get(index).hasProperty(JointBlock.VARIANT) ? cell.get(index).getValue(JointBlock.VARIANT) : 1;
-        BlockPos b = voxel(cellPos, index), front = b.relative(f), host = b.relative(f.getOpposite());
-        if (at(level, front) == null) {
+        BlockPos b = voxel(cellPos, index), host = b.relative(f.getOpposite());
+        // A full-size bearing at a quarter step (BigParts) turns what touches any of its 16 front voxels, about its own middle.
+        BlockPos min = cell.weld(index) < 0 ? BigParts.min(level, b) : null;
+        Set<BlockPos> own = new HashSet<>(min == null ? List.of(b) : BigParts.all(min, at(level, b)));
+        Set<BlockPos> hosts = new HashSet<>();
+        List<BlockPos> fronts = new ArrayList<>();
+        for (BlockPos p : own) {
+            if (!own.contains(p.relative(f)))
+                fronts.add(p.relative(f));
+            if (!own.contains(p.relative(f.getOpposite())))
+                hosts.add(p.relative(f.getOpposite()));
+        }
+        org.joml.Vector3d anchor = min == null ? faceCentre(b, f) : new org.joml.Vector3d((min.getX() + 2 + 2 * f.getStepX()) / (double) N,
+                (min.getY() + 2 + 2 * f.getStepY()) / (double) N, (min.getZ() + 2 + 2 * f.getStepZ()) / (double) N);
+        List<BlockPos> seeds = fronts.stream().filter(p -> at(level, p) != null).toList();
+        if (seeds.isEmpty()) {
             // Another body in front (one the bearing opposite holds, say): hinge it here too. Nothing is made; putting back lets go.
             ServerSubLevel other = kind != Joint.Kind.HINGE ? null : Joint.bodyAt(level, parent,
-                    new org.joml.Vector3d((front.getX() + 0.5) / N, (front.getY() + 0.5) / N, (front.getZ() + 0.5) / N));
+                    new org.joml.Vector3d(anchor).add(f.getStepX() * 0.5 / N, f.getStepY() * 0.5 / N, f.getStepZ() * 0.5 / N));
             if (other == null)
                 return "empty";
-            Joint link = Joint.of(kind, variant, other, faceCentre(b, f), f, cellPos, parent);
+            Joint link = Joint.of(kind, variant, other, anchor, f, cellPos, parent);
             link.markLinked();
             cell.setBearing(index, link);
             cell.commit();
             return "assembled";
         }
-        // The moving voxels: connected through faces to the one in front, never the bearing nor its host.
-        Set<BlockPos> moving = new HashSet<>();
-        ArrayDeque<BlockPos> queue = new ArrayDeque<>(List.of(front));
-        moving.add(front);
+        BlockPos front = seeds.get(0);
+        // The moving voxels: connected through faces to the ones in front, never the bearing nor its host.
+        Set<BlockPos> moving = new HashSet<>(seeds);
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>(seeds);
         // A welded front moves its weld group alone.
         int group = Welds.voxel(level, front);
         while (!queue.isEmpty()) {
             BlockPos v = queue.poll();
             for (Direction d : Direction.values()) {
                 BlockPos n = v.relative(d);
-                if (n.equals(b) || n.equals(host) || moving.contains(n) || at(level, n) == null
+                if (own.contains(n) || hosts.contains(n) || moving.contains(n) || at(level, n) == null
                         || group != 0 && Welds.voxel(level, n) != group
                         || Joint.facesBack(at(level, n), n, v))
                     continue;
@@ -179,9 +193,11 @@ public final class MicroBearings {
         for (BlockPos c : cells)
             if (level.getBlockEntity(c) instanceof MicroCellBlockEntity w) {
                 Map<Integer, net.minecraft.nbt.CompoundTag> held = new java.util.HashMap<>();
-                for (int i : w.springEnds().keySet())
+                for (int key : w.springEnds().keySet()) {
+                    int i = key & (MicroCellBlockEntity.VOXELS - 1);
                     if (w.springTag(i) != null)
                         held.put(i, w.springTag(i));
+                }
                 springs.put(c, held);
             }
         for (BlockPos c : cells)
@@ -226,9 +242,7 @@ public final class MicroBearings {
                 for (int i : e.getValue().keySet()) {
                     inBody.releaseHosted(i);
                     // The spring end of a voxel that stays is landed on the world's copy below, not dropped.
-                    var spring = inBody.springEnds().remove(i);
-                    if (spring != null)
-                        spring.unload();
+                    inBody.releaseSprings(i);
                     inBody.set(i, null);
                 }
                 inBody.commit();
@@ -262,7 +276,7 @@ public final class MicroBearings {
                 w.setHinge(c.hinge() & w.filled());
                 springs.getOrDefault(e.getKey(), Map.of()).forEach(w::landSpring);
             }
-        Joint joint = Joint.of(kind, variant, made, faceCentre(b, f), f, cells.get(0), parent);
+        Joint joint = Joint.of(kind, variant, made, anchor, f, cells.get(0), parent);
         for (var e : statorClear.entrySet())
             if (level.getBlockEntity(e.getKey()) instanceof MicroCellBlockEntity stator) {
                 stator.setClear(stator.clear() | e.getValue());
@@ -367,6 +381,13 @@ public final class MicroBearings {
         int[][] snapped = hinge ? null : snap(s, Joint.parentOf(level, cell.getBlockPos()));
         BlockPos b = voxel(cell.getBlockPos(), index);
         BlockPos offset = joint.homeTo().subtract(joint.homeFrom());
+        // A full-size part's axis is half a voxel off its joint voxel's centre, so the quarter turn about it lands shifted.
+        BlockPos shift = BlockPos.ZERO;
+        if (hinge && cell.weld(index) < 0) {
+            BlockPos twice = new BlockPos(axis == Direction.Axis.X ? 0 : 1, axis == Direction.Axis.Y ? 0 : 1, axis == Direction.Axis.Z ? 0 : 1);
+            BlockPos d = turn(b.offset(twice), b, axis, k).subtract(b);
+            shift = new BlockPos((twice.getX() - d.getX()) / 2, (twice.getY() - d.getY()) / 2, (twice.getZ() - d.getZ()) / 2);
+        }
         Map<BlockPos, BlockState> moves = new LinkedHashMap<>();
         Map<BlockPos, BlockState> skinMoves = new LinkedHashMap<>();
         Map<BlockPos, Integer> weldMoves = new java.util.HashMap<>();
@@ -379,7 +400,7 @@ public final class MicroBearings {
             if (level.getBlockEntity(p) instanceof MicroCellBlockEntity inBody)
                 for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++)
                     if (inBody.get(i) != null) {
-                        BlockPos to = hinge ? turn(voxel(p.offset(offset), i), b, axis, k) : turn(voxel(p.offset(offset), i), b, snapped);
+                        BlockPos to = hinge ? turn(voxel(p.offset(offset), i), b, axis, k).offset(shift) : turn(voxel(p.offset(offset), i), b, snapped);
                         moves.put(to, hinge ? turn(inBody.get(i), axis, k) : turn(inBody.get(i), snapped));
                         weldMoves.put(to, inBody.weld(i));
                         orderMoves.put(to, inBody.order(i));
@@ -399,7 +420,7 @@ public final class MicroBearings {
             if (st.isAir() || st instanceof BlockState && st.getBlock() instanceof MicroCellBlock)
                 continue;
             BlockPos q = p.offset(offset), lo = new BlockPos(q.getX() * N, q.getY() * N, q.getZ() * N), hi = lo.offset(N - 1, N - 1, N - 1);
-            BlockPos a = hinge ? turn(lo, b, axis, k) : turn(lo, b, snapped), c2 = hinge ? turn(hi, b, axis, k) : turn(hi, b, snapped);
+            BlockPos a = hinge ? turn(lo, b, axis, k).offset(shift) : turn(lo, b, snapped), c2 = hinge ? turn(hi, b, axis, k).offset(shift) : turn(hi, b, snapped);
             int mx = Math.min(a.getX(), c2.getX()), my = Math.min(a.getY(), c2.getY()), mz = Math.min(a.getZ(), c2.getZ());
             if (Math.floorMod(mx, N) != 0 || Math.floorMod(my, N) != 0 || Math.floorMod(mz, N) != 0)
                 return "misaligned";

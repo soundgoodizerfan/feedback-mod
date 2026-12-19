@@ -329,6 +329,13 @@ public class RotationPropagator {
                         : ratioBetween(level, pos, node.getBlockState(), next, other.getBlockState(), face));
             }
             // An adapter's micro face is not coupled here: it feeds the cell's four central voxels run by run (RotationSplit).
+            // A full-size part standing at a quarter step (BigParts) couples as the block it looks like, at the cell face it meets.
+            else if (be instanceof MicroCellBlockEntity cell)
+                for (int i : centralFace(face.getOpposite())) {
+                    var other = cell.weld(i) < 0 ? cell.member(i) : null;
+                    if (other != null && !out.contains(other))
+                        add(out, gearings, other, ratioBetween(level, pos, node.getBlockState(), next, other.state(), face));
+                }
         }
         BlockState state = node.getBlockState();
         if (state.getBlock() instanceof Rotatable rotatable && rotatable.meshesDiagonally(state))
@@ -381,9 +388,14 @@ public class RotationPropagator {
             BlockEntity be = inside ? rotor.cell() : level.getBlockEntity(next);
             if (be instanceof MicroCellBlockEntity cell) {
                 io.github.soundgoodizerfan.feedback.vehicle.micro.FineMember other = cell.member(MicroCellBlockEntity.index(Math.floorMod(nx, N), Math.floorMod(ny, N), Math.floorMod(nz, N)));
+                int part = rotor.cell().weld(rotor.index());
+                // The voxels of one full-size part (BigParts) are one piece: they turn together.
                 if (other != null)
-                    add(out, gearings, other, ratioBetween(level, pos, rotor.state(), next, other.state(), face));
-            }
+                    add(out, gearings, other, part < 0 && cell.weld(MicroCellBlockEntity.index(Math.floorMod(nx, N), Math.floorMod(ny, N), Math.floorMod(nz, N))) == part
+                            ? 1f : ratioBetween(level, pos, rotor.state(), next, other.state(), face));
+            } else if (!inside && be instanceof RotationNode node && rotor.cell().weld(rotor.index()) < 0
+                    && java.util.Arrays.stream(centralFace(face)).anyMatch(i -> i == rotor.index()))
+                add(out, gearings, node, ratioBetween(level, pos, rotor.state(), next, node.getBlockState(), face));
         }
         // A rod (a drive shaft) to a block or another voxel elsewhere.
         for (RotationNetworks.Link link : RotationNetworks.of(level).linksAt(pos)) {

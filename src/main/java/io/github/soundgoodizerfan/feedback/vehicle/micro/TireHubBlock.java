@@ -43,7 +43,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p>Three sizes ({@link #SIZES}) in each space, so six in all. The fitted tire is the {@link #TIRE} state, an index into the tire materials
  * in id order, so it travels with the voxel wherever the voxel is moved.
  */
-public class TireHubBlock extends Block implements EntityBlock, io.github.soundgoodizerfan.feedback.core.rotation.Rotatable {
+public class TireHubBlock extends Block implements EntityBlock, io.github.soundgoodizerfan.feedback.core.rotation.MicroRotation {
+
+    /** As a voxel: no drag of its own; its inertia is the hub block's, scaled down by the rotor. */
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Drag getDragSuPerRpm() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Drag(0f);
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.core.unit.Inertia getInertia() {
+        return new io.github.soundgoodizerfan.feedback.core.unit.Inertia(8f);
+    }
 
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
     /** 0 no tire; n the (n-1)th tire material in id order. */
@@ -126,6 +137,7 @@ public class TireHubBlock extends Block implements EntityBlock, io.github.soundg
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        // Also the voxel placement (MicroRotation).
         return defaultBlockState().setValue(AXIS, context.getClickedFace().getAxis());
     }
 
@@ -143,6 +155,11 @@ public class TireHubBlock extends Block implements EntityBlock, io.github.soundg
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.isShaft(stack)) {
+            if (!level.isClientSide)
+                io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.use(player, level, pos, -1, stack);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         ResourceLocation tire = tireOf(stack);
         if (tire == null)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -158,6 +175,9 @@ public class TireHubBlock extends Block implements EntityBlock, io.github.soundg
     /** Sneak with an empty hand takes the tire off. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        // An empty hand takes a drive shaft back; sneaking takes the tire.
+        if (!player.isShiftKeyDown() && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.takeBack(player, level, pos, -1))
+            return InteractionResult.sidedSuccess(level.isClientSide);
         if (!player.isShiftKeyDown() || state.getValue(TIRE) == 0)
             return InteractionResult.PASS;
         if (!level.isClientSide) {
@@ -179,6 +199,13 @@ public class TireHubBlock extends Block implements EntityBlock, io.github.soundg
             if (!player.getInventory().add(back))
                 player.drop(back, false);
         });
+    }
+
+    /** Broken by hand: a drive shaft's rod falls from whichever end went. */
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.drop(level, pos, player);
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     /** Broken, the hub gives up its tire. */

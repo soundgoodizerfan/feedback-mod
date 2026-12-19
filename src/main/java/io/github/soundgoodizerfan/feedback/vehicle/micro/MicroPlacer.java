@@ -102,6 +102,26 @@ public final class MicroPlacer {
         boolean onCell = level.getBlockState(event.getPos()).getBlock() instanceof MicroCellBlock;
         boolean besideCell = !onCell && fits(event.getItemStack())
                 && level.getBlockState(event.getPos().relative(event.getHitVec().getDirection())).getBlock() instanceof MicroCellBlock;
+        // A Shaft clicked on a joint or hub without sneaking is a drive shaft, not a placement: the block clicked takes it.
+        if (!event.getEntity().isShiftKeyDown() && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.isShaft(event.getItemStack())) {
+            var clicked = level.getBlockState(event.getPos()).getBlock();
+            if (onCell && level.getBlockEntity(event.getPos()) instanceof MicroCellBlockEntity cell) {
+                int i = cell.pick(event.getHitVec().getLocation(), event.getHitVec().getDirection());
+                clicked = i < 0 || cell.get(i) == null ? clicked : cell.get(i).getBlock();
+            }
+            if (io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.takesRod(clicked))
+                return;
+        }
+        // A rotation block (shaft, cog, joint, hub, bearing) on or beside finespace goes full size at the quarter step clicked, among the motes.
+        if (!event.getEntity().isSpectator() && event.getItemStack().getItem() instanceof net.minecraft.world.item.BlockItem partItem
+                && partItem.getBlock() instanceof io.github.soundgoodizerfan.feedback.core.rotation.MicroRotation
+                && (onCell || level.getBlockState(event.getPos().relative(event.getHitVec().getDirection())).getBlock() instanceof MicroCellBlock)) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+            if (!level.isClientSide)
+                BigParts.place(event.getEntity(), event.getItemStack(), event.getHitVec());
+            return;
+        }
         if (event.getEntity().isSpectator() || !mote && !onCell && !besideCell)
             return;
         // A full-size Bearing on an assembled joint voxel fits it new, before it could be placed as a voxel.
@@ -191,7 +211,7 @@ public final class MicroPlacer {
     public static boolean turn(Level level, MicroCellBlockEntity cell, Vec3 at, Direction face, boolean back) {
         int i = cell.pick(at, face);
         BlockState was = i < 0 ? null : cell.get(i);
-        if (was == null || cell.bearing(i) != null)
+        if (was == null || cell.bearing(i) != null || cell.weld(i) < 0)
             return false;
         BlockState turned = io.github.soundgoodizerfan.feedback.item.WrenchItem.turned(was, face, back);
         if (turned == null)
@@ -458,6 +478,8 @@ public final class MicroPlacer {
         BlockPos at = cellOf(vx, vy, vz);
         if (!level.mayInteract(player, at))
             return false;
+        if (player instanceof net.minecraft.server.level.ServerPlayer server && BigParts.id(level, new BlockPos(vx, vy, vz)) != 0)
+            return BigParts.remove(server, new BlockPos(vx, vy, vz));
         BlockState skin = level.getBlockEntity(at) instanceof MicroCellBlockEntity cell ? cell.skin(indexOf(vx, vy, vz)) : null;
         // A machine comes out as the item it was made from, its figures as built, to the player's hand; nothing else is paid back.
         ItemStack machine = level.getBlockEntity(at) instanceof MicroCellBlockEntity cell ? cell.releaseHosted(indexOf(vx, vy, vz)) : ItemStack.EMPTY;

@@ -3,8 +3,6 @@
 package io.github.soundgoodizerfan.feedback.vehicle.driveshaft;
 
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
-import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd;
 import net.minecraft.core.BlockPos;
@@ -25,29 +23,19 @@ import javax.annotation.Nullable;
  * carries rotation across 1:1, whatever bodies the two sit on. It telescopes, so it never pulls on either body; past
  * {@link DriveShafts#LIMIT} blocks it comes off, and the two joints need only a straight line between them. The pairing is the
  * spring's ({@link SpringEnd}, which makes no hold for an item that is not a coil spring); the joint that was clicked first owns
- * the rod and publishes the link ({@link DriveShafts}). The same joint as a micro voxel is {@code MicroDriveShafts}.
+ * the rod and publishes the link ({@link DriveShafts}). A Tire Hub is a rod end too, and ends may be blocks or voxels.
  */
-public class DriveJointBlockEntity extends RotationNode implements SpringEnd.Host {
+public class DriveJointBlockEntity extends RotationNode implements DriveShafts.RodEnd {
 
-    private final SpringEnd end = new SpringEnd(this);
-    private final DriveShafts.Published published = new DriveShafts.Published();
+    private final DriveShafts.Ends ends = new DriveShafts.Ends(this);
 
     public DriveJointBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.DRIVE_JOINT.get(), pos, state);
     }
 
-    public SpringEnd end() {
-        return end;
-    }
-
-    public boolean free() {
-        return end.free();
-    }
-
-    /** The material of {@code stack} if it is a metal rod; else null. */
-    @Nullable
-    public static ResourceLocation rodMetal(ItemStack stack) {
-        return Material.find(MaterialTable.get().materials(), stack.getItem()).filter(m -> m.form().equals("rod")).map(Material.Located::id).orElse(null);
+    @Override
+    public DriveShafts.Ends ends() {
+        return ends;
     }
 
     @Override
@@ -81,44 +69,39 @@ public class DriveJointBlockEntity extends RotationNode implements SpringEnd.Hos
     @Override
     public void tickClient() {
         super.tickClient();
-        end.tick();
+        ends.tickClient();
     }
 
     public void tickServer() {
-        end.tick();
         if (level instanceof ServerLevel server)
-            DriveShafts.tick(server, end, worldPosition, published);
+            ends.tickServer(server, worldPosition);
     }
 
-    /** The world no longer has this joint where its link says: the link goes, rebuilding only when the block was broken or carried off, not on an unload. */
-    private void withdraw() {
-        if (level != null && !level.isClientSide)
-            DriveShafts.withdraw(level, worldPosition, published, !level.getBlockState(worldPosition).is(getBlockState().getBlock()));
+    private void remove() {
+        ends.remove(level, worldPosition, level != null && !level.isClientSide && !level.getBlockState(worldPosition).is(getBlockState().getBlock()));
     }
 
     @Override
     public void onChunkUnloaded() {
-        withdraw();
-        end.unload();
+        remove();
         super.onChunkUnloaded();
     }
 
     @Override
     public void setRemoved() {
-        withdraw();
-        end.unload();
+        remove();
         super.setRemoved();
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        end.save(tag, registries);
+        ends.save(tag, registries);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        end.load(tag, registries);
+        ends.load(tag, registries);
     }
 }

@@ -32,6 +32,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public class HandCrankBlockEntity extends RotationNode {
 
     private int turningTicks;
+    /** Turned the other way (sneak and click): the speed is negative. */
+    private boolean reversed;
 
     private final FigureStore figures = new FigureStore();
 
@@ -52,24 +54,27 @@ public class HandCrankBlockEntity extends RotationNode {
     }
 
     /** A click by a person: under load, a steady hand ({@code CRANK_BEAT}) keeps the run going longer per click, so a slow cadence holds the beat. */
-    public void turn(net.minecraft.world.entity.player.Player who) {
+    public void turn(net.minecraft.world.entity.player.Player who, boolean reverse) {
         int beat = who instanceof net.minecraft.server.level.ServerPlayer && getNetworkLoadSu().value() > 0f
                 ? io.github.soundgoodizerfan.feedback.combat.skill.Skills.crankBeat(who) : 0;
         if (beat > 0)
             io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.cranked((net.minecraft.server.level.ServerPlayer) who, worldPosition);
-        turn(MachineTuning.HAND_CRANK_TICKS_PER_TURN + beat);
+        turn(MachineTuning.HAND_CRANK_TICKS_PER_TURN + beat, reverse);
     }
 
     public void turn() {
-        turn(MachineTuning.HAND_CRANK_TICKS_PER_TURN);
+        turn(MachineTuning.HAND_CRANK_TICKS_PER_TURN, false);
     }
 
-    private void turn(int ticks) {
+    private void turn(int ticks, boolean reverse) {
         if (level == null || level.isClientSide)
             return;
         boolean wasStopped = turningTicks <= 0;
+        boolean flipped = reverse != reversed;
+        reversed = reverse;
         turningTicks = ticks;
-        if (wasStopped)
+        setChanged();
+        if (wasStopped || flipped)
             RotationPropagator.rebuildFrom(level, worldPosition);
     }
 
@@ -83,7 +88,7 @@ public class HandCrankBlockEntity extends RotationNode {
 
     @Override
     public Rpm getGeneratedRpm() {
-        return turningTicks > 0 ? new Rpm(figures.get("Rpm", MachineTuning.HAND_CRANK_RPM.value())) : ZERO_RPM;
+        return turningTicks > 0 ? new Rpm((reversed ? -1 : 1) * figures.get("Rpm", MachineTuning.HAND_CRANK_RPM.value())) : ZERO_RPM;
     }
 
     @Override
@@ -101,6 +106,7 @@ public class HandCrankBlockEntity extends RotationNode {
         super.saveAdditional(tag, registries);
         figures.save(tag, registries);
         tag.putInt("TurningTicks", turningTicks);
+        tag.putBoolean("Reversed", reversed);
     }
 
     @Override
@@ -108,5 +114,6 @@ public class HandCrankBlockEntity extends RotationNode {
         super.loadAdditional(tag, registries);
         figures.load(tag, registries);
         turningTicks = tag.getInt("TurningTicks");
+        reversed = tag.getBoolean("Reversed");
     }
 }

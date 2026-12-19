@@ -12,7 +12,7 @@ The sleeve takes the metal of its parts. Any material with a yield strength work
 
 ## Using it
 
-Use it on a full-size Rotary Bearing to fit it. A bearing holds one sleeve; a bearing in finespace cannot take it. A [Pry Bar](Pry_Bar.md) pries it off, and breaking the bearing drops it. Jade shows *Coupled, idle*, *Shaft turning the piece* or *Piece driving the shaft*.
+Use it on a Rotary Bearing placed on the block grid to fit it. A bearing holds one sleeve; a bearing voxel or a [quarter-step bearing](Finespace.md#full-size-joints-beside-finespace) cannot take it. A [Pry Bar](Pry_Bar.md) pries it off, and breaking the bearing drops it. Jade shows *Coupled, idle*, *Shaft turning the piece* or *Piece driving the shaft*.
 
 ## How it works
 

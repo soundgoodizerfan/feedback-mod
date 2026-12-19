@@ -87,6 +87,9 @@ public final class Welds {
 
     /** The group a stored id stands for now; 0 is none. */
     private static int find(ServerLevel level, int id) {
+        // Negative ids are full-size parts (BigParts), never weld groups.
+        if (id < 0)
+            return 0;
         Int2IntOpenHashMap joined = data(level.getServer().overworld()).joined;
         while (id != 0 && joined.containsKey(id))
             id = joined.get(id);

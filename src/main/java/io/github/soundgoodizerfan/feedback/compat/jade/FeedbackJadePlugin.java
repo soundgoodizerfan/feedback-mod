@@ -31,6 +31,7 @@ public class FeedbackJadePlugin implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(RotationServerData.INSTANCE, RotationNode.class);
+        registration.registerBlockDataProvider(RotationServerData.INSTANCE, io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.class);
         // Against BlockEntity rather than ThermalBody: a firebox is a heat source and not a body,
         // and the strip is neither, yet all three have something to say on the same card.
         registration.registerBlockDataProvider(ThermalServerData.INSTANCE,
