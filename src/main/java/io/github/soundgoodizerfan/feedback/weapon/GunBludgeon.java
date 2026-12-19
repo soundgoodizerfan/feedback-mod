@@ -124,8 +124,8 @@ public final class GunBludgeon {
 
     /**
      * A creature with no skills swinging its gun at a target that has closed in (a village guard): the same damage, knockback and
-     * sound as a player's plain swing ({@link #damage}, {@link #cooldownTicks}), a mob's own attack as the source, and the gun is
-     * worn by {@link GunTuning#GUN_BASH_WEAR} (a gun used as a club is misused).
+     * sound as a player's plain swing ({@link #damage}, {@link #cooldownTicks}), a mob's own attack as the source, and no wear, as a
+     * player's plain swing has none.
      *
      * @return ticks until it may swing again, or 0 if the gun has no figures.
      */
@@ -137,7 +137,6 @@ public final class GunBludgeon {
         if (target.hurt(mob.damageSources().mobAttack(mob), damage(f))) {
             target.knockback(GunTuning.GUN_BLUDGEON_KNOCKBACK_BASE + GunTuning.GUN_BLUDGEON_KNOCKBACK_PER_MU * f.gunMass().value(),
                     target.getX() - mob.getX(), target.getZ() - mob.getZ());
-            GunCondition.misuse(gun, GunTuning.GUN_BASH_WEAR);
             level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_BUTT.get(),
                     mob.getSoundSource(), 1f, f.gunMass().value() >= GunTuning.GUN_BLUDGEON_HEAVY_MU ? 0.7f : 1.1f);
             io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("gun bash: {} bashed {}", mob.getName().getString(), target.getName().getString());

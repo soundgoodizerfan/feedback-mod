@@ -558,8 +558,6 @@ public final class GunTuning {
 
     public static final float GUN_BURST_JAM_BUDGET = 0.15f;
 
-    public static final float GUN_BASH_WEAR = 0.002f;
-
     /** How close a target must be, in blocks, before a guard turns its gun round and bashes (gun-bash). */
     public static final float GUN_BASH_REACH = 2.5f;
 
