@@ -1,18 +1,11 @@
 {
-  "__comment": "Barrel tube at its reference size (length 14, outer 0.75, bore 0.375), origin at the breech, bore along -z. Wall cubes follow outer and bore by distance from the axis and stretch with length; the hole floor is a plane at the muzzle. Drawn by GunDraw.barrels; format in GunModelFile.",
+  "__comment": "Barrel at its reference size (length 14, outer 0.75, bore 0.375), origin at the breech, bore along -z: one box whose sides follow outer and stretch with length, and a dark bore plane on the muzzle face that follows bore. Drawn by GunDraw.barrels; format in GunModelFile.",
   "elements": [
-    {"name": "wall|BRUSHED", "from": [-0.75, -0.625, -14], "to": [-0.375, 0.625, 0]},
-    {"name": "wall|BRUSHED", "from": [0.375, -0.625, -14], "to": [0.75, 0.625, 0]},
-    {"name": "wall|BRUSHED", "from": [-0.375, 0.375, -14], "to": [0.375, 0.75, 0]},
-    {"name": "wall|BRUSHED", "from": [-0.375, -0.75, -14], "to": [0.375, -0.375, 0]},
-    {"name": "wall|BRUSHED", "from": [-0.625, 0.625, -14], "to": [-0.375, 0.75, 0]},
-    {"name": "wall|BRUSHED", "from": [0.375, 0.625, -14], "to": [0.625, 0.75, 0]},
-    {"name": "wall|BRUSHED", "from": [-0.625, -0.75, -14], "to": [-0.375, -0.625, 0]},
-    {"name": "wall|BRUSHED", "from": [0.375, -0.75, -14], "to": [0.625, -0.625, 0]},
-    {"name": "hole floor|BORE", "from": [-0.375, -0.375, -13.75], "to": [0.375, 0.375, -13.75]}
+    {"name": "barrel|BRUSHED|faces:side=BARREL_SIDE,top=BARREL_SIDE,bottom=BARREL_SIDE", "from": [-0.75, -0.75, -14], "to": [0.75, 0.75, 0]},
+    {"name": "bore|BORE", "from": [-0.375, -0.375, -14], "to": [0.375, 0.375, -14]}
   ],
   "groups": [
-    {"name": "radial:outer@0.75,bore@0.375;stretch:-z:length@14", "origin": [0, 0, 0], "children": [0, 1, 2, 3, 4, 5, 6, 7]},
-    {"name": "radial:bore@0.375;follow:-z:length@14", "origin": [0, 0, 0], "children": [8]}
+    {"name": "radial:outer@0.75;stretch:-z:length@14", "origin": [0, 0, 0], "children": [0]},
+    {"name": "radial:bore@0.375;follow:-z:length@14", "origin": [0, 0, 0], "children": [1]}
   ]
 }

@@ -24,7 +24,9 @@ import io.github.soundgoodizerfan.feedback.client.gun.GunMesh.Tile;
  *
  * <p>Why a Java block model: it is the one format Blockbench writes with an outliner of named groups ({@code groups}, nested or by cube
  * index), and a group name is free text, so a group's job rides in its name and survives every save. A cube's name is {@code label|TILE}
- * ({@link Tile}; metal when absent). A cube with one extent zero is a plane ({@link GunMesh#plane}), how detail under a quarter texel is drawn.
+ * ({@link Tile}; metal when absent). A cube with one extent zero is a plane ({@link GunMesh#plane}), how detail a quarter pixel thin or less is drawn; a plane in a
+ * decal tile ({@code GUARD}, {@code GRILLE}) is a cutout silhouette. Every cube is snapped to the half-pixel grid as it is resolved ({@link #snap}), so a
+ * measure moves a face a texel at a time.
  *
  * <p>A group name is jobs joined by {@code ;}, each {@code kind:args@reference}:
  * <ul>
@@ -245,13 +247,40 @@ final class GunModelFile {
                 for (int i = 0; i < count; i++) {
                     float[] d = {0, 0, 0};
                     if (rep != null)
-                        d[rep.axis] = g.jobs.stream().anyMatch(j -> j.kind.equals("bind")) ? step * (i + 0.5f) : Math.round(step * (i + 0.5f) * 8f) / 8f; // on the eighth-pixel grid (a bound file follows its measures as they come)
-                    out.add(new Cube(g.name, g.labels.get(n), g.tiles.get(n), g.tokens.get(n), b[0] + ox + d[0], b[1] + oy + d[1], b[2] + oz + d[2],
-                            b[3] + ox + d[0], b[4] + oy + d[1], b[5] + oz + d[2]));
+                        d[rep.axis] = step * (i + 0.5f);
+                    float[] c = {b[0] + ox + d[0], b[1] + oy + d[1], b[2] + oz + d[2], b[3] + ox + d[0], b[4] + oy + d[1], b[5] + oz + d[2]};
+                    if (!g.tokens.get(n).contains("fine") && !snap(c))
+                        continue;
+                    out.add(new Cube(g.name, g.labels.get(n), g.tiles.get(n), g.tokens.get(n), c[0], c[1], c[2], c[3], c[4], c[5]));
                 }
             }
         }
         return out;
+    }
+
+    /** The grid every cube is snapped to, in model pixels: a texel ({@link GunMesh}, two texels a pixel). */
+    static final float GRID = 0.5f;
+
+    /**
+     * Puts a resolved cube on the half-pixel grid ({@link #GRID}): each face to the nearest grid line, a half away from the axis. A side
+     * that closes up is a plane when it was a quarter pixel or less, and otherwise keeps a texel by growing out to the lines round it.
+     * False when two sides close up: a line, not drawn.
+     */
+    static boolean snap(float[] c) {
+        int closed = 0;
+        for (int i = 0; i < 3; i++) {
+            float lo = c[i], hi = c[i + 3];
+            c[i] = Math.signum(lo) * Math.round(Math.abs(lo) / GRID) * GRID;
+            c[i + 3] = Math.signum(hi) * Math.round(Math.abs(hi) / GRID) * GRID;
+            if (c[i] == c[i + 3]) {
+                if (hi - lo > GRID / 2) {
+                    c[i] = (float) Math.floor(lo / GRID) * GRID;
+                    c[i + 3] = (float) Math.ceil(hi / GRID) * GRID;
+                } else
+                    closed++;
+            }
+        }
+        return closed < 2;
     }
 
     private float measure(Map<String, Float> measures, String m) {
@@ -305,7 +334,7 @@ final class GunModelFile {
     /**
      * Draws the file at these measures, its origin at (ox, oy, oz), in the mesh's current role and colour; {@code tile} replaces every cube's tile when
      * not null. A cube's name tokens after its tile: {@code glow} (lit whatever the light), {@code pane:AARRGGBB:lit} (see-through, through the translucent
-     * buffer) and {@code fine} (thin on purpose: a reticle seen through a scope's magnification; the dev check lets it be thin), {@code rod} (a round bar along z: chamfered when its radius is 0.75 or more, as {@code GunMesh.rod} does), {@code lamppane:AARRGGBB:lit} (the same, in the reticle lamp's colour under that alpha; {@code lamp} supplies it).
+     * buffer) and {@code fine} (thin on purpose: a reticle seen through a scope's magnification; the dev check lets it be thin, and it is not snapped), {@code lamppane:AARRGGBB:lit} (the same, in the reticle lamp's colour under that alpha; {@code lamp} supplies it).
      */
     static void draw(GunMesh m, String name, Map<String, Float> measures, float ox, float oy, float oz, Tile tile, java.util.function.IntSupplier lamp) {
         m.fromModel = true;
@@ -313,6 +342,7 @@ final class GunModelFile {
             for (Cube c : of(name).at(measures, ox, oy, oz)) {
                 Tile t = tile == null ? c.tile() : tile;
                 m.fine = c.tokens().contains("fine");
+                m.faceTiles = faces(c.tokens());
                 String special = c.tokens().stream().filter(k -> k.startsWith("pane:") || k.startsWith("lamppane:")).findFirst().orElse(null);
                 if (special != null) {
                     String[] k = special.split(":");
@@ -320,8 +350,6 @@ final class GunModelFile {
                     m.pane(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), k[0].equals("lamppane") ? lamp.getAsInt() & 0xFFFFFF | argb : argb, !k[2].equals("0"));
                 } else if (c.tokens().contains("glow"))
                     m.glow(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), t);
-                else if (c.tokens().contains("rod") && c.x1() - c.x0() == c.y1() - c.y0())
-                    m.rod((c.x0() + c.x1()) / 2, (c.y0() + c.y1()) / 2, (c.x1() - c.x0()) / 2, c.z0(), c.z1(), t);
                 else if (c.flat())
                     m.plane(c.x0(), c.y0(), c.z0(), c.x1(), c.y1(), c.z1(), t);
                 else
@@ -330,7 +358,33 @@ final class GunModelFile {
         } finally {
             m.fromModel = false;
             m.fine = false;
+            m.faceTiles = null;
         }
+    }
+
+    /**
+     * A cube's painted faces from its {@code faces:<side>=<TILE>,...} token, in {@link GunMesh#faceTiles} order, or null. Sides: {@code side}
+     * (both x faces), {@code top}, {@code bottom}, {@code front} (-z, toward the muzzle), {@code back}, {@code ends} (both z faces).
+     */
+    private static Tile[] faces(List<String> tokens) {
+        String spec = tokens.stream().filter(k -> k.startsWith("faces:")).findFirst().orElse(null);
+        if (spec == null)
+            return null;
+        Tile[] out = new Tile[6];
+        for (String pair : spec.substring(6).split(",")) {
+            String[] kv = pair.split("=");
+            Tile t = Tile.valueOf(kv[1].trim());
+            switch (kv[0].trim()) {
+                case "side" -> out[0] = out[1] = t;
+                case "top" -> out[2] = t;
+                case "bottom" -> out[3] = t;
+                case "back" -> out[4] = t;
+                case "front" -> out[5] = t;
+                case "ends" -> out[4] = out[5] = t;
+                default -> throw new IllegalStateException("gun model face side '" + kv[0] + "'");
+            }
+        }
+        return out;
     }
 
     static void draw(GunMesh m, String name, Map<String, Float> measures, float ox, float oy, float oz, Tile tile) {

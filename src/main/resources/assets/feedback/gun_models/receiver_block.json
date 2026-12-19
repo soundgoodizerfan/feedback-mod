@@ -1,7 +1,7 @@
 {
   "__comment": "A plain receiver block: half width, bottom, top, front and back are the measures (origin: the bore axis at the breech).",
   "elements": [
-    {"name": "receiver|PANEL", "from": [-1, -1, -0.5], "to": [1, 1, 4]}
+    {"name": "receiver|PANEL|faces:side=RECEIVER_SIDE,top=RECEIVER_TOP", "from": [-1, -1, -0.5], "to": [1, 1, 4]}
   ],
   "groups": [
     {"name": "stretch:-x:width@1;stretch:+x:width@1;stretch:-y:bottom@1;stretch:+y:top@1;stretch:-z:front@0.5;stretch:+z:back@4", "origin": [0, 0, 0], "children": [0]}

@@ -1,7 +1,7 @@
 {
-  "__comment": "The trigger blade, tipped in code about the origin.",
+  "__comment": "The trigger blade, a plane tipped in code about the origin.",
   "elements": [
-    {"name": "blade|BRUSHED", "from": [-0.125, -0.75, -0.25], "to": [0.125, 0, 0]}
+    {"name": "blade|METAL", "from": [0, -1, -0.5], "to": [0, 0, 0]}
   ],
   "groups": [
     {"name": "fixed", "origin": [0, 0, 0], "children": [0]}

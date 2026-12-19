@@ -440,8 +440,7 @@ final class GunDraw {
             m.part(v, "Gw");
             model(m, "grip_wrap", y, z, null, "length", length, "depth", depth);
             m.part(v, "G");
-        } else if (!straight)
-            model(m, "grip_wrap", y, z, null, "length", length, "depth", depth);
+        } // without a wrap the grip block's painted sides carry the checkering
         GunSpec.draw(m, v, shape, "pistol_grip", java.util.Map.of("y", y, "length", length, "f", f, "z", z));
         if (well && (v.boxMagazine() || p.magDrop() > 0) && !p.magOut()) {
             float ext = v.magLength();
@@ -526,7 +525,8 @@ final class GunDraw {
     }
 
     private static void longGun(GunMesh m, GunView v, GunMotion.Parts p) {
-        float hw = v.halfWidth(), lo = -1f, hi = v.top(), back = v.back();
+        // The receiver hangs a pixel below the barrel: three pixels tall, room for its painted flank.
+        float hw = v.halfWidth(), lo = -2f, hi = v.top(), back = v.back();
         if (v.slide())
             hi = 1f; // the carrier cover rides above
         int receiver = v.colour("R");

@@ -1,7 +1,7 @@
 {
   "__comment": "Forend hung under the barrels (origin: breech, y = barrels' bottom); front = how far it reaches forward.",
   "elements": [
-    {"name": "forend|GRAIN", "from": [-0.875, -1, -3], "to": [0.875, 0.25, -0.5]}
+    {"name": "forend|GRAIN|faces:side=FOREND_SIDE", "from": [-0.875, -1, -3], "to": [0.875, 0.25, -0.5]}
   ],
   "groups": [
     {"name": "stretch:-z:front@3", "origin": [0, 0, 0], "children": [0]}
