@@ -189,7 +189,7 @@ public class FCreativeTabs {
 
     /** Handling: hand-fed blocks, then belts, tubes and pods, then the ender ports. */
     private static final List<DeferredItem<?>> HANDLING = of(FItems.HOPPER, FItems.DROPPER, FItems.DISPENSER, FItems.DISPENSER_ACTUATOR,
-            FItems.LEAD_CHEST, FModular.CONVEYOR_BELT);
+            FItems.LEAD_CHEST, FItems.AMMO_CRATE, FModular.CONVEYOR_BELT);
 
     private static final List<DeferredItem<?>> TUBES = of(FItems.TUBE, FItems.LINED_TUBE, FItems.WIDE_TUBE,
             FItems.EVACUATED_TUBE, FItems.TUBE_JUNCTION, FItems.PROGRAMMED_JUNCTION, FItems.TUBE_STATION,

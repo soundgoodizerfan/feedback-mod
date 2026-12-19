@@ -762,6 +762,7 @@ public class FItems {
     public static final DeferredItem<BlockItem> GOSSAN_RUBBLE = ITEMS.registerSimpleBlockItem(FBlocks.GOSSAN_RUBBLE);
     public static final DeferredItem<BlockItem> TARNISHED_SOIL = ITEMS.registerSimpleBlockItem(FBlocks.TARNISHED_SOIL);
     public static final DeferredItem<BlockItem> LEAD_CHEST = ITEMS.registerSimpleBlockItem(FBlocks.LEAD_CHEST);
+    public static final DeferredItem<BlockItem> AMMO_CRATE = ITEMS.registerSimpleBlockItem(FBlocks.AMMO_CRATE);
 
     /** What tin, zinc and lead ore drop: ore as dug, before smelting (vanilla has raw_iron, raw_copper, raw_gold). */
     public static final DeferredItem<Item> RAW_TIN = ITEMS.registerSimpleItem("raw_tin");
