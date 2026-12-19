@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "feedback:molten_rose_gold",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_rose_gold_flowing",
+      "required": false
+    }
+  ]
+}

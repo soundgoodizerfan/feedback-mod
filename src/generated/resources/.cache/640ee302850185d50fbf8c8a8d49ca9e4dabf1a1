@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T17:18:50.501983965	Block States: feedback
+// 1.21.1	2026-12-19T11:28:21.120279303	Block States: feedback
 0a87f2bb026369e040cdeed32dd5071ea4e35b44 assets/feedback/blockstates/alnico_block.json
 079f8765beaae5b788f8b55f1c6d07a995a59341 assets/feedback/blockstates/alnico_machine_casing.json
 50ce162472eb5d1ced5989c7d098f6ea1a570ccf assets/feedback/blockstates/alnico_pipe.json
@@ -325,6 +325,8 @@ ed21e32d3b597a7a6ba79b60aa06fb46256799dd assets/feedback/blockstates/quartz_glas
 43d7aeb09248519e06bf2aa96ac02c0df1d151c8 assets/feedback/blockstates/rheniite_deepslate_ore.json
 37e838bfaf78161eedf2b078b2d8157ef17ad6da assets/feedback/blockstates/rheniite_loose_rock.json
 91a57d03e21a5acd17378360412a7dda0d80eeb9 assets/feedback/blockstates/rheniite_ore.json
+3b392f5eae51a590158e89cfb0c603d8ffcc50e5 assets/feedback/blockstates/rose_gold_machine_casing.json
+50ce162472eb5d1ced5989c7d098f6ea1a570ccf assets/feedback/blockstates/rose_gold_pipe.json
 c584f53391e416af1e454a0b12e3753c490ca7e8 assets/feedback/blockstates/ruby_deepslate_ore.json
 90989766900ff2ce9e112e17287e9fb5c80e19c5 assets/feedback/blockstates/ruby_loose_rock.json
 e9ad9765b9b30adf7bd0d90119a6029349bb88b5 assets/feedback/blockstates/ruby_ore.json
@@ -804,6 +806,7 @@ a25a6fdf9eae81c710624b79e3dd9f7d6181a9dd assets/feedback/models/block/resonarium
 6974550804162d82149d67ef91a5e8c1d95cf0ec assets/feedback/models/block/rheniite_deepslate_ore.json
 a7bc49b65068f3c835cd5ee5b0d3e704923b6ef3 assets/feedback/models/block/rheniite_loose_rock.json
 619016b0c98f02dffadab254f1d903c879d932f5 assets/feedback/models/block/rheniite_ore.json
+02c1785da72978e805b61bab0961032a31bbe481 assets/feedback/models/block/rose_gold_machine_casing.json
 eeb2b7fdd623f92b323c9c3b84696a306aa13b50 assets/feedback/models/block/ruby_deepslate_ore.json
 41c469807b9f8b416a624096624583d4b08f5c13 assets/feedback/models/block/ruby_loose_rock.json
 55da8edf27a5c9c02f3abacd24405597fe70fd0a assets/feedback/models/block/ruby_ore.json
@@ -1295,6 +1298,8 @@ cd40b2d96829a681bfe0d961696bd5059bd6baec assets/feedback/models/item/resonarium_
 931f003b3491e2d82bc2d846c4c85a363b4d24a7 assets/feedback/models/item/rheniite_deepslate_ore.json
 3cf78cad9e00e73c8d4f79dd9e572821ae9744ee assets/feedback/models/item/rheniite_loose_rock.json
 c8c060dc32fc041a66802fc87db2a3e1a7c80967 assets/feedback/models/item/rheniite_ore.json
+c634f5126839ff63d2ed3a559e57d026bf1e328e assets/feedback/models/item/rose_gold_machine_casing.json
+220c3a56bd41c563f0690f6c2070049e10f96e54 assets/feedback/models/item/rose_gold_pipe.json
 cad8e7f9c5dfd4645743758fd483f41217c1c5af assets/feedback/models/item/ruby_deepslate_ore.json
 4b5ca764ddb041a74d3739323614e6696abf662d assets/feedback/models/item/ruby_loose_rock.json
 9cf111c17a6bde0e95238cdd5aeb4a38cb3af19b assets/feedback/models/item/ruby_ore.json

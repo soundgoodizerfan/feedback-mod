@@ -121,6 +121,10 @@
     "feedback:platinum_machine_casing",
     "feedback:plutonium_machine_casing",
     "feedback:redstone_chromium_machine_casing",
+    {
+      "id": "feedback:rose_gold_machine_casing",
+      "required": false
+    },
     "feedback:shakudo_machine_casing",
     "feedback:silver_machine_casing",
     "feedback:sodium_machine_casing",

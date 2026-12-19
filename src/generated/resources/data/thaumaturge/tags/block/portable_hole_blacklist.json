@@ -339,6 +339,10 @@
     "feedback:robot_mast",
     "feedback:robot_reel",
     "feedback:rolling_mill",
+    {
+      "id": "feedback:rose_gold_pipe",
+      "required": false
+    },
     "feedback:rotary_bearing",
     "feedback:rotation_adapter",
     "feedback:rub_generator",

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mca"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mca:rose_gold_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "feedback:rose_gold_nugget"
+  }
+}

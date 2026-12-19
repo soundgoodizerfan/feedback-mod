@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T17:18:50.537328457	Loot Tables
+// 1.21.1	2026-12-19T11:28:21.16324542	Loot Tables
 3ec2d8235a145e9ecd4bc49404e31bff70407cfb data/feedback/loot_table/blocks/alnico_block.json
 c3147e5e6a14c6322e15c04660ca8dae1757d555 data/feedback/loot_table/blocks/alnico_machine_casing.json
 7ceaa2b8bfe1b647eb0a2c985f24c7b8138994b8 data/feedback/loot_table/blocks/alnico_pipe.json
@@ -325,6 +325,8 @@ e800989f951bf06e20aab1e154091d2fd2b81cee data/feedback/loot_table/blocks/resonar
 a18a10e712633892916a563f282ec900af9fc628 data/feedback/loot_table/blocks/rheniite_deepslate_ore.json
 9280aec3b3aaefbf58e02d071dac4413c83b55f4 data/feedback/loot_table/blocks/rheniite_loose_rock.json
 79047adaf796f41f15d24f8e75bc2439ed0a0b20 data/feedback/loot_table/blocks/rheniite_ore.json
+6e48259379207cf2f44ca6785653ec5178e7d8de data/feedback/loot_table/blocks/rose_gold_machine_casing.json
+55a66db2f8fdeb75d13ee32b158b6823937805f5 data/feedback/loot_table/blocks/rose_gold_pipe.json
 988924cb254aba0b094802b713358b543f27b16a data/feedback/loot_table/blocks/ruby_deepslate_ore.json
 07a64f8a0994a94696da3d67b416a56c62f436c5 data/feedback/loot_table/blocks/ruby_loose_rock.json
 e2476e906b29dd9cdd5a7d3e50ceee12ad2a1825 data/feedback/loot_table/blocks/ruby_ore.json

@@ -6274,6 +6274,34 @@
         "aspect": "thaumaturge:fabrico"
       }
     ],
+    "feedback:rose_gold_machine_casing": [
+      {
+        "amount": 64,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 24,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 46,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:rose_gold_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:rotary_bearing": [
       {
         "amount": 5,
@@ -10624,6 +10652,20 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "mca:rose_gold_ingot": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
       }
     ]
   }

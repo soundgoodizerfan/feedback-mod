@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T13:16:41.46881286	Tags for minecraft:fluid mod id feedback
+// 1.21.1	2026-12-19T11:28:21.170865596	Tags for minecraft:fluid mod id feedback
 5ae7af34ed7ee675d2dc65d80ea3c8397e250dfd data/c/tags/fluid/acetaldehyde.json
 efc8c00264003f2bb4343c8c4fd23537dfb533e9 data/c/tags/fluid/acetic_acid.json
 570e68693c83d3e22175bf66c07dfa94c4dc28a4 data/c/tags/fluid/acetone.json
@@ -153,6 +153,7 @@ b0f19ef759674248c0355428da9dcb7edfe0ee3b data/c/tags/fluid/molten_nichrome.json
 3ee45ac7d3a8755983fe9fb5dd0fe0088f0321a2 data/c/tags/fluid/molten_pure_iron.json
 1bf6ff0b51947aaa05dbb6cdb9cb10a8188998e4 data/c/tags/fluid/molten_quartz_glass.json
 369a137b4775e7f6d2f641d05d187d34ce5cbb5a data/c/tags/fluid/molten_redstone_chromium.json
+d6acd98c2eb837f473ce5e1f764c7c2ccbf440c2 data/c/tags/fluid/molten_rose_gold.json
 0bfb14ed59a9d45f73ef89311cb5e1d53da76c7a data/c/tags/fluid/molten_ruby.json
 853adbe505a1d3f2d61539455e0b4d915e088c48 data/c/tags/fluid/molten_shakudo.json
 0056e6d3b53c61d841c6e6a74ef26cb9d4c1de39 data/c/tags/fluid/molten_silica_glass.json
