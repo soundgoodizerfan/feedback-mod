@@ -72,7 +72,7 @@ The drill press makes a Gun Barrel by piercing a turned rod. A fresh barrel is a
 
 The **wall** is what's left between the bore and the outside: (outside − bore) ÷ 2.
 
-On the gun the barrel is a hollow tube: the bore is the hole and the outside sets the thickness of the metal wall, so both change how it looks. Its texture repeats along the length, and rings, fins and vents repeat along it too.
+On the gun the barrel is drawn at its length and outside measure, with a dark bore at the muzzle and a crown band round the end. Rings, fins and vents repeat along it.
 
 Drill until the wall is under **0.5 mm**, or grind it shorter than **5 cm**, and the barrel is **swarf**.
 
