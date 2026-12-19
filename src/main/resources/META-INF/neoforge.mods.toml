@@ -153,6 +153,14 @@ versionRange = "${better_combat_version_range}"
 ordering = "AFTER"
 side = "CLIENT"
 
+# Minecraft Comes Alive Reborn (optional). After it, so Feedback's building types (data/mca/building_types) replace its own where both name a file.
+[[dependencies.${mod_id}]]
+modId = "mca"
+type = "optional"
+versionRange = "[1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Mixins (mixin/): other mods' recipes accept what a vanilla item is converted into.
 [[mixins]]
 config = "feedback.mixins.json"

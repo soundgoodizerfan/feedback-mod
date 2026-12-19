@@ -79,7 +79,12 @@ public final class VillageEconomy {
     }
 
     private static int standing(AbstractVillager m, ServerPlayer p) {
-        return m instanceof Villager v ? v.getPlayerReputation(p) : 0;
+        return m instanceof Villager v ? VillageStanding.of(v, p) : 0;
+    }
+
+    /** A child, or a villager whose profession has no goods table (unemployed, a nitwit, another mod's guard): there is no counter to open. */
+    public static boolean noCounter(AbstractVillager m) {
+        return m instanceof Villager v && (v.isBaby() || GoodsTable.get().forProfession(profession(m)).isEmpty());
     }
 
     /** Opens the screen on {@code m} for {@code p} and sends the first view. */
@@ -283,7 +288,7 @@ public final class VillageEconomy {
         CommissionJudge.Result r = CommissionJudge.judge(order, figures, design, MaterialTable.get().materials());
         boolean guildOrder = Guilds.isGuildOrder(v, index);
         if (r.grade() == CommissionJudge.Grade.REJECTED || (guildOrder && r.grade().ordinal() < CommissionJudge.Grade.GOOD.ordinal())) {
-            v.getGossips().add(p.getUUID(), GossipType.MINOR_NEGATIVE, VillageTuning.GOSSIP_REJECTED);
+            VillageStanding.talk(v, p.getUUID(), GossipType.MINOR_NEGATIVE, VillageTuning.GOSSIP_REJECTED);
             v.playSound(SoundEvents.VILLAGER_NO, 1f, v.getVoicePitch());
             if (REJECTS.merge(p.getUUID() + ":" + v.getUUID(), 1, Integer::sum) >= 3)
                 io.github.soundgoodizerfan.feedback.core.Awards.give(p, "progress/joke/bad_review");
@@ -303,9 +308,9 @@ public final class VillageEconomy {
         if (guildOrder)
             Guilds.markDone(v, day);
         if (r.grade() == CommissionJudge.Grade.EXCEPTIONAL)
-            v.getGossips().add(p.getUUID(), GossipType.MAJOR_POSITIVE, VillageTuning.GOSSIP_EXCEPTIONAL);
+            VillageStanding.talk(v, p.getUUID(), GossipType.MAJOR_POSITIVE, VillageTuning.GOSSIP_EXCEPTIONAL);
         else if (r.grade() == CommissionJudge.Grade.GOOD)
-            v.getGossips().add(p.getUUID(), GossipType.MAJOR_POSITIVE, VillageTuning.GOSSIP_GOOD);
+            VillageStanding.talk(v, p.getUUID(), GossipType.MAJOR_POSITIVE, VillageTuning.GOSSIP_GOOD);
         earn(v, r.grade().xp(), day);
         v.playSound(SoundEvents.VILLAGER_YES, 1f, v.getVoicePitch());
         send(p, menu, view(p, v).withResult(r.grade().ordinal(), complaint(r), r.worstHigh(), paid));

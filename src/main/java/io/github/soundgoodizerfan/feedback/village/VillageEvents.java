@@ -6,8 +6,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -21,9 +19,9 @@ public final class VillageEvents {
         if (!(event.getTarget() instanceof AbstractVillager m) || event.getItemStack().getItem() instanceof SpawnEggItem
                 || !m.isAlive() || m.isSleeping())
             return;
-        // A child, an unemployed villager and a nitwit have nothing to deal in; vanilla's own reaction stands.
-        if (m instanceof Villager v && (v.isBaby() || v.getVillagerData().getProfession() == VillagerProfession.NONE
-                || v.getVillagerData().getProfession() == VillagerProfession.NITWIT))
+        // A child, an unemployed villager, a nitwit and any profession with no goods table (another mod's guard or outlaw) have nothing to deal in;
+        // vanilla's own reaction, or the mod that owns the villager, stands.
+        if (VillageEconomy.noCounter(m))
             return;
         event.setCanceled(true);
         if (m.isTrading() && m.getTradingPlayer() != event.getEntity()) { // someone else is at the counter

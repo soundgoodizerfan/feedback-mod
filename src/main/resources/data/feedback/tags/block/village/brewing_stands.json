@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:brewing_stand",
+    "feedback:brewing_stand"
+  ]
+}

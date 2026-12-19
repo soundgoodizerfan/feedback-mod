@@ -22,6 +22,44 @@ public final class VillageStanding {
     private VillageStanding() {
     }
 
+    /**
+     * Another mod's own regard for a player, per villager, when it keeps one (Minecraft Comes Alive's hearts). It counts at
+     * {@link VillageTuning#STANDING_PER_HEART} of a point of gossip, and a gossip written here is written there too, so the two read as one standing.
+     */
+    public interface Hearts {
+        /** The villager's hearts for the player: 0 when it keeps none. */
+        int read(Villager villager, UUID player);
+
+        /** Adds {@code delta} hearts (negative takes them). */
+        void add(Villager villager, UUID player, int delta);
+    }
+
+    private static final java.util.List<Hearts> HEARTS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    public static void addHearts(Hearts source) {
+        HEARTS.add(source);
+    }
+
+    /** The villager's standing toward the player: vanilla's gossip reputation plus its hearts at their rate. */
+    public static int of(Villager v, net.minecraft.world.entity.player.Player p) {
+        return v.getPlayerReputation(p) + hearts(v, p.getUUID());
+    }
+
+    private static int hearts(Villager v, UUID player) {
+        int sum = 0;
+        for (Hearts h : HEARTS)
+            sum += h.read(v, player);
+        return (int) (sum * VillageTuning.STANDING_PER_HEART);
+    }
+
+    /** Adds gossip of {@code type} and, for a villager that keeps hearts, the same word in hearts (same sign). */
+    public static void talk(Villager v, UUID player, GossipType type, int amount) {
+        v.getGossips().add(player, type, amount);
+        int sign = type == GossipType.MINOR_NEGATIVE || type == GossipType.MAJOR_NEGATIVE ? -1 : 1;
+        for (Hearts h : HEARTS)
+            h.add(v, player, sign * amount * VillageTuning.HEARTS_PER_GOSSIP);
+    }
+
     /** @param mean mean positive reputation across those sampled; @param tier 0 for none up to the number of {@link VillageTuning#STANDING_TIERS}; @param sampled villagers read */
     public record Reading(int mean, int tier, int sampled) {
     }
@@ -38,7 +76,7 @@ public final class VillageStanding {
         List<Villager> vs = villagers(level, centre, VillageTuning.STANDING_SAMPLE_MAX);
         long sum = 0;
         for (Villager v : vs)
-            sum += v.getGossips().getReputation(player, t -> t == GossipType.MAJOR_POSITIVE || t == GossipType.MINOR_POSITIVE);
+            sum += v.getGossips().getReputation(player, t -> t == GossipType.MAJOR_POSITIVE || t == GossipType.MINOR_POSITIVE) + hearts(v, player);
         int mean = vs.isEmpty() ? 0 : (int) (sum / vs.size());
         return new Reading(mean, tier(mean), vs.size());
     }

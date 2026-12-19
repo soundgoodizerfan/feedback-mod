@@ -113,7 +113,7 @@ final class ShowCommands {
         long day = VillageEconomy.today(m);
         Ledger ledger = m.getData(FVillage.LEDGER).on(day);
         FCommands.say(c, "villager.who", VillageEconomy.profession(m).toString(), VillageEconomy.level(m), VillageEconomy.villagerType(m),
-                m instanceof Villager v ? v.getPlayerReputation(player) : 0, day);
+                m instanceof Villager v ? io.github.soundgoodizerfan.feedback.village.VillageStanding.of(v, player) : 0, day);
         if (m instanceof Villager v) {
             List<Order> orders = Guilds.ordersOf(v, day);
             for (int i = 0; i < orders.size(); i++) {

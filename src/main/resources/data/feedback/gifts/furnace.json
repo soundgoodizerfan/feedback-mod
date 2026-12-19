@@ -1,0 +1,9 @@
+{
+  "items": {
+    "feedback:furnace": 10,
+    "feedback:improved_furnace": 15,
+    "feedback:blast_furnace": 10,
+    "feedback:improved_blast_furnace": 15,
+    "feedback:smoker": 10
+  }
+}

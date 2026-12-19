@@ -9,6 +9,14 @@
     "minecraft:stray",
     "minecraft:wither_skeleton",
     "minecraft:bogged",
-    "minecraft:zombified_piglin"
+    "minecraft:zombified_piglin",
+    {
+      "id": "mca:male_zombie_villager",
+      "required": false
+    },
+    {
+      "id": "mca:female_zombie_villager",
+      "required": false
+    }
   ]
 }
