@@ -532,7 +532,7 @@ public class CounterBlockEntity extends BlockEntity {
         if (keeper == null)
             return;
         if (walkInCount % VillageTuning.WALKIN_GOSSIP_EVERY == 0)
-            v.getGossips().add(keeper, GossipType.MINOR_POSITIVE, 1);
+            VillageStanding.talk(v, keeper, GossipType.MINOR_POSITIVE, 1);
         int over = s.each() - s.market();
         if (over > 0) {
             int hits = 0;
@@ -540,10 +540,10 @@ public class CounterBlockEntity extends BlockEntity {
                 if (level.random.nextFloat() < VillageTuning.GOUGE_REP_CHANCE)
                     hits++;
             if (hits > 0)
-                v.getGossips().add(keeper, GossipType.MINOR_NEGATIVE, hits);
+                VillageStanding.talk(v, keeper, GossipType.MINOR_NEGATIVE, hits);
         } else if (over < 0 && ++fairSales % VillageTuning.FAIR_REP_EVERY == 0) {
             // Under market: a small positive word, now and then.
-            v.getGossips().add(keeper, GossipType.MINOR_POSITIVE, 1);
+            VillageStanding.talk(v, keeper, GossipType.MINOR_POSITIVE, 1);
         }
     }
 

@@ -816,6 +816,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
 
         bankedXp = Math.min(VesselTuning.VESSEL_XP_BANK_MAX, bankedXp
                 + io.github.soundgoodizerfan.feedback.process.VanillaFallback.xpOf(process));
+        io.github.soundgoodizerfan.feedback.process.RowDone.fire(level, worldPosition, first, process);
         setTpu(slot, 0f);
         sync();
     }

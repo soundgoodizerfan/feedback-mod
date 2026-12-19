@@ -1,0 +1,12 @@
+{
+  "color": "ffcc66ff",
+  "visible": true,
+  "priority": 5,
+  "blocks": {
+    "minecraft:jukebox": 1,
+    "#feedback:village/note_blocks": 2,
+    "#mca:chests": 1
+  },
+  "iconU": 1,
+  "iconV": 1
+}

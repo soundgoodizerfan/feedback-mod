@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T17:18:50.54077619	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-19T11:28:21.176285572	Tags for minecraft:item mod id feedback
 803f163a6f8dd15ae63f694358034fec873ad9ed data/c/tags/item/bayonet_dies/bronze.json
 bc53525f995332ff20de75cd6b9e6fbe466e190a data/c/tags/item/bayonet_dies/cermet.json
 7c73b5fb58d2c671dcb934a0b62efa40f29a30ed data/c/tags/item/bayonet_dies/chromium.json
@@ -147,6 +147,7 @@ a0d11e1baef227a1dd7d3c370b220e7e606751f6 data/c/tags/item/birdshots/polyethylene
 2f4e5516a036199f4e5ed64065f01310d16381b1 data/c/tags/item/birdshots/rare_earth_magnet.json
 55ac325270c17d958c998c4ad1b0abe7ab35a30f data/c/tags/item/birdshots/redstone_chromium.json
 b945021f7b5dccd358579e775044723566c7168b data/c/tags/item/birdshots/rhenium.json
+61cfbacb52167dbf574ce43ad47d83cbd63c0f37 data/c/tags/item/birdshots/rose_gold.json
 dd6bbe17cc3ff0c84ec036dee9813cd633edfed9 data/c/tags/item/birdshots/runic_sap.json
 c3cfe655beff2f9bae4d3f20ad721975bd4e3416 data/c/tags/item/birdshots/shakudo.json
 6c12e3cea5bf30142de3a5101300c1259bf2c3ce data/c/tags/item/birdshots/silver.json
@@ -333,6 +334,7 @@ db32bdf6168887f7dd37a506dad1dc1711448ddd data/c/tags/item/bullets/plutonium.json
 e2ee3a1c138dde7d83340e5391ead8e1f293392b data/c/tags/item/bullets/pure_iron.json
 f6f914e79e8b5dbe1181e18bb419e0822c3d0ef6 data/c/tags/item/bullets/pvc.json
 f564b25419d20878849a8ff42aedf8198a511d8e data/c/tags/item/bullets/redstone_chromium.json
+635528efc380872dfdafc88276a14a3f46afa7cf data/c/tags/item/bullets/rose_gold.json
 6187a9d853b6597d664b60a9afd54422607d0bba data/c/tags/item/bullets/runic_sap.json
 588d3abb3fef0e1f9af1ea3f3e0758b9da723a32 data/c/tags/item/bullets/shakudo.json
 827a0fc5916aff18bdea3380081b13cec4cd8461 data/c/tags/item/bullets/silver.json
@@ -518,6 +520,7 @@ dcdc3a4a13e5df649b8fce7a7a8a7de3c957743f data/c/tags/item/cases/plutonium.json
 c64d69ad64e7f68ad41916bac7aaa4efc0a71c23 data/c/tags/item/cases/plutonium_fuel_rod.json
 97ac7ca056473eace332dc0dc144d1f4bd6ad62b data/c/tags/item/cases/pure_iron.json
 867bcecbe6fb4971ea7ad8bda6d5820c8ad00c4d data/c/tags/item/cases/redstone_chromium.json
+d5e726740fea09fad9b769a72c14184c9ae8b29c data/c/tags/item/cases/rose_gold.json
 dd2a00dee307981fafa0dd6273643466286360c8 data/c/tags/item/cases/shakudo.json
 c25efbe228548fc7963449743d7bec2607c78d0d data/c/tags/item/cases/silver.json
 50210b9846de231da945b663ed707a7a4c43de92 data/c/tags/item/cases/sodium.json
@@ -666,6 +669,7 @@ c55109a17d5726e3c89c4793ceaf624d3cdd7a50 data/c/tags/item/coil_springs/redstone_
 1aafd0c2a0c1e4a8e832d4440b0ef4f0c53b88bd data/c/tags/item/coil_springs/redstone_superconductor_fair.json
 d220a856d16a07f45173159ab6f4f5a5b5f2782e data/c/tags/item/coil_springs/redstone_superconductor_poor.json
 18fabea78c2737e5346d732bb62b154ef861c57d data/c/tags/item/coil_springs/rhenium.json
+d24cf7667f338e45cf675c5e1f167a647244dd49 data/c/tags/item/coil_springs/rose_gold.json
 c57fcfe3c66b5d230e52c2f39ca6c15e8dedf5be data/c/tags/item/coil_springs/shakudo.json
 04130304d7673d56128d645ffd52399cfb7c4c1f data/c/tags/item/coil_springs/silver.json
 3826867f3bdee597118e443a56acfdbb45a3355b data/c/tags/item/coil_springs/sodium.json
@@ -805,6 +809,7 @@ a978c887e1f7332e977fbc5f880c804f996e1b76 data/c/tags/item/coins/pewter.json
 148ca199e93c4510e82be581ea3ce564dd55fa62 data/c/tags/item/coins/plutonium_fuel_rod.json
 12da206e69a6cadfc623c58216b871a6d33a0025 data/c/tags/item/coins/pure_iron.json
 a66cca99766293cef1e4017b2d7932c21f263c19 data/c/tags/item/coins/redstone_chromium.json
+b524d265a1398d64758415763eca63c80c2d37bd data/c/tags/item/coins/rose_gold.json
 754b7044b08922719c29ca40240fdb3152f3c3b3 data/c/tags/item/coins/shakudo.json
 486242e2f9740134506f3abdb7187177bea32e9a data/c/tags/item/coins/silver.json
 288117b23edc858140606a81120295e5a7d84073 data/c/tags/item/coins/sodium.json
@@ -1134,6 +1139,7 @@ ed7e1904e89a5fcba4947bd746865c16adb19a1d data/c/tags/item/cut_machine_bolts/reds
 c89b52d3cdd3a35c237115985c84a608f70b5464 data/c/tags/item/cut_machine_bolts/redstone_superconductor_fair.json
 7ba5013964567deaf99b4849341fc936c0d493a6 data/c/tags/item/cut_machine_bolts/redstone_superconductor_poor.json
 242ce18b68997dff877dea190e31efb1f1f74832 data/c/tags/item/cut_machine_bolts/rhenium.json
+74b96e1397a29d19f61a227bb3ccb30906eaaadb data/c/tags/item/cut_machine_bolts/rose_gold.json
 f442cd10b2a162d1373bed036489968e5404228c data/c/tags/item/cut_machine_bolts/shakudo.json
 d8b8c5e35cb4703ede1dff11fba2a57bb5debfd7 data/c/tags/item/cut_machine_bolts/silver.json
 5bf5507cf32cc71f181ea1ccf8e383b741ca96fe data/c/tags/item/cut_machine_bolts/sodium.json
@@ -1285,6 +1291,7 @@ c1a8e483ac6be80018804b4e9acb0d4287a28e4a data/c/tags/item/cut_screws/plutonium_f
 7bd23fdb04cfcc6d2733a62c4f612a295bf1e8f2 data/c/tags/item/cut_screws/redstone_superconductor_fair.json
 b82796d13bccfb4e585a848584110ef75d1fcc12 data/c/tags/item/cut_screws/redstone_superconductor_poor.json
 b458345ff512c231782dad189e24389820ff3d54 data/c/tags/item/cut_screws/rhenium.json
+3d891731234f2c2914d55d259ee6001f20ae055a data/c/tags/item/cut_screws/rose_gold.json
 f0470be31ab24c4280feab39cb23e3954cde47a2 data/c/tags/item/cut_screws/shakudo.json
 15e3088893c3658dfa85c2e4558aa6273376c113 data/c/tags/item/cut_screws/silver.json
 4d02779866eda38b0472ce08da42fbe8843d44a6 data/c/tags/item/cut_screws/sodium.json
@@ -1436,6 +1443,7 @@ aadf2432b4b5bce90ac281161eb3cfb3c84f1201 data/c/tags/item/cut_thread_rods/redsto
 fee7ab1d272417197419f892e7e95579c9a67b18 data/c/tags/item/cut_thread_rods/redstone_superconductor_fair.json
 f5d9099abe8c70ca75606eb42b8808efd615b54e data/c/tags/item/cut_thread_rods/redstone_superconductor_poor.json
 cb971c67f4d678169022f2509749b1878a3158de data/c/tags/item/cut_thread_rods/rhenium.json
+0bd5add9a64c4d38be3252fd2ca0cea6cf286d94 data/c/tags/item/cut_thread_rods/rose_gold.json
 a57438c1b12f9f64e80a3f060a973c573a7264fd data/c/tags/item/cut_thread_rods/shakudo.json
 d3b0ad5b5ecc448518b9ae66fa2e3fe3a56766c6 data/c/tags/item/cut_thread_rods/silver.json
 1eb2f54769474768dfe0da7b20c71e65864c5b5b data/c/tags/item/cut_thread_rods/sodium.json
@@ -1639,6 +1647,7 @@ c65206449bf71e73994efdbc20a8a41c40c5dd49 data/c/tags/item/draw_plates/rare_earth
 76b6e767a650f8c3696930b1744f9c1e07e1c5a6 data/c/tags/item/draw_plates/redstone_superconductor_fair.json
 e90fa3c946607e121acf5ff5dfb0dd2e07f6f2d1 data/c/tags/item/draw_plates/redstone_superconductor_poor.json
 3fc467257dab8dd6167835330a22e271f93658d2 data/c/tags/item/draw_plates/rhenium.json
+6fb20f4886992340aa17d0deb975b1892237e68b data/c/tags/item/draw_plates/rose_gold.json
 c31ecdf92ce896b33f3e0cdedf1508ac66f15c99 data/c/tags/item/draw_plates/shakudo.json
 ea06ee57d94b78b4604c8acf27387949b4e4ea06 data/c/tags/item/draw_plates/silver.json
 424d980b94dbf8ed218a71e831bf75c1a6534174 data/c/tags/item/draw_plates/sodium.json
@@ -1772,6 +1781,7 @@ f177f39cdc3c3e24eda78924c510096aaf0914bd data/c/tags/item/drilled_plates/pale_st
 a5a18d7b3108be6d370c83e4882accf8ea565c94 data/c/tags/item/drilled_plates/plutonium.json
 6576c3f7e19a4be725aac932768bbd84531d42f6 data/c/tags/item/drilled_plates/pure_iron.json
 a783a20e29ec1ec011c0bd3c07757f6afb3716e4 data/c/tags/item/drilled_plates/redstone_chromium.json
+f944d3baa5337a356e0738c800e520c3648865f7 data/c/tags/item/drilled_plates/rose_gold.json
 fe78f66d2336e1a7ad010b92f57a7d1592c1311e data/c/tags/item/drilled_plates/shakudo.json
 557d67f5bbc1c3f43e539c6af4d10b8c6ebd47c1 data/c/tags/item/drilled_plates/silver.json
 7e8ce77bc1ea6bae96684a10277690df8ae122d4 data/c/tags/item/drilled_plates/sodium.json
@@ -2119,6 +2129,7 @@ ee5fe32e45a99880fadf32f7d66e7b77d419e35f data/c/tags/item/dusts/redstone_oxide.j
 3fa582b209ee11959117976372c4259ccb49b8ff data/c/tags/item/dusts/redstone_sulfide_salt.json
 75666bb7cf77f60ddf840666604542ff9eb97d3f data/c/tags/item/dusts/rheniite.json
 38901c588f0541ab76f58869cf2628f1412f13e2 data/c/tags/item/dusts/rhenium.json
+7190850f27291d7348f59d7f0efd831d8336cb80 data/c/tags/item/dusts/rose_gold.json
 ac4593170ebe8450a2cd4ca0149ab63bdd3a8d4d data/c/tags/item/dusts/ruby.json
 3fa72eef2fa96bac5287b3909775d470ac43d2a7 data/c/tags/item/dusts/rusty_soil.json
 d2f76c8781911ee9c3b6eb469969154a3a002209 data/c/tags/item/dusts/salt.json
@@ -2358,6 +2369,7 @@ aecb1eac1749c30274c5c2b07017dac4ad535b07 data/c/tags/item/fine_wires/pale_steel.
 5c3758170ed25318beaf93cd8840f458f1c0fe43 data/c/tags/item/fine_wires/pure_iron.json
 c9cb7a5075f757e3308c9879f80a479a29eee137 data/c/tags/item/fine_wires/redstone_chromium.json
 447503a94b88039d1e790fed74b68e09ddf39ae3 data/c/tags/item/fine_wires/redstone_filament.json
+57e4319e3cfbab3930b51356be3f9ef5c7f8237f data/c/tags/item/fine_wires/rose_gold.json
 85156277fbb93d667f94abbe4a085b9b7cf47a51 data/c/tags/item/fine_wires/shakudo.json
 8160a260aee6c303b7ab523a4ac655633bd2f630 data/c/tags/item/fine_wires/silver.json
 603bb78b178ec9837b0b24564b34f3d866233c0c data/c/tags/item/fine_wires/sodium.json
@@ -2522,6 +2534,7 @@ f3c74d2d3bce6b38318fb254e8e69a196357e669 data/c/tags/item/flat_nose_bullets/pure
 7d2dba8492ad59c60ef7b5e5c82ecafe5f9ed0b5 data/c/tags/item/flat_nose_bullets/rare_earth_magnet.json
 a971a0805c52c45df455e70b2fffdf3cca30b0ff data/c/tags/item/flat_nose_bullets/redstone_chromium.json
 1d94c328c486b59731a9bce3532f3133bd7d3bbc data/c/tags/item/flat_nose_bullets/rhenium.json
+d3df3bfd41ec276be96d311bcb3c948da8862279 data/c/tags/item/flat_nose_bullets/rose_gold.json
 31b162bfaeb64c9423fb1eff465b4d3934dca797 data/c/tags/item/flat_nose_bullets/runic_sap.json
 cc0a58efcd4284b5e6fd7b115be8250cc6726430 data/c/tags/item/flat_nose_bullets/shakudo.json
 620161b9d3dcd2fedf97ed942ba649a94443d647 data/c/tags/item/flat_nose_bullets/silver.json
@@ -2697,6 +2710,7 @@ d6e75699769b86a3c7547f7572555cb6f61c2fbf data/c/tags/item/flechettes/pvc.json
 4bdc3f272829ed5248576da9e5a2074e9cbb16fa data/c/tags/item/flechettes/rare_earth_magnet.json
 a4d0eacc3a97b5c22f50bf5a4599f18af19c0dfd data/c/tags/item/flechettes/redstone_chromium.json
 30136b4b172c19ebda7ca17115e13408ba17ba97 data/c/tags/item/flechettes/rhenium.json
+bfe5276cfdaf0df0851f7223919c6b92bd58d54f data/c/tags/item/flechettes/rose_gold.json
 c13a4b4b5f4378cc7f31187e29724ab55bcfae23 data/c/tags/item/flechettes/runic_sap.json
 7c6137497cac485cef957fe54d6305da9f7cac88 data/c/tags/item/flechettes/shakudo.json
 d996f81757cc495c71a004b284bc1aa43a6dab4b data/c/tags/item/flechettes/silver.json
@@ -2853,6 +2867,7 @@ a32dfcd2d63d12d466a7de2f35217640aa9b1233 data/c/tags/item/foils/palladium.json
 4fd13e41dbaab70b41878378d974fa4cdee94ac6 data/c/tags/item/foils/plutonium.json
 28ee607207606d0a08a570886e7ed4e1082257ba data/c/tags/item/foils/pure_iron.json
 02defa35c95d3a263555d835eea81da493072f8f data/c/tags/item/foils/redstone_chromium.json
+91bea6632b610dde8ead213497b5fc1b66ba21d8 data/c/tags/item/foils/rose_gold.json
 e924eca98d68115fc40e8f11d23e3c6d87b0b5f5 data/c/tags/item/foils/shakudo.json
 165daa56e5444cea3434001c32ffb5ecbdb6fd08 data/c/tags/item/foils/silver.json
 bd1b6d6b34684cfa0bf75db347250f33dc98ee84 data/c/tags/item/foils/sodium.json
@@ -3064,6 +3079,7 @@ eb469a22f553466b424e6f24460cf0a7364c35d7 data/c/tags/item/grips/polytetrafluoroe
 30def84fb36e4f507f62541b5b1e231cfef3f1c3 data/c/tags/item/grips/pure_iron.json
 bdb682d8ef20ea2f95d25caee0b8a11fb7b665e5 data/c/tags/item/grips/pvc.json
 d8aede25397c2419fd7bfd4202817b3fcbfd9ab6 data/c/tags/item/grips/redstone_chromium.json
+032c3232d576c46aba069864ffc14546659371be data/c/tags/item/grips/rose_gold.json
 49e6788a9458d168c54e0f846e70e520cf011a44 data/c/tags/item/grips/runewood.json
 d487afe89c6199e47c5b064870c465f8137d0ff8 data/c/tags/item/grips/runic_sap.json
 978d3dc92ccd732138b070faa13d5e4bfa6cda69 data/c/tags/item/grips/shakudo.json
@@ -3211,6 +3227,7 @@ a0562bc5b904d4209caf60232db7fe2e0e9ddd1e data/c/tags/item/ground_ingots/plutoniu
 a9186a9a71c771165bc97b63645142f116c5cb2b data/c/tags/item/ground_ingots/plutonium_fuel_rod.json
 ad2ee725260c3d05bd4ec0d90aea81cfdbd4bc39 data/c/tags/item/ground_ingots/pure_iron.json
 cf2061c0c6779b7b18d2959df1eae1a9e07aeb15 data/c/tags/item/ground_ingots/redstone_chromium.json
+20db7c75f7cf3ee3aa61521050420aa4917cfe31 data/c/tags/item/ground_ingots/rose_gold.json
 7e6a6aba475108281d30aebabfd1d84c1d40bc2c data/c/tags/item/ground_ingots/shakudo.json
 177f1746e9f9043f453962558e5c91ff02a42102 data/c/tags/item/ground_ingots/silver.json
 1724f235526eb360a618021f5e9b251c3c55c95d data/c/tags/item/ground_ingots/sodium.json
@@ -3396,6 +3413,7 @@ b6f86116366112cec4085ec495f9df92dde666e0 data/c/tags/item/hollow_point_bullets/p
 7e1913f4e77dc9873cffb1a8630422e4233c7fa6 data/c/tags/item/hollow_point_bullets/rare_earth_magnet.json
 712ba26776f65cfa99c0bf241934ffc407155676 data/c/tags/item/hollow_point_bullets/redstone_chromium.json
 e04fc30696d10709e064edf820f88226df80af66 data/c/tags/item/hollow_point_bullets/rhenium.json
+57d1c217e3515633c6bd8e6d5d7624eac7551de2 data/c/tags/item/hollow_point_bullets/rose_gold.json
 7f235d96628042e18a172a7a4406d967ecb8cff9 data/c/tags/item/hollow_point_bullets/runic_sap.json
 a7c4bd916e52ee7b0e7c7d9caa6700c350fb6dc8 data/c/tags/item/hollow_point_bullets/shakudo.json
 2c612482441675a661cd705364caddb8cade843f data/c/tags/item/hollow_point_bullets/silver.json
@@ -3540,6 +3558,7 @@ acd43e1c7594604dd486d27b79f0530a2daa4e71 data/c/tags/item/hoops/plutonium.json
 7575e617f2fca911059bf62d7a926a4b5b150b7f data/c/tags/item/hoops/plutonium_fuel_rod.json
 040db1a1911bf6e9fbbbd17c1e22243e0d3a1ff8 data/c/tags/item/hoops/pure_iron.json
 9ba280b6b02f0799902a48cbba60644aa3ad198f data/c/tags/item/hoops/redstone_chromium.json
+a3c1e38b201863503964938a6a2330713105b35b data/c/tags/item/hoops/rose_gold.json
 fabec12a187a64630e84853b1cd84f8c50bf316d data/c/tags/item/hoops/shakudo.json
 bd6100eff603ab8dc95bba2980db6db3b4cfd79f data/c/tags/item/hoops/silver.json
 5483f50c0da2b3a1ad0da96108dd130f4f524451 data/c/tags/item/hoops/sodium.json
@@ -3711,6 +3730,7 @@ c3e1d1969e93638cea4e56295ba6cd9c437bef39 data/c/tags/item/ingots/plywood.json
 d9a38e0990ce0d6c687dbb49d13abda6cfb7b8c8 data/c/tags/item/ingots/redstone_chromium.json
 02e6e895e2917750c66439c1b3c68661edb2b3eb data/c/tags/item/ingots/redstone_filament.json
 9ef5c43505afc1b50642abec7050ed3c908db099 data/c/tags/item/ingots/resonarium.json
+175403a6c41fb65b28458f177d55b1252ecee0ef data/c/tags/item/ingots/rose_gold.json
 d66bc1eeae703adbec7ff2d81eda6c09c5014bc8 data/c/tags/item/ingots/shakudo.json
 8656ea6f7fa5dc0c99335cc4d624d4872cbe9023 data/c/tags/item/ingots/silica_aerogel.json
 a18836b6e4e3b38fa3d32d7515ae44fd4ed73932 data/c/tags/item/ingots/silica_glass.json
@@ -3921,6 +3941,7 @@ cfa3c76e41496433ad5911f4c889d1d0a32ef8fd data/c/tags/item/large_shots/pvc.json
 157aed1b4372bca0b08b7ebe7def51847bb0e2fe data/c/tags/item/large_shots/rare_earth_magnet.json
 a75a11f06e038a4085366c2ef0d4415fba6faa10 data/c/tags/item/large_shots/redstone_chromium.json
 adeb1f12025bb24f71d1040bcf2d0a425417bc5a data/c/tags/item/large_shots/rhenium.json
+51f49421d2608d2f1b1ee9c226b4ca07056ff7a2 data/c/tags/item/large_shots/rose_gold.json
 df21c1a61434d64b5cdb3f0a095c7e0db14b0570 data/c/tags/item/large_shots/runic_sap.json
 e76bb3e95d69f541d472270290f9c67e0688fc3e data/c/tags/item/large_shots/shakudo.json
 1d4280b5798d94d896f0ad4cefb9ca08b66bd08d data/c/tags/item/large_shots/silver.json
@@ -4221,6 +4242,7 @@ e061c2005d08a2106f865ef86ebc0a63439058bc data/c/tags/item/machine_bolts/redstone
 a1e0515473e1d611a4fd0458e21356dcb25db75f data/c/tags/item/machine_bolts/redstone_superconductor_fair.json
 0320fa7358641f3946cbe339cc8711c4525eab1d data/c/tags/item/machine_bolts/redstone_superconductor_poor.json
 66bbd228d2e968e7b3af0c0bbe2eb76f2250c61a data/c/tags/item/machine_bolts/rhenium.json
+bee5c7ac47962ddadb32d0df0c98de55997daf62 data/c/tags/item/machine_bolts/rose_gold.json
 2cd2e80ccec57733e0a2453f96b12f57f706bdd0 data/c/tags/item/machine_bolts/shakudo.json
 255e85e9f5588bd9f6c6d71deb9d49cc7b548628 data/c/tags/item/machine_bolts/silver.json
 fe7b36fdbaf6f1e57c4e8196663340e697c76c43 data/c/tags/item/machine_bolts/sodium.json
@@ -4354,6 +4376,7 @@ a13839bc719d63829c55ee9716dad837acad4f54 data/c/tags/item/machine_casings/platin
 ec0433b1ca930dc5ccbd66b6031b704f1092d9d5 data/c/tags/item/machine_casings/plutonium.json
 2678034368344b10348ecedb9e1a7accc57300cf data/c/tags/item/machine_casings/pure_iron.json
 4025f60ab2602698d90d60df337cb97f979e645c data/c/tags/item/machine_casings/redstone_chromium.json
+f5a9908434c96d240a92b3cff933bc3d201fa09d data/c/tags/item/machine_casings/rose_gold.json
 5e3c6bf8d927d5f55ababbe87586302670316b7b data/c/tags/item/machine_casings/shakudo.json
 7d1775bcef5085a81ba814d1691995e193a39499 data/c/tags/item/machine_casings/silver.json
 3934bbc8e78b7e46e68a40c7705a7e8642fc4e53 data/c/tags/item/machine_casings/sodium.json
@@ -4492,6 +4515,7 @@ b70690654be68cfa2da7b9ce98d9cc3d8849a2f0 data/c/tags/item/nuggets/pewter.json
 762b670256a51889c2f3f21931cbb92f5b14feab data/c/tags/item/nuggets/plutonium.json
 3250e05fe0f47fac6e70c975351a37c17aaf2470 data/c/tags/item/nuggets/pure_iron.json
 e31234590b4dcd96fb8fdef9816cafe9b02b022e data/c/tags/item/nuggets/redstone_chromium.json
+d20657e3259f548ea4ba5a78b385f8b811be6e54 data/c/tags/item/nuggets/rose_gold.json
 1af0acc64aac7b349c1f91cd453ca2f9698e5852 data/c/tags/item/nuggets/shakudo.json
 efcbb73dc63519e6f22e74e0be054c36870adcac data/c/tags/item/nuggets/silicon.json
 77a9b6fc048440200d5491e90c20f393d9f8b1d9 data/c/tags/item/nuggets/silicon_crude.json
@@ -4702,6 +4726,7 @@ ddc180dcaadd62eff0e6fc1d16947fb0d02d2494 data/c/tags/item/pipes/polyester.json
 d5c5d7bd4eaf27e0f91489aab42e4317647cc6d2 data/c/tags/item/pipes/pure_iron.json
 5692a9cd5f515c73d719404c08b9998f60f07c16 data/c/tags/item/pipes/pvc.json
 12693fe300a6a9ad2861ab17debfa00d19ee8ac9 data/c/tags/item/pipes/redstone_chromium.json
+8fc02196eb285c580a56915c59b15829c3181498 data/c/tags/item/pipes/rose_gold.json
 fe755203f854d8233296d942aa6d139c63110322 data/c/tags/item/pipes/runic_sap.json
 f4084feffda0d2c576ec3d29d6b799fd47ea5035 data/c/tags/item/pipes/shakudo.json
 e21b8bc884a6b450538b3593bbd6c4fcd5cad543 data/c/tags/item/pipes/silver.json
@@ -4853,6 +4878,7 @@ d0cee2e7c8e35084fb23490c6c768849b024a791 data/c/tags/item/plates/palladium.json
 f9515bf9dcbc9df839e316eab0a5373978250734 data/c/tags/item/plates/quartz_glass.json
 0351fa23ebdba8e987313179507d6b8abbf5eda1 data/c/tags/item/plates/redstone_chromium.json
 29b212520fec512acbe234302c31627d3339cadc data/c/tags/item/plates/resonarium.json
+cb029dd319f1cd004f5ff43aa6c1dd8dfba8c4b0 data/c/tags/item/plates/rose_gold.json
 33448e114412f87803addf44dd45500b6e62e66f data/c/tags/item/plates/sculk.json
 7a1a9fe7f3798fefccaa6cbff680b6548c3c0164 data/c/tags/item/plates/sculk_shrieker.json
 76d90eac27f211237e92db23012813509597cec1 data/c/tags/item/plates/shakudo.json
@@ -5027,6 +5053,7 @@ b0feb265dcd1e3019f4410d79c2e7f8cf96203c0 data/c/tags/item/pointed_bullets/pvc.js
 4d9d49c4269f4608547c6bc68ae8f54020264542 data/c/tags/item/pointed_bullets/rare_earth_magnet.json
 c1d8d218785c7c1a3f047f6fe29aca581e056af1 data/c/tags/item/pointed_bullets/redstone_chromium.json
 e7434672c954b0caba2f65e834f1fe960bd9f111 data/c/tags/item/pointed_bullets/rhenium.json
+0e53a340b179349cd8a42099da989a3f4fcb79fb data/c/tags/item/pointed_bullets/rose_gold.json
 87eaf33da9a85f84d9c70ef39f0b9cead3af1a68 data/c/tags/item/pointed_bullets/runic_sap.json
 04f39b71c31971f778d0cfe20078ac9d8a8883ad data/c/tags/item/pointed_bullets/shakudo.json
 fb5bd045d4fbc71b34200b242a63bb1939df4014 data/c/tags/item/pointed_bullets/silver.json
@@ -5210,6 +5237,7 @@ ab7393822a3e937269dc34673a7269012bb6c9dd data/c/tags/item/rivets/redstone_chromi
 ab3bf5806b31b7e57bf51039ad7818e7aead2b41 data/c/tags/item/rivets/redstone_superconductor_fair.json
 22192ee26b6349fe19e55447058b8509617c2115 data/c/tags/item/rivets/redstone_superconductor_poor.json
 3a3e2413a4250cb541d7347d8e5d817681ade756 data/c/tags/item/rivets/rhenium.json
+61c45624023179fb444c35b97637795887e2385d data/c/tags/item/rivets/rose_gold.json
 e516db854e83ce2dbd6e5d987ec247d209058919 data/c/tags/item/rivets/shakudo.json
 3409128e830b66bba233ebb036f37199a41f5b33 data/c/tags/item/rivets/silver.json
 a3eb7f36c695b9ec502e29332cc5cff5ef701bf7 data/c/tags/item/rivets/sodium.json
@@ -5370,6 +5398,7 @@ b5dd55031f5a00e6ae6472ac6d8ace807c4d15bd data/c/tags/item/rods/pufferfish.json
 22bd288399a559e9929e366f058075fac82cc122 data/c/tags/item/rods/redstone_chromium.json
 c3178c945d7157e70ad27fbf4225de286e730afa data/c/tags/item/rods/redstone_filament.json
 662fc9f4c6e1d3a23c5b566948e4cc9f20ea681c data/c/tags/item/rods/resonarium.json
+755897766646f6d4344ffac0543f26a3b74d2d0e data/c/tags/item/rods/rose_gold.json
 3aca754123beb20aa1b50369f967d66ed6e1e611 data/c/tags/item/rods/salmon.json
 511885dffc458d1e98ae0f41c8e70d303380cfa3 data/c/tags/item/rods/shakudo.json
 dce1b46409b4658beb30fc55e4b0ff60f7a90930 data/c/tags/item/rods/silica_glass.json
@@ -5522,6 +5551,7 @@ c1b3afae95e7ce26c0cdac4b01d732c65a0fd44c data/c/tags/item/rolled_machine_bolts/r
 c600c189caba80dd431b12a996265a555d299280 data/c/tags/item/rolled_machine_bolts/redstone_superconductor_fair.json
 b3a1649268a589dec5f9e115c9c7766a45726fa7 data/c/tags/item/rolled_machine_bolts/redstone_superconductor_poor.json
 d76ceb7b219c25a74af029979439d452d8ace509 data/c/tags/item/rolled_machine_bolts/rhenium.json
+4bc25cec00da7f046388bbef03daab7b9056300d data/c/tags/item/rolled_machine_bolts/rose_gold.json
 dbeb8bacd2a3e5c18ba3472c227ab61f126b8f18 data/c/tags/item/rolled_machine_bolts/shakudo.json
 8e77f36fc73828c9b5f244fd5011049ee2a84964 data/c/tags/item/rolled_machine_bolts/silver.json
 9fa3d6c3cd556c73d3572352b4ba0cd81809d7e4 data/c/tags/item/rolled_machine_bolts/sodium.json
@@ -5673,6 +5703,7 @@ a1a300d0c1be966aee9ed952a7e5394e56e8c045 data/c/tags/item/rolled_screws/redstone
 e675fda019b09c04e45f3a16fcd45e4c8b8d0717 data/c/tags/item/rolled_screws/redstone_superconductor_fair.json
 6c60852c86bf058f3e792e2c33e98570f4760a03 data/c/tags/item/rolled_screws/redstone_superconductor_poor.json
 2a01027144a76a01405a22c91c4a74849b8a5572 data/c/tags/item/rolled_screws/rhenium.json
+3a4631a1454a648e90cda1c2a42a1c611a42752f data/c/tags/item/rolled_screws/rose_gold.json
 c5b40d9ce85be9f69e6224650171658d83967194 data/c/tags/item/rolled_screws/shakudo.json
 df061bd2060fdb57a1249a494d7594610f550ff7 data/c/tags/item/rolled_screws/silver.json
 8a4d48cb3515925a83e22b616b1876a0cc411569 data/c/tags/item/rolled_screws/sodium.json
@@ -5824,6 +5855,7 @@ e9e5d5f7ce75f8fce05ede5da3b4b7bc0b2310ed data/c/tags/item/rolled_thread_rods/rar
 0a5a201a47260a21ed014b53c15b9b11c4f0052f data/c/tags/item/rolled_thread_rods/redstone_superconductor_fair.json
 2dc00ef9e6813f471af4f491f4bb7f8dbdbdb7c3 data/c/tags/item/rolled_thread_rods/redstone_superconductor_poor.json
 ad59a4c639097a0873434a7027242231e05ff33b data/c/tags/item/rolled_thread_rods/rhenium.json
+672115df1a769863ea7213771b9af152a56e0482 data/c/tags/item/rolled_thread_rods/rose_gold.json
 d160de1f6ecdb68ee2ed9b90237501c03936c121 data/c/tags/item/rolled_thread_rods/shakudo.json
 dc56e02b9eeaf46757965bbaed49fc4ef957cedf data/c/tags/item/rolled_thread_rods/silver.json
 fc92a03cce6644e769d76a270e5edd2fc7513042 data/c/tags/item/rolled_thread_rods/sodium.json
@@ -5996,6 +6028,7 @@ b34a53c629a63caa1da1127ff7715e3ee892a511 data/c/tags/item/round_balls/polytetraf
 5b750671a847f472863c0bc9fbfd88a202502db4 data/c/tags/item/round_balls/rare_earth_magnet.json
 f7067c856e0b1fa0d580d853b0e9ba38642e215a data/c/tags/item/round_balls/redstone_chromium.json
 502b8c762d18ee33f4c22a18f603d61690ff37b8 data/c/tags/item/round_balls/rhenium.json
+15fd6ba192b08a86faccae3f52de570e8d837b4a data/c/tags/item/round_balls/rose_gold.json
 3a55f9ed16d324173722be77e2d2a721416fb517 data/c/tags/item/round_balls/runic_sap.json
 1246a93ebcd749f279bf7c26f1de9d19a17568a8 data/c/tags/item/round_balls/shakudo.json
 2bfecda1fe4d5208173ea9be795bef47b9c5ea7f data/c/tags/item/round_balls/silver.json
@@ -6132,6 +6165,7 @@ fa06f44b6b403c0e05e97bdd326598f55e64c2b1 data/c/tags/item/scraps/pewter.json
 99f750588e27b6b4315a12b406adfeba0f40b773 data/c/tags/item/scraps/plutonium.json
 d07633a617703aa501e1982a301125dd25297282 data/c/tags/item/scraps/pure_iron.json
 7e269e85e48dac94e439ba01ab6a53e84e72823f data/c/tags/item/scraps/redstone_chromium.json
+80b0340f322ccb43d1037b1be20f6f3475b190e0 data/c/tags/item/scraps/rose_gold.json
 f7e4572cb6d146d98f9e12c8f74f2d7859e5f689 data/c/tags/item/scraps/shakudo.json
 b4616ea0ef2bc5e74e357d0cd650af898ebb8094 data/c/tags/item/scraps/silver.json
 52ba039dfe0bbf6739504592877591efd5af1298 data/c/tags/item/scraps/sodium.json
@@ -6291,6 +6325,7 @@ ae4f8a2a7c448a7e2c06a7bdde979db8ad5c79c4 data/c/tags/item/screws/redstone_chromi
 68b0d4c18189d4245089549e98ddc10d7a756151 data/c/tags/item/screws/redstone_superconductor_fair.json
 578cd9c99981bc27fffd7ca5053626007fb1f059 data/c/tags/item/screws/redstone_superconductor_poor.json
 8719a7aa7fd0437c1a8f37a1ff1b262f06bcaa7e data/c/tags/item/screws/rhenium.json
+551c1a62821361cbfec719cda0043059a8f3b083 data/c/tags/item/screws/rose_gold.json
 ce2dc791486d7c0f8b7e72573fe17d11e7bdc2b1 data/c/tags/item/screws/shakudo.json
 9995afdc2e7ac40e9bbcacb1cc0db44ba8d96344 data/c/tags/item/screws/silver.json
 fd7639f7841a23fa865f67de9920fd6952bfdf6c data/c/tags/item/screws/sodium.json
@@ -6596,6 +6631,7 @@ ab56e49a227f7f73889985c7ca1e6b264ce16f85 data/c/tags/item/storage_blocks/rabbit_
 a37f02e7b99549c68fdbd83f349a9261507e559b data/c/tags/item/storage_blocks/redstone.json
 21b364db3121a048b29f16b7ee9f55af2b19eadb data/c/tags/item/storage_blocks/redstone_chromium.json
 8e261768e0205d0b58bade7f48c1a05acc64d010 data/c/tags/item/storage_blocks/resonarium.json
+379ab4ca97d5d6980138098977ade1e1e674cd28 data/c/tags/item/storage_blocks/rose_gold.json
 0e2b7f97cc82e2ce382f73d44a8cd20a684a7e7b data/c/tags/item/storage_blocks/rusty_soil.json
 e34bf27cb6021b758ad15465676d532f864e1346 data/c/tags/item/storage_blocks/salmon.json
 d1af6e571a13b6af302e34e6bc824da067f2459d data/c/tags/item/storage_blocks/sand.json
@@ -6820,6 +6856,7 @@ dec6dd92404676fdcedce26cff5c9872f4d105f8 data/c/tags/item/swage_blocks/redstone_
 16d5171719c07b12ba44f32b43d3b7c020f596f4 data/c/tags/item/swage_blocks/redstone_superconductor_fair.json
 e384ffbbf2046ff8cb7ad29b16ed9448cbbc49ab data/c/tags/item/swage_blocks/redstone_superconductor_poor.json
 b93cd0e9b643a0a1c9a019b61a7dbed44c236b0e data/c/tags/item/swage_blocks/rhenium.json
+f1a9dfa605cf862b38cbf38d8cd9f7bd86016e66 data/c/tags/item/swage_blocks/rose_gold.json
 40f99aeeefed532eb34e90154d6972dfdeb7bdce data/c/tags/item/swage_blocks/runewood.json
 eab68ad89b4fb7d35d3b32e2f7ccaca093b69225 data/c/tags/item/swage_blocks/shakudo.json
 55527000cdfa06c04aeecffbf5ecda2e4c4814a8 data/c/tags/item/swage_blocks/silver.json
@@ -6981,6 +7018,7 @@ bf87f1bbcad4fc8ddd89d2c5b4659ebf76d8a65e data/c/tags/item/swarfs/plutonium.json
 ec7244871224d1c2bb0fda85b9dac0cd9f632ebe data/c/tags/item/swarfs/plutonium_fuel_rod.json
 94b23d360578b279b56fe0dd6484486a977ec5b4 data/c/tags/item/swarfs/pure_iron.json
 d605ae351b6c20d13a7b98e3b0f5ba060f8b2fd6 data/c/tags/item/swarfs/redstone_chromium.json
+21ebc38e77b9cf5938f9712d6398c0183dcc1614 data/c/tags/item/swarfs/rose_gold.json
 54e634bed727df33d17f5641716d64ae1b3d14fa data/c/tags/item/swarfs/shakudo.json
 c449c192a82e965c654df70d0d7d47ca4412e544 data/c/tags/item/swarfs/silver.json
 2da7cf5cc72865a199a6e7f86bfcf01ecc6f0d0f data/c/tags/item/swarfs/sodium.json
@@ -7156,6 +7194,7 @@ ec137445db36228f7e7d98b753b0893982ae3489 data/c/tags/item/turned_rods/pewter.jso
 2e5e80fa759704429e448b7ac4a7b0d8da36108e data/c/tags/item/turned_rods/plutonium.json
 e67c6ddc99ccaf32a97c987067186883113a54a4 data/c/tags/item/turned_rods/pure_iron.json
 42bb8483e491c3f9eb9a2de12c91dbae201f0d5f data/c/tags/item/turned_rods/redstone_chromium.json
+ad4128141ebc7e2591a6c2c3c11aa2a60cc0f186 data/c/tags/item/turned_rods/rose_gold.json
 69fd34a6ad9c3c7fbbd097852f1ebf9fa7f5ee75 data/c/tags/item/turned_rods/shakudo.json
 a3ccca7098092665c2cab7a71995ae2d3068c24c data/c/tags/item/turned_rods/silver.json
 b848279789cdba488464e635249d2e1a94010add data/c/tags/item/turned_rods/sodium.json
@@ -7301,6 +7340,7 @@ bb0ab7c3a23ef6484eca1c5b22e2170fe69c4e03 data/c/tags/item/welding_rods/redstone_
 ad8fe8f92f37bc90d4ea622d6ffbcf7a24cfd712 data/c/tags/item/welding_rods/redstone_superconductor_fair.json
 852b93a3e8ca0ffed6e224e0db962eefb3729a12 data/c/tags/item/welding_rods/redstone_superconductor_poor.json
 3d427d094799744759401e5b364f5b5ddf737ed6 data/c/tags/item/welding_rods/rhenium.json
+0468b1f35903d53fd440a4c6dade1e2e3edaca52 data/c/tags/item/welding_rods/rose_gold.json
 ec5b17253c4371bc05e0ab36012a35d48f93c259 data/c/tags/item/welding_rods/shakudo.json
 e9f15a97be911d92081fc30c4dd64e73bbc667e8 data/c/tags/item/welding_rods/silver.json
 c3f712929f8346f30f03efc0b139d1dbae644900 data/c/tags/item/welding_rods/sodium.json
@@ -7436,6 +7476,7 @@ abf075d8e8e8a704612e1382354c774d95886aaa data/c/tags/item/wires/redstone_chromiu
 a01faa3cf81f0ebdc4ad58feef7915736d7fcd04 data/c/tags/item/wires/redstone_superconductor.json
 3653bc64f94bd57ca2b7f98a23eb0c36dd6642c7 data/c/tags/item/wires/redstone_superconductor_fair.json
 bb0af0fe6de079e840930b6c334b9e7be7997463 data/c/tags/item/wires/redstone_superconductor_poor.json
+04d4efe224aca2305bc365a4fa1d050271569908 data/c/tags/item/wires/rose_gold.json
 9f077a059b0bfd86f93f964e01729378ef695c9a data/c/tags/item/wires/shakudo.json
 79fd396630045a660fbda8c0543ccd8c92f1d42f data/c/tags/item/wires/silver.json
 8c94f02b4a9f3dfaa3e6142e91f2a14779bd650d data/c/tags/item/wires/sodium.json

@@ -44,6 +44,8 @@ final class HotGlow {
                 (Function<net.minecraft.world.entity.item.ItemEntity, Integer>) e -> light(e.getItem(), e), e -> false));
         for (EntityType<? extends LivingEntity> type : CARRIERS)
             registerCarrier(type);
+        for (EntityType<? extends LivingEntity> type : io.github.soundgoodizerfan.feedback.compat.mca.McaCompat.carriers())
+            registerCarrier(type);
     }
 
     @SuppressWarnings({"removal", "unchecked"})

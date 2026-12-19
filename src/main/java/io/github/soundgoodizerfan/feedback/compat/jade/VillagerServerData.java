@@ -21,7 +21,7 @@ public class VillagerServerData implements IServerDataProvider<EntityAccessor> {
     @Override
     public void appendServerData(CompoundTag data, EntityAccessor accessor) {
         if (accessor.getEntity() instanceof Villager v) {
-            data.putInt(STANDING, v.getPlayerReputation(accessor.getPlayer()));
+            data.putInt(STANDING, io.github.soundgoodizerfan.feedback.village.VillageStanding.of(v, accessor.getPlayer()));
             var guild = io.github.soundgoodizerfan.feedback.village.Guilds.of(v);
             if (guild != null) {
                 data.putString(GUILD_PROFESSION, guild.profession().getPath());

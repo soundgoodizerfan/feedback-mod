@@ -1,0 +1,70 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "mca" }
+  ],
+  "fastener": 1,
+  "color": "#ebae94",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 15,
+  "density": 15,
+  "thermal": {
+    "expansion": 1.48e-5,
+    "melting_point": 900,
+    "boiling_point": 2750,
+    "cooling_rate": 2.1,
+    "conductivity": 0.0224,
+    "anneal_temperature": 450,
+    "service_temperature": 250,
+    "specific_heat": 0.193,
+    "latent_heat_fusion": 99,
+    "latent_heat_vaporisation": 2420,
+    "oxidation_temperature": 400
+  },
+  "mechanical": {
+    "toughness": 100,
+    "ductility": 20,
+    "work_hardening": 1,
+    "elastic_modulus": 90, "loss_factor": 0.15, "yield_strength": 14,
+    "friction": 0.5,
+    "abrasiveness": 0.2
+  },
+  "molten": {
+    "viscosity": 5,
+    "density": 13.7,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "reflectivity": 0.75
+  },
+  "electrical": {
+    "drop": 0.357,
+    "electrode_potential": 1.2,
+    "conductivity": 0.14
+  },
+  "ampacity": 0.44,
+  "corrosion_resistance": 0.9,
+  "toxicity": 0.1,
+  "composition": {
+    "feedback:gold": 0.75,
+    "feedback:copper": 0.25
+  },
+  "forms": {
+    "ingot": "mca:rose_gold_ingot",
+    "dust": "mca:rose_gold_dust",
+    "block": "mca:rose_gold_block"
+  },
+  "exclude": [
+    "lump",
+    "ore",
+    "deepslate_ore"
+  ],
+  "attuning_elements": {
+    "ember": 25,
+    "loam": -50,
+    "fulgur": 25,
+    "anima": 50
+  }
+}

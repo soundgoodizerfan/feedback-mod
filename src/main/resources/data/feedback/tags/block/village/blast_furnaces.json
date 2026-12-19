@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:blast_furnace",
+    "feedback:blast_furnace",
+    "feedback:improved_blast_furnace"
+  ]
+}

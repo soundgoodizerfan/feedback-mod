@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "mca" }
+  ],
+  "parts": {
+    "feedback:gold": {
+      "min": 0.7,
+      "max": 0.8
+    },
+    "feedback:copper": {
+      "min": 0.2,
+      "max": 0.3
+    }
+  },
+  "result_fluid": {
+    "id": "feedback:molten_rose_gold",
+    "amount": 144
+  }
+}

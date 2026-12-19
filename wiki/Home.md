@@ -150,6 +150,8 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Malum:** [Overview](Mod_Malum.md) · [Soul Trigger](Soul_Trigger.md) · [Spirit Gauge](Spirit_Gauge.md)
 
+**Minecraft Comes Alive Reborn:** [Overview](Mod_MCA.md) · [Counter button](Mod_MCA.md#counter-button) · [One reputation](Mod_MCA.md#one-reputation)
+
 **Occultism:** [Overview](Mod_Occultism.md) · [Binding Brazier](Binding_Brazier.md) · [Bound Resonator Crystal](Bound_Resonator_Crystal.md) · [Demon Core](Demon_Core.md) · [Matrix Tally](Matrix_Tally.md)
 
 **Thaumaturge:** [Overview](Mod_Thaumaturge.md) · [Aspect Alloys](Aspect_Alloys.md) · [Aura Sensor](Aura_Sensor.md) · [Essentia Adapter](Essentia_Adapter.md) · [Essentia Vent](Essentia_Vent.md) · [Scrubbing Bed](Scrubbing_Bed.md) · [Taint Glaze](Taint_Glaze.md) · [Vis Coil](Vis_Coil.md) · [Vis Tap](Vis_Tap.md) · [Wand Caps and Rods](Wand_Caps_and_Rods.md)

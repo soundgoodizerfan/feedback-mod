@@ -22,6 +22,9 @@ public final class VillageTuning {
     public static final float[] CLASS_PAY = {0f, 0.4f, 0.7f, 1f, 1.4f};
     /** Villager experience for each class. */
     public static final int[] CLASS_XP = {0, 2, 4, 7, 12};
+    /** A heart another mod keeps for a villager counts this much of a point of gossip, and a point of gossip written here is this many hearts there. */
+    public static final float STANDING_PER_HEART = 0.5f;
+    public static final int HEARTS_PER_GOSSIP = 2;
     /** Gossip added for each class: major positive for Good and Exceptional, minor negative for Rejected. */
     public static final int GOSSIP_GOOD = 3, GOSSIP_EXCEPTIONAL = 8, GOSSIP_REJECTED = 2;
     /** Things a villager wants to buy on a day: least and most lines drawn from its pools. */

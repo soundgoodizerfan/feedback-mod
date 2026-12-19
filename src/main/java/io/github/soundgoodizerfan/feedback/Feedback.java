@@ -123,6 +123,10 @@ public class Feedback {
             }
         }
 
+        // Minecraft Comes Alive: by name and reflection only (compat/mca); its data is under data/mca and data/feedback.
+        if (net.neoforged.fml.ModList.get().isLoaded("mca"))
+            io.github.soundgoodizerfan.feedback.compat.mca.McaCompat.init();
+
         if (net.neoforged.fml.ModList.get().isLoaded("malum"))
             io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat.initCommon();
         // Malum's codex entries (client only; the one class that names Malum is compat/malum/MalumCompat).
@@ -306,6 +310,9 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.DockNamePayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.DockNamePayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.DockNamePayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.VillagerTradePayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.VillagerTradePayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.VillagerTradePayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.BenchNamePayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.BenchNamePayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.BenchNamePayload::handle)
