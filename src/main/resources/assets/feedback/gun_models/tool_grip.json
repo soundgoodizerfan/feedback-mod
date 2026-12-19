@@ -1,9 +1,9 @@
 {
   "__comment": "The grip a launcher or caster holds by, with a guard in front.",
   "elements": [
-    {"name": "grip|PANEL", "from": [-0.625, -4.25, 5.25], "to": [0.625, -2.5, 7.25]},
-    {"name": "guard post|METAL", "from": [-0.375, -2.75, 3.25], "to": [0.375, -2.5, 5.25]},
-    {"name": "guard front|METAL", "from": [-0.375, -2.75, 3.25], "to": [0.375, -2.5, 3.5]}
+    {"name": "grip|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.625, -4.25, 5.25], "to": [0.625, -2.5, 7.25]},
+    {"name": "guard post|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.375, -2.75, 3.25], "to": [0.375, -2.5, 5.25]},
+    {"name": "guard front|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.375, -2.75, 3.25], "to": [0.375, -2.5, 3.5]}
   ],
   "groups": [
     {"name": "stretch:+y:body@-2.5", "origin": [0, 0, 0], "children": [0]},

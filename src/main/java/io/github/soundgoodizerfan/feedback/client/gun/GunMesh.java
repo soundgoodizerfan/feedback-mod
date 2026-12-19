@@ -38,7 +38,7 @@ public final class GunMesh {
         FOREND_SIDE(28, 6, 3), BOLT_KNOB(29, 2, 2), SLEEVE_SIDE(30, 2, 3), SUPPRESSOR_SIDE(31, 6, 3),
         BRAKE_SIDE(32, 1, 1), FIN_SIDE(33, 1, 2), FIN_BOTTOM(34, 1, 1), DRUM_SIDE(35, 3, 3), DRUM_FACE(36, 3, 3),
         CYLINDER_SIDE(37, 2, 2), DIAL_FACE(38, 3, 3), SLIDE_SIDE(39, 8, 3), SLIDE_TOP(40, 4, 3), FRAME_SIDE(41, 6, 3),
-        JACKET_SIDE(42, 4, 1);
+        JACKET_SIDE(42, 4, 1), PLATE_SIDE(43, 2, 3), CAP_SIDE(44, 2, 3);
 
         final int index;
         final boolean tinted;

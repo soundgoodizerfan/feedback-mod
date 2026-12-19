@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of heat_governor_surge_shunt; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "box|PANEL", "from": [1.0625, 1.125, 1], "to": [1.5, 1.75, 0.875]}
+    {"name": "box|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [1.0625, 1.125, 1], "to": [1.5, 1.75, 0.875]}
   ],
   "groups": [
     {"name": "bind:x0:hw*1@1;bind:y0:yg*1@1;bind:z0:gs*1@1;bind:x1:hw*1@1;bind:y1:yg*1@1;bind:z1:_m0*1@0.875", "origin": [0, 0, 0], "children": [0]}

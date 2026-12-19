@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of beam_lens_beam_splitter; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "box|METAL", "from": [-1.25, -1.25, 0.65], "to": [1.25, 1.25, 0.95]}
+    {"name": "box|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-1.25, -1.25, 0.65], "to": [1.25, 1.25, 0.95]}
   ],
   "groups": [
     {"name": "bind:x0:rr*-1@1.5,t*1@0.25;bind:y0:rr*-1@1.5,t*1@0.25;bind:z0:end*1@1;bind:x1:rr*1@1.5,t*-1@0.25;bind:y1:rr*1@1.5,t*-1@0.25;bind:z1:end*1@1", "origin": [0, 0, 0], "children": [0]}

@@ -1,8 +1,8 @@
 {
   "__comment": "A hand stop: a ledge under the forend a hand rests against.",
   "elements": [
-    {"name": "stop|PANEL", "from": [-0.5, -0.25, -1], "to": [0.5, 0.25, 1]},
-    {"name": "ledge|PANEL", "from": [-0.625, -1.5, -1.25], "to": [0.625, 0, -0.5]}
+    {"name": "stop|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.5, -0.25, -1], "to": [0.5, 0.25, 1]},
+    {"name": "ledge|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.625, -1.5, -1.25], "to": [0.625, 0, -0.5]}
   ],
   "groups": [
     {"name": "fixed", "origin": [0, 0, 0], "children": [0, 1]}

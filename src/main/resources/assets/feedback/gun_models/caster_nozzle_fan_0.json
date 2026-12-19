@@ -1,8 +1,8 @@
 {
   "__comment": "Converted from the spec geometry of caster_nozzle_fan; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "rod|METAL|rod", "from": [-0.75, -0.75, -14.75], "to": [0.75, 0.75, -14]},
-    {"name": "box|METAL", "from": [-2.25, -0.375, -17], "to": [2.25, 0.375, -14.75]}
+    {"name": "rod|METAL|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-0.75, -0.75, -14.75], "to": [0.75, 0.75, -14]},
+    {"name": "box|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-2.25, -0.375, -17], "to": [2.25, 0.375, -14.75]}
   ],
   "groups": [
     {"name": "bind:y0:py*1@0;bind:z0:zn*1@-14;bind:y1:py*1@0;bind:z1:zn*1@-14", "origin": [0, 0, 0], "children": [0]},

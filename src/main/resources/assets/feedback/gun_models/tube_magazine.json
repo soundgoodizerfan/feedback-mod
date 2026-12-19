@@ -1,7 +1,7 @@
 {
   "__comment": "Tube magazine under the barrel: a tube of the given length and a knurled cap at its front (origin: breech end, on the tube's axis).",
   "elements": [
-    {"name": "tube|METAL", "from": [-0.375, -0.375, -8], "to": [0.375, 0.375, 0]},
+    {"name": "tube|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.375, -0.375, -8], "to": [0.375, 0.375, 0]},
     {"name": "cap|KNURL", "from": [-0.5, -0.5, -8.25], "to": [0.5, 0.5, -8]}
   ],
   "groups": [

@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of caster_nozzle_jet; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "rod|METAL|rod", "from": [-0.875, -0.875, -17], "to": [0.875, 0.875, -14]}
+    {"name": "rod|METAL|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-0.875, -0.875, -17], "to": [0.875, 0.875, -14]}
   ],
   "groups": [
     {"name": "bind:x0:outR*-1@0.75;bind:y0:outR*-1@0.75,py*1@0;bind:z0:zTip*1@-17;bind:x1:outR*1@0.75;bind:y1:outR*1@0.75,py*1@0;bind:z1:zn*1@-14", "origin": [0, 0, 0], "children": [0]}

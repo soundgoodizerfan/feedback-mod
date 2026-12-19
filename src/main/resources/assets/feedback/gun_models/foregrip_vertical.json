@@ -1,7 +1,7 @@
 {
   "__comment": "A vertical foregrip hung from the forend (origin: its top centre, at the hanging line y and z); a rubber pad at the foot.",
   "elements": [
-    {"name": "grip|PANEL", "from": [-0.5, -3, -0.5], "to": [0.5, 0.25, 0.5]},
+    {"name": "grip|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.5, -3, -0.5], "to": [0.5, 0.25, 0.5]},
     {"name": "pad|RUBBER", "from": [-0.625, -3, -0.625], "to": [0.625, -2.5, 0.625]}
   ],
   "groups": [

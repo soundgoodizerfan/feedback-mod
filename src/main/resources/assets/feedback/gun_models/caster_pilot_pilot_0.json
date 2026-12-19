@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of caster_pilot_pilot; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "rod|METAL|rod", "from": [0.625, -0.25, -17.25], "to": [1.125, 0.25, -13.5]},
+    {"name": "rod|METAL|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [0.625, -0.25, -17.25], "to": [1.125, 0.25, -13.5]},
     {"name": "rod|RIBBED|rod", "from": [0.5, -0.375, -17.25], "to": [1.25, 0.375, -16.75]}
   ],
   "groups": [

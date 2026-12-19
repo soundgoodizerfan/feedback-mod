@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of caster_receiver_backpack_frame; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "box|PANEL", "from": [-1.75, -1.25, 9], "to": [1.75, 3.25, 9.5]},
+    {"name": "box|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-1.75, -1.25, 9], "to": [1.75, 3.25, 9.5]},
     {"name": "box|KNURL", "from": [-1.75, 2.5, 9.5], "to": [-1.5, 3.25, 15.5]},
     {"name": "box|KNURL", "from": [1.5, 2.5, 9.5], "to": [1.75, 3.25, 15.5]}
   ],

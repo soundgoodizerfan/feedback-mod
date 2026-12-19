@@ -1,13 +1,13 @@
 {
   "__comment": "Converted from the spec geometry of launcher_seat_reservoir_seat; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "rod|BRUSHED|rod", "from": [-1.75, -0.75, 0.5], "to": [1.75, 2.75, 7.5]},
+    {"name": "rod|BRUSHED|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-1.75, -0.75, 0.5], "to": [1.75, 2.75, 7.5]},
     {"name": "rod|KNURL|rod", "from": [-1.25, -0.25, 7.5], "to": [1.25, 2.25, 8]},
     {"name": "ring|RIBBED|rod", "from": [-1.875, -0.875, 2.25], "to": [1.875, 2.875, 2.75]},
     {"name": "ring|RIBBED|rod", "from": [-1.875, -0.875, 5.25], "to": [1.875, 2.875, 5.75]},
     {"name": "box|LAMP", "from": [1.75, 0.5, 3.25], "to": [2.25, 1.5, 4.25]},
     {"name": "rod|KNURL|rod", "from": [-0.375, 2.375, 5.5], "to": [0.375, 3.125, 6.25]},
-    {"name": "box|METAL", "from": [-0.25, 2.75, 5.25], "to": [0.25, 3.25, 6.5]}
+    {"name": "box|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.25, 2.75, 5.25], "to": [0.25, 3.25, 6.5]}
   ],
   "groups": [
     {"name": "bind:y0:y*1@1;bind:y1:y*1@1", "origin": [0, 0, 0], "children": [0]},

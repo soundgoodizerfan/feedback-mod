@@ -1,7 +1,7 @@
 {
   "__comment": "A fixed feed box under the receiver (origin: its front edge, y = receiver bottom).",
   "elements": [
-    {"name": "box|PANEL", "from": [-0.625, -2.5, 0], "to": [0.625, 0, 2.25]}
+    {"name": "box|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.625, -2.5, 0], "to": [0.625, 0, 2.25]}
   ],
   "groups": [
     {"name": "stretch:+z:length@2.25", "origin": [0, 0, 0], "children": [0]}
