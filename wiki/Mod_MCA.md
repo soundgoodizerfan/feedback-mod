@@ -40,6 +40,18 @@ MCA's interaction screen shows a **Counter** button beside Trade, with a counter
 
 MCA guards, archers, outlaws and mercenaries have no goods and no Feedback counter; MCA handles them.
 
+## Guns for guards and archers
+
+MCA guards and archers fire Feedback [guns](Guns.md).
+
+**Arming.** Right-click (not sneaking) a guard or archer while holding a gun or loose [cartridges](Ammunition.md) to hand them over. They go into its MCA inventory, and the best gun is held in hand. It receives no free rounds. [Magazines](Magazine.md) are not accepted; loose cartridges are, matched to the gun's bore. The action bar says when it takes a gun or rounds.
+
+**Firing.** The guard faces its target, aims high to allow for drop, winds up, fires, and loads a round between shots. Automatic-action guns fire short bursts and other actions fire single shots, as for [armed skeletons](Guns.md#armed-skeletons). It rests a hot barrel until it cools and does not fire a gun with a round lodged in the bore. It holds fire while a player, villager, iron golem or tamed pet stands in the line. When a target is within 2.5 blocks it bashes with the gun.
+
+**Restocking.** Out of rounds, a guard walks to an [Ammunition Crate](Ammunition_Crate.md) inside its village, or else to a chest or barrel inside an MCA armory building, and takes up to 24 matching rounds. No other container is touched. When it finds none, it falls back to MCA's bow, crossbow or melee.
+
+**Keeping the gun.** A guard keeps its gun through MCA's dress and duty changes. On death the gun always drops, loaded.
+
 ## Rank tasks
 
 MCA's rank screen lists three Feedback tasks. None is required for a rank.

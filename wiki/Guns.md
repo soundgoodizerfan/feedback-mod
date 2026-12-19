@@ -283,6 +283,8 @@ A [Cleaning Rod](Cleaning_Rod.md) pushes the lodged round out. A light load in a
 
 A few skeletons (and wither skeletons, a little more often) spawn holding an early gun. The gun is as hot as the dimension it is carried in: in the Nether it starts hot, heats as it fires, and can cook off or burst sooner. It may hurt the skeleton holding it.
 
+A skeleton aims, winds up and misses as it always has. A gun with an automatic action fires a short burst of up to 5 rounds, shortened so that feed jams stay rare; every other action fires single shots. It rests a hot barrel until it cools, and does not fire a gun with a round lodged in the bore.
+
 ## See also
 
 - [Combat](Combat.md) · [Skills](Skills.md#brute)

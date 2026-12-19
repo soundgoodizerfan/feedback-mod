@@ -120,7 +120,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Food and farming:** [Crops](Crops.md) · [Food](Food.md) · [Fertilizer](Fertilizer.md) · [Threshing Machine](Threshing_Machine.md) · [Creeper Pen](Creeper_Pen.md) · [Prep Table](Prep_Table.md) · [Dough](Dough.md) · [Churn](Churn.md) · [Skillet](Skillet.md) · [Stockpot](Stockpot.md) · [Lidded Pot](Lidded_Pot.md) · [Drying Rack](Drying_Rack.md) · [Ice Box](Ice_Box.md) · [Cold Room](Cold_Room.md) · [Refrigeration Unit](Refrigeration_Unit.md)
 
-**Guns:** [Guns](Guns.md) · [Gun Parts](Gun_Parts.md) · [Launcher](Launcher.md) · [Fluid Caster](Fluid_Caster.md) · [Gun Mount](Gun_Mount.md) · [Electric Gun](Electric_Gun.md) · [Ammunition](Ammunition.md) · [Reloading Press](Reloading_Press.md) · [Magazine](Magazine.md) · [Cleaning Rod](Cleaning_Rod.md)
+**Guns:** [Guns](Guns.md) · [Gun Parts](Gun_Parts.md) · [Launcher](Launcher.md) · [Fluid Caster](Fluid_Caster.md) · [Gun Mount](Gun_Mount.md) · [Electric Gun](Electric_Gun.md) · [Ammunition](Ammunition.md) · [Ammunition Crate](Ammunition_Crate.md) · [Reloading Press](Reloading_Press.md) · [Magazine](Magazine.md) · [Cleaning Rod](Cleaning_Rod.md)
 
 **Tools and armor / Benches and design:** [Smithing Table](Smithing_Table.md) · [Anvil](Anvil.md) · [Swage Block](Swage_Block.md) · [Draw Plate](Draw_Plate.md) · [Shaping Dies](Shaping_Dies.md) · [Woodworking Table](Woodworking_Table.md) · [Stonecutter](Stonecutter.md) · [Creative Tool Table](Creative_Tool_Table.md) · [Engineering Table](Engineering_Table.md) · [Blueprint Table](Blueprint_Table.md) · [Blueprint Figures](Blueprint_Figures.md) · [Research Table](Research_Table.md) · [Treatise](Treatise.md) · [Unified Theory](Unified_Theory.md) · [Recipe Data Stick](Data_Stick.md)
 
@@ -150,7 +150,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Malum:** [Overview](Mod_Malum.md) · [Soul Trigger](Soul_Trigger.md) · [Spirit Gauge](Spirit_Gauge.md)
 
-**Minecraft Comes Alive Reborn:** [Overview](Mod_MCA.md) · [Counter button](Mod_MCA.md#counter-button) · [One reputation](Mod_MCA.md#one-reputation)
+**Minecraft Comes Alive Reborn:** [Overview](Mod_MCA.md) · [Counter button](Mod_MCA.md#counter-button) · [One reputation](Mod_MCA.md#one-reputation) · [Guns for guards and archers](Mod_MCA.md#guns-for-guards-and-archers)
 
 **Occultism:** [Overview](Mod_Occultism.md) · [Binding Brazier](Binding_Brazier.md) · [Bound Resonator Crystal](Bound_Resonator_Crystal.md) · [Demon Core](Demon_Core.md) · [Matrix Tally](Matrix_Tally.md)
 
