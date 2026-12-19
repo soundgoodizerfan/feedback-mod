@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "minecraft:block/barrel_top",
-    "side": "minecraft:block/barrel_side"
+    "end": "feedback:block/ammo_crate_top",
+    "side": "feedback:block/ammo_crate_side"
   }
 }
