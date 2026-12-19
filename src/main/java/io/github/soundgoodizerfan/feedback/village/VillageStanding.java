@@ -40,12 +40,13 @@ public final class VillageStanding {
         HEARTS.add(source);
     }
 
-    /** The villager's standing toward the player: vanilla's gossip reputation plus its hearts at their rate. */
+    /** The villager's standing toward the player: vanilla's reputation, which {@code VillagerReputationMixin} lifts by the hearts at their rate. */
     public static int of(Villager v, net.minecraft.world.entity.player.Player p) {
-        return v.getPlayerReputation(p) + hearts(v, p.getUUID());
+        return v.getPlayerReputation(p);
     }
 
-    private static int hearts(Villager v, UUID player) {
+    /** The standing the villager's hearts for the player add (0 with no hearts source). */
+    public static int hearts(Villager v, UUID player) {
         int sum = 0;
         for (Hearts h : HEARTS)
             sum += h.read(v, player);

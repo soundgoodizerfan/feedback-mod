@@ -31,9 +31,7 @@ final class McaBabies implements RowDone {
         if (!(level instanceof ServerLevel server) || !BuiltInRegistries.ITEM.getKey(first.getItem()).getNamespace().equals(McaCompat.MOD_ID))
             return;
         String path = BuiltInRegistries.ITEM.getKey(first.getItem()).getPath();
-        // The smelting recipes (baby to cooked beef) fire it; the smoking ones (baby to charcoal) never did.
-        if (!row.result().is(net.minecraft.world.item.Items.COOKED_BEEF))
-            return;
+        // MCA counted only the two male smelting recipes (a girl never fired it).
         boolean sirben = path.equals("sirben_baby_boy");
         if (!sirben && !path.equals("baby_boy"))
             return;

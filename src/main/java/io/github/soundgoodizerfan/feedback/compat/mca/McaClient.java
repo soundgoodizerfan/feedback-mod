@@ -28,6 +28,7 @@ final class McaClient {
 
     private static final String SCREEN = "net.conczin.mca.client.gui.InteractScreen";
     private static final int GAP = 4;
+    private static final net.minecraft.resources.ResourceLocation ICON = Feedback.id("textures/gui/mca_counter.png");
 
     private static Button button;
     private static Field villagerField;
@@ -75,7 +76,13 @@ final class McaClient {
                 if (e != null)
                     PacketDistributor.sendToServer(new VillagerTradePayload(e.getId()));
             }).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.feedback.mca.counter.tooltip")))
-                    .size(trade.getWidth(), trade.getHeight()).build();
+                    .size(trade.getWidth(), trade.getHeight()).build(b -> new Button(b) {
+                        @Override
+                        public void renderString(net.minecraft.client.gui.GuiGraphics g, net.minecraft.client.gui.Font font, int color) {
+                            g.blit(ICON, getX() + 3, getY() + (getHeight() - 16) / 2, 0, 0, 16, 16, 16, 16);
+                            renderScrollingString(g, font, getMessage(), getX() + 21, getY(), getX() + getWidth() - 2, getY() + getHeight(), color);
+                        }
+                    });
         button.setPosition(trade.getX() - trade.getWidth() - GAP, trade.getY());
         return button;
     }

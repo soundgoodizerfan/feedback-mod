@@ -27,6 +27,7 @@
     "goety.CrusherServantFireMixin",
     "goety.CauldronFireMixin",
     "mca.ShiftTradeMixin",
+    "mca.VillagerReputationMixin",
     "mca.ChoppingToolMixin",
     "mca.HarvestingToolMixin",
     "mca.HuntingToolMixin",
