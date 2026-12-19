@@ -2,6 +2,11 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-19
+
+- Minecraft Comes Alive Reborn: its rose gold is a material, its recipes run in Feedback's vessels, and its buildings recognize Feedback's blocks (see Minecraft Comes Alive Reborn Compatibility and Integration).
+- MCA hearts and Feedback standing are one reputation, and MCA's interaction screen has a Counter button that opens the Feedback counter (see the same page).
+
 ## 2026-12-18
 
 - Chemistry: salts are a metal plus an anion, with generated salt and oxide dusts and a Solution fluid that carries its ions. Reactors and heated vessels mix solutions by the rules (acid and base, precipitates, gases, boiling). Leaching, decomposition, roasting, reduction, displacement, electrolysis of any salt, esters, soap, glass and slag, flame tests and organic chains all follow them (see Chemistry, Reactor and Electrolyser).
