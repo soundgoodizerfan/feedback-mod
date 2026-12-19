@@ -1,0 +1,14 @@
+{
+  "name": "Siphon Focus",
+  "icon": "feedback:siphon_focus",
+  "category": "goety:focuses/abyss",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/siphon_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:siphon_focus": 0
+  }
+}

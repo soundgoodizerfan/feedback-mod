@@ -1,0 +1,14 @@
+{
+  "name": "Dynamo Focus",
+  "icon": "feedback:dynamo_focus",
+  "category": "goety:focuses/storm",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/dynamo_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:dynamo_focus": 0
+  }
+}

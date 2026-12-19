@@ -1,0 +1,14 @@
+{
+  "name": "Dosimeter Focus",
+  "icon": "feedback:dosimeter_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/dosimeter_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:dosimeter_focus": 0
+  }
+}

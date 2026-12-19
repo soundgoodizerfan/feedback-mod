@@ -1,0 +1,14 @@
+{
+  "name": "Avaricious Eye Focus",
+  "icon": "feedback:avaricious_eye_focus",
+  "category": "goety:focuses/geomancy",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/avaricious_eye_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:avaricious_eye_focus": 0
+  }
+}

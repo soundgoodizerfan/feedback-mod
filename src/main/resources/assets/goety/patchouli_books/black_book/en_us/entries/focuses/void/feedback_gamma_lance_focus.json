@@ -1,0 +1,18 @@
+{
+  "name": "Gamma Lance Focus",
+  "icon": "feedback:gamma_lance_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Uraninite burns without flame, and the Void listens to it. Bound into foci it makes a school of its own that your void robes and crown will recognise."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/gamma_lance_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:gamma_lance_focus": 1
+  }
+}

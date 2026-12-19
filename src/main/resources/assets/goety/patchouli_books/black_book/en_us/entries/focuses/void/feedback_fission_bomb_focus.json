@@ -1,0 +1,14 @@
+{
+  "name": "Fission Bomb Focus",
+  "icon": "feedback:fission_bomb_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/fission_bomb_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:fission_bomb_focus": 0
+  }
+}

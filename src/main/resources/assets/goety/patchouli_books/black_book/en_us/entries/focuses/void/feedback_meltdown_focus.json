@@ -1,0 +1,14 @@
+{
+  "name": "Meltdown Focus",
+  "icon": "feedback:meltdown_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/meltdown_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:meltdown_focus": 0
+  }
+}

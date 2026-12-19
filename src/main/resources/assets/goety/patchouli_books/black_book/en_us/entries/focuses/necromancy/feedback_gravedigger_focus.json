@@ -1,0 +1,14 @@
+{
+  "name": "Gravedigger Focus",
+  "icon": "feedback:gravedigger_focus",
+  "category": "goety:focuses/necromancy",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/gravedigger_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:gravedigger_focus": 0
+  }
+}

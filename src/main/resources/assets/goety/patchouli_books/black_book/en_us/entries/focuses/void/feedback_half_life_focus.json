@@ -1,0 +1,14 @@
+{
+  "name": "Half Life Focus",
+  "icon": "feedback:half_life_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/half_life_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:half_life_focus": 0
+  }
+}

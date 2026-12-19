@@ -1,0 +1,14 @@
+{
+  "name": "Quench Focus",
+  "icon": "feedback:quench_focus",
+  "category": "goety:focuses/frost",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/quench_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:quench_focus": 0
+  }
+}

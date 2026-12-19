@@ -1,0 +1,14 @@
+{
+  "name": "Fang Hammer Focus",
+  "icon": "feedback:fang_hammer_focus",
+  "category": "goety:focuses",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/fang_hammer_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:fang_hammer_focus": 0
+  }
+}

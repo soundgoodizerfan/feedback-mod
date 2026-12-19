@@ -1,0 +1,14 @@
+{
+  "name": "Hellforge Focus",
+  "icon": "feedback:hellforge_focus",
+  "category": "goety:focuses/nether",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/hellforge_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:hellforge_focus": 0
+  }
+}

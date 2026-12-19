@@ -1,0 +1,14 @@
+{
+  "name": "Fallout Cloud Focus",
+  "icon": "feedback:fallout_cloud_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/fallout_cloud_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:fallout_cloud_focus": 0
+  }
+}

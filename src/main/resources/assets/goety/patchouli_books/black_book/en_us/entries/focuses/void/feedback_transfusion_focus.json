@@ -1,0 +1,14 @@
+{
+  "name": "Transfusion Focus",
+  "icon": "feedback:transfusion_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/transfusion_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:transfusion_focus": 0
+  }
+}

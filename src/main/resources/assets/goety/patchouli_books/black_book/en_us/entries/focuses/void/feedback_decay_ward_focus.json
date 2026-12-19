@@ -1,0 +1,14 @@
+{
+  "name": "Decay Ward Focus",
+  "icon": "feedback:decay_ward_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/decay_ward_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:decay_ward_focus": 0
+  }
+}

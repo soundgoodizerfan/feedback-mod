@@ -1,0 +1,14 @@
+{
+  "name": "Bellows Focus",
+  "icon": "feedback:bellows_focus",
+  "category": "goety:focuses/wind",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/bellows_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:bellows_focus": 0
+  }
+}

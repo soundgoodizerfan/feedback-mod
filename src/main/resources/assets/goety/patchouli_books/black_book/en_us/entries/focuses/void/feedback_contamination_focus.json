@@ -1,0 +1,14 @@
+{
+  "name": "Contamination Focus",
+  "icon": "feedback:contamination_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/contamination_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:contamination_focus": 0
+  }
+}

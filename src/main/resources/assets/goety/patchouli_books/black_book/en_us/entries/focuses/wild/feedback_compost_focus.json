@@ -1,0 +1,14 @@
+{
+  "name": "Compost Focus",
+  "icon": "feedback:compost_focus",
+  "category": "goety:focuses/wild",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/compost_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:compost_focus": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Relay Focus",
+  "icon": "feedback:relay_focus",
+  "category": "goety:focuses/void",
+  "pages": [
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/relay_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:relay_focus": 0
+  }
+}
