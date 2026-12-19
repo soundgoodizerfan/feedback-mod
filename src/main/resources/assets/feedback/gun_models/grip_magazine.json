@@ -1,7 +1,7 @@
 {
-  "__comment": "The magazine riding in a pistol grip; drop = grip length plus the magazine's extension. One box, the floor plate painted at its foot.",
+  "__comment": "The magazine riding in a pistol grip; drop = grip length plus the magazine's extension. One box, the floor plate painted at its foot; half a pixel inside the grip front and back, so snapping never puts it in the grip's face.",
   "elements": [
-    {"name": "body|RIBBED|faces:side=MAG_SIDE", "from": [-0.5, -5.25, -1.5], "to": [0.5, -0.25, -0.25]}
+    {"name": "body|RIBBED|faces:side=MAG_SIDE", "from": [-0.5, -5.25, -1.25], "to": [0.5, -0.25, -0.5]}
   ],
   "groups": [
     {"name": "stretch:-y:drop@5;stretch:-z:depth@1.75", "origin": [0, 0, 0], "children": [0]}
