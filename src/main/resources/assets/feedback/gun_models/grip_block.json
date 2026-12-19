@@ -1,7 +1,7 @@
 {
   "__comment": "A pistol grip's block (origin: its back top edge at the frame line y, z); length hangs below, depth front to back.",
   "elements": [
-    {"name": "grip|PANEL", "from": [-0.625, -3.25, -1.75], "to": [0.625, 0.75, 0]}
+    {"name": "grip|PANEL|faces:side=GRIP_SIDE", "from": [-0.625, -3.25, -1.75], "to": [0.625, 0.75, 0]}
   ],
   "groups": [
     {"name": "stretch:-y:length@3.25;stretch:-z:depth@1.75", "origin": [0, 0, 0], "children": [0]}

@@ -1,37 +1,19 @@
 {
-  "__comment": "Converted from the spec geometry of sight_scope; bind jobs name the measures each face follows (see GunModelFile).",
+  "__comment": "Scope: two mounts on the receiver, a tube and a wider bell at each end, each one box; the lens is sight_scope_1. Measures as the spec gives them (k the size, y the axis height, zs and ze the tube's ends).",
   "elements": [
-    {"name": "box|METAL", "from": [-0.25, 1, 0.25], "to": [0.25, 1, 0.75]},
-    {"name": "box|METAL", "from": [-0.25, 1, -0.25], "to": [0.25, 1, 0.25]},
-    {"name": "tube|BRUSHED", "from": [-0.75, 1.625, -0.25], "to": [0.75, 1.75, 0.75]},
-    {"name": "tube|BRUSHED", "from": [-0.75, 0.25, -0.25], "to": [0.75, 0.375, 0.75]},
-    {"name": "tube|BRUSHED", "from": [-0.75, 0.375, -0.25], "to": [-0.625, 1.625, 0.75]},
-    {"name": "tube|BRUSHED", "from": [0.625, 0.375, -0.25], "to": [0.75, 1.625, 0.75]},
-    {"name": "tube|METAL", "from": [-0.875, 1.75, -1.5], "to": [0.875, 1.875, -0.25]},
-    {"name": "tube|METAL", "from": [-0.875, 0.125, -1.5], "to": [0.875, 0.25, -0.25]},
-    {"name": "tube|METAL", "from": [-0.875, 0.25, -1.5], "to": [-0.75, 1.75, -0.25]},
-    {"name": "tube|METAL", "from": [0.75, 0.25, -1.5], "to": [0.875, 1.75, -0.25]},
-    {"name": "tube|METAL", "from": [-0.875, 1.75, 0.75], "to": [0.875, 1.875, 1.75]},
-    {"name": "tube|METAL", "from": [-0.875, 0.125, 0.75], "to": [0.875, 0.25, 1.75]},
-    {"name": "tube|METAL", "from": [-0.875, 0.25, 0.75], "to": [-0.75, 1.75, 1.75]},
-    {"name": "tube|METAL", "from": [0.75, 0.25, 0.75], "to": [0.875, 1.75, 1.75]},
-    {"name": "box|KNURL", "from": [-0.25, 1.375, 0], "to": [0.25, 1.75, 0.5]}
+    {"name": "mount|METAL", "from": [-0.5, 1, 0.25], "to": [0.5, 1, 0.75]},
+    {"name": "mount|METAL", "from": [-0.5, 1, -0.25], "to": [0.5, 1, 0.25]},
+    {"name": "tube|BRUSHED|faces:side=SCOPE_TUBE,top=SCOPE_TUBE,bottom=SCOPE_TUBE", "from": [-0.5, 0.5, -0.25], "to": [0.5, 1.5, 0.75]},
+    {"name": "bell|METAL|faces:side=SCOPE_BELL,top=SCOPE_BELL,bottom=SCOPE_BELL", "from": [-1, 0, -1.5], "to": [1, 2, -0.25]},
+    {"name": "bell|METAL|faces:side=SCOPE_BELL,top=SCOPE_BELL,bottom=SCOPE_BELL", "from": [-1, 0, 0.75], "to": [1, 2, 1.75]},
+    {"name": "turret|KNURL", "from": [-0.25, 1.5, 0], "to": [0.25, 2, 0.5]}
   ],
   "groups": [
     {"name": "bind:y0:top*1@1;bind:z0:zs*1@-0.25;bind:y1:y*1@1;bind:z1:zs*1@-0.25", "origin": [0, 0, 0], "children": [0]},
     {"name": "bind:y0:top*1@1;bind:z0:ze*1@0.75;bind:y1:y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [1]},
-    {"name": "bind:x0:k*-0.75@1;bind:y0:_m0*-1@0.125,k*0.75@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:k*0.75@1;bind:y1:k*0.75@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [2]},
-    {"name": "bind:x0:k*-0.75@1;bind:y0:k*-0.75@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:k*0.75@1;bind:y1:_m0*1@0.125,k*-0.75@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [3]},
-    {"name": "bind:x0:k*-0.75@1;bind:y0:_m0*1@0.125,k*-0.75@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:_m0*1@0.125,k*-0.75@1;bind:y1:_m0*-1@0.125,k*0.75@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [4]},
-    {"name": "bind:x0:_m0*-1@0.125,k*0.75@1;bind:y0:_m0*1@0.125,k*-0.75@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:k*0.75@1;bind:y1:_m0*-1@0.125,k*0.75@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [5]},
-    {"name": "bind:x0:k*-0.875@1;bind:y0:_m0*-1@0.125,k*0.875@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:k*0.875@1;bind:y1:k*0.875@1,y*1@1;bind:z1:zs*1@-0.25", "origin": [0, 0, 0], "children": [6]},
-    {"name": "bind:x0:k*-0.875@1;bind:y0:k*-0.875@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:k*0.875@1;bind:y1:_m0*1@0.125,k*-0.875@1,y*1@1;bind:z1:zs*1@-0.25", "origin": [0, 0, 0], "children": [7]},
-    {"name": "bind:x0:k*-0.875@1;bind:y0:_m0*1@0.125,k*-0.875@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:_m0*1@0.125,k*-0.875@1;bind:y1:_m0*-1@0.125,k*0.875@1,y*1@1;bind:z1:zs*1@-0.25", "origin": [0, 0, 0], "children": [8]},
-    {"name": "bind:x0:_m0*-1@0.125,k*0.875@1;bind:y0:_m0*1@0.125,k*-0.875@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:k*0.875@1;bind:y1:_m0*-1@0.125,k*0.875@1,y*1@1;bind:z1:zs*1@-0.25", "origin": [0, 0, 0], "children": [9]},
-    {"name": "bind:x0:k*-0.875@1;bind:y0:_m0*-1@0.125,k*0.875@1,y*1@1;bind:z0:ze*1@0.75;bind:x1:k*0.875@1;bind:y1:k*0.875@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [10]},
-    {"name": "bind:x0:k*-0.875@1;bind:y0:k*-0.875@1,y*1@1;bind:z0:ze*1@0.75;bind:x1:k*0.875@1;bind:y1:_m0*1@0.125,k*-0.875@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [11]},
-    {"name": "bind:x0:k*-0.875@1;bind:y0:_m0*1@0.125,k*-0.875@1,y*1@1;bind:z0:ze*1@0.75;bind:x1:_m0*1@0.125,k*-0.875@1;bind:y1:_m0*-1@0.125,k*0.875@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [12]},
-    {"name": "bind:x0:_m0*-1@0.125,k*0.875@1;bind:y0:_m0*1@0.125,k*-0.875@1,y*1@1;bind:z0:ze*1@0.75;bind:x1:k*0.875@1;bind:y1:_m0*-1@0.125,k*0.875@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [13]},
-    {"name": "bind:x0:k*-0.25@1;bind:y0:k*0.375@1,y*1@1;bind:z0:ze*0.5@0.75,zs*0.5@-0.25;bind:x1:k*0.25@1;bind:y1:k*0.75@1,y*1@1;bind:z1:ze*0.5@0.75,zs*0.5@-0.25", "origin": [0, 0, 0], "children": [14]}
+    {"name": "bind:x0:k*-0.5@1;bind:y0:k*-0.5@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:k*0.5@1;bind:y1:k*0.5@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [2]},
+    {"name": "bind:x0:k*-1@1;bind:y0:k*-1@1,y*1@1;bind:z0:zs*1@-0.25;bind:x1:k*1@1;bind:y1:k*1@1,y*1@1;bind:z1:zs*1@-0.25", "origin": [0, 0, 0], "children": [3]},
+    {"name": "bind:x0:k*-1@1;bind:y0:k*-1@1,y*1@1;bind:z0:ze*1@0.75;bind:x1:k*1@1;bind:y1:k*1@1,y*1@1;bind:z1:ze*1@0.75", "origin": [0, 0, 0], "children": [4]},
+    {"name": "bind:x0:k*-0.25@1;bind:y0:k*0.5@1,y*1@1;bind:z0:ze*0.5@0.75,zs*0.5@-0.25;bind:x1:k*0.25@1;bind:y1:k*1@1,y*1@1;bind:z1:ze*0.5@0.75,zs*0.5@-0.25", "origin": [0, 0, 0], "children": [5]}
   ]
 }

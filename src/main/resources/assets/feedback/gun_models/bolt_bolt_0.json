@@ -1,11 +1,10 @@
 {
-  "__comment": "Converted from the spec geometry of bolt_bolt; bind jobs name the measures each face follows (see GunModelFile).",
+  "__comment": "Bolt handle on the right flank: a flat arm (a plane) out from the receiver's side and a knob at its end; both follow the half width and the receiver's back.",
   "elements": [
-    {"name": "box|METAL", "from": [0.875, -0.125, 2.5], "to": [2, 0.125, 2.75]},
-    {"name": "box|KNURL", "from": [1.75, -0.25, 2.375], "to": [2.25, 0.25, 2.875]}
+    {"name": "arm|METAL", "from": [1, 0, 2.5], "to": [2, 0, 3]},
+    {"name": "knob|KNURL|faces:side=BOLT_KNOB,top=BOLT_KNOB,bottom=BOLT_KNOB,ends=BOLT_KNOB", "from": [2, -0.5, 2.5], "to": [2.5, 0.5, 3]}
   ],
   "groups": [
-    {"name": "bind:x0:hw*1@1;bind:z0:back*1@4;bind:x1:hw*1@1;bind:z1:back*1@4", "origin": [0, 0, 0], "children": [0]},
-    {"name": "bind:x0:hw*1@1;bind:z0:back*1@4;bind:x1:hw*1@1;bind:z1:back*1@4", "origin": [0, 0, 0], "children": [1]}
+    {"name": "bind:x0:hw*1@1;bind:z0:back*1@4;bind:x1:hw*1@1;bind:z1:back*1@4", "origin": [0, 0, 0], "children": [0, 1]}
   ]
 }
