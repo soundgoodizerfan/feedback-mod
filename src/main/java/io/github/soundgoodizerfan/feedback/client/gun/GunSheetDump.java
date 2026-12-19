@@ -32,13 +32,27 @@ public final class GunSheetDump {
         GunSpec.source(GunSpec.fromFiles());
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder out = new StringBuilder();
+        boolean quads = args.length > 0 && args[0].equals("--quads");
         int n = 0;
         for (String line; (line = in.readLine()) != null; ) {
             if (line.isBlank())
                 continue;
             out.append("gun ").append(n++).append('\n');
             GunView v = parse(line);
-            GunMesh m = new GunMesh(new PoseStack(), image -> NOWHERE, 0xF000F0, 0, null);
+            if (quads)
+                v = looks(v);
+            String[] texture = {"sheet"};
+            Recording rec = new Recording(out, texture);
+            GunMesh m = new GunMesh(new PoseStack(), image -> {
+                texture[0] = image == null ? "sheet" : image == GunMesh.GLASS ? "glass" : "image";
+                return quads ? rec : NOWHERE;
+            }, 0xF000F0, 0, null);
+            if (quads) {
+                java.util.regex.Matcher open = java.util.regex.Pattern.compile("\\bopen=([0-9.]+)").matcher(line);
+                GunDraw.draw(m, v, new GunMotion.Parts(0, 0, 0, 0, 0, open.find() ? Float.parseFloat(open.group(1)) : 0f, 0, 0, 0, false, 0, 0, -1, -1, 0, -1, 0, -1));
+                rec.flush();
+                continue;
+            }
             m.probe = (box, level, role, tile, nm, c) -> {
                 out.append(role.isEmpty() ? "-" : role).append(' ').append(tile).append(' ').append(level);
                 for (float f : nm)
@@ -80,6 +94,83 @@ public final class GunSheetDump {
         return new GunView(type, kv.getOrDefault("action", "none"), slide, f(kv, "len", 14f), f(kv, "r", 0.75f), f(kv, "bore", 0.375f),
                 f(kv, "len2", 0f), f(kv, "r2", 0f), colours, variants, Map.of(), Map.of(), 0, size, Integer.parseInt(kv.getOrDefault("rounds", "5")),
                 electric, pulse, f(kv, "cell", electric ? 0.6f : -1f));
+    }
+
+    /** The view in typical materials for the textured sheet: steel metal, walnut furniture and grip, so painted faces read as in game. */
+    private static GunView looks(GunView v) {
+        Map<String, Integer> colours = new HashMap<>(v.colours());
+        colours.replaceAll((role, c) -> 0xFF9DA3AB);
+        colours.put("R", 0xFF7E848C);
+        Map<String, GunView.Surface> surfaces = new HashMap<>();
+        for (String wood : new String[]{"i", "G"})
+            if (colours.containsKey(wood)) {
+                colours.put(wood, wood.equals("i") ? 0xFF8A5A33 : 0xFF6E4526);
+                surfaces.put(wood, GunView.Surface.WOOD);
+            }
+        return new GunView(v.type(), v.action(), v.slide(), v.len(), v.r(), v.bore(), v.len2(), v.r2(), colours, v.variants(), surfaces, Map.of(), 0,
+                v.mag(), v.rounds(), v.electric(), v.pulse(), v.cell());
+    }
+
+    /**
+     * Prints every vertex the mesh emits, for the textured sheet: {@code q x y z u v argb texture}, four to a quad, texture {@code sheet}
+     * (coordinates on the gun sheet, 0 to 1), {@code glass} or {@code image} (a wood image).
+     */
+    private static final class Recording implements VertexConsumer {
+        private final StringBuilder out;
+        private final String[] texture;
+        private float x, y, z, u, v;
+        private int argb = -1;
+        private boolean pending;
+
+        Recording(StringBuilder out, String[] texture) {
+            this.out = out;
+            this.texture = texture;
+        }
+
+        void flush() {
+            if (pending)
+                out.append("q ").append(x).append(' ').append(y).append(' ').append(z).append(' ').append(u).append(' ').append(v).append(' ')
+                        .append(Integer.toUnsignedString(argb, 16)).append(' ').append(texture[0]).append('\n');
+            pending = false;
+        }
+
+        @Override
+        public VertexConsumer addVertex(float x, float y, float z) {
+            flush();
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            pending = true;
+            return this;
+        }
+
+        @Override
+        public VertexConsumer setColor(int r, int g, int b, int a) {
+            argb = a << 24 | r << 16 | g << 8 | b;
+            return this;
+        }
+
+        @Override
+        public VertexConsumer setUv(float u, float v) {
+            this.u = u;
+            this.v = v;
+            return this;
+        }
+
+        @Override
+        public VertexConsumer setUv1(int u, int v) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer setUv2(int u, int v) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer setNormal(float x, float y, float z) {
+            return this;
+        }
     }
 
     private static float f(Map<String, String> kv, String k, float d) {
