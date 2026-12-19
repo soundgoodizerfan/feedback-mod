@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of pulse_seat_burst_bank; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "rod|METAL|rod", "from": [-0.3125, 0.0625, -0.3125], "to": [0.3125, 0.6875, 1.8125]}
+    {"name": "rod|METAL|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-0.3125, 0.0625, -0.3125], "to": [0.3125, 0.6875, 1.8125]}
   ],
   "groups": [
     {"name": "bind:x0:rt*-1@0.3125;bind:y0:rt*-1@0.3125,yt*1@0.375;bind:z0:hw*-1@1,zt*1@0.75;bind:x1:rt*1@0.3125;bind:y1:rt*1@0.3125,yt*1@0.375;bind:z1:hw*1@1,zt*1@0.75", "origin": [0, 0, 0], "children": [0]}

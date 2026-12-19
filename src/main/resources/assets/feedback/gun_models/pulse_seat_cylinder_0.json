@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of pulse_seat_cylinder; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "rod|BRUSHED|rod", "from": [-0.625, -0.625, 0.875], "to": [0.625, 0.625, 2.625]}
+    {"name": "cell|BRUSHED|faces:side=CYLINDER_SIDE,top=CYLINDER_SIDE,bottom=CYLINDER_SIDE", "from": [-0.625, -0.625, 0.875], "to": [0.625, 0.625, 2.625]}
   ],
   "groups": [
     {"name": "bind:x0:r*-1@0.625;bind:y0:r*-1@0.625,yc*1@0;bind:z0:half*-1@0.875,zc*1@1.75;bind:x1:r*1@0.625;bind:y1:r*1@0.625,yc*1@0;bind:z1:half*1@0.875,zc*1@1.75", "origin": [0, 0, 0], "children": [0]}

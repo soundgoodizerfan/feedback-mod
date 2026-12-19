@@ -1,7 +1,7 @@
 {
   "__comment": "The tether lead: a socket in the rear face, a cable out the back and a hanging end (origin: the rear face, y = its middle).",
   "elements": [
-    {"name": "socket|PANEL", "from": [-0.375, -0.375, 0], "to": [0.375, 0.375, 0.375]},
+    {"name": "socket|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.375, -0.375, 0], "to": [0.375, 0.375, 0.375]},
     {"name": "cable|KNURL", "from": [-0.25, -0.25, 0.375], "to": [0.25, 0.25, 3]},
     {"name": "hang|KNURL", "from": [-0.25, -2, 2.5], "to": [0.25, 0.25, 3]}
   ],

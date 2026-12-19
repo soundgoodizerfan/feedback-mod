@@ -1,8 +1,8 @@
 {
   "__comment": "Converted from the spec geometry of pulse_seat_core_breech; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "ring|BRUSHED|rod", "from": [-0.46, -0.085, 1.125], "to": [0.46, 0.835, 1.375]},
-    {"name": "ring|BRUSHED|rod", "from": [-0.46, -0.085, 2.125], "to": [0.46, 0.835, 2.375]}
+    {"name": "ring|BRUSHED|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-0.46, -0.085, 1.125], "to": [0.46, 0.835, 1.375]},
+    {"name": "ring|BRUSHED|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-0.46, -0.085, 2.125], "to": [0.46, 0.835, 2.375]}
   ],
   "groups": [
     {"name": "bind:x0:r*-1@0.335;bind:y0:r*-1@0.335,y*1@0.375;bind:z0:z0*0.75@0.25,z1*0.25@3.25;bind:x1:r*1@0.335;bind:y1:r*1@0.335,y*1@0.375;bind:z1:z0*0.75@0.25,z1*0.25@3.25", "origin": [0, 0, 0], "children": [0]},

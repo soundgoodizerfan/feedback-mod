@@ -1,8 +1,8 @@
 {
   "__comment": "A revolver's bottom strap and standing breech.",
   "elements": [
-    {"name": "strap|PANEL", "from": [-0.75, -1.75, -3.5], "to": [0.75, -1.5, 1.25]},
-    {"name": "breech|PANEL", "from": [-0.875, -1.5, -0.25], "to": [0.875, 1.0, 1.25]}
+    {"name": "strap|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.75, -1.75, -3.5], "to": [0.75, -1.5, 1.25]},
+    {"name": "breech|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.875, -1.5, -0.25], "to": [0.875, 1.0, 1.25]}
   ],
   "groups": [
     {"name": "fixed", "origin": [0, 0, 0], "children": [0, 1]}

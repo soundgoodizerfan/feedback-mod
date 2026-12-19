@@ -1,8 +1,8 @@
 {
   "__comment": "A revolver's top strap, the front of the cylinder window and the sight groove (hinged with the barrel on a top-break).",
   "elements": [
-    {"name": "top strap|METAL", "from": [-0.625, 0.5, -3.5], "to": [0.625, 1.0, -0.25]},
-    {"name": "window front|METAL", "from": [-0.75, -1.5, -3.5], "to": [0.75, 0.5, -3.0]},
+    {"name": "top strap|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.625, 0.5, -3.5], "to": [0.625, 1.0, -0.25]},
+    {"name": "window front|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.75, -1.5, -3.5], "to": [0.75, 0.5, -3.0]},
     {"name": "sight groove|BORE", "from": [-0.125, 1.0625, -1.25], "to": [0.125, 1.0625, -0.25]}
   ],
   "groups": [

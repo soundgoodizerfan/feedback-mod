@@ -1,9 +1,9 @@
 {
   "__comment": "Converted from the spec geometry of gun_stock_folding; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "box|METAL", "from": [-0.5, -0.25, 4], "to": [0.5, 0.75, 4.75]},
-    {"name": "box|BRUSHED", "from": [-0.25, 0.25, 4.75], "to": [0.25, 0.75, 11.5]},
-    {"name": "box|BRUSHED", "from": [-0.25, -1.5, 5.5], "to": [0.25, -1, 11.5]}
+    {"name": "box|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.5, -0.25, 4], "to": [0.5, 0.75, 4.75]},
+    {"name": "box|BRUSHED|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.25, 0.25, 4.75], "to": [0.25, 0.75, 11.5]},
+    {"name": "box|BRUSHED|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.25, -1.5, 5.5], "to": [0.25, -1, 11.5]}
   ],
   "groups": [
     {"name": "bind:z0:back*1@4;bind:z1:back*1@4", "origin": [0, 0, 0], "children": [0]},

@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of bolt_self_loading; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "box|METAL", "from": [-0.5, 1, 0], "to": [0.5, 1.5, 3.5]}
+    {"name": "box|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.5, 1, 0], "to": [0.5, 1.5, 3.5]}
   ],
   "groups": [
     {"name": "bind:y0:hi*1@1;bind:y1:hi*1@1;bind:z1:back*1@4", "origin": [0, 0, 0], "children": [0]}

@@ -2,10 +2,10 @@
   "__comment": "Converted from the spec geometry of launcher_seat_solenoid_seat; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
     {"name": "rod|COIL|rod", "from": [-1.5, -0.5, 0.5], "to": [1.5, 2.5, 7.5]},
-    {"name": "rod|METAL|rod", "from": [-1.625, -0.625, 0.5], "to": [1.625, 2.625, 1]},
-    {"name": "rod|METAL|rod", "from": [-1.625, -0.625, 7], "to": [1.625, 2.625, 7.5]},
+    {"name": "rod|METAL|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-1.625, -0.625, 0.5], "to": [1.625, 2.625, 1]},
+    {"name": "rod|METAL|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-1.625, -0.625, 7], "to": [1.625, 2.625, 7.5]},
     {"name": "box|LAMP", "from": [-0.375, 2.5, 3], "to": [0.375, 3, 4.5]},
-    {"name": "box|METAL", "from": [-0.125, 3, 3.5], "to": [0.125, 3.5, 4]}
+    {"name": "box|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.125, 3, 3.5], "to": [0.125, 3.5, 4]}
   ],
   "groups": [
     {"name": "bind:y0:y*1@1;bind:y1:y*1@1", "origin": [0, 0, 0], "children": [0]},

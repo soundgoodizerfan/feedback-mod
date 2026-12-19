@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of sight_rangefinder; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "box|METAL", "from": [-0.75, 1, 0.25], "to": [0.75, 2.125, 2.25]},
+    {"name": "box|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.75, 1, 0.25], "to": [0.75, 2.125, 2.25]},
     {"name": "box|KNURL", "from": [-0.25, 1.375, 2.25], "to": [0.25, 1.875, 2.5]},
     {"name": "pane|LAMP|pane:4096C8FF:0", "from": [-0.625, 1.375, 0.25], "to": [-0.125, 1.875, 0.25]},
     {"name": "pane|LAMP|pane:4096C8FF:0", "from": [0.125, 1.375, 0.25], "to": [0.625, 1.875, 0.25]}

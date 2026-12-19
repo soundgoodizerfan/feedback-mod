@@ -1,7 +1,7 @@
 {
   "__comment": "Converted from the spec geometry of caster_receiver_lance_frame; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "box|PANEL", "from": [-0.5, -0.5, 8], "to": [0.5, 2.25, 13.5]},
+    {"name": "box|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.5, -0.5, 8], "to": [0.5, 2.25, 13.5]},
     {"name": "box|KNURL", "from": [-0.625, -1.25, 13.5], "to": [0.625, 2.75, 14.25]},
     {"name": "rod|VENT|rod", "from": [-1, 0.5, -5], "to": [1, 2.5, 0]}
   ],

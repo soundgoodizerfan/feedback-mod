@@ -1,7 +1,7 @@
 {
   "__comment": "An angled foregrip's post (tipped forward in the spec about its top).",
   "elements": [
-    {"name": "grip|PANEL", "from": [-0.5, -3.25, -0.5], "to": [0.5, 0.25, 0.5]}
+    {"name": "grip|PANEL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-0.5, -3.25, -0.5], "to": [0.5, 0.25, 0.5]}
   ],
   "groups": [
     {"name": "fixed", "origin": [0, 0, 0], "children": [0]}

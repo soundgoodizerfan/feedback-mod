@@ -1,8 +1,8 @@
 {
   "__comment": "Converted from the spec geometry of pulse_seat_thermopile; bind jobs name the measures each face follows (see GunModelFile).",
   "elements": [
-    {"name": "rod|METAL|rod", "from": [-0.3125, 0.0625, 0.25], "to": [0.3125, 0.6875, 3.25]},
-    {"name": "rod|BRUSHED|rod", "from": [-0.3125, -0.6875, 0.25], "to": [0.3125, -0.0625, 3.25]},
+    {"name": "rod|METAL|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-0.3125, 0.0625, 0.25], "to": [0.3125, 0.6875, 3.25]},
+    {"name": "rod|BRUSHED|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-0.3125, -0.6875, 0.25], "to": [0.3125, -0.0625, 3.25]},
     {"name": "ring|RIBBED|rod", "from": [-0.6875, -0.6875, 0.958333], "to": [0.6875, 0.6875, 1.208333]},
     {"name": "ring|RIBBED|rod", "from": [-0.6875, -0.6875, 1.625], "to": [0.6875, 0.6875, 1.875]},
     {"name": "ring|RIBBED|rod", "from": [-0.6875, -0.6875, 2.291667], "to": [0.6875, 0.6875, 2.541667]}

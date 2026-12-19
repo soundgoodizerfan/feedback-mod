@@ -1,7 +1,7 @@
 {
   "__comment": "A machine gun's top cover; hinges in code at its rear.",
   "elements": [
-    {"name": "cover|METAL", "from": [-1, 1.5, 0.5], "to": [1, 1.75, 6]}
+    {"name": "cover|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-1, 1.5, 0.5], "to": [1, 1.75, 6]}
   ],
   "groups": [
     {"name": "stretch:-x:width@1;stretch:+x:width@1", "origin": [0, 0, 0], "children": [0]}
