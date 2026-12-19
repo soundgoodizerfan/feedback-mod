@@ -469,7 +469,7 @@ final class GunDraw {
     /** The guard and blade under {@code y}, from {@code z0} (front) to {@code z1}. */
     private static void trigger(GunMesh m, GunView v, float y, float z0, float z1) {
         m.part(v, v.has("T") ? "T" : "R");
-        model(m, "trigger_guard", y, z0, null, "length", z1 - z0);
+        model(m, "trigger_guard", y, z0 + Math.max(0f, (z1 - z0 - 3f) / 2), null, "length", z1 - z0); // the 3 px loop centred on the blade
         float tz = z0 + (z1 - z0) * 0.5f;
         m.push();
         m.turnX(-12f, y, tz);
@@ -925,7 +925,7 @@ final class GunDraw {
         if (v.openFrame() && !v.has("S"))
             model(m.part(v, "B"), "front_sight_blade", 0, start, null, "length", len, "outer", r, "height", Math.max(0.25f, v.top() + 0.0625f - r));
         if (v.has("H"))
-            model(m.part(v, "H"), "sleeve", 0, start, Tile.VENT, "length", Math.max(1f, len * 0.7f), "outer", r + 0.25f);
+            model(m.part(v, "H"), "sleeve", 0, start, Tile.JACKET_SIDE, "length", Math.max(1f, len * 0.7f), "outer", r + 0.25f);
         if (v.has("Z")) {
             float stop = start - Math.min(len - 0.5f, 6f);
             m.part(v, "Z");
