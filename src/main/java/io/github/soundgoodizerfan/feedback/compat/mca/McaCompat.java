@@ -33,9 +33,10 @@ public final class McaCompat {
     public static void init() {
         VillageStanding.addHearts(new McaHearts());
         RowDone.LISTENERS.add(new McaBabies());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GuardGuns::onInteract);
         if (FMLEnvironment.dist.isClient())
             McaClient.init();
-        Feedback.LOGGER.info("mca compat: hearts join village standing, baby rows fire MCA criteria, button hook {}",
+        Feedback.LOGGER.info("mca compat: hearts join village standing, baby rows fire MCA criteria, guards take guns and rounds by right-click, button hook {}",
                 FMLEnvironment.dist.isClient() ? "armed" : "client only");
     }
 
