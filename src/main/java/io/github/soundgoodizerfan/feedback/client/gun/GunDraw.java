@@ -251,7 +251,7 @@ final class GunDraw {
         float end = front(v), r = v.r();
         var pulse = v.pulse() == null ? GunView.Pulse.REST : v.pulse();
         m.part(v, "B");
-        model(m, "sleeve", 0, breech(v) - 0.5f, Tile.BRUSHED, "length", breech(v) - 0.5f - (end + 0.75f), "outer", r + 0.125f);
+        model(m, "sleeve", 0, breech(v) - 0.5f, null, "length", breech(v) - 0.5f - (end + 0.75f), "outer", r + 0.125f);
         modelAt(m.colour(heated(0xFF000000 | pulse.beam(), pulse.heat())), "emitter", 0, 0, end, null, "e", r + 0.25f);
     }
 
@@ -552,7 +552,7 @@ final class GunDraw {
             breakTurn(m, v, p);
             // A pulse gun's pump charge works the forend back and forth.
             m.move(0, 0, v.electric() ? p.pump() * FOREND_TRAVEL : 0f);
-            model(m.part(v, furniture), "forend", under, 0, Tile.GRAIN, "front", fe);
+            model(m.part(v, furniture), "forend", under, 0, null, "front", fe);
             m.pop();
         }
 
@@ -940,7 +940,7 @@ final class GunDraw {
             model(m, "heat_sink", 0, start - 0.5f, null, "outer", r, "span", Math.max(span, 0.75f));
         }
         if (v.has("Q"))
-            model(m.part(v, "Q"), "sleeve", 0, end + Math.min(2.5f, len * 0.4f), Tile.BRUSHED, "length", Math.min(2.5f, len * 0.4f), "outer", r + 0.25f);
+            model(m.part(v, "Q"), "sleeve", 0, end + Math.min(2.5f, len * 0.4f), null, "length", Math.min(2.5f, len * 0.4f), "outer", r + 0.25f);
         if (v.has("P")) {
             float f = v.variant("P").isEmpty() ? 0.5f : Integer.parseInt(v.variant("P")) / 100f;
             float z = GunView.snap(start - len * f, 0.25f);

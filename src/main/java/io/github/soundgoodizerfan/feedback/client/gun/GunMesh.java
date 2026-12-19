@@ -14,7 +14,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 
 /**
  * Immediate-mode boxes for the gun renderer, in model pixels (1/16 block), textured from one greyscale sheet
- * ({@code textures/item/gun/sheet.png}, 4 by 8 tiles of 32 px: surfaces, then decals) and tinted by the material of the
+ * ({@code textures/item/gun/sheet.png}, 4 by 16 tiles of 32 px: surfaces, decals, then painted faces) and tinted by the material of the
  * part being drawn. Built per frame rather than baked: a gun's shape follows its parts and their
  * measures (a barrel is drawn at its own length and diameter), which no fixed model can do.
  *
@@ -31,11 +31,13 @@ public final class GunMesh {
         GRAIN(4, true), END_GRAIN(5, true), CHECKER(6, true), RUBBER(7, true),
         GLASS(8, false), BORE(9, false), COIL(10, true), KNURL(11, true),
         VENT(12, true), LAMP(13, true), LENS(14, false), LINKS(15, false),
-        GUARD(16, true, true), GRILLE(17, true, true),
+        GUARD(16, true, true), GRILLE(17, true, true), NOTCH(18, true, true), NOTCH_TOP(19, true, true),
         // Painted faces: a part's own face, its ends drawn from the tile's edges and its middle repeated (see #capsU).
         RECEIVER_SIDE(20, 8, 4), RECEIVER_TOP(21, 6, 3), BARREL_SIDE(22, 6, 3), GRIP_SIDE(23, 4, 4),
         STOCK_SIDE(24, 6, 4), MAG_SIDE(25, 3, 5), SCOPE_TUBE(26, 3, 3), SCOPE_BELL(27, 4, 3),
-        FOREND_SIDE(28, 6, 3), BOLT_KNOB(29, 2, 2);
+        FOREND_SIDE(28, 6, 3), BOLT_KNOB(29, 2, 2), SLEEVE_SIDE(30, 2, 3), SUPPRESSOR_SIDE(31, 6, 3),
+        BRAKE_SIDE(32, 1, 1), FIN_SIDE(33, 1, 2), FIN_BOTTOM(34, 1, 1), DRUM_SIDE(35, 3, 3), DRUM_FACE(36, 3, 3),
+        CYLINDER_SIDE(37, 2, 2), DIAL_FACE(38, 3, 3), SLIDE_SIDE(39, 8, 3), SLIDE_TOP(40, 4, 3), FRAME_SIDE(41, 6, 3);
 
         final int index;
         final boolean tinted;
@@ -81,7 +83,7 @@ public final class GunMesh {
 
     /** Model pixels one texel spans: a gun's detail is half a pixel fine, worn armour's is vanilla's one. */
     private float texelPx = 0.5f;
-    private static final float TILE = 32f, SHEET_W = 128f, SHEET_H = 256f;
+    private static final float TILE = 32f, SHEET_W = 128f, SHEET_H = 512f;
     static final net.minecraft.resources.ResourceLocation SHEET_ID = Feedback.id("item/gun/sheet");
 
     final PoseStack pose;

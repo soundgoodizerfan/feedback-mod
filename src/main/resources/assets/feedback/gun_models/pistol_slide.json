@@ -1,13 +1,9 @@
 {
-  "__comment": "A pistol slide: body, rear serrations and the top rib (a plane).",
+  "__comment": "A pistol slide: one box, its serrations and the frame joint painted on the flanks, the sight rib on top.",
   "elements": [
-    {"name": "slide|METAL", "from": [-0.875, -0.75, -4], "to": [0.875, 0.75, 0.75]},
-    {"name": "serrations|RIBBED", "from": [-1.0, -0.5, -0.75], "to": [1.0, 0.5, 0.5]},
-    {"name": "rib|BRUSHED", "from": [-0.5, 0.8125, -3.75], "to": [0.5, 0.8125, 0.5]}
+    {"name": "slide|METAL|faces:side=SLIDE_SIDE,top=SLIDE_TOP", "from": [-0.875, -0.75, -4], "to": [0.875, 0.75, 0.75]}
   ],
   "groups": [
-    {"name": "stretch:-z:slide@4", "origin": [0, 0, 0], "children": [0]},
-    {"name": "fixed", "origin": [0, 0, 0], "children": [1]},
-    {"name": "stretch:-z:slide@4", "origin": [0, 0, 0], "children": [2]}
+    {"name": "stretch:-z:slide@4", "origin": [0, 0, 0], "children": [0]}
   ]
 }

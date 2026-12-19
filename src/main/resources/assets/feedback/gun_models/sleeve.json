@@ -1,11 +1,9 @@
 {
-  "__comment": "A solid clamp-on sleeve round the barrel (outer = barrel outer + 0.25), a unit long at its reference; GunDraw sets length and tile (jacket, sleeve, counterbore ring).",
+  "__comment": "A solid clamp-on sleeve round the barrel (outer = barrel outer + 0.25), a unit long at its reference; GunDraw sets length and tile (jacket, sleeve, counterbore ring). One box, painted round.",
   "elements": [
-    {"name": "sleeve|METAL", "from": [-1.0, -0.875, -1], "to": [1.0, 0.875, 0]},
-    {"name": "sleeve|METAL", "from": [-0.875, 0.875, -1], "to": [0.875, 1.0, 0]},
-    {"name": "sleeve|METAL", "from": [-0.875, -1.0, -1], "to": [0.875, -0.875, 0]}
+    {"name": "sleeve|METAL|faces:side=SLEEVE_SIDE,top=SLEEVE_SIDE,bottom=SLEEVE_SIDE", "from": [-1, -1, -1], "to": [1, 1, 0]}
   ],
   "groups": [
-    {"name": "radial:outer@1;stretch:-z:length@1", "origin": [0, 0, 0], "children": [0, 1, 2]}
+    {"name": "radial:outer@1;stretch:-z:length@1", "origin": [0, 0, 0], "children": [0]}
   ]
 }

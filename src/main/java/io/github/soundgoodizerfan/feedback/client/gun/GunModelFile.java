@@ -342,7 +342,7 @@ final class GunModelFile {
             for (Cube c : of(name).at(measures, ox, oy, oz)) {
                 Tile t = tile == null ? c.tile() : tile;
                 m.fine = c.tokens().contains("fine");
-                m.faceTiles = faces(c.tokens());
+                m.faceTiles = tile == null ? faces(c.tokens()) : null; // a caller's tile (a vented jacket) replaces the painted faces too
                 String special = c.tokens().stream().filter(k -> k.startsWith("pane:") || k.startsWith("lamppane:")).findFirst().orElse(null);
                 if (special != null) {
                     String[] k = special.split(":");

@@ -1,11 +1,9 @@
 {
-  "__comment": "Barrel rings (fins, windings, lagging): one ring about the centre of a cell, repeated along the span (origin: the rings' rear edge); outer = barrel outer + 0.25.",
+  "__comment": "Barrel rings (fins, windings, lagging) along the span (origin: the rings' rear edge); outer = barrel outer + 0.25. One box over the span, the rings painted on (RIBBED repeats a rib every two pixels).",
   "elements": [
-    {"name": "ring|RIBBED", "from": [-1.0, -0.875, -0.125], "to": [1.0, 0.875, 0.125]},
-    {"name": "ring|RIBBED", "from": [-0.875, 0.875, -0.125], "to": [0.875, 1.0, 0.125]},
-    {"name": "ring|RIBBED", "from": [-0.875, -1.0, -0.125], "to": [0.875, -0.875, 0.125]}
+    {"name": "rings|RIBBED", "from": [-1, -1, -0.75], "to": [1, 1, 0]}
   ],
   "groups": [
-    {"name": "radial:outer@1;repeat:-z:span/0.75", "origin": [0, 0, 0], "children": [0, 1, 2]}
+    {"name": "radial:outer@1;stretch:-z:span@0.75", "origin": [0, 0, 0], "children": [0]}
   ]
 }

@@ -1,11 +1,9 @@
 {
-  "__comment": "A revolving cylinder's body (origin: its rear face on the axis); outer radius and length.",
+  "__comment": "A revolving cylinder's body (origin: its rear face on the axis); outer radius and length. One box, fluted round.",
   "elements": [
-    {"name": "drum|BRUSHED", "from": [-1.0, -0.875, -2.75], "to": [1.0, 0.875, 0]},
-    {"name": "drum|BRUSHED", "from": [-0.875, 0.875, -2.75], "to": [0.875, 1.0, 0]},
-    {"name": "drum|BRUSHED", "from": [-0.875, -1.0, -2.75], "to": [0.875, -0.875, 0]}
+    {"name": "drum|BRUSHED|faces:side=CYLINDER_SIDE,top=CYLINDER_SIDE,bottom=CYLINDER_SIDE", "from": [-1, -1, -2.75], "to": [1, 1, 0]}
   ],
   "groups": [
-    {"name": "radial:outer@1;stretch:-z:length@2.75", "origin": [0, 0, 0], "children": [0, 1, 2]}
+    {"name": "radial:outer@1;stretch:-z:length@2.75", "origin": [0, 0, 0], "children": [0]}
   ]
 }

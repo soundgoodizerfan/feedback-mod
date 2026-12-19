@@ -1,14 +1,11 @@
 {
-  "__comment": "Muzzle brake (outer = barrel outer + 0.125), origin at the muzzle face it sits on, 1.5 long; a slot across it and the bore's mouth on its front face.",
+  "__comment": "Muzzle brake (outer = barrel outer + 0.125), origin at the muzzle face it sits on, 1.5 long: one box whose sides are cut through with ports (BRAKE_SIDE, cutout), the bore's mouth on its front face.",
   "elements": [
-    {"name": "brake|METAL", "from": [-0.875, -0.75, -1.5], "to": [0.875, 0.75, 0]},
-    {"name": "brake|METAL", "from": [-0.75, 0.75, -1.5], "to": [0.75, 0.875, 0]},
-    {"name": "brake|METAL", "from": [-0.75, -0.875, -1.5], "to": [0.75, -0.75, 0]},
-    {"name": "port|BORE", "from": [-1.0, -0.375, -1.125], "to": [1.0, 0.375, -0.625]},
+    {"name": "brake|METAL|faces:side=BRAKE_SIDE", "from": [-0.875, -0.875, -1.5], "to": [0.875, 0.875, 0]},
     {"name": "mouth|BORE", "from": [-0.375, -0.375, -1.5], "to": [0.375, 0.375, -1.5]}
   ],
   "groups": [
-    {"name": "radial:outer@0.875", "origin": [0, 0, 0], "children": [0, 1, 2, 3]},
-    {"name": "radial:bore@0.375", "origin": [0, 0, 0], "children": [4]}
+    {"name": "radial:outer@0.875", "origin": [0, 0, 0], "children": [0]},
+    {"name": "radial:bore@0.375", "origin": [0, 0, 0], "children": [1]}
   ]
 }
