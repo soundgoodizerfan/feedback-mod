@@ -432,6 +432,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(FItems.SAW_HEAD.get(), Component.translatable("feedback.jei.info.saw_head"));
         registration.addIngredientInfo(FItems.LEATHER_STRIP.get(), Component.translatable("feedback.jei.info.leather_strip"));
         registration.addIngredientInfo(FItems.HIDE_STRIP.get(), Component.translatable("feedback.jei.info.hide_strip"));
+        registration.addIngredientInfo(net.minecraft.world.item.Items.ROTTEN_FLESH, Component.translatable("feedback.jei.info.rotten_flesh"));
         registration.addIngredientInfo(FItems.PLASMA_HEAD.get(), Component.translatable("feedback.jei.info.plasma_head"));
         registration.addIngredientInfo(FItems.WATERJET_HEAD.get(), Component.translatable("feedback.jei.info.waterjet_head"));
         registration.addIngredientInfo(FItems.DATA_STICK.get(), Component.translatable("feedback.jei.info.data_stick"));
