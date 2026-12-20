@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.compat.jade;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.process.MeltUnits;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
@@ -34,6 +35,11 @@ public class SmelteryComponent implements IBlockComponentProvider {
             return;
         }
         tooltip.add(Component.translatable(key + ".formed").withStyle(ChatFormatting.GRAY));
+        if (data.contains(SmelteryServerData.MELT))
+            net.minecraft.core.registries.BuiltInRegistries.FLUID.getOptional(ResourceLocation.parse(data.getString(SmelteryServerData.MELT)))
+                    .ifPresent(fluid -> tooltip.add(Component.translatable("jade.feedback.smeltery.holds",
+                            new net.neoforged.neoforge.fluids.FluidStack(fluid, 1).getHoverName(),
+                            MeltUnits.of(fluid, data.getInt(SmelteryServerData.MELT_MB))).withStyle(ChatFormatting.GRAY)));
         if (data.contains(SmelteryServerData.LIMIT_BLOCK))
             tooltip.add(Component.translatable("jade.feedback.smeltery.weakest",
                     Component.translatable(data.getString(SmelteryServerData.LIMIT_BLOCK)),

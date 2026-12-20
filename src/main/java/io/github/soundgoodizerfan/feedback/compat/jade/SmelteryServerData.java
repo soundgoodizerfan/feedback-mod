@@ -20,12 +20,21 @@ public class SmelteryServerData implements IServerDataProvider<BlockAccessor> {
     static final String WALL = "SmelteryWall";
     static final String LIMIT_BLOCK = "SmelteryLimitBlock";
     /** Set when the box is a coke oven, so the words say oven. */
+    static final String MELT = "SmelteryMelt";
+    static final String MELT_MB = "SmelteryMeltMb";
     static final String OVEN = "SmelteryOven";
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
         if (accessor.getBlockEntity() instanceof SmelteryControllerBlockEntity smeltery)
+        {
             put(data, accessor, false, smeltery.isFormed(), smeltery.flaws(), smeltery.wallCondition(), smeltery.limitingBlock());
+            var tank = smeltery.getTank();
+            if (!tank.isEmpty()) {
+                data.putString(MELT, net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(tank.getFluid().getFluid()).toString());
+                data.putInt(MELT_MB, tank.getFluidAmount());
+            }
+        }
         else if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenControllerBlockEntity oven)
             put(data, accessor, true, oven.isFormed(), oven.flaws(), oven.wallCondition(), oven.limitingBlock());
     }
