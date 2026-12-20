@@ -23,7 +23,7 @@ feedback:staff
 
 A staff in the main hand strikes in melee. A heavier staff strikes harder, up to a limit. It swings once a second and wears with each blow.
 
-A staff is swung with both arms on a one-hand or a two-hand grip. It has two [strike styles](Combat.md#strike-styles), picked on the stance wheel. **Strike**, the one Auto picks, repeats a cycle of three: a sweep to the right, a sweep to the left and an overhead slam, which winds up longer. **Sweep** spins it through a wider arc each swing: the damage is split across everyone it hits, each is shoved aside, and a longer staff sweeps better. Each [hits everything in a volume ahead of you](Combat.md#swung-weapons-hit-what-they-sweep).
+A staff is swung with both arms on a one-hand or a two-hand grip. It has two [strike styles](Tools_and_Weapons.md#strike-styles), picked on the stance wheel. **Strike**, the one Auto picks, repeats a cycle of three: a sweep to the right, a sweep to the left and an overhead slam, which winds up longer. **Sweep** spins it through a wider arc each swing: the damage is split across everyone it hits, each is shoved aside, and a longer staff sweeps better. Each [hits everything in a volume ahead of you](Combat.md#swung-weapons-hit-what-they-sweep).
 
 ## Parrying
 
