@@ -106,6 +106,8 @@ public final class ModularTuning {
     public static final float CORD_REACH = 1.5f;
     /** The share of damage a blow delivered the way the build cannot do at all keeps. */
     public static final float STRIKE_FLOOR = 0.5f;
+    /** Placeholder [OPEN]. The baked damage a digging head's tool needs before it counts as a weapon the stance wheel governs (a war pick, a scythe; a hoe or a stripped shovel does not). */
+    public static final float STANCE_DAMAGE_MIN = 3f;
     /** Invented. What each test rig can distinguish: the Impact Pendulum's step in toughness, the Strike Post's in work and in damage. */
     public static final float PENDULUM_STEP = 5f, POST_JOULE_STEP = 0.5f, POST_DAMAGE_STEP = 0.5f;
 

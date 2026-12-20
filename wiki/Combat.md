@@ -163,11 +163,11 @@ Hold **B** to open the stance wheel. The inner ring picks your **grip**, the out
 | Strike | Swing | slash |
 | Strike | Stab | thrust |
 
-The strike ring matters for [blades](Tools_and_Weapons.md#swing-or-stab); everything else only swings.
+The strike ring matters for [blades](Tools_and_Weapons.md#swing-or-stab); everything else, digging heads included, only swings.
 
 ## Off-hand weapons
 
-You can **dual wield**. Right-click with a blade or hammer in the off hand and the click is free (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) swing the same way with the Bare hands grip.
+You can **dual wield**. Right-click with a blade, hammer or hard-hitting digging head (damage 3 or more) in the off hand and the click is free (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) swing the same way with the Bare hands grip.
 
 ## Bare hands
 
@@ -228,7 +228,7 @@ A blade leaves a trail in the air: an arc for a slash, a thrust streak for a sta
 
 ## Two hands, or one in each
 
-On **Auto grip** a blade or hammer takes both hands when its weight and length ask for it; a head-heavy build counts as heavier. A two-handed grip shuts the off hand: no off-hand strike, no dual wielding. A one-handed blade or hammer in each hand lets you **dual wield**: left click always swings your main hand and right click your off hand, each with its own swing, and you attack about a fifth faster. The off hand's own attack speed sets its pace. Holding the click does not repeat a swing: let go and press again.
+On **Auto grip** a blade, a hammer or a digging-head weapon of damage 3 or more (a war pick, an axe, a scythe) takes both hands when its weight and length ask for it; a head-heavy build counts as heavier. A two-handed grip shuts the off hand: no off-hand strike, no dual wielding. A one-handed weapon of those kinds in each hand lets you **dual wield**: left click always swings your main hand and right click your off hand, each with its own swing, and you attack about a fifth faster. The off hand's own attack speed sets its pace. Holding the click does not repeat a swing: let go and press again.
 
 You can force a grip on the [stance wheel](#stance-wheel). A weapon too heavy for the grip that holds it (a heavy weapon in one hand, or a huge one even in two) **strains** you, more the further over it is: it swings slower, parries with a narrower window and a longer recovery, and each blow costs stamina.
 

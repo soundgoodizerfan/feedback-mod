@@ -338,6 +338,11 @@ public final class UpswingSwing {
                     : two
                     ? new Swing("bettercombat:two_handed_slam", hand, arm, delay, windup, "bettercombat:hammer_slam")
                     : new Swing("bettercombat:one_handed_slam", hand, arm, delay, windup, "bettercombat:mace_slash");
+            // A digging head that is a weapon (a war pick, a scythe) is swung down like a mace; a mining tool keeps vanilla's swing.
+            case "dig" -> !OffhandStrike.strikes(held) ? null
+                    : two
+                    ? new Swing("bettercombat:two_handed_slam", hand, arm, delay, windup, "bettercombat:hammer_slam")
+                    : new Swing("bettercombat:one_handed_slam", hand, arm, delay, windup, "bettercombat:mace_slash");
             // A staff is swung in both hands whatever the grip: a sweep each way, then a slam. The order and clips are the
             // ones Better Combat's own staff weapon attributes name; nothing is copied.
             case "staff" -> off ? null : switch (next % 3) {

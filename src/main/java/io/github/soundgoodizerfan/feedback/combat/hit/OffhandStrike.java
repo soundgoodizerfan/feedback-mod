@@ -54,12 +54,19 @@ public final class OffhandStrike {
     private OffhandStrike() {
     }
 
-    /** Whether {@code stack} is an unbroken modular blade, mace or spear: what a hand may strike with here. */
+    /**
+     * Whether {@code stack} is an unbroken modular weapon: a blade, mace or spear, or a digging head (war pick, scythe, axe) that hits hard enough
+     * to be a weapon ({@link ModularTuning#STANCE_DAMAGE_MIN}). What a hand may strike with here, and what the stance wheel governs.
+     */
     public static boolean strikes(ItemStack stack) {
         var design = ModularStacks.build(stack);
         if (design == null || ModularStacks.broken(stack))
             return false;
         String family = WeaponProfile.combat(stack);
+        if ("dig".equals(family)) {
+            var figures = ModularStacks.figures(stack);
+            return figures != null && figures.get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.DAMAGE) >= ModularTuning.STANCE_DAMAGE_MIN;
+        }
         return "blade".equals(family) || "hammer".equals(family);
     }
 

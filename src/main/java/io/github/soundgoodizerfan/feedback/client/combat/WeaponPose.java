@@ -161,7 +161,7 @@ public final class WeaponPose {
         String pose = switch (kind(design, type, false)) {
             case "blade" -> !Wielding.isTwoHanded(player, held) ? null
                     : io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, held) ? "pose_two_handed_polearm" : "pose_two_handed_sword";
-            case "hammer" -> Wielding.isTwoHanded(player, held) ? "pose_two_handed_heavy" : null;
+            case "hammer", "dig" -> Wielding.isTwoHanded(player, held) ? "pose_two_handed_heavy" : null;
             case "bow" -> "pose_two_handed_bow";
             case "crossbow" -> "pose_two_handed_crossbow";
             default -> null;

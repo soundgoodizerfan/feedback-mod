@@ -32,8 +32,8 @@ public final class HaftedLayers {
 
     /** Texel size of every layer. */
     public static final int SIZE = 16;
-    /** The most extra edge slices a head grows by. */
-    public static final int MAX_EDGE_STEPS = 3;
+    /** The most extra edge slices a head grows by, and the most a head along the haft (a blade) shortens by: the front cut pulled back over the back cut, no middle slice left. */
+    public static final int MAX_EDGE_STEPS = 5, MIN_EDGE_STEPS = -5;
     /** Steps of haft a stick adds beyond the first. */
     public static final int STEPS_PER_STICK = 2;
 
@@ -440,6 +440,9 @@ public final class HaftedLayers {
     /** A head in its three cuts, lengthened by its edge axis as far as the canvas allows: the slices its far end moved out by, or -1 if its files are missing. */
     private static int head(List<Placement> out, Sprites sprites, Face face, int steps, boolean mirrored, int side, boolean clamp, Solids solids) {
         String kind = face.kind();
+        // Only a head along the haft shortens: its cuts overlap. One across it (an axe, a pick) stays at its default.
+        if (face.edge() < 0 && !ALONG.contains(kind))
+            face = new Face(face.letter(), kind, face.variant(), 0, face.material());
         String stem = "head_" + kind;
         String named = face.variant().isEmpty() ? null : stem + "_" + face.variant();
         // A relic (a mod's named blade) has its own cuts, named by its material, drawn before the kind's variant or plain cuts.
@@ -460,16 +463,17 @@ public final class HaftedLayers {
         boolean oddToBack = dirY == -1 || oddSliceToBack(sprites, use, r, steps, sx, sy, side);
         // A crescent hung by its heel grows from the point's end only, or the heel would walk off the haft; the heel is the front cut (the back one mirrored).
         boolean heel = kind.equals("sickle") && !face.variant().equals("billhook");
-        for (int k = face.edge(); k >= 0; k--) {
+        int floor = ALONG.contains(kind) ? MIN_EDGE_STEPS : 0;
+        for (int k = face.edge(); k >= floor; k--) {
             // The back end steps out by half the extra slices, the front by the rest; the slices fill between. A head across the haft
             // gives its odd slice to the end that keeps it nearest the haft's line, so it grows about the rod and not off to one side.
-            int a = heel ? (mirrored ? 0 : k) : oddToBack ? (k + 1) / 2 : k / 2, c = k - a;
+            int a = k < 0 ? 0 : heel ? (mirrored ? 0 : k) : oddToBack ? (k + 1) / 2 : k / 2, c = k - a;
             List<Placement> cut = new ArrayList<>();
             cut.add(new Placement(use + "_back" + r, face.letter(), steps - a * dirX + sx, -steps - a * dirY + sy, side));
             for (int j = -a; j <= c; j++)
                 cut.add(new Placement(use + "_mid" + r, face.letter(), steps + j * dirX + sx, -steps + j * dirY + sy, side));
             cut.add(new Placement(use + "_front" + r, face.letter(), steps + c * dirX + sx, -steps + c * dirY + sy, side));
-            if (k == 0 || !clamp || fits(sprites, shifted(cut))) {
+            if (k == floor || !clamp || fits(sprites, shifted(cut))) {
                 out.addAll(cut);
                 return c;
             }
@@ -520,7 +524,10 @@ public final class HaftedLayers {
         return sprites.has(stem + "_back" + r) && sprites.has(stem + "_mid" + r) && sprites.has(stem + "_front" + r);
     }
 
-    /** Extra middle slices the head's edge axis asks for: none at the default, {@link #MAX_EDGE_STEPS} at the top of the range. */
+    /**
+     * Extra middle slices the head's edge axis asks for: none at the default, {@link #MAX_EDGE_STEPS} at the top of the range, and below the
+     * default up to {@link #MIN_EDGE_STEPS} (negative: the cuts overlap) at the bottom, in whole texels.
+     */
     static int edgeSteps(GearBuild.Fill face, GearData data) {
         GearBake.View v = GearBake.View.of(face, data);
         return v == null ? 0 : edgeSteps(face, v.axes());
@@ -537,8 +544,10 @@ public final class HaftedLayers {
             boolean scythe = measures.part().getPath().equals("sickle_head") && value > ModularTuning.SICKLE_ART_SCYTHE
                     && (measures.variant().isEmpty() || measures.variant().equals("standard"));
             float base = scythe ? ModularTuning.SICKLE_ART_SCYTHE : axis.def();
-            float span = axis.max() - base;
-            if (span <= 0 || value <= base)
+            float span = axis.max() - base, low = base - axis.min();
+            if (value < base)
+                return low <= 0 ? 0 : Math.max(MIN_EDGE_STEPS, Math.round(MIN_EDGE_STEPS * (base - value) / low));
+            if (span <= 0 || value == base)
                 return 0;
             return Math.min(MAX_EDGE_STEPS, Math.round(MAX_EDGE_STEPS * (value - base) / span));
         }
