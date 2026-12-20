@@ -152,6 +152,7 @@ public final class Strike {
         float share = share(all, chosen);
         if (share < 1f)
             event.setAmount(event.getAmount() * share);
+        StyleEffects.onSweep(event, attacker, weapon, chosen);
         Feedback.LOGGER.debug("[strike] {} style {} fit {} share {}", attacker.getScoreboardName(), chosen.style().id(), chosen.fit(), share);
     }
 }

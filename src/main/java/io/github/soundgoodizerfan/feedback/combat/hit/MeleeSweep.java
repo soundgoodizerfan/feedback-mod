@@ -78,16 +78,26 @@ public final class MeleeSweep {
     public static void onAttack(AttackEntityEvent event) {
         if (event.getEntity() instanceof ServerPlayer player)
             restoreFall(player);
-        if (event.getEntity() instanceof ServerPlayer player)
-            SweptVolume.halfWidth(player).ifPresent(w -> hit(player, SweptVolume.targets(player, w), event.getTarget()));
+        if (event.getEntity() instanceof ServerPlayer player) {
+            StyleEffects.mark(player);
+            SweptVolume.halfWidth(player).ifPresent(w -> {
+                Strike.Offered o = Strike.of(player, player.getMainHandItem());
+                if (o == null || o.style().delivery() != StrikeStyle.Delivery.OVERHEAD)
+                    hit(player, SweptVolume.targets(player, w), event.getTarget());
+            });
+        }
     }
 
     /** A swing the client's pick missed everything on. */
     public static void miss(ServerPlayer player) {
         restoreFall(player);
         io.github.soundgoodizerfan.feedback.modular.bench.TestRigBlock.swing(player);
+        StyleEffects.mark(player);
         SweptVolume.halfWidth(player).ifPresent(w -> {
             List<LivingEntity> targets = SweptVolume.targets(player, w);
+            Strike.Offered o = Strike.of(player, player.getMainHandItem());
+            if (o != null && o.style().delivery() == StrikeStyle.Delivery.OVERHEAD && targets.size() > 1)
+                targets = targets.subList(0, 1); // an overhead blow has one target
             if (!targets.isEmpty()) {
                 hit(player, targets, null);
                 player.resetAttackStrengthTicker();
@@ -102,6 +112,9 @@ public final class MeleeSweep {
         ServerLevel level = player.serverLevel();
         float yaw = player.getYRot() * Mth.DEG_TO_RAD;
         boolean landed = false;
+        boolean sweeping = StyleEffects.has(player, weapon, "sweep");
+        if (sweeping)
+            StyleEffects.split(player, targets.size() + (picked != null && !targets.contains(picked) ? 1 : 0));
         for (LivingEntity target : targets) {
             if (target == picked)
                 continue;
@@ -110,7 +123,8 @@ public final class MeleeSweep {
             float amount = base * (0.2f + charge * charge * 0.8f) + bonus * charge;
             if (target.hurt(source, amount)) {
                 landed = true;
-                target.knockback(ModularTuning.SWEEP_KNOCKBACK * charge, Mth.sin(yaw), -Mth.cos(yaw));
+                if (!sweeping) // a sweep shoves sideways, in StyleEffects
+                    target.knockback(ModularTuning.SWEEP_KNOCKBACK * charge, Mth.sin(yaw), -Mth.cos(yaw));
                 weapon.hurtAndBreak(ModularStacks.cap(weapon, 1), player, EquipmentSlot.MAINHAND);
                 ModularStacks.wetUse(weapon, player);
             }

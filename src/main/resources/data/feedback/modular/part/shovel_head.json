@@ -141,7 +141,8 @@
           "corrosion",
           "dig.class",
           "axis.edge_length",
-          "axis.head_size"
+          "axis.head_size",
+          "styles"
         ]
       },
       "vanilla": {

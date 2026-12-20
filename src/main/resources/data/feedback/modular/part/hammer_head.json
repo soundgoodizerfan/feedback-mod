@@ -206,7 +206,8 @@
           "axis.edge_length",
           "edge_toughness",
           "hammer.blow",
-          "head.wear"
+          "head.wear",
+          "styles"
         ],
         "roles": {
           "H": [

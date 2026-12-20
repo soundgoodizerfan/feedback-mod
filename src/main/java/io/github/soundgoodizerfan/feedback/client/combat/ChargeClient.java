@@ -99,6 +99,12 @@ public final class ChargeClient {
                 s == 3 ? Mth.clamp(in / REMOTE_STAGE, 0f, 1f) : 0f};
     }
 
+    /** Whether the style {@code who} strikes {@code stack} with charges on use (the server's {@code BladeCharge.hold} gate). */
+    static boolean charges(LivingEntity who, ItemStack stack) {
+        var chosen = io.github.soundgoodizerfan.feedback.combat.hit.Strike.of(who, stack);
+        return chosen != null && chosen.style().use() == io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle.Use.CHARGE;
+    }
+
     /** The backport's stab, a thrust along the look and a short return, for a swing of progress {@code swing}. */
     static void stab(PoseStack pose, float swing) {
         float g = -(Mth.cos(Mth.PI * Mth.clamp(swing / 0.05f, 0f, 1f)) - 1f) / 2f;
@@ -164,7 +170,7 @@ public final class ChargeClient {
         public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
             if (entity.isUsingItem() && entity.getUsedItemHand() == hand && stack.getUseAnimation() == UseAnim.BLOCK)
                 return HumanoidModel.ArmPose.valueOf("FEEDBACK_BLADE_BLOCK");
-            if (!io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(entity, stack) && stage(entity) == 0)
+            if (!charges(entity, stack) && stage(entity) == 0)
                 return null;
             return hand == InteractionHand.MAIN_HAND && stage(entity) > 0 ? HumanoidModel.ArmPose.valueOf("FEEDBACK_SPEAR") : null;
         }
@@ -194,7 +200,7 @@ public final class ChargeClient {
                 return true;
             }
             // Only a spear's face stabs and braces; the one hafted item is every other tool too.
-            if (!io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, stack) && stage(player) == 0)
+            if (!charges(player, stack) && stage(player) == 0)
                 return false;
             int s = stage(player);
             int side = arm == HumanoidArm.RIGHT ? 1 : -1;

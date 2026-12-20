@@ -30,7 +30,7 @@ final class ChargePick {
     /** The entity the held spear strikes now, or null for no spear or nothing there (the caller then takes vanilla's pick). */
     @Nullable
     static Entity pick(Minecraft mc, Player player) {
-        if (mc.level == null || !io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, player.getMainHandItem()))
+        if (mc.level == null || !ChargeClient.charges(player, player.getMainHandItem()))
             return null;
         double reach = player.entityInteractionRange();
         Vec3 eye = player.getEyePosition(), look = player.getViewVector(1f), end = eye.add(look.scale(reach));

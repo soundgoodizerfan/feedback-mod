@@ -50,7 +50,9 @@ public final class SweptVolume {
             return Optional.empty();
         // A staff bakes no balance figure and sweeps with either end: it takes the widest volume.
         float balance = "staff".equals(family) ? 1f : Math.max(0f, Math.min(1f, figures.get(Fig.BALANCE)));
-        return Optional.of(ModularTuning.SWEEP_HALF_WIDTH_MIN + ModularTuning.SWEEP_HALF_WIDTH_BALANCE * balance);
+        float half = ModularTuning.SWEEP_HALF_WIDTH_MIN + ModularTuning.SWEEP_HALF_WIDTH_BALANCE * balance;
+        // a sweep style swings wider; an overhead style's one-target limit is MeleeSweep's
+        return Optional.of(StyleEffects.has(player, weapon, "sweep") ? half * ModularTuning.SWEEP_STYLE_WIDTH : half);
     }
 
     /** The living things the volume covers, nearest first, never the wielder, its mount or an ally. */

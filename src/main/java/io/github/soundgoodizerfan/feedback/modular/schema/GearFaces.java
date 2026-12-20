@@ -111,6 +111,11 @@ public final class GearFaces {
         ACTIVE.set(chosen);
     }
 
+    /** Names head {@code index} (front first) as the one the next durability point lands on: the head a blow was delivered with. */
+    public static void useHead(int index) {
+        ACTIVE.set(index);
+    }
+
     /** The head the next point lands on is the front one again. */
     public static void done() {
         ACTIVE.set(0);

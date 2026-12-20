@@ -213,7 +213,8 @@
           "dig.class",
           "throw.speed",
           "axis.head_size",
-          "axis.edge_length"
+          "axis.edge_length",
+          "styles"
         ]
       },
       "names": {

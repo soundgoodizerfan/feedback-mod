@@ -27,10 +27,13 @@ public final class Mail implements ModularTrait {
             return;
         ItemStack weapon = io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource.weapon(attacker, event.getSource());
         String family = io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.shape(weapon);
-        boolean edged = "blade".equals(family);
-        if (edged && io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(attacker, weapon))
+        // A built weapon's blow class is its strike style's; anything else falls to its shape.
+        var style = io.github.soundgoodizerfan.feedback.combat.hit.Strike.of(attacker, weapon);
+        var blow = style == null ? null : style.style().blow();
+        boolean edged = blow == null ? "blade".equals(family) : blow == io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle.Blow.SLASH;
+        if (blow == io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle.Blow.PIERCE)
             Billhook.open(wearer, attacker, params.get("pierce_bleed_seconds", 4f), params.get("pierce_bleed_damage", 1f));
-        else if ("hammer".equals(family) || (family == null && weapon.is(ItemTags.MACE_ENCHANTABLE)))
+        else if (blow == io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle.Blow.BLUNT || blow == null && ("hammer".equals(family) || (family == null && weapon.is(ItemTags.MACE_ENCHANTABLE))))
             event.setAmount(event.getAmount() * bluntMult(params));
         else if (edged || (family == null && (weapon.is(ItemTags.SWORDS) || weapon.is(ItemTags.AXES))))
             event.setAmount(event.getAmount() * slashMult(params));

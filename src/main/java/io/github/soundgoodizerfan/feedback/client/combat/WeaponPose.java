@@ -158,10 +158,16 @@ public final class WeaponPose {
         GearType type = GearData.known().types().get(design.type());
         if (type == null)
             return null;
+        var chosen = io.github.soundgoodizerfan.feedback.combat.hit.Strike.of(player, held);
+        var delivery = chosen == null ? io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle.Delivery.NONE : chosen.style().delivery();
+        boolean two = Wielding.isTwoHanded(player, held);
         String pose = switch (kind(design, type, false)) {
-            case "blade" -> !Wielding.isTwoHanded(player, held) ? null
-                    : io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, held) ? "pose_two_handed_polearm" : "pose_two_handed_sword";
-            case "hammer", "dig" -> Wielding.isTwoHanded(player, held) ? "pose_two_handed_heavy" : null;
+            case "blade" -> !two ? null : switch (delivery) {
+                case LINE -> "pose_two_handed_polearm";
+                case OVERHEAD -> "pose_two_handed_heavy";
+                default -> "pose_two_handed_sword";
+            };
+            case "hammer", "dig" -> two ? "pose_two_handed_heavy" : null;
             case "bow" -> "pose_two_handed_bow";
             case "crossbow" -> "pose_two_handed_crossbow";
             default -> null;

@@ -61,8 +61,15 @@ public final class DamageClass {
         String shape = design == null ? null : io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.shape(design, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known());
         if (shape == null)
             return null;
+        var style = io.github.soundgoodizerfan.feedback.combat.hit.Strike.of(p, hand);
+        if (style != null)
+            return switch (style.style().blow()) {
+                case SLASH -> Kind.SLASH;
+                case PIERCE -> Kind.PIERCE;
+                case BLUNT -> Kind.BLUNT;
+            };
         return switch (shape) {
-            case "blade" -> io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(p, hand) ? Kind.PIERCE : Kind.SLASH;
+            case "blade" -> Kind.SLASH;
             case "hammer", "dig" -> Kind.BLUNT;
             default -> null;
         };

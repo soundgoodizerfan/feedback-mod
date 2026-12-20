@@ -323,36 +323,51 @@ public final class UpswingSwing {
             return null;
         if (two)
             hand = AnimatedHand.TWO_HANDED;
-        String side = right ? "right" : "left";
-        return switch (WeaponPose.kind(design, type, true)) {
-            case "blade" -> Strike.stabs(player, held)
-                    ? new Swing(two ? "bettercombat:two_handed_stab_" + side : "bettercombat:one_handed_stab", hand, arm, delay,
-                            upswing(WINDUP_SPEAR, delay), "bettercombat:spear_stab")
-                    : two
-                    ? new Swing("bettercombat:two_handed_slash_horizontal_" + side, hand, arm, delay,
-                            windup, "bettercombat:claymore_swing")
-                    : new Swing("bettercombat:one_handed_slash_horizontal_" + side, hand, arm, delay,
-                            windup, h < 0.25f ? "bettercombat:dagger_slash" : "bettercombat:sword_slash");
-            case "hammer" -> !off && !player.onGround() && player.fallDistance > 1.5f
-                    ? new Swing("bettercombat:two_handed_slam_heavy", AnimatedHand.TWO_HANDED, arm, delay, upswing(WINDUP_SLAM, delay), "bettercombat:hammer_slam")
-                    : two
-                    ? new Swing("bettercombat:two_handed_slam", hand, arm, delay, windup, "bettercombat:hammer_slam")
-                    : new Swing("bettercombat:one_handed_slam", hand, arm, delay, windup, "bettercombat:mace_slash");
-            // A digging head that is a weapon (a war pick, a scythe) is swung down like a mace; a mining tool keeps vanilla's swing.
-            case "dig" -> !OffhandStrike.strikes(held) ? null
-                    : two
-                    ? new Swing("bettercombat:two_handed_slam", hand, arm, delay, windup, "bettercombat:hammer_slam")
-                    : new Swing("bettercombat:one_handed_slam", hand, arm, delay, windup, "bettercombat:mace_slash");
-            // A staff is swung in both hands whatever the grip: a sweep each way, then a slam. The order and clips are the
-            // ones Better Combat's own staff weapon attributes name; nothing is copied.
-            case "staff" -> off ? null : switch (next % 3) {
-                case 2 -> new Swing("bettercombat:two_handed_slam", AnimatedHand.TWO_HANDED, arm, delay,
-                        upswing(WINDUP_HEAVY, delay), "bettercombat:staff_slam");
-                default -> new Swing("bettercombat:two_handed_slash_horizontal_" + (next % 3 == 0 ? "right" : "left"),
-                        AnimatedHand.TWO_HANDED, arm, delay, windup, "bettercombat:staff_slash");
-            };
-            default -> null;
+        String kind = WeaponPose.kind(design, type, true);
+        boolean staff = kind.equals("staff");
+        // A mining tool keeps vanilla's swing; a staff is swung in both hands whatever the grip, and not from the off hand.
+        if (!(kind.equals("blade") || kind.equals("hammer") || kind.equals("dig") || staff) || kind.equals("dig") && !OffhandStrike.strikes(held)
+                || staff && off)
+            return null;
+        if (kind.equals("hammer") && !off && !player.onGround() && player.fallDistance > 1.5f)
+            return new Swing("bettercombat:two_handed_slam_heavy", AnimatedHand.TWO_HANDED, arm, delay, upswing(WINDUP_SLAM, delay), "bettercombat:hammer_slam");
+        Strike.Offered chosen = Strike.of(player, held);
+        if (chosen == null)
+            return null;
+        var style = chosen.style();
+        if (staff)
+            hand = AnimatedHand.TWO_HANDED;
+        String clip = two || staff ? style.clipTwo() : style.clipOne(), sound = style.sound();
+        if (clip.isEmpty())
+            return null;
+        float up = switch (style.windup()) {
+            case "spear" -> upswing(WINDUP_SPEAR, delay);
+            case "slam" -> upswing(WINDUP_SLAM, delay);
+            default -> windup;
         };
+        if (staff && style.id().equals("strike")) {
+            // Today's staff cycle (the clips Better Combat's own staff attributes name): a slash each way, then a slam.
+            if (next % 3 == 2) {
+                clip = "bettercombat:two_handed_slam";
+                sound = "bettercombat:staff_slam";
+                up = upswing(WINDUP_HEAVY, delay);
+            } else
+                right = next % 3 == 0;
+        }
+        clip = sided(clip) ? clip + (right ? "_right" : "_left") : clip;
+        Feedback.LOGGER.debug("[style-clip] {} -> {} (two-handed {})", style.id(), clip, two || staff);
+        return new Swing(clip, hand, arm, delay, up, sound);
+    }
+
+    private static final java.util.Map<String, Boolean> SIDED = new java.util.HashMap<>();
+
+    /** Whether Better Combat ships {@code clip} in a left and right form; cached, the resource lookup runs once per clip. */
+    private static boolean sided(String clip) {
+        return SIDED.computeIfAbsent(clip, c -> {
+            var id = ResourceLocation.parse(c);
+            return Minecraft.getInstance().getResourceManager()
+                    .getResource(id.withPath("player_animations/" + id.getPath() + "_right.json")).isPresent();
+        });
     }
 
     /** The strike's share of a {@code length}-tick swing that lands {@code ticks} in. */
@@ -387,6 +402,12 @@ public final class UpswingSwing {
             placement = new ParticlePlacement("slash90", 0f, -0.1f, 0f, 0f, 0f, roll);
         else if (clip.startsWith("bettercombat:two_handed_slash_horizontal"))
             placement = new ParticlePlacement("slash180", 0f, -0.1f, 0f, 0f, 0f, roll - 5f);
+        else if (clip.startsWith("bettercombat:two_handed_slash_vertical"))
+            placement = new ParticlePlacement("slash180", 0f, -0.1f, 0f, 0f, 0f, 90f);
+        else if (clip.startsWith("bettercombat:one_handed_swipe_horizontal"))
+            placement = new ParticlePlacement("slash90", 0f, -0.1f, 0f, 0f, 0f, 0f);
+        else if (clip.equals("bettercombat:two_handed_spin"))
+            placement = new ParticlePlacement("slash360", 0f, -0.1f, 0f, 0f, 0f, 0f);
         else if (clip.contains("handed_stab"))
             placement = new ParticlePlacement("stab", 0f, -0.15f, 0f, 0f, 0f, 0f);
         else

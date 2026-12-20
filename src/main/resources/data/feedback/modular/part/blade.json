@@ -396,7 +396,8 @@
           "axis.barb",
           "edge_toughness",
           "knife.cut",
-          "axis.thickness"
+          "axis.thickness",
+          "styles"
         ],
         "roles": {
           "H": [

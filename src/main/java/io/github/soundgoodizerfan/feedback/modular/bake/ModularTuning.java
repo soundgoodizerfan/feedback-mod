@@ -851,6 +851,11 @@ public final class ModularTuning {
     /** Horizontal push on each extra target, before the swing's charge scales it (vanilla's attack uses 0.5). */
     public static final double SWEEP_KNOCKBACK = 0.5;
 
+    /** A sweep style's swept half-width, times the ordinary one. */
+    public static final float SWEEP_STYLE_WIDTH = 1.5f;
+    /** Horizontal pull a hook style gives the target toward the wielder (vanilla's attack pushes with 0.5). */
+    public static final double HOOK_PULL = 0.5;
+
     // --- the grapple (combat/tether/GrappleHook) -----------------------------------------------
 
     /** Hook flight speed, blocks per tick, leaving the hand. */

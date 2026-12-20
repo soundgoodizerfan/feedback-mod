@@ -113,6 +113,19 @@ final class WeaponUses {
         // What a thrown build leaves the hand at: one arm's throw over its mass (Throwing.launchSpeed).
         if (f.get(Fig.MASS) > 0f)
             out.add(fixed("throw.speed", Throwing.launchSpeed(f.get(Fig.MASS)), "%.2f"));
+        // The ways its heads strike (the stance wheel's second ring), named from the baked fits.
+        GearData data = GearData.known();
+        List<io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle> offers = new ArrayList<>(GearHead.typeStyles(d, data));
+        GearHead.of(d, data).forEach(h -> offers.addAll(h.styles()));
+        List<Component> names = new ArrayList<>();
+        for (var s : offers)
+            if (f.stats().containsKey(io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle.key(s.id()))
+                    && names.stream().noneMatch(n -> n.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                            && t.getKey().equals(io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle.langKey(s.id()))))
+                names.add(Component.translatable(io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle.langKey(s.id())));
+        if (!names.isEmpty())
+            out.add(new Use("styles", Component.translatable(ModularMeasures.langKey("styles"),
+                    net.minecraft.network.chat.ComponentUtils.formatList(names, Component.literal(", "))), names.size()));
         Harvest harvest = harvest(d, f);
         if (harvest.rank() >= 0)
             out.add(new Use("dig.class", Component.translatable(ModularMeasures.langKey("dig.class"),

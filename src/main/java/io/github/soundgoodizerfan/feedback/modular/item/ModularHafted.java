@@ -50,6 +50,7 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.combat.hit.StyleEffects;
 import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.TooltipFlag;
@@ -232,6 +233,15 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         return super.getAttackDamageBonus(target, damage, source) * Hammer.weight(weapon);
     }
 
+    /** A chop style brings a raised shield down for vanilla's own time (a skill's longer disable replaces it). */
+    @Override
+    public boolean canDisableShield(ItemStack stack, ItemStack shield, LivingEntity entity, LivingEntity attacker) {
+        boolean chop = StyleEffects.swinging(attacker) && StyleEffects.has(attacker, stack, "chop");
+        if (chop)
+            Feedback.LOGGER.debug("[style-fx] {} chop disables shield of {}", attacker.getScoreboardName(), entity.getScoreboardName());
+        return chop;
+    }
+
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         return !smashes(stack, attacker) || super.hurtEnemy(stack, target, attacker);
@@ -240,6 +250,9 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
     @Override
     public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         GearFaces.use(stack, null);
+        var style = io.github.soundgoodizerfan.feedback.combat.hit.Strike.of(attacker, stack);
+        if (style != null)
+            GearFaces.useHead(style.head());
         try {
             if (smashes(stack, attacker)) {
                 Hammer.paySmash(attacker, stack);
@@ -247,8 +260,12 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
                 return;
             }
             String combat = GearFaces.combat(stack);
-            if (Hammer.is(stack))
+            if (style != null && "smash".equals(style.style().effect())) {
                 Hammer.stagger(target, attacker, stack);
+                Feedback.LOGGER.debug("[style-fx] {} smash staggers {}", attacker.getScoreboardName(), target.getScoreboardName());
+            }
+            if (style != null && "hook".equals(style.style().effect()) && StyleEffects.swinging(attacker))
+                StyleEffects.hook(target, attacker);
             stack.hurtAndBreak(combat.equals("dig") || combat.equals("hammer") ? 2 : 1, attacker, EquipmentSlot.MAINHAND);
             ModularStacks.wetUse(stack, attacker);
         } finally {

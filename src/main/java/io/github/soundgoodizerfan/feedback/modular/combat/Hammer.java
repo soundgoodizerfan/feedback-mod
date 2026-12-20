@@ -31,7 +31,7 @@ import net.minecraft.core.Direction;
  * What every hammer head does by being one, so no shape's trait can displace it, each by the baked figures: it
  * <b>staggers</b> by its blow's impact (capped); it <b>smashes</b> on a fall and <b>slams</b> a full swing into the
  * ground, both by the head's mass and both paid in stamina (short of it, the blow lands plain; a slam also stretches
- * the next swing); and a small striking face <b>pierces</b> armour, the smaller the more.
+ * the next swing); and in the pierce style a small striking face <b>pierces</b> armour, the smaller the more (any head that offers it).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Hammer {
@@ -86,7 +86,8 @@ public final class Hammer {
         if (!(event.getSource().getDirectEntity() instanceof LivingEntity attacker) || attacker.level().isClientSide)
             return;
         ItemStack weapon = StrikeSource.weapon(attacker, event.getSource());
-        if (!is(weapon))
+        if (!io.github.soundgoodizerfan.feedback.combat.hit.StyleEffects.isMelee(attacker, event.getSource())
+                || !io.github.soundgoodizerfan.feedback.combat.hit.StyleEffects.has(attacker, weapon, "pierce"))
             return;
         float share = pierce(weapon);
         if (share > 0f)

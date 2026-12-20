@@ -41,7 +41,10 @@ final class StanceWheelScreen extends Screen {
 
     private void refresh() {
         List<String> now = new ArrayList<>(List.of(""));
-        Strike.offered(minecraft.player.getMainHandItem()).forEach(o -> now.add(o.style().id()));
+        var offered = Strike.offered(minecraft.player.getMainHandItem());
+        // One style (or none) is no choice: Auto answers, so no second ring.
+        if (offered.size() > 1)
+            offered.forEach(o -> now.add(o.style().id()));
         if (!now.equals(styles)) {
             styles = now;
             style = new RingRuns(now.size(), 70, 108);
@@ -52,7 +55,7 @@ final class StanceWheelScreen extends Screen {
     private RingRuns ring(double mx, double my) {
         refresh();
         double dx = mx - width / 2.0, dy = my - height / 2.0, r = Math.sqrt(dx * dx + dy * dy);
-        return r < GRIP.in ? null : r < style.in ? GRIP : style;
+        return r < GRIP.in ? null : r < style.in ? GRIP : styles.size() < 2 ? null : style;
     }
 
     private void pick(double mx, double my) {
@@ -88,7 +91,8 @@ final class StanceWheelScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(width / 2f, height / 2f, 0);
         draw(g, GRIP, Stance.Grip.values(), stance.grip(), over == GRIP ? at : -1);
-        draw(g, style, styles.toArray(), stance.style(), over == style ? at : -1);
+        if (styles.size() > 1)
+            draw(g, style, styles.toArray(), styles.contains(stance.style()) ? stance.style() : "", over == style ? at : -1);
         g.pose().popPose();
     }
 
@@ -101,7 +105,7 @@ final class StanceWheelScreen extends Screen {
             ring.draw(g, i, face, rim);
             int r = (ring.in + ring.out) / 2;
             int x = (int) Math.round(Math.cos(ring.angle(i)) * r), y = (int) Math.round(Math.sin(ring.angle(i)) * r);
-            // shortcut: the style ring borrows the old swing and stab icons until each style has its own
+            // shortcut: the style ring borrows the old swing and stab icons until each style has its own (per-style wheel icons are in the art backlog)
             String icon = choices[i] instanceof Stance.Grip grip ? "grip_" + grip.name().toLowerCase(java.util.Locale.ROOT) : styleIcon((String) choices[i]);
             g.blit(Feedback.id("textures/gui/stance/" + icon + ".png"), x - 8, y - 14, 0, 0, 16, 16, 16, 16);
             var lines = font.split(Component.translatable(choices[i] instanceof Stance.Grip grip ? Stance.key(grip) : Stance.styleKey((String) choices[i])), 44);
