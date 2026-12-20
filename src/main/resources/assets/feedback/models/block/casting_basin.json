@@ -1,9 +1,10 @@
 {
   "parent": "block/block",
   "textures": {
-    "side": "feedback:block/terracotta_tile_large",
-    "top": "feedback:block/brick_refractory",
-    "particle": "feedback:block/terracotta_tile_large"
+    "side": "feedback:block/casting_basin_side",
+    "top": "feedback:block/casting_basin_top",
+    "inner": "feedback:block/casting_basin_inner",
+    "particle": "feedback:block/casting_basin_side"
   },
   "elements": [
     {
@@ -24,14 +25,15 @@
         "south": {
           "texture": "#side"
         },
-        "west": {
-          "texture": "#side"
-        },
         "east": {
           "texture": "#side"
         },
-        "down": {
+        "west": {
           "texture": "#side"
+        },
+        "down": {
+          "texture": "#side",
+          "cullface": "down"
         },
         "up": {
           "texture": "#top"
@@ -54,15 +56,12 @@
           "texture": "#side"
         },
         "south": {
-          "texture": "#side"
-        },
-        "west": {
-          "texture": "#side"
+          "texture": "#inner"
         },
         "east": {
           "texture": "#side"
         },
-        "down": {
+        "west": {
           "texture": "#side"
         },
         "up": {
@@ -83,18 +82,15 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#inner"
         },
         "south": {
-          "texture": "#side"
-        },
-        "west": {
           "texture": "#side"
         },
         "east": {
           "texture": "#side"
         },
-        "down": {
+        "west": {
           "texture": "#side"
         },
         "up": {
@@ -114,19 +110,10 @@
         14
       ],
       "faces": {
-        "north": {
-          "texture": "#side"
-        },
-        "south": {
-          "texture": "#side"
+        "east": {
+          "texture": "#inner"
         },
         "west": {
-          "texture": "#side"
-        },
-        "east": {
-          "texture": "#side"
-        },
-        "down": {
           "texture": "#side"
         },
         "up": {
@@ -146,20 +133,11 @@
         14
       ],
       "faces": {
-        "north": {
-          "texture": "#side"
-        },
-        "south": {
-          "texture": "#side"
-        },
-        "west": {
-          "texture": "#side"
-        },
         "east": {
           "texture": "#side"
         },
-        "down": {
-          "texture": "#side"
+        "west": {
+          "texture": "#inner"
         },
         "up": {
           "texture": "#top"

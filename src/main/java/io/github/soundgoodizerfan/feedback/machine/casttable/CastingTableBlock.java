@@ -27,13 +27,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A table for single casts and for making molds: see {@link CastingTableBlockEntity}. */
 public class CastingTableBlock extends BaseEntityBlock {
 
     public static final MapCodec<CastingTableBlock> CODEC = simpleCodec(CastingTableBlock::new);
-    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 14, 16);
+    // Mirrors models/block/casting_table.json: top slab y12-16 (recess left solid) on four 3x3 legs.
+    private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 12, 0, 16, 16, 16),
+            Block.box(0, 0, 0, 3, 12, 3), Block.box(13, 0, 0, 16, 12, 3),
+            Block.box(0, 0, 13, 3, 12, 16), Block.box(13, 0, 13, 16, 12, 16));
 
     public CastingTableBlock(Properties properties) {
         super(properties);
