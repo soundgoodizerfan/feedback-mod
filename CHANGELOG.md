@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-19
 
+- Carried gear (tools, weapons, staffs, armour, curios, shields, bows, guns) updates its figures to the current game the first time it is in your pack after a world loads or you join, so gear made before an update picks up its changes.
 - Strike styles replace the stance wheel's Swing and Stab: each head offers its own (slash, thrust, smash, sweep, pierce, chop, hook, strike), the second ring lists those the weapon in hand offers, and Auto picks the best fit. Effects, blow classes and swing animations follow the style (see Tools and Weapons, Strike styles, and Combat, Stance wheel).
 - Stance wheel and two-handed grips also govern hard-hitting digging heads (war pick, axe, scythe; damage 3 or more): they take both hands, strain, dual wield and swing with the heavy pose (see Combat, Two hands, or one in each).
 - Blade art follows the length axis both ways: shorter blades are drawn shorter, longer ones longer (see Composed Parts).

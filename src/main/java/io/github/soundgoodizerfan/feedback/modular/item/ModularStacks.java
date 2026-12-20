@@ -372,6 +372,15 @@ public final class ModularStacks {
 
     private static final Map<ItemStack, Seen> SEEN = new java.util.WeakHashMap<>();
 
+    /** Behaviours whose stacks hold nothing but what the bake writes, so a rebake loses nothing: carried gear. Live-state types (a tube's seal, a cell's charge, a dish) are left out. */
+    private static final java.util.Set<String> CARRIED = java.util.Set.of("swung", "staff", "armour", "accessory", "glove", "jewel", "ornament",
+            "shield", "bow", "crossbow", "ranged", "shears", "hand");
+
+    private static boolean carried(GearBuild build) {
+        GearType type = build == null ? null : GearData.known().any(build.type());
+        return type != null && CARRIED.contains(type.behaviour());
+    }
+
     /**
      * {@link #refresh} when anything {@link #stepOf} reads has changed since the last tick's look: the build and figures instances (a component
      * is replaced, never edited), the damage and its limit, a held cast, the gear data. A hit that wears the stack changes its damage, so the
@@ -385,7 +394,13 @@ public final class ModularStacks {
         if (seen.build == build && seen.figures == figures && seen.damage == stack.getDamageValue() && seen.max == stack.getMaxDamage()
                 && seen.held == held && seen.data == GearData.generation())
             return;
-        refresh(stack);
+        if (seen.data != GearData.generation() && carried(build)) {
+            // Figures are a function of build and data: carried gear first seen since gear data loaded (a world load, a join, a /reload) bakes
+            // again, so new part data and bake code reach gear made before. Once per stack per load.
+            Feedback.LOGGER.debug("[rebake] {} on gear data generation {}", stack.getHoverName().getString(), GearData.generation());
+            rebake(stack);
+        } else
+            refresh(stack);
         seen.build = build(stack);
         seen.figures = figures(stack);
         seen.damage = stack.getDamageValue();
