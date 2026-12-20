@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "P": {
-      "tag": "c:bricks/normal"
+      "item": "feedback:smeltery_brick"
     },
     "C": {
       "tag": "c:cobblestones"

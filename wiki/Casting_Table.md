@@ -24,7 +24,7 @@ A mold on the table cools as an item does ([Heat](Heat.md)) and glows while it i
 
 ## What you see
 
-The table is a brick bench on four cobblestone legs with a shallow recess in its top; its hitbox is the slab and the legs. The blank, pattern or mold sits in the recess and is drawn there. A mold's melt is drawn at its fill level, glowing by its heat and dulling as it cools, and the cast piece is drawn once it has set. [Jade](Mod_Jade.md) names what the mold and its melt hold, as blocks, ingots and nuggets, and whether it is molten, setting or set.
+The table is a [Smeltery Brick](Smeltery.md) bench on four cobblestone legs with a shallow recess in its top; its hitbox is the slab and the legs. The blank, pattern or mold sits in the recess and is drawn there. A mold's melt is drawn at its fill level, glowing by its heat and dulling as it cools, and the cast piece is drawn once it has set. [Jade](Mod_Jade.md) names what the mold and its melt hold, as blocks, ingots and nuggets, and whether it is molten, setting or set.
 
 ## How the molds work
 
