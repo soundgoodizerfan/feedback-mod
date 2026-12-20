@@ -29,7 +29,9 @@ public final class CastState {
         MOLTEN, SETTING, SET;
 
         public Component word() {
-            return Component.translatable("feedback.readout.cast." + name().toLowerCase(java.util.Locale.ROOT));
+            String id = name().toLowerCase(java.util.Locale.ROOT);
+            return Readout.gloss(Component.translatable("feedback.readout.cast." + id), "feedback.gloss.cast." + id,
+                    Readout.number(SETTING_AT * 100));
         }
     }
 

@@ -877,6 +877,8 @@ Copied or derived from Minecraft 1.21.1's textures (Mojang AB assets, reused by 
 - `entity/ghoul.png`: the vanilla zombie skin, recoloured by region.
 - `entity/super_mutant.png`: our own pixels, with the light and dark grain of one patch of the vanilla zombie skin.
 - `block/lead_chest.png`: the vanilla chest texture, recoloured.
+- `block/casting_table_{top,side}.png`, `block/casting_basin_{top,side,inner}.png`: the vanilla bricks texture, re-lit by course, ground flat, fired darker or sooted (generator `art/derive/casting/casting_textures.py`).
+- `block/casting_table_leg.png`: the vanilla cobblestone texture, unchanged.
 - `item/copper_bucket.png`: the vanilla bucket, recoloured.
 - `item/coke.png`: the vanilla coal sprite, recoloured grey with three pores drawn in (`art/coke.py`).
 - `item/clay_blank.png`: the vanilla iron ingot sprite, recoloured to a clay blue-grey, its outline softened and its corners trimmed (`art/clay_blank.py`).

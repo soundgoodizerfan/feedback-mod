@@ -219,8 +219,8 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
             return List.of();
         boolean melts = menu.temperatureTu() >= point.get().value();
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.translatable(melts ? "tooltip.feedback.crucible.will_melt" : "tooltip.feedback.crucible.too_cold")
-                .withStyle(melts ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+        lines.add(Readout.gloss(Component.translatable(melts ? "tooltip.feedback.crucible.will_melt" : "tooltip.feedback.crucible.too_cold")
+                .withStyle(melts ? ChatFormatting.GOLD : ChatFormatting.GRAY), melts ? "feedback.gloss.melt.will" : "feedback.gloss.melt.too_cold"));
         if (Readout.instrumented(Quantity.TEMPERATURE))
             lines.add(Component.translatable("tooltip.feedback.crucible.melt_figures", Readout.temperatureReading(point.get()),
                     Readout.temperatureReading(new Tu(menu.temperatureTu()))).withStyle(ChatFormatting.DARK_GRAY));

@@ -15,7 +15,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public final class MeltUnits {
 
     private static final String[] FORMS = {"block", "ingot", "nugget"};
-    private static final int[] MB = {1296, 144, 16};
 
     private MeltUnits() {
     }
@@ -27,10 +26,13 @@ public final class MeltUnits {
         MutableComponent out = null;
         int left = mb;
         for (int i = 0; i < FORMS.length; i++) {
-            if (!forms.containsKey(FORMS[i]) || left < MB[i])
+            // Each form's volume from its form type, the one owner of it.
+            var type = io.github.soundgoodizerfan.feedback.registry.FormItems.types().get(FORMS[i]);
+            int size = type == null ? 0 : type.mb();
+            if (size <= 0 || !forms.containsKey(FORMS[i]) || left < size)
                 continue;
-            int n = left / MB[i];
-            left -= n * MB[i];
+            int n = left / size;
+            left -= n * size;
             out = join(out, Component.translatable("unit.feedback.melt." + FORMS[i] + (n == 1 ? "" : "s"), n));
         }
         if (left > 0 || out == null)
