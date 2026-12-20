@@ -35,6 +35,9 @@ The [Coke Oven](Coke_Oven.md) is a closed box built the same way, for charcoal a
 - **Drop items into the open top** and they fall into free charge slots one at a time, then melt as they heat. Anything living that stands in the pit while it is hot and holds melt is burned.
 - Every interior cell holds **1296 mB** of melt (a block of metal), and every floor cell gives one charge slot.
 - The screen shows three rows of nine slots. With more slots than that, scroll the rows with the mouse wheel. Shift-clicking a stack fills free slots out of sight too.
+- Melt amounts read as blocks, ingots, nuggets and leftover mB. Every layer in the tank gauge is at least 4 pixels tall.
+- Carrying an item over a charge slot says **Will melt** or **Too cold to melt** at the smeltery's current temperature; with a [Thermometer](Instruments.md#thermometer) it adds the item's melting point and the smeltery's temperature. Items with no melting point get no line.
+- [Jade](Mod_Jade.md) lists what the smeltery holds.
 - Slots [share the heat](Crucible.md#melting) and each tooltip says [what its piece is doing](Heat.md#what-each-piece-is-doing).
 
 ## Heat
@@ -45,7 +48,9 @@ A bigger box has a lot of wall to warm, so it heats slowly, but it loses heat on
 
 ## What you see and hear
 
-- **Melt surface:** melt fills the pit with a glowing, shimmering surface, bright in the middle and crusting darker toward the walls.
+- **Melt surface:** melt fills the pit with a glowing, shimmering surface, bright in the middle and crusting darker toward the walls. The surface rises and falls with pours and draws.
+- **Layers:** each settled layer of a [layered melt](Casting.md#layered-melts) is drawn from the bottom up in its own color, dross in gray.
+- **Windows:** through a wall block that does not block sight, such as glass, the layers show side-on.
 - **Charge:** each piece of charge shows as a glowing lump in the pit, as hot as the piece itself.
 - **Walls:** as the pit heats, a warm wash climbs the inside walls and lights the rim.
 - **Hot melt:** embers, smoke and flame rise off it. A lava rumble and a fire crackle play, louder the bigger and hotter the pit.
@@ -67,7 +72,7 @@ From a [layered melt](Casting.md#layered-melts), a drain gives its faucet the la
 
 ## Faucet
 
-Set a Smeltery Faucet against the outer face of a drain; placing it on that face points its spout outward. It reads the melt through the drain behind it. The faucet is an open stone trough sticking out from the drain, with a bronze gate in the channel. A click or a redstone signal opens it, lifting the gate; a second click shuts it. An open faucet pours **144 mB a second** (an ingot's worth) into the block directly below it: a [Casting Basin](Casting.md#casting-basin), a [Casting Table](Casting_Table.md) or any block that takes fluid. The pour shows as a falling stream with a sound, and a pop where it lands.
+Set a Smeltery Faucet against the outer face of a drain; placing it on that face points its spout outward. It reads the melt through the drain behind it. The faucet is an open stone trough sticking out from the drain, with a bronze gate in the channel. A click or a redstone signal opens it, lifting the gate; a second click shuts it. An open faucet pours **144 mB a second** (an ingot's worth) into the block directly below it: a [Casting Basin](Casting.md#casting-basin), a [Casting Table](Casting_Table.md) or any block that takes fluid. The pour shows as a stream of melt from the spout down to whatever is below: the melt surface of a basin or table, or else the top of the block. A few sparks fly where it lands, with a sound.
 
 ## See also
 
