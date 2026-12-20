@@ -49,4 +49,7 @@ public final class SmelteryTuning {
 
     /** A faucet pours this many mB every {@link #FAUCET_PERIOD_TICKS} ticks: 144 mB a second, an ingot's worth. */
     public static final int FAUCET_MB = 36, FAUCET_PERIOD_TICKS = 5;
+
+    /** A pour or draw sends the pit's melt to watching clients at most this often. */
+    public static final int MELT_SYNC_TICKS = 5;
 }

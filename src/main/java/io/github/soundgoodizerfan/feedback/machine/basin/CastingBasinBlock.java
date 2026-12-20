@@ -61,7 +61,8 @@ public class CastingBasinBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : (l, p, s, be) -> ((CastingBasinBlockEntity) be).tickServer();
+        return level.isClientSide ? (l, p, s, be) -> ((CastingBasinBlockEntity) be).tickClient()
+                : (l, p, s, be) -> ((CastingBasinBlockEntity) be).tickServer();
     }
 
     @Override
