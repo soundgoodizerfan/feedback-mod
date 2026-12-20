@@ -144,7 +144,7 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
         sell.visible = tabKind() == SELL;
         sell.active = sell.visible && want < view.wants().size() && !menu.delivered().isEmpty();
         buy.visible = tabKind() == GOODS;
-        buy.active = good < view.goods().size() && !view.goods().get(good).locked() && view.goods().get(good).left() > 0;
+        buy.active = good < view.goods().size() && view.goods().get(good).left() > 0;
     }
 
     // --- drawing ---
@@ -232,12 +232,19 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             GoodView gv = v.goods().get(idx);
             int ry = y + TOP + 1 + i * ROW - list.offset();
             skin.row(g, x + PAD + 1, ry, SHOP_W - 2, ROW, idx == good, over(mx, my, x + PAD, ry, SHOP_W, ROW));
-            boolean off = gv.locked() || gv.left() == 0;
+            boolean off = gv.left() == 0;
             g.renderItem(gv.stack(), x + PAD + 3, ry + 2);
             g.renderItemDecorations(font, gv.stack(), x + PAD + 3, ry + 2);
-            g.drawString(font, fit(gv.stack().getHoverName(), SHOP_W - 46), x + PAD + 22, ry + 2, off ? skin.dim() : skin.ink(), false);
-            g.drawString(font, gv.locked() ? Component.translatable("gui.feedback.villager.locked")
-                    : Component.translatable("gui.feedback.villager.cost", gv.price(), gv.left()), x + PAD + 22, ry + 11, off ? skin.warn() : skin.dim(), false);
+            g.drawString(font, fit(gv.stack().getHoverName(), SHOP_W - 64), x + PAD + 22, ry + 2, off ? skin.dim() : skin.ink(), false);
+            g.drawString(font, Component.translatable("gui.feedback.villager.left", gv.left()), x + PAD + 22, ry + 11, off ? skin.warn() : skin.dim(), false);
+            int cx = x + PAD + SHOP_W - 22;
+            if (!gv.costB().isEmpty()) {
+                g.renderItem(gv.costB(), cx, ry + 2);
+                g.renderItemDecorations(font, gv.costB(), cx, ry + 2);
+                cx -= 18;
+            }
+            g.renderItem(gv.cost(), cx, ry + 2);
+            g.renderItemDecorations(font, gv.cost(), cx, ry + 2);
         }
         list.end(g);
         list.bar(g, skin, leftPos + PAD + SHOP_W + 2, topPos + TOP + 1, ROW * ROWS);
@@ -246,8 +253,13 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             g.drawString(font, Component.translatable("gui.feedback.villager.no_goods"), x + SHOP_DETAIL_X + 6, y + TOP + 6, skin.dim(), false);
         else if (good < v.goods().size()) {
             GoodView gv = v.goods().get(good);
-            g.drawString(font, Component.translatable("gui.feedback.villager.cost_line", gv.price()), x + SHOP_DETAIL_X + 6, y + TOP + 6, skin.ink(), false);
-            g.drawString(font, Component.translatable("gui.feedback.villager.left", gv.left()), x + SHOP_DETAIL_X + 6, y + TOP + 17, skin.dim(), false);
+            g.drawString(font, Component.translatable("gui.feedback.villager.cost_line", gv.cost().getCount(), gv.cost().getHoverName()), x + SHOP_DETAIL_X + 6, y + TOP + 6, skin.ink(), false);
+            int dy = 17;
+            if (!gv.costB().isEmpty()) {
+                g.drawString(font, Component.translatable("gui.feedback.villager.cost_line", gv.costB().getCount(), gv.costB().getHoverName()), x + SHOP_DETAIL_X + 6, y + TOP + dy, skin.ink(), false);
+                dy += 11;
+            }
+            g.drawString(font, Component.translatable("gui.feedback.villager.left", gv.left()), x + SHOP_DETAIL_X + 6, y + TOP + dy, skin.dim(), false);
         }
     }
 

@@ -6,6 +6,7 @@
   "mixinextras": { "minVersion": "0.5.3" },
   "mixins": [
     "IngredientMixin",
+    "VillagerTradesMixin",
     "CampfireTakeoverMixin",
     "artifacts.PickaxeHeaterMixin",
     "ars.EnchantApparatusMixin",

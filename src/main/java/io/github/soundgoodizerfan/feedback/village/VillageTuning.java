@@ -32,8 +32,6 @@ public final class VillageTuning {
     public static final int GOSSIP_GOOD = 3, GOSSIP_EXCEPTIONAL = 8, GOSSIP_REJECTED = 2;
     /** Things a villager wants to buy on a day: least and most lines drawn from its pools. */
     public static final int WANTS_MIN = 4, WANTS_MAX = 6;
-    /** Lines a wandering trader carries a day (doubled on market day) and the price share of the draw weight: line weight is WANDERER_WEIGHT / price. */
-    public static final int WANDERER_PICK_MIN = 6, WANDERER_PICK_MAX = 8, WANDERER_WEIGHT = 48;
     /** Villager experience a purchase or sale gives. */
     public static final int BUY_XP = 1;
     /** Invented. Player XP points a Trade Tap is paid per point of villager experience a Counter transaction earns. */
@@ -68,7 +66,7 @@ public final class VillageTuning {
     /** Standing (vanilla reputation) at which a villager calls you known, trusted and honoured. */
     public static final int[] STANDING_TIERS = {10, 30, 60};
     /** Price falls this share per point of standing, to a cap; below zero it rises, to its own cap. */
-    public static final float PRICE_PER_STANDING = 0.003f, PRICE_DISCOUNT_CAP = 0.3f, PRICE_MARKUP_CAP = 0.5f;
+    public static final float PRICE_PER_STANDING = 0.003f, PRICE_DISCOUNT_CAP = 0.3f;
 
     /** Blocks within which the screen stays open. */
     public static final double REACH = 8.0;
@@ -151,8 +149,6 @@ public final class VillageTuning {
     public static final float STALE_FACTOR = 0.5f;
     /** Share of a nearby hot body's excess heat that reaches a shelf (the rest is the shelf's own distance and wood). */
     public static final float SHELF_HEAT_SHARE = 0.15f;
-    /** Days between purchases of a weekly line. */
-    public static final int WEEK_DAYS = 7;
 
     // --- market day ---
 
@@ -164,8 +160,6 @@ public final class VillageTuning {
     public static final int MARKET_REACH = 48;
     /** Extra wants a villager draws from the market pool on market day. */
     public static final int MARKET_EXTRA_WANTS = 3;
-    /** Day-stock of a shop line is this many times its usual on market day. */
-    public static final int MARKET_STOCK_MULT = 2;
     /** Ticks between rechecks of whether a cross's plaza still stands. */
     public static final int MARKET_RECHECK_TICKS = 200;
 

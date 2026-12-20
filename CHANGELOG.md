@@ -2,6 +2,10 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-20
+
+- Villager shops: the Goods tab lists the villager's real trade offers (vanilla's, other mods' and Feedback's lines added at each level), with one or two costs and uses left. Uses, restock at the job block, trade XP, level-up, demand and gossip prices follow vanilla. The wandering trader carries a random few offers plus Feedback's pool (see Villagers, Goods).
+
 ## 2026-12-19
 
 - Carried gear (tools, weapons, staffs, armour, curios, shields, bows, guns) updates its figures to the current game the first time it is in your pack after a world loads or you join, so gear made before an update picks up its changes.

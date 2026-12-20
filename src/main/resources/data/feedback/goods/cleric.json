@@ -24,22 +24,19 @@
       "item": "minecraft:enchanted_book",
       "price": 18,
       "stock": 1,
-      "standing": 10,
       "enchanted_book": true
     },
     {
       "level": 4,
       "item": "minecraft:ender_pearl",
       "price": 10,
-      "stock": 2,
-      "standing": 30
+      "stock": 2
     },
     {
       "level": 4,
       "item": "feedback:treatise_chemical_1",
       "price": 32,
       "count": 1,
-      "standing": 10,
       "stock": 1
     },
     {
@@ -47,7 +44,6 @@
       "item": "feedback:treatise_chemical_2",
       "price": 40,
       "count": 1,
-      "standing": 10,
       "stock": 1
     }
   ]

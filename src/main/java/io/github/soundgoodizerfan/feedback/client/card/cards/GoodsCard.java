@@ -15,7 +15,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-/** A villager's shop line: what it sells, for how many emeralds, from which trade level and standing. */
+/** A villager's shop line: what it sells, for how many emeralds and from which trade level. */
 public record GoodsCard(Good good) implements CardView {
 
 
@@ -76,11 +76,8 @@ public record GoodsCard(Good good) implements CardView {
         var flow = new io.github.soundgoodizerfan.feedback.client.card.CardFlow(32, 14, WIDTH - 20).rows(4);
         flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.STAR,String.valueOf(good.level()), "",
                 Component.translatable("feedback.jei.goods.level", good.level()), null);
-        flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.CLOCK, String.valueOf(good.stock()), "a day",
+        flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.CLOCK, String.valueOf(good.stock()), "",
                 Component.translatable("feedback.jei.goods.stock", good.stock()), null);
-        if (good.standing() > 0)
-            flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.LOCK, String.valueOf(good.standing()), "",
-                    Component.translatable("feedback.jei.goods.standing", good.standing()), null);
         good.blueprint().ifPresent(b -> flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.BLUEPRINT, b.getPath().replace('_', ' '), "",
                 Component.translatable("feedback.jei.goods.blueprint", b.getPath().replace('_', ' ')), null));
         return flow.chips();

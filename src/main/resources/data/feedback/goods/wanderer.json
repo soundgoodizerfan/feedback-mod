@@ -225,109 +225,93 @@
       "item": "feedback:calipers",
       "price": 32,
       "stock": 1,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "item": "feedback:thermometer",
       "price": 32,
       "stock": 1,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "item": "feedback:balance_scale",
       "price": 32,
       "stock": 1,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "item": "feedback:pressure_gauge",
       "price": 36,
       "stock": 1,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "item": "feedback:hydrometer",
       "price": 32,
       "stock": 1,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "item": "feedback:survey_meter",
       "price": 40,
       "stock": 1,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "item": "feedback:pickaxe_head",
       "price": 48,
       "stock": 1,
-      "material": "feedback:titanium",
-      "weekly": true
+      "material": "feedback:titanium"
     },
     {
       "item": "feedback:pickaxe_head",
       "price": 56,
       "stock": 1,
-      "material": "feedback:tungsten_carbide",
-      "weekly": true
+      "material": "feedback:tungsten_carbide"
     },
     {
       "item": "feedback:axe_head",
       "price": 44,
       "stock": 1,
-      "material": "feedback:cobalt",
-      "weekly": true
+      "material": "feedback:cobalt"
     },
     {
       "item": "feedback:modular_blueprint",
       "price": 40,
       "stock": 1,
-      "blueprint": "feedback:crossbow",
-      "weekly": true
+      "blueprint": "feedback:crossbow"
     },
     {
       "item": "feedback:modular_blueprint",
       "price": 56,
       "stock": 1,
-      "blueprint": "feedback:self_loading_pistol",
-      "weekly": true
+      "blueprint": "feedback:self_loading_pistol"
     },
     {
       "item": "feedback:modular_blueprint",
       "price": 60,
       "stock": 1,
-      "blueprint": "feedback:bolt_rifle",
-      "weekly": true
+      "blueprint": "feedback:bolt_rifle"
     },
     {
       "item": "minecraft:netherite_scrap",
       "price": 48,
-      "stock": 1,
-      "weekly": true
+      "stock": 1
     },
     {
       "item": "minecraft:ancient_debris",
       "price": 60,
-      "stock": 1,
-      "weekly": true
+      "stock": 1
     },
     {
       "item": "minecraft:echo_shard",
       "price": 44,
-      "stock": 1,
-      "weekly": true
+      "stock": 1
     },
     {
       "item": "minecraft:heart_of_the_sea",
       "price": 50,
-      "stock": 1,
-      "weekly": true
+      "stock": 1
     }
   ]
 }

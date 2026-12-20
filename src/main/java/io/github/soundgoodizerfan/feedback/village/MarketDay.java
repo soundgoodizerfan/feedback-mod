@@ -113,6 +113,7 @@ public final class MarketDay {
         if (regional) {
             t.getPersistentData().putBoolean(REGIONAL, true);
             t.getPersistentData().putString(TYPE, BuiltInRegistries.VILLAGER_TYPE.getKey(VillagerType.byBiome(level.getBiome(cross))).getPath());
+            GoodOffers.addRegional(t);
         }
     }
 

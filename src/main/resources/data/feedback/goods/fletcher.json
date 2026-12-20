@@ -36,7 +36,6 @@
       "item": "feedback:modular_blueprint",
       "price": 15,
       "stock": 1,
-      "standing": 10,
       "blueprint": "feedback:crossbow"
     }
   ]

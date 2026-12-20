@@ -1,6 +1,6 @@
 # Villagers
 
-Villagers and wandering traders deal at a **counter** screen. A villager posts daily **commissions** for finished tools, weapons, armor and dishes, sells a short list of goods for emeralds and buys goods from you. How you are known in the village sets the prices.
+Villagers and wandering traders deal at a **counter** screen. A villager posts daily **commissions** for finished tools, weapons, armor and dishes, sells its trade offers and buys goods from you. How you are known in the village moves the prices.
 
 ## What vanilla does
 
@@ -8,7 +8,7 @@ Right-clicking a villager opens a list of fixed trades: items for emeralds and e
 
 ## What Feedback does
 
-Right-click an employed adult villager, or a wandering trader, and a wooden counter screen opens. Children, villagers without a job and nitwits are left to vanilla behavior. The villager's trade level keeps vanilla's level names and bar, and rises through deliveries and purchases.
+Right-click an employed adult villager, or a wandering trader, and a wooden counter screen opens. Children and villagers with neither offers nor commissions are left to vanilla behavior. The villager's trade level keeps vanilla's level names and bar, and rises through deliveries and trades.
 
 A villager's counter has four tabs: **Orders**, **Goods**, **Sell** and **Standing**. A wandering trader has only Goods and Sell. The villager's reply appears in a two-line speech box.
 
@@ -109,87 +109,91 @@ To sell, put the items in the delivery slot, pick the line you want and press **
 
 ## Goods
 
-Each profession sells a short list for emeralds. Every line has a daily stock that refills the next day, and lines unlock as the villager's level rises. Some lines also need a standing before they are sold.
+The Goods tab lists the villager's trade offers: the ones vanilla and other mods give its profession, and Feedback's lines added at each trade level. Each offer shows its result, one or two costs and the uses left. Select an offer and press **Buy**.
 
-Standing sets the price: good standing lowers prices by up to 30%, bad standing raises them by up to 50%.
+Offers follow vanilla's rules. Each offer has a limited number of uses that refill when the villager works at its job block. Trading earns the villager experience toward its next level, and a level-up adds that level's offers. Demand, [standing](#standing) and gossip move prices as in vanilla, and the Rapport perk cuts the first price.
 
-The cleric sells one [Rite](Enchanting_Table.md#rites) per day at a high price, and needs standing first.
+A villager that belongs to a [guild](Villages.md#guilds) of a high enough tier also sells bronze ingots, steel ingots or diamonds.
+
+The cleric sells one [Rite](Enchanting_Table.md#rites) at level 3 at a high price.
 
 ### Tool parts
 
-The toolsmith, weaponsmith and armorer sell finished tool parts in a set material, ready to assemble. Iron and copper parts are sold at the lower levels, bronze parts at level 3, and steel parts at level 4 once your standing with the villager is 10. The toolsmith also sells one finished [Hammer](Hammer.md) per day at level 1.
+The toolsmith, weaponsmith and armorer sell finished tool parts in a set material, ready to assemble. Wrought iron and copper parts are sold at the lower levels, bronze parts at level 3 and steel parts at level 4. The toolsmith also sells one finished [Hammer](Hammer.md) at level 1.
 
-| Profession | Part | Material | Price (emeralds) | Level | Daily stock |
+| Profession | Part | Material | Price (emeralds) | Level | Uses |
 |---|---|---|---|---|---|
 | Toolsmith | Hammer | as built | 5 | 1 | 1 |
-| Toolsmith | Pickaxe Head | iron | 4 | 1 | 2 |
-| Toolsmith | Axe Head | iron | 4 | 1 | 2 |
+| Toolsmith | Pickaxe Head | wrought iron | 4 | 1 | 2 |
+| Toolsmith | Axe Head | wrought iron | 4 | 1 | 2 |
 | Toolsmith | Shovel Head | copper | 3 | 1 | 2 |
-| Toolsmith | Hoe Head | iron | 4 | 2 | 2 |
+| Toolsmith | Hoe Head | wrought iron | 4 | 2 | 2 |
 | Toolsmith | Binding | copper | 2 | 2 | 4 |
 | Toolsmith | Pickaxe Head | bronze | 6 | 3 | 2 |
 | Toolsmith | Pickaxe Head | steel | 9 | 4 | 1 |
-| Weaponsmith | Blade | iron | 5 | 1 | 2 |
+| Weaponsmith | Blade | wrought iron | 5 | 1 | 2 |
 | Weaponsmith | Blade | copper | 3 | 1 | 2 |
-| Weaponsmith | Sword Guard | iron | 3 | 2 | 3 |
+| Weaponsmith | Sword Guard | wrought iron | 3 | 2 | 3 |
 | Weaponsmith | Blade | bronze | 7 | 3 | 2 |
 | Weaponsmith | Blade | steel | 10 | 4 | 1 |
-| Armorer | Helmet Shell | iron | 5 | 1 | 2 |
-| Armorer | Chestplate Shell | iron | 8 | 1 | 1 |
-| Armorer | Leggings Shell | iron | 7 | 2 | 1 |
-| Armorer | Boots Shell | iron | 4 | 2 | 2 |
+| Armorer | Helmet Shell | wrought iron | 5 | 1 | 2 |
+| Armorer | Chestplate Shell | wrought iron | 8 | 1 | 1 |
+| Armorer | Leggings Shell | wrought iron | 7 | 2 | 1 |
+| Armorer | Boots Shell | wrought iron | 4 | 2 | 2 |
 | Armorer | Chestplate Shell | bronze | 10 | 3 | 1 |
 | Armorer | Chestplate Shell | steel | 14 | 4 | 1 |
 
-The steel lines need standing 10. The list is sorted by profession, then level.
+The list is sorted by profession, then level.
 
 ### Blueprints
 
-Some professions sell a **blueprint**, one per day each, at a high price. A line stays locked until your standing with the villager and its trade level are both high enough. A blueprint is a copyable design: open it at the [Blueprint Table](Blueprint_Table.md), change it and print it again. Guns and the crossbow can only be made from a blueprint. Blueprints for other types also turn up in [village chests](Villages.md#house-chests).
+Some professions sell a **blueprint** at a high price, one use per restock. A blueprint is a copyable design: open it at the [Blueprint Table](Blueprint_Table.md), change it and print it again. Guns and the crossbow can only be made from a blueprint. Blueprints for other types also turn up in [village chests](Villages.md#house-chests).
 
-| Profession | Blueprint | Price (emeralds) | Level | Standing |
-| --- | --- | --- | --- | --- |
-| Weaponsmith | single-shot gun | 12 | 2 | 10 |
-| Weaponsmith | lever carbine | 20 | 3 | 30 |
-| Weaponsmith | bolt rifle | 20 | 3 | 30 |
-| Weaponsmith | self-loading pistol | 30 | 4 | 30 |
-| Weaponsmith | automatic rifle | 50 | 5 | 60 |
-| Fletcher | crossbow | 15 | 3 | 10 |
-| Toolsmith | hammer | 6 | 2 | 10 |
-| Farmer | sickle | 6 | 2 | 10 |
-| Armorer | chestplate | 12 | 3 | 10 |
-| Farmer | wrap recipe card | 8 | 3 | 10 |
-| Butcher | skewer recipe card | 6 | 2 | 10 |
+| Profession | Blueprint | Price (emeralds) | Level |
+| --- | --- | --- | --- |
+| Weaponsmith | single-shot gun | 12 | 2 |
+| Weaponsmith | lever carbine | 20 | 3 |
+| Weaponsmith | bolt rifle | 20 | 3 |
+| Weaponsmith | self-loading pistol | 30 | 4 |
+| Weaponsmith | automatic rifle | 50 | 5 |
+| Fletcher | crossbow | 15 | 3 |
+| Toolsmith | hammer | 6 | 2 |
+| Farmer | sickle | 6 | 2 |
+| Armorer | chestplate | 12 | 3 |
+| Farmer | wrap recipe card | 8 | 3 |
+| Butcher | skewer recipe card | 6 | 2 |
 
-Six professions also sell **treatises**, one of each volume per day, at a high trade level; see [Treatise](Treatise.md#obtaining).
+Six professions also sell **treatises**, one of each volume, at a high trade level; see [Treatise](Treatise.md#obtaining).
 
-| Profession | Treatise | Price (emeralds) | Level | Standing |
-| --- | --- | --- | --- | --- |
-| Weaponsmith | Weapons Treatise I: Blades and Heads | 32 | 4 | 10 |
-| Weaponsmith | Weapons Treatise II: Firearms | 40 | 5 | 10 |
-| Weaponsmith | Weapons Treatise III: Electric Guns | 48 | 5 | 10 |
-| Toolsmith | Mechanical Treatise I: Engines, Flywheels and Dynamotors | 32 | 4 | 10 |
-| Toolsmith | Mechanical Treatise II: Transmission | 40 | 5 | 10 |
-| Cartographer | Aerospace Treatise I: Propellers | 40 | 5 | 10 |
-| Cartographer | Aerospace Treatise II: Thrusters | 40 | 5 | 10 |
-| Librarian | Robotics Treatise I: Suit Modules | 40 | 5 | 10 |
-| Cleric | Chemical Treatise I: Pressure Vessels | 32 | 4 | 10 |
-| Cleric | Chemical Treatise II: Heat and Compression | 40 | 5 | 10 |
-| Mason | Materials Treatise I: Machine-Shop Consumables | 32 | 4 | 10 |
+| Profession | Treatise | Price (emeralds) | Level |
+| --- | --- | --- | --- |
+| Weaponsmith | Weapons Treatise I: Blades and Heads | 32 | 4 |
+| Weaponsmith | Weapons Treatise II: Firearms | 40 | 5 |
+| Weaponsmith | Weapons Treatise III: Electric Guns | 48 | 5 |
+| Toolsmith | Mechanical Treatise I: Engines, Flywheels and Dynamotors | 32 | 4 |
+| Toolsmith | Mechanical Treatise II: Transmission | 40 | 5 |
+| Cartographer | Aerospace Treatise I: Propellers | 40 | 5 |
+| Cartographer | Aerospace Treatise II: Thrusters | 40 | 5 |
+| Librarian | Robotics Treatise I: Suit Modules | 40 | 5 |
+| Cleric | Chemical Treatise I: Pressure Vessels | 32 | 4 |
+| Cleric | Chemical Treatise II: Heat and Compression | 40 | 5 |
+| Mason | Materials Treatise I: Machine-Shop Consumables | 32 | 4 |
 
 Blueprints for tools and armor carry the type's default design. Gun blueprints carry that gun's design. A recipe card carries a dish layout: open it to read the layout and the predicted figures.
 
-The wandering trader draws its goods from a wide pool: faraway vanilla goods, steel, tin and bronze ingots, steel heads and binding, treatises, gems and redstone, rare-material pickaxe and axe heads (titanium, tungsten carbide, cobalt), crossbow, self-loading pistol and bolt rifle blueprints, netherite scrap, ancient debris, an echo shard, a heart of the sea and the six reference instruments of the [Standards stall](#standards-stall). Each trader shows 6 to 8 lines a day, twice as many on market day, and the lines change from day to day. Cheap goods turn up often and dear ones rarely. The expensive lines are sold once a week. Its goods need no standing. On market day it sets up at a [Market Cross](Villages.md#market-cross).
+### Wandering trader
+
+The wandering trader carries a few random offers from vanilla's pool plus a few from Feedback's wide pool: faraway vanilla goods, steel, tin and bronze ingots, steel heads and binding, treatises, gems and redstone, rare-material pickaxe and axe heads (titanium, tungsten carbide, cobalt), crossbow, self-loading pistol and bolt rifle blueprints, netherite scrap, ancient debris, an echo shard, a heart of the sea and the six reference instruments of the [Standards stall](#standards-stall). On market day it sets up at a [Market Cross](Villages.md#market-cross). When the village honors you, a second trader there sells every good of the region, with the biome's own goods such as cactus in a desert or slime balls in a swamp.
 
 ### Standards stall
 
-The cartographer sells calibrated reference instruments: calipers, thermometer, balance scale, pressure gauge, hydrometer and survey meter. A reference instrument reads exact figures and is marked "(reference standard)". It costs 24 to 28 emeralds, needs honored standing and is sold once a week. See [Instruments](Instruments.md).
+The cartographer sells calibrated reference instruments at level 4: calipers, thermometer, balance scale, pressure gauge, hydrometer and survey meter. A reference instrument reads exact figures and is marked "(reference standard)". It costs 24 to 28 emeralds. See [Instruments](Instruments.md).
 
 ## Beyond the screen
 
 - A villager also buys from a stocked [Counter](Counter.md) and delivers at the [Ledger Board](Ledger_Board.md), which lists every open order nearby and posts contracts.
 - Villagers of one profession working close together form a [guild](Villages.md#guilds).
-- Buy lines pay differently by the village's biome type: snow and taiga villages pay more for food, wool and coal, desert villages less. Some shop lines are sold only in certain biome types. Food pays by freshness: fresh in full, going off half, rotten refused.
+- Buy lines pay differently by the village's biome type: snow and taiga villages pay more for food, wool and coal, desert villages less. Food pays by freshness: fresh in full, going off half, rotten refused.
 - Villagers who are farmers plant and harvest the mod's [crops](Crops.md). Generated villages can contain [stalls, a plaza and guild halls](Villages.md#stalls-and-plazas).
 
 ## See also

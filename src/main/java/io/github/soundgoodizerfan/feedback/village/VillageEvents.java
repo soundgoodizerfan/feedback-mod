@@ -16,6 +16,8 @@ public final class VillageEvents {
     }
 
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
+        if (event.getLevel().isClientSide) // offers exist only on the server; it decides, the client predicts nothing
+            return;
         if (!(event.getTarget() instanceof AbstractVillager m) || event.getItemStack().getItem() instanceof SpawnEggItem
                 || !m.isAlive() || m.isSleeping())
             return;
@@ -25,10 +27,10 @@ public final class VillageEvents {
             return;
         event.setCanceled(true);
         if (m.isTrading() && m.getTradingPlayer() != event.getEntity()) { // someone else is at the counter
-            event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+            event.setCancellationResult(InteractionResult.sidedSuccess(false));
             return;
         }
-        event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+        event.setCancellationResult(InteractionResult.sidedSuccess(false));
         if (event.getHand() == InteractionHand.MAIN_HAND && event.getEntity() instanceof ServerPlayer sp)
             VillageEconomy.open(sp, m);
     }

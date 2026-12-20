@@ -74,6 +74,6 @@ Every 8th day is **market day**. On market day:
 
 - The wandering trader sets up at the cross for the day. Vanilla wandering traders appear at random and wander off; here the trader sells at the [counter screen](Villagers.md) from the cross.
 - When the village honors you, a second trader sells goods of the region.
-- Villagers within 48 blocks of an active cross want 3 more things and make one extra errand, and shop stock doubles.
+- Villagers within 48 blocks of an active cross want 3 more things and make one extra errand.
 
 The [Ledger Board](Ledger_Board.md) Notices tab shows the countdown. [Depots](Counter.md#depot) send their convoys on market day.

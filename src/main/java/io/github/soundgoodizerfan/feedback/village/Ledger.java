@@ -45,10 +45,6 @@ public record Ledger(long day, int doneMask, Map<String, Integer> bought, Map<St
         return (doneMask & (1 << order)) != 0;
     }
 
-    public int sold(int good) {
-        return bought.getOrDefault(Integer.toString(good), 0);
-    }
-
     /** How loaded a bin is on {@code today}, after draining. */
     public float load(String key, long today) {
         Bin b = bins.get(key);
@@ -71,13 +67,6 @@ public record Ledger(long day, int doneMask, Map<String, Integer> bought, Map<St
         Map<String, Integer> next = new HashMap<>(bought);
         next.merge("w" + want, n, Integer::sum);
         return new Ledger(today, doneMask, Map.copyOf(next), bins);
-    }
-
-    /** Records a weekly line sold today, in a bin that outlives the day's reset. */
-    public Ledger weeklyBought(int good, long today) {
-        Map<String, Bin> next = new HashMap<>(bins);
-        next.put("wk" + good, new Bin(1f, today));
-        return new Ledger(today, doneMask, bought, Map.copyOf(next));
     }
 
     /** Order {@code order} done without a delivery here (the guild's order, delivered at another member). */
@@ -111,11 +100,5 @@ public record Ledger(long day, int doneMask, Map<String, Integer> bought, Map<St
         Map<String, Bin> next = new HashMap<>(bins);
         next.put(key, new Bin(load(key, today) + 1f, today));
         return new Ledger(today, doneMask | (1 << order), bought, Map.copyOf(next));
-    }
-
-    public Ledger sold(int good, long today) {
-        Map<String, Integer> next = new HashMap<>(bought);
-        next.merge(Integer.toString(good), 1, Integer::sum);
-        return new Ledger(today, doneMask, Map.copyOf(next), bins);
     }
 }

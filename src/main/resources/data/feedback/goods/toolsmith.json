@@ -73,8 +73,7 @@
       "item": "feedback:pickaxe_head",
       "material": "feedback:steel",
       "price": 9,
-      "stock": 1,
-      "standing": 10
+      "stock": 1
     },
     {
       "level": 2,
@@ -92,15 +91,13 @@
       "level": 4,
       "item": "feedback:steel_ingot",
       "price": 6,
-      "count": 2,
-      "standing": 10
+      "count": 2
     },
     {
       "level": 2,
       "item": "feedback:modular_blueprint",
       "price": 6,
       "stock": 1,
-      "standing": 10,
       "blueprint": "feedback:hammer"
     },
     {
@@ -132,7 +129,6 @@
       "item": "feedback:treatise_mechanical_1",
       "price": 32,
       "count": 1,
-      "standing": 10,
       "stock": 1
     },
     {
@@ -140,7 +136,6 @@
       "item": "feedback:treatise_mechanical_2",
       "price": 40,
       "count": 1,
-      "standing": 10,
       "stock": 1
     }
   ]

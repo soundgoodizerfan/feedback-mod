@@ -38,6 +38,8 @@ import net.minecraft.world.entity.npc.VillagerData;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.MerchantOffer;
+import io.github.soundgoodizerfan.feedback.modular.trait.PerkEffects;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -84,7 +86,10 @@ public final class VillageEconomy {
 
     /** A child, or a villager whose profession has no goods table (unemployed, a nitwit, another mod's guard): there is no counter to open. */
     public static boolean noCounter(AbstractVillager m) {
-        return m instanceof Villager v && (v.isBaby() || GoodsTable.get().forProfession(profession(m)).isEmpty());
+        if (!(m instanceof Villager v))
+            return false;
+        // A counter is any villager with something to sell (vanilla's or another mod's offers) or commissions to give.
+        return v.isBaby() || v.getOffers().isEmpty() && CommissionTable.get().forProfession(profession(m)).isEmpty();
     }
 
     /** Opens the screen on {@code m} for {@code p} and sends the first view. */
@@ -118,10 +123,10 @@ public final class VillageEconomy {
             }
         }
         List<GoodView> goods = new ArrayList<>();
-        int pricing = rep + io.github.soundgoodizerfan.feedback.modular.trait.PerkEffects.rapport(p);
-        for (int idx : shop(m)) {
-            Good g = GoodsTable.get().entries().get(idx);
-            goods.add(new GoodView(stackFor(m, g, idx, day), price(g, pricing), g.weekly() && !weeklyReady(ledger, idx, day) ? 0 : Math.max(0, stock(m, g) - ledger.sold(idx)), rep < g.standing(), idx));
+        var offers = m.getOffers();
+        for (int i = 0; i < offers.size(); i++) {
+            MerchantOffer o = offers.get(i);
+            goods.add(new GoodView(o.getResult().copy(), cost(o, p), o.getCostB(), o.isOutOfStock() ? 0 : o.getMaxUses() - o.getUses(), i));
         }
         List<VillagerView.WantView> wants = new ArrayList<>();
         for (int idx : wants(m, day)) {
@@ -155,41 +160,6 @@ public final class VillageEconomy {
                 .orElse(ItemStack.EMPTY);
     }
 
-    /** Indices into the goods table of what this merchant sells at its level, in file order. */
-    private static List<Integer> shop(AbstractVillager m) {
-        ResourceLocation prof = profession(m);
-        int level = level(m);
-        List<Good> all = GoodsTable.get().entries();
-        List<Integer> out = new ArrayList<>();
-        Guilds.Guild guild = m instanceof Villager v ? Guilds.of(v) : null;
-        int guildTier = guild == null ? 0 : guild.tier();
-        String type = villagerType(m);
-        for (int i = 0; i < all.size(); i++) {
-            Good g = all.get(i);
-            if (g.profession().equals(prof) && g.level() <= level && g.guildTier() <= guildTier
-                    && (g.types().isEmpty() || g.types().contains(type))
-                    && g.blueprint().map(b -> !blueprint(b).isEmpty()).orElse(true)
-                    && g.built().map(b -> !built(b).isEmpty()).orElse(true))
-                out.add(i);
-        }
-        return m instanceof Villager ? out : travellersPick(m, all, out);
-    }
-
-    /**
-     * A wandering trader carries a few lines of its big pool, drawn from its UUID and the day. Cheap lines are common and dear ones rare:
-     * each line's weight is {@code WANDERER_WEIGHT / price}, drawn without replacement (key {@code u^(1/w)}), kept in file order.
-     */
-    private static List<Integer> travellersPick(AbstractVillager m, List<Good> all, List<Integer> pool) {
-        RandomSource rnd = RandomSource.create(m.getUUID().getMostSignificantBits() * 31L + m.getUUID().getLeastSignificantBits() + today(m) * 0x9E3779B97F4A7C15L + 7);
-        int n = Math.min(pool.size(), (VillageTuning.WANDERER_PICK_MIN + rnd.nextInt(VillageTuning.WANDERER_PICK_MAX - VillageTuning.WANDERER_PICK_MIN + 1)) * (MarketDay.feels(m) ? 2 : 1));
-        java.util.Map<Integer, Double> key = new java.util.HashMap<>();
-        for (int idx : pool)
-            key.put(idx, Math.pow(rnd.nextDouble(), Math.max(1, all.get(idx).price()) / (double) VillageTuning.WANDERER_WEIGHT));
-        List<Integer> picked = new ArrayList<>(pool.stream().sorted((a, b) -> Double.compare(key.get(b), key.get(a))).limit(n).toList());
-        java.util.Collections.sort(picked);
-        return picked;
-    }
-
     /** Indices into the buys table of what this merchant wants today: four to six lines of the shared and profession pools. */
     public static List<Integer> wants(AbstractVillager m, long day) {
         ResourceLocation prof = profession(m);
@@ -209,31 +179,14 @@ public final class VillageEconomy {
         return picked;
     }
 
-    /** Whether a weekly line has gone a week since this villager last sold it (the bin outlives the day's ledger reset). */
-    private static boolean weeklyReady(Ledger ledger, int idx, long day) {
-        Ledger.Bin b = ledger.bins().get("wk" + idx);
-        return b == null || day - b.day() >= VillageTuning.WEEK_DAYS;
-    }
-
-    /** A line's stock today: its own, doubled for a villager at market (shop stock restocks on market day). */
-    private static int stock(AbstractVillager m, Good g) {
-        return g.stock() * (MarketDay.feels(m) ? VillageTuning.MARKET_STOCK_MULT : 1);
-    }
-
-    private static int price(Good g, int standing) {
-        float shift = Math.max(-VillageTuning.PRICE_MARKUP_CAP, Math.min(VillageTuning.PRICE_DISCOUNT_CAP, standing * VillageTuning.PRICE_PER_STANDING));
-        return Math.max(1, Math.round(g.price() * (1f - shift)));
-    }
-
-    /** The stack a good puts in hand; an enchanted-book good is a rite of the one effect the villager picked for the day, at the quality a found rite has. */
-    private static ItemStack stackFor(AbstractVillager m, Good g, int idx, long day) {
+    /** The stack a good puts in hand; an enchanted-book good is a rite of the one effect the villager picked when it rolled the line, at the quality a found rite has. */
+    static ItemStack stackFor(Good g, RandomSource rnd) {
         if (g.blueprint().isPresent())
             return blueprint(g.blueprint().get());
         if (g.built().isPresent())
             return built(g.built().get());
         if (!g.enchantedBook())
             return g.stack();
-        RandomSource rnd = RandomSource.create(m.getUUID().getLeastSignificantBits() ^ (day * 31L + idx));
         // The starters need no rite to reach level 1, so what is sold is the rest; any effect if there is no other.
         List<io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.Effect> sold = io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects().values().stream()
                 .filter(e -> !e.starter()).toList();
@@ -545,38 +498,61 @@ public final class VillageEconomy {
 
     // --- a purchase ---
 
+    /** The first cost as the player pays it: vanilla's price (demand, gossip, hero) less any rapport perk. */
+    static ItemStack cost(MerchantOffer o, ServerPlayer p) {
+        ItemStack a = o.getCostA();
+        float shift = Math.min(VillageTuning.PRICE_DISCOUNT_CAP, PerkEffects.rapport(p) * VillageTuning.PRICE_PER_STANDING);
+        a.setCount(Math.max(1, Math.round(a.getCount() * (1f - shift))));
+        return a;
+    }
+
+    /** A purchase is vanilla's own: pay both costs, hand over the result, then {@code notifyTrade} (uses, XP, demand, gossip, level-up). */
     public static void buy(ServerPlayer p, VillagerMenu menu, int slot, int key) {
         AbstractVillager m = menu.merchant();
         if (m == null || !menu.stillValid(p))
             return;
-        List<Integer> shop = shop(m);
-        if (slot < 0 || slot >= shop.size())
+        var offers = m.getOffers();
+        if (slot < 0 || slot >= offers.size())
             return;
-        int idx = shop.get(slot);
-        if (idx != key) { // the shop moved under the click (a level-up): show the new one
+        MerchantOffer o = offers.get(slot);
+        if (slot != key) { // the shop moved under the click (a level-up): show the new one
             send(p, menu, view(p, m));
             return;
         }
-        Good g = GoodsTable.get().entries().get(idx);
-        long day = today(m);
-        Ledger ledger = m.getData(FVillage.LEDGER).on(day);
-        int rep = standing(m, p);
-        if (rep < g.standing() || ledger.sold(idx) >= stock(m, g) || (g.weekly() && !weeklyReady(ledger, idx, day))) {
+        if (o.isOutOfStock()) {
             send(p, menu, view(p, m).withResult(VillagerView.SOLD, -1, false, 0));
             return;
         }
-        int cost = price(g, rep + io.github.soundgoodizerfan.feedback.modular.trait.PerkEffects.rapport(p));
-        if (!takeEmeralds(p, cost)) {
+        ItemStack a = cost(o, p), b = o.getCostB();
+        if (!has(p, a) || !has(p, b)) {
             send(p, menu, view(p, m).withResult(VillagerView.POOR_PURSE, -1, false, 0));
             return;
         }
-        p.getInventory().placeItemBackInInventory(stackFor(m, g, idx, day));
-        m.setData(FVillage.LEDGER, g.weekly() ? ledger.sold(idx, day).weeklyBought(idx, day) : ledger.sold(idx, day));
-        if (m instanceof Villager v)
-            sale(v, VillageTuning.BUY_XP);
+        take(p, a);
+        take(p, b);
+        p.getInventory().placeItemBackInInventory(o.assemble());
+        m.notifyTrade(o);
         p.level().playSound(null, m.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 1f);
         io.github.soundgoodizerfan.feedback.core.Awards.give(p, "progress/survival/fair_trade");
         send(p, menu, view(p, m));
+    }
+
+    private static boolean has(ServerPlayer p, ItemStack cost) {
+        int n = 0;
+        for (ItemStack s : p.getInventory().items)
+            if (ItemStack.isSameItemSameComponents(s, cost))
+                n += s.getCount();
+        return n >= cost.getCount();
+    }
+
+    private static void take(ServerPlayer p, ItemStack cost) {
+        int left = cost.getCount();
+        for (ItemStack s : p.getInventory().items)
+            if (left > 0 && ItemStack.isSameItemSameComponents(s, cost)) {
+                int t = Math.min(left, s.getCount());
+                s.shrink(t);
+                left -= t;
+            }
     }
 
     // --- a sale ---
@@ -605,9 +581,8 @@ public final class VillageEconomy {
             return;
         }
         int pay = Math.max(1, Math.round(n * w.priceFor(villagerType(m)) * fresh));
-        for (int line : shop(m))
-            if (GoodsTable.get().entries().get(line).item() == held.getItem())
-                io.github.soundgoodizerfan.feedback.core.Awards.give(p, "progress/joke/customer_always_right");
+        if (m.getOffers().stream().anyMatch(o -> o.getResult().is(held.getItem())))
+            io.github.soundgoodizerfan.feedback.core.Awards.give(p, "progress/joke/customer_always_right");
         held.shrink(n);
         io.github.soundgoodizerfan.feedback.core.Awards.give(p, "progress/survival/fair_trade");
         p.getInventory().placeItemBackInInventory(new ItemStack(Items.EMERALD, pay));

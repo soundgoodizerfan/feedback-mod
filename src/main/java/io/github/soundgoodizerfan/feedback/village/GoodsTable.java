@@ -17,7 +17,7 @@ public class GoodsTable extends DataTable<Good> {
 
     private GoodsTable() {
         super("goods", Good.File.CODEC, file -> file.goods().stream().map(l -> new Good(file.profession(), l.level(), l.item(), l.count(),
-                l.price(), l.stock(), l.standing(), l.enchantedBook(), l.blueprint(), l.guildTier(), l.types(), l.calibrated(), l.weekly(), l.material(), l.form(), l.built())).toList(),
+                l.price(), l.stock(), l.enchantedBook(), l.blueprint(), l.guildTier(), l.types(), l.calibrated(), l.material(), l.form(), l.built())).toList(),
                 Good.CODEC, "goods");
     }
 

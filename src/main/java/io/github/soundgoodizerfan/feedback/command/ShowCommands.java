@@ -133,12 +133,7 @@ final class ShowCommands {
             wants.add(w.icon().getHoverName().getString() + " " + ledger.bought(i) + "/" + w.max());
         }
         FCommands.say(c, "villager.wants", wants.isEmpty() ? "-" : String.join(", ", wants));
-        List<String> sold = new ArrayList<>();
-        var goods = GoodsTable.get().entries();
-        for (int i = 0; i < goods.size(); i++)
-            if (ledger.sold(i) > 0)
-                sold.add(new net.minecraft.world.item.ItemStack(goods.get(i).item()).getHoverName().getString() + " x" + ledger.sold(i));
-        FCommands.say(c, "villager.sold", sold.isEmpty() ? "-" : String.join(", ", sold), ledger.errands(), ledger.mentored());
+        FCommands.say(c, "villager.sold", ledger.errands(), ledger.mentored());
         ledger.bins().keySet().stream().sorted().filter(k -> ledger.load(k, day) > 0f)
                 .forEach(k -> line(c, "villager.bin", k, f("%.2f", ledger.load(k, day)), f("%.0f", 100 * ledger.payKept(k, day))));
         return 1;

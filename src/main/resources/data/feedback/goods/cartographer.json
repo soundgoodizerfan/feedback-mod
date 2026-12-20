@@ -25,9 +25,7 @@
       "price": 24,
       "count": 1,
       "stock": 1,
-      "standing": 60,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "level": 4,
@@ -35,9 +33,7 @@
       "price": 24,
       "count": 1,
       "stock": 1,
-      "standing": 60,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "level": 4,
@@ -45,9 +41,7 @@
       "price": 24,
       "count": 1,
       "stock": 1,
-      "standing": 60,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "level": 4,
@@ -55,9 +49,7 @@
       "price": 28,
       "count": 1,
       "stock": 1,
-      "standing": 60,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "level": 4,
@@ -65,9 +57,7 @@
       "price": 24,
       "count": 1,
       "stock": 1,
-      "standing": 60,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "level": 4,
@@ -75,16 +65,13 @@
       "price": 28,
       "count": 1,
       "stock": 1,
-      "standing": 60,
-      "calibrated": true,
-      "weekly": true
+      "calibrated": true
     },
     {
       "level": 5,
       "item": "feedback:treatise_aerospace_1",
       "price": 40,
       "count": 1,
-      "standing": 10,
       "stock": 1
     },
     {
@@ -92,7 +79,6 @@
       "item": "feedback:treatise_aerospace_2",
       "price": 40,
       "count": 1,
-      "standing": 10,
       "stock": 1
     }
   ]

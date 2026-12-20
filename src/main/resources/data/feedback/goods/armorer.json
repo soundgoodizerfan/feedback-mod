@@ -53,8 +53,7 @@
       "item": "feedback:chestplate_plate",
       "material": "feedback:steel",
       "price": 14,
-      "stock": 1,
-      "standing": 10
+      "stock": 1
     },
     {
       "level": 1,
@@ -72,15 +71,13 @@
       "level": 3,
       "item": "feedback:steel_ingot",
       "price": 6,
-      "count": 2,
-      "standing": 10
+      "count": 2
     },
     {
       "level": 3,
       "item": "feedback:modular_blueprint",
       "price": 12,
       "stock": 1,
-      "standing": 10,
       "blueprint": "feedback:chestplate"
     },
     {

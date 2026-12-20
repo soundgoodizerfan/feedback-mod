@@ -48,8 +48,8 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
 
     }
 
-    /** @param id index in the goods table, which the server checks a purchase against; @param locked the villager wants more standing before selling it; @param left how many are still for sale today */
-    public record GoodView(ItemStack stack, int price, int left, boolean locked, int id) {
+    /** One vanilla offer: @param stack what is sold; @param cost first payment as the player pays it; @param costB optional second payment (empty for none); @param left uses before it restocks; @param id index in the merchant's offers, which the server checks a purchase against */
+    public record GoodView(ItemStack stack, ItemStack cost, ItemStack costB, int left, int id) {
     }
 
     /** @param food any food is bought, drawn as an apple; @param left how many more are wanted today; @param id index in the buys table */
@@ -100,9 +100,9 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
         b.writeVarInt(v.goods.size());
         for (GoodView g : v.goods) {
             ItemStack.STREAM_CODEC.encode(b, g.stack());
-            b.writeVarInt(g.price());
+            ItemStack.STREAM_CODEC.encode(b, g.cost());
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(b, g.costB());
             b.writeVarInt(g.left());
-            b.writeBoolean(g.locked());
             b.writeVarInt(g.id());
         }
         b.writeVarInt(v.wants.size());
@@ -149,7 +149,7 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
         int m = b.readVarInt();
         List<GoodView> goods = new ArrayList<>();
         for (int i = 0; i < m; i++)
-            goods.add(new GoodView(ItemStack.STREAM_CODEC.decode(b), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarInt()));
+            goods.add(new GoodView(ItemStack.STREAM_CODEC.decode(b), ItemStack.STREAM_CODEC.decode(b), ItemStack.OPTIONAL_STREAM_CODEC.decode(b), b.readVarInt(), b.readVarInt()));
         int w = b.readVarInt();
         List<WantView> wants = new ArrayList<>();
         for (int i = 0; i < w; i++)
