@@ -151,7 +151,7 @@ A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't p
 
 ## Stance wheel
 
-Hold **B** to open the stance wheel. The inner ring picks your **grip**, the outer ring your **strike**. Click a choice to set it and keep the wheel open, or let go of **B** over a choice to set it and close. Both settings stay until you change them.
+Hold **B** to open the stance wheel. The inner ring picks your **grip**, the second ring your **style**. Click a choice to set it and keep the wheel open, or let go of **B** over a choice to set it and close. Both settings stay until you change them.
 
 | Ring | Choice | What it does |
 | --- | --- | --- |
@@ -159,11 +159,12 @@ Hold **B** to open the stance wheel. The inner ring picks your **grip**, the out
 | Grip | One hand | holds anything in one hand |
 | Grip | Two hands | holds anything in both |
 | Grip | [Bare hands](#bare-hands) | fight with your fists |
-| Strike | Auto strike | a blade strikes the way it is built to |
-| Strike | Swing | slash |
-| Strike | Stab | thrust |
+| Style | Auto | the style that fits the build best |
+| Style | a style the weapon offers | strikes that way |
 
-The strike ring matters for [blades](Tools_and_Weapons.md#swing-or-stab); everything else, digging heads included, only swings.
+The style ring lists only the styles the weapon in your hand offers, plus Auto. A weapon with one style shows no style ring. A build that can be thrown also lists Throw: sneak and use still throws, and the attack key with Throw chosen strikes with the best melee style. A style the next weapon does not offer falls back to Auto for that weapon, the off hand included. Forcing a style the build fits poorly costs damage, down to half; Auto never costs. Mobs and guards always use Auto.
+
+The heads decide the styles; each is described under [Strike styles](Tools_and_Weapons.md#strike-styles). Each style has its own swing animation: chop is an overhead vertical swing in two hands, sweep a low swipe or a spin.
 
 ## Off-hand weapons
 

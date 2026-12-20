@@ -87,11 +87,15 @@ public final class Strike {
     }
 
     private static Offered preferred(List<Offered> all) {
-        Offered best = null;
-        for (Offered o : all)
+        Offered best = null, any = null;
+        for (Offered o : all) {
             if (o.style().auto() && (best == null || o.fit() > best.fit()))
                 best = o;
-        return best;
+            if (o.style().use() != StrikeStyle.Use.THROW && (any == null || o.fit() > any.fit()))
+                any = o;
+        }
+        // a build whose melee styles are all forced-only (a sickle's hook) still strikes with its best one
+        return best != null ? best : any;
     }
 
     /**

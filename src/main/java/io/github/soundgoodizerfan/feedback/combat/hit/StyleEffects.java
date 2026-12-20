@@ -36,12 +36,13 @@ public final class StyleEffects {
 
     /** Whether {@code attacker}'s blow {@code source} is a melee swing, not a cast's own hit. */
     public static boolean isMelee(LivingEntity attacker, DamageSource source) {
-        return source instanceof StrikeSource || MELEE.get(attacker.getUUID()) != null;
+        // only players cast, so a mob's or a guard's blow is always its swing
+        return !(attacker instanceof net.minecraft.world.entity.player.Player) || source instanceof StrikeSource || MELEE.get(attacker.getUUID()) != null;
     }
 
-    /** Whether the main-hand melee swing of {@code attacker} is in progress. */
+    /** Whether the main-hand melee swing of {@code attacker} is in progress (always, for anything but a player). */
     public static boolean swinging(LivingEntity attacker) {
-        return MELEE.get(attacker.getUUID()) != null;
+        return !(attacker instanceof net.minecraft.world.entity.player.Player) || MELEE.get(attacker.getUUID()) != null;
     }
 
     /** The style {@code attacker} strikes with {@code weapon} in has effect {@code effect}. */

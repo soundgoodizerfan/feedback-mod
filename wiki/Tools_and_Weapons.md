@@ -142,19 +142,36 @@ A finished tool or weapon is named by rule from its blade, head, face or limb: i
 
 ## How each one fights
 
-A blade or hammer head sets how the tool fights, whatever it is named. Axes, picks and the other digging heads strike as tools, with their own traits. [Combat](Combat.md#two-hands-or-one-in-each) covers how many hands a weapon takes.
+The heads set how the tool fights, whatever it is named. [Combat](Combat.md#two-hands-or-one-in-each) covers how many hands a weapon takes.
 
-### Swing or stab
+### Strike styles
 
-Every blade has a **stab** fit and a **swing** fit. A narrow point, a light short head and a long haft stab well; a long edge with its weight out front swings well. The [stance wheel](Combat.md#stance-wheel) picks how you strike, and on auto the better fit does. A blow delivered the worse way does less damage, down to half for a build that can hardly do it at all. The tooltip calls a build *better stabbed than swung* or *better swung than stabbed*.
+Each head offers its own styles, and the [stance wheel](Combat.md#stance-wheel) picks one. On Auto the best fit for the build is used. A blow delivered in a style the build fits poorly does less damage, down to half. Two heads on one tool that offer the same style: the front head delivers it and takes the wear, and each blow wears the head that delivered it. Skills that cast their own blow ignore the style.
 
-- A **swing** is a slash that sweeps what is in front of you.
-- A **stab** pierces: it opens a bleeding wound through [mail](Armor.md), and it cannot crit. It picks its target through blocks you can walk through (grass, flowers, vines, snow layers, torches), and every target is a little easier to hit than its body suggests.
-- A long weapon is weak **point blank**: a stab at something closer than 2 blocks loses damage, more the nearer it is and the longer the weapon, up to most of the blow.
+| Head | Styles |
+| --- | --- |
+| Blade | slash, thrust; on a pole haft (a spear, three sticks or more) also sweep |
+| Hammer head | smash, sweep; a war hammer also pierce |
+| Axe head | chop; a bearded axe also hook |
+| Pickaxe head | pierce |
+| Shovel head, hoe head | smash |
+| Sickle head | hook |
+| Staff | strike, sweep |
+
+- **Slash** sweeps a wide arc in front of you. The tooltip calls a build *better swung than stabbed* or *better stabbed than swung*.
+- **Thrust** is a narrow line. It opens a bleeding wound through [mail](Armor.md), cannot crit, picks its target through blocks you can walk through (grass, flowers, vines, snow layers, torches), and every target is a little easier to hit than its body suggests. A long weapon is weak **point blank**: a thrust at something closer than 2 blocks loses damage, more the nearer it is and the longer the weapon, up to most of the blow. Only thrust [charges](#charge) on hold use.
+- **Smash** hits one target and staggers it, longer the harder the impact, up to 3 seconds. On a shovel or hoe head it is a plain blow with no stagger.
+- **Sweep** hits a wider arc. The damage is split across everyone hit, and each is shoved sideways. It swings the shaft, so it is a blunt blow.
+- **Pierce** hits one target and ignores part of its armor, more the smaller the face: a pick's point is small, a broad hammer face ignores little. A point through mail opens a bleed.
+- **Chop** hits one target and knocks a raised shield down for as long as a vanilla axe does.
+- **Hook** pulls the target toward you. It does not bind or disable; the skills that do are Yank Guard and Pry Open ([Skills](Skills.md)).
+- **Strike** is the staff's swing ([Staff](Staff.md#striking)).
+
+Slash, chop and hook are edge blows; thrust and pierce are point blows; smash, sweep and strike are blunt.
 
 ### Charge
 
-Hold use with any blade, without sneaking, to level its point and run at things; you keep sprinting while it is held out. While you and a target close at 4.6 blocks a second or faster, each thing in front of you at 2 to 4.5 blocks is struck once, for damage that grows with your closing speed, the weapon's weight and how well it stabs. From 5.1 blocks a second it knocks them back, and early in the charge it pulls riders off their mounts. The charge tires in three stages (full, then no dismount, then damage only) and then ends; a loosely bound weapon tires sooner. A fast hit wears the weapon more. A charge cannot crit, and Strength and Weakness do not change it. A blocking guard or a fitted spring takes the use key, so such a weapon does not charge, and a weapon in the off hand that strikes on right click takes it too.
+Hold use with any blade offering thrust, without sneaking, to level its point and run at things; you keep sprinting while it is held out. While you and a target close at 4.6 blocks a second or faster, each thing in front of you at 2 to 4.5 blocks is struck once, for damage that grows with your closing speed, the weapon's weight and how well it stabs. From 5.1 blocks a second it knocks them back, and early in the charge it pulls riders off their mounts. The charge tires in three stages (full, then no dismount, then damage only) and then ends; a loosely bound weapon tires sooner. A fast hit wears the weapon more. A charge cannot crit, and Strength and Weakness do not change it. A blocking guard or a fitted spring takes the use key, so such a weapon does not charge, and a weapon in the off hand that strikes on right click takes it too.
 
 ### Throw
 
@@ -168,10 +185,10 @@ Any blade has two further axes. **Tines** (1 to 5) spread a stab into a wider co
 
 Every hammer head does these:
 
-- **Stagger.** A blow slows the target, longer the harder the impact, up to 3 seconds.
 - **Smash.** A blow struck while falling lands like a vanilla mace's, scaled by the head's weight.
 - **Slam.** Stand on the ground and left-click the top of a block with a fully recharged swing to drive the head down: everything nearby is shoved, in a wider ring for a heavier head. The next swing recharges slowly and the hammer wears for it. A light head does not slam.
-- **Pierce.** A small striking face ignores part of a target's armor, up to half, and slows an armored target for 4 seconds. A war hammer or narrow face, or a small head, pierces; a broad face and an ordinary large head do not.
+
+The smash style staggers and the pierce style, which a war hammer offers, goes through armor; see [Strike styles](#strike-styles). A pierce slows an armored target for 4 seconds.
 
 A smash and a slam cost [stamina](Combat.md#casts-and-stamina), more for a heavier head, up to about 45. Without enough, the blow lands plain.
 
@@ -234,7 +251,7 @@ Shaped parts come in several shapes, each laid in its own layout or forged to it
 
 - **Pickaxes.** A heavy pick (the four-ingot head) mines a three-by-three square of the face you strike, at a point of extra wear for each extra block. Sneak to mine one.
 - **Shovels, hoes and sickles.** A scoop shovel digs a row three wide and a trench shovel digs a block deeper, both at extra wear. A kama tills a row of three, with a short wait afterwards. A rake pulls a harvest's drops to your feet. A scythe cuts a five-by-five of crops and leaves but hits mobs weakly. A billhook leaves a bleed on whatever it hits but its own blow is weaker. Bleed damage counts as yours: a creature that bleeds out drops its loot and XP as if you had struck the last blow, and the bleed ticks trigger no weapon traits. A reaping hook replants what it cuts from the seeds it drops, one plant at a time. Sneak to use any of them as the ordinary tool.
-- **Hammers.** A **war hammer** head is lighter and strikes through armor. A **mace** head is a round block of nine cells. A **broad face** (eight cells) is heavy and lets a soft material carry more of a hand blow; a **narrow face** (three cells) is small and concentrates it. A [spring](#fittings) can be fitted to a hammer or blade.
+- **Hammers.** A **war hammer** head is lighter and adds the pierce style. A **mace** head is a round block of nine cells. A **broad face** (eight cells) is heavy and lets a soft material carry more of a hand blow; a **narrow face** (three cells) is small and concentrates it. A [spring](#fittings) can be fitted to a hammer or blade.
 - **Armor.** [Plate shapes](Armor.md#plate-shapes) differ in look, weight and thickness; a heavier piece slows you more. Helmets: an open helm leaves you open to arrows, a great helm blunts them but makes mobs notice you from further away, a sallet softens blows from behind. Chestplates: a brigandine bites back in proportion to its studs, a breastplate takes the edge off falls and blasts, a hauberk stops a slash but not a hammer, and a stab opens a wound through it. Leggings: greaves tear you through cobweb, powder snow and berry bushes (a share of the slow, by your mass), cuisses plant you against knockback at the cost of slower swimming. Boots: sabatons land on everything around your feet with their weight added to yours, by mass ratio, and make soft landings free, riding boots give a speed burst when you start to run. Only one piece of any given effect counts however many you wear. In the inventory, a piece of armor is drawn as the vanilla iron armor sprite, tinted by its plate material.
 - **Bows, crossbows and shields.** A bow's **limb length** (and a crossbow's **prod length**, 20 to 100 cm) sets everything about it continuously: a short one draws or loads fast and shoots light, a long one draws or loads slowly, shoots harder and faster and slows you while you draw or load. On a crossbow a longer prod also hits harder and pierces mobs. The short, normal and long bands are only the names the drawing is called by: a short limb is a shortbow, a long one a longbow, a long prod an **Arbalest** and a short prod a **Pistol Crossbow**. A recurve is forged: a full draw hits harder and passes through a mob, a part draw does not. A repeater loads three bolts at once and fires them scattered. A buckler (a small face) is small and, on the [parry key](Combat.md#shields), turns a melee blow whole and throws the attacker back, but guards a narrow arc. A kite shield's **slope** lets arrows and thrown things that meet the raised face at a slant skid off and fly on at 70% of their speed, into whatever is that way. A large face is a bulwark: it guards every angle and holds half as much again, but slows you by 25% while raised and wears 1.5 times as fast. A **rectangular** face over 75 cm can also be **planted**: sneak and use it on the top of a block to stand it there as cover. It stops what flies or walks into it, wears as it is struck, and drops if the ground under it goes; use it to take it back.
 
