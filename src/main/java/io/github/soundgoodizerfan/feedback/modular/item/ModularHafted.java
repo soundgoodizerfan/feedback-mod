@@ -15,7 +15,7 @@ import io.github.soundgoodizerfan.feedback.item.HandTool;
 import io.github.soundgoodizerfan.feedback.item.HandWork;
 import io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities;
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
+import io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle;
 import io.github.soundgoodizerfan.feedback.modular.combat.BladeCharge;
 import io.github.soundgoodizerfan.feedback.modular.combat.Hammer;
 import io.github.soundgoodizerfan.feedback.modular.trait.Throw;
@@ -264,7 +264,13 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
     /** Whether a sneaking use of {@code stack} throws it: a face made to be thrown, or a point balanced for the hand or sprung. */
     public static boolean canThrow(ItemStack stack) {
         return !ModularStacks.broken(stack) && (ModularTraits.find(stack, Throw.class).isPresent()
-                || Strike.pointed(stack) && BladeCharge.thrower(stack));
+                || pointed(stack) && BladeCharge.thrower(stack));
+    }
+
+    /** Whether the build has a point to throw: it bakes a thrust (read from figures, since {@code Strike} asks this to offer the throw). */
+    private static boolean pointed(ItemStack stack) {
+        var figures = ModularStacks.figures(stack);
+        return figures != null && figures.get(StrikeStyle.key("thrust")) > 0f;
     }
 
     @Override

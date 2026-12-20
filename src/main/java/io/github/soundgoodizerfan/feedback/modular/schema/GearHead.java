@@ -10,6 +10,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
+import io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -25,9 +27,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * @param family  the blow it gives: {@code dig}, {@code blade}, {@code hammer}.
  * @param mines   the block tags it digs, each at a factor.
  * @param actions what it does on use ({@code till}, {@code strip}).
+ * @param styles  the ways it can strike (a variant's own list replaces the face's); none once spent.
  * @param spent   worn out: it no longer digs or acts.
  */
-public record GearHead(String socket, String kind, String family, List<Mine> mines, List<String> actions, boolean spent) {
+public record GearHead(String socket, String kind, String family, List<Mine> mines, List<String> actions, List<StrikeStyle> styles, boolean spent) {
 
     /** A fill's live state key: a head worn through. */
     public static final String SPENT = "spent";
@@ -51,10 +54,35 @@ public record GearHead(String socket, String kind, String family, List<Mine> min
             boolean spent = fill.state(SPENT, 0f) > 0f;
             List<Mine> mines = mines(shape.has("mines") ? shape.getAsJsonArray("mines") : face.has("mines") ? face.getAsJsonArray("mines") : new JsonArray());
             List<String> actions = strings(shape.has("actions") ? shape.getAsJsonArray("actions") : face.has("actions") ? face.getAsJsonArray("actions") : new JsonArray());
+            List<StrikeStyle> styles = StrikeStyle.parse(rawStyles(face, shape));
             out.add(new GearHead(socket, fill.part().getPath(), face.has("family") ? face.get("family").getAsString() : "dig",
-                    spent ? List.of() : mines, spent ? List.of() : actions, spent));
+                    spent ? List.of() : mines, spent ? List.of() : actions, spent ? List.of() : styles, spent));
         }
         return out;
+    }
+
+    /** The style entries of a head: its variant's own list when it has one, else the face's. */
+    public static JsonArray rawStyles(JsonObject face, JsonObject shape) {
+        return shape.has("styles") ? shape.getAsJsonArray("styles") : face.has("styles") ? face.getAsJsonArray("styles") : new JsonArray();
+    }
+
+    /** The style entries of the head in {@code fill}. */
+    public static JsonArray rawStyles(GearBuild.Fill fill, GearData data) {
+        GearPart part = data.parts().get(fill.part());
+        if (part == null)
+            return new JsonArray();
+        JsonObject carry = GearBake.carry(part.carry());
+        JsonObject face = carry.has("face") ? carry.getAsJsonObject("face") : new JsonObject();
+        return rawStyles(face, GearBake.variant(part, fill.variant()).map(v -> GearBake.carry(v.carry())).orElse(new JsonObject()));
+    }
+
+    /** The styles a type with no head sockets carries itself (a staff): its {@code carry.styles}. */
+    public static List<StrikeStyle> typeStyles(GearBuild build, GearData data) {
+        GearType type = data.types().get(build.type());
+        if (type == null || !type.heads().isEmpty())
+            return List.of();
+        JsonObject carry = GearBake.carry(type.carry());
+        return carry.has("styles") ? StrikeStyle.parse(carry.getAsJsonArray("styles")) : List.of();
     }
 
     /** Whether it digs {@code state}. */

@@ -142,6 +142,33 @@
       "focus": "feedback:uranium_glass",
       "grip": "feedback:oak",
       "butt": "feedback:wrought_iron"
-    }
+    },
+    "styles": [
+      {
+        "id": "strike",
+        "delivery": "arc",
+        "blow": "blunt",
+        "effect": "",
+        "clips": {
+          "one": "bettercombat:two_handed_slash_horizontal",
+          "two": "bettercombat:two_handed_slash_horizontal",
+          "windup": "light",
+          "sound": "bettercombat:staff_slash"
+        }
+      },
+      {
+        "id": "sweep",
+        "delivery": "arc",
+        "blow": "blunt",
+        "effect": "sweep",
+        "auto": false,
+        "clips": {
+          "one": "bettercombat:one_handed_swipe_horizontal_right",
+          "two": "bettercombat:two_handed_spin",
+          "windup": "heavy",
+          "sound": "bettercombat:staff_spin"
+        }
+      }
+    ]
   }
 }

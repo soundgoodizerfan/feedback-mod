@@ -10,6 +10,7 @@ import java.util.Map;
 import com.google.gson.JsonObject;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
+import io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
@@ -126,9 +127,11 @@ public final class GearSwung {
         f.put("swing", swing);
         f.put("attack_speed", swing * worn);
         f.put("reach", Math.max(0, reachLength - ModularTuning.REACH_REFERENCE) * ModularTuning.REACH_PER_METRE);
+        f.put("haft_length", rodLength);
         f.put("joint", joint(placed, heads, struck, reachLength, rodLength, table));
         bound(placed, f, table);
         fits(heads.isEmpty() ? null : heads.getFirst(), faced, headMass, rodLength, f);
+        styles(build, data, heads, headMass, rodLength, f);
         if ("shears".equals(type.behaviour()))
             shears(front, placed, f, worn, table);
         return f;
@@ -182,7 +185,7 @@ public final class GearSwung {
                 f.put(fig, (float) Math.max(1, Math.round(f.get(fig) * life)));
     }
 
-    /** The front head's mass, and how well it does a hammer's bench work, or for a blade how well it stabs and swings. */
+    /** The front head's mass, and how well it does a hammer's bench work, or for a blade how well it works as a knife. */
     private static void fits(Placed head, boolean faced, Map<String, Float> headMass, float haft, Map<String, Float> f) {
         if (head == null)
             return;
@@ -195,25 +198,77 @@ public final class GearSwung {
             f.put("bench_hammer", bench);
             if (f.containsKey("strike_st"))
                 f.put("strike_st", f.get("strike_st") * bench);
-            float across = v.axes().containsKey("head_size") ? v.axis("head_size") : ModularTuning.FACE_DEFAULT_CM;
-            f.put("face_area", across * across * v.param("face", 1f));
+            f.put("face_area", faceArea(v));
         }
         if (!combat.equals("blade"))
             return;
         float edge = v.axes().containsKey("length") ? v.axis("length") : 20f;
-        float width = v.axes().containsKey("width") ? v.axis("width") : 4f;
-        float thickness = v.axes().containsKey("thickness") ? v.axis("thickness") : 5f;
-        float point = Math.min(1f, (float) Math.sqrt(ModularTuning.STAB_SECTION / Math.max(0.1f, width * thickness))) * v.param("stab", 1f);
-        float behind = ModularTuning.STAB_HAFT_FLOOR + (1f - ModularTuning.STAB_HAFT_FLOOR) * net.minecraft.util.Mth.clamp(haft / ModularTuning.STAB_HAFT_FULL, 0f, 1f);
-        float stab = point * ModularTuning.STAB_HEAD_MU / (ModularTuning.STAB_HEAD_MU + mass) * behind
-                * ModularTuning.STAB_EDGE_CM / (ModularTuning.STAB_EDGE_CM + edge);
-        float balance = f.getOrDefault("balance", 0f);
-        float swing = ModularTuning.SWING_SCALE * edge / (ModularTuning.SWING_EDGE_CM + edge)
-                * (ModularTuning.SWING_BALANCE_FLOOR + (1f - ModularTuning.SWING_BALANCE_FLOOR) * balance) * v.param("swing", 1f);
         float long_ = net.minecraft.util.Mth.clamp((haft - ModularTuning.KNIFE_HAFT_FROM) / (ModularTuning.KNIFE_HAFT_TO - ModularTuning.KNIFE_HAFT_FROM), 0f, 1f);
         f.put("bench_knife", fade(edge, ModularTuning.KNIFE_FULL_CM, ModularTuning.KNIFE_NONE_CM) * (1f - ModularTuning.KNIFE_HAFT_LOSS * long_));
-        f.put("stab_fit", net.minecraft.util.Mth.clamp(stab, 0.01f, 1f));
-        f.put("swing_fit", net.minecraft.util.Mth.clamp(swing, 0.01f, 1f));
+    }
+
+    /**
+     * Bakes the fit of every style the live heads offer, front head first, as {@code style.<id>}, and the index of the head that
+     * delivers it as {@code style_head.<id>}. A head that already gave an id keeps it; a style whose {@code needs} the build does not
+     * reach is not offered. A point's face ({@code face_cm2}) stands as {@code face_area} when no hammer face gave one.
+     */
+    private static void styles(GearBuild build, GearData data, List<Placed> heads, Map<String, Float> headMass, float haft, Map<String, Float> f) {
+        List<GearHead> gearHeads = GearHead.of(build, data);
+        for (int i = 0; i < gearHeads.size(); i++) {
+            GearHead gh = gearHeads.get(i);
+            Placed head = heads.stream().filter(p -> p.name().equals(gh.socket())).findFirst().orElse(null);
+            if (head == null || gh.spent())
+                continue;
+            GearBuild.Fill fill = build.fill(gh.socket());
+            var raw = GearHead.rawStyles(fill, data);
+            for (StrikeStyle style : gh.styles()) {
+                String key = StrikeStyle.key(style.id());
+                if (f.containsKey(key) || !style.needs().entrySet().stream().allMatch(n -> f.getOrDefault(n.getKey(), 0f) >= n.getValue()))
+                    continue;
+                float face = "hammer".equals(gh.family()) ? faceArea(head.view()) : StrikeStyle.faceCm2(raw, style.id());
+                if (face > 0f && !f.containsKey("face_area"))
+                    f.put("face_area", face);
+                f.put(key, net.minecraft.util.Mth.clamp(fit(style.id(), head.view(), headMass.getOrDefault(head.name(), 0f), haft, face, f), 0.01f, 1f));
+                f.put(StrikeStyle.headKey(style.id()), (float) i);
+            }
+        }
+    }
+
+    /** A hammer head's striking face, square centimetres. */
+    private static float faceArea(GearBake.View v) {
+        float across = v.axes().containsKey("head_size") ? v.axis("head_size") : ModularTuning.FACE_DEFAULT_CM;
+        return across * across * v.param("face", 1f);
+    }
+
+    /** How well a head of mass {@code mass} on {@code haft} metres of rod does style {@code id}, 0 to 1 before clamping. */
+    private static float fit(String id, GearBake.View v, float mass, float haft, float face, Map<String, Float> f) {
+        float balance = f.getOrDefault("balance", 0f);
+        float heavy = mass / (mass + ModularTuning.SMASH_FIT_HALF_MU);
+        return switch (id) {
+            case "slash" -> {
+                float edge = v.axes().containsKey("length") ? v.axis("length") : 20f;
+                yield ModularTuning.SWING_SCALE * edge / (ModularTuning.SWING_EDGE_CM + edge)
+                        * (ModularTuning.SWING_BALANCE_FLOOR + (1f - ModularTuning.SWING_BALANCE_FLOOR) * balance) * v.param("swing", 1f);
+            }
+            case "thrust" -> {
+                float edge = v.axes().containsKey("length") ? v.axis("length") : 20f;
+                float width = v.axes().containsKey("width") ? v.axis("width") : 4f;
+                float thickness = v.axes().containsKey("thickness") ? v.axis("thickness") : 5f;
+                float point = Math.min(1f, (float) Math.sqrt(ModularTuning.STAB_SECTION / Math.max(0.1f, width * thickness))) * v.param("stab", 1f);
+                float behind = ModularTuning.STAB_HAFT_FLOOR + (1f - ModularTuning.STAB_HAFT_FLOOR) * net.minecraft.util.Mth.clamp(haft / ModularTuning.STAB_HAFT_FULL, 0f, 1f);
+                yield point * ModularTuning.STAB_HEAD_MU / (ModularTuning.STAB_HEAD_MU + mass) * behind
+                        * ModularTuning.STAB_EDGE_CM / (ModularTuning.STAB_EDGE_CM + edge);
+            }
+            case "smash" -> heavy * (ModularTuning.SWING_BALANCE_FLOOR + (1f - ModularTuning.SWING_BALANCE_FLOOR) * balance);
+            case "sweep" -> 0.5f * balance + 0.5f * net.minecraft.util.Mth.clamp(f.getOrDefault("reach", 0f) / ModularTuning.SWEEP_FIT_FULL_REACH, 0f, 1f);
+            case "pierce" -> fade(face, ModularTuning.PIERCE_FACE_FULL, ModularTuning.PIERCE_FACE_NONE) * heavy;
+            case "chop" -> {
+                float edge = v.axes().containsKey("edge_length") ? v.axis("edge_length") : 10f;
+                yield heavy * edge / (edge + ModularTuning.CHOP_EDGE_CM);
+            }
+            case "hook" -> 0.5f + 0.5f * balance;
+            default -> 1f;
+        };
     }
 
     /** Shears: how they clip (long blades cut wide, short ones fine), and how long a pivoted pair lasts on its pin. */

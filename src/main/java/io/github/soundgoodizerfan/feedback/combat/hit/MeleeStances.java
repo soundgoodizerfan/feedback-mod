@@ -117,7 +117,11 @@ public final class MeleeStances {
 
     private static String kind(ItemStack stack) {
         var family = io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.family(stack);
-        return family == null ? null : family + Strike.preferred(stack).name();
+        if (family == null)
+            return null;
+        // the skill tables are keyed by the old two-way split: a line delivery is a STAB, anything else a SWING
+        var preferred = Strike.preferred(stack);
+        return family + (preferred != null && preferred.style().delivery() == StrikeStyle.Delivery.LINE ? "STAB" : "SWING");
     }
 
     private static io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures figures(LivingEntity who) {

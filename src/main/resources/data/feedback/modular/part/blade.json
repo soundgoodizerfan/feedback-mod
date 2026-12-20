@@ -382,8 +382,6 @@
           "chip.limit",
           "durability",
           "balance",
-          "stab_fit",
-          "swing_fit",
           "joint",
           "mass",
           "corrosion",
@@ -440,7 +438,50 @@
             0
           ]
         }
-      }
+      },
+      "styles": [
+        {
+          "id": "slash",
+          "delivery": "arc",
+          "blow": "slash",
+          "effect": "",
+          "clips": {
+            "one": "bettercombat:one_handed_slash_horizontal",
+            "two": "bettercombat:two_handed_slash_horizontal",
+            "windup": "light",
+            "sound": "bettercombat:sword_slash"
+          }
+        },
+        {
+          "id": "thrust",
+          "delivery": "line",
+          "blow": "pierce",
+          "effect": "",
+          "use": "charge",
+          "clips": {
+            "one": "bettercombat:one_handed_stab",
+            "two": "bettercombat:two_handed_stab",
+            "windup": "spear",
+            "sound": "bettercombat:spear_stab"
+          }
+        },
+        {
+          "id": "sweep",
+          "delivery": "arc",
+          "blow": "blunt",
+          "effect": "sweep",
+          "auto": false,
+          "needs": {
+            "haft_length": 1
+          },
+          "clips": {
+            "one": "bettercombat:one_handed_swipe_horizontal_right",
+            "two": "bettercombat:two_handed_spin",
+            "windup": "heavy",
+            "sound": "bettercombat:glaive_slash"
+          }
+        }
+      ]
     }
   },
   "quantities": {

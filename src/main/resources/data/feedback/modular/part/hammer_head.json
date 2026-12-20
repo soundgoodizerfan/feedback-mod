@@ -46,7 +46,46 @@
         "centre": -0.03,
         "section": 0.7,
         "strike": 0.9,
-        "mass": 0.7
+        "mass": 0.7,
+        "styles": [
+          {
+            "id": "smash",
+            "delivery": "overhead",
+            "blow": "blunt",
+            "effect": "smash",
+            "clips": {
+              "one": "bettercombat:one_handed_slam",
+              "two": "bettercombat:two_handed_slam",
+              "windup": "heavy",
+              "sound": "bettercombat:hammer_slam"
+            }
+          },
+          {
+            "id": "sweep",
+            "delivery": "arc",
+            "blow": "blunt",
+            "effect": "sweep",
+            "auto": false,
+            "clips": {
+              "one": "bettercombat:one_handed_swipe_horizontal_right",
+              "two": "bettercombat:two_handed_spin",
+              "windup": "heavy",
+              "sound": "bettercombat:glaive_slash"
+            }
+          },
+          {
+            "id": "pierce",
+            "delivery": "overhead",
+            "blow": "pierce",
+            "effect": "pierce",
+            "clips": {
+              "one": "bettercombat:one_handed_slam",
+              "two": "bettercombat:two_handed_slam",
+              "windup": "heavy",
+              "sound": "bettercombat:hammer_slam"
+            }
+          }
+        ]
       }
     },
     {
@@ -195,7 +234,34 @@
         "mace:pommel": "feedback:same",
         "mace:haft": "feedback:breeze_rod",
         "mace:binding": "feedback:polypropylene"
-      }
+      },
+      "styles": [
+        {
+          "id": "smash",
+          "delivery": "overhead",
+          "blow": "blunt",
+          "effect": "smash",
+          "clips": {
+            "one": "bettercombat:one_handed_slam",
+            "two": "bettercombat:two_handed_slam",
+            "windup": "heavy",
+            "sound": "bettercombat:hammer_slam"
+          }
+        },
+        {
+          "id": "sweep",
+          "delivery": "arc",
+          "blow": "blunt",
+          "effect": "sweep",
+          "auto": false,
+          "clips": {
+            "one": "bettercombat:one_handed_swipe_horizontal_right",
+            "two": "bettercombat:two_handed_spin",
+            "windup": "heavy",
+            "sound": "bettercombat:glaive_slash"
+          }
+        }
+      ]
     }
   },
   "quantities": {

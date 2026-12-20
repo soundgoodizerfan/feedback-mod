@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.modular.type;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -270,10 +269,11 @@ public final class ModularFit {
     public static ModularFigures adjust(ModularFigures figures, Fit fit) {
         if (fit.fit() >= 1f)
             return figures;
-        Map<Fig, Float> m = new EnumMap<>(figures.map());
-        m.computeIfPresent(Fig.JOINT, (k, v) -> v / fit.fit());
-        m.computeIfPresent(Fig.SPREAD, (k, v) -> v * (1f + ModularTuning.FIT_SPREAD_PER_LOSS * (1f - fit.fit())));
-        return ModularFigures.of(m, figures.step());
+        // On the stats themselves: a rebuild from the Fig enum would drop every figure that is only a string key (style.smash).
+        Map<String, Float> m = new java.util.HashMap<>(figures.stats());
+        m.computeIfPresent(ModularFigures.key(Fig.JOINT), (k, v) -> v / fit.fit());
+        m.computeIfPresent(ModularFigures.key(Fig.SPREAD), (k, v) -> v * (1f + ModularTuning.FIT_SPREAD_PER_LOSS * (1f - fit.fit())));
+        return new ModularFigures(m, figures.step());
     }
 
     /**

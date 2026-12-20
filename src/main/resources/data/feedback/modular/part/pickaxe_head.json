@@ -211,7 +211,22 @@
             3
           ]
         }
-      }
+      },
+      "styles": [
+        {
+          "id": "pierce",
+          "delivery": "overhead",
+          "blow": "pierce",
+          "effect": "pierce",
+          "face_cm2": 1,
+          "clips": {
+            "one": "bettercombat:one_handed_slam",
+            "two": "bettercombat:two_handed_slam",
+            "windup": "heavy",
+            "sound": "bettercombat:hammer_slam"
+          }
+        }
+      ]
     }
   },
   "quantities": {

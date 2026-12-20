@@ -66,6 +66,11 @@ public final class ModularTuning {
      */
     public static final float STAB_SECTION = 15f, STAB_HEAD_MU = 1.5f, STAB_HAFT_FLOOR = 0.35f, STAB_HAFT_FULL = 1.05f,
             STAB_EDGE_CM = 60f, SWING_EDGE_CM = 30f, SWING_BALANCE_FLOOR = 0.5f, SWING_SCALE = 0.75f;
+    /**
+     * The other styles' fits (combat/hit/Strike), placeholders. Smash and pierce and chop: the head mass (Mu) that halves the fit.
+     * Sweep: the bonus reach (blocks) that gives its whole reach half. Chop: the edge (cm) that halves the fit.
+     */
+    public static final float SMASH_FIT_HALF_MU = 1f, SWEEP_FIT_FULL_REACH = 1f, CHOP_EDGE_CM = 10f;
     /*
      * Hammer heads (modular/combat/Hammer), placeholders. A smash and a slam are scaled by the head's mass over the
      * reference, capped; each costs stamina by that scale. A slam's ring is the radius times the scale's root, nothing

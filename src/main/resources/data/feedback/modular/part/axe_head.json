@@ -47,7 +47,34 @@
       "carry": {
         "reach": 0.02,
         "centre": 0.02,
-        "strike": 1.1
+        "strike": 1.1,
+        "styles": [
+          {
+            "id": "chop",
+            "delivery": "overhead",
+            "blow": "slash",
+            "effect": "chop",
+            "clips": {
+              "one": "bettercombat:one_handed_slam",
+              "two": "bettercombat:two_handed_slash_vertical",
+              "windup": "heavy",
+              "sound": "bettercombat:axe_slash"
+            }
+          },
+          {
+            "id": "hook",
+            "delivery": "arc",
+            "blow": "slash",
+            "effect": "hook",
+            "auto": false,
+            "clips": {
+              "one": "bettercombat:one_handed_slash_horizontal",
+              "two": "bettercombat:two_handed_slash_horizontal",
+              "windup": "light",
+              "sound": "bettercombat:axe_slash"
+            }
+          }
+        ]
       }
     },
     {
@@ -223,7 +250,21 @@
             0
           ]
         }
-      }
+      },
+      "styles": [
+        {
+          "id": "chop",
+          "delivery": "overhead",
+          "blow": "slash",
+          "effect": "chop",
+          "clips": {
+            "one": "bettercombat:one_handed_slam",
+            "two": "bettercombat:two_handed_slash_vertical",
+            "windup": "heavy",
+            "sound": "bettercombat:axe_slash"
+          }
+        }
+      ]
     }
   },
   "quantities": {

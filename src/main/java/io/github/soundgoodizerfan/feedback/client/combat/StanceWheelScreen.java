@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.combat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.mojang.blaze3d.platform.InputConstants;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -9,6 +12,8 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.RingRuns;
 import io.github.soundgoodizerfan.feedback.combat.hit.Stance;
 import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
+import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
+import io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle;
 import io.github.soundgoodizerfan.feedback.net.StancePayload;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -25,16 +30,29 @@ final class StanceWheelScreen extends Screen {
 
     private static final GuiSkin SKIN = GuiSkin.VANILLA;
     private static final RingRuns GRIP = new RingRuns(Stance.Grip.values().length, 28, 66);
-    private static final RingRuns SWING = new RingRuns(Stance.Swing.values().length, 70, 108);
+
+    /** The outer ring: Auto then the styles the held weapon offers. shortcut: rebuilt as it is read; the wheel's redesign replaces it. */
+    private List<String> styles = List.of("");
+    private RingRuns style = new RingRuns(1, 70, 108);
 
     StanceWheelScreen() {
         super(Component.translatable("key.feedback.stance_wheel"));
     }
 
+    private void refresh() {
+        List<String> now = new ArrayList<>(List.of(""));
+        Strike.offered(minecraft.player.getMainHandItem()).forEach(o -> now.add(o.style().id()));
+        if (!now.equals(styles)) {
+            styles = now;
+            style = new RingRuns(now.size(), 70, 108);
+        }
+    }
+
     /** The ring the pointer is in, or null inside the middle. */
     private RingRuns ring(double mx, double my) {
+        refresh();
         double dx = mx - width / 2.0, dy = my - height / 2.0, r = Math.sqrt(dx * dx + dy * dy);
-        return r < GRIP.in ? null : r < SWING.in ? GRIP : SWING;
+        return r < GRIP.in ? null : r < style.in ? GRIP : style;
     }
 
     private void pick(double mx, double my) {
@@ -43,12 +61,12 @@ final class StanceWheelScreen extends Screen {
             return;
         int i = ring.nearest(Math.atan2(my - height / 2.0, mx - width / 2.0));
         Stance now = Stances.of(minecraft.player);
-        Stance next = ring == GRIP ? new Stance(Stance.Grip.values()[i], now.swing()) : new Stance(now.grip(), Stance.Swing.values()[i]);
+        Stance next = ring == GRIP ? new Stance(Stance.Grip.values()[i], now.style()) : new Stance(now.grip(), styles.get(i));
         if (next.equals(now))
             return;
         // Set at once on this side too: the server's echo is a round trip away.
         Stances.heard(minecraft.player.getUUID(), next);
-        PacketDistributor.sendToServer(new StancePayload(next.grip().ordinal(), next.swing().ordinal()));
+        PacketDistributor.sendToServer(new StancePayload(next.grip().ordinal(), next.style()));
         GuiSkin.play(SKIN.click(), 1.3f, 0.6f);
     }
 
@@ -70,26 +88,32 @@ final class StanceWheelScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(width / 2f, height / 2f, 0);
         draw(g, GRIP, Stance.Grip.values(), stance.grip(), over == GRIP ? at : -1);
-        draw(g, SWING, Stance.Swing.values(), stance.swing(), over == SWING ? at : -1);
+        draw(g, style, styles.toArray(), stance.style(), over == style ? at : -1);
         g.pose().popPose();
     }
 
-    private void draw(GuiGraphics g, RingRuns ring, Enum<?>[] choices, Enum<?> chosen, int hover) {
+    private void draw(GuiGraphics g, RingRuns ring, Object[] choices, Object chosen, int hover) {
         int accent = SKIN.accent() | 0xFF000000, ink = SKIN.ink() | 0xFF000000, dim = SKIN.dim() | 0xFF000000;
         for (int i = 0; i < ring.n; i++) {
-            boolean on = choices[i] == chosen, hov = i == hover;
+            boolean on = choices[i].equals(chosen), hov = i == hover;
             int face = on ? 0xC0 << 24 | GuiSkin.lerp(0xFF141414, accent, 0.4f) & 0xFFFFFF : hov ? 0xC0384048 : 0xB0181C20;
             int rim = on ? accent : hov ? ink : 0x80 << 24 | dim & 0xFFFFFF;
             ring.draw(g, i, face, rim);
             int r = (ring.in + ring.out) / 2;
             int x = (int) Math.round(Math.cos(ring.angle(i)) * r), y = (int) Math.round(Math.sin(ring.angle(i)) * r);
-            String prefix = choices[i] instanceof Stance.Grip ? "grip_" : "swing_";
-            g.blit(Feedback.id("textures/gui/stance/" + prefix + choices[i].name().toLowerCase(java.util.Locale.ROOT) + ".png"),
-                    x - 8, y - 14, 0, 0, 16, 16, 16, 16);
-            var lines = font.split(Component.translatable(Stance.key(choices[i])), 44);
+            // shortcut: the style ring borrows the old swing and stab icons until each style has its own
+            String icon = choices[i] instanceof Stance.Grip grip ? "grip_" + grip.name().toLowerCase(java.util.Locale.ROOT) : styleIcon((String) choices[i]);
+            g.blit(Feedback.id("textures/gui/stance/" + icon + ".png"), x - 8, y - 14, 0, 0, 16, 16, 16, 16);
+            var lines = font.split(Component.translatable(choices[i] instanceof Stance.Grip grip ? Stance.key(grip) : Stance.styleKey((String) choices[i])), 44);
             for (int l = 0; l < Math.min(2, lines.size()); l++)
                 g.drawCenteredString(font, lines.get(l), x, y + 3 + l * 9, on ? accent : ink);
         }
+    }
+
+    private String styleIcon(String id) {
+        boolean line = Strike.offered(minecraft.player.getMainHandItem()).stream()
+                .anyMatch(o -> o.style().id().equals(id) && o.style().delivery() == StrikeStyle.Delivery.LINE);
+        return id.isEmpty() ? "swing_auto" : line ? "swing_stab" : "swing_swing";
     }
 
     @Override

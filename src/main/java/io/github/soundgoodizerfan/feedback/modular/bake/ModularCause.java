@@ -112,8 +112,7 @@ public final class ModularCause {
                     case TREAD_POW, TREAD_ARG -> s.equals("module_tread");
                     case BED_POW, BED_ARG -> s.equals("filter");
                     case CLIP, CLIP_FINE -> s.equals("barrel");
-                    // the head sets the point and the edge; the haft behind it sets how well it thrusts
-                    case STAB_FIT, SWING_FIT, HEAD_MASS, FACE_AREA, BENCH_KNIFE, BENCH_HAMMER -> s.equals(wear) || (fig == Fig.STAB_FIT && rod);
+                    case HEAD_MASS, FACE_AREA, BENCH_KNIFE, BENCH_HAMMER -> s.equals(wear);
                     case COMFORT, WARMTH -> s.equals(ModularBed.MATTRESS) || s.equals(ModularBed.FRAME);
                     case FIST -> s.equals(ModularGlove.PLATE) || s.equals("knuckle_plates") || s.equals("forearm_spike");
                     // every part of an arm or hand piece weighs on the swing at its lever

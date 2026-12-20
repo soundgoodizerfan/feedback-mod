@@ -190,7 +190,22 @@
             0
           ]
         }
-      }
+      },
+      "styles": [
+        {
+          "id": "hook",
+          "delivery": "arc",
+          "blow": "slash",
+          "effect": "hook",
+          "auto": false,
+          "clips": {
+            "one": "bettercombat:one_handed_slash_horizontal",
+            "two": "bettercombat:two_handed_slash_horizontal",
+            "windup": "light",
+            "sound": "bettercombat:sickle_slash"
+          }
+        }
+      ]
     }
   },
   "quantities": {

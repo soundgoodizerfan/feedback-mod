@@ -147,7 +147,21 @@
             0
           ]
         }
-      }
+      },
+      "styles": [
+        {
+          "id": "smash",
+          "delivery": "overhead",
+          "blow": "blunt",
+          "effect": "",
+          "clips": {
+            "one": "bettercombat:one_handed_slam",
+            "two": "bettercombat:two_handed_slam",
+            "windup": "heavy",
+            "sound": "bettercombat:hammer_slam"
+          }
+        }
+      ]
     }
   },
   "quantities": {

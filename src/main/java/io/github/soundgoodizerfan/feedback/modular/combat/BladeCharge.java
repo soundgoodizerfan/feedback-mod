@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.modular.combat;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
+import io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle;
 import io.github.soundgoodizerfan.feedback.modular.bake.SpringPart;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTrait.Params;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
@@ -223,6 +224,12 @@ public final class BladeCharge {
                 && SpringPart.of(stack).isEmpty() ? java.util.Optional.of(PARAMS) : java.util.Optional.empty();
     }
 
+    /** Whether the style {@code who} strikes {@code stack} with charges on use. */
+    private static boolean charges(LivingEntity who, ItemStack stack) {
+        var chosen = Strike.of(who, stack);
+        return chosen != null && chosen.style().use() == StrikeStyle.Use.CHARGE;
+    }
+
     /** The client holds (or lets go of) the use key. Starts, refreshes or ends the sender's charge. */
     public static void hold(ServerPlayer player, boolean held) {
         if (!held) {
@@ -231,7 +238,7 @@ public final class BladeCharge {
             return;
         }
         ItemStack weapon = player.getMainHandItem();
-        if (!player.isAlive() || player.isSpectator() || player.isShiftKeyDown() || of(weapon).isEmpty()
+        if (!player.isAlive() || player.isSpectator() || player.isShiftKeyDown() || of(weapon).isEmpty() || !charges(player, weapon)
                 || SPENT.contains(player.getUUID()))
             return;
         Charge charge = CHARGES.get(player.getUUID());
@@ -260,7 +267,7 @@ public final class BladeCharge {
     private static void tick(ServerPlayer user, Charge charge) {
         ItemStack weapon = user.getMainHandItem();
         Params params = of(weapon).orElse(null);
-        if (params == null || !user.isAlive() || user.isSpectator() || ModularStacks.broken(weapon)
+        if (params == null || !charges(user, weapon) || !user.isAlive() || user.isSpectator() || ModularStacks.broken(weapon)
                 || user.level().getGameTime() - charge.beat > BEAT_TIMEOUT) {
             end(user);
             return;
@@ -337,7 +344,7 @@ public final class BladeCharge {
         var frontView = front == null ? null : GearBake.View.of(front, GearData.known());
         float strike = frontView == null ? 1f : frontView.strike();
         float mass = figures == null ? params.get("ref_mass", 2f) : figures.get(Fig.MASS);
-        float fit = figures == null ? 0f : Mth.clamp(figures.get(Fig.STAB_FIT) / ModularTuning.CHARGE_REFERENCE_FIT,
+        float fit = figures == null ? 0f : Mth.clamp(figures.get(StrikeStyle.key("thrust")) / ModularTuning.CHARGE_REFERENCE_FIT,
                 ModularTuning.CHARGE_FIT_MIN, ModularTuning.CHARGE_FIT_MAX);
         return params.get("damage_mult", 0.6f) * strike * (float) Math.sqrt(mass / params.get("ref_mass", 2f)) * speed * fit;
     }

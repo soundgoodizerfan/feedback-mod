@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
@@ -258,10 +259,10 @@ public final class ModularModifiers {
                 out.add(adjective("heavy", Fig.SWING, n(ModularTooltip.HEAVY_SWING)));
             else if (f.get(Fig.SWING) > ModularTooltip.LIGHT_SWING)
                 out.add(adjective("light", Fig.SWING, n(ModularTooltip.LIGHT_SWING)));
-            if (f.get(Fig.STAB_FIT) > f.get(Fig.SWING_FIT))
-                out.add(adjective("thrusting", Fig.STAB_FIT));
-            else if (f.get(Fig.STAB_FIT) > 0f)
-                out.add(adjective("slashing", Fig.SWING_FIT));
+            if (f.get(StrikeStyle.key("thrust")) > f.get(StrikeStyle.key("slash")))
+                out.add(adjective("thrusting", null));
+            else if (f.get(StrikeStyle.key("thrust")) > 0f)
+                out.add(adjective("slashing", null));
             if (design.edge() == Edge.KEEN)
                 out.add(adjective("keen", null, n(Edge.KEEN.bite()), n(Edge.KEEN.chip())));
             else if (design.edge() == Edge.BLUNT)

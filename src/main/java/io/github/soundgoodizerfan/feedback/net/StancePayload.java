@@ -13,13 +13,13 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** The player picked a stance on the wheel ({@link Stances}). */
-public record StancePayload(int grip, int swing) implements CustomPacketPayload {
+/** The player picked a stance on the wheel ({@link Stances}). The style is checked in {@link Stance#of}: this is the trust boundary. */
+public record StancePayload(int grip, String style) implements CustomPacketPayload {
 
     public static final Type<StancePayload> TYPE = new Type<>(Feedback.id("stance"));
 
     public static final StreamCodec<ByteBuf, StancePayload> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, StancePayload::grip, ByteBufCodecs.VAR_INT, StancePayload::swing, StancePayload::new);
+            ByteBufCodecs.VAR_INT, StancePayload::grip, ByteBufCodecs.STRING_UTF8, StancePayload::style, StancePayload::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {
@@ -29,7 +29,7 @@ public record StancePayload(int grip, int swing) implements CustomPacketPayload 
     public static void handle(StancePayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player)
-                Stances.set(player, Stance.of(payload.grip(), payload.swing()));
+                Stances.set(player, Stance.of(payload.grip(), payload.style()));
         });
     }
 }
