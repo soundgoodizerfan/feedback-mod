@@ -150,7 +150,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Malum:** [Overview](Mod_Malum.md) · [Soul Trigger](Soul_Trigger.md) · [Spirit Gauge](Spirit_Gauge.md)
 
-**Minecraft Comes Alive Reborn:** [Overview](Mod_MCA.md) · [Counter button](Mod_MCA.md#counter-button) · [One reputation](Mod_MCA.md#one-reputation) · [Guns for guards and archers](Mod_MCA.md#guns-for-guards-and-archers)
+**Minecraft Comes Alive Reborn:** [Overview](Mod_MCA.md) · [Counter button](Mod_MCA.md#counter-button) · [Hearts and standing](Mod_MCA.md#hearts-and-standing) · [Guns for guards and archers](Mod_MCA.md#guns-for-guards-and-archers)
 
 **Occultism:** [Overview](Mod_Occultism.md) · [Binding Brazier](Binding_Brazier.md) · [Bound Resonator Crystal](Bound_Resonator_Crystal.md) · [Demon Core](Demon_Core.md) · [Matrix Tally](Matrix_Tally.md)
 

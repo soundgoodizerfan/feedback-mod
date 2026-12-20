@@ -82,8 +82,19 @@ public record Good(ResourceLocation profession, int level, Item item, int count,
 
     public ItemStack stack() {
         ItemStack s = new ItemStack(item, count);
-        material.ifPresent(m -> s.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(),
-                GearBuild.Fill.stock(m, form, 1)));
+        // A gear part carries its own id and material slots, as the hammer stamps them; anything else is plain stock.
+        var gp = io.github.soundgoodizerfan.feedback.modular.schema.GearData.get().parts().get(BuiltInRegistries.ITEM.getKey(item));
+        material.ifPresent(m -> {
+            if (gp == null) {
+                s.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(), GearBuild.Fill.stock(m, form, 1));
+                return;
+            }
+            java.util.Map<String, ResourceLocation> slots = new java.util.LinkedHashMap<>();
+            gp.materials().forEach((n, slot) -> slots.put(n, slot.fixed().isEmpty() ? m : ResourceLocation.parse(slot.fixed())));
+            String variant = gp.variants().isEmpty() ? "" : gp.variants().get(0).name();
+            s.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(),
+                    new GearBuild.Fill(BuiltInRegistries.ITEM.getKey(item), variant, slots, form, 1, java.util.Map.of(), 1f, 0));
+        });
         if (calibrated)
             s.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CALIBRATED.get(), true);
         return s;

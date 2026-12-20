@@ -199,6 +199,14 @@ public final class GunClient {
                 return;
             }
         }
+        // Aimed at an MCA villager the use click is MCA's (its interaction menu, whose Inventory button is how a guard gets gear): it goes through and the press never aims.
+        if (event.isUseItem() && mainGun && io.github.soundgoodizerfan.feedback.compat.mca.McaCompat.loaded()
+                && Minecraft.getInstance().hitResult instanceof net.minecraft.world.phys.EntityHitResult eh
+                && eh.getEntity().getClass().getName().startsWith("net.conczin.mca.")) {
+            Feedback.LOGGER.debug("MCA villager click: gun passes the use key to {}", eh.getEntity().getName().getString());
+            mountClick = true;
+            return;
+        }
         // A fluid caster aimed at a source or a fluid block lets the use key through: that click fills or pours it.
         if (event.isUseItem() && mainGun && player.getMainHandItem().getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCaster
                 && io.github.soundgoodizerfan.feedback.modular.item.ModularCaster.fluidTarget(player.level(), player))

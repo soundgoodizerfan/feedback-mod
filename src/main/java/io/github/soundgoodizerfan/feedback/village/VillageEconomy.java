@@ -133,7 +133,8 @@ public final class VillageEconomy {
             xp = v.getVillagerXp() - VillagerData.getMinXpPerLevel(level);
             xpMax = VillagerData.getMaxXpPerLevel(level) - VillagerData.getMinXpPerLevel(level);
         }
-        return new VillagerView(wanderer, level, xp, xpMax, rep, List.copyOf(orders), ledger.doneMask(), List.copyOf(goods), List.copyOf(wants),
+        return new VillagerView(wanderer, level, xp, xpMax, rep,
+                m instanceof Villager hv && VillageStanding.hasHearts() ? VillageStanding.rawHearts(hv, p.getUUID()) : VillagerView.NO_HEARTS, List.copyOf(orders), ledger.doneMask(), List.copyOf(goods), List.copyOf(wants),
                 VillagerView.NONE, -1, false, 0, List.of());
     }
 

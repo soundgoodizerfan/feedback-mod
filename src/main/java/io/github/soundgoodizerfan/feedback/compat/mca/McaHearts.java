@@ -10,17 +10,16 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.village.VillageStanding;
 
 import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.player.Player;
 
 /**
  * MCA keeps a number of hearts per villager per player ({@code VillagerEntityMCA.getVillagerBrain().getMemories()}, each {@code Memories}
- * with {@code getHearts} and {@code modHearts}). Taken: those four calls, by reflection. Rejected: MCA's own village reputation, its tracked
- * data and any mirrored copy; the hearts are read where standing is read and written where gossip is written, so the two never drift.
+ * with {@code getHearts}). Taken: those calls, by reflection, read only. Rejected: writing hearts (Feedback's dealings are professional, hearts
+ * are personal), MCA's own village reputation, its tracked data and any mirrored copy.
  */
 final class McaHearts implements VillageStanding.Hearts {
 
     private Class<?> villager;
-    private Method brain, memories, memoriesFor, getHearts, modHearts;
+    private Method brain, memories, getHearts;
     private boolean broken;
     private boolean logged;
 
@@ -33,10 +32,8 @@ final class McaHearts implements VillageStanding.Hearts {
                 brain = villager.getMethod("getVillagerBrain");
                 Class<?> b = Class.forName("net.conczin.mca.entity.ai.brain.VillagerBrain");
                 memories = b.getMethod("getMemories");
-                memoriesFor = b.getMethod("getMemoriesForPlayer", Player.class);
                 Class<?> m = Class.forName("net.conczin.mca.entity.ai.Memories");
                 getHearts = m.getMethod("getHearts");
-                modHearts = m.getMethod("modHearts", int.class);
             }
         } catch (ReflectiveOperationException | LinkageError e) {
             broken = true;
@@ -62,19 +59,6 @@ final class McaHearts implements VillageStanding.Hearts {
             broken = true;
             Feedback.LOGGER.warn("mca compat: hearts read failed: {}", e.toString());
             return 0;
-        }
-    }
-
-    @Override
-    public void add(Villager v, UUID player, int delta) {
-        if (delta == 0 || !ready(v) || !(v.level().getPlayerByUUID(player) instanceof Player p))
-            return;
-        try {
-            modHearts.invoke(memoriesFor.invoke(brain.invoke(v), p), delta);
-            Feedback.LOGGER.debug("mca compat: {} hearts written with gossip", delta);
-        } catch (ReflectiveOperationException e) {
-            broken = true;
-            Feedback.LOGGER.warn("mca compat: hearts write failed: {}", e.toString());
         }
     }
 }

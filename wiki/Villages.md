@@ -1,6 +1,6 @@
 # Villages
 
-Generated villages can contain market stalls, a plaza with a Market Cross and guild yards, and villagers of one profession form guilds. What villagers buy and sell is on [Villagers](Villagers.md), and trade between villages is the [Depot](Counter.md#depot).
+Generated villages can contain market stalls, a plaza with a Market Cross and guild halls, and villagers of one profession form guilds. What villagers buy and sell is on [Villagers](Villagers.md), and trade between villages is the [Depot](Counter.md#depot).
 
 ## Stalls and plazas
 
@@ -10,12 +10,12 @@ A vanilla village has houses, farms, a bell, a well and job-site buildings.
 
 ### What Feedback does
 
-Newly generated plains, desert, savanna, snowy and taiga villages can contain:
+Generated plains, desert, savanna, snowy and taiga villages can contain:
 
 - **Market stalls:** [Counters](Counter.md) the village keeps. The village restocks them each day with the trade of the nearest job site, at the market price plus 25%. Right-clicking the back says the village keeps the stall; it has no till.
 - **Stall rows:** several stalls in a line.
 - **A plaza center:** a paved square with the bell, a [Market Cross](#market-cross) and a [Ledger Board](Ledger_Board.md).
-- **Guild yards:** smithing and stonecutter yards where [guilds](#guilds) form.
+- **Guild halls:** toolsmith and mason halls where [guilds](#guilds) form (see [Guild halls](#guild-halls)).
 
 Villagers who are farmers plant and harvest the mod's [crops](Crops.md) (not rice) and carry starter seeds.
 
@@ -31,7 +31,7 @@ A guild forms among villagers of one profession who work close together. It post
 
 ### How a guild forms
 
-Three or more villagers of one profession with job sites within 16 blocks of each other form a guild, in a guild yard or anywhere else. Jade on a villager shows "Guild of X, N members, tier T".
+Three or more villagers of one profession with job sites within 16 blocks of each other form a guild, in a guild hall or anywhere else. Jade on a villager shows "Guild of X, N members, tier T".
 
 ### What a guild does
 
@@ -45,7 +45,14 @@ Three or more villagers of one profession with job sites within 16 blocks of eac
 | 2 | 5 members and a member at level 3 |
 | 3 | 8 members and a member at level 5 |
 
-See [Villagers](Villagers.md) for orders and shop lines, and [Stalls and plazas](#stalls-and-plazas) for guild yards.
+See [Villagers](Villagers.md) for orders and shop lines, and [Guild halls](#guild-halls) for the buildings.
+
+### Guild halls
+
+A guild hall is an enclosed 13 by 11 timber building in the village's biome materials, with a stone course, log posts, windows, a steep gable roof and a door in the south wall. A porch with a hanging lantern and a forecourt with two lamp posts and a stone path lead to the door. A red, blue, white, orange and yellow carpet runs down the aisle. Three job blocks stand along the north wall under windows.
+
+- **Toolsmith hall:** three smithing tables, a hearth with two lit furnaces and a chimney through the roof, two anvils, a water quench pit in the floor, iron-bar tool racks and a stack of iron blocks.
+- **Mason hall:** three stonecutters, stone-brick walls, a stockpile of cut stone in one corner, an unfinished chiseled arch on the east wall and blocks waiting by the door.
 
 ## Market Cross
 

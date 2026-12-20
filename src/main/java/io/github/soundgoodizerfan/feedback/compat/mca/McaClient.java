@@ -19,7 +19,8 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * A Counter button beside the Trade button of MCA's interaction screen, drawn and clicked here because MCA's screen rebuilds its own widgets on every
+ * A Counter button in place of the Trade button of MCA's interaction screen (that opens the vanilla trade menu, which Feedback removes; the button is
+ * hidden each frame and Counter drawn on its spot), drawn and clicked here because MCA's screen rebuilds its own widgets on every
  * page change and its {@code assets/mca/api/gui} lists are keyed by file name alone (a second {@code interact.json} replaces, never adds), so neither
  * a data merge nor an added widget survives. Taken: the screen class name, its {@code villager} field and {@code asEntity()}, and the translation key
  * {@code gui.button.trade} of the button it sits beside. Rejected: MCA's button data format.
@@ -27,7 +28,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 final class McaClient {
 
     private static final String SCREEN = "net.conczin.mca.client.gui.InteractScreen";
-    private static final int GAP = 4;
     private static final net.minecraft.resources.ResourceLocation ICON = Feedback.id("textures/gui/mca_counter.png");
 
     private static Button button;
@@ -47,7 +47,7 @@ final class McaClient {
         if (!screen.getClass().getName().equals(SCREEN) || broken)
             return null;
         for (var child : screen.children())
-            if (child instanceof AbstractWidget w && w.visible && w.active
+            if (child instanceof AbstractWidget w && w.active
                     && w.getMessage().getContents() instanceof TranslatableContents t && t.getKey().equals("gui.button.trade"))
                 return w;
         return null;
@@ -83,7 +83,7 @@ final class McaClient {
                             renderScrollingString(g, font, getMessage(), getX() + 21, getY(), getX() + getWidth() - 2, getY() + getHeight(), color);
                         }
                     });
-        button.setPosition(trade.getX() - trade.getWidth() - GAP, trade.getY());
+        button.setPosition(trade.getX(), trade.getY());
         return button;
     }
 
@@ -91,9 +91,10 @@ final class McaClient {
         AbstractWidget trade = tradeButton(event.getScreen());
         if (trade == null)
             return;
+        trade.visible = false;
         if (!logged) {
             logged = true;
-            Feedback.LOGGER.info("mca compat: Counter button drawn beside MCA's Trade button");
+            Feedback.LOGGER.info("mca compat: Counter button drawn over MCA's Trade button");
         }
         placed(trade).render(event.getGuiGraphics(), event.getMouseX(), event.getMouseY(), event.getPartialTick());
     }

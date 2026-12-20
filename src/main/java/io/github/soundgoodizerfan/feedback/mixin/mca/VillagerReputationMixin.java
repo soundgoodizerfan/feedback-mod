@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Vanilla's trade prices (an MCA villager's normal Trade screen, {@code updateSpecialPrices}) read {@code Villager#getPlayerReputation}. A villager
- * that keeps hearts for the player (MCA's) adds them at {@code STANDING_PER_HEART}; any other villager is unchanged. {@code VillageStanding.of}
+ * that keeps hearts for the player (MCA's) adds them ({@code VillageTuning.heartsStanding}: a full 100 hearts alone reach the top tier); any other villager is unchanged. {@code VillageStanding.of}
  * reads this method, so hearts are counted here only.
  */
 @Mixin(Villager.class)

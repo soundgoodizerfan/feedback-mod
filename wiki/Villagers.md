@@ -72,7 +72,7 @@ Each villager also has tastes of its own. The biome type it comes from (taiga, d
 
 ## Standing
 
-The Standing tab shows how the villager regards you. Good and Exceptional work raises it; Rejected work lowers it. It is vanilla's village reputation, so it also changes vanilla price effects such as discounts. The ranks are **Strangers**, **Known here**, **Trusted** and **Honored**. Jade shows the rank when you look at a villager.
+The Standing tab shows how the villager regards you. Good and Exceptional work raises it; Rejected work lowers it. It is vanilla's village reputation, so it also changes vanilla price effects such as discounts. The ranks are **Strangers**, **Known here**, **Trusted** and **Honored**. Jade shows the rank when you look at a villager. With [Minecraft Comes Alive Reborn](Mod_MCA.md#hearts-and-standing) installed, the tab also has a Personal panel for the villager's hearts, and a villager's hearts raise the standing it treats you at.
 
 ## Sell
 
@@ -190,7 +190,7 @@ The cartographer sells calibrated reference instruments: calipers, thermometer, 
 - A villager also buys from a stocked [Counter](Counter.md) and delivers at the [Ledger Board](Ledger_Board.md), which lists every open order nearby and posts contracts.
 - Villagers of one profession working close together form a [guild](Villages.md#guilds).
 - Buy lines pay differently by the village's biome type: snow and taiga villages pay more for food, wool and coal, desert villages less. Some shop lines are sold only in certain biome types. Food pays by freshness: fresh in full, going off half, rotten refused.
-- Villagers who are farmers plant and harvest the mod's [crops](Crops.md). Generated villages can contain [stalls, a plaza and guild yards](Villages.md#stalls-and-plazas).
+- Villagers who are farmers plant and harvest the mod's [crops](Crops.md). Generated villages can contain [stalls, a plaza and guild halls](Villages.md#stalls-and-plazas).
 
 ## See also
 

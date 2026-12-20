@@ -20,8 +20,8 @@ public final class VillageEvents {
                 || !m.isAlive() || m.isSleeping())
             return;
         // A child, an unemployed villager, a nitwit and any profession with no goods table (another mod's guard or outlaw) have nothing to deal in;
-        // vanilla's own reaction, or the mod that owns the villager, stands.
-        if (VillageEconomy.noCounter(m))
+        // vanilla's own reaction, or the mod that owns the villager, stands. So does an MCA tool in hand (villager editor and the like).
+        if (VillageEconomy.noCounter(m) || io.github.soundgoodizerfan.feedback.compat.mca.McaCompat.ownsItemUse(m, event.getItemStack()))
             return;
         event.setCanceled(true);
         if (m.isTrading() && m.getTradingPlayer() != event.getEntity()) { // someone else is at the counter

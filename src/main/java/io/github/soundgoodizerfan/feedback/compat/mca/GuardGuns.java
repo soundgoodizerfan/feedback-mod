@@ -266,43 +266,6 @@ public final class GuardGuns {
         McaCompat.applied("a dying guard's gun drops");
     }
 
-    // --- handover ----------------------------------------------------------------------------------------------------------------
-
-    /** A player right-clicks a guard holding a gun or loose rounds: they go into its inventory, the best gun in hand. No free rounds. */
-    public static void onInteract(PlayerInteractEvent.EntityInteractSpecific event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getTarget() instanceof LivingEntity guard))
-            return;
-        Player player = event.getEntity();
-        ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
-        boolean gun = GunSpec.of(held).isPresent();
-        if (player.isShiftKeyDown() || !(gun || held.is(FWeapons.CARTRIDGE_ITEM.get())) || !isGuard(guard))
-            return;
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.sidedSuccess(player.level().isClientSide));
-        if (player.level().isClientSide)
-            return;
-        ItemStack left = inventory(guard).addItem(held.copy());
-        player.setItemInHand(InteractionHand.MAIN_HAND, left);
-        if (left.getCount() == held.getCount())
-            return;
-        if (gun && (GunSpec.of(guard.getMainHandItem()).isEmpty() || betterThanHand(guard)))
-            equipBest(guard);
-        player.displayClientMessage(Component.translatable(gun ? "gun.feedback.guard_gun_taken" : "gun.feedback.guard_rounds_taken",
-                guard.getName()), true);
-        Feedback.LOGGER.debug("mca compat: {} handed {} to guard {}", player.getName().getString(), held, guard.getName().getString());
-        McaCompat.applied("a player hands a guard a gun or rounds");
-    }
-
-    /** Whether a gun in the inventory has more in it than the one in hand. */
-    private static boolean betterThanHand(LivingEntity v) {
-        int inHand = GunAmmo.count(v.getMainHandItem());
-        SimpleContainer inv = inventory(v);
-        for (int i = 0; i < inv.getContainerSize(); i++)
-            if (GunSpec.of(inv.getItem(i)).isPresent() && GunAmmo.count(inv.getItem(i)) > inHand)
-                return true;
-        return false;
-    }
-
     // --- fetching ----------------------------------------------------------------------------------------------------------------
 
     /** A container with rounds the guard's gun takes, and where it is. */

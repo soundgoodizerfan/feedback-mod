@@ -283,15 +283,35 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             skin.bar(g, tx, ty + 14, 120, 6, Mth.clamp(v.xp() / (float) v.xpMax(), 0f, 1f), -1f);
             g.drawString(font, Component.translatable("gui.feedback.villager.rank_hint"), tx, ty + 24, skin.dim(), false);
         }
-        int tier = 0;
-        for (int t : VillageTuning.STANDING_TIERS)
-            if (v.standing() >= t)
-                tier++;
-        g.drawString(font, v.standing() < 0 ? Component.translatable("village.feedback.standing.wary")
+        boolean personal = v.hearts() != VillagerView.NO_HEARTS;
+        // The left side is the professional standing; the villager's own hearts are shown beside it and lift what they do for you.
+        int standing = personal ? v.standing() - VillageTuning.heartsStanding(v.hearts()) : v.standing();
+        int tier = tierOf(standing);
+        g.drawString(font, standing < 0 ? Component.translatable("village.feedback.standing.wary")
                 : Component.translatable("village.feedback.standing." + tier), tx, ty + 42, skin.ink(), false);
         float next = tier < VillageTuning.STANDING_TIERS.length ? VillageTuning.STANDING_TIERS[tier] : 0;
         float base = tier == 0 ? 0 : VillageTuning.STANDING_TIERS[tier - 1];
-        skin.bar(g, tx, ty + 56, 120, 6, next == 0 ? 1f : Mth.clamp((v.standing() - base) / (next - base), 0f, 1f), -1f);
+        skin.bar(g, tx, ty + 56, 120, 6, next == 0 ? 1f : Mth.clamp((standing - base) / (next - base), 0f, 1f), -1f);
+        if (!personal)
+            return;
+        int rx = tx + 140;
+        g.drawString(font, Component.translatable("gui.feedback.villager.personal"), rx, ty, skin.accent(), false);
+        int h = v.hearts();
+        g.drawString(font, Component.translatable("village.feedback.heart." + (h < 0 ? "wary" : h < 20 ? "0" : h < 50 ? "1" : h < 100 ? "2" : "3")),
+                rx, ty + 14, skin.ink(), false);
+        skin.bar(g, rx, ty + 28, 100, 6, Mth.clamp(h / (float) VillageTuning.HEARTS_FULL, 0f, 1f), -1f);
+        int treated = tierOf(v.standing());
+        if (treated > tier)
+            g.drawString(font, Component.translatable("gui.feedback.villager.treats", Component.translatable("village.feedback.standing." + treated)),
+                    rx, ty + 42, skin.dim(), false);
+    }
+
+    private static int tierOf(int standing) {
+        int tier = 0;
+        for (int t : VillageTuning.STANDING_TIERS)
+            if (standing >= t)
+                tier++;
+        return tier;
     }
 
     @Override

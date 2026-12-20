@@ -39,7 +39,7 @@ The mods Feedback works with, and what each one gives you. Each has its own page
 | [Occultism](Mod_Occultism.md) | Optional | Iesnium and spirit crystal materials, the Bound Resonator, Binding Brazier, Matrix Tally, dowsing reach, the Liberate and Fracture attunements |
 | [Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners](Mod_Apotheosis.md) | Optional | The enchanting table reads Apothic room stats, the Enchanting Table of the Raven, an Infusion tab, rites for the Apothic enchantments, gun affixes, spawner harvest |
 | [Hex Casting](Mod_Hex_Casting.md) | Optional | Slate and Edified Wood count as materials, amethyst dust, a Directrix recipe that takes Feedback parts |
-| [Minecraft Comes Alive Reborn](Mod_MCA.md) | Optional | Rose Gold material, MCA recipes as heat rows, Feedback blocks in its buildings, one reputation across hearts and standing, a Counter button |
+| [Minecraft Comes Alive Reborn](Mod_MCA.md) | Optional | Rose Gold material, MCA recipes as heat rows, Feedback blocks in its buildings, hearts that raise a villager's standing toward you, a Counter button |
 | [Other mods](#other-mods) | Optional | Fluid tags, shared biome and stone tags, and Feedback blocks accepted in place of vanilla ones |
 
 ## Other mods' foods

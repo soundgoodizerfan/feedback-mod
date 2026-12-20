@@ -28,15 +28,17 @@ MCA's building scans count Feedback's Blast Furnace, Improved Blast Furnace, Smo
 - MCA villagers accept Feedback's axes, hoes, blades and fishing tools for their chores: chopping, harvesting, hunting and fishing.
 - Feedback's furnaces, enchanting table, treatises and books, blueprints, platinum, silver, electrum and titanium ingots, and hafted tools are valued gifts.
 
-## One reputation
+## Hearts and standing
 
-MCA hearts and Feedback [standing](Villagers.md#standing) are one reputation. Each heart counts as half a point of standing, and negative hearts subtract. The sum shows in the counter's Standing tab, in Jade, in `/feedback show` and in the prices on MCA's own Trade screen.
+MCA hearts are personal and Feedback [standing](Villagers.md#standing) is professional. Deliveries, rejections, counter dealings and contracts change standing only; Feedback never changes a villager's hearts.
 
-Feedback's dealings change hearts as well. Good and Exceptional deliveries raise them, Rejected deliveries lower them, and gouging or fair dealing at the counter moves them. Each point of gossip is 2 hearts. Marrying a villager or giving it gifts can open shop lines that need standing.
+A villager's own hearts make that villager treat you as though your standing were higher. 100 hearts, MCA's gold heart, equal the top tier, Honored, so a villager at full hearts sells you every good and gives its best prices. Fewer hearts lift it in proportion, on top of the village's standing, and negative hearts lower it. The village-wide standing (the [Ledger Board](Ledger_Board.md) tiers, market day and contracts) does not count anyone's hearts. Marrying a villager or giving it gifts raises its hearts and so can open shop lines that need standing. The prices on MCA's own Trade screen follow the same standing.
+
+The counter's Standing tab shows the village standing bar on the left. On the right a **Personal** panel shows a relation word (Wants nothing to do with you, An acquaintance, A friend, Close to you, Devoted to you), a hearts bar and, when hearts lift the villager above the village tier, a "Treats you as" line with the tier.
 
 ## Counter button
 
-MCA's interaction screen shows a **Counter** button beside Trade, with a counter, coin and ledger icon. It opens the Feedback [counter](Villagers.md). Shift-clicking an MCA villager opens the counter directly. A plain click opens MCA's interaction screen.
+MCA's interaction screen shows a **Counter** button where MCA's own Trade button would be (the vanilla trade menu is gone), with a counter, coin and ledger icon. It opens the Feedback [counter](Villagers.md). Shift-clicking an MCA villager opens the counter directly. A plain click opens MCA's interaction screen.
 
 MCA guards, archers, outlaws and mercenaries have no goods and no Feedback counter; MCA handles them.
 
@@ -44,7 +46,7 @@ MCA guards, archers, outlaws and mercenaries have no goods and no Feedback count
 
 MCA guards and archers fire Feedback [guns](Guns.md).
 
-**Arming.** Right-click (not sneaking) a guard or archer while holding a gun or loose [cartridges](Ammunition.md) to hand them over. They go into its MCA inventory, and the best gun is held in hand. It receives no free rounds. [Magazines](Magazine.md) are not accepted; loose cartridges are, matched to the gun's bore. The action bar says when it takes a gun or rounds.
+**Arming.** Right-click a guard or archer, even with a gun in hand, to open MCA's interaction menu. Its Inventory button opens the guard's inventory: put guns and loose [cartridges](Ammunition.md) in it. When a target appears, the guard holds the gun with the most rounds loaded, then the most loose rounds in its inventory that match the bore. It receives no free rounds. [Magazines](Magazine.md) do not count as rounds; loose cartridges do, matched to the gun's bore.
 
 **Firing.** The guard faces its target, aims high to allow for drop, winds up, fires, and loads a round between shots. Automatic-action guns fire short bursts and other actions fire single shots, as for [armed skeletons](Guns.md#armed-skeletons). It rests a hot barrel until it cools and does not fire a gun with a round lodged in the bore. It holds fire while a player, villager, iron golem or tamed pet stands in the line. When a target is within 2.5 blocks it bashes with the gun.
 

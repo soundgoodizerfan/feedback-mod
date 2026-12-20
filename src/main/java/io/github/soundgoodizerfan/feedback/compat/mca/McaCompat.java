@@ -33,7 +33,6 @@ public final class McaCompat {
     public static void init() {
         VillageStanding.addHearts(new McaHearts());
         RowDone.LISTENERS.add(new McaBabies());
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GuardGuns::onInteract);
         if (FMLEnvironment.dist.isClient())
             McaClient.init();
         Feedback.LOGGER.info("mca compat: hearts join village standing, baby rows fire MCA criteria, guards take guns and rounds by right-click, button hook {}",
@@ -46,6 +45,24 @@ public final class McaCompat {
     public static void applied(String what) {
         if (SEEN.add(what))
             Feedback.LOGGER.info("mca compat: hook took: {}", what);
+    }
+
+    private static java.lang.reflect.Method itemGate;
+
+    /**
+     * True when {@code m} is an MCA villager and the held stack is one of its own tools (editor, needle, comb, gender potions): MCA's {@code interactAt}
+     * passes those over so the item's own use runs, and Feedback's counter must not take the click first.
+     */
+    public static boolean ownsItemUse(net.minecraft.world.entity.Entity m, net.minecraft.world.item.ItemStack held) {
+        if (!loaded() || !m.getClass().getName().startsWith("net.conczin.mca."))
+            return false;
+        try {
+            if (itemGate == null || !itemGate.getDeclaringClass().isInstance(m))
+                itemGate = m.getClass().getMethod("canInteractWithItemStackInHand", net.minecraft.world.item.ItemStack.class);
+            return !(Boolean) itemGate.invoke(m, held);
+        } catch (ReflectiveOperationException e) {
+            return false;
+        }
     }
 
     public static boolean loaded() {

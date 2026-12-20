@@ -19,7 +19,8 @@ import net.minecraft.world.item.ItemStack;
  *
  * @param wanderer  a wandering trader: shop only, no orders and no standing
  * @param xp        experience within the current level, and {@code xpMax} what the level takes; 0 when no level remains
- * @param standing  vanilla reputation with the player
+ * @param standing  what this villager makes of the player: vanilla reputation plus the hearts' share
+ * @param hearts    the villager's personal regard for the player (another mod's hearts), or {@link #NO_HEARTS} when no such mod is loaded
  * @param doneMask  bit {@code i} set when order {@code i} is delivered today
  * @param grade     the last delivery's {@link CommissionJudge.Grade} ordinal, or {@link #NONE} or {@link #WRONG}
  * @param fig       the figure the villager complained of, as an ordinal, or -1; {@code Fig.values().length + i} when it is ask {@code i} of the order
@@ -28,10 +29,11 @@ import net.minecraft.world.item.ItemStack;
  * @param paid      emeralds the last delivery paid
  * @param hint      the hint the player asked for on the selected order, worded; empty when none
  */
-public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int standing, List<OrderView> orders, int doneMask,
+public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int standing, int hearts, List<OrderView> orders, int doneMask,
                            List<GoodView> goods, List<WantView> wants, int grade, int fig, boolean high, int paid,
                            List<net.minecraft.network.chat.Component> hint) {
 
+    public static final int NO_HEARTS = Integer.MIN_VALUE;
     public static final int NONE = -1, WRONG = -2, SOLD = -3, POOR_PURSE = -4, NOT_WANTED = -5, FULL = -6, SALE = -7;
 
     /** One term as the client words it. */
@@ -55,11 +57,11 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
     }
 
     public VillagerView withResult(int grade, int fig, boolean high, int paid) {
-        return new VillagerView(wanderer, level, xp, xpMax, standing, orders, doneMask, goods, wants, grade, fig, high, paid, List.of());
+        return new VillagerView(wanderer, level, xp, xpMax, standing, hearts, orders, doneMask, goods, wants, grade, fig, high, paid, List.of());
     }
 
     public VillagerView withHint(List<net.minecraft.network.chat.Component> lines) {
-        return new VillagerView(wanderer, level, xp, xpMax, standing, orders, doneMask, goods, wants, grade, fig, high, paid, lines);
+        return new VillagerView(wanderer, level, xp, xpMax, standing, hearts, orders, doneMask, goods, wants, grade, fig, high, paid, lines);
     }
 
     public static final StreamCodec<RegistryFriendlyByteBuf, VillagerView> STREAM_CODEC = StreamCodec.of(VillagerView::write, VillagerView::read);
@@ -70,6 +72,7 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
         b.writeVarInt(v.xp);
         b.writeVarInt(v.xpMax);
         b.writeVarInt(v.standing);
+        b.writeInt(v.hearts);
         b.writeVarInt(v.orders.size());
         for (OrderView o : v.orders) {
             b.writeResourceLocation(o.type());
@@ -121,7 +124,7 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
 
     private static VillagerView read(RegistryFriendlyByteBuf b) {
         boolean wanderer = b.readBoolean();
-        int level = b.readVarInt(), xp = b.readVarInt(), xpMax = b.readVarInt(), standing = b.readVarInt();
+        int level = b.readVarInt(), xp = b.readVarInt(), xpMax = b.readVarInt(), standing = b.readVarInt(), hearts = b.readInt();
         int n = b.readVarInt();
         List<OrderView> orders = new ArrayList<>();
         for (int i = 0; i < n; i++) {
@@ -158,10 +161,10 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
         List<net.minecraft.network.chat.Component> hint = new ArrayList<>();
         for (int i = 0; i < h; i++)
             hint.add(net.minecraft.network.chat.ComponentSerialization.STREAM_CODEC.decode(b));
-        return new VillagerView(wanderer, level, xp, xpMax, standing, List.copyOf(orders), done, List.copyOf(goods), List.copyOf(wants),
+        return new VillagerView(wanderer, level, xp, xpMax, standing, hearts, List.copyOf(orders), done, List.copyOf(goods), List.copyOf(wants),
                 grade, fig, high, paid, List.copyOf(hint));
     }
 
     /** What the screen shows before the server's first answer. */
-    public static final VillagerView EMPTY = new VillagerView(false, 1, 0, 0, 0, List.of(), 0, List.of(), List.of(), NONE, -1, false, 0, List.of());
+    public static final VillagerView EMPTY = new VillagerView(false, 1, 0, 0, 0, NO_HEARTS, List.of(), 0, List.of(), List.of(), NONE, -1, false, 0, List.of());
 }
