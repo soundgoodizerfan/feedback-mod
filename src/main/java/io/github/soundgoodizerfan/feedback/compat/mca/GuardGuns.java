@@ -182,7 +182,7 @@ public final class GuardGuns {
      * for more. The MCA melee and walk-to-target tasks ask this (through the {@code isHoldingRangedWeapon} mixin) and stand aside.
      */
     public static boolean holding(LivingEntity v) {
-        return armed(v) && (hasRounds(v) || v.getData(FWeapons.GUARD_AMMO_RUN.get()).isPresent());
+        return isGuard(v) && v.getData(FWeapons.GUARD_AMMO_RUN.get()).isPresent() || armed(v) && hasRounds(v);
     }
 
     // --- equipment ---------------------------------------------------------------------------------------------------------------
@@ -268,27 +268,56 @@ public final class GuardGuns {
 
     // --- fetching ----------------------------------------------------------------------------------------------------------------
 
-    /** A container with rounds the guard's gun takes, and where it is. */
+    /** Fireable guns in {@code box}. */
+    static int guns(Container box) {
+        int n = 0;
+        for (int i = 0; i < box.getContainerSize(); i++)
+            if (GunSpec.of(box.getItem(i)).isPresent() && GunUse.usable(box.getItem(i)))
+                n++;
+        return n;
+    }
+
+    /** Move the fireable gun with the most rounds in it from {@code box} into the guard's inventory and hand; true if one moved. */
+    static boolean takeGun(Container box, LivingEntity v) {
+        int best = -1, bestRounds = -1;
+        for (int i = 0; i < box.getContainerSize(); i++) {
+            ItemStack s = box.getItem(i);
+            if (GunSpec.of(s).isPresent() && GunUse.usable(s) && GunAmmo.count(s) > bestRounds) {
+                best = i;
+                bestRounds = GunAmmo.count(s);
+            }
+        }
+        if (best < 0)
+            return false;
+        ItemStack gun = box.getItem(best);
+        if (!inventory(v).addItem(gun.copy()).isEmpty())
+            return false;
+        box.setItem(best, ItemStack.EMPTY);
+        box.setChanged();
+        equipBest(v);
+        return true;
+    }
+
+    /** A container with rounds the guard's gun takes, or a gun, and where it is. */
     record Source(BlockPos pos, Container box) {
     }
 
     /**
-     * The nearest container with rounds for {@code design} that the guard may take from: an ammunition crate in its home village
-     * first, an armory's container second. Never another container. Null if there is none.
+     * The nearest container that {@code wanted} counts something in (rounds for a gun, or guns) that the guard may take from: an
+     * ammunition crate in its home village first, an armory's container second. Never another container. Null if there is none.
      */
-    static Source find(ServerLevel level, LivingEntity v, GunSpec design) {
+    static Source find(ServerLevel level, LivingEntity v, java.util.function.ToIntFunction<Container> wanted) {
         var village = village(v);
         if (village.isEmpty())
             return null;
         Object vil = village.get();
-        int bore = design.boreMm();
         Source best = null;
         double bestD = FETCH_RANGE * FETCH_RANGE;
         try {
             for (BlockPos p : AmmoCrateBlockEntity.in(level)) {
                 double d = v.distanceToSqr(p.getCenter());
                 if (d < bestD && level.hasChunkAt(p) && level.getBlockEntity(p) instanceof AmmoCrateBlockEntity crate
-                        && (boolean) withinBorder.invoke(vil, p, CRATE_MARGIN) && loose(crate, bore) > 0) {
+                        && (boolean) withinBorder.invoke(vil, p, CRATE_MARGIN) && wanted.applyAsInt(crate) > 0) {
                     best = new Source(p, crate);
                     bestD = d;
                 }
@@ -305,7 +334,7 @@ public final class GuardGuns {
                 for (BlockPos p : BlockPos.betweenClosed(a, z)) {
                     double d = v.distanceToSqr(p.getCenter());
                     if (d < bestD && level.hasChunkAt(p) && isStore(level.getBlockEntity(p)) && level.getBlockEntity(p) instanceof Container box
-                            && loose(box, bore) > 0 && (boolean) containsPos.invoke(b, p)) {
+                            && wanted.applyAsInt(box) > 0 && (boolean) containsPos.invoke(b, p)) {
                         best = new Source(p.immutable(), box);
                         bestD = d;
                     }

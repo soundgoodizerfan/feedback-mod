@@ -59,9 +59,18 @@ public final class GunUse {
     private GunSpec rangedFor;
     private float range;
 
+    /** A steady shooter keeps firing at its gun's pace once engaged, with no wind-up cue before each shot (nothing for a player to parry). */
+    private final boolean steady;
+    private long lastShot = Long.MIN_VALUE / 2;
+
     public GunUse(SoundSource source, String who) {
+        this(source, who, false);
+    }
+
+    public GunUse(SoundSource source, String who, boolean steady) {
         this.source = source;
         this.who = who;
+        this.steady = steady;
     }
 
     /** A gun that can be fired at all: a gun, not burst, nothing lodged in the bore. */
@@ -73,6 +82,7 @@ public final class GunUse {
         reloadDue = -1;
         windupStart = -1;
         burstLeft = 0;
+        lastShot = Long.MIN_VALUE / 2;
     }
 
     /**
@@ -203,6 +213,9 @@ public final class GunUse {
             burstLeft = 0;
             return false;
         }
+        // A steady shooter already firing needs no new wind-up.
+        if (burstLeft == 0 && steady && now - lastShot <= GunTuning.STEADY_GUN_WINDOW_TICKS)
+            burstLeft = burstSize(design, gun);
         // The first shot of a burst is announced by a wind-up (a parry's cue); the rest follow the gun's own cycle.
         if (burstLeft == 0) {
             if (windupStart < 0) {
@@ -232,11 +245,12 @@ public final class GunUse {
         shooter.swing(InteractionHand.MAIN_HAND);
         int cycle = (int) Math.max(1, (Haste.time(design.bake(MaterialTable.get().materials()).map(GunFigures::cycleMs).orElse(0), shooter) + 49) / 50);
         burstLeft--;
+        lastShot = now;
         if (burstLeft > 0 && GunAmmo.count(gun) > 0 && heat(level, gun) < GunCondition.FEEL_EDGES[1]) {
             nextShot = now + cycle;
         } else {
             burstLeft = 0;
-            nextShot = now + Math.max(GunTuning.SKELETON_GUN_MIN_INTERVAL_TICKS, cycle);
+            nextShot = now + Math.max(steady ? GunTuning.STEADY_GUN_MIN_INTERVAL_TICKS : GunTuning.SKELETON_GUN_MIN_INTERVAL_TICKS, cycle);
         }
         return true;
     }

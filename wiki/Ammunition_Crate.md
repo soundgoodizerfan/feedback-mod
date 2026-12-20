@@ -1,6 +1,6 @@
 # Ammunition Crate
 
-A 27-slot storage block lined with bronze plate, for keeping loose [cartridges](Ammunition.md) and [magazines](Magazine.md). [MCA guards and archers](Mod_MCA.md#guns-for-guards-and-archers) restock their guns from it.
+A 27-slot storage block lined with bronze plate, for keeping loose [cartridges](Ammunition.md) and [magazines](Magazine.md). [MCA guards and archers](Mod_MCA.md#guns-for-guards-and-archers) take guns and rounds from it.
 
 ```recipe
 feedback:ammo_crate

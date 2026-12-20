@@ -39,8 +39,10 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class GuardGunBehavior extends Behavior<Villager> {
 
-    private final GunUse use = new GunUse(SoundSource.NEUTRAL, "guard");
+    private final GunUse use = new GunUse(SoundSource.NEUTRAL, "guard", true);
     private long nextBash, nextScan, runSince;
+    /** The errand on foot is for a gun, not rounds. */
+    private boolean gunErrand;
 
     public GuardGunBehavior() {
         super(ImmutableMap.of(
@@ -57,29 +59,38 @@ public final class GuardGunBehavior extends Behavior<Villager> {
     protected boolean checkExtraStartConditions(ServerLevel level, Villager v) {
         if (!GuardGuns.isGuard(v) || target(v) == null)
             return false;
+        // No gun in hand or inventory: look for one in a container, but not every tick.
         if (GunSpec.of(v.getMainHandItem()).isEmpty() && !GuardGuns.equipBest(v))
-            return false;
+            return errand(level, v, true);
         if (!GuardGuns.armed(v))
             return false;
         if (GuardGuns.hasRounds(v) || v.getData(FWeapons.GUARD_AMMO_RUN.get()).isPresent())
             return true;
         // Out of rounds: look for a container, but not every tick.
+        return errand(level, v, false);
+    }
+
+    /** Looks for a container with a gun ({@code forGun}) or rounds for the gun in hand and sets the guard walking there; true if it did. */
+    private boolean errand(ServerLevel level, Villager v, boolean forGun) {
         long now = level.getGameTime();
         if (now < nextScan)
             return false;
         nextScan = now + 100;
-        var src = GuardGuns.find(level, v, GunSpec.of(v.getMainHandItem()).orElseThrow());
+        var src = forGun ? GuardGuns.find(level, v, GuardGuns::guns)
+                : GuardGuns.find(level, v, b -> GuardGuns.loose(b, GunSpec.of(v.getMainHandItem()).orElseThrow().boreMm()));
         if (src == null)
             return false;
         v.setData(FWeapons.GUARD_AMMO_RUN.get(), Optional.of(src.pos()));
         runSince = now;
-        Feedback.LOGGER.debug("mca compat: guard {} is out of rounds and goes to {} for more", v.getName().getString(), src.pos());
+        gunErrand = forGun;
+        Feedback.LOGGER.debug("mca compat: guard {} has no {} and goes to {} for one", v.getName().getString(), forGun ? "gun" : "rounds", src.pos());
         return true;
     }
 
     @Override
     protected boolean canStillUse(ServerLevel level, Villager v, long gameTime) {
-        return target(v) != null && GuardGuns.armed(v) && (GuardGuns.hasRounds(v) || v.getData(FWeapons.GUARD_AMMO_RUN.get()).isPresent());
+        boolean run = v.getData(FWeapons.GUARD_AMMO_RUN.get()).isPresent();
+        return target(v) != null && (run && (gunErrand || GuardGuns.armed(v)) || GuardGuns.armed(v) && GuardGuns.hasRounds(v));
     }
 
     @Override
@@ -92,6 +103,10 @@ public final class GuardGunBehavior extends Behavior<Villager> {
     @Override
     protected void tick(ServerLevel level, Villager v, long now) {
         LivingEntity target = target(v);
+        if (gunErrand) {
+            fetchGun(level, v, now);
+            return;
+        }
         ItemStack gun = v.getMainHandItem();
         GunSpec design = GunSpec.of(gun).orElse(null);
         if (target == null || design == null)
@@ -118,6 +133,31 @@ public final class GuardGunBehavior extends Behavior<Villager> {
             v.getNavigation().moveTo(target, 0.75);
         if (!use.reload(level, v, gun, design, now, GuardGuns.rounds(v, design)))
             use.aimFire(level, v, target, gun, design, now, sees, flat, GunUse.friendlyLane(level, v, target));
+    }
+
+    /** Walk to the container and take a gun; it goes in hand, and the behaviour then goes on to rounds and shooting. */
+    private void fetchGun(ServerLevel level, Villager v, long now) {
+        BlockPos pos = v.getData(FWeapons.GUARD_AMMO_RUN.get()).orElse(null);
+        if (pos == null)
+            return;
+        if (now - runSince > 600 || !(level.getBlockEntity(pos) instanceof Container box) || GuardGuns.guns(box) == 0) {
+            v.removeData(FWeapons.GUARD_AMMO_RUN.get());
+            gunErrand = false;
+            nextScan = now + 200;
+            Feedback.LOGGER.debug("mca compat: guard {} gives up on {} (too long, or no gun left there)", v.getName().getString(), pos);
+            return;
+        }
+        if (v.distanceToSqr(pos.getCenter()) <= 6.25) {
+            boolean took = GuardGuns.takeGun(box, v);
+            v.removeData(FWeapons.GUARD_AMMO_RUN.get());
+            gunErrand = false;
+            v.swing(net.minecraft.world.InteractionHand.OFF_HAND);
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4f, 1.2f);
+            Feedback.LOGGER.debug("mca compat: guard {} {} a gun from {}", v.getName().getString(), took ? "took" : "could not take", pos);
+            McaCompat.applied("a guard takes a gun from a container");
+        } else {
+            v.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0.8);
+        }
     }
 
     /** Walk to the container and take the rounds. */
@@ -148,6 +188,7 @@ public final class GuardGunBehavior extends Behavior<Villager> {
         v.setAggressive(false);
         v.getNavigation().stop();
         v.removeData(FWeapons.GUARD_AMMO_RUN.get());
+        gunErrand = false;
         use.reset();
     }
 }

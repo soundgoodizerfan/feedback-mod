@@ -34,6 +34,8 @@ public final class HaftedLayers {
     public static final int SIZE = 16;
     /** The most extra edge slices a head grows by, and the most a head along the haft (a blade) shortens by: the front cut pulled back over the back cut, no middle slice left. */
     public static final int MAX_EDGE_STEPS = 5, MIN_EDGE_STEPS = -5;
+    /** What {@link #head} returns when the head's layer files are missing. */
+    private static final int MISSING = Integer.MIN_VALUE;
     /** Steps of haft a stick adds beyond the first. */
     public static final int STEPS_PER_STICK = 2;
 
@@ -361,7 +363,7 @@ public final class HaftedLayers {
         for (int i = 0; i < sides.size(); i++) {
             // Two side heads face each other across the haft, each keeping its own side; one alone is never mirrored.
             int side = !twin ? 0 : i == 0 ? -1 : 1;
-            any |= head(heads, sprites, sides.get(i), steps, twin && i == 1, side, clamp, solids) >= 0;
+            any |= head(heads, sprites, sides.get(i), steps, twin && i == 1, side, clamp, solids) != MISSING;
         }
         int top = steps, below = heads.isEmpty() ? Integer.MIN_VALUE : reach(sprites, heads)[1];
         for (Face face : tops) {
@@ -373,7 +375,7 @@ public final class HaftedLayers {
                     lift = Math.max(0, Math.floorDiv(below + 1 - reach(sprites, probe)[0] + 1, 2));
             }
             List<Placement> mine = new ArrayList<>();
-            any |= head(mine, sprites, face, steps + lift, false, 0, clamp, solids) >= 0;
+            any |= head(mine, sprites, face, steps + lift, false, 0, clamp, solids) != MISSING;
             if (!mine.isEmpty()) {
                 // The highest head comes first in the list, so the tip (which goes on the first head layer) lands on the tool's far end.
                 heads.addAll(0, mine);
@@ -437,7 +439,7 @@ public final class HaftedLayers {
         return null;
     }
 
-    /** A head in its three cuts, lengthened by its edge axis as far as the canvas allows: the slices its far end moved out by, or -1 if its files are missing. */
+    /** A head in its three cuts, lengthened by its edge axis as far as the canvas allows: the slices its far end moved out by, or {@link #MISSING} if its files are missing (a blade pulled back returns a negative count, so -1 cannot mean missing). */
     private static int head(List<Placement> out, Sprites sprites, Face face, int steps, boolean mirrored, int side, boolean clamp, Solids solids) {
         String kind = face.kind();
         // Only a head along the haft shortens: its cuts overlap. One across it (an axe, a pick) stays at its default.
@@ -451,7 +453,7 @@ public final class HaftedLayers {
                 : named != null && cuts(sprites, named, mirrored) ? named : cuts(sprites, stem, mirrored) ? stem : null;
         String solid = solids == Solids.NONE ? null : solidFor(solids, sprites, face, mirrored);
         if (use == null && solid == null)
-            return -1;
+            return MISSING;
         if (solid != null)
             out.add(mark(solid, face, mirrored, side != 0, steps, -steps));
         if (use == null)
@@ -566,7 +568,7 @@ public final class HaftedLayers {
     /** As above, for a head made of {@code material} (a path), which may have a sprite of its own ({@code head_<kind>_relic_<material>}). */
     public static List<Placement> headAlone(String kind, String variant, int edge, String material, Sprites sprites, boolean full) {
         List<Placement> out = new ArrayList<>();
-        if (head(out, sprites, new Face("H", kind, variant, edge, material), 0, false, 0, !full, Solids.NONE) < 0)
+        if (head(out, sprites, new Face("H", kind, variant, edge, material), 0, false, 0, !full, Solids.NONE) == MISSING)
             return List.of();
         return centred(out, sprites);
     }
@@ -574,7 +576,7 @@ public final class HaftedLayers {
     /** As above, with the 3D head's marker (the held part): {@code solids} names which heads have one. */
     public static List<Placement> headAlone(String kind, String variant, int edge, String material, Sprites sprites, boolean full, Solids solids) {
         List<Placement> out = new ArrayList<>();
-        if (head(out, sprites, new Face("H", kind, variant, edge, material), 0, false, 0, !full, solids) < 0)
+        if (head(out, sprites, new Face("H", kind, variant, edge, material), 0, false, 0, !full, solids) == MISSING)
             return List.of();
         return centred(out, sprites);
     }

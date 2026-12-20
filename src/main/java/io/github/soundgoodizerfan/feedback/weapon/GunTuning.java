@@ -539,6 +539,12 @@ public final class GunTuning {
 
     public static final int SKELETON_GUN_MIN_INTERVAL_TICKS = 40;
 
+    /**
+     * A steady shooter (an MCA guard: nobody parries its shots): no wind-up while the last shot is no older than the window (60 t, 3 s),
+     * and the least gap between single shots (8 t, 0.4 s), the gun's own cycle if longer. Placeholders.
+     */
+    public static final int STEADY_GUN_WINDOW_TICKS = 60, STEADY_GUN_MIN_INTERVAL_TICKS = 8;
+
     public static final float SKELETON_GUN_FACING_DEG = 10f;
 
     /**

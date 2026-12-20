@@ -10,7 +10,7 @@ Newest first. Player-facing changes only.
 - Blade art follows the length axis both ways: shorter blades are drawn shorter, longer ones longer (see Composed Parts).
 - Ammunition Crate: a 27-slot bronze-lined storage block for rounds (see Ammunition Crate).
 - Skeletons with automatic guns fire short bursts, rest a hot barrel, and hold fire on a lodged round (see Guns, Armed skeletons).
-- MCA guards and archers take guns and loose rounds through MCA's Inventory button, fire them, restock from Ammunition Crates and armory chests, and drop the gun on death (see Minecraft Comes Alive Reborn Compatibility and Integration).
+- MCA guards and archers are armed from Ammunition Crates and armory chests, which supply guns and loose rounds, fire them, and drop the gun on death (see Minecraft Comes Alive Reborn Compatibility and Integration).
 - Minecraft Comes Alive Reborn: its rose gold is a material, its recipes run in Feedback's vessels, and its buildings recognize Feedback's blocks (see Minecraft Comes Alive Reborn Compatibility and Integration).
 - MCA hearts are personal and Feedback standing is village gossip: a villager's own hearts lift the standing it treats you at, and the Standing tab has a Personal panel (see the same page). MCA's interaction screen has a Counter button that opens the Feedback counter (see the same page).
 
