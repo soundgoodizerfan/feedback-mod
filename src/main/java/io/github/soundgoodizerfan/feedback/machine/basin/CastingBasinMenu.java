@@ -57,6 +57,11 @@ public class CastingBasinMenu extends AbstractContainerMenu {
         return data.get(0);
     }
 
+    /** The open pool's temperature, in Tu. */
+    public int poolTu() {
+        return data.get(1);
+    }
+
     /** What the open pool holds. */
     public net.minecraft.world.level.material.Fluid poolFluid() {
         return net.minecraft.core.registries.BuiltInRegistries.FLUID.byId(data.get(2));

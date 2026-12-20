@@ -80,7 +80,11 @@ With molds set, the melt fills them in order, first slot to last: each mold take
 
 In the basin's screen a hot ingot glows in its mold, sparks lift off glowing stock and steam rises off warm ingots. A ring runs across a bar, and a clink sounds when an ingot sets.
 
-With no molds, the basin is an **open pool** that takes one block's worth, **1296 mB**, and cools as a single heap. Once it has set, knocking it out gives the block of that metal, or nine ingots where the metal has no block.
+Beside each mold and the pool, the screen shows a word (**molten**, **setting** or **set**) and a thin bar that drains as the melt cools toward its set point. The temperature figure shows only while you carry a [Thermometer](Instruments.md#thermometer). Hovering the pool gauge gives the amount as blocks, ingots and nuggets.
+
+In the world the basin has [Smeltery Brick](Smeltery.md) walls, sooted inside. Up to four molds are drawn lying 2x2 on its floor, each with its melt at fill height, glowing by heat and dulling as it cools, then the cast piece. [Jade](Mod_Jade.md) names what each mold and the pool hold and whether it is molten, setting or set.
+
+With no molds, the basin is an **open pool** that takes one block's worth, **1296 mB**, and cools as a single heap. The open pool is drawn at its level and, once full and set, as the metal's block. Once it has set, knocking it out gives the block of that metal, or nine ingots where the metal has no block.
 
 The basin pours into whatever has room, whether or not the last pour has set. Leave a pour in and the next one lands on top of it.
 

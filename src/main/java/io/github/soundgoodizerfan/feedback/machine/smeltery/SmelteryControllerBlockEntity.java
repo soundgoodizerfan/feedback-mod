@@ -94,6 +94,8 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
     private BlockPos breach;
     private int spilled;
     private int sinceScan = SmelteryTuning.RECHECK_TICKS;
+    /** The melt changed by a pour or a draw since the last block update: the pit's surface and layers are sent at most every {@link SmelteryTuning#MELT_SYNC_TICKS}. */
+    private boolean meltDirty;
 
     public SmelteryControllerBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.SMELTERY.get(), pos, state);
@@ -346,6 +348,10 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         if (gone > 0L && !level.isClientSide)
             catchUp(gone);
         long time = level.getGameTime();
+        if (meltDirty && time % SmelteryTuning.MELT_SYNC_TICKS == 0L) {
+            meltDirty = false;
+            sync();
+        }
         if (++sinceScan >= SmelteryTuning.RECHECK_TICKS) {
             sinceScan = 0;
             rescan();
@@ -416,6 +422,20 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         if (temperature >= ThermalTuning.CONTACT_PAIN_TU.value() && fill() > 0f)
             for (LivingEntity inside : level.getEntitiesOfClass(LivingEntity.class, pit))
                 HotContact.burn(inside, new Tu(temperature));
+    }
+
+    @Override
+    public void onDrained(FluidStack drained) {
+        super.onDrained(drained);
+        meltDirty = true;
+    }
+
+    @Override
+    public int addMolten(FluidStack stack) {
+        int took = super.addMolten(stack);
+        if (took > 0)
+            meltDirty = true;
+        return took;
     }
 
     /** How many mB of melt lie under the middle of the wall cell at world height {@code y}. */

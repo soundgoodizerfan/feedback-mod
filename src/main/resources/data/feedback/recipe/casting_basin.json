@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "P": { "tag": "c:bricks/normal" }
+    "P": { "item": "feedback:smeltery_brick" }
   },
   "pattern": [
     "PPP",

@@ -7,6 +7,7 @@ import java.util.List;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.soundgoodizerfan.feedback.core.thermal.Incandescence;
+import io.github.soundgoodizerfan.feedback.process.AlloyMix;
 import io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryControllerBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -78,10 +79,34 @@ public class SmelteryRenderer implements BlockEntityRenderer<SmelteryControllerB
         Matrix4f m = pose.last().pose();
         float top = y0 + height * Mth.clamp(smeltery.fill(), 0.03f, 1f);
 
-        var fluid = smeltery.getTank().getFluid();
-        if (!fluid.isEmpty())
-            melt(quads, m, atlas.apply(IClientFluidTypeExtensions.of(fluid.getFluid()).getStillTexture(fluid)),
-                    IClientFluidTypeExtensions.of(fluid.getFluid()).getTintColor(fluid) & 0xFFFFFF, tint, heat, x0, z0, width, depth, top, time);
+        // Layers and windows come from a cache refreshed once a second of game time: no ledger settle and no block scan per frame.
+        Cache cache = cache(smeltery, lo, hi, width, depth, height);
+        var layers = cache.layers;
+        int cap = Math.max(1, smeltery.getTank().getCapacity());
+        if (layers.isEmpty()) {
+            var fluid = smeltery.getTank().getFluid();
+            if (!fluid.isEmpty())
+                layers = List.of(new AlloyMix.Layer(fluid, null));
+            cap = 0;
+        }
+        if (!layers.isEmpty()) {
+            int total = 0;
+            for (var l : layers)
+                total += cap == 0 ? 1 : l.amount();
+            float scale = (top - y0) / total;
+            float bottom = y0;
+            for (int i = 0; i < layers.size(); i++) {
+                var l = layers.get(i);
+                float next = i == layers.size() - 1 ? top : bottom + (cap == 0 ? 1 : l.amount()) * scale;
+                boolean dross = l.fluid().isEmpty();
+                var sprite = dross ? white : atlas.apply(IClientFluidTypeExtensions.of(l.fluid().getFluid()).getStillTexture(l.fluid()));
+                int rgb = dross ? 0x606060 : IClientFluidTypeExtensions.of(l.fluid().getFluid()).getTintColor(l.fluid()) & 0xFFFFFF;
+                if (i == layers.size() - 1)
+                    melt(quads, m, sprite, rgb, tint, heat, x0, z0, width, depth, top, time);
+                windows(quads, m, sprite, heat <= 0f ? rgb : SkilletRenderer.lerp(rgb, tint, 0.5f), cache.windows, x0, y0, z0, width, depth, bottom, next);
+                bottom = next;
+            }
+        }
 
         List<ItemStack> charge = smeltery.getContents();
         float lumpY = Math.max(y0, top - 0.1f);
@@ -99,6 +124,58 @@ public class SmelteryRenderer implements BlockEntityRenderer<SmelteryControllerB
 
         if (heat > 0f)
             washes(quads, m, white, tint, heat, x0, y0, z0, width, depth, height, top, time, smeltery);
+    }
+
+    /** The melt's side faces behind every see-through wall cell (wall block that does not occlude), for the band {@code b0..b1}. */
+    private static void windows(VertexConsumer c, Matrix4f m, TextureAtlasSprite sprite, int rgb, int[] windows, float x0, float y0, float z0,
+                                int width, int depth, float b0, float b1) {
+        float in = 0.01f;
+        for (int w : windows) {
+            int side = w >> 16, a = w >> 8 & 255, yi = w & 255;
+            float lo = Math.max(b0, y0 + yi), hi = Math.min(b1, y0 + yi + 1);
+            if (hi <= lo)
+                continue;
+            switch (side) {
+                case 0 -> wall(c, m, sprite, true, x0 + in, z0 + a, z0 + a + 1, lo, hi, rgb, 0.95f);
+                case 1 -> wall(c, m, sprite, true, x0 + width - in, z0 + a, z0 + a + 1, lo, hi, rgb, 0.95f);
+                case 2 -> wall(c, m, sprite, false, z0 + in, x0 + a, x0 + a + 1, lo, hi, rgb, 0.95f);
+                default -> wall(c, m, sprite, false, z0 + depth - in, x0 + a, x0 + a + 1, lo, hi, rgb, 0.95f);
+            }
+        }
+    }
+
+    private static final java.util.Map<SmelteryControllerBlockEntity, Cache> CACHE = new java.util.WeakHashMap<>();
+
+    private record Cache(long time, List<AlloyMix.Layer> layers, int[] windows) {
+    }
+
+    private static Cache cache(SmelteryControllerBlockEntity s, BlockPos lo, BlockPos hi, int width, int depth, int height) {
+        var level = s.getLevel();
+        long now = level == null ? 0 : level.getGameTime();
+        Cache c = CACHE.get(s);
+        if (c != null && now - c.time < 20 && now >= c.time)
+            return c;
+        int[] out = new int[2 * (width + depth) * height];
+        int n = 0;
+        var at = new BlockPos.MutableBlockPos();
+        if (level != null)
+            for (int yi = 0; yi < height; yi++) {
+                for (int a = 0; a < depth; a++) {
+                    if (!level.getBlockState(at.set(lo.getX() - 1, lo.getY() + yi, lo.getZ() + a)).canOcclude())
+                        out[n++] = a << 8 | yi;
+                    if (!level.getBlockState(at.set(hi.getX() + 1, lo.getY() + yi, lo.getZ() + a)).canOcclude())
+                        out[n++] = 1 << 16 | a << 8 | yi;
+                }
+                for (int a = 0; a < width; a++) {
+                    if (!level.getBlockState(at.set(lo.getX() + a, lo.getY() + yi, lo.getZ() - 1)).canOcclude())
+                        out[n++] = 2 << 16 | a << 8 | yi;
+                    if (!level.getBlockState(at.set(lo.getX() + a, lo.getY() + yi, hi.getZ() + 1)).canOcclude())
+                        out[n++] = 3 << 16 | a << 8 | yi;
+                }
+            }
+        c = new Cache(now, s.meltLayers(), java.util.Arrays.copyOf(out, n));
+        CACHE.put(s, c);
+        return c;
     }
 
     /** The surface: a tile a block of the fluid's sprite, brighter in the middle, crusted dark by the walls, shimmering out of step. */

@@ -63,6 +63,8 @@ Every slot holding metal melts at once. When the fire has less heat to spare tha
 
 Melting takes the metal's **melting heat** out of the crucible: the pot cools a little for every piece that melts, more for a metal with a high melting heat. The tank holds 648 mB for each charge slot, 1296 mB on the default build (144 mB an ingot). If it's full, extra metal that melts is lost. Molten metal held past its boiling point boils off with a poisonous fume ([Arc Furnace](Arc_Furnace.md#hazards)). A melt will not pour into a tank holding crude oil or a gas.
 
+The crucible's screen reads melt amounts as blocks, ingots, nuggets and leftover mB, and its tank gauge draws every layer at least 4 pixels tall. Carrying an item over a charge slot says **Will melt** or **Too cold to melt** at the crucible's current temperature; with a [Thermometer](Instruments.md#thermometer) it adds the item's melting point and the crucible's temperature. Items with no melting point get no line.
+
 ## Building around it
 
 The crucible notices what's built against it:

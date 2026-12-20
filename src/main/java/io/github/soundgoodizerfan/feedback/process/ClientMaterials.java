@@ -18,6 +18,7 @@ public final class ClientMaterials {
 
     public static void set(Map<ResourceLocation, Material> incoming) {
         materials = java.util.Collections.unmodifiableSortedMap(new TreeMap<>(incoming));
+        CastingTable.get().invalidate();
         io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.clear();
         io.github.soundgoodizerfan.feedback.modular.blueprint.FigureReach.clear();
     }

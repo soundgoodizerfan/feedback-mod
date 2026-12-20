@@ -16,6 +16,9 @@ import io.github.soundgoodizerfan.feedback.client.item.FormTint;
 import io.github.soundgoodizerfan.feedback.client.render.GlowColours;
 import io.github.soundgoodizerfan.feedback.client.gui.SkinnedScreen;
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
+import io.github.soundgoodizerfan.feedback.instrument.Quantity;
+import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
+import io.github.soundgoodizerfan.feedback.process.MeltUnits;
 
 import io.github.soundgoodizerfan.feedback.client.gui.Specks;
 
@@ -35,7 +38,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * The crucible: its two slots, a heat gauge banded like the vessel's (no finer than the glow a smith reads), and the melt in its tank
- * as a fill in the fluid's own colour. Hover the tank for what it holds, in ingots.
+ * as a fill in the fluid's own colour. Hover the tank for what it holds, broken into blocks, ingots and nuggets
+ * ({@link MeltUnits}).
  */
 public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
 
@@ -101,6 +105,31 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         return tu >= (int) ThermalTuning.MAX_VISIBLE_TU.value() ? ThermalVesselScreen.BAND_COLORS.length - 1 : ThermalVesselScreen.firstBandAbove(tu);
     }
 
+    /** A thin layer still shows and can be hovered: no layer is drawn under this many pixels. */
+    private static final int MIN_LAYER_PX = 4;
+
+    /**
+     * The pixel height of each settled layer, bottom first, 0 past the last. Each is its share of the tank, but never under
+     * {@link #MIN_LAYER_PX}; the rest shrink to pay for it.
+     */
+    private int[] layerPx() {
+        int total = CrucibleMenu.GAUGE_H - 2, n = 0, pinned = 0;
+        float free = 0;
+        float[] nominal = new float[CrucibleMenu.MAX_LAYERS];
+        for (int layer = 0; layer < CrucibleMenu.MAX_LAYERS && menu.layerMb(layer) > 0; layer++, n++) {
+            nominal[layer] = total * menu.layerMb(layer) / (float) menu.tankCapacity();
+            if (nominal[layer] < MIN_LAYER_PX)
+                pinned++;
+            else
+                free += nominal[layer];
+        }
+        float scale = free <= 0 ? 1f : Math.min(1f, (total - pinned * MIN_LAYER_PX) / free);
+        int[] px = new int[CrucibleMenu.MAX_LAYERS];
+        for (int layer = 0; layer < n; layer++)
+            px[layer] = nominal[layer] < MIN_LAYER_PX ? MIN_LAYER_PX : Math.max(MIN_LAYER_PX, Math.round(nominal[layer] * scale));
+        return px;
+    }
+
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
         menu.showHeat(minecraft.level);
@@ -133,14 +162,14 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
                 .render(graphics, skin, leftPos + CrucibleMenu.TANK_X, topPos + CrucibleMenu.gaugeY(menu.size()), CrucibleMenu.TANK_W, CrucibleMenu.GAUGE_H);
         // A melt in layers: each drawn in its own colour, bottom first, over the gauge.
         int floor = topPos + CrucibleMenu.gaugeY(menu.size()) + CrucibleMenu.GAUGE_H - 1, under = 0;
-        for (int layer = 0; layer < CrucibleMenu.MAX_LAYERS && menu.layerMb(layer) > 0; layer++) {
-            int from = Math.round((CrucibleMenu.GAUGE_H - 2) * under / (float) menu.tankCapacity());
-            under += menu.layerMb(layer);
-            int to = Math.min(CrucibleMenu.GAUGE_H - 2, Math.round((CrucibleMenu.GAUGE_H - 2) * under / (float) menu.tankCapacity()));
+        int[] px = layerPx();
+        for (int layer = 0; layer < CrucibleMenu.MAX_LAYERS && px[layer] > 0; layer++) {
+            int from = under;
+            under += px[layer];
             var metal = menu.layerFluid(layer);
             int tint = metal == net.minecraft.world.level.material.Fluids.EMPTY ? 0x606060
                     : IClientFluidTypeExtensions.of(metal).getTintColor() & 0xFFFFFF;
-            graphics.fill(leftPos + CrucibleMenu.TANK_X + 1, floor - to, leftPos + CrucibleMenu.TANK_X + CrucibleMenu.TANK_W - 1, floor - from,
+            graphics.fill(leftPos + CrucibleMenu.TANK_X + 1, floor - under, leftPos + CrucibleMenu.TANK_X + CrucibleMenu.TANK_W - 1, floor - from,
                     GlowColours.heated(tint, tu * HeatGlow.pulse()) | 0xFF000000);
         }
         inventory(graphics, 8, CrucibleMenu.invY(menu.size()));
@@ -149,6 +178,12 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
     @Override
     protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
         super.renderTooltip(graphics, mouseX, mouseY);
+        if (hoveredSlot != null && hoveredSlot.index < menu.size() && menu.exists(hoveredSlot.index) && !menu.getCarried().isEmpty()) {
+            var hint = meltHint(menu.getCarried());
+            if (!hint.isEmpty())
+                graphics.renderComponentTooltip(font, hint, mouseX, mouseY);
+            return;
+        }
         if (hoveredSlot != null && hoveredSlot.hasItem())
             return;
         int top = topPos + CrucibleMenu.gaugeY(menu.size()), bottom = top + CrucibleMenu.GAUGE_H;
@@ -159,7 +194,7 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         else if (mouseX >= leftPos + CrucibleMenu.TANK_X && mouseX < leftPos + CrucibleMenu.TANK_X + CrucibleMenu.TANK_W) {
             Component line = menu.tankMb() <= 0 ? Component.translatable("tooltip.feedback.crucible.empty")
                     : Component.translatable("tooltip.feedback.crucible.holds", new FluidStack(menu.tankFluid(), 1).getHoverName(),
-                            String.format("%.1f", menu.tankMb() / 144f));
+                            MeltUnits.of(menu.tankFluid(), menu.tankMb()));
             List<Component> lines = new java.util.ArrayList<>();
             if (menu.layerMb(0) <= 0)
                 lines.add(line);
@@ -171,9 +206,24 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
                                 menu.layerFluid(layer) == net.minecraft.world.level.material.Fluids.EMPTY
                                         ? Component.translatable("tooltip.feedback.crucible.dross")
                                         : new FluidStack(menu.layerFluid(layer), 1).getHoverName(),
-                                String.format("%.1f", menu.layerMb(layer) / 144f)));
+                                MeltUnits.of(menu.layerFluid(layer), menu.layerMb(layer))));
             }
             graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
         }
+    }
+
+    /** Whether a carried item melts at the vessel's temperature, in words, with both figures when an instrument is carried; nothing for an item with no melting point. */
+    private List<Component> meltHint(ItemStack carried) {
+        var point = MaterialIngredient.locate(carried).flatMap(l -> l.material().thermal().meltingPoint());
+        if (point.isEmpty())
+            return List.of();
+        boolean melts = menu.temperatureTu() >= point.get().value();
+        List<Component> lines = new ArrayList<>();
+        lines.add(Readout.gloss(Component.translatable(melts ? "tooltip.feedback.crucible.will_melt" : "tooltip.feedback.crucible.too_cold")
+                .withStyle(melts ? ChatFormatting.GOLD : ChatFormatting.GRAY), melts ? "feedback.gloss.melt.will" : "feedback.gloss.melt.too_cold"));
+        if (Readout.instrumented(Quantity.TEMPERATURE))
+            lines.add(Component.translatable("tooltip.feedback.crucible.melt_figures", Readout.temperatureReading(point.get()),
+                    Readout.temperatureReading(new Tu(menu.temperatureTu()))).withStyle(ChatFormatting.DARK_GRAY));
+        return lines;
     }
 }

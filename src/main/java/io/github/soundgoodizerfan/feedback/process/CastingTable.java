@@ -54,7 +54,8 @@ public final class CastingTable {
         if (!dirty)
             return;
         Map<Fluid, Melt> found = new HashMap<>();
-        MaterialTable.get().materials().forEach((id, material) -> {
+        // known(): a remote client's MaterialTable is empty, and its renderers and screens read melts too.
+        ClientMaterials.known().forEach((id, material) -> {
             var melt = material.thermal().meltingPoint();
             var fluid = BuiltInRegistries.FLUID.getOptional(id.withPath("molten_" + id.getPath()))
                     // polymers: soul_resin -> soul_resin_melt

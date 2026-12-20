@@ -22,6 +22,10 @@ Breaking it drops the table.
 
 A mold on the table cools as an item does ([Heat](Heat.md)) and glows while it is molten.
 
+## What you see
+
+The table is a [Smeltery Brick](Smeltery.md) bench on four cobblestone legs with a shallow recess in its top; its hitbox is the slab and the legs. The blank, pattern or mold sits in the recess and is drawn there. A mold's melt is drawn at its fill level, glowing by its heat and dulling as it cools, and the cast piece is drawn once it has set. [Jade](Mod_Jade.md) names what the mold and its melt hold, as blocks, ingots and nuggets, and whether it is molten, setting or set.
+
 ## How the molds work
 
 [Casting and Alloys](Casting.md#molds) covers what a mold makes, how much melt it takes and when a metal mold survives a pour. A wooden part pressed gives a mold for the same part in any metal. A pattern of dust makes an [Atomizing Mold](Casting.md#atomizing-mold).

@@ -68,6 +68,9 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
     private NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private final FluidTank pool = new FluidTank(MachineTuning.BASIN_POOL_MB);
     private float poolTu = ThermalTuning.AMBIENT_TU.value();
+    /** Changed since the last block update; at most one is sent every {@link #SYNC_TICKS}. */
+    private boolean dirty;
+    private static final int SYNC_TICKS = 5;
 
     /** Pool amount and temperature, synced to an open menu. */
     private final ContainerData data = new ContainerData() {
@@ -128,13 +131,41 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
         if (!pool.isEmpty()) {
             var room = AmbientTable.at(level, worldPosition);
             io.github.soundgoodizerfan.feedback.core.thermal.Heat.tick(this, room, room, false);
-            setChanged();
+            super.setChanged(); // saved, not sent: the client cools the pool itself (tickClient)
         }
         if (level.getBlockEntity(worldPosition.above()) instanceof MoltenVessel source)
             pourFrom(source);
         // A pool of molten metal glows as hot metal does; one that has set, or none, is dark.
         io.github.soundgoodizerfan.feedback.core.thermal.Incandescence.apply(level, worldPosition,
                 pool.isEmpty() ? 0 : io.github.soundgoodizerfan.feedback.core.thermal.Incandescence.light(poolTu));
+        if (dirty && level.getGameTime() % SYNC_TICKS == 0L) {
+            dirty = false;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    /**
+     * Client only: the pool cools by the same law the server runs, from the last temperature it was sent, so a cooling pour costs
+     * no packets. Count on the client, send only on change.
+     * Molds need nothing here: their {@link ItemHeat} stamp is already closed-form.
+     */
+    public void tickClient() {
+        if (level != null && !pool.isEmpty()) {
+            var room = AmbientTable.at(level, worldPosition);
+            io.github.soundgoodizerfan.feedback.core.thermal.Heat.tick(this, room, room, false);
+        }
+    }
+
+    /** Whatever changed what the basin holds is sent at the next {@link #SYNC_TICKS} boundary, not every tick of a pour. */
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        dirty = true;
+    }
+
+    /** The pool and the molds as the renderer needs them; {@link #poolTu} is read live through {@link #getTemperature}. */
+    public FluidStack pool() {
+        return pool.getFluid();
     }
 
     private void pourFrom(MoltenVessel source) {
@@ -309,5 +340,15 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements
         ContainerHelper.loadAllItems(tag, items, registries);
         pool.readFromNBT(registries, tag.getCompound("Pool"));
         poolTu = tag.contains("PoolTu") ? tag.getFloat("PoolTu") : ThermalTuning.AMBIENT_TU.value();
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 }

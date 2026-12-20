@@ -186,7 +186,9 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(FBlockEntities.CRUCIBLE.get(), io.github.soundgoodizerfan.feedback.client.render.CrucibleRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.THERMAL_VESSEL.get(), GlowRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.SMELTERY.get(), io.github.soundgoodizerfan.feedback.client.render.SmelteryRenderer::new);
-        event.registerBlockEntityRenderer(FBlockEntities.CASTING_BASIN.get(), GlowRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.CASTING_BASIN.get(), io.github.soundgoodizerfan.feedback.client.render.CastingRenderer.Basin::new);
+        event.registerBlockEntityRenderer(FBlockEntities.CASTING_TABLE.get(), io.github.soundgoodizerfan.feedback.client.render.CastingRenderer.Table::new);
+        event.registerBlockEntityRenderer(FBlockEntities.SMELTERY_FAUCET.get(), io.github.soundgoodizerfan.feedback.client.render.SmelteryFaucetRenderer::new);
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FLogistics.BELT_ENTITY.get(), BeltModuleRenderer::new);
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FLogistics.HEAD_ENTITY.get(), BeltHeadRenderer::new);
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FAutomation.PIVOT_ENTITY.get(), PivotMastRenderer::new);

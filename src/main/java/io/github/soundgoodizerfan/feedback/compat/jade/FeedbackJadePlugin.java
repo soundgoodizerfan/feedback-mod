@@ -99,6 +99,7 @@ public class FeedbackJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(AttuneComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(PenComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(SmelteryComponent.INSTANCE, Block.class);
+        registration.registerBlockComponent(CastingComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(ArcComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(DowseComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(RadiationComponent.INSTANCE, Block.class);
