@@ -214,11 +214,11 @@ public final class FormTint {
                         ? base : 0xFF000000 | GlowColours.heated(base & 0xFFFFFF, stack);
             }, item);
         }
-        // A cable's metal rides on the stack, so its tint cannot be fixed per item.
+        // A cable's or metal mold's metal rides on the stack, so its tint cannot be fixed per item.
         event.register((stack, layer) -> {
             GearBuild.Fill made = stack.get(FModular.FILL.get());
             return layer == 0 && made != null ? 0xFF000000 | MaterialColors.of(made) : 0xFFFFFFFF;
-        }, FItems.CABLE.get(), FItems.FENCE.get(), FItems.XP_WIRE.get(), FItems.LEVITATION_PLATE.get(), FItems.LEVITATION_SLEEVE.get(), FItems.COUPLING_SLEEVE.get(), FItems.PYRO_PLATE.get());
+        }, FItems.CABLE.get(), FItems.FENCE.get(), FItems.XP_WIRE.get(), FItems.LEVITATION_PLATE.get(), FItems.LEVITATION_SLEEVE.get(), FItems.COUPLING_SLEEVE.get(), FItems.PYRO_PLATE.get(), FItems.METAL_MOLD.get());
     }
 
     @SubscribeEvent

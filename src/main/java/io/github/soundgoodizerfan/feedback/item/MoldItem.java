@@ -164,7 +164,7 @@ public class MoldItem extends Item {
         Optional<Impression> impression = impressionOf(stack);
         if (impression.isEmpty())
             return;
-        tooltip.add(Component.translatable("tooltip.feedback.mold.cavity", impression.get().pattern().getHoverName(), capacity(stack))
+        tooltip.add(Component.translatable("tooltip.feedback.mold.cavity", impression.get().name(), capacity(stack))
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable(metal ? "tooltip.feedback.mold.lasts" : "tooltip.feedback.mold.breaks").withStyle(ChatFormatting.DARK_GRAY));
         SimpleFluidContent content = contentOf(stack);
@@ -199,8 +199,8 @@ public class MoldItem extends Item {
         if (metal && made != null)
             return Component.translatable("item.feedback.metal_mold.named",
                     io.github.soundgoodizerfan.feedback.process.Material.name(made.material()),
-                    impression.get().pattern().getHoverName());
-        return Component.translatable("item.feedback.pressed_mold.named", impression.get().pattern().getHoverName());
+                    impression.get().name());
+        return Component.translatable("item.feedback.pressed_mold.named", impression.get().name());
     }
 
     /** Filling: an empty mold pressed against a vessel holding a melt takes what it can. */

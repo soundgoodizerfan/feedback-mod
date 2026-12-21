@@ -392,7 +392,7 @@ public class FCreativeTabs {
                 return;
             ItemStack mold = madeOf(FItems.METAL_MOLD, id, "ingot");
             mold.set(FDataComponents.MOLD_IMPRESSION.get(),
-                    new io.github.soundgoodizerfan.feedback.process.Impression(new ItemStack(ingot), false));
+                    io.github.soundgoodizerfan.feedback.process.Impression.ofForm("ingot"));
             out.accept(mold);
         });
         all(out, METALWORKING);
