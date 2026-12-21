@@ -201,14 +201,14 @@ public class CastingTableBlockEntity extends BlockEntity implements MeltReceiver
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        if (!slot.isEmpty())
-            tag.put("Slot", slot.save(registries));
+        // always written: an empty update tag is skipped by the client (IBlockEntityExtension.onDataPacket), leaving the taken item drawn
+        tag.put("Slot", slot.saveOptional(registries));
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        slot = tag.contains("Slot") ? ItemStack.parse(registries, tag.getCompound("Slot")).orElse(ItemStack.EMPTY) : ItemStack.EMPTY;
+        slot = ItemStack.parseOptional(registries, tag.getCompound("Slot"));
     }
 
     @Override
