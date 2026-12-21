@@ -4,7 +4,7 @@ Combat has a **skill tree**, opened with **K**. Each skill changes a figure (a w
 
 ## Points and pools
 
-There are seven trees, each with its own **pool of points**, earned by doing that tree's thing. Spend points on a node with **Learn** in the skill screen. A node needs the nodes it requires to be learned first. Points and learned nodes **survive death**.
+There are seven trees, each with its own **pool of points**, earned by doing that tree's thing. Spend points on a node with **Learn** in the [skill screen](#the-skill-screen). A node needs the nodes it requires to be learned first. Points and learned nodes **survive death**.
 
 ### Earning points
 
@@ -25,9 +25,23 @@ Every landed blow pays the pool of the weapon's strongest suit (the words on its
 
 **A chime and a card.** Each payout plays a soft chime that only you hear, pitched differently for each tree, and raises a small card above your hotbar in the tree's color: the tree's name, the points gained since it appeared, your total, and a bar of how close you are to the cheapest skill in that tree you do not own yet. The card leaves a few seconds after the last payout. The colors: Anchor blue, Brute red, Chaos pink, Observation teal, Onslaught orange, Proficiency yellow, Veil violet. A killing blow that paid also sends one small wisp in that color from the fallen creature to you; only you see it, and the "Skill kill wisp" client setting turns it off at once (Reduce motion also hides it). A payout of zero (a fully diminished repeat) gives nothing.
 
+## The skill screen
+
+**K** opens one screen with a tab per tree across the top, each showing that tree's points. The mouse wheel scrolls.
+
+The tree's root sits in a header row, and each limb is a panel of indented rows. A row shows the skill's icon, a mark for its state (`*` learned, `+` ready to learn, `!` too few points, `-` locked), its name, and on the right lettered, colored chips: the [state](#combo-states) the move needs, then `>` and the states it leaves. Pin by weight reads S > P. The letters and colors are those of the state pips over bodies. A modifier shows its socket name (Form, Footing or Flow) instead. A bracket at the side joins either-or choices.
+
+Hovering a move draws lines to the moves in that tree it feeds and from the moves that feed it.
+
+The bottom bar shows the details of the picked row, with the **Learn** button (**Equip** or **Unequip** for a learned modifier), the five cast slots and the three modifier sockets.
+
+- **Casts:** click a cast, then a slot; or press a cast key with the cast picked; or drag it onto a slot. With no cast picked, clicking a filled slot clears it.
+- **Modifiers:** click a learned modifier to put it in its socket or take it out, or drag it there. Clicking a filled socket empties it. Modifiers cannot change in a fight.
+- **Worn gear:** casts granted by worn gear (rings, bangles, exo modules) are listed in a **Worn gear** panel in every tree while the gear is worn, and are slotted the same way.
+
 ## Techniques, keys and stamina
 
-Many nodes unlock a **cast**: a technique you slot into one of five **cast slots** (keys default to **Z**, **Y** and **G** for the first three; the radial on **C** also fires them) on the Equip tab of the skill screen, then fire with that key. The cast keys stay fixed at the top of the tab; the list of owned techniques below them, ring and bangle casts included, scrolls by mouse wheel or by dragging the scrollbar. Nodes that are not casts are **riders** (they change what a blow, parry or roll does) or plain **figures** (a number nudged).
+Many nodes unlock a **cast**: a technique you slot into one of five **cast slots** (keys default to **Z**, **Y** and **G** for the first three; the radial on **C** also fires them) in the [skill screen](#the-skill-screen), then fire with that key. Nodes that are not casts are **riders** (they change what a blow, parry or roll does) or plain **figures** (a number nudged).
 
 - **Gun casts kick.** Every cast that fires a gun (Fan, Walking fire, Snap volley, Suppressing fire, Quick draw, Called shot, Point blank, Muzzle flash, Disarm shot, and the free shot from Chamber) kicks your view like a pulled trigger, on top of spending the round and heating the barrel. Mark and fire turns your camera to each mark itself and gives no view kick.
 - **Stamina** pays for casts. Each spends some (its cost is in its description), and spending it [trains a bigger bar](Combat.md#training-stamina). After about a second without spending it refills, and refilling costs a little hunger.
@@ -51,7 +65,7 @@ World sources:
 
 ## Modifiers
 
-The Equip tab of the skill screen has three **modifier sockets**: **Form** (what a cast is), **Footing** (how you hold ground) and **Flow** (how casts and stamina come back). A modifier is bought as a tree node and set into its socket; each socket holds one. Modifiers swap freely out of a fight, and not within one: the socket stays locked for 30 seconds after the last blow you dealt or took.
+The bottom bar of the [skill screen](#the-skill-screen) has three **modifier sockets**: **Form** (what a cast is), **Footing** (how you hold ground) and **Flow** (how casts and stamina come back). A modifier is bought as a tree node and set into its socket; each socket holds one. Modifiers swap freely out of a fight, and not within one: the socket stays locked for 30 seconds after the last blow you dealt or took.
 
 | Modifier | Socket | What it does |
 | --- | --- | --- |
