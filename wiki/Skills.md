@@ -27,17 +27,23 @@ Every landed blow pays the pool of the weapon's strongest suit (the words on its
 
 ## The skill screen
 
-**K** opens one screen with a tab per tree across the top, each showing that tree's points. The mouse wheel scrolls.
+**K** opens one screen with a tab per tree across the top. The number at the top left is the open tree's points. A tree too tall for the window scrolls with the mouse wheel.
 
-The tree's root sits in a header row, and each limb is a panel of indented rows. A row shows the skill's icon, a mark for its state (`*` learned, `+` ready to learn, `!` too few points, `-` locked), its name, and on the right lettered, colored chips: the [state](#combo-states) the move needs, then `>` and the states it leaves. Pin by weight reads S > P. The letters and colors are those of the state pips over bodies. A modifier shows its socket name (Form, Footing or Flow) instead. A bracket at the side joins either-or choices.
+The tree grows up from its root at the bottom. The shape of a node says what it is, and the slots at the bottom of the screen have the same shapes:
 
-Hovering a move draws lines to the moves in that tree it feeds and from the moves that feed it.
+- **Square:** a cast, for one of the five cast slots.
+- **Diamond:** a modifier, for its socket.
+- **Circle:** a skill that works by itself once learned.
 
-The bottom bar shows the details of the picked row, with the **Learn** button (**Equip** or **Unequip** for a learned modifier), the five cast slots and the three modifier sockets.
+A small mark shows a node's state: `*` learned, `+` ready to learn, `!` too few points, `-` locked. Branches light up as you learn the nodes below them. A dashed line joins either-or choices.
+
+Lettered, colored chips show combos: on the left of a node the [state](#combo-states) it needs, on the right the states it leaves. Pin by weight has an S on its left and a P on its right. The letters and colors are those of the state pips over bodies.
+
+Pointing at a node shows its name, draws arcs to the moves in that tree it feeds and from the moves that feed it, and puts what it does, its cost and its state in the bottom bar. Clicking a node keeps it there, with the **Learn** button (**Equip** or **Unequip** for a learned modifier).
 
 - **Casts:** click a cast, then a slot; or press a cast key with the cast picked; or drag it onto a slot. With no cast picked, clicking a filled slot clears it.
 - **Modifiers:** click a learned modifier to put it in its socket or take it out, or drag it there. Clicking a filled socket empties it. Modifiers cannot change in a fight.
-- **Worn gear:** casts granted by worn gear (rings, bangles, exo modules) are listed in a **Worn gear** panel in every tree while the gear is worn, and are slotted the same way.
+- **Worn gear:** casts granted by worn gear (rings, bangles, exo modules) are listed in a **Worn gear** panel at the top right of every tree while the gear is worn, and are slotted the same way.
 
 ## Techniques, keys and stamina
 

@@ -4,7 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-21
 
-- The skill screen (K) fits the window: each limb of a tree is a panel of rows, the wheel scrolls, and every combat move shows the states it needs and leaves. Hover a move to see what it feeds and what feeds it. Cast slots and modifier sockets sit along the bottom, filled by click, cast key or dragging; the Equip tab is gone, and casts from worn gear have their own panel (see Skills).
+- The skill screen (K) is a tree that grows up from its root and fits the window. Casts are squares, modifiers diamonds and everything else circles, matching the slots along the bottom. Every combat move shows the states it needs and leaves; point at one to see what it feeds, what feeds it and what it does. Fill slots by click, cast key or dragging. The Equip tab is gone, and casts from worn gear have their own panel (see Skills).
 
 ## 2026-12-20
 
