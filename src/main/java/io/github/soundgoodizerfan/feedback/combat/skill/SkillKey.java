@@ -111,6 +111,7 @@ public final class SkillKey {
     public static final String SNAP_SHOT = "snap_shot";
     public static final String SOFT_SPOT = "soft_spot";
     public static final String SPEAR_VAULT = "spear_vault";
+    public static final String VAULT = "vault";
     public static final String SPOOR = "spoor";
     public static final String TAINTED_WOUND = "tainted_wound";
     public static final String TEAR_STRAPS = "tear_straps";
