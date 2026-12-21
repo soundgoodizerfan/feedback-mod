@@ -27,8 +27,6 @@ import org.joml.Matrix4f;
 public final class FightPips {
 
     private static final double RANGE = 16;
-    private static final char[] LETTER = {'S', 'P', 'A', 'M', 'U', 'B', 'H', 'D'};
-    private static final int[] COLOUR = {0xE0A020, 0x8B5E3C, 0x4FB6E8, 0xD81B60, 0x4CAF50, 0x3F6FB5, 0xE8431F, 0x8E44AD};
     /** The states shown beside the owner's own stamina bar. */
     private static final int SELF = FightState.BRACED.bit() | FightState.AIRBORNE.bit() | FightState.STAGGERED.bit() | FightState.PINNED.bit()
             | FightState.HOT.bit();
@@ -61,8 +59,8 @@ public final class FightPips {
         for (FightState s : FightState.values()) {
             if ((mask & s.bit()) == 0)
                 continue;
-            font.drawInBatch(String.valueOf(LETTER[s.ordinal()]), (float) (x + 2), 0f, 0xFFFFFFFF, false, m, event.getMultiBufferSource(),
-                    Font.DisplayMode.SEE_THROUGH, 0xFF000000 | COLOUR[s.ordinal()], 0xF000F0);
+            font.drawInBatch(s.letter, (float) (x + 2), 0f, 0xFFFFFFFF, false, m, event.getMultiBufferSource(),
+                    Font.DisplayMode.SEE_THROUGH, 0xFF000000 | s.colour, 0xF000F0);
             x += 12;
         }
         ps.popPose();
@@ -77,8 +75,8 @@ public final class FightPips {
         for (FightState s : FightState.values()) {
             if ((mask & s.bit()) == 0)
                 continue;
-            g.fill(x0, y, x0 + 10, y + 10, 0xFF000000 | COLOUR[s.ordinal()]);
-            g.drawCenteredString(mc.font, String.valueOf(LETTER[s.ordinal()]), x0 + 5, y + 1, 0xFFFFFFFF);
+            g.fill(x0, y, x0 + 10, y + 10, 0xFF000000 | s.colour);
+            g.drawCenteredString(mc.font, s.letter, x0 + 5, y + 1, 0xFFFFFFFF);
             x0 += 11;
         }
     }

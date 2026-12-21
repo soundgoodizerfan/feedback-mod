@@ -114,7 +114,11 @@ public class SkillTreeScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         while (KEY.consumeClick())
             if (mc.player != null && mc.screen == null)
-                mc.setScreen(new SkillTreeScreen());
+                open();
+    }
+
+    public static void open() {
+        Minecraft.getInstance().setScreen(new SkillTreeScreen());
     }
 
     private List<SkillTree> trees() {

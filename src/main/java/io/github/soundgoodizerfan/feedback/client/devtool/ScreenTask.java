@@ -211,6 +211,10 @@ final class ScreenTask implements DevTask {
         } else if (!clientTried && mc.screen == null && !shot.containsKey("jei") && ticks - mark > 30) {
             // Some blocks open their screen from the client side of the use; a real click does what a player does, on both sides.
             clientTried = true;
+            if ("skills".equals(shot.get("task"))) { // not a block: the skill screen, once the commands have synced (scripts/devtool.sh skills commands='feedback skill grant brute 99|...')
+                io.github.soundgoodizerfan.feedback.client.screen.SkillTreeScreen.open();
+                return;
+            }
             var pos = mc.player.blockPosition().relative(mc.player.getDirection(), 2);
             mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
         } else if (ticks - mark > 20 * 8)
