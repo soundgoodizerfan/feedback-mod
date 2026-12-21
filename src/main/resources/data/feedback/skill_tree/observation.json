@@ -1,6 +1,7 @@
 {
   "tree": "observation",
   "nodes": [
+    {"id": "hamstring", "cost": 60, "requires": ["size_up"], "effect": {"unlock": "hamstring"}},
     {"id": "called_shot", "cost": 70, "requires": ["size_up"], "effect": {"unlock": "called_shot"}, "rearm": "time"},
     {"id": "dead_eye", "cost": 70, "requires": ["called_shot"], "effect": {"unlock": "dead_eye"}, "rearm": "strike"},
     {"id": "coin_flip", "cost": 60, "requires": ["called_shot"], "effect": {"unlock": "coin_flip"}, "rearm": "strike"},

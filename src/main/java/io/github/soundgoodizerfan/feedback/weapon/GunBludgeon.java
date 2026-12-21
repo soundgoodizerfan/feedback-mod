@@ -74,6 +74,7 @@ public final class GunBludgeon {
         if (CombatState.of(target).phase() != CombatPhase.STAGGER)
             return; // a rolling target slipped it
         io.github.soundgoodizerfan.feedback.combat.skill.Rearms.on(player, io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm.STAGGER);
+        io.github.soundgoodizerfan.feedback.combat.cast.Combo.land(player, SkillKey.GUN_FU_CHAMBER, target);
         Vec3 d = target.getBoundingBox().getCenter().subtract(player.getEyePosition());
         float yaw = (float) (Mth.atan2(-d.x, d.z) * Mth.RAD_TO_DEG);
         float pitch = (float) (-Mth.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * Mth.RAD_TO_DEG);
@@ -185,7 +186,7 @@ public final class GunBludgeon {
             float yaw = player.getYRot() * Mth.DEG_TO_RAD;
             double dx = spin ? target.getX() - player.getX() : Mth.sin(yaw), dz = spin ? target.getZ() - player.getZ() : -Mth.cos(yaw);
             target.knockback((GunTuning.GUN_BLUDGEON_KNOCKBACK_BASE + GunTuning.GUN_BLUDGEON_KNOCKBACK_PER_MU * f.gunMass().value())
-                    * (Skills.unlocked(player, SkillKey.GUN_FU_HEAVY_BUTT) ? GunFuTuning.HEAVY_BUTT_KNOCK : 1f), dx, dz);
+                    * GunFuTuning.HEAVY_BUTT_KNOCK, dx, dz);
             sound = io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_BUTT.get();
             pitch = f.gunMass().value() >= GunTuning.GUN_BLUDGEON_HEAVY_MU ? 0.7f : 1.1f;
             freeShot(player, hand, gun, target, dmg);

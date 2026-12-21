@@ -35,7 +35,6 @@ public final class SkillKey {
     public static final String CONCEALED_CARRY = "concealed_carry";
     public static final String CONCUSSIVE = "concussive";
     public static final String CONDUCTOR = "conductor";
-    public static final String CRUSH = "crush";
     public static final String CULLING = "culling";
     public static final String DAZZLE = "dazzle";
     public static final String DEAD_EYE = "dead_eye";
@@ -61,7 +60,6 @@ public final class SkillKey {
     public static final String GUN_FU_CHAMBER = "gun_fu_chamber";
     public static final String GUN_FU_DODGE_CHARGE = "gun_fu_dodge_charge";
     public static final String GUN_FU_DUAL = "gun_fu_dual";
-    public static final String GUN_FU_HEAVY_BUTT = "gun_fu_heavy_butt";
     public static final String GUN_FU_HOT_CLEAR = "gun_fu_hot_clear";
     public static final String GUN_FU_MUZZLE_STAGGER = "gun_fu_muzzle_stagger";
     public static final String GUN_FU_PISTOL_WHIP = "gun_fu_pistol_whip";

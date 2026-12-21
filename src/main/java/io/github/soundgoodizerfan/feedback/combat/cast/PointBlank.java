@@ -31,22 +31,12 @@ final class PointBlank {
     private PointBlank() {
     }
 
-    /** Point blank: fire into a body you hold or one already staggered within reach; the whole of the round's impulse is stagger and, over ten work to the point, damage. */
+    /** Point blank: fire into a pinned body within reach (one you hold or knelt on); the whole of the round's impulse is stagger and, over ten work to the point, damage. */
     static boolean act(ServerPlayer p) {
         ItemStack gun = p.getMainHandItem();
         if (!(gun.getItem() instanceof GunItem) || GunAmmo.count(gun) < 1)
             return false;
-        LivingEntity t = Grabbing.held(p);
-        if (t == null) {
-            double best = 9;
-            for (LivingEntity e : near(p, p.position(), 3)) {
-                double d = e.distanceToSqr(p);
-                if (CombatState.of(e).phase() == CombatPhase.STAGGER && d < best) {
-                    best = d;
-                    t = e;
-                }
-            }
-        }
+        LivingEntity t = Combo.target(p, "point_blank", 3);
         if (t == null)
             return false;
         Vec3 eye = p.getEyePosition(), c = t.getBoundingBox().getCenter(), d = c.subtract(eye);
@@ -58,6 +48,7 @@ final class PointBlank {
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), Math.min(20f, work / ParryTuning.WORK_PER_DAMAGE));
         stagger(p, t, new Work(work));
+        Combo.land(p, "point_blank", t);
         CastFx.shards(lv, c, CastFx.CRIMSON, 1.2f, 6);
         CastFx.pulse(lv, c, eye.subtract(c).normalize(), 0xFFFFFF, 0.9f, 6);
         CastFx.sound(lv, c, FSounds.CAST_PUNCH.get(), 0.9f, 1.3f);

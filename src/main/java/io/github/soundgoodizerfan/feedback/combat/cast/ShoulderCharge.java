@@ -88,9 +88,11 @@ final class ShoulderCharge {
                 float v = Mth.clamp(ratio * FLY_PER_RATIO, 3f, FLY_MAX);
                 e.setDeltaMovement(d.x * v / FTuning.TICKS_PER_SECOND, 0.3, d.z * v / FTuning.TICKS_PER_SECOND);
                 e.hurtMarked = true;
-                stagger(p, e, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2));
+                if (stagger(p, e, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2)))
+                    Combo.land(p, "shoulder_charge", e);
             } else if (ratio > HOLD_RATIO) {
-                stagger(p, e, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2 * ratio));
+                if (stagger(p, e, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2 * ratio)))
+                    Combo.land(p, "shoulder_charge", e);
                 RUNNING.remove(p.getUUID());
                 return;
             } else {

@@ -56,7 +56,9 @@ final class Uppercut {
             if (crouched && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.RISING_UPPERCUT)) {
                 p.setDeltaMovement(p.getDeltaMovement().x, FistTuning.LAUNCH, p.getDeltaMovement().z);
                 p.hurtMarked = true;
+                io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(p, io.github.soundgoodizerfan.feedback.combat.state.FightState.AIRBORNE, io.github.soundgoodizerfan.feedback.combat.state.FightStates.DEFAULT_TICKS, p);
             }
+            Combo.land(p, "uppercut", t);
             stagger(p, t, new Work(dmg * ParryTuning.WORK_PER_DAMAGE));
             Vec3 c = t.getBoundingBox().getCenter();
             CastFx.streak(lv, c.add(0, -0.6, 0), c.add(0, 2.2, 0), 0xFFFFFF, 0.05f, 6);

@@ -114,6 +114,7 @@ public final class GunFu {
                 && Skills.unlocked(p, SkillKey.GUN_FU_MUZZLE_STAGGER) && Rearms.ready(p, "gun_fu_muzzle_stagger")) {
             CombatTicker.stagger(living, ParryTuning.staggerTicks(new Work(impulse * GunFuTuning.MUZZLE_JOULES_PER_IMPULSE),
                     ParryTuning.standInMass(living)), ParryTuning.STAGGER_SLOW);
+            io.github.soundgoodizerfan.feedback.combat.cast.Combo.land(p, "gun_fu_muzzle_stagger", living);
             Rearms.spend(p, "gun_fu_muzzle_stagger");
         }
         if (Skills.unlocked(p, SkillKey.GUN_FU_POWDER_BURN) && p.distanceTo(living) <= GunFuTuning.MARK_RANGE) {

@@ -14,7 +14,6 @@ import io.github.soundgoodizerfan.feedback.combat.cast.RisingTempo;
 import io.github.soundgoodizerfan.feedback.combat.cast.StaffGuard;
 import io.github.soundgoodizerfan.feedback.combat.hit.FistStances;
 import io.github.soundgoodizerfan.feedback.combat.hit.MeleeStances;
-import io.github.soundgoodizerfan.feedback.combat.hit.Momentum;
 import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
 import io.github.soundgoodizerfan.feedback.combat.parry.Parrying;
 import io.github.soundgoodizerfan.feedback.combat.roll.Rolling;
@@ -112,7 +111,7 @@ public final class DamageResolver {
             RangedDispatch::onArrowHit,
             ImbueEvents::onStrike,
             // the attacker's multipliers, then armour-through
-            Strike::onIncoming, Momentum::onDamage, MeleeStances::onIncoming, RisingTempo::onBlow, Backstabs::onIncoming, BowCraft::onIncoming,
+            Strike::onIncoming, MeleeStances::onIncoming, RisingTempo::onBlow, Backstabs::onIncoming, BowCraft::onIncoming,
             Parrying::onRiposte,
             io.github.soundgoodizerfan.feedback.combat.skill.Modifiers::onBlow,
             BladeCharge.Events::onStab,

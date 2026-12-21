@@ -5,6 +5,8 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
+import io.github.soundgoodizerfan.feedback.combat.state.FightState;
+import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
@@ -56,8 +58,8 @@ final class Pin {
             release(p);
             return false;
         }
-        LivingEntity t = ahead(p, REACH, 0.4);
-        if (t == null || !(CombatState.of(t).phase() == CombatPhase.STAGGER || t.hasData(FCombat.TETHERS) && !t.getData(FCombat.TETHERS).all().isEmpty()))
+        LivingEntity t = Combo.target(p, "pin", REACH);
+        if (t == null)
             return false;
         float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = Math.max(1f, BodyMass.of(t) + BodyMass.worn(t));
         float ratio = mine / theirs;
@@ -71,6 +73,8 @@ final class Pin {
         int ticks = Mth.clamp(Math.round(BASE_TICKS * ratio), MIN_TICKS, MAX_TICKS);
         Tethers.add(t, new Tether(p.getUUID(), new Tether.Anchor.OnEntity(p.getId()), 2f, 0f, VULNERABILITY, new Tether.Release(0, ticks)));
         HOLDS.put(p.getUUID(), new Hold(t.getUUID(), p.level().getGameTime() + ticks));
+        Combo.land(p, "pin", t);
+        FightStates.put(t, FightState.PINNED, ticks, p); // the tether is the physics; the state lasts as long as it does
         CastFx.pulse(p.serverLevel(), t.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.STEEL, 1.4f, 8);
         CastFx.sound(p.serverLevel(), t.position(), FSounds.CAST_SLAM.get(), 0.8f, 1.2f);
         return true;
@@ -78,8 +82,10 @@ final class Pin {
 
     private static void release(ServerPlayer p) {
         Hold h = HOLDS.remove(p.getUUID());
-        if (h != null && p.serverLevel().getEntity(h.target()) instanceof LivingEntity t)
+        if (h != null && p.serverLevel().getEntity(h.target()) instanceof LivingEntity t) {
             Tethers.remove(t, p.getUUID());
+            FightStates.put(t, FightState.PINNED, 0, p);
+        }
     }
 
     @SubscribeEvent

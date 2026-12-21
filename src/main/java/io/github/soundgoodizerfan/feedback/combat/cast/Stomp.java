@@ -25,24 +25,16 @@ final class Stomp {
     private Stomp() {
     }
 
-    /** Stomp: on the nearest staggered thing within reach, your mass comes down as damage and a fresh stagger. Nothing that is standing steady will take it. */
+    /** Stomp: on the pinned thing within reach, your mass comes down as damage, half again over the plain fall (the weight set on a body that cannot move). Nothing that is free will take it. */
     static boolean act(ServerPlayer p) {
-        LivingEntity t = null;
-        double best = 9;
-        for (LivingEntity e : near(p, p.position(), 3)) {
-            double d = e.distanceToSqr(p);
-            if (CombatState.of(e).phase() == CombatPhase.STAGGER && d < best) {
-                best = d;
-                t = e;
-            }
-        }
+        LivingEntity t = Combo.target(p, "stomp", 3);
         if (t == null)
             return false;
         float mass = BodyMass.of(p) + BodyMass.worn(p);
-        float damage = (3f + mass / 10f) * (Skills.unlocked(p, SkillKey.CRUSH) ? 1.5f : 1f);
+        float damage = (3f + mass / 10f) * 1.5f;
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), damage);
-        stagger(p, t, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.5f));
+        Combo.land(p, "stomp", t);
         p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         ServerLevel lv = p.serverLevel();
         Vec3 at = t.position().add(0, 0.2, 0);

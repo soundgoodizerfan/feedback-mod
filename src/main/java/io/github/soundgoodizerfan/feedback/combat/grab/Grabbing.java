@@ -99,9 +99,9 @@ public final class Grabbing {
         if (HOLDS.containsKey(player.getUUID())) {
             Hold h = HOLDS.get(player.getUUID());
             LivingEntity held = find(player.server, h.target());
-            release(player.server, player.getUUID());
             if (held != null)
-                Throwing.attempt(player, held);
+                Throwing.attempt(player, held); // while the hold still pins it: a throw needs the pinned state
+            release(player.server, player.getUUID());
             return;
         }
         if (!Skills.unlocked(player, SkillKey.GRAB) || !CombatState.of(player).ready() || player.isPassenger() || player.isSpectator()) {
@@ -124,6 +124,7 @@ public final class Grabbing {
         Tethers.add(target, new Tether(player.getUUID(), new Tether.Anchor.OnEntity(player.getId()), GrabTuning.ROPE, 0f,
                 GrabTuning.VULNERABILITY, new Tether.Release(0, holdTicks(player))));
         HOLDS.put(player.getUUID(), new Hold(target.getUUID(), 0));
+        io.github.soundgoodizerfan.feedback.combat.cast.Combo.land(player, "grab", target);
         CombatCues.everyone(player, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, 1.3f);
     }
 
@@ -141,8 +142,10 @@ public final class Grabbing {
     /** Ends {@code grabber}'s hold, taking the rope off the target; its stagger runs out in two ticks. */
     private static void release(MinecraftServer server, UUID grabber) {
         Hold h = HOLDS.remove(grabber);
-        if (h != null && find(server, h.target()) instanceof LivingEntity target)
+        if (h != null && find(server, h.target()) instanceof LivingEntity target) {
             Tethers.remove(target, grabber);
+            io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(target, io.github.soundgoodizerfan.feedback.combat.state.FightState.PINNED, 0, null);
+        }
     }
 
     @SubscribeEvent
@@ -159,8 +162,10 @@ public final class Grabbing {
                     || grabber.distanceTo(target) > GrabTuning.BREAK_DISTANCE) {
                 it.remove();
                 LivingEntity held = target != null ? target : find(server, h.target());
-                if (held != null)
+                if (held != null) {
                     Tethers.remove(held, entry.getKey());
+                    io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(held, io.github.soundgoodizerfan.feedback.combat.state.FightState.PINNED, 0, null);
+                }
                 continue;
             }
             entry.setValue(new Hold(h.target(), h.ticks() + 1));

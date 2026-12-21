@@ -39,7 +39,8 @@ final class Whirl {
             e.hurt(p.damageSources().playerAttack(p), damage * 0.8f);
             e.push(away.x * 0.5, 0.2, away.z * 0.5);
             e.hurtMarked = true;
-            stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE));
+            if (stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE)))
+                Combo.land(p, "whirl", e);
         }
         // the blade comes round in eight beats: a spoke from the body to the reach, a bright tip, and a wake behind it
         Vec3 c = p.position().add(0, 1, 0);

@@ -198,9 +198,11 @@ public final class BowCraft {
             TRAILS.putIfAbsent(target.getUUID(), new Trail(p.getUUID(), new java.util.ArrayDeque<>(), new java.util.ArrayDeque<>()));
         }
         if (dist <= CLOSE && !target.isDeadOrDying()) {
-            if (Skills.unlocked(p, SkillKey.POINT_BLANK_DRAW))
+            if (Skills.unlocked(p, SkillKey.POINT_BLANK_DRAW)) {
                 CombatTicker.stagger(target, ParryTuning.staggerTicks(new Work(work), ParryTuning.standInMass(target)),
                         ParryTuning.STAGGER_SLOW);
+                io.github.soundgoodizerfan.feedback.combat.cast.Combo.land(p, SkillKey.POINT_BLANK_DRAW, target);
+            }
             if (Skills.unlocked(p, SkillKey.BARBED_SHAFT)) {
                 long now = p.level().getGameTime();
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, PIN_TICKS, PIN_SLOW));

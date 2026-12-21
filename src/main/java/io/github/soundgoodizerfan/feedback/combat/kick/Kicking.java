@@ -44,7 +44,7 @@ import java.util.Optional;
  * with a raised shield it breaks the guard and staggers; against anything else it shoves, and staggers
  * only if the shove is large against the target's mass. The same impact over mass reads both ways,
  * the same stand-in mass the parry's stagger uses, so a heavy target resists the kick as it resists
- * a blow. There is no sprint kick (user ruling). The plain kick is instant; {@link ChargedKick} winds one up first.
+ * a blow. There is no sprint kick (user ruling). The plain kick is instant.
  * Server only; the client sends the press.
  */
 public final class Kicking {
@@ -90,11 +90,11 @@ public final class Kicking {
             player.playNotifySound(FSounds.PRESS_DENIED.get(), SoundSource.PLAYERS, FeelTuning.DENY_VOLUME, FeelTuning.DENY_PITCH);
             return;
         }
-        strike(player, 0f);
+        strike(player);
     }
 
-    /** The blow itself, paid for already, wound up by {@code charge} from 0 (the plain kick) to 1 (a full draw). */
-    static void strike(ServerPlayer player, float charge) {
+    /** The blow itself, paid for already. */
+    static void strike(ServerPlayer player) {
         CombatState.set(player, new CombatState(CombatPhase.KICK, KickTuning.SWING, KickTuning.COOLDOWN - KickTuning.SWING, CombatState.of(player).iFrames()));
         Vec3 look = player.getLookAngle();
         Vec3 dir = new Vec3(look.x, 0, look.z);
@@ -106,7 +106,7 @@ public final class Kicking {
         io.github.soundgoodizerfan.feedback.net.CastShowPayload.send(lv, (byte) 3, -1, leg, leg, dir, 0xB8C4D6, 1.1f, 5);
         BlockHitResult wall = wall(player, dir);
         if (wall != null && (picked.isEmpty() || nearer(player, wall, picked.get()))) {
-            kickWall(player, dir, wall, charge);
+            kickWall(player, dir, wall);
             return;
         }
         if (picked.isEmpty()) {
@@ -115,9 +115,9 @@ public final class Kicking {
         }
         LivingEntity target = picked.get();
         Vec3 struck = target.getBoundingBox().getCenter();
-        lv.playSound(null, struck.x, struck.y, struck.z, FSounds.CAST_PUNCH.get(), SoundSource.PLAYERS, 1f, 0.9f - 0.25f * charge);
+        lv.playSound(null, struck.x, struck.y, struck.z, FSounds.CAST_PUNCH.get(), SoundSource.PLAYERS, 1f, 0.9f);
         Boot boot = Boot.of(player);
-        float impact = impact(player, boot, charge);
+        float impact = impact(player, boot);
         // Read before the guard drops: the foot meets the shield it breaks.
         float hardness = Boot.struck(target);
         float mass = ParryTuning.standInMass(target);
@@ -128,16 +128,16 @@ public final class Kicking {
             breakGuard(target, Mth.clamp(Math.round(impact / mass * KickTuning.DISABLE_PER_SPECIFIC_IMPACT), KickTuning.DISABLE_MIN, KickTuning.DISABLE_MAX));
         // A hard, heavy boot cuts as well as shoves: its mass carries the work, its hardness lets it bite.
         float damage = (KickTuning.DAMAGE + boot.mass() * KickTuning.WORK_PER_BOOT_MU / ParryTuning.WORK_PER_DAMAGE
-                * GearTuning.saturate(boot.hardness(), KickTuning.BOOT_HARDNESS_HALF)) * power(charge);
-        Feedback.LOGGER.info("[kick] hit target={} charge={} bootMass={} bootHardness={} struck={} impact={} damage={}",
-                target.getScoreboardName(), charge, boot.mass(), boot.hardness(), hardness, impact, damage);
+                * GearTuning.saturate(boot.hardness(), KickTuning.BOOT_HARDNESS_HALF));
+        Feedback.LOGGER.info("[kick] hit target={} bootMass={} bootHardness={} struck={} impact={} damage={}",
+                target.getScoreboardName(), boot.mass(), boot.hardness(), hardness, impact, damage);
         target.hurt(player.damageSources().playerAttack(player), damage);
         meet(player, boot, hardness, impact);
         AABB box = target.getBoundingBox();
         KickFx.ring(lv, new Vec3(struck.x - dir.x * target.getBbWidth() / 2, Mth.clamp(player.getY() + KickTuning.WAIST, box.minY, box.maxY),
                 struck.z - dir.z * target.getBbWidth() / 2), dir, impact, null);
         float knock = Mth.clamp(impact / mass * KickTuning.KNOCK_PER_SPECIFIC_IMPACT, KickTuning.KNOCK_MIN,
-                Mth.lerp(charge, KickTuning.KNOCK_MAX, KickTuning.CHARGE_KNOCK_MAX));
+                KickTuning.KNOCK_MAX);
         target.knockback(knock, -dir.x, -dir.z);
         target.hurtMarked = true;
         if (guard)
@@ -160,7 +160,7 @@ public final class Kicking {
         // A body much heavier than the kicker gives less than it takes: the rest goes back into the kicker.
         float ratio = (BodyMass.of(target) + BodyMass.worn(target)) / (BodyMass.of(player) + BodyMass.worn(player));
         if (ratio >= KickTuning.RECOIL_MASS_RATIO)
-            recoil(player, dir, ratio / (1 + ratio), charge);
+            recoil(player, dir, ratio / (1 + ratio));
         (guard ? FeelTuning.HEAVY : FeelTuning.LIGHT).fire(player, target.getBoundingBox().getCenter());
     }
 
@@ -180,29 +180,24 @@ public final class Kicking {
     }
 
     /** A kick into a block: it does not move, so the whole of the kick comes back. */
-    private static void kickWall(ServerPlayer player, Vec3 dir, BlockHitResult wall, float charge) {
+    private static void kickWall(ServerPlayer player, Vec3 dir, BlockHitResult wall) {
         Vec3 at = wall.getLocation();
         player.serverLevel().playSound(null, at.x, at.y, at.z, FSounds.CAST_PUNCH.get(), SoundSource.PLAYERS, 1f, 0.7f);
         Boot boot = Boot.of(player);
         BlockPos pos = wall.getBlockPos();
         float hardness = Boot.struck(player.level(), player.level().getBlockState(pos), pos);
         Feedback.LOGGER.info("[kick] wall kick bootMass={} bootHardness={} struck={}", boot.mass(), boot.hardness(), hardness);
-        float impact = impact(player, boot, charge);
+        float impact = impact(player, boot);
         meet(player, boot, hardness, impact);
         KickFx.ring(player.serverLevel(), at, dir, impact, player.level().getBlockState(pos));
-        recoil(player, dir, 1f, charge);
+        recoil(player, dir, 1f);
         FeelTuning.LIGHT.fire(player, at);
     }
 
     /** The work a kick carries: the kicker's mass, the boot's at the end of the leg, and the drive of the foot. */
-    private static float impact(ServerPlayer player, Boot boot, float charge) {
+    private static float impact(ServerPlayer player, Boot boot) {
         return (ParryTuning.standInMass(player) * KickTuning.WORK_PER_KICKER_MU + boot.mass() * KickTuning.WORK_PER_BOOT_MU
-                + KickTuning.DAMAGE * ParryTuning.WORK_PER_DAMAGE) * power(charge);
-    }
-
-    /** How many times a plain kick's work and damage a kick wound up by {@code charge} carries. */
-    private static float power(float charge) {
-        return 1 + KickTuning.CHARGE_POWER * charge;
+                + KickTuning.DAMAGE * ParryTuning.WORK_PER_DAMAGE);
     }
 
     /**
@@ -229,15 +224,14 @@ public final class Kicking {
 
     /**
      * Shoves the kicker back along the kick, on the ground or in the air, by {@code share} of the full recoil: the target's
-     * part of the two masses, 1 against a wall, and more the further the kick was wound up. Their own client moves them,
+     * part of the two masses, 1 against a wall, Their own client moves them,
      * so the speed is sent to it.
      *
      * <p>A kick that throws the kicker back off what they struck follows One Kick (LostPatrol, MIT,
      * {@code KickManager.applyBlockReaction} and {@code applyEntityReaction}); no code is copied. Rejected: a reaction along
      * the full look (kicking down to fly), an impulse from the kick's speed alone without the masses.
      */
-    private static void recoil(ServerPlayer player, Vec3 dir, float share, float charge) {
-        share *= 1 + KickTuning.CHARGE_RECOIL * charge;
+    private static void recoil(ServerPlayer player, Vec3 dir, float share) {
         double speed = KickTuning.RECOIL_SPEED * share;
         Feedback.LOGGER.info("[kick] recoil player={} share={} speed={} airborne={}", player.getScoreboardName(), share, speed, !player.onGround());
         PacketDistributor.sendToPlayer(player, new KickRecoilPayload((float) (-dir.x * speed), (float) (-dir.z * speed),

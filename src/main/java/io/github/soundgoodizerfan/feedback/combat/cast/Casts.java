@@ -107,8 +107,6 @@ public final class Casts {
 
     public static final List<Cast> ALL = List.of(
             new Cast("kick", 10, false, Casts::kick),
-            new Cast("charged_kick", io.github.soundgoodizerfan.feedback.combat.kick.KickTuning.STAMINA, false,
-                    io.github.soundgoodizerfan.feedback.combat.kick.ChargedKick::start, io.github.soundgoodizerfan.feedback.combat.kick.ChargedKick.HOLD),
             new Cast("field_dressing", 0, FieldDressing::act, FieldDressing.HOLD),
             new Cast("second_breath", 0, SecondBreath::act),
             new Cast("cauterize", 15, Cauterize::act),
@@ -133,7 +131,6 @@ public final class Casts {
             new Cast("shield_wall", 25, ShieldWall::act),
             new Cast("reckoning", 30, Reckoning::act),
             new Cast("wall_run", 20, WallRun::act),
-            new Cast("vault", 25, Vault::act),
             new Cast("slide", 15, Slide::act),
             new Cast("smoke_step", 25, SmokeStep::act),
             new Cast("vanish", 5, false, Vanish::act, Vanish.HOLD),
@@ -141,7 +138,6 @@ public final class Casts {
             new Cast("challenge", 15, Challenge::act),
             new Cast("advance", 25, Advance::act),
             new Cast("punish", 25, Punish::act),
-            new Cast("haymaker", 30, Haymaker::act),
             new Cast("uppercut", 25, Uppercut::act),
             new Cast("frenzy", 30, Frenzy::act),
             new Cast("stomp", 20, Stomp::act),

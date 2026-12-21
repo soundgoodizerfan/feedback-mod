@@ -53,7 +53,8 @@ final class Cleave {
                 double along = off.dot(d), side = off.subtract(d.scale(along)).multiply(1, 0, 1).length();
                 if (along < 0 || along > 7 || side > 1.4 || e == t)
                     continue;
-                stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE * (float) (1 - along / 9)));
+                if (stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE * (float) (1 - along / 9))))
+                    Combo.land(p, "cleave", e);
             }
             CastFx.streak(lv, start.add(0, 0.1, 0), start.add(d.scale(7)).add(0, 0.1, 0), CastFx.EMBER, 0.06f, 6);
             CastFx.slash(lv, start.add(0, 1, 0), d, CastFx.STEEL, 2f, 8);

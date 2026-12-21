@@ -100,7 +100,7 @@ final class Shove {
         float mine = BodyMass.of(p) + BodyMass.worn(p);
         double ratio = body.getMassTracker().getMass() / mine;
         boolean ok = world.distanceTo(eye) <= ShoveTuning.REACH + ShoveTuning.STRETCH
-                && (ratio <= ShoveTuning.CARRY_RATIO + Skills.modifier(p, SkillTree.Figure.CARRY_RATIO)
+                && (ratio <= ShoveTuning.CARRY_RATIO
                 ? carry(p, body, at, eye, ratio) : shove(p, body, at, mine));
         if (!ok)
             drop(p);

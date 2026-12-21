@@ -28,22 +28,13 @@ final class Punish {
     static boolean act(ServerPlayer p) {
         if (p.getMainHandItem().getItem() instanceof GunItem)
             return false;
-        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-        LivingEntity t = null;
-        double best = 16;
-        for (LivingEntity e : near(p, eye.add(look.scale(1.8)), 3)) {
-            double d = e.distanceToSqr(p);
-            if (CombatState.of(e).phase() == CombatPhase.STAGGER && d < best && e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > 0.3) {
-                best = d;
-                t = e;
-            }
-        }
+        LivingEntity t = Combo.target(p, "punish", 3.6);
         if (t == null)
             return false;
         float damage = (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE);
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), damage * 2.2f);
-        stagger(p, t, new Work(damage * 2f * 10f));
+        Combo.land(p, "punish", t);
         p.swing(InteractionHand.MAIN_HAND, true);
         CastFx.clip(p, "one_handed_stab", CastFx.MAIN, 12, 3);
         ServerLevel lv = p.serverLevel();

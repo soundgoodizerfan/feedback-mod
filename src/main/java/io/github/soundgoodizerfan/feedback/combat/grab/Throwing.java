@@ -18,7 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Throw (skill {@code throw}, spec 4.4): a body that has been pulled in and is staggered, on a grab or a
+ * Throw (skill {@code throw}, spec 4.4): a body that has been pulled in and is pinned, on a grab or a
  * grapple that reached the thrower, is released past them along the look, fast or slow by
  * thrower mass over its own ({@link BodyMass}) so a goat flies and a golem barely stumbles. No damage is
  * dealt here: the thrown body meets whatever stands there (a wall, a drop, a fence) and that hazard code
@@ -32,12 +32,12 @@ public final class Throwing {
     }
 
     /**
-     * Throws {@code target} if {@code thrower} has the skill, it is ready, and the target is staggered.
+     * Throws {@code target} if {@code thrower} has the skill, it is ready, and the target is pinned (the Combo state; a hold pins it).
      * @return whether the throw happened
      */
     public static boolean attempt(LivingEntity thrower, LivingEntity target) {
         if (!(thrower instanceof ServerPlayer p) || !Skills.unlocked(p, SkillKey.THROW) || !Rearms.ready(p, "throw")
-                || CombatState.of(target).phase() != CombatPhase.STAGGER)
+                || !io.github.soundgoodizerfan.feedback.combat.cast.Combo.ready(p, "throw", target))
             return false;
         Vec3 dir = p.getLookAngle().multiply(1, 0, 1);
         dir = dir.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, p.getYRot()) : dir.normalize();
@@ -49,6 +49,7 @@ public final class Throwing {
             io.github.soundgoodizerfan.feedback.combat.cast.Bowling.launch(p, target);
         CombatState s = CombatState.of(p);
         CombatState.set(p, new CombatState(CombatPhase.PARRY_RECOVERY, GrabTuning.THROW_RECOVERY, 0, s.iFrames()));
+        io.github.soundgoodizerfan.feedback.combat.cast.Combo.land(p, "throw", target);
         Rearms.spend(p, "throw");
         CombatCues.everyone(p, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 1.1f);
         FeelTuning.HEAVY.fire(p, target.getBoundingBox().getCenter());

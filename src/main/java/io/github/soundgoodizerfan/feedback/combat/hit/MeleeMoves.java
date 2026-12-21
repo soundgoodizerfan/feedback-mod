@@ -69,6 +69,7 @@ public final class MeleeMoves {
                     e -> e != player && e != target && e.isAlive() && !e.isSpectator() && !player.isAlliedTo(e))) {
                 near.knockback(MeleeTuning.QUAKE_KNOCK, target.getX() - near.getX(), target.getZ() - near.getZ());
                 CombatTicker.stagger(near, ParryTuning.staggerTicks(new Work(impact), ParryTuning.standInMass(near)), ParryTuning.STAGGER_SLOW);
+                io.github.soundgoodizerfan.feedback.combat.cast.Combo.land(player, SkillKey.MACE_QUAKE, near);
                 io.github.soundgoodizerfan.feedback.combat.skill.Rearms.on(player, io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm.STAGGER);
             }
         }
