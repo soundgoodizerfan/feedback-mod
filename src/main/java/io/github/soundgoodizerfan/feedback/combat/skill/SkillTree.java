@@ -10,6 +10,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import io.github.soundgoodizerfan.feedback.combat.state.FightState;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -17,8 +18,9 @@ import net.minecraft.util.StringRepresentable;
 
 /**
  * One skill tree, from {@code data/<ns>/skill_tree/*.json}: {@code {"tree": id, "nodes": [{id, cost,
- * requires, effect, branch?, exclusive?}]}}. A node's effect is either a figure modifier
- * ({@code {"figure": "parry_window", "amount": 2}}) or a move unlock ({@code {"unlock": "riposte"}}).
+ * requires, effect, branch?, exclusive?}]}}. A node's effect is a figure nudge
+ * ({@code {"figure": "parry_window", "amount": 2}}), a move unlock ({@code {"unlock": "riposte"}}) or a
+ * {@link Modifier} ({@code {"modifier": "wind_up"}}).
  * Unlocks gate the player's own combat moves only, never a machine or a recipe (plan 0.1's guard).
  * {@code branch} is display grouping (a weapon family name for the melee tree); weapons are matched by
  * baked family, never an item id.
@@ -99,17 +101,20 @@ public record SkillTree(String tree, List<Node> nodes) {
         }
     }
 
-    public record Effect(Optional<Figure> figure, float amount, Optional<String> unlock) {
+    public record Effect(Optional<Figure> figure, float amount, Optional<String> unlock, Optional<Modifier> modifier) {
         static final Codec<Effect> CODEC = RecordCodecBuilder.<Effect>create(i -> i.group(
                 Figure.CODEC.optionalFieldOf("figure").forGetter(Effect::figure),
                 Codec.FLOAT.optionalFieldOf("amount", 0f).forGetter(Effect::amount),
-                Codec.STRING.optionalFieldOf("unlock").forGetter(Effect::unlock)).apply(i, Effect::new))
-                .validate(e -> e.figure.isPresent() != e.unlock.isPresent() ? DataResult.success(e)
-                        : DataResult.error(() -> "effect needs exactly one of figure or unlock"));
+                Codec.STRING.optionalFieldOf("unlock").forGetter(Effect::unlock),
+                Modifier.CODEC.optionalFieldOf("modifier").forGetter(Effect::modifier)).apply(i, Effect::new))
+                .validate(e -> (e.figure.isPresent() ? 1 : 0) + (e.unlock.isPresent() ? 1 : 0) + (e.modifier.isPresent() ? 1 : 0) == 1
+                        ? DataResult.success(e)
+                        : DataResult.error(() -> "effect needs exactly one of figure, unlock or modifier"));
         static final StreamCodec<ByteBuf, Effect> STREAM = StreamCodec.composite(
                 ByteBufCodecs.optional(Figure.STREAM), Effect::figure,
                 ByteBufCodecs.FLOAT, Effect::amount,
                 ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8), Effect::unlock,
+                ByteBufCodecs.optional(Modifier.STREAM), Effect::modifier,
                 Effect::new);
     }
 
@@ -136,9 +141,13 @@ public record SkillTree(String tree, List<Node> nodes) {
      * stem's), so variants share the stem's clock unless they name their own.
      * {@code needsFeature}: a physical feature ({@link Features}) the thing in hand must have for this skill to work. The skill
      * is still owned and slottable without it; it just does nothing in the wrong hands. Only a node may ask this, never a tree.
+     * {@code needs}, {@code leaves}, {@code consumes}: the combo declaration (skill rework spec 3.4), the state a move needs on its target,
+     * the states it leaves and whether it ends the one it needed; read through {@code combat/cast/Combo}.
+     * {@code movesYou}: the move carries the fighter (a charge, a leap); what Ironfoot refuses.
      */
     public record Node(String id, int cost, List<String> requires, Effect effect, Optional<String> branch,
-            Optional<String> exclusive, Optional<Rearm> rearm, Optional<String> needsFeature) {
+            Optional<String> exclusive, Optional<Rearm> rearm, Optional<String> needsFeature,
+            Optional<FightState> needs, List<FightState> leaves, boolean consumes, boolean movesYou) {
         static final Codec<Node> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("id").forGetter(Node::id),
                 Codec.intRange(0, Integer.MAX_VALUE).fieldOf("cost").forGetter(Node::cost),
@@ -147,8 +156,12 @@ public record SkillTree(String tree, List<Node> nodes) {
                 Codec.STRING.optionalFieldOf("branch").forGetter(Node::branch),
                 Codec.STRING.optionalFieldOf("exclusive").forGetter(Node::exclusive),
                 Rearm.CODEC.optionalFieldOf("rearm").forGetter(Node::rearm),
-                Codec.STRING.optionalFieldOf("needs_feature").forGetter(Node::needsFeature)).apply(i, Node::new));
-        // Eight fields: past StreamCodec.composite's six, so written out.
+                Codec.STRING.optionalFieldOf("needs_feature").forGetter(Node::needsFeature),
+                FightState.CODEC.optionalFieldOf("needs").forGetter(Node::needs),
+                FightState.CODEC.listOf().optionalFieldOf("leaves", List.of()).forGetter(Node::leaves),
+                Codec.BOOL.optionalFieldOf("consumes", false).forGetter(Node::consumes),
+                Codec.BOOL.optionalFieldOf("moves_you", false).forGetter(Node::movesYou)).apply(i, Node::new));
+        // Twelve fields: past StreamCodec.composite's six, so written out.
         static final StreamCodec<ByteBuf, Node> STREAM = StreamCodec.of(Node::write, Node::read);
 
         private static void write(ByteBuf buf, Node n) {
@@ -160,6 +173,10 @@ public record SkillTree(String tree, List<Node> nodes) {
             ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).encode(buf, n.exclusive);
             ByteBufCodecs.optional(Rearm.STREAM).encode(buf, n.rearm);
             ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).encode(buf, n.needsFeature);
+            ByteBufCodecs.optional(FightState.STREAM).encode(buf, n.needs);
+            FightState.STREAM.apply(ByteBufCodecs.list()).encode(buf, n.leaves);
+            ByteBufCodecs.BOOL.encode(buf, n.consumes);
+            ByteBufCodecs.BOOL.encode(buf, n.movesYou);
         }
 
         private static Node read(ByteBuf buf) {
@@ -168,7 +185,10 @@ public record SkillTree(String tree, List<Node> nodes) {
                     ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).decode(buf),
                     ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).decode(buf),
                     ByteBufCodecs.optional(Rearm.STREAM).decode(buf),
-                    ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).decode(buf));
+                    ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).decode(buf),
+                    ByteBufCodecs.optional(FightState.STREAM).decode(buf),
+                    FightState.STREAM.apply(ByteBufCodecs.list()).decode(buf),
+                    ByteBufCodecs.BOOL.decode(buf), ByteBufCodecs.BOOL.decode(buf));
         }
     }
 
