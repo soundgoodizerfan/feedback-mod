@@ -23,7 +23,9 @@ public final class Belly implements ModularTrait {
         Vec3 eye = attacker.getEyePosition();
         AABB box = event.getEntity().getBoundingBox();
         Vec3 near = new Vec3(Mth.clamp(eye.x, box.minX, box.maxX), Mth.clamp(eye.y, box.minY, box.maxY), Mth.clamp(eye.z, box.minZ, box.maxZ));
-        double reach = attacker.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE);
+        var range = net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE;
+        // Mobs wielding the blade have no reach attribute: use the player default.
+        double reach = attacker.getAttributes().hasAttribute(range) ? attacker.getAttributeValue(range) : range.value().getDefaultValue();
         if (Math.abs(near.distanceTo(eye) - reach * params.get("at", 0.7f)) > params.get("width", 0.35f))
             return;
         event.setAmount(event.getAmount() * params.get("mult", 1.35f));
