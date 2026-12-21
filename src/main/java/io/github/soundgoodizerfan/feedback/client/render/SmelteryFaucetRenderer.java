@@ -28,7 +28,7 @@ import org.joml.Matrix4f;
 
 /**
  * The faucet's pour: a thin stream (3 px) from the spout down to the receiver's surface, the fluid's flowing sprite, tinted by heat and full
- * bright, with a few client-side sparks where it lands. Drawn only while the entity's synced {@code pouring} fluid is set.
+ * bright, with a few client-side lava sparks where it lands. Drawn only while the entity's synced {@code pouring} fluid is set.
  */
 public class SmelteryFaucetRenderer implements BlockEntityRenderer<SmelteryFaucetBlockEntity> {
 
@@ -84,15 +84,13 @@ public class SmelteryFaucetRenderer implements BlockEntityRenderer<SmelteryFauce
         face(c, m, cx - HALF, cz + HALF, cx - HALF, cz - HALF, bottom, SPOUT_Y, r, g, b, u0, u1, v0, v1, lit, -1f, 0f);
         face(c, m, cx + HALF, cz - HALF, cx + HALF, cz + HALF, bottom, SPOUT_Y, r, g, b, u0, u1, v0, v1, lit, 1f, 0f);
 
-        // Splash sparks: a couple every third tick, on the client only.
+        // Splash sparks: one every fifth tick, on the client only. Lava sparks fall back; flames would drift up blocks above the pour.
         long now = level.getGameTime();
         Long last = LAST_SPARK.get(faucet);
-        if (now % 3 == 0 && (last == null || last != now)) {
+        if (now % 5 == 0 && (last == null || last != now)) {
             LAST_SPARK.put(faucet, now);
             var at = faucet.getBlockPos();
-            for (int i = 0; i < 2; i++)
-                level.addParticle(ParticleTypes.FLAME, at.getX() + cx, at.getY() + bottom + 0.02, at.getZ() + cz,
-                        (level.random.nextFloat() - 0.5f) * 0.06, 0.04 + level.random.nextFloat() * 0.04, (level.random.nextFloat() - 0.5f) * 0.06);
+            level.addParticle(ParticleTypes.LAVA, at.getX() + cx, at.getY() + bottom + 0.02, at.getZ() + cz, 0, 0, 0);
         }
     }
 

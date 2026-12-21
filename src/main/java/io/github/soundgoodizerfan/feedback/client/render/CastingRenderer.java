@@ -40,8 +40,8 @@ public final class CastingRenderer {
     private static final float BASIN_FLOOR = 4 * PX, CELL_HALF = 2.5f * PX, MOLD_DEPTH = 1.5f * PX, POOL_MAX_Y = 12 * PX;
     /** Table: the recess floor, its depth to the top surface (y 16) and its half width (12x12 centred). */
     private static final float TABLE_FLOOR = 15 * PX, TABLE_DEPTH = 1 * PX, RECESS_HALF = 6 * PX;
-    /** Width of a mold or casting laid in the table recess: three quarters of it, so the sprite sits inside the rim. */
-    private static final float TABLE_ITEM = 1.5f * RECESS_HALF;
+    /** Width of a mold or casting laid in the table recess: the recess itself. */
+    private static final float TABLE_ITEM = 2 * RECESS_HALF;
     private static final float LIFT = 0.004f;
 
     private CastingRenderer() {
@@ -185,13 +185,13 @@ public final class CastingRenderer {
 
     // --- drawing ------------------------------------------------------------------------------
 
-    /** An item laid flat, {@code width} blocks across, its centre at (cx, y, cz). FIXED draws a sprite at half size, hence the doubling. */
+    /** An item laid flat, {@code width} blocks across, its centre at (cx, y, cz). FIXED draws a flat item one block across. */
     private static void flatItem(ItemStack stack, float cx, float y, float cz, float width, PoseStack pose, MultiBufferSource buffers, int light,
                                  net.minecraft.world.level.Level level) {
         pose.pushPose();
         pose.translate(cx, y, cz);
         pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90f));
-        pose.scale(2f * width, 2f * width, 2f * width);
+        pose.scale(width, width, width);
         Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
                 pose, buffers, level, 0);
         pose.popPose();
