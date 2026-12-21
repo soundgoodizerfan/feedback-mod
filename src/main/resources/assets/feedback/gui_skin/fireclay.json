@@ -1,0 +1,69 @@
+{
+  "colours": {
+    "ink": "#F4E8D4",
+    "dim": "#C8B092",
+    "accent": "#FFB050",
+    "warn": "#FF5A3A",
+    "well": "#1C140E",
+    "trim": "#5C5650",
+    "plate": "#3A302A"
+  },
+  "panel": {
+    "sprite": "feedback:skin/fireclay/tile",
+    "wash": "#50140A04",
+    "frame": "feedback:skin/fireclay/frame",
+    "shadow": true
+  },
+  "slot": "feedback:skin/fireclay/slot",
+  "inset": "feedback:skin/fireclay/inset",
+  "plaque": "feedback:skin/fireclay/plaque",
+  "button": {
+    "normal": "feedback:skin/fireclay/button",
+    "hover": "feedback:skin/fireclay/button_hover",
+    "down": "feedback:skin/fireclay/button_down",
+    "off": "feedback:skin/fireclay/button_off",
+    "primary": "feedback:skin/fireclay/button_primary",
+    "primary_hover": "feedback:skin/fireclay/button_primary"
+  },
+  "sounds": {
+    "click": "minecraft:block.mud_bricks.hit",
+    "open": null,
+    "close": null,
+    "cues": {
+      "seat": "minecraft:block.mud_bricks.place",
+      "reject": "minecraft:block.mud_bricks.hit"
+    }
+  },
+  "reveal": "none",
+  "decor": [
+    {
+      "sprite": "feedback:skin/fireclay/embers",
+      "anchor": "bottom",
+      "x": 0,
+      "y": -6,
+      "w": 176,
+      "h": 22,
+      "heat": true,
+      "cold": 0.0
+    }
+  ],
+  "glow": [
+    {
+      "colour": "#FF6A1A",
+      "height": 28,
+      "base": 24,
+      "hot": 140,
+      "lip": 0
+    }
+  ],
+  "feel": {
+    "weight": 0.8,
+    "slop": 0.3,
+    "idle": {
+      "colour": "#FF7A2A",
+      "rate": 0.14,
+      "pixels": 1
+    }
+  },
+  "tabs": {"inset": 3, "normal": "feedback:skin/fireclay/tab", "selected": "feedback:skin/fireclay/tab_selected", "joint_left": {"sprite": "feedback:skin/fireclay/tab_joint_left", "x": -5, "y": -5, "w": 8, "h": 11}, "joint_right": {"sprite": "feedback:skin/fireclay/tab_joint_right", "x": -3, "y": -5, "w": 8, "h": 11}}
+}

@@ -30,12 +30,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
- * The Casting Basin: molds in a column, the first at the top filling first, and a gauge for the
- * open pool beside them, one tick to the ingot. Stone ({@link GuiSkin#STONE}).
+ * The Casting Basin: the open pool on the left, where the melt arrives, one tick to the ingot; the molds in a column to its right, the
+ * first at the top filling first, each with its molten/setting/set word and cool-down bar beside it. Fireclay ({@link GuiSkin#FIRECLAY}).
  */
 public class CastingBasinScreen extends SkinnedScreen<CastingBasinMenu> {
 
-    private static final int GAUGE_X = 116, GAUGE_Y = 18, GAUGE_W = 10, GAUGE_H = 86;
+    private static final int GAUGE_X = 12, GAUGE_Y = CastingBasinMenu.SLOT_Y, GAUGE_W = 22,
+            GAUGE_H = CastingBasinBlockEntity.SLOTS * CastingBasinMenu.SLOT_STEP - 2;
 
     private final Gauge pool = Gauge.of(() -> menu.poolMb() / (float) MachineTuning.BASIN_POOL_MB).liquid(menu::poolFluid).ticks(9).vertical();
 
@@ -129,14 +130,15 @@ public class CastingBasinScreen extends SkinnedScreen<CastingBasinMenu> {
     }
 
     public CastingBasinScreen(CastingBasinMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, GuiSkin.STONE);
+        super(menu, inventory, title, GuiSkin.FIRECLAY);
         imageWidth = 176;
-        imageHeight = 198;
+        imageHeight = CastingBasinMenu.INVENTORY_Y + 82;
         inventoryLabelY = CastingBasinMenu.INVENTORY_Y - 11;
     }
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
+        skin.heat(menu.poolTu());
         skin.panel(g, leftPos, topPos, imageWidth, imageHeight);
         for (int i = 0; i < CastingBasinBlockEntity.SLOTS; i++)
         {
@@ -160,19 +162,18 @@ public class CastingBasinScreen extends SkinnedScreen<CastingBasinMenu> {
                         (int) ((1f - age) * 0xC0) << 24 | 0xFFF0C0);
         }
         for (int i = 0; i < CastingBasinBlockEntity.SLOTS; i++)
-            word(g, coolOf(i), 76, CastingBasinMenu.SLOT_Y + i * CastingBasinMenu.SLOT_STEP + 3, true);
-        word(g, poolCool(), GAUGE_X + GAUGE_W + 3, GAUGE_Y, false);
-        g.drawString(font, Component.translatable("gui.feedback.casting_basin.molds"), 8, CastingBasinMenu.SLOT_Y + 4, skin.dim(), false);
-        g.drawString(font, Component.translatable("gui.feedback.casting_basin.pool"), GAUGE_X - 4, GAUGE_Y - 9, skin.dim(), false);
+            word(g, coolOf(i), CastingBasinMenu.SLOT_X + 22, CastingBasinMenu.SLOT_Y + i * CastingBasinMenu.SLOT_STEP + 1, 48);
+        word(g, poolCool(), GAUGE_X + GAUGE_W + 4, GAUGE_Y, 32);
+        g.drawString(font, Component.translatable("gui.feedback.casting_basin.molds"), CastingBasinMenu.SLOT_X - 1, GAUGE_Y - 9, skin.dim(), false);
+        g.drawString(font, Component.translatable("gui.feedback.casting_basin.pool"), GAUGE_X, GAUGE_Y - 9, skin.dim(), false);
     }
 
-    /** The word for a cool-down at ({@code x}, {@code y}), right-aligned to {@code x} when {@code toLeft}, with the draining bar under it. */
-    private void word(GuiGraphics g, Cool cool, int x, int y, boolean toLeft) {
+    /** The word for a cool-down at ({@code x}, {@code y}), with the draining bar {@code w} wide under it. */
+    private void word(GuiGraphics g, Cool cool, int x, int y, int w) {
         if (cool == null)
             return;
         Component word = cool.phase().word();
-        int w = 32, left = toLeft ? x - w : x;
-        g.drawString(font, word, toLeft ? x - font.width(word) : x, y, cool.phase() == CastState.Phase.SET ? skin.dim() : skin.ink(), false);
-        skin.bar(g, left, y + 10, w, 3, cool.left(), CastState.SETTING_AT);
+        g.drawString(font, word, x, y, cool.phase() == CastState.Phase.SET ? skin.dim() : skin.ink(), false);
+        skin.bar(g, x, y + 10, w, 3, cool.left(), CastState.SETTING_AT);
     }
 }

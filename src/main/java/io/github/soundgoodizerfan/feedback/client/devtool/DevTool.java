@@ -162,7 +162,8 @@ public final class DevTool {
             String[] wh = CONFIG.getOrDefault("size", "1920x1080").split("x");
             org.lwjgl.glfw.GLFW.glfwSetWindowSize(mc.getWindow().getWindow(), Integer.parseInt(wh[0]), Integer.parseInt(wh[1]));
         }
-        if (mc.screen instanceof PauseScreen)
+        // Pause, and any screen a mod opens on joining (MCA's Destiny picker), would keep the world from ever being ready.
+        if (mc.screen instanceof PauseScreen || mc.screen != null && mc.player != null)
             mc.setScreen(null);
         if (mc.player != null && mc.level != null && mc.screen == null && ticks - mark > 60) {
             var server = mc.getSingleplayerServer();

@@ -31,7 +31,7 @@ The [Coke Oven](Coke_Oven.md) is a closed box built the same way, for charcoal a
 
 ## Using it
 
-- **Right-click the controller with an empty hand** to open its screen, laid out like the [Crucible](Crucible.md#using-it): charge slots, a heat gauge and a tank gauge. The tank gauge shows a [layered melt](Casting.md#layered-melts) the same way.
+- **Right-click the controller with an empty hand** to open its screen, laid out like the [Crucible](Crucible.md#using-it): charge slots on the left, the Heat gauge and Melt tank on the right and a status line over the slots. The screen is drawn in the smeltery's own brick inside an iron band, and embers and firelight rise from the bottom as it heats. Hover the tank for amounts. The tank shows a [layered melt](Casting.md#layered-melts) the same way.
 - **Drop items into the open top** and they fall into free charge slots one at a time, then melt as they heat. Anything living that stands in the pit while it is hot and holds melt is burned.
 - Every interior cell holds **1296 mB** of melt (a block of metal), and every floor cell gives one charge slot.
 - The screen shows three rows of nine slots. With more slots than that, scroll the rows with the mouse wheel. Shift-clicking a stack fills free slots out of sight too.
@@ -66,13 +66,13 @@ Run hotter than that and the block wears and smokes. The weakest wall block glow
 
 ## Drain
 
-A **Smeltery Drain** is set into the wall like any wall block and offers the melt at its outer face. It counts as wall and does not limit the smeltery's temperature.
+A **Smeltery Drain** is set into the wall like any wall block and offers the melt at its outer face, where each side face has a bronze-lipped outlet for a faucet to seat on. It counts as wall and does not limit the smeltery's temperature.
 
 From a [layered melt](Casting.md#layered-melts), a drain gives its faucet the layer standing level with the middle of the drain block. A drain above the surface gives the top layer. Set drains at different heights to tap different layers. An Unnamed mix at the drain's height pours nothing.
 
 ## Faucet
 
-Set a Smeltery Faucet against the outer face of a drain; placing it on that face points its spout outward. It reads the melt through the drain behind it. The faucet is an open stone trough sticking out from the drain, with a bronze gate in the channel. A click or a redstone signal opens it, lifting the gate; a second click shuts it. An open faucet pours **144 mB a second** (an ingot's worth) into the block directly below it: a [Casting Basin](Casting.md#casting-basin), a [Casting Table](Casting_Table.md) or any block that takes fluid. The pour shows as a stream of melt from the spout down to whatever is below: the melt surface of a basin or table, or else the top of the block. A few sparks fly where it lands, with a sound.
+Set a Smeltery Faucet against the outer face of a drain; placing it on that face points its spout outward. It reads the melt through the drain behind it. The faucet is an open stone trough sticking out from the drain, with a bronze gate in the channel. A click or a redstone signal opens it, lifting the gate; a second click shuts it. An open faucet pours **144 mB a second** (an ingot's worth) into the block directly below it: a [Casting Basin](Casting.md#casting-basin), a [Casting Table](Casting_Table.md) or any block that takes fluid. The pour shows as a thin stream of melt running down from the spout to whatever is below: the melt surface of a basin or table, or else the top of the block. A small splash of metal and a few sparks fly where it lands, with a sound.
 
 ## See also
 

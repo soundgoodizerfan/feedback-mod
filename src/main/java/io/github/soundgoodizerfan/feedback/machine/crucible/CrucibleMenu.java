@@ -30,18 +30,21 @@ import net.minecraft.world.item.ItemStack;
  * the crucible puts a product in a free slot, so there is no separate output side to draw. What leaves a slot is stamped at the
  * vessel's heat ({@link CrucibleBlockEntity#takeFrom}); the melt is read from the tank, never taken from here (a mold does that).
  *
- * <p>A vessel with more than {@link #VISIBLE} charge slots (a big smeltery) shows three rows of them at a time. The menu's slots are a
+ * <p>A vessel with more than {@link #VISIBLE} charge slots (a big smeltery) shows {@link #VISIBLE_ROWS} rows of them at a time. The menu's slots are a
  * window onto the vessel: the row the window starts at is chosen by a button click ({@link #clickMenuButton}, the id is the row).
  */
 public class CrucibleMenu extends AbstractContainerMenu {
 
-    public static final int SLOTS_X = 26, SLOTS_Y = 36, SLOT_PX = 18;
-    public static final int HEAT_X = 80, TANK_X = 102, GAUGE_Y = 18, GAUGE_W = 10, TANK_W = 18, GAUGE_H = 54;
-    public static final int INV_Y = GAUGE_Y + GAUGE_H + 18;
-    /** More slots than this sit in a nine-wide grid above the gauges, as a smeltery's do; fewer keep the three-wide block beside them. */
-    private static final int GRID_FROM = 9;
+    /**
+     * Charge slots fill the left, {@link #COLS} wide; the heat gauge and tank stand against the right edge, as tall as the slot block
+     * (never under three rows); a label row above holds the status at the left and the gauge names at the right. A scrollbar, when the
+     * vessel has more rows than are shown, sits between the slots and the heat gauge.
+     */
+    public static final int COLS = 6, SLOTS_X = 8, SLOT_PX = 18, LABEL_Y = 18, LABEL_H = 10;
+    public static final int GAUGE_Y = LABEL_Y + LABEL_H, GAUGE_W = 10, TANK_W = 26, TANK_X = 168 - TANK_W, HEAT_X = TANK_X - 4 - GAUGE_W;
+    public static final int SCROLL_X = SLOTS_X + COLS * SLOT_PX + 2;
     /** Charge slots on screen at once; more than this scroll. */
-    public static final int VISIBLE_ROWS = 3, VISIBLE = VISIBLE_ROWS * 9;
+    public static final int VISIBLE_ROWS = 5, VISIBLE = VISIBLE_ROWS * COLS;
 
     /** Layers of a settled melt shown, bottom first; any above the last are not drawn. */
     public static final int MAX_LAYERS = 4;
@@ -121,7 +124,7 @@ public class CrucibleMenu extends AbstractContainerMenu {
         return new ContainerData() {
             @Override
             public int get(int index) {
-                int slot = row.get() * 9 + index;
+                int slot = row.get() * COLS + index;
                 return slot < crucible.getContents().size() ? read.applyAsInt(slot) : 0;
             }
 
@@ -168,12 +171,12 @@ public class CrucibleMenu extends AbstractContainerMenu {
 
     /** Whether the shown slot {@code index} stands for a slot of the vessel (the last row may be part full). */
     public boolean exists(int index) {
-        return row.get() * 9 + index < total;
+        return row.get() * COLS + index < total;
     }
 
     /** Rows of charge slots the vessel has, and the first one shown. */
     public int rows() {
-        return (total + 8) / 9;
+        return (total + COLS - 1) / COLS;
     }
 
     public int row() {
@@ -204,26 +207,28 @@ public class CrucibleMenu extends AbstractContainerMenu {
         LiveHeat.show(slots, slotHeat, level);
     }
 
-    /** Slots sit in one row when there are few, in rows of three when there are many. */
+    /** Slots fill rows of {@link #COLS} from the left, the block centred on the gauges' height when it is shorter. */
     public static int slotX(int slot, int size) {
-        if (size > GRID_FROM)
-            return 8 + (slot % 9) * SLOT_PX;
-        return SLOTS_X + (size > 3 ? slot % 3 : slot) * SLOT_PX;
+        return SLOTS_X + (slot % COLS) * SLOT_PX;
     }
 
     public static int slotY(int slot, int size) {
-        if (size > GRID_FROM)
-            return GAUGE_Y + (slot / 9) * SLOT_PX;
-        return size > 3 ? SLOTS_Y - SLOT_PX / 2 + (slot / 3) * SLOT_PX : SLOTS_Y;
+        int rows = (size + COLS - 1) / COLS;
+        return GAUGE_Y + (gaugeH(size) - rows * SLOT_PX) / 2 + (slot / COLS) * SLOT_PX;
     }
 
-    /** Where the gauges start: below the grid when the slots are laid out in one. */
+    /** Where the gauges start. */
     public static int gaugeY(int size) {
-        return size > GRID_FROM ? GAUGE_Y + ((size + 8) / 9) * SLOT_PX + 6 : GAUGE_Y;
+        return GAUGE_Y;
+    }
+
+    /** The gauges' height: the slot block's, never under three rows. */
+    public static int gaugeH(int size) {
+        return Math.max(3, (size + COLS - 1) / COLS) * SLOT_PX;
     }
 
     public static int invY(int size) {
-        return gaugeY(size) + GAUGE_H + 18;
+        return GAUGE_Y + gaugeH(size) + 18;
     }
 
     /** Charge slots shown. */
@@ -293,7 +298,7 @@ public class CrucibleMenu extends AbstractContainerMenu {
     /** A window onto the crucible's contents; every change goes through the block entity so it syncs and stamps heat. */
     private record View(ChargeVessel crucible, DataSlot row, int shown) implements Container {
         int slot(int index) {
-            return row.get() * 9 + index;
+            return row.get() * COLS + index;
         }
 
         private boolean exists(int index) {

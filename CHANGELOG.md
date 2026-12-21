@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-20
 
+- Smeltery Controller and Casting Basin screens are drawn in fireclay brick, with embers rising as the smeltery heats. The Crucible, Smeltery and Arc Hearth screens run charge slots, Heat gauge, Melt tank and a status column (*Melting*, *Waiting for heat*, *Holding melt*). The Faucet's stream runs thinner with a splash where it lands, and the Smeltery Drain has bronze-lipped outlets (see Smeltery, Crucible, Casting and Alloys).
 - Molds are named for their shape (*Ingot Mold (clay)*), whatever material was pressed into them; a metal mold is named and tinted by its own metal (see Casting and Alloys).
 - Casting is drawn in the world: the Casting Table is a bench on legs showing its mold, melt and cast piece; the Casting Basin shows up to four molds or an open pool; the Smeltery draws every melt layer and shows them through glass; the Smeltery Faucet pours a visible stream (see Casting Table, Casting and Alloys, Smeltery).
 - Basin screen shows molten, setting or set with a cooling bar; melt amounts read as blocks, ingots and nuggets in the Crucible, Smeltery and Jade; carrying an item over a charge slot says whether it will melt (see Casting and Alloys, Crucible, Smeltery).

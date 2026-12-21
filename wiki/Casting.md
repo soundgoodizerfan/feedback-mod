@@ -80,7 +80,7 @@ With molds set, the melt fills them in order, first slot to last: each mold take
 
 In the basin's screen a hot ingot glows in its mold, sparks lift off glowing stock and steam rises off warm ingots. A ring runs across a bar, and a clink sounds when an ingot sets.
 
-Beside each mold and the pool, the screen shows a word (**molten**, **setting** or **set**) and a thin bar that drains as the melt cools toward its set point. The temperature figure shows only while you carry a [Thermometer](Instruments.md#thermometer). Hovering the pool gauge gives the amount as blocks, ingots and nuggets.
+The basin's screen has the same fireclay brick look as the [Smeltery](Smeltery.md#using-it) screen. The **Pool** gauge, where poured metal arrives, is on the left and the four molds are in a column to its right. Beside each mold and the pool, the screen shows a word (**molten**, **setting** or **set**) and a thin bar that drains as the melt cools toward its set point. The temperature figure shows only while you carry a [Thermometer](Instruments.md#thermometer). Hovering the pool gauge gives the amount as blocks, ingots and nuggets.
 
 In the world the basin has [Smeltery Brick](Smeltery.md) walls, sooted inside. Up to four molds are drawn lying 2x2 on its floor, each with its melt at fill height, glowing by heat and dulling as it cools, then the cast piece. [Jade](Mod_Jade.md) names what each mold and the pool hold and whether it is molten, setting or set.
 

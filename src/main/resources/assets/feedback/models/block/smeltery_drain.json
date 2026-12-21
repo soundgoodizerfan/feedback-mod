@@ -1,6 +1,12 @@
 {
-  "parent": "block/cube_all",
+  "parent": "block/cube",
   "textures": {
-    "all": "feedback:block/smeltery_bricks"
+    "particle": "feedback:block/smeltery_bricks",
+    "north": "feedback:block/smeltery_drain_side",
+    "south": "feedback:block/smeltery_drain_side",
+    "east": "feedback:block/smeltery_drain_side",
+    "west": "feedback:block/smeltery_drain_side",
+    "up": "feedback:block/smeltery_bricks",
+    "down": "feedback:block/smeltery_bricks"
   }
 }

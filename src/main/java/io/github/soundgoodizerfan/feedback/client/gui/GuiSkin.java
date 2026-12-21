@@ -547,6 +547,8 @@ public abstract class GuiSkin {
 
     /** The Kiln's fired clay, a data skin: everything it is lives in {@code gui_skin/kiln.json} and its sprites. */
     public static final GuiSkin KILN = new SpriteSkin("kiln");
+    /** The smeltery's buff fireclay brick in a riveted iron band, sooted above and fire-lit below, a data skin (Smeltery, Casting Basin). */
+    public static final GuiSkin FIRECLAY = new SpriteSkin("fireclay");
     /** The Annealing Furnace's dull cast iron, a data skin. */
     public static final GuiSkin ANNEALING_FURNACE = new SpriteSkin("annealing_furnace");
     /** The Improved Furnace's stone with brass fittings and its thermowell, a data skin. */

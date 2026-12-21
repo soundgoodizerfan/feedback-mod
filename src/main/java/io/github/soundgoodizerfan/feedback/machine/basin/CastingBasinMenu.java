@@ -18,8 +18,9 @@ import net.minecraft.world.item.ItemStack;
 /** The basin's four mold slots, a column from the first to be filled at the top, and the player's inventory. */
 public class CastingBasinMenu extends AbstractContainerMenu {
 
-    public static final int SLOT_X = 80, SLOT_Y = 18, SLOT_STEP = 22;
-    public static final int INVENTORY_X = 8, INVENTORY_Y = 116;
+    /** The molds in a column right of the pool, first at the top; a label row above both. */
+    public static final int SLOT_X = 80, SLOT_Y = 28, SLOT_STEP = 20;
+    public static final int INVENTORY_X = 8, INVENTORY_Y = 122;
 
     private final Container container;
     private final ContainerData data;

@@ -23,6 +23,7 @@ import io.github.soundgoodizerfan.feedback.process.MeltUnits;
 import io.github.soundgoodizerfan.feedback.client.gui.Specks;
 
 import io.github.soundgoodizerfan.feedback.machine.vessel.ProcessState;
+import io.github.soundgoodizerfan.feedback.registry.FMenus;
 
 import java.util.ArrayList;
 
@@ -44,7 +45,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
 
     public CrucibleScreen(CrucibleMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, GuiSkin.STONE);
+        // The smeltery is fireclay brick; the crucible and arc hearth keep the stone hearth.
+        super(menu, inventory, title, menu.getType() == FMenus.SMELTERY.get() ? GuiSkin.FIRECLAY : GuiSkin.STONE);
         titleLabelX = 12;
         titleLabelY = 6;
         imageWidth = 176;
@@ -54,19 +56,25 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
 
     /** Sparks off glowing stock and bubbles in a hot melt, panel-relative. */
     private final Specks specks = new Specks(40);
+    /** What the vessel is doing, said in the status column: the busiest charge's state, worked out once a tick. */
+    private ProcessState status = ProcessState.IDLE;
 
     @Override
     protected void containerTick() {
         super.containerTick();
         specks.tick(0f);
+        status = ProcessState.IDLE;
+        for (int slot = 0; slot < menu.size() && status != ProcessState.MELTING; slot++)
+            if (menu.exists(slot) && menu.slotState(slot) != ProcessState.IDLE)
+                status = menu.slotState(slot);
         int tu = menu.temperatureTu();
         for (int slot = 0; slot < menu.size(); slot++)
             if (FormTint.glowing(menu.getSlot(slot).getItem()))
                 HeatGlow.embers(specks, CrucibleMenu.slotX(slot, menu.size()), CrucibleMenu.slotY(slot, menu.size()),
                         menu.getSlot(slot).getItem());
         if (menu.tankMb() > 0 && tu >= 480) {
-            int h = Math.round(CrucibleMenu.GAUGE_H * (float) (menu.tankMb() / (double) menu.tankCapacity()));
-            HeatGlow.bubble(specks, CrucibleMenu.TANK_X, CrucibleMenu.gaugeY(menu.size()) + CrucibleMenu.GAUGE_H - h, CrucibleMenu.TANK_W, h,
+            int h = Math.round(CrucibleMenu.gaugeH(menu.size()) * (float) (menu.tankMb() / (double) menu.tankCapacity()));
+            HeatGlow.bubble(specks, CrucibleMenu.TANK_X, CrucibleMenu.gaugeY(menu.size()) + CrucibleMenu.gaugeH(menu.size()) - h, CrucibleMenu.TANK_W, h,
                     IClientFluidTypeExtensions.of(menu.tankFluid()).getTintColor() & 0xFFFFFF);
         }
     }
@@ -74,13 +82,26 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         super.renderLabels(graphics, mouseX, mouseY);
+        int labelY = CrucibleMenu.gaugeY(menu.size()) - CrucibleMenu.LABEL_H + 1;
+        Component heat = Component.translatable("gui.feedback.crucible.heat"), melt = Component.translatable("gui.feedback.crucible.melt");
+        // Heat ends at its narrow gauge's right edge, so it clears Melt centred over the tank.
+        graphics.drawString(font, heat, CrucibleMenu.HEAT_X + CrucibleMenu.GAUGE_W - font.width(heat), labelY, skin.dim(), false);
+        graphics.drawString(font, melt, CrucibleMenu.TANK_X + CrucibleMenu.TANK_W / 2 - font.width(melt) / 2, labelY, skin.dim(), false);
+        // The status, in the label row over the slots: what the charge is doing, or why it is not; nothing when the vessel is empty.
+        Component said = status == ProcessState.IDLE ? (menu.tankMb() > 0 ? Component.translatable("gui.feedback.crucible.holding") : null) : status.label();
+        if (said != null) {
+            int colour = status == ProcessState.MELTING ? skin.accent()
+                    : status == ProcessState.IDLE ? skin.ink() : skin.warn();
+            var line = font.split(said, CrucibleMenu.HEAT_X - CrucibleMenu.SLOTS_X - 8).getFirst();
+            graphics.drawString(font, line, CrucibleMenu.SLOTS_X, labelY, colour, false);
+        }
         specks.draw(graphics, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         int top = topPos + CrucibleMenu.GAUGE_Y;
-        if (settled() && menu.scrolls() && mouseX >= leftPos && mouseX < leftPos + imageWidth && mouseY >= top
+        if (settled() && menu.scrolls() && mouseX >= leftPos && mouseX < leftPos + CrucibleMenu.HEAT_X && mouseY >= top
                 && mouseY < top + CrucibleMenu.VISIBLE_ROWS * CrucibleMenu.SLOT_PX) {
             int row = Mth.clamp(menu.row() - (int) Math.signum(scrollY), 0, menu.rows() - CrucibleMenu.VISIBLE_ROWS);
             if (row != menu.row())
@@ -113,7 +134,7 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
      * {@link #MIN_LAYER_PX}; the rest shrink to pay for it.
      */
     private int[] layerPx() {
-        int total = CrucibleMenu.GAUGE_H - 2, n = 0, pinned = 0;
+        int total = CrucibleMenu.gaugeH(menu.size()) - 2, n = 0, pinned = 0;
         float free = 0;
         float[] nominal = new float[CrucibleMenu.MAX_LAYERS];
         for (int layer = 0; layer < CrucibleMenu.MAX_LAYERS && menu.layerMb(layer) > 0; layer++, n++) {
@@ -135,11 +156,12 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         menu.showHeat(minecraft.level);
         skin.panel(graphics, leftPos, topPos, imageWidth, imageHeight);
         float tu = menu.temperatureTu();
+        skin.heat(tu);
         // The chamber's own light, drawn first so it bleeds past the gauges' edge.
         BenchFire.halo(graphics, leftPos + CrucibleMenu.HEAT_X - 2, topPos + CrucibleMenu.gaugeY(menu.size()) - 2,
-                CrucibleMenu.TANK_X + CrucibleMenu.TANK_W - CrucibleMenu.HEAT_X + 4, CrucibleMenu.GAUGE_H + 4, tu * HeatGlow.pulse());
+                CrucibleMenu.TANK_X + CrucibleMenu.TANK_W - CrucibleMenu.HEAT_X + 4, CrucibleMenu.gaugeH(menu.size()) + 4, tu * HeatGlow.pulse());
         if (menu.scrolls())
-            scrollbar(graphics, leftPos + 171, topPos + CrucibleMenu.GAUGE_Y, CrucibleMenu.VISIBLE_ROWS * CrucibleMenu.SLOT_PX - 2,
+            scrollbar(graphics, leftPos + CrucibleMenu.SCROLL_X, topPos + CrucibleMenu.GAUGE_Y, CrucibleMenu.VISIBLE_ROWS * CrucibleMenu.SLOT_PX - 2,
                     menu.rows(), CrucibleMenu.VISIBLE_ROWS, menu.row());
         for (int slot = 0; slot < menu.size(); slot++) {
             if (!menu.exists(slot))
@@ -153,15 +175,15 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         int band = band();
         Gauge.of(() -> (band + 1f) / ThermalVesselScreen.BAND_COLORS.length).lead(() -> ThermalVesselScreen.BAND_COLORS[band])
                 .ticks(ThermalVesselScreen.BAND_COLORS.length).vertical()
-                .render(graphics, skin, leftPos + CrucibleMenu.HEAT_X, topPos + CrucibleMenu.gaugeY(menu.size()), CrucibleMenu.GAUGE_W, CrucibleMenu.GAUGE_H);
+                .render(graphics, skin, leftPos + CrucibleMenu.HEAT_X, topPos + CrucibleMenu.gaugeY(menu.size()), CrucibleMenu.GAUGE_W, CrucibleMenu.gaugeH(menu.size()));
 
         var fluid = menu.tankFluid();
         // The melt shines toward the glow colour as hot as the chamber is, flickering with the fire.
         int colour = GlowColours.heated(IClientFluidTypeExtensions.of(fluid).getTintColor() & 0xFFFFFF, tu * HeatGlow.pulse()) | 0xFF000000;
         Gauge.of(() -> menu.tankMb() / (double) menu.tankCapacity()).liquid(menu::tankFluid).lead(() -> colour).vertical()
-                .render(graphics, skin, leftPos + CrucibleMenu.TANK_X, topPos + CrucibleMenu.gaugeY(menu.size()), CrucibleMenu.TANK_W, CrucibleMenu.GAUGE_H);
+                .render(graphics, skin, leftPos + CrucibleMenu.TANK_X, topPos + CrucibleMenu.gaugeY(menu.size()), CrucibleMenu.TANK_W, CrucibleMenu.gaugeH(menu.size()));
         // A melt in layers: each drawn in its own colour, bottom first, over the gauge.
-        int floor = topPos + CrucibleMenu.gaugeY(menu.size()) + CrucibleMenu.GAUGE_H - 1, under = 0;
+        int floor = topPos + CrucibleMenu.gaugeY(menu.size()) + CrucibleMenu.gaugeH(menu.size()) - 1, under = 0;
         int[] px = layerPx();
         for (int layer = 0; layer < CrucibleMenu.MAX_LAYERS && px[layer] > 0; layer++) {
             int from = under;
@@ -186,7 +208,7 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         }
         if (hoveredSlot != null && hoveredSlot.hasItem())
             return;
-        int top = topPos + CrucibleMenu.gaugeY(menu.size()), bottom = top + CrucibleMenu.GAUGE_H;
+        int top = topPos + CrucibleMenu.gaugeY(menu.size()), bottom = top + CrucibleMenu.gaugeH(menu.size());
         if (mouseY < top || mouseY >= bottom)
             return;
         if (mouseX >= leftPos + CrucibleMenu.HEAT_X && mouseX < leftPos + CrucibleMenu.HEAT_X + CrucibleMenu.GAUGE_W)
