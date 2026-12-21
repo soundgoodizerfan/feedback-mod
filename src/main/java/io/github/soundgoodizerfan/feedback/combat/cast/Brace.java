@@ -55,7 +55,7 @@ public final class Brace {
     }
 
     /** Braced is crouching with the skill: the player's own stance, so there is no window or key. */
-    private static boolean braced(ServerPlayer p) {
+    public static boolean braced(net.minecraft.world.entity.player.Player p) {
         return p.isShiftKeyDown() && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.BRACE);
     }
 

@@ -87,6 +87,11 @@ public final class Disorder {
 
     private static final Map<UUID, Burn> BURNING = new HashMap<>();
 
+    /** Whether {@code t} is a body Chaos set burning that the fire is spreading from (the only disorder this class holds). */
+    public static boolean spreading(LivingEntity t) {
+        return BURNING.containsKey(t.getUUID());
+    }
+
     /** Sets {@code t} burning for {@code seconds} on {@code p}'s account; the fire then passes to those beside it. */
     static void ignite(ServerPlayer p, LivingEntity t, float seconds) {
         t.igniteForSeconds(seconds);

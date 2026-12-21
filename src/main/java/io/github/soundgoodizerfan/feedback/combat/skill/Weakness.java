@@ -295,6 +295,7 @@ public final class Weakness {
     private static void read(ServerPlayer p, LivingEntity t) {
         int ticks = READ_TICKS * (Skills.unlocked(p, SkillKey.PATTERN) && known(p, t) >= KNOWN_KILLS ? 2 : 1);
         READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + ticks);
+        io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(t, io.github.soundgoodizerfan.feedback.combat.state.FightState.MARKED, ticks, p);
     }
 
     /** Size up: read the creature under the crosshair (twenty-four blocks, in sight) and say what it gives away. */
