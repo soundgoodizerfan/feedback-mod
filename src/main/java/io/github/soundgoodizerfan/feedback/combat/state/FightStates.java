@@ -263,7 +263,8 @@ public final class FightStates {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onTarget(LivingChangeTargetEvent event) {
-        if (!event.getEntity().level().isClientSide && event.getEntity() instanceof Mob)
+        // hostiles only, as onJoin: an idle cow is not worth a pip (has(UNAWARE) still reads every mob)
+        if (!event.getEntity().level().isClientSide && event.getEntity() instanceof Mob && event.getEntity() instanceof Enemy)
             unaware(event.getEntity(), event.getNewAboutToBeSetTarget() == null);
     }
 
