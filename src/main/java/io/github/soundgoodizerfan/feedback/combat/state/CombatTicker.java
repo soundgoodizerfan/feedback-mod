@@ -62,7 +62,7 @@ public final class CombatTicker {
     /** Knocks {@code who} off whatever it was doing for {@code ticks}, slowed by {@code slow} (a fraction of its speed lost). A rolling fighter is out of reach. */
     public static void stagger(LivingEntity who, int ticks, double slow) {
         CombatState s = CombatState.of(who);
-        if (s.phase() == CombatPhase.ROLL || ticks <= 0)
+        if (s.phase() == CombatPhase.ROLL || ticks <= 0 || io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.shrugs(who, ticks))
             return;
         var speed = who.getAttribute(Attributes.MOVEMENT_SPEED);
         speed.removeModifier(STAGGER_ID);

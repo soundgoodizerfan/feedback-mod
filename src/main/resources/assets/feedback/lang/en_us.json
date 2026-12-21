@@ -15741,5 +15741,18 @@
   "material.feedback.silver_phosphate_salt": "Silver Phosphate",
   "material.feedback.sodium_phosphate_salt": "Sodium Phosphate",
   "material.feedback.zinc_phosphate_salt": "Zinc Phosphate",
-  "ion.feedback.carbon_monoxide": "Carbon Monoxide"
+  "ion.feedback.carbon_monoxide": "Carbon Monoxide",
+  "skill.feedback.modifier.wind_up": "Wind-up",
+  "skill.feedback.modifier.wind_up.desc": "Hold a cast key to wind the cast up. A tap is quick and weak; a full second's hold hits half again as hard and staggers what it hits. A real blow taken while winding spoils the cast. A cast picked from the wheel is a tap.",
+  "skill.feedback.modifier.ironfoot": "Ironfoot",
+  "skill.feedback.modifier.ironfoot.desc": "Weak blows neither stagger you nor knock you back. Casts that carry you will not slot or fire. You walk slower, but sprint stays.",
+  "skill.feedback.modifier.banked": "Banked",
+  "skill.feedback.modifier.banked.desc": "Stamina you regain after a cast builds a bank that adds power to your blows and casts. Any cast empties it.",
+  "skill.feedback.equip_modifier": "Equip: %s",
+  "screen.feedback.skills.socket.form": "Form",
+  "screen.feedback.skills.socket.footing": "Footing",
+  "screen.feedback.skills.socket.flow": "Flow",
+  "screen.feedback.skills.equip_button": "Equip",
+  "screen.feedback.skills.unequip": "Unequip",
+  "message.feedback.modifier_fight": "Cannot change modifiers in a fight"
 }

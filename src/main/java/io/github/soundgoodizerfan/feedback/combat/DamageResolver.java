@@ -114,6 +114,7 @@ public final class DamageResolver {
             // the attacker's multipliers, then armour-through
             Strike::onIncoming, Momentum::onDamage, MeleeStances::onIncoming, RisingTempo::onBlow, Backstabs::onIncoming, BowCraft::onIncoming,
             Parrying::onRiposte,
+            io.github.soundgoodizerfan.feedback.combat.skill.Modifiers::onBlow,
             BladeCharge.Events::onStab,
             BuffEvents::onDamage,
             Tipping::onBlow,

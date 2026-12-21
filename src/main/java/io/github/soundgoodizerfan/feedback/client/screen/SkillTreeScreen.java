@@ -19,6 +19,8 @@ import net.minecraft.resources.ResourceLocation;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads;
+import io.github.soundgoodizerfan.feedback.combat.skill.Modifier;
+import io.github.soundgoodizerfan.feedback.combat.skill.Modifiers;
 import io.github.soundgoodizerfan.feedback.combat.cast.CastState;
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
@@ -66,6 +68,8 @@ public class SkillTreeScreen extends Screen {
     private static final int COLUMN_W = 260, DESC_X = 290, DESC_RIGHT = 130;
     /** The loadout's orb pitch across a row. */
     private static final int EQUIP_CELL = 80;
+    /** Height of the row of modifier sockets between the cast keys and the techniques. */
+    private static final int SOCKET_SHELF = 56;
     private static final double MIN_ZOOM = 0.3, MAX_ZOOM = 2.5, ZOOM_STEP = 1.15;
     private static final GuiSkin SKIN = GuiSkin.GLASS;
 
@@ -418,6 +422,14 @@ public class SkillTreeScreen extends Screen {
             }));
         }
         t.node(picked == null ? "" : picked).ifPresent(n -> {
+            if (n.effect().modifier().isPresent() && pools().has(t.tree(), n.id())) {
+                Modifier m = n.effect().modifier().get();
+                boolean in = Modifiers.equipped(minecraft.player, m);
+                addRenderableWidget(GuiStyle.primary(SKIN, Component.translatable(in ? "screen.feedback.skills.unequip" : "screen.feedback.skills.equip_button"),
+                        b -> PacketDistributor.sendToServer(new CastPayloads.Equip(m.slot.ordinal(), in ? "" : m.getSerializedName())),
+                        width - 16 - 90, infoY + 12, 90, 14, FSounds.UI_STAMP));
+                return;
+            }
             boolean can = available(t, n) && pools().points(t.pool()) >= n.cost();
             var buy = GuiStyle.primary(SKIN, Component.translatable("screen.feedback.skills.buy", n.cost()),
                     b -> PacketDistributor.sendToServer(new SkillBuyPayload(t.tree(), n.id())),
@@ -479,7 +491,7 @@ public class SkillTreeScreen extends Screen {
 
     /** Where the technique rows may show: below the keys' labels, above the plate. {top, bottom} in screen pixels. */
     private int[] equipClip() {
-        return new int[]{STRIP_H + 30 + 56, height - INFO_H};
+        return new int[]{STRIP_H + 30 + 56 + SOCKET_SHELF, height - INFO_H};
     }
 
     private Map<String, int[]> equipSpots(int scroll) {
@@ -487,7 +499,14 @@ public class SkillTreeScreen extends Screen {
         int keys = CastState.of(minecraft.player).slots().size(), top = STRIP_H + 30;
         for (int i = 0; i < keys; i++)
             at.put("#" + i, new int[]{width / 2 + Math.round((i - (keys - 1) / 2f) * 100), top});
+        Modifier.Slot[] sockets = Modifier.Slot.values();
+        for (int i = 0; i < sockets.length; i++)
+            at.put("@" + i, new int[]{width / 2 + Math.round((i - (sockets.length - 1) / 2f) * 100), top + 84});
+        top += SOCKET_SHELF;
         List<String> have = new java.util.ArrayList<>(Casts.ALL.stream().map(Casts.Cast::id).filter(id -> Skills.owned(minecraft.player, id)).toList());
+        for (Modifier m : Modifier.values())
+            if (Modifiers.owned(minecraft.player, m))
+                have.add("modifier." + m.getSerializedName());
         // what the worn rings and bangles grant: built from the attunement table
         io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.owned(minecraft.player).stream()
                 .filter(id -> Casts.find(id) != null).forEach(have::add);
@@ -508,24 +527,34 @@ public class SkillTreeScreen extends Screen {
             return null;
         for (var e : equipSpots().entrySet()) {
             int[] p = e.getValue();
-            if (!e.getKey().startsWith("#") && (my < equipClip()[0] || my > equipClip()[1]))
+            boolean fixed = fixed(e.getKey());
+            if (!fixed && (my < equipClip()[0] || my > equipClip()[1]))
                 continue;
-            if (Math.abs(mx - p[0]) <= EQUIP_CELL / 2 - 4 && my >= p[1] - R - 2 && my <= p[1] + R + (e.getKey().startsWith("#") ? 24 : 14))
+            if (Math.abs(mx - p[0]) <= EQUIP_CELL / 2 - 4 && my >= p[1] - R - 2 && my <= p[1] + R + (fixed ? 24 : 14))
                 return e.getKey();
         }
         return null;
     }
 
+    /** The cast keys and modifier sockets stay put; the techniques and owned modifiers scroll. */
+    private static boolean fixed(String key) {
+        return key.startsWith("#") || key.startsWith("@");
+    }
+
     /** The move's name, or its id until the lang has one. */
     private static String moveName(String move) {
+        if (move.startsWith("modifier."))
+            return Component.translatableWithFallback("skill.feedback." + move, move.substring(9)).getString();
         return Component.translatableWithFallback("skill.feedback.move." + move, move).getString();
     }
 
     @Override
     public void tick() {
         var slots = CastState.of(minecraft.player).slots();
-        if (!slots.equals(lastSlots)) {
+        var mods = CastState.of(minecraft.player).modifiers();
+        if (!slots.equals(lastSlots) || !mods.equals(lastMods)) {
             lastSlots = slots;
+            lastMods = mods;
             rebuildWidgets();
         }
         SkillPools now = pools();
@@ -551,6 +580,9 @@ public class SkillTreeScreen extends Screen {
         if (e.unlock().isPresent())
             return Component.translatable("skill.feedback.unlock",
                     Component.translatableWithFallback("skill.feedback.move." + e.unlock().get(), e.unlock().get()));
+        if (e.modifier().isPresent())
+            return Component.translatable("skill.feedback.equip_modifier",
+                    Component.translatableWithFallback("skill.feedback.modifier." + e.modifier().get().getSerializedName(), e.modifier().get().getSerializedName()));
         String fig = e.figure().get().getSerializedName();
         return Component.translatableWithFallback("skill.feedback.figure." + fig, fig + " %s",
                 String.format(Locale.ROOT, "%+.2f", e.amount()).replaceAll("\\.?0+$", ""));
@@ -855,7 +887,7 @@ public class SkillTreeScreen extends Screen {
             g.drawString(font, Component.translatable("screen.feedback.skills.pool", pl.points(t.pool())), 12, 8, accent(), false);
             info(g, t);
             var n = t.node(picked == null ? "" : picked).orElse(null);
-            description(g, n == null ? null : n.effect().unlock().orElse(null));
+            description(g, n == null ? null : n.effect().unlock().orElse(n.effect().modifier().map(m -> "modifier." + m.getSerializedName()).orElse(null)));
         }
         super.render(g, mouseX, mouseY, partialTick);
         tips(g, tree(), mouseX, mouseY);
@@ -902,17 +934,25 @@ public class SkillTreeScreen extends Screen {
             }
             for (var e : equipSpots().entrySet()) {
             String k = e.getKey();
-            if (k.startsWith("#") == techniques)
+            if (fixed(k) == techniques)
                 continue;
             int[] p = e.getValue();
-            if (k.startsWith("#")) {
+            if (k.startsWith("@")) {
+                Modifier.Slot slot = Modifier.Slot.values()[Integer.parseInt(k.substring(1))];
+                String id = CastState.of(minecraft.player).modifier(slot);
+                String key = id.isEmpty() ? "" : "modifier." + id;
+                Component under = Component.literal(id.isEmpty() ? Component.translatable("screen.feedback.skills.equip.empty").getString() : moveName(key));
+                castOrb(g, p[0], p[1], R + 4, key, Component.translatable("screen.feedback.skills.socket." + slot.name().toLowerCase(Locale.ROOT)), under,
+                        !id.isEmpty(), !key.isEmpty() && key.equals(picked), k.equals(over), beat);
+            } else if (k.startsWith("#")) {
                 int i = Integer.parseInt(k.substring(1));
                 String move = slots.get(i);
                 Component under = Component.literal(move.isEmpty() ? Component.translatable("screen.feedback.skills.equip.empty").getString() : moveName(move));
                 castOrb(g, p[0], p[1], R + 4, move, CombatKeys.castLabel(i), under, !move.isEmpty(),
                         !move.isEmpty() && move.equals(picked), k.equals(over), beat);
             } else
-                castOrb(g, p[0], p[1], R, k, Component.literal(moveName(k)), null, slots.contains(k), k.equals(picked), k.equals(over), beat);
+                castOrb(g, p[0], p[1], R, k, Component.literal(moveName(k)), null,
+                        k.startsWith("modifier.") ? CastState.of(minecraft.player).modifiers().contains(k.substring(9)) : slots.contains(k), k.equals(picked), k.equals(over), beat);
             }
         }
         g.disableScissor();
@@ -969,6 +1009,10 @@ public class SkillTreeScreen extends Screen {
     private void equipInfo(GuiGraphics g) {
         int y = height - INFO_H + 9, x = 16, cw = COLUMN_W;
         var c = picked == null ? null : Casts.find(picked);
+        if (picked != null && picked.startsWith("modifier.")) {
+            g.drawString(font, font.plainSubstrByWidth(moveName(picked), cw), x, y, SKIN.ink(), false);
+            return;
+        }
         if (c == null) {
             g.drawString(font, Component.translatable("screen.feedback.skills.equip.pick"), x, y, SKIN.dim(), false);
             return;
@@ -1033,7 +1077,7 @@ public class SkillTreeScreen extends Screen {
     /** The plate's right side: the whole description, no box, no scroll; the hover tip repeats it where the plate is too short. */
     private void description(GuiGraphics g, String move) {
         Component d = move == null ? Component.empty()
-                : Component.translatableWithFallback("skill.feedback.move." + move + ".desc", "");
+                : Component.translatableWithFallback(move.startsWith("modifier.") ? "skill.feedback." + move + ".desc" : "skill.feedback.move." + move + ".desc", "");
         descFull = d;
         String full = d.getString();
         if (full.isEmpty())
@@ -1079,7 +1123,7 @@ public class SkillTreeScreen extends Screen {
 
     // --- input ------------------------------------------------------------------------------
 
-    private java.util.List<String> lastSlots = java.util.List.of();
+    private java.util.List<String> lastSlots = java.util.List.of(), lastMods = java.util.List.of();
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
@@ -1118,6 +1162,20 @@ public class SkillTreeScreen extends Screen {
             SkillTree t = tree();
             String hit = dragMoved ? null : equip ? equipAt(mouseX, mouseY) : t == null ? null : nodeAt(t, layout(t), mouseX, mouseY);
             dragMoved = false;
+            if (hit != null && hit.startsWith("@")) { // a socket: a click empties it
+                PacketDistributor.sendToServer(new CastPayloads.Equip(Integer.parseInt(hit.substring(1)), ""));
+                GuiSkin.play(FSounds.UI_DETENT.get(), 1f);
+                return true;
+            }
+            if (hit != null && hit.startsWith("modifier.")) { // an owned modifier: a click seats it in its socket, or takes it out
+                Modifier m = Modifiers.byId(hit.substring(9));
+                if (m != null)
+                    PacketDistributor.sendToServer(new CastPayloads.Equip(m.slot.ordinal(), Modifiers.equipped(minecraft.player, m) ? "" : m.getSerializedName()));
+                picked = hit;
+                GuiSkin.play(FSounds.UI_DETENT.get(), 1f);
+                rebuildWidgets();
+                return true;
+            }
             if (hit != null && hit.startsWith("#")) // a key picks the technique in it
                 hit = CastState.of(minecraft.player).slots().get(Integer.parseInt(hit.substring(1)));
             if (hit != null && !hit.isEmpty()) {

@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
 /** Figures of the reworked casts and riders (Rebuke, Reckoning, Shadow step, Vanish, Smoke step, Shake off, Sear shut, Blood up, Spoor). All [OPEN] stand-ins until played. */
-final class CastTuning {
+public final class CastTuning {
 
     /** Rebuke: stamina the counter-strike costs, and how far (blocks) the one who struck may stand and still be answered. */
     static final float REBUKE_STAMINA = 15f;
@@ -47,6 +47,20 @@ final class CastTuning {
     static final float GUARD_DRAIN = 0.35f, GUARD_BLOW = 4f, GUARD_PER_DAMAGE = 1.5f;
     static final double GUARD_SLOW = 0.5;
     static final int GUARD_WHOOSH_TICKS = 6;
+
+    /** Wind-up: ticks of a full hold, and the power of a tap and of a full hold (placeholders). */
+    public static final int WIND_FULL_TICKS = 20;
+    public static final float WIND_TAP_POWER = 0.5f, WIND_FULL_POWER = 1.5f;
+    /** A hold nobody released is let go after this many ticks (a lost release packet). */
+    static final int WIND_STUCK_TICKS = 200;
+
+    /** Ironfoot: a stagger under this many ticks and a knockback under this strength do not move the wearer; share of walking speed lost. */
+    public static final int IRONFOOT_SHRUG_TICKS = 20;
+    public static final float IRONFOOT_SHRUG_KNOCK = 0.5f;
+    public static final double IRONFOOT_SLOW = 0.15;
+
+    /** Banked: the most extra power a full bank gives. */
+    public static final float BANK_POWER = 0.5f;
 
     private CastTuning() {
     }

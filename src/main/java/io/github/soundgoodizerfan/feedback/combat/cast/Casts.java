@@ -13,6 +13,8 @@ import java.util.function.Predicate;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
+import io.github.soundgoodizerfan.feedback.combat.skill.Modifier;
+import io.github.soundgoodizerfan.feedback.combat.skill.Modifiers;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -26,6 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -66,6 +69,30 @@ public final class Casts {
     }
 
     private static final java.util.Map<UUID, Holding> HOLDING = new java.util.HashMap<>();
+
+    /** A Wind-up charge under way: the slot whose key is down, its cast and the tick it began. */
+    private record Winding(int slot, Cast cast, long since) {
+    }
+
+    private static final java.util.Map<UUID, Winding> WINDING = new java.util.HashMap<>();
+
+    /** The act running now (server thread only): whose it is, its strength and whether every body it hurts is staggered. Delayed beats carry it ({@link #later}). */
+    private record Act(UUID who, float power, boolean stagger) {
+    }
+
+    private static Act ACT;
+
+    /** The one strength scalar of {@code p}'s cast (1 outside one): every modifier that changes how hard a cast hits multiplies it. */
+    public static float power(net.minecraft.world.entity.player.Player p) {
+        Act a = ACT;
+        return a != null && a.who().equals(p.getUUID()) ? a.power() : 1f;
+    }
+
+    /** Whether a cast of {@code p} is running (its act or one of its delayed beats): a blow now is a cast's. */
+    public static boolean acting(net.minecraft.world.entity.player.Player p) {
+        Act a = ACT;
+        return a != null && a.who().equals(p.getUUID());
+    }
 
     private record Later(UUID who, long at, Runnable run) {
     }
@@ -175,35 +202,71 @@ public final class Casts {
 
     /** Slots {@code tech} (or clears the slot, for ""): only a technique the player has and that is castable. */
     public static void slot(ServerPlayer p, int slot, String tech) {
-        if (slot < 0 || slot >= CastState.SLOTS || !tech.isEmpty() && (find(tech) == null || !Skills.owned(p, tech)))
+        if (slot < 0 || slot >= CastState.SLOTS || !tech.isEmpty() && (find(tech) == null || !Skills.owned(p, tech) || Modifiers.refuses(p, tech)))
             return;
         CastState.set(p, CastState.of(p).slotted(slot, tech));
     }
 
-    /** A cast key press: the slotted technique fires if it is owned, rearmed and paid for. */
+    /** A cast key press: the slotted technique fires if it is owned, rearmed and paid for (with Wind-up on, it starts a charge instead). */
     public static void fire(ServerPlayer p, int slot) {
         if (slot < 0 || slot >= CastState.SLOTS || p.isSpectator() || p.isPassenger())
             return;
+        Winding w = WINDING.get(p.getUUID());
+        if (w != null) {
+            if (w.slot() == slot)
+                release(p, slot); // a press while it is still charging means its release was lost: this press lets go instead
+            return;
+        }
         Cast c = find(CastState.of(p).slots().get(slot));
-        if (c == null || !Skills.unlocked(p, c.id()))
+        if (c == null || !Skills.unlocked(p, c.id()) || Modifiers.refuses(p, c.id()))
             return;
         Holding h = HOLDING.get(p.getUUID());
         if (h != null && h.cast() == c) {
             letGo(p); // a press while it is still held means its release was lost: this press lets go instead
             return;
         }
-        if (Stamina.get(p) < c.cost())
+        if (!canFire(p, c))
             return;
+        if (c.hold() == null && c.rearms() && !JewelCasts.is(c.id()) && !io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id())
+                && Modifiers.equipped(p, Modifier.WIND_UP)) {
+            WINDING.put(p.getUUID(), new Winding(slot, c, p.level().getGameTime()));
+            return;
+        }
+        if (!complete(p, c, 1f, false))
+            return;
+        if (c.hold() != null) {
+            if (h != null)
+                letGo(p); // one hold at a time
+            HOLDING.put(p.getUUID(), new Holding(slot, c));
+        }
+    }
+
+    /** Whether {@code c} may start now: stamina, and a rearmed technique (a suit cast waits on its own clock). */
+    private static boolean canFire(ServerPlayer p, Cast c) {
+        if (Stamina.get(p) < c.cost())
+            return false;
         // Second Mark's second coin costs stamina but no rearm.
         boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
         boolean jewel = JewelCasts.is(c.id());
-        boolean suit = io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id());
-        if (suit && io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id()) > 0)
-            return;
-        if (c.rearms() && !followUp && !(jewel ? JewelCasts.ready(p, c.id()) : Rearms.ready(p, c.id())))
-            return;
-        if (!c.act().test(p))
-            return;
+        if (io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) && io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id()) > 0)
+            return false;
+        return !c.rearms() || followUp || (jewel ? JewelCasts.ready(p, c.id()) : Rearms.ready(p, c.id()));
+    }
+
+    /** Runs the act at {@code power} (staggering every body it hurts if {@code stagger}) and, if it happened, pays: stamina, rearm, the bank. */
+    private static boolean complete(ServerPlayer p, Cast c, float power, boolean stagger) {
+        boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
+        boolean jewel = JewelCasts.is(c.id());
+        Act before = ACT;
+        ACT = new Act(p.getUUID(), power, stagger);
+        boolean did;
+        try {
+            did = c.act().test(p);
+        } finally {
+            ACT = before;
+        }
+        if (!did)
+            return false;
         io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/first_cast");
         treeOf(c.id()).ifPresent(t -> io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/cast_" + t));
         Stamina.spend(p, c.cost());
@@ -212,18 +275,30 @@ public final class Casts {
             Rearms.spend(p, c.id()); // after the act, so a stagger it dealt does not rearm it at once
         if (c.id().equals("cauterize") && Skills.unlocked(p, SkillKey.SEAR_SHUT))
             Rearms.shorten(p, "cauterize", CastTuning.SEAR_SHUT_REARM);
-        if (c.hold() != null) {
-            if (h != null)
-                letGo(p); // one hold at a time
-            HOLDING.put(p.getUUID(), new Holding(slot, c));
-        }
+        Modifiers.emptyBank(p);
+        return true;
     }
 
-    /** A cast key let go: a hold on that slot ends. */
+    /** A cast key let go: a Wind-up charge fires, or a hold on that slot ends. */
     public static void release(ServerPlayer p, int slot) {
+        Winding w = WINDING.get(p.getUUID());
+        if (w != null && w.slot() == slot) {
+            WINDING.remove(p.getUUID());
+            strike(p, w);
+            return;
+        }
         Holding h = HOLDING.get(p.getUUID());
         if (h != null && h.slot() == slot)
             letGo(p);
+    }
+
+    /** The charge is let go: a tap is quick and weak, a full hold hits half again and staggers what it hits. */
+    private static void strike(ServerPlayer p, Winding w) {
+        Cast c = w.cast();
+        if (!p.isAlive() || p.isSpectator() || p.isPassenger() || !Skills.unlocked(p, c.id()) || Modifiers.refuses(p, c.id()) || !canFire(p, c))
+            return;
+        boolean full = p.level().getGameTime() - w.since() >= CastTuning.WIND_FULL_TICKS;
+        complete(p, c, full ? CastTuning.WIND_FULL_POWER : CastTuning.WIND_TAP_POWER, full);
     }
 
     private static void letGo(ServerPlayer p) {
@@ -234,12 +309,36 @@ public final class Casts {
 
     @SubscribeEvent
     public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p)
+        if (event.getEntity() instanceof ServerPlayer p) {
+            WINDING.remove(p.getUUID());
             letGo(p);
+        }
+    }
+
+    /** A real blow taken while charging spoils the cast (nothing paid); a blow dealt inside a full Wind-up's act staggers its body. */
+    @SubscribeEvent
+    public static void onDamaged(LivingDamageEvent.Post event) {
+        if (event.getNewDamage() <= 0f)
+            return;
+        if (event.getEntity() instanceof ServerPlayer victim && !WINDING.isEmpty())
+            WINDING.remove(victim.getUUID());
+        Act a = ACT;
+        if (a != null && a.stagger() && event.getSource().getEntity() instanceof ServerPlayer p && p.getUUID().equals(a.who()) && event.getEntity() != p)
+            stagger(p, event.getEntity(), new Work(event.getNewDamage() * ParryTuning.WORK_PER_DAMAGE));
     }
 
     static void later(ServerPlayer p, int ticks, Runnable run) {
-        LATER.add(new Later(p.getUUID(), p.level().getGameTime() + ticks, run));
+        Act a = ACT; // a delayed beat keeps the power of the cast that made it
+        Runnable beat = a == null ? run : () -> {
+            Act before = ACT;
+            ACT = a;
+            try {
+                run.run();
+            } finally {
+                ACT = before;
+            }
+        };
+        LATER.add(new Later(p.getUUID(), p.level().getGameTime() + ticks, beat));
     }
 
     @SubscribeEvent
@@ -266,7 +365,7 @@ public final class Casts {
 
     /** A stagger from {@code work} of impact on {@code target}, by the same ratio a kick uses; true if it landed. */
     static boolean stagger(ServerPlayer p, LivingEntity target, Work work) {
-        int ticks = ParryTuning.staggerTicks(work, BodyMass.of(target) + BodyMass.worn(target));
+        int ticks = ParryTuning.staggerTicks(new Work(work.value() * power(p)), BodyMass.of(target) + BodyMass.worn(target));
         if (ticks <= 0)
             return false;
         CombatTicker.stagger(target, ticks, ParryTuning.STAGGER_SLOW);
@@ -309,6 +408,9 @@ public final class Casts {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
+        Winding w = WINDING.get(p.getUUID());
+        if (w != null)
+            wind(p, w);
         Holding h = HOLDING.get(p.getUUID());
         if (h != null) {
             if (!h.cast().hold().tick().test(p))
@@ -328,6 +430,23 @@ public final class Casts {
         }
         if (!waits.equals(st.waits()))
             CastState.set(p, st.withWaits(waits));
+    }
+
+    /** One tick of a Wind-up charge: the rings gather at the hands, growing; a charge nobody released is let go. */
+    private static void wind(ServerPlayer p, Winding w) {
+        long held = p.level().getGameTime() - w.since();
+        if (!p.isAlive() || p.isSpectator() || p.isPassenger()) {
+            WINDING.remove(p.getUUID());
+        } else if (held > CastTuning.WIND_STUCK_TICKS) {
+            WINDING.remove(p.getUUID());
+            strike(p, w);
+        } else if (held % 5 == 0) {
+            float charge = Math.min(1f, held / (float) CastTuning.WIND_FULL_TICKS);
+            Vec3 hands = p.getEyePosition().add(p.getLookAngle().scale(0.6)).add(0, -0.5, 0);
+            CastFx.gather(p.serverLevel(), hands, CastFx.STEEL, 0.4f + 0.8f * charge, 6);
+            if (held == CastTuning.WIND_FULL_TICKS)
+                CastFx.sound(p.serverLevel(), hands, io.github.soundgoodizerfan.feedback.registry.FSounds.CAST_LOCK.get(), 0.7f, 1.4f);
+        }
     }
 
     /** A parry has just landed on {@code defender} for {@code amount} of damage (Parrying calls this): Reckoning banks it, Reprisal answers it. */

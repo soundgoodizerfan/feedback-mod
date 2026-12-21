@@ -105,6 +105,12 @@ public final class Rearms {
         FIGHT.put(who.getUUID(), who.level().getGameTime());
     }
 
+    /** Whether {@code who} dealt or took a blow within {@link #QUIET_TICKS}: modifiers cannot be swapped then. */
+    public static boolean inFight(LivingEntity who) {
+        Long at = FIGHT.get(who.getUUID());
+        return at != null && who.level().getGameTime() - at < QUIET_TICKS;
+    }
+
     /** {@code who} did the thing {@code kind} names (struck, parried, staggered a target): everything it rearms comes back. */
     public static void on(LivingEntity who, Rearm kind) {
         Map<String, Spent> mine = SPENT.get(who.getUUID());

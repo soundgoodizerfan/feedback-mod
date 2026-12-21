@@ -63,6 +63,22 @@ public final class CastPayloads {
         }
     }
 
+    /** Client to server: put modifier {@code id} (empty: none) in socket {@code slot} (a {@code Modifier.Slot} ordinal). The server checks everything. */
+    public record Equip(int slot, String id) implements CustomPacketPayload {
+        public static final Type<Equip> TYPE = new Type<>(Feedback.id("modifier_equip"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Equip> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Equip::slot, ByteBufCodecs.STRING_UTF8, Equip::id, Equip::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public static void handle(Equip p, IPayloadContext context) {
+            context.enqueueWork(() -> io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.equip((ServerPlayer) context.player(), p.slot(), p.id()));
+        }
+    }
+
     /** Server to client: ease the view toward this yaw and pitch (a cast that turns the player, like Mark and Fire's sweep). */
     public record Turn(float yaw, float pitch) implements CustomPacketPayload {
         public static final Type<Turn> TYPE = new Type<>(Feedback.id("cast_turn"));

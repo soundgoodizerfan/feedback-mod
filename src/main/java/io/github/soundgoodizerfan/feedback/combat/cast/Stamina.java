@@ -135,6 +135,7 @@ public final class Stamina {
                     * io.github.soundgoodizerfan.feedback.potion.Ward.regenFactor(p) * BloodUp.warmFactor(p);
             float to = Math.min(max, l.value() + regen);
             p.causeFoodExhaustion((to - l.value()) * EXHAUSTION_PER_POINT);
+            io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.regained(p, to - l.value());
             put(p, to, l.lastSpent());
         }
     }
