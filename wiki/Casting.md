@@ -30,7 +30,7 @@ The shape is the pattern's. A pattern that is a part (a pickaxe head, a saw blad
 
 The melt a mold takes is the part's cells times its stock's volume (an ingot's stock is **144 mB**), or the plain form's own volume. A form smaller than an ingot comes several to a pour: 144 mB makes nine bullets, and a block takes **1296 mB**. A pattern of dust makes an [Atomizing Mold](#atomizing-mold).
 
-A mold's tooltip shows what it holds: *Empty*, or the melt and its amount, what it makes, and whether it is *Still molten* or *Set: use it to turn it out*. A melt the mold cannot shape reads *This mold can make nothing of it*.
+A mold is named for its shape only: a clay mold pressed from any ingot is an *Ingot Mold (clay)*, and one pressed from a pickaxe head is a *Pickaxe Head Mold (clay)*. The pattern's material does not matter to the mold. A metal mold is named for its own metal and shape (*Iron Ingot Mold*) and is tinted in that metal's color. Its tooltip names the shape it casts (*Cavity of Ingot (144 mB)*) and shows what it holds: *Empty*, or the melt and its amount, what it makes, and whether it is *Still molten* or *Set: use it to turn it out*. A melt the mold cannot shape reads *This mold can make nothing of it*.
 
 ### Clay Blank
 
@@ -44,7 +44,7 @@ A Clay Blank set on a Casting Table and pressed with a pattern becomes a Pressed
 
 ### Metal Mold
 
-Pour a metal over a pattern on a Casting Table and the pattern is spent and the metal sets round it as a Metal Mold of the same shape. It costs the pattern's volume of metal, and any metal with an ingot form works. The mold carries its metal in its name. A metal mold stays after a cast.
+Pour a metal over a pattern on a Casting Table and the pattern is spent and the metal sets round it as a Metal Mold of the same shape. It costs the pattern's volume of metal, and any metal with an ingot form works. The mold takes its name and tint from that metal. A metal mold stays after a cast.
 
 A metal mold lasts while its own melting point is above the melt's. Poured with a melt as hot or hotter, it melts into the pour: the cast is spoiled and the mold is lost.
 
