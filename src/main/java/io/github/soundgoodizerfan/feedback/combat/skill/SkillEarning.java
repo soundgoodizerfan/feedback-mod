@@ -186,10 +186,6 @@ public final class SkillEarning {
             pay(who, PROFICIENCY, SkillPools.of(who).awarded(PROFICIENCY, key, base, who.level().getGameTime(), SkillTuning.TRICKLE_CAP));
     }
 
-    /** {@code who} cranked a loaded crank at {@code pos}: a trickle per crank, decaying, so idling at one earns nothing. */
-    public static void cranked(ServerPlayer who, net.minecraft.core.BlockPos pos) {
-        award(who, ANCHOR, "crank/" + pos.asLong(), SkillTuning.CRANK);
-    }
 
     /** {@code who} held footing against a tether {@code source}'s pull; paid per source and decaying, so a long reel pays once. */
     public static void heldPull(ServerPlayer who, java.util.UUID source) {

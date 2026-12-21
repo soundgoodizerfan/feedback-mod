@@ -11,8 +11,6 @@ import java.util.Map;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprints;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
@@ -99,10 +97,6 @@ public final class EngineeringRework {
         return type;
     }
 
-    private static float salvage(ServerPlayer server) {
-        return Skills.modifier(server, SkillTree.Figure.SALVAGE_WEAR);
-    }
-
     // --- Repair tab ---------------------------------------------------------------------------
 
     /**
@@ -160,7 +154,7 @@ public final class EngineeringRework {
                 for (GearBuild.Fill old : e.getValue()) {
                     if (now.sockets().getOrDefault(e.getKey(), List.of()).contains(old))
                         continue;
-                    int count = e.getKey().equals(type.wearing()) ? (int) Math.floor(old.count() * ModularRework.kept(item, salvage(server))) : old.count();
+                    int count = e.getKey().equals(type.wearing()) ? (int) Math.floor(old.count() * ModularRework.kept(item, 0f)) : old.count();
                     var back = ToolDesigns.items(old, socket, materials, count);
                     io.github.soundgoodizerfan.feedback.weapon.GunHazard.leaveWith(item, e.getKey(), type, back);
                     back.forEach(i -> server.getInventory().placeItemBackInInventory(i));
@@ -230,7 +224,7 @@ public final class EngineeringRework {
         int tool = hammer(table);
         if (tool != 0)
             return Outcome.of(tool);
-        List<ItemStack> parts = ModularRework.dismantle(item, ClientMaterials.on(level), EngineeringAssembly.types(level), salvage(server));
+        List<ItemStack> parts = ModularRework.dismantle(item, ClientMaterials.on(level), EngineeringAssembly.types(level), 0f);
         if (ModularStacks.worn(item) > 0f)
             SkillEarning.salvaged(server, "apart/" + ModularStacks.build(item).type());
         table.setItem(EngineeringTableBlockEntity.REPAIR_ITEM, ItemStack.EMPTY);
@@ -363,7 +357,7 @@ public final class EngineeringRework {
         int tool = hammer(table);
         if (tool != 0)
             return Outcome.of(tool);
-        List<ItemStack> parts = ModularRework.dismantle(specimen, ClientMaterials.on(level), EngineeringAssembly.types(level), salvage(server));
+        List<ItemStack> parts = ModularRework.dismantle(specimen, ClientMaterials.on(level), EngineeringAssembly.types(level), 0f);
         table.setItem(EngineeringTableBlockEntity.BLANK, TreatiseGame.onLearn(server, school, volume, specimen, quality));
         table.setItem(EngineeringTableBlockEntity.SPECIMEN, ItemStack.EMPTY);
         parts.forEach(p -> server.getInventory().placeItemBackInInventory(p));
@@ -389,7 +383,7 @@ public final class EngineeringRework {
         for (Map.Entry<String, List<GearBuild.Fill>> e : design.sockets().entrySet())
             pinned = pinned.with(e.getKey(), e.getValue().stream().filter(f -> f.held().isEmpty()).toList());
         var figures = ToolDesigns.predict(pinned, EngineeringAssembly.types(level), ClientMaterials.on(level));
-        List<ItemStack> parts = ModularRework.dismantle(specimen, ClientMaterials.on(level), EngineeringAssembly.types(level), salvage(server));
+        List<ItemStack> parts = ModularRework.dismantle(specimen, ClientMaterials.on(level), EngineeringAssembly.types(level), 0f);
         table.setItem(EngineeringTableBlockEntity.BLANK, ModularBlueprints.sheet(pinned, figures.orElse(null)));
         table.setItem(EngineeringTableBlockEntity.SPECIMEN, ItemStack.EMPTY);
         parts.forEach(p -> server.getInventory().placeItemBackInInventory(p));

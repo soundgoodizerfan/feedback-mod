@@ -312,7 +312,7 @@ public final class PetrochemTuning {
     public static final float CREEPER_POWER_PER_SQRT = 1f, CREEPER_POWER_MAX = 12f, CREEPER_POWER_MIN = 0.5f;
 
     /** Chance a shear sets off a full sac (scaled by the square of how full), and what sneaking, padded hands and careful hands each multiply it by. */
-    public static final float CREEPER_SHEAR_SHOCK = 0.5f, CREEPER_SHEAR_SNEAK = 0.5f, CREEPER_SHEAR_PADDED = 0.5f, CREEPER_SHEAR_CAREFUL = 0.5f;
+    public static final float CREEPER_SHEAR_SHOCK = 0.5f, CREEPER_SHEAR_SNEAK = 0.5f, CREEPER_SHEAR_PADDED = 0.5f;
 
     /** Pen hold: a charge smaller than this (units) is too little to shear. */
     public static final float CREEPER_SHEAR_MIN = 1f;

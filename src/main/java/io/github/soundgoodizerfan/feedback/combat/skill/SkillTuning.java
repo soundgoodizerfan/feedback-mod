@@ -16,8 +16,8 @@ public final class SkillTuning {
     /** Skill points a clean forging streak pays Onslaught, per variant, diminishing like any other target. */
     public static final int FORGE_STREAK = 2;
     /** A gun hit at or past this many blocks pays Observation; nearer ones pay nothing. */
-    /** Out-of-combat trickles: a loaded crank click, a tether pull held against crouched, a vibration listener left unwoken ([OPEN] all). */
-    public static final int CRANK = 2, HELD_PULL = 1, HUSHED = 2;
+    /** Out-of-combat trickles: a tether pull held against crouched, a vibration listener left unwoken ([OPEN] both). */
+    public static final int HELD_PULL = 1, HUSHED = 2;
 
     /**
      * Hit payouts by axis ([OPEN] all). {@code HIT}: a landed blow pays the tree of the weapon's strongest of burst, tempo

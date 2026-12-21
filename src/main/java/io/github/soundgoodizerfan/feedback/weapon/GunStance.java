@@ -39,10 +39,6 @@ public final class GunStance {
         // A mob has no training: its hands shake the same standing still (never a perfect aim).
         if (!(shooter instanceof Player))
             return m * GunTuning.SKELETON_GUN_STANCE;
-        // Steady Walk: a share of the extra that walking adds is taken back.
-        float steady = io.github.soundgoodizerfan.feedback.combat.skill.Skills.modifier(shooter, io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure.STEADY_WALK);
-        if (steady > 0f && speed > GunTuning.GUN_MOVING_SPEED)
-            m *= (1f + (GunTuning.GUN_STANCE_MOVING - 1f) * (1f - Math.min(steady, 1f))) / GunTuning.GUN_STANCE_MOVING;
         m *= io.github.soundgoodizerfan.feedback.potion.SteadyHand.factor(shooter);
         if (shooter instanceof net.minecraft.server.level.ServerPlayer sp)
             m *= io.github.soundgoodizerfan.feedback.combat.cast.QuickDraw.consume(sp);

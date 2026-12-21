@@ -1772,8 +1772,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         net.minecraft.util.RandomSource noise = ForgeRhythm.noiseFor(hits);
         ForgeRhythm.Result result = ForgeRhythm.judge(option.rhythm(), step, hits, live, noise);
         ForgeRhythm.Work work = ForgeRhythm.work(option.rhythm(), strikes(), material, hits, live, noise,
-                new ForgeRhythm.Tempo(io.github.soundgoodizerfan.feedback.combat.skill.Skills.forgeTempoCap(server),
-                        io.github.soundgoodizerfan.feedback.combat.skill.Skills.forgeSteady(server)), step);
+                new ForgeRhythm.Tempo(0, false), step);
         if (work.bestStreak() >= ForgeRhythm.TEMPO_STREAK)
             io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.forged(server, option.variant().name());
         complete(server, option, stock.get(), result, work, 1 + work.wasted());

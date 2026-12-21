@@ -27,8 +27,6 @@
     {"id": "braced_draw", "cost": 45, "requires": ["braced"], "effect": {"unlock": "braced_draw"}},
     {"id": "plant_feet", "cost": 30, "requires": ["settle"], "effect": {"figure": "footing", "amount": 0.3}, "branch": "steady"},
     {"id": "dig_in", "cost": 40, "requires": ["plant_feet"], "effect": {"figure": "footing", "amount": 0.2}, "branch": "steady"},
-    {"id": "crank_beat", "cost": 30, "requires": ["plant_feet"], "effect": {"figure": "crank_beat", "amount": 8}, "branch": "steady"},
-    {"id": "bench_stance", "cost": 30, "requires": ["plant_feet"], "effect": {"figure": "solder_braced", "amount": 0.2}, "branch": "steady"},
     {"id": "keen_eye", "cost": 35, "requires": ["settle"], "effect": {"figure": "parry_window", "amount": 1}},
     {"id": "grit_teeth", "cost": 50, "requires": ["brace"], "effect": {"unlock": "grit_teeth"}, "rearm": "time"},
     {"id": "plate_up", "cost": 40, "requires": ["brace"], "effect": {"unlock": "plate_up"}},

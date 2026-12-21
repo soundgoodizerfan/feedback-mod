@@ -51,13 +51,9 @@ public class HandCrankBlockEntity extends RotationNode {
         super(FBlockEntities.HAND_CRANK.get(), pos, state);
     }
 
-    /** A click by a person: under load, a steady hand ({@code CRANK_BEAT}) keeps the run going longer per click, so a slow cadence holds the beat. */
+    /** A click by a person. */
     public void turn(net.minecraft.world.entity.player.Player who) {
-        int beat = who instanceof net.minecraft.server.level.ServerPlayer && getNetworkLoadSu().value() > 0f
-                ? io.github.soundgoodizerfan.feedback.combat.skill.Skills.crankBeat(who) : 0;
-        if (beat > 0)
-            io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.cranked((net.minecraft.server.level.ServerPlayer) who, worldPosition);
-        turn(MachineTuning.HAND_CRANK_TICKS_PER_TURN + beat);
+        turn();
     }
 
     public void turn() {
