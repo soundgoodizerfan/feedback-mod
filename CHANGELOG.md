@@ -4,6 +4,10 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-20
 
+- Combat states: moves and the world leave staggered, pinned, airborne, marked, unaware, braced, hot and disordered on bodies, shown as lettered pips above heads and under your stamina bar. Brute moves are rebuilt around them: each needs, leaves or uses up a state (see Skills, Combo states).
+- Modifiers: three sockets on the skill screen's Equip tab (Form, Footing, Flow) hold Wind-up, Ironfoot and Banked, bought in the Brute tree and swapped out of a fight (see Skills, Modifiers).
+- Brute tree reshaped: Pin by weight, Stomp, Point blank, Throw and Punish chain through states; Cleave and Whirl are one-or-the-other; Vault upgrades Quake leap; Hamstring moves to Observation; Haymaker, the charged kick and several grab and carry nodes are gone (see Skills, Brute).
+- Work skills are gone from the combat trees: the hand crank, soldering, forging tempo, Engineering Table salvage, demolition charges, instruments and gun steadiness work the same for everyone.
 - Molds are named for their shape (*Ingot Mold (clay)*), whatever material was pressed into them; a metal mold is named and tinted by its own metal (see Casting and Alloys).
 - Casting is drawn in the world: the Casting Table is a bench on legs showing its mold, melt and cast piece; the Casting Basin shows up to four molds or an open pool; the Smeltery draws every melt layer and shows them through glass; the Smeltery Faucet pours a visible stream (see Casting Table, Casting and Alloys, Smeltery).
 - Basin screen shows molten, setting or set with a cooling bar; melt amounts read as blocks, ingots and nuggets in the Crucible, Smeltery and Jade; carrying an item over a charge slot says whether it will melt (see Casting and Alloys, Crucible, Smeltery).

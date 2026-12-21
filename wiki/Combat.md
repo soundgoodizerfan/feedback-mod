@@ -17,7 +17,7 @@ All of these can be rebound under the *Feedback* category in Controls.
 | **K** | [Skill tree](Skills.md) |
 | *(unbound)* | Off-hand attack |
 
-[Kick](#kick), [charged kick](#charged-kick) and [grab](#grab) have no keys of their own: they are skills you slot into a cast slot like any other technique. A jump tap against a wall does the [wall kick](#wall-kick).
+[Kick](#kick) and [grab](#grab) have no keys of their own: they are skills you slot into a cast slot like any other technique. A jump tap against a wall does the [wall kick](#wall-kick).
 
 ## Swung weapons hit what they sweep
 
@@ -71,7 +71,7 @@ Many [skills](Skills.md#techniques-keys-and-stamina) are **casts**: techniques y
 
 The radial opens with its five wedges arriving one after another, clockwise, each with a small bounce. A wedge that holds a technique plays a sound for the [skill tree](Skills.md) that unlocks it as it lands: a chain for Anchor, a stone thud for Brute, a warped zap for Chaos, a sonar ping for Observation, a blade whoosh for Onslaught, a chime for Proficiency, a breath for Veil. Each such wedge also carries a looping picture in the tree's color: rings closing inward (Anchor), cracks from the rim (Brute), jittering shards (Chaos), a sweep line with a reticle (Observation), rising embers and slash streaks (Onslaught), turning cogs and sparks (Proficiency), drifting smoke (Veil). The picture is stronger on the selected and the hovered wedge. With reduce motion on, the wedges appear at once without the bounce or the pictures; the sounds still play.
 
-A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a landed blow, a stagger, a parry) and enough **stamina**.
+A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a landed blow, a stagger, a parry) and enough **stamina**. Some casts need a [state](Skills.md#combo-states) on the body they hit, and [modifiers](Skills.md#modifiers) change how a cast is made.
 
 The stamina bar starts at **100** and [grows with training](#training-stamina). A second and a quarter after you last spent any, it refills at about **12 a second** on a bar of 100. A bigger bar refills faster, about 19 a second at 250, but still takes longer to fill from empty: about 8 seconds at 100 and about 13 at 250, once the pause is over. Refilling costs hunger: every 100 stamina refilled is about three quarters of a hunger point, so a faster refill drains hunger faster. A wall kick spends 10, a kick spends stamina too, and most casts 15 to 30.
 
@@ -103,7 +103,7 @@ A skill (Onslaught tree; gear can grant it) you slot into a cast slot. It kicks 
 - A target with a **raised shield loses its guard**: the shield goes on cooldown (1 to 5 seconds, longer the lighter the target) and the target staggers at least half a second.
 - A kick costs stamina and shares the 30 tick cooldown with the roll and the parry. The kick is a front push kick lasting about half a second: the leg snaps out level ahead, the torso leans back and the arms counterbalance, mirrored for a left-handed player. In first person your own leg swings up into view, with the leggings and boots you wear on it, and your held items stay on screen.
 - A ring of dust bursts from the point of contact, bigger and faster the harder the hit. A struck block throws chips of itself into it.
-- Skills build on it. **[Charged kick](#charged-kick)** winds it up. **Wall smash**: a kicked target that hits a wall takes the weight of the armor it wears as extra stagger. **Breach kick**: a target already staggered is knocked down for 2.5 seconds; a steady one only shoves. **Dropkick** (which carries the first creature it strikes down to the landing) and **Axe kick** are casts of their own.
+- Skills build on it. **Wall smash**: a kicked target that hits a wall takes the weight of the armor it wears as extra stagger. **Breach kick**: a target already staggered is knocked down for 2.5 seconds; a steady one only shoves. **Dropkick** (which carries the first creature it strikes down to the landing) and **Axe kick** are casts of their own.
 
 ### Launched bodies
 
@@ -125,14 +125,6 @@ Kicking a **block** within reach throws you back. So does kicking a creature at 
 - **Soft blocks are harmless to your foot:** wool, carpet, leaves, beds, dirt, sand, snow, hay bales, slime blocks, honey blocks and sponges.
 - **Wear:** a kick against something at least half as hard as your boot wears it by 1 point, and against something harder than the boot by 2. A broken boot protects no better than a bare foot and keeps its weight.
 
-### Charged kick
-
-A [Brute skill](Skills.md#brute) of its own: you don't need the plain kick to learn or use it. Press its cast key on the ground to draw the leg back, and let go to kick. A **full draw takes 1.5 seconds**, doubles the kick's Work and damage, and adds half again to your [recoil](#recoil). A tap is a plain-strength kick. A harder kick throws the target farther and is harder on your foot.
-
-While winding you move **70% slower** and can't parry, roll or make another kick. A sound and a flash mark the full draw. Holding past it keeps draining stamina. The kick also fires if your stamina runs out or you open a screen. A stagger, mounting something or grabbing someone spoils it, and the stamina is spent.
-
-Boots, launched bodies, recoil, Wall smash and Breach kick all apply to it.
-
 ## Grab
 
 A skill (Brute or Anchor tree) you slot into a cast slot: pressing it takes hold of something within 2 blocks, pressing it again lets go. It costs no stamina. A glove in the Curios *hands* slot ([leather gloves](Hazards.md#gloves) will do) improves the grab.
@@ -140,14 +132,14 @@ A skill (Brute or Anchor tree) you slot into a cast slot: pressing it takes hold
 A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't parry or roll, and **takes 25% more damage**. The hold ends when:
 
 - you press it again,
-- the hold runs out: **3 seconds**, plus 2 more with a glove, plus the grip skills (*Firm grip*, *Iron grip*, *Vice*),
+- the hold runs out: **3 seconds**, plus 2 more with a glove, plus 4 more with *Iron grip*,
 - it gets more than 3 blocks away (you rolled, or one of you was flung),
 - you take a single hit of 4 or more damage,
 - either of you dies or leaves.
 
 **A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times.
 
-**Throw** (a skill): let go of a hold while the held body is staggered and it is thrown past you along your look, farther the lighter it is against you. It leaves you recovering for 14 ticks, and rearms when you stagger something. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human shield* is a cast that needs a hold.
+**Throw** (a skill): let go of a hold while the held body is pinned and it is thrown past you along your look, farther the lighter it is against you, and leaves it airborne. It leaves you recovering for 14 ticks, and rearms when you stagger something. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human shield* is a cast that needs a hold.
 
 ## Stance wheel
 
@@ -196,7 +188,7 @@ Weapon skills triggered by how a blow lands (see [Skills](Skills.md)):
 
 ## How a blow is worked out
 
-A blow starts from the weapon's base damage. The attacker's flat bonuses are added first: weapon attunements such as extra damage, [material perks](Material_Perks.md) such as Smite, fist and charge bonuses, and weapon and bow traits. The attacker's multipliers then scale that total: where the strike landed, momentum, stance, tempo, backstab, riposte and stab. The defender's reductions come last and scale the whole blow that arrives: wards, deflect, damp, tether vulnerability, Stoneskin, suit modules and armor traits. A perked or attuned weapon therefore gains from backstab and momentum, and every defender ward reduces its bonus along with the rest.
+A blow starts from the weapon's base damage. The attacker's flat bonuses are added first: weapon attunements such as extra damage, [material perks](Material_Perks.md) such as Smite, fist and charge bonuses, and weapon and bow traits. The attacker's multipliers then scale that total: where the strike landed, stance, tempo, backstab, riposte and stab. The defender's reductions come last and scale the whole blow that arrives: wards, deflect, damp, tether vulnerability, Stoneskin, suit modules and armor traits. A perked or attuned weapon therefore gains from backstab, and every defender ward reduces its bonus along with the rest.
 
 ## Tethers
 
