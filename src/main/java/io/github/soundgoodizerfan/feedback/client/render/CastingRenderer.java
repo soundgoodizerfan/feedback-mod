@@ -40,6 +40,8 @@ public final class CastingRenderer {
     private static final float BASIN_FLOOR = 4 * PX, CELL_HALF = 2.5f * PX, MOLD_DEPTH = 1.5f * PX, POOL_MAX_Y = 12 * PX;
     /** Table: the recess floor, its depth to the top surface (y 16) and its half width (12x12 centred). */
     private static final float TABLE_FLOOR = 15 * PX, TABLE_DEPTH = 1 * PX, RECESS_HALF = 6 * PX;
+    /** Width of a mold or casting laid in the table recess: three quarters of it, so the sprite sits inside the rim. */
+    private static final float TABLE_ITEM = 1.5f * RECESS_HALF;
     private static final float LIFT = 0.004f;
 
     private CastingRenderer() {
@@ -160,7 +162,7 @@ public final class CastingRenderer {
             ItemStack slot = table.slot();
             if (level == null || slot.isEmpty())
                 return;
-            flatItem(slot, 0.5f, TABLE_FLOOR + LIFT, 0.5f, 2 * RECESS_HALF, pose, buffers, light, level);
+            flatItem(slot, 0.5f, TABLE_FLOOR + LIFT, 0.5f, TABLE_ITEM, pose, buffers, light, level);
             if (!(slot.getItem() instanceof MoldItem))
                 return;
             var content = MoldItem.contentOf(slot);
@@ -169,7 +171,7 @@ public final class CastingRenderer {
             if (MoldItem.isSet(slot, level)) {
                 var made = MoldItem.casting(slot).map(c -> c.result()).orElse(ItemStack.EMPTY);
                 if (!made.isEmpty()) {
-                    flatItem(made, 0.5f, TABLE_FLOOR + 3 * LIFT, 0.5f, 2 * RECESS_HALF, pose, buffers, light, level);
+                    flatItem(made, 0.5f, TABLE_FLOOR + 3 * LIFT, 0.5f, TABLE_ITEM, pose, buffers, light, level);
                     return;
                 }
             }
