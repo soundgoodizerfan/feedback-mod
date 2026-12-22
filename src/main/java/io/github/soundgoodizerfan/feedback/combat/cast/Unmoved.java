@@ -11,7 +11,6 @@ import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -51,7 +50,7 @@ public final class Unmoved {
         CastFx.crack(p.serverLevel(), feet, Vec3.ZERO, 0, 1.8f, TICKS);
         CastFx.rooted(p, TICKS);
         CastFx.debris(p.serverLevel(), feet, 16, 0.5);
-        CastFx.sound(p.serverLevel(), feet, SoundEvents.GRINDSTONE_USE, 1f, 0.5f);
+        CastFx.sound(p.serverLevel(), feet, FSounds.CAST_ROOT.get(), 1f, 1f);
         CastFx.sound(p.serverLevel(), feet, FSounds.CAST_SLAM.get(), 0.7f, 0.6f);
         return true;
     }
@@ -74,7 +73,7 @@ public final class Unmoved {
         if (Casts.stagger(p, foe, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2 * FALL)))
             StateMoves.land(p, "unmoved", foe);
         CastFx.shards(p.serverLevel(), p.position().add(0, 1.2, 0), CastFx.STEEL, 1.2f, 6);
-        CastFx.sound(p.serverLevel(), p.position(), SoundEvents.ANVIL_LAND, 0.5f, 0.8f);
+        CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_ANVIL.get(), 0.8f, 1f);
     }
 
     @SubscribeEvent

@@ -149,7 +149,7 @@ public final class CastFx {
 
     /** One heartbeat, heard by {@code p} alone. */
     static void heartbeat(ServerPlayer p, float pitch) {
-        p.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1f, pitch);
+        p.playNotifySound(io.github.soundgoodizerfan.feedback.registry.FSounds.CAST_HEART.get(),SoundSource.PLAYERS, 1f, pitch);
     }
 
     /** Better Combat's animated-hand slots, by ordinal (the server cannot load its enum). */

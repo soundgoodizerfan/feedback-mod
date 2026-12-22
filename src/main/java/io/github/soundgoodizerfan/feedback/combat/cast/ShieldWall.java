@@ -10,7 +10,6 @@ import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -44,8 +43,7 @@ final class ShieldWall {
         Vec3 feet = p.position().add(0, 0.1, 0);
         CastFx.shield(p, CastFx.ICE, 2.4f, TICKS);
         CastFx.debris(p.serverLevel(), feet.add(p.getLookAngle().multiply(1, 0, 1)), 10, 0.5);
-        CastFx.sound(p.serverLevel(), feet, FSounds.CAST_GUARD.get(), 1f, 0.6f);
-        CastFx.sound(p.serverLevel(), feet, SoundEvents.ANVIL_LAND, 0.4f, 0.5f);
+        CastFx.sound(p.serverLevel(), feet, FSounds.CAST_WALL.get(), 1f, 1f);
         CombatCues.everyone(p, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 1.2f);
         return true;
     }

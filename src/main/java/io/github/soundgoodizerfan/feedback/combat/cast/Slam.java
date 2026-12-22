@@ -11,7 +11,6 @@ import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
@@ -99,7 +98,7 @@ final class Slam {
             CastFx.crack(lv, start.add(0, 0.1, 0), d, CastFx.EMBER, (float) reach, 60);
             CastFx.debris(lv, start, 20, 0.6);
             CastFx.sound(lv, start, FSounds.CAST_SLAM.get(), 1f, 0.7f);
-            CastFx.sound(lv, start, SoundEvents.DEEPSLATE_BREAK, 1f, 0.5f);
+            CastFx.sound(lv, start, FSounds.CAST_CRACK.get(), 1f, 1f);
         });
         return true;
     }

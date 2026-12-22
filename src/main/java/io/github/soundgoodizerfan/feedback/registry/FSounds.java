@@ -346,6 +346,11 @@ public class FSounds {
             CAST_SLAM = ui("cast.slam"), CAST_SURGE = ui("cast.surge"), CAST_LOCK = ui("cast.lock"),
             CAST_SLASH = ui("cast.slash"), CAST_VEIL = ui("cast.veil"), CAST_MEND = ui("cast.mend"), CAST_GUARD = ui("cast.guard"), CAST_SHATTER = ui("cast.shatter");
 
+    /** One cast's own sound each: Slam's crack, Unmoved's stance and the blow that rings off it, Shield Wall planted, Execute's bell, Quiet Kill, a heartbeat, Shadow Step, Whirl. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAST_CRACK = ui("cast.crack"), CAST_ROOT = ui("cast.root"), CAST_ANVIL = ui("cast.anvil"),
+            CAST_WALL = ui("cast.wall"), CAST_BELL = ui("cast.bell"), CAST_HUSH = ui("cast.hush"), CAST_HEART = ui("cast.heart"),
+            CAST_BREATH = ui("cast.breath"), CAST_WHIRL = ui("cast.whirl");
+
     /** One turn of a staff spun in guard. */
     public static final DeferredHolder<SoundEvent, SoundEvent> STAFF_SPIN = ui("combat.staff_spin");
 

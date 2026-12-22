@@ -11,7 +11,6 @@ import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
@@ -66,7 +65,7 @@ public final class Finishers {
         CastFx.clip(p, "two_handed_slash_vertical_right", CastFx.TWO, 16, 4);
         CastFx.dim(p, 8);
         CastFx.cut(p, c, CastFx.CRIMSON, kill ? 3 : 2, 0.09f, 14);
-        Casts.later(p, 5, () -> CastFx.sound(lv, c, SoundEvents.BELL_BLOCK, 1f, 0.5f)); // nothing, then the bell
+        Casts.later(p, 5, () -> CastFx.sound(lv, c, FSounds.CAST_BELL.get(), 1f, 1f)); // nothing, then the bell
         return true;
     }
 
@@ -97,7 +96,7 @@ public final class Finishers {
         ServerLevel lv = p.serverLevel();
         Vec3 c = t.getBoundingBox().getCenter();
         CastFx.cut(p, c, 0x08060C, 1, 0.03f, 10);
-        CastFx.sound(lv, c, FSounds.CAST_VEIL.get(), 0.25f, 0.8f);
+        CastFx.sound(lv, c, FSounds.CAST_HUSH.get(), 0.25f, 1f);
         CastFx.heartbeat(p, 0.8f);
         return true;
     }

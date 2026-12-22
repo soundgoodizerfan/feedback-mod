@@ -53,7 +53,7 @@ final class Whirl {
         // the blade is heard going round: four beats, each from where the ribbon is by then
         for (int i = 0; i < 4; i++) {
             Vec3 side = Vec3.directionFromRotation(0, p.getYRot()).yRot(-i * (float) Math.PI / 2).scale(2.4);
-            later(p, i * 2, () -> CastFx.sound(level, p.position().add(side).add(0, 1, 0), FSounds.CAST_WHOOSH.get(), 0.8f, 1.1f));
+            later(p, i * 2, () -> CastFx.sound(level, p.position().add(side).add(0, 1, 0), FSounds.CAST_WHIRL.get(), 0.7f, 1f));
         }
         p.swing(InteractionHand.MAIN_HAND, true);
         CastFx.clip(p, "two_handed_spin", CastFx.TWO, 14, 4);

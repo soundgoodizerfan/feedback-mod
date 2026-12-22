@@ -1104,6 +1104,78 @@
       }
     ]
   },
+  "cast.crack": {
+    "sounds": [
+      {
+        "name": "feedback:combat/cast_crack",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "cast.root": {
+    "sounds": [
+      {
+        "name": "feedback:combat/cast_root",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "cast.anvil": {
+    "sounds": [
+      {
+        "name": "feedback:combat/cast_anvil",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "cast.wall": {
+    "sounds": [
+      {
+        "name": "feedback:combat/cast_wall",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "cast.bell": {
+    "sounds": [
+      {
+        "name": "feedback:combat/cast_bell",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "cast.hush": {
+    "sounds": [
+      {
+        "name": "feedback:combat/cast_hush",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "cast.heart": {
+    "sounds": [
+      {
+        "name": "feedback:combat/cast_heart",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "cast.breath": {
+    "sounds": [
+      {
+        "name": "feedback:combat/cast_breath",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "cast.whirl": {
+    "sounds": [
+      {
+        "name": "feedback:combat/cast_whirl",
+        "attenuation_distance": 24
+      }
+    ]
+  },
   "cast.slam": {
     "sounds": [
       {
