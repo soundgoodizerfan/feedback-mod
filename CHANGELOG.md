@@ -24,6 +24,9 @@ Newest first. Player-facing changes only.
 - Stronger: Reckoning adds a full blow to the parried energy, and Passing Cut spends only the combo steps it uses.
 - Fixed: Banked now counts for every blow of a cast, Slip keeps Riposte and the stagger, a weak stagger no longer cuts a strong one short, nothing a skill does moves someone who is Unmoved, a plated glove counts once in a cast, and skills leave other players alone where player fighting is off.
 - Casts answer you. A press that does nothing clicks and flashes its slot, or the stamina bar when you are short; a cast that is ready again ticks and lights its slot; and a cast that lands jolts the view and sounds as hard as it hit. Reduce motion turns off the jolt and flash, for parries and kicks too.
+- Ten casts look and sound like themselves: Slam, Unmoved, Shield Wall, Execute, Quiet Kill, Frenzy, Shadow Step, Reckoning, Medley and Whirl. A parried blow held for Reckoning glows on your weapon.
+- Fight states show on the body: stars round a staggered head, a swirl over disordered eyes, wind under an airborne body, scuffed ground round a pinned one, a puff as one braces, embers on one still hot.
+- The cast display hides while the skill screen is open.
 - Free to everyone: Field Dressing, Shove on vehicles, Staff Guard with a staff, and hitting with a gun, which is a stab with a bayonet fitted.
 - Arrows and thrown weapons can strike a flipped coin.
 - A kick costs its 10 stamina, not 25.

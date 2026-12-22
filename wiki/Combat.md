@@ -73,6 +73,23 @@ A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a land
 
 The stamina bar starts at **100** and [grows with training](#training-stamina). A second and a quarter after you last spent any, it refills at about **12 a second** on a bar of 100. A bigger bar refills faster, about 19 a second at 250, but still takes longer to fill from empty: about 8 seconds at 100 and about 13 at 250, once the pause is over. Refilling costs hunger: every 100 stamina refilled is about three quarters of a hunger point, so a faster refill drains hunger faster. A kick spends 10, and most casts 15 to 30.
 
+### Cast feedback
+
+A cast press that does nothing makes a click, and the reason flashes: the stamina bar when you are too tired, otherwise the cast's chip. A cast coming off its wait ticks and its chip flashes white. A landing cast has impact: a camera kick, a flash and a sound. Reduce motion calms the camera effects, removes Execute's screen dim and holds Frenzy's red edge still.
+
+Ten casts have their own look and sound:
+
+- **Slam:** cracks run along the ground and blocks hop.
+- **Unmoved:** your feet sink into cracked ground and a ring of dust stays while it lasts. A blow against you rings like an anvil.
+- **Shield Wall:** a tall see-through shield stands in front of you for as long as the cast holds.
+- **Execute:** the screen dims for a blink, one long red cut crosses it, then a low bell sounds.
+- **Quiet Kill:** a thin dark line and almost no sound, with one heartbeat only you hear.
+- **Frenzy:** a red screen edge and heat off your hands. A heartbeat only you hear speeds up as the time runs out.
+- **Shadow Step:** a dark copy stays where you left. It is only a picture and does not distract mobs.
+- **Reckoning:** the parried blow glows on your weapon while it is held, brighter for a harder blow. The glow goes dark when Reckoning or Discharge spends it.
+- **Medley:** each blow is colored by its kind, with the notes climbing.
+- **Whirl:** one ribbon circles you.
+
 ### Training stamina
 
 Spending stamina on anything (casts, held casts, kicks) trains the bar. Each point of size it gains takes more spending than the one before, up to a ceiling of **250**. Only the stamina you actually pay counts, so a discounted cost trains by the discounted amount. The action bar reads "Your stamina has grown to" and the size each time it grows. The growth is permanent and survives death. The stamina level itself, the held stance and gun strain start fresh after death or logging out.

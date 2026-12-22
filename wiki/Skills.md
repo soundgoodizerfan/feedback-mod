@@ -57,7 +57,7 @@ The three sockets for [modifiers](#modifiers) sit beside the cast slots.
 
 A small mark shows a skill's state: `*` learned, `+` ready to learn, `!` too few points, `-` locked.
 
-Lettered, colored chips show [fight states](#fight-states): on the left of a skill the states it needs, on the right the states it leaves. The letters and colors are those of the state pips over bodies.
+Lettered, colored chips show [fight states](#fight-states): on the left of a skill the states it needs, on the right the states it leaves. The letters and colors are those of the state pips over bodies. Pointing at a chip explains the state. The cast HUD is hidden while the screen is open.
 
 Skills show no names on the tree. Pointing at one shows its name and draws arcs to the skills it feeds and from the skills that feed it, running between trees of the same half.
 
@@ -90,6 +90,18 @@ World sources:
 - A mob with no target is unaware.
 
 **State pips.** Each state shows as a small colored square with one letter: S staggered, P pinned, A airborne, M marked, U unaware, B braced, H hot, D disordered. Bodies within 16 blocks carry a row of pips above their heads for their states. Your own states show under the stamina bar.
+
+**State effects on bodies.** Beside the pips, some states show on the body itself:
+
+- Staggered: stars circle the head.
+- Disordered: a swirl over the eyes and a wobbling head.
+- Airborne: wind streaks beneath.
+- Pinned: dust at the feet.
+- Braced: a short puff of dust.
+- Hot: embers once the flames are out.
+- Marked: brackets, shown only to the player who marked it.
+
+Unaware shows no effect beyond its pip.
 
 ## The trees
 
