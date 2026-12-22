@@ -241,8 +241,6 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
         if (shrapnel != null)
             Blast.scatter(server, null, lighter == null ? null : server.getServer().getPlayerList().getPlayer(lighter),
                     net.minecraft.world.phys.Vec3.atCenterOf(at), power, shrapnel);
-        if (lighter != null && server.getServer().getPlayerList().getPlayer(lighter) instanceof net.minecraft.server.level.ServerPlayer p)
-            io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.salvaged(p, "charge/" + at.asLong());
     }
 
     /** Breaks the blocks along {@link #bore} from the charge, as far as {@code power} carries, none harder than it can cut; stops at the first it cannot. */

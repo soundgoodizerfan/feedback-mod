@@ -14,7 +14,6 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
-import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
@@ -84,9 +83,9 @@ public final class Kicking {
         return Optional.ofNullable(best);
     }
 
-    /** Runs a kick press for {@code player}: the verdict, the cost and the blow. */
+    /** Runs a kick press for {@code player}: the verdict and the blow; the cast has taken its stamina. */
     public static void kick(ServerPlayer player) {
-        if (!canKick(player) || !Stamina.spend(player, KickTuning.STAMINA)) {
+        if (!canKick(player)) {
             player.playNotifySound(FSounds.PRESS_DENIED.get(), SoundSource.PLAYERS, FeelTuning.DENY_VOLUME, FeelTuning.DENY_PITCH);
             return;
         }
@@ -122,8 +121,6 @@ public final class Kicking {
         float hardness = Boot.struck(target);
         float mass = ParryTuning.standInMass(target);
         boolean guard = target.isBlocking();
-        // Read before the blow lands: a staggered target is already broken, a steady one is not.
-        boolean broken = CombatState.of(target).phase() == CombatPhase.STAGGER;
         if (guard)
             breakGuard(target, Mth.clamp(Math.round(impact / mass * KickTuning.DISABLE_PER_SPECIFIC_IMPACT), KickTuning.DISABLE_MIN, KickTuning.DISABLE_MAX));
         // A hard, heavy boot cuts as well as shoves: its mass carries the work, its hardness lets it bite.
@@ -145,18 +142,12 @@ public final class Kicking {
         else if (ParryTuning.rawStaggerTicks(impact, mass) >= KickTuning.STAGGER_MIN_RAW)
             stagger(target, ParryTuning.staggerTicks(new Work(impact), mass), ParryTuning.STAGGER_SLOW);
         Rearms.on(player, Rearm.STAGGER);
-        // Breach Kick: kick what is already broken. A target mid-stagger is put down; a steady one only shoves.
-        if (broken && Skills.unlocked(player, SkillKey.BREACH_KICK)) {
-            stagger(target, KickTuning.DOWN_TICKS, KickTuning.DOWN_SLOW);
-            target.setDeltaMovement(target.getDeltaMovement().add(0, KickTuning.DOWN_POP, 0));
-            target.hurtMarked = true;
-        }
         // Rowelled spurs cut what the heel meets.
         io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.worn(player).stream().filter(w -> w.id().equals("rowel")).findFirst()
                 .ifPresent(w -> io.github.soundgoodizerfan.feedback.modular.trait.Billhook.open(target, player,
                         w.params().get("bleed_seconds", 4f), w.params().get("bleed_damage", 1f)));
         // What the body hits on its way, it takes then.
-        Launches.launch(player, target, Skills.unlocked(player, SkillKey.WALL_SMASH));
+        Launches.launch(player, target);
         // A body much heavier than the kicker gives less than it takes: the rest goes back into the kicker.
         float ratio = (BodyMass.of(target) + BodyMass.worn(target)) / (BodyMass.of(player) + BodyMass.worn(player));
         if (ratio >= KickTuning.RECOIL_MASS_RATIO)

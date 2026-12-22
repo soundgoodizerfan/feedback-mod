@@ -2,17 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -217,12 +213,6 @@ public final class GunShots {
     /** When each shooter last fired, wall-clock ms: what an open bolt's first shot reads. */
     private static final Map<UUID, Long> LAST_SHOT = new HashMap<>();
 
-    /** Dodge Charge: the next pull from either hand of {@code shooter} waits out no cycle. */
-    public static void clearCycle(Player shooter) {
-        NEXT_OK.remove(new HandKey(shooter.getUUID(), false));
-        NEXT_OK.remove(new HandKey(shooter.getUUID(), true));
-    }
-
     /** Milliseconds since {@code shooter} last fired, or a long time if they have not (server). */
     public static long msSinceShot(Player shooter) {
         Long last = LAST_SHOT.get(shooter.getUUID());
@@ -415,7 +405,7 @@ public final class GunShots {
         GunFigures figures = GunCondition.hooped(base.get(), gun, level).aged(GunCondition.condition(gun), GunFu.bloomHeat(shooter, heat));
         // Traits that read the shooter's hands and the dual-wield rule are a player's; a mob fires the bake as it stands.
         if (shooter instanceof Player player) {
-            figures = GunFu.rolled(player, ModularTraits.gunAimed(player, gun, figures));
+            figures = ModularTraits.gunAimed(player, gun, figures);
             if (GunItem.dualWielding(player))
                 figures = figures.oneHanded();
             if (fanned)
@@ -470,7 +460,6 @@ public final class GunShots {
                 round.blast(materials), RubberRounds.isRubber(projectile), Flight.of(round, materials));
         io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launched();
         recoilCancel(level, shooter, round.payloadPerks(materials).get(io.github.soundgoodizerfan.feedback.process.Material.Perk.BOUNCE), yaw, pitch);
-        GunFu.shotFired(level, shooter, gun, figures, heat);
         if (shooter instanceof net.minecraft.server.level.ServerPlayer server) {
             ModularTraits.gunFired(server, gun, figures);
             // A shot the server made (a cook-off, a cast, a free shot) kicks the view as the player's own pull would, unless the cast turns the camera itself.
@@ -510,8 +499,6 @@ public final class GunShots {
      */
     public static void bookShot(ServerLevel level, LivingEntity shooter, ItemStack gun, GunFigures figures, float heat,
                                 InteractionHand hand, boolean aimed) {
-        figures = GunFu.rolled(shooter, figures);
-        GunFu.shotFired(level, shooter, gun, figures, heat);
         if (shooter instanceof net.minecraft.server.level.ServerPlayer server) {
             ModularTraits.gunFired(server, gun, figures);
             if (!clientShot && !cameraTurned)
@@ -614,17 +601,16 @@ public final class GunShots {
      */
     /**
      * A gun in each hand is held out of the way of the other: a reload takes {@link GunTuning#GUN_DUAL_RELOAD_MULT} times
-     * as long, less the share of the extra that {@link Figure#DUAL_RELOAD} (Twin Reload) takes off.
+     * as long.
      */
     public static float reloadScale(Player player) {
         // Apothic's draw speed (bow affixes and gems) is a gun's ready time too: twice the draw speed, half the reload.
-        float ready = (1f - Mth.clamp(Skills.modifier(player, Figure.PRACTISED_RELOAD), 0f, 0.5f))
+        float ready = 1f
                 / Math.max(0.25f, io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.attribute(player,
                         io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.DRAW_SPEED));
         if (!(player.getMainHandItem().getItem() instanceof GunItem && player.getOffhandItem().getItem() instanceof GunItem))
             return ready;
-        float relief = Mth.clamp(Skills.modifier(player, Figure.DUAL_RELOAD), 0f, 1f);
-        return ready * (1f + (GunTuning.GUN_DUAL_RELOAD_MULT - 1f) * (1f - relief));
+        return ready * GunTuning.GUN_DUAL_RELOAD_MULT;
     }
 
     /** Whether a reload would put anything into {@code gun}: a round of its bore with room, or a fuller magazine than it has. */
@@ -656,16 +642,9 @@ public final class GunShots {
         return pick;
     }
 
-    /** {@code baseMs} of reload as this player does it: scaled by their skills and Haste, and cut to what a roll has left (Spent-Case Draw). */
+    /** {@code baseMs} of reload as this player does it: scaled by {@link #reloadScale} and Haste. */
     private static long scaled(Player player, long baseMs) {
-        long ms = io.github.soundgoodizerfan.feedback.core.Haste.time(Math.round(baseMs * reloadScale(player)), player);
-        // Spent-Case Draw: reloading mid-roll, the roll's own remaining time is the beat if that is shorter.
-        var phase = io.github.soundgoodizerfan.feedback.combat.state.CombatState.of(player);
-        if ((phase.phase() == io.github.soundgoodizerfan.feedback.combat.state.CombatPhase.ROLL
-                || phase.phase() == io.github.soundgoodizerfan.feedback.combat.state.CombatPhase.ROLL_RECOVERY)
-                && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(player, SkillKey.GUN_FU_SPENT_CASE_DRAW))
-            ms = Math.min(ms, (phase.ticksLeft() + (phase.phase() == io.github.soundgoodizerfan.feedback.combat.state.CombatPhase.ROLL ? phase.then() : 0)) * 50L);
-        return ms;
+        return io.github.soundgoodizerfan.feedback.core.Haste.time(Math.round(baseMs * reloadScale(player)), player);
     }
 
     /** Whether {@code gun}'s rounds go in one at a time, each as the free hand seats it (a tube, a cylinder). */
@@ -701,8 +680,6 @@ public final class GunShots {
 
     /** Start a reload of whichever held gun needs it most; it carries on to the other while R is held. */
     public static void reloadStart(Player player, long nowMs) {
-        if (GunFu.hotClear(player))
-            return;
         InteractionHand hand = player.isSpectator() || RELOADS.containsKey(player.getUUID()) ? null : neediest(player);
         if (hand == null)
             return;
@@ -909,9 +886,6 @@ public final class GunShots {
         GunFigures each = pellets > 1 ? f.asPellet(pellets) : f;
         Vec3 origin = origin(shooter);
         Vec3 muzzle = origin.add(Vec3.directionFromRotation(pitch, yaw).scale(0.4));
-        // Dead Eye: the shot is exact, and its round is harder than it was (it goes through more armour).
-        boolean exact = shooter instanceof net.minecraft.server.level.ServerPlayer sp
-                && io.github.soundgoodizerfan.feedback.combat.cast.DeadEye.consume(sp);
         int bend = io.github.soundgoodizerfan.feedback.modular.attunement.LodeKinds.bend(gun, level);
         boolean wet = !gun.isEmpty() && io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.level(gun, "wet_round") > 0;
         // Apothic's arrow velocity and arrow damage (bow affixes and gems) act on a gun's round too, read once as it leaves the barrel.
@@ -922,7 +896,7 @@ public final class GunShots {
         if (speedMult != 1f || damageMult != 1f)
             Feedback.LOGGER.debug("Gun shot by {}: apothic arrow velocity x{}, arrow damage x{}", shooter.getName().getString(), speedMult, damageMult);
         for (int k = 0; k < pellets; k++) {
-            float r = exact ? 0f : each.spreadDeg() * Mth.sqrt(level.random.nextFloat());
+            float r = each.spreadDeg() * Mth.sqrt(level.random.nextFloat());
             float theta = level.random.nextFloat() * Mth.TWO_PI;
             float aimPitch = Mth.clamp(pitch + r * Mth.sin(theta), -90f, 90f);
             float aimYaw = yaw + r * Mth.cos(theta);
@@ -933,7 +907,7 @@ public final class GunShots {
             shot.incendiary = incendiary;
             shot.blast = blast;
             shot.rubber = rubber;
-            shot.hardness = exact ? hardness * 2f : hardness;
+            shot.hardness = hardness;
             shot.gun = gun.copyWithCount(1);
             shot.spell = io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.carried();
             shot.flight = flight;
@@ -1445,7 +1419,6 @@ public final class GunShots {
         BlockHitResult block = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE, CollisionContext.empty()));
         Vec3 end = block.getType() == HitResult.Type.MISS ? to : block.getLocation();
-        io.github.soundgoodizerfan.feedback.combat.cast.PinDown.flyby(level, s.shooter, from, end);
 
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, s.shooter, from, end,
                 new AABB(from, end).inflate(1.0),

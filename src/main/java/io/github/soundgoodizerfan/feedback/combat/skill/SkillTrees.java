@@ -8,16 +8,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
-import com.mojang.serialization.JsonOps;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
-import net.minecraft.util.profiling.ProfilerFiller;
 
 /**
  * Loads every {@link SkillTree} from {@code data/<ns>/skill_tree/*.json}. The loaded list is also what
@@ -31,7 +24,7 @@ public class SkillTrees extends io.github.soundgoodizerfan.feedback.core.DataTab
 
 
     /** What a node that unlocks a move is: the tree it sits in and the node, found by the move's id. */
-    public record Unlocker(String tree, SkillTree.Node node) {
+    public record Unlocker(SkillTree tree, SkillTree.Node node) {
     }
 
     private Map<String, List<Unlocker>> byUnlock = Map.of();
@@ -51,7 +44,7 @@ public class SkillTrees extends io.github.soundgoodizerfan.feedback.core.DataTab
 
     @Override
     protected java.util.Comparator<SkillTree> order() {
-        return Comparator.comparing(SkillTree::tree);
+        return Comparator.comparing(SkillTree::half).thenComparingInt(SkillTree::order).thenComparing(SkillTree::tree);
     }
 
     @Override
@@ -64,7 +57,7 @@ public class SkillTrees extends io.github.soundgoodizerfan.feedback.core.DataTab
         Map<String, List<Unlocker>> map = new java.util.HashMap<>();
         for (SkillTree t : trees)
             for (SkillTree.Node n : t.nodes())
-                n.effect().unlock().ifPresent(move -> map.computeIfAbsent(move, k -> new ArrayList<>()).add(new Unlocker(t.tree(), n)));
+                n.effect().unlock().ifPresent(move -> map.computeIfAbsent(move, k -> new ArrayList<>()).add(new Unlocker(t, n)));
         byUnlock = Map.copyOf(map);
     }
 

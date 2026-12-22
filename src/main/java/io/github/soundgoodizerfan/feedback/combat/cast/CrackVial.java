@@ -21,15 +21,19 @@ final class CrackVial {
     private CrackVial() {
     }
 
-    /** Crack vial: a bottle from your pack is smashed on the body at arm's length, so its whole dose lands on that one body and none of it spreads. The bottle is the cost: no live potion, no cast. */
+    /** Crack vial: a bottle from your pack is smashed on the body at arm's length, so its whole dose lands on that one body and none of it spreads. With no live potion a water bottle soaks it instead. The bottle is the cost: neither, no cast. */
     static boolean act(ServerPlayer p) {
         LivingEntity t = ahead(p, 3.2, 0.5);
         if (t == null)
             return false;
         FluidStack drawn = Vials.draw(p, PotionTuning.SPRAY_DOSE_MB);
-        if (drawn.isEmpty())
+        if (!drawn.isEmpty())
+            Vials.dose(p, t, drawn);
+        else if (Vials.water(p))
+            io.github.soundgoodizerfan.feedback.combat.skill.Weakness.soak(t);
+        else
             return false;
-        Vials.dose(p, t, drawn);
+        StateMoves.land(p, "crack_vial", t);
         stagger(p, t, new Work(30f));
         Vec3 at = t.position().add(0, t.getBbHeight() * 0.7, 0);
         CastFx.shards(p.serverLevel(), at, 0xFFFFFF, 0.9f, 6);

@@ -91,9 +91,10 @@ public final class CombatKeys {
             }
             return;
         }
-        // Wall kick: a fresh jump tap in the air against a wall (never a held key); the server checks the unlock, momentum and facing against a wall; the server checks the unlock and the momentum.
+        // Wall kick: a fresh jump tap in the air near a wall (never a held key); the server checks the unlock, the momentum and which way the wall is.
         boolean jump = mc.options.keyJump.isDown();
-        if (jump && !jumpHeld && !player.isShiftKeyDown() && !player.onGround() && player.horizontalCollision)
+        if (jump && !jumpHeld && !player.isShiftKeyDown() && !player.onGround()
+                && io.github.soundgoodizerfan.feedback.combat.cast.WallRun.wallBeside(player))
             PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.combat.roll.WallKickPayload());
         jumpHeld = jump;
         // The Knuckleblaster's press is the punch key too: a tap throws the heavy punch, and holding on after it fires the shells.

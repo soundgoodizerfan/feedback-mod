@@ -6,7 +6,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm;
 
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +22,7 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public final class Rearms {
 
-    /** Ticks a {@code TIME} rearm takes before {@link Figure#REARM_TICKS}. */
+    /** Ticks a {@code TIME} rearm takes. */
     public static final int BASE_TICKS = 100;
 
     private record Spent(Rearm kind, long until, long at) {
@@ -77,27 +76,17 @@ public final class Rearms {
                 if (n.effect().unlock().filter(tech::equals).isPresent()) {
                     Rearm kind = t.rearmOf(n);
                     long until = who.level().getGameTime()
-                            + Math.max(1, BASE_TICKS + Math.round(Skills.modifier(who, Figure.REARM_TICKS)));
+                            + BASE_TICKS;
                     SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(kind, until, who.level().getGameTime()));
                     return;
                 }
     }
 
-    /** {@code tech} fired and waits {@code ticks} (a jewel cast, which no tree node carries and which sets its own cooldown), cut by a practised hand. */
+    /** {@code tech} fired and waits {@code ticks} (a jewel cast, which no tree node carries and which sets its own cooldown). */
     public static void spendFor(LivingEntity who, String tech, int ticks) {
         long now = who.level().getGameTime();
-        long until = now + Math.max(1, ticks + Math.round(Skills.modifier(who, Figure.REARM_TICKS)));
+        long until = now + Math.max(1, ticks);
         SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(Rearm.TIME, until, now));
-    }
-
-    /** A timed rearm of {@code tech} that is running keeps only {@code share} of what it has left (a practised hand comes back sooner). */
-    public static void shorten(LivingEntity who, String tech, float share) {
-        Map<String, Spent> mine = SPENT.get(who.getUUID());
-        Spent s = mine == null ? null : mine.get(tech);
-        if (s == null || s.kind() != Rearm.TIME)
-            return;
-        long now = who.level().getGameTime();
-        mine.put(tech, new Spent(s.kind(), now + Math.round((s.until() - now) * share), s.at()));
     }
 
     /** {@code who} dealt or took a blow: the fight clock for {@link #QUIET_TICKS}. */

@@ -7,9 +7,6 @@ import io.github.soundgoodizerfan.feedback.core.FTuning;
 import dev.ryanhcode.sable.companion.SableCompanion;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.vehicle.BodyPush;
 import java.util.HashMap;
@@ -144,11 +141,6 @@ final class Shove {
         double back = impulse / mine / FTuning.TICKS_PER_SECOND; // m/s of the reaction, as blocks per tick
         p.setDeltaMovement(p.getDeltaMovement().add(-dir.x * back, 0, -dir.z * back));
         p.hurtMarked = true;
-        double sum = WORK.merge(p.getUUID(), work, Double::sum);
-        if (sum >= ShoveTuning.WORK_PER_POINT) {
-            WORK.put(p.getUUID(), sum - ShoveTuning.WORK_PER_POINT);
-            SkillEarning.pushed(p, body.getUniqueId());
-        }
         return true;
     }
 

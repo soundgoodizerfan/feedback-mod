@@ -2,25 +2,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat;
 
+import io.github.soundgoodizerfan.feedback.combat.cast.Unmoved;
+import io.github.soundgoodizerfan.feedback.combat.cast.Planted;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.Brace;
 import io.github.soundgoodizerfan.feedback.combat.cast.GritTeeth;
 import io.github.soundgoodizerfan.feedback.combat.cast.HumanShield;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelCharms;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelStates;
-import io.github.soundgoodizerfan.feedback.combat.cast.MarkAndFire;
-import io.github.soundgoodizerfan.feedback.combat.cast.Pavise;
-import io.github.soundgoodizerfan.feedback.combat.cast.RisingTempo;
 import io.github.soundgoodizerfan.feedback.combat.cast.StaffGuard;
 import io.github.soundgoodizerfan.feedback.combat.hit.FistStances;
-import io.github.soundgoodizerfan.feedback.combat.hit.MeleeStances;
 import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
 import io.github.soundgoodizerfan.feedback.combat.parry.Parrying;
 import io.github.soundgoodizerfan.feedback.combat.roll.Rolling;
-import io.github.soundgoodizerfan.feedback.combat.skill.Backstabs;
-import io.github.soundgoodizerfan.feedback.combat.skill.BowCraft;
-import io.github.soundgoodizerfan.feedback.combat.skill.QuietHand;
-import io.github.soundgoodizerfan.feedback.combat.skill.Tipping;
 import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
 import io.github.soundgoodizerfan.feedback.machine.creeper.CreeperEvents;
@@ -72,7 +66,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * adding it to its phase's list; do not subscribe to the event from combat code.
  * <p>
  * The phases, in order: {@link Phase#AVOID} (the blow is cancelled: roll, staff guard, charm, parry), {@link Phase#REDIRECT} (the blow is moved or
- * absorbed: shields, braces, marks, weakness, the parry's answer), {@link Phase#BLOW} (the attacker's flats, then the attacker's multipliers and armour-through, then the defender's side),
+ * absorbed: shields, braces, the parry's answer), {@link Phase#BLOW} (the attacker's flats, then the attacker's multipliers and armour-through, then the defender's side),
  * {@link Phase#AFTER} (jewel states) and {@link Phase#LAST} (what must see the final amount). The non-combat contributors (modular traits, attunements,
  * perks, potions, suit modules, buffs, the creeper carrier) are in the same lists after the combat ones, in the phase of the priority they had; {@code ArmourCurve}
  * stays its own subscriber on the armour reduction.
@@ -93,12 +87,12 @@ public final class DamageResolver {
 
     private static final List<Consumer<LivingIncomingDamageEvent>> AVOID = List.of(Rolling::onIncoming, StaffGuard::onIncoming, Parrying::onIncoming,
             JewelCharms::onHurt);
-    private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(HumanShield::onIncoming, Brace::onBraced, MarkAndFire::onDamage,
-            Pavise::onIncoming, Weakness::onDamage, Parrying::onAnswer);
+    private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(HumanShield::onIncoming, Brace::onBraced,
+            Unmoved::onIncoming, Parrying::onAnswer);
     /**
      * The blow, in three groups whose order is the rule (multipliers commute, flats and the armour-through ones do not): first what the attacker
      * adds to the blow as flat damage (fist, charge, weapon attunements and perks, weapon and bow traits), as vanilla adds Sharpness before the
-     * critical multiplier; then the attacker's multipliers (where the strike landed, speed, stance, tempo, backstab, riposte, the stab) and the
+     * critical multiplier; then the attacker's multipliers (where the strike landed, speed, openings, stance, riposte, the stab) and the
      * armour-through ones, which recompute the whole blow against armour; then everything on the defender's side (states, wards, cuts, soaks),
      * so a defender's cut scales the whole blow that arrives. Within a group order does not change the figure.
      */
@@ -111,12 +105,11 @@ public final class DamageResolver {
             RangedDispatch::onArrowHit,
             ImbueEvents::onStrike,
             // the attacker's multipliers, then armour-through
-            Strike::onIncoming, MeleeStances::onIncoming, RisingTempo::onBlow, Backstabs::onIncoming, BowCraft::onIncoming,
+            Strike::onIncoming, Weakness::onDamage, Planted::onBlow,
             Parrying::onRiposte,
             io.github.soundgoodizerfan.feedback.combat.skill.Modifiers::onBlow,
             BladeCharge.Events::onStab,
             BuffEvents::onDamage,
-            Tipping::onBlow,
             Hammer::onIncoming,
             // the defender's side
             Tethers::onIncomingDamage, WitherCore::onDamage, GritTeeth::onIncoming,
@@ -155,8 +148,7 @@ public final class DamageResolver {
     private static final List<Consumer<LivingIncomingDamageEvent>> AFTER = List.of(JewelStates::onIncoming,
             ModularCurio::onHurt,
             ModularTraits::onWornHurt);
-    private static final List<Consumer<LivingIncomingDamageEvent>> LAST = List.of(QuietHand::onBlow,
-            ModularCurio::onSoaked);
+    private static final List<Consumer<LivingIncomingDamageEvent>> LAST = List.of(ModularCurio::onSoaked);
 
     private DamageResolver() {
     }

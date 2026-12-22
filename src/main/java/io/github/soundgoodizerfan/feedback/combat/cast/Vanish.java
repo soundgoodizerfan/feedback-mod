@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -21,9 +19,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /**
- * Vanish: true invisibility, held. It holds only while you stand still and the light is low; striking or moving breaks it.
+ * Vanish: true invisibility, held. It holds only while you stand still or walk crouched and the light is low; striking or moving faster breaks it.
  * In the world it is an uncanny stillness, a stealthiness indistinguishable from invisibility in the dark, never magic.
- * With Long shadow it also holds while you walk crouched.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 final class Vanish {
@@ -36,12 +33,12 @@ final class Vanish {
     private static final Set<UUID> ACTIVE = new HashSet<>();
     private static final Map<UUID, Vec3> LAST = new HashMap<>();
 
-    /** Whether {@code p} is dark enough and still (or crouch-walking, with Long shadow) to be unseen. */
+    /** Whether {@code p} is dark enough and still (or crouch-walking) to be unseen. */
     private static boolean hidden(ServerPlayer p) {
         Vec3 last = LAST.put(p.getUUID(), p.position());
         double moved = last == null ? 0 : p.position().subtract(last).multiply(1, 0, 1).lengthSqr();
         boolean slow = moved <= CastTuning.VANISH_STILL
-                || p.isCrouching() && moved <= CastTuning.VANISH_CROUCH_WALK && Skills.unlocked(p, SkillKey.LONG_SHADOW);
+                || p.isCrouching() && moved <= CastTuning.VANISH_CROUCH_WALK;
         return slow && !p.isSprinting() && p.level().getMaxLocalRawBrightness(p.blockPosition()) <= CastTuning.VANISH_DARK;
     }
 

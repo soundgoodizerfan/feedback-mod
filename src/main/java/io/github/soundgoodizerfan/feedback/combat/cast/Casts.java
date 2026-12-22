@@ -2,6 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import net.minecraft.world.item.ProjectileWeaponItem;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import io.github.soundgoodizerfan.feedback.weapon.GunItem;
+import io.github.soundgoodizerfan.feedback.weapon.GunBludgeon;
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
+import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
@@ -108,68 +114,28 @@ public final class Casts {
     public static final List<Cast> ALL = List.of(
             new Cast("kick", 10, false, Casts::kick),
             new Cast("field_dressing", 0, FieldDressing::act, FieldDressing.HOLD),
-            new Cast("second_breath", 0, SecondBreath::act),
-            new Cast("cauterize", 15, Cauterize::act),
-            new Cast("shake_off", 20, ShakeOff::act),
-            new Cast("tend", 0, Aid::tend, Aid.TEND),
-            new Cast("cut_loose", 20, Aid::cutLoose),
-            new Cast("grab", 0, false, Casts::grab),
-            new Cast("coin_flip", 15, CoinShot::flip),
-            new Cast("quake_leap", 25, QuakeLeap::act),
-            new Cast("whirl", 30, Whirl::act),
-            new Cast("forge_slam", 30, ForgeSlam::act),
-            new Cast("flurry", 30, Flurry::act),
-            new Cast("shadow_step", 25, ShadowStep::act),
-            new Cast("walking_fire", 30, WalkingFire::act),
-            new Cast("overwatch", 25, Overwatch::act),
-            new Cast("pavise", 25, Pavise::act),
-            new Cast("suppressing_fire", 20, SuppressingFire::act, SuppressingFire.HOLD),
-            new Cast("muzzle_flash", 30, MuzzleFlash::act),
-            new Cast("hamstring", 25, Hamstring::act),
-            new Cast("mark_and_fire", 10, MarkAndFire::act, MarkAndFire.HOLD),
-            new Cast("dropkick", 25, Dropkick::act),
-            new Cast("shield_wall", 25, ShieldWall::act),
-            new Cast("reckoning", 30, Reckoning::act),
-            new Cast("wall_run", 20, WallRun::act),
-            new Cast("slide", 15, Slide::act),
-            new Cast("smoke_step", 25, SmokeStep::act),
-            new Cast("vanish", 5, false, Vanish::act, Vanish.HOLD),
-            new Cast("pocket_sand", 15, PocketSand::act),
-            new Cast("challenge", 15, Challenge::act),
-            new Cast("advance", 25, Advance::act),
-            new Cast("punish", 25, Punish::act),
-            new Cast("uppercut", 25, Uppercut::act),
-            new Cast("frenzy", 30, Frenzy::act),
-            new Cast("stomp", 20, Stomp::act),
-            new Cast("axe_kick", 25, AxeKick::act),
-            new Cast("cleave", 30, Cleave::act),
-            new Cast("rend", 25, Rend::act),
-            new Cast("crack_vial", 15, CrackVial::act),
-            new Cast("fume", 25, Fume::act),
-            new Cast("cascade", 25, Cascade::act),
-            new Cast("sunder", 30, Sunder::act),
-            new Cast("kindle", 20, Kindle::act),
-            new Cast("barge", 25, Barge::act),
-            new Cast("shoulder_charge", 30, ShoulderCharge::act),
-            new Cast("pin", 20, Pin::act),
-            new Cast("stampede", 20, Stampede::act),
-            new Cast("called_shot", 25, CalledShot::act),
-            new Cast("size_up", 15, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::sizeUp),
-            new Cast("exploit", 30, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::exploit),
-            new Cast("soft_spot", 25, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::softSpot),
-            new Cast("spoor", 20, Spoor::act),
-            new Cast("fleet", 20, Pace::act),
-            new Cast("point_blank", 25, PointBlank::act),
-            new Cast("snap_volley", 30, SnapVolley::act),
-            new Cast("quick_draw", 20, QuickDraw::act),
-            new Cast("human_shield", 20, HumanShield::act),
-            new Cast("disarm_shot", 25, DisarmShot::act),
             new Cast("shove", 0, false, Shove::act, Shove.HOLD),
+            new Cast("staff_guard", 5, false, StaffGuard::act, StaffGuard.HOLD),
+            new Cast("grab", 0, false, Casts::grab),
+            new Cast("cauterize", 15, Cauterize::act),
+            new Cast("shield_wall", 25, ShieldWall::act),
+            new Cast("unmoved", 30, Unmoved::act),
+            new Cast("shadow_step", 25, ShadowStep::act),
+            new Cast("pocket_sand", 15, PocketSand::act),
+            new Cast("vanish", 5, false, Vanish::act, Vanish.HOLD),
+            new Cast("challenge", 15, Challenge::act),
+            new Cast("reckoning", 30, Reckoning::act),
+            new Cast("uppercut", 25, Uppercut::act),
+            new Cast("slam", 30, Slam::act),
+            new Cast("throw", 20, io.github.soundgoodizerfan.feedback.combat.grab.Throwing::act),
+            new Cast("quake_leap", 25, QuakeLeap::act),
+            new Cast("flurry", 30, Flurry::act),
             new Cast("passing_cut", 25, PassingCut::act),
-            new Cast("fan_hammer", 20, Fan::act),
-            new Cast("yank_guard", 20, YankGuard::act),
-            new Cast("shield_bash", 20, Bash::act),
-            new Cast("staff_guard", 5, false, StaffGuard::act, StaffGuard.HOLD));
+            new Cast("frenzy", 30, Frenzy::act),
+            new Cast("size_up", 15, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::sizeUp),
+            new Cast("coin_flip", 15, CoinShot::flip),
+            new Cast("crack_vial", 15, CrackVial::act),
+            new Cast("exploit", 30, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::exploit));
 
     private Casts() {
     }
@@ -241,7 +207,7 @@ public final class Casts {
     private static boolean canFire(ServerPlayer p, Cast c) {
         if (Stamina.get(p) < c.cost())
             return false;
-        // Second Mark's second coin costs stamina but no rearm.
+        // Second coin's other coin costs stamina but no rearm.
         boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
         boolean jewel = JewelCasts.is(c.id());
         if (io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) && io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id()) > 0)
@@ -269,8 +235,6 @@ public final class Casts {
         // a jewel cast pays, wears and starts its own cooldown inside its act (JewelCasts), a charge at a time
         if (c.rearms() && !followUp && !jewel)
             Rearms.spend(p, c.id()); // after the act, so a stagger it dealt does not rearm it at once
-        if (c.id().equals("cauterize") && Skills.unlocked(p, SkillKey.SEAR_SHUT))
-            Rearms.shorten(p, "cauterize", CastTuning.SEAR_SHUT_REARM);
         Modifiers.emptyBank(p);
         return true;
     }
@@ -378,10 +342,35 @@ public final class Casts {
         return true;
     }
 
-    /** The grab, as a cast: a press takes hold, or lets go (and throws). Free, so a hold can always be released. */
+    /** The grab, as a cast: a press takes hold, or lets go. Free, so a hold can always be released. */
     private static boolean grab(ServerPlayer p) {
         io.github.soundgoodizerfan.feedback.combat.grab.Grabbing.press(p);
         return true;
+    }
+
+    /** Whether {@code p} holds a melee weapon in the main hand: something that strikes harder than a fist and is not a gun or a bow. */
+    static boolean melee(ServerPlayer p) {
+        var held = Stances.mainHand(p).getItem();
+        return !(held instanceof GunItem) && !(held instanceof ProjectileWeaponItem) && !Stances.mainHand(p).isEmpty()
+                && p.getAttributeValue(Attributes.ATTACK_DAMAGE) >= 2;
+    }
+
+    /** STAND-IN: a bare fist's full cast blow. */
+    private static final float FIST = 7f;
+
+    /** One full blow with whatever {@code p} holds: a fist and its plate, a gun swung as a club, a weapon its own damage. */
+    static float blow(ServerPlayer p) {
+        var held = Stances.mainHand(p);
+        if (held.isEmpty())
+            return FIST + CombatGear.of(p).fist();
+        var gun = held.getItem() instanceof GunItem ? GunItem.figures(held) : null;
+        return gun != null ? GunBludgeon.damage(gun) : (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+    }
+
+    /** Spoils whatever {@code p} is charging or holding (No breathing room); nothing is paid back. */
+    static void interrupt(ServerPlayer p) {
+        WINDING.remove(p.getUUID());
+        letGo(p);
     }
 
     /** The nearest living thing in front within {@code range}, in a cone, or null. */
@@ -445,12 +434,11 @@ public final class Casts {
         }
     }
 
-    /** A parry has just landed on {@code defender} for {@code amount} of damage (Parrying calls this): Reckoning banks it, Reprisal answers it. */
+    /** A parry has just landed on {@code defender} for {@code amount} of damage (Parrying calls this): Reckoning banks it. */
     public static void parried(LivingEntity defender, net.minecraft.world.damagesource.DamageSource source, float amount) {
         if (!(defender instanceof ServerPlayer p))
             return;
         Reckoning.bank(p, amount);
-        Reprisal.answer(p, source);
         // Wind back: a parry made on a low bar gives breath back.
         if (Stamina.get(p) < Stamina.LOW && Skills.unlocked(p, SkillKey.WIND_BACK) && Rearms.ready(p, "wind_back")) {
             Stamina.gain(p, WIND_BACK);

@@ -2,10 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -33,12 +31,9 @@ final class PocketSand {
     static boolean act(ServerPlayer p) {
         ServerLevel lv = p.serverLevel();
         BlockState ground = lv.getBlockState(BlockPos.containing(p.getX(), p.getY() - 0.5, p.getZ()));
-        int blind = ground.is(BlockTags.SAND) ? 120 : ground.is(BlockTags.DIRT) ? 60
-                : Skills.unlocked(p, SkillKey.GRIT) && ground.is(BlockTags.BASE_STONE_OVERWORLD) ? 40 : 0;
+        int blind = ground.is(BlockTags.SAND) ? 120 : ground.is(BlockTags.DIRT) ? 60 : 0;
         if (blind == 0)
             return false;
-        if (Skills.unlocked(p, SkillKey.GRIT))
-            blind += 40;
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
         for (LivingEntity e : near(p, eye.add(look.scale(2)), 3.2)) {
             if (e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) < 0.5)
@@ -48,6 +43,8 @@ final class PocketSand {
             if (e instanceof Mob m)
                 m.setTarget(null);
             stagger(p, e, new Work(40f));
+            StateMoves.land(p, "pocket_sand", e);
+            Disorder.note(p, e, Disorder.Kind.BLINDED);
         }
         Vec3 hand = eye.add(look.scale(0.6)).add(0, -0.4, 0);
         for (int i = 0; i < 40; i++) {

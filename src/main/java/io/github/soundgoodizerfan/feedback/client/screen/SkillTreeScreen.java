@@ -58,9 +58,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The combat skill screen, opened with K: a full-window glass screen with no pan and no zoom. A strip across the top holds the title, the
- * tree's points and a tab per tree. The middle is the tree itself, growing up from its root at the bottom and sized to the window; it scrolls
+ * points and a tab per tree, the defence trees, the offence trees and what everyone has set apart. The corner under it says what the tree is to
+ * the player: the main one of its half, a side pick, or closed. The middle is the tree itself, growing up from its root at the bottom and sized to the window; it scrolls
  * vertically only when a deep tree cannot fit. A cast is a square, a modifier a diamond, anything else a circle, and the slots that take them
- * have the same shapes. A node's ring and glyph say its state (* learned, + ready, ! too dear, - locked); the combo state it needs is a chip on
+ * have the same shapes. A node's ring and glyph say its state (* learned, + ready, ! too dear, - locked); the fight states it needs are chips on
  * its left, those it leaves are chips on its right. Casts and modifiers carry their names, the rest show theirs under the pointer. Hovering a
  * node draws arcs to the nodes it feeds and from those that feed it. Gear-granted casts that no node gives sit in a "Worn gear" panel. The
  * bottom bar tells of the hovered or picked node and holds the five cast slots and the three modifier sockets, filled by click, by the cast
@@ -76,7 +77,7 @@ public class SkillTreeScreen extends Screen {
     private static final int COL_MAX = 84, TIER_MIN = 48, TIER_MAX = 84, HEADROOM = 40, FOOTROOM = 20, STAGGER = 4;
     /** Orb shapes: what a node is, and what a slot takes. */
     private static final int ROUND = 0, SQUARE = 1, DIAMOND = 2;
-    private static final int CAST_W = 26, SOCK_W = 38, SLOT_R = 10, BTN_W = 66, SLOTS = CastState.SLOTS, SOCKETS = Modifier.Slot.values().length;
+    private static final int CAST_W = 26, SOCK_W = 38, SLOT_R = 10, BTN_W = 66, ABOUT_W = 130, SLOTS = CastState.SLOTS, SOCKETS = Modifier.Slot.values().length;
     private static final GuiSkin SKIN = GuiSkin.GLASS;
 
     private enum State { OWNED, BUYABLE, SHORT, LOCKED }
@@ -87,11 +88,7 @@ public class SkillTreeScreen extends Screen {
      * column, empty when it only shows under the pointer.
      */
     private record Row(String key, SkillTree.Node node, String cast, Modifier mod, Component name, String[] label, int x, int y, int r, int shape,
-            int parent, FightState need, List<FightState> leaves, ResourceLocation tex, int side) {
-    }
-
-    /** The dashed tie between two neighbours of an exclusive group, of which only one can be owned. */
-    private record Tie(int a, int b) {
+            int parent, List<FightState> needs, List<FightState> leaves, ResourceLocation tex, int side) {
     }
 
     /** One mote of a purchase burst, in content coordinates. */
@@ -111,7 +108,6 @@ public class SkillTreeScreen extends Screen {
 
     // layout: rebuilt only when the tab, the window, the trees or the worn casts change
     private final List<Row> rows = new ArrayList<>();
-    private final List<Tie> ties = new ArrayList<>();
     private final Map<String, Integer> index = new HashMap<>();
     /** Whether the columns are too narrow for chips beside the orbs: they sit on its lower corners instead. */
     private boolean tight;
@@ -121,7 +117,7 @@ public class SkillTreeScreen extends Screen {
     private boolean toRoot = true;
     private List<SkillTree> lastTrees = List.of();
     private List<String> worn = List.of();
-    /** Per row: the rows it feeds and the rows that feed it, through the combo states. */
+    /** Per row: the rows it feeds and the rows that feed it, through the fight states. */
     private int[][] feeds = new int[0][], fedBy = new int[0][];
     private State[] st = new State[0];
     private SkillPools shown = SkillPools.EMPTY;
@@ -133,7 +129,13 @@ public class SkillTreeScreen extends Screen {
     private final int[] slotSide = new int[SLOTS + SOCKETS];
     private final Component[] slotTip = new Component[SLOTS + SOCKETS];
     private List<String> lastSlots = List.of(), lastMods = List.of();
+    /** How many slots show: the modifier sockets only once some tree has a modifier to put there. */
+    private int cells = SLOTS;
     private int infoW;
+    /** The tree's own line and its standing, wrapped, over the tree's left corner; the halves' names over their tabs. */
+    private List<FormattedCharSequence> about = List.of();
+    private final Component[] headText = new Component[2];
+    private final int[] headX = new int[2];
     private final String[] lineText = new String[5];
     private final int[] lineCol = new int[5];
     private List<FormattedCharSequence> infoTip = List.of();
@@ -222,29 +224,13 @@ public class SkillTreeScreen extends Screen {
         return out;
     }
 
-    private boolean available(SkillTree t, SkillTree.Node n) {
-        SkillPools p = pools();
-        return !p.has(t.tree(), n.id()) && n.requires().stream().allMatch(r -> p.has(t.tree(), r)) && rival(t, n) == null;
-    }
-
-    /** The owned node that shares {@code n}'s exclusive tag, or null: a variant cannot be bought beside it. */
-    private SkillTree.Node rival(SkillTree t, SkillTree.Node n) {
-        if (n.exclusive().isEmpty())
-            return null;
-        SkillPools p = pools();
-        for (SkillTree.Node o : t.nodes())
-            if (o != n && n.exclusive().equals(o.exclusive()) && p.has(t.tree(), o.id()))
-                return o;
-        return null;
-    }
-
     private State state(SkillTree t, SkillTree.Node n) {
-        SkillPools p = pools();
-        if (p.has(t.tree(), n.id()))
-            return State.OWNED;
-        if (!available(t, n))
-            return State.LOCKED;
-        return p.points(t.pool()) >= n.cost() ? State.BUYABLE : State.SHORT;
+        return switch (Skills.refusal(pools(), t, n)) {
+            case OWNED -> State.OWNED;
+            case NONE -> State.BUYABLE;
+            case POINTS -> State.SHORT;
+            case REQUIRES, HALF_FULL, MAIN_TAKEN -> State.LOCKED;
+        };
     }
 
     /** The marker that says the state without colour: learned, ready, too dear, out of reach. */
@@ -266,15 +252,38 @@ public class SkillTreeScreen extends Screen {
         };
     }
 
+    /** Why {@code n} is locked: its half is full, another tree is the half's main one, or nodes under it are missing. */
     private Component missing(SkillTree t, SkillTree.Node n) {
-        List<Component> need = new ArrayList<>();
-        SkillTree.Node rival = rival(t, n);
-        if (rival != null)
-            need.add(Component.translatable("screen.feedback.skills.excludes", nodeName(t, rival.id())));
-        for (String r : n.requires())
-            if (!pools().has(t.tree(), r))
-                need.add(Component.translatable("screen.feedback.skills.needs", nodeName(t, r)));
-        return ComponentUtils.formatList(need, Component.literal(", "));
+        SkillPools p = pools();
+        switch (Skills.refusal(p, t, n)) {
+            case HALF_FULL:
+                return Component.translatable("screen.feedback.skills.half_full", SkillTree.TREES_PER_HALF, halfName(t.half()));
+            case MAIN_TAKEN:
+                return Component.translatable("screen.feedback.skills.main_taken", treeName(Skills.main(p, t.half()).orElse(t).tree()));
+            default:
+                return ComponentUtils.formatList(n.requires().stream().filter(r -> !p.has(t, r))
+                        .map(r -> (Component) Component.translatable("screen.feedback.skills.needs", nodeName(t, r))).toList(), Component.literal(", "));
+        }
+    }
+
+    private static Component halfName(SkillTree.Half half) {
+        return Component.translatable("screen.feedback.skills.half." + half.getSerializedName());
+    }
+
+    /** What the player has made of {@code t} in its half: the main tree, a side pick, closed, or still open. */
+    private Component standing(SkillTree t) {
+        SkillPools p = pools();
+        if (t.half() == SkillTree.Half.FREE)
+            return Component.empty();
+        var main = Skills.main(p, t.half());
+        if (main.filter(m -> m.tree().equals(t.tree())).isPresent())
+            return Component.translatable("screen.feedback.skills.standing.main", halfName(t.half()));
+        if (p.count(t) == 0 && trees().stream().filter(o -> o.half() == t.half() && p.count(o) > 0).count() >= SkillTree.TREES_PER_HALF)
+            return Component.translatable("screen.feedback.skills.standing.closed", SkillTree.TREES_PER_HALF, halfName(t.half()));
+        if (main.isPresent())
+            return Component.translatable("screen.feedback.skills.standing.side", ComponentUtils.formatList(
+                    t.nodes().stream().limit(SkillTree.SIDE_DEPTH).map(n -> nodeName(t, n.id())).toList(), Component.literal(", ")));
+        return Component.translatable("screen.feedback.skills.standing.open", halfName(t.half()));
     }
 
     private Component effectText(SkillTree.Effect e) {
@@ -284,9 +293,7 @@ public class SkillTreeScreen extends Screen {
         if (e.modifier().isPresent())
             return Component.translatable("skill.feedback.equip_modifier",
                     Component.translatableWithFallback("skill.feedback.modifier." + e.modifier().get().getSerializedName(), e.modifier().get().getSerializedName()));
-        String fig = e.figure().get().getSerializedName();
-        return Component.translatableWithFallback("skill.feedback.figure." + fig, fig + " %s",
-                String.format(Locale.ROOT, "%+.2f", e.amount()).replaceAll("\\.?0+$", ""));
+        return Component.empty();
     }
 
     // --- layout -----------------------------------------------------------------------------
@@ -386,12 +393,12 @@ public class SkillTreeScreen extends Screen {
         lastH = height;
         lastTrees = trees();
         rows.clear();
-        ties.clear();
         index.clear();
-        int slotsW = SLOTS * CAST_W + 8 + SOCKETS * SOCK_W, slotsLeft = width - 8 - BTN_W - 10 - slotsW;
+        cells = trees().stream().flatMap(o -> o.nodes().stream()).anyMatch(n -> n.effect().modifier().isPresent()) ? SLOTS + SOCKETS : SLOTS;
+        int slotsW = SLOTS * CAST_W + (cells > SLOTS ? 8 + SOCKETS * SOCK_W : 0), slotsLeft = width - 8 - BTN_W - 10 - slotsW;
         infoW = slotsLeft - 20;
         int x = slotsLeft;
-        for (int i = 0; i < SLOTS + SOCKETS; i++) {
+        for (int i = 0; i < cells; i++) {
             if (i == SLOTS)
                 x += 8;
             int cell = i < SLOTS ? CAST_W : SOCK_W;
@@ -443,7 +450,7 @@ public class SkillTreeScreen extends Screen {
             rows.add(new Row(n.id(), n, cast, mod, name, named ? label(name.getString(), (int) gap - 4) : NO_LABEL,
                     Math.round(left + room / 2f + (p[0] - (min + max) / 2) * col), Math.round(ground - p[1] * step),
                     (mod != null ? 13 : cast != null ? 11 : 9) - small, mod != null ? DIAMOND : cast != null ? SQUARE : ROUND,
-                    parents.get((int) p[2]), n.needs().orElse(null), n.leaves(), tex(n.id()), icon(n.id())));
+                    parents.get((int) p[2]), n.needs(), n.leaves(), tex(n.id()), icon(n.id())));
         }
         wornFrom = rows.size();
         wornTitle = Component.translatable("screen.feedback.skills.worn").getString();
@@ -451,23 +458,16 @@ public class SkillTreeScreen extends Screen {
             String id = worn.get(i), icon = iconName(id, false);
             Component name = Component.literal(moveName(id));
             rows.add(new Row("worn/" + id, null, id, null, name, label(name.getString(), WORN_W - 36), width - MARGIN - WORN_W + 16,
-                    STRIP_H + MARGIN + TITLE_H + 3 + i * RH + RH / 2, 9, SQUARE, -1, null, List.of(), tex(icon), icon(icon)));
+                    STRIP_H + MARGIN + TITLE_H + 3 + i * RH + RH / 2, 9, SQUARE, -1, List.of(), List.of(), tex(icon), icon(icon)));
         }
-        Map<String, Integer> group = new HashMap<>();
-        for (int i = 0; i < rows.size(); i++) {
+        for (int i = 0; i < rows.size(); i++)
             index.put(rows.get(i).key(), i);
-            if (rows.get(i).node() != null && rows.get(i).node().exclusive().isPresent()) {
-                Integer before = group.put(rows.get(i).node().exclusive().get(), i);
-                if (before != null)
-                    ties.add(new Tie(before, i));
-            }
-        }
         scroll.setMax(contentH - vh);
         if (toRoot) {
             scroll.snap(contentH - vh);
             toRoot = false;
         }
-        // the combo links: a row feeds every row that needs a state it leaves
+        // the links: a row feeds every row that needs a state it leaves
         feeds = new int[rows.size()][];
         fedBy = new int[rows.size()][];
         List<Integer> out = new ArrayList<>(), in = new ArrayList<>();
@@ -475,9 +475,9 @@ public class SkillTreeScreen extends Screen {
             out.clear();
             in.clear();
             for (int j = 0; j < rows.size(); j++) {
-                if (i != j && rows.get(j).need() != null && rows.get(i).leaves().contains(rows.get(j).need()))
+                if (i != j && shared(rows.get(i), rows.get(j)) != null)
                     out.add(j);
-                if (i != j && rows.get(i).need() != null && rows.get(j).leaves().contains(rows.get(i).need()))
+                if (i != j && shared(rows.get(j), rows.get(i)) != null)
                     in.add(j);
             }
             feeds[i] = out.stream().mapToInt(Integer::intValue).toArray();
@@ -486,6 +486,14 @@ public class SkillTreeScreen extends Screen {
         pickedIdx = picked == null ? -1 : index.getOrDefault(picked, -1);
         infoIdx = pickedIdx;
         refreshState();
+    }
+
+    /** The state {@code from} leaves that {@code to} needs, or null. */
+    private static FightState shared(Row from, Row to) {
+        for (FightState s : from.leaves())
+            if (to.needs().contains(s))
+                return s;
+        return null;
     }
 
     private static Component socketName(Modifier.Slot slot) {
@@ -500,6 +508,8 @@ public class SkillTreeScreen extends Screen {
             st[i] = rows.get(i).node() == null ? State.OWNED : state(t, rows.get(i).node());
         refreshSlots();
         buildInfo();
+        about = new ArrayList<>(font.split(Component.translatableWithFallback("skill.feedback.tree." + t.tree() + ".desc", ""), ABOUT_W));
+        about.addAll(font.split(standing(t), ABOUT_W));
     }
 
     /** What sits in each cast slot and socket, with its icon and tooltip. */
@@ -507,7 +517,7 @@ public class SkillTreeScreen extends Screen {
         CastState cs = CastState.of(minecraft.player);
         lastSlots = cs.slots();
         lastMods = cs.modifiers();
-        for (int i = 0; i < SLOTS + SOCKETS; i++) {
+        for (int i = 0; i < cells; i++) {
             boolean sock = i >= SLOTS;
             String what = sock ? cs.modifier(Modifier.Slot.values()[i - SLOTS]) : cs.slots().get(i);
             slotMove[i] = what;
@@ -567,8 +577,8 @@ public class SkillTreeScreen extends Screen {
             if (c != null)
                 parts.add(Component.translatable("screen.feedback.skills.equip.stamina", Math.round(c.cost())));
         }
-        if (r.need() != null)
-            parts.add(Component.translatable(r.node().consumes() ? "screen.feedback.skills.combo.uses" : "screen.feedback.skills.combo.needs", stateName(r.need())));
+        if (!r.needs().isEmpty())
+            parts.add(Component.translatable(r.node().consumes() ? "screen.feedback.skills.combo.uses" : "screen.feedback.skills.combo.needs", ComponentUtils.formatList(r.needs().stream().map(SkillTreeScreen::stateName).toList(), Component.translatable("screen.feedback.skills.combo.or"))));
         if (!r.leaves().isEmpty())
             parts.add(Component.translatable("screen.feedback.skills.combo.leaves",
                     ComponentUtils.formatList(r.leaves().stream().map(SkillTreeScreen::stateName).toList(), Component.literal(", "))));
@@ -631,18 +641,7 @@ public class SkillTreeScreen extends Screen {
             addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.done"), b -> onClose(), width / 2 - 30, height / 2 + 20, 60, 14));
             return;
         }
-        List<Component> labels = new ArrayList<>();
-        for (SkillTree each : trees())
-            labels.add(treeName(each.tree()));
-        int tw = Math.min(width - 24, 480);
-        addRenderableWidget(GuiStyle.tabs(SKIN, (width - tw) / 2, 17, tw, 14, labels, () -> tab, i -> {
-            tab = i;
-            picked = null;
-            pickedIdx = -1;
-            armed = false;
-            layoutDirty = toRoot = true;
-            rebuildWidgets();
-        }));
+        tabs();
         if (pickedIdx >= 0) {
             Row r = rows.get(pickedIdx);
             if (r.node() != null && r.mod() != null && st[pickedIdx] == State.OWNED) {
@@ -658,6 +657,36 @@ public class SkillTreeScreen extends Screen {
             }
         }
         addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.done"), b -> onClose(), bx, by + 32, BTN_W, 14));
+    }
+
+    /** A strip of tabs per half, as wide as its share of the trees, with a gap between; a tree with bought skills shows how many of its own it holds. */
+    private void tabs() {
+        List<SkillTree> all = trees();
+        Arrays.fill(headText, null);
+        int gap = 8, tw = Math.min(width - 24, 520) - gap * (SkillTree.Half.values().length - 1), x = (width - tw) / 2 - gap;
+        for (int from = 0, to; from < all.size(); from = to) {
+            SkillTree.Half half = all.get(from).half();
+            List<Component> labels = new ArrayList<>();
+            for (to = from; to < all.size() && all.get(to).half() == half; to++) {
+                SkillTree each = all.get(to);
+                int n = pools().count(each);
+                labels.add(n == 0 ? treeName(each.tree()) : Component.empty().append(treeName(each.tree())).append(" " + n + "/" + each.nodes().size()));
+            }
+            int first = from, w = tw * labels.size() / all.size();
+            if (half != SkillTree.Half.FREE && width >= 400) {
+                headText[half.ordinal()] = halfName(half);
+                headX[half.ordinal()] = half == SkillTree.Half.DEFENCE ? x : x + w - font.width(headText[1]); // at the outer ends, clear of the title
+            }
+            addRenderableWidget(GuiStyle.tabs(SKIN, x, 17, w, 14, labels, () -> tab - first, i -> {
+                tab = first + i;
+                picked = null;
+                pickedIdx = -1;
+                armed = false;
+                layoutDirty = toRoot = true;
+                rebuildWidgets();
+            }));
+            x += w + gap;
+        }
     }
 
     @Override
@@ -684,7 +713,7 @@ public class SkillTreeScreen extends Screen {
         if (!now.equals(shown)) {
             SkillTree t = tree();
             Row r = pickedIdx < 0 ? null : rows.get(pickedIdx);
-            if (t != null && r != null && r.node() != null && now.has(t.tree(), r.key()) && !shown.has(t.tree(), r.key())) {
+            if (t != null && r != null && r.node() != null && now.has(t, r.key()) && !shown.has(t, r.key())) {
                 flashKey = r.key();
                 flashAt = Util.getMillis();
                 armed = r.cast() != null;
@@ -815,7 +844,7 @@ public class SkillTreeScreen extends Screen {
     /** Ease the tint toward the tab's colour; frame-rate independent, about a third of a second. */
     private int tint(long now) {
         SkillTree t = tree();
-        int goal = t == null ? SKIN.accent() : TreeHue.of(t.pool());
+        int goal = t == null ? SKIN.accent() : TreeHue.of(t.tree());
         float[] to = {goal >> 16 & 0xFF, goal >> 8 & 0xFF, goal & 0xFF};
         if (tint == null) {
             tint = to;
@@ -903,17 +932,6 @@ public class SkillTreeScreen extends Screen {
         g.fill(x - 1, y - 1, x + 1, y + 1, 0xFFFFFFFF);
     }
 
-    /** The dashed tie of an either-or pair, bright once one of them is learned. */
-    private void tie(GuiGraphics g, Row a, Row b, boolean lit, int sy, int acc) {
-        int steps = Math.max(1, (Math.abs(b.x() - a.x()) + Math.abs(b.y() - a.y())) / 2), col = lit ? argb(0xE0, acc) : argb(0x90, SKIN.ink());
-        for (int i = 0; i <= steps; i++) {
-            if (i % 4 > 1)
-                continue;
-            int x = Math.round(Mth.lerp(i / (float) steps, a.x(), b.x())), y = Math.round(Mth.lerp(i / (float) steps, a.y(), b.y())) - sy;
-            g.fill(x, y, x + 2, y + 1, col);
-        }
-    }
-
     private void chip(GuiGraphics g, int x, int y, FightState s) {
         g.fill(x - 1, y - 1, x + CHIP + 1, y + CHIP + 1, 0xFF05070C);
         g.fill(x, y, x + CHIP, y + CHIP, 0xFF000000 | s.colour);
@@ -944,7 +962,7 @@ public class SkillTreeScreen extends Screen {
     private int slotAt(double mx, double my) {
         if (my < height - BAR_H + 8 || my > height - BAR_H + 48)
             return -1;
-        for (int i = 0; i < SLOTS + SOCKETS; i++)
+        for (int i = 0; i < cells; i++)
             if (Math.abs(mx - slotCx[i]) <= (i < SLOTS ? CAST_W : SOCK_W) / 2)
                 return i;
         return -1;
@@ -991,10 +1009,8 @@ public class SkillTreeScreen extends Screen {
                 branch(g, rows.get(r.parent()), r, lit, lit && st[i] != State.OWNED, sy, i, now, acc);
             }
         }
-        for (int i = 0; i < ties.size(); i++) {
-            Tie e = ties.get(i);
-            tie(g, rows.get(e.a()), rows.get(e.b()), st[e.a()] == State.OWNED || st[e.b()] == State.OWNED, sy, acc);
-        }
+        for (int i = 0; i < about.size(); i++)
+            g.drawString(font, about.get(i), MARGIN, STRIP_H + MARGIN + i * 10 - sy, SKIN.dim(), false);
         if (wornFrom < rows.size()) {
             int px = width - MARGIN - WORN_W, py = STRIP_H + MARGIN - sy;
             SKIN.plaque(g, px, py, WORN_W, TITLE_H + (rows.size() - wornFrom) * RH + 6);
@@ -1008,8 +1024,8 @@ public class SkillTreeScreen extends Screen {
             State s = st[i];
             orb(g, cx, cy, r.shape(), r.r(), s, i == pickedIdx, i == hover, beat, r.tex(), r.side(), r.name().getString());
             int chipY = tight ? cy + r.r() - 5 : cy - CHIP / 2;
-            if (r.need() != null)
-                chip(g, cx - r.r() - (tight ? 4 : CHIP + 1), chipY, r.need());
+            for (int k = 0; k < r.needs().size(); k++)
+                chip(g, cx - r.r() - (tight ? 4 : CHIP + 1), chipY + k * (CHIP + 1), r.needs().get(k));
             for (int k = 0; k < r.leaves().size(); k++)
                 chip(g, cx + r.r() + (tight ? 4 - CHIP : 2), chipY + k * (CHIP + 1), r.leaves().get(k));
             badge(g, cx, cy, r.r(), s);
@@ -1033,9 +1049,9 @@ public class SkillTreeScreen extends Screen {
         }
         if (hover >= 0) {
             for (int j : feeds[hover])
-                arc(g, rows.get(hover), rows.get(j), rows.get(j).need().colour, sy);
+                arc(g, rows.get(hover), rows.get(j), shared(rows.get(hover), rows.get(j)).colour, sy);
             for (int j : fedBy[hover])
-                arc(g, rows.get(j), rows.get(hover), rows.get(hover).need().colour, sy);
+                arc(g, rows.get(j), rows.get(hover), shared(rows.get(j), rows.get(hover)).colour, sy);
             if (hover < wornFrom) {
                 Row r = rows.get(hover);
                 hoverName[0] = r.name().getString();
@@ -1051,7 +1067,10 @@ public class SkillTreeScreen extends Screen {
         SKIN.panel(g, -4, -4, width + 8, STRIP_H + 4);
         SKIN.panel(g, -4, barTop, width + 8, BAR_H + 4);
         title(g, now);
-        g.drawString(font, Component.translatable("screen.feedback.skills.pool", pools().points(t.pool())), 12, 5, acc, false);
+        g.drawString(font, Component.translatable("screen.feedback.skills.pool", pools().points()), 12, 5, acc, false);
+        for (int i = 0; i < headText.length; i++)
+            if (headText[i] != null)
+                g.drawString(font, headText[i], headX[i], 5, SKIN.dim(), false);
         for (int i = 0; i < lineText.length; i++)
             if (lineText[i] != null)
                 g.drawString(font, lineText[i], 10, barTop + 8 + i * 10, lineCol[i], false);
@@ -1083,7 +1102,7 @@ public class SkillTreeScreen extends Screen {
         g.pose().popPose();
     }
 
-    /** A combo link from {@code f} to the node {@code t} it feeds, in the shared state's colour: an arc over the branches, a bead on the fed end. */
+    /** A link from {@code f} to the node {@code t} it feeds, in the shared state's colour: an arc over the branches, a bead on the fed end. */
     private void arc(GuiGraphics g, Row f, Row t, int rgb, int sy) {
         float dx = t.x() - f.x(), dy = t.y() - f.y(), len = Math.max(1f, Mth.sqrt(dx * dx + dy * dy)), lift = 16 + len * 0.18f;
         float mx = (f.x() + t.x()) / 2f, my = (f.y() + t.y()) / 2f - sy - 2 * lift;
@@ -1112,9 +1131,11 @@ public class SkillTreeScreen extends Screen {
         int top = height - BAR_H, cy = top + 22, over = opening.settled() ? slotAt(mouseX, mouseY) : -1;
         Row dragged = dragRow < 0 ? null : rows.get(dragRow);
         String pickedCast = armed && pickedIdx >= 0 ? rows.get(pickedIdx).cast() : null;
-        int divide = (slotCx[SLOTS - 1] + CAST_W / 2 + slotCx[SLOTS] - SOCK_W / 2) / 2;
-        g.fill(divide, top + 8, divide + 1, top + 46, argb(0x80, SKIN.dim()));
-        for (int i = 0; i < SLOTS + SOCKETS; i++) {
+        if (cells > SLOTS) {
+            int divide = (slotCx[SLOTS - 1] + CAST_W / 2 + slotCx[SLOTS] - SOCK_W / 2) / 2;
+            g.fill(divide, top + 8, divide + 1, top + 46, argb(0x80, SKIN.dim()));
+        }
+        for (int i = 0; i < cells; i++) {
             boolean sock = i >= SLOTS, full = !slotMove[i].isEmpty();
             boolean target = dragged != null && (sock ? dragged.mod() != null && dragged.mod().slot.ordinal() == i - SLOTS : dragged.cast() != null && !sock);
             boolean hot = i == over && (dragged == null || target);

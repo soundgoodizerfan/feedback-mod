@@ -3,14 +3,13 @@
 package io.github.soundgoodizerfan.feedback.client.hud;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillPools;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillTrees;
+import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.skill.TreeHue;
 import io.github.soundgoodizerfan.feedback.client.ClientSettings;
 
@@ -27,7 +26,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import org.joml.Vector3f;
 
 /**
- * How a skill point gain shows: a faint tree-coloured glow around the crosshair that swells with the points and flares on a gain, fading a few seconds after the last one, nothing in the world per hit. The gain is read off the synced {@link SkillPools}, so no
+ * How a skill point gain shows: a faint gold glow around the crosshair that swells with the points and flares on a gain, fading a few seconds after the last one, nothing in the world per hit. The gain is read off the synced {@link SkillPools}, so no
  * packet is needed for it. A kill that paid sends one wisp ({@code SkillWispPayload}) that drifts from the fallen to the
  * player; {@link ClientSettings#gainWisp()} turns it off live.
  */
@@ -36,10 +35,9 @@ public final class SkillGainHud {
 
     private static final int SHOW_TICKS = 70, WISP_TICKS = 14, FADE_TICKS = 20, PULSE_TICKS = 6, GLOW_R = 8;
 
-    /** The last points seen per tree, to tell a gain from a purchase (points falling). */
-    private static final Map<String, Integer> SEEN = new HashMap<>();
-    /** The tree on show, and the ticks left on show. */
-    private static String tree;
+    /** The last points seen (-1 for none yet), to tell a gain from a purchase (points falling). */
+    private static int seen = -1;
+    /** The ticks left on show. */
     private static int shownTicks;
     private static float shownFill;
 
@@ -55,7 +53,7 @@ public final class SkillGainHud {
         event.registerAboveAll(Feedback.id("skill_gain"), SkillGainHud::render);
     }
 
-    /** A kill that paid {@code rgb}'s tree: one wisp from where the creature fell. */
+    /** A kill that paid {@code rgb}: one wisp from where the creature fell. */
     public static void wisp(int rgb, double x, double y, double z) {
         if (ClientSettings.gainWisp() && !ClientSettings.reduceMotion() && WISPS.size() < 8)
             WISPS.add(new Wisp(new Vec3(x, y, z), rgb, new int[1]));
@@ -65,22 +63,17 @@ public final class SkillGainHud {
     public static void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) {
-            SEEN.clear();
+            seen = -1;
             WISPS.clear();
-            tree = null;
+            shownTicks = 0;
             return;
         }
-        SkillPools pools = SkillPools.of(mc.player);
-        for (Map.Entry<String, Integer> e : pools.points().entrySet()) {
-            int before = SEEN.getOrDefault(e.getKey(), e.getValue()), now = e.getValue();
-            SEEN.put(e.getKey(), now);
-            if (now > before) {
-                tree = e.getKey();
-                shownTicks = SHOW_TICKS;
-            }
-        }
-        if (shownTicks > 0 && --shownTicks == 0)
-            tree = null;
+        int now = SkillPools.of(mc.player).points();
+        if (seen >= 0 && now > seen)
+            shownTicks = SHOW_TICKS;
+        else if (shownTicks > 0)
+            shownTicks--;
+        seen = now;
         tickWisps(mc);
     }
 
@@ -102,26 +95,27 @@ public final class SkillGainHud {
         }
     }
 
-    /** Points of {@code pool} over the price of the cheapest node of that tree not yet owned, 0..1; 1 when nothing is left to buy. */
-    private static float progress(SkillPools pools, String pool) {
+    /** Points over the price of the cheapest node that can be bought next, 0..1; 1 when nothing is left to buy. */
+    private static float progress(SkillPools pools) {
         int cheapest = Integer.MAX_VALUE;
         for (SkillTree t : SkillTrees.get().trees())
-            if (t.pool().equals(pool))
-                for (SkillTree.Node n : t.nodes())
-                    if (!pools.has(t.tree(), n.id()))
-                        cheapest = Math.min(cheapest, n.cost());
-        return cheapest == Integer.MAX_VALUE || cheapest <= 0 ? 1f : Math.min(1f, pools.points(pool) / (float) cheapest);
+            for (SkillTree.Node n : t.nodes()) {
+                Skills.Refusal r = Skills.refusal(pools, t, n);
+                if (r == Skills.Refusal.NONE || r == Skills.Refusal.POINTS)
+                    cheapest = Math.min(cheapest, n.cost());
+            }
+        return cheapest == Integer.MAX_VALUE || cheapest <= 0 ? 1f : Math.min(1f, pools.points() / (float) cheapest);
     }
 
     private static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (tree == null || mc.player == null || mc.options.hideGui || mc.screen != null)
+        if (shownTicks <= 0 || mc.player == null || mc.options.hideGui || mc.screen != null)
             return;
-        float target = progress(SkillPools.of(mc.player), tree);
+        float target = progress(SkillPools.of(mc.player));
         shownFill += (target - shownFill) * 0.2f; // the arc glides up to its value
         float fade = Math.min(1f, shownTicks / (float) FADE_TICKS);
         float pulse = ClientSettings.reduceMotion() ? 0f : Math.max(0, shownTicks - (SHOW_TICKS - PULSE_TICKS)) / (float) PULSE_TICKS;
-        int rgb = TreeHue.of(tree), cx = g.guiWidth() / 2, cy = g.guiHeight() / 2;
+        int rgb = TreeHue.POINTS, cx = g.guiWidth() / 2, cy = g.guiHeight() / 2;
         // soft disc of 2 px cells: it swells with the points and flares on a gain, faint at rest
         double r = GLOW_R + 6 * shownFill + 3 * pulse;
         float peak = fade * (0.12f + 0.12f * shownFill + 0.14f * pulse);

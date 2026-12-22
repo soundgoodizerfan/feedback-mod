@@ -2,12 +2,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import java.util.UUID;
+import java.util.Set;
+import java.util.HashSet;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.minecraft.world.entity.projectile.Projectile;
+import io.github.soundgoodizerfan.feedback.registry.FCombat;
+import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
+import io.github.soundgoodizerfan.feedback.combat.tether.Tether;
+import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
+import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
-import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -15,7 +24,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -30,19 +38,14 @@ public final class Brace {
     private Brace() {
     }
 
-    /** Mass (Mu) each point of worn armour toughness adds to what holds a blow, with Plate up ([OPEN]). */
-    private static final float PLATE_UP_MU_PER_TOUGHNESS = 1.5f;
-
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onBraced(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !braced(p)
                 || !(event.getSource().getEntity() instanceof LivingEntity foe) || foe.distanceToSqr(p) > 36)
             return;
         float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(foe) + BodyMass.worn(foe);
-        // Plate up: worn armour toughness holds as well as its mass.
-        if (io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.PLATE_UP))
-            mine += (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS) * PLATE_UP_MU_PER_TOUGHNESS;
-        float held = event.getAmount() * Mth.clamp(mine / (mine + theirs), 0.3f, 0.8f);        event.setAmount(event.getAmount() - held);
+        float held = event.getAmount() * Mth.clamp(mine / (mine + theirs), 0.3f, 0.8f);
+        event.setAmount(event.getAmount() - held);
         stagger(p, foe, new Work(held * ParryTuning.WORK_PER_DAMAGE));
         ItemStack weapon = p.getMainHandItem();
         if (weapon.isDamageableItem())
@@ -56,7 +59,7 @@ public final class Brace {
 
     /** Braced is crouching with the skill: the player's own stance, so there is no window or key. */
     public static boolean braced(net.minecraft.world.entity.player.Player p) {
-        return p.isShiftKeyDown() && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.BRACE);
+        return p.isShiftKeyDown() && Skills.unlocked(p, SkillKey.BRACE);
     }
 
     /** A braced fighter cannot be shoved. */
@@ -64,5 +67,45 @@ public final class Brace {
     public static void onKnockback(net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent event) {
         if (event.getEntity() instanceof ServerPlayer p && braced(p))
             event.setCanceled(true);
+    }
+
+    /** STAND-IN: the jolt that breaks a hold, a kick's worth. */
+    private static final Work BREAK_WORK = new Work(300f);
+
+    private static final Set<UUID> CROUCHED = new HashSet<>();
+
+    /** Break free: the tick a fighter crouches into a Brace throws off what holds them. */
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer p))
+            return;
+        if (!p.isShiftKeyDown())
+            CROUCHED.remove(p.getUUID());
+        else if (CROUCHED.add(p.getUUID()) && p.hasData(FCombat.TETHERS) && Skills.unlocked(p, SkillKey.BREAK_FREE) && breakFree(p)) {
+            Vec3 at = p.position().add(0, 1, 0);
+            CastFx.shards(p.serverLevel(), at, 0xFFFFFF, 1.2f, 6);
+            CastFx.pulse(p.serverLevel(), at, Vec3.ZERO, CastFx.STEEL, 1.1f, 7);
+            CastFx.sound(p.serverLevel(), at, FSounds.CAST_WHOOSH.get(), 0.9f, 1.2f);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        CROUCHED.remove(event.getEntity().getUUID());
+    }
+
+    /** Drops every rope on {@code p} but that of their own grapple, jolting whoever held one. False if nothing held them. */
+    private static boolean breakFree(ServerPlayer p) {
+        var ropes = p.getData(FCombat.TETHERS).all().stream()
+                .filter(t -> !(p.serverLevel().getEntity(t.sourceId()) instanceof Projectile own && own.getOwner() == p)).toList();
+        for (Tether t : ropes) {
+            if (t.anchor() instanceof Tether.Anchor.OnEntity on && p.level().getEntity(on.entityId()) instanceof LivingEntity holder) {
+                if (holder instanceof ServerPlayer grabber && Grabbing.held(grabber) == p)
+                    Grabbing.drop(grabber);
+                stagger(p, holder, BREAK_WORK);
+            }
+            Tethers.remove(p, t.sourceId());
+        }
+        return !ropes.isEmpty();
     }
 }

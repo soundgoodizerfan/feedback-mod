@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.grab;
 
+import io.github.soundgoodizerfan.feedback.combat.cast.Bowling;
+import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
-import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
@@ -18,27 +19,26 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Throw (skill {@code throw}, spec 4.4): a body that has been pulled in and is pinned, on a grab or a
- * grapple that reached the thrower, is released past them along the look, fast or slow by
+ * Throw (cast): a body in reach that is held, staggered or airborne is hurled along the look, fast or slow by
  * thrower mass over its own ({@link BodyMass}) so a goat flies and a golem barely stumbles. No damage is
  * dealt here: the thrown body meets whatever stands there (a wall, a drop, a fence) and that hazard code
  * does the rest. The price is position: the thrower is left in reach, recovering as after a missed parry.
  * With the {@code bowling} node the flight is a ball: everything it strikes is staggered by its mass.
- * Spent until the thrower staggers something, so it is a follow-up to a break, not a free move.
  */
 public final class Throwing {
 
     private Throwing() {
     }
 
-    /**
-     * Throws {@code target} if {@code thrower} has the skill, it is ready, and the target is pinned (the Combo state; a hold pins it).
-     * @return whether the throw happened
-     */
-    public static boolean attempt(LivingEntity thrower, LivingEntity target) {
-        if (!(thrower instanceof ServerPlayer p) || !Skills.unlocked(p, SkillKey.THROW) || !Rearms.ready(p, "throw")
-                || !io.github.soundgoodizerfan.feedback.combat.cast.Combo.ready(p, "throw", target))
+    /** Throws the held body, else the one in front that its node's needs allow. */
+    public static boolean act(ServerPlayer p) {
+        LivingEntity held = Grabbing.held(p);
+        LivingEntity target = held != null ? held : StateMoves.target(p, "throw", GrabTuning.THROW_REACH);
+        if (target == null)
             return false;
+        StateMoves.land(p, "throw", target);
+        if (held != null)
+            Grabbing.drop(p);
         Vec3 dir = p.getLookAngle().multiply(1, 0, 1);
         dir = dir.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, p.getYRot()) : dir.normalize();
         double speed = Mth.clamp(GrabTuning.THROW_SPEED * BodyMass.of(p) / BodyMass.of(target),
@@ -46,11 +46,9 @@ public final class Throwing {
         target.setDeltaMovement(dir.x * speed, GrabTuning.THROW_UP, dir.z * speed);
         target.hurtMarked = true;
         if (Skills.unlocked(p, SkillKey.BOWLING))
-            io.github.soundgoodizerfan.feedback.combat.cast.Bowling.launch(p, target);
+            Bowling.launch(p, target);
         CombatState s = CombatState.of(p);
         CombatState.set(p, new CombatState(CombatPhase.PARRY_RECOVERY, GrabTuning.THROW_RECOVERY, 0, s.iFrames()));
-        io.github.soundgoodizerfan.feedback.combat.cast.Combo.land(p, "throw", target);
-        Rearms.spend(p, "throw");
         CombatCues.everyone(p, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 1.1f);
         FeelTuning.HEAVY.fire(p, target.getBoundingBox().getCenter());
         return true;

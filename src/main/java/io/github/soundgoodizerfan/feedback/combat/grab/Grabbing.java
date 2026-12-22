@@ -60,9 +60,9 @@ public final class Grabbing {
     private Grabbing() {
     }
 
-    /** How long a hold lasts: the base, the bought grip nodes, and a glove's better purchase. */
+    /** How long a hold lasts: the base and a glove's better purchase. */
     private static int holdTicks(Player player) {
-        return GrabTuning.MAX_TICKS + Skills.grabHoldTicks(player) + (gloved(player) ? GrabTuning.GLOVE_HOLD : 0);
+        return GrabTuning.MAX_TICKS + (gloved(player) ? GrabTuning.GLOVE_HOLD : 0);
     }
 
     /** Whether {@code player} wears a glove: it improves the grab (longer hold, heavier targets), but the {@code grab} skill is what allows it. */
@@ -97,10 +97,6 @@ public final class Grabbing {
     /** A grab press: lets go if holding, otherwise tries to take hold. */
     public static void press(ServerPlayer player) {
         if (HOLDS.containsKey(player.getUUID())) {
-            Hold h = HOLDS.get(player.getUUID());
-            LivingEntity held = find(player.server, h.target());
-            if (held != null)
-                Throwing.attempt(player, held); // while the hold still pins it: a throw needs the pinned state
             release(player.server, player.getUUID());
             return;
         }
@@ -124,7 +120,7 @@ public final class Grabbing {
         Tethers.add(target, new Tether(player.getUUID(), new Tether.Anchor.OnEntity(player.getId()), GrabTuning.ROPE, 0f,
                 GrabTuning.VULNERABILITY, new Tether.Release(0, holdTicks(player))));
         HOLDS.put(player.getUUID(), new Hold(target.getUUID(), 0));
-        io.github.soundgoodizerfan.feedback.combat.cast.Combo.land(player, "grab", target);
+        io.github.soundgoodizerfan.feedback.combat.cast.StateMoves.land(player, "grab", target);
         CombatCues.everyone(player, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, 1.3f);
     }
 

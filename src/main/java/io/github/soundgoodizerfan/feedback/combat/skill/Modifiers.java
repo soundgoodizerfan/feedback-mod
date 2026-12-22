@@ -20,7 +20,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -55,7 +54,7 @@ public final class Modifiers {
         SkillPools pools = SkillPools.of(p);
         for (SkillTree t : SkillTrees.get().trees())
             for (SkillTree.Node n : t.nodes())
-                if (n.effect().modifier().filter(m::equals).isPresent() && pools.has(t.tree(), n.id()))
+                if (n.effect().modifier().filter(m::equals).isPresent() && pools.has(t, n.id()))
                     return true;
         return false;
     }

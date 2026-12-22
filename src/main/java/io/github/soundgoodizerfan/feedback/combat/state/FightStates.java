@@ -12,9 +12,7 @@ import javax.annotation.Nullable;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.Brace;
-import io.github.soundgoodizerfan.feedback.combat.cast.Disorder;
 import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
-import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
 import io.github.soundgoodizerfan.feedback.registry.FCombat;
 import io.github.soundgoodizerfan.feedback.weapon.GunFu;
 
@@ -37,7 +35,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * The one read and write of combo states (skill rework spec 3). {@link #has} reads the sources that already hold a state (the stagger phase,
+ * The one read and write of fight states. {@link #has} reads the sources that already hold a state (the stagger phase,
  * tethers, Weakness, Brace, burning) and the few kinds with no home are stored here by {@link #put}. Nothing ticks while nothing is stored:
  * the map is empty and the sweep returns at once. The synced {@link FCombat#FIGHT_STATES} mask is written only when it changes, and holds the
  * stored kinds plus unaware; the client derives the rest ({@link #derived}).
@@ -101,11 +99,10 @@ public final class FightStates {
             case STAGGERED -> CombatState.of(body).phase() == CombatPhase.STAGGER;
             case PINNED -> tethered(body) || stuck(body);
             case AIRBORNE -> !grounded(body) && body.fallDistance >= 2f;
-            case MARKED -> false; // stored: a Size up read puts it
+            case MARKED, DISORDERED -> false; // stored only: a move puts them
             case UNAWARE -> Weakness.unaware(body);
-            case BRACED -> body instanceof Player p && (Brace.braced(p) || GunFu.braced(p)) || backed(body);
+            case BRACED -> braced(body);
             case HOT -> body.isOnFire() || body.isInLava();
-            case DISORDERED -> Disorder.spreading(body);
         };
     }
 
@@ -129,6 +126,11 @@ public final class FightStates {
             return false;
         var on = b.getBlockStateOn().getBlock();
         return on.getSpeedFactor() < 1f && on.getJumpFactor() < 1f;
+    }
+
+    /** Braced: the stance, terrain pressed against, or a solid block at the back. */
+    public static boolean braced(LivingEntity b) {
+        return b instanceof Player p && (Brace.braced(p) || GunFu.braced(p)) || backed(b);
     }
 
     /** A solid block directly behind the body (against its look). */
@@ -240,8 +242,11 @@ public final class FightStates {
                     slot.spent &= ~s.bit();
                     changed = true;
                 }
-            if (changed)
+            if (changed) {
                 refresh(slot);
+                if (b instanceof Enemy) // a stored unaware that ran out leaves what the creature is by itself
+                    unaware(b, (synced(b) & FightState.UNAWARE.bit()) != 0 && has(b, FightState.UNAWARE));
+            }
             if (!live && slot.spent == 0)
                 it.remove();
         }

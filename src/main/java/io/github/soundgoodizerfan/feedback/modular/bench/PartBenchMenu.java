@@ -15,13 +15,11 @@ import io.github.soundgoodizerfan.feedback.core.unit.St;
 import io.github.soundgoodizerfan.feedback.machine.hammer.MechanicalHammerBlockEntity;
 import io.github.soundgoodizerfan.feedback.machine.linkage.CrankLinkageBlockEntity;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
-import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.Deformation;
 import io.github.soundgoodizerfan.feedback.process.DeformationTable;
 import io.github.soundgoodizerfan.feedback.process.Deforming;
 import io.github.soundgoodizerfan.feedback.process.Operation;
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
-import io.github.soundgoodizerfan.feedback.process.FoodKnead;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
@@ -1773,8 +1771,6 @@ public class PartBenchMenu extends AbstractContainerMenu {
         ForgeRhythm.Result result = ForgeRhythm.judge(option.rhythm(), step, hits, live, noise);
         ForgeRhythm.Work work = ForgeRhythm.work(option.rhythm(), strikes(), material, hits, live, noise,
                 new ForgeRhythm.Tempo(0, false), step);
-        if (work.bestStreak() >= ForgeRhythm.TEMPO_STREAK)
-            io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.forged(server, option.variant().name());
         complete(server, option, stock.get(), result, work, 1 + work.wasted());
     }
 

@@ -2,12 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,7 +34,7 @@ public final class Stamina {
      * but only by the square root: 2.5 times the bar refills about 1.6 times as long.
      */
     public static final float REGEN_GROWTH = 0.5f;
-    /** STAND-IN: below this the bar counts as low, and Adrenaline speeds its regen. */
+    /** STAND-IN: below this the bar counts as low (Wind back pays out). */
     public static final float LOW = 30f;
     /** Hunger paid per point regained, vanilla exhaustion (4 is one hunger point): 100 points refilled cost 3 exhaustion. */
     public static final float EXHAUSTION_PER_POINT = 0.03f;
@@ -130,9 +126,9 @@ public final class Stamina {
         int max = max(p);
         if (l.value() < max && p.level().getGameTime() - l.lastSpent() > io.github.soundgoodizerfan.feedback.potion.SecondWind.delay(p, DELAY_TICKS)) {
             float base = REGEN * (float) Math.pow(max / (double) BASE_MAX, REGEN_GROWTH);
-            float regen = (l.value() < LOW ? base * Skills.lowStaminaRegen(p) : base) * (1f + io.github.soundgoodizerfan.feedback.process.FoodPerk.trait(p, "stamina_regen"))
+            float regen = base * (1f + io.github.soundgoodizerfan.feedback.process.FoodPerk.trait(p, "stamina_regen"))
                     * io.github.soundgoodizerfan.feedback.potion.SecondWind.regenFactor(p)
-                    * io.github.soundgoodizerfan.feedback.potion.Ward.regenFactor(p) * BloodUp.warmFactor(p);
+                    * io.github.soundgoodizerfan.feedback.potion.Ward.regenFactor(p);
             float to = Math.min(max, l.value() + regen);
             p.causeFoodExhaustion((to - l.value()) * EXHAUSTION_PER_POINT);
             io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.regained(p, to - l.value());

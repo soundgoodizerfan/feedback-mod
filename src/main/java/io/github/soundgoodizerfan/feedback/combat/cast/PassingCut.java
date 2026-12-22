@@ -33,7 +33,7 @@ final class PassingCut {
     }
 
     static boolean act(ServerPlayer p) {
-        if (p.isPassenger())
+        if (p.isPassenger() || !Casts.melee(p))
             return false;
         Vec3 way = p.getLookAngle().multiply(1, 0, 1).normalize();
         float damage = (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) * SHARE;

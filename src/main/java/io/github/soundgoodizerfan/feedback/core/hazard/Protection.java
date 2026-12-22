@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.core.hazard;
 
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -27,9 +26,7 @@ public final class Protection {
     /** The hottest thing this player may hold or touch unhurt right now. */
     public static float handlesUpToTu(Player player) {
         Level level = player.level();
-        // Callused Hands (Proficiency): bare skin takes the scald band.
-        float best = io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(player, SkillKey.CALLUSED_HANDS)
-                ? HazardTuning.CONTACT_BURN_TU.value() : ThermalTuning.CONTACT_PAIN_TU.value();
+        float best = ThermalTuning.CONTACT_PAIN_TU.value();
         // Smelter's blood (potion): a ceiling raise on bare skin only; a hotter piece still burns.
         if (player.hasEffect(io.github.soundgoodizerfan.feedback.registry.FEffects.SMELTERS_BLOOD))
             best += io.github.soundgoodizerfan.feedback.potion.PotionTuning.SMELTERS_BLOOD_TU;

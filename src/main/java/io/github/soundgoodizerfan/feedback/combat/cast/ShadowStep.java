@@ -2,14 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
-import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
-import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import java.util.HashMap;
 import java.util.Map;
@@ -24,17 +20,13 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
-import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
-/** Shadow Step (a flanking dash) and its Ambush rider. */
+/** Shadow step: a flanking dash. */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 final class ShadowStep {
 
     private ShadowStep() {
     }
-
-    /** The game tick until which the first blow after a Shadow Step is an Ambush. */
-    private static final java.util.Map<java.util.UUID, Long> AMBUSH = new java.util.HashMap<>();
 
     /** A flank in progress: where it ends, who it is aimed at, ticks left, and the health you had (a hurt breaks it). */
     private record Dash(Vec3 to, java.util.UUID target, int left, float health) {
@@ -70,7 +62,6 @@ final class ShadowStep {
         CastFx.sound(level, from, FSounds.CAST_VEIL.get(), 0.9f, 1.2f);
         CombatCues.everyone(p, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, 1.6f);
         DASHES.put(p.getUUID(), new Dash(to, t.getUUID(), CastTuning.FLANK_TICKS, p.getHealth()));
-        AMBUSH.put(p.getUUID(), p.level().getGameTime() + CastTuning.AMBUSH_TICKS);
         return true;
     }
 
@@ -96,18 +87,5 @@ final class ShadowStep {
         p.setDeltaMovement(step.x, p.getDeltaMovement().y, step.z);
         p.hurtMarked = true;
         DASHES.put(p.getUUID(), new Dash(d.to(), d.target(), d.left() - 1, d.health()));
-    }
-
-    /** Ambush (rider): the first blow within three seconds of a Shadow step staggers its target, whatever it faces. */
-    @SubscribeEvent
-    public static void onAmbush(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
-        var src = event.getSource();
-        if (!(src.getEntity() instanceof ServerPlayer p) || src.getDirectEntity() != p || event.getNewDamage() <= 0f
-                || !Skills.unlocked(p, SkillKey.AMBUSH))
-            return;
-        Long until = AMBUSH.remove(p.getUUID());
-        if (until == null || p.level().getGameTime() > until)
-            return;
-        stagger(p, event.getEntity(), new Work(event.getNewDamage() * ParryTuning.WORK_PER_DAMAGE * 3f));
     }
 }

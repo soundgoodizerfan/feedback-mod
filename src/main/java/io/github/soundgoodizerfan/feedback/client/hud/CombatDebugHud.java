@@ -15,7 +15,6 @@ import io.github.soundgoodizerfan.feedback.combat.cast.CastState;
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryStats;
 import io.github.soundgoodizerfan.feedback.combat.roll.RollTuning;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 
@@ -97,7 +96,7 @@ public final class CombatDebugHud {
         out.add(ParryStats.of(player).map(p -> word("parry", p.window(), p.recovery(), Math.round(p.coneHalfDeg() * 2), String.format(Locale.ROOT, "%.2f", p.mass())))
                 .orElseGet(() -> word("no_parry")));
         CombatGear.Figures gear = CombatGear.of(player);
-        out.add(word("roll", RollTuning.I_FRAMES + gear.iFrameTicks() + Skills.rollIFrames(player), Math.max(0, RollTuning.RECOVERY - gear.recoveryTicks()),
+        out.add(word("roll", RollTuning.I_FRAMES + gear.iFrameTicks(), Math.max(0, RollTuning.RECOVERY - gear.recoveryTicks()),
                 RollTuning.COOLDOWN));
         CastState cast = CastState.of(player);
         out.add(word("stamina", cast.stamina(), cast.max()));

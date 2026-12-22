@@ -2,77 +2,72 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
-import io.github.soundgoodizerfan.feedback.core.unit.Work;
-
-import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
-import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
-import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
-import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
+import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
+import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
+import io.github.soundgoodizerfan.feedback.weapon.GunItem;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.phys.Vec3;
 
+import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.later;
-import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.near;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
-/** Flurry: six fast blows with empty hands. */
+/** Flurry: six quick blows with bare hands or any melee weapon, the last a stagger. With a gun or a bow in hand it is {@link WalkingFire}'s three shots. */
 final class Flurry {
+
+    /** STAND-INS: blows, ticks between them, the share of a full blow each is, the least one does (a bare fist), and the work of the last. */
+    private static final int BLOWS = 6, EVERY = 2;
+    private static final float SHARE = 1f / 3f, LEAST = 2f, LAST_DAMAGE = 6f;
 
     private Flurry() {
     }
 
-    /** Six fast blows with empty hands on whoever is in front, the last one a stagger. */
     static boolean act(ServerPlayer p) {
-        if (!Stances.mainHand(p).isEmpty())
+        var held = Stances.mainHand(p);
+        if (held.getItem() instanceof GunItem || held.getItem() instanceof ProjectileWeaponItem)
+            return Skills.unlocked(p, SkillKey.WALKING_FIRE) && WalkingFire.act(p);
+        boolean bare = held.isEmpty();
+        if (!bare && !Casts.melee(p))
             return false;
-        LivingEntity ahead = !Skills.unlocked(p, SkillKey.PUMMEL_PIN) ? null : Casts.ahead(p, 3.5, 0.6);
-        LivingEntity pinned = ahead != null && Grabbing.canLift(p, ahead) ? ahead : null;
-        boolean pinAir = pinned != null && !pinned.onGround();
-        if (pinned != null)
-            pin(p, pinned);
-        for (int i = 0; i < 6; i++) {
-            boolean last = i == 5;
+        float damage = bare ? LEAST : Math.max(LEAST, (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) * SHARE);
+        for (int i = 0; i < BLOWS; i++) {
             int n = i;
-            later(p, i * 2, () -> {
-                if (!p.isAlive() || !Stances.mainHand(p).isEmpty())
+            later(p, i * EVERY, () -> {
+                if (!p.isAlive() || Stances.mainHand(p) != held && !(bare && Stances.mainHand(p).isEmpty()))
                     return;
                 Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-                LivingEntity best = null;
-                double bestDot = 0.6;
-                for (LivingEntity e : near(p, eye.add(look.scale(1.8)), 2.2)) {
-                    Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
-                    double d = to.normalize().dot(look);
-                    if (to.length() <= 3.5 && d > bestDot) {
-                        best = e;
-                        bestDot = d;
-                    }
-                }
-                // a punch clip is drawn on the other arm than its hand slot says, so main-fist blows use OFF
-                p.swing(n % 2 == 0 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND, true);
-                CastFx.clip(p, "one_handed_punch", n % 2 == 0 ? CastFx.OFF : CastFx.MAIN, 8, 2);
+                LivingEntity best = ahead(p, 3.5, 0.6);
+                if (bare) {
+                    p.swing(n % 2 == 0 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND, true);
+                    // a punch clip is drawn on the other arm than its hand slot says, so main-fist blows use OFF
+                    CastFx.clip(p, "one_handed_punch", n % 2 == 0 ? CastFx.OFF : CastFx.MAIN, 8, 2);
+                } else
+                    p.swing(InteractionHand.MAIN_HAND, true);
                 if (best == null)
                     return;
                 best.invulnerableTime = 0;
-                best.hurt(p.damageSources().playerAttack(p), 2f);
+                best.hurt(p.damageSources().playerAttack(p), damage);
                 ServerLevel lv = p.serverLevel();
                 Vec3 hit = best.getBoundingBox().getCenter().add((lv.random.nextDouble() - 0.5) * 0.5, (lv.random.nextDouble() - 0.5) * 0.4, (lv.random.nextDouble() - 0.5) * 0.5);
-                // each fist leaves a streak and a spark; the pitch climbs a blow at a time
+                // each blow leaves a streak and a spark; the pitch climbs a blow at a time
                 CastFx.streak(lv, eye.add(look.scale(0.5)).add(0, -0.3, 0), hit, CastFx.GOLD, 0.03f, 4);
                 CastFx.shards(lv, hit, CastFx.GOLD, 0.5f + n * 0.08f, 5);
-                CastFx.sound(lv, hit, FSounds.CAST_PUNCH.get(), 0.9f, 1.0f + n * 0.03f);
-                if (last) {
-                    if (best == pinned && pinAir)
-                        launch(p, best, look);
-                    stagger(p, best, new Work(6f * ParryTuning.WORK_PER_DAMAGE));
+                CastFx.sound(lv, hit, bare ? FSounds.CAST_PUNCH.get() : FSounds.CAST_SLASH.get(), 0.9f, 1.0f + n * 0.03f);
+                if (n == BLOWS - 1) {
+                    if (stagger(p, best, new Work(LAST_DAMAGE * ParryTuning.WORK_PER_DAMAGE)))
+                        StateMoves.land(p, "flurry", best);
                     CastFx.shards(lv, hit, 0xFFFFFF, 2.2f, 10);
                     CastFx.pulse(lv, best.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.GOLD, 2.8f, 9);
                     CastFx.column(lv, best.position(), CastFx.GOLD, 2.6f, 9);
@@ -82,45 +77,5 @@ final class Flurry {
             });
         }
         return true;
-    }
-
-    /** STAND-IN: launch speed of the final blow on a target pinned in the air (blocks per tick, before mass). */
-    private static final double PIN_LAUNCH = 3.0;
-    /** Ticks the pin lasts: the six blows (every 2 ticks) plus one. */
-    private static final int PIN_TICKS = 11;
-
-    /** Holds {@code t} and the puncher still in place, in the air too, until the last blow; gravity returns when the pin ends. */
-    private static void pin(ServerPlayer p, LivingEntity t) {
-        boolean hadGravity = !t.isNoGravity(), pHadGravity = !p.isNoGravity();
-        for (int i = 0; i <= PIN_TICKS; i++) {
-            boolean end = i == PIN_TICKS;
-            later(p, i, () -> {
-                if (end || !t.isAlive() || !p.isAlive()) {
-                    if (hadGravity)
-                        t.setNoGravity(false);
-                    if (pHadGravity)
-                        p.setNoGravity(false);
-                    return;
-                }
-                // the puncher hangs with the target: both still until the last blow
-                p.setNoGravity(true);
-                p.setDeltaMovement(Vec3.ZERO);
-                p.fallDistance = 0;
-                p.hurtMarked = true;
-                t.setNoGravity(true);
-                t.setDeltaMovement(Vec3.ZERO);
-                t.fallDistance = 0;
-                t.hurtMarked = true;
-                CombatTicker.stagger(t, 3, ParryTuning.STAGGER_SLOW);
-            });
-        }
-    }
-
-    /** The last blow on an airborne pin: sends it the way the player looks (down included), lighter bodies faster. */
-    private static void launch(ServerPlayer p, LivingEntity t, Vec3 look) {
-        t.setNoGravity(false);
-        double ratio = Math.min(1.5, BodyMass.of(p) / Math.max(1f, BodyMass.of(t) + BodyMass.worn(t)));
-        t.setDeltaMovement(look.scale(PIN_LAUNCH * ratio));
-        t.hurtMarked = true;
     }
 }

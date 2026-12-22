@@ -40,8 +40,6 @@ public final class GunStance {
         if (!(shooter instanceof Player))
             return m * GunTuning.SKELETON_GUN_STANCE;
         m *= io.github.soundgoodizerfan.feedback.potion.SteadyHand.factor(shooter);
-        if (shooter instanceof net.minecraft.server.level.ServerPlayer sp)
-            m *= io.github.soundgoodizerfan.feedback.combat.cast.QuickDraw.consume(sp);
         return m;
     }
 }

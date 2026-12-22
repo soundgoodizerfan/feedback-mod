@@ -6,9 +6,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -58,7 +56,6 @@ public final class Launches {
     private static final class Flight {
         final LivingEntity body;
         final ServerPlayer kicker;
-        final boolean smash;
         /** Every body this kick has already struck or launched, so one pair never collides twice. */
         final Set<UUID> struck;
         /** Horizontal blocks per tick the body is moving on the tick being judged. */
@@ -66,10 +63,9 @@ public final class Launches {
         Vec3 last;
         int ticks;
 
-        Flight(ServerPlayer kicker, LivingEntity body, boolean smash, Set<UUID> struck) {
+        Flight(ServerPlayer kicker, LivingEntity body, Set<UUID> struck) {
             this.kicker = kicker;
             this.body = body;
-            this.smash = smash;
             this.struck = struck;
             this.velocity = body.getDeltaMovement().multiply(1, 0, 1);
             this.last = body.position();
@@ -83,16 +79,16 @@ public final class Launches {
     }
 
     /** Watches {@code body}, which {@code kicker}'s kick has just given its velocity. */
-    static void launch(ServerPlayer kicker, LivingEntity body, boolean smash) {
-        start(new Flight(kicker, body, smash, new HashSet<>(List.of(kicker.getUUID()))));
+    static void launch(ServerPlayer kicker, LivingEntity body) {
+        start(new Flight(kicker, body, new HashSet<>(List.of(kicker.getUUID()))));
     }
 
     private static void start(Flight f) {
         if (!f.body.isAlive() || f.velocity.length() < KickTuning.IMPACT_MIN_SPEED)
             return;
         FLIGHTS.put(f.body.getUUID(), f);
-        Feedback.LOGGER.info("[kick] launch body={} speed={} mass={} smash={}", f.body.getScoreboardName(),
-                f.velocity.length(), ParryTuning.standInMass(f.body), f.smash);
+        Feedback.LOGGER.info("[kick] launch body={} speed={} mass={}", f.body.getScoreboardName(),
+                f.velocity.length(), ParryTuning.standInMass(f.body));
         double speed = f.velocity.length();
         if (speed >= KickTuning.TUMBLE_MIN_SPEED)
             tumble(f.body, f.velocity.scale(1 / speed), (float) Mth.clamp(speed * KickTuning.TUMBLE_DEG_PER_SPEED,
@@ -221,7 +217,7 @@ public final class Launches {
                 dir, work, null);
         cue(other, FSounds.FEEL_HEAVY.get(), 1f);
         f.velocity = on;
-        start(new Flight(f.kicker, other, f.smash, f.struck));
+        start(new Flight(f.kicker, other, f.struck));
         return true;
     }
 
@@ -230,23 +226,19 @@ public final class Launches {
         LivingEntity body = f.body;
         float mass = ParryTuning.standInMass(body);
         float work = work(mass, blocked.length());
-        float armour = f.smash ? BodyMass.worn(body) * KickTuning.WALL_JOULES_PER_ARMOUR_MU : 0f;
-        Feedback.LOGGER.info("[kick] wall hit body={} speed={} work={} smash={}", body.getScoreboardName(), blocked.length(), work, f.smash);
+        float armour = BodyMass.worn(body) * KickTuning.WALL_JOULES_PER_ARMOUR_MU;
+        Feedback.LOGGER.info("[kick] wall hit body={} speed={} work={}", body.getScoreboardName(), blocked.length(), work);
         Vec3 delta = body.getDeltaMovement();
         body.setDeltaMovement(blocked.x != 0 ? 0 : delta.x, delta.y, blocked.z != 0 ? 0 : delta.z);
-        if (f.smash) {
-            // The wall is the second hit; the armour the target carries goes into it with the body.
-            strike(f.kicker, body, work, -1);
-            float bonus = Math.max(0f, 1 + Skills.modifier(f.kicker, Figure.KICK_WALL_BONUS));
-            Kicking.stagger(body, Math.round(ParryTuning.staggerTicks(new Work(work + armour), mass) * bonus), ParryTuning.STAGGER_SLOW);
-            Rearms.on(f.kicker, Rearm.STAGGER);
-            FeelTuning.HEAVY.fire(f.kicker, body.getBoundingBox().getCenter());
-        } else
-            strike(f.kicker, body, work, 0);
+        // The wall is the second hit, half again as hard; the armour the target carries goes into it with the body.
+        strike(f.kicker, body, work * KickTuning.WALL_MULT, -1);
+        Kicking.stagger(body, ParryTuning.staggerTicks(new Work(work + armour), mass), ParryTuning.STAGGER_SLOW);
+        Rearms.on(f.kicker, Rearm.STAGGER);
+        FeelTuning.HEAVY.fire(f.kicker, body.getBoundingBox().getCenter());
         Vec3 into = blocked.normalize();
         Vec3 at = body.getBoundingBox().getCenter().add(into.scale(body.getBbWidth() / 2));
         KickFx.ring((ServerLevel) body.level(), at, into, work + armour, body.level().getBlockState(BlockPos.containing(at.add(into.scale(0.15)))));
-        cue(body, FSounds.CAST_SLAM.get(), f.smash ? 0.8f : 1.1f);
+        cue(body, FSounds.CAST_SLAM.get(), 0.8f);
         // Whatever stops the flight stops the spin.
         tumble(body, into, 0f);
     }

@@ -8,15 +8,12 @@ import java.util.WeakHashMap;
 import io.github.soundgoodizerfan.feedback.Feedback;
 
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 /**
  * Hand work makes a noise.
@@ -66,8 +63,7 @@ public final class HandToolCrafting {
             return;
         // Every swing costs food, harder swings more. Before the clang throttle: that is per tick,
         // and every craft is a swing.
-        player.causeFoodExhaustion(ItemTuning.HAND_SWING_EXHAUSTION_PER_ST * tool.getStrength(held).value()
-                * io.github.soundgoodizerfan.feedback.combat.skill.Skills.handWorkShare(player));
+        player.causeFoodExhaustion(ItemTuning.HAND_SWING_EXHAUSTION_PER_ST * tool.getStrength(held).value());
 
         long now = level.getGameTime();
         Long heard = LAST_HEARD.get(player);

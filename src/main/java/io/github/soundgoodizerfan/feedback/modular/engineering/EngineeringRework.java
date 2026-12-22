@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprints;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
@@ -225,8 +224,6 @@ public final class EngineeringRework {
         if (tool != 0)
             return Outcome.of(tool);
         List<ItemStack> parts = ModularRework.dismantle(item, ClientMaterials.on(level), EngineeringAssembly.types(level), 0f);
-        if (ModularStacks.worn(item) > 0f)
-            SkillEarning.salvaged(server, "apart/" + ModularStacks.build(item).type());
         table.setItem(EngineeringTableBlockEntity.REPAIR_ITEM, ItemStack.EMPTY);
         parts.forEach(p -> server.getInventory().placeItemBackInInventory(p));
         wear(table);

@@ -18,7 +18,7 @@ import com.google.gson.JsonObject;
  *
  * @param id       {@code slash}, {@code thrust}, {@code smash}, {@code sweep}, {@code pierce}, {@code chop}, {@code hook}, {@code strike}, {@code throw}.
  * @param delivery the swept volume: a wide arc, a thin line, or a narrow overhead drop.
- * @param blow     the class of blow ({@code DamageClass}, {@code Mail}).
+ * @param blow     the class of blow ({@code Mail}).
  * @param effect   a code id, or empty for none.
  * @param clipOne  Better Combat clip in one hand, without a side suffix.
  * @param clipTwo  the same in two hands.

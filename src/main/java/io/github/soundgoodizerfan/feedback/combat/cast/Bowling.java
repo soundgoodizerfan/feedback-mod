@@ -63,7 +63,7 @@ public final class Bowling {
             e.hurt(p.damageSources().playerAttack(p), 4f);
             body.hurt(p.damageSources().playerAttack(p), 2f);
             if (stagger(p, e, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.5f)))
-                Combo.land(p, "bowling", e);
+                StateMoves.land(p, "bowling", e);
             Vec3 c = e.getBoundingBox().getCenter();
             lv.sendParticles(ParticleTypes.CRIT, c.x, c.y, c.z, 14, 0.3, 0.3, 0.3, 0.4);
             CastFx.sound(lv, c, SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1f, 0.7f);

@@ -37,9 +37,6 @@ final class QuakeLeap {
 
     /** Vaults forward and up; the landing shakes everything near, by the mass that comes down and how far. */
     static boolean act(ServerPlayer p) {
-        // Vault, a link on the leap: sneaking with it owned, spring over the body in front and land behind it instead.
-        if (p.isShiftKeyDown() && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, io.github.soundgoodizerfan.feedback.combat.skill.SkillKey.VAULT) && Vault.act(p))
-            return true;
         if (!p.onGround())
             return false;
         Vec3 f = p.getLookAngle().multiply(1, 0, 1);
@@ -84,7 +81,7 @@ final class QuakeLeap {
             e.push(away.x * 0.6, 0.35, away.z * 0.6);
             e.hurtMarked = true;
             if (stagger(p, e, new Work(work)))
-                Combo.land(p, "quake_leap", e);
+                StateMoves.land(p, "quake_leap", e);
         }
         Vec3 land = p.position().add(0, 0.1, 0);
         CastFx.smash(level, land, 750, fall > 5);

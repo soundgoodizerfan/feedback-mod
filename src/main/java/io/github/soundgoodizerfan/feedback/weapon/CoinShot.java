@@ -2,6 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.combat.ThrownWeapon;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -36,15 +42,15 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * The coin shot (skill {@code coin_flip}, spec 14.6a): the skill is the move, the coin is the stock.
  * A flip spends one coin (any item whose material form is {@code coin}, never an item id) and puts a
- * virtual one in the air on a computed arc; there is no coin entity. A bullet of the flipper's that is swept
+ * virtual one in the air on a computed arc; there is no coin entity. A bullet, arrow or thrown weapon of the flipper's that is swept
  * past the arc's point in the coin's few ticks of flight strikes it, and what the coin does is the metal's:
  * <ul>
  * <li>A coin softer than the round is punched through and flattened; the round goes on, a little slower.</li>
  * <li>A harder coin rebounds it. It keeps more of its momentum the lighter the coin (density over the round's
- * mass), and the rebound is aimed at the nearest thing in range with a clear line: Second Mark throws two coins
- * and sends the rebound into the other coin first, Round the Corner triples the range.</li>
+ * mass), and the rebound is aimed at the nearest thing in range with a clear line: Second coin throws two coins
+ * and sends the rebound into the other coin first.</li>
  * </ul>
- * A coin not struck falls back into the flipper's hands. Second Mark lets the key be pressed up to twice, the second
+ * A coin not struck falls back into the flipper's hands. Second coin lets the key be pressed up to twice, the second
  * press while the first coin is still in the air. Flipping is spent until the flipper lands a blow
  * (rearm {@code strike}), so the shot is a move inside a fight and not a gun mode.
  */
@@ -68,10 +74,10 @@ public final class CoinShot {
     private CoinShot() {
     }
 
-    /** Whether a flip now would be the second press of a Second Mark pair: one coin up, the skill owned. */
+    /** Whether a flip now would be the second press of a Second coin pair: one coin up, the skill owned. */
     public static boolean followUp(ServerPlayer p) {
         List<Coin> up = COINS.get(p.getUUID());
-        return up != null && up.size() == 1 && Skills.unlocked(p, SkillKey.SECOND_MARK);
+        return up != null && up.size() == 1 && Skills.unlocked(p, SkillKey.SECOND_COIN);
     }
 
     /**
@@ -119,7 +125,7 @@ public final class CoinShot {
 
     /**
      * A flip press: needs the skill and a coin to hand; the rearm is the caller's. One coin is up at a time, or two with
-     * Second Mark (the second press, while the first is still in the air).
+     * Second coin (the second press, while the first is still in the air).
      */
     public static boolean flip(ServerPlayer p) {
         List<Coin> up = COINS.computeIfAbsent(p.getUUID(), k -> new ArrayList<>());
@@ -234,6 +240,41 @@ public final class CoinShot {
         return new Result(near, aimed, keep);
     }
 
+    /** STAND-INS: an arrow's mass (Mu), and the ticks a rebounded one flies flat so it reaches what it was sent to. */
+    private static final float ARROW_MASS = 0.05f;
+    private static final int FLAT_TICKS = 20;
+    private static final Map<AbstractArrow, Integer> FLAT = new java.util.WeakHashMap<>();
+
+    /** An arrow or thrown weapon meets a coin the way a round does: before it moves, the step it is about to take is swept past its owner's coins. */
+    @SubscribeEvent
+    public static void onArrowTick(EntityTickEvent.Pre event) {
+        if (COINS.isEmpty() && FLAT.isEmpty() || !(event.getEntity() instanceof AbstractArrow arrow) || !(arrow.level() instanceof ServerLevel level))
+            return;
+        Integer flat = FLAT.get(arrow);
+        if (flat != null && arrow.tickCount >= flat) {
+            FLAT.remove(arrow);
+            arrow.setNoGravity(false);
+        }
+        // one stuck in a block keeps its last velocity, so ask the block, as vanilla does
+        if (!(arrow.getOwner() instanceof ServerPlayer p) || !COINS.containsKey(p.getUUID()) || !level.noCollision(arrow.getBoundingBox().inflate(0.06)))
+            return;
+        var figures = arrow instanceof ThrownWeapon ? ModularStacks.figures(arrow.getWeaponItem()) : null;
+        float mass = figures == null ? ARROW_MASS : Math.max(ARROW_MASS, figures.get(ModularFigures.Fig.MASS));
+        float hard = figures == null || figures.get(ModularFigures.Fig.HARDNESS) <= 0f ? ModularTuning.IRON_CLASS_HARDNESS : figures.get(ModularFigures.Fig.HARDNESS);
+        Vec3 from = arrow.position(), v = arrow.getDeltaMovement();
+        Result coin = resolve(level, p, from, from.add(v), mass, hard);
+        if (coin == null)
+            return;
+        ring(level, coin.point());
+        arrow.setPos(coin.point());
+        arrow.setDeltaMovement((coin.direction() == null ? v.normalize() : coin.direction()).scale(v.length() * coin.keep()));
+        if (coin.direction() != null && !arrow.isNoGravity()) {
+            arrow.setNoGravity(true);
+            FLAT.put(arrow, arrow.tickCount + FLAT_TICKS);
+        }
+        arrow.hasImpulse = true; // sent this tick, not at the next interval
+    }
+
     /** The ring a struck coin gives while the shot holds in it: a bright note that carries, and a lower one under it. */
     public static void ring(ServerLevel level, Vec3 at) {
         cue(level, at, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), 1.4f, 1.5f);
@@ -252,8 +293,8 @@ public final class CoinShot {
 
     /**
      * The rebound's direction, or null if the coin finds nothing to send it to. Another coin of the flipper's still in the
-     * air comes first (Second Mark: a coin shot into a coin), then the nearest living thing within range with a clear line
-     * from the coin, whether or not the flipper can see it and however the round was heading. Round the Corner triples the range.
+     * air comes first (Second coin: a coin shot into a coin), then the nearest living thing within range with a clear line
+     * from the coin, whether or not the flipper can see it and however the round was heading.
      */
     private static Vec3 aim(ServerLevel level, LivingEntity shooter, List<Coin> others, Vec3 point, Vec3 dir) {
         long now = level.getGameTime();
@@ -262,7 +303,7 @@ public final class CoinShot {
             if (to.lengthSqr() > 1e-4 && clear(level, point, o.at(now)))
                 return to.normalize();
         }
-        double range = GunFuTuning.COIN_RANGE_BLOCKS * (Skills.unlocked(shooter, SkillKey.ROUND_THE_CORNER) ? 3 : 1);
+        double range = GunFuTuning.COIN_RANGE_BLOCKS;
         List<LivingEntity> found = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class,
                 new net.minecraft.world.phys.AABB(point, point).inflate(range),
                 e -> e != shooter && e.isAlive() && !e.isSpectator() && !shooter.isAlliedTo(e)));
