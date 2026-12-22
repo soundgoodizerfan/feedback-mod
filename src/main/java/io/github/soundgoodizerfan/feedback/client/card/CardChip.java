@@ -11,8 +11,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * A 4x4 glyph with a hover: the card's gold-standard label. Two forms. A prefix chip stands before a value or short word
- * ({@link #prefix}); a corner badge sits on a slot ({@link #badge}). The glyph is drawn at twice its size (8 card pixels, a line of text).
+ * An 8x8 glyph with a hover: the card's gold-standard label. Two forms. A prefix chip stands before a value or short word
+ * ({@link #prefix}); a corner badge sits on a slot ({@link #badge}). The glyph is drawn 1:1 (8 card pixels, a line of text).
  * Hovering the glyph or its text says what it means; the unit after a number has a hover of its own, so "St" or "Tu" can say what it
  * measures. A card holds its chips as plain data and asks them to draw and to answer {@code tooltipAt}.
  */
@@ -25,7 +25,7 @@ public record CardChip(Glyph glyph, int x, int y, String text, String unit, List
     }
 
     private static final ResourceLocation ATLAS = ResourceLocation.fromNamespaceAndPath("feedback", "textures/gui/card_chips.png");
-    private static final int SIZE = 8, COLUMNS = 8, SHEET_W = 32, SHEET_H = 20, TEXT_COLOUR = 0xFF262626;
+    private static final int SIZE = 8, COLUMNS = 8, SHEET_W = 64, SHEET_H = 40, TEXT_COLOUR = 0xFF262626;
 
     /** A glyph then a value (and its unit): {@code prefix(Glyph.THERMOMETER, 1, 20, "217-280", "Tu", hover, unitHover)}. */
     public static CardChip prefix(Glyph glyph, int x, int y, String text, String unit, List<Component> hover, List<Component> unitHover) {
@@ -58,7 +58,7 @@ public record CardChip(Glyph glyph, int x, int y, String text, String unit, List
         Font font = Minecraft.getInstance().font;
         graphics.pose().pushPose();
         graphics.pose().translate(0f, 0f, 300f);
-        graphics.blit(ATLAS, x, y, SIZE, SIZE, glyph.ordinal() % COLUMNS * 4, glyph.ordinal() / COLUMNS * 4, 4, 4, SHEET_W, SHEET_H);
+        graphics.blit(ATLAS, x, y, SIZE, SIZE, glyph.ordinal() % COLUMNS * SIZE, glyph.ordinal() / COLUMNS * SIZE, SIZE, SIZE, SHEET_W, SHEET_H);
         graphics.pose().popPose();
         if (!text.isEmpty())
             graphics.drawString(font, text, textX(), y, TEXT_COLOUR, false);
