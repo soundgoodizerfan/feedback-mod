@@ -48,6 +48,7 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -84,6 +85,8 @@ public class SkillTreeScreen extends Screen {
     private static final int COL_MAX = 84, TIER_MIN = 32, TIER_MAX = 84, HUB_TIER = 50, BEND = 44, HEADROOM = TOP + 14, FOOTROOM = BAR_H + 22, STAGGER = 4;
     /** The details panel: its width, its big icon's, and the space round its text. */
     private static final int PANEL_W = 190, BIG = 48, PAD = 9;
+    /** The pop-in on a tab switch, in ms: from the first node out to the last, one node's own pop, and the least between two sounds. */
+    private static final int POP_SPREAD = 420, POP_MS = 180, POP_GAP = 40;
     /** Orb shapes: what a node is, and what a slot takes. */
     private static final int ROUND = 0, SQUARE = 1, DIAMOND = 2;
     private static final int CAST_W = 26, SOCK_W = 38, SLOT_R = 10, ABOUT_W = 130, SLOTS = CastState.SLOTS, SOCKETS = Modifier.Slot.values().length;
@@ -183,6 +186,9 @@ public class SkillTreeScreen extends Screen {
     private String wornTitle = "";
     private String flashKey;
     private long flashAt;
+    /** When the last tab switch began to pop its nodes in (0 for none), when the last pop sounded, and how many nodes were out by then. */
+    private long popAt, popSounded;
+    private int popped;
 
     private SkillTreeScreen() {
         super(Component.translatable("screen.feedback.skills"));
@@ -743,6 +749,8 @@ public class SkillTreeScreen extends Screen {
             pickedIdx = -1;
             armed = false;
             layoutDirty = toRoot = true;
+            popAt = ClientSettings.reduceMotion() ? 0 : Util.getMillis();
+            popped = 0;
             rebuildWidgets();
         }));
     }
@@ -1067,7 +1075,7 @@ public class SkillTreeScreen extends Screen {
         g.pose().translate(-aside, 0, 0);
         for (int i = 0; i < wornFrom; i++) {
             Row r = rows.get(i);
-            if (r.parent() < 0 && !hub)
+            if (r.parent() < 0 && !hub || pop(i, now) <= 0)
                 continue;
             boolean lit = !shut[i] && (r.parent() < 0 || st[r.parent()] == State.OWNED);
             Row from = r.parent() < 0 ? null : rows.get(r.parent());
@@ -1075,11 +1083,24 @@ public class SkillTreeScreen extends Screen {
         }
         if (hub)
             hub(g, hubX, hubY - sy, acc);
-        for (int i = 0; i < wornFrom; i++)
+        popSounds(now);
+        for (int i = 0; i < wornFrom; i++) {
+            float size = pop(i, now);
+            if (size <= 0)
+                continue;
+            Row r = rows.get(i);
+            g.pose().pushPose();
+            g.pose().translate(r.x(), r.y() - sy, 0);
+            g.pose().scale(size, size, 1f);
+            g.pose().translate(-r.x(), sy - r.y(), 0);
             node(g, i, hover, beat, sy, now);
+            g.pose().popPose();
+        }
         for (Arm a : arms) {
             Row r = rows.get(a.root());
             boolean closed = shut[a.root()];
+            if (pop(a.root(), now) <= 0)
+                continue;
             for (int i = 0; i < a.lines().length; i++) {
                 int w = font.width(a.lines()[i]), y = armTop(r) + i * 10 - sy;
                 g.fill(r.x() - w / 2 - 2, y - 1, r.x() - w / 2 + w + 1, y + 9, 0xE005070C);
@@ -1142,6 +1163,32 @@ public class SkillTreeScreen extends Screen {
             g.pose().popPose();
         }
         tips(g, mouseX, mouseY);
+    }
+
+    /** How big the tree row {@code i} is drawn: 1, but after a tab switch nothing until its turn, from the centre outward, then a pop past full size. */
+    private float pop(int i, long now) {
+        if (popAt == 0 || i >= wornFrom)
+            return 1f;
+        Row r = rows.get(i);
+        float far = hub ? (hubY - r.y()) / (float) Math.max(1, hubY - HEADROOM) : r.x() / (float) width;
+        float t = Mth.clamp((now - popAt - far * POP_SPREAD - rnd(i, 11) * 50) / POP_MS, 0f, 1f) - 1;
+        return t <= -1 ? 0f : 1 + 2.7f * t * t * t + 1.7f * t * t;
+    }
+
+    /** The pops' sound: a rising run of ticks, at most one every {@code POP_GAP} however many nodes come out together. */
+    private void popSounds(long now) {
+        if (popAt == 0)
+            return;
+        int out = 0;
+        for (int i = 0; i < wornFrom; i++)
+            out += pop(i, now) > 0 ? 1 : 0;
+        if (out > popped && now - popSounded >= POP_GAP) {
+            GuiSkin.play(SoundEvents.ITEM_PICKUP, 0.8f + 0.9f * out / wornFrom, 0.3f);
+            popSounded = now;
+            popped = out;
+        }
+        if (now - popAt > 2 * POP_SPREAD)
+            popAt = 0;
     }
 
     /** Row {@code i}: its orb, its chips and badge, and a worn cast's name beside it. */
