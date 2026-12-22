@@ -675,7 +675,7 @@ public class SkillTreeScreen extends Screen {
             int first = from, w = tw * labels.size() / all.size();
             if (half != SkillTree.Half.FREE && width >= 400) {
                 headText[half.ordinal()] = halfName(half);
-                headX[half.ordinal()] = half == SkillTree.Half.DEFENCE ? x : x + w - font.width(headText[1]); // at the outer ends, clear of the title
+                headX[half.ordinal()] = half == SkillTree.Half.DEFENCE ? Math.max(x, 92) : x + w - font.width(headText[1]); // at the outer ends, clear of the title and the points
             }
             addRenderableWidget(GuiStyle.tabs(SKIN, x, 17, w, 14, labels, () -> tab - first, i -> {
                 tab = first + i;
@@ -1009,8 +1009,6 @@ public class SkillTreeScreen extends Screen {
                 branch(g, rows.get(r.parent()), r, lit, lit && st[i] != State.OWNED, sy, i, now, acc);
             }
         }
-        for (int i = 0; i < about.size(); i++)
-            g.drawString(font, about.get(i), MARGIN, STRIP_H + MARGIN + i * 10 - sy, SKIN.dim(), false);
         if (wornFrom < rows.size()) {
             int px = width - MARGIN - WORN_W, py = STRIP_H + MARGIN - sy;
             SKIN.plaque(g, px, py, WORN_W, TITLE_H + (rows.size() - wornFrom) * RH + 6);
@@ -1060,6 +1058,11 @@ public class SkillTreeScreen extends Screen {
             }
         }
         vignette(g, vy, vh);
+        for (int i = 0; i < about.size(); i++) { // over the vignette, which would dim it
+            int y = STRIP_H + MARGIN + i * 10 - sy;
+            g.fill(MARGIN - 2, y - 1, MARGIN + font.width(about.get(i)) + 1, y + 9, 0x9005070C);
+            g.drawString(font, about.get(i), MARGIN, y, SKIN.ink(), false);
+        }
         g.disableScissor();
         SKIN.scrollbar(g, width - 5, vy, vh, vh + Math.round(scroll.max()), vh, sy);
 
