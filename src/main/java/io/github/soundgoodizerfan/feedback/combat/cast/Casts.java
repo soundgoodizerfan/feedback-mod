@@ -17,6 +17,7 @@ import java.util.UUID;
 import java.util.function.Predicate;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Modifier;
 import io.github.soundgoodizerfan.feedback.combat.skill.Modifiers;
@@ -86,11 +87,38 @@ public final class Casts {
 
     private static final java.util.Map<UUID, Winding> WINDING = new java.util.HashMap<>();
 
-    /** The act running now (server thread only): whose it is, its strength, whether every body it hurts is staggered, and the share Banked adds. Delayed beats carry it ({@link #later}). */
-    private record Act(UUID who, float power, boolean stagger, float bank) {
+    /** The act running now (server thread only): whose it is, the cast, its strength, whether every body it hurts is staggered, and the share Banked adds. Delayed beats carry it ({@link #later}). */
+    private record Act(UUID who, String id, float power, boolean stagger, float bank) {
     }
 
     private static Act ACT;
+
+    /** Casts whose own code already plays the feel of their impact. */
+    private static final java.util.Set<String> OWN_FEEL = java.util.Set.of("kick", "grab", "throw");
+    /** STAND-IN: how hard a cast that staggers without hurting feels, from 0 to 1. */
+    private static final float STAGGER_FEEL = 0.4f;
+    /** The last impact felt: whose, when and how hard, so a cast that lands on many bodies at once is felt once, as its hardest. */
+    private static UUID feltWho;
+    private static long feltAt;
+    private static float feltK;
+
+    /** {@code p}'s running cast landed on {@code t}, {@code k} hard (0 to 1): the caster feels it, those near hear it. */
+    private static void impact(ServerPlayer p, LivingEntity t, float k) {
+        if (!acting(p) || t == p || OWN_FEEL.contains(ACT.id()))
+            return;
+        long now = p.level().getGameTime();
+        if (p.getUUID().equals(feltWho) && now == feltAt && k <= feltK)
+            return;
+        feltWho = p.getUUID();
+        feltAt = now;
+        feltK = k;
+        FeelTuning.cast(k).fire(p, t.getBoundingBox().getCenter());
+    }
+
+    /** The cast on {@code slot} did not happen: the caster's own client clicks and flashes it. */
+    private static void deny(ServerPlayer p, int slot, boolean tired) {
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new CastPayloads.Denied(slot, tired));
+    }
 
     /** The one strength scalar of {@code p}'s cast (1 outside one): every modifier that changes how hard a cast hits multiplies it. */
     public static float power(net.minecraft.world.entity.player.Player p) {
@@ -200,21 +228,29 @@ public final class Casts {
             return;
         }
         Cast c = find(CastState.of(p).slots().get(slot));
-        if (c == null || !Skills.unlocked(p, c.id()) || Modifiers.refuses(p, c.id()))
+        if (c == null)
             return;
+        if (!Skills.unlocked(p, c.id()) || Modifiers.refuses(p, c.id())) {
+            deny(p, slot, false);
+            return;
+        }
         Holding h = HOLDING.get(p.getUUID());
         if (h != null && h.cast() == c) {
             letGo(p); // a press while it is still held means its release was lost: this press lets go instead
             return;
         }
-        if (!canFire(p, c))
+        if (!canFire(p, c)) {
+            deny(p, slot, Stamina.get(p) < cost(p, c));
             return;
+        }
         if (plain(c) && Modifiers.equipped(p, Modifier.WIND_UP)) {
             WINDING.put(p.getUUID(), new Winding(slot, c, p.level().getGameTime()));
             return;
         }
-        if (!complete(p, c, 1f, false))
+        if (!complete(p, c, 1f, false)) {
+            deny(p, slot, false);
             return;
+        }
         if (c.hold() != null) {
             if (h != null)
                 letGo(p); // one hold at a time
@@ -280,7 +316,7 @@ public final class Casts {
         boolean reflex = reflex(p, c);
         refunded = false;
         Act before = ACT;
-        ACT = new Act(p.getUUID(), power, stagger, Modifiers.bankShare(p));
+        ACT = new Act(p.getUUID(), c.id(), power, stagger, Modifiers.bankShare(p));
         boolean did;
         try {
             did = c.act().test(p);
@@ -331,10 +367,12 @@ public final class Casts {
     /** The charge is let go: a tap is quick and weak, a full hold hits half again and staggers what it hits. */
     private static void strike(ServerPlayer p, Winding w) {
         Cast c = w.cast();
-        if (!p.isAlive() || p.isSpectator() || p.isPassenger() || !Skills.unlocked(p, c.id()) || Modifiers.refuses(p, c.id()) || !canFire(p, c))
+        if (!p.isAlive() || p.isSpectator() || p.isPassenger())
             return;
         boolean full = p.level().getGameTime() - w.since() >= CastTuning.WIND_FULL_TICKS;
-        complete(p, c, full ? CastTuning.WIND_FULL_POWER : CastTuning.WIND_TAP_POWER, full);
+        if (!Skills.unlocked(p, c.id()) || Modifiers.refuses(p, c.id()) || !canFire(p, c)
+                || !complete(p, c, full ? CastTuning.WIND_FULL_POWER : CastTuning.WIND_TAP_POWER, full))
+            deny(p, w.slot(), Stamina.get(p) < cost(p, c));
     }
 
     private static void letGo(ServerPlayer p) {
@@ -368,6 +406,8 @@ public final class Casts {
         if (event.getEntity() instanceof ServerPlayer victim && !WINDING.isEmpty())
             WINDING.remove(victim.getUUID());
         Act a = ACT;
+        if (a != null && event.getSource().getEntity() instanceof ServerPlayer p && p.getUUID().equals(a.who()))
+            impact(p, event.getEntity(), Math.min(1f, event.getNewDamage() / (2f * blow(p)))); // twice a full blow is as hard as it feels
         if (a != null && a.stagger() && event.getSource().getEntity() instanceof ServerPlayer p && p.getUUID().equals(a.who()) && event.getEntity() != p)
             stagger(p, event.getEntity(), new Work(event.getNewDamage() * ParryTuning.WORK_PER_DAMAGE));
     }
@@ -441,6 +481,7 @@ public final class Casts {
         if (ticks <= 0)
             return false;
         CombatTicker.stagger(target, ticks, ParryTuning.STAGGER_SLOW);
+        impact(p, target, STAGGER_FEEL);
         Rearms.on(p, Rearm.STAGGER);
         return true;
     }
@@ -526,8 +567,15 @@ public final class Casts {
                     : !c.rearms() || c.id().equals("coin_flip") && CoinShot.followUp(p) ? 0
                     : JewelCasts.is(c.id()) ? JewelCasts.wait(p, c.id()) : Rearms.wait(p, c.id()));
         }
-        if (!waits.equals(st.waits()))
-            CastState.set(p, st.withWaits(waits));
+        if (waits.equals(st.waits()))
+            return;
+        CastState.set(p, st.withWaits(waits));
+        for (int i = 0; i < Math.min(waits.size(), st.waits().size()); i++)
+            if (waits.get(i) == 0 && st.waits().get(i) != 0 && st.waits().get(i) != WRONG_GEAR) {
+                p.playNotifySound(io.github.soundgoodizerfan.feedback.registry.FSounds.READY_TICK.get(), net.minecraft.sounds.SoundSource.PLAYERS,
+                        FeelTuning.READY_VOLUME, FeelTuning.CAST_READY_PITCH);
+                break; // several at once are one tick
+            }
     }
 
     /** One tick of a Wind-up charge: the rings gather at the hands, growing; a charge nobody released is let go. */

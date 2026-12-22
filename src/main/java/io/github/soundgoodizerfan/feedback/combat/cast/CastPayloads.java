@@ -11,7 +11,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** What the client says about casting: fire a slot, let go of it, or slot a technique. The server checks everything. */
+/** What the client says about casting: fire a slot, let go of it, or slot a technique. The server checks everything, and answers only a press that did nothing. */
 public final class CastPayloads {
 
     private CastPayloads() {
@@ -60,6 +60,22 @@ public final class CastPayloads {
 
         public static void handle(Slot p, IPayloadContext context) {
             context.enqueueWork(() -> Casts.slot((ServerPlayer) context.player(), p.slot(), p.tech()));
+        }
+    }
+
+    /** Server to the caster: the press on {@code slot} did nothing; {@code tired} if it was for want of stamina. */
+    public record Denied(int slot, boolean tired) implements CustomPacketPayload {
+        public static final Type<Denied> TYPE = new Type<>(Feedback.id("cast_denied"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Denied> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Denied::slot, ByteBufCodecs.BOOL, Denied::tired, Denied::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public static void handle(Denied p, IPayloadContext context) {
+            context.enqueueWork(() -> io.github.soundgoodizerfan.feedback.client.hud.CastHud.denied(p.slot(), p.tired()));
         }
     }
 

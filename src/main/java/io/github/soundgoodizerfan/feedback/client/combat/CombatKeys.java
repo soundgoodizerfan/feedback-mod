@@ -179,7 +179,7 @@ public final class CombatKeys {
     private static long lastDenyTick = Long.MIN_VALUE / 2;
 
     /** A press that did nothing: a click for this player only, at most once per {@link FeelTuning#DENY_MIN_TICKS}. */
-    private static void deny(LocalPlayer player) {
+    public static void deny(LocalPlayer player) {
         long now = player.level().getGameTime();
         if (now - lastDenyTick < FeelTuning.DENY_MIN_TICKS)
             return;

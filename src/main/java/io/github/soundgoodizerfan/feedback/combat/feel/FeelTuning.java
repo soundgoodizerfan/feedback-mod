@@ -15,6 +15,11 @@ public final class FeelTuning {
     /** Preset for a heavy parry or a big hit. */
     public static final Feel HEAVY = new Feel(0.9f, 4f, 0.10f, true, 24);
 
+    /** A cast landing, {@code k} hard (0 to 1): from a tick of the view up to {@link #HEAVY}'s lurch, with a faint flash only near the top. */
+    public static Feel cast(float k) {
+        return new Feel(k >= 0.75f ? 0.25f : 0f, 4f * k, 0.10f * k, k >= 0.5f, Math.round(16 * k), 0.1f + 0.7f * k);
+    }
+
     /** Largest camera roll accepted, degrees. */
     public static final float MAX_ROLL_DEG = 20f;
     /** Largest FOV pop accepted, as a fraction of the field of view removed at the peak. */
@@ -67,6 +72,8 @@ public final class FeelTuning {
     /** Play a subtle tick to the fighter when recovery or the roll cooldown ends and they are free again. */
     public static final boolean READY_CUE = true;
     public static final float READY_VOLUME = 0.35f, READY_PITCH = 1.8f;
+    /** The same tick for a cast that has come ready again, lower so it is told from the parry's. */
+    public static final float CAST_READY_PITCH = 1.3f;
 
     private FeelTuning() {
     }

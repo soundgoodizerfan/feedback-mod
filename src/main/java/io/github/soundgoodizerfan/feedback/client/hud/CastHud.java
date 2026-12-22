@@ -33,7 +33,46 @@ public final class CastHud {
     private static float fade = 1f;
     private static long lastActive;
 
+    /** How long a chip or the bar flashes, in ms. */
+    private static final int DENY_MS = 350, READY_MS = 500;
+    /** Per slot, when its press last did nothing and when its cast last came ready again; and when the bar was last too low for a press. */
+    private static final long[] deniedAt = new long[CastState.SLOTS], readyAt = new long[CastState.SLOTS];
+    private static long tiredAt;
+    /** The state last drawn, to see a wait end. */
+    private static CastState seen = CastState.EMPTY;
+
     private CastHud() {
+    }
+
+    /** The server says the press on {@code slot} did nothing: a click, and what was in the way flashes (the bar if it was {@code tired}, else the chip). */
+    public static void denied(int slot, boolean tired) {
+        var p = Minecraft.getInstance().player;
+        if (p == null || slot < 0 || slot >= CastState.SLOTS)
+            return;
+        CombatKeys.deny(p);
+        long now = net.minecraft.Util.getMillis();
+        lastActive = now; // a faded HUD comes back to say it
+        if (tired)
+            tiredAt = now;
+        else
+            deniedAt[slot] = now;
+    }
+
+    /** Notes the casts whose wait has just ended. A slot whose cast changed, or whose gear came back in hand, did not come ready. */
+    private static void watch(CastState s, long now) {
+        if (s == seen)
+            return;
+        for (int i = 0; i < Math.min(CastState.SLOTS, Math.min(s.waits().size(), seen.waits().size())); i++)
+            if (s.waits().get(i) == 0 && seen.waits().get(i) != 0 && seen.waits().get(i) != Casts.WRONG_GEAR && s.slots().get(i).equals(seen.slots().get(i)))
+                readyAt[i] = now;
+        seen = s;
+    }
+
+    /** A flash of {@code rgb} over the box, begun at {@code at} and fading over {@code ms}. */
+    private static void flash(GuiGraphics g, int x, int y, int w, int h, int rgb, long at, int ms) {
+        long age = net.minecraft.Util.getMillis() - at;
+        if (at != 0 && age < ms)
+            g.fill(x, y, x + w, y + h, (int) (0xB0 * (1f - age / (float) ms)) << 24 | rgb & 0xFFFFFF);
     }
 
     public static void register(RegisterGuiLayersEvent event) {
@@ -71,6 +110,7 @@ public final class CastHud {
         if (!any && s.stamina() >= max(s))
             return;
         long now = net.minecraft.Util.getMillis();
+        watch(s, now);
         if (inCombat(mc, s))
             lastActive = now;
         float want = now - lastActive < ClientSettings.castFadeDelay() * 1000L ? 1f : ClientSettings.castIdleOpacity();
@@ -124,6 +164,7 @@ public final class CastHud {
     private static void stamina(GuiGraphics g, int x, int y, int w, int h) {
         boolean low = shown < 0.25;
         Gauge.of(() -> shown).lead(() -> low ? SKIN.warn() : SKIN.accent()).render(g, SKIN, x, y, w, h);
+        flash(g, x - 1, y - 1, w + 2, h + 2, SKIN.warn(), tiredAt, DENY_MS);
     }
 
     private static void chip(GuiGraphics g, Minecraft mc, CastState s, int i, int x, int cy, int cw) {
@@ -159,5 +200,7 @@ public final class CastHud {
             String cost = cast.cost() > 0 ? Integer.toString((int) cast.cost()) : "";
             g.drawString(font, cost, x + cw - 2 - font.width(cost), cy + 2, afford ? SKIN.ink() : SKIN.warn(), false);
         }
+        flash(g, x, cy, cw, CHIP_H, SKIN.warn(), deniedAt[i], DENY_MS);
+        flash(g, x, cy, cw, CHIP_H, 0xFFFFFF, readyAt[i], READY_MS);
     }
 }

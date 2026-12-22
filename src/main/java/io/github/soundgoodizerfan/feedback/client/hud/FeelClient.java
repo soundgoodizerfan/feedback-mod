@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.client.hud;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.client.ClientSettings;
 import io.github.soundgoodizerfan.feedback.combat.feel.Feel;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -55,10 +56,13 @@ public final class FeelClient {
         if (!local && mc.player.position().distanceTo(at) > FeelTuning.BYSTANDER_RANGE)
             return;
 
-        flashStrength = Math.max(flashAlpha(), feel.flash() * (local ? 1f : FeelTuning.BYSTANDER_FLASH));
-        flashStartNs = System.nanoTime();
+        boolean calm = ClientSettings.reduceMotion(); // sound and sparks only
+        if (!calm && feel.flash() > 0f) {
+            flashStrength = Math.max(flashAlpha(), feel.flash() * (local ? 1f : FeelTuning.BYSTANDER_FLASH));
+            flashStartNs = System.nanoTime();
+        }
 
-        if (local) {
+        if (local && !calm) {
             kickStartNs = System.nanoTime();
             rollSign = -rollSign;
             rollDeg = feel.rollDegrees() * rollSign;
@@ -69,7 +73,7 @@ public final class FeelClient {
         float pitch = (feel.heavy() ? FeelTuning.HEAVY_PITCH : FeelTuning.LIGHT_PITCH)
                 + (RANDOM.nextFloat() * 2f - 1f) * FeelTuning.PITCH_SPREAD;
         mc.level.playLocalSound(at.x, at.y, at.z, sound, SoundSource.PLAYERS,
-                feel.heavy() ? FeelTuning.HEAVY_VOLUME : FeelTuning.LIGHT_VOLUME, pitch, false);
+                (feel.heavy() ? FeelTuning.HEAVY_VOLUME : FeelTuning.LIGHT_VOLUME) * feel.volume(), pitch, false);
 
         float speed = FeelTuning.SPARK_SPEED * (feel.heavy() ? FeelTuning.HEAVY_SPARK_BOOST : 1f);
         for (int i = 0; i < feel.sparks(); i++)

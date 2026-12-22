@@ -75,7 +75,10 @@ public record CastState(List<String> slots, int stamina, List<Integer> waits, in
             if (!tech.isEmpty() && next.get(i).equals(tech))
                 next.set(i, "");
         next.set(slot, tech);
-        return new CastState(next, stamina, waits, max, trained, modifiers);
+        List<Integer> fresh = new ArrayList<>(waits);
+        if (slot < fresh.size())
+            fresh.set(slot, 0); // the wait was the old cast's: it did not just come ready
+        return new CastState(next, stamina, fresh, max, trained, modifiers);
     }
 
     /** The modifier id in socket {@code slot} ("" empty). */

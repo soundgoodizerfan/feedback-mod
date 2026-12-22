@@ -23,6 +23,7 @@ Newest first. Player-facing changes only.
 - Grab cannot take the same body again for five seconds and holds a player for one. A stagger on a player lasts a second at most, with a second of steadiness after it.
 - Stronger: Reckoning adds a full blow to the parried energy, and Passing Cut spends only the combo steps it uses.
 - Fixed: Banked now counts for every blow of a cast, Slip keeps Riposte and the stagger, a weak stagger no longer cuts a strong one short, nothing a skill does moves someone who is Unmoved, a plated glove counts once in a cast, and skills leave other players alone where player fighting is off.
+- Casts answer you. A press that does nothing clicks and flashes its slot, or the stamina bar when you are short; a cast that is ready again ticks and lights its slot; and a cast that lands jolts the view and sounds as hard as it hit. Reduce motion turns off the jolt and flash, for parries and kicks too.
 - Free to everyone: Field Dressing, Shove on vehicles, Staff Guard with a staff, and hitting with a gun, which is a stab with a bayonet fitted.
 - Arrows and thrown weapons can strike a flipped coin.
 - A kick costs its 10 stamina, not 25.
