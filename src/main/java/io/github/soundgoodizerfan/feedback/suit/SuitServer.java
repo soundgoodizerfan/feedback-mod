@@ -655,7 +655,7 @@ public final class SuitServer {
         float dc = rig.drive(SuitModules.STRENGTH), legs = rig.drive(SuitModules.STRIDE);
         // a short stroke is speed, a long one force and carry
         float quick = 1.2f - SuitModules.arg(m, SuitModules.STRENGTH), force = 0.2f + SuitModules.arg(m, SuitModules.STRENGTH);
-        mod(p, Attributes.MOVEMENT_SPEED, SPEED, str ? rig.slow(io.github.soundgoodizerfan.feedback.combat.gear.WornLoad.mass(p)) : 0f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, Attributes.MOVEMENT_SPEED, SPEED, str ? rig.slow(io.github.soundgoodizerfan.feedback.combat.gear.WornLoad.felt(p)) : 0f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, Attributes.ATTACK_DAMAGE, DAMAGE, str ? Math.min(SuitTuning.STRENGTH_DAMAGE_MAX, SuitTuning.STRENGTH_DAMAGE_PER_AMP * dc * quick) : 0f,
                 AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.BLOCK_BREAK_SPEED, BREAK, str ? Math.min(SuitTuning.STRENGTH_BREAK_MAX, SuitTuning.STRENGTH_BREAK_PER_AMP * dc * quick) : 0f,

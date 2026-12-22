@@ -115,7 +115,12 @@ public final class WornLoad {
 
     /** The slow {@code who} has now. */
     public static float slow(LivingEntity who) {
-        return slow(mass(who) - io.github.soundgoodizerfan.feedback.combat.skill.Stats.of(who, io.github.soundgoodizerfan.feedback.combat.skill.Stat.CARRY));
+        return slow(felt(who));
+    }
+
+    /** The worn mass that counts toward the slow: all of it, less what Pack mule carries. */
+    public static float felt(LivingEntity who) {
+        return mass(who) - io.github.soundgoodizerfan.feedback.combat.skill.Stats.of(who, io.github.soundgoodizerfan.feedback.combat.skill.Stat.CARRY);
     }
 
     /** The slow {@code piece}'s mass adds to a wearer carrying {@code total}: what taking it off would give back. */
