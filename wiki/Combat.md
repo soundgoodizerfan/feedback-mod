@@ -29,7 +29,7 @@ Each extra target takes the weapon's damage scaled by the swing's charge, as van
 
 Press **G** to open a short window in which a blow aimed at you is turned aside.
 
-**What can parry:** a blade, hammer or [staff](Staff.md#parrying) that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return fire](Skills.md#anchor) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Accessories.md#glove) (melee blows only). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed. Spells (damage of the magic kind) are parried by the [deflector bracer shell](Accessories.md#deflector-shell) worn with nothing parrying in hand; a weapon parry turns only the solid spell projectiles that a mod marks parryable.
+**What can parry:** a blade, hammer or [staff](Staff.md#parrying) that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return fire](Skills.md#parry) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Accessories.md#glove) (melee blows only). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed. Spells (damage of the magic kind) are parried by the [deflector bracer shell](Accessories.md#deflector-shell) worn with nothing parrying in hand; a weapon parry turns only the solid spell projectiles that a mod marks parryable.
 
 A [tapered blade](Tools_and_Weapons.md#blade-shapes) bends past a parry or a raised shield, and part of its blow lands.
 
@@ -42,16 +42,15 @@ A [tapered blade](Tools_and_Weapons.md#blade-shapes) bends past a parry or a rai
 
 Heavier and longer weapons have a wider window and a longer recovery. The window is extended by up to 2 ticks to cover latency. The window only covers a **frontal cone**: 35° either side of your look for a pointlike weapon, up to 90° for a head-heavy one.
 
-**When it lands**, the blow is canceled before any trait or perk sees it, and the attacker is **staggered**: held back and slowed to 40% for a time set by the impact of their blow against *their own mass*: 16 ticks for every Work of impact per Mu of their mass, kept between 0.2 and 2 seconds. A blow with no figure of its own counts 10 Work per point of damage. A heavy mob stumbles less than a light one. A staggered creeper has its fuse put out at once and cannot light another until the stagger ends. A parried arrow or other projectile is stopped, and with [Return fire](Skills.md#anchor) it is turned back at 1.5× its speed.
+**When it lands**, the blow is canceled before any trait or perk sees it, and the attacker is **staggered**: held back and slowed to 40% for a time set by the impact of their blow against *their own mass*: 16 ticks for every Work of impact per Mu of their mass, kept between 0.2 and 2 seconds. A blow with no figure of its own counts 10 Work per point of damage. A heavy mob stumbles less than a light one. A staggered creeper has its fuse put out at once and cannot light another until the stagger ends. A parried arrow or other projectile is stopped, and with [Return fire](Skills.md#parry) it is turned back at 1.5× its speed.
 
-A successful parry shows a ring in front of the parrier and a burst of shards, with a guard clang: steel and gold for a blow or projectile, pale blue for a turned spell. This covers weapons, shields, a [staff and its guard](Staff.md#parrying), a [fighting glove](Accessories.md#glove), the [deflector bracer shell](Accessories.md#deflector-shell) and a Last Stand dodge (below). A projectile punched back by the [Feedbacker](Special_Loot.md#feedbacker) has the gauntlet's own effect and sound.
+A successful parry shows a ring in front of the parrier and a burst of shards, with a guard clang: steel and gold for a blow or projectile, pale blue for a turned spell. This covers weapons, shields, a [staff and its guard](Staff.md#parrying), a [fighting glove](Accessories.md#glove), the [deflector bracer shell](Accessories.md#deflector-shell) and . A projectile punched back by the [Feedbacker](Special_Loot.md#feedbacker) has the gauntlet's own effect and sound.
 
 **What it costs:** a clean parry takes **1 point** of wear on your weapon. If the blow was heavier than the weapon's joint is built for (60 Work per Mu of its own mass) it takes 4 more for every whole multiple it was over. A parry that misses leaves you in recovery, open. If you press at a bad moment (still recovering, or on the roll's cooldown) you get a small click and nothing happens.
 
 **Parry bonuses**
 
-- **Riposte** (a [skill](Skills.md)): after a weapon parry, your next hit within 1.5 seconds does 1.5× damage.
-- **Last Stand** (a skill): a hit that leaves you on 3 hearts or fewer arms it for 5 seconds; the next roll that swallows a blow then counts as a parry, with everything that follows from one.
+- **Riposte** (a [Parry skill](Skills.md#parry)): after a weapon parry, your next melee hit within 1.5 seconds does 1.5× damage.
 - A worn [bracer](Accessories.md#bracer) widens the window by up to 2 ticks.
 
 A bar under the crosshair shows the window and the recovery.
@@ -61,23 +60,22 @@ A bar under the crosshair shows the window and the recovery.
 - **Buckler:** parries a melee blow whole on **G** (a 4-tick window), throws the attacker back and costs 1 wear. It guards a narrow arc.
 - **Kite shield:** arrows and thrown things that meet the raised face at a slant skid off it and fly on into whatever is that way.
 - **Tower shield:** guards every angle while raised. A rectangular face over 75 cm can also be [planted](Tools_and_Weapons.md#other-tools-other-shapes) as cover.
-- **Bash** (a [skill](Skills.md#anchor)) drives any shield into what is ahead.
 
 A shield's face sets which it is: a small face is a buckler, a large rectangular one a tower shield, a kite-shaped one a kite shield (see [Names](Tools_and_Weapons.md#names)). Faces come round, kite, heater and rectangular. The held shield is drawn to its shape: the face outline, a rim round it, the boss and the strap, each in its own material.
 
 ## Casts and stamina
 
-Many [skills](Skills.md#techniques-keys-and-stamina) are **casts**: techniques you slot into one of five cast slots on the [skill screen](Skills.md#the-skill-screen) and fire with that slot's key, or with the radial (**C**: tap to fire the selected one, hold to pick). Held casts end when you let go of the key. While the radial is open you can still walk, jump, sneak, sprint and switch hotbar slots with the number keys; the camera stays still and the mouse picks the cast.
+Many [skills](Skills.md#casts-keys-and-stamina) are **casts**: techniques you slot into one of five cast slots on the [skill screen](Skills.md#the-skill-screen) and fire with that slot's key, or with the radial (**C**: tap to fire the selected one, hold to pick). Held casts end when you let go of the key. While the radial is open you can still walk, jump, sneak, sprint and switch hotbar slots with the number keys; the camera stays still and the mouse picks the cast.
 
-The radial opens with its five wedges arriving one after another, clockwise, each with a small bounce. A wedge that holds a technique plays a sound for the [skill tree](Skills.md) that unlocks it as it lands: a chain for Anchor, a stone thud for Brute, a warped zap for Chaos, a sonar ping for Observation, a blade whoosh for Onslaught, a chime for Proficiency, a breath for Veil. Each such wedge also carries a looping picture in the tree's color: rings closing inward (Anchor), cracks from the rim (Brute), jittering shards (Chaos), a sweep line with a reticle (Observation), rising embers and slash streaks (Onslaught), turning cogs and sparks (Proficiency), drifting smoke (Veil). The picture is stronger on the selected and the hovered wedge. With reduce motion on, the wedges appear at once without the bounce or the pictures; the sounds still play.
+The radial opens with its five wedges arriving one after another, clockwise, each with a small bounce. A wedge that holds a technique plays a sound for the [skill tree](Skills.md) that unlocks it as it lands: a chain for Tank, a stone thud for Heavy, a warped zap for Finisher, a sonar ping for Parry, a blade whoosh for Pressure, a chime for the Everyone tab, a breath for Dodge. Each such wedge also carries a looping picture in the tree's color: rings closing inward (Tank), cracks from the rim (Heavy), jittering shards (Finisher), a sweep line with a reticle (Parry), rising embers and slash streaks (Pressure), turning cogs and sparks (Everyone), drifting smoke (Dodge). The picture is stronger on the selected and the hovered wedge. With reduce motion on, the wedges appear at once without the bounce or the pictures; the sounds still play.
 
-A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a landed blow, a stagger, a parry) and enough **stamina**. Some casts need a [state](Skills.md#combo-states) on the body they hit, and [modifiers](Skills.md#modifiers) change how a cast is made.
+A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a landed blow, a stagger, a parry) and enough **stamina**. Some casts need a [fight state](Skills.md#fight-states) on the body they hit.
 
-The stamina bar starts at **100** and [grows with training](#training-stamina). A second and a quarter after you last spent any, it refills at about **12 a second** on a bar of 100. A bigger bar refills faster, about 19 a second at 250, but still takes longer to fill from empty: about 8 seconds at 100 and about 13 at 250, once the pause is over. Refilling costs hunger: every 100 stamina refilled is about three quarters of a hunger point, so a faster refill drains hunger faster. A wall kick spends 10, a kick spends stamina too, and most casts 15 to 30.
+The stamina bar starts at **100** and [grows with training](#training-stamina). A second and a quarter after you last spent any, it refills at about **12 a second** on a bar of 100. A bigger bar refills faster, about 19 a second at 250, but still takes longer to fill from empty: about 8 seconds at 100 and about 13 at 250, once the pause is over. Refilling costs hunger: every 100 stamina refilled is about three quarters of a hunger point, so a faster refill drains hunger faster. A kick spends 10, and most casts 15 to 30.
 
 ### Training stamina
 
-Spending stamina on anything (casts, held casts, kicks, wall kicks) trains the bar. Each point of size it gains takes more spending than the one before, up to a ceiling of **250**. Only the stamina you actually pay counts, so a discounted cost trains by the discounted amount. The action bar reads "Your stamina has grown to" and the size each time it grows. The growth is permanent and survives death. The stamina level itself, the held stance and gun strain start fresh after death or logging out.
+Spending stamina on anything (casts, held casts, kicks) trains the bar. Each point of size it gains takes more spending than the one before, up to a ceiling of **250**. Only the stamina you actually pay counts, so a discounted cost trains by the discounted amount. The action bar reads "Your stamina has grown to" and the size each time it grows. The growth is permanent and survives death. The stamina level itself, the held stance and gun strain start fresh after death or logging out.
 
 ## Roll
 
@@ -88,26 +86,25 @@ Press **Left Alt** to roll in the direction you are moving (forward if you aren'
 - For the roll and its recovery your body is low: the hitbox drops to crawl height (0.6 blocks) at the same width, and the camera drops with it. You roll under a one-block gap, and shots aimed at your head pass over. When the recovery ends you stand again if there is headroom, and stay low until there is.
 - Afterwards you're open for **12 ticks** of recovery, then there is a **30 tick cooldown** before you can roll, kick *or* parry again.
 
-A [waist belt](Accessories.md#waist-belt) lengthens the roll and shortens recovery. Dodging a real blow earns [Veil skill points](Skills.md#earning-points).
+A [waist belt](Accessories.md#waist-belt) lengthens the roll and shortens recovery. Dodging a real blow earns [skill points](Skills.md#points).
 
 ### Wall kick
 
-A skill in the Veil tree. Sprint on the ground or roll, then jump; tap jump again in the air while facing a wall, within **1.2 seconds** of the sprint or roll, and you kick up and away from it. It costs **10 stamina** and uses up the momentum, so you have to touch down and sprint again before the next, and it resets your fall. *Wall rebound* keeps the momentum for one more kick off a second wall.
+A skill in the [Dodge tree](Skills.md#dodge). Sprint on the ground or roll, then jump; tap jump again in the air while facing a wall, within **1.2 seconds** of the sprint or roll, and you kick up and away from it. It costs some hunger and uses up the momentum, so you have to touch down and sprint again before the next, and it resets your fall. With the wall beside you instead, the same tap runs you along it for most of a second.
 
 ## Kick
 
-A skill (Onslaught tree; gear can grant it) you slot into a cast slot. It kicks whatever is in front of you, low (about waist height, so under a raised shield's face), within 1.6 blocks. A block in front of a creature takes the kick. You can't kick while holding someone.
+A skill ([Pressure tree](Skills.md#pressure)) you slot into a cast slot. It kicks whatever is in front of you, low (about waist height, so under a raised shield's face), within 1.6 blocks. A block in front of a creature takes the kick. You can't kick while holding someone.
 
 - A bare kick does **2 damage**. A hard [boot](#boots-and-your-foot) adds more, and [spurs](Armor.md#fittings) make a kick draw blood.
 - It **shoves** by the kick's impact against the target's mass, and **staggers** a free target only if the stagger comes to at least half a second. A very heavy target, such as an iron golem under a plain kick, is only shoved. The kick carries 1 Work for every Mu of your own mass (armor counts, so a heavy fighter kicks harder) and 6 for every Mu of your boots, plus 20 for the foot.
 - A target with a **raised shield loses its guard**: the shield goes on cooldown (1 to 5 seconds, longer the lighter the target) and the target staggers at least half a second.
-- A kick costs stamina and shares the 30 tick cooldown with the roll and the parry. The kick is a front push kick lasting about half a second: the leg snaps out level ahead, the torso leans back and the arms counterbalance, mirrored for a left-handed player. In first person your own leg swings up into view, with the leggings and boots you wear on it, and your held items stay on screen.
+- A kick costs 10 stamina and shares the 30 tick cooldown with the roll and the parry. The kick is a front push kick lasting about half a second: the leg snaps out level ahead, the torso leans back and the arms counterbalance, mirrored for a left-handed player. In first person your own leg swings up into view, with the leggings and boots you wear on it, and your held items stay on screen.
 - A ring of dust bursts from the point of contact, bigger and faster the harder the hit. A struck block throws chips of itself into it.
-- Skills build on it. **Wall smash**: a kicked target that hits a wall takes the weight of the armor it wears as extra stagger. **Breach kick**: a target already staggered is knocked down for 2.5 seconds; a steady one only shoves. **Dropkick** (which carries the first creature it strikes down to the landing) and **Axe kick** are casts of their own.
 
 ### Launched bodies
 
-A kicked creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A hit that is large for its mass also staggers it. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage.
+A kicked creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A wall counts half again as hard, and the armor the creature wears adds to its stagger. A hit that is large for its mass also staggers it. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage.
 
 Two creatures that collide share the blow, and the one struck is sent on, so it can strike another in turn. Its drops and experience count as yours.
 
@@ -127,19 +124,19 @@ Kicking a **block** within reach throws you back. So does kicking a creature at 
 
 ## Grab
 
-A skill (Brute or Anchor tree) you slot into a cast slot: pressing it takes hold of something within 2 blocks, pressing it again lets go. It costs no stamina. A glove in the Curios *hands* slot ([leather gloves](Hazards.md#gloves) will do) improves the grab.
+A skill ([Tank tree](Skills.md#tank)) you slot into a cast slot: pressing it takes hold of something within 2 blocks, pressing it again lets go. It costs no stamina. A glove in the Curios *hands* slot ([leather gloves](Hazards.md#gloves) will do) improves the grab.
 
 A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't parry or roll, and **takes 25% more damage**. The hold ends when:
 
 - you press it again,
-- the hold runs out: **3 seconds**, plus 2 more with a glove, plus 4 more with *Iron grip*,
+- the hold runs out: **3 seconds**, plus 2 more with a glove,
 - it gets more than 3 blocks away (you rolled, or one of you was flung),
 - you take a single hit of 4 or more damage,
 - either of you dies or leaves.
 
 **A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times.
 
-**Throw** (a skill): let go of a hold while the held body is pinned and it is thrown past you along your look, farther the lighter it is against you, and leaves it airborne. It leaves you recovering for 14 ticks, and rearms when you stagger something. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human shield* is a cast that needs a hold.
+Throw is a [Heavy](Skills.md#heavy) cast that hurls a body in reach that is held, staggered or airborne, along your look, farther the lighter it is against you, and leaves it airborne. It leaves you recovering for 14 ticks. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human shield* is a [Tank](Skills.md#tank) skill that needs a hold.
 
 ## Stance wheel
 
@@ -164,27 +161,7 @@ You can **dual wield**. Right-click with a blade, hammer or hard-hitting digging
 
 ## Bare hands
 
-With the **Bare hands** grip you fight with your fists whatever you are holding: both hands count as empty, and **left click** punches with the main fist and **right click** with the off fist, each on its own recharge. Pick another grip to put the weapons back in play. A fighting glove adds damage to every punch, and the fist skills below scale with it.
-
-Your movement when a punch lands picks the move (each is a separate skill in the Onslaught tree):
-
-| State | Move | What it does |
-| --- | --- | --- |
-| Standing | **Jab** | 0.6 blocks more reach |
-| Standing | **Sweep** | the blow is also dealt across a 3 block, 140° arc at 60% damage |
-| Sprinting | **Lunge** | staggers 1.5× longer and leaves you guarded (invulnerable) for 4 ticks |
-| Falling | **Chop** | drives the target down and staggers it |
-
-**Chain them**: a Lunge or Sweep within 1.5 seconds of a Jab, or a Chop after a Lunge, hits **30% harder**. Each move also works on its own. [Uppercut](Skills.md#brute) is a cast, not a stance.
-
-## Melee riders
-
-Weapon skills triggered by how a blow lands (see [Skills](Skills.md)):
-
-- **Far End** / **Close Work** (choose one): a blow landing in the outer quarter of your reach hits up to 45% harder the more head-heavy the weapon is; a blow inside half your reach recharges the next swing 4 ticks sooner.
-- **Pry Open**: a blow on a target whose weapon was just beaten (staggered, or guard up) binds that hand for about 1.5 seconds, longer for softer or more worn steel. A raised shield is disabled instead. Spent until you complete a parry.
-- **Blade flourish** takes 10 ticks off the roll cooldown on a blade hit. **Mace quake**: a blow of 5+ damage shoves and staggers every body within 2.5 blocks of the target. **Spear vault**: a sprinting stab that lands carries you up and over.
-- **Draw switch**: swapping to a weapon of a different kind gives the swing back at once. It rearms on a timer.
+With the **Bare hands** grip you fight with your fists whatever you are holding: both hands count as empty, and **left click** punches with the main fist and **right click** with the off fist, each on its own recharge. Pick another grip to put the weapons back in play. A fighting glove adds damage to every punch.
 
 ## How a blow is worked out
 

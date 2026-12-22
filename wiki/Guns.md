@@ -61,7 +61,7 @@ A gun's **traits** are read from its parts, and it has as many as its parts show
 | Trait | From | Does |
 | --- | --- | --- |
 | Hammer | lever, pump, break, flintlock | lets a cylinder be fitted |
-| Open Gate | a cylinder | on a gun with no other use for the option key, a tap of **V** turns the cylinder one round on, so you pick from a mixed load. Emptying it at a slap is the [Fan](Skills.md#onslaught) skill |
+| Open Gate | a cylinder | on a gun with no other use for the option key, a tap of **V** turns the cylinder one round on, so you pick from a mixed load. |
 | Double barrel | a second barrel | crouched, a pull fires both barrels at once for one recoil |
 | Select fire | a selector switch | semi, burst or full auto, switched in hand |
 | Manual cycle | bolt, lever, pump, break, flintlock | the shooter brings the next round up: the action's time between shots |
@@ -207,7 +207,7 @@ With the [Bare hands](Combat.md#bare-hands) grip, attacking with a gun swings it
 
 The slam animation starts at the click, and other players see it too; the blow lands when the swing strikes, a few ticks in. Swinging does not wear the gun. Traits and [material perks](Material_Perks.md) resolve as for any hit.
 
-This is **gun-fu**, and the moves are learned in the [Brute skill tree](Skills.md#brute): the swing itself (*pistol whip*), a **free shot** (*chamber*: a blow that staggers its target chambers one shot, which fires at it if the gun is loaded and working; a gun too light to stagger gives nothing), swinging the **off-hand** gun too (*dual*), and a sneaking **spin** that hits everything within 2 blocks.
+Swinging a gun needs no skill, and the off-hand gun swings too. A gun with a fitted bayonet thrusts with the bayonet instead, on the gun's own cycle.
 
 ## What bullets do
 
@@ -287,5 +287,5 @@ A skeleton aims, winds up and misses as it always has. A gun with an automatic a
 
 ## See also
 
-- [Combat](Combat.md) · [Skills](Skills.md#brute)
+- [Combat](Combat.md) · [Skills](Skills.md)
 - [Engineering Table](Engineering_Table.md) · [Gun Parts](Gun_Parts.md) · [Ammunition](Ammunition.md) · [Reloading Press](Reloading_Press.md) · [Magazine](Magazine.md)
