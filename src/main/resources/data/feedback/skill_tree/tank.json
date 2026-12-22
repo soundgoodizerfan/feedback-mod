@@ -4,17 +4,19 @@
   "order": 1,
   "nodes": [
     {"id": "grab", "cost": 20, "requires": [], "effect": {"unlock": "grab"}, "leaves": ["pinned"]},
-    {"id": "brace", "cost": 35, "requires": ["grab"], "effect": {"unlock": "brace"}},
-    {"id": "cauterize", "cost": 50, "requires": ["grab"], "effect": {"unlock": "cauterize"}},
-    {"id": "human_shield", "cost": 70, "requires": ["grab"], "effect": {"unlock": "human_shield"}},
-    {"id": "grit_teeth", "cost": 80, "requires": ["brace"], "effect": {"unlock": "grit_teeth"}},
-    {"id": "break_free", "cost": 90, "requires": ["brace"], "effect": {"unlock": "break_free"}},
-    {"id": "shield_wall", "cost": 100, "requires": ["grit_teeth"], "effect": {"unlock": "shield_wall"}, "leaves": ["staggered"]},
-    {"id": "unmoved", "cost": 120, "requires": ["shield_wall"], "effect": {"unlock": "unmoved"}, "leaves": ["staggered"]},
     {"id": "knockback_resistance", "cost": 20, "requires": ["grab"], "effect": {"stat": "knockback_resistance", "amount": 0.2}},
-    {"id": "health", "cost": 20, "requires": ["brace"], "effect": {"stat": "health", "amount": 4}},
-    {"id": "carry", "cost": 20, "requires": ["grit_teeth"], "effect": {"stat": "carry", "amount": 20}},
+    {"id": "brace", "cost": 30, "requires": ["knockback_resistance"], "effect": {"unlock": "brace"}},
+    {"id": "human_shield", "cost": 40, "requires": ["grab"], "effect": {"unlock": "human_shield"}},
+    {"id": "grit_teeth", "cost": 50, "requires": ["brace"], "effect": {"unlock": "grit_teeth"}},
+    {"id": "health", "cost": 20, "requires": ["human_shield"], "effect": {"stat": "health", "amount": 4}},
+    {"id": "break_free", "cost": 50, "requires": ["brace"], "effect": {"unlock": "break_free"}},
+    {"id": "cauterize", "cost": 60, "requires": ["human_shield"], "effect": {"unlock": "cauterize"}},
     {"id": "ironfoot", "cost": 60, "requires": ["grit_teeth"], "effect": {"modifier": "ironfoot"}},
-    {"id": "mailed", "cost": 60, "requires": ["shield_wall"], "effect": {"modifier": "mailed"}}
+    {"id": "carry", "cost": 20, "requires": ["health"], "effect": {"stat": "carry", "amount": 20}},
+    {"id": "barge", "cost": 70, "requires": ["carry"], "effect": {"unlock": "barge"}, "leaves": ["staggered", "airborne"], "moves_you": true},
+    {"id": "shield_wall", "cost": 80, "requires": ["grit_teeth"], "effect": {"unlock": "shield_wall"}, "leaves": ["staggered"]},
+    {"id": "mailed", "cost": 60, "requires": ["shield_wall"], "effect": {"modifier": "mailed"}},
+    {"id": "hook", "cost": 80, "requires": ["barge"], "effect": {"unlock": "hook"}, "leaves": ["pinned"], "needs_feature": "hook"},
+    {"id": "unmoved", "cost": 90, "requires": ["shield_wall"], "effect": {"unlock": "unmoved"}, "leaves": ["staggered"]}
   ]
 }

@@ -4,17 +4,19 @@
   "order": 2,
   "nodes": [
     {"id": "shadow_step", "cost": 20, "requires": [], "effect": {"unlock": "shadow_step"}, "moves_you": true},
-    {"id": "pocket_sand", "cost": 35, "requires": ["shadow_step"], "effect": {"unlock": "pocket_sand"}, "leaves": ["disordered"]},
-    {"id": "slip_through", "cost": 50, "requires": ["shadow_step"], "effect": {"unlock": "slip_through"}, "leaves": ["unaware"]},
-    {"id": "wall_kick", "cost": 70, "requires": ["slip_through"], "effect": {"unlock": "wall_kick"}},
-    {"id": "smoke_step", "cost": 80, "requires": ["pocket_sand"], "effect": {"unlock": "smoke_step"}, "leaves": ["unaware"]},
-    {"id": "follow_through", "cost": 90, "requires": ["slip_through"], "effect": {"unlock": "follow_through"}},
-    {"id": "afterimage", "cost": 100, "requires": ["follow_through"], "effect": {"unlock": "afterimage"}, "leaves": ["unaware"], "rearm": "time"},
-    {"id": "vanish", "cost": 120, "requires": ["smoke_step"], "effect": {"unlock": "vanish"}},
-    {"id": "safe_fall", "cost": 20, "requires": ["shadow_step"], "effect": {"stat": "safe_fall", "amount": 2}},
-    {"id": "sprint", "cost": 20, "requires": ["slip_through"], "effect": {"stat": "sprint", "amount": 0.15}},
-    {"id": "quiet", "cost": 20, "requires": ["pocket_sand"], "effect": {"stat": "quiet", "amount": 0.5}},
-    {"id": "low_guard", "cost": 60, "requires": ["smoke_step"], "effect": {"modifier": "low_guard"}},
-    {"id": "fade", "cost": 60, "requires": ["wall_kick"], "effect": {"modifier": "fade"}}
+    {"id": "sprint", "cost": 20, "requires": ["shadow_step"], "effect": {"stat": "sprint", "amount": 0.15}},
+    {"id": "slip_through", "cost": 30, "requires": ["sprint"], "effect": {"unlock": "slip_through"}, "leaves": ["unaware"]},
+    {"id": "pocket_sand", "cost": 40, "requires": ["shadow_step"], "effect": {"unlock": "pocket_sand"}, "leaves": ["disordered"]},
+    {"id": "vault", "cost": 50, "requires": ["slip_through"], "effect": {"unlock": "vault"}, "leaves": ["unaware"], "moves_you": true},
+    {"id": "hamstring", "cost": 50, "requires": ["pocket_sand"], "effect": {"unlock": "hamstring"}, "leaves": ["pinned"]},
+    {"id": "low_guard", "cost": 60, "requires": ["hamstring"], "effect": {"modifier": "low_guard"}},
+    {"id": "safe_fall", "cost": 20, "requires": ["vault"], "effect": {"stat": "safe_fall", "amount": 2}},
+    {"id": "quiet", "cost": 20, "requires": ["hamstring"], "effect": {"stat": "quiet", "amount": 0.5}},
+    {"id": "follow_through", "cost": 60, "requires": ["vault"], "effect": {"unlock": "follow_through"}},
+    {"id": "wall_kick", "cost": 70, "requires": ["safe_fall"], "effect": {"unlock": "wall_kick"}},
+    {"id": "smoke_step", "cost": 80, "requires": ["quiet"], "effect": {"unlock": "smoke_step"}, "leaves": ["unaware"]},
+    {"id": "fade", "cost": 60, "requires": ["follow_through"], "effect": {"modifier": "fade"}},
+    {"id": "afterimage", "cost": 80, "requires": ["follow_through"], "effect": {"unlock": "afterimage"}, "leaves": ["unaware"], "rearm": "time"},
+    {"id": "vanish", "cost": 90, "requires": ["smoke_step"], "effect": {"unlock": "vanish"}}
   ]
 }

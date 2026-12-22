@@ -121,24 +121,35 @@ public final class Casts {
             new Cast("cauterize", 15, Cauterize::act),
             new Cast("shield_wall", 25, ShieldWall::act),
             new Cast("unmoved", 30, Unmoved::act),
+            new Cast("barge", 25, Barge::act),
+            new Cast("hook", 20, Hook::act),
             new Cast("shadow_step", 25, ShadowStep::act),
+            new Cast("vault", 20, Vault::act),
+            new Cast("hamstring", 20, Hamstring::act),
             new Cast("pocket_sand", 15, PocketSand::act),
             new Cast("vanish", 5, false, Vanish::act, Vanish.HOLD),
             new Cast("challenge", 15, Challenge::act),
+            new Cast("bind", 20, Bind::act),
+            new Cast("sunder", 25, Sunder::act),
             new Cast("discharge", 25, Reckoning::discharge),
             new Cast("reckoning", 30, Reckoning::act),
             new Cast("uppercut", 25, Uppercut::act),
             new Cast("slam", 30, Slam::act),
             new Cast("throw", 20, io.github.soundgoodizerfan.feedback.combat.grab.Throwing::act),
+            new Cast("whirl", 30, Whirl::act),
+            new Cast("uproot", 25, Uproot::act),
             new Cast("quake_leap", 25, QuakeLeap::act),
             new Cast("flurry", 30, Flurry::act),
             new Cast("passing_cut", 25, PassingCut::act),
+            new Cast("chase", 15, Chase::act),
+            new Cast("medley", 30, Medley::act),
             new Cast("frenzy", 30, Frenzy::act),
             new Cast("size_up", 15, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::sizeUp),
             new Cast("coin_flip", 15, CoinShot::flip),
             new Cast("crack_vial", 15, CrackVial::act),
             new Cast("exploit", 30, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::exploit),
             new Cast("quiet_kill", 25, Finishers::quietKill),
+            new Cast("flashpoint", 25, Flashpoint::act),
             new Cast("execute", 30, Finishers::execute));
 
     private Casts() {
@@ -223,6 +234,12 @@ public final class Casts {
         return Combo.count(p) > 0 ? c.cost() * (1f - Stats.of(p, Stat.COMBO_COST)) : c.cost();
     }
 
+    /** Tells {@code p} why a cast did nothing. @return false, for the act to return. */
+    static boolean refuse(ServerPlayer p, String why) {
+        p.displayClientMessage(Component.translatable("message.feedback.cast_refused." + why), true);
+        return false;
+    }
+
     private static boolean refunded;
 
     /** The act running now costs no stamina after all (Execute's kill). */
@@ -284,6 +301,8 @@ public final class Casts {
             Modifiers.readyNext(p, c.id());
         }
         Modifiers.emptyBank(p);
+        if (!c.id().equals("bind"))
+            Bind.end(p);
         return true;
     }
 
@@ -495,11 +514,12 @@ public final class Casts {
         }
     }
 
-    /** A parry has just landed on {@code defender} for {@code amount} of damage (Parrying calls this): Reckoning banks it, Reflex answers it, and it may give breath back. */
+    /** A parry has just landed on {@code defender} for {@code amount} of damage (Parrying calls this): Reckoning banks it, Bind can hold it, Reflex answers it, and it may give breath back. */
     public static void parried(LivingEntity defender, net.minecraft.world.damagesource.DamageSource source, float amount) {
         if (!(defender instanceof ServerPlayer p))
             return;
         Reckoning.bank(p, amount);
+        Bind.parried(p, source);
         Modifiers.provoked(p);
         float back = Stats.of(p, Stat.PARRY_STAMINA);
         if (back > 0f)
