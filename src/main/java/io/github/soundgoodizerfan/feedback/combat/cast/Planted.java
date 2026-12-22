@@ -59,6 +59,6 @@ public final class Planted {
             return;
         Stand s = STANDS.get(p.getUUID());
         if (s != null && p.level().getGameTime() - s.since() >= STILL_TICKS && Skills.unlocked(p, SkillKey.PLANTED))
-            event.setAmount(event.getAmount() * (1f + (FightStates.braced(p) ? BRACED_ADD : ADD)));
+            io.github.soundgoodizerfan.feedback.combat.DamageResolver.add(event, FightStates.braced(p) ? BRACED_ADD : ADD);
     }
 }

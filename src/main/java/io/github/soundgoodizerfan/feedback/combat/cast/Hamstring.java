@@ -17,7 +17,7 @@ final class Hamstring {
 
     /** STAND-INS: the cut's share of a full blow, ticks the legs are gone, and the share of speed they lose. */
     private static final float SHARE = 0.5f;
-    private static final int TICKS = 80;
+    static final int TICKS = 80;
     private static final double SLOW = 0.75;
 
     private Hamstring() {

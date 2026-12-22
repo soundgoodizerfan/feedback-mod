@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.combat.skill;
 import javax.annotation.Nullable;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.DamageResolver;
 import io.github.soundgoodizerfan.feedback.combat.cast.CastState;
 import io.github.soundgoodizerfan.feedback.combat.cast.CastTuning;
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
@@ -145,38 +146,42 @@ public final class Modifiers {
         b[0] = Math.min(Stamina.max(p), b[0] + amount);
     }
 
-    /** A cast fired: the bank is spent. */
+    /** A cast fired or a blow landed: the bank is spent. */
     public static void emptyBank(ServerPlayer p) {
         float[] b = BANK.get(p.getUUID());
         if (b != null)
             b[0] = 0f;
     }
 
-    /** The multiplier Banked gives a blow of {@code p}: 1 plus half the bank's share of the bar. */
-    private static float bankFactor(ServerPlayer p) {
-        return 1f + bank(p) / Stamina.max(p) * CastTuning.BANK_POWER;
+    /** The share Banked adds to {@code p}'s next blow or cast: half the bank's part of the bar. */
+    public static float bankShare(ServerPlayer p) {
+        return equipped(p, Modifier.BANKED) ? bank(p) / Stamina.max(p) * CastTuning.BANK_POWER : 0f;
     }
 
     /** {@code DamageResolver} BLOW, attacker's multipliers: the cast's power, then what the sockets make of a blow, shot or cast of the player's own. */
     public static void onBlow(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getEntity() == p)
             return;
-        float k = Casts.power(p);
-        boolean melee = Casts.acting(p) || event.getSource().is(DamageTypes.PLAYER_ATTACK);
-        if (melee && equipped(p, Modifier.BANKED))
-            k *= bankFactor(p);
+        float power = Casts.power(p);
+        if (power != 1f)
+            event.setAmount(event.getAmount() * power);
+        boolean cast = Casts.acting(p), melee = cast || event.getSource().is(DamageTypes.PLAYER_ATTACK);
+        if (cast)
+            DamageResolver.add(event, Casts.bank(p)); // what was banked when it was pressed, for every beat of it
+        else if (melee && equipped(p, Modifier.BANKED)) {
+            DamageResolver.add(event, bankShare(p));
+            emptyBank(p);
+        }
         if (melee || event.getSource().getDirectEntity() instanceof Projectile) {
             if (equipped(p, Modifier.LOW_GUARD) && p.isCrouching())
-                k *= 1f + CastTuning.LOW_GUARD_POWER;
+                DamageResolver.add(event, CastTuning.LOW_GUARD_POWER);
             else if (equipped(p, Modifier.HIGH_GROUND))
-                k *= 1f + Mth.clamp((float) (p.getY() - event.getEntity().getY()) * CastTuning.HEIGHT_POWER, -CastTuning.HEIGHT_MAX, CastTuning.HEIGHT_MAX);
+                DamageResolver.add(event, Mth.clamp((float) (p.getY() - event.getEntity().getY()) * CastTuning.HEIGHT_POWER, -CastTuning.HEIGHT_MAX, CastTuning.HEIGHT_MAX));
             else if (equipped(p, Modifier.DRIFTER))
-                k *= 1f - CastTuning.DRIFT_POWER + 2f * CastTuning.DRIFT_POWER * Math.min(1f, pace(p) / CastTuning.DRIFT_FULL);
+                DamageResolver.add(event, CastTuning.DRIFT_POWER * (2f * Math.min(1f, pace(p) / CastTuning.DRIFT_FULL) - 1f));
             if (equipped(p, Modifier.DUELIST))
-                k *= duel(p, event.getEntity());
+                DamageResolver.add(event, duel(p, event.getEntity()) - 1f);
         }
-        if (k != 1f)
-            event.setAmount(event.getAmount() * k);
     }
 
     // --- Drifter ------------------------------------------------------------------------------

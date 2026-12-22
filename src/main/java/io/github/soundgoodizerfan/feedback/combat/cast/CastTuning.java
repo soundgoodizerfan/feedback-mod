@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 /** Figures of the reworked casts and riders (Reckoning, Shadow step, Vanish, Smoke step). All [OPEN] stand-ins until played. */
 public final class CastTuning {
 
-    /** Reckoning: the share of the last parried blow's energy that goes back, ticks the last parry stays loaded, and the most it can carry (damage). */
+    /** Reckoning: the share of the last parried blow's energy that goes back on top of a full blow, ticks the last parry stays loaded, and the most it can carry (damage). */
     static final float RECKON_SHARE = 1f, RECKON_MAX = 40f;
     static final int RECKON_TICKS = 100;
     /** Discharge: blocks it reaches, and the share of the blow each body is hurt by. */
@@ -61,7 +61,7 @@ public final class CastTuning {
     public static final float MAIL_REGEN = 0.6f;
 
     /** Reflex: ticks a blow or a parry can be answered for, and ticks between two answers. */
-    public static final int REFLEX_TICKS = 30, REFLEX_EVERY = 40;
+    public static final int REFLEX_TICKS = 30, REFLEX_EVERY = 80;
     /** Neighbours: how much longer a timed rearm takes. */
     public static final float NEIGHBOUR_REARM = 1.5f;
 

@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class Unmoved {
 
     /** STAND-INS: how long it holds, how near an attacker must be (squared), and the fall height your mass counts as when they hit it. */
-    private static final int TICKS = 80;
+    static final int TICKS = 80;
     private static final double CLOSE_SQR = 36;
     private static final float FALL = 1.5f;
 

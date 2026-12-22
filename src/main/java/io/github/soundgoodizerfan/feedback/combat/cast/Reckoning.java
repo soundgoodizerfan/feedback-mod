@@ -75,7 +75,7 @@ final class Reckoning {
         return true;
     }
 
-    /** Reckoning: the last parried blow goes back through the weapon as one strike at what you face. */
+    /** Reckoning: one full blow at what you face, with the last parried blow's energy on top of it. */
     static boolean act(ServerPlayer p) {
         float held = held(p);
         if (held <= 0)
@@ -83,11 +83,11 @@ final class Reckoning {
         LivingEntity t = ahead(p, 5, 0.6);
         if (t == null)
             return false;
-        float damage = held * CastTuning.RECKON_SHARE;
+        float damage = Casts.blow(p) + held * CastTuning.RECKON_SHARE;
         BANK.remove(p.getUUID());
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), damage);
-        if (stagger(p, t, new Work(damage * ParryTuning.WORK_PER_DAMAGE * 2f)))
+        if (stagger(p, t, new Work(held * ParryTuning.WORK_PER_DAMAGE * 2f)))
             StateMoves.land(p, "reckoning", t);
         p.swing(InteractionHand.MAIN_HAND, true);
         CastFx.clip(p, "two_handed_slash_vertical_left", CastFx.TWO, 16, 4);

@@ -86,8 +86,7 @@ public final class Barge {
         if (stagger(p, t, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2)))
             StateMoves.land(p, "barge", t);
         double v = Mth.clamp(mine / Math.max(1f, theirs) * SPEED_PER_RATIO, 1f, MAX_SPEED) / FTuning.TICKS_PER_SECOND;
-        t.setDeltaMovement(way.x * v, Math.min(0.4, v * 0.5), way.z * v);
-        t.hurtMarked = true;
+        Casts.fling(t, way.x * v, Math.min(0.4, v * 0.5), way.z * v);
         ServerLevel lv = p.serverLevel();
         Vec3 c = t.getBoundingBox().getCenter();
         CastFx.pulse(lv, c, way, CastFx.STEEL, 1.4f, 7);

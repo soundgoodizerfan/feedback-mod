@@ -88,10 +88,8 @@ final class Medley {
             }
             case KICK -> {
                 hurt(p, t, full);
-                if (!last) {
-                    t.push(away.x * 0.4, 0.1, away.z * 0.4);
-                    t.hurtMarked = true;
-                }
+                if (!last)
+                    Casts.push(t, away.x * 0.4, 0.1, away.z * 0.4);
             }
             case SHOT -> {
                 CastFx.streak(lv, hand, c, CastFx.GOLD, 0.035f, 5);
@@ -104,9 +102,8 @@ final class Medley {
             return;
         if (stagger(p, t, new Work(Casts.blow(p) * ParryTuning.WORK_PER_DAMAGE)))
             StateMoves.land(p, "medley", t);
-        if (launch) {
-            t.setDeltaMovement(away.x * 0.15, LAUNCH, away.z * 0.15);
-            t.hurtMarked = true;
+        if (launch && !Unmoved.on(t)) {
+            Casts.fling(t, away.x * 0.15, LAUNCH, away.z * 0.15);
             FightStates.put(t, FightState.AIRBORNE, FightStates.DEFAULT_TICKS, p);
         }
         CastFx.pulse(lv, t.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.GOLD, 2.6f, 9);

@@ -16,7 +16,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.phys.Vec3;
 
@@ -27,9 +26,9 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 /** Flurry: six quick blows with bare hands or any melee weapon, the last a stagger. With a gun or a bow in hand it is {@link WalkingFire}'s three shots. */
 final class Flurry {
 
-    /** STAND-INS: blows, ticks between them, the share of a full blow each is, the least one does (a bare fist), and the work of the last. */
+    /** STAND-INS: blows, ticks between them, the share of a full blow each is, and the work of the last. */
     private static final int BLOWS = 6, EVERY = 2;
-    private static final float SHARE = 1f / 3f, LEAST = 2f, LAST_DAMAGE = 6f;
+    private static final float SHARE = 0.25f, LAST_DAMAGE = 6f;
 
     private Flurry() {
     }
@@ -41,7 +40,7 @@ final class Flurry {
         boolean bare = held.isEmpty();
         if (!bare && !Casts.melee(p))
             return false;
-        float damage = bare ? LEAST : Math.max(LEAST, (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) * SHARE);
+        float damage = Casts.blow(p) * SHARE;
         for (int i = 0; i < BLOWS; i++) {
             int n = i;
             later(p, i * EVERY, () -> {

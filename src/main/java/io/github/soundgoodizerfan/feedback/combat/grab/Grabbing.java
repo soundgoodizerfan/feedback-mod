@@ -15,9 +15,12 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tether;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
+import io.github.soundgoodizerfan.feedback.combat.cast.Unmoved;
+import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -60,9 +63,12 @@ public final class Grabbing {
     private Grabbing() {
     }
 
-    /** How long a hold lasts: the base and a glove's better purchase. */
-    private static int holdTicks(Player player) {
-        return GrabTuning.MAX_TICKS + (gloved(player) ? GrabTuning.GLOVE_HOLD : 0);
+    /** Bodies let go of lately: nobody can take hold of them again yet. */
+    private static final Transient<Boolean> LET_GO = Transient.create(GrabTuning.AGAIN_TICKS);
+
+    /** How long a hold on {@code target} lasts: the base and a glove's better purchase; a player is never held for long. */
+    private static int holdTicks(Player player, LivingEntity target) {
+        return target instanceof Player ? GrabTuning.PLAYER_TICKS : GrabTuning.MAX_TICKS + (gloved(player) ? GrabTuning.GLOVE_HOLD : 0);
     }
 
     /** Whether {@code player} wears a glove: it improves the grab (longer hold, heavier targets), but the {@code grab} skill is what allows it. */
@@ -110,6 +116,11 @@ public final class Grabbing {
             return;
         }
         LivingEntity target = picked.get();
+        if (LET_GO.get(target.getUUID()) != null || Unmoved.on(target)) {
+            player.displayClientMessage(Component.translatable("message.feedback.cast_refused." + (Unmoved.on(target) ? "grab_unmoved" : "grab_again")), true);
+            denied(player);
+            return;
+        }
         if (!canLift(player, target)) {
             Vec3 toward = target.position().subtract(player.position()).multiply(1, 0, 1).normalize();
             player.setDeltaMovement(toward.scale(GrabTuning.YANK).add(0, 0.1, 0));
@@ -118,7 +129,7 @@ public final class Grabbing {
             return;
         }
         Tethers.add(target, new Tether(player.getUUID(), new Tether.Anchor.OnEntity(player.getId()), GrabTuning.ROPE, 0f,
-                GrabTuning.VULNERABILITY, new Tether.Release(0, holdTicks(player))));
+                GrabTuning.VULNERABILITY, new Tether.Release(0, holdTicks(player, target))));
         HOLDS.put(player.getUUID(), new Hold(target.getUUID(), 0));
         io.github.soundgoodizerfan.feedback.combat.cast.StateMoves.land(player, "grab", target);
         CombatCues.everyone(player, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, 1.3f);
@@ -138,10 +149,15 @@ public final class Grabbing {
     /** Ends {@code grabber}'s hold, taking the rope off the target; its stagger runs out in two ticks. */
     private static void release(MinecraftServer server, UUID grabber) {
         Hold h = HOLDS.remove(grabber);
-        if (h != null && find(server, h.target()) instanceof LivingEntity target) {
-            Tethers.remove(target, grabber);
-            io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(target, io.github.soundgoodizerfan.feedback.combat.state.FightState.PINNED, 0, null);
-        }
+        if (h != null && find(server, h.target()) instanceof LivingEntity target)
+            letGo(target, grabber);
+    }
+
+    private static void letGo(LivingEntity target, UUID grabber) {
+        Tethers.remove(target, grabber);
+        io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(target, io.github.soundgoodizerfan.feedback.combat.state.FightState.PINNED, 0, null);
+        LET_GO.put(target.getUUID(), true);
+        CombatTicker.steady(target);
     }
 
     @SubscribeEvent
@@ -154,14 +170,12 @@ public final class Grabbing {
             Hold h = entry.getValue();
             ServerPlayer grabber = server.getPlayerList().getPlayer(entry.getKey());
             LivingEntity target = grabber == null ? null : grabber.serverLevel().getEntity(h.target()) instanceof LivingEntity l ? l : null;
-            if (target == null || !target.isAlive() || !grabber.isAlive() || h.ticks() >= holdTicks(grabber)
+            if (target == null || !target.isAlive() || !grabber.isAlive() || h.ticks() >= holdTicks(grabber, target) || Unmoved.on(target)
                     || grabber.distanceTo(target) > GrabTuning.BREAK_DISTANCE) {
                 it.remove();
                 LivingEntity held = target != null ? target : find(server, h.target());
-                if (held != null) {
-                    Tethers.remove(held, entry.getKey());
-                    io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(held, io.github.soundgoodizerfan.feedback.combat.state.FightState.PINNED, 0, null);
-                }
+                if (held != null)
+                    letGo(held, entry.getKey());
                 continue;
             }
             entry.setValue(new Hold(h.target(), h.ticks() + 1));
@@ -184,7 +198,7 @@ public final class Grabbing {
         target.setDeltaMovement(motion);
         target.hurtMarked = true;
         if (CombatState.of(target).phase() != CombatPhase.ROLL)
-            CombatTicker.stagger(target, 2, ParryTuning.STAGGER_SLOW);
+            CombatTicker.hold(target, 2, ParryTuning.STAGGER_SLOW);
     }
 
     @SubscribeEvent

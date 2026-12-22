@@ -69,13 +69,13 @@ public final class Kicking {
                 && !Grabbing.holding(player);
     }
 
-    /** The nearest living thing a ray of {@code reach} blocks from {@code from} along {@code dir} touches, its box widened by {@link KickTuning#GRACE}. */
+    /** The nearest living thing a ray of {@code reach} blocks from {@code from} along {@code dir} touches, its box widened by {@link KickTuning#GRACE}; a player only where player fighting is on. */
     public static Optional<LivingEntity> pick(Player player, Vec3 from, Vec3 dir, double reach) {
         Vec3 end = from.add(dir.scale(reach));
         LivingEntity best = null;
         double bestDist = Double.MAX_VALUE;
         for (Entity e : player.level().getEntities(player, new AABB(from, end).inflate(KickTuning.GRACE + 0.5),
-                x -> x instanceof LivingEntity l && l.isAlive() && !l.isSpectator())) {
+                x -> x instanceof LivingEntity l && l.isAlive() && !l.isSpectator() && !(x instanceof Player other && !player.canHarmPlayer(other)))) {
             Optional<Vec3> hit = e.getBoundingBox().inflate(KickTuning.GRACE).clip(from, end);
             if (hit.isPresent() && hit.get().distanceToSqr(from) < bestDist) {
                 bestDist = hit.get().distanceToSqr(from);

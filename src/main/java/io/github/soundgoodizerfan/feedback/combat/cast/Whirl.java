@@ -41,8 +41,7 @@ final class Whirl {
             away = away.lengthSqr() < 1e-6 ? Vec3.ZERO : away.normalize();
             e.invulnerableTime = 0;
             e.hurt(p.damageSources().playerAttack(p), damage);
-            e.push(away.x * 0.5, 0.2, away.z * 0.5);
-            e.hurtMarked = true;
+            Casts.push(e, away.x * 0.5, 0.2, away.z * 0.5);
             if (stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE))) {
                 StateMoves.land(p, "whirl", e);
                 staggered++;

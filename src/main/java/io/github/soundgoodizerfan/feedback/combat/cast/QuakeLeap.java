@@ -75,8 +75,7 @@ final class QuakeLeap {
         for (LivingEntity e : near(p, p.position(), 4.5 + io.github.soundgoodizerfan.feedback.combat.skill.Stats.of(p, io.github.soundgoodizerfan.feedback.combat.skill.Stat.GROUND_REACH))) {
             Vec3 away = e.position().subtract(p.position()).multiply(1, 0, 1);
             away = away.lengthSqr() < 1e-6 ? Vec3.ZERO : away.normalize();
-            e.push(away.x * 0.6, 0.35, away.z * 0.6);
-            e.hurtMarked = true;
+            Casts.push(e, away.x * 0.6, 0.35, away.z * 0.6);
             if (stagger(p, e, new Work(work)))
                 StateMoves.land(p, "quake_leap", e);
         }

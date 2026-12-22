@@ -125,7 +125,7 @@ final class Dive {
             if (!e.getBoundingBox().intersects(p.getBoundingBox().inflate(0.6)))
                 continue;
             CombatCues.everyone(p, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 1.1f);
-            if (BodyMass.of(e) + BodyMass.worn(e) > (BodyMass.of(p) + BodyMass.worn(p)) * CARRY_MASS) {
+            if (BodyMass.of(e) + BodyMass.worn(e) > (BodyMass.of(p) + BodyMass.worn(p)) * CARRY_MASS || Unmoved.on(e)) {
                 bounced = true;
                 p.setDeltaMovement(forward().scale(-REBOUND).add(0, 0.3, 0));
                 p.hurtMarked = true;
@@ -143,14 +143,14 @@ final class Dive {
         if (carried == null)
             return;
         Vec3 pull = p.position().add(forward().scale((p.getBbWidth() + carried.getBbWidth()) / 2)).add(0, -0.4, 0).subtract(carried.position());
-        if (!carried.isAlive() || pull.length() > 4) {
+        if (!carried.isAlive() || pull.length() > 4 || Unmoved.on(carried)) {
             carried = null;
             return;
         }
         carried.setDeltaMovement(pull.length() > 1.5 ? pull.normalize().scale(1.5) : pull);
         carried.hurtMarked = true;
         carried.fallDistance = 0f;
-        CombatTicker.stagger(carried, 3, ParryTuning.STAGGER_SLOW);
+        CombatTicker.hold(carried, 3, ParryTuning.STAGGER_SLOW);
     }
 
     private void drop() {

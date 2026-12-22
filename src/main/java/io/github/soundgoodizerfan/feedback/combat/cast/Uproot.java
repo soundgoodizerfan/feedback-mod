@@ -142,8 +142,7 @@ final class Uproot {
         } else {
             if (stagger(p, hit, new Work((float) HEAVE)))
                 FightStates.put(hit, FightState.STAGGERED, 0, p);
-            hit.push(v.x * 0.5, 0.2, v.z * 0.5);
-            hit.hurtMarked = true;
+            Casts.push(hit, v.x * 0.5, 0.2, v.z * 0.5);
             rock.setDeltaMovement(v.x * -0.1, 0.1, v.z * -0.1); // spent: it drops at the body's feet
             rock.hurtMarked = true;
         }

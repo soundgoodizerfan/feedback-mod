@@ -40,7 +40,7 @@ final class Uppercut {
             Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.8)).add(0, -0.3, 0);
             LivingEntity t = ahead(p, 3.2, 0.5);
             if (t == null) {
-                CombatTicker.stagger(p, 15, ParryTuning.STAGGER_SLOW);
+                CombatTicker.hold(p, 15, ParryTuning.STAGGER_SLOW);
                 CastFx.streak(lv, hand, hand.add(0, 1.2, 0), CastFx.STEEL, 0.03f, 5);
                 CastFx.sound(lv, hand, FSounds.CAST_WHOOSH.get(), 0.8f, 1.1f);
                 return;
@@ -48,8 +48,7 @@ final class Uppercut {
             t.invulnerableTime = 0;
             float dmg = Casts.blow(p);
             t.hurt(p.damageSources().playerAttack(p), dmg);
-            t.setDeltaMovement(t.getDeltaMovement().x, LAUNCH, t.getDeltaMovement().z);
-            t.hurtMarked = true;
+            Casts.fling(t, t.getDeltaMovement().x, LAUNCH, t.getDeltaMovement().z);
             if (crouched)
                 Dive.rise(p, LAUNCH);
             StateMoves.land(p, "uppercut", t);

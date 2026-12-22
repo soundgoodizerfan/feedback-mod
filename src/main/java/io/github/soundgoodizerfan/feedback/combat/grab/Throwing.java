@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.grab;
 
 import io.github.soundgoodizerfan.feedback.combat.cast.Bowling;
+import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
 import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
@@ -45,8 +46,7 @@ public final class Throwing {
         dir = dir.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, p.getYRot()) : dir.normalize();
         double speed = Mth.clamp(GrabTuning.THROW_SPEED * BodyMass.of(p) / BodyMass.of(target),
                 GrabTuning.THROW_MIN, GrabTuning.THROW_MAX) * (1f + Stats.of(p, Stat.THROW_POWER));
-        target.setDeltaMovement(dir.x * speed, GrabTuning.THROW_UP, dir.z * speed);
-        target.hurtMarked = true;
+        Casts.fling(target, dir.x * speed, GrabTuning.THROW_UP, dir.z * speed);
         if (Skills.unlocked(p, SkillKey.BOWLING))
             Bowling.launch(p, target);
         CombatState s = CombatState.of(p);

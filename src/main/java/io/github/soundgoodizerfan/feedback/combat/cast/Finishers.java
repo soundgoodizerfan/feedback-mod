@@ -25,9 +25,9 @@ import net.neoforged.neoforge.common.Tags;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Finishers {
 
-    /** STAND-INS: how near the body must be, Execute's blow on one it does not kill, Quiet kill's blow, and how far and how long nobody notices it. */
+    /** STAND-INS: how near the body must be, Execute's blow on one it does not kill, Quiet kill's blow on one that is unaware and on a disordered one, and how far and how long nobody notices it. */
     private static final double REACH = 4, EARSHOT = 16;
-    private static final float EXECUTE = 2f, QUIET = 3f;
+    private static final float EXECUTE = 2f, QUIET = 3f, QUIET_DISORDERED = 2f;
     private static final int UNNOTICED = 60;
     /** The body an Execute is killing now: what its blow does after armour is raised to all it has left, so a ward or a totem still answers it. */
     private static LivingEntity doomed;
@@ -84,9 +84,11 @@ public final class Finishers {
         for (LivingEntity e : Casts.near(p, p.position(), EARSHOT))
             if (e != t && e instanceof Mob m && m.getTarget() != p)
                 Evade.lose(m, p, UNNOTICED);
+        // Disordered is asked first: a mob with sand in its eyes has lost its target too, so it would pass for unaware.
+        float share = FightStates.has(t, FightState.DISORDERED) ? QUIET_DISORDERED : QUIET;
         quiet = true;
         try {
-            strike(p, t, Casts.blow(p) * QUIET);
+            strike(p, t, Casts.blow(p) * share);
         } finally {
             quiet = false;
         }

@@ -5,12 +5,14 @@ package io.github.soundgoodizerfan.feedback.combat.state;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.roll.RollTuning;
+import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.registry.FCombat;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -59,14 +61,48 @@ public final class CombatTicker {
             CombatCues.ready(who);
     }
 
-    /** Knocks {@code who} off whatever it was doing for {@code ticks}, slowed by {@code slow} (a fraction of its speed lost). A rolling fighter is out of reach. */
+    /** STAND-INS: the longest a player is staggered, and how long after it they cannot be staggered again (a stagger shuts their weapon hand). */
+    private static final int PLAYER_MAX = 20, PLAYER_STEADY = 20;
+    /** The tick from which each player can be staggered again. */
+    private static final Transient<Long> STEADY = Transient.create();
+
+    /**
+     * Knocks {@code who} off whatever it was doing for {@code ticks}, slowed by {@code slow} (a fraction of its speed lost). A rolling fighter is out of
+     * reach; a player is staggered for a second at most and then stands steady for another.
+     */
     public static void stagger(LivingEntity who, int ticks, double slow) {
+        if (who instanceof Player && ticks > 0) {
+            long now = who.level().getGameTime();
+            if (now < STEADY.getOrDefault(who.getUUID(), 0L))
+                return;
+            if (hold(who, ticks, Math.min(ticks, PLAYER_MAX), slow))
+                STEADY.put(who.getUUID(), now + Math.min(ticks, PLAYER_MAX) + PLAYER_STEADY);
+        } else
+            hold(who, ticks, ticks, slow);
+    }
+
+    /** {@link #stagger} for a body in somebody's hands, or one that did it to itself: a player's second of steadiness neither stops it nor starts by it. */
+    public static void hold(LivingEntity who, int ticks, double slow) {
+        hold(who, ticks, ticks, slow);
+    }
+
+    /** {@code who} was let go: a player cannot be staggered for a second. */
+    public static void steady(LivingEntity who) {
+        if (who instanceof Player)
+            STEADY.put(who.getUUID(), who.level().getGameTime() + PLAYER_STEADY);
+    }
+
+    /** A blow worth {@code blow} ticks staggers for {@code ticks}, unless the body is already staggered for longer. @return whether it did. */
+    private static boolean hold(LivingEntity who, int blow, int ticks, double slow) {
         CombatState s = CombatState.of(who);
-        if (s.phase() == CombatPhase.ROLL || ticks <= 0 || io.github.soundgoodizerfan.feedback.combat.cast.Unmoved.on(who) || io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.shrugs(who, ticks))
-            return;
+        if (s.phase() == CombatPhase.ROLL || ticks <= 0 || io.github.soundgoodizerfan.feedback.combat.cast.Unmoved.on(who) || io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.shrugs(who, blow))
+            return false;
+        if (s.phase() == CombatPhase.STAGGER && s.ticksLeft() >= ticks)
+            return false;
         var speed = who.getAttribute(Attributes.MOVEMENT_SPEED);
         speed.removeModifier(STAGGER_ID);
         speed.addTransientModifier(new AttributeModifier(STAGGER_ID, -slow, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         CombatState.set(who, new CombatState(CombatPhase.STAGGER, ticks, 0, s.iFrames()));
+        return true;
     }
 }

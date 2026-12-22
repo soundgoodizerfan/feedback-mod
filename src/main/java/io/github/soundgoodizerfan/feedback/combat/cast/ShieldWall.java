@@ -65,8 +65,7 @@ final class ShieldWall {
             // STAND-IN: work from mass and a speed term; to be felt in play.
             if (stagger(p, e, new Work((BodyMass.of(e) + BodyMass.worn(e)) * (5f + 40f * (float) speed))))
                 StateMoves.land(p, "shield_wall", e);
-            e.push(look.x * 0.9, 0.2, look.z * 0.9);
-            e.hurtMarked = true;
+            Casts.push(e, look.x * 0.9, 0.2, look.z * 0.9);
             Vec3 hit = e.getBoundingBox().getCenter();
             CastFx.shards(p.serverLevel(), hit, CastFx.ICE, 1.6f, 7);
             CastFx.pulse(p.serverLevel(), hit, look, 0xFFFFFF, 1.4f, 8);

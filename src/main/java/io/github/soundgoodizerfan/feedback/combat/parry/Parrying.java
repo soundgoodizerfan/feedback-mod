@@ -310,7 +310,7 @@ public final class Parrying {
         RIPOSTE_UNTIL.remove(player.getUUID());
         if (until == null || player.level().getGameTime() > until)
             return;
-        event.setAmount(event.getAmount() * ParryTuning.RIPOSTE_MULT);
+        DamageResolver.add(event, ParryTuning.RIPOSTE_MULT - 1f);
         CombatCues.everyone(player, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, 1.5f);
     }
 
@@ -422,12 +422,6 @@ public final class Parrying {
         io.github.soundgoodizerfan.feedback.combat.cast.Casts.parried(defender, source, amount);
         if (Skills.unlocked(defender, SkillKey.ANSWER) && Rearms.ready(defender, "answer"))
             ANSWER_UNTIL.put(defender.getUUID(), defender.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
-        // Slip: caught on the very last tick, the blow whiffs and the parrier steps through to behind the attacker.
-        if (late && direct == attacker && attacker instanceof LivingEntity foe && Skills.unlocked(defender, SkillKey.SLIP)
-                && Rearms.ready(defender, "slip") && stepBehind(defender, foe)) {
-            Rearms.spend(defender, "slip");
-            return;
-        }
         float impact = amount * ParryTuning.WORK_PER_DAMAGE;
         if (defender instanceof ServerPlayer p && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.RIPOSTE)) {
             RIPOSTE_UNTIL.put(p.getUUID(), p.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
@@ -453,6 +447,12 @@ public final class Parrying {
                 if (stats.knock() > 0)
                     living.knockback(stats.knock(), defender.getX() - living.getX(), defender.getZ() - living.getZ());
             }
+        }
+        // Slip: caught on the very last tick, the parrier also steps through to behind the attacker, and the whiffed blow costs the weapon nothing.
+        if (late && direct == attacker && attacker instanceof LivingEntity foe && Skills.unlocked(defender, SkillKey.SLIP)
+                && Rearms.ready(defender, "slip") && stepBehind(defender, foe)) {
+            Rearms.spend(defender, "slip");
+            return;
         }
 
         // Force beyond what the weapon was built to take goes into the weapon (philosophy 7): a blow

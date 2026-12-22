@@ -6,16 +6,16 @@
     {"id": "size_up", "cost": 20, "requires": [], "effect": {"unlock": "size_up"}, "leaves": ["marked"]},
     {"id": "marked_damage", "cost": 20, "requires": ["size_up"], "effect": {"stat": "marked_damage", "amount": 0.1}},
     {"id": "exploit", "cost": 30, "requires": ["marked_damage"], "effect": {"unlock": "exploit"}, "rearm": "strike", "needs": ["marked"], "consumes": true},
-    {"id": "opening", "cost": 40, "requires": ["size_up"], "effect": {"unlock": "opening"}},
+    {"id": "quiet_kill", "cost": 40, "requires": ["size_up"], "effect": {"unlock": "quiet_kill"}, "rearm": "time", "needs": ["unaware", "disordered"], "consumes": true},
     {"id": "duelist", "cost": 60, "requires": ["exploit"], "effect": {"modifier": "duelist"}},
-    {"id": "cull", "cost": 60, "requires": ["opening"], "effect": {"modifier": "cull"}},
+    {"id": "cull", "cost": 60, "requires": ["quiet_kill"], "effect": {"modifier": "cull"}},
     {"id": "mark_time", "cost": 20, "requires": ["exploit"], "effect": {"stat": "mark_time", "amount": 100}},
-    {"id": "quiet_kill", "cost": 50, "requires": ["opening"], "effect": {"unlock": "quiet_kill"}, "rearm": "time", "needs": ["unaware", "disordered"], "consumes": true},
+    {"id": "opening", "cost": 50, "requires": ["quiet_kill"], "effect": {"unlock": "opening"}},
     {"id": "coin_flip", "cost": 50, "requires": ["mark_time"], "effect": {"unlock": "coin_flip"}, "rearm": "strike"},
-    {"id": "crack_vial", "cost": 60, "requires": ["quiet_kill"], "effect": {"unlock": "crack_vial"}, "leaves": ["disordered"]},
+    {"id": "crack_vial", "cost": 60, "requires": ["opening"], "effect": {"unlock": "crack_vial"}, "leaves": ["disordered"]},
     {"id": "rebound", "cost": 20, "requires": ["coin_flip"], "effect": {"stat": "rebound", "amount": 8}},
     {"id": "steam_burst", "cost": 70, "requires": ["crack_vial"], "effect": {"unlock": "steam_burst"}, "rearm": "time", "leaves": ["disordered"]},
     {"id": "flashpoint", "cost": 80, "requires": ["steam_burst"], "effect": {"unlock": "flashpoint"}, "rearm": "time", "needs": ["hot"], "consumes": true},
-    {"id": "execute", "cost": 80, "requires": ["rebound"], "effect": {"unlock": "execute"}, "rearm": "time", "needs": ["pinned"], "consumes": true}
+    {"id": "execute", "cost": 80, "requires": ["mark_time"], "effect": {"unlock": "execute"}, "rearm": "time", "needs": ["pinned"], "consumes": true}
   ]
 }

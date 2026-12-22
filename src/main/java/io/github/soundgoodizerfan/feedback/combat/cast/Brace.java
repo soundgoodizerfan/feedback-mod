@@ -31,7 +31,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
-/** Brace, always on once owned (a stance, not a cast): while crouched, knockback cannot move you and every blow taken is held by your mass (armour counts) against the attacker's; the held share goes into the attacker as stagger and the held weapon wears for it. */
+/** Brace, always on once owned (a stance, not a cast): while crouched, knockback cannot move you and every blow from in front is held by your mass (armour counts) against the attacker's; the held share goes into the attacker as stagger and the held weapon wears for it. */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Brace {
 
@@ -41,10 +41,11 @@ public final class Brace {
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onBraced(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !braced(p)
-                || !(event.getSource().getEntity() instanceof LivingEntity foe) || foe == p || foe.distanceToSqr(p) > 36)
+                || !(event.getSource().getEntity() instanceof LivingEntity foe) || foe == p || foe.distanceToSqr(p) > 36
+                || Vec3.directionFromRotation(0, p.getYRot()).dot(foe.position().subtract(p.position())) < 0) // from behind
             return;
         float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(foe) + BodyMass.worn(foe);
-        float held = event.getAmount() * Mth.clamp(mine / (mine + theirs), 0.3f, 0.8f);
+        float held = event.getAmount() * Mth.clamp(mine / (mine + theirs), 0.3f, 0.6f);
         event.setAmount(event.getAmount() - held);
         stagger(p, foe, new Work(held * ParryTuning.WORK_PER_DAMAGE));
         ItemStack weapon = p.getMainHandItem();

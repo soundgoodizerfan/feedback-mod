@@ -86,8 +86,8 @@ public final class Casts {
 
     private static final java.util.Map<UUID, Winding> WINDING = new java.util.HashMap<>();
 
-    /** The act running now (server thread only): whose it is, its strength and whether every body it hurts is staggered. Delayed beats carry it ({@link #later}). */
-    private record Act(UUID who, float power, boolean stagger) {
+    /** The act running now (server thread only): whose it is, its strength, whether every body it hurts is staggered, and the share Banked adds. Delayed beats carry it ({@link #later}). */
+    private record Act(UUID who, float power, boolean stagger, float bank) {
     }
 
     private static Act ACT;
@@ -96,6 +96,11 @@ public final class Casts {
     public static float power(net.minecraft.world.entity.player.Player p) {
         Act a = ACT;
         return a != null && a.who().equals(p.getUUID()) ? a.power() : 1f;
+    }
+
+    /** The share Banked adds to the blows of {@code p}'s running cast (0 outside one). */
+    public static float bank(net.minecraft.world.entity.player.Player p) {
+        return acting(p) ? ACT.bank() : 0f;
     }
 
     /** Whether a cast of {@code p} is running (its act or one of its delayed beats): a blow now is a cast's. */
@@ -240,6 +245,9 @@ public final class Casts {
         return false;
     }
 
+    /** Casts whose wait starts when their effect ends, and the ticks it lasts: they can never be up all the time. */
+    private static final java.util.Map<String, Integer> LASTS = java.util.Map.of("unmoved", Unmoved.TICKS, "hamstring", Hamstring.TICKS);
+
     private static boolean refunded;
 
     /** The act running now costs no stamina after all (Execute's kill). */
@@ -272,7 +280,7 @@ public final class Casts {
         boolean reflex = reflex(p, c);
         refunded = false;
         Act before = ACT;
-        ACT = new Act(p.getUUID(), power, stagger);
+        ACT = new Act(p.getUUID(), power, stagger, Modifiers.bankShare(p));
         boolean did;
         try {
             did = c.act().test(p);
@@ -298,6 +306,7 @@ public final class Casts {
         // a jewel cast pays, wears and starts its own cooldown inside its act (JewelCasts), a charge at a time
         if (c.rearms() && !followUp && !jewel && !reflex) {
             Rearms.spend(p, c.id()); // after the act, so a stagger it dealt does not rearm it at once
+            Rearms.sooner(p, c.id(), -LASTS.getOrDefault(c.id(), 0));
             Modifiers.readyNext(p, c.id());
         }
         Modifiers.emptyBank(p);
@@ -397,9 +406,33 @@ public final class Casts {
         });
     }
 
+    /** Every body near {@code at} that {@code p} may act against: no ally, and another player only where player fighting is on. */
     static List<LivingEntity> near(ServerPlayer p, Vec3 at, double radius) {
+        List<LivingEntity> all = around(p, at, radius);
+        all.removeIf(e -> e instanceof net.minecraft.world.entity.player.Player other && !p.canHarmPlayer(other));
+        return all;
+    }
+
+    /** {@link #near} with the players {@code p} may not harm: for a cast that helps. */
+    static List<LivingEntity> around(ServerPlayer p, Vec3 at, double radius) {
         return p.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(radius),
                 e -> e != p && e.isAlive() && !e.isSpectator() && !p.isAlliedTo(e) && !e.isAlliedTo(p)); // the second is a tamed animal's owner
+    }
+
+    /** Sends {@code e} off at {@code v} blocks a tick, unless it is {@link Unmoved}. */
+    public static void fling(LivingEntity e, double x, double y, double z) {
+        if (Unmoved.on(e))
+            return;
+        e.setDeltaMovement(x, y, z);
+        e.hurtMarked = true;
+    }
+
+    /** Adds a push to {@code e}'s own movement, unless it is {@link Unmoved}. */
+    static void push(LivingEntity e, double x, double y, double z) {
+        if (Unmoved.on(e))
+            return;
+        e.push(x, y, z);
+        e.hurtMarked = true;
     }
 
     /** A stagger from {@code work} of impact on {@code target}, by the same ratio a kick uses; true if it landed. */

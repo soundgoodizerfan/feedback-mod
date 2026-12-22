@@ -457,7 +457,7 @@ final class JewelEffects {
     /** A guard on the caster and everything near that is not set against them: players, and creatures that are not hostile to the caster. */
     static boolean guardAll(Ctx c, TagKey<DamageType> tag) {
         JewelStates.guard(c.p(), tag, c.level(), c.size(), c.ticks());
-        for (LivingEntity e : Casts.near(c.p(), c.p().position(), c.radius()))
+        for (LivingEntity e : Casts.around(c.p(), c.p().position(), c.radius()))
             if (e instanceof Player || !(e instanceof Mob mob) || mob.getTarget() != c.p())
                 JewelStates.guard(e, tag, c.level(), c.size(), c.ticks());
         puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 24);

@@ -31,7 +31,7 @@ final class PocketSand {
     static boolean act(ServerPlayer p) {
         ServerLevel lv = p.serverLevel();
         BlockState ground = lv.getBlockState(BlockPos.containing(p.getX(), p.getY() - 0.5, p.getZ()));
-        int blind = ground.is(BlockTags.SAND) ? 120 : ground.is(BlockTags.DIRT) ? 60 : 0;
+        int blind = ground.is(BlockTags.SAND) ? 60 : ground.is(BlockTags.DIRT) ? 30 : 0;
         if (blind == 0)
             return false;
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();

@@ -80,9 +80,9 @@ public final class Weakness {
     private static final Transient<Armed> ARMED = Transient.create();
     /** Bodies soaked by a water bottle, and the tick they are dry. */
     private static final Transient<Long> SOAKED = Transient.create();
-    /** The blow resolving now: its victim, and what it was multiplied by for coming from behind. */
+    /** The blow resolving now: its victim, the share it gained for coming from behind, and what that comes to as a multiplier. */
     private static UUID behindVictim;
-    private static float behind = 1f;
+    private static float unseen, behind = 1f;
 
     private Weakness() {
     }
@@ -149,6 +149,12 @@ public final class Weakness {
     /** What the blow landing on {@code victim} now was multiplied by for coming from behind or unseen (1 for none): a collar gives a share of it back. */
     public static float behind(LivingEntity victim) {
         return victim.getUUID().equals(behindVictim) ? behind : 1f;
+    }
+
+    /** {@code DamageResolver} has added up every {@code bonus} share of the blow: now the part from behind can be told from the rest. */
+    public static void settle(float bonus) {
+        if (behindVictim != null)
+            behind = (1f + bonus) / (1f + bonus - unseen);
     }
 
     // --- the wrong tool ------------------------------------------------------------------------
@@ -289,16 +295,15 @@ public final class Weakness {
             int mask = setups(p, t);
             float sum = share(mask), capped = Math.min(OPENING_CAP, sum);
             bonus += capped;
-            float unseen = share(mask & (1 << Setup.FACING_AWAY.ordinal() | 1 << Setup.UNAWARE.ordinal()));
-            if (unseen > 0f) {
+            float hidden = share(mask & (1 << Setup.FACING_AWAY.ordinal() | 1 << Setup.UNAWARE.ordinal()));
+            if (hidden > 0f) {
                 behindVictim = t.getUUID();
-                behind = (1f + bonus) / (1f + bonus - unseen * capped / sum);
+                unseen = hidden * capped / sum;
             }
         }
         if (exploit)
             spendMark(p, t);
-        if (bonus > 0f)
-            event.setAmount(event.getAmount() * (1f + bonus));
+        io.github.soundgoodizerfan.feedback.combat.DamageResolver.add(event, bonus);
     }
 
     /** Exploit lands: the mark is used up, and nothing else. */

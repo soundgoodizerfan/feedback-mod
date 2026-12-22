@@ -81,10 +81,8 @@ final class Slam {
             if (t != null) {
                 t.invulnerableTime = 0;
                 t.hurt(p.damageSources().playerAttack(p), damage * SHARE);
-                if (FightStates.has(t, FightState.AIRBORNE)) { // the fall it is thrown into is its own damage
-                    t.setDeltaMovement(0, -DRIVE, 0);
-                    t.hurtMarked = true;
-                }
+                if (FightStates.has(t, FightState.AIRBORNE)) // the fall it is thrown into is its own damage
+                    Casts.fling(t, 0, -DRIVE, 0);
                 if (stagger(p, t, new Work(damage * ParryTuning.WORK_PER_DAMAGE)))
                     StateMoves.land(p, "slam", t);
             }

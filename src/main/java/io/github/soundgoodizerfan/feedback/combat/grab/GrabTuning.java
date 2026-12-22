@@ -15,6 +15,8 @@ public final class GrabTuning {
     public static final float VULNERABILITY = 1.25f;
     /** Ticks a hold lasts before the hand tires and lets go (3 s). */
     public static final int MAX_TICKS = 60;
+    /** Ticks a player is held, glove or none (1 s), and ticks after any hold before the same body can be grabbed again (5 s). */
+    public static final int PLAYER_TICKS = 20, AGAIN_TICKS = 100;
     /** The hold breaks when the held body is farther than this, blocks (the grabber rolled or was flung). */
     public static final double BREAK_DISTANCE = 3.0;
     /** Blocks per tick the rope draws a body that has strayed past {@link #ROPE} back in. Walking is 0.2, so a walk is followed; a roll (1.4) breaks the hold. */

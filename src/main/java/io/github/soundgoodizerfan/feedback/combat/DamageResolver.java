@@ -93,7 +93,7 @@ public final class DamageResolver {
     /**
      * The blow, in three groups whose order is the rule (multipliers commute, flats and the armour-through ones do not): first what the attacker
      * adds to the blow as flat damage (fist, charge, weapon attunements and perks, weapon and bow traits), as vanilla adds Sharpness before the
-     * critical multiplier; then the attacker's multipliers (where the strike landed, speed, openings, stance, riposte, the stab) and the
+     * critical multiplier; then the attacker's multipliers (where the strike landed, speed, openings, stance, riposte, the stab; the skills' and modifiers' shares are added up by {@link #add} into one) and the
      * armour-through ones, which recompute the whole blow against armour; then everything on the defender's side (states, wards, cuts, soaks),
      * so a defender's cut scales the whole blow that arrives. Within a group order does not change the figure.
      */
@@ -109,6 +109,7 @@ public final class DamageResolver {
             Strike::onIncoming, Weakness::onDamage, Planted::onBlow,
             Parrying::onRiposte,
             io.github.soundgoodizerfan.feedback.combat.skill.Modifiers::onBlow,
+            DamageResolver::onBonuses, // after everything that calls add
             BladeCharge.Events::onStab,
             BuffEvents::onDamage,
             Hammer::onIncoming,
@@ -180,9 +181,35 @@ public final class DamageResolver {
         run(REDIRECT, event);
     }
 
+    /** The shares the attacker's skills and modifiers have added to the blow resolving now. */
+    private static float bonus;
+
+    /**
+     * A skill or modifier makes the blow {@code share} harder (0.5: half again). Gains from different skills add up instead of multiplying each other;
+     * a loss (a negative share) cuts the blow at once, so a trade's price is always felt whole.
+     */
+    public static void add(LivingIncomingDamageEvent event, float share) {
+        if (share < 0f)
+            event.setAmount(event.getAmount() * (1f + share));
+        else
+            bonus += share;
+    }
+
+    private static void onBonuses(LivingIncomingDamageEvent event) {
+        if (bonus > 0f)
+            event.setAmount(event.getAmount() * (1f + bonus));
+        Weakness.settle(bonus);
+    }
+
     @SubscribeEvent(priority = EventPriority.NORMAL)
     public static void blow(LivingIncomingDamageEvent event) {
-        run(BLOW, event);
+        float outer = bonus; // a contributor may itself hurt something
+        bonus = 0f;
+        try {
+            run(BLOW, event);
+        } finally {
+            bonus = outer;
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)

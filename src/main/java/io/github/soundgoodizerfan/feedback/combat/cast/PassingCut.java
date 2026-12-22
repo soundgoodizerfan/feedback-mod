@@ -43,7 +43,7 @@ final class PassingCut {
         ServerLevel level = p.serverLevel();
         CastFx.trail(level, p, new Vec3(0, 0.9, 0), CastFx.STEEL, 0.14f, TICKS);
         CastFx.sound(level, p.position(), FSounds.CAST_WHOOSH.get(), 1f, 1.3f);
-        int most = BODIES + Combo.spend(p);
+        int most = BODIES + Combo.count(p); // fixed now: the cuts build a combo of their own
         Set<UUID> cut = new HashSet<>();
         for (int i = 0; i < TICKS; i++)
             later(p, i, () -> {
@@ -51,9 +51,14 @@ final class PassingCut {
                     return;
                 p.setDeltaMovement(way.x * SPEED, p.getDeltaMovement().y, way.z * SPEED);
                 p.hurtMarked = true;
-                for (LivingEntity e : near(p, p.position().add(0, 1, 0), WIDTH))
-                    if (cut.size() < most && cut.add(e.getUUID()))
-                        e.hurt(p.damageSources().playerAttack(p), damage);
+                for (LivingEntity e : near(p, p.position().add(0, 1, 0), WIDTH)) {
+                    if (cut.contains(e.getUUID()))
+                        continue;
+                    if (cut.size() >= most || cut.size() >= BODIES && !Combo.spend(p, 1))
+                        return;
+                    cut.add(e.getUUID());
+                    e.hurt(p.damageSources().playerAttack(p), damage);
+                }
             });
         weapon.hurtAndBreak(ModularStacks.cap(weapon, WEAR), p, EquipmentSlot.MAINHAND);
         return true;

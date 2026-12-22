@@ -50,7 +50,7 @@ A successful parry shows a ring in front of the parrier and a burst of shards, w
 
 **Parry bonuses**
 
-- **Riposte** (a [Parry skill](Skills.md#parry)): after a weapon parry, your next melee hit within 1.5 seconds does 1.5× damage.
+- **Riposte** (a [Parry skill](Skills.md#parry)): after a weapon parry, your next melee hit within 1.5 seconds does half again as much damage. This adds to other skill bonuses.
 - A worn [bracer](Accessories.md#bracer) widens the window by up to 2 ticks.
 
 A bar under the crosshair shows the window and the recovery.
@@ -129,12 +129,12 @@ A skill ([Tank tree](Skills.md#tank)) you slot into a cast slot: pressing it tak
 A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't parry or roll, and **takes 25% more damage**. The hold ends when:
 
 - you press it again,
-- the hold runs out: **3 seconds**, plus 2 more with a glove,
+- the hold runs out: **3 seconds**, plus 2 more with a glove (a player is held for 1 second whatever the glove),
 - it gets more than 3 blocks away (you rolled, or one of you was flung),
 - you take a single hit of 4 or more damage,
 - either of you dies or leaves.
 
-**A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times.
+**A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times. A body let go of cannot be grabbed again for 5 seconds, and someone [Unmoved](Skills.md#tank) cannot be grabbed.
 
 Throw is a [Heavy](Skills.md#heavy) cast that hurls a body in reach that is held, staggered or airborne, along your look, farther the lighter it is against you, and leaves it airborne. It leaves you recovering for 14 ticks. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human Shield* is a [Tank](Skills.md#tank) skill that needs a hold.
 
@@ -165,7 +165,7 @@ With the **Bare hands** grip you fight with your fists whatever you are holding:
 
 ## How a blow is worked out
 
-A blow starts from the weapon's base damage. The attacker's flat bonuses are added first: weapon attunements such as extra damage, [material perks](Material_Perks.md) such as Smite, fist and charge bonuses, and weapon and bow traits. The attacker's multipliers then scale that total: where the strike landed, stance, tempo, backstab, riposte and stab. The defender's reductions come last and scale the whole blow that arrives: wards, deflect, damp, tether vulnerability, Stoneskin, suit modules and armor traits. A perked or attuned weapon therefore gains from backstab, and every defender ward reduces its bonus along with the rest.
+A blow starts from the weapon's base damage. The attacker's flat bonuses are added first: weapon attunements such as extra damage, [material perks](Material_Perks.md) such as Smite, fist and charge bonuses, and weapon and bow traits. The attacker's multipliers then scale that total: where the strike landed, stance, tempo, backstab and stab. Skill bonuses (Opening, Exploit, Known Quarry, Planted, Riposte, Banked, Duelist, Low Guard, High Ground, Drifter) add up with each other and do not multiply one another; a modifier's penalty cuts the whole blow. The defender's reductions come last and scale the whole blow that arrives: wards, deflect, damp, tether vulnerability, Stoneskin, suit modules and armor traits. A perked or attuned weapon therefore gains from backstab, and every defender ward reduces its bonus along with the rest.
 
 ## Tethers
 

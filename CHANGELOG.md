@@ -17,6 +17,11 @@ Newest first. Player-facing changes only.
 - Uppercut while crouched lifts you with the body, Slam in the air is a dive that rides a body into the ground, Kick spends combo steps to break a guard, and a cast that finds no body in the state it needs says so above the hotbar. See Skills.
 - Slam from the ground with bare hands works only on a body that is in the air; with a weapon it is as before. Execute needs a pinned body, not a staggered one. Exploit no longer adds to Execute, Quiet Kill or Flashpoint and waits for your next other hit.
 - Throw now comes before Long Arm in Heavy, so you no longer buy stronger throws before you can throw.
+- Skill balance. Damage bonuses from different skills and modifiers add up instead of multiplying each other. In Finisher, Quiet Kill comes early and Opening deeper, and Execute follows Long Memory.
+- Weaker: Quiet Kill hits twice as hard on a disordered body and three times on an unaware one; Banked is spent by one hit; Flurry's blows are a quarter each; Ground Shock comes at most every three seconds and Reflex every four; Pocket Sand blinds half as long; Brace covers your front, up to 60%; a water bottle from Crack Vial no longer sets up a finisher; Unmoved and Hamstring start their wait when they end.
+- Grab cannot take the same body again for five seconds and holds a player for one. A stagger on a player lasts a second at most, with a second of steadiness after it.
+- Stronger: Reckoning adds a full blow to the parried energy, and Passing Cut spends only the combo steps it uses.
+- Fixed: Banked now counts for every blow of a cast, Slip keeps Riposte and the stagger, a weak stagger no longer cuts a strong one short, nothing a skill does moves someone who is Unmoved, a plated glove counts once in a cast, and skills leave other players alone where player fighting is off.
 - Free to everyone: Field Dressing, Shove on vehicles, Staff Guard with a staff, and hitting with a gun, which is a stab with a bayonet fitted.
 - Arrows and thrown weapons can strike a flipped coin.
 - A kick costs its 10 stamina, not 25.

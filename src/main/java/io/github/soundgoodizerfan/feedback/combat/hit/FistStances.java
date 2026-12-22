@@ -34,8 +34,8 @@ public final class FistStances {
                 || StrikeSource.hand(source) != InteractionHand.MAIN_HAND && !Stances.bare(p))
             return;
         LivingEntity target = event.getEntity();
-        // Worn gauntlets add to every barehanded swing, at the swing's charge like vanilla's own scaling.
-        float fist = CombatGear.of(p).fist();
+        // Worn gauntlets add to every barehanded swing, at the swing's charge like vanilla's own scaling. A cast's blow has them in it already (Casts.blow).
+        float fist = io.github.soundgoodizerfan.feedback.combat.cast.Casts.acting(p) ? 0f : CombatGear.of(p).fist();
         if (fist > 0) {
             float charge = p.getAttackStrengthScale(0.5f);
             event.setAmount(event.getAmount() + fist * (0.2f + charge * charge * 0.8f));

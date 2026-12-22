@@ -179,7 +179,7 @@ final class JewelFate {
     }
 
     private static boolean packAll(Ctx c) {
-        List<LivingEntity> allies = Casts.near(c.p(), c.p().position(), c.radius()).stream().filter(e -> ally(c, e)).toList();
+        List<LivingEntity> allies = Casts.around(c.p(), c.p().position(), c.radius()).stream().filter(e -> ally(c, e)).toList();
         int level = Math.min(6, 1 + allies.size());
         allies.forEach(e -> {
             JewelStates.put(e, JewelStates.FURY, level, c.ticks(), -1);

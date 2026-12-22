@@ -15,6 +15,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,6 +32,8 @@ public final class MeleeMoves {
     /** STAND-INS: the damage a blow needs, the blocks around the struck body it shakes and how hard it shoves. */
     private static final float MIN_DAMAGE = 5f, KNOCK = 0.4f;
     private static final double RADIUS = 2.5;
+    /** STAND-IN: ticks before the ground shakes again. */
+    private static final int EVERY = 60;
 
     private MeleeMoves() {
     }
@@ -39,12 +42,15 @@ public final class MeleeMoves {
     public static void onDamaged(LivingDamageEvent.Post event) {
         var source = event.getSource();
         if (event.getNewDamage() < MIN_DAMAGE || !(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() != player
-                || !source.is(DamageTypes.PLAYER_ATTACK) || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() || !Skills.unlocked(player, SkillKey.GROUND_SHOCK))
+                || !source.is(DamageTypes.PLAYER_ATTACK) || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() || !Skills.unlocked(player, SkillKey.GROUND_SHOCK)
+                || !Rearms.ready(player, SkillKey.GROUND_SHOCK))
             return;
         LivingEntity target = event.getEntity();
         Work impact = new Work(event.getNewDamage() * ParryTuning.WORK_PER_DAMAGE * (1f + Stats.of(player, Stat.STAGGER)));
         for (LivingEntity near : target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(RADIUS + Stats.of(player, Stat.GROUND_REACH)),
-                e -> e != player && e != target && e.isAlive() && !e.isSpectator() && !player.isAlliedTo(e) && !e.isAlliedTo(player))) {
+                e -> e != player && e != target && e.isAlive() && !e.isSpectator() && !player.isAlliedTo(e) && !e.isAlliedTo(player)
+                        && !(e instanceof Player other && !player.canHarmPlayer(other)))) {
+            Rearms.spendFor(player, SkillKey.GROUND_SHOCK, EVERY); // only a shock that reached somebody is spent
             near.knockback(KNOCK, target.getX() - near.getX(), target.getZ() - near.getZ());
             int ticks = ParryTuning.staggerTicks(impact, ParryTuning.standInMass(near));
             if (ticks <= 0)
