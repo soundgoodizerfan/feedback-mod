@@ -7,7 +7,9 @@ Newest first. Player-facing changes only.
 - The skill trees are rebuilt. Six trees replace the old seven, in two halves: Tank, Dodge and Parry keep you alive; Heavy, Pressure and Finisher kill the other one. In each half one tree can be learned all the way, a second gives its first three skills, and the third stays closed. A respec undoes everything. **Skills and points from the old trees are gone** (see Skills).
 - One pool of skill points for all trees, earned only by fighting: landed blows and shots, parries, dodges, disorder left on enemies and holding your ground against a pull.
 - Combo: Pressure counts your hits, twice for a different kind of hit from the last, and shows them as pips under the crosshair. A long combo swings faster, interrupts, and can be spent on Frenzy. The states on bodies are now called fight states.
-- New skills include Unmoved, Slip through, Planted, Point blank, Quick switch, No breathing room and Shock and steam. Vanish, Throw, Slam, Flurry, Crack vial, Opening and Exploit work differently (see Skills).
+- New skills include Unmoved, Slip through, Planted, Point blank, Quick switch, No breathing room, Follow-through, Afterimage, Discharge, Steam burst, Quiet kill and Execute. Vanish, Throw, Slam, Flurry, Crack vial, Opening and Exploit work differently (see Skills).
+- Every tree has two modifiers and three attribute nodes. Modifiers are rule changes with a downside, learned in a half's main tree and slotted into the Form, Footing or Flow socket. Attribute nodes are small plain bonuses. See Skills.
+- Uppercut while crouched lifts you with the body, Slam in the air is a dive that rides a body into the ground, Kick spends combo steps to break a guard, and a cast that finds no body in the state it needs says so above the hotbar. See Skills.
 - Free to everyone: Field dressing, Shove on vehicles, Staff guard with a staff, and hitting with a gun, which is a stab with a bayonet fitted.
 - Arrows and thrown weapons can strike a flipped coin.
 - A kick costs its 10 stamina, not 25.
