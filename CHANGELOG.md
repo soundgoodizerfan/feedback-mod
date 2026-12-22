@@ -8,6 +8,7 @@ Newest first. Player-facing changes only.
 - One pool of skill points for all trees, earned only by fighting: landed blows and shots, parries, dodges, disorder left on enemies and holding your ground against a pull.
 - Combo: Pressure counts your hits, twice for a different kind of hit from the last, and shows them as pips under the crosshair. A long combo swings faster, interrupts, and can be spent on Frenzy. The states on bodies are now called fight states.
 - New skills include Unmoved, Slip through, Planted, Point blank, Quick switch, No breathing room, Follow-through, Afterimage, Discharge, Steam burst, Quiet kill and Execute. Vanish, Throw, Slam, Flurry, Crack vial, Opening and Exploit work differently (see Skills).
+- The skill screen has one tab for defense and one for offense: a half's three trees grow from one center, each marked main tree, side pick or closed, and what you can no longer reach is dimmed.
 - The trees are longer: attribute nodes are now steps on the way up, and each tree has two long branches. A whole tree costs about what it did.
 - Eleven casts join them: Barge and Hook (Tank), Vault and Hamstring (Dodge), Bind and Sunder (Parry), Whirl and Uproot (Heavy), Chase and Medley (Pressure), Flashpoint (Finisher). See Skills.
 - A combo tells six kinds of hit apart (cut, pierce, blunt, fist, kick, shot) by how the blow lands and shows the last four under its pips. With Quick switch, throwing your weapon puts the next one in your hand, and hitting the body it struck brings it back.

@@ -44,7 +44,9 @@ Cooking, forging, hazards, salvage and pushing vehicles pay nothing.
 
 ## The skill screen
 
-**K** opens the **Combat skills** screen. The tabs along the top are grouped by half, each with its count of learned nodes, and the Everyone tab sits apart. The number at the top left is your points. Each tree grows from its first skill as a branching tree; branches light up as you learn the skills below them.
+**K** opens the **Combat skills** screen. Three tabs run along the top, **Defense**, **Offense** and **Everyone**, each with its count of learned nodes. The number at the top left is your points.
+
+A half's tab shows its three trees at once, as arms growing up from one emblem at the bottom center. Each arm has its own color, branches light up as you learn the skills below them, and the tree's name sits under its first skill with its place once it has one: **Main tree**, **Side pick** or **Closed**. Pointing at the name shows the details, such as what a side pick can still learn. Everything the cap has shut, the closed tree and the skills past the first three of a side pick, is dimmed. The Everyone tab shows the free skills.
 
 The shape of a skill says what it is, and the slots at the bottom of the screen have the same shapes:
 
@@ -57,10 +59,10 @@ A small mark shows a skill's state: `*` learned, `+` ready to learn, `!` too few
 
 Lettered, colored chips show [fight states](#fight-states): on the left of a skill the states it needs, on the right the states it leaves. The letters and colors are those of the state pips over bodies.
 
-Pointing at a skill shows its name, draws arcs to the skills in that tree it feeds and from the skills that feed it, and puts what it does and its cost in the bottom bar. A locked skill says why: the skill it needs, too few points, or that its half is closed or the main tree is taken. A tab shows whether the tree is open, your main tree, a side pick (with what you can still learn) or closed. Clicking a skill keeps it there, with the **Learn** button.
+Pointing at a skill shows its name, draws arcs to the skills it feeds and from the skills that feed it, running between trees of the same half, and puts what it does and its cost in the bottom bar. A locked skill says why: the skill it needs, too few points, or that its half is closed or the main tree is taken. Clicking a skill keeps it there, with the **Learn** button.
 
 - **Casts:** click a cast, then a slot; or press a cast key with the cast picked; or drag it onto a slot. With no cast picked, clicking a filled slot clears it.
-- **Worn gear:** casts granted by worn gear (rings, bangles, exo modules) are listed in a **Worn gear** panel at the top right of every tree while the gear is worn, and are slotted the same way.
+- **Worn gear:** casts granted by worn gear (rings, bangles, exo modules) are listed in a **Worn gear** panel at the top right of every tab while the gear is worn, and are slotted the same way.
 
 ## Casts, keys and stamina
 
