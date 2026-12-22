@@ -47,7 +47,7 @@ public final class CombatTicker {
                 case ROLL -> new CombatState(CombatPhase.ROLL_RECOVERY, s.then(), 0, frames);
                 case ROLL_RECOVERY -> new CombatState(CombatPhase.IDLE, RollTuning.COOLDOWN, 0, frames);
                 case KICK -> new CombatState(CombatPhase.IDLE, s.then(), 0, frames);
-                case PARRY_RECOVERY, KICK_CHARGE, STAGGER, IDLE -> new CombatState(CombatPhase.IDLE, 0, 0, frames);
+                case PARRY_RECOVERY, STAGGER, IDLE -> new CombatState(CombatPhase.IDLE, 0, 0, frames);
             };
         if (s.phase() == CombatPhase.STAGGER && next.phase() != CombatPhase.STAGGER)
             who.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(STAGGER_ID);
@@ -62,7 +62,7 @@ public final class CombatTicker {
     /** Knocks {@code who} off whatever it was doing for {@code ticks}, slowed by {@code slow} (a fraction of its speed lost). A rolling fighter is out of reach. */
     public static void stagger(LivingEntity who, int ticks, double slow) {
         CombatState s = CombatState.of(who);
-        if (s.phase() == CombatPhase.ROLL || ticks <= 0)
+        if (s.phase() == CombatPhase.ROLL || ticks <= 0 || io.github.soundgoodizerfan.feedback.combat.cast.Unmoved.on(who) || io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.shrugs(who, ticks))
             return;
         var speed = who.getAttribute(Attributes.MOVEMENT_SPEED);
         speed.removeModifier(STAGGER_ID);

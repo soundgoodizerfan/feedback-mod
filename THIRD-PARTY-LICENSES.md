@@ -866,7 +866,7 @@ MIT notice (Silent Gear): (The MIT License) Copyright (c) 2018 SilentChaos512. P
 
 ### Exception: cleannrooster/forg-cleannrooster-assets (MIT)
 
-The 135 skill-tree node icons `textures/gui/skill/*.png` are unmodified copies from that repository's `spell/` folders; the per-file tables and the animation clip are in the two cleannrooster sections further down. Credit: cleannrooster.
+The 114 skill-tree node icons `textures/gui/skill/*.png` are unmodified copies from that repository's `spell/` folders; the per-file tables and the animation clip are in the two cleannrooster sections further down. Credit: cleannrooster.
 
 ### Exception: Minecraft's own textures (Mojang)
 
@@ -1074,7 +1074,6 @@ Free for any use including commercial, attribution appreciated, covers only what
 | `textures/gui/skill/mace_quake.png` | `spell/64/slam64.png` |
 | `textures/gui/skill/spear_reach.png` | `spell/64/spear_throw.png` |
 | `textures/gui/skill/spear_vault.png` | `spell/64/vaulting_slam64.png` |
-| `textures/gui/skill/firm_grip.png` | `spell/soulwarden/guide.png` |
 | `textures/gui/skill/iron_grip.png` | `spell/soulwarden/heavy_strike.png` |
 
 Animation clip (2026-10-23, same licence as above, copied unmodified): `assets/feedback/player_animations/slice.json` is `anim/ability/slice.json`, played by `client/SwingClips` through playerAnimator.
@@ -1101,17 +1100,14 @@ Same source and licence as the batch above (free for any use, attribution apprec
 | `textures/gui/skill/braced.png` | `spell/legacy/bulwark.png` |
 | `textures/gui/skill/braced_fire.png` | `spell/battlemage/frost_glyph.png` |
 | `textures/gui/skill/human_shield.png` | `spell/legacy/protect.png` |
-| `textures/gui/skill/heavy_butt.png` | `spell/legacy/slam.png` |
 | `textures/gui/skill/muzzle_stagger.png` | `spell/64/sonicboom.png` |
 | `textures/gui/skill/bayonet.png` | `spell/legacy/knife_throw.png` |
 | `textures/gui/skill/point_blank.png` | `spell/legacy/focus_shot.png` |
 | `textures/gui/skill/grab.png` | `spell/legacy/beartrap.png` |
 | `textures/gui/skill/throw.png` | `spell/legacy/throwbomb.png` |
 | `textures/gui/skill/bowling.png` | `spell/legacy/monkeyslam.png` |
-| `textures/gui/skill/vice.png` | `spell/soulwarden/pain_attunement.png` |
 | `textures/gui/skill/punish.png` | `spell/64/power_word_kill.png` |
 | `textures/gui/skill/stomp.png` | `spell/legacy/collapse.png` |
-| `textures/gui/skill/crush.png` | `spell/legacy/shield_shatter.png` |
 | `textures/gui/skill/cleave.png` | `spell/legacy/cleave.png` |
 | `textures/gui/skill/whirl.png` | `spell/legacy/whirlingblades.png` |
 | `textures/gui/skill/hamstring.png` | `spell/legacy/eviscerate.png` |
@@ -1153,14 +1149,12 @@ Same source and licence as the batch above (free for any use, attribution apprec
 | `textures/gui/skill/flurry.png` | `spell/legacy/featherstorm.png` |
 | `textures/gui/skill/rising_tempo.png` | `spell/soulwarden/galvanize.png` |
 | `textures/gui/skill/frenzy.png` | `spell/battlemage/tempest.png` |
-| `textures/gui/skill/haymaker.png` | `spell/legacy/explosion.png` |
 | `textures/gui/skill/catch_breath.png` | `spell/legacy/coldbuff.png` |
 | `textures/gui/skill/spring_heel.png` | `spell/legacy/bolster.png` |
 | `textures/gui/skill/kick.png` | `spell/legacy/feather_lash.png` |
 | `textures/gui/skill/breach_kick.png` | `spell/legacy/shield_charge.png` |
 | `textures/gui/skill/dropkick.png` | `spell/legacy/phoenix_down.png` |
 | `textures/gui/skill/axe_kick.png` | `spell/legacy/divine_smite.png` |
-| `textures/gui/skill/hard_kick.png` | `spell/legacy/charge.png` |
 | `textures/gui/skill/wall_force.png` | `spell/legacy/siege_cascade.png` |
 | `textures/gui/skill/wall_crush.png` | `spell/legacy/manastorm.png` |
 | `textures/gui/skill/feint.png` | `spell/legacy/lights_out.png` |
@@ -1203,23 +1197,15 @@ Same source and licence as the batch above (free for any use, attribution apprec
 | `textures/gui/skill/braced_draw.png` | `spell/deprecated/copy/sniper.png` |
 | `textures/gui/skill/plant_feet.png` | `spell/soulwarden/bind.png` |
 | `textures/gui/skill/dig_in.png` | `spell/soulwarden/maelstromtotem.png` |
-| `textures/gui/skill/crank_beat.png` | `spell/deprecated/copy/resonance.png` |
-| `textures/gui/skill/bench_stance.png` | `spell/deprecated/copy/inexorable.png` |
 | `textures/gui/skill/plate_up.png` | `spell/deprecated/copy/resonating_shield.png` |
 | `textures/gui/skill/phalanx.png` | `spell/deprecated/copy/divine_intervention.png` |
 | `textures/gui/skill/pavise.png` | `spell/deprecated/copy/shield_throw.png` |
 | `textures/gui/skill/lee_side.png` | `spell/deprecated/malformed/whirling_64.png` |
 | `textures/gui/skill/point_blank_draw.png` | `spell/deprecated/copy/mark_of_vengeance.png` |
 | `textures/gui/skill/shove.png` | `spell/64/sharedsuffering.png` |
-| `textures/gui/skill/momentum.png` | `spell/deprecated/copy/advancing_strike.png` |
-| `textures/gui/skill/heavy_lift.png` | `spell/deprecated/copy/dragon_slam.png` |
-| `textures/gui/skill/deadlift.png` | `spell/deprecated/copy/advancing_slam.png` |
 | `textures/gui/skill/rising_uppercut.png` | `spell/deprecated/copy/skyward_strike.png` |
 | `textures/gui/skill/roll_with_kick.png` | `spell/deprecated/copy/phoenixdive.png` |
 | `textures/gui/skill/rend.png` | `spell/deprecated/copy/amethystslash.png` |
-| `textures/gui/skill/careful_hands.png` | `spell/invocation/wild.png` |
-| `textures/gui/skill/clean_strip.png` | `spell/projectile/feathertexture.png` |
-| `textures/gui/skill/shaped_charge.png` | `spell/deprecated/malformed/1_placemine.png` |
 | `textures/gui/skill/sunder.png` | `spell/legacy/devastating_cut.png` |
 | `textures/gui/skill/kindle.png` | `spell/deprecated/copy/flickering_flame.png` |
 | `textures/gui/skill/barge.png` | `spell/deprecated/copy/overpower.png` |
@@ -1255,9 +1241,6 @@ Same source and licence as the batch above (free for any use, attribution apprec
 | `textures/gui/skill/spoor.png` | `spell/invocation/rah2.png` |
 | `textures/gui/skill/read_the_draw.png` | `spell/deprecated/copy/echofall.png` |
 | `textures/gui/skill/far_sight.png` | `spell/soulwarden/soulfirebastion.png` |
-| `textures/gui/skill/steady_walk.png` | `spell/deprecated/copy/phase_dash.png` |
-| `textures/gui/skill/fine_eye.png` | `spell/deprecated/copy/frostlotus.png` |
-| `textures/gui/skill/sharper_eye.png` | `spell/deprecated/copy/frostlotus.png` |
 | `textures/gui/skill/called_draw.png` | `spell/deprecated/copy/dagger_toss64.png` |
 | `textures/gui/skill/held_draw.png` | `spell/deprecated/copy/frostvert.png` |
 | `textures/gui/skill/tipping_point.png` | `spell/deprecated/copy/sigil_of_hope.png` |
@@ -1265,9 +1248,6 @@ Same source and licence as the batch above (free for any use, attribution apprec
 | `textures/gui/skill/pummel_pin.png` | `spell/deprecated/copy/grandstanding.png` |
 | `textures/gui/skill/twin_reload.png` | `spell/legacy/frost_spellstrike.png` |
 | `textures/gui/skill/running_bolt.png` | `spell/deprecated/malformed/maelstrom.png` |
-| `textures/gui/skill/cadence.png` | `spell/deprecated/copy/onefire.png` |
-| `textures/gui/skill/cadence_deep.png` | `spell/deprecated/copy/threefire.png` |
-| `textures/gui/skill/cadence_steady.png` | `spell/deprecated/copy/twofire.png` |
 | `textures/gui/skill/practised_reload.png` | `spell/invocation/onearcane.png` |
 | `textures/gui/skill/quick_draw.png` | `spell/deprecated/copy/voltaic_burst.png` |
 | `textures/gui/skill/quarry_breath.png` | `spell/deprecated/copy/lesser_divine_smite.png` |
@@ -1280,7 +1260,6 @@ Same source and licence as the batch above (free for any use, attribution apprec
 | `textures/gui/skill/hushed_step.png` | `spell/deprecated/malformed/frostbloom0.png` |
 | `textures/gui/skill/muffled_boots.png` | `spell/invocation/twoarcane.png` |
 | `textures/gui/skill/soft_hands.png` | `spell/deprecated/copy/snuffout.png` |
-| `textures/gui/skill/quiet_drag.png` | `spell/legacy/chill.png` |
 | `textures/gui/skill/light_foot.png` | `spell/deprecated/copy/frostflourish.png` |
 | `textures/gui/skill/running_start.png` | `spell/deprecated/copy/flourish.png` |
 | `textures/gui/skill/fleet.png` | `spell/deprecated/malformed/tempest.png` |

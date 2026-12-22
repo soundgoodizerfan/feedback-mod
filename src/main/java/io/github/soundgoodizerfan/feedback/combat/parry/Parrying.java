@@ -27,7 +27,6 @@ import io.github.soundgoodizerfan.feedback.weapon.GunShots;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -184,9 +183,7 @@ public final class Parrying {
                 // A fireball is driven by its acceleration as well as its velocity: the shot below points the velocity along the look.
                 hurting.accelerationPower *= ParryTuning.FEEDBACKER_SPEED;
             }
-            projectile.shoot(look.x, look.y, look.z, speed, Math.max(0f, ParryTuning.REDIRECT_INACCURACY
-                    + io.github.soundgoodizerfan.feedback.combat.skill.Skills.modifier(defender,
-                            io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure.REDIRECT_INACCURACY)));
+            projectile.shoot(look.x, look.y, look.z, speed, ParryTuning.REDIRECT_INACCURACY);
             projectile.hurtMarked = true;
         });
     }
@@ -270,7 +267,7 @@ public final class Parrying {
     }
 
     /** Game tick each fighter's Answer guard drops. Server only, same staleness rule as {@link #RIPOSTE_UNTIL}. */
-    private static final java.util.Map<java.util.UUID, Long> ANSWER_UNTIL = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> ANSWER_UNTIL = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /**
      * Answer (skill variant of the riposte stem): the first blow after a clean parry is blocked outright. The
@@ -281,9 +278,10 @@ public final class Parrying {
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onAnswer(LivingIncomingDamageEvent event) {
         LivingEntity defender = event.getEntity();
-        if (defender.level().isClientSide || ANSWER_UNTIL.isEmpty() || !parryable(event.getSource()))
+        if (defender.level().isClientSide || ANSWER_UNTIL.size() == 0 || !parryable(event.getSource()))
             return;
-        Long until = ANSWER_UNTIL.remove(defender.getUUID());
+        Long until = ANSWER_UNTIL.get(defender.getUUID());
+        ANSWER_UNTIL.remove(defender.getUUID());
         if (until == null || defender.level().getGameTime() > until)
             return;
         event.setCanceled(true);
@@ -293,7 +291,7 @@ public final class Parrying {
     }
 
     /** Game tick each fighter's riposte window closes. Server only; a stale entry is harmless (compared to the clock). */
-    private static final java.util.Map<java.util.UUID, Long> RIPOSTE_UNTIL = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> RIPOSTE_UNTIL = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /**
      * Riposte (skill unlock): the first strike a parrier lands inside the window a landed parry opened is
@@ -306,7 +304,8 @@ public final class Parrying {
         if (!(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() != player
                 || !source.is(DamageTypes.PLAYER_ATTACK) || DamageResolver.bullet())
             return;
-        Long until = RIPOSTE_UNTIL.remove(player.getUUID());
+        Long until = RIPOSTE_UNTIL.get(player.getUUID());
+        RIPOSTE_UNTIL.remove(player.getUUID());
         if (until == null || player.level().getGameTime() > until)
             return;
         event.setAmount(event.getAmount() * ParryTuning.RIPOSTE_MULT);
@@ -349,27 +348,6 @@ public final class Parrying {
         if (to.lengthSqr() < 1.0E-6 || look.lengthSqr() < 1.0E-6)
             return true;
         return to.normalize().dot(look.normalize()) >= Math.cos(Math.toRadians(halfDeg));
-    }
-
-    /**
-     * A parry with no weapon and no window: {@code defender} turned {@code source} aside by other means (a
-     * Last Stand dodge), so the attacker is staggered by the blow's own impact and the riposte opens, but
-     * nothing is worn and nothing is spent but the technique's own rearm.
-     */
-    public static void freeParry(LivingEntity defender, DamageSource source, float amount) {
-        io.github.soundgoodizerfan.feedback.combat.cast.CastFx.parry(defender, magic(source));
-        Rearms.on(defender, Rearm.PARRY);
-        if (defender instanceof ServerPlayer p && Skills.unlocked(p, SkillKey.RIPOSTE))
-            RIPOSTE_UNTIL.put(p.getUUID(), p.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
-        if (source.getEntity() instanceof LivingEntity living && source.getDirectEntity() == living) {
-            ModularFigures held = ModularStacks.figures(living.getMainHandItem());
-            float impact = held != null && held.get(ModularFigures.Fig.IMPACT) > 0 ? held.get(ModularFigures.Fig.IMPACT)
-                    : amount * ParryTuning.WORK_PER_DAMAGE;
-            CombatTicker.stagger(living, ParryTuning.staggerTicks(new Work(impact), ParryTuning.standInMass(living)), ParryTuning.STAGGER_SLOW);
-            Rearms.on(defender, Rearm.STAGGER);
-        }
-        if (defender instanceof ServerPlayer p)
-            FeelTuning.LIGHT.fire(p, p.getEyePosition().add(p.getLookAngle()));
     }
 
     /**
@@ -449,10 +427,11 @@ public final class Parrying {
             return;
         }
         float impact = amount * ParryTuning.WORK_PER_DAMAGE;
-        if (defender instanceof ServerPlayer p && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.RIPOSTE))
+        if (defender instanceof ServerPlayer p && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.RIPOSTE)) {
             RIPOSTE_UNTIL.put(p.getUUID(), p.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
-        // Roll With It: on the last tick the blow lands on the flat, and the excess goes into the attacker, not the weapon.
-        boolean flat = late && Skills.unlocked(defender, SkillKey.ROLL_WITH_IT) && Rearms.ready(defender, "roll_with_it");
+            if (attacker instanceof LivingEntity foe)
+                io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(foe, io.github.soundgoodizerfan.feedback.combat.state.FightState.MARKED, ParryTuning.RIPOSTE_MARK_TICKS, p);
+        }
         float rating = ParryTuning.rating(stats.mass());
         if (attacker instanceof LivingEntity living) {
             ModularFigures held = ModularStacks.figures(living.getMainHandItem());
@@ -460,13 +439,7 @@ public final class Parrying {
                 impact = held.get(ModularFigures.Fig.IMPACT);
             if (direct == attacker) {
                 // STAND-IN mass: bounding-box volume times a density, for want of a mass on mobs (plan 5.18).
-                int ticks = Math.round(ParryTuning.staggerTicks(new Work(impact), ParryTuning.standInMass(living))
-                        * Math.max(0f, 1 + io.github.soundgoodizerfan.feedback.combat.skill.Skills.modifier(defender,
-                                io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure.STAGGER_POWER)));
-                if (flat) {
-                    ticks = Math.round(ticks * (1 + Mth.clamp(impact / rating - 1, 0f, 1f)));
-                    Rearms.spend(defender, "roll_with_it");
-                }
+                int ticks = ParryTuning.staggerTicks(new Work(impact), ParryTuning.standInMass(living));
                 // Throwback: with the off hand empty the stagger comes back doubled (the riposte window is the free counter).
                 if (stats.hand() == net.minecraft.world.InteractionHand.MAIN_HAND && defender.getOffhandItem().isEmpty()
                         && Skills.unlocked(defender, SkillKey.THROWBACK) && Rearms.ready(defender, "throwback")) {
@@ -483,7 +456,7 @@ public final class Parrying {
         // Force beyond what the weapon was built to take goes into the weapon (philosophy 7): a blow
         // within its rating is a clean parry and costs a point, one far over it costs a lot.
         float over = impact / rating;
-        int cost = ParryTuning.WEAR_CLEAN + (over > 1 && !flat ? (int) Math.ceil((over - 1) * ParryTuning.WEAR_PER_OVER) : 0);
+        int cost = ParryTuning.WEAR_CLEAN + (over > 1 ? (int) Math.ceil((over - 1) * ParryTuning.WEAR_PER_OVER) : 0);
         stats.stack().hurtAndBreak(ModularStacks.cap(stats.stack(), cost), defender, LivingEntity.getSlotForHand(stats.hand()));
         CombatGear.wear(defender, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.PARRY_WINDOW);
 
@@ -492,7 +465,7 @@ public final class Parrying {
                     .fire(player, player.getEyePosition().add(player.getLookAngle()));
 
         // Return fire: turning an arrow or a thrown thing back is trained; a deflecting shield does it by its shape. A bullet is too fast for any weapon.
-        if (direct instanceof Projectile projectile && (stats.projectilesOnly() || Skills.unlocked(defender, SkillKey.GUN_FU_RETURN_FIRE))) {
+        if (direct instanceof Projectile projectile && (stats.projectilesOnly() || Skills.unlocked(defender, SkillKey.RETURN_FIRE))) {
             turn(defender, projectile, Math.max(0.5f, (float) projectile.getDeltaMovement().length()) * stats.redirect());
         }
     }

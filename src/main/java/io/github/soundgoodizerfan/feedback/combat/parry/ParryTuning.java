@@ -102,11 +102,10 @@ public final class ParryTuning {
 
     /** Riposte (skill unlock): ticks after a landed parry in which the parrier's next strike is boosted, and the damage multiplier. */
     public static final int RIPOSTE_TICKS = 30;
+    /** Ticks a parry marks the attacker for, with Riposte. */
+    public static final int RIPOSTE_MARK_TICKS = 100;
     public static final float RIPOSTE_MULT = 1.5f;
 
-    /** Last Stand: the health line (hit points, 3 hearts) at or under which a hit arms it, and ticks the armed window lasts. */
-    public static final float LAST_STAND_HEALTH = 6f;
-    public static final int LAST_STAND_TICKS = 100;
 
     /** Unclamped stagger ticks of a blow of {@code impact} work on a body of {@code mass} Mu. */
     public static float rawStaggerTicks(float impact, float mass) {

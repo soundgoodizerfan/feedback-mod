@@ -173,7 +173,7 @@ public final class CastRadialScreen extends Screen {
         for (int i = 0; i < hue.length; i++) {
             String tech = i < slots.size() ? slots.get(i) : "";
             hue[i] = TreeHue.ofTechnique(tech, SKIN.accent()) | 0xFF000000;
-            pool[i] = tech.isEmpty() ? null : TreeHue.poolOfTechnique(tech);
+            pool[i] = tech.isEmpty() ? null : TreeHue.treeOfTechnique(tech);
         }
     }
 

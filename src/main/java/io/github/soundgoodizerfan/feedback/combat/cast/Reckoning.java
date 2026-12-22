@@ -10,9 +10,6 @@ import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -58,7 +55,8 @@ final class Reckoning {
         bank[0] = 0;
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), damage);
-        stagger(p, t, new Work(damage * ParryTuning.WORK_PER_DAMAGE * 2f));
+        if (stagger(p, t, new Work(damage * ParryTuning.WORK_PER_DAMAGE * 2f)))
+            StateMoves.land(p, "reckoning", t);
         p.swing(InteractionHand.MAIN_HAND, true);
         CastFx.clip(p, "two_handed_slash_vertical_left", CastFx.TWO, 16, 4);
         ServerLevel lv = p.serverLevel();

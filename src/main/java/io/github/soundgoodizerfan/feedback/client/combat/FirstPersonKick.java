@@ -49,7 +49,6 @@ public final class FirstPersonKick {
     /** The kicker's {@code tickCount} when the kick began; the player is compared so a respawn starts clean. */
     private static AbstractClientPlayer kicker;
     private static int startTick;
-    private static boolean winding;
     private static HumanoidModel<AbstractClientPlayer> outer, inner;
 
     private FirstPersonKick() {
@@ -58,18 +57,6 @@ public final class FirstPersonKick {
     static void start(AbstractClientPlayer player) {
         kicker = player;
         startTick = player.tickCount;
-        winding = false;
-    }
-
-    /** A charged kick's winding: the leg is drawn back low at the edge of the view until the kick, or {@link #stop}. */
-    static void windUp(AbstractClientPlayer player) {
-        start(player);
-        winding = true;
-    }
-
-    static void stop() {
-        kicker = null;
-        winding = false;
     }
 
     /** 0..1 how far out the leg is, {@code age} ticks into the kick. */
@@ -92,19 +79,18 @@ public final class FirstPersonKick {
         if (player == null || player != kicker || event.getHand() != InteractionHand.MAIN_HAND || player.isInvisible())
             return;
         float age = player.tickCount - startTick + event.getPartialTick();
-        if (age < 0f || !winding && age >= CombatPoseTuning.KICK_END_TICKS)
+        if (age < 0f || age >= CombatPoseTuning.KICK_END_TICKS)
             return;
         if (!(mc.getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer renderer))
             return;
         boolean right = player.getMainArm() == HumanoidArm.RIGHT;
         float side = right ? 1f : -1f;
-        // Where the leg goes from rest: out in a kick, or back and low while one is wound up.
-        float k = winding ? Mth.clamp(age / KickTuning.CHARGE_TICKS, 0f, 1f) : reach(age);
-        float x = winding ? CombatPoseTuning.KICK_HIP_X_DRAWN : CombatPoseTuning.KICK_HIP_X_OUT;
-        float y = winding ? CombatPoseTuning.KICK_HIP_Y_DRAWN : CombatPoseTuning.KICK_HIP_Y_OUT;
-        float z = winding ? CombatPoseTuning.KICK_HIP_Z_DRAWN : CombatPoseTuning.KICK_HIP_Z_OUT;
-        float elevation = Mth.lerp(k, CombatPoseTuning.KICK_ELEVATION_REST,
-                winding ? CombatPoseTuning.KICK_ELEVATION_DRAWN : CombatPoseTuning.KICK_ELEVATION_OUT);
+        // Where the leg goes from rest: out in a kick.
+        float k = reach(age);
+        float x = CombatPoseTuning.KICK_HIP_X_OUT;
+        float y = CombatPoseTuning.KICK_HIP_Y_OUT;
+        float z = CombatPoseTuning.KICK_HIP_Z_OUT;
+        float elevation = Mth.lerp(k, CombatPoseTuning.KICK_ELEVATION_REST, CombatPoseTuning.KICK_ELEVATION_OUT);
 
         PoseStack pose = event.getPoseStack();
         pose.pushPose();

@@ -55,8 +55,6 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
     private int fuseLength = GunTuning.DEMO_FUSE_TICKS;
     /** What the charge item this was made from reads as (casing shape, primer, payload), or null for a charge packed by hand. */
     private Blast.Packed made;
-    /** Power change from whoever lit it (Salvage: a tamped charge blasts narrower). */
-    private float tamp;
     /** The way a placed shaped charge bores: into the block it was stuck to; null for a charge set down by hand or thrown. */
     @org.jetbrains.annotations.Nullable
     private net.minecraft.core.Direction bore;
@@ -188,7 +186,6 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
             return false;
         fuse = fuseLength;
         if (player != null) {
-            tamp = io.github.soundgoodizerfan.feedback.combat.skill.Skills.modifier(player, io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure.CHARGE_TAMP);
             lighter = player.getUUID();
         }
         setChanged();
@@ -225,9 +222,6 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
         Optional<Cartridge.Blend> blend = Cartridge.Blend.of(materials, filler);
         Material cased = casing == null ? null : materials.get(casing);
         float power = made != null ? made.power() : blend.map(b -> Blast.power(b, cased)).orElse(0f);
-        // A tamped charge blasts narrower but still goes off if it would have.
-        if (power >= FTuning.DEMO_POWER_MIN && tamp != 0f)
-            power = Math.max(FTuning.DEMO_POWER_MIN, power * Math.max(0f, 1f + tamp));
         // What did not burn goes up as fire: a fuel-rich charge is a firebomb, a weak one.
         boolean fire = made != null ? made.fire() : blend.map(Blast::fire).orElse(false);
         Blast.Packed shrapnel = made;
@@ -247,8 +241,6 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
         if (shrapnel != null)
             Blast.scatter(server, null, lighter == null ? null : server.getServer().getPlayerList().getPlayer(lighter),
                     net.minecraft.world.phys.Vec3.atCenterOf(at), power, shrapnel);
-        if (lighter != null && server.getServer().getPlayerList().getPlayer(lighter) instanceof net.minecraft.server.level.ServerPlayer p)
-            io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.salvaged(p, "charge/" + at.asLong());
     }
 
     /** Breaks the blocks along {@link #bore} from the charge, as far as {@code power} carries, none harder than it can cut; stops at the first it cannot. */
@@ -294,7 +286,6 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
             tag.putFloat("MadeShove", made.shove());
             tag.putInt("MadeArc", made.arc());
         }
-        tag.putFloat("Tamp", tamp);
         if (made != null && made.shaped())
             tag.putBoolean("MadeShaped", true);
         if (bore != null)
@@ -318,7 +309,6 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
         made = tag.contains("MadePower") ? new Blast.Packed(tag.getFloat("MadePower"), tag.getBoolean("MadeFire"), null, fuseLength, false,
                 tag.getFloat("MadeFrag"), tag.getBoolean("MadeFlash"), tag.getFloat("MadeShove"), tag.getInt("MadeArc"), tag.getBoolean("MadeShaped")) : null;
         bore = tag.contains("Bore") ? net.minecraft.core.Direction.from3DDataValue(tag.getInt("Bore")) : null;
-        tamp = tag.getFloat("Tamp");
         lighter = tag.hasUUID("Lighter") ? tag.getUUID("Lighter") : null;
     }
 }

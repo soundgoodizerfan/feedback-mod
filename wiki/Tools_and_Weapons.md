@@ -164,7 +164,7 @@ Each head offers its own styles, and the [stance wheel](Combat.md#stance-wheel) 
 - **Sweep** hits a wider arc. The damage is split across everyone hit, and each is shoved sideways. It swings the shaft, so it is a blunt blow.
 - **Pierce** hits one target and ignores part of its armor, more the smaller the face: a pick's point is small, a broad hammer face ignores little. A point through mail opens a bleed.
 - **Chop** hits one target and knocks a raised shield down for as long as a vanilla axe does.
-- **Hook** pulls the target toward you. It does not bind or disable; the skills that do are Yank Guard and Pry Open ([Skills](Skills.md)).
+- **Hook** pulls the target toward you. It does not bind or disable.
 - **Strike** is the staff's swing ([Staff](Staff.md#striking)).
 
 Slash, chop and hook are edge blows; thrust and pierce are point blows; smash, sweep and strike are blunt.
@@ -215,8 +215,6 @@ A smash and a slam cost [stamina](Combat.md#casts-and-stamina), more for a heavi
 - **Bearded axe.** In the air, hold use against a wall to catch it with the beard and slide slowly down; where the wall ends at head height it hauls you over the ledge. The edge wears by the weight hanging on it.
 - **Butcher axe (a cleaver).** Animals take 50% more and drop a second helping half the time; monsters take 15% less.
 - **Bardiche.** The blow cuts through into the next living thing behind the target, within 3 blocks, for 70% damage; the main blow does 90%.
-
-A bearded axe, a war pick and a barbed blade are **hooked edges**, which the [Yank guard](Skills.md#chaos) skill uses.
 
 ### Fighting with them
 

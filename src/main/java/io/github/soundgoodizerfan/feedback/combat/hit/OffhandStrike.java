@@ -2,11 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
-import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
-import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
-import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
@@ -91,12 +86,9 @@ public final class OffhandStrike {
         // A clock stamped in another world (game time restarted lower) would block the hand until this world caught up.
         if (last != null && last > now)
             last = null;
-        // Feint: the main hand is mid-swing, and the off hand cuts in at once at full strength instead of waiting out its own clock.
-        boolean feint = Wielding.dualWielding(player) && player.getAttackStrengthScale(0f) < 0.9f
-                && Skills.unlocked(player, SkillKey.FEINT) && Rearms.ready(player, "feint");
-        if (!feint && last != null && now - last < cooldown * 0.5)
+        if (last != null && now - last < cooldown * 0.5)
             return;
-        float charge = feint || last == null ? 1f : Mth.clamp((float) ((now - last) / cooldown), 0f, 1f);
+        float charge = last == null ? 1f : Mth.clamp((float) ((now - last) / cooldown), 0f, 1f);
         clock.put(player.getUUID(), now);
         player.swing(hand, true);
         if (!bare)
@@ -127,11 +119,6 @@ public final class OffhandStrike {
             if (!weapon.isEmpty()) {
                 weapon.hurtAndBreak(ModularStacks.cap(weapon, 1), player, EquipmentSlot.OFFHAND);
                 ModularStacks.wetUse(weapon, player);
-            }
-            // After the blow, so its own landing (which rearms a strike clock) does not rearm the feint it was.
-            if (feint && target instanceof LivingEntity living) {
-                CombatTicker.stagger(living, MeleeTuning.FEINT_STAGGER, ParryTuning.STAGGER_SLOW);
-                Rearms.spend(player, "feint");
             }
             SoundEvent sound = charge > 0.9f ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_WEAK;
             level.playSound(null, player.getX(), player.getY(), player.getZ(), sound, player.getSoundSource(), 1f, 1f);

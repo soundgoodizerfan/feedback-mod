@@ -3,10 +3,8 @@
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -26,9 +24,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * {@code /feedback set skill}: {@code grant <tree|all> <points>} adds to a pool (negative takes away), {@code unlock <tree|all>} owns every node
- * for free, {@code reset <tree|all>} puts a tree back to a new player's: no nodes, no points, no remembered awards. Op test shortcuts, never a
- * survival route.
+ * {@code /feedback set skill}: {@code grant <points>} adds to the pool (negative takes away), {@code unlock <tree|all>} owns every node
+ * for free and past the cap, {@code reset <tree|all>} takes nodes away ({@code all}: a new player's, no points and no remembered awards).
+ * Op test shortcuts, never a survival route.
  */
 public final class SkillCommand {
 
@@ -39,8 +37,7 @@ public final class SkillCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> node() {
         return Commands.literal("skill")
-                .then(Commands.literal("grant").then(tree()
-                        .then(FCommands.targets(Commands.argument("points", IntegerArgumentType.integer()), SkillCommand::grant))))
+                .then(Commands.literal("grant").then(FCommands.targets(Commands.argument("points", IntegerArgumentType.integer()), SkillCommand::grant)))
                 .then(Commands.literal("unlock").then(FCommands.targets(tree(), SkillCommand::unlock)))
                 .then(Commands.literal("reset").then(FCommands.targets(tree(), SkillCommand::reset)));
     }
@@ -63,16 +60,15 @@ public final class SkillCommand {
 
     private static int grant(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> players) throws CommandSyntaxException {
         int points = IntegerArgumentType.getInteger(c, "points");
-        for (SkillTree t : trees(c))
-            for (ServerPlayer p : players) {
-                SkillPools.set(p, SkillPools.of(p).withPoints(t.pool(), SkillPools.of(p).points(t.pool()) + points));
-                int now = SkillPools.of(p).points(t.pool());
-                c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.skill.points", p.getDisplayName(), t.pool(), now), false);
-            }
+        for (ServerPlayer p : players) {
+            SkillPools.set(p, SkillPools.of(p).withPoints(SkillPools.of(p).points() + points));
+            int now = SkillPools.of(p).points();
+            c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.skill.points", p.getDisplayName(), now), false);
+        }
         return players.size();
     }
 
-    /** Owns every node without paying. Of nodes sharing an exclusive tag only the first is taken, as buying could not own two. */
+    /** Owns every node without paying and without the cap, for testing. */
     private static int unlock(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> players) throws CommandSyntaxException {
         List<SkillTree> trees = trees(c);
         for (ServerPlayer p : players) {
@@ -85,20 +81,10 @@ public final class SkillCommand {
     private static int unlock(ServerPlayer p, List<SkillTree> trees) {
         Set<String> owned = new HashSet<>(SkillPools.of(p).unlocked());
         int added = 0;
-        for (SkillTree t : trees) {
-            Set<String> taken = new HashSet<>();
+        for (SkillTree t : trees)
             for (SkillTree.Node n : t.nodes())
-                if (SkillPools.of(p).has(t.tree(), n.id()))
-                    n.exclusive().ifPresent(taken::add);
-            for (SkillTree.Node n : t.nodes()) {
-                if (n.exclusive().isPresent() && !taken.add(n.exclusive().get()))
-                    continue;
-                if (SkillPools.of(p).withUnlocked(owned).has(t.tree(), n.id()))
-                    continue; // already owned, or its twin in another tree is: a shared skill is bought once
-                owned.add(SkillPools.key(t.tree(), n.id()));
-                added++;
-            }
-        }
+                if (t.half() != SkillTree.Half.FREE && owned.add(SkillPools.key(t.tree(), n.id())))
+                    added++;
         SkillPools.set(p, SkillPools.of(p).withUnlocked(owned));
         return added;
     }
@@ -118,10 +104,6 @@ public final class SkillCommand {
     }
 
     private static SkillPools without(SkillPools pools, SkillTree tree) {
-        Map<String, Integer> points = new HashMap<>(pools.points());
-        points.remove(tree.pool());
-        return new SkillPools(Map.copyOf(points),
-                Set.copyOf(pools.unlocked().stream().filter(k -> !k.startsWith(tree.tree() + "/")).toList()),
-                pools.recent().stream().filter(r -> !r.key().startsWith(tree.tree() + ":")).toList());
+        return pools.withUnlocked(Set.copyOf(pools.unlocked().stream().filter(k -> !k.startsWith(tree.tree() + "/")).toList()));
     }
 }

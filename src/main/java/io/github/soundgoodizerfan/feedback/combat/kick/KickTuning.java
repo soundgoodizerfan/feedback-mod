@@ -16,18 +16,6 @@ public final class KickTuning {
     public static final int COOLDOWN = 30;
     /** Ticks the foot is out (the leg pose, and the phase {@code KICK}); the rest of {@link #COOLDOWN} follows as idle cooldown. */
     public static final int SWING = 7;
-    /** Stamina one kick spends; hunger is paid when it refills ({@code Stamina.EXHAUSTION_PER_POINT}). */
-    public static final float STAMINA = 15f;
-
-    /** Charged kick: ticks to a full draw, and the longest a winding can be held before the phase itself runs out. */
-    public static final int CHARGE_TICKS = 30, CHARGE_LIMIT = 600;
-    /** Charged kick: stamina a held tick drains, on top of {@link #STAMINA} taken as the winding starts. */
-    public static final float CHARGE_DRAIN = 0.8f;
-    /** Charged kick: share of walking speed lost while winding. */
-    public static final double CHARGE_SLOW = 0.7;
-    /** Charged kick: what a full draw adds to the work and damage (1 doubles them) and to the recoil, and its knockback ceiling. */
-    public static final float CHARGE_POWER = 1f, CHARGE_RECOIL = 0.5f, CHARGE_KNOCK_MAX = 2.4f;
-
     /** Damage of the foot itself. Low on purpose: the kick is for position, not killing. */
     public static final float DAMAGE = 2f;
     /** Work the kick carries per Mu of the kicker's own stand-in mass (gear included, so a heavier kicker kicks harder). */
@@ -93,24 +81,8 @@ public final class KickTuning {
     public static final float TUMBLE_DEG_PER_SPEED = 22f, TUMBLE_MIN_DEG = 18f, TUMBLE_MAX_DEG = 36f;
     /** Wall Smash: work each Mu of the target's worn armour adds to the stagger when it meets the wall (the armour is carried into it). */
     public static final float WALL_JOULES_PER_ARMOUR_MU = 3f;
-    /** Breach Kick: ticks a knocked-down target stays down, the upward pop it takes, and its speed lost while down (all of it). */
-    public static final int DOWN_TICKS = 50;
-    public static final double DOWN_POP = 0.3, DOWN_SLOW = 1.0;
-
-    /** Carry: a target heavier than the kicker by more than this factor (BodyMass plus armour) bounces the kicker off instead. */
-    public static final float CARRY_MASS_RATIO = 2f;
-    /** Carry: blocks per tick the kicker rebounds from a too-heavy target. */
-    public static final double CARRY_REBOUND = 0.45;
-    /** Carry: ticks the longest carry lasts before it lets go. */
-    public static final int CARRY_MAX_TICKS = 80;
-    /** Carry: the target is let go when farther than this from where it should hang, blocks. */
-    public static final double CARRY_BREAK_DISTANCE = 3.0;
-    /** Carry: blocks per tick the most a lagging target is pulled back to the kicker. */
-    public static final double CARRY_MAX_PULL = 1.5;
-    /** Carry: one hit on the kicker of at least this much damage (hp) knocks the target loose. */
-    public static final float CARRY_BREAK_DAMAGE = 4f;
-    /** Carry: least ticks the target stays staggered after the carry ends. */
-    public static final int CARRY_STAGGER_MIN = 20;
+    /** A launched body takes its collision this many times over from a wall. */
+    public static final float WALL_MULT = 1.5f;
 
     private KickTuning() {
     }

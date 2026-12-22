@@ -62,8 +62,6 @@ public class SolderScreen extends Screen {
     /** The board's mounted parts, two pads each in order; drawn as body outlines over their pad pair when reworking. */
     private final java.util.List<Board.Part> parts;
     private boolean down, sent;
-    /** Crouched as the iron was lifted: opening a screen releases the key, so the stance is read here, as the server reads it. */
-    private final boolean braced = Minecraft.getInstance().player != null && Minecraft.getInstance().player.isShiftKeyDown();
     private int mouseX, mouseY, pitch, x0, rowY, soundCooldown;
     /** The keyboard's hand: arrows move the tip along the pads and off the row, space or enter lays it down and lifts it. Once a key has been used the mouse no longer moves the tip. */
     private boolean kb;
@@ -180,7 +178,7 @@ public class SolderScreen extends Screen {
         pass.touch(p, 1);
         dwell[p]++;
         offset[p] = Math.max(offset[p], Math.round(off * 100f));
-        if (off > io.github.soundgoodizerfan.feedback.combat.skill.Skills.solderTolerance(Minecraft.getInstance().player, braced))
+        if (off > io.github.soundgoodizerfan.feedback.core.FTuning.SOLDER_BRIDGE_OFFSET_PITCHES)
             pass.bridge(p);
         if (--soundCooldown <= 0 && pass.ironTu() > alloy.liquidus()) {
             soundCooldown = 6;

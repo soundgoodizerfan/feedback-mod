@@ -17,13 +17,12 @@ import java.util.List;
 
 /**
  * Every creature the player has read, as the server sees it: which, how long the read has left, what it is giving away
- * (a bit set, see {@code Weakness.OPENING_WORDS}), and whether an exploit or a soft spot is armed on it. Sent when a read
+ * (a bit set, see {@code Weakness.Setup}), and whether an exploit is armed on it. Sent when a read
  * is made and every few ticks after; an empty list clears the HUD. Health and armour the client reads off the entity.
  */
 public record SizeUpPayload(List<Entry> reads) implements CustomPacketPayload {
 
-    /** @param flags bit 0: exploit armed; bits 1-3: soft spot slot (0 none, 1 head, 2 chest, 3 legs, 4 feet); bit 4: known type. */
-    public record Entry(int id, int left, int mask, int flags, int hits) {
+    public record Entry(int id, int left, int mask, boolean armed) {
     }
 
     public static final Type<SizeUpPayload> TYPE = new Type<>(Feedback.id("size_up"));
@@ -35,15 +34,14 @@ public record SizeUpPayload(List<Entry> reads) implements CustomPacketPayload {
                     buf.writeVarInt(e.id);
                     buf.writeVarInt(e.left);
                     buf.writeVarInt(e.mask);
-                    buf.writeVarInt(e.flags);
-                    buf.writeVarInt(e.hits);
+                    buf.writeBoolean(e.armed);
                 }
             },
             buf -> {
                 int n = buf.readVarInt();
                 List<Entry> out = new ArrayList<>();
                 for (int i = 0; i < n; i++)
-                    out.add(new Entry(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt()));
+                    out.add(new Entry(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
                 return new SizeUpPayload(out);
             });
 

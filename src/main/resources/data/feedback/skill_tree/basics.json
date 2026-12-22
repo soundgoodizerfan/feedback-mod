@@ -1,0 +1,10 @@
+{
+  "tree": "basics",
+  "half": "free",
+  "order": 0,
+  "nodes": [
+    {"id": "field_dressing", "cost": 0, "requires": [], "effect": {"unlock": "field_dressing"}},
+    {"id": "shove", "cost": 0, "requires": [], "effect": {"unlock": "shove"}},
+    {"id": "staff_guard", "cost": 0, "requires": [], "effect": {"unlock": "staff_guard"}, "needs_feature": "staff"}
+  ]
+}

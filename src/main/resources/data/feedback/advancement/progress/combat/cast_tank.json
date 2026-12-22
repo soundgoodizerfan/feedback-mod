@@ -1,0 +1,31 @@
+{
+  "parent": "feedback:progress/combat/first_cast",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancement.feedback.progress.combat.cast_tank.title"
+    },
+    "description": {
+      "translate": "advancement.feedback.progress.combat.cast_tank.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "got": {
+      "trigger": "feedback:event",
+      "conditions": {
+        "event": "progress/combat/cast_tank"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got"
+    ]
+  ]
+}

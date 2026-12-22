@@ -7,8 +7,6 @@ import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
 import io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.core.hazard.Protection;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -179,8 +177,6 @@ public class CreeperPenBlockEntity extends BlockEntity implements GameEventListe
         // padded hands are a worn or held insulator (gloves), not bare skin made tough by a skill or a potion
         if (Protection.insulatedFrom(player, HazardTuning.CONTACT_BURN_TU.value()))
             risk *= PetrochemTuning.CREEPER_SHEAR_PADDED;
-        if (Skills.modifier(player, SkillTree.Figure.CHARGE_TAMP) != 0f)
-            risk *= PetrochemTuning.CREEPER_SHEAR_CAREFUL;
         if (level.random.nextFloat() < risk) {
             detonate();
             return;

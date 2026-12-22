@@ -412,8 +412,6 @@ public class GrappleHook extends Projectile {
         if (has(WHIP) && !swing && distance <= ModularTuning.GRAPPLE_STOP_DISTANCE) {
             if (!arrived) {
                 arrived = true;
-                if (owner instanceof LivingEntity thrower)
-                    io.github.soundgoodizerfan.feedback.combat.grab.Throwing.attempt(thrower, living);
             }
             reelTicks = 0;
             lastDistance = distance;
@@ -423,9 +421,6 @@ public class GrappleHook extends Projectile {
         }
         if (++reelTicks > ModularTuning.GRAPPLE_MAX_TICKS || !swing && distance <= ModularTuning.GRAPPLE_STOP_DISTANCE
                 || reelTicks > ModularTuning.GRAPPLE_SNEAK_GRACE && owner.isShiftKeyDown()) {
-            // A staggered body hauled all the way in is the Throw's moment (Throwing checks skill and stagger).
-            if (living != owner && owner instanceof LivingEntity thrower && distance <= ModularTuning.GRAPPLE_STOP_DISTANCE)
-                io.github.soundgoodizerfan.feedback.combat.grab.Throwing.attempt(thrower, living);
             discard();
             return;
         }
@@ -481,9 +476,10 @@ public class GrappleHook extends Projectile {
         speed *= 1f - (float) living.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
         // A body heavier than the thrower comes slower, by the mass ratio.
         speed *= Math.min(1f, BodyMass.of(owner) / BodyMass.of(living));
-        // A crouched player with footing holds back a share of the pull (armour mass adds to it).
+        // An Unmoved player is not reeled at all, a braced one at half the rate.
         if (living instanceof Player held2) {
-            float hold = io.github.soundgoodizerfan.feedback.combat.skill.Skills.tetherPullScale(held2);
+            float hold = io.github.soundgoodizerfan.feedback.combat.cast.Unmoved.on(held2) ? 0f
+                    : held2 instanceof Player braced && io.github.soundgoodizerfan.feedback.combat.cast.Brace.braced(braced) ? 0.5f : 1f;
             if (hold < 1f && held2 instanceof net.minecraft.server.level.ServerPlayer sp)
                 io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.heldPull(sp, owner.getUUID());
             speed *= hold;

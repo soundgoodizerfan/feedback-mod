@@ -3,10 +3,7 @@
 package io.github.soundgoodizerfan.feedback.client;
 
 import io.github.soundgoodizerfan.feedback.client.bench.EngineeringTableScreen;
-import io.github.soundgoodizerfan.feedback.client.combat.CameraTurn;
-import io.github.soundgoodizerfan.feedback.client.desktop.ComputerScreen;
 import io.github.soundgoodizerfan.feedback.client.minigame.MinigameScreens;
-import io.github.soundgoodizerfan.feedback.client.screen.ProgrammerScreen;
 
 import net.minecraft.client.Minecraft;
 
@@ -49,10 +46,5 @@ public final class ClientPayloads {
     /** A vice wants its family-pick screen opened. */
     public static void openDieCut(io.github.soundgoodizerfan.feedback.net.DieCutOpenPayload payload) {
         Minecraft.getInstance().setScreen(new io.github.soundgoodizerfan.feedback.client.screen.DieCutScreen(payload.pos(), payload.blank()));
-    }
-
-    /** A cast wants the view turned: {@link CameraTurn} eases it there. */
-    public static void turn(float yaw, float pitch) {
-        CameraTurn.aim(yaw, pitch);
     }
 }

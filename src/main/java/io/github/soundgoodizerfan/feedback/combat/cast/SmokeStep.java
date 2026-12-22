@@ -2,11 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
-import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -40,28 +36,23 @@ final class SmokeStep {
 
     /** Ground this soft or softer (destroy speed) throws a full cloud; harder ground kicks up only a fraction of it. */
     private static final float LOOSE_HARDNESS = 0.7f;
+    /** A body this near (squared) still has hold of you. */
+    private static final double ELBOW_SQR = 2.25;
 
-    /** Smoke step: the roll kicks a puff off the ground you stand on; anything inside it loses you, unless it is already at your elbow. Loose ground (sand, dirt, snow) throws more. */
-    static boolean act(ServerPlayer p) {
-        Vec3 look = p.getLookAngle().multiply(1, 0, 1);
+    /** The roll that swallowed a blow kicks a puff off the ground you stand on (one a roll); loose ground (sand, dirt, snow) throws more. */
+    static void puff(ServerPlayer p) {
         BlockState ground = p.level().getBlockState(p.blockPosition().below());
-        if (p.isPassenger() || look.lengthSqr() < 1e-6 || !p.onGround() || ground.isAir())
-            return false;
-        boolean thick = Skills.unlocked(p, SkillKey.THICK_SMOKE);
-        float loose = ground.getDestroySpeed(p.level(), p.blockPosition().below()) <= LOOSE_HARDNESS ? 1f : CastTuning.HARD_SHARE;
-        double radius = (CastTuning.CLOUD_RADIUS + (thick ? CastTuning.CLOUD_THICK_RADIUS : 0)) * (loose == 1f ? CastTuning.LOOSE_RADIUS : loose);
-        int ticks = Math.round((CastTuning.CLOUD_TICKS + (thick ? CastTuning.CLOUD_THICK_TICKS : 0)) * (loose == 1f ? CastTuning.LOOSE_TICKS : loose));
-        Cloud c = new Cloud(p.getUUID(), p.serverLevel(), p.position().add(0, 0.5, 0), radius, p.level().getGameTime() + ticks, ground);
+        long now = p.level().getGameTime();
+        if (ground.isAir() || CLOUDS.stream().anyMatch(c -> c.owner().equals(p.getUUID()) && c.at().distanceToSqr(p.position()) < 4))
+            return;
+        float loose = ground.getDestroySpeed(p.level(), p.blockPosition().below()) <= LOOSE_HARDNESS ? CastTuning.LOOSE_RADIUS : CastTuning.HARD_SHARE;
+        double radius = CastTuning.CLOUD_RADIUS * loose;
+        Cloud c = new Cloud(p.getUUID(), p.serverLevel(), p.position().add(0, 0.5, 0), radius, now + CastTuning.CLOUD_TICKS, ground);
         CLOUDS.add(c);
-        Vec3 d = look.normalize();
-        p.setDeltaMovement(d.x * 0.9, 0.15, d.z * 0.9);
-        p.hurtMarked = true;
         c.level().sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), c.at().x, c.at().y, c.at().z,
                 (int) (30 * radius), c.radius() * 0.4, 0.3, c.radius() * 0.4, 0.05);
         CastFx.pulse(c.level(), c.at(), Vec3.ZERO, CastFx.SHADOW, (float) radius, 8);
         CastFx.sound(c.level(), c.at(), FSounds.CAST_VEIL.get(), 1f, 1f);
-        CombatCues.everyone(p, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, 0.9f);
-        return true;
     }
 
     @SubscribeEvent
@@ -76,11 +67,13 @@ final class SmokeStep {
             }
             if (c.level().getGameTime() % 2 == 0) // a billow of the ground's own dust, thinning as it runs down
                 c.level().sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, c.ground()), c.at().x, c.at().y + 0.5, c.at().z, 4, c.radius() * 0.35, 0.5, c.radius() * 0.35, 0.01);
-            var owner = c.level().getPlayerByUUID(c.owner());
+            if (!(c.level().getPlayerByUUID(c.owner()) instanceof ServerPlayer owner))
+                continue;
             for (Mob m : c.level().getEntitiesOfClass(Mob.class, new AABB(c.at(), c.at()).inflate(c.radius()), Mob::isAlive))
-                if (m.getTarget() != null && m.getTarget().getUUID().equals(c.owner()) && (owner == null || m.distanceToSqr(owner) > 2.25)) {
-                    m.setTarget(null);
-                    m.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 20, 0, false, false)); // dust in the eyes
+                if (m.getTarget() == owner && m.distanceToSqr(owner) > ELBOW_SQR) {
+                    Evade.lose(m, owner, (int) (c.until() - c.level().getGameTime()));
+                    m.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false)); // dust in the eyes
+                    Disorder.note(owner, m, Disorder.Kind.BLINDED);
                 }
         }
     }

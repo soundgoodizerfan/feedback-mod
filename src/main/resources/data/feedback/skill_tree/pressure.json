@@ -1,0 +1,15 @@
+{
+  "tree": "pressure",
+  "half": "offence",
+  "order": 2,
+  "nodes": [
+    {"id": "flurry", "cost": 20, "requires": [], "effect": {"unlock": "flurry"}, "leaves": ["staggered"]},
+    {"id": "rising_tempo", "cost": 35, "requires": ["flurry"], "effect": {"unlock": "rising_tempo"}},
+    {"id": "kick", "cost": 50, "requires": ["flurry"], "effect": {"unlock": "kick"}, "leaves": ["staggered"]},
+    {"id": "quick_switch", "cost": 70, "requires": ["rising_tempo"], "effect": {"unlock": "quick_switch"}},
+    {"id": "walking_fire", "cost": 80, "requires": ["flurry"], "effect": {"unlock": "walking_fire"}},
+    {"id": "passing_cut", "cost": 90, "requires": ["kick"], "effect": {"unlock": "passing_cut"}, "moves_you": true},
+    {"id": "no_breathing_room", "cost": 100, "requires": ["quick_switch"], "effect": {"unlock": "no_breathing_room"}},
+    {"id": "frenzy", "cost": 120, "requires": ["quick_switch"], "effect": {"unlock": "frenzy"}}
+  ]
+}

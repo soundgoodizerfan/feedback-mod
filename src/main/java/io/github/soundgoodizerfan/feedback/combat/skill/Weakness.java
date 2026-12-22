@@ -2,115 +2,94 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
-import io.github.soundgoodizerfan.feedback.core.unit.Work;
-
-import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
-import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
-import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
-import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
-import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
+import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
+import io.github.soundgoodizerfan.feedback.combat.state.FightState;
+import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
+import io.github.soundgoodizerfan.feedback.core.EventTrigger;
+import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.core.hazard.Hazards;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
-import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.weapon.GunAmmo;
-import io.github.soundgoodizerfan.feedback.weapon.GunCondition;
-import io.github.soundgoodizerfan.feedback.weapon.GunItem;
+import io.github.soundgoodizerfan.feedback.net.SizeUpPayload;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
- * Observation's weakness skills (weapon-independent: they read the target, never the weapon). {@code size_up} reads the
- * creature under the crosshair for {@link #READ_TICKS}; while it is read, a blow from this player by any weapon
- * (melee, bullet, arrow) is scaled by what the target gives away:
- * <ul>
- * <li>{@code hardness_gap}: the weapon's edge hardness over the hardness of the armour it wears.</li>
- * <li>{@code opening}: facing away, unaware, burning, wet, staggered; {@code tell} adds a creature that has just swung,
- * {@code culling} one that is nearly dead.</li>
- * <li>{@code edge}: a drop, lava, fire or a cactus close behind it; the blow also shoves it that way.</li>
- * <li>{@code quench}: a hot weapon on a wet creature, which the steam cools.</li>
- * <li>{@code pressure_point}: a blow on a staggered or recovering creature staggers it by mass ratio.</li>
- * <li>{@code soft_spot} (cast) and {@code exploit} (cast): one worn piece, or the whole read, spent on the next blow.</li>
- * <li>{@code conductor}: shock hurts a read creature that is wet or in heavy armour more.</li>
- * </ul>
- * Standing knowledge: {@code case_file} (+ per kill of the type), {@code pattern} (a known type is read twice as long and
- * shows what it hits for), {@code herd_read}, {@code read_the_room} (a read player's gun state) STAND-IN figures, to tune in play.
+ * What a target gives away, and the Finisher skills that read it, whatever the weapon: Size up shows it, Opening adds a share to every blow for each
+ * {@link Setup} on the target, Exploit spends them all on one blow, Shock and steam pays for a wet one. A setup that has been spent does not count.
+ * STAND-IN figures, to tune in play.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Weakness {
 
-    /** Thread the gap: ticks of stagger a fully precise weapon's soft spot blow adds ([OPEN]). */
-    static final int THREAD_TICKS = 20;
-    static final int READ_TICKS = 300, ARMED_TICKS = 60, RECOVER_TICKS = 12, KNOWN_KILLS = 10;
-    static final double REACH = 24, HERD = 6, HUD_RANGE = 64;
-    /** Shares added to a blow. */
-    static final float GAP_PER_POINT = 0.03f, GAP_CAP = 0.4f, OPENING_CAP = 0.8f, EXPLOIT = 0.5f, FILE_PER_KILL = 0.01f, FILE_CAP = 0.2f,
-            EDGE = 0.25f, EDGE_SHOVE = 0.5f, QUENCH = 0.4f, QUENCH_COOL_TU = 80f, QUENCH_REF_TU = 300f, SPOT_PER_POINT = 0.04f, SPOT_CAP = 0.5f,
-            CONDUCT = 0.5f, HEAVY_ARMOUR = 10f, WOUNDED = 0.3f;
-    /** Hardness stand-ins: an unknown weapon, a bare hand, and a vanilla piece's hardness per point of defence. */
-    /** Right tool: the share a blow of a class the creature is weak to adds ([OPEN]). */
-    static final float RIGHT_TOOL = 0.3f;
-    static final float WEAPON_DEFAULT = 4.5f, WEAPON_BARE = 1f, PIECE_PER_DEFENCE = 0.75f;
-    /** Work a point of blow damage carries into a pressure point's stagger. */
-    static final float PRESSURE_JOULES_PER_DAMAGE = 20f;
+    /** A thing a target gives away and the share it adds to a blow, in bit order for {@link SizeUpPayload}. */
+    public enum Setup {
+        FACING_AWAY(0.25f), UNAWARE(0.25f), BURNING(0.2f), WET(0.1f), STAGGERED(0.3f), BLINDED(0.2f), NEARLY_DEAD(0.2f), PINNED(0.2f), MARKED(0.1f);
 
-    /** The words {@link #openings} and {@link #gunWords} use, in bit order for {@code SizeUpPayload}. */
-    public static final List<String> OPENING_WORDS = List.of("facing away", "unaware", "burning", "wet", "staggered", "just swung",
-            "nearly dead", "gun empty", "one round left", "barrel hot", "weak to blunt", "weak to pierce", "weak to slash",
-            "weak to fire", "weak to shock");
+        final float share;
+
+        Setup(float share) {
+            this.share = share;
+        }
+
+        public boolean in(int mask) {
+            return (mask >> ordinal() & 1) != 0;
+        }
+    }
+
+    private static final Setup[] SETUPS = Setup.values();
+
+    private static final int READ_TICKS = 300, ARMED_TICKS = 60, SOAK_TICKS = 200;
+    private static final double REACH = 24, HUD_RANGE = 64, STEAM_REACH = 16;
+    /** Shares: the most Opening adds, Exploit's own, steam at {@link #STEAM_REF_TU} over the warm line, shock on a wet body; and the health share that is nearly dead. */
+    private static final float OPENING_CAP = 0.8f, EXPLOIT = 0.5f, STEAM = 0.4f, STEAM_REF_TU = 300f, STEAM_COOL_TU = 80f, SHOCK = 0.5f, WOUNDED = 0.3f;
+    /** Hardness stand-ins: an unknown weapon, a bare hand, and a vanilla piece's hardness per point of defence. */
+    private static final float WEAPON_DEFAULT = 4.5f, WEAPON_BARE = 1f, PIECE_PER_DEFENCE = 0.75f;
+
+    private record Armed(UUID target, long until) {
+    }
 
     private static final Map<UUID, Map<UUID, Long>> READ = new HashMap<>();
-    private static final Map<UUID, Long> ARMED = new HashMap<>();
-    private static final Map<UUID, Object[]> SPOT = new HashMap<>();
-    private static final Map<UUID, Long> RECOVER = new HashMap<>();
+    private static final Set<UUID> SENT = new HashSet<>();
+    private static final Transient<Armed> ARMED = Transient.create();
+    /** Bodies soaked by a water bottle, and the tick they are dry. */
+    private static final Transient<Long> SOAKED = Transient.create();
+    /** The blow resolving now: its victim, and what it was multiplied by for coming from behind. */
+    private static UUID behindVictim;
+    private static float behind = 1f;
 
     private Weakness() {
     }
 
-    private static boolean reading(ServerPlayer p, LivingEntity t) {
-        Map<UUID, Long> mine = READ.get(p.getUUID());
-        Long until = mine == null ? null : mine.get(t.getUUID());
-        return until != null && until > p.level().getGameTime();
-    }
-
-    /** Whether {@code p} has {@code t} under a Size up read. */
-    public static boolean isRead(ServerPlayer p, LivingEntity t) {
-        return reading(p, t);
-    }
+    // --- what a target gives away ------------------------------------------------------------
 
     /** Whether {@code t} has not noticed anyone: asleep, or a mob with nothing targeted. */
     public static boolean unaware(LivingEntity t) {
@@ -122,6 +101,84 @@ public final class Weakness {
         return t.getLookAngle().dot(p.position().subtract(t.position())) < 0;
     }
 
+    /** Wets {@code t} for a while and puts it out. */
+    public static void soak(LivingEntity t) {
+        SOAKED.put(t.getUUID(), t.level().getGameTime() + SOAK_TICKS);
+        t.clearFire();
+    }
+
+    private static boolean wet(LivingEntity t) {
+        return t.isInWaterOrRain() || SOAKED.size() > 0 && SOAKED.getOrDefault(t.getUUID(), 0L) > t.level().getGameTime();
+    }
+
+    /** The setups on {@code t} for {@code p} right now, as a bit set. */
+    private static int setups(ServerPlayer p, LivingEntity t) {
+        int mask = 0;
+        for (Setup s : SETUPS)
+            if (switch (s) {
+                case FACING_AWAY -> backTurned(p, t);
+                case UNAWARE -> FightStates.has(t, FightState.UNAWARE);
+                case BURNING -> FightStates.has(t, FightState.HOT);
+                case WET -> wet(t);
+                case STAGGERED -> FightStates.has(t, FightState.STAGGERED);
+                case BLINDED -> t.hasEffect(MobEffects.BLINDNESS);
+                case NEARLY_DEAD -> t.getHealth() < t.getMaxHealth() * WOUNDED;
+                case PINNED -> FightStates.has(t, FightState.PINNED);
+                case MARKED -> FightStates.has(t, FightState.MARKED);
+            })
+                mask |= 1 << s.ordinal();
+        return mask;
+    }
+
+    private static float share(int mask) {
+        float sum = 0f;
+        for (Setup s : SETUPS)
+            if (s.in(mask))
+                sum += s.share;
+        return sum;
+    }
+
+    /** What the blow landing on {@code victim} now was multiplied by for coming from behind or unseen (1 for none): a collar gives a share of it back. */
+    public static float behind(LivingEntity victim) {
+        return victim.getUUID().equals(behindVictim) ? behind : 1f;
+    }
+
+    // --- the wrong tool ------------------------------------------------------------------------
+
+    private static float pieceHardness(ItemStack piece, EquipmentSlot slot) {
+        ModularFigures f = ModularStacks.figures(piece);
+        if (f != null && f.get(ModularFigures.Fig.HARDNESS) > 0f)
+            return f.get(ModularFigures.Fig.HARDNESS);
+        float[] defence = {0f};
+        piece.forEachModifier(slot, (attr, mod) -> {
+            if (attr.equals(Attributes.ARMOR))
+                defence[0] += (float) mod.amount();
+        });
+        return defence[0] * PIECE_PER_DEFENCE;
+    }
+
+    /** Whether what {@code p} holds is softer than the mean of the armour {@code t} wears. */
+    private static boolean wrongTool(ServerPlayer p, LivingEntity t) {
+        float sum = 0;
+        int n = 0;
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            ItemStack piece = slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR ? t.getItemBySlot(slot) : ItemStack.EMPTY;
+            if (!piece.isEmpty()) {
+                sum += pieceHardness(piece, slot);
+                n++;
+            }
+        }
+        if (n == 0)
+            return false;
+        ItemStack held = p.getMainHandItem();
+        ModularFigures f = ModularStacks.figures(held);
+        float mine = held.isEmpty() ? WEAPON_BARE : f != null && f.get(ModularFigures.Fig.HARDNESS) > 0f ? f.get(ModularFigures.Fig.HARDNESS) : WEAPON_DEFAULT;
+        return mine < sum / n;
+    }
+
+    // --- casts -----------------------------------------------------------------------------------
+
+    /** The nearest living thing under {@code p}'s crosshair, in sight. */
     private static LivingEntity look(ServerPlayer p) {
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
         LivingEntity best = null;
@@ -137,176 +194,14 @@ public final class Weakness {
         return best;
     }
 
-    // --- what a target gives away ------------------------------------------------------------
-
-    /** Armour defence and toughness one worn piece gives in its slot. */
-    private static float[] pieceArmour(ItemStack piece, EquipmentSlot slot) {
-        float[] out = new float[2];
-        piece.forEachModifier(slot, (attr, mod) -> {
-            if (attr.equals(Attributes.ARMOR))
-                out[0] += (float) mod.amount();
-            else if (attr.equals(Attributes.ARMOR_TOUGHNESS))
-                out[1] += (float) mod.amount();
-        });
-        return out;
-    }
-
-    /** The share of a blow a Soft spot on {@code t}'s worn piece at {@code part} (0 head, 1 chest, 2 legs, 3 feet) ignores; a bare slot gives 0. */
-    public static float spotShare(LivingEntity t, int part) {
-        EquipmentSlot slot = part == 0 ? EquipmentSlot.HEAD : part == 1 ? EquipmentSlot.CHEST : part == 2 ? EquipmentSlot.LEGS : EquipmentSlot.FEET;
-        float[] a = pieceArmour(t.getItemBySlot(slot), slot);
-        return Math.min(SPOT_CAP, (a[0] + a[1]) * SPOT_PER_POINT);
-    }
-
-    private static float pieceHardness(ItemStack piece, EquipmentSlot slot) {
-        ModularFigures f = ModularStacks.figures(piece);
-        if (f != null && f.get(ModularFigures.Fig.HARDNESS) > 0f)
-            return f.get(ModularFigures.Fig.HARDNESS);
-        return pieceArmour(piece, slot)[0] * PIECE_PER_DEFENCE;
-    }
-
-    /** The edge hardness of what {@code p} is holding, or a stand-in for a bare hand or a gun. */
-    private static float weaponHardness(ServerPlayer p) {
-        ItemStack held = p.getMainHandItem();
-        if (held.isEmpty())
-            return WEAPON_BARE;
-        ModularFigures f = ModularStacks.figures(held);
-        return f != null && f.get(ModularFigures.Fig.HARDNESS) > 0f ? f.get(ModularFigures.Fig.HARDNESS) : WEAPON_DEFAULT;
-    }
-
-    /** Hardness gap: the weapon's hardness over the mean hardness of the pieces worn, as a share; none if nothing is worn. */
-    private static float gap(ServerPlayer p, LivingEntity t) {
-        float sum = 0;
-        int n = 0;
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR)
-                continue;
-            ItemStack piece = t.getItemBySlot(slot);
-            if (!piece.isEmpty()) {
-                sum += pieceHardness(piece, slot);
-                n++;
-            }
-        }
-        return n == 0 ? 0f : Math.max(0f, Math.min(GAP_CAP, (weaponHardness(p) - sum / n) * GAP_PER_POINT));
-    }
-
-    /** The weapon's hardness less the mean of the worn pieces' (negative: the wrong tool for that armour); 0 if nothing is worn. */
-    private static float rawGap(ServerPlayer p, LivingEntity t) {
-        float sum = 0;
-        int n = 0;
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR)
-                continue;
-            ItemStack piece = t.getItemBySlot(slot);
-            if (!piece.isEmpty()) {
-                sum += pieceHardness(piece, slot);
-                n++;
-            }
-        }
-        return n == 0 ? 0f : weaponHardness(p) - sum / n;
-    }
-
-    /** The classes {@code t} is weak to, from its state and the hardness of what it wears. */
-    static java.util.Set<DamageClass.Kind> weaknesses(LivingEntity t) {
-        float sum = 0;
-        int n = 0;
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR)
-                continue;
-            ItemStack piece = t.getItemBySlot(slot);
-            if (!piece.isEmpty()) {
-                sum += pieceHardness(piece, slot);
-                n++;
-            }
-        }
-        return DamageClass.weakTo(t, n == 0 ? 0f : sum / n, n);
-    }
-
-    private static boolean recovering(LivingEntity t) {
-        Long until = RECOVER.get(t.getUUID());
-        return until != null && until > t.level().getGameTime();
-    }
-
-    /** What the target gives away right now: words, and the share they add (capped) in {@code share[0]}. */
-    static List<String> openings(ServerPlayer p, LivingEntity t, float[] share) {
-        List<String> words = new ArrayList<>();
-        float sum = 0;
-        if (t.getLookAngle().dot(p.position().subtract(t.position())) < 0) {
-            words.add("facing away");
-            sum += 0.25f;
-        }
-        if (t.isSleeping() || t instanceof Mob m && m.getTarget() == null) {
-            words.add("unaware");
-            sum += 0.25f;
-        }
-        if (t.isOnFire()) {
-            words.add("burning");
-            sum += 0.2f;
-        }
-        if (t.isInWaterOrRain()) {
-            words.add("wet");
-            sum += 0.1f;
-        }
-        if (CombatState.of(t).phase() == CombatPhase.STAGGER) {
-            words.add("staggered");
-            sum += 0.3f;
-        }
-        if (Skills.unlocked(p, SkillKey.TELL) && recovering(t)) {
-            words.add("just swung");
-            sum += 0.3f;
-        }
-        if (Skills.unlocked(p, SkillKey.CULLING) && t.getHealth() < t.getMaxHealth() * WOUNDED) {
-            words.add("nearly dead");
-            sum += 0.2f;
-        }
-        share[0] = Math.min(OPENING_CAP, sum);
-        return words;
-    }
-
-    /** Whether something that hurts lies one or two blocks behind {@code t} from {@code p}: a drop, lava, fire, a cactus. */
-    private static boolean edge(LivingEntity t, ServerPlayer p) {
-        Vec3 away = t.position().subtract(p.position()).multiply(1, 0, 1);
-        if (away.lengthSqr() < 1.0E-4)
-            return false;
-        away = away.normalize();
-        Level l = t.level();
-        for (int k = 1; k <= 2; k++) {
-            BlockPos at = BlockPos.containing(t.getX() + away.x * k, t.getY(), t.getZ() + away.z * k);
-            BlockState s = l.getBlockState(at);
-            if (s.is(io.github.soundgoodizerfan.feedback.registry.FTags.HURTS_ON_CONTACT) || io.github.soundgoodizerfan.feedback.core.thermal.HeatTier.isHot(s))
-                return true;
-            if (!s.getCollisionShape(l, at).isEmpty())
-                continue;
-            boolean ground = false;
-            for (int d = 1; d <= 3 && !ground; d++)
-                ground = !l.getBlockState(at.below(d)).getCollisionShape(l, at.below(d)).isEmpty();
-            if (!ground)
-                return true;
-        }
-        return false;
-    }
-
-    private static int known(ServerPlayer p, LivingEntity t) {
-        return p.getPersistentData().getCompound("feedback_case_file").getInt(t.getType().builtInRegistryHolder().key().location().toString());
-    }
-
-    // --- casts -----------------------------------------------------------------------------------
-
-    private static void read(ServerPlayer p, LivingEntity t) {
-        int ticks = READ_TICKS * (Skills.unlocked(p, SkillKey.PATTERN) && known(p, t) >= KNOWN_KILLS ? 2 : 1);
-        READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + ticks);
-    }
-
-    /** Size up: read the creature under the crosshair (twenty-four blocks, in sight) and say what it gives away. */
+    /** Size up: read the creature under the crosshair and say what it gives away. */
     public static boolean sizeUp(ServerPlayer p) {
         LivingEntity t = look(p);
         if (t == null)
             return false;
-        read(p, t);
-        io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/size_up");
-        if (Skills.unlocked(p, SkillKey.HERD_READ))
-            for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, t.getBoundingBox().inflate(HERD), e -> e != p && e != t && e.isAlive() && e.getType() == t.getType()))
-                read(p, e);
+        READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + READ_TICKS);
+        FightStates.put(t, FightState.MARKED, READ_TICKS, p);
+        EventTrigger.fire(p, "progress/combat/size_up");
         push(p);
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.getX(), p.getEyeY(), p.getZ(), SoundEvents.SPYGLASS_USE, SoundSource.PLAYERS, 0.8f, 1.3f);
@@ -314,20 +209,15 @@ public final class Weakness {
         return true;
     }
 
-    private static final java.util.Set<UUID> SENT = new java.util.HashSet<>();
-
-    /** The openings of {@code t} for {@code p} as the bit set {@code SizeUpPayload} carries. */
-    private static int maskOf(ServerPlayer p, LivingEntity t) {
-        List<String> words = openings(p, t, new float[1]);
-        if (t instanceof Player other && Skills.unlocked(p, SkillKey.READ_THE_ROOM))
-            words.addAll(gunWords(other));
-        if (Skills.unlocked(p, SkillKey.RIGHT_TOOL))
-            for (DamageClass.Kind k : weaknesses(t))
-                words.add("weak to " + k.name().toLowerCase(java.util.Locale.ROOT));
-        int mask = 0;
-        for (String w : words)
-            mask |= 1 << OPENING_WORDS.indexOf(w);
-        return mask;
+    /** Exploit: the next hit within three seconds on the marked creature under the crosshair spends everything it gives away. */
+    public static boolean exploit(ServerPlayer p) {
+        LivingEntity t = look(p);
+        if (t == null || !StateMoves.ready(p, SkillKey.EXPLOIT, t))
+            return false;
+        ARMED.put(p.getUUID(), new Armed(t.getUUID(), p.level().getGameTime() + ARMED_TICKS));
+        p.serverLevel().playSound(null, p.getX(), p.getEyeY(), p.getZ(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 0.7f, 1.6f);
+        push(p);
+        return true;
     }
 
     /** Tell {@code p}'s HUD every creature still read, nearest first, eight at most; an empty list once when the last is gone. */
@@ -340,86 +230,32 @@ public final class Weakness {
             for (UUID id : mine.keySet())
                 if (p.serverLevel().getEntity(id) instanceof LivingEntity t && t.isAlive() && t.distanceTo(p) <= HUD_RANGE)
                     live.add(t);
+            if (mine.isEmpty())
+                READ.remove(p.getUUID());
         }
         if (live.isEmpty() && !SENT.remove(p.getUUID()))
             return;
-        live.sort(java.util.Comparator.comparingDouble(t -> t.distanceToSqr(p)));
-        Long armed = ARMED.get(p.getUUID());
-        Object[] spot = SPOT.get(p.getUUID());
-        List<io.github.soundgoodizerfan.feedback.net.SizeUpPayload.Entry> out = new ArrayList<>();
-        for (LivingEntity t : live.subList(0, Math.min(8, live.size()))) {
-            int flags = armed != null && armed > now ? 1 : 0;
-            if (spot != null && spot[0].equals(t.getUUID()) && (Long) spot[2] > now)
-                flags |= ((Integer) spot[3] + 1) << 1;
-            boolean known = Skills.unlocked(p, SkillKey.PATTERN) && known(p, t) >= KNOWN_KILLS;
-            if (known)
-                flags |= 16;
-            out.add(new io.github.soundgoodizerfan.feedback.net.SizeUpPayload.Entry(t.getId(), (int) Math.max(0, mine.get(t.getUUID()) - now),
-                    maskOf(p, t), flags, known ? Math.round((float) t.getAttributeValue(Attributes.ATTACK_DAMAGE)) : 0));
-        }
+        live.sort(Comparator.comparingDouble(t -> t.distanceToSqr(p)));
+        Armed armed = ARMED.get(p.getUUID());
+        List<SizeUpPayload.Entry> out = new ArrayList<>();
+        for (LivingEntity t : live.subList(0, Math.min(8, live.size())))
+            out.add(new SizeUpPayload.Entry(t.getId(), (int) Math.max(0, mine.get(t.getUUID()) - now), setups(p, t),
+                    armed != null && armed.until() > now && armed.target().equals(t.getUUID())));
         if (!out.isEmpty())
             SENT.add(p.getUUID());
-        io.github.soundgoodizerfan.feedback.net.SizeUpPayload.send(p, out);
-    }
-
-    /** A read player's gun, in words: what a trained eye sees of a barrel and a magazine. */
-    private static List<String> gunWords(Player other) {
-        List<String> words = new ArrayList<>();
-        ItemStack gun = other.getMainHandItem();
-        if (!(gun.getItem() instanceof GunItem))
-            return words;
-        int rounds = GunAmmo.count(gun);
-        if (rounds == 0)
-            words.add("gun empty");
-        else if (rounds == 1)
-            words.add("one round left");
-        io.github.soundgoodizerfan.feedback.weapon.GunSpec.of(gun).ifPresent(spec -> {
-            if (GunCondition.temperature(gun, other.level()).value() > ThermalTuning.WARM_TU.value() * 4)
-                words.add("barrel hot");
-        });
-        return words;
-    }
-
-    /** Exploit: spend the read on one large blow; the next hit within three seconds on that creature lands it. */
-    public static boolean exploit(ServerPlayer p) {
-        LivingEntity t = look(p);
-        if (t == null || !reading(p, t))
-            return false;
-        ARMED.put(p.getUUID(), p.level().getGameTime() + ARMED_TICKS);
-        p.serverLevel().playSound(null, p.getX(), p.getEyeY(), p.getZ(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 0.7f, 1.6f);
-        push(p);
-        return true;
-    }
-
-    /** Soft spot: pick the worn piece under the crosshair (head, chest, legs or feet by height); the next blow on that creature ignores it. */
-    public static boolean softSpot(ServerPlayer p) {
-        LivingEntity t = look(p);
-        if (t == null || !reading(p, t))
-            return false;
-        Vec3 eye = p.getEyePosition(), dir = p.getLookAngle();
-        double y = eye.y + dir.y * eye.distanceTo(t.getBoundingBox().getCenter());
-        double frac = (y - t.getY()) / Math.max(0.1, t.getBbHeight());
-        EquipmentSlot slot = frac > 0.8 ? EquipmentSlot.HEAD : frac > 0.5 ? EquipmentSlot.CHEST : frac > 0.25 ? EquipmentSlot.LEGS : EquipmentSlot.FEET;
-        ItemStack piece = t.getItemBySlot(slot);
-        float[] a = pieceArmour(piece, slot);
-        if (piece.isEmpty() || a[0] + a[1] <= 0f) {
-            io.github.soundgoodizerfan.feedback.net.AimPayloads.cue(p, io.github.soundgoodizerfan.feedback.net.AimPayloads.CROSSHAIR, Component.translatable("message.feedback.soft_spot.bare", Component.translatable("slot.feedback." + slot.getName())), 30);
-            return false;
-        }
-        SPOT.put(p.getUUID(), new Object[] {t.getUUID(), Math.min(SPOT_CAP, (a[0] + a[1]) * SPOT_PER_POINT), p.level().getGameTime() + ARMED_TICKS,
-                slot == EquipmentSlot.HEAD ? 0 : slot == EquipmentSlot.CHEST ? 1 : slot == EquipmentSlot.LEGS ? 2 : 3});
-        io.github.soundgoodizerfan.feedback.net.AimPayloads.cue(p, io.github.soundgoodizerfan.feedback.net.AimPayloads.CROSSHAIR, Component.translatable("message.feedback.soft_spot", Component.translatable("slot.feedback." + slot.getName()), piece.getHoverName()), 30);
-        p.serverLevel().playSound(null, p.getX(), p.getEyeY(), p.getZ(), SoundEvents.CHAIN_HIT, SoundSource.PLAYERS, 0.8f, 1.5f);
-        push(p);
-        return true;
+        SizeUpPayload.send(p, out);
     }
 
     @SubscribeEvent
     static void onTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p))
-            return;
-        if (p.tickCount % 5 == 0 && (READ.containsKey(p.getUUID()) || SENT.contains(p.getUUID())))
+        if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 5 == 0 && (READ.containsKey(p.getUUID()) || SENT.contains(p.getUUID())))
             push(p);
+    }
+
+    @SubscribeEvent
+    static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        READ.remove(event.getEntity().getUUID());
+        SENT.remove(event.getEntity().getUUID());
     }
 
     // --- riders ----------------------------------------------------------------------------------------
@@ -427,109 +263,68 @@ public final class Weakness {
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity t = event.getEntity();
-        // A creature that swings is, for a moment, open.
-        if (event.getSource().getEntity() instanceof LivingEntity swinger && !(swinger instanceof Player))
-            RECOVER.put(swinger.getUUID(), swinger.level().getGameTime() + RECOVER_TICKS);
-        // Conductor: shock finds a wet or heavily armoured read creature more easily.
+        behindVictim = null;
+        // A shock names nobody: it is the skill's when the last to hurt the body is standing by and has it.
         if (event.getSource().is(Hazards.SHOCK)) {
-            for (var e : READ.entrySet()) {
-                Long until = e.getValue().get(t.getUUID());
-                var who = t.level().getServer() == null ? null : t.level().getServer().getPlayerList().getPlayer(e.getKey());
-                if (until != null && until > t.level().getGameTime() && who != null && Skills.unlocked(who, SkillKey.CONDUCTOR)
-                        && (t.isInWaterOrRain() || t.getArmorValue() >= HEAVY_ARMOUR)) {
-                    event.setAmount(event.getAmount() * (1 + CONDUCT + (Skills.unlocked(who, SkillKey.RIGHT_TOOL) && t.isInWaterOrRain() ? RIGHT_TOOL : 0f)));
-                    break;
-                }
-            }
+            if (wet(t) && t.getLastHurtByMob() instanceof ServerPlayer who && who != t
+                    && who.distanceToSqr(t) <= STEAM_REACH * STEAM_REACH && Skills.unlocked(who, SkillKey.SHOCK_AND_STEAM))
+                event.setAmount(event.getAmount() * (1f + SHOCK));
             return;
         }
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p))
+        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || p == t
+                || event.getSource().getDirectEntity() != p && !(event.getSource().getDirectEntity() instanceof Projectile))
             return;
-        float mult = 1f;
-        float raw = rawGap(p, t);
-        if (raw < 0f)
-            io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/wrong_tool");
-        boolean read = reading(p, t);
-        long now = p.level().getGameTime();
-        if (read) {
-            if (Skills.unlocked(p, SkillKey.HARDNESS_GAP)) {
-                mult += gap(p, t);
-                if (gap(p, t) > 0f)
-                    io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/right_tool");
-            }
-            float[] share = new float[1];
-            List<String> words = openings(p, t, share);
-            if (Skills.unlocked(p, SkillKey.OPENING))
-                mult += share[0];
-            Object[] spot = SPOT.get(p.getUUID());
-            if (spot != null && spot[0].equals(t.getUUID()) && (Long) spot[2] > now && Skills.unlocked(p, SkillKey.SOFT_SPOT)) {
-                mult += (Float) spot[1];
-                SPOT.remove(p.getUUID());
-                // Thread the gap: a precise weapon's soft spot blow also staggers, longer the more precise it is.
-                float precision = io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.meleeOf(p).precision();
-                if (Skills.unlocked(p, SkillKey.THREAD_THE_GAP) && precision >= Tipping.MIN_PRECISION)
-                    CombatTicker.stagger(t, Math.round(THREAD_TICKS * precision), ParryTuning.STAGGER_SLOW);
-                io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/soft_spot");
-            }
-            Long armed = ARMED.get(p.getUUID());
-            if (armed != null && armed > now && Skills.unlocked(p, SkillKey.EXPLOIT)) {
-                mult += EXPLOIT + (Skills.unlocked(p, SkillKey.OPENING) ? share[0] : 0f);
-                ARMED.remove(p.getUUID());
-                io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/exploit");
-                READ.getOrDefault(p.getUUID(), Map.of()).remove(t.getUUID());
-                p.serverLevel().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 18, 0.3, 0.4, 0.3, 0.5);
-            }
-            if (Skills.unlocked(p, SkillKey.RIGHT_TOOL)) {
-                DamageClass.Kind kind = DamageClass.of(event.getSource(), p);
-                if (kind != null && weaknesses(t).contains(kind)) {
-                    mult += RIGHT_TOOL;
-                    io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/right_tool");
-                    p.serverLevel().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 6, 0.25, 0.3, 0.25, 0.3);
-                }
-            }
-            if (Skills.unlocked(p, SkillKey.EDGE) && edge(t, p)) {
-                mult += EDGE;
-                Vec3 away = t.position().subtract(p.position()).multiply(1, 0, 1);
-                if (away.lengthSqr() > 1.0E-4) {
-                    t.setDeltaMovement(t.getDeltaMovement().add(away.normalize().scale(EDGE_SHOVE)).add(0, 0.1, 0));
-                    t.hurtMarked = true;
-                }
-            }
-            if (Skills.unlocked(p, SkillKey.QUENCH) && t.isInWaterOrRain()) {
-                ItemStack held = p.getMainHandItem();
-                float temp = ItemHeat.felt(held, p.level()).value() - ThermalTuning.WARM_TU.value();
-                if (temp > 0f) {
-                    mult += QUENCH * Math.min(1f, temp / QUENCH_REF_TU);
-                    ItemHeat.drain(held, p.level(), QUENCH_COOL_TU);
-                    p.serverLevel().sendParticles(ParticleTypes.CLOUD, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 10, 0.3, 0.3, 0.3, 0.05);
-                    p.serverLevel().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.8f, 1.2f);
-                }
-            }
-            if (Skills.unlocked(p, SkillKey.PRESSURE_POINT) && (words.contains("staggered") || words.contains("just swung"))) {
-                float mass = BodyMass.of(t) + BodyMass.worn(t);
-                int ticks = ParryTuning.staggerTicks(new Work(event.getAmount() * mult * PRESSURE_JOULES_PER_DAMAGE), mass);
-                if (ticks > 0) {
-                    CombatTicker.stagger(t, ticks, ParryTuning.STAGGER_SLOW);
-                    Rearms.on(p, SkillTree.Rearm.STAGGER);
-                }
+        if (wrongTool(p, t))
+            EventTrigger.fire(p, "progress/combat/wrong_tool");
+        Armed armed = ARMED.get(p.getUUID());
+        boolean exploit = armed != null && armed.until() > p.level().getGameTime() && armed.target().equals(t.getUUID());
+        boolean opening = Skills.unlocked(p, SkillKey.OPENING);
+        float bonus = steam(p, t);
+        if (exploit || opening) {
+            int mask = setups(p, t);
+            float sum = share(mask), capped = Math.min(OPENING_CAP, sum), setup = exploit ? EXPLOIT + sum : capped;
+            bonus += setup;
+            float unseen = share(mask & (1 << Setup.FACING_AWAY.ordinal() | 1 << Setup.UNAWARE.ordinal()));
+            if (unseen > 0f) {
+                float part = exploit ? unseen : unseen * capped / sum;
+                behindVictim = t.getUUID();
+                behind = (1f + bonus) / (1f + bonus - part);
             }
         }
-        if (Skills.unlocked(p, SkillKey.CASE_FILE))
-            mult += Math.min(FILE_CAP, known(p, t) * FILE_PER_KILL);
-        if (mult > 1f) {
-            event.setAmount(event.getAmount() * mult);
-            if (read)
-                SkillEarning.award(p, SkillEarning.OBSERVATION, t.getStringUUID(), SkillTuning.GUN_HIT);
-        }
+        if (exploit)
+            spendAll(p, t);
+        if (bonus > 0f)
+            event.setAmount(event.getAmount() * (1f + bonus));
     }
 
-    @SubscribeEvent
-    static void onKill(LivingDeathEvent event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !Skills.unlocked(p, SkillKey.CASE_FILE))
-            return;
-        CompoundTag file = p.getPersistentData().getCompound("feedback_case_file");
-        String type = event.getEntity().getType().builtInRegistryHolder().key().location().toString();
-        file.putInt(type, file.getInt(type) + 1);
-        p.getPersistentData().put("feedback_case_file", file);
+    /** Shock and steam: a hot weapon or barrel on a wet body bursts into steam; the share it adds, by its heat, which it gives up. */
+    private static float steam(ServerPlayer p, LivingEntity t) {
+        ItemStack held = p.getMainHandItem();
+        if (held.isEmpty() || !wet(t) || !Skills.unlocked(p, SkillKey.SHOCK_AND_STEAM))
+            return 0f;
+        float over = ItemHeat.felt(held, p.level()).value() - ThermalTuning.WARM_TU.value();
+        if (over <= 0f)
+            return 0f;
+        ItemHeat.drain(held, p.level(), STEAM_COOL_TU);
+        p.serverLevel().sendParticles(ParticleTypes.CLOUD, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 10, 0.3, 0.3, 0.3, 0.05);
+        p.serverLevel().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.8f, 1.2f);
+        return STEAM * Math.min(1f, over / STEAM_REF_TU);
+    }
+
+    /** Exploit lands: every setup that can be used up is. */
+    private static void spendAll(ServerPlayer p, LivingEntity t) {
+        ARMED.remove(p.getUUID());
+        StateMoves.land(p, SkillKey.EXPLOIT, t); // the mark first: it pays the rebate
+        for (FightState s : FightState.values())
+            if (FightStates.has(t, s))
+                FightStates.spend(t, s);
+        t.clearFire();
+        t.removeEffect(MobEffects.BLINDNESS);
+        SOAKED.remove(t.getUUID());
+        Map<UUID, Long> mine = READ.get(p.getUUID());
+        if (mine != null)
+            mine.remove(t.getUUID());
+        EventTrigger.fire(p, "progress/combat/exploit");
+        p.serverLevel().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 18, 0.3, 0.4, 0.3, 0.5);
     }
 }

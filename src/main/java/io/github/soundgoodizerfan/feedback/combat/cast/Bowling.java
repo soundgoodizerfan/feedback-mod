@@ -8,9 +8,7 @@ import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,7 +34,7 @@ public final class Bowling {
     private record Ball(UUID body, long until, Set<Integer> hit) {
     }
 
-    private static final Map<UUID, Ball> BALLS = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Ball> BALLS = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** Throw upgrade: a thrown body strikes what it meets, staggering each by its mass; it takes the knocks too. */
     public static void launch(ServerPlayer p, LivingEntity body) {
@@ -46,7 +44,7 @@ public final class Bowling {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !BALLS.containsKey(p.getUUID()))
+        if (!(event.getEntity() instanceof ServerPlayer p) || BALLS.get(p.getUUID()) == null)
             return;
         Ball b = BALLS.get(p.getUUID());
         ServerLevel lv = p.serverLevel();
@@ -62,7 +60,8 @@ public final class Bowling {
             e.invulnerableTime = 0;
             e.hurt(p.damageSources().playerAttack(p), 4f);
             body.hurt(p.damageSources().playerAttack(p), 2f);
-            stagger(p, e, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.5f));
+            if (stagger(p, e, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.5f)))
+                StateMoves.land(p, "bowling", e);
             Vec3 c = e.getBoundingBox().getCenter();
             lv.sendParticles(ParticleTypes.CRIT, c.x, c.y, c.z, 14, 0.3, 0.3, 0.3, 0.4);
             CastFx.sound(lv, c, SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1f, 0.7f);

@@ -288,7 +288,7 @@ Holding the **Blades** cast key swings a pair of blades out from the forearms. S
 
 With the blades out and an empty main hand:
 
-- Each blow hits harder, more with a longer blade and a harder edge (a steel edge beats copper). The blows count as slash, and fist skills still apply.
+- Each blow hits harder, more with a longer blade and a harder edge (a steel edge beats copper). The blows count as slash.
 - Reach grows with the blade's length, and a long blade swings slower than a short one.
 - They cut what a sword cuts (cobweb, leaves, bamboo and the like) at sword speed, and cobwebs drop string.
 

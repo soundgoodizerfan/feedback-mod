@@ -25,7 +25,6 @@ import io.github.soundgoodizerfan.feedback.net.DeformationSyncPayload;
 import io.github.soundgoodizerfan.feedback.net.MaterialSyncPayload;
 import io.github.soundgoodizerfan.feedback.net.RemovalSyncPayload;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
-import io.github.soundgoodizerfan.feedback.process.CastingTable;
 import io.github.soundgoodizerfan.feedback.process.DeformationTable;
 import io.github.soundgoodizerfan.feedback.process.FormTable;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -603,21 +602,18 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Release.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Release.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Release::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Equip.TYPE,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Equip.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Equip::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.skill.SkillBuyPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.skill.SkillBuyPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.skill.SkillBuyPayload::handle)
-                .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkInput.TYPE,
-                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkInput.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkInput::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkState.TYPE,
-                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkState.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkState::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Turn.TYPE,
-                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Turn.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Turn::handle);
+                .playToClient(io.github.soundgoodizerfan.feedback.net.ComboPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.ComboPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.ComboPayload::handle);
     }
 
     /**

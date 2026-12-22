@@ -2,12 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
-import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
-import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
-import io.github.soundgoodizerfan.feedback.combat.hit.FistTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -20,8 +16,11 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.later;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
-/** Uppercut: a short crouch, then a fist driven up through the chin that throws a body high into the air. */
+/** Uppercut: a short crouch, then a rising blow with whatever is held that throws a body high into the air. */
 final class Uppercut {
+
+    /** Blocks a tick a body is launched up: about seven blocks of height. */
+    private static final double LAUNCH = 1.25;
 
     /** Ticks of the whole clip and of the windup before the fist lands; Better Combat's uppercut is drawn on the off-hand slot for a fist. */
     private static final float CLIP = 16f;
@@ -30,12 +29,9 @@ final class Uppercut {
     private Uppercut() {
     }
 
-    /** Uppercut: after a quick windup, one punch for seven damage that launches a body about seven blocks up. A miss leaves you staggered for a moment. */
+    /** Uppercut: after a quick windup, one blow (seven for a bare fist, a weapon its own damage) that launches a body about seven blocks up. A miss leaves you staggered for a moment. */
     static boolean act(ServerPlayer p) {
-        if (!Stances.mainHand(p).isEmpty())
-            return false;
         CastFx.clip(p, "one_handed_uppercut_right", CastFx.OFF, CLIP, WINDUP);
-        boolean crouched = p.isShiftKeyDown();
         later(p, WINDUP, () -> {
             if (!p.isAlive())
                 return;
@@ -49,14 +45,11 @@ final class Uppercut {
                 return;
             }
             t.invulnerableTime = 0;
-            float dmg = 7f + CombatGear.of(p).fist();
+            float dmg = Casts.blow(p);
             t.hurt(p.damageSources().playerAttack(p), dmg);
-            t.setDeltaMovement(t.getDeltaMovement().x, FistTuning.LAUNCH, t.getDeltaMovement().z);
+            t.setDeltaMovement(t.getDeltaMovement().x, LAUNCH, t.getDeltaMovement().z);
             t.hurtMarked = true;
-            if (crouched && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.RISING_UPPERCUT)) {
-                p.setDeltaMovement(p.getDeltaMovement().x, FistTuning.LAUNCH, p.getDeltaMovement().z);
-                p.hurtMarked = true;
-            }
+            StateMoves.land(p, "uppercut", t);
             stagger(p, t, new Work(dmg * ParryTuning.WORK_PER_DAMAGE));
             Vec3 c = t.getBoundingBox().getCenter();
             CastFx.streak(lv, c.add(0, -0.6, 0), c.add(0, 2.2, 0), 0xFFFFFF, 0.05f, 6);

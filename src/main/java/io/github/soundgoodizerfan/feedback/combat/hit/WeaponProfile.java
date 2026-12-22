@@ -36,19 +36,6 @@ public record WeaponProfile(float burst, float tempo, float precision, float ste
     /** No weapon: every axis zero. */
     public static final WeaponProfile NONE = new WeaponProfile(0, 0, 0, 0);
 
-    /** As {@link #of(LivingEntity)} for a blow struck by hand or weapon: a gun or bow in the hand reads as {@link #NONE}. */
-    public static WeaponProfile meleeOf(LivingEntity who) {
-        ItemStack hand = who instanceof Player p ? Stances.mainHand(p) : who.getMainHandItem();
-        if (hand.isEmpty())
-            return bare(CombatGear.platedGlove(who));
-        if (hand.getItem() instanceof GunItem)
-            return NONE;
-        var design = ModularStacks.build(hand);
-        String family = design == null ? null : combat(design, GearData.known());
-        boolean strikes = family != null && (family.equals("blade") || family.equals("hammer") || family.equals("dig"));
-        return strikes ? of(hand) : NONE;
-    }
-
     /**
      * The family a swing of {@code d} is judged as: the front live head's ({@code blade}, {@code hammer}, {@code dig}) on a hafted tool, else
      * the behaviour ({@code staff}, {@code shield}, {@code bow}...); null when the type is unknown.

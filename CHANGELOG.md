@@ -2,9 +2,25 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-22
+
+- The skill trees are rebuilt. Six trees replace the old seven, in two halves: Tank, Dodge and Parry keep you alive; Heavy, Pressure and Finisher kill the other one. In each half one tree can be learned all the way, a second gives its first three skills, and the third stays closed. A respec undoes everything. **Skills and points from the old trees are gone** (see Skills).
+- One pool of skill points for all trees, earned only by fighting: landed blows and shots, parries, dodges, disorder left on enemies and holding your ground against a pull.
+- Combo: Pressure counts your hits, twice for a different kind of hit from the last, and shows them as pips under the crosshair. A long combo swings faster, interrupts, and can be spent on Frenzy. The states on bodies are now called fight states.
+- New skills include Unmoved, Slip through, Planted, Point blank, Quick switch, No breathing room and Shock and steam. Vanish, Throw, Slam, Flurry, Crack vial, Opening and Exploit work differently (see Skills).
+- Free to everyone: Field dressing, Shove on vehicles, Staff guard with a staff, and hitting with a gun, which is a stab with a bayonet fitted.
+- Arrows and thrown weapons can strike a flipped coin.
+- A kick costs its 10 stamina, not 25.
+
+## 2026-12-21
+
+- The skill screen (K) is a tree that grows up from its root and fits the window. Casts are squares and everything else circles, matching the slots along the bottom. Every combat move shows the states it needs and leaves; point at one to see what it feeds, what feeds it and what it does. Fill slots by click, cast key or dragging. The Equip tab is gone, and casts from worn gear have their own panel (see Skills).
+
 ## 2026-12-20
 
 - Smeltery Controller and Casting Basin screens are drawn in fireclay brick, with embers rising as the smeltery heats. The Crucible, Smeltery and Arc Hearth screens run charge slots, Heat gauge, Melt tank and a status column (*Melting*, *Waiting for heat*, *Holding melt*). The Faucet's stream runs thinner with a splash where it lands, and the Smeltery Drain has bronze-lipped outlets (see Smeltery, Crucible, Casting and Alloys).
+- Fight states: moves and the world leave staggered, pinned, airborne, marked, unaware, braced, hot and disordered on bodies, shown as lettered pips above heads and under your stamina bar. Skills need, leave or use them up (see Skills, Fight states).
+- Work skills are gone from the combat trees: the hand crank, soldering, forging tempo, Engineering Table salvage, demolition charges, instruments and gun steadiness work the same for everyone.
 - Molds are named for their shape (*Ingot Mold (clay)*), whatever material was pressed into them; a metal mold is named and tinted by its own metal (see Casting and Alloys).
 - Casting is drawn in the world: the Casting Table is a bench on legs showing its mold, melt and cast piece; the Casting Basin shows up to four molds or an open pool; the Smeltery draws every melt layer and shows them through glass; the Smeltery Faucet pours a visible stream (see Casting Table, Casting and Alloys, Smeltery).
 - Basin screen shows molten, setting or set with a cooling bar; melt amounts read as blocks, ingots and nuggets in the Crucible, Smeltery and Jade; carrying an item over a charge slot says whether it will melt (see Casting and Alloys, Crucible, Smeltery).

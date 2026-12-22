@@ -26,6 +26,10 @@ public final class FCombat {
             ATTACHMENTS.register("tethers", () -> AttachmentType.builder(() -> io.github.soundgoodizerfan.feedback.combat.tether.Tethers.NONE)
                     .sync(io.github.soundgoodizerfan.feedback.combat.tether.Tethers.STREAM_CODEC).build());
 
+    /** Combo states shown above a head, a bitmask of {@code FightState.bit()}; synced to every tracker, written only when it changes, transient. */
+    public static final Supplier<AttachmentType<Integer>> FIGHT_STATES = ATTACHMENTS.register("fight_states",
+            () -> AttachmentType.builder(() -> 0).sync(net.minecraft.network.codec.ByteBufCodecs.VAR_INT).build());
+
     /** Whether a held staff guard is up; synced to every watcher for the spin, transient. */
     public static final Supplier<AttachmentType<Boolean>> STAFF_GUARD = ATTACHMENTS.register("staff_guard",
             () -> AttachmentType.builder(() -> false).sync(net.minecraft.network.codec.ByteBufCodecs.BOOL).build());

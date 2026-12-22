@@ -22,13 +22,13 @@ final class RadialFx {
     /** Draws the overlay of {@code pool} in wedge {@code slot}; {@code t} is seconds, {@code e} the strength 0..1. */
     static void draw(GuiGraphics g, String pool, int slot, float t, float e, int rgb) {
         switch (pool) {
-            case "anchor" -> anchor(g, slot, t, e, rgb);
-            case "brute" -> brute(g, slot, t, e, rgb);
-            case "chaos" -> chaos(g, slot, t, e, rgb);
-            case "observation" -> observation(g, slot, t, e, rgb);
-            case "onslaught" -> onslaught(g, slot, t, e, rgb);
-            case "proficiency" -> proficiency(g, slot, t, e, rgb);
-            case "veil" -> veil(g, slot, t, e, rgb);
+            case "tank" -> anchor(g, slot, t, e, rgb);
+            case "heavy" -> brute(g, slot, t, e, rgb);
+            case "finisher" -> chaos(g, slot, t, e, rgb);
+            case "parry" -> observation(g, slot, t, e, rgb);
+            case "pressure" -> onslaught(g, slot, t, e, rgb);
+            case "basics" -> proficiency(g, slot, t, e, rgb);
+            case "dodge" -> veil(g, slot, t, e, rgb);
             default -> {
             }
         }

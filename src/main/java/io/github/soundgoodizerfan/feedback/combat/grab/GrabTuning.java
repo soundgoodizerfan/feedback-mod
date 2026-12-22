@@ -33,6 +33,9 @@ public final class GrabTuning {
     public static final double THROW_SPEED = 1.0, THROW_MIN = 0.25, THROW_MAX = 1.8, THROW_UP = 0.3;
     public static final int THROW_RECOVERY = 14;
 
+    /** Blocks a Throw reaches to take hold of a staggered or airborne body. */
+    public static final double THROW_REACH = 3.5;
+
     private GrabTuning() {
     }
 }

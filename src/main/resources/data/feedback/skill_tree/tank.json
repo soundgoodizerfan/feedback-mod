@@ -1,0 +1,15 @@
+{
+  "tree": "tank",
+  "half": "defence",
+  "order": 1,
+  "nodes": [
+    {"id": "grab", "cost": 20, "requires": [], "effect": {"unlock": "grab"}, "leaves": ["pinned"]},
+    {"id": "brace", "cost": 35, "requires": ["grab"], "effect": {"unlock": "brace"}},
+    {"id": "cauterize", "cost": 50, "requires": ["grab"], "effect": {"unlock": "cauterize"}},
+    {"id": "human_shield", "cost": 70, "requires": ["grab"], "effect": {"unlock": "human_shield"}},
+    {"id": "grit_teeth", "cost": 80, "requires": ["brace"], "effect": {"unlock": "grit_teeth"}},
+    {"id": "break_free", "cost": 90, "requires": ["brace"], "effect": {"unlock": "break_free"}},
+    {"id": "shield_wall", "cost": 100, "requires": ["grit_teeth"], "effect": {"unlock": "shield_wall"}, "leaves": ["staggered"]},
+    {"id": "unmoved", "cost": 120, "requires": ["shield_wall"], "effect": {"unlock": "unmoved"}, "leaves": ["staggered"]}
+  ]
+}

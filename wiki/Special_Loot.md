@@ -96,7 +96,7 @@ The spear also takes what it touches:
 
 - A **dropped item** is fetched to your feet.
 - A **projectile in flight** is held where it hangs, then drawn to you and sent along your look at **1.5 times** its speed, like a parry.
-- A **coin** of yours in the spear's path is knocked back up (see Coin flip under [Skills](Skills.md#observation)).
+- A **coin** of yours in the spear's path is knocked back up (see Coin flip under [Skills](Skills.md#finisher)).
 
 ### The line
 

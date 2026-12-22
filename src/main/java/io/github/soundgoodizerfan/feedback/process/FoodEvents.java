@@ -265,27 +265,6 @@ public final class FoodEvents {
                     }
                     break;
                 }
-        FoodState state = event.getItem().get(FDataComponents.FOOD_STATE.get());
-        if (state != null && state.cook() > 0f)
-            io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.ate(player,
-                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(event.getItem().getItem()).toString(),
-                    Math.min(1f, state.cook()) * (1f - state.charred()) * (1f - state.rot()));
-        float share = io.github.soundgoodizerfan.feedback.combat.skill.Skills.foodHazardShare(player);
-        for (var possible : food.effects()) {
-            MobEffectInstance made = possible.effect();
-            var live = player.getEffect(made.getEffect());
-            if (live == null || !isHazard(made) || live.getDuration() != made.getDuration())
-                continue;
-            if (share < 1f) {
-                player.removeEffect(made.getEffect());
-                player.addEffect(new MobEffectInstance(made.getEffect(), Math.max(1, Math.round(made.getDuration() * share)), made.getAmplifier()));
-            }
-            io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.hazardHandled(player, "food", 1f - share);
-        }
-    }
-
-    private static boolean isHazard(MobEffectInstance e) {
-        return e.getEffect().equals(MobEffects.POISON) || e.getEffect().equals(MobEffects.HUNGER) || e.getEffect().equals(MobEffects.CONFUSION);
     }
 
     private static void bite(ServerPlayer player, ItemStack stack) {
@@ -313,8 +292,7 @@ public final class FoodEvents {
                 hazard = "live";
             else if (hazard.equals("fine") && effect.getEffect().equals(MobEffects.CONFUSION))
                 hazard = "burnt";
-            // The class above is read from the food as it is; hardiness only softens what lands.
-            float share = ProcessTuning.BITE_SHARE * io.github.soundgoodizerfan.feedback.combat.skill.Skills.foodHazardShare(player);
+            float share = ProcessTuning.BITE_SHARE;
             if (level.random.nextFloat() < possible.probability() * share)
                 player.addEffect(new MobEffectInstance(effect.getEffect(), Math.max(1, Math.round(effect.getDuration() * share)), effect.getAmplifier()));
         }

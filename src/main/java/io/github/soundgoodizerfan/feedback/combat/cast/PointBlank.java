@@ -2,65 +2,34 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
+import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
-
-import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
-import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
-import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
-import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
-import io.github.soundgoodizerfan.feedback.weapon.GunAmmo;
-import io.github.soundgoodizerfan.feedback.weapon.GunFu;
-import io.github.soundgoodizerfan.feedback.weapon.GunFuTuning;
-import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
-import io.github.soundgoodizerfan.feedback.weapon.GunShots;
-import net.minecraft.server.level.ServerLevel;
+
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
-import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.near;
-import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
+/** Point blank, always on once owned: a bullet, arrow or bolt landing close staggers by its own work over the target's mass. */
+public final class PointBlank {
 
-/** Point Blank: the muzzle against a body that cannot move away. */
-final class PointBlank {
+    /** STAND-IN: blocks from the shooter that count as close. */
+    private static final double RANGE = 4;
 
     private PointBlank() {
     }
 
-    /** Point blank: fire into a body you hold or one already staggered within reach; the whole of the round's impulse is stagger and, over ten work to the point, damage. */
-    static boolean act(ServerPlayer p) {
-        ItemStack gun = p.getMainHandItem();
-        if (!(gun.getItem() instanceof GunItem) || GunAmmo.count(gun) < 1)
-            return false;
-        LivingEntity t = Grabbing.held(p);
-        if (t == null) {
-            double best = 9;
-            for (LivingEntity e : near(p, p.position(), 3)) {
-                double d = e.distanceToSqr(p);
-                if (CombatState.of(e).phase() == CombatPhase.STAGGER && d < best) {
-                    best = d;
-                    t = e;
-                }
-            }
-        }
-        if (t == null)
-            return false;
-        Vec3 eye = p.getEyePosition(), c = t.getBoundingBox().getCenter(), d = c.subtract(eye);
-        float yaw = (float) (Mth.atan2(-d.x, d.z) * Mth.RAD_TO_DEG), pitch = (float) -(Mth.atan2(d.y, Math.hypot(d.x, d.z)) * Mth.RAD_TO_DEG);
-        ServerLevel lv = p.serverLevel();
-        if (!GunShots.trigger(lv, p, gun, yaw, pitch, System.currentTimeMillis(), false, InteractionHand.MAIN_HAND))
-            return false;
-        float work = GunFu.lastImpulse(p) * GunFuTuning.MUZZLE_JOULES_PER_IMPULSE;
-        t.invulnerableTime = 0;
-        t.hurt(p.damageSources().playerAttack(p), Math.min(20f, work / ParryTuning.WORK_PER_DAMAGE));
-        stagger(p, t, new Work(work));
-        CastFx.shards(lv, c, CastFx.CRIMSON, 1.2f, 6);
-        CastFx.pulse(lv, c, eye.subtract(c).normalize(), 0xFFFFFF, 0.9f, 6);
-        CastFx.sound(lv, c, FSounds.CAST_PUNCH.get(), 0.9f, 1.3f);
-        return true;
+    /** A shot of {@code p}'s carrying {@code work} has hurt {@code t}. */
+    public static void hit(ServerPlayer p, LivingEntity t, Work work) {
+        if (t == p || p.distanceTo(t) > RANGE || t.isDeadOrDying() || !Skills.unlocked(p, SkillKey.POINT_BLANK) || !Rearms.ready(p, SkillKey.POINT_BLANK)
+                || !Casts.stagger(p, t, work))
+            return;
+        Rearms.spend(p, SkillKey.POINT_BLANK);
+        StateMoves.land(p, SkillKey.POINT_BLANK, t);
+        Vec3 c = t.getBoundingBox().getCenter();
+        CastFx.pulse(p.serverLevel(), c, p.getLookAngle().scale(-1), 0xFFFFFF, 0.9f, 6);
+        CastFx.sound(p.serverLevel(), c, FSounds.CAST_PUNCH.get(), 0.9f, 1.3f);
     }
 }

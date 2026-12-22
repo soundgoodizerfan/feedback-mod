@@ -7,14 +7,8 @@ package io.github.soundgoodizerfan.feedback.weapon;
  */
 public final class GunFuTuning {
 
-    /** Brand: Tu the whip takes out of the barrel when it sears (the metal gives its heat to the skin). */
-    public static final float BRAND_COOL_TU = 40f;
-
-    /** Muzzle Stagger: ticks after a whip lands in which a point-blank shot at the same target counts, and how close (blocks) is point blank. */
-    public static final int MUZZLE_TICKS = 12;
     /** Factor Heavy Butt puts on a pistol-whip's knockback; [OPEN] a stand-in figure. */
     public static final float HEAVY_BUTT_KNOCK = 1.5f;
-    public static final double MUZZLE_RANGE = 3.0;
     /** STAND-IN: work of stagger-impact a kg m/s of the round's impulse carries (the kick's own impact over mass then reads it). */
     public static final float MUZZLE_JOULES_PER_IMPULSE = 40f;
 
@@ -24,18 +18,8 @@ public final class GunFuTuning {
     /** Share of the bayonet's damage a level of edge adds (a level of its mirror takes). */
     public static final float BAYONET_EDGE_PER_LEVEL = 0.12f;
 
-    /** Roll with the kick: the shares of a shot's kick and spread a trained shooter keeps. STAND-INS. */
-    public static final float ROLL_KICK_KEEP = 0.65f, ROLL_SPREAD_KEEP = 0.85f;
-
     /** Braced Fire: the share of barrel heat bloom a braced shooter keeps. */
     public static final float BRACED_HEAT_KEEP = 0.4f;
-
-    /** Hot Clear: the share of the way from the room to cook-off at which the barrel is hot enough to clear. */
-    public static final float HOT_CLEAR_LINE = 0.6f;
-
-    /** Powder burn: blocks a close shot may be from, and fire ticks it leaves on the target (4 s). */
-    public static final double MARK_RANGE = 4.0;
-    public static final int POWDER_BURN_TICKS = 80;
 
     /** Searing Strike: Tu the held item gives up on a landed blow. */
     public static final float SEAR_COOL_TU = 60f;

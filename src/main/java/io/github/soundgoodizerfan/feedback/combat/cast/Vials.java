@@ -19,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -86,6 +87,18 @@ public final class Vials {
         ItemStack glass = new ItemStack(Items.GLASS_BOTTLE);
         net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(p, glass);
         return fluid;
+    }
+
+    /** Empties a water bottle from the pack (the off hand first), giving the glass back; false if there is none. */
+    static boolean water(ServerPlayer p) {
+        for (ItemStack s : com.google.common.collect.Iterables.concat(List.of(p.getOffhandItem()), p.getInventory().items))
+            if (s.getItem() instanceof net.minecraft.world.item.PotionItem && s.getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS,
+                    net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.WATER)) {
+                s.shrink(1);
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(Items.GLASS_BOTTLE));
+                return true;
+            }
+        return false;
     }
 
     /** {@code drawn} lands on one body: its status, and any act that happens where it stands (a blast, a fire, a place effect). */

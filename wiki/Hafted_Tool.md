@@ -39,7 +39,7 @@ Each part is drawn in its own material: head, haft, binding, guard and the rest 
 
 A hafted tool is named after its head, that head's size and shape, and the haft: a hatchet, a felling axe, a claymore, a javelin, a scythe. Two heads on one haft are named as a pair: a **mattock** is a pick with a hoe face, a **halberd** an axe with a blade. Every name and what gives it is on [Designations](Designations.md#swords-axes-and-other-hafted-tools). You can rename a tool on a blueprint.
 
-A hafted tool carries the [Suits line](Tools_and_Weapons.md#the-suits-line) of its front face, and its blows pay [skill](Skills.md) points by it.
+A hafted tool carries the [Suits line](Tools_and_Weapons.md#the-suits-line) of its front face,.
 
 ## Treatises
 

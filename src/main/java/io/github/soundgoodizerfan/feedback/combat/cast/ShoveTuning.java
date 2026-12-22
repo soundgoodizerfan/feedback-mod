@@ -9,8 +9,8 @@ final class ShoveTuning {
     static final double REACH = 3.0, STRETCH = 1.5;
     /** Lightest body that can be shoved or carried, Mu: a scrap is not a vehicle. */
     static final double MIN_MASS = 20;
-    /** Base carry ratio (body mass over yours): one body of your own weight. The Heavy lift and Deadlift nodes add to it. */
-    static final double CARRY_RATIO = 1.0;
+    /** Carry ratio (body mass over yours): up to two bodies of your own weight are carried, heavier is shoved. */
+    static final double CARRY_RATIO = 2.0;
     /** A carried body hangs this many blocks in front of the camera. */
     static final double HOLD_DISTANCE = 2.0;
     /** Carry: desired speed per block of error, m/s per block, capped at {@link #CARRY_MAX_SPEED}; past {@link #SNAG_ERROR} blocks off the hold the body is snagged and drops. */

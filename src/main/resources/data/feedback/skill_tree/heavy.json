@@ -1,0 +1,15 @@
+{
+  "tree": "heavy",
+  "half": "offence",
+  "order": 1,
+  "nodes": [
+    {"id": "uppercut", "cost": 20, "requires": [], "effect": {"unlock": "uppercut"}, "leaves": ["airborne"]},
+    {"id": "slam", "cost": 35, "requires": ["uppercut"], "effect": {"unlock": "slam"}, "leaves": ["staggered"]},
+    {"id": "planted", "cost": 50, "requires": ["uppercut"], "effect": {"unlock": "planted"}},
+    {"id": "throw", "cost": 70, "requires": ["slam"], "effect": {"unlock": "throw"}, "needs": ["pinned", "staggered", "airborne"], "leaves": ["airborne"]},
+    {"id": "bowling", "cost": 80, "requires": ["throw"], "effect": {"unlock": "bowling"}, "leaves": ["staggered"]},
+    {"id": "point_blank", "cost": 90, "requires": ["planted"], "effect": {"unlock": "point_blank"}, "leaves": ["staggered"]},
+    {"id": "ground_shock", "cost": 100, "requires": ["slam"], "effect": {"unlock": "ground_shock"}, "leaves": ["staggered"]},
+    {"id": "quake_leap", "cost": 120, "requires": ["ground_shock"], "effect": {"unlock": "quake_leap"}, "leaves": ["staggered"], "moves_you": true}
+  ]
+}

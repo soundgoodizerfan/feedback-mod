@@ -78,4 +78,4 @@ Sculk sensors, Data Sensors and wardens react to vibrations. Footsteps, blows, b
 Ways to be heard less or more:
 
 - **Hush** on a tool, weapon, armor piece or machine part silences the vibrations it makes. **Ring** does the opposite: a blow rings, so sculk and wandering hostile mobs notice it. Both are on the [Enchanting Table](Enchanting_Table.md#effects) page.
-- The [Veil skill tree](Skills.md#veil) holds the perks that quiet you: Hushed step (footsteps), Soft hands (breaking, placing, containers, buttons), Dull edge (soft, dull weapons clank less) and Hush the kill (a blow that kills an unaware creature makes no vibration). The Quiet hand limb shrinks how far your steps and hands are heard.
+- The [Quiet feet](Skills.md#dodge) skill halves how far your steps carry to sculk, and a quiet held weapon is noticed from nearer.

@@ -4,7 +4,7 @@ package io.github.soundgoodizerfan.feedback.modular.trait;
 
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
-import io.github.soundgoodizerfan.feedback.combat.skill.Backstabs;
+import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 
 /**
  * Collar (spec 5.3, armour addon on a helmet or a chestplate): a ring about the neck takes a share of a critical hit's
- * extra damage and of a backstab's. A stiff collar (plate) takes {@code stiff_share}, a flexible one (chain, leather,
+ * extra damage and of a blow's from behind or unseen (Opening). A stiff collar (plate) takes {@code stiff_share}, a flexible one (chain, leather,
  * fibre) {@code flex_share}. Worn: counts once.
  */
 public final class Collar implements ModularTrait {
@@ -39,7 +39,7 @@ public final class Collar implements ModularTrait {
 
     @Override
     public void onWornHurt(LivingIncomingDamageEvent event, LivingEntity wearer, ItemStack piece, Params params) {
-        float mult = Backstabs.take(wearer);
+        float mult = Weakness.behind(wearer);
         if (mult <= 1f)
             return;
         float base = event.getAmount() / mult;

@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
+import io.github.soundgoodizerfan.feedback.combat.cast.WallRun;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * The wall kick (skill unlock {@code wall_kick}): a jump pressed in the air against a wall kicks the
- * fighter off it, up and back. The client sends the press ({@link WallKickPayload}); the server decides.
+ * fighter off it, up and back; against a wall beside them it runs them along it. The client sends the press ({@link WallKickPayload}); the server decides.
  * It needs momentum: the fighter was sprinting or rolling on the ground (or is mid-roll) within
  * {@link WallKickTuning#MOMENTUM_TICKS}, and a kick spends it, so a wall cannot be climbed by kicking
  * again and again without touching the ground to build speed anew. Direction assumes the fighter faces
@@ -36,9 +36,6 @@ public final class WallKicking {
     /** Game tick each player last had momentum (sprinting on the ground, or rolling). */
     private static final Map<UUID, Long> MOMENTUM = new HashMap<>();
 
-    /** Players who have spent their one Wall Rebound since last touching the ground. */
-    private static final java.util.Set<UUID> REBOUNDED = new java.util.HashSet<>();
-
     private WallKicking() {
     }
 
@@ -46,8 +43,6 @@ public final class WallKicking {
     public static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
-        if (p.onGround())
-            REBOUNDED.remove(p.getUUID());
         CombatPhase phase = CombatState.of(p).phase();
         if (p.isSprinting() && p.onGround() || phase == CombatPhase.ROLL || phase == CombatPhase.ROLL_RECOVERY)
             MOMENTUM.put(p.getUUID(), p.level().getGameTime());
@@ -62,22 +57,24 @@ public final class WallKicking {
         return !p.level().noCollision(p, p.getBoundingBox().move(ahead).inflate(0, -0.1, 0));
     }
 
+    /** The tap: a wall faced is kicked off, one beside you is run along ({@link WallRun}). Either spends the momentum and some hunger. */
     public static void kick(ServerPlayer player) {
         Long last = MOMENTUM.get(player.getUUID());
         if (last == null || player.level().getGameTime() - last > WallKickTuning.MOMENTUM_TICKS
-                || player.onGround() || !facingWall(player) || player.isSpectator() || player.isPassenger()
-                || !Skills.unlocked(player, SkillKey.WALL_KICK) || !Stamina.spend(player, WallKickTuning.STAMINA))
+                || player.onGround() || player.isSpectator() || player.isPassenger() || !Skills.unlocked(player, SkillKey.WALL_KICK))
             return;
-        // Wall Rebound: the kick keeps its momentum for one more kick off a second wall before the ground is touched.
-        if (Skills.unlocked(player, SkillKey.WALL_REBOUND) && REBOUNDED.add(player.getUUID()))
-            MOMENTUM.put(player.getUUID(), player.level().getGameTime());
-        else
-            MOMENTUM.remove(player.getUUID());
+        boolean faced = facingWall(player);
+        if (!faced && !WallRun.act(player))
+            return;
+        MOMENTUM.remove(player.getUUID());
+        player.causeFoodExhaustion(WallKickTuning.EXHAUSTION);
+        player.fallDistance = 0f;
+        if (!faced)
+            return;
         Vec3 back = player.getLookAngle().multiply(-1, 0, -1);
         back = back.lengthSqr() < 1e-6 ? Vec3.ZERO : back.normalize();
         player.setDeltaMovement(back.x * WallKickTuning.PUSH, WallKickTuning.UP, back.z * WallKickTuning.PUSH);
         player.hurtMarked = true;
-        player.fallDistance = 0f;
         CombatCues.everyone(player, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, 1.2f);
     }
 }

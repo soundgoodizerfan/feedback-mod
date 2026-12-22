@@ -1,0 +1,15 @@
+{
+  "tree": "dodge",
+  "half": "defence",
+  "order": 2,
+  "nodes": [
+    {"id": "shadow_step", "cost": 20, "requires": [], "effect": {"unlock": "shadow_step"}, "moves_you": true},
+    {"id": "pocket_sand", "cost": 35, "requires": ["shadow_step"], "effect": {"unlock": "pocket_sand"}, "leaves": ["disordered"]},
+    {"id": "slip_through", "cost": 50, "requires": ["shadow_step"], "effect": {"unlock": "slip_through"}, "leaves": ["unaware"]},
+    {"id": "wall_kick", "cost": 70, "requires": ["slip_through"], "effect": {"unlock": "wall_kick"}},
+    {"id": "running_start", "cost": 80, "requires": ["wall_kick"], "effect": {"unlock": "running_start"}},
+    {"id": "quiet_feet", "cost": 90, "requires": ["shadow_step"], "effect": {"unlock": "quiet_feet"}},
+    {"id": "smoke_step", "cost": 100, "requires": ["pocket_sand"], "effect": {"unlock": "smoke_step"}, "leaves": ["unaware"]},
+    {"id": "vanish", "cost": 120, "requires": ["quiet_feet"], "effect": {"unlock": "vanish"}}
+  ]
+}

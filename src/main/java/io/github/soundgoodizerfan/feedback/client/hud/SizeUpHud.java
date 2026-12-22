@@ -10,7 +10,6 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.math.Axis;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
@@ -39,7 +38,7 @@ import java.util.Map;
 /**
  * Size up's read, on screen: a lock-on bracket that snaps in around each creature you have read, a thin timer under it, and a
  * card beside it with its name, live health, armour and toughness pips and a chip for every opening it is giving away.
- * An exploit or soft spot armed on it pulses the bracket and marks the body band the soft spot will hit. The server sends
+ * An exploit armed on it pulses the bracket. The server sends
  * which creatures are read and their openings ({@link SizeUpPayload}); health and armour are read off the entity itself.
  * Creatures project through the camera matrices of the last level render, so a bracket follows its creature in the frame.
  */
@@ -145,21 +144,12 @@ public final class SizeUpHud {
             float out = (1 - snap) * 24f;
             if (left < 40 && !calm && (now / 150) % 2 == 0)
                 continue;
-            boolean armed = (s.entry.flags() & 1) != 0;
-            int spot = (s.entry.flags() >> 1) & 7;
+            boolean armed = s.entry.armed();
             int colour = armed ? SKIN.warn() : SKIN.accent();
             float pulse = armed && !calm ? 0.65f + 0.35f * Mth.sin(now / 90f) : 1f;
             int c = (Math.round(255 * Mth.clamp(snap, 0f, 1f) * pulse) << 24) | colour & 0xFFFFFF;
             int bx0 = Math.round(x0 - out - 3), by0 = Math.round(y0 - out - 3), bx1 = Math.round(x1 + out + 3), by1 = Math.round(y1 + out + 3);
             bracket(g, bx0, by0, bx1, by1, c);
-            // The soft spot's band across the body: head, chest, legs, feet by height.
-            if (spot > 0) {
-                float top = new float[] {0f, 0.2f, 0.5f, 0.75f}[spot - 1], bottom = new float[] {0.2f, 0.5f, 0.75f, 1f}[spot - 1];
-                int sy0 = Math.round(Mth.lerp(top, by0, by1)), sy1 = Math.round(Mth.lerp(bottom, by0, by1));
-                g.fill(bx0 + 2, sy0, bx1 - 2, sy1, (0x38 << 24) | colour & 0xFFFFFF);
-                g.fill(bx0 + 2, sy0, bx1 - 2, sy0 + 1, c);
-                g.fill(bx0 + 2, sy1 - 1, bx1 - 2, sy1, c);
-            }
             // The read's timer, a thin line under the bracket.
             int tw = Math.round((bx1 - bx0) * Mth.clamp(left / s.total, 0f, 1f));
             g.fill(bx0, by1 + 2, bx0 + tw, by1 + 3, c);
@@ -186,9 +176,9 @@ public final class SizeUpHud {
             x = Math.max(4, g.guiWidth() - CARD_W - 4);
         y = Mth.clamp(y, 4, g.guiHeight() - 60);
         List<Component> chips = new ArrayList<>();
-        for (int i = 0; i < Weakness.OPENING_WORDS.size(); i++)
-            if ((s.entry.mask() >> i & 1) != 0)
-                chips.add(Component.translatable("hud.feedback.size_up.open." + i));
+        for (Weakness.Setup w : Weakness.Setup.values())
+            if (w != Weakness.Setup.MARKED && w.in(s.entry.mask())) // the bracket is the mark
+                chips.add(Component.translatable("hud.feedback.size_up.open." + w.name().toLowerCase(java.util.Locale.ROOT)));
         // Chips flow left to right and wrap at the card's width, each as wide as its own text.
         int inner = CARD_W - 12;
         int[] cx = new int[chips.size()], cr = new int[chips.size()];
@@ -204,7 +194,7 @@ public final class SizeUpHud {
             px0 += w + 3;
         }
         int rows = chips.isEmpty() ? 1 : row + 1;
-        int h = 36 + rows * 12 + ((s.entry.flags() & 16) != 0 ? 10 : 0);
+        int h = 36 + rows * 12;
         GuiStyle.hudCard(g, x, y, x + CARD_W, y + h, alpha);
         int ink = (Math.round(255 * alpha) << 24) | SKIN.ink() & 0xFFFFFF, dim = (Math.round(255 * alpha) << 24) | SKIN.dim() & 0xFFFFFF;
         g.drawString(mc.font, mc.font.plainSubstrByWidth(t.getDisplayName().getString(), CARD_W - 12), x + 6, y + 5, ink, false);
@@ -232,7 +222,5 @@ public final class SizeUpHud {
             g.fill(chipX, ry - 1, chipX + w + 4, ry + 9, (Math.round(200 * alpha) << 24) | SKIN.accent() & 0xFFFFFF);
             g.drawString(mc.font, chips.get(i), chipX + 2, ry, (Math.round(255 * alpha) << 24) | 0x101010, false);
         }
-        if ((s.entry.flags() & 16) != 0)
-            g.drawString(mc.font, Component.translatable("hud.feedback.size_up.hits", s.entry.hits()), x + 6, y + h - 12, dim, false);
     }
 }

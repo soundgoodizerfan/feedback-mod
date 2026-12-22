@@ -4,25 +4,16 @@
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 
-import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Grit teeth (Proficiency): set the body and take it. Every blow lands lighter, by a share read off
+ * Grit teeth (Tank): set the body and take it. Every blow lands lighter, by a share read off
  * the armour worn ({@link BodyMass#worn}): bare skin shrugs off {@link #BASE}, full plate up to {@link #MAX}. The
  * price is stamina per blow ({@link #COST}). Always on once owned, not a cast.
  */
@@ -42,7 +33,7 @@ public final class GritTeeth {
 
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p && Skills.unlocked(p, SkillKey.GRIT_TEETH) && Stamina.spend(p, COST)) {
+        if (event.getEntity() instanceof ServerPlayer p && event.getSource().getEntity() != null && Skills.unlocked(p, SkillKey.GRIT_TEETH) && Stamina.spend(p, COST)) {
             event.setAmount(event.getAmount() * (1 - share(p)));
             Vec3 at = p.position().add(0, 1, 0);
             CastFx.shards(p.serverLevel(), at, CastFx.STEEL, 0.7f, 5);

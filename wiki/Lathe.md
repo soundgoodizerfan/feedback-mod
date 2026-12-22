@@ -44,7 +44,7 @@ It also turns [gun parts](Gun_Parts.md):
 - **Coil Springs**: wound from a wire (from the [Wire Drawer](Wire_Drawer.md)) of any metal. The metal sets the stiffness. [Clutches](Clutch.md), [Dampers](Damper.md), [Air Valves](Air_Valve.md), [Dispensers](Dropper_and_Dispenser.md), [Magazines](Magazine.md) and [suspension springs](Spring_Mount.md) take one.
 - **[Hoops](Hoop.md)**, from a metal pipe.
 - **Suppressors**, from a cylinder.
-- **Coins**, from a plate (the coin a [Coin flip](Skills.md) throws).
+- **Coins**, from a plate (the coin a [Coin flip](Skills.md#finisher) throws).
 - **Gun Barrels**: chucked in the lathe, a barrel's **outside** gets thinner, 0.2 mm per Wu, for as long as it turns. Thin the wall too far and it's swarf.
 
 The bit's **edge hardness** decides what it cuts: everything softer than the edge, as shown on its Blueprint Table card. Steel is 15, hardened steel 69, netherite 130 and tungsten carbide 157; a harder edge, or the [Grinding Wheel](Grinding_Wheel.md), reaches stock the edge cannot. The bit's material and shape also set the ceiling that the cut may drive it to.

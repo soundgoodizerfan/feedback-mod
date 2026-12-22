@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.roll;
 
-import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -17,7 +16,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
@@ -46,14 +44,14 @@ public final class Rolling {
             return;
         CombatGear.Figures gear = CombatGear.of(player);
         if (server) {
-            int iFrames = RollTuning.I_FRAMES + gear.iFrameTicks() + io.github.soundgoodizerfan.feedback.combat.skill.Skills.rollIFrames(player);
+            int iFrames = RollTuning.I_FRAMES + gear.iFrameTicks();
             CombatState.set(player, new CombatState(CombatPhase.ROLL, iFrames, Math.max(0, RollTuning.RECOVERY - gear.recoveryTicks()), iFrames));
             CombatGear.wear(player, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.ROLL_DISTANCE);
             if (player instanceof ServerPlayer sp)
                 CombatCues.everyone(sp, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, FeelTuning.ROLL_PITCH);
         }
         Vec3 dir = direction(player.getYRot(), forward, strafe);
-        double speed = RollTuning.SPEED * (1 + gear.rollDistance()) * io.github.soundgoodizerfan.feedback.combat.skill.Skills.rollSpeedScale(player);
+        double speed = RollTuning.SPEED * (1 + gear.rollDistance());
         player.setDeltaMovement(dir.x * speed, player.getDeltaMovement().y, dir.z * speed);
         if (server)
             player.hurtMarked = true;
@@ -76,8 +74,8 @@ public final class Rolling {
                 && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             event.setCanceled(true);
             io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.dodged(who, event.getSource());
-            io.github.soundgoodizerfan.feedback.weapon.GunFu.dodged(who, event.getSource());
-            io.github.soundgoodizerfan.feedback.combat.parry.LastStand.dodged(who, event.getSource(), event.getAmount());
+            if (who instanceof ServerPlayer p && event.getSource().getEntity() instanceof LivingEntity attacker)
+                io.github.soundgoodizerfan.feedback.combat.cast.Evade.rolledThrough(p, attacker);
         }
     }
 }

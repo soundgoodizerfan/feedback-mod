@@ -31,9 +31,9 @@ A staff [parries](Combat.md#parry) on the parry key, as a blade or hammer does. 
 
 ## Staff guard
 
-**Staff guard** is a held cast from the [Observation tree](Skills.md#observation), used with the staff in your main hand. Hold its cast key and the staff spins end over end in front of you, with a whoosh.
+**Staff guard** is a held cast from the [Everyone tab](Skills.md#everyone), free to all and used with the staff in your main hand. Hold its cast key and the staff spins end over end in front of you, with a whoosh.
 
-- Melee blows and projectiles from inside the staff's parry cone count as [parried](Combat.md#parry): the attacker is staggered, the staff wears, and parry rearms and [Riposte](Skills.md#anchor) follow. Turning a projectile back takes [Return fire](Skills.md#anchor).
+- Melee blows and projectiles from inside the staff's parry cone count as [parried](Combat.md#parry): the attacker is staggered, the staff wears, and parry rearms and [Riposte](Skills.md#parry) follow. Turning a projectile back takes [Return fire](Skills.md#parry).
 - A staff with a focus also turns spells. A solid spell projectile is sent back along your look; any other spell is stopped and the creature that cast it is staggered.
 - Bullets, fire and explosions get through.
 - It costs **5 stamina** to start, about **7 a second** while held, and for each blow it stops **4** plus **1.5** per point of damage. If you cannot pay for a blow, it gets through.

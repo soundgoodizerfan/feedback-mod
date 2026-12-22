@@ -86,6 +86,7 @@ public final class CastHud {
         for (int i = 0; i < CastState.SLOTS; i++)
             chip(g, mc, s, i, x, y0 + 6 + i * (CHIP_H + 2), BAR_W);
         stamina(g, x, y1 - 6 - BAR_H, BAR_W, BAR_H);
+        FightPips.hud(g, mc, x1, y1 + 3, true);
     }
 
     /** Three chips side by side and the stamina bar under them, centred above the hotbar's status rows. */
@@ -95,6 +96,7 @@ public final class CastHud {
         for (int i = 0; i < CastState.SLOTS; i++)
             chip(g, mc, s, i, x0 + i * (cw + gap), y0, cw);
         stamina(g, x0, y0 + CHIP_H + 2, total, 3);
+        FightPips.hud(g, mc, x0, y0 + CHIP_H + 7, false);
     }
 
     /** The chips in a row with a thin stamina line, no card, top right. */
@@ -104,6 +106,7 @@ public final class CastHud {
         for (int i = 0; i < CastState.SLOTS; i++)
             chip(g, mc, s, i, x0 + i * (cw + gap), y0, cw);
         stamina(g, x0, y0 + CHIP_H + 2, total, 2);
+        FightPips.hud(g, mc, x0 + total, y0 + CHIP_H + 6, true);
     }
 
     private static void stamina(GuiGraphics g, int x, int y, int w, int h) {

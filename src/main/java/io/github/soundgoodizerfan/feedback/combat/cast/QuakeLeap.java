@@ -11,9 +11,6 @@ import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,7 +30,7 @@ final class QuakeLeap {
     }
 
     /** In the air: the highest point it reached, for the fall that lands it. */
-    private static final java.util.Map<java.util.UUID, double[]> LEAPING = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<double[]> LEAPING = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** Vaults forward and up; the landing shakes everything near, by the mass that comes down and how far. */
     static boolean act(ServerPlayer p) {
@@ -44,6 +41,7 @@ final class QuakeLeap {
         p.setDeltaMovement(f.x, 1.05, f.z);
         p.hurtMarked = true;
         LEAPING.put(p.getUUID(), new double[]{p.getY(), p.level().getGameTime()});
+        io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(p, io.github.soundgoodizerfan.feedback.combat.state.FightState.AIRBORNE, io.github.soundgoodizerfan.feedback.combat.state.FightStates.DEFAULT_TICKS, p);
         ServerLevel lv = p.serverLevel();
         Vec3 at = p.position().add(0, 0.1, 0);
         CastFx.pulse(lv, at, Vec3.ZERO, CastFx.STEEL, 1.8f, 8);
@@ -79,7 +77,8 @@ final class QuakeLeap {
             away = away.lengthSqr() < 1e-6 ? Vec3.ZERO : away.normalize();
             e.push(away.x * 0.6, 0.35, away.z * 0.6);
             e.hurtMarked = true;
-            stagger(p, e, new Work(work));
+            if (stagger(p, e, new Work(work)))
+                StateMoves.land(p, "quake_leap", e);
         }
         Vec3 land = p.position().add(0, 0.1, 0);
         CastFx.smash(level, land, 750, fall > 5);

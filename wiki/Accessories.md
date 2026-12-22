@@ -531,7 +531,7 @@ A **metacarpal plate** (shaped from ingot or plate stock, laid over the back of 
 - **slows your swing** by its weight times how far out on the arm it sits: about 7.8% of attack speed per Mu at the hand, up to 40% (**Swing drag** on the tooltip);
 - puts what is written on the plate (its [attunements](Enchanting_Table.md), using the blade's effect unless the effect has its own plate row) and its material's blow perks on every barehanded hit.
 
-The plate comes in three shapes. The **knuckle plate** (a bar of four ingots) punches much harder but covers little of the hand, so it adds little armor. The **claw plate** (three prongs from six ingots, ground light) weighs little so it slows the swing least and adds almost no armor. Its blow lands a little softer than a plain plate's, but a barehanded hit opens a bleed (1 damage a second for 5 seconds, not stacking) that counts as your damage, kills included. The [Veil](Skills.md#veil) nodes Clawhold and Opening cut and the [Chaos](Skills.md#chaos) nodes Gouge and Tear straps build on claws. The **gauntlet plate** (ten cells of stock) is a set of large jointed plates over the back of the hand and the fingers. It gives the most armor and slows the swing most.
+The plate comes in three shapes. The **knuckle plate** (a bar of four ingots) punches much harder but covers little of the hand, so it adds little armor. The **claw plate** (three prongs from six ingots, ground light) weighs little so it slows the swing least and adds almost no armor. Its blow lands a little softer than a plain plate's, but a barehanded hit opens a bleed (1 damage a second for 5 seconds, not stacking) that counts as your damage, kills included. The **gauntlet plate** (ten cells of stock) is a set of large jointed plates over the back of the hand and the fingers. It gives the most armor and slows the swing most.
 
 A gauntlet applies all of the plate's attunements and perks to a hit; knuckles and claws apply half. The body and lining take no attunements.
 
@@ -547,4 +547,4 @@ Padding from a soft lining steadies a piece held in the hand while [filing](Hand
 
 ## Granting techniques
 
-Some gear **grants** techniques while worn, the same as buying the node in the [skill tree](Skills.md#skills-from-gear). The [relic bracers](Special_Loot.md#relic-bracers) do so, and so does the [deflector shell](#deflector-shell), which parries spells.
+Some gear **grants** techniques while worn, the same as learning the skill in the [skill tree](Skills.md#skills-from-gear). The [relic bracers](Special_Loot.md#relic-bracers) do so, and so does the [deflector shell](#deflector-shell), which parries spells.

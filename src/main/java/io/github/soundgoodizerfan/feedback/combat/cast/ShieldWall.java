@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -10,9 +9,6 @@ import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -33,7 +29,7 @@ final class ShieldWall {
     private record Wall(long until, java.util.Set<Integer> turned) {
     }
 
-    private static final java.util.Map<java.util.UUID, Wall> WALLS = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Wall> WALLS = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** Shield wall: for three seconds, anything that comes at you inside the cone in front is turned back and staggered, once each, by its mass and speed. Needs a shield-type item in hand. */
     static boolean act(ServerPlayer p) {
@@ -58,23 +54,17 @@ final class ShieldWall {
         // the wall itself: a ring of light standing upright in front, renewed while it lasts
         if (p.level().getGameTime() % 6 == 0 && w.until() - p.level().getGameTime() > 4)
             CastFx.pulse(p.serverLevel(), p.position().add(look.scale(1.5)).add(0, 1, 0), look, CastFx.ICE, 1.3f, 6);
-        // Phalanx: allies standing behind you within three blocks are covered by the wall too.
-        java.util.List<LivingEntity> covered = new java.util.ArrayList<>(java.util.List.of(p));
-        if (io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.PHALANX))
-            for (LivingEntity ally : near(p, p.position(), 3))
-                if (ally instanceof net.minecraft.world.entity.player.Player && p.isAlliedTo(ally)
-                        && ally.position().subtract(p.position()).multiply(1, 0, 1).dot(look) < 0)
-                    covered.add(ally);
-        for (LivingEntity guarded : covered)
-        for (LivingEntity e : near(p, guarded == p ? face : guarded.position().add(look.scale(1.2)).add(0, 1, 0), 2.2)) {
-            if (covered.contains(e) || e instanceof net.minecraft.world.entity.player.Player && p.isAlliedTo(e))
+        for (LivingEntity e : near(p, face, 2.2)) {
+            Vec3 to = e.position().subtract(p.position()).multiply(1, 0, 1);
+            if (to.lengthSqr() < 1e-6 || to.normalize().dot(look) < 0.4)
                 continue;
-            Vec3 to = e.position().subtract(guarded.position()).multiply(1, 0, 1);
-            if (to.lengthSqr() < 1e-6 || to.normalize().dot(look) < 0.4 || !w.turned().add(e.getId()))
+            Vec3 move = e.getKnownMovement().multiply(1, 0, 1); // a player's own delta is not kept on the server
+            if (move.dot(look) > -0.01 || !w.turned().add(e.getId()))
                 continue;
-            double speed = e.getDeltaMovement().multiply(1, 0, 1).length();
+            double speed = move.length();
             // STAND-IN: work from mass and a speed term; to be felt in play.
-            stagger(p, e, new Work((BodyMass.of(e) + BodyMass.worn(e)) * (5f + 40f * (float) speed)));
+            if (stagger(p, e, new Work((BodyMass.of(e) + BodyMass.worn(e)) * (5f + 40f * (float) speed))))
+                StateMoves.land(p, "shield_wall", e);
             e.push(look.x * 0.9, 0.2, look.z * 0.9);
             e.hurtMarked = true;
             Vec3 hit = e.getBoundingBox().getCenter();
