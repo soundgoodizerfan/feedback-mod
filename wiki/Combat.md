@@ -29,7 +29,7 @@ Each extra target takes the weapon's damage scaled by the swing's charge, as van
 
 Press **G** to open a short window in which a blow aimed at you is turned aside.
 
-**What can parry:** a blade, hammer or [staff](Staff.md#parrying) that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return fire](Skills.md#parry) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Accessories.md#glove) (melee blows only). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed. Spells (damage of the magic kind) are parried by the [deflector bracer shell](Accessories.md#deflector-shell) worn with nothing parrying in hand; a weapon parry turns only the solid spell projectiles that a mod marks parryable.
+**What can parry:** a blade, hammer or [staff](Staff.md#parrying) that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return Fire](Skills.md#parry) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Accessories.md#glove) (melee blows only). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed. Spells (damage of the magic kind) are parried by the [deflector bracer shell](Accessories.md#deflector-shell) worn with nothing parrying in hand; a weapon parry turns only the solid spell projectiles that a mod marks parryable.
 
 A [tapered blade](Tools_and_Weapons.md#blade-shapes) bends past a parry or a raised shield, and part of its blow lands.
 
@@ -42,7 +42,7 @@ A [tapered blade](Tools_and_Weapons.md#blade-shapes) bends past a parry or a rai
 
 Heavier and longer weapons have a wider window and a longer recovery. The window is extended by up to 2 ticks to cover latency. The window only covers a **frontal cone**: 35° either side of your look for a pointlike weapon, up to 90° for a head-heavy one.
 
-**When it lands**, the blow is canceled before any trait or perk sees it, and the attacker is **staggered**: held back and slowed to 40% for a time set by the impact of their blow against *their own mass*: 16 ticks for every Work of impact per Mu of their mass, kept between 0.2 and 2 seconds. A blow with no figure of its own counts 10 Work per point of damage. A heavy mob stumbles less than a light one. A staggered creeper has its fuse put out at once and cannot light another until the stagger ends. A parried arrow or other projectile is stopped, and with [Return fire](Skills.md#parry) it is turned back at 1.5× its speed.
+**When it lands**, the blow is canceled before any trait or perk sees it, and the attacker is **staggered**: held back and slowed to 40% for a time set by the impact of their blow against *their own mass*: 16 ticks for every Work of impact per Mu of their mass, kept between 0.2 and 2 seconds. A blow with no figure of its own counts 10 Work per point of damage. A heavy mob stumbles less than a light one. A staggered creeper has its fuse put out at once and cannot light another until the stagger ends. A parried arrow or other projectile is stopped, and with [Return Fire](Skills.md#parry) it is turned back at 1.5× its speed.
 
 A successful parry shows a ring in front of the parrier and a burst of shards, with a guard clang: steel and gold for a blow or projectile, pale blue for a turned spell. This covers weapons, shields, a [staff and its guard](Staff.md#parrying), a [fighting glove](Accessories.md#glove), the [deflector bracer shell](Accessories.md#deflector-shell) and . A projectile punched back by the [Feedbacker](Special_Loot.md#feedbacker) has the gauntlet's own effect and sound.
 
@@ -88,7 +88,7 @@ Press **Left Alt** to roll in the direction you are moving (forward if you aren'
 
 A [waist belt](Accessories.md#waist-belt) lengthens the roll and shortens recovery. Dodging a real blow earns [skill points](Skills.md#points).
 
-### Wall kick
+### Wall Kick
 
 A skill in the [Dodge tree](Skills.md#dodge). Sprint on the ground or roll, then jump; tap jump again in the air while facing a wall, within **1.2 seconds** of the sprint or roll, and you kick up and away from it. It costs some hunger and uses up the momentum, so you have to touch down and sprint again before the next, and it resets your fall. With the wall beside you instead, the same tap runs you along it for most of a second.
 
@@ -136,7 +136,7 @@ A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't p
 
 **A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times.
 
-Throw is a [Heavy](Skills.md#heavy) cast that hurls a body in reach that is held, staggered or airborne, along your look, farther the lighter it is against you, and leaves it airborne. It leaves you recovering for 14 ticks. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human shield* is a [Tank](Skills.md#tank) skill that needs a hold.
+Throw is a [Heavy](Skills.md#heavy) cast that hurls a body in reach that is held, staggered or airborne, along your look, farther the lighter it is against you, and leaves it airborne. It leaves you recovering for 14 ticks. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human Shield* is a [Tank](Skills.md#tank) skill that needs a hold.
 
 ## Stance wheel
 

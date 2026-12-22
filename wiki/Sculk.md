@@ -78,4 +78,4 @@ Sculk sensors, Data Sensors and wardens react to vibrations. Footsteps, blows, b
 Ways to be heard less or more:
 
 - **Hush** on a tool, weapon, armor piece or machine part silences the vibrations it makes. **Ring** does the opposite: a blow rings, so sculk and wandering hostile mobs notice it. Both are on the [Enchanting Table](Enchanting_Table.md#effects) page.
-- The [Quiet feet](Skills.md#dodge) attribute node halves how far your steps carry to sculk, and a quiet held weapon is noticed from nearer.
+- The [Quiet Feet](Skills.md#dodge) attribute node halves how far your steps carry to sculk, and a quiet held weapon is noticed from nearer.

@@ -86,7 +86,7 @@ World sources:
 - A fall of two blocks or more, such as a knock off a ledge, makes a body airborne.
 - Fire, lava, magma blocks and other fire damage make it hot.
 - A solid block at your back braces you.
-- A read from [Size up](#finisher) marks a creature.
+- A read from [Size Up](#finisher) marks a creature.
 - A mob with no target is unaware.
 
 **State pips.** Each state shows as a small colored square with one letter: S staggered, P pinned, A airborne, M marked, U unaware, B braced, H hot, D disordered. Bodies within 16 blocks carry a row of pips above their heads for their states. Your own states show under the stamina bar.
@@ -99,90 +99,90 @@ Free from the start. Each takes a cast slot like any other cast.
 
 | Skill | Needs | What it does |
 | --- | --- | --- |
-| Field dressing | | Held cast: stand still and hold the key to bind your wounds. Health returns while stamina drains 25 a second (100 stamina buys about four hearts). Moving, damage, full health or an empty bar ends it. |
+| Field Dressing | | Held cast: stand still and hold the key to bind your wounds. Health returns while stamina drains 25 a second (100 stamina buys about four hearts). Moving, damage, full health or an empty bar ends it. |
 | Shove | | Held cast: hands on a vehicle body. One up to twice your weight and armor is held up like a prop; a heavier one is shoved or dragged by your mass times speed, and pushes back equally. Tires and brakes resist. Costs stamina for work done. See [Vehicles](Vehicles.md#shove-and-carry). |
-| Staff guard | A [staff](Staff.md#parrying) | Held cast: spin the staff before you. Blows, arrows and thrown things from the front count as parried, and a staff with a focus turns spells too. Bullets get through. Costs stamina while held and more for each blow it stops. You walk slowly and cannot strike while it spins. |
+| Staff Guard | A [staff](Staff.md#parrying) | Held cast: spin the staff before you. Blows, arrows and thrown things from the front count as parried, and a staff with a focus turns spells too. Bullets get through. Costs stamina while held and more for each blow it stops. You walk slowly and cannot strike while it spins. |
 
 Hitting with a gun, off hand included, and stabbing with a fitted bayonet need no skill.
 
 ### Tank
 
-Tank covers holding, bracing and absorbing blows. Sorted by price. Grab, Brace and Human shield are the first three skills.
+Tank covers holding, bracing and absorbing blows. Sorted by price. Grab, Brace and Human Shield are the first three skills.
 
 | Skill | Cost | Needs | What it does |
 | --- | --- | --- | --- |
 | Grab | 20 | | Cast, bare-handed: take hold of what is in front. The body is pinned while you hold it. A worn glove gives a longer hold and lifts heavier targets. Leaves pinned. |
-| Brace | 30 | Set feet | While crouched you are braced: knockback cannot move you, and each blow is held by your mass (armor counts) against the attacker's. The held share goes into the attacker as stagger and wears your weapon. |
-| Human shield | 40 | Grab | A body you hold takes every blow aimed at you, for as long as you hold it. If it dies, so does the cover. |
-| Grit teeth | 50 | Brace | Every blow an attacker lands on you is lighter by a share read off worn armor (15% bare, up to 55% in full plate), for 10 stamina a blow. With less in the bar it lands whole. Falls and fire are not blows. |
-| Break free | 50 | Brace | Crouching into a Brace snaps any rope or grab someone else has on you and staggers the holder by their mass. Your own grapple is left alone. |
-| Cauterize | 60 | Human shield | Cast: press a hot piece from either hand to the wound. A burning-hot piece heals three hearts, a searing one six; you take that band's burn and catch fire. The piece cools 200 Tu. Costs 15 stamina. |
-| Barge | 70 | Pack mule | Cast: lower a shoulder and charge up to seven blocks. The first body you meet is staggered by your mass (armor counts) and sent flying, faster the more you outweigh it. Holding someone, you ram with them: both masses count, and the charge goes through everyone in the way, hurting them and the one you hold. Leaves staggered and airborne. Costs 25 stamina. |
-| Shield wall | 80 | Grit teeth | Cast, with a shield or blocking item: for three seconds, anything moving at you inside the front cone is turned back and staggered once, by its mass and speed. Leaves staggered. Costs 25 stamina. |
+| Brace | 30 | Set Feet | While crouched you are braced: knockback cannot move you, and each blow is held by your mass (armor counts) against the attacker's. The held share goes into the attacker as stagger and wears your weapon. |
+| Human Shield | 40 | Grab | A body you hold takes every blow aimed at you, for as long as you hold it. If it dies, so does the cover. |
+| Grit Teeth | 50 | Brace | Every blow an attacker lands on you is lighter by a share read off worn armor (15% bare, up to 55% in full plate), for 10 stamina a blow. With less in the bar it lands whole. Falls and fire are not blows. |
+| Break Free | 50 | Brace | Crouching into a Brace snaps any rope or grab someone else has on you and staggers the holder by their mass. Your own grapple is left alone. |
+| Cauterize | 60 | Human Shield | Cast: press a hot piece from either hand to the wound. A burning-hot piece heals three hearts, a searing one six; you take that band's burn and catch fire. The piece cools 200 Tu. Costs 15 stamina. |
+| Barge | 70 | Pack Mule | Cast: lower a shoulder and charge up to seven blocks. The first body you meet is staggered by your mass (armor counts) and sent flying, faster the more you outweigh it. Holding someone, you ram with them: both masses count, and the charge goes through everyone in the way, hurting them and the one you hold. Leaves staggered and airborne. Costs 25 stamina. |
+| Shield Wall | 80 | Grit Teeth | Cast, with a shield or blocking item: for three seconds, anything moving at you inside the front cone is turned back and staggered once, by its mass and speed. Leaves staggered. Costs 25 stamina. |
 | Hook | 80 | Barge | Cast, with a hooked edge (a bearded axe, a war pick, a barbed point): catch the body ahead within five blocks, tear its guard down and drag it to you. It stays pinned for two seconds, half a second for a player. A heavier body drags slower. Leaves pinned. Costs 20 stamina. |
-| Unmoved | 90 | Shield wall | Cast: for four seconds nothing moves or staggers you, and whoever strikes you up close is staggered by your mass (armor counts) over theirs. You still take the damage. Leaves staggered. Costs 30 stamina. |
+| Unmoved | 90 | Shield Wall | Cast: for four seconds nothing moves or staggers you, and whoever strikes you up close is staggered by your mass (armor counts) over theirs. You still take the damage. Leaves staggered. Costs 30 stamina. |
 
 | Attribute node | Needs | What it does |
 | --- | --- | --- |
-| Set feet | Grab | Knockback moves you 20% less. |
-| Thick skin | Human shield | Two more hearts. |
-| Pack mule | Thick skin | You carry 20 Mu more armor before it slows you. |
+| Set Feet | Grab | Knockback moves you 20% less. |
+| Thick Skin | Human Shield | Two more hearts. |
+| Pack Mule | Thick Skin | You carry 20 Mu more armor before it slows you. |
 
 | Modifier | Socket | Needs | What it does |
 | --- | --- | --- | --- |
-| Ironfoot | Footing | Grit teeth | Weak blows neither stagger you nor knock you back. Casts that carry you do not slot or fire, and you walk 15% slower. |
-| Mailed | Flow | Shield wall | Worn armor adds to your stamina bar, a point for each Mu up to 100. Stamina comes back 40% slower. |
+| Ironfoot | Footing | Grit Teeth | Weak blows neither stagger you nor knock you back. Casts that carry you do not slot or fire, and you walk 15% slower. |
+| Mailed | Flow | Shield Wall | Worn armor adds to your stamina bar, a point for each Mu up to 100. Stamina comes back 40% slower. |
 
 ### Dodge
 
-Dodge covers sidesteps, blinding, wall movement and going unseen. Sorted by price. Shadow step, Slip through and Pocket sand are the first three skills.
+Dodge covers sidesteps, blinding, wall movement and going unseen. Sorted by price. Shadow Step, Slip Through and Pocket Sand are the first three skills.
 
 | Skill | Cost | Needs | What it does |
 | --- | --- | --- | --- |
-| Shadow step | 20 | | Cast: a fast flanking sidestep of three or four blocks toward the blind side of the nearest thing in front, within nine blocks. A wall stops it short; a blow or bump ends it. Costs 25 stamina. |
-| Slip through | 30 | Running start | Roll through a blow and whoever struck it loses you for three seconds. Leaves unaware. |
-| Pocket sand | 40 | Shadow step | Cast: throw the ground at the eyes of a cone. Loose sand blinds six seconds, dirt three, bare stone nothing. Targets lose you and flinch. Leaves disordered. Costs 15 stamina. |
-| Vault | 50 | Slip through | Cast: spring over the body in front, up to three blocks tall, and land behind it, facing its back. A creature loses you for three seconds, or until you hurt it. Leaves unaware. Costs 20 stamina. |
-| Hamstring | 50 | Pocket sand | Cast: a low cut for half a full blow that takes the legs. For four seconds the body crawls and cannot jump or leap; a player gets one second. Leaves pinned. Costs 20 stamina. |
-| Follow-through | 60 | Vault | Roll through a blow and your next cast within three seconds costs no stamina. Once every ten seconds. |
-| Wall kick | 70 | Soft knees | Tap jump in the air facing a wall, within 1.2 s of sprinting or rolling, to kick off it up and back. With the wall beside you instead, the same tap runs you along it for most of a second. Both cost hunger and reset fall distance. See [Wall kick](Combat.md#wall-kick). |
-| Smoke step | 80 | Quiet feet | Every roll that swallows a blow kicks up a puff of the ground's own dust or snow. For two seconds anything inside loses you and is blinded, unless at your elbow. Loose ground throws more than stone. Leaves unaware. |
-| Afterimage | 80 | Follow-through | Roll through a blow and you leave a copy of yourself standing there. Whatever was after you goes for the copy for two and a half seconds. Leaves unaware. Rearms on a timer. |
-| Vanish | 90 | Smoke step | Held cast: true invisibility in low light while you keep still or walk crouched. Faster movement, light or a blow you land ends it. Costs 5 stamina to start and a little each second. |
+| Shadow Step | 20 | | Cast: a fast flanking sidestep of three or four blocks toward the blind side of the nearest thing in front, within nine blocks. A wall stops it short; a blow or bump ends it. Costs 25 stamina. |
+| Slip Through | 30 | Running Start | Roll through a blow and whoever struck it loses you for three seconds. Leaves unaware. |
+| Pocket Sand | 40 | Shadow Step | Cast: throw the ground at the eyes of a cone. Loose sand blinds six seconds, dirt three, bare stone nothing. Targets lose you and flinch. Leaves disordered. Costs 15 stamina. |
+| Vault | 50 | Slip Through | Cast: spring over the body in front, up to three blocks tall, and land behind it, facing its back. A creature loses you for three seconds, or until you hurt it. Leaves unaware. Costs 20 stamina. |
+| Hamstring | 50 | Pocket Sand | Cast: a low cut for half a full blow that takes the legs. For four seconds the body crawls and cannot jump or leap; a player gets one second. Leaves pinned. Costs 20 stamina. |
+| Follow-Through | 60 | Vault | Roll through a blow and your next cast within three seconds costs no stamina. Once every ten seconds. |
+| Wall Kick | 70 | Soft Knees | Tap jump in the air facing a wall, within 1.2 s of sprinting or rolling, to kick off it up and back. With the wall beside you instead, the same tap runs you along it for most of a second. Both cost hunger and reset fall distance. See [Wall Kick](Combat.md#wall-kick). |
+| Smoke Step | 80 | Quiet Feet | Every roll that swallows a blow kicks up a puff of the ground's own dust or snow. For two seconds anything inside loses you and is blinded, unless at your elbow. Loose ground throws more than stone. Leaves unaware. |
+| Afterimage | 80 | Follow-Through | Roll through a blow and you leave a copy of yourself standing there. Whatever was after you goes for the copy for two and a half seconds. Leaves unaware. Rearms on a timer. |
+| Vanish | 90 | Smoke Step | Held cast: true invisibility in low light while you keep still or walk crouched. Faster movement, light or a blow you land ends it. Costs 5 stamina to start and a little each second. |
 
 | Attribute node | Needs | What it does |
 | --- | --- | --- |
-| Running start | Shadow step | A straight sprint builds up to 15% more speed over three seconds. A hard turn or a stop lets it go. In roweled spurs the start kicks you off faster. |
-| Soft knees | Vault | You fall two blocks further before it hurts. |
-| Quiet feet | Hamstring | Your steps carry half as far to [sculk](Sculk.md), and creatures notice you from nearer the quieter your held weapon is (stealth 60% or more). An item above the burn line glows and gives no help. |
+| Running Start | Shadow Step | A straight sprint builds up to 15% more speed over three seconds. A hard turn or a stop lets it go. In roweled spurs the start kicks you off faster. |
+| Soft Knees | Vault | You fall two blocks further before it hurts. |
+| Quiet Feet | Hamstring | Your steps carry half as far to [sculk](Sculk.md), and creatures notice you from nearer the quieter your held weapon is (stealth 60% or more). An item above the burn line glows and gives no help. |
 
 | Modifier | Socket | Needs | What it does |
 | --- | --- | --- | --- |
-| Low guard | Footing | Hamstring | Crouched blows land 25% harder. You walk 15% slower. |
-| Fade | Flow | Follow-through | Trade blows up close with something that is after you, then get eight blocks away, and every cast is ready again. Casts on a timer rearm at half speed until you do. |
+| Low Guard | Footing | Hamstring | Crouched blows land 25% harder. You walk 15% slower. |
+| Fade | Flow | Follow-Through | Trade blows up close with something that is after you, then get eight blocks away, and every cast is ready again. Casts on a timer rearm at half speed until you do. |
 
 ### Parry
 
-Parry covers answering a parried blow. The [parry](Combat.md#parry) itself is open to everyone; these skills build on it. Sorted by price. Challenge, Riposte and Return fire are the first three skills.
+Parry covers answering a parried blow. The [parry](Combat.md#parry) itself is open to everyone; these skills build on it. Sorted by price. Challenge, Riposte and Return Fire are the first three skills.
 
 | Skill | Cost | Needs | What it does |
 | --- | --- | --- | --- |
 | Challenge | 20 | | Cast: ring your weapon on your guard. Every hostile within ten blocks turns on you. The weapon takes a point of wear. Costs 15 stamina. |
-| Riposte | 30 | Early hand | A parry marks the attacker for five seconds, and your next melee hit within 1.5 s deals half again as much. Leaves marked. Rearms on a landed parry. |
-| Return fire | 40 | Challenge | A parry in its window turns an arrow or thrown thing back along its path. Bullets are too fast. Any shield parries projectiles for you. The blow wears what turned it. |
+| Riposte | 30 | Early Hand | A parry marks the attacker for five seconds, and your next melee hit within 1.5 s deals half again as much. Leaves marked. Rearms on a landed parry. |
+| Return Fire | 40 | Challenge | A parry in its window turns an arrow or thrown thing back along its path. Bullets are too fast. Any shield parries projectiles for you. The blow wears what turned it. |
 | Throwback | 50 | Riposte | A parry with the off hand empty returns the attacker's stagger doubled. It needs a free hand, so no shield or second weapon. Leaves staggered. Rearms on a landed parry. |
-| Slip | 50 | Light touch | A parry on the window's last tick becomes a step-through: the blow whiffs and you end up behind the attacker. Rearms on a landed parry. |
+| Slip | 50 | Light Touch | A parry on the window's last tick becomes a step-through: the blow whiffs and you end up behind the attacker. Rearms on a landed parry. |
 | Sunder | 60 | Throwback | Cast, with a melee weapon: strike what they hold. A raised shield is knocked out of use, whatever you strike wears by your hardness against its, and a staggered creature loses its grip on it. The body takes half a full blow, and your own weapon wears too. Rearms on a parry. Costs 25 stamina. |
 | Answer | 70 | Throwback | The first blow after a clean parry is blocked outright. The guard rearms only when you land a blow. |
 | Bind | 80 | Slip | Cast, within two seconds of parrying a blow struck by hand: lock weapons with whoever struck it. For three seconds you both stand fast and their blows do nothing; a player is held under a second. Your next cast breaks it. Leaves pinned. Rearms on a timer. Costs 20 stamina. |
-| Discharge | 80 | Wind back | Cast, on the ground: the energy of the last blow you parried, within five seconds, goes into the earth and staggers everyone within five blocks by twice that. A quarter of it hurts them. Reckoning draws on the same blow, so one cast uses it up for both. Leaves staggered. Rearms on a timer. Costs 25 stamina. |
+| Discharge | 80 | Wind Back | Cast, on the ground: the energy of the last blow you parried, within five seconds, goes into the earth and staggers everyone within five blocks by twice that. A quarter of it hurts them. Reckoning draws on the same blow, so one cast uses it up for both. Leaves staggered. Rearms on a timer. Costs 25 stamina. |
 | Reckoning | 90 | Answer | Cast: the energy of the last blow you parried, within five seconds, returns through your weapon as one strike at what you face, staggering it by twice that. Leaves staggered. Rearms on a stagger. Costs 30 stamina. |
 
 | Attribute node | Needs | What it does |
 | --- | --- | --- |
-| Early hand | Challenge | The parry window of your weapon or shield is a tick longer. |
-| Light touch | Return fire | Parrying wears your weapon half as much. |
-| Wind back | Bind | Every parry gives back 5 stamina. |
+| Early Hand | Challenge | The parry window of your weapon or shield is a tick longer. |
+| Light Touch | Return Fire | Parrying wears your weapon half as much. |
+| Wind Back | Bind | Every parry gives back 5 stamina. |
 
 | Modifier | Socket | Needs | What it does |
 | --- | --- | --- | --- |
@@ -198,76 +198,76 @@ Heavy covers launching, slamming, throwing and shoving bodies. Sorted by price. 
 | Uppercut | 20 | | Cast: a quick windup, then a rising blow with whatever you hold, launching a body about seven blocks up. Crouch as you cast and you go up with it, ready to Slam it back down. Bare hands and plated fists hit for seven and up; a weapon hits for its own damage. Leaves airborne. A miss staggers you. Costs 25 stamina. |
 | Slam | 30 | Uppercut | Cast, on the ground: bring what you hold down. Bare-handed (plated fists count), it works only on a body that is in the air, such as after Uppercut; with a weapon it hits any target. The target takes the blow and a crack runs seven blocks on, staggering by damage and fading with distance. In the air (a clear block below you), bare-handed or not: dive at an airborne body, or forward and down. You ride the first body you meet into the ground, and the landing strikes everything within three blocks, harder the further you fell. A body too heavy throws you off. Leaves staggered. Costs 30 stamina. |
 | Planted | 40 | Uppercut | Stand still for a second and your blows and shots land a fifth harder, or two fifths while you are braced. Being braced also keeps an arrow on your sight line and most of the heat out of a gun's spread. Moving loses it. |
-| Whirl | 50 | Heavy hands | Cast: one full turn with whatever you hold, three quarters of a full blow to everything within three and a half blocks. Each body it staggers brings the next turn a second sooner, up to four. Leaves staggered. Rearms on a timer. Costs 30 stamina. |
-| Ground shock | 50 | Deep roots | A blow of 5 damage or more, from any weapon or a plated fist, shakes the ground: bodies within 2.5 blocks of the target are knocked back and staggered. Leaves staggered. |
-| Point blank | 60 | Planted | A bullet, arrow or bolt that lands within four blocks staggers the target by its own force over the target's mass, so a heavy bore shoves hard. Rearms on a timer. Leaves staggered. |
-| Throw | 70 | Long arm | Cast: throw something staggered, airborne or held. The body in reach flies along your look, and mass decides how far. Leaves airborne. It leaves you recovering. Costs 20 stamina. |
-| Uproot | 80 | Ground shock | Cast, on the ground: tear out the block at your feet and hurl it. Light blocks fly far and heavy ones barely, and a harder one hurts more. Soft ground bursts on a body and blinds it; stone or metal staggers it. It comes to rest as a block where you may build, and breaks up where you may not. It has to be a block you could dig, with the tool for it on your hotbar. Leaves staggered or disordered. Rearms on a timer. Costs 25 stamina. |
-| Bowling | 80 | Throw | A body you throw flies as a ball: everything it strikes is staggered by its mass (armor counts), and the body takes the knocks too. Leaves staggered. |
-| Quake leap | 90 | Uproot | Cast: vault forward and up, and land hard. The landing staggers everything in reach by your mass (armor counts) and fall height over each target's mass. Leaves staggered. Costs 25 stamina. |
+| Whirl | 50 | Heavy Hands | Cast: one full turn with whatever you hold, three quarters of a full blow to everything within three and a half blocks. Each body it staggers brings the next turn a second sooner, up to four. Leaves staggered. Rearms on a timer. Costs 30 stamina. |
+| Ground Shock | 50 | Deep Roots | A blow of 5 damage or more, from any weapon or a plated fist, shakes the ground: bodies within 2.5 blocks of the target are knocked back and staggered. Leaves staggered. |
+| Point Blank | 60 | Planted | A bullet, arrow or bolt that lands within four blocks staggers the target by its own force over the target's mass, so a heavy bore shoves hard. Rearms on a timer. Leaves staggered. |
+| Throw | 70 | Whirl | Cast: throw something staggered, airborne or held. The body in reach flies along your look, and mass decides how far. Leaves airborne. It leaves you recovering. Costs 20 stamina. |
+| Uproot | 80 | Ground Shock | Cast, on the ground: tear out the block at your feet and hurl it. Light blocks fly far and heavy ones barely, and a harder one hurts more. Soft ground bursts on a body and blinds it; stone or metal staggers it. It comes to rest as a block where you may build, and breaks up where you may not. It has to be a block you could dig, with the tool for it on your hotbar. Leaves staggered or disordered. Rearms on a timer. Costs 25 stamina. |
+| Bowling | 80 | Long Arm | A body you throw flies as a ball: everything it strikes is staggered by its mass (armor counts), and the body takes the knocks too. Leaves staggered. |
+| Quake Leap | 90 | Uproot | Cast: vault forward and up, and land hard. The landing staggers everything in reach by your mass (armor counts) and fall height over each target's mass. Leaves staggered. Costs 25 stamina. |
 
 | Attribute node | Needs | What it does |
 | --- | --- | --- |
-| Heavy hands | Uppercut | Your casts and ground shocks stagger 20% harder. |
-| Deep roots | Slam | What you send through the ground reaches a block further. |
-| Long arm | Whirl | Bodies you throw fly 30% faster. |
+| Heavy Hands | Uppercut | Your casts and ground shocks stagger 20% harder. |
+| Deep Roots | Slam | What you send through the ground reaches a block further. |
+| Long Arm | Throw | Bodies you throw fly 30% faster. |
 
 | Modifier | Socket | Needs | What it does |
 | --- | --- | --- | --- |
-| Wind-up | Form | Planted | Hold a cast key to wind the cast up: a full second's hold hits half again as hard and staggers what it hits. A tap is only half as strong, and a real blow taken while winding spoils the cast. A cast picked from the wheel is a tap. |
-| High ground | Footing | Slam | Your blows and shots land 10% harder for each block you stand above the target, up to 50%. They land as much weaker from below. |
+| Wind-Up | Form | Planted | Hold a cast key to wind the cast up: a full second's hold hits half again as hard and staggers what it hits. A tap is only half as strong, and a real blow taken while winding spoils the cast. A cast picked from the wheel is a tap. |
+| High Ground | Footing | Slam | Your blows and shots land 10% harder for each block you stand above the target, up to 50%. They land as much weaker from below. |
 
 ### Pressure
 
-Pressure covers fast chains of blows, kicks and shots. It counts your hits as a **combo**, shown as pips under the crosshair while it runs. Sorted by price. Flurry, Rising tempo and Kick are the first three skills.
+Pressure covers fast chains of blows, kicks and shots. It counts your hits as a **combo**, shown as pips under the crosshair while it runs. Sorted by price. Flurry, Rising Tempo and Kick are the first three skills.
 
 A combo tells six **kinds of hit** apart: cut, pierce, blunt, fist, kick and shot. How the weapon strikes decides its kind, so one weapon can land two kinds in its different styles; a gun or bow in hand shoots, and a gun with a bayonet stabs. Under the pips, a small mark for each of the last four different kinds shows in order, oldest first.
 
 | Skill | Cost | Needs | What it does |
 | --- | --- | --- | --- |
 | Flurry | 20 | | Cast, with bare hands or any melee weapon: six quick blows on whoever you face, each a third of a full one, the last one a stagger. Leaves staggered. Costs 30 stamina. |
-| Rising tempo | 30 | Loose wrists | Hits build a combo, up to eight. Each step swings you 5% faster. A different kind of hit from the last counts double. It drops 1.5 s after your last hit, but holds while the one you hit is staggered or blinded. |
+| Rising Tempo | 30 | Loose Wrists | Hits build a combo, up to eight. Each step swings you 5% faster. A different kind of hit from the last counts double. It drops 1.5 s after your last hit, but holds while the one you hit is staggered or blinded. |
 | Kick | 40 | Flurry | Cast: drive a kick into what is in front, a stagger from your mass (armor counts) against the target's. With three combo steps or more it spends three: any guard breaks and the body goes down for two seconds, whatever it weighs. A body it launches takes damage from what it hits, half again as much from a wall. Kick a wall, or something much heavier than you, and it shoves you back. Your boots shape the blow. Leaves staggered. Costs 10 stamina. See [Kick](Combat.md#kick). |
-| Walking fire | 50 | Kick | Flurry works with a gun or bow in hand: three quick shots, each at the next target in front. Rounds, arrows and barrel heat are spent as usual. |
-| Quick switch | 50 | Long breath | While a combo runs, swapping to a weapon that strikes another way readies its swing at once; that rearms on a timer. Throw your weapon and the next weapon on the hotbar is in your hand, ready to swing. Hit the body the thrown weapon struck and it flies back. |
-| Chase | 60 | Second nature | Cast: dash straight to the last body you hit, up to fourteen blocks away and in the air too, within five seconds of the hit. The combo holds on the way. Rearms on a landed blow. Costs 15 stamina. |
-| Passing cut | 70 | Chase | Cast, with a melee weapon: run through the line ahead and strike two bodies you pass, once each. It spends your whole combo, and each step is one more body. The weapon takes two points of wear. Costs 25 stamina. |
-| Medley | 80 | Quick switch | Cast: play back the last four different kinds of hit in your combo, once each, half a full blow apiece. A cut sweeps, a pierce reaches further, a blunt blow staggers, a fist lands twice, a kick shoves and a shot hits from range. The last strike staggers with the force of a full blow, and three kinds or more launch the body. It needs two kinds, forgets them, and keeps the count. Leaves staggered. Rearms on a timer. Costs 30 stamina. |
-| Frenzy | 80 | Passing cut | Cast: spend the whole combo to swing eighty percent faster, one second for each step. With no combo it does nothing. Costs 30 stamina. |
-| No breathing room | 90 | Medley | At a combo of six or more your hits interrupt: a creature flinches out of its attack, a player loses their swing or charging cast. Once every four seconds on the same target. |
+| Walking Fire | 50 | Kick | Flurry works with a gun or bow in hand: three quick shots, each at the next target in front. Rounds, arrows and barrel heat are spent as usual. |
+| Quick Switch | 50 | Long Breath | While a combo runs, swapping to a weapon that strikes another way readies its swing at once; that rearms on a timer. Throw your weapon and the next weapon on the hotbar is in your hand, ready to swing. Hit the body the thrown weapon struck and it flies back. |
+| Chase | 60 | Second Nature | Cast: dash straight to the last body you hit, up to fourteen blocks away and in the air too, within five seconds of the hit. The combo holds on the way. Rearms on a landed blow. Costs 15 stamina. |
+| Passing Cut | 70 | Chase | Cast, with a melee weapon: run through the line ahead and strike two bodies you pass, once each. It spends your whole combo, and each step is one more body. The weapon takes two points of wear. Costs 25 stamina. |
+| Medley | 80 | Quick Switch | Cast: play back the last four different kinds of hit in your combo, once each, half a full blow apiece. A cut sweeps, a pierce reaches further, a blunt blow staggers, a fist lands twice, a kick shoves and a shot hits from range. The last strike staggers with the force of a full blow, and three kinds or more launch the body. It needs two kinds, forgets them, and keeps the count. Leaves staggered. Rearms on a timer. Costs 30 stamina. |
+| Frenzy | 80 | Passing Cut | Cast: spend the whole combo to swing eighty percent faster, one second for each step. With no combo it does nothing. Costs 30 stamina. |
+| No Breathing Room | 90 | Medley | At a combo of six or more your hits interrupt: a creature flinches out of its attack, a player loses their swing or charging cast. Once every four seconds on the same target. |
 
 | Attribute node | Needs | What it does |
 | --- | --- | --- |
-| Loose wrists | Flurry | You swing 10% faster. |
-| Long breath | Rising tempo | A combo lasts half a second longer after a hit. |
-| Second nature | Rising tempo | Casts cost 20% less stamina while a combo runs. |
+| Loose Wrists | Flurry | You swing 10% faster. |
+| Long Breath | Rising Tempo | A combo lasts half a second longer after a hit. |
+| Second Nature | Rising Tempo | Casts cost 20% less stamina while a combo runs. |
 
 | Modifier | Socket | Needs | What it does |
 | --- | --- | --- | --- |
 | Neighbors | Form | Chase | A cast readies the next cast along the wheel at once, so the order of your slots is your combo; the last slot readies none. Casts on a timer take half again as long to rearm. |
-| Drifter | Footing | Quick switch | Your blows and shots land up to 25% harder at a full run, and 25% weaker standing still. |
+| Drifter | Footing | Quick Switch | Your blows and shots land up to 25% harder at a full run, and 25% weaker standing still. |
 
 ### Finisher
 
-Finisher covers reading a creature and cashing in the openings on it. Sorted by price. Size up, Exploit and Opening are the first three skills.
+Finisher covers reading a creature and cashing in the openings on it. Sorted by price. Size Up, Exploit and Opening are the first three skills.
 
 | Skill | Cost | Needs | What it does |
 | --- | --- | --- | --- |
-| Size up | 20 | | Cast: read the creature under your crosshair (24 blocks, in sight) for fifteen seconds: armor, toughness, health and what it gives away at that moment. Leaves marked. Costs 15 stamina. |
-| Exploit | 30 | Known quarry | Cast, at something marked, in sight: for three seconds your next other hit on it lands two and a half times as hard. Execute, Quiet kill and Flashpoint gain nothing from it and leave it standing. Needs marked and uses it up. Rearms on a landed blow. Costs 30 stamina. |
-| Opening | 40 | Size up | Your blows and shots land harder for each setup on the target: nearly dead 20%, burning 20%, wet 10%, blinded 20%, staggered 30%, pinned 20%, unaware 25%, facing away 25%, marked 10%. Up to 80% together. |
-| Coin flip | 50 | Long memory | Cast: toss a coin and hit it with a bullet, an arrow or a thrown weapon. A harder coin than what strikes it rebounds the shot to a marked body within 24 blocks, or the nearest one; a softer one is punched through. Cast again while it is up for a second coin, and the shot goes from coin to coin. Uses up a stamped coin and 15 stamina; a coin nothing strikes comes back. Rearms on a landed blow, or 30 s out of a fight. See [Lathe](Lathe.md) for coins. |
-| Quiet kill | 50 | Opening | Cast, at something unaware or disordered within four blocks: one blow three times as hard as a full one. Nobody near who was not already after you notices, and it does not end Vanish. Needs unaware or disordered and uses it up. Rearms on a timer. Costs 25 stamina. |
-| Crack vial | 60 | Quiet kill | Cast: a potion from your pack smashes on the body at arm's length: a whole dose on that one body, and a small stagger. A water bottle soaks it for ten seconds instead. Leaves disordered. Costs 15 stamina. |
-| Steam burst | 70 | Crack vial | Strike a wet body with a hot weapon or gun barrel and the water flashes to steam: everyone within three and a half blocks is scalded by its heat and blinded for three seconds. The weapon cools 80 Tu and the body is dry. Leaves disordered. Rearms on a timer. |
-| Flashpoint | 80 | Steam burst | Cast, at something burning within four blocks: a full blow, and the rest of its fire goes off at once: four damage and one more for each second left, up to twelve. The fire goes out, and everything within three and a half blocks takes half the flash and catches. Needs hot and uses it up. Rearms on a timer. Costs 25 stamina. |
-| Execute | 80 | True ring | Cast, at something pinned within four blocks: a blow twice as hard as a full one, and death to anything under 30% health. A kill costs no stamina. Bosses only take the blow. Needs pinned and uses it up. Rearms on a timer. Costs 30 stamina. |
+| Size Up | 20 | | Cast: read the creature under your crosshair (24 blocks, in sight) for fifteen seconds: armor, toughness, health and what it gives away at that moment. Leaves marked. Costs 15 stamina. |
+| Exploit | 30 | Known Quarry | Cast, at something marked, in sight: for three seconds your next other hit on it lands two and a half times as hard. Execute, Quiet Kill and Flashpoint gain nothing from it and leave it standing. Needs marked and uses it up. Rearms on a landed blow. Costs 30 stamina. |
+| Opening | 40 | Size Up | Your blows and shots land harder for each setup on the target: nearly dead 20%, burning 20%, wet 10%, blinded 20%, staggered 30%, pinned 20%, unaware 25%, facing away 25%, marked 10%. Up to 80% together. |
+| Coin Flip | 50 | Long Memory | Cast: toss a coin and hit it with a bullet, an arrow or a thrown weapon. A harder coin than what strikes it rebounds the shot to a marked body within 24 blocks, or the nearest one; a softer one is punched through. Cast again while it is up for a second coin, and the shot goes from coin to coin. Uses up a stamped coin and 15 stamina; a coin nothing strikes comes back. Rearms on a landed blow, or 30 s out of a fight. See [Lathe](Lathe.md) for coins. |
+| Quiet Kill | 50 | Opening | Cast, at something unaware or disordered within four blocks: one blow three times as hard as a full one. Nobody near who was not already after you notices, and it does not end Vanish. Needs unaware or disordered and uses it up. Rearms on a timer. Costs 25 stamina. |
+| Crack Vial | 60 | Quiet Kill | Cast: a potion from your pack smashes on the body at arm's length: a whole dose on that one body, and a small stagger. A water bottle soaks it for ten seconds instead. Leaves disordered. Costs 15 stamina. |
+| Steam Burst | 70 | Crack Vial | Strike a wet body with a hot weapon or gun barrel and the water flashes to steam: everyone within three and a half blocks is scalded by its heat and blinded for three seconds. The weapon cools 80 Tu and the body is dry. Leaves disordered. Rearms on a timer. |
+| Flashpoint | 80 | Steam Burst | Cast, at something burning within four blocks: a full blow, and the rest of its fire goes off at once: four damage and one more for each second left, up to twelve. The fire goes out, and everything within three and a half blocks takes half the flash and catches. Needs hot and uses it up. Rearms on a timer. Costs 25 stamina. |
+| Execute | 80 | True Ring | Cast, at something pinned within four blocks: a blow twice as hard as a full one, and death to anything under 30% health. A kill costs no stamina. Bosses only take the blow. Needs pinned and uses it up. Rearms on a timer. Costs 30 stamina. |
 
 | Attribute node | Needs | What it does |
 | --- | --- | --- |
-| Known quarry | Size up | Your blows and shots land 10% harder on anything marked. |
-| Long memory | Exploit | Size up holds its mark five seconds longer. |
-| True ring | Coin flip | A coin's rebound finds a body eight blocks further off. |
+| Known Quarry | Size Up | Your blows and shots land 10% harder on anything marked. |
+| Long Memory | Exploit | Size Up holds its mark five seconds longer. |
+| True Ring | Coin Flip | A coin's rebound finds a body eight blocks further off. |
 
 | Modifier | Socket | Needs | What it does |
 | --- | --- | --- | --- |
@@ -280,9 +280,9 @@ Finisher covers reading a creature and cashing in the openings on it. Sorted by 
 - Hook drags a body to you and leaves it pinned, so Throw or, with a free hand, Grab can follow, and Execute finishes a pinned body. Hamstring and Bind leave pinned too, as do cobweb, powder snow, berry bushes and honey.
 - Barge leaves a body staggered and airborne: Throw or Slam in the air can follow.
 - Whirl staggers everything around you, and Throw then works on any of them.
-- Vault or Slip through leaves the creature unaware of you, so Quiet kill works at once.
-- Size up marks a creature; Exploit then makes your next other hit on it two and a half times as hard.
-- Crack vial with a water bottle soaks a body. A hot weapon on it triggers Steam burst, which blinds everything nearby. Quiet kill works on the blinded.
+- Vault or Slip Through leaves the creature unaware of you, so Quiet Kill works at once.
+- Size Up marks a creature; Exploit then makes your next other hit on it two and a half times as hard.
+- Crack Vial with a water bottle soaks a body. A hot weapon on it triggers Steam Burst, which blinds everything nearby. Quiet Kill works on the blinded.
 - Flashpoint needs a burning body: fire, lava or a hot weapon sets it up.
 - Flurry or Kick staggers a body, which Throw can then pick up.
 - Land different kinds of hit (a blade, then a kick, then a shot) and cast Medley to replay them.
