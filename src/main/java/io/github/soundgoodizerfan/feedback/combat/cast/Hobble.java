@@ -32,7 +32,7 @@ final class Hobble {
     private static final int PLAYER_SHARE = 4;
     private static final ResourceLocation ID = Feedback.id("hobble");
 
-    private record Held(LivingEntity body, long until) {
+    record Held(LivingEntity body, long until) {
     }
 
     private static final Map<UUID, Held> HELD = new HashMap<>();
@@ -46,24 +46,30 @@ final class Hobble {
     }
 
     /** Pins {@code t} for {@code p}: {@code slow} of its speed and every jump are gone for {@link #ticks}. */
-    static void pin(ServerPlayer p, LivingEntity t, int ticks, double slow) {
+    static Held pin(ServerPlayer p, LivingEntity t, int ticks, double slow) {
         if (!t.isAlive() || Unmoved.on(t))
-            return;
+            return null;
         int n = ticks(t, ticks);
-        put(t, n, slow);
         FightStates.put(t, FightState.PINNED, n, p);
+        return put(t, n, slow);
     }
 
-    static void put(LivingEntity t, int ticks, double slow) {
-        free(t);
+    /** @return this hold, for {@link #free(Held)} to end early. */
+    static Held put(LivingEntity t, int ticks, double slow) {
+        free(HELD.get(t.getUUID()));
         t.getAttribute(Attributes.MOVEMENT_SPEED).addTransientModifier(new AttributeModifier(ID, -slow, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         t.getAttribute(Attributes.JUMP_STRENGTH).addTransientModifier(new AttributeModifier(ID, -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        HELD.put(t.getUUID(), new Held(t, t.level().getGameTime() + ticks));
+        Held h = new Held(t, t.level().getGameTime() + ticks);
+        HELD.put(t.getUUID(), h);
+        return h;
     }
 
-    static void free(LivingEntity t) {
-        if (HELD.remove(t.getUUID()) == null)
+    /** Ends {@code h} early, unless it is null, over, or a later hold took its place. */
+    static void free(Held h) {
+        if (h == null || HELD.get(h.body().getUUID()) != h)
             return;
+        LivingEntity t = h.body();
+        HELD.remove(t.getUUID());
         t.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(ID);
         t.getAttribute(Attributes.JUMP_STRENGTH).removeModifier(ID);
     }

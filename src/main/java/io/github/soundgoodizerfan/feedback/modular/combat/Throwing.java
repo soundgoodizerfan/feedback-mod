@@ -127,7 +127,9 @@ public final class Throwing {
         player.awardStat(Stats.ITEM_USED.get(weapon.getItem()));
         if (!player.hasInfiniteMaterials())
             weapon.shrink(1);
-        if (player instanceof net.minecraft.server.level.ServerPlayer p && player.getUsedItemHand() == net.minecraft.world.InteractionHand.MAIN_HAND)
+        // a stack with more to throw stays in hand; in creative the one thrown is never used up, and the swap still comes
+        if (player instanceof net.minecraft.server.level.ServerPlayer p && player.getUsedItemHand() == net.minecraft.world.InteractionHand.MAIN_HAND
+                && (weapon.isEmpty() || player.hasInfiniteMaterials()))
             io.github.soundgoodizerfan.feedback.combat.hit.MeleeStances.thrown(p);
         return true;
     }

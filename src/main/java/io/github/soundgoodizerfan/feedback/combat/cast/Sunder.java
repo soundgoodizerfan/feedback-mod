@@ -24,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
 
-/** Sunder: a blow into the shield or weapon a body holds. The shield splits, the weapon wears, and a staggered creature loses its grip on it. */
+/** Sunder: a blow into the shield or weapon a body holds. A raised shield is knocked out of use, what is struck wears, and a staggered creature loses its grip on it. */
 final class Sunder {
 
     /** STAND-INS: the body's share of the blow, wear points between equals (double on what is struck), the limits of a hardness ratio, and ticks before a knocked weapon can be picked up. */
@@ -47,11 +47,11 @@ final class Sunder {
             return Casts.refuse(p, "sunder");
         float ratio = hardness(mine) / hardness(theirs);
         boolean loose = !guard && t instanceof Mob && FightStates.has(t, FightState.STAGGERED); // read before the blow can stagger it
+        if (guard)
+            Kicking.breakGuard(t, KickTuning.DISABLE_MAX); // before the wear, which may leave no shield to put on cooldown
         if (theirs.isDamageableItem())
             theirs.hurtAndBreak(wear(ratio), t, LivingEntity.getSlotForHand(hand));
-        if (guard)
-            Kicking.breakGuard(t, KickTuning.DISABLE_MAX);
-        else if (loose && !theirs.isEmpty()) {
+        if (loose && !theirs.isEmpty()) {
             t.setItemInHand(hand, ItemStack.EMPTY);
             ItemEntity dropped = t.spawnAtLocation(theirs);
             if (dropped != null)

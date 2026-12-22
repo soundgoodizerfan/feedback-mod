@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
@@ -9,18 +10,22 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.UUID;
 
 /** Bind: a parry held instead of turned. Both fighters stand locked weapon to weapon; the foe's blows do nothing, and your next cast breaks it. */
+@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Bind {
 
     /** STAND-INS: ticks after a parry a bind can be made, ticks it holds, and how far apart the two may be. */
     private static final int AFTER = 40, TICKS = 60;
     private static final double REACH = 4;
 
-    private record Lock(LivingEntity foe, long until) {
+    private record Lock(LivingEntity foe, long until, Hobble.Held theirs, Hobble.Held own) {
     }
 
     /** Whose blow each fighter last parried; each fighter's lock; and who holds each foe. */
@@ -43,12 +48,10 @@ public final class Bind {
             return Casts.refuse(p, "bind");
         PARRIED.remove(p.getUUID());
         int ticks = Hobble.ticks(foe, TICKS);
-        LOCKS.put(p.getUUID(), new Lock(foe, p.level().getGameTime() + ticks));
-        HOLDER.put(foe.getUUID(), p.getUUID());
         foe.stopUsingItem();
         StateMoves.land(p, "bind", foe);
-        Hobble.pin(p, foe, TICKS, 1);
-        Hobble.put(p, ticks, 1);
+        LOCKS.put(p.getUUID(), new Lock(foe, p.level().getGameTime() + ticks, Hobble.pin(p, foe, TICKS, 1), Hobble.put(p, ticks, 1)));
+        HOLDER.put(foe.getUUID(), p.getUUID());
         Vec3 mid = p.getEyePosition().add(foe.getEyePosition()).scale(0.5);
         CastFx.shards(p.serverLevel(), mid, CastFx.STEEL, 1.2f, 8);
         CastFx.sound(p.serverLevel(), mid, FSounds.CAST_GUARD.get(), 1f, 0.7f);
@@ -62,8 +65,18 @@ public final class Bind {
             return;
         LOCKS.remove(p.getUUID());
         HOLDER.remove(l.foe().getUUID());
-        Hobble.free(p);
-        Hobble.free(l.foe());
+        Hobble.free(l.theirs()); // only the bind's own holds: the cast that ended it may just have pinned the foe itself
+        Hobble.free(l.own());
+    }
+
+    /** A bind with nobody left in it lets its fighter go. */
+    @SubscribeEvent
+    public static void onTick(PlayerTickEvent.Post event) {
+        if (LOCKS.size() == 0 || !(event.getEntity() instanceof ServerPlayer p))
+            return;
+        Lock l = LOCKS.get(p.getUUID());
+        if (l != null && (!l.foe().isAlive() || l.foe().level() != p.level() || l.foe().distanceTo(p) > REACH))
+            end(p);
     }
 
     /** Run by {@code DamageResolver}, in its phase: a bound weapon strikes nobody. */
