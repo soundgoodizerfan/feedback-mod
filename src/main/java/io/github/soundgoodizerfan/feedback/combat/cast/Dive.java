@@ -33,7 +33,7 @@ final class Dive {
     /** How many times the diver's mass can be carried, and the speed a heavier body throws them back at. */
     private static final float CARRY_MASS = 2f;
     private static final double REBOUND = 0.45;
-    /** Blocks around the landing that are struck, the share of a full blow they and the carried body take, the damage a block of fall adds and the most it adds. */
+    /** Blocks around the landing that are struck, the share of the landing they take and of a full blow the carried body takes, the damage a block of fall adds and the most it adds. */
     private static final double RADIUS = 3;
     private static final float NEAR_SHARE = 0.5f, CARRIED_SHARE = 1.3f, PER_BLOCK = 1f, FALL_MAX = 20f;
 
@@ -48,9 +48,9 @@ final class Dive {
         this.top = p.getY();
     }
 
-    /** Whether a Slam now is a dive: off the ground on the fighter's own weight. */
+    /** Whether a Slam now is a dive: a clear block under a fighter falling on their own weight, so a stair or a ledge is still the ground. */
     static boolean airborne(ServerPlayer p) {
-        return !p.onGround() && !p.isInWater() && !p.isInLava() && !p.onClimbable() && !p.getAbilities().flying && !p.isFallFlying();
+        return !p.onGround() && p.level().noCollision(p, p.getBoundingBox().move(0, -1, 0)) && !p.isInWater() && !p.isInLava() && !p.onClimbable() && !p.getAbilities().flying && !p.isFallFlying();
     }
 
     /** Throws {@code p} up at {@code speed} beside the body they struck; that fall, however it ends, does not hurt them. */
@@ -164,7 +164,7 @@ final class Dive {
         double radius = RADIUS + Stats.of(p, Stat.GROUND_REACH);
         for (LivingEntity e : Casts.near(p, p.position(), radius)) {
             e.invulnerableTime = 0;
-            e.hurt(p.damageSources().playerAttack(p), blow * (e == carried ? CARRIED_SHARE : NEAR_SHARE) + fall);
+            e.hurt(p.damageSources().playerAttack(p), e == carried ? blow * CARRIED_SHARE + fall : (blow + fall) * NEAR_SHARE);
             if (Casts.stagger(p, e, work))
                 StateMoves.land(p, "slam", e);
         }

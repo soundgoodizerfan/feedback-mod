@@ -274,7 +274,7 @@ public final class Casts {
         treeOf(c.id()).ifPresent(t -> io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/cast_" + t));
         if (cost > 0f && !refunded)
             Stamina.spend(p, cost);
-        if (c.hold() == null && c.cost() > 0f)
+        if (c.hold() == null && c.cost() > 0f && !reflex)
             Evade.spendFree(p);
         if (reflex)
             Modifiers.answered(p);

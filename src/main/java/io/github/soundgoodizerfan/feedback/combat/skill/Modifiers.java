@@ -19,6 +19,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -279,14 +280,14 @@ public final class Modifiers {
         return who instanceof ServerPlayer p && equipped(p, Modifier.NEIGHBOURS) ? Math.round(base * CastTuning.NEIGHBOUR_REARM) : base;
     }
 
-    /** {@code cast} fired and is spent: with Neighbours on, the next cast round the wheel is ready again. */
+    /** {@code cast} fired and is spent: with Neighbours on, the next cast along the wheel is ready again. The last readies none, or a full wheel would never wait. */
     public static void readyNext(ServerPlayer p, String cast) {
         if (!equipped(p, Modifier.NEIGHBOURS))
             return;
         List<String> slots = CastState.of(p).slots();
         int at = slots.indexOf(cast);
-        for (int i = 1; at >= 0 && i < slots.size(); i++) {
-            String next = slots.get((at + i) % slots.size());
+        for (int i = at + 1; at >= 0 && i < slots.size(); i++) {
+            String next = slots.get(i);
             if (!next.isEmpty()) {
                 Rearms.clear(p, next);
                 return;
@@ -310,7 +311,8 @@ public final class Modifiers {
         if (by instanceof ServerPlayer p) {
             if (equipped(p, Modifier.CULL))
                 STRUCK.put(p.getUUID(), new Foe(hurt, p.level().getGameTime()));
-            close(p, hurt);
+            if (hurt instanceof Player || hurt instanceof Mob m && m.getTarget() == p) // backing off from a cow is no escape
+                close(p, hurt);
         }
         if (hurt instanceof ServerPlayer p) {
             provoked(p);
@@ -328,9 +330,9 @@ public final class Modifiers {
         long now = p.level().getGameTime();
         if (equipped(p, Modifier.FADE)) {
             Foe f = CLOSE.get(p.getUUID());
-            if (f != null && now - f.at() > CastTuning.FOE_TICKS)
+            if (f != null && (!f.body().isAlive() || now - f.at() > CastTuning.FOE_TICKS))
                 CLOSE.remove(p.getUUID());
-            else if (f != null && f.body().isAlive() && p.distanceTo(f.body()) < CastTuning.FADE_FAR)
+            else if (f != null && p.distanceTo(f.body()) < CastTuning.FADE_FAR)
                 Rearms.shift(p, CastTuning.CLOCK_SLOW);
             else if (f != null) {
                 CLOSE.remove(p.getUUID());
@@ -339,7 +341,9 @@ public final class Modifiers {
             }
         } else if (equipped(p, Modifier.CULL)) {
             Foe f = STRUCK.get(p.getUUID());
-            if (f != null && now - f.at() <= CastTuning.FOE_TICKS)
+            if (f != null && (!f.body().isAlive() || now - f.at() > CastTuning.FOE_TICKS))
+                STRUCK.remove(p.getUUID());
+            else if (f != null)
                 Rearms.shift(p, f.body().getHealth() < f.body().getMaxHealth() / 2 ? -CastTuning.CLOCK_FAST : CastTuning.CLOCK_SLOW);
         }
     }

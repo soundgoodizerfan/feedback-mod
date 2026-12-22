@@ -2,6 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -18,14 +22,15 @@ import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.common.Tags;
 
 /** The finishers struck by hand, each on a body in its own state: Execute on one that cannot move, Quiet kill on one that has not seen it coming. */
-final class Finishers {
+@EventBusSubscriber(modid = Feedback.MOD_ID)
+public final class Finishers {
 
     /** STAND-INS: how near the body must be, Execute's blow on one it does not kill, Quiet kill's blow, and how far and how long nobody notices it. */
     private static final double REACH = 4, EARSHOT = 16;
     private static final float EXECUTE = 2f, QUIET = 3f;
     private static final int UNNOTICED = 60;
-    /** More than any body has left: the kill still goes through a totem or a ward like any blow. */
-    private static final float KILL = 100_000f;
+    /** The body an Execute is killing now: what its blow does after armour is raised to all it has left, so a ward or a totem still answers it. */
+    private static LivingEntity doomed;
 
     /** Whether a Quiet kill is landing now: a blow Vanish does not mind. */
     static boolean quiet;
@@ -39,7 +44,12 @@ final class Finishers {
         if (t == null)
             return false;
         boolean kill = Weakness.nearlyDead(t) && !t.getType().is(Tags.EntityTypes.BOSSES);
-        strike(p, t, kill ? KILL : Casts.blow(p) * EXECUTE);
+        doomed = kill ? t : null;
+        try {
+            strike(p, t, Casts.blow(p) * EXECUTE);
+        } finally {
+            doomed = null;
+        }
         StateMoves.land(p, SkillKey.EXECUTE, t);
         if (!t.isAlive())
             Casts.refund();
@@ -51,6 +61,12 @@ final class Finishers {
         CastFx.sound(lv, c, FSounds.CAST_SLASH.get(), 1f, 0.7f);
         CastFx.sound(lv, c, FSounds.CAST_SLAM.get(), 0.8f, 1.2f);
         return true;
+    }
+
+    @SubscribeEvent
+    public static void onDamage(LivingDamageEvent.Pre event) {
+        if (doomed == event.getEntity() && event.getNewDamage() > 0f)
+            event.setNewDamage(Math.max(event.getNewDamage(), doomed.getHealth()));
     }
 
     /** Quiet kill: one heavy blow, and whoever near was not already after you stays that way. */
