@@ -11,6 +11,8 @@ import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import net.minecraft.server.level.ServerLevel;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
-/** Reckoning: the energy of the last parried blow, sent back through the weapon as one strike scaled by that blow only. */
+/** Reckoning: the energy of the last parried blow, sent back through the weapon as one strike scaled by that blow only, or let into the ground (Discharge). Both spend the one blow held. */
 final class Reckoning {
 
     private Reckoning() {
@@ -30,7 +32,7 @@ final class Reckoning {
 
     /** A parry landed on {@code p} for {@code amount}: it is the blow Reckoning will send back. */
     static void bank(ServerPlayer p, float amount) {
-        if (!Skills.unlocked(p, SkillKey.RECKONING))
+        if (!Skills.unlocked(p, SkillKey.RECKONING) && !Skills.unlocked(p, SkillKey.DISCHARGE))
             return;
         long now = p.level().getGameTime();
         float[] bank = BANK.computeIfAbsent(p.getUUID(), k -> new float[]{0, now});
@@ -43,16 +45,46 @@ final class Reckoning {
         CastFx.sound(lv, hand, FSounds.CAST_SURGE.get(), 0.9f, Math.min(1.4f, 0.8f + bank[0] * 0.03f));
     }
 
+    /** The parried blow still held, 0 for none. */
+    private static float held(ServerPlayer p) {
+        float[] bank = BANK.get(p.getUUID());
+        return bank == null || p.level().getGameTime() - (long) bank[1] > CastTuning.RECKON_TICKS ? 0f : bank[0];
+    }
+
+    /** Discharge: the same blow, let into the ground instead: it hurts little and staggers everyone near. */
+    static boolean discharge(ServerPlayer p) {
+        float held = held(p);
+        if (held <= 0 || !p.onGround())
+            return false;
+        BANK.remove(p.getUUID());
+        double radius = CastTuning.DISCHARGE_REACH + Stats.of(p, Stat.GROUND_REACH);
+        for (LivingEntity e : Casts.near(p, p.position(), radius)) {
+            e.invulnerableTime = 0;
+            e.hurt(p.damageSources().playerAttack(p), held * CastTuning.DISCHARGE_SHARE);
+            if (stagger(p, e, new Work(held * ParryTuning.WORK_PER_DAMAGE * 2f)))
+                StateMoves.land(p, "discharge", e);
+        }
+        ServerLevel lv = p.serverLevel();
+        Vec3 at = p.position().add(0, 0.1, 0);
+        p.swing(InteractionHand.MAIN_HAND, true);
+        CastFx.clip(p, "two_handed_slash_vertical_right", CastFx.TWO, 16, 4);
+        CastFx.smash(lv, at, 500, held > 10);
+        CastFx.pulse(lv, at, Vec3.ZERO, CastFx.GOLD, (float) radius, 9);
+        CastFx.sound(lv, at, FSounds.CAST_SLAM.get(), 1f, 1.1f);
+        CastFx.sound(lv, at, FSounds.CAST_SURGE.get(), 0.7f, 0.8f);
+        return true;
+    }
+
     /** Reckoning: the last parried blow goes back through the weapon as one strike at what you face. */
     static boolean act(ServerPlayer p) {
-        float[] bank = BANK.get(p.getUUID());
-        if (bank == null || p.level().getGameTime() - (long) bank[1] > CastTuning.RECKON_TICKS || bank[0] <= 0)
+        float held = held(p);
+        if (held <= 0)
             return false;
         LivingEntity t = ahead(p, 5, 0.6);
         if (t == null)
             return false;
-        float damage = bank[0] * CastTuning.RECKON_SHARE;
-        bank[0] = 0;
+        float damage = held * CastTuning.RECKON_SHARE;
+        BANK.remove(p.getUUID());
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), damage);
         if (stagger(p, t, new Work(damage * ParryTuning.WORK_PER_DAMAGE * 2f)))

@@ -26,6 +26,8 @@ import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import io.github.soundgoodizerfan.feedback.weapon.GunShots;
 
 import net.minecraft.server.level.ServerLevel;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
@@ -70,7 +72,7 @@ public final class Parrying {
         int window, recovery;
         net.minecraft.world.InteractionHand hand;
         if (stats.isPresent()) {
-            window = stats.get().window();
+            window = stats.get().window() + (int) Stats.of(player, Stat.PARRY_WINDOW);
             recovery = stats.get().recovery();
             hand = stats.get().hand();
         } else if (!CombatGear.granting(player, ParryTuning.PUNCH_PROJECTILES).isEmpty()) {
@@ -457,6 +459,7 @@ public final class Parrying {
         // within its rating is a clean parry and costs a point, one far over it costs a lot.
         float over = impact / rating;
         int cost = ParryTuning.WEAR_CLEAN + (over > 1 ? (int) Math.ceil((over - 1) * ParryTuning.WEAR_PER_OVER) : 0);
+        cost = (int) (cost * (1f - Stats.of(defender, Stat.GUARD_WEAR)) + defender.getRandom().nextFloat()); // a part of a point is a chance of one
         stats.stack().hurtAndBreak(ModularStacks.cap(stats.stack(), cost), defender, LivingEntity.getSlotForHand(stats.hand()));
         CombatGear.wear(defender, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.PARRY_WINDOW);
 

@@ -18,14 +18,15 @@ import net.minecraft.util.StringRepresentable;
 
 /**
  * One skill tree, from {@code data/<ns>/skill_tree/*.json}: {@code {"tree": id, "half": h, "order": n, "nodes": [{id, cost,
- * requires, effect, ...}]}}. A node's effect is a move unlock ({@code {"unlock": "riposte"}}) or a
- * {@link Modifier} ({@code {"modifier": "wind_up"}}); there is no plain number to buy.
+ * requires, effect, ...}]}}. A node's effect is a move unlock ({@code {"unlock": "riposte"}}), a {@link Modifier}
+ * ({@code {"modifier": "wind_up"}}) or a small raise of one {@link Stat} ({@code {"stat": "health", "amount": 4}}), an attribute node.
  * Unlocks gate the player's own combat moves only, never a machine or a recipe (plan 0.1's guard).
- * The first {@link #SIDE_DEPTH} nodes in the file are what a side pick may own ({@link Skills#cap}).
+ * The first {@link #SIDE_DEPTH} skills in the file are what a side pick may own ({@link Skills#refusal}); attribute nodes do not count, and a
+ * modifier is the main tree's alone.
  */
 public record SkillTree(String tree, Half half, int order, List<Node> nodes) {
 
-    /** How many of a tree's nodes, from the top of its file, may be owned without it being its half's main tree. */
+    /** How many of a tree's skills, from the top of its file, may be owned without it being its half's main tree. */
     public static final int SIDE_DEPTH = 3;
     /** How many trees of one half may hold bought nodes at once. */
     public static final int TREES_PER_HALF = 2;
@@ -43,16 +44,20 @@ public record SkillTree(String tree, Half half, int order, List<Node> nodes) {
         }
     }
 
-    public record Effect(Optional<String> unlock, Optional<Modifier> modifier) {
+    public record Effect(Optional<String> unlock, Optional<Modifier> modifier, Optional<Stat> stat, float amount) {
         static final Codec<Effect> CODEC = RecordCodecBuilder.<Effect>create(i -> i.group(
                 Codec.STRING.optionalFieldOf("unlock").forGetter(Effect::unlock),
-                Modifier.CODEC.optionalFieldOf("modifier").forGetter(Effect::modifier)).apply(i, Effect::new))
-                .validate(e -> e.unlock.isPresent() != e.modifier.isPresent()
+                Modifier.CODEC.optionalFieldOf("modifier").forGetter(Effect::modifier),
+                Stat.CODEC.optionalFieldOf("stat").forGetter(Effect::stat),
+                Codec.FLOAT.optionalFieldOf("amount", 0f).forGetter(Effect::amount)).apply(i, Effect::new))
+                .validate(e -> (e.unlock.isPresent() ? 1 : 0) + (e.modifier.isPresent() ? 1 : 0) + (e.stat.isPresent() ? 1 : 0) == 1
                         ? DataResult.success(e)
-                        : DataResult.error(() -> "effect needs exactly one of unlock or modifier"));
+                        : DataResult.error(() -> "effect needs exactly one of unlock, modifier or stat"));
         static final StreamCodec<ByteBuf, Effect> STREAM = StreamCodec.composite(
                 ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8), Effect::unlock,
                 ByteBufCodecs.optional(Modifier.STREAM), Effect::modifier,
+                ByteBufCodecs.optional(Stat.STREAM), Effect::stat,
+                ByteBufCodecs.FLOAT, Effect::amount,
                 Effect::new);
     }
 
@@ -152,9 +157,13 @@ public record SkillTree(String tree, Half half, int order, List<Node> nodes) {
 
     /** Whether {@code node} lies past what a side pick may own. */
     public boolean deep(String node) {
-        for (int i = 0; i < Math.min(SIDE_DEPTH, nodes.size()); i++)
-            if (nodes.get(i).id().equals(node))
-                return false;
+        int skills = 0;
+        for (Node n : nodes) {
+            if (n.id().equals(node))
+                return n.effect().modifier().isPresent() || n.effect().unlock().isPresent() && skills >= SIDE_DEPTH;
+            if (n.effect().unlock().isPresent())
+                skills++;
+        }
         return true;
     }
 

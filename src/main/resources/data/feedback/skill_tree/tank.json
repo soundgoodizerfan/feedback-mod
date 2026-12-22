@@ -10,6 +10,11 @@
     {"id": "grit_teeth", "cost": 80, "requires": ["brace"], "effect": {"unlock": "grit_teeth"}},
     {"id": "break_free", "cost": 90, "requires": ["brace"], "effect": {"unlock": "break_free"}},
     {"id": "shield_wall", "cost": 100, "requires": ["grit_teeth"], "effect": {"unlock": "shield_wall"}, "leaves": ["staggered"]},
-    {"id": "unmoved", "cost": 120, "requires": ["shield_wall"], "effect": {"unlock": "unmoved"}, "leaves": ["staggered"]}
+    {"id": "unmoved", "cost": 120, "requires": ["shield_wall"], "effect": {"unlock": "unmoved"}, "leaves": ["staggered"]},
+    {"id": "knockback_resistance", "cost": 20, "requires": ["grab"], "effect": {"stat": "knockback_resistance", "amount": 0.2}},
+    {"id": "health", "cost": 20, "requires": ["brace"], "effect": {"stat": "health", "amount": 4}},
+    {"id": "carry", "cost": 20, "requires": ["grit_teeth"], "effect": {"stat": "carry", "amount": 20}},
+    {"id": "ironfoot", "cost": 60, "requires": ["grit_teeth"], "effect": {"modifier": "ironfoot"}},
+    {"id": "mailed", "cost": 60, "requires": ["shield_wall"], "effect": {"modifier": "mailed"}}
   ]
 }

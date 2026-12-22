@@ -34,7 +34,7 @@ public final class Stamina {
      * but only by the square root: 2.5 times the bar refills about 1.6 times as long.
      */
     public static final float REGEN_GROWTH = 0.5f;
-    /** STAND-IN: below this the bar counts as low (Wind back pays out). */
+    /** STAND-IN: below this the bar counts as low. */
     public static final float LOW = 30f;
     /** Hunger paid per point regained, vanilla exhaustion (4 is one hunger point): 100 points refilled cost 3 exhaustion. */
     public static final float EXHAUSTION_PER_POINT = 0.03f;
@@ -65,7 +65,7 @@ public final class Stamina {
 
     /** The size of this fighter's bar. */
     public static int max(ServerPlayer p) {
-        return CastState.of(p).max();
+        return CastState.of(p).max() + io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.mailed(p);
     }
 
     /** Banks {@code spent} stamina as training: the bar grows a point each time enough is banked, for good. */
@@ -127,7 +127,7 @@ public final class Stamina {
         if (l.value() < max && p.level().getGameTime() - l.lastSpent() > io.github.soundgoodizerfan.feedback.potion.SecondWind.delay(p, DELAY_TICKS)) {
             float base = REGEN * (float) Math.pow(max / (double) BASE_MAX, REGEN_GROWTH);
             float regen = base * (1f + io.github.soundgoodizerfan.feedback.process.FoodPerk.trait(p, "stamina_regen"))
-                    * io.github.soundgoodizerfan.feedback.potion.SecondWind.regenFactor(p)
+                    * io.github.soundgoodizerfan.feedback.potion.SecondWind.regenFactor(p) * io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.regenFactor(p)
                     * io.github.soundgoodizerfan.feedback.potion.Ward.regenFactor(p);
             float to = Math.min(max, l.value() + regen);
             p.causeFoodExhaustion((to - l.value()) * EXHAUSTION_PER_POINT);

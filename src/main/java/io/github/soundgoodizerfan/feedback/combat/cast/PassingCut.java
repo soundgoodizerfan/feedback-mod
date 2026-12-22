@@ -20,7 +20,7 @@ import java.util.UUID;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.later;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.near;
 
-/** Passing Cut: a run through the line ahead, cutting everything passed once. */
+/** Passing Cut: a run through the line ahead, cutting two bodies once each, and one more for each step of the {@link Combo} it spends. */
 final class PassingCut {
 
     /** [OPEN] stand-ins: ticks of the run, blocks a tick, the cut's reach to each side, its share of attack damage, wear. */
@@ -28,6 +28,8 @@ final class PassingCut {
     private static final double SPEED = 0.95, WIDTH = 1.4;
     private static final float SHARE = 1.2f;
     private static final int WEAR = 2;
+    /** Bodies cut without a combo; each step of one spent is another. */
+    private static final int BODIES = 2;
 
     private PassingCut() {
     }
@@ -41,6 +43,7 @@ final class PassingCut {
         ServerLevel level = p.serverLevel();
         CastFx.trail(level, p, new Vec3(0, 0.9, 0), CastFx.STEEL, 0.14f, TICKS);
         CastFx.sound(level, p.position(), FSounds.CAST_WHOOSH.get(), 1f, 1.3f);
+        int most = BODIES + Combo.spend(p);
         Set<UUID> cut = new HashSet<>();
         for (int i = 0; i < TICKS; i++)
             later(p, i, () -> {
@@ -49,7 +52,7 @@ final class PassingCut {
                 p.setDeltaMovement(way.x * SPEED, p.getDeltaMovement().y, way.z * SPEED);
                 p.hurtMarked = true;
                 for (LivingEntity e : near(p, p.position().add(0, 1, 0), WIDTH))
-                    if (cut.add(e.getUUID()))
+                    if (cut.size() < most && cut.add(e.getUUID()))
                         e.hurt(p.damageSources().playerAttack(p), damage);
             });
         weapon.hurtAndBreak(ModularStacks.cap(weapon, WEAR), p, EquipmentSlot.MAINHAND);

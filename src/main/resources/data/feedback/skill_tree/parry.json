@@ -7,9 +7,14 @@
     {"id": "riposte", "cost": 35, "requires": ["challenge"], "effect": {"unlock": "riposte"}, "rearm": "parry", "leaves": ["marked"]},
     {"id": "return_fire", "cost": 50, "requires": ["challenge"], "effect": {"unlock": "return_fire"}},
     {"id": "throwback", "cost": 70, "requires": ["riposte"], "effect": {"unlock": "throwback"}, "rearm": "parry", "leaves": ["staggered"]},
-    {"id": "wind_back", "cost": 80, "requires": ["riposte"], "effect": {"unlock": "wind_back"}, "rearm": "time"},
-    {"id": "slip", "cost": 90, "requires": ["return_fire"], "effect": {"unlock": "slip"}, "rearm": "parry"},
-    {"id": "answer", "cost": 100, "requires": ["throwback"], "effect": {"unlock": "answer"}, "rearm": "strike"},
-    {"id": "reckoning", "cost": 120, "requires": ["answer"], "effect": {"unlock": "reckoning"}, "rearm": "stagger", "leaves": ["staggered"]}
+    {"id": "slip", "cost": 80, "requires": ["return_fire"], "effect": {"unlock": "slip"}, "rearm": "parry"},
+    {"id": "answer", "cost": 90, "requires": ["throwback"], "effect": {"unlock": "answer"}, "rearm": "strike"},
+    {"id": "discharge", "cost": 100, "requires": ["throwback"], "effect": {"unlock": "discharge"}, "rearm": "time", "leaves": ["staggered"]},
+    {"id": "reckoning", "cost": 120, "requires": ["answer"], "effect": {"unlock": "reckoning"}, "rearm": "stagger", "leaves": ["staggered"]},
+    {"id": "parry_window", "cost": 20, "requires": ["challenge"], "effect": {"stat": "parry_window", "amount": 1}},
+    {"id": "guard_wear", "cost": 20, "requires": ["return_fire"], "effect": {"stat": "guard_wear", "amount": 0.5}},
+    {"id": "parry_stamina", "cost": 20, "requires": ["riposte"], "effect": {"stat": "parry_stamina", "amount": 5}},
+    {"id": "reflex", "cost": 60, "requires": ["slip"], "effect": {"modifier": "reflex"}},
+    {"id": "banked", "cost": 60, "requires": ["throwback"], "effect": {"modifier": "banked"}}
   ]
 }

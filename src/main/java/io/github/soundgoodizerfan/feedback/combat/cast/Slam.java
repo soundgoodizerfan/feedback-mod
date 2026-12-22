@@ -12,6 +12,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import net.minecraft.world.phys.Vec3;
 
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
@@ -19,18 +21,21 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.later;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.near;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
-/** Slam: an overhead blow whose weight travels on through the ground, or drives a body out of the air. */
+/** Slam: an overhead blow whose weight travels on through the ground, or drives a body out of the air. From the air it is a {@link Dive}. */
 final class Slam {
 
-    /** STAND-INS: the blow over a plain one, how far it reaches on the ground and for a body in the air, and how fast that body is driven down. */
+    /** STAND-INS: the blow over a plain one, how far it reaches on the ground and for a body in the air, how fast that body is driven down, and how far the crack runs. */
     private static final float SHARE = 1.3f;
-    private static final double REACH = 3.4, AIR_REACH = 6, DRIVE = 1.6;
+    private static final double REACH = 3.4, AIR_REACH = 6, DRIVE = 1.6, CRACK = 7;
 
     private Slam() {
     }
 
     /** Raise what is held, bring it down; the target takes the blow and a crack runs seven blocks on, staggering by its damage and fading with distance. */
     static boolean act(ServerPlayer p) {
+        if (Dive.airborne(p))
+            return Dive.act(p);
+        double reach = CRACK + Stats.of(p, Stat.GROUND_REACH);
         float damage = Casts.blow(p);
         Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.6)).add(0, 0.6, 0);
         CastFx.gather(p.serverLevel(), hand, CastFx.STEEL, 1.2f, 6);
@@ -58,15 +63,15 @@ final class Slam {
                 if (stagger(p, t, new Work(damage * ParryTuning.WORK_PER_DAMAGE)))
                     StateMoves.land(p, "slam", t);
             }
-            for (LivingEntity e : near(p, start.add(d.scale(3.5)), 4.2)) {
+            for (LivingEntity e : near(p, start.add(d.scale(reach / 2)), reach / 2 + 0.7)) {
                 Vec3 off = e.position().subtract(start);
                 double along = off.dot(d), side = off.subtract(d.scale(along)).multiply(1, 0, 1).length();
-                if (along < 0 || along > 7 || side > 1.4 || e == t)
+                if (along < 0 || along > reach || side > 1.4 || e == t)
                     continue;
-                if (stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE * (float) (1 - along / 9))))
+                if (stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE * (float) (1 - along / (reach + 2)))))
                     StateMoves.land(p, "slam", e);
             }
-            CastFx.streak(lv, start.add(0, 0.1, 0), start.add(d.scale(7)).add(0, 0.1, 0), CastFx.EMBER, 0.06f, 6);
+            CastFx.streak(lv, start.add(0, 0.1, 0), start.add(d.scale(reach)).add(0, 0.1, 0), CastFx.EMBER, 0.06f, 6);
             CastFx.slash(lv, start.add(0, 1, 0), d, CastFx.STEEL, 2f, 8);
             CastFx.column(lv, start, CastFx.EMBER, 2f, 8);
             CastFx.pulse(lv, start.add(0, 0.1, 0), Vec3.ZERO, CastFx.EMBER, 2.5f, 8);

@@ -13,6 +13,8 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,7 +44,7 @@ public final class Throwing {
         Vec3 dir = p.getLookAngle().multiply(1, 0, 1);
         dir = dir.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, p.getYRot()) : dir.normalize();
         double speed = Mth.clamp(GrabTuning.THROW_SPEED * BodyMass.of(p) / BodyMass.of(target),
-                GrabTuning.THROW_MIN, GrabTuning.THROW_MAX);
+                GrabTuning.THROW_MIN, GrabTuning.THROW_MAX) * (1f + Stats.of(p, Stat.THROW_POWER));
         target.setDeltaMovement(dir.x * speed, GrabTuning.THROW_UP, dir.z * speed);
         target.hurtMarked = true;
         if (Skills.unlocked(p, SkillKey.BOWLING))

@@ -44,6 +44,8 @@ public final class KickTuning {
 
     /** Ticks a broken guard stays down, per J/Mu of impact over the target's mass, within the bounds. */
     public static final float DISABLE_PER_SPECIFIC_IMPACT = 60f;
+    /** STAND-IN: combo steps a kick spends to knock a body down. */
+    public static final int FLOOR_STEPS = 3;
     public static final int DISABLE_MIN = 20, DISABLE_MAX = 100;
     /** A broken guard always staggers for at least this long. */
     public static final int GUARD_STAGGER_MIN = 10;

@@ -1,0 +1,86 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.combat.cast;
+
+import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
+import io.github.soundgoodizerfan.feedback.core.unit.Work;
+import io.github.soundgoodizerfan.feedback.registry.FSounds;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
+import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
+import io.github.soundgoodizerfan.feedback.combat.state.FightState;
+import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Mob;
+import net.neoforged.neoforge.common.Tags;
+
+/** The finishers struck by hand, each on a body in its own state: Execute on one that cannot move, Quiet kill on one that has not seen it coming. */
+final class Finishers {
+
+    /** STAND-INS: how near the body must be, Execute's blow on one it does not kill, Quiet kill's blow, and how far and how long nobody notices it. */
+    private static final double REACH = 4, EARSHOT = 16;
+    private static final float EXECUTE = 2f, QUIET = 3f;
+    private static final int UNNOTICED = 60;
+    /** More than any body has left: the kill still goes through a totem or a ward like any blow. */
+    private static final float KILL = 100_000f;
+
+    /** Whether a Quiet kill is landing now: a blow Vanish does not mind. */
+    static boolean quiet;
+
+    private Finishers() {
+    }
+
+    /** Execute: kills a body already nearly dead, and the kill costs no stamina; a healthier one, or a boss, takes a heavy blow. */
+    static boolean execute(ServerPlayer p) {
+        LivingEntity t = StateMoves.target(p, SkillKey.EXECUTE, REACH);
+        if (t == null)
+            return false;
+        boolean kill = Weakness.nearlyDead(t) && !t.getType().is(Tags.EntityTypes.BOSSES);
+        strike(p, t, kill ? KILL : Casts.blow(p) * EXECUTE);
+        StateMoves.land(p, SkillKey.EXECUTE, t);
+        if (!t.isAlive())
+            Casts.refund();
+        ServerLevel lv = p.serverLevel();
+        Vec3 c = t.getBoundingBox().getCenter();
+        CastFx.clip(p, "two_handed_slash_vertical_right", CastFx.TWO, 16, 4);
+        CastFx.slash(lv, c, p.getLookAngle(), CastFx.CRIMSON, 2f, 8);
+        CastFx.shards(lv, c, CastFx.CRIMSON, kill ? 2.4f : 1.4f, 9);
+        CastFx.sound(lv, c, FSounds.CAST_SLASH.get(), 1f, 0.7f);
+        CastFx.sound(lv, c, FSounds.CAST_SLAM.get(), 0.8f, 1.2f);
+        return true;
+    }
+
+    /** Quiet kill: one heavy blow, and whoever near was not already after you stays that way. */
+    static boolean quietKill(ServerPlayer p) {
+        LivingEntity t = StateMoves.target(p, SkillKey.QUIET_KILL, REACH);
+        if (t == null)
+            return false;
+        for (LivingEntity e : Casts.near(p, p.position(), EARSHOT))
+            if (e != t && e instanceof Mob m && m.getTarget() != p)
+                Evade.lose(m, p, UNNOTICED);
+        quiet = true;
+        try {
+            strike(p, t, Casts.blow(p) * QUIET);
+        } finally {
+            quiet = false;
+        }
+        StateMoves.land(p, SkillKey.QUIET_KILL, t);
+        FightStates.spend(t, FightState.UNAWARE);
+        ServerLevel lv = p.serverLevel();
+        Vec3 c = t.getBoundingBox().getCenter();
+        CastFx.slash(lv, c, p.getLookAngle(), CastFx.SHADOW, 1.2f, 6);
+        CastFx.sound(lv, c, FSounds.CAST_VEIL.get(), 0.5f, 0.8f);
+        return true;
+    }
+
+    private static void strike(ServerPlayer p, LivingEntity t, float damage) {
+        p.swing(InteractionHand.MAIN_HAND, true);
+        t.invulnerableTime = 0;
+        t.hurt(p.damageSources().playerAttack(p), damage);
+        if (t.isAlive())
+            Casts.stagger(p, t, new Work(Casts.blow(p) * ParryTuning.WORK_PER_DAMAGE));
+    }
+}

@@ -8,7 +8,6 @@ import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import io.github.soundgoodizerfan.feedback.weapon.GunBludgeon;
 import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import java.util.ArrayList;
@@ -32,6 +31,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
+import io.github.soundgoodizerfan.feedback.combat.state.FightState;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -105,9 +109,6 @@ public final class Casts {
 
     private static final List<Later> LATER = new ArrayList<>();
 
-    /** STAND-IN: stamina Wind Back returns. */
-    static final float WIND_BACK = 15f;
-
     /** The wait code (see {@link Rearms#wait}) for a skill whose node needs a trait the held weapon lacks. */
     public static final int WRONG_GEAR = 4;
 
@@ -124,6 +125,7 @@ public final class Casts {
             new Cast("pocket_sand", 15, PocketSand::act),
             new Cast("vanish", 5, false, Vanish::act, Vanish.HOLD),
             new Cast("challenge", 15, Challenge::act),
+            new Cast("discharge", 25, Reckoning::discharge),
             new Cast("reckoning", 30, Reckoning::act),
             new Cast("uppercut", 25, Uppercut::act),
             new Cast("slam", 30, Slam::act),
@@ -135,7 +137,9 @@ public final class Casts {
             new Cast("size_up", 15, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::sizeUp),
             new Cast("coin_flip", 15, CoinShot::flip),
             new Cast("crack_vial", 15, CrackVial::act),
-            new Cast("exploit", 30, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::exploit));
+            new Cast("exploit", 30, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::exploit),
+            new Cast("quiet_kill", 25, Finishers::quietKill),
+            new Cast("execute", 30, Finishers::execute));
 
     private Casts() {
     }
@@ -189,8 +193,7 @@ public final class Casts {
         }
         if (!canFire(p, c))
             return;
-        if (c.hold() == null && c.rearms() && !JewelCasts.is(c.id()) && !io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id())
-                && Modifiers.equipped(p, Modifier.WIND_UP)) {
+        if (plain(c) && Modifiers.equipped(p, Modifier.WIND_UP)) {
             WINDING.put(p.getUUID(), new Winding(slot, c, p.level().getGameTime()));
             return;
         }
@@ -203,9 +206,38 @@ public final class Casts {
         }
     }
 
+    /** A skill's own cast that is pressed and spent: what the Form modifiers change, and not a held one, a free one, a jewel's or a suit's. */
+    private static boolean plain(Cast c) {
+        return c.hold() == null && c.rearms() && !JewelCasts.is(c.id()) && !io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id());
+    }
+
+    /** Whether {@code c} is an answer for {@code p}: free and ready at any time, but only just after a blow or a parry. */
+    private static boolean reflex(ServerPlayer p, Cast c) {
+        return plain(c) && Modifiers.equipped(p, Modifier.REFLEX);
+    }
+
+    /** What {@code c} costs {@code p} now. */
+    private static float cost(ServerPlayer p, Cast c) {
+        if (reflex(p, c) || c.hold() == null && Evade.free(p))
+            return 0f;
+        return Combo.count(p) > 0 ? c.cost() * (1f - Stats.of(p, Stat.COMBO_COST)) : c.cost();
+    }
+
+    private static boolean refunded;
+
+    /** The act running now costs no stamina after all (Execute's kill). */
+    static void refund() {
+        refunded = true;
+    }
+
     /** Whether {@code c} may start now: stamina, and a rearmed technique (a suit cast waits on its own clock). */
     private static boolean canFire(ServerPlayer p, Cast c) {
-        if (Stamina.get(p) < c.cost())
+        if (reflex(p, c)) {
+            if (!Modifiers.answering(p))
+                p.displayClientMessage(Component.translatable("message.feedback.reflex_waits"), true);
+            return Modifiers.answering(p);
+        }
+        if (Stamina.get(p) < cost(p, c))
             return false;
         // Second coin's other coin costs stamina but no rearm.
         boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
@@ -219,6 +251,9 @@ public final class Casts {
     private static boolean complete(ServerPlayer p, Cast c, float power, boolean stagger) {
         boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
         boolean jewel = JewelCasts.is(c.id());
+        float cost = cost(p, c); // before the act, which may spend the combo that makes it cheaper
+        boolean reflex = reflex(p, c);
+        refunded = false;
         Act before = ACT;
         ACT = new Act(p.getUUID(), power, stagger);
         boolean did;
@@ -227,14 +262,27 @@ public final class Casts {
         } finally {
             ACT = before;
         }
-        if (!did)
+        if (!did) {
+            List<FightState> needs = StateMoves.needs(p, c.id());
+            if (!needs.isEmpty()) // the usual miss: say what it was looking for
+                p.displayClientMessage(Component.translatable("message.feedback.cast_needs", Component.translatable("skill.feedback.move." + c.id()),
+                        ComponentUtils.formatList(needs, Component.translatable("screen.feedback.skills.combo.or"),
+                                s -> Component.translatable("fight_state.feedback." + s.getSerializedName()))), true);
             return false;
+        }
         io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/first_cast");
         treeOf(c.id()).ifPresent(t -> io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/cast_" + t));
-        Stamina.spend(p, c.cost());
+        if (cost > 0f && !refunded)
+            Stamina.spend(p, cost);
+        if (c.hold() == null && c.cost() > 0f)
+            Evade.spendFree(p);
+        if (reflex)
+            Modifiers.answered(p);
         // a jewel cast pays, wears and starts its own cooldown inside its act (JewelCasts), a charge at a time
-        if (c.rearms() && !followUp && !jewel)
+        if (c.rearms() && !followUp && !jewel && !reflex) {
             Rearms.spend(p, c.id()); // after the act, so a stagger it dealt does not rearm it at once
+            Modifiers.readyNext(p, c.id());
+        }
         Modifiers.emptyBank(p);
         return true;
     }
@@ -337,7 +385,7 @@ public final class Casts {
 
     /** A stagger from {@code work} of impact on {@code target}, by the same ratio a kick uses; true if it landed. */
     static boolean stagger(ServerPlayer p, LivingEntity target, Work work) {
-        int ticks = ParryTuning.staggerTicks(new Work(work.value() * power(p)), BodyMass.of(target) + BodyMass.worn(target));
+        int ticks = ParryTuning.staggerTicks(new Work(work.value() * power(p) * (1f + Stats.of(p, Stat.STAGGER))), BodyMass.of(target) + BodyMass.worn(target));
         if (ticks <= 0)
             return false;
         CombatTicker.stagger(target, ticks, ParryTuning.STAGGER_SLOW);
@@ -422,6 +470,7 @@ public final class Casts {
             waits.add(c == null ? 0 : !Skills.gearAllows(p, c.id()) || JewelCasts.is(c.id()) && !JewelCasts.owned(p).contains(c.id())
                     || io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) && !Skills.owned(p, c.id()) ? WRONG_GEAR
                     : io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) ? io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id())
+                    : reflex(p, c) ? Modifiers.answering(p) ? 0 : 2 // the code of a parry
                     : !c.rearms() || c.id().equals("coin_flip") && CoinShot.followUp(p) ? 0
                     : JewelCasts.is(c.id()) ? JewelCasts.wait(p, c.id()) : Rearms.wait(p, c.id()));
         }
@@ -446,16 +495,14 @@ public final class Casts {
         }
     }
 
-    /** A parry has just landed on {@code defender} for {@code amount} of damage (Parrying calls this): Reckoning banks it. */
+    /** A parry has just landed on {@code defender} for {@code amount} of damage (Parrying calls this): Reckoning banks it, Reflex answers it, and it may give breath back. */
     public static void parried(LivingEntity defender, net.minecraft.world.damagesource.DamageSource source, float amount) {
         if (!(defender instanceof ServerPlayer p))
             return;
         Reckoning.bank(p, amount);
-        // Wind back: a parry made on a low bar gives breath back.
-        if (Stamina.get(p) < Stamina.LOW && Skills.unlocked(p, SkillKey.WIND_BACK) && Rearms.ready(p, "wind_back")) {
-            Stamina.gain(p, WIND_BACK);
-            Rearms.spend(p, "wind_back");
-            CastFx.sound(p.serverLevel(), p.position(), net.minecraft.sounds.SoundEvents.PLAYER_BREATH, 0.8f, 1.3f);
-        }
+        Modifiers.provoked(p);
+        float back = Stats.of(p, Stat.PARRY_STAMINA);
+        if (back > 0f)
+            Stamina.gain(p, back);
     }
 }

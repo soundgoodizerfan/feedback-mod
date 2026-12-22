@@ -40,11 +40,23 @@ public final class CastHud {
         event.registerAboveAll(Feedback.id("cast_hud"), CastHud::render);
     }
 
+    /** What worn armour adds to the bar (Mailed), weighed twice a second: it reads every piece. */
+    private static int mail, mailAt = -1;
+
+    private static int max(CastState s) {
+        var p = Minecraft.getInstance().player;
+        if (p.tickCount / 10 != mailAt) {
+            mailAt = p.tickCount / 10;
+            mail = io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.weighMail(p);
+        }
+        return s.max() + mail;
+    }
+
     /** Anything that makes the cast HUD matter: stamina spent, a technique waiting, a blow dealt or taken lately. */
     private static boolean inCombat(Minecraft mc, CastState s) {
         var p = mc.player;
         long recent = ClientSettings.castFadeDelay() * 20L;
-        return s.stamina() < s.max() || s.waits().stream().anyMatch(w -> w != 0) || p.hurtTime > 0
+        return s.stamina() < max(s) || s.waits().stream().anyMatch(w -> w != 0) || p.hurtTime > 0
                 || mc.screen instanceof CastRadialScreen
                 || p.tickCount - p.getLastHurtMobTimestamp() < recent
                 || p.tickCount - p.getLastHurtByMobTimestamp() < recent;
@@ -56,7 +68,7 @@ public final class CastHud {
             return;
         CastState s = CastState.of(mc.player);
         boolean any = s.slots().stream().anyMatch(t -> !t.isEmpty());
-        if (!any && s.stamina() >= s.max())
+        if (!any && s.stamina() >= max(s))
             return;
         long now = net.minecraft.Util.getMillis();
         if (inCombat(mc, s))
@@ -65,7 +77,7 @@ public final class CastHud {
         fade += (want - fade) * 0.1f; // glides between full and idle
         if (fade < 0.02f)
             return;
-        double target = s.stamina() / (double) s.max();
+        double target = s.stamina() / (double) max(s);
         shown = shown < 0 ? target : shown + (target - shown) * 0.25; // the bar glides to its value
         RenderSystem.enableBlend();
         RenderSystem.setShaderColor(1f, 1f, 1f, fade);

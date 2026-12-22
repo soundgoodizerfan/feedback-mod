@@ -76,7 +76,7 @@ public final class Rearms {
                 if (n.effect().unlock().filter(tech::equals).isPresent()) {
                     Rearm kind = t.rearmOf(n);
                     long until = who.level().getGameTime()
-                            + BASE_TICKS;
+                            + Modifiers.rearmTicks(who, BASE_TICKS);
                     SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(kind, until, who.level().getGameTime()));
                     return;
                 }
@@ -87,6 +87,25 @@ public final class Rearms {
         long now = who.level().getGameTime();
         long until = now + Math.max(1, ticks);
         SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(Rearm.TIME, until, now));
+    }
+
+    /** {@code tech} is ready again, whatever it waited on. */
+    public static void clear(LivingEntity who, String tech) {
+        Map<String, Spent> mine = SPENT.get(who.getUUID());
+        if (mine != null)
+            mine.remove(tech);
+    }
+
+    /** Everything {@code who} has spent is ready again. */
+    static void clearAll(LivingEntity who) {
+        SPENT.remove(who.getUUID());
+    }
+
+    /** Moves every running clock of {@code who} by {@code ticks}: later for a positive figure, sooner for a negative one. */
+    static void shift(LivingEntity who, int ticks) {
+        Map<String, Spent> mine = SPENT.get(who.getUUID());
+        if (mine != null)
+            mine.replaceAll((tech, s) -> s.kind() == Rearm.TIME ? new Spent(s.kind(), s.until() + ticks, s.at()) : s);
     }
 
     /** {@code who} dealt or took a blow: the fight clock for {@link #QUIET_TICKS}. */

@@ -29,6 +29,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -40,7 +42,7 @@ import java.util.Map;
 /**
  * The combo (Rising tempo): landed hits counted to {@link #MAX}, each step swinging you faster. A different kind of hit from the last (blade, fist,
  * kick, shot) counts double. It drops {@link #WINDOW} after the last hit, but holds while the body you hit is staggered or blinded. The player
- * decides when to spend it (Frenzy); Quick switch and No breathing room read it. The owner's screen is told only when it changes.
+ * decides when to spend it (Kick a few steps, Passing cut and Frenzy all of it); Quick switch and No breathing room read it. The owner's screen is told only when it changes.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Combo {
@@ -78,6 +80,31 @@ public final class Combo {
         if (n > 0)
             drop(p);
         return n;
+    }
+
+    /** Takes {@code steps} off {@code p}'s combo if it has that many. @return whether it did. */
+    public static boolean spend(ServerPlayer p, int steps) {
+        Run r = RUNS.get(p.getUUID());
+        if (r == null || r.count < steps)
+            return false;
+        r.count -= steps;
+        if (r.count == 0)
+            drop(p);
+        else
+            show(p, r);
+        return true;
+    }
+
+    private static int window(ServerPlayer p) {
+        return WINDOW + (int) Stats.of(p, Stat.COMBO_TIME);
+    }
+
+    /** Puts the count on the swing and on the owner's screen. */
+    private static void show(ServerPlayer p, Run r) {
+        var speed = p.getAttribute(Attributes.ATTACK_SPEED);
+        speed.removeModifier(ID);
+        speed.addTransientModifier(new AttributeModifier(ID, SPEED * r.count, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        ComboPayload.send(p, r.count, (int) (r.until - p.level().getGameTime()), r.held);
     }
 
     private static void drop(ServerPlayer p) {
@@ -118,13 +145,10 @@ public final class Combo {
         r.count = Math.min(MAX, r.count + (r.kind != null && !r.kind.equals(kind) ? 2 : 1));
         r.kind = kind;
         r.hitAt = now;
-        r.until = now + WINDOW;
+        r.until = now + window(p);
         r.target = event.getEntity();
         r.held = holds(r.target);
-        var speed = p.getAttribute(Attributes.ATTACK_SPEED);
-        speed.removeModifier(ID);
-        speed.addTransientModifier(new AttributeModifier(ID, SPEED * r.count, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        ComboPayload.send(p, r.count, WINDOW, r.held);
+        show(p, r);
         Vec3 c = r.target.getBoundingBox().getCenter();
         CastFx.shards(p.serverLevel(), c, CastFx.GOLD, 0.5f + r.count * 0.1f, 5);
         CastFx.sound(p.serverLevel(), c, FSounds.CAST_PUNCH.get(), 0.5f, 0.9f + r.count * 0.07f);
@@ -162,10 +186,10 @@ public final class Combo {
         long now = p.level().getGameTime();
         boolean held = holds(r.target);
         if (held)
-            r.until = now + WINDOW;
+            r.until = now + window(p);
         if (held != r.held) {
             r.held = held;
-            ComboPayload.send(p, r.count, WINDOW, held);
+            ComboPayload.send(p, r.count, window(p), held);
         }
         if (now >= r.until)
             drop(p);

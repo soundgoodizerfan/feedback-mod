@@ -15,6 +15,8 @@ import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -40,8 +42,8 @@ public final class MeleeMoves {
                 || !source.is(DamageTypes.PLAYER_ATTACK) || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() || !Skills.unlocked(player, SkillKey.GROUND_SHOCK))
             return;
         LivingEntity target = event.getEntity();
-        Work impact = new Work(event.getNewDamage() * ParryTuning.WORK_PER_DAMAGE);
-        for (LivingEntity near : target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(RADIUS),
+        Work impact = new Work(event.getNewDamage() * ParryTuning.WORK_PER_DAMAGE * (1f + Stats.of(player, Stat.STAGGER)));
+        for (LivingEntity near : target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(RADIUS + Stats.of(player, Stat.GROUND_REACH)),
                 e -> e != player && e != target && e.isAlive() && !e.isSpectator() && !player.isAlliedTo(e) && !e.isAlliedTo(player))) {
             near.knockback(KNOCK, target.getX() - near.getX(), target.getZ() - near.getZ());
             int ticks = ParryTuning.staggerTicks(impact, ParryTuning.standInMass(near));

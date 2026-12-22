@@ -16,7 +16,7 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.later;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
-/** Uppercut: a short crouch, then a rising blow with whatever is held that throws a body high into the air. */
+/** Uppercut: a short crouch, then a rising blow with whatever is held that throws a body high into the air, and a crouched fighter up beside it. */
 final class Uppercut {
 
     /** Blocks a tick a body is launched up: about seven blocks of height. */
@@ -32,6 +32,7 @@ final class Uppercut {
     /** Uppercut: after a quick windup, one blow (seven for a bare fist, a weapon its own damage) that launches a body about seven blocks up. A miss leaves you staggered for a moment. */
     static boolean act(ServerPlayer p) {
         CastFx.clip(p, "one_handed_uppercut_right", CastFx.OFF, CLIP, WINDUP);
+        boolean crouched = p.isShiftKeyDown();
         later(p, WINDUP, () -> {
             if (!p.isAlive())
                 return;
@@ -49,6 +50,8 @@ final class Uppercut {
             t.hurt(p.damageSources().playerAttack(p), dmg);
             t.setDeltaMovement(t.getDeltaMovement().x, LAUNCH, t.getDeltaMovement().z);
             t.hurtMarked = true;
+            if (crouched)
+                Dive.rise(p, LAUNCH);
             StateMoves.land(p, "uppercut", t);
             stagger(p, t, new Work(dmg * ParryTuning.WORK_PER_DAMAGE));
             Vec3 c = t.getBoundingBox().getCenter();

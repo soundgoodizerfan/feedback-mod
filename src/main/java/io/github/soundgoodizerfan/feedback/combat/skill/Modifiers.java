@@ -18,6 +18,17 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import io.github.soundgoodizerfan.feedback.combat.gear.WornLoad;
+import io.github.soundgoodizerfan.feedback.registry.FSounds;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -26,14 +37,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Modifiers (skill rework spec 5): which a fighter owns, which sit in the three sockets of {@link CastState}, and the rules Ironfoot and Banked
- * add outside the casts (Wind-up lives in {@link Casts}, where a cast key is pressed). {@link #equipped} only reads the socket; a node lost to a
+ * Modifiers: which a fighter owns, which sit in the three sockets of {@link CastState}, and the rules they add outside the casts (what a pressed
+ * cast key does with Wind-up, Reflex or Neighbours on is in {@link Casts}). {@link #equipped} only reads the socket; a node lost to a
  * respec empties its socket within a second (the sweep in {@link #onTick}).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Modifiers {
 
-    private static final ResourceLocation IRONFOOT_ID = Feedback.id("ironfoot");
+    private static final ResourceLocation SLOW_ID = Feedback.id("footing");
 
     /** Stamina points banked since each Banked fighter's last cast. */
     private static final Transient<float[]> BANK = Transient.create();
@@ -91,16 +102,17 @@ public final class Modifiers {
         return true;
     }
 
-    /** Ironfoot's slower walk, on exactly while it is equipped; touched on equip, login and respawn, never per tick. */
+    /** What a socket changes on the body: the slower walk of Ironfoot or Low guard, and Mailed's bar. Run on equip, login and respawn. */
     private static void refresh(ServerPlayer p) {
         var speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
-        boolean on = equipped(p, Modifier.IRONFOOT);
-        if (on == speed.hasModifier(IRONFOOT_ID))
-            return;
-        if (on)
-            speed.addTransientModifier(new AttributeModifier(IRONFOOT_ID, -CastTuning.IRONFOOT_SLOW, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        else
-            speed.removeModifier(IRONFOOT_ID);
+        boolean on = equipped(p, Modifier.IRONFOOT) || equipped(p, Modifier.LOW_GUARD);
+        if (on != speed.hasModifier(SLOW_ID)) {
+            if (on)
+                speed.addTransientModifier(new AttributeModifier(SLOW_ID, -CastTuning.FOOTING_SLOW, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            else
+                speed.removeModifier(SLOW_ID);
+        }
+        mail(p);
     }
 
     /** Whether the cast {@code move} carries its fighter and Ironfoot is on: it refuses to slot or fire. */
@@ -144,15 +156,192 @@ public final class Modifiers {
         return 1f + bank(p) / Stamina.max(p) * CastTuning.BANK_POWER;
     }
 
-    /** {@code DamageResolver} BLOW, attacker's multipliers: the cast's power, and Banked's factor on a melee blow or a cast's. */
+    /** {@code DamageResolver} BLOW, attacker's multipliers: the cast's power, then what the sockets make of a blow, shot or cast of the player's own. */
     public static void onBlow(LivingIncomingDamageEvent event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p))
+        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getEntity() == p)
             return;
         float k = Casts.power(p);
-        if (equipped(p, Modifier.BANKED) && (Casts.acting(p) || event.getSource().is(DamageTypes.PLAYER_ATTACK)))
+        boolean melee = Casts.acting(p) || event.getSource().is(DamageTypes.PLAYER_ATTACK);
+        if (melee && equipped(p, Modifier.BANKED))
             k *= bankFactor(p);
+        if (melee || event.getSource().getDirectEntity() instanceof Projectile) {
+            if (equipped(p, Modifier.LOW_GUARD) && p.isCrouching())
+                k *= 1f + CastTuning.LOW_GUARD_POWER;
+            else if (equipped(p, Modifier.HIGH_GROUND))
+                k *= 1f + Mth.clamp((float) (p.getY() - event.getEntity().getY()) * CastTuning.HEIGHT_POWER, -CastTuning.HEIGHT_MAX, CastTuning.HEIGHT_MAX);
+            else if (equipped(p, Modifier.DRIFTER))
+                k *= 1f - CastTuning.DRIFT_POWER + 2f * CastTuning.DRIFT_POWER * Math.min(1f, pace(p) / CastTuning.DRIFT_FULL);
+            if (equipped(p, Modifier.DUELIST))
+                k *= duel(p, event.getEntity());
+        }
         if (k != 1f)
             event.setAmount(event.getAmount() * k);
+    }
+
+    // --- Drifter ------------------------------------------------------------------------------
+
+    /** Where each Drifter was last tick (x, z) and how fast they have been going, blocks a tick, smoothed over the gaps between their packets. */
+    private static final Transient<double[]> PACE = Transient.create();
+
+    private static float pace(ServerPlayer p) {
+        double[] at = PACE.get(p.getUUID());
+        return at == null ? 0f : (float) at[2];
+    }
+
+    private static void step(ServerPlayer p) {
+        double[] at = PACE.computeIfAbsent(p.getUUID(), k -> new double[]{p.getX(), p.getZ(), 0});
+        double went = Math.min(1, Math.hypot(p.getX() - at[0], p.getZ() - at[1])); // a teleport is no run
+        at[0] = p.getX();
+        at[1] = p.getZ();
+        at[2] += (went - at[2]) * 0.2;
+    }
+
+    // --- Duelist ------------------------------------------------------------------------------
+
+    private record Met(int blows, long at) {
+    }
+
+    /** Per Duelist: how many blows running each body has had from them, and when the last was. */
+    private static final Transient<Map<UUID, Met>> MET = Transient.create();
+
+    /** The first blow on a fresh body is big, each after it weaker; a body left alone for a while is fresh again. All blows of one tick count as one. */
+    private static float duel(ServerPlayer p, LivingEntity t) {
+        long now = p.level().getGameTime();
+        Map<UUID, Met> mine = MET.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
+        mine.values().removeIf(m -> now - m.at() > CastTuning.DUEL_FRESH_TICKS);
+        Met m = mine.get(t.getUUID());
+        int blows = m == null ? 0 : m.at() == now ? m.blows() : m.blows() + 1;
+        mine.put(t.getUUID(), new Met(blows, now));
+        return blows == 0 ? CastTuning.DUEL_FIRST : Math.max(CastTuning.DUEL_LEAST, 1f - blows * CastTuning.DUEL_DECAY);
+    }
+
+    // --- Mailed -------------------------------------------------------------------------------
+
+    /** The stamina each Mailed fighter's armour adds to the bar, weighed once a second. */
+    private static final Transient<Integer> MAIL = Transient.create();
+
+    /** The stamina the armour on {@code p} adds to the bar: one a Mu, to a cap. Weighs every piece, so keep the answer. */
+    public static int weighMail(Player p) {
+        return equipped(p, Modifier.MAILED) ? Math.min(CastTuning.MAIL_MAX, Math.round(WornLoad.mass(p))) : 0;
+    }
+
+    /** {@link #weighMail} as of the last second. */
+    public static int mailed(ServerPlayer p) {
+        return MAIL.getOrDefault(p.getUUID(), 0);
+    }
+
+    private static void mail(ServerPlayer p) {
+        int now = weighMail(p);
+        if (now == mailed(p))
+            return;
+        MAIL.put(p.getUUID(), now);
+        Stamina.clampToMax(p);
+    }
+
+    /** What the Flow socket makes of stamina coming back. */
+    public static float regenFactor(ServerPlayer p) {
+        return equipped(p, Modifier.MAILED) ? CastTuning.MAIL_REGEN : 1f;
+    }
+
+    // --- Reflex -------------------------------------------------------------------------------
+
+    /** Per Reflex fighter: the tick their answer window closes, and the tick the next may open. */
+    private static final Transient<long[]> ANSWER = Transient.create();
+
+    /** {@code p} was struck or parried: with Reflex on, one cast may answer it. */
+    public static void provoked(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        long[] a = ANSWER.computeIfAbsent(p.getUUID(), k -> new long[2]);
+        if (!equipped(p, Modifier.REFLEX) || now < a[1])
+            return;
+        a[0] = now + CastTuning.REFLEX_TICKS;
+        a[1] = now + CastTuning.REFLEX_EVERY;
+        p.playNotifySound(FSounds.CAST_LOCK.get(), SoundSource.PLAYERS, 0.6f, 1.6f);
+    }
+
+    /** Whether a Reflex cast may fire now. */
+    public static boolean answering(ServerPlayer p) {
+        long[] a = ANSWER.get(p.getUUID());
+        return a != null && p.level().getGameTime() < a[0];
+    }
+
+    /** The answer was given: no other until the next blow. */
+    public static void answered(ServerPlayer p) {
+        long[] a = ANSWER.get(p.getUUID());
+        if (a != null)
+            a[0] = 0;
+    }
+
+    // --- Neighbours ---------------------------------------------------------------------------
+
+    /** How long a timed rearm of {@code who} takes: longer with Neighbours, which readies casts its own way. */
+    static int rearmTicks(LivingEntity who, int base) {
+        return who instanceof ServerPlayer p && equipped(p, Modifier.NEIGHBOURS) ? Math.round(base * CastTuning.NEIGHBOUR_REARM) : base;
+    }
+
+    /** {@code cast} fired and is spent: with Neighbours on, the next cast round the wheel is ready again. */
+    public static void readyNext(ServerPlayer p, String cast) {
+        if (!equipped(p, Modifier.NEIGHBOURS))
+            return;
+        List<String> slots = CastState.of(p).slots();
+        int at = slots.indexOf(cast);
+        for (int i = 1; at >= 0 && i < slots.size(); i++) {
+            String next = slots.get((at + i) % slots.size());
+            if (!next.isEmpty()) {
+                Rearms.clear(p, next);
+                return;
+            }
+        }
+    }
+
+    // --- Fade, Cull ---------------------------------------------------------------------------
+
+    private record Foe(LivingEntity body, long at) {
+    }
+
+    /** Per fighter: the body they last traded blows with up close (Fade), and the one they last struck (Cull). */
+    private static final Transient<Foe> CLOSE = Transient.create(), STRUCK = Transient.create();
+
+    @SubscribeEvent
+    public static void onDamaged(LivingDamageEvent.Post event) {
+        if (event.getNewDamage() <= 0f || !(event.getSource().getEntity() instanceof LivingEntity by) || by == event.getEntity())
+            return;
+        LivingEntity hurt = event.getEntity();
+        if (by instanceof ServerPlayer p) {
+            if (equipped(p, Modifier.CULL))
+                STRUCK.put(p.getUUID(), new Foe(hurt, p.level().getGameTime()));
+            close(p, hurt);
+        }
+        if (hurt instanceof ServerPlayer p) {
+            provoked(p);
+            close(p, by);
+        }
+    }
+
+    private static void close(ServerPlayer p, LivingEntity foe) {
+        if (equipped(p, Modifier.FADE) && p.distanceTo(foe) <= CastTuning.FADE_NEAR)
+            CLOSE.put(p.getUUID(), new Foe(foe, p.level().getGameTime()));
+    }
+
+    /** Once a second: Fade's and Cull's hand on the clocks. */
+    private static void clocks(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        if (equipped(p, Modifier.FADE)) {
+            Foe f = CLOSE.get(p.getUUID());
+            if (f != null && now - f.at() > CastTuning.FOE_TICKS)
+                CLOSE.remove(p.getUUID());
+            else if (f != null && f.body().isAlive() && p.distanceTo(f.body()) < CastTuning.FADE_FAR)
+                Rearms.shift(p, CastTuning.CLOCK_SLOW);
+            else if (f != null) {
+                CLOSE.remove(p.getUUID());
+                Rearms.clearAll(p);
+                p.playNotifySound(FSounds.CAST_VEIL.get(), SoundSource.PLAYERS, 0.6f, 1.5f);
+            }
+        } else if (equipped(p, Modifier.CULL)) {
+            Foe f = STRUCK.get(p.getUUID());
+            if (f != null && now - f.at() <= CastTuning.FOE_TICKS)
+                Rearms.shift(p, f.body().getHealth() < f.body().getMaxHealth() / 2 ? -CastTuning.CLOCK_FAST : CastTuning.CLOCK_SLOW);
+        }
     }
 
     // --- Ironfoot -----------------------------------------------------------------------------
@@ -172,8 +361,15 @@ public final class Modifiers {
 
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0)
+        if (!(event.getEntity() instanceof ServerPlayer p))
             return;
+        if (equipped(p, Modifier.DRIFTER))
+            step(p);
+        if (p.tickCount % 20 != 0)
+            return;
+        clocks(p);
+        mail(p);
+        Stats.refresh(p);
         CastState s = CastState.of(p);
         for (Modifier.Slot slot : Modifier.Slot.values()) {
             Modifier m = byId(s.modifier(slot));
@@ -187,13 +383,19 @@ public final class Modifiers {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p)
+        if (event.getEntity() instanceof ServerPlayer p) {
             refresh(p);
+            Stats.refresh(p);
+        }
     }
 
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p)
-            refresh(p);
+        if (!(event.getEntity() instanceof ServerPlayer p))
+            return;
+        refresh(p);
+        Stats.refresh(p);
+        if (!event.isEndConquered())
+            p.setHealth(p.getMaxHealth());
     }
 }

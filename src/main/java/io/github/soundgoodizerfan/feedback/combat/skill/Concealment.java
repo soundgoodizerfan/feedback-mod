@@ -13,7 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 
 /**
- * Quiet feet, the other half: a player holding a weapon that scores on stealth ({@link WeaponProfile#stealth}) is noticed
+ * The quiet attribute node, the other half: a player holding a weapon that scores on stealth ({@link WeaponProfile#stealth}) is noticed
  * from nearer, in proportion to the share. A held item above the burn line glows and is seen: no help from it.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -38,7 +38,7 @@ public final class Concealment {
             askedTick = now;
             askedPlayer = p.getUUID();
             double hide = 1.0;
-            if (Skills.unlocked(p, SkillKey.QUIET_FEET) && !ItemHeat.isHot(held, p.level())) {
+            if (Stats.of(p, Stat.QUIET) > 0f && !ItemHeat.isHot(held, p.level())) {
                 float stealth = WeaponProfile.of(held).stealth();
                 if (stealth >= MIN_STEALTH)
                     hide = 1.0 - MAX_HIDE * stealth;
