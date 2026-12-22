@@ -189,6 +189,11 @@ public class SkillTreeScreen extends Screen {
     /** When the last tab switch began to pop its nodes in (0 for none), when the last pop sounded, and how many nodes were out by then. */
     private long popAt, popSounded;
     private int popped;
+    /** The pointer in the space the chips being drawn are in (off the screen where they cannot be pointed at), and the chip found under it this frame. */
+    private int chipMx, chipMy;
+    private FightState overChip;
+    /** What the chip under the pointer says of its node ("Needs pinned"), or null in the panel, which says it beside the chip. */
+    private Component overChipSays;
 
     private SkillTreeScreen() {
         super(Component.translatable("screen.feedback.skills"));
@@ -997,10 +1002,23 @@ public class SkillTreeScreen extends Screen {
         g.fill(x - 1, y - 1, x + 1, y + 1, 0xFFFFFFFF);
     }
 
-    private void chip(GuiGraphics g, int x, int y, FightState s) {
+    /** @return whether the pointer is on it */
+    private boolean chip(GuiGraphics g, int x, int y, FightState s) {
+        boolean over = chipMx >= x - 1 && chipMx <= x + CHIP && chipMy >= y - 1 && chipMy <= y + CHIP;
+        if (over) {
+            overChip = s;
+            overChipSays = null;
+        }
         g.fill(x - 1, y - 1, x + CHIP + 1, y + CHIP + 1, 0xFF05070C);
         g.fill(x, y, x + CHIP, y + CHIP, 0xFF000000 | s.colour);
         g.drawCenteredString(font, s.letter, x + CHIP / 2, y + 1, 0xFFFFFFFF);
+        return over;
+    }
+
+    /** From here on chips are hit by a pointer at ({@code mx}, {@code my}), or by none. */
+    private void chipPointer(boolean on, int mx, int my) {
+        chipMx = on ? mx : Integer.MIN_VALUE;
+        chipMy = my;
     }
 
     // --- render -----------------------------------------------------------------------------
@@ -1067,6 +1085,9 @@ public class SkillTreeScreen extends Screen {
         shift += (shiftTo - shift) * k;
         int sy = scroll.px(), aside = Math.round(shift);
         int hover = opening.settled() && dragRow < 0 ? rowAt(mouseX, mouseY) : -1;
+        boolean point = opening.settled() && dragRow < 0;
+        overChip = null;
+        chipPointer(point && inMiddle(mouseX, mouseY), mouseX + aside, mouseY);
         int acc = accent();
         g.fill(0, 0, width, height, 0x7005070C); // translucent: the world shows through
         SKIN.backdrop(g, 0, 0, width, height, now);
@@ -1134,6 +1155,7 @@ public class SkillTreeScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(0, 0, 200); // over the centre's item, which draws at 150
         vignette(g);
+        chipPointer(point && inMiddle(mouseX, mouseY), mouseX, mouseY);
         if (wornFrom < rows.size()) {
             int py = TOP + MARGIN - sy;
             SKIN.plaque(g, MARGIN, py, WORN_W, TITLE_H + (rows.size() - wornFrom) * RH + 6);
@@ -1208,9 +1230,12 @@ public class SkillTreeScreen extends Screen {
         }
         int chipY = tight ? cy + r.r() - 5 : cy - CHIP / 2;
         for (int k = 0; k < r.needs().size(); k++)
-            chip(g, cx - r.r() - (tight ? 4 : CHIP + 1), chipY + k * (CHIP + 1), r.needs().get(k));
+            if (chip(g, cx - r.r() - (tight ? 4 : CHIP + 1), chipY + k * (CHIP + 1), r.needs().get(k))) // any one of them will do, so it names them all
+                overChipSays = Component.translatable(r.node().consumes() ? "screen.feedback.skills.combo.uses" : "screen.feedback.skills.combo.needs",
+                        ComponentUtils.formatList(r.needs(), Component.translatable("screen.feedback.skills.combo.or"), SkillTreeScreen::stateName));
         for (int k = 0; k < r.leaves().size(); k++)
-            chip(g, cx + r.r() + (tight ? 4 - CHIP : 2), chipY + k * (CHIP + 1), r.leaves().get(k));
+            if (chip(g, cx + r.r() + (tight ? 4 - CHIP : 2), chipY + k * (CHIP + 1), r.leaves().get(k)))
+                overChipSays = Component.translatable("screen.feedback.skills.combo.leaves", stateName(r.leaves().get(k)));
         badge(g, cx, cy, r.r(), s, r.hue());
         for (int k = 0; k < r.label().length; k++)
             g.drawString(font, r.label()[k], cx + 16, cy - r.label().length * 9 / 2 + k * 9 + 1, SKIN.ink(), false);
@@ -1247,6 +1272,7 @@ public class SkillTreeScreen extends Screen {
         g.drawString(font, infoKind, tx, y + 2, SKIN.dim(), false);
 
         int by = top + bodyTop(), bh = bodyH();
+        chipPointer(opening.settled() && dragRow < 0 && mouseY >= by && mouseY < by + bh, mouseX, mouseY);
         g.enableScissor(x, by, width, by + bh);
         y = by - infoScroll.px();
         for (Line l : info) {
@@ -1335,6 +1361,14 @@ public class SkillTreeScreen extends Screen {
     private void tips(GuiGraphics g, int mouseX, int mouseY) {
         if (!opening.settled() || dragRow >= 0)
             return;
+        if (overChip != null) {
+            List<FormattedCharSequence> tip = new ArrayList<>();
+            if (overChipSays != null)
+                tip.addAll(font.split(overChipSays, PANEL_W));
+            tip.addAll(font.split(Component.translatable("fight_state.feedback." + overChip.getSerializedName() + ".tip").withStyle(net.minecraft.ChatFormatting.GRAY), PANEL_W));
+            g.renderTooltip(font, tip, mouseX, mouseY);
+            return;
+        }
         int slot = slotAt(mouseX, mouseY);
         if (slot >= 0)
             g.renderTooltip(font, slotTip[slot], mouseX, mouseY);

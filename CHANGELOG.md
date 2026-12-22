@@ -10,6 +10,7 @@ Newest first. Player-facing changes only.
 - New skills include Unmoved, Slip Through, Planted, Point Blank, Quick Switch, No Breathing Room, Follow-Through, Afterimage, Discharge, Steam Burst, Quiet Kill and Execute. Vanish, Throw, Slam, Flurry, Crack Vial, Opening and Exploit work differently (see Skills).
 - The skill screen has one tab for defense and one for offense: a half's three trees grow from one center, each marked main tree, side pick or closed, and what you can no longer reach is dimmed.
 - The tree now fills the skill screen. Point at a node for its name; click it and a panel slides in from the right with its icon, what it costs, needs and does, and the button to learn or equip it. Switching tabs pops the nodes in one after another.
+- Point at a state chip beside a skill to read what the state is and what the skill does with it.
 - The trees are longer: attribute nodes are now steps on the way up, and each tree has two long branches. A whole tree costs about what it did.
 - Eleven casts join them: Barge and Hook (Tank), Vault and Hamstring (Dodge), Bind and Sunder (Parry), Whirl and Uproot (Heavy), Chase and Medley (Pressure), Flashpoint (Finisher). See Skills.
 - A combo tells six kinds of hit apart (cut, pierce, blunt, fist, kick, shot) by how the blow lands and shows the last four under its pips. With Quick Switch, throwing your weapon puts the next one in your hand, and hitting the body it struck brings it back.
