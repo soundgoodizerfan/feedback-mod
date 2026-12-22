@@ -196,7 +196,7 @@ Heavy covers launching, slamming, throwing and shoving bodies. Sorted by price. 
 | Skill | Cost | Needs | What it does |
 | --- | --- | --- | --- |
 | Uppercut | 20 | | Cast: a quick windup, then a rising blow with whatever you hold, launching a body about seven blocks up. Crouch as you cast and you go up with it, ready to Slam it back down. Bare hands and plated fists hit for seven and up; a weapon hits for its own damage. Leaves airborne. A miss staggers you. Costs 25 stamina. |
-| Slam | 30 | Uppercut | Cast, on the ground: bring what you hold down. The target takes the blow and a crack runs seven blocks on, staggering by damage and fading with distance. In the air (a clear block below you): dive at an airborne body, or forward and down. You ride the first body you meet into the ground, and the landing strikes everything within three blocks, harder the further you fell. A body too heavy throws you off. Leaves staggered. Costs 30 stamina. |
+| Slam | 30 | Uppercut | Cast, on the ground: bring what you hold down. Bare-handed (plated fists count), it works only on a body that is in the air, such as after Uppercut; with a weapon it hits any target. The target takes the blow and a crack runs seven blocks on, staggering by damage and fading with distance. In the air (a clear block below you), bare-handed or not: dive at an airborne body, or forward and down. You ride the first body you meet into the ground, and the landing strikes everything within three blocks, harder the further you fell. A body too heavy throws you off. Leaves staggered. Costs 30 stamina. |
 | Planted | 40 | Uppercut | Stand still for a second and your blows and shots land a fifth harder, or two fifths while you are braced. Being braced also keeps an arrow on your sight line and most of the heat out of a gun's spread. Moving loses it. |
 | Whirl | 50 | Heavy hands | Cast: one full turn with whatever you hold, three quarters of a full blow to everything within three and a half blocks. Each body it staggers brings the next turn a second sooner, up to four. Leaves staggered. Rearms on a timer. Costs 30 stamina. |
 | Ground shock | 50 | Deep roots | A blow of 5 damage or more, from any weapon or a plated fist, shakes the ground: bodies within 2.5 blocks of the target are knocked back and staggered. Leaves staggered. |
@@ -254,14 +254,14 @@ Finisher covers reading a creature and cashing in the openings on it. Sorted by 
 | Skill | Cost | Needs | What it does |
 | --- | --- | --- | --- |
 | Size up | 20 | | Cast: read the creature under your crosshair (24 blocks, in sight) for fifteen seconds: armor, toughness, health and what it gives away at that moment. Leaves marked. Costs 15 stamina. |
-| Exploit | 30 | Known quarry | Cast, at something marked, in sight: for three seconds your next hit on it lands two and a half times as hard. Needs marked and uses it up. Rearms on a landed blow. Costs 30 stamina. |
+| Exploit | 30 | Known quarry | Cast, at something marked, in sight: for three seconds your next other hit on it lands two and a half times as hard. Execute, Quiet kill and Flashpoint gain nothing from it and leave it standing. Needs marked and uses it up. Rearms on a landed blow. Costs 30 stamina. |
 | Opening | 40 | Size up | Your blows and shots land harder for each setup on the target: nearly dead 20%, burning 20%, wet 10%, blinded 20%, staggered 30%, pinned 20%, unaware 25%, facing away 25%, marked 10%. Up to 80% together. |
 | Coin flip | 50 | Long memory | Cast: toss a coin and hit it with a bullet, an arrow or a thrown weapon. A harder coin than what strikes it rebounds the shot to a marked body within 24 blocks, or the nearest one; a softer one is punched through. Cast again while it is up for a second coin, and the shot goes from coin to coin. Uses up a stamped coin and 15 stamina; a coin nothing strikes comes back. Rearms on a landed blow, or 30 s out of a fight. See [Lathe](Lathe.md) for coins. |
 | Quiet kill | 50 | Opening | Cast, at something unaware or disordered within four blocks: one blow three times as hard as a full one. Nobody near who was not already after you notices, and it does not end Vanish. Needs unaware or disordered and uses it up. Rearms on a timer. Costs 25 stamina. |
 | Crack vial | 60 | Quiet kill | Cast: a potion from your pack smashes on the body at arm's length: a whole dose on that one body, and a small stagger. A water bottle soaks it for ten seconds instead. Leaves disordered. Costs 15 stamina. |
 | Steam burst | 70 | Crack vial | Strike a wet body with a hot weapon or gun barrel and the water flashes to steam: everyone within three and a half blocks is scalded by its heat and blinded for three seconds. The weapon cools 80 Tu and the body is dry. Leaves disordered. Rearms on a timer. |
 | Flashpoint | 80 | Steam burst | Cast, at something burning within four blocks: a full blow, and the rest of its fire goes off at once: four damage and one more for each second left, up to twelve. The fire goes out, and everything within three and a half blocks takes half the flash and catches. Needs hot and uses it up. Rearms on a timer. Costs 25 stamina. |
-| Execute | 80 | True ring | Cast, at something staggered or pinned within four blocks: a blow twice as hard as a full one, and death to anything under 30% health. A kill costs no stamina. Bosses only take the blow. Needs staggered or pinned and uses it up. Rearms on a timer. Costs 30 stamina. |
+| Execute | 80 | True ring | Cast, at something pinned within four blocks: a blow twice as hard as a full one, and death to anything under 30% health. A kill costs no stamina. Bosses only take the blow. Needs pinned and uses it up. Rearms on a timer. Costs 30 stamina. |
 
 | Attribute node | Needs | What it does |
 | --- | --- | --- |
@@ -277,14 +277,14 @@ Finisher covers reading a creature and cashing in the openings on it. Sorted by 
 ## Example chains
 
 - Crouch and cast Uppercut: you rise with the body. Cast Slam in the air to ride it back into the ground. Cast Chase within five seconds of the hit to dash to the body wherever it went.
-- Hook drags a body to you and leaves it pinned, so Throw or, with a free hand, Grab can follow, and Execute finishes a pinned body. Hamstring and Bind leave pinned too.
-- Barge leaves a body staggered and airborne: Throw, Slam in the air or Execute can follow.
-- Whirl staggers everything around you, and Execute or Throw then works on any of them.
+- Hook drags a body to you and leaves it pinned, so Throw or, with a free hand, Grab can follow, and Execute finishes a pinned body. Hamstring and Bind leave pinned too, as do cobweb, powder snow, berry bushes and honey.
+- Barge leaves a body staggered and airborne: Throw or Slam in the air can follow.
+- Whirl staggers everything around you, and Throw then works on any of them.
 - Vault or Slip through leaves the creature unaware of you, so Quiet kill works at once.
-- Size up marks a creature; Exploit then hits it two and a half times as hard.
+- Size up marks a creature; Exploit then makes your next other hit on it two and a half times as hard.
 - Crack vial with a water bottle soaks a body. A hot weapon on it triggers Steam burst, which blinds everything nearby. Quiet kill works on the blinded.
 - Flashpoint needs a burning body: fire, lava or a hot weapon sets it up.
-- Flurry or Kick staggers a body. Execute then finishes it.
+- Flurry or Kick staggers a body, which Throw can then pick up.
 - Land different kinds of hit (a blade, then a kick, then a shot) and cast Medley to replay them.
 - Parry a blow struck by hand, then cast Bind within two seconds to hold the attacker pinned.
 

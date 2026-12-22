@@ -15,6 +15,7 @@ Newest first. Player-facing changes only.
 - A combo tells six kinds of hit apart (cut, pierce, blunt, fist, kick, shot) by how the blow lands and shows the last four under its pips. With Quick switch, throwing your weapon puts the next one in your hand, and hitting the body it struck brings it back.
 - Every tree has two modifiers and three attribute nodes. Modifiers are rule changes with a downside, learned in a half's main tree and slotted into the Form, Footing or Flow socket. Attribute nodes are small plain bonuses. See Skills.
 - Uppercut while crouched lifts you with the body, Slam in the air is a dive that rides a body into the ground, Kick spends combo steps to break a guard, and a cast that finds no body in the state it needs says so above the hotbar. See Skills.
+- Slam from the ground with bare hands works only on a body that is in the air; with a weapon it is as before. Execute needs a pinned body, not a staggered one. Exploit no longer adds to Execute, Quiet kill or Flashpoint and waits for your next other hit.
 - Free to everyone: Field dressing, Shove on vehicles, Staff guard with a staff, and hitting with a gun, which is a stab with a bayonet fitted.
 - Arrows and thrown weapons can strike a flipped coin.
 - A kick costs its 10 stamina, not 25.

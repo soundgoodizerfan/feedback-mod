@@ -16,6 +16,6 @@
     {"id": "rebound", "cost": 20, "requires": ["coin_flip"], "effect": {"stat": "rebound", "amount": 8}},
     {"id": "steam_burst", "cost": 70, "requires": ["crack_vial"], "effect": {"unlock": "steam_burst"}, "rearm": "time", "leaves": ["disordered"]},
     {"id": "flashpoint", "cost": 80, "requires": ["steam_burst"], "effect": {"unlock": "flashpoint"}, "rearm": "time", "needs": ["hot"], "consumes": true},
-    {"id": "execute", "cost": 80, "requires": ["rebound"], "effect": {"unlock": "execute"}, "rearm": "time", "needs": ["staggered", "pinned"], "consumes": true}
+    {"id": "execute", "cost": 80, "requires": ["rebound"], "effect": {"unlock": "execute"}, "rearm": "time", "needs": ["pinned"], "consumes": true}
   ]
 }

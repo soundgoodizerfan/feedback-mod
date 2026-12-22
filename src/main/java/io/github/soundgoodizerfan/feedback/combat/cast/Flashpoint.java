@@ -27,9 +27,7 @@ final class Flashpoint {
             return false;
         float flash = Math.min(MOST, LEAST + Math.max(0, t.getRemainingFireTicks()) / 20f);
         Vec3 c = t.getBoundingBox().getCenter();
-        p.swing(InteractionHand.MAIN_HAND, true);
-        t.invulnerableTime = 0;
-        t.hurt(p.damageSources().playerAttack(p), Casts.blow(p) + flash);
+        Finishers.hit(p, t, Casts.blow(p) + flash);
         StateMoves.land(p, "flashpoint", t);
         t.clearFire();
         for (LivingEntity e : Casts.near(p, c, SPREAD)) {

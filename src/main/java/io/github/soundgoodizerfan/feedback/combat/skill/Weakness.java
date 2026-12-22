@@ -279,7 +279,7 @@ public final class Weakness {
         if (wrongTool(p, t))
             EventTrigger.fire(p, "progress/combat/wrong_tool");
         Armed armed = ARMED.get(p.getUUID());
-        boolean exploit = armed != null && armed.until() > p.level().getGameTime() && armed.target().equals(t.getUUID());
+        boolean exploit = armed != null && !io.github.soundgoodizerfan.feedback.combat.cast.Finishers.striking() && armed.until() > p.level().getGameTime() && armed.target().equals(t.getUUID());
         boolean opening = Skills.unlocked(p, SkillKey.OPENING);
         SteamBurst.struck(p, t);
         float bonus = exploit ? EXPLOIT : 0f;

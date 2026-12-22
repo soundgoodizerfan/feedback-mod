@@ -35,6 +35,13 @@ public final class Finishers {
     /** Whether a Quiet kill is landing now: a blow Vanish does not mind. */
     static boolean quiet;
 
+    /** Whether a finisher's own blow (Execute, Quiet kill, Flashpoint) is landing now: Exploit adds nothing to it and is not spent by it. */
+    private static boolean striking;
+
+    public static boolean striking() {
+        return striking;
+    }
+
     private Finishers() {
     }
 
@@ -92,10 +99,20 @@ public final class Finishers {
         return true;
     }
 
-    private static void strike(ServerPlayer p, LivingEntity t, float damage) {
+    /** A finisher's one blow on its body. */
+    static void hit(ServerPlayer p, LivingEntity t, float damage) {
         p.swing(InteractionHand.MAIN_HAND, true);
         t.invulnerableTime = 0;
-        t.hurt(p.damageSources().playerAttack(p), damage);
+        striking = true;
+        try {
+            t.hurt(p.damageSources().playerAttack(p), damage);
+        } finally {
+            striking = false;
+        }
+    }
+
+    private static void strike(ServerPlayer p, LivingEntity t, float damage) {
+        hit(p, t, damage);
         if (t.isAlive())
             Casts.stagger(p, t, new Work(Casts.blow(p) * ParryTuning.WORK_PER_DAMAGE));
     }
