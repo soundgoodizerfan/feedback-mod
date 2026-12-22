@@ -8,6 +8,9 @@ public final class CastTuning {
     /** Reckoning: the share of the last parried blow's energy that goes back, ticks the last parry stays loaded, and the most it can carry (damage). */
     static final float RECKON_SHARE = 1f, RECKON_MAX = 40f;
     static final int RECKON_TICKS = 100;
+    /** Discharge: blocks it reaches, and the share of the blow each body is hurt by. */
+    static final double DISCHARGE_REACH = 5;
+    static final float DISCHARGE_SHARE = 0.25f;
 
     /** Shadow step: blocks the flank covers, speed (blocks per tick), how far a target may be, and ticks it lasts. */
     static final double FLANK_SIDE = 3.5, FLANK_SPEED = 1.1, FLANK_REACH = 9;
@@ -36,13 +39,36 @@ public final class CastTuning {
     /** A hold nobody released is let go after this many ticks (a lost release packet). */
     static final int WIND_STUCK_TICKS = 200;
 
-    /** Ironfoot: a stagger under this many ticks and a knockback under this strength do not move the wearer; share of walking speed lost. */
+    /** Ironfoot: a stagger under this many ticks and a knockback under this strength do not move the wearer; share of walking speed Ironfoot and Low guard cost. */
     public static final int IRONFOOT_SHRUG_TICKS = 20;
     public static final float IRONFOOT_SHRUG_KNOCK = 0.5f;
-    public static final double IRONFOOT_SLOW = 0.15;
+    public static final double FOOTING_SLOW = 0.15;
 
     /** Banked: the most extra power a full bank gives. */
     public static final float BANK_POWER = 0.5f;
+
+    /** Low guard: what a crouched blow gains. High ground: the share a block of height is worth, either way, and the most. */
+    public static final float LOW_GUARD_POWER = 0.25f, HEIGHT_POWER = 0.1f, HEIGHT_MAX = 0.5f;
+    /** Drifter: the share lost standing still and gained at a full run, and that run's speed, blocks a tick. */
+    public static final float DRIFT_POWER = 0.25f, DRIFT_FULL = 0.27f;
+
+    /** Duelist: the first blow on a fresh body, what each after it loses, the least it falls to, and the ticks left alone that make a body fresh. */
+    public static final float DUEL_FIRST = 1.5f, DUEL_DECAY = 0.1f, DUEL_LEAST = 0.5f;
+    public static final int DUEL_FRESH_TICKS = 200;
+
+    /** Mailed: the most stamina armour adds, and the share of regen kept. */
+    public static final int MAIL_MAX = 100;
+    public static final float MAIL_REGEN = 0.6f;
+
+    /** Reflex: ticks a blow or a parry can be answered for, and ticks between two answers. */
+    public static final int REFLEX_TICKS = 30, REFLEX_EVERY = 40;
+    /** Neighbours: how much longer a timed rearm takes. */
+    public static final float NEIGHBOUR_REARM = 1.5f;
+
+    /** Fade: how near blows must be traded, and how far you must then get. */
+    public static final double FADE_NEAR = 5, FADE_FAR = 8;
+    /** Fade and Cull: ticks a foe is remembered, and what a second on the clock loses or gains. */
+    public static final int FOE_TICKS = 100, CLOCK_SLOW = 10, CLOCK_FAST = 20;
 
     private CastTuning() {
     }

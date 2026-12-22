@@ -28,6 +28,7 @@ public class SkillTrees extends io.github.soundgoodizerfan.feedback.core.DataTab
     }
 
     private Map<String, List<Unlocker>> byUnlock = Map.of();
+    private Map<Stat, List<Unlocker>> byStat = Map.of();
 
     private SkillTrees() {
         super("skill_tree", SkillTree.CODEC, SkillTree.CODEC, "skill trees");
@@ -55,10 +56,14 @@ public class SkillTrees extends io.github.soundgoodizerfan.feedback.core.DataTab
 
     private void index(List<SkillTree> trees) {
         Map<String, List<Unlocker>> map = new java.util.HashMap<>();
+        Map<Stat, List<Unlocker>> stats = new java.util.EnumMap<>(Stat.class);
         for (SkillTree t : trees)
-            for (SkillTree.Node n : t.nodes())
+            for (SkillTree.Node n : t.nodes()) {
                 n.effect().unlock().ifPresent(move -> map.computeIfAbsent(move, k -> new ArrayList<>()).add(new Unlocker(t, n)));
+                n.effect().stat().ifPresent(stat -> stats.computeIfAbsent(stat, k -> new ArrayList<>()).add(new Unlocker(t, n)));
+            }
         byUnlock = Map.copyOf(map);
+        byStat = Map.copyOf(stats);
     }
 
     /** Logs every {@link SkillKey} that no node unlocks (and no gear-only list names): a renamed skill would otherwise fail silently. */
@@ -79,6 +84,11 @@ public class SkillTrees extends io.github.soundgoodizerfan.feedback.core.DataTab
     /** The nodes that unlock {@code move}, cached: asked on every move check. */
     public List<Unlocker> unlockers(String move) {
         return byUnlock.getOrDefault(move, List.of());
+    }
+
+    /** The attribute nodes that raise {@code stat}, cached likewise. */
+    public List<Unlocker> raising(Stat stat) {
+        return byStat.getOrDefault(stat, List.of());
     }
 
     public List<SkillTree> trees() {

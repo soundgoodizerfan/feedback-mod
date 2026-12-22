@@ -4,13 +4,11 @@ package io.github.soundgoodizerfan.feedback.combat.skill;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
+import io.github.soundgoodizerfan.feedback.combat.cast.SteamBurst;
 import io.github.soundgoodizerfan.feedback.combat.state.FightState;
 import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
 import io.github.soundgoodizerfan.feedback.core.EventTrigger;
 import io.github.soundgoodizerfan.feedback.core.Transient;
-import io.github.soundgoodizerfan.feedback.core.hazard.Hazards;
-import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
-import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.net.SizeUpPayload;
@@ -44,7 +42,7 @@ import java.util.UUID;
 
 /**
  * What a target gives away, and the Finisher skills that read it, whatever the weapon: Size up shows it, Opening adds a share to every blow for each
- * {@link Setup} on the target, Exploit spends them all on one blow, Shock and steam pays for a wet one. A setup that has been spent does not count.
+ * {@link Setup} on the target, Exploit spends the mark on one huge blow. A setup that has been spent does not count.
  * STAND-IN figures, to tune in play.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -68,9 +66,9 @@ public final class Weakness {
     private static final Setup[] SETUPS = Setup.values();
 
     private static final int READ_TICKS = 300, ARMED_TICKS = 60, SOAK_TICKS = 200;
-    private static final double REACH = 24, HUD_RANGE = 64, STEAM_REACH = 16;
-    /** Shares: the most Opening adds, Exploit's own, steam at {@link #STEAM_REF_TU} over the warm line, shock on a wet body; and the health share that is nearly dead. */
-    private static final float OPENING_CAP = 0.8f, EXPLOIT = 0.5f, STEAM = 0.4f, STEAM_REF_TU = 300f, STEAM_COOL_TU = 80f, SHOCK = 0.5f, WOUNDED = 0.3f;
+    private static final double REACH = 24, HUD_RANGE = 64;
+    /** Shares: the most Opening adds, and Exploit's own; and the health share that is nearly dead. */
+    private static final float OPENING_CAP = 0.8f, EXPLOIT = 1.5f, WOUNDED = 0.3f;
     /** Hardness stand-ins: an unknown weapon, a bare hand, and a vanilla piece's hardness per point of defence. */
     private static final float WEAPON_DEFAULT = 4.5f, WEAPON_BARE = 1f, PIECE_PER_DEFENCE = 0.75f;
 
@@ -107,7 +105,17 @@ public final class Weakness {
         t.clearFire();
     }
 
-    private static boolean wet(LivingEntity t) {
+    /** The water a bottle left on {@code t} is gone. */
+    public static void dry(LivingEntity t) {
+        SOAKED.remove(t.getUUID());
+    }
+
+    /** Whether {@code t} is weak enough for Execute to kill. */
+    public static boolean nearlyDead(LivingEntity t) {
+        return t.getHealth() < t.getMaxHealth() * WOUNDED;
+    }
+
+    public static boolean wet(LivingEntity t) {
         return t.isInWaterOrRain() || SOAKED.size() > 0 && SOAKED.getOrDefault(t.getUUID(), 0L) > t.level().getGameTime();
     }
 
@@ -122,7 +130,7 @@ public final class Weakness {
                 case WET -> wet(t);
                 case STAGGERED -> FightStates.has(t, FightState.STAGGERED);
                 case BLINDED -> t.hasEffect(MobEffects.BLINDNESS);
-                case NEARLY_DEAD -> t.getHealth() < t.getMaxHealth() * WOUNDED;
+                case NEARLY_DEAD -> nearlyDead(t);
                 case PINNED -> FightStates.has(t, FightState.PINNED);
                 case MARKED -> FightStates.has(t, FightState.MARKED);
             })
@@ -199,8 +207,9 @@ public final class Weakness {
         LivingEntity t = look(p);
         if (t == null)
             return false;
-        READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + READ_TICKS);
-        FightStates.put(t, FightState.MARKED, READ_TICKS, p);
+        int ticks = READ_TICKS + (int) Stats.of(p, Stat.MARK_TIME);
+        READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + ticks);
+        FightStates.put(t, FightState.MARKED, ticks, p);
         EventTrigger.fire(p, "progress/combat/size_up");
         push(p);
         ServerLevel level = p.serverLevel();
@@ -209,7 +218,7 @@ public final class Weakness {
         return true;
     }
 
-    /** Exploit: the next hit within three seconds on the marked creature under the crosshair spends everything it gives away. */
+    /** Exploit: the next hit within three seconds on the marked creature under the crosshair spends the mark and lands far harder. */
     public static boolean exploit(ServerPlayer p) {
         LivingEntity t = look(p);
         if (t == null || !StateMoves.ready(p, SkillKey.EXPLOIT, t))
@@ -264,13 +273,6 @@ public final class Weakness {
     public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity t = event.getEntity();
         behindVictim = null;
-        // A shock names nobody: it is the skill's when the last to hurt the body is standing by and has it.
-        if (event.getSource().is(Hazards.SHOCK)) {
-            if (wet(t) && t.getLastHurtByMob() instanceof ServerPlayer who && who != t
-                    && who.distanceToSqr(t) <= STEAM_REACH * STEAM_REACH && Skills.unlocked(who, SkillKey.SHOCK_AND_STEAM))
-                event.setAmount(event.getAmount() * (1f + SHOCK));
-            return;
-        }
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || p == t
                 || event.getSource().getDirectEntity() != p && !(event.getSource().getDirectEntity() instanceof Projectile))
             return;
@@ -279,48 +281,30 @@ public final class Weakness {
         Armed armed = ARMED.get(p.getUUID());
         boolean exploit = armed != null && armed.until() > p.level().getGameTime() && armed.target().equals(t.getUUID());
         boolean opening = Skills.unlocked(p, SkillKey.OPENING);
-        float bonus = steam(p, t);
-        if (exploit || opening) {
+        SteamBurst.struck(p, t);
+        float bonus = exploit ? EXPLOIT : 0f;
+        if (FightStates.has(t, FightState.MARKED))
+            bonus += Stats.of(p, Stat.MARKED_DAMAGE);
+        if (opening) {
             int mask = setups(p, t);
-            float sum = share(mask), capped = Math.min(OPENING_CAP, sum), setup = exploit ? EXPLOIT + sum : capped;
-            bonus += setup;
+            float sum = share(mask), capped = Math.min(OPENING_CAP, sum);
+            bonus += capped;
             float unseen = share(mask & (1 << Setup.FACING_AWAY.ordinal() | 1 << Setup.UNAWARE.ordinal()));
             if (unseen > 0f) {
-                float part = exploit ? unseen : unseen * capped / sum;
                 behindVictim = t.getUUID();
-                behind = (1f + bonus) / (1f + bonus - part);
+                behind = (1f + bonus) / (1f + bonus - unseen * capped / sum);
             }
         }
         if (exploit)
-            spendAll(p, t);
+            spendMark(p, t);
         if (bonus > 0f)
             event.setAmount(event.getAmount() * (1f + bonus));
     }
 
-    /** Shock and steam: a hot weapon or barrel on a wet body bursts into steam; the share it adds, by its heat, which it gives up. */
-    private static float steam(ServerPlayer p, LivingEntity t) {
-        ItemStack held = p.getMainHandItem();
-        if (held.isEmpty() || !wet(t) || !Skills.unlocked(p, SkillKey.SHOCK_AND_STEAM))
-            return 0f;
-        float over = ItemHeat.felt(held, p.level()).value() - ThermalTuning.WARM_TU.value();
-        if (over <= 0f)
-            return 0f;
-        ItemHeat.drain(held, p.level(), STEAM_COOL_TU);
-        p.serverLevel().sendParticles(ParticleTypes.CLOUD, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 10, 0.3, 0.3, 0.3, 0.05);
-        p.serverLevel().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.8f, 1.2f);
-        return STEAM * Math.min(1f, over / STEAM_REF_TU);
-    }
-
-    /** Exploit lands: every setup that can be used up is. */
-    private static void spendAll(ServerPlayer p, LivingEntity t) {
+    /** Exploit lands: the mark is used up, and nothing else. */
+    private static void spendMark(ServerPlayer p, LivingEntity t) {
         ARMED.remove(p.getUUID());
-        StateMoves.land(p, SkillKey.EXPLOIT, t); // the mark first: it pays the rebate
-        for (FightState s : FightState.values())
-            if (FightStates.has(t, s))
-                FightStates.spend(t, s);
-        t.clearFire();
-        t.removeEffect(MobEffects.BLINDNESS);
-        SOAKED.remove(t.getUUID());
+        StateMoves.land(p, SkillKey.EXPLOIT, t);
         Map<UUID, Long> mine = READ.get(p.getUUID());
         if (mine != null)
             mine.remove(t.getUUID());

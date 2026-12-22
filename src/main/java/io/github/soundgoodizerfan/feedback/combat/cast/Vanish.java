@@ -72,11 +72,11 @@ final class Vanish {
         LAST.remove(p.getUUID());
     }
 
-    /** A blow landed gives you away at once. */
+    /** A blow landed gives you away at once, unless it is a Quiet kill. */
     @SubscribeEvent
     public static void onStrike(LivingDamageEvent.Post event) {
         if (event.getSource().getEntity() instanceof ServerPlayer p && event.getSource().getDirectEntity() == p
-                && ACTIVE.contains(p.getUUID())) {
+                && ACTIVE.contains(p.getUUID()) && !Finishers.quiet) {
             stop(p);
             Vec3 c = p.position().add(0, 1, 0);
             CastFx.shards(p.serverLevel(), c, CastFx.SHADOW, 1.2f, 6);

@@ -25,7 +25,8 @@ public final class Rearms {
     /** Ticks a {@code TIME} rearm takes. */
     public static final int BASE_TICKS = 100;
 
-    private record Spent(Rearm kind, long until, long at) {
+    /** {@code own}: a cooldown of its own (a jewel's) that no modifier touches. */
+    private record Spent(Rearm kind, long until, long at, boolean own) {
     }
 
     private static final Map<UUID, Map<String, Spent>> SPENT = new HashMap<>();
@@ -76,8 +77,8 @@ public final class Rearms {
                 if (n.effect().unlock().filter(tech::equals).isPresent()) {
                     Rearm kind = t.rearmOf(n);
                     long until = who.level().getGameTime()
-                            + BASE_TICKS;
-                    SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(kind, until, who.level().getGameTime()));
+                            + Modifiers.rearmTicks(who, BASE_TICKS);
+                    SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(kind, until, who.level().getGameTime(), false));
                     return;
                 }
     }
@@ -86,7 +87,28 @@ public final class Rearms {
     public static void spendFor(LivingEntity who, String tech, int ticks) {
         long now = who.level().getGameTime();
         long until = now + Math.max(1, ticks);
-        SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(Rearm.TIME, until, now));
+        SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(Rearm.TIME, until, now, true));
+    }
+
+    /** {@code tech} is ready again, whatever it waited on, unless the cooldown is its own. */
+    static void clear(LivingEntity who, String tech) {
+        Map<String, Spent> mine = SPENT.get(who.getUUID());
+        if (mine != null)
+            mine.computeIfPresent(tech, (k, s) -> s.own() ? s : null);
+    }
+
+    /** Everything {@code who} has spent is ready again, but for cooldowns of their own. */
+    static void clearAll(LivingEntity who) {
+        Map<String, Spent> mine = SPENT.get(who.getUUID());
+        if (mine != null)
+            mine.values().removeIf(s -> !s.own());
+    }
+
+    /** Moves every running clock of {@code who} by {@code ticks}: later for a positive figure, sooner for a negative one. */
+    static void shift(LivingEntity who, int ticks) {
+        Map<String, Spent> mine = SPENT.get(who.getUUID());
+        if (mine != null)
+            mine.replaceAll((tech, s) -> s.kind() == Rearm.TIME && !s.own() ? new Spent(s.kind(), s.until() + ticks, s.at(), false) : s);
     }
 
     /** {@code who} dealt or took a blow: the fight clock for {@link #QUIET_TICKS}. */

@@ -21,9 +21,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.VanillaGameEvent;
 
 /**
- * Quiet feet: the vibrations a player's footsteps give off carry half as far. Vanilla gives each listener (sculk sensor 8 blocks, warden 16) its own
+ * The quiet attribute node: the vibrations a player's footsteps give off carry less far. Vanilla gives each listener (sculk sensor 8 blocks, warden 16) its own
  * reach, and an event is heard by whoever is inside it; here the event is taken from vanilla and delivered by the same walk of the listener registry,
- * but a listener is reached only inside {@code reach * (1 - HUSH)}. Server side, no client state.
+ * but a listener is reached only inside {@code reach * (1 - {@link Stat#QUIET})}. Server side, no client state.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class QuietHand {
@@ -31,22 +31,21 @@ public final class QuietHand {
     private QuietHand() {
     }
 
-    /** STAND-IN: the share of its reach a listener loses to a quiet step. */
-    private static final float HUSH = 0.5f;
-
     @SubscribeEvent
     public static void onGameEvent(VanillaGameEvent event) {
         if (!(event.getCause() instanceof ServerPlayer player) || !(event.getLevel() instanceof ServerLevel level))
             return;
-        if (!event.getVanillaEvent().is(GameEvent.STEP) || !Skills.unlocked(player, SkillKey.QUIET_FEET))
+        float hush;
+        if (!event.getVanillaEvent().is(GameEvent.STEP) || (hush = Stats.of(player, Stat.QUIET)) == 0f)
             return;
         event.setCanceled(true);
+        float quiet = hush;
         Holder<GameEvent> gameEvent = event.getVanillaEvent();
         Vec3 pos = event.getEventPosition();
         GameEvent.Context context = event.getContext();
         List<GameEvent.ListenerInfo> heard = new ArrayList<>();
         GameEventListenerRegistry.ListenerVisitor visitor = (listener, at) -> {
-            double reach = listener.getListenerRadius() * (1f - HUSH);
+            double reach = listener.getListenerRadius() * (1f - quiet);
             if (at.distanceToSqr(pos) > reach * reach)
                 return;
             if (listener.getDeliveryMode() == GameEventListener.DeliveryMode.BY_DISTANCE)

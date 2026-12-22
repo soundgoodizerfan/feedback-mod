@@ -13,10 +13,12 @@ import net.minecraft.util.StringRepresentable;
 
 /**
  * A fighter's rule change (skill rework spec 5): bought as a tree node ({@code {"modifier": id}}), equipped in the socket of its slot, one per
- * slot, so modifiers never stack. A modifier is a rule, not a stat. Each tree's pass adds its own here.
+ * slot, so modifiers never stack. A modifier is a rule, not a stat, and a trade: every one costs something.
  */
 public enum Modifier implements StringRepresentable {
-    WIND_UP(Slot.FORM), IRONFOOT(Slot.FOOTING), BANKED(Slot.FLOW);
+    WIND_UP(Slot.FORM), REFLEX(Slot.FORM), NEIGHBOURS(Slot.FORM),
+    IRONFOOT(Slot.FOOTING), LOW_GUARD(Slot.FOOTING), HIGH_GROUND(Slot.FOOTING), DRIFTER(Slot.FOOTING),
+    BANKED(Slot.FLOW), MAILED(Slot.FLOW), FADE(Slot.FLOW), DUELIST(Slot.FLOW), CULL(Slot.FLOW);
 
     /** Form: what a cast is. Footing: how you hold ground. Flow: how casts and stamina come back. */
     public enum Slot {

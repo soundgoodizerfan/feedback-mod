@@ -27,6 +27,7 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
+import io.github.soundgoodizerfan.feedback.combat.cast.Combo;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -43,7 +44,8 @@ import java.util.Optional;
  * with a raised shield it breaks the guard and staggers; against anything else it shoves, and staggers
  * only if the shove is large against the target's mass. The same impact over mass reads both ways,
  * the same stand-in mass the parry's stagger uses, so a heavy target resists the kick as it resists
- * a blow. There is no sprint kick (user ruling). The plain kick is instant.
+ * a blow. A few steps of a combo ({@link KickTuning#FLOOR_STEPS}) go into it and knock any body down for the longest stagger
+ * there is. There is no sprint kick (user ruling). The plain kick is instant.
  * Server only; the client sends the press.
  */
 public final class Kicking {
@@ -121,8 +123,9 @@ public final class Kicking {
         float hardness = Boot.struck(target);
         float mass = ParryTuning.standInMass(target);
         boolean guard = target.isBlocking();
+        boolean floor = Combo.spend(player, KickTuning.FLOOR_STEPS);
         if (guard)
-            breakGuard(target, Mth.clamp(Math.round(impact / mass * KickTuning.DISABLE_PER_SPECIFIC_IMPACT), KickTuning.DISABLE_MIN, KickTuning.DISABLE_MAX));
+            breakGuard(target, floor ? KickTuning.DISABLE_MAX : Mth.clamp(Math.round(impact / mass * KickTuning.DISABLE_PER_SPECIFIC_IMPACT), KickTuning.DISABLE_MIN, KickTuning.DISABLE_MAX));
         // A hard, heavy boot cuts as well as shoves: its mass carries the work, its hardness lets it bite.
         float damage = (KickTuning.DAMAGE + boot.mass() * KickTuning.WORK_PER_BOOT_MU / ParryTuning.WORK_PER_DAMAGE
                 * GearTuning.saturate(boot.hardness(), KickTuning.BOOT_HARDNESS_HALF));
@@ -137,7 +140,9 @@ public final class Kicking {
                 KickTuning.KNOCK_MAX);
         target.knockback(knock, -dir.x, -dir.z);
         target.hurtMarked = true;
-        if (guard)
+        if (floor)
+            stagger(target, ParryTuning.STAGGER_MAX, ParryTuning.STAGGER_SLOW);
+        else if (guard)
             stagger(target, Math.max(KickTuning.GUARD_STAGGER_MIN, ParryTuning.staggerTicks(new Work(impact), mass)), ParryTuning.STAGGER_SLOW);
         else if (ParryTuning.rawStaggerTicks(impact, mass) >= KickTuning.STAGGER_MIN_RAW)
             stagger(target, ParryTuning.staggerTicks(new Work(impact), mass), ParryTuning.STAGGER_SLOW);
@@ -152,7 +157,7 @@ public final class Kicking {
         float ratio = (BodyMass.of(target) + BodyMass.worn(target)) / (BodyMass.of(player) + BodyMass.worn(player));
         if (ratio >= KickTuning.RECOIL_MASS_RATIO)
             recoil(player, dir, ratio / (1 + ratio));
-        (guard ? FeelTuning.HEAVY : FeelTuning.LIGHT).fire(player, target.getBoundingBox().getCenter());
+        (guard || floor ? FeelTuning.HEAVY : FeelTuning.LIGHT).fire(player, target.getBoundingBox().getCenter());
     }
 
     /** The block the foot's line meets within reach, or null. */

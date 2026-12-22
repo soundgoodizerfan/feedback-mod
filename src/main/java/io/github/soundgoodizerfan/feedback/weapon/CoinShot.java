@@ -35,6 +35,10 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
+import io.github.soundgoodizerfan.feedback.combat.state.FightState;
+import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -47,10 +51,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * <ul>
  * <li>A coin softer than the round is punched through and flattened; the round goes on, a little slower.</li>
  * <li>A harder coin rebounds it. It keeps more of its momentum the lighter the coin (density over the round's
- * mass), and the rebound is aimed at the nearest thing in range with a clear line: Second coin throws two coins
- * and sends the rebound into the other coin first.</li>
+ * mass), and the rebound is aimed at another coin in the air, else the nearest marked body in range with a
+ * clear line, else the nearest body.</li>
  * </ul>
- * A coin not struck falls back into the flipper's hands. Second coin lets the key be pressed up to twice, the second
+ * A coin not struck falls back into the flipper's hands. The key can be pressed twice, the second
  * press while the first coin is still in the air. Flipping is spent until the flipper lands a blow
  * (rearm {@code strike}), so the shot is a move inside a fight and not a gun mode.
  */
@@ -74,10 +78,10 @@ public final class CoinShot {
     private CoinShot() {
     }
 
-    /** Whether a flip now would be the second press of a Second coin pair: one coin up, the skill owned. */
+    /** Whether a flip now would be the second press of a pair: one coin is up. */
     public static boolean followUp(ServerPlayer p) {
         List<Coin> up = COINS.get(p.getUUID());
-        return up != null && up.size() == 1 && Skills.unlocked(p, SkillKey.SECOND_COIN);
+        return up != null && up.size() == 1;
     }
 
     /**
@@ -124,8 +128,8 @@ public final class CoinShot {
     }
 
     /**
-     * A flip press: needs the skill and a coin to hand; the rearm is the caller's. One coin is up at a time, or two with
-     * Second coin (the second press, while the first is still in the air).
+     * A flip press: needs the skill and a coin to hand; the rearm is the caller's. Two coins at most are up at a time
+     * (the second press, while the first is still in the air).
      */
     public static boolean flip(ServerPlayer p) {
         List<Coin> up = COINS.computeIfAbsent(p.getUUID(), k -> new ArrayList<>());
@@ -293,7 +297,7 @@ public final class CoinShot {
 
     /**
      * The rebound's direction, or null if the coin finds nothing to send it to. Another coin of the flipper's still in the
-     * air comes first (Second coin: a coin shot into a coin), then the nearest living thing within range with a clear line
+     * air comes first (a coin shot into a coin), then the nearest marked body, then the nearest living thing within range with a clear line
      * from the coin, whether or not the flipper can see it and however the round was heading.
      */
     private static Vec3 aim(ServerLevel level, LivingEntity shooter, List<Coin> others, Vec3 point, Vec3 dir) {
@@ -303,11 +307,11 @@ public final class CoinShot {
             if (to.lengthSqr() > 1e-4 && clear(level, point, o.at(now)))
                 return to.normalize();
         }
-        double range = GunFuTuning.COIN_RANGE_BLOCKS;
+        double range = GunFuTuning.COIN_RANGE_BLOCKS + Stats.of(shooter, Stat.REBOUND);
         List<LivingEntity> found = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class,
                 new net.minecraft.world.phys.AABB(point, point).inflate(range),
                 e -> e != shooter && e.isAlive() && !e.isSpectator() && !shooter.isAlliedTo(e)));
-        found.sort(Comparator.comparingDouble(e -> e.getBoundingBox().getCenter().distanceToSqr(point)));
+        found.sort(Comparator.<LivingEntity, Boolean>comparing(e -> !FightStates.has(e, FightState.MARKED)).thenComparingDouble(e -> e.getBoundingBox().getCenter().distanceToSqr(point)));
         for (LivingEntity e : found) {
             Vec3 centre = e.getBoundingBox().getCenter();
             Vec3 to = centre.subtract(point);

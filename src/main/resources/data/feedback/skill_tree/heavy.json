@@ -10,6 +10,11 @@
     {"id": "bowling", "cost": 80, "requires": ["throw"], "effect": {"unlock": "bowling"}, "leaves": ["staggered"]},
     {"id": "point_blank", "cost": 90, "requires": ["planted"], "effect": {"unlock": "point_blank"}, "leaves": ["staggered"]},
     {"id": "ground_shock", "cost": 100, "requires": ["slam"], "effect": {"unlock": "ground_shock"}, "leaves": ["staggered"]},
-    {"id": "quake_leap", "cost": 120, "requires": ["ground_shock"], "effect": {"unlock": "quake_leap"}, "leaves": ["staggered"], "moves_you": true}
+    {"id": "quake_leap", "cost": 120, "requires": ["ground_shock"], "effect": {"unlock": "quake_leap"}, "leaves": ["staggered"], "moves_you": true},
+    {"id": "stagger", "cost": 20, "requires": ["uppercut"], "effect": {"stat": "stagger", "amount": 0.2}},
+    {"id": "ground_reach", "cost": 20, "requires": ["slam"], "effect": {"stat": "ground_reach", "amount": 1}},
+    {"id": "throw_power", "cost": 20, "requires": ["throw"], "effect": {"stat": "throw_power", "amount": 0.3}},
+    {"id": "wind_up", "cost": 60, "requires": ["planted"], "effect": {"modifier": "wind_up"}},
+    {"id": "high_ground", "cost": 60, "requires": ["slam"], "effect": {"modifier": "high_ground"}}
   ]
 }

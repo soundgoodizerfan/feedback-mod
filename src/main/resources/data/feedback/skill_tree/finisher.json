@@ -5,11 +5,16 @@
   "nodes": [
     {"id": "size_up", "cost": 20, "requires": [], "effect": {"unlock": "size_up"}, "leaves": ["marked"]},
     {"id": "opening", "cost": 35, "requires": ["size_up"], "effect": {"unlock": "opening"}},
-    {"id": "coin_flip", "cost": 50, "requires": ["size_up"], "effect": {"unlock": "coin_flip"}, "rearm": "strike"},
-    {"id": "searing_strike", "cost": 70, "requires": ["opening"], "effect": {"unlock": "searing_strike"}, "leaves": ["hot"]},
-    {"id": "crack_vial", "cost": 80, "requires": ["opening"], "effect": {"unlock": "crack_vial"}, "leaves": ["disordered"]},
-    {"id": "shock_and_steam", "cost": 90, "requires": ["crack_vial"], "effect": {"unlock": "shock_and_steam"}},
-    {"id": "second_coin", "cost": 100, "requires": ["coin_flip"], "effect": {"unlock": "second_coin"}, "rearm": "strike"},
-    {"id": "exploit", "cost": 120, "requires": ["searing_strike"], "effect": {"unlock": "exploit"}, "rearm": "strike", "needs": ["marked"], "consumes": true}
+    {"id": "exploit", "cost": 50, "requires": ["size_up"], "effect": {"unlock": "exploit"}, "rearm": "strike", "needs": ["marked"], "consumes": true},
+    {"id": "crack_vial", "cost": 70, "requires": ["opening"], "effect": {"unlock": "crack_vial"}, "leaves": ["disordered"]},
+    {"id": "coin_flip", "cost": 80, "requires": ["exploit"], "effect": {"unlock": "coin_flip"}, "rearm": "strike"},
+    {"id": "steam_burst", "cost": 90, "requires": ["crack_vial"], "effect": {"unlock": "steam_burst"}, "rearm": "time", "leaves": ["disordered"]},
+    {"id": "quiet_kill", "cost": 100, "requires": ["opening"], "effect": {"unlock": "quiet_kill"}, "rearm": "time", "needs": ["unaware", "disordered"], "consumes": true},
+    {"id": "execute", "cost": 120, "requires": ["exploit"], "effect": {"unlock": "execute"}, "rearm": "time", "needs": ["staggered", "pinned"], "consumes": true},
+    {"id": "marked_damage", "cost": 20, "requires": ["size_up"], "effect": {"stat": "marked_damage", "amount": 0.1}},
+    {"id": "mark_time", "cost": 20, "requires": ["exploit"], "effect": {"stat": "mark_time", "amount": 100}},
+    {"id": "rebound", "cost": 20, "requires": ["coin_flip"], "effect": {"stat": "rebound", "amount": 8}},
+    {"id": "duelist", "cost": 60, "requires": ["exploit"], "effect": {"modifier": "duelist"}},
+    {"id": "cull", "cost": 60, "requires": ["opening"], "effect": {"modifier": "cull"}}
   ]
 }

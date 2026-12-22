@@ -13,6 +13,7 @@ public final class SkillKey {
     private SkillKey() {
     }
 
+    public static final String AFTERIMAGE = "afterimage";
     public static final String ANSWER = "answer";
     public static final String BOWLING = "bowling";
     public static final String BRACE = "brace";
@@ -21,9 +22,12 @@ public final class SkillKey {
     public static final String CHALLENGE = "challenge";
     public static final String COIN_FLIP = "coin_flip";
     public static final String CRACK_VIAL = "crack_vial";
+    public static final String DISCHARGE = "discharge";
+    public static final String EXECUTE = "execute";
     public static final String EXPLOIT = "exploit";
     public static final String FIELD_DRESSING = "field_dressing";
     public static final String FLURRY = "flurry";
+    public static final String FOLLOW_THROUGH = "follow_through";
     public static final String FRENZY = "frenzy";
     public static final String GRAB = "grab";
     public static final String GRIT_TEETH = "grit_teeth";
@@ -38,17 +42,13 @@ public final class SkillKey {
     public static final String POINT_BLANK = "point_blank";
     public static final String QUAKE_LEAP = "quake_leap";
     public static final String QUICK_SWITCH = "quick_switch";
-    public static final String QUIET_FEET = "quiet_feet";
+    public static final String QUIET_KILL = "quiet_kill";
     public static final String RECKONING = "reckoning";
     public static final String RETURN_FIRE = "return_fire";
     public static final String RIPOSTE = "riposte";
     public static final String RISING_TEMPO = "rising_tempo";
-    public static final String RUNNING_START = "running_start";
-    public static final String SEARING_STRIKE = "searing_strike";
-    public static final String SECOND_COIN = "second_coin";
     public static final String SHADOW_STEP = "shadow_step";
     public static final String SHIELD_WALL = "shield_wall";
-    public static final String SHOCK_AND_STEAM = "shock_and_steam";
     public static final String SHOVE = "shove";
     public static final String SIZE_UP = "size_up";
     public static final String SLAM = "slam";
@@ -56,6 +56,7 @@ public final class SkillKey {
     public static final String SLIP_THROUGH = "slip_through";
     public static final String SMOKE_STEP = "smoke_step";
     public static final String STAFF_GUARD = "staff_guard";
+    public static final String STEAM_BURST = "steam_burst";
     public static final String THROW = "throw";
     public static final String THROWBACK = "throwback";
     public static final String UNMOVED = "unmoved";
@@ -63,7 +64,6 @@ public final class SkillKey {
     public static final String VANISH = "vanish";
     public static final String WALKING_FIRE = "walking_fire";
     public static final String WALL_KICK = "wall_kick";
-    public static final String WIND_BACK = "wind_back";
 
     /** Ids that only worn gear grants, so no tree node names them. */
     public static final java.util.Set<String> GEAR_ONLY = java.util.Set.of();

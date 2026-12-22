@@ -10,6 +10,11 @@
     {"id": "walking_fire", "cost": 80, "requires": ["flurry"], "effect": {"unlock": "walking_fire"}},
     {"id": "passing_cut", "cost": 90, "requires": ["kick"], "effect": {"unlock": "passing_cut"}, "moves_you": true},
     {"id": "no_breathing_room", "cost": 100, "requires": ["quick_switch"], "effect": {"unlock": "no_breathing_room"}},
-    {"id": "frenzy", "cost": 120, "requires": ["quick_switch"], "effect": {"unlock": "frenzy"}}
+    {"id": "frenzy", "cost": 120, "requires": ["quick_switch"], "effect": {"unlock": "frenzy"}},
+    {"id": "combo_time", "cost": 20, "requires": ["rising_tempo"], "effect": {"stat": "combo_time", "amount": 10}},
+    {"id": "swing", "cost": 20, "requires": ["flurry"], "effect": {"stat": "swing", "amount": 0.1}},
+    {"id": "combo_cost", "cost": 20, "requires": ["kick"], "effect": {"stat": "combo_cost", "amount": 0.2}},
+    {"id": "neighbours", "cost": 60, "requires": ["passing_cut"], "effect": {"modifier": "neighbours"}},
+    {"id": "drifter", "cost": 60, "requires": ["quick_switch"], "effect": {"modifier": "drifter"}}
   ]
 }

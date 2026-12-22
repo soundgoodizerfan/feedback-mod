@@ -60,7 +60,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * The combat skill screen, opened with K: a full-window glass screen with no pan and no zoom. A strip across the top holds the title, the
  * points and a tab per tree, the defence trees, the offence trees and what everyone has set apart. The corner under it says what the tree is to
  * the player: the main one of its half, a side pick, or closed. The middle is the tree itself, growing up from its root at the bottom and sized to the window; it scrolls
- * vertically only when a deep tree cannot fit. A cast is a square, a modifier a diamond, anything else a circle, and the slots that take them
+ * vertically only when a deep tree cannot fit. A cast is a square, a modifier a diamond, anything else a circle (a small one
+ * for an attribute node), and the slots that take them
  * have the same shapes. A node's ring and glyph say its state (* learned, + ready, ! too dear, - locked); the fight states it needs are chips on
  * its left, those it leaves are chips on its right. Casts and modifiers carry their names, the rest show theirs under the pointer. Hovering a
  * node draws arcs to the nodes it feeds and from those that feed it. Gear-granted casts that no node gives sit in a "Worn gear" panel. The
@@ -282,7 +283,7 @@ public class SkillTreeScreen extends Screen {
             return Component.translatable("screen.feedback.skills.standing.closed", SkillTree.TREES_PER_HALF, halfName(t.half()));
         if (main.isPresent())
             return Component.translatable("screen.feedback.skills.standing.side", ComponentUtils.formatList(
-                    t.nodes().stream().limit(SkillTree.SIDE_DEPTH).map(n -> nodeName(t, n.id())).toList(), Component.literal(", ")));
+                    t.nodes().stream().filter(n -> n.effect().unlock().isPresent() && !t.deep(n.id())).map(n -> nodeName(t, n.id())).toList(), Component.literal(", ")));
         return Component.translatable("screen.feedback.skills.standing.open", halfName(t.half()));
     }
 
@@ -293,7 +294,7 @@ public class SkillTreeScreen extends Screen {
         if (e.modifier().isPresent())
             return Component.translatable("skill.feedback.equip_modifier",
                     Component.translatableWithFallback("skill.feedback.modifier." + e.modifier().get().getSerializedName(), e.modifier().get().getSerializedName()));
-        return Component.empty();
+        return Component.translatable("skill.feedback.stat." + e.stat().get().getSerializedName());
     }
 
     // --- layout -----------------------------------------------------------------------------
@@ -449,7 +450,7 @@ public class SkillTreeScreen extends Screen {
                         gap = Math.min(gap, Math.abs(q[0] - p[0]) * col);
             rows.add(new Row(n.id(), n, cast, mod, name, named ? label(name.getString(), (int) gap - 4) : NO_LABEL,
                     Math.round(left + room / 2f + (p[0] - (min + max) / 2) * col), Math.round(ground - p[1] * step),
-                    (mod != null ? 13 : cast != null ? 11 : 9) - small, mod != null ? DIAMOND : cast != null ? SQUARE : ROUND,
+                    (mod != null ? 13 : cast != null ? 11 : n.effect().stat().isPresent() ? 6 : 9) - small, mod != null ? DIAMOND : cast != null ? SQUARE : ROUND,
                     parents.get((int) p[2]), n.needs(), n.leaves(), tex(n.id()), icon(n.id())));
         }
         wornFrom = rows.size();
@@ -894,7 +895,8 @@ public class SkillTreeScreen extends Screen {
     private void badge(GuiGraphics g, int cx, int cy, int r, State s) {
         int tone = s == State.SHORT ? SKIN.warn() : s == State.LOCKED ? SKIN.dim() : accent();
         g.pose().pushPose();
-        g.pose().translate(cx + r * 3 / 4, cy - r * 3 / 4, 10);
+        int out = Math.max(7, r * 3 / 4); // clear of the letter on a small attribute node
+        g.pose().translate(cx + out, cy - out, 10);
         disc(g, ROUND, 4, 0xFF05070C);
         disc(g, ROUND, 3, argb(0xFF, tone));
         g.pose().scale(0.75f, 0.75f, 1f);
@@ -1059,7 +1061,7 @@ public class SkillTreeScreen extends Screen {
         }
         vignette(g, vy, vh);
         for (int i = 0; i < about.size(); i++) { // over the vignette, which would dim it
-            int y = STRIP_H + MARGIN + i * 10 - sy;
+            int y = vy + vh + Math.round(scroll.max()) - 4 - (about.size() - i) * 10 - sy; // beside the root, where the tree is narrow
             g.fill(MARGIN - 2, y - 1, MARGIN + font.width(about.get(i)) + 1, y + 9, 0x9005070C);
             g.drawString(font, about.get(i), MARGIN, y, SKIN.ink(), false);
         }
