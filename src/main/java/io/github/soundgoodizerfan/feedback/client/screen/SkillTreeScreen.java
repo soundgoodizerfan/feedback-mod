@@ -390,6 +390,7 @@ public class SkillTreeScreen extends Screen {
     private void relayout() {
         layoutDirty = false;
         pressRow = dragRow = infoIdx = -1; // row indices from the old layout
+        toRoot |= width != lastW || height != lastH;
         lastW = width;
         lastH = height;
         lastTrees = trees();
@@ -671,7 +672,7 @@ public class SkillTreeScreen extends Screen {
             for (to = from; to < all.size() && all.get(to).half() == half; to++) {
                 SkillTree each = all.get(to);
                 int n = pools().count(each);
-                labels.add(n == 0 ? treeName(each.tree()) : Component.empty().append(treeName(each.tree())).append(" " + n + "/" + each.nodes().size()));
+                labels.add(n == 0 ? treeName(each.tree()) : Component.empty().append(treeName(each.tree())).append(" " + n));
             }
             int first = from, w = tw * labels.size() / all.size();
             if (half != SkillTree.Half.FREE && width >= 400) {

@@ -4,17 +4,19 @@
   "order": 2,
   "nodes": [
     {"id": "flurry", "cost": 20, "requires": [], "effect": {"unlock": "flurry"}, "leaves": ["staggered"]},
-    {"id": "rising_tempo", "cost": 35, "requires": ["flurry"], "effect": {"unlock": "rising_tempo"}},
-    {"id": "kick", "cost": 50, "requires": ["flurry"], "effect": {"unlock": "kick"}, "leaves": ["staggered"]},
-    {"id": "quick_switch", "cost": 70, "requires": ["rising_tempo"], "effect": {"unlock": "quick_switch"}},
-    {"id": "walking_fire", "cost": 80, "requires": ["flurry"], "effect": {"unlock": "walking_fire"}},
-    {"id": "passing_cut", "cost": 90, "requires": ["kick"], "effect": {"unlock": "passing_cut"}, "moves_you": true},
-    {"id": "no_breathing_room", "cost": 100, "requires": ["quick_switch"], "effect": {"unlock": "no_breathing_room"}},
-    {"id": "frenzy", "cost": 120, "requires": ["quick_switch"], "effect": {"unlock": "frenzy"}},
-    {"id": "combo_time", "cost": 20, "requires": ["rising_tempo"], "effect": {"stat": "combo_time", "amount": 10}},
     {"id": "swing", "cost": 20, "requires": ["flurry"], "effect": {"stat": "swing", "amount": 0.1}},
-    {"id": "combo_cost", "cost": 20, "requires": ["kick"], "effect": {"stat": "combo_cost", "amount": 0.2}},
-    {"id": "neighbours", "cost": 60, "requires": ["passing_cut"], "effect": {"modifier": "neighbours"}},
-    {"id": "drifter", "cost": 60, "requires": ["quick_switch"], "effect": {"modifier": "drifter"}}
+    {"id": "rising_tempo", "cost": 30, "requires": ["swing"], "effect": {"unlock": "rising_tempo"}},
+    {"id": "kick", "cost": 40, "requires": ["flurry"], "effect": {"unlock": "kick"}, "leaves": ["staggered"]},
+    {"id": "walking_fire", "cost": 50, "requires": ["kick"], "effect": {"unlock": "walking_fire"}},
+    {"id": "combo_time", "cost": 20, "requires": ["rising_tempo"], "effect": {"stat": "combo_time", "amount": 10}},
+    {"id": "combo_cost", "cost": 20, "requires": ["rising_tempo"], "effect": {"stat": "combo_cost", "amount": 0.2}},
+    {"id": "quick_switch", "cost": 50, "requires": ["combo_time"], "effect": {"unlock": "quick_switch"}},
+    {"id": "chase", "cost": 60, "requires": ["combo_cost"], "effect": {"unlock": "chase"}, "rearm": "strike", "moves_you": true},
+    {"id": "drifter", "cost": 60, "requires": ["quick_switch"], "effect": {"modifier": "drifter"}},
+    {"id": "neighbours", "cost": 60, "requires": ["chase"], "effect": {"modifier": "neighbours"}},
+    {"id": "passing_cut", "cost": 70, "requires": ["chase"], "effect": {"unlock": "passing_cut"}, "rearm": "time", "moves_you": true},
+    {"id": "medley", "cost": 80, "requires": ["quick_switch"], "effect": {"unlock": "medley"}, "rearm": "time", "leaves": ["staggered"]},
+    {"id": "frenzy", "cost": 80, "requires": ["passing_cut"], "effect": {"unlock": "frenzy"}},
+    {"id": "no_breathing_room", "cost": 90, "requires": ["medley"], "effect": {"unlock": "no_breathing_room"}}
   ]
 }

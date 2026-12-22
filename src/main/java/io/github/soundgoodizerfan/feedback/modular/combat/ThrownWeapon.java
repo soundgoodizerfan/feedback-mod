@@ -291,6 +291,14 @@ public class ThrownWeapon extends AbstractArrow {
         reelTicks = 0;
     }
 
+    /** Calls the weapon back to its thrower at {@code rate}, unless it is on its way or reeling something in. */
+    public void recall(float rate) {
+        if (isRemoved() || isReturning() || isHosted())
+            return;
+        flight = new Flight(flight.damage(), Math.max(rate, flight.returns()), flight.rope(), flight.pull(), flight.waterMult(), flight.tumble(), flight.barb());
+        startReturn();
+    }
+
     private void startReturn() {
         if (isReturning())
             return;
@@ -423,6 +431,8 @@ public class ThrownWeapon extends AbstractArrow {
             doPostHurtEffects(living);
         }
         playSound(SoundEvents.TRIDENT_HIT, 1.0F, 1.0F);
+        if (owner instanceof net.minecraft.server.level.ServerPlayer p && target instanceof LivingEntity living)
+            io.github.soundgoodizerfan.feedback.combat.hit.MeleeStances.stuck(p, this, living);
         if (flight.rope() > 0f && flight.pull() > 0f && target instanceof LivingEntity living && living.isAlive()) {
             entityData.set(DATA_HOST, target.getId());
             Tether.Anchor anchor = owner != null ? new Tether.Anchor.OnEntity(owner.getId()) : new Tether.Anchor.AtPoint(position());

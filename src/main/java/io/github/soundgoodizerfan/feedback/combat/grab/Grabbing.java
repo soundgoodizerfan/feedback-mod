@@ -175,7 +175,9 @@ public final class Grabbing {
                 .subtract(target.position().add(0, target.getBbHeight() * 0.5, 0));
         double dist = offset.length();
         Vec3 motion = target.getDeltaMovement();
-        if (dist > GrabTuning.ROPE)
+        if (io.github.soundgoodizerfan.feedback.combat.cast.Barge.ramming(grabber))
+            ; // the charge carries it
+        else if (dist > GrabTuning.ROPE)
             motion = offset.normalize().scale(Math.min(GrabTuning.PULL, dist - GrabTuning.ROPE + 0.05)).add(0, motion.y, 0);
         else
             motion = new Vec3(0, motion.y, 0);

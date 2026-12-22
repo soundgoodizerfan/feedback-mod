@@ -111,6 +111,13 @@ public final class Rearms {
             mine.replaceAll((tech, s) -> s.kind() == Rearm.TIME && !s.own() ? new Spent(s.kind(), s.until() + ticks, s.at(), false) : s);
     }
 
+    /** {@code tech}'s running clock is {@code ticks} shorter (Whirl). */
+    public static void sooner(LivingEntity who, String tech, int ticks) {
+        Map<String, Spent> mine = SPENT.get(who.getUUID());
+        if (mine != null)
+            mine.computeIfPresent(tech, (k, s) -> s.kind() == Rearm.TIME ? new Spent(s.kind(), s.until() - ticks, s.at(), s.own()) : s);
+    }
+
     /** {@code who} dealt or took a blow: the fight clock for {@link #QUIET_TICKS}. */
     public static void fight(LivingEntity who) {
         FIGHT.put(who.getUUID(), who.level().getGameTime());

@@ -127,6 +127,8 @@ public final class Throwing {
         player.awardStat(Stats.ITEM_USED.get(weapon.getItem()));
         if (!player.hasInfiniteMaterials())
             weapon.shrink(1);
+        if (player instanceof net.minecraft.server.level.ServerPlayer p && player.getUsedItemHand() == net.minecraft.world.InteractionHand.MAIN_HAND)
+            io.github.soundgoodizerfan.feedback.combat.hit.MeleeStances.thrown(p);
         return true;
     }
 

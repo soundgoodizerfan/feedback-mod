@@ -235,7 +235,8 @@ public final class Kicking {
     }
 
     /** Drops {@code target}'s guard and keeps it down for {@code ticks}: a player's shield goes on cooldown; a mob only lowers it. */
-    private static void breakGuard(LivingEntity target, int ticks) {
+    /** Knocks down {@code target}'s raised guard; a player's shield is out for {@code ticks}. */
+    public static void breakGuard(LivingEntity target, int ticks) {
         if (target instanceof Player p)
             p.getCooldowns().addCooldown(p.getUseItem().getItem(), ticks);
         target.stopUsingItem();

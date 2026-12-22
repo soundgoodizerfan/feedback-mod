@@ -4,17 +4,19 @@
   "order": 3,
   "nodes": [
     {"id": "challenge", "cost": 20, "requires": [], "effect": {"unlock": "challenge"}},
-    {"id": "riposte", "cost": 35, "requires": ["challenge"], "effect": {"unlock": "riposte"}, "rearm": "parry", "leaves": ["marked"]},
-    {"id": "return_fire", "cost": 50, "requires": ["challenge"], "effect": {"unlock": "return_fire"}},
-    {"id": "throwback", "cost": 70, "requires": ["riposte"], "effect": {"unlock": "throwback"}, "rearm": "parry", "leaves": ["staggered"]},
-    {"id": "slip", "cost": 80, "requires": ["return_fire"], "effect": {"unlock": "slip"}, "rearm": "parry"},
-    {"id": "answer", "cost": 90, "requires": ["throwback"], "effect": {"unlock": "answer"}, "rearm": "strike"},
-    {"id": "discharge", "cost": 100, "requires": ["throwback"], "effect": {"unlock": "discharge"}, "rearm": "time", "leaves": ["staggered"]},
-    {"id": "reckoning", "cost": 120, "requires": ["answer"], "effect": {"unlock": "reckoning"}, "rearm": "stagger", "leaves": ["staggered"]},
     {"id": "parry_window", "cost": 20, "requires": ["challenge"], "effect": {"stat": "parry_window", "amount": 1}},
+    {"id": "riposte", "cost": 30, "requires": ["parry_window"], "effect": {"unlock": "riposte"}, "rearm": "parry", "leaves": ["marked"]},
+    {"id": "return_fire", "cost": 40, "requires": ["challenge"], "effect": {"unlock": "return_fire"}},
     {"id": "guard_wear", "cost": 20, "requires": ["return_fire"], "effect": {"stat": "guard_wear", "amount": 0.5}},
-    {"id": "parry_stamina", "cost": 20, "requires": ["riposte"], "effect": {"stat": "parry_stamina", "amount": 5}},
+    {"id": "throwback", "cost": 50, "requires": ["riposte"], "effect": {"unlock": "throwback"}, "rearm": "parry", "leaves": ["staggered"]},
+    {"id": "slip", "cost": 50, "requires": ["guard_wear"], "effect": {"unlock": "slip"}, "rearm": "parry"},
     {"id": "reflex", "cost": 60, "requires": ["slip"], "effect": {"modifier": "reflex"}},
-    {"id": "banked", "cost": 60, "requires": ["throwback"], "effect": {"modifier": "banked"}}
+    {"id": "sunder", "cost": 60, "requires": ["throwback"], "effect": {"unlock": "sunder"}, "rearm": "parry"},
+    {"id": "answer", "cost": 70, "requires": ["throwback"], "effect": {"unlock": "answer"}, "rearm": "strike"},
+    {"id": "banked", "cost": 60, "requires": ["answer"], "effect": {"modifier": "banked"}},
+    {"id": "bind", "cost": 80, "requires": ["slip"], "effect": {"unlock": "bind"}, "rearm": "time", "leaves": ["pinned"]},
+    {"id": "parry_stamina", "cost": 20, "requires": ["bind"], "effect": {"stat": "parry_stamina", "amount": 5}},
+    {"id": "discharge", "cost": 80, "requires": ["parry_stamina"], "effect": {"unlock": "discharge"}, "rearm": "time", "leaves": ["staggered"]},
+    {"id": "reckoning", "cost": 90, "requires": ["answer"], "effect": {"unlock": "reckoning"}, "rearm": "stagger", "leaves": ["staggered"]}
   ]
 }
