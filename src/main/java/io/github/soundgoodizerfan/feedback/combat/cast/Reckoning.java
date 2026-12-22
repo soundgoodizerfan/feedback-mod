@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -42,6 +43,7 @@ final class Reckoning {
         ServerLevel lv = p.serverLevel();
         Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.7)).add(0, -0.5, 0);
         CastFx.gather(lv, hand, CastFx.GOLD, 1.2f, 6);
+        CastFx.charge(p, CastFx.GOLD, bank[0] / CastTuning.RECKON_MAX, CastTuning.RECKON_TICKS); // and it stays lit while it is held
         CastFx.sound(lv, hand, FSounds.CAST_SURGE.get(), 0.9f, Math.min(1.4f, 0.8f + bank[0] * 0.03f));
     }
 
@@ -51,12 +53,18 @@ final class Reckoning {
         return bank == null || p.level().getGameTime() - (long) bank[1] > CastTuning.RECKON_TICKS ? 0f : bank[0];
     }
 
+    /** The held blow is let go, and the weapon goes dark. */
+    private static void spend(ServerPlayer p) {
+        BANK.remove(p.getUUID());
+        CastFx.charge(p, 0, 0f, 1);
+    }
+
     /** Discharge: the same blow, let into the ground instead: it hurts little and staggers everyone near. */
     static boolean discharge(ServerPlayer p) {
         float held = held(p);
         if (held <= 0 || !p.onGround())
             return false;
-        BANK.remove(p.getUUID());
+        spend(p);
         double radius = CastTuning.DISCHARGE_REACH + Stats.of(p, Stat.GROUND_REACH);
         for (LivingEntity e : Casts.near(p, p.position(), radius)) {
             e.invulnerableTime = 0;
@@ -84,7 +92,7 @@ final class Reckoning {
         if (t == null)
             return false;
         float damage = Casts.blow(p) + held * CastTuning.RECKON_SHARE;
-        BANK.remove(p.getUUID());
+        spend(p);
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), damage);
         if (stagger(p, t, new Work(held * ParryTuning.WORK_PER_DAMAGE * 2f)))
@@ -100,7 +108,7 @@ final class Reckoning {
         CastFx.pulse(lv, t.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.GOLD, 3.5f, 9);
         CastFx.column(lv, t.position(), CastFx.GOLD, 3f, 10);
         CastFx.sound(lv, to, FSounds.CAST_SLAM.get(), 1f, 0.9f);
-        CastFx.sound(lv, to, FSounds.CAST_SURGE.get(), 0.8f, 1.3f);
+        CastFx.sound(lv, to, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.6f, 1.4f);
         CombatCues.everyone(p, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 0.8f);
         return true;
     }

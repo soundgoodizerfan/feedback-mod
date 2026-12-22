@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -22,6 +23,9 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 /** Shield Wall: anything coming at you inside the cone is turned back. */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 final class ShieldWall {
+
+    /** How long the wall stands. */
+    private static final int TICKS = 60;
 
     private ShieldWall() {
     }
@@ -36,11 +40,12 @@ final class ShieldWall {
         if (p.getMainHandItem().getUseAnimation() != net.minecraft.world.item.UseAnim.BLOCK
                 && p.getOffhandItem().getUseAnimation() != net.minecraft.world.item.UseAnim.BLOCK)
             return false;
-        WALLS.put(p.getUUID(), new Wall(p.level().getGameTime() + 60, new java.util.HashSet<>()));
+        WALLS.put(p.getUUID(), new Wall(p.level().getGameTime() + TICKS, new java.util.HashSet<>()));
         Vec3 feet = p.position().add(0, 0.1, 0);
-        CastFx.pulse(p.serverLevel(), feet, Vec3.ZERO, CastFx.ICE, 2.2f, 9);
-        CastFx.column(p.serverLevel(), p.position(), CastFx.ICE, 2f, 9);
-        CastFx.sound(p.serverLevel(), feet, FSounds.CAST_GUARD.get(), 1f, 0.7f);
+        CastFx.shield(p, CastFx.ICE, 2.4f, TICKS);
+        CastFx.debris(p.serverLevel(), feet.add(p.getLookAngle().multiply(1, 0, 1)), 10, 0.5);
+        CastFx.sound(p.serverLevel(), feet, FSounds.CAST_GUARD.get(), 1f, 0.6f);
+        CastFx.sound(p.serverLevel(), feet, SoundEvents.ANVIL_LAND, 0.4f, 0.5f);
         CombatCues.everyone(p, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 1.2f);
         return true;
     }
@@ -51,9 +56,6 @@ final class ShieldWall {
             return;
         look = look.normalize();
         Vec3 face = p.position().add(look.scale(1.2)).add(0, 1, 0);
-        // the wall itself: a ring of light standing upright in front, renewed while it lasts
-        if (p.level().getGameTime() % 6 == 0 && w.until() - p.level().getGameTime() > 4)
-            CastFx.pulse(p.serverLevel(), p.position().add(look.scale(1.5)).add(0, 1, 0), look, CastFx.ICE, 1.3f, 6);
         for (LivingEntity e : near(p, face, 2.2)) {
             Vec3 to = e.position().subtract(p.position()).multiply(1, 0, 1);
             if (to.lengthSqr() < 1e-6 || to.normalize().dot(look) < 0.4)

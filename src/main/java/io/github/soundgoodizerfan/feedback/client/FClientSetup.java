@@ -223,6 +223,7 @@ public class FClientSetup {
         AimHud.register(event);
         ItemInfoHud.register(event);
         FeelClient.register(event);
+        io.github.soundgoodizerfan.feedback.client.combat.CastVisuals.register(event);
         io.github.soundgoodizerfan.feedback.client.spell.NuclearFx.register(event);
         ParryHud.register(event);
         RollReadyHud.register(event);

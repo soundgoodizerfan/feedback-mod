@@ -49,17 +49,11 @@ final class Whirl {
         }
         int sooner = SOONER * Math.min(MOST, staggered);
         later(p, 1, () -> Rearms.sooner(p, "whirl", sooner)); // the wait starts once the act is over
-        // the weapon comes round in eight beats
-        Vec3 c = p.position().add(0, 1, 0);
-        double a0 = Math.toRadians(p.getYRot());
-        for (int i = 0; i < 8; i++) {
-            int n = i;
-            later(p, n, () -> {
-                double a = a0 + n * Math.PI / 4;
-                CastFx.slash(level, c, new Vec3(Math.cos(a), 0, Math.sin(a)), CastFx.STEEL, 2.2f, 5);
-                if (n % 4 == 0)
-                    CastFx.sound(level, c, FSounds.CAST_SLASH.get(), 1f, 1.1f - n * 0.05f);
-            });
+        CastFx.spin(p, CastFx.STEEL, 2.4f, 12);
+        // the blade is heard going round: four beats, each from where the ribbon is by then
+        for (int i = 0; i < 4; i++) {
+            Vec3 side = Vec3.directionFromRotation(0, p.getYRot()).yRot(-i * (float) Math.PI / 2).scale(2.4);
+            later(p, i * 2, () -> CastFx.sound(level, p.position().add(side).add(0, 1, 0), FSounds.CAST_WHOOSH.get(), 0.8f, 1.1f));
         }
         p.swing(InteractionHand.MAIN_HAND, true);
         CastFx.clip(p, "two_handed_spin", CastFx.TWO, 14, 4);

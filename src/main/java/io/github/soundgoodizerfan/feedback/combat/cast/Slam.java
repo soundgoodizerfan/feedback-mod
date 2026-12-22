@@ -11,6 +11,7 @@ import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
@@ -94,12 +95,11 @@ final class Slam {
                 if (stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE * (float) (1 - along / (reach + 2)))))
                     StateMoves.land(p, "slam", e);
             }
-            CastFx.streak(lv, start.add(0, 0.1, 0), start.add(d.scale(reach)).add(0, 0.1, 0), CastFx.EMBER, 0.06f, 6);
             CastFx.slash(lv, start.add(0, 1, 0), d, CastFx.STEEL, 2f, 8);
-            CastFx.column(lv, start, CastFx.EMBER, 2f, 8);
-            CastFx.pulse(lv, start.add(0, 0.1, 0), Vec3.ZERO, CastFx.EMBER, 2.5f, 8);
-            CastFx.sound(lv, start, FSounds.CAST_SLAM.get(), 1f, 0.8f);
-            CastFx.sound(lv, start, FSounds.CAST_SLASH.get(), 0.7f, 0.8f);
+            CastFx.crack(lv, start.add(0, 0.1, 0), d, CastFx.EMBER, (float) reach, 60);
+            CastFx.debris(lv, start, 20, 0.6);
+            CastFx.sound(lv, start, FSounds.CAST_SLAM.get(), 1f, 0.7f);
+            CastFx.sound(lv, start, SoundEvents.DEEPSLATE_BREAK, 1f, 0.5f);
         });
         return true;
     }

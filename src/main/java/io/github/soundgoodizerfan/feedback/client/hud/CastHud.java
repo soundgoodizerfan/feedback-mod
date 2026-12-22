@@ -11,6 +11,7 @@ import io.github.soundgoodizerfan.feedback.client.combat.CombatKeys;
 import io.github.soundgoodizerfan.feedback.client.gui.Gauge;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
+import io.github.soundgoodizerfan.feedback.client.screen.SkillTreeScreen;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -103,7 +104,7 @@ public final class CastHud {
 
     private static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui)
+        if (mc.player == null || mc.options.hideGui || mc.screen instanceof SkillTreeScreen) // the screen shows the slots itself
             return;
         CastState s = CastState.of(mc.player);
         boolean any = s.slots().stream().anyMatch(t -> !t.isEmpty());

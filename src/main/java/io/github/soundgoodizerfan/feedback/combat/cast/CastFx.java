@@ -101,6 +101,57 @@ public final class CastFx {
         show(l, (byte) 7, -1, c, Vec3.ZERO, rgb, radius, life);
     }
 
+    /** Cracks running out of {@code from} along {@code dir} (all round if zero); {@code glow} lights them and makes the blocks hop, 0 for neither. */
+    static void crack(ServerLevel l, Vec3 from, Vec3 dir, int glow, float reach, int life) {
+        show(l, (byte) 8, -1, from, dir, glow, reach, life);
+    }
+
+    /** One straight cut through {@code c}, slanting across the look of {@code p}, {@code half} blocks each way; dark colours stay dark. */
+    static void cut(ServerPlayer p, Vec3 c, int rgb, double half, float width, int life) {
+        Vec3 side = Vec3.directionFromRotation(0, p.getYRot() + 90).scale(half * 0.8).add(0, half * 0.6, 0);
+        show(p.serverLevel(), (byte) 9, -1, c.add(side), c.subtract(side), rgb, width, life);
+    }
+
+    /** A tall see-through shield before {@code p} for {@code life} ticks. */
+    static void shield(ServerPlayer p, int rgb, float height, int life) {
+        show(p.serverLevel(), (byte) 10, p.getId(), Vec3.ZERO, Vec3.ZERO, rgb, height, life);
+    }
+
+    /** {@code p}'s feet sunk into the ground, a ring of its dust round them. */
+    static void rooted(ServerPlayer p, int life) {
+        show(p.serverLevel(), (byte) 11, p.getId(), Vec3.ZERO, Vec3.ZERO, 0, 1f, life);
+    }
+
+    /** {@code p}'s own shape left where they stand, fading. */
+    static void ghost(ServerPlayer p, int rgb, int life) {
+        show(p.serverLevel(), (byte) 12, p.getId(), Vec3.ZERO, Vec3.ZERO, rgb, 1f, life);
+    }
+
+    /** A glow in what {@code p} holds, {@code strength} 0 to 1. A new one replaces it, so a dark one of a tick puts it out. */
+    static void charge(ServerPlayer p, int rgb, float strength, int life) {
+        show(p.serverLevel(), (byte) 13, p.getId(), Vec3.ZERO, Vec3.ZERO, rgb, strength, life);
+    }
+
+    /** One unbroken ribbon round {@code p}, from where they look. */
+    static void spin(ServerPlayer p, int rgb, float radius, int life) {
+        show(p.serverLevel(), (byte) 14, p.getId(), Vec3.ZERO, Vec3.directionFromRotation(0, p.getYRot()), rgb, radius, life);
+    }
+
+    /** {@code p}'s own screen dims for a blink. */
+    static void dim(ServerPlayer p, int life) {
+        show(p.serverLevel(), (byte) 15, p.getId(), Vec3.ZERO, Vec3.ZERO, 0, 1f, life);
+    }
+
+    /** Heat off {@code p}'s hands and a red edge on their screen. */
+    static void frenzy(ServerPlayer p, int rgb, int life) {
+        show(p.serverLevel(), (byte) 16, p.getId(), Vec3.ZERO, Vec3.ZERO, rgb, 1f, life);
+    }
+
+    /** One heartbeat, heard by {@code p} alone. */
+    static void heartbeat(ServerPlayer p, float pitch) {
+        p.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1f, pitch);
+    }
+
     /** Better Combat's animated-hand slots, by ordinal (the server cannot load its enum). */
     static final int MAIN = 0, OFF = 1, TWO = 2;
 

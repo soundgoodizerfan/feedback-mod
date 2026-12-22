@@ -11,7 +11,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -26,8 +25,14 @@ final class Frenzy {
 
     private static final ResourceLocation FAST = Feedback.id("frenzy");
 
-    /** Per fighter: the game tick the frenzy ends. */
-    private static final Transient<Long> UNTIL = Transient.create();
+    /** Ticks between heartbeats as it starts and as it ends. */
+    private static final int SLOW_BEAT = 18, FAST_BEAT = 7;
+
+    /** A frenzy: the game ticks it began and ends, and when the heart beats next. */
+    private record Run(long from, long until, long beat) {
+    }
+
+    private static final Transient<Run> RUNS = Transient.create();
 
     private Frenzy() {
     }
@@ -40,30 +45,29 @@ final class Frenzy {
         var speed = p.getAttribute(Attributes.ATTACK_SPEED);
         speed.removeModifier(FAST);
         speed.addTransientModifier(new AttributeModifier(FAST, SPEED, Operation.ADD_MULTIPLIED_TOTAL));
-        UNTIL.put(p.getUUID(), p.level().getGameTime() + ticks);
-        CastFx.pulse(p.serverLevel(), p.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.CRIMSON, 3.0f, 9);
-        CastFx.column(p.serverLevel(), p.position(), CastFx.CRIMSON, 3.0f, 12);
+        long now = p.level().getGameTime();
+        RUNS.put(p.getUUID(), new Run(now, now + ticks, now));
+        CastFx.frenzy(p, CastFx.CRIMSON, ticks);
         CastFx.shards(p.serverLevel(), p.position().add(0, 1, 0), CastFx.CRIMSON, 1.8f, 8);
-        CastFx.trail(p.serverLevel(), p, new Vec3(0, 1.0, 0), CastFx.CRIMSON, 0.14f, ticks);
-        CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_SURGE.get(), 1f, 1.0f);
+        CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_SURGE.get(), 0.7f, 1.0f);
         return true;
     }
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (UNTIL.size() == 0 || !(event.getEntity() instanceof ServerPlayer p))
+        if (RUNS.size() == 0 || !(event.getEntity() instanceof ServerPlayer p))
             return;
-        Long until = UNTIL.get(p.getUUID());
-        if (until == null)
+        Run run = RUNS.get(p.getUUID());
+        if (run == null)
             return;
         long now = p.level().getGameTime();
-        if (now >= until) {
-            UNTIL.remove(p.getUUID());
+        if (now >= run.until()) {
+            RUNS.remove(p.getUUID());
             p.getAttribute(Attributes.ATTACK_SPEED).removeModifier(FAST);
-        } else if (now % 6 == 0) { // the hands crackle
-            Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.6)).add(0, -0.5, 0);
-            var r = p.getRandom();
-            CastFx.bolt(p.serverLevel(), hand, hand.add(r.nextGaussian() * 0.5, r.nextGaussian() * 0.4, r.nextGaussian() * 0.5), CastFx.CRIMSON, 0.012f, 3);
+        } else if (now >= run.beat()) { // the heart runs faster as the time runs out
+            float gone = (now - run.from()) / (float) (run.until() - run.from());
+            CastFx.heartbeat(p, 1f + 0.5f * gone);
+            RUNS.put(p.getUUID(), new Run(run.from(), run.until(), now + Math.round(SLOW_BEAT + (FAST_BEAT - SLOW_BEAT) * gone)));
         }
     }
 }

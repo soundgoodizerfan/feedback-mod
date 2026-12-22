@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,9 +52,10 @@ final class ShadowStep {
             return false; // no room to start; a wall further on ends the dash there
         ServerLevel level = p.serverLevel();
         Vec3 from = p.position().add(0, 1, 0);
-        CastFx.pulse(level, p.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.SHADOW, 1.2f, 7);
+        CastFx.ghost(p, 0x140A22, 22);
         CastFx.trail(level, p, new Vec3(0, 0.9, 0), CastFx.SHADOW, 0.14f, CastTuning.FLANK_TICKS);
-        CastFx.sound(level, from, FSounds.CAST_VEIL.get(), 0.9f, 1.2f);
+        CastFx.sound(level, from, SoundEvents.PLAYER_BREATH, 1f, 0.8f);
+        CastFx.sound(level, from, FSounds.CAST_VEIL.get(), 0.5f, 1.2f);
         CombatCues.everyone(p, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, 1.6f);
         DASHES.put(p.getUUID(), new Dash(to, t.getUUID(), CastTuning.FLANK_TICKS, p.getHealth()));
         return true;
