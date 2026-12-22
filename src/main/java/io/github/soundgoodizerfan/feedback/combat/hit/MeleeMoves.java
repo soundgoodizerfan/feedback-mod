@@ -42,9 +42,12 @@ public final class MeleeMoves {
         LivingEntity target = event.getEntity();
         Work impact = new Work(event.getNewDamage() * ParryTuning.WORK_PER_DAMAGE);
         for (LivingEntity near : target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(RADIUS),
-                e -> e != player && e != target && e.isAlive() && !e.isSpectator() && !player.isAlliedTo(e))) {
+                e -> e != player && e != target && e.isAlive() && !e.isSpectator() && !player.isAlliedTo(e) && !e.isAlliedTo(player))) {
             near.knockback(KNOCK, target.getX() - near.getX(), target.getZ() - near.getZ());
-            CombatTicker.stagger(near, ParryTuning.staggerTicks(impact, ParryTuning.standInMass(near)), ParryTuning.STAGGER_SLOW);
+            int ticks = ParryTuning.staggerTicks(impact, ParryTuning.standInMass(near));
+            if (ticks <= 0)
+                continue;
+            CombatTicker.stagger(near, ticks, ParryTuning.STAGGER_SLOW);
             StateMoves.land(player, SkillKey.GROUND_SHOCK, near);
             Rearms.on(player, Rearm.STAGGER);
         }

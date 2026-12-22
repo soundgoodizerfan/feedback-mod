@@ -11,9 +11,6 @@ import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,7 +30,7 @@ final class QuakeLeap {
     }
 
     /** In the air: the highest point it reached, for the fall that lands it. */
-    private static final java.util.Map<java.util.UUID, double[]> LEAPING = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<double[]> LEAPING = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** Vaults forward and up; the landing shakes everything near, by the mass that comes down and how far. */
     static boolean act(ServerPlayer p) {

@@ -252,16 +252,22 @@ public final class Weakness {
             push(p);
     }
 
+    @SubscribeEvent
+    static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        READ.remove(event.getEntity().getUUID());
+        SENT.remove(event.getEntity().getUUID());
+    }
+
     // --- riders ----------------------------------------------------------------------------------------
 
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity t = event.getEntity();
         behindVictim = null;
-        // A shock names nobody, so it is the nearest thing to a cause that pays: anyone with the skill standing by.
+        // A shock names nobody: it is the skill's when the last to hurt the body is standing by and has it.
         if (event.getSource().is(Hazards.SHOCK)) {
-            if (wet(t) && t.level() instanceof ServerLevel level && level.players().stream().anyMatch(who -> who != t
-                    && who.distanceToSqr(t) <= STEAM_REACH * STEAM_REACH && !who.isAlliedTo(t) && Skills.unlocked(who, SkillKey.SHOCK_AND_STEAM)))
+            if (wet(t) && t.getLastHurtByMob() instanceof ServerPlayer who && who != t
+                    && who.distanceToSqr(t) <= STEAM_REACH * STEAM_REACH && Skills.unlocked(who, SkillKey.SHOCK_AND_STEAM))
                 event.setAmount(event.getAmount() * (1f + SHOCK));
             return;
         }

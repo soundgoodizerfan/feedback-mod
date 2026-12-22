@@ -53,6 +53,8 @@ final class Pace {
         long now = p.level().getGameTime();
         if ((now + p.getId()) % 20 == 0) // the skill lookup walks every tree: once a second is plenty
             s.runner = Skills.unlocked(p, SkillKey.RUNNING_START);
+        if (!s.runner && s.applied == 0f)
+            return;
         boolean running = s.runner && p.isSprinting() && !p.isPassenger();
         // Spurred heels give a practised runner a kick off the mark.
         if (running && s.run == 0 && now >= s.spurAfter && ModularTraits.worn(p).stream().anyMatch(w -> w.id().equals("rowel"))) {

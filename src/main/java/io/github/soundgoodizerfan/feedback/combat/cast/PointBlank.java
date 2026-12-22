@@ -23,7 +23,7 @@ public final class PointBlank {
 
     /** A shot of {@code p}'s carrying {@code work} has hurt {@code t}. */
     public static void hit(ServerPlayer p, LivingEntity t, Work work) {
-        if (p.distanceTo(t) > RANGE || t.isDeadOrDying() || !Skills.unlocked(p, SkillKey.POINT_BLANK) || !Rearms.ready(p, SkillKey.POINT_BLANK)
+        if (t == p || p.distanceTo(t) > RANGE || t.isDeadOrDying() || !Skills.unlocked(p, SkillKey.POINT_BLANK) || !Rearms.ready(p, SkillKey.POINT_BLANK)
                 || !Casts.stagger(p, t, work))
             return;
         Rearms.spend(p, SkillKey.POINT_BLANK);

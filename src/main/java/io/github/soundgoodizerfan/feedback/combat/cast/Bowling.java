@@ -8,9 +8,7 @@ import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,7 +34,7 @@ public final class Bowling {
     private record Ball(UUID body, long until, Set<Integer> hit) {
     }
 
-    private static final Map<UUID, Ball> BALLS = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Ball> BALLS = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** Throw upgrade: a thrown body strikes what it meets, staggering each by its mass; it takes the knocks too. */
     public static void launch(ServerPlayer p, LivingEntity body) {
@@ -46,7 +44,7 @@ public final class Bowling {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !BALLS.containsKey(p.getUUID()))
+        if (!(event.getEntity() instanceof ServerPlayer p) || BALLS.get(p.getUUID()) == null)
             return;
         Ball b = BALLS.get(p.getUUID());
         ServerLevel lv = p.serverLevel();

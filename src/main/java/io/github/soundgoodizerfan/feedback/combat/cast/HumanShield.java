@@ -24,7 +24,7 @@ public final class HumanShield {
         LivingEntity body = Grabbing.held(p);
         if (body == null || !body.isAlive() || !Skills.unlocked(p, SkillKey.HUMAN_SHIELD))
             return;
-        if (event.getSource().getEntity() == body)
+        if (event.getSource().getEntity() == null || event.getSource().getEntity() == body) // a fall or a fire was not aimed at you
             return;
         event.setCanceled(true);
         body.invulnerableTime = 0;

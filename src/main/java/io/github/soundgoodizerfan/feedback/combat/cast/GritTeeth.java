@@ -33,7 +33,7 @@ public final class GritTeeth {
 
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p && Skills.unlocked(p, SkillKey.GRIT_TEETH) && Stamina.spend(p, COST)) {
+        if (event.getEntity() instanceof ServerPlayer p && event.getSource().getEntity() != null && Skills.unlocked(p, SkillKey.GRIT_TEETH) && Stamina.spend(p, COST)) {
             event.setAmount(event.getAmount() * (1 - share(p)));
             Vec3 at = p.position().add(0, 1, 0);
             CastFx.shards(p.serverLevel(), at, CastFx.STEEL, 0.7f, 5);

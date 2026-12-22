@@ -6,9 +6,6 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -24,7 +21,7 @@ public final class WallRun {
     }
 
     /** Per runner: the game tick the run ends and how many ticks in a row no wall has been beside it. */
-    private static final Map<UUID, long[]> RUNS = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<long[]> RUNS = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** STAND-IN: ticks a run lasts. */
     private static final int TICKS = 18;
@@ -60,7 +57,7 @@ public final class WallRun {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !RUNS.containsKey(p.getUUID()))
+        if (!(event.getEntity() instanceof ServerPlayer p) || RUNS.get(p.getUUID()) == null)
             return;
         long[] run = RUNS.get(p.getUUID());
         run[1] = wallBeside(p) ? 0 : run[1] + 1;

@@ -92,7 +92,7 @@ public final class Vials {
     /** Empties a water bottle from the pack (the off hand first), giving the glass back; false if there is none. */
     static boolean water(ServerPlayer p) {
         for (ItemStack s : com.google.common.collect.Iterables.concat(List.of(p.getOffhandItem()), p.getInventory().items))
-            if (s.is(Items.POTION) && s.getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS,
+            if (s.getItem() instanceof net.minecraft.world.item.PotionItem && s.getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS,
                     net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.WATER)) {
                 s.shrink(1);
                 net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(Items.GLASS_BOTTLE));

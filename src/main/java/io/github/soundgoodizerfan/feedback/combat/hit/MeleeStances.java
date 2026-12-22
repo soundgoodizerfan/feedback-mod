@@ -34,11 +34,15 @@ public final class MeleeStances {
     public static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
+        if (Combo.count(p) == 0) { // only a running combo can be switched in
+            HELD.remove(p.getUUID());
+            return;
+        }
         ItemStack now = p.getMainHandItem();
         Held prev = HELD.get(p.getUUID());
         if (prev != null && !ItemStack.matches(prev.stack(), now)) {
             String fam = kind(now);
-            if (Combo.count(p) > 0 && fam != null && prev.family() != null && !fam.equals(prev.family()) && Skills.unlocked(p, SkillKey.QUICK_SWITCH)
+            if (fam != null && prev.family() != null && !fam.equals(prev.family()) && Skills.unlocked(p, SkillKey.QUICK_SWITCH)
                     && Rearms.ready(p, SkillKey.QUICK_SWITCH)) {
                 p.attackStrengthTicker = (int) Math.ceil(p.getCurrentItemAttackStrengthDelay());
                 Rearms.spend(p, SkillKey.QUICK_SWITCH);

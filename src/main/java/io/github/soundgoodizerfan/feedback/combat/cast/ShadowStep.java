@@ -7,8 +7,6 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,7 +30,7 @@ final class ShadowStep {
     private record Dash(Vec3 to, java.util.UUID target, int left, float health) {
     }
 
-    private static final java.util.Map<java.util.UUID, Dash> DASHES = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Dash> DASHES = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /**
      * Shadow step: a fast flanking sidestep toward the blind side of the nearest thing in front, at most a few blocks. A real dash on the
@@ -49,12 +47,8 @@ final class ShadowStep {
         if (way.length() < 0.6)
             return false;
         Vec3 to = p.position().add(way.normalize().scale(Math.min(way.length(), CastTuning.FLANK_SIDE)));
-        Vec3 up = new Vec3(0, 0.5, 0);
-        if (p.level().clip(new net.minecraft.world.level.ClipContext(p.position().add(up), to.add(up),
-                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p))
-                .getType() != net.minecraft.world.phys.HitResult.Type.MISS
-                || !p.level().noCollision(p, p.getBoundingBox().move(to.subtract(p.position()))))
-            return false;
+        if (!p.level().noCollision(p, p.getBoundingBox().move(way.normalize().scale(0.6)).move(0, 0.1, 0)))
+            return false; // no room to start; a wall further on ends the dash there
         ServerLevel level = p.serverLevel();
         Vec3 from = p.position().add(0, 1, 0);
         CastFx.pulse(level, p.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.SHADOW, 1.2f, 7);
@@ -67,7 +61,7 @@ final class ShadowStep {
 
     @SubscribeEvent
     public static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
-        if (DASHES.isEmpty() || !(event.getEntity() instanceof ServerPlayer p))
+        if (DASHES.size() == 0 || !(event.getEntity() instanceof ServerPlayer p))
             return;
         Dash d = DASHES.get(p.getUUID());
         if (d == null)

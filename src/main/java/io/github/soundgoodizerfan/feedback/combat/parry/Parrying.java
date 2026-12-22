@@ -267,7 +267,7 @@ public final class Parrying {
     }
 
     /** Game tick each fighter's Answer guard drops. Server only, same staleness rule as {@link #RIPOSTE_UNTIL}. */
-    private static final java.util.Map<java.util.UUID, Long> ANSWER_UNTIL = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> ANSWER_UNTIL = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /**
      * Answer (skill variant of the riposte stem): the first blow after a clean parry is blocked outright. The
@@ -278,9 +278,10 @@ public final class Parrying {
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onAnswer(LivingIncomingDamageEvent event) {
         LivingEntity defender = event.getEntity();
-        if (defender.level().isClientSide || ANSWER_UNTIL.isEmpty() || !parryable(event.getSource()))
+        if (defender.level().isClientSide || ANSWER_UNTIL.size() == 0 || !parryable(event.getSource()))
             return;
-        Long until = ANSWER_UNTIL.remove(defender.getUUID());
+        Long until = ANSWER_UNTIL.get(defender.getUUID());
+        ANSWER_UNTIL.remove(defender.getUUID());
         if (until == null || defender.level().getGameTime() > until)
             return;
         event.setCanceled(true);
@@ -290,7 +291,7 @@ public final class Parrying {
     }
 
     /** Game tick each fighter's riposte window closes. Server only; a stale entry is harmless (compared to the clock). */
-    private static final java.util.Map<java.util.UUID, Long> RIPOSTE_UNTIL = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> RIPOSTE_UNTIL = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /**
      * Riposte (skill unlock): the first strike a parrier lands inside the window a landed parry opened is
@@ -303,7 +304,8 @@ public final class Parrying {
         if (!(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() != player
                 || !source.is(DamageTypes.PLAYER_ATTACK) || DamageResolver.bullet())
             return;
-        Long until = RIPOSTE_UNTIL.remove(player.getUUID());
+        Long until = RIPOSTE_UNTIL.get(player.getUUID());
+        RIPOSTE_UNTIL.remove(player.getUUID());
         if (until == null || player.level().getGameTime() > until)
             return;
         event.setAmount(event.getAmount() * ParryTuning.RIPOSTE_MULT);
@@ -426,7 +428,7 @@ public final class Parrying {
         }
         float impact = amount * ParryTuning.WORK_PER_DAMAGE;
         if (defender instanceof ServerPlayer p && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(p, SkillKey.RIPOSTE)) {
-                RIPOSTE_UNTIL.put(p.getUUID(), p.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
+            RIPOSTE_UNTIL.put(p.getUUID(), p.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
             if (attacker instanceof LivingEntity foe)
                 io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(foe, io.github.soundgoodizerfan.feedback.combat.state.FightState.MARKED, ParryTuning.RIPOSTE_MARK_TICKS, p);
         }

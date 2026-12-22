@@ -81,10 +81,11 @@ final class WalkingFire {
         // aimed up by what it will drop on the way
         double flight = d.length() / ARROW_SPEED;
         arrow.shoot(d.x, d.y + 0.5 * 0.05 * flight * flight, d.z, ARROW_SPEED, ARROW_SPREAD);
-        if (p.hasInfiniteMaterials())
+        int used = p.hasInfiniteMaterials() ? 0 : net.minecraft.world.item.enchantment.EnchantmentHelper.processAmmoUse(lv, held, ammo, 1); // 0 under Infinity
+        if (used == 0)
             arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
         else
-            ammo.shrink(1);
+            ammo.shrink(used);
         lv.addFreshEntity(arrow);
         held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
         CastFx.sound(lv, muzzle, SoundEvents.ARROW_SHOOT, 1f, 1.1f + 0.1f * n);

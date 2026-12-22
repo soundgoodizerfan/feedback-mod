@@ -9,9 +9,6 @@ import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -32,7 +29,7 @@ final class ShieldWall {
     private record Wall(long until, java.util.Set<Integer> turned) {
     }
 
-    private static final java.util.Map<java.util.UUID, Wall> WALLS = new java.util.HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Wall> WALLS = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** Shield wall: for three seconds, anything that comes at you inside the cone in front is turned back and staggered, once each, by its mass and speed. Needs a shield-type item in hand. */
     static boolean act(ServerPlayer p) {
@@ -59,9 +56,12 @@ final class ShieldWall {
             CastFx.pulse(p.serverLevel(), p.position().add(look.scale(1.5)).add(0, 1, 0), look, CastFx.ICE, 1.3f, 6);
         for (LivingEntity e : near(p, face, 2.2)) {
             Vec3 to = e.position().subtract(p.position()).multiply(1, 0, 1);
-            if (to.lengthSqr() < 1e-6 || to.normalize().dot(look) < 0.4 || !w.turned().add(e.getId()))
+            if (to.lengthSqr() < 1e-6 || to.normalize().dot(look) < 0.4)
                 continue;
-            double speed = e.getDeltaMovement().multiply(1, 0, 1).length();
+            Vec3 move = e.getKnownMovement().multiply(1, 0, 1); // a player's own delta is not kept on the server
+            if (move.dot(look) > -0.01 || !w.turned().add(e.getId()))
+                continue;
+            double speed = move.length();
             // STAND-IN: work from mass and a speed term; to be felt in play.
             if (stagger(p, e, new Work((BodyMass.of(e) + BodyMass.worn(e)) * (5f + 40f * (float) speed))))
                 StateMoves.land(p, "shield_wall", e);

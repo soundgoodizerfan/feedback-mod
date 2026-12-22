@@ -100,7 +100,7 @@ public final class Casts {
         return a != null && a.who().equals(p.getUUID());
     }
 
-    private record Later(UUID who, long at, Runnable run) {
+    private record Later(ServerPlayer who, long at, Runnable run) {
     }
 
     private static final List<Later> LATER = new ArrayList<>();
@@ -269,10 +269,19 @@ public final class Casts {
 
     @SubscribeEvent
     public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) {
-            WINDING.remove(p.getUUID());
-            letGo(p);
-        }
+        if (event.getEntity() instanceof ServerPlayer p)
+            interrupt(p);
+    }
+
+    @SubscribeEvent
+    public static void onDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p)
+            interrupt(p);
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        LATER.clear();
     }
 
     /** A real blow taken while charging spoils the cast (nothing paid); a blow dealt inside a full Wind-up's act staggers its body. */
@@ -298,7 +307,7 @@ public final class Casts {
                 ACT = before;
             }
         };
-        LATER.add(new Later(p.getUUID(), p.level().getGameTime() + ticks, beat));
+        LATER.add(new Later(p, p.level().getGameTime() + ticks, beat));
     }
 
     @SubscribeEvent
@@ -315,12 +324,15 @@ public final class Casts {
                 due.add(l);
             }
         }
-        due.forEach(l -> l.run().run());
+        due.forEach(l -> {
+            if (l.who().isAlive()) // died or left: the rest of the cast goes with them
+                l.run().run();
+        });
     }
 
     static List<LivingEntity> near(ServerPlayer p, Vec3 at, double radius) {
         return p.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(radius),
-                e -> e != p && e.isAlive() && !e.isSpectator() && !p.isAlliedTo(e));
+                e -> e != p && e.isAlive() && !e.isSpectator() && !p.isAlliedTo(e) && !e.isAlliedTo(p)); // the second is a tamed animal's owner
     }
 
     /** A stagger from {@code work} of impact on {@code target}, by the same ratio a kick uses; true if it landed. */

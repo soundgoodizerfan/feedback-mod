@@ -41,7 +41,7 @@ public final class Brace {
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onBraced(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !braced(p)
-                || !(event.getSource().getEntity() instanceof LivingEntity foe) || foe.distanceToSqr(p) > 36)
+                || !(event.getSource().getEntity() instanceof LivingEntity foe) || foe == p || foe.distanceToSqr(p) > 36)
             return;
         float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(foe) + BodyMass.worn(foe);
         float held = event.getAmount() * Mth.clamp(mine / (mine + theirs), 0.3f, 0.8f);

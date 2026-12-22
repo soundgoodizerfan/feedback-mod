@@ -3,9 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -31,11 +29,12 @@ final class Vanish {
     static final Casts.Hold HOLD = new Casts.Hold(CastTuning.VANISH_DRAIN, Vanish::tick, Vanish::stop);
 
     private static final Set<UUID> ACTIVE = new HashSet<>();
-    private static final Map<UUID, Vec3> LAST = new HashMap<>();
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Vec3> LAST = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** Whether {@code p} is dark enough and still (or crouch-walking) to be unseen. */
     private static boolean hidden(ServerPlayer p) {
-        Vec3 last = LAST.put(p.getUUID(), p.position());
+        Vec3 last = LAST.get(p.getUUID());
+        LAST.put(p.getUUID(), p.position());
         double moved = last == null ? 0 : p.position().subtract(last).multiply(1, 0, 1).lengthSqr();
         boolean slow = moved <= CastTuning.VANISH_STILL
                 || p.isCrouching() && moved <= CastTuning.VANISH_CROUCH_WALK;

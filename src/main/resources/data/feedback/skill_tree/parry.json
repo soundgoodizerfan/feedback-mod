@@ -7,7 +7,7 @@
     {"id": "riposte", "cost": 35, "requires": ["challenge"], "effect": {"unlock": "riposte"}, "rearm": "parry", "leaves": ["marked"]},
     {"id": "return_fire", "cost": 50, "requires": ["challenge"], "effect": {"unlock": "return_fire"}},
     {"id": "throwback", "cost": 70, "requires": ["riposte"], "effect": {"unlock": "throwback"}, "rearm": "parry", "leaves": ["staggered"]},
-    {"id": "wind_back", "cost": 80, "requires": ["riposte"], "effect": {"unlock": "wind_back"}},
+    {"id": "wind_back", "cost": 80, "requires": ["riposte"], "effect": {"unlock": "wind_back"}, "rearm": "time"},
     {"id": "slip", "cost": 90, "requires": ["return_fire"], "effect": {"unlock": "slip"}, "rearm": "parry"},
     {"id": "answer", "cost": 100, "requires": ["throwback"], "effect": {"unlock": "answer"}, "rearm": "strike"},
     {"id": "reckoning", "cost": 120, "requires": ["answer"], "effect": {"unlock": "reckoning"}, "rearm": "stagger", "leaves": ["staggered"]}
