@@ -240,6 +240,9 @@ public final class ModularClient {
         // A relic's own sprite is painted whole: no material tints it.
         if (stack.is(FModular.curio("bracer")) && relicSprite(stack) > 0)
             return 0xFFFFFFFF;
+        // A named dish's own sprite (salsa, FoodNames) is painted whole too.
+        if (stack.has(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA))
+            return 0xFFFFFFFF;
         GearBuild design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
                 ? ModularStacks.build(stack) : null; // a blueprint carries a build and is paper, not parts
         GearType type = design == null ? null : GearData.known().types().get(design.type());

@@ -1,7 +1,11 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/bowl"
+    "layer0": "feedback:item/modular/dish/plate",
+    "layer1": "feedback:item/modular/dish/plate_base",
+    "layer2": "feedback:item/modular/dish/plate_main",
+    "layer3": "feedback:item/modular/dish/plate_side",
+    "layer4": "feedback:item/modular/dish/plate_finish"
   },
   "overrides": [
     {
