@@ -1222,7 +1222,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             lines.add(Component.translatable("gui.feedback.enchant.twist." + socket.id()).withStyle(ChatFormatting.LIGHT_PURPLE));
             lines.add(Component.translatable("gui.feedback.enchant.twist." + socket.id() + ".tip"));
             lines.add(twists() ? Component.translatable("gui.feedback.enchant.twist.load").withStyle(ChatFormatting.GRAY)
-                    : Component.translatable(menu.part().isEmpty() ? "gui.feedback.enchant.state.put" : effect().element() == AttunementElement.EMBER && acts(effect(), flip)
+                    : Component.translatable(menu.part().isEmpty() ? "gui.feedback.enchant.state.put" : (flip ? effect().mirror() : effect().roles()).values().stream().anyMatch(Attunements.Behaviour::twist)
                             ? "gui.feedback.enchant.twist.unheld" : "gui.feedback.enchant.twist.no_word").withStyle(ChatFormatting.RED));
             wrapped(g, lines, mouseX, mouseY);
             return;
