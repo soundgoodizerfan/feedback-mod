@@ -917,7 +917,7 @@ Not from any source above. Rights: the project's, released under CC0 1.0.
 - Instrument icons drawn in pxl (`art/instruments_t2.px.js`): `item/{manometer,bourdon_standard,multimeter,photomultiplier,leaf_detector}.png`.
 - Instrument icons drawn in pxl (`art/instruments_t3.px.js`): `item/{scintillation_counter,analytical_balance,indenter,flyball_tachometer,strobe_tachometer,torque_arm}.png`.
 - Item icons drawn in pxl (`art/batch4_items.px.js`): `item/{vis_coil,spirit_gauge,colour_screen}.png`; (`art/hoop_form.px.js`): `item/form/hoop.png`.
-- Food icons drawn in pxl (`art/food.px.js`): `item/{cooked_noodles,flatbread}.png`, `item/modular/dish/plate*.png`. In the same file, `item/dough.png` takes its silhouette from `items/food_dough.png` of malcolmriley/unused-textures (CC BY 4.0, Malcolm Riley), and `item/modular/dish/soup_*.png` and `item/modular/dish/pie_*.png` are derived from vanilla's bowl, mushroom stew and pumpkin pie.
+- Food icons drawn in pxl (`art/food.px.js`): `item/{cooked_noodles,flatbread}.png`, `item/modular/dish/plate*.png`. In the same file, `item/dough.png` takes its silhouette from `items/food_dough.png` of malcolmriley/unused-textures (CC BY 4.0, Malcolm Riley), and `item/modular/dish/soup_*.png` and `item/modular/dish/pie_*.png` are derived from vanilla's bowl, mushroom stew and pumpkin pie, and `item/noodles.png` is vanilla's string recoloured.
 - Armour layers: `models/armor/modular_layer_1.png`, `models/armor/modular_layer_2.png`.
 - `entity/feedbacker_skin.png` is a supplied Minecraft skin; see Skins below.
 
