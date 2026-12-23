@@ -3,19 +3,20 @@
   "stages": 1,
   "target": 0.75,
   "band": 0.08,
+  "contacts": {
+    "struck": {
+      "kind": "extra_damage",
+      "flaw": 1
+    },
+    "holder": {
+      "kind": "cut_wielder"
+    },
+    "attacker": {
+      "kind": "deflect",
+      "flaw": 1
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "extra_damage",
-      "flaw": 1
-    },
-    "blade": {
-      "kind": "extra_damage",
-      "flaw": 1
-    },
-    "tip": {
-      "kind": "extra_damage",
-      "flaw": 1
-    },
     "barrel": {
       "kind": "extra_damage"
     },
@@ -71,46 +72,6 @@
       "kind": "extra_damage",
       "flaw": 1
     },
-    "plate": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "studs": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "shell": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "hard_liner": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "strap": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "pack_frame": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "hip_belt": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "buckle": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_casing": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_plating": {
-      "kind": "deflect",
-      "flaw": 1
-    },
     "wiring": {
       "kind": "deflect",
       "flaw": 1
@@ -136,62 +97,6 @@
       "flaw": 1
     },
     "robot_radio": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_optic": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_filter": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_thermal": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_actuator": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_thruster": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_coil": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_spring": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_tread": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_dispenser": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_heatpump": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_mask": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_winch": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_mount": {
-      "kind": "deflect",
-      "flaw": 1
-    },
-    "module_program": {
       "kind": "deflect",
       "flaw": 1
     },
@@ -234,31 +139,18 @@
       "kind": "cast_edge"
     }
   },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "pad"
+    },
+    "holder": {
+      "kind": "pad_wielder"
+    },
+    "attacker": {
+      "kind": "catch"
+    }
+  },
   "mirror": {
-    "plate": {
-      "kind": "catch"
-    },
-    "studs": {
-      "kind": "catch"
-    },
-    "head": {
-      "kind": "pad",
-      "flaw": 0
-    },
-    "blade": {
-      "kind": "pad",
-      "flaw": 0
-    },
-    "tip": {
-      "kind": "pad",
-      "flaw": 0
-    },
-    "barrel": {
-      "kind": "pad"
-    },
-    "second_barrel": {
-      "kind": "pad"
-    },
     "pump_impeller": {
       "kind": "pad"
     },
@@ -268,24 +160,6 @@
     "cutter_head": {
       "kind": "pad"
     },
-    "shell": {
-      "kind": "catch"
-    },
-    "hard_liner": {
-      "kind": "catch"
-    },
-    "strap": {
-      "kind": "catch"
-    },
-    "pack_frame": {
-      "kind": "catch"
-    },
-    "hip_belt": {
-      "kind": "catch"
-    },
-    "buckle": {
-      "kind": "catch"
-    },
     "bayonet": {
       "kind": "bayonet_pad"
     },
@@ -294,12 +168,6 @@
     },
     "container": {
       "kind": "meal_pad"
-    },
-    "module_casing": {
-      "kind": "catch"
-    },
-    "module_plating": {
-      "kind": "catch"
     },
     "wiring": {
       "kind": "catch"
@@ -348,48 +216,6 @@
     "bowl": {
       "kind": "pad",
       "flaw": 0
-    },
-    "module_optic": {
-      "kind": "catch"
-    },
-    "module_filter": {
-      "kind": "catch"
-    },
-    "module_thermal": {
-      "kind": "catch"
-    },
-    "module_actuator": {
-      "kind": "catch"
-    },
-    "module_thruster": {
-      "kind": "catch"
-    },
-    "module_coil": {
-      "kind": "catch"
-    },
-    "module_spring": {
-      "kind": "catch"
-    },
-    "module_tread": {
-      "kind": "catch"
-    },
-    "module_dispenser": {
-      "kind": "catch"
-    },
-    "module_heatpump": {
-      "kind": "catch"
-    },
-    "module_mask": {
-      "kind": "catch"
-    },
-    "module_winch": {
-      "kind": "catch"
-    },
-    "module_mount": {
-      "kind": "catch"
-    },
-    "module_program": {
-      "kind": "catch"
     },
     "thermo_wire": {
       "kind": "catch"

@@ -3,13 +3,21 @@
   "stages": 3,
   "target": 0.55,
   "band": 0.12,
+  "contacts": {
+    "struck": {
+      "kind": "douse"
+    },
+    "holder": {
+      "kind": "wet_wielder"
+    },
+    "attacker": {
+      "kind": "douse_attacker"
+    },
+    "wearer": {
+      "kind": "douse"
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "douse"
-    },
-    "blade": {
-      "kind": "douse"
-    },
     "barrel": {
       "kind": "wet_round"
     },
@@ -17,9 +25,6 @@
       "kind": "wet_round"
     },
     "compressor_rotor": {
-      "kind": "douse"
-    },
-    "shell": {
       "kind": "douse"
     },
     "container": {
@@ -34,9 +39,6 @@
     "mattress": {
       "kind": "bed_douse"
     },
-    "module_casing": {
-      "kind": "douse"
-    },
     "wheel": {
       "kind": "douse"
     },
@@ -50,7 +52,7 @@
       "kind": "douse"
     },
     "face_piece": {
-      "kind": "douse"
+      "kind": "douse_attacker"
     },
     "robot_head": {
       "kind": "douse"
@@ -58,60 +60,8 @@
     "roll": {
       "kind": "douse"
     },
-    "module_optic": {
-      "kind": "douse"
-    },
-    "module_filter": {
-      "kind": "douse"
-    },
-    "module_thermal": {
-      "kind": "douse"
-    },
-    "module_actuator": {
-      "kind": "douse"
-    },
-    "module_thruster": {
-      "kind": "douse"
-    },
-    "module_coil": {
-      "kind": "douse"
-    },
-    "module_spring": {
-      "kind": "douse"
-    },
-    "module_tread": {
-      "kind": "douse"
-    },
-    "module_dispenser": {
-      "kind": "douse"
-    },
-    "module_heatpump": {
-      "kind": "douse"
-    },
-    "module_mask": {
-      "kind": "douse"
-    },
-    "module_winch": {
-      "kind": "douse"
-    },
-    "module_mount": {
-      "kind": "douse"
-    },
-    "module_program": {
-      "kind": "douse"
-    },
     "die": {
       "kind": "douse"
-    },
-    "lining": {
-      "kind": "douse"
-    },
-    "plate": {
-      "kind": "stride",
-      "flaw": 1
-    },
-    "tip": {
-      "kind": "affinity"
     },
     "pump_impeller": {
       "kind": "affinity"
@@ -122,18 +72,11 @@
     "outer_sleeve": {
       "kind": "weep"
     },
-    "hard_liner": {
-      "kind": "douse"
-    },
-    "module_plating": {
-      "kind": "douse"
-    },
     "bit": {
       "kind": "affinity"
     },
     "body": {
-      "kind": "stride",
-      "flaw": 1
+      "kind": "douse_attacker"
     },
     "noisemaker": {
       "kind": "affinity"
@@ -184,13 +127,23 @@
       "kind": "cast_tide"
     }
   },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "dry_blow"
+    },
+    "holder": {
+      "kind": "dry_wielder"
+    },
+    "attacker": {
+      "kind": "dry_attacker",
+      "flaw": 1
+    },
+    "wearer": {
+      "kind": "seal",
+      "flaw": 1
+    }
+  },
   "mirror": {
-    "head": {
-      "kind": "dry_blow"
-    },
-    "blade": {
-      "kind": "dry_blow"
-    },
     "barrel": {
       "kind": "dry_round"
     },
@@ -199,10 +152,6 @@
     },
     "compressor_rotor": {
       "kind": "dry_blow"
-    },
-    "shell": {
-      "kind": "seal",
-      "flaw": 1
     },
     "container": {
       "kind": "seal",
@@ -217,10 +166,6 @@
     "mattress": {
       "kind": "bed_dry"
     },
-    "module_casing": {
-      "kind": "seal",
-      "flaw": 1
-    },
     "wheel": {
       "kind": "dry_blow"
     },
@@ -234,7 +179,7 @@
       "kind": "dry_blow"
     },
     "face_piece": {
-      "kind": "seal",
+      "kind": "dry_attacker",
       "flaw": 1
     },
     "robot_head": {
@@ -243,75 +188,8 @@
     "roll": {
       "kind": "dry_blow"
     },
-    "module_optic": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_filter": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_thermal": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_actuator": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_thruster": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_coil": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_spring": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_tread": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_dispenser": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_heatpump": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_mask": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_winch": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_mount": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_program": {
-      "kind": "seal",
-      "flaw": 1
-    },
     "die": {
       "kind": "dry_blow"
-    },
-    "lining": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "plate": {
-      "kind": "wade_drag",
-      "flaw": 1
-    },
-    "tip": {
-      "kind": "balk"
     },
     "pump_impeller": {
       "kind": "balk"
@@ -322,19 +200,11 @@
     "outer_sleeve": {
       "kind": "seal"
     },
-    "hard_liner": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "module_plating": {
-      "kind": "seal",
-      "flaw": 1
-    },
     "bit": {
       "kind": "balk"
     },
     "body": {
-      "kind": "wade_drag",
+      "kind": "dry_attacker",
       "flaw": 1
     },
     "noisemaker": {

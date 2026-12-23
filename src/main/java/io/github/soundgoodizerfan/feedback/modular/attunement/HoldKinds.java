@@ -38,20 +38,29 @@ public final class HoldKinds {
 
     public static void register() {
         // Hold- on a handle: a loose grip can lose the weapon, which makes it half a curse. A clamp elsewhere still wins (the toss is cancelled).
-        AttunementKinds.onStrike("slip", (event, a) -> {
-            if (!(event.getSource().getEntity() instanceof Player player) || player.getRandom().nextFloat() >= a.level() * SLIP_PER_LEVEL)
-                return;
-            InteractionHand hand = StrikeSource.hand(player, StrikeSource.weapon(player, event.getSource()));
-            ItemStack held = player.getItemInHand(hand);
-            if (!held.isEmpty() && player.drop(held.copy(), false) != null)
-                player.setItemInHand(hand, ItemStack.EMPTY);
-        });
+        AttunementKinds.onStrike("slip", HoldKinds::slip);
+        AttunementKinds.onStrike("slick_wielder", HoldKinds::slip);
+    }
+
+    private static void slip(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event,
+            io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.Attunement a) {
+        if (!(event.getSource().getEntity() instanceof Player player) || player.getRandom().nextFloat() >= a.level() * SLIP_PER_LEVEL)
+            return;
+        InteractionHand hand = StrikeSource.hand(player, StrikeSource.weapon(player, event.getSource()));
+        ItemStack held = player.getItemInHand(hand);
+        if (!held.isEmpty() && player.drop(held.copy(), false) != null)
+            player.setItemInHand(hand, ItemStack.EMPTY);
+    }
+
+    /** Whether {@code stack} is clamped or stuck to the hand that holds it, so nothing takes it out. */
+    public static boolean fast(ItemStack stack) {
+        return TideKinds.level(stack, "clamp") > 0 || TideKinds.level(stack, "stick_wielder") > 0;
     }
 
     /** A clamped tool does not leave the hand by a toss; vanilla hands the stack back to the inventory. */
     @SubscribeEvent
     public static void onToss(ItemTossEvent event) {
-        if (TideKinds.level(event.getEntity().getItem(), "clamp") > 0)
+        if (fast(event.getEntity().getItem()))
             event.setCanceled(true);
     }
 

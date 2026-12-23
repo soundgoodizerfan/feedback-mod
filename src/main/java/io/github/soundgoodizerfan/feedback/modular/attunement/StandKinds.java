@@ -18,7 +18,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * blow and leaves the damage whole; {@code worn_roll} gives with the blow: it is knocked further and hurts less. Teleports and pulls are not
  * knockback and are not touched. Nothing wears.
  *
- * <p>{@code bore} and {@code mould} (Bore / Mould) are the mining reading: a held head digs hard blocks faster and soft ones slower, or the
+ * <p>Edge and Blunt ({@code extra_damage}, {@code pad}) are read here for mining: a held head digs hard blocks faster and soft ones slower, or the
  * reverse, by how far the block's hardness lies from a pivot.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -28,7 +28,7 @@ public final class StandKinds {
     private static final float STAND_PER_LEVEL = 0.34f, ROLL_KNOCK_PER_LEVEL = 0.5f;
     /** Share of damage a level of roll takes off, and the most. [OPEN] until played */
     private static final float ROLL_CUT_PER_LEVEL = 0.1f, ROLL_CUT_MOST = 0.6f;
-    /** Block hardness at which bore and mould dig at the plain rate (stone), and the share of speed a level moves per point of hardness away from it, and the bounds on the whole. [OPEN] until played */
+    /** Block hardness at which an edged and a blunt head dig at the plain rate (stone), and the share of speed a level moves per point of hardness away from it, and the bounds on the whole. [OPEN] until played */
     private static final float PIVOT = 1.5f, SPEED_PER_LEVEL_POINT = 0.2f, SPEED_LEAST = 0.25f, SPEED_MOST = 3f;
 
     private StandKinds() {
@@ -55,7 +55,7 @@ public final class StandKinds {
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack held = event.getEntity().getMainHandItem();
-        int bore = TideKinds.level(held, "bore") - TideKinds.level(held, "mould");
+        int bore = TideKinds.level(held, "extra_damage") - TideKinds.level(held, "pad");
         if (bore == 0)
             return;
         float hardness = event.getState().getDestroySpeed(event.getEntity().level(), event.getPosition().orElse(net.minecraft.core.BlockPos.ZERO));

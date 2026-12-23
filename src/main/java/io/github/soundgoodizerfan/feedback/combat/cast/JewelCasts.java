@@ -50,7 +50,7 @@ public final class JewelCasts {
 
     private static final Map<String, Casts.Cast> CACHE = new HashMap<>();
 
-    /** Whether a cast has marked {@code stack} with {@code kind} ("nowear": takes no wear; "held": works despite wear) and the mark has not run out. */
+    /** Whether a cast has marked {@code stack} with {@code kind} ("nowear": takes no wear) and the mark has not run out. */
     public static boolean marked(ItemStack stack, String kind) {
         return JewelStates.marked(stack, kind);
     }

@@ -17,9 +17,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * The runtime kinds of the Cling effect (friction), every figure from the
  * part material's friction. Weapon: {@code stick}, a landed blow slows the target, longer for a grippier material;
- * {@code slick} (the mirror), the target is knocked further, more for a slipperier one. Boots: {@code worn_grip}
- * brakes a slide on slippery ground when the wearer is not pushing; {@code worn_slick} lets a wearer skate faster
- * on any ground and brakes poorly. Nothing wears. Not built: keeping speed uphill (grip).
+ * {@code slick} (the mirror), the target is knocked further, more for a slipperier one. A plate does the same to
+ * whoever strikes the wearer ({@code stick_attacker}, {@code slick_attacker}); on boots a sticky plate brakes a slide on slippery ground when
+ * the wearer is not pushing, and a slick one lets them skate faster on any ground and brakes poorly. A grip with {@code stick_wielder}
+ * cannot leave the hand; one with {@code slick_wielder} may slip out of it on a blow ({@link HoldKinds}). Nothing wears. Not built: keeping speed uphill (grip).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class ClingKinds {
@@ -47,8 +48,14 @@ public final class ClingKinds {
     }
 
     public static void register() {
-        onStrike("stick", (event, a) -> event.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
-                Math.min(SLOW_CAP, (int) (SLOW_TICKS * friction(a) * a.level())), SLOW_AMP)));
+        onStrike("stick", (event, a) -> slow(event.getEntity(), a));
+        AttunementKinds.onStruck("stick_attacker", ClingKinds::slow);
+        // A blow skids off a slick plate and carries whoever dealt it back the way they came.
+        AttunementKinds.onStruck("slick_attacker", (attacker, a) -> {
+            float kb = SLICK_KNOCKBACK * a.level() * Math.max(0f, SLICK_REF - friction(a));
+            if (kb > 0)
+                attacker.knockback(kb, attacker.getLookAngle().x, attacker.getLookAngle().z);
+        });
         onStrike("slick", (event, a) -> {
             float kb = SLICK_KNOCKBACK * a.level() * Math.max(0f, SLICK_REF - friction(a));
             var attacker = event.getSource().getEntity();
@@ -56,6 +63,10 @@ public final class ClingKinds {
             if (kb > 0 && attacker != null)
                 victim.knockback(kb, attacker.getX() - victim.getX(), attacker.getZ() - victim.getZ());
         });
+    }
+
+    private static void slow(LivingEntity target, io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.Attunement a) {
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.min(SLOW_CAP, (int) (SLOW_TICKS * friction(a) * a.level())), SLOW_AMP));
     }
 
     @SubscribeEvent
@@ -68,10 +79,10 @@ public final class ClingKinds {
         double speed = d.horizontalDistance();
         for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(p.getItemBySlot(EquipmentSlot.FEET))) {
             double k = 1;
-            if (a.kind().equals("worn_grip") && !pushing && speed > 0.02
+            if (a.kind().equals("stick_attacker") && !pushing && speed > 0.02
                     && p.level().getBlockState(p.getBlockPosBelowThatAffectsMyMovement()).getFriction(p.level(), p.getBlockPosBelowThatAffectsMyMovement(), p) > SLIPPERY)
                 k = 1 - Math.min(BRAKE_CAP, BRAKE * friction(a) * a.level());
-            else if (a.kind().equals("worn_slick"))
+            else if (a.kind().equals("slick_attacker"))
                 k = pushing ? (speed < SKATE_CAP ? 1 + SKATE_GAIN * a.level() : 1) : (speed > 0.02 ? COAST_GAIN : 1);
             if (k != 1) {
                 p.setDeltaMovement(d.x * k, d.y, d.z * k);

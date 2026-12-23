@@ -98,15 +98,12 @@ public final class ModularStacks {
 
     /** Whether the stack is spent: one point from its limit, where it stops. */
     public static boolean broken(ItemStack stack) {
-        // a rigid or pliant cast holds a worn piece to its work for a while
-        if (io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.marked(stack, "held"))
-            return false;
         // A hafted tool is spent only when every head is: the bar shows its most worn head, which may be one of several that still work.
         GearBuild b = build(stack);
         List<GearHead> heads = b == null ? List.of() : GearHead.of(b, GearData.known());
         if (heads.size() > 1)
             return heads.stream().allMatch(GearHead::spent);
-        // A pliant part bends instead: it stays at its last point, heavily worn, and goes on working until repaired.
+        // A giving part bends instead: it stays at its last point, heavily worn, and goes on working until repaired.
         return spent(stack) && bend(stack) >= 0;
     }
 
@@ -114,15 +111,20 @@ public final class ModularStacks {
         return stack.isDamageableItem() && stack.getDamageValue() >= stack.getMaxDamage() - 1;
     }
 
-    /** Written levels of Rigid across the parts (positive: wear never weakens it before it is spent) against Pliant (negative: it weakens early and bends rather than breaks). */
+    /**
+     * Written levels of Ward across the working and worn parts against Give: 1 when they are tough enough that wear never weakens the thing before it is
+     * spent, -1 when they yield enough that it weakens early and bends rather than breaks, 0 between.
+     */
     public static int bend(ItemStack stack) {
         GearBuild b = build(stack);
         if (b == null)
             return 0;
         float n = 0f;
-        for (GearBuild.Fill fill : b.fills())
-            n += fill.attuned().getOrDefault("attuned.rigid", 0f);
-        return n > 0f ? 1 : n < 0f ? -1 : 0;
+        for (var socket : b.sockets().entrySet())
+            if (ModularTuning.TOUGH_ROLES.contains(socket.getKey()))
+                for (GearBuild.Fill fill : socket.getValue())
+                    n += fill.attuned().getOrDefault("attuned.ward", 0f);
+        return n >= ModularTuning.TOUGH_LEVEL ? 1 : n <= -ModularTuning.TOUGH_LEVEL ? -1 : 0;
     }
 
     /** What a hit of {@code amount} points costs after any ward soaks part of it. */
@@ -367,7 +369,6 @@ public final class ModularStacks {
         GearBuild build;
         ModularFigures figures;
         int damage = -1, max = -1, data = -1;
-        boolean held;
     }
 
     private static final Map<ItemStack, Seen> SEEN = new java.util.WeakHashMap<>();
@@ -383,16 +384,15 @@ public final class ModularStacks {
 
     /**
      * {@link #refresh} when anything {@link #stepOf} reads has changed since the last tick's look: the build and figures instances (a component
-     * is replaced, never edited), the damage and its limit, a held cast, the gear data. A hit that wears the stack changes its damage, so the
+     * is replaced, never edited), the damage and its limit, the gear data. A hit that wears the stack changes its damage, so the
      * next tick still rebakes at once.
      */
     private static void refreshIfChanged(ItemStack stack) {
         GearBuild build = build(stack);
         ModularFigures figures = figures(stack);
-        boolean held = io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.marked(stack, "held");
         Seen seen = SEEN.computeIfAbsent(stack, k -> new Seen());
         if (seen.build == build && seen.figures == figures && seen.damage == stack.getDamageValue() && seen.max == stack.getMaxDamage()
-                && seen.held == held && seen.data == GearData.generation())
+                && seen.data == GearData.generation())
             return;
         if (seen.data != GearData.generation() && carried(build)) {
             // Figures are a function of build and data: carried gear first seen since gear data loaded (a world load, a join, a /reload) bakes
@@ -405,7 +405,6 @@ public final class ModularStacks {
         seen.figures = figures(stack);
         seen.damage = stack.getDamageValue();
         seen.max = stack.getMaxDamage();
-        seen.held = held;
         seen.data = GearData.generation();
     }
 

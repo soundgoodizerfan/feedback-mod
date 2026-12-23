@@ -413,5 +413,15 @@ public final class MaterialPerks {
                     && player instanceof ServerPlayer sp)
                 sp.displayClientMessage(Component.translatable("hazard.feedback.hot_hand"), true);
         }
+        // A Heat lining burns its wearer the same way.
+        Tu lining = null;
+        for (ItemStack piece : GearKinds.worn(player))
+            for (Attunement attunement : attunements(piece, player)) {
+                Tu t = AttunementKinds.flame(attunement);
+                if (t != null && (lining == null || t.value() > lining.value()))
+                    lining = t;
+            }
+        if (lining != null && lining.value() > safe && HotContact.burn(player, lining) && player instanceof ServerPlayer sp)
+            sp.displayClientMessage(Component.translatable("hazard.feedback.hot_worn"), true);
     }
 }

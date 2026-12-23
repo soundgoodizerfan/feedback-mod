@@ -667,6 +667,9 @@ public final class ModularTuning {
     public static final float[] WEAR_STEPS = {0.5f, 0.75f, 0.9f};
     /** How much sooner a pliant part climbs the wear ladder: its wear is read this many times over. */
     public static final float PLIANT_WEAR_SCALE = 1.5f;
+    /** Ward levels, on the parts that work or are worn, from which wear no longer weakens a thing (Give: from which it bends and never breaks), and those parts. [OPEN] until played */
+    public static final int TOUGH_LEVEL = 3;
+    public static final java.util.Set<String> TOUGH_ROLES = java.util.Set.of("head", "second_head", "third_head", "blade", "tip", "plate", "studs", "lining", "underlayer", "pendant_stone");
     public static final float[] WEAR_FACTOR = {1f, 0.9f, 0.75f, 0.5f};
 
     // --- fallbacks ----------------------------------------------------------------------------

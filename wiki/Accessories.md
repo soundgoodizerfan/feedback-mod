@@ -225,7 +225,7 @@ A pair with a stone casts the stone's attunement as a **held cast**, aimed at th
 - **Charge**: hold the key to gather, up to about 2 seconds. Each moment held adds up to 2 levels to the cast, and releasing fires it at the level reached. An early release fires at the charge so far. The experience is paid on release, scaled by the level reached. A blow taken while charging breaks the charge and pays nothing.
 - **Channel**: while the key is held, the aimed cast repeats every half second. Each pulse costs a quarter of a cast's experience, so 2 seconds held cost one ring cast. It ends on release, when experience runs out or when nothing is aimed at. The cooldown starts when it ends, and the spectacles wear one cast's worth for every 4 pulses.
 
-Channeled effects, on both sides: Heat, Rile, Gleam, Sponge, Charge, Impulse, Mend, Hunger, Fury, every Ward and every Dowse. One side only: Water Jet (Tide), Bloom and Yank (Scatter) (the side named). Every other effect charges.
+Channeled effects, on both sides: Heat, Rile, Gleam, Charge, Impulse, Mend, Hunger, Fury, every Ward and every Dowse. One side only: Water Jet (Tide), Bloom and Yank (Scatter) (the side named). Every other effect charges.
 
 ## Quiver
 
@@ -336,11 +336,10 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Baffle | **Earth**: Earth the creature you aim at: its charge is lost and it takes no lightning for a while | **Insulate**: You take no lightning for a while |
 | Bait | **Lure**: Lure the creature you aim at to where you aim | **Call Animals**: Animals near come to you |
 | Bane | **Bane Bolt**: A bolt that cuts the undead and the many-legged | **Bane Ring**: A ring that drives the undead and the many-legged back and hurts them |
-| Bead | **Bead**: Dry the creature you aim at: fire out, frost off | **Push Back Water**: Water is pushed back from around you for a while |
+| Bead | **Bead**: Dry the creature you aim at: fire out, frost off | **Push Back Water**: Water is pushed back from around you for a while; from level 2 lava too |
 | Blend | **Throw Effect**: Throw one of your potion effects onto the creature you aim at | **Share Effects**: Share your potion effects with everything near |
 | Bloom | **Bloom**: Grow the crop or sapling you aim at, or bring a young animal on | **Bloom All**: Grow the crops around you |
 | Blunt | **Blunt Pad**: A blunt pad at the creature you aim at: it staggers, little damage | **Ring of Stagger**: Everything near staggers |
-| Bore | **Punch**: Punch the hard block you aim at | **Crack**: Crack the hard blocks around you |
 | Calm | **Settle**: Settle the creature you aim at: it drops its anger | **Clear Ills**: Clear your poison, nausea, weakness and hunger |
 | Charge | **Spark**: A spark at the creature you aim at that jumps on to nearby creatures in metal | **Discharge**: Spend the charge you carry on everything near |
 | Chromatic | **Turn Color**: Turn the color of the sheep, bed, wool or glass you aim at to the next | **Burst of Color**: Every sheep near turns a random color |
@@ -387,25 +386,21 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Lull | **Lull**: Slow and calm the creature you aim at | **Lull All**: Slow and calm everything near |
 | Mark | **Mark**: The creature you aim at glows and the next blow on it hits harder | **Mark All**: Every hostile near glows |
 | Mend | **Mend**: Close wear on the item the aimed creature holds, for your experience | **Mend All**: Close wear on all you wear and hold, for your experience |
-| Mold | **Scoop**: Scoop the soft block you aim at | **Clear Soft**: Clear the soft blocks around you |
 | Momentum | **Launch**: Launch yourself along the look | **Build Speed**: Speed for a while |
 | Motor | **Spend**: Spend the charge you carry as force: a heavy blow that throws the aimed creature back | **Stiffen**: Spend the charge you carry to take less damage for a while |
 | Nature Ward | **Nature Guard**: Give the creature you aim at a guard against nature magic | **Nature Guard All**: A guard against nature magic on you and everything near that is not set against you |
 | Pack | **Pack**: The ally you aim at hits harder for every ally beside it | **Rally**: All allies near hit harder and take less |
 | Piezo | **Jolt**: A jolt as large as half the last blow you took | **Arc Back**: Arc back at everything that struck you in the last ten seconds |
-| Pliant | **Bend**: The item the aimed creature holds bends at its last point instead of stopping, for a while | **Bend All**: Everything you wear bends at its last point instead of stopping, for a while |
 | Prune | **Prune**: Cut one log or leaf clean | **Prune All**: Trim the leaves and outer logs near |
 | Pull | **Drag**: Drag the aimed creature to you, or you to a heavier one | **Draw In**: Draw everything near inward |
 | Reap | **Reap**: Harvest and replant the ripe crop you aim at | **Reap All**: Harvest and replant the ripe crops around you |
 | Recall | **Recall**: Pull your thrown weapon or the item you aim at back to you | **Snap Back**: Snap back to where you stood seconds ago |
 | Reservoir | **Pass On**: Pass experience to the player you aim at | **Gather**: Gather every orb near into the stone's store |
-| Rigid | **Hold Firm**: The item the aimed creature holds works despite wear for a while | **Hold Firm All**: Everything you carry works despite wear for a while |
 | Rile | **Rile**: Speed the creature you aim at | **Rile All**: Speed you and everything near, foes too |
 | Ring | **Bell**: A bell strike where you aim; it calls mobs and sculk | **Clang**: A clang that staggers what is near and gives you away |
 | Roll | **Roll With It**: The aimed creature is thrown further by blows and hurt less | **Ride Blows**: You ride blows: knocked far, hurt little |
 | Scatter | **Fling Metal**: The aimed creature's metal held item is flung away | **Throw Off**: Arrows, tridents and loose metal near are thrown off |
 | Shade | **Shade**: Blind the creature you aim at, briefly | **Veil of Shadow**: In low light, hostiles lose you |
-| Shed | **Shed**: Throw water and lava back from the spot you aim at | **Hold Fluids**: Water and lava are held a block off you for a while |
 | Shun: Conductive | **Shun Conductive**: Shove loose conductive items away from where you aim | **Shun Conductive All**: Clear loose conductive items from around you |
 | Shun: Dense | **Shun Dense**: Shove loose dense items away from where you aim | **Shun Dense All**: Clear loose dense items from around you |
 | Shun: Flammable | **Shun Flammable**: Shove loose flammable items away from where you aim | **Shun Flammable All**: Clear loose flammable items from around you |
@@ -414,7 +409,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Snap | **Leap**: A flat leap along the look | **Pop Off**: Everything near is popped off its feet |
 | Soul Ward | **Soul Guard**: Give the creature you aim at a guard against soul and blood magic | **Soul Guard All**: A guard against soul and blood magic on you and everything near that is not set against you |
 | Spill | **Spill**: Burst the experience store the aimed creature holds into orbs, with extra | **Spill Own**: Scatter the experience stores you carry as richer orbs |
-| Sponge | **Drink**: Drink the water you aim at, a few blocks of it | **Drink Deep**: Drink the water around you |
 | Spook | **Spook**: The creature you aim at flees | **Spook All**: Animals and weak hostiles near flee |
 | Spring | **Fling Up**: Fling the aimed creature upward | **Spring Up**: Launch yourself high |
 | Stance | **Root**: Root the aimed creature's footing: slow, no knockback | **Unmovable**: You are tough and cannot be knocked back for a while |

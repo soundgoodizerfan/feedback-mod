@@ -4,36 +4,26 @@
   "reagent": "minecraft:resistance",
   "target": 0.45,
   "band": 0.14,
+  "contacts": {
+    "struck": {
+      "kind": "soak"
+    },
+    "holder": {
+      "kind": "soak"
+    },
+    "wearer": {
+      "kind": "soak"
+    }
+  },
   "roles": {
     "plate": {
       "kind": "fracture",
       "flaw": -1
     },
-    "head": {
-      "kind": "soak"
-    },
-    "second_head": {
-      "kind": "soak"
-    },
-    "blade": {
-      "kind": "soak"
-    },
-    "handle": {
-      "kind": "soak"
-    },
     "binding": {
       "kind": "soak"
     },
-    "tip": {
-      "kind": "soak"
-    },
-    "grip": {
-      "kind": "soak"
-    },
     "guard": {
-      "kind": "soak"
-    },
-    "pommel": {
       "kind": "soak"
     },
     "pivot": {
@@ -54,25 +44,13 @@
     "prod": {
       "kind": "soak"
     },
-    "stock": {
-      "kind": "soak"
-    },
     "lock": {
-      "kind": "soak"
-    },
-    "lining": {
       "kind": "soak"
     },
     "studs": {
       "kind": "soak"
     },
     "receiver": {
-      "kind": "soak"
-    },
-    "barrel": {
-      "kind": "soak"
-    },
-    "second_barrel": {
       "kind": "soak"
     },
     "slide": {
@@ -291,9 +269,6 @@
       "kind": "soak"
     },
     "beam_lens": {
-      "kind": "soak"
-    },
-    "foregrip": {
       "kind": "soak"
     },
     "heat_gauge": {
@@ -564,36 +539,26 @@
     "minecraft:feather_falling",
     "goety:hardy"
   ],
+  "mirror_contacts": {
+    "struck": {
+      "kind": "give"
+    },
+    "holder": {
+      "kind": "give"
+    },
+    "wearer": {
+      "kind": "give"
+    }
+  },
   "mirror": {
     "plate": {
       "kind": "give",
       "flaw": 1
     },
-    "head": {
-      "kind": "give"
-    },
-    "second_head": {
-      "kind": "give"
-    },
-    "blade": {
-      "kind": "give"
-    },
-    "handle": {
-      "kind": "give"
-    },
     "binding": {
       "kind": "give"
     },
-    "tip": {
-      "kind": "give"
-    },
-    "grip": {
-      "kind": "give"
-    },
     "guard": {
-      "kind": "give"
-    },
-    "pommel": {
       "kind": "give"
     },
     "pivot": {
@@ -614,25 +579,13 @@
     "prod": {
       "kind": "give"
     },
-    "stock": {
-      "kind": "give"
-    },
     "lock": {
-      "kind": "give"
-    },
-    "lining": {
       "kind": "give"
     },
     "studs": {
       "kind": "give"
     },
     "receiver": {
-      "kind": "give"
-    },
-    "barrel": {
-      "kind": "give"
-    },
-    "second_barrel": {
       "kind": "give"
     },
     "slide": {
@@ -851,9 +804,6 @@
       "kind": "give"
     },
     "beam_lens": {
-      "kind": "give"
-    },
-    "foregrip": {
       "kind": "give"
     },
     "heat_gauge": {

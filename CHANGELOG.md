@@ -9,6 +9,10 @@ Newest first. Player-facing changes only.
 - Twists: Heat, Cold, Gleam, Shade, Rile and Lull can be written with Momentum or Stance at the Enchanting Table. Momentum makes the word grow the further you run, Stance the longer you stand still, from nothing up to double. A twist loads the part like one more level and only works on things you hold or wear.
 - Heat, Cold, Gleam, Shade, Rile and Lull now do the same thing to a part wherever it sits, and work on more held and worn parts. A cold grip chills your hands instead of shielding you, though it still turns some fire away. Rile on a grip makes you work faster and tire faster; Lull on a grip slows you and steadies you.
 - Worn plates now act on whoever hits you: Rile rouses them, Lull slows and calms them, Gleam makes them glow and Shade blinds them. On a lining the four still act on you. A Cold lining still turns fire away, but chills you too, and hurts from level 2.
+- Tide, Cling, Blend, Edge and Ward, and their mirrors, now follow the same rule as Heat: a blade acts on what it strikes, a grip on you, a plate on whoever hits you, a lining on you. Edge on a grip cuts your hand and Blunt softens blows and recoil; Cling cannot leave your hand and Glaze may slip out of it; Tide puts out fire on you but keeps the cold in and Bead the reverse; Blend runs your potion effects out sooner and Sift only the harmful ones.
+- Sponge, Shed, Bore, Mold, Rigid and Pliant are gone as separate effects. Edge digs hard blocks faster and Blunt soft ones; Bead pushes water and lava back; three levels of Ward keep a thing at full strength until it is spent, and three of Give let it bend instead of breaking. Nothing drinks water any more, and the jewel casts of the six are gone.
+- A Heat lining now burns you, as a hot grip does. **Take off such a piece unless you wear heat-proof gloves.**
+- An Edge plate also cuts whoever hits you by hand.
 - Fixed: the table's empty part slot can be seen.
 
 ## 2026-12-22

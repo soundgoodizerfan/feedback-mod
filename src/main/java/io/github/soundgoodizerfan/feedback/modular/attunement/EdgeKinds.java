@@ -23,6 +23,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * {@link AttunementKinds} for the three shared moments, and subscribes to any other event itself, reading a part's
  * attunements through {@link MaterialPerks#attunements}.
  */
+@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class EdgeKinds {
 
     /** Share of a projectile's damage one level of a part turns aside, per St of the part's hardness. [OPEN] until played. */
@@ -37,6 +38,11 @@ public final class EdgeKinds {
     private static final float PAD_CUT_PER_LEVEL = 0.25f, PAD_CUT_CAP = 0.75f;
     /** Ticks of slowness and weakness a padded blow leaves, per level. [OPEN] until played. */
     private static final int PAD_STAGGER_TICKS_PER_LEVEL = 40;
+
+    /** Damage a level of a keen plate deals whoever strikes it by hand, and the health a level of a keen grip costs its holder a blow or a block. [OPEN] until played. */
+    private static final float PLATE_CUT_PER_LEVEL = 0.5f, GRIP_CUT_PER_LEVEL = 0.5f;
+    /** Share of a blow, and of a shot's strain on the hand, a level of a padded grip soaks up, and the most of each. [OPEN] until played. */
+    private static final float GRIP_PAD_BLOW = 0.05f, GRIP_PAD_BLOW_CAP = 0.25f, GRIP_PAD_KICK = 0.1f, GRIP_PAD_KICK_CAP = 0.5f;
 
     /** Share of its blow a machine head gains per level of {@code extra_damage} on it: a head that cuts deeper lands more work per stroke. Placeholder. */
     private static final float HEAD_BLOW_PER_LEVEL = 0.25f;
@@ -61,6 +67,12 @@ public final class EdgeKinds {
     public static void register() {
         onStrike("extra_damage", (event, a) ->
                 event.setAmount(event.getAmount() + a.level() * ModularTuning.PERK_DAMAGE_PER_LEVEL));
+        onStrike("cut_wielder", (event, a) -> {
+            if (event.getSource().getEntity() instanceof LivingEntity wielder)
+                cutHand(wielder, a.level());
+        });
+        onStrike("pad_wielder", (event, a) ->
+                event.setAmount(event.getAmount() * (1f - Math.min(GRIP_PAD_BLOW_CAP, a.level() * GRIP_PAD_BLOW))));
         // Edge- spreads the force over more of the target: less damage, and a stagger that lets you take it alive.
         onStrike("pad", (event, a) -> {
             event.setAmount(event.getAmount() * (1f - Math.min(PAD_CUT_CAP, a.level() * PAD_CUT_PER_LEVEL)));
@@ -70,10 +82,36 @@ public final class EdgeKinds {
         });
     }
 
-    /** Hardness against hardness: harder plate turns more of an arrow aside. */
+    /** A keen grip bites the hand that works it, never the last of its health. */
+    private static void cutHand(LivingEntity holder, int level) {
+        if (holder.getHealth() > 1f && !(holder instanceof net.minecraft.world.entity.player.Player p && p.getAbilities().invulnerable))
+            holder.setHealth(Math.max(1f, holder.getHealth() - level * GRIP_CUT_PER_LEVEL));
+    }
+
+    /** Breaking a block with a keen grip in hand; last, so a break something else forbids costs nothing. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void onBreak(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event) {
+        int level = event.getLevel().isClientSide() ? 0 : TideKinds.level(event.getPlayer().getMainHandItem(), "cut_wielder");
+        if (level > 0)
+            cutHand(event.getPlayer(), level);
+    }
+
+    /** The share of a shot's strain that reaches the hand through a gun's padded grips. */
+    public static float gripKick(ItemStack gun) {
+        return 1f - Math.min(GRIP_PAD_KICK_CAP, TideKinds.level(gun, "pad_wielder") * GRIP_PAD_KICK);
+    }
+
+    /** Hardness against hardness: harder plate turns more of an arrow aside. A hand or blade that strikes the keen plate is cut by it. */
     public static void onDeflect(LivingIncomingDamageEvent event) {
-        if (!event.getSource().is(DamageTypeTags.IS_PROJECTILE))
+        if (!event.getSource().is(DamageTypeTags.IS_PROJECTILE)) {
+            // The cut has no attacker of its own (a cactus prick), so two keen suits do not cut each other without end.
+            if (!event.getEntity().level().isClientSide && event.getSource().isDirect() && event.getSource().getEntity() instanceof LivingEntity striker) {
+                int keen = TideKinds.worn(event.getEntity(), "deflect");
+                if (keen > 0)
+                    striker.hurt(striker.damageSources().cactus(), keen * PLATE_CUT_PER_LEVEL);
+            }
             return;
+        }
         float share = 0f;
         for (ItemStack worn : GearKinds.worn(event.getEntity()))
             for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn))

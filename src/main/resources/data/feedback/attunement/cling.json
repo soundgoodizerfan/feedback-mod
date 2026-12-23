@@ -3,28 +3,18 @@
   "stages": 2,
   "target": 0.1,
   "band": 0.07,
+  "contacts": {
+    "struck": {
+      "kind": "stick"
+    },
+    "holder": {
+      "kind": "stick_wielder"
+    },
+    "attacker": {
+      "kind": "stick_attacker"
+    }
+  },
   "roles": {
-    "blade": {
-      "kind": "stick"
-    },
-    "head": {
-      "kind": "stick"
-    },
-    "tip": {
-      "kind": "stick"
-    },
-    "plate": {
-      "kind": "worn_grip"
-    },
-    "lining": {
-      "kind": "worn_grip"
-    },
-    "barrel": {
-      "kind": "stick"
-    },
-    "second_barrel": {
-      "kind": "stick"
-    },
     "cleat": {
       "kind": "stick"
     },
@@ -44,7 +34,7 @@
       "kind": "stick"
     },
     "body": {
-      "kind": "worn_grip"
+      "kind": "stick_attacker"
     },
     "noisemaker": {
       "kind": "stick"
@@ -95,28 +85,18 @@
       "kind": "cast_cling"
     }
   },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "slick"
+    },
+    "holder": {
+      "kind": "slick_wielder"
+    },
+    "attacker": {
+      "kind": "slick_attacker"
+    }
+  },
   "mirror": {
-    "blade": {
-      "kind": "slick"
-    },
-    "head": {
-      "kind": "slick"
-    },
-    "tip": {
-      "kind": "slick"
-    },
-    "plate": {
-      "kind": "worn_slick"
-    },
-    "lining": {
-      "kind": "worn_slick"
-    },
-    "barrel": {
-      "kind": "slick"
-    },
-    "second_barrel": {
-      "kind": "slick"
-    },
     "flywheel_disc": {
       "kind": "slick"
     },
@@ -139,7 +119,7 @@
       "kind": "slick"
     },
     "body": {
-      "kind": "worn_slick"
+      "kind": "slick_attacker"
     },
     "noisemaker": {
       "kind": "slick"

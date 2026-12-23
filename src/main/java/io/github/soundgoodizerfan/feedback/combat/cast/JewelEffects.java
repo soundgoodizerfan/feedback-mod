@@ -11,7 +11,6 @@ import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -86,9 +85,7 @@ final class JewelEffects {
             Map.entry("gleam", new Effect(Tier.LOW, c -> effectOn(c, MobEffects.GLOWING, false), JewelEffects::flash)),
             Map.entry("gleam_mirror", new Effect(Tier.MEDIUM, JewelEffects::shadeAimed, JewelEffects::shadeBurst)),
             Map.entry("tide", new Effect(Tier.MEDIUM, JewelEffects::tideAimed, JewelEffects::tideBurst)),
-            Map.entry("sponge", new Effect(Tier.LOW, JewelEffects::drinkAimed, JewelEffects::drinkBurst)),
-            Map.entry("sponge_mirror", new Effect(Tier.MEDIUM, JewelEffects::shedAimed, c -> hold(c, 2))),
-            Map.entry("tide_mirror", new Effect(Tier.LOW, JewelEffects::beadAimed, c -> hold(c, 1))),
+            Map.entry("tide_mirror", new Effect(Tier.LOW, JewelEffects::beadAimed, c -> hold(c, Math.min(2, c.level())))),
             Map.entry("yield", new Effect(Tier.HIGH, c -> breakAimed(c, JewelStates.YIELD), c -> nextBreaks(c, JewelStates.YIELD))),
             Map.entry("yield_mirror", new Effect(Tier.HIGH, c -> breakAimed(c, JewelStates.INTACT), c -> nextBreaks(c, JewelStates.INTACT))),
             Map.entry("fury", new Effect(Tier.MEDIUM, JewelEffects::goad, JewelEffects::rage)),
@@ -351,32 +348,6 @@ final class JewelEffects {
         return true;
     }
 
-    /** Takes water sources within {@code r} of {@code centre} off the world; true if any went. */
-    private static boolean drink(Ctx c, BlockPos centre, int r) {
-        ServerLevel level = c.p().serverLevel();
-        boolean any = false;
-        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-r, -r, -r), centre.offset(r, r, r))) {
-            BlockState state = level.getBlockState(pos);
-            if (state.is(Blocks.WATER) && state.getFluidState().isSource() && mayChange(c, pos)) {
-                level.setBlock(pos.immutable(), Blocks.AIR.defaultBlockState(), 3);
-                any = true;
-            }
-        }
-        if (any)
-            puff(c, ParticleTypes.SPLASH, Vec3.atCenterOf(centre), 16);
-        return any;
-    }
-
-    /** Drinks the aimed water body, a few blocks of it. */
-    private static boolean drinkAimed(Ctx c) {
-        BlockHitResult hit = aimedBlock(c, true);
-        return hit != null && drink(c, hit.getBlockPos(), 1 + c.level());
-    }
-
-    private static boolean drinkBurst(Ctx c) {
-        return drink(c, c.p().blockPosition(), 1 + c.level());
-    }
-
     // ---- Ember, Stasis: Yield, Intact, Fury, Temper, the guards ---------------------------------------------------------
 
     /** Breaks the aimed block as the caster would (protection, events and tool apply), the break carrying {@code kind}'s extra. */
@@ -606,24 +577,5 @@ final class JewelEffects {
         JewelStates.put(c.p(), JewelStates.HOLD, what, c.ticks(), -1);
         puff(c, ParticleTypes.SPLASH, c.p().position().add(0, 1, 0), 16);
         return true;
-    }
-
-    /** Throws the water and lava back from the aimed spot, flowing and still alike. */
-    private static boolean shedAimed(Ctx c) {
-        BlockHitResult hit = aimedBlock(c, true);
-        if (hit == null)
-            return false;
-        ServerLevel level = c.p().serverLevel();
-        BlockPos centre = hit.getBlockPos();
-        int r = 1 + c.level() / 2;
-        boolean any = false;
-        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-r, -r, -r), centre.offset(r, r, r)))
-            if (level.getBlockState(pos).getBlock() instanceof net.minecraft.world.level.block.LiquidBlock && mayChange(c, pos)) {
-                level.setBlock(pos.immutable(), Blocks.AIR.defaultBlockState(), 3);
-                any = true;
-            }
-        if (any)
-            puff(c, ParticleTypes.SPLASH, Vec3.atCenterOf(centre), 16);
-        return any;
     }
 }

@@ -38,9 +38,12 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * The runtime kinds of the Tide effect: the three that read fluid drag.
- * {@code seal} (a helmet part: breath lasts), {@code stride} (a boot part: the wearer wades with less drag) and
+ * {@code seal} (a helmet part: breath lasts), {@code douse_attacker} on boots (the wearer wades with less drag) and
  * {@code affinity} (a tool head in the main hand: digging under water is not slowed) are each a transient attribute
- * modifier, put on or taken off while the attuned part is where it counts. {@code wade_drag}, {@code balk} and {@code dry_blow} are the water-refusing flips.
+ * modifier, put on or taken off while the attuned part is where it counts. {@code balk} and {@code dry_blow} are the water-refusing flips.
+ * On a plate, {@code douse_attacker} and {@code dry_attacker} do to whoever strikes the wearer what the edge does to a target, and on boots
+ * they are the stride and the drag of wading. On a grip, {@code wet_wielder} puts out fire on the holder, who freezes faster and thaws
+ * slower; {@code dry_wielder} thaws them faster and lets no water put their fire out.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class TideKinds {
@@ -66,6 +69,13 @@ public final class TideKinds {
     /** Share of a hit a dry_round loses per level out of water. [OPEN] until played */
     private static final float DRY_LOSS_PER_LEVEL = 0.25f;
 
+    /** Frozen ticks a level of a wet grip adds in powder snow each update, and holds back from the thaw outside it (the most, under what vanilla thaws in that time); a dry grip takes the first off. [OPEN] until played */
+    private static final int WET_FREEZE_PER_LEVEL = 5, WET_THAW_PER_LEVEL = 2, WET_THAW_MOST = 8;
+    /** Ticks between updates of a wet or dry grip. */
+    private static final int GRIP_PERIOD = 5;
+    /** Fire ticks a holder of a dry grip burned with a tick ago, by player. */
+    private static final Map<java.util.UUID, Integer> BURNING = new HashMap<>();
+
     /** Blocks of lava a level of walker cools under the feet, beyond the first two. [OPEN] until played */
     private static final int WALKER_RADIUS_BASE = 2;
     /** Ticks cooled lava holds as obsidian before it runs again. [OPEN] until played */
@@ -85,10 +95,12 @@ public final class TideKinds {
                 event.setAmount(event.getAmount() * Math.max(0f, 1f - a.level() * DRY_LOSS_PER_LEVEL));
         });
         // Oleum on a head: the blow beads water off what it strikes, so a fire on it burns on.
-        AttunementKinds.onStrike("dry_blow", (event, a) -> {
-            LivingEntity target = event.getEntity();
-            if (target.isOnFire() && !target.isInWaterOrRain())
-                target.setRemainingFireTicks(target.getRemainingFireTicks() + a.level() * KEEP_FIRE_TICKS_PER_LEVEL);
+        AttunementKinds.onStrike("dry_blow", (event, a) -> keepFire(event.getEntity(), a.level()));
+        AttunementKinds.onStruck("dry_attacker", (attacker, a) -> keepFire(attacker, a.level()));
+        AttunementKinds.onStruck("douse_attacker", (attacker, a) -> {
+            if (attacker.isSensitiveToWater())
+                attacker.hurt(attacker.damageSources().drown(), a.level() * DOUSE_DAMAGE_PER_LEVEL);
+            attacker.clearFire();
         });
         AttunementKinds.onStrike("douse", (event, a) -> {
             LivingEntity target = event.getEntity();
@@ -96,6 +108,46 @@ public final class TideKinds {
                 event.setAmount(event.getAmount() + a.level() * DOUSE_DAMAGE_PER_LEVEL);
             target.clearFire();
         });
+    }
+
+    private static void keepFire(LivingEntity target, int level) {
+        if (target.isOnFire() && !target.isInWaterOrRain())
+            target.setRemainingFireTicks(target.getRemainingFireTicks() + level * KEEP_FIRE_TICKS_PER_LEVEL);
+    }
+
+    private static int held(Player player, String kind) {
+        return level(player.getMainHandItem(), kind) + level(player.getOffhandItem(), kind);
+    }
+
+    /** A wet grip puts out fire on its holder and keeps the cold in them; a dry one keeps water from their fire and lets the cold go. */
+    @SubscribeEvent
+    public static void onGrip(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide)
+            return;
+        // Water has just put out a holder's fire: under a dry grip it burns on from where it was.
+        int fire = player.getRemainingFireTicks();
+        Integer before = fire > 0 ? BURNING.put(player.getUUID(), fire) : BURNING.remove(player.getUUID());
+        if (fire <= 0 && before != null && before > 1 && player.isInWaterOrRain() && held(player, "dry_wielder") > 0) {
+            player.setRemainingFireTicks(before - 1);
+            BURNING.put(player.getUUID(), before - 1);
+        }
+        if (player.tickCount % GRIP_PERIOD != 0 || !player.isOnFire() && player.getTicksFrozen() <= 0)
+            return;
+        int wet = held(player, "wet_wielder"), dry = held(player, "dry_wielder");
+        if (wet > 0 && player.isOnFire())
+            player.clearFire();
+        if (player.getTicksFrozen() <= 0 || wet == dry)
+            return;
+        int cold = (wet - dry) * WET_FREEZE_PER_LEVEL;
+        if (cold > 0 && !player.isInPowderSnow)
+            cold = Math.min(WET_THAW_MOST, (wet - dry) * WET_THAW_PER_LEVEL);
+        player.setTicksFrozen(Math.max(0, Math.min(Math.max(player.getTicksFrozen(), player.getTicksRequiredToFreeze()), player.getTicksFrozen() + cold)));
+    }
+
+    @SubscribeEvent
+    public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        BURNING.remove(event.getEntity().getUUID());
     }
 
     /** A doused tool used on the block beside a fire puts it out. */
@@ -169,16 +221,16 @@ public final class TideKinds {
         for (ItemStack jewel : GearKinds.jewels(player))
             seal += level(jewel, "seal");
         sync(player, Attributes.OXYGEN_BONUS, SEAL, seal * SEAL_PER_LEVEL);
-        sync(player, Attributes.WATER_MOVEMENT_EFFICIENCY, STRIDE, level(player.getItemBySlot(EquipmentSlot.FEET), "stride") * STRIDE_PER_LEVEL);
+        sync(player, Attributes.WATER_MOVEMENT_EFFICIENCY, STRIDE, level(player.getItemBySlot(EquipmentSlot.FEET), "douse_attacker") * STRIDE_PER_LEVEL);
         // Oleum's balk and dry_blow are the flip: a part that refuses water works worse under it. A head's douse is at home in it as affinity is.
         ItemStack held = player.getMainHandItem();
         double mining = (level(held, "affinity") + level(held, "douse")) * AFFINITY_PER_LEVEL
                 - (level(held, "balk") + level(held, "dry_blow")) * BALK_PER_LEVEL;
         sync(player, Attributes.SUBMERGED_MINING_SPEED, AFFINITY, Math.max(BALK_LEAST, mining));
         sync(player, Attributes.MOVEMENT_SPEED, WADE, player.isInWater()
-                ? -level(player.getItemBySlot(EquipmentSlot.FEET), "wade_drag") * WADE_DRAG_PER_LEVEL : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+                ? -level(player.getItemBySlot(EquipmentSlot.FEET), "dry_attacker") * WADE_DRAG_PER_LEVEL : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         if (player.isOnFire()) {
-            int douse = level(held, "douse");
+            int douse = 0;
             for (ItemStack worn : GearKinds.worn(player))
                 douse += level(worn, "douse");
             if (douse > 0)

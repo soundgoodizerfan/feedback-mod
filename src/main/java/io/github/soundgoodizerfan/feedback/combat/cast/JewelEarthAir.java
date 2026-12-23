@@ -27,19 +27,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
- * The earth and air sides of the jewel casts: Loam and Plastos (Edge, Blunt, Ward, Give, Rigid, Pliant, Bore, Mould, Stand, Roll, the nature
+ * The earth and air sides of the jewel casts: Loam and Plastos (Edge, Blunt, Ward, Give, Stand, Roll, the nature
  * guard) and Zephyr and Desmos (Impulse, Pull, Momentum, Stance, Snap, Spring, Free, Hold, Scatter, Lode, Shun, Dowse, the wind guard). Same
  * rules as {@link JewelEffects}: a place, a direction, a strength and a caster; shoves scale with the caster's mass over the target's
  * ({@link BodyMass}); blocks are broken only after the break event has been offered to protection.
@@ -64,10 +60,6 @@ final class JewelEarthAir {
         put("edge_mirror", Tier.MEDIUM, JewelEarthAir::blunt, JewelEarthAir::bluntAll);
         put("ward", Tier.HIGH, JewelEarthAir::noWearAimed, JewelEarthAir::noWearSelf);
         put("ward_mirror", Tier.MEDIUM, c -> state(c, JewelStates.SOFT, true), JewelEarthAir::softAll);
-        put("rigid", Tier.MEDIUM, JewelEarthAir::heldAimed, c -> held(c, false));
-        put("rigid_mirror", Tier.HIGH, JewelEarthAir::heldAimed, c -> held(c, true));
-        put("bore", Tier.HIGH, c -> punch(c, 1.5f), c -> crack(c, true));
-        put("bore_mirror", Tier.MEDIUM, c -> punch(c, -1f), c -> crack(c, false));
         put("stand", Tier.LOW, c -> state(c, JewelStates.STAND, true), c -> state(c, JewelStates.STAND, false));
         put("stand_mirror", Tier.LOW, c -> state(c, JewelStates.ROLL, true), c -> state(c, JewelStates.ROLL, false));
         put("ward_loam", Tier.MEDIUM, c -> JewelEffects.guardAimed(c, ELEMENT_NATURE), c -> JewelEffects.guardAll(c, ELEMENT_NATURE));
@@ -187,82 +179,6 @@ final class JewelEarthAir {
         }
         JewelEffects.puff(c, ParticleTypes.CLOUD, c.p().position().add(0, 0.2, 0), 20);
         return true;
-    }
-
-    /** The aimed creature's held item works despite wear for a while. */
-    private static boolean heldAimed(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null || target.getMainHandItem().isEmpty())
-            return false;
-        JewelStates.mark(target.getMainHandItem(), "held", c.ticks());
-        JewelEffects.puff(c, ParticleTypes.ENCHANT, target.getBoundingBox().getCenter(), 10);
-        return true;
-    }
-
-    /** All the caster carries (or all it wears) works despite wear for a while. */
-    private static boolean held(Ctx c, boolean worn) {
-        boolean any = false;
-        if (worn) {
-            for (EquipmentSlot slot : GEAR)
-                if (!c.p().getItemBySlot(slot).isEmpty()) {
-                    JewelStates.mark(c.p().getItemBySlot(slot), "held", c.ticks());
-                    any = true;
-                }
-        } else
-            for (ItemStack s : c.p().getInventory().items)
-                if (!s.isEmpty()) {
-                    JewelStates.mark(s, "held", c.ticks());
-                    any = true;
-                }
-        JewelEffects.puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 14);
-        return any;
-    }
-
-    /** Breaks {@code pos} for the caster if protection allows it; {@code false} when something forbids it. */
-    private static boolean breakAt(Ctx c, BlockPos pos) {
-        ServerLevel level = c.p().serverLevel();
-        BlockState state = level.getBlockState(pos);
-        if (state.isAir() || state.getDestroySpeed(level, pos) < 0 || !JewelEffects.mayChange(c, pos))
-            return false;
-        if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, c.p())).isCanceled())
-            return false;
-        return level.destroyBlock(pos, true, c.p());
-    }
-
-    /** The hardest block a cast breaks: tougher with the acting level. */
-    private static float hardest(Ctx c) {
-        return 2f + 2.5f * c.level();
-    }
-
-    /** {@code hardMin} over 0: a hard block at least that hard is punched; negative: a soft block (under one) is scooped. */
-    private static boolean punch(Ctx c, float hardMin) {
-        BlockHitResult hit = JewelEffects.aimedBlock(c, false);
-        if (hit == null)
-            return false;
-        float hardness = c.p().level().getBlockState(hit.getBlockPos()).getDestroySpeed(c.p().level(), hit.getBlockPos());
-        if (hardMin > 0 ? hardness < hardMin || hardness > hardest(c) : hardness < 0 || hardness >= 1f)
-            return false;
-        boolean broke = breakAt(c, hit.getBlockPos());
-        if (broke)
-            JewelEffects.puff(c, ParticleTypes.POOF, Vec3.atCenterOf(hit.getBlockPos()), 10);
-        return broke;
-    }
-
-    /** The nearest few hard (or soft) blocks around the caster are cracked. */
-    private static boolean crack(Ctx c, boolean hard) {
-        BlockPos at = c.p().blockPosition();
-        int r = 1 + c.level() / 2 + 1, most = hard ? 2 + c.level() : 6 + 3 * c.level(), n = 0;
-        ServerLevel level = c.p().serverLevel();
-        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-r, -1, -r), at.offset(r, 2, r))) {
-            if (n >= most)
-                break;
-            float hardness = level.getBlockState(pos).getDestroySpeed(level, pos);
-            boolean fits = hard ? hardness >= 1.5f && hardness <= hardest(c) : hardness >= 0 && hardness < 1f;
-            if (fits && !pos.equals(at) && !pos.equals(at.above()) && breakAt(c, pos.immutable()))
-                n++;
-        }
-        JewelEffects.puff(c, ParticleTypes.POOF, c.p().position().add(0, 1, 0), 20);
-        return n > 0;
     }
 
     // ---- Zephyr, Desmos ---------------------------------------------------------------------------------------------------------
