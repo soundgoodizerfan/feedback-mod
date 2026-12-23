@@ -72,7 +72,7 @@ final class QuakeLeap {
         double fall = Math.max(0.5, air[0] - p.getY() + 1.5);
         float work = (float) ((BodyMass.of(p) + BodyMass.worn(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * fall);
         ServerLevel level = p.serverLevel();
-        for (LivingEntity e : near(p, p.position(), 4.5 * air[2] +io.github.soundgoodizerfan.feedback.combat.skill.Stats.of(p, io.github.soundgoodizerfan.feedback.combat.skill.Stat.GROUND_REACH))) {
+        for (LivingEntity e : near(p, p.position(), 4.5 * air[2] + io.github.soundgoodizerfan.feedback.combat.skill.Stats.of(p, io.github.soundgoodizerfan.feedback.combat.skill.Stat.GROUND_REACH))) {
             Vec3 away = e.position().subtract(p.position()).multiply(1, 0, 1);
             away = away.lengthSqr() < 1e-6 ? Vec3.ZERO : away.normalize();
             Casts.push(e, away.x * 0.6, 0.35, away.z * 0.6);

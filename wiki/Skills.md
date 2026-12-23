@@ -226,8 +226,32 @@ Heavy covers launching, slamming, throwing and shoving bodies. Sorted by price. 
 
 | Modifier | Socket | Needs | What it does |
 | --- | --- | --- | --- |
-| Wind-Up | Form | Planted | Hold a cast key to wind the cast up: a full second's hold makes the cast itself half again as strong and staggers what it hits. A tap is only half as strong, and a real blow taken while winding spoils the cast. A cast picked from the wheel is a tap. |
+| Wind-Up | Form | Planted | Hold a cast key to wind the cast up: a full second's hold makes the cast itself half again as strong and staggers what it hits. A tap is only half as strong, and a real blow taken while winding spoils the cast. A cast picked from the wheel is a tap. Every cast that can wind scales; the table below lists what changes. |
 | High Ground | Footing | Slam | Your blows and shots land 10% harder for each block you stand above the target, up to 50%. They land as much weaker from below. |
+
+Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a tap. Blows (Slam, Whirl, Uppercut and the like) hit that much harder or softer. Execute's instant kill is the same either way.
+
+| Cast | Normal | Full hold | Tap |
+| --- | --- | --- | --- |
+| Shield Wall | 3 s | 4.5 s | 1.5 s |
+| Unmoved | 4 s | 6 s | 2 s |
+| Challenge radius | 10 blocks | 15 blocks | 5 blocks |
+| Hook pin | 2 s | 3 s | 1 s |
+| Bind | 3 s | 4.5 s | 1.5 s |
+| Cauterize health back | 12 | 18 | 6 |
+| Cauterize burn | 6 | 9 | 3 |
+| Shadow Step dash | 3.5 blocks | about 5 blocks | about 2 blocks |
+| Vault loses you | 3 s | 4.5 s | 1.5 s |
+| Chase range | 14 blocks | 21 blocks | 7 blocks |
+| Quake Leap landing radius | 4.5 blocks | about 7 blocks | about 2 blocks |
+| Frenzy, per combo step | 1 s | 1.5 s | 0.5 s |
+| Size Up mark | 15 s | 22.5 s | 7.5 s |
+| Exploit bonus | 150% | 225% | 75% |
+| Hamstring | 4 s | 6 s | 2 s |
+| Pocket Sand blinding, on sand | 3 s | 4.5 s | 1.5 s |
+| Flurry with a gun or bow | 3 shots | 5 shots | 2 shots |
+
+The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Crack Vial uses that much more or less potion, and the potion lasts that much longer or shorter; a potion that acts in one moment still acts once. Flurry with a gun or bow uses that much ammunition. The waits of Unmoved and Hamstring start when their effect ends.
 
 ### Pressure
 
