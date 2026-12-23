@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "feedback:item/modular/dish/flat_shell",
+    "layer1": "feedback:item/modular/dish/flat_main",
+    "layer2": "feedback:item/modular/dish/flat_side",
+    "layer3": "feedback:item/modular/dish/flat_finish"
+  }
+}
