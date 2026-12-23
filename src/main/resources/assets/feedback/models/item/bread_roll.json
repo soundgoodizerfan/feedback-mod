@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "minecraft:item/baked_potato"
+    "layer0": "feedback:item/bread_roll"
   }
 }

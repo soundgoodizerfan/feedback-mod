@@ -1,7 +1,10 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "minecraft:item/dried_kelp"
+    "layer0": "feedback:item/modular/dish/wrap_shell",
+    "layer1": "feedback:item/modular/dish/wrap_main",
+    "layer2": "feedback:item/modular/dish/wrap_side",
+    "layer3": "feedback:item/modular/dish/wrap_finish"
   },
   "overrides": [
     {

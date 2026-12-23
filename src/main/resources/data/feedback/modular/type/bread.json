@@ -21,6 +21,7 @@
     }
   },
   "carry": {
+    "hide_absent": true,
     "measures": {
       "show": [
         "hunger",

@@ -4,6 +4,7 @@
     "layer0": "feedback:item/modular/dish/pie_crust",
     "layer1": "feedback:item/modular/dish/pie_filling",
     "layer2": "feedback:item/modular/dish/pie_side",
-    "layer3": "feedback:item/modular/dish/pie_top"
+    "layer3": "feedback:item/modular/dish/pie_top",
+    "layer4": "feedback:item/modular/dish/pie_finish"
   }
 }
