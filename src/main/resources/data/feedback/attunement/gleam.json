@@ -13,7 +13,7 @@
       "twist": true
     },
     "attacker": {
-      "kind": "worn_glow",
+      "kind": "glow_attacker",
       "twist": true
     },
     "wearer": {
@@ -38,7 +38,7 @@
       "kind": "bed_glow"
     },
     "wiring": {
-      "kind": "worn_glow"
+      "kind": "glow_attacker"
     },
     "sight": {
       "kind": "glow"
@@ -65,13 +65,13 @@
       "kind": "glow"
     },
     "body": {
-      "kind": "worn_glow"
+      "kind": "glow_attacker"
     },
     "coil_element": {
-      "kind": "worn_glow"
+      "kind": "glow_attacker"
     },
     "whip": {
-      "kind": "worn_glow"
+      "kind": "glow_attacker"
     },
     "jet_nozzle": {
       "kind": "glow"
@@ -86,10 +86,10 @@
       "kind": "glow"
     },
     "resonator_electrode": {
-      "kind": "worn_glow"
+      "kind": "glow_attacker"
     },
     "face_piece": {
-      "kind": "worn_glow"
+      "kind": "glow_attacker"
     },
     "robot_head": {
       "kind": "glow"
@@ -98,7 +98,7 @@
       "kind": "glow"
     },
     "robot_radio": {
-      "kind": "worn_glow"
+      "kind": "glow_attacker"
     },
     "roll": {
       "kind": "glow"
@@ -107,10 +107,10 @@
       "kind": "glow"
     },
     "thermo_wire": {
-      "kind": "worn_glow"
+      "kind": "glow_attacker"
     },
     "thermo_leg": {
-      "kind": "worn_glow"
+      "kind": "glow_attacker"
     },
     "tube_cathode": {
       "kind": "glow"
@@ -168,7 +168,7 @@
       "twist": true
     },
     "attacker": {
-      "kind": "worn_dim",
+      "kind": "dim_attacker",
       "twist": true
     },
     "wearer": {
@@ -190,7 +190,7 @@
       "kind": "dim"
     },
     "wiring": {
-      "kind": "worn_dim"
+      "kind": "dim_attacker"
     },
     "sight": {
       "kind": "dim"
@@ -220,13 +220,13 @@
       "kind": "dim"
     },
     "body": {
-      "kind": "worn_dim"
+      "kind": "dim_attacker"
     },
     "coil_element": {
-      "kind": "worn_dim"
+      "kind": "dim_attacker"
     },
     "whip": {
-      "kind": "worn_dim"
+      "kind": "dim_attacker"
     },
     "jet_nozzle": {
       "kind": "dim"
@@ -241,10 +241,10 @@
       "kind": "dim"
     },
     "resonator_electrode": {
-      "kind": "worn_dim"
+      "kind": "dim_attacker"
     },
     "face_piece": {
-      "kind": "worn_dim"
+      "kind": "dim_attacker"
     },
     "robot_head": {
       "kind": "dim"
@@ -253,7 +253,7 @@
       "kind": "dim"
     },
     "robot_radio": {
-      "kind": "worn_dim"
+      "kind": "dim_attacker"
     },
     "roll": {
       "kind": "dim"
@@ -262,10 +262,10 @@
       "kind": "dim"
     },
     "thermo_wire": {
-      "kind": "worn_dim"
+      "kind": "dim_attacker"
     },
     "thermo_leg": {
-      "kind": "worn_dim"
+      "kind": "dim_attacker"
     },
     "tube_cathode": {
       "kind": "dim"

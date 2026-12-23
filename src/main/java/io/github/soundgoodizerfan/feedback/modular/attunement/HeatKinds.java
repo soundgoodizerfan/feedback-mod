@@ -115,7 +115,7 @@ public final class HeatKinds {
 
     /**
      * A Cold grip chills the hand on it: the holder is kept part frozen, slowed, and from level 2 hurt by it. Leather worn anywhere turns it,
-     * as it does powder snow.
+     * as it does powder snow. A Cold lining does the same to the wearer; the coldest piece worn decides, so a full set is no colder than one.
      */
     @SubscribeEvent
     public static void onHold(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
@@ -123,12 +123,14 @@ public final class HeatKinds {
         if (p.level().isClientSide || p.tickCount % CHILL_PERIOD != 0 || p.isCreative() || p.isSpectator() || !p.canFreeze())
             return;
         int level = TideKinds.level(p.getMainHandItem(), "chill_wielder", p) + TideKinds.level(p.getOffhandItem(), "chill_wielder", p);
+        for (ItemStack piece : GearKinds.worn(p))
+            level = Math.max(level, TideKinds.level(piece, "chill_wielder", p));
         if (level > 0)
             p.setTicksFrozen(Math.max(p.getTicksFrozen(), Math.min(p.getTicksRequiredToFreeze() + CHILL_OVER, CHILL_BASE + level * CHILL_PER_LEVEL)));
     }
 
     /**
-     * Fire on a wearer or holder of Cold (insulate, or chill_wielder on a grip) parts: each turns away a share, weighted by how poor a conductor its material is; worn
+     * Fire on a wearer or holder of Cold (insulate, or chill_wielder on a grip or lining) parts: each turns away a share, weighted by how poor a conductor its material is; worn
      * Heat (burn_wielder) gear adds a share instead.
      */
     public static void onFire(LivingIncomingDamageEvent event) {

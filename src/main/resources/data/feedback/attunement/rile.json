@@ -13,7 +13,7 @@
       "twist": true
     },
     "attacker": {
-      "kind": "worn_rile",
+      "kind": "rile_attacker",
       "twist": true
     },
     "wearer": {
@@ -69,7 +69,7 @@
       "twist": true
     },
     "attacker": {
-      "kind": "worn_lull",
+      "kind": "lull_attacker",
       "twist": true
     },
     "wearer": {

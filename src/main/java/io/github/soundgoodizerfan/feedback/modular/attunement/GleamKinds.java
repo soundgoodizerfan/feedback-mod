@@ -11,6 +11,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -28,7 +30,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * The runtime kinds of the Gleam effect (light). {@code glow} (a held
- * weapon part) and {@code worn_glow} (armour): a short-lived vanilla {@code light} block sits at the holder's head and is
+ * weapon part) and {@code worn_glow} (a lining or jewel; a plate instead lights up or blinds whoever strikes the wearer,
+ * {@code glow_attacker} / {@code dim_attacker}): a short-lived vanilla {@code light} block sits at the holder's head and is
  * moved as they move. It is taken away when the part comes off or leaves the hand, on logout, death, dimension change
  * and server stop. {@code dim} / {@code worn_dim} (the mirror): hostile mobs past a short range do not take up the
  * holder as a target while the holder stands in low light. Nothing wears.
@@ -46,6 +49,8 @@ public final class GleamKinds {
     /** Dim: blocks inside which a mob still notices the holder, and the raw light at or under which they are hidden. [OPEN] until played */
     private static final double DIM_NEAR = 6;
     private static final int DIM_LIGHT = 7;
+    /** Ticks a level of a Gleam plate lights up whoever strikes the wearer, and a Shade plate blinds them. [OPEN] until played */
+    private static final int LIT_TICKS_PER_LEVEL = 60, BLIND_TICKS_PER_LEVEL = 30;
 
     private record Spot(ResourceKey<Level> dim, BlockPos pos) {
     }
@@ -56,6 +61,13 @@ public final class GleamKinds {
     }
 
     public static void register() {
+        AttunementKinds.onStruck("glow_attacker", (attacker, a) ->
+                attacker.addEffect(new MobEffectInstance(MobEffects.GLOWING, a.level() * LIT_TICKS_PER_LEVEL)));
+        AttunementKinds.onStruck("dim_attacker", (attacker, a) -> {
+            attacker.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, a.level() * BLIND_TICKS_PER_LEVEL));
+            if (attacker instanceof net.minecraft.world.entity.Mob mob)
+                mob.setTarget(null);
+        });
     }
 
     private static int glow(Player p) {

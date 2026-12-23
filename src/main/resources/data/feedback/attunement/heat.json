@@ -180,7 +180,7 @@
       "twist": true
     },
     "wearer": {
-      "kind": "insulate",
+      "kind": "chill_wielder",
       "twist": true
     }
   },
