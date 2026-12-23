@@ -950,11 +950,14 @@ public class SkillTreeScreen extends Screen {
         if (tex != null && side > 0) {
             RenderSystem.enableBlend();
             g.setColor(1f, 1f, 1f, s == State.LOCKED ? 0.35f : 1f);
+            if (icon % 2 == 0)
+                g.pose().translate(0.5f, 0.5f, 0); // the box is 2r+1 wide, so its middle is half a pixel in
             g.blit(tex, -icon / 2, -icon / 2, icon, icon, 0, 0, side, side, side, side);
             g.setColor(1f, 1f, 1f, 1f);
         } else if (!letter.isEmpty()) {
             String ch = letter.substring(0, 1).toUpperCase(Locale.ROOT);
-            g.drawString(font, ch, -font.width(ch) / 2, -4, s == State.LOCKED ? SKIN.dim() : SKIN.ink(), false);
+            // width counts a trailing blank pixel
+            g.drawString(font, ch, -(font.width(ch) - 1) / 2, -3, s == State.LOCKED ? SKIN.dim() : SKIN.ink(), false);
         }
         g.pose().popPose();
     }
@@ -1257,11 +1260,14 @@ public class SkillTreeScreen extends Screen {
         ring(g, SQUARE, BIG / 2 + 2, 1, argb(0xFF, r.hue()));
         if (r.tex() != null && r.side() > 0) {
             RenderSystem.enableBlend();
+            g.pose().translate(0.5f, 0.5f, 0); // BIG is even, its box odd
             g.blit(r.tex(), -BIG / 2, -BIG / 2, BIG, BIG, 0, 0, r.side(), r.side(), r.side(), r.side());
         } else {
             String ch = r.name().getString().substring(0, 1).toUpperCase(Locale.ROOT);
+            g.pose().translate(0.5f, 0.5f, 0);
             g.pose().scale(4f, 4f, 1f);
-            g.drawString(font, ch, -font.width(ch) / 2, -4, SKIN.ink(), false);
+            g.pose().translate(-(font.width(ch) - 1) / 2f, -3.5f, 0); // the glyph is 7 tall; width counts a blank pixel
+            g.drawString(font, ch, 0, 0, SKIN.ink(), false);
         }
         g.pose().popPose();
         int tx = x + PAD + BIG + 8, y = top + mid - (infoName.size() * 10 + 11) / 2;
