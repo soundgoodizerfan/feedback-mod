@@ -12,8 +12,9 @@
         "stick",
         "rod"
       ],
-      "needs": [
-        "heat_limit>=moderate"
+      "any_needs": [
+        "heat_limit>=moderate",
+        "woody"
       ],
       "default_material": "feedback:steel"
     }

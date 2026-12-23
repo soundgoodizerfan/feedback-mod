@@ -198,6 +198,9 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         final int knead = kneadGrade;
         List<Piece> extras = roles.values().stream().flatMap(List::stream).toList();
         Map<String, String> facts = new java.util.HashMap<>(Map.of("container", boxed, "type", typeId, "shape", shape));
+        // A dish of sides alone (a salad) may be asked for by having no main.
+        if (!roles.containsKey("main"))
+            facts.put("mainless", "yes");
         for (Designation r : INSTANCE.rules) {
             if (!dish(r) || cut < r.cut())
                 continue;

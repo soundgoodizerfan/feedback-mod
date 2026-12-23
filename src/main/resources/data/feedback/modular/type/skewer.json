@@ -24,7 +24,7 @@
       "on": "container",
       "count": [
         0,
-        4
+        5
       ],
       "carry": {
         "layer": 3
@@ -164,6 +164,14 @@
           "handle"
         ]
       ]
+    },
+    "stand_in": {
+      "main": {
+        "count": 3,
+        "sockets": [
+          "side"
+        ]
+      }
     }
   }
 }

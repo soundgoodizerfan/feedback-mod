@@ -505,8 +505,15 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         List<Component> need = new ArrayList<>();
         for (Map.Entry<String, Integer> e : filled.entrySet()) {
             GearType.Socket socket = type.sockets().get(e.getKey());
-            if (!socket.optional() && e.getValue() < socket.min())
-                need.add(Component.translatable("modular.feedback.role." + e.getKey()));
+            if (socket.optional() || e.getValue() >= socket.min())
+                continue;
+            Component role = Component.translatable("modular.feedback.role." + e.getKey());
+            GearType.StandIn instead = type.standIn(e.getKey());
+            if (instead == null)
+                need.add(role);
+            else if (instead.missing(filled) > 0)
+                need.add(Component.translatable("gui.feedback.prep_counter.missing.stand_in", role, instead.missing(filled),
+                        join(instead.sockets().stream().map(s -> (Component) Component.translatable("modular.feedback.role." + s)).toList())));
         }
         missing = need;
         if (zones.any()) {

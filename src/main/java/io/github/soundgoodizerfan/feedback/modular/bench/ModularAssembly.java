@@ -418,7 +418,11 @@ public final class ModularAssembly {
                 continue;
             }
             boolean required = !s.optional() && s.min() > 0 && !(s.wants().held() && io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.drawing());
-            if (required ? n < s.min() : n > 0 && n < s.min())
+            if (required && n == 0) {
+                GearType.StandIn instead = type.standIn(e.getKey());
+                if (instead == null || instead.missing(filled) > 0)
+                    return false;
+            } else if (n > 0 && n < s.min())
                 return false;
             if (n > 0 && !s.on().isEmpty() && filled.getOrDefault(s.on(), 0) == 0)
                 return false;

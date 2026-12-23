@@ -33,17 +33,21 @@ public class FoodTooltip {
         var located = io.github.soundgoodizerfan.feedback.process.Material.find(
                 io.github.soundgoodizerfan.feedback.process.ClientMaterials.get(), event.getItemStack().getItem());
         if (located.isPresent()) {
-            java.util.Set<String> roles = new java.util.LinkedHashSet<>();
+            java.util.Map<String, java.util.List<Component>> roles = new java.util.LinkedHashMap<>();
             var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
-            for (var type : data.dishes().values())
-                type.sockets().forEach((name, socket) -> {
-                    if (!name.equals(type.primary()) && io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly.fillFor(socket, data,
-                            event.getItemStack(), located.get(), true, false, new int[1]) != null)
-                        roles.add(name);
-                });
+            data.dishes().forEach((id, type) -> type.sockets().forEach((name, socket) -> {
+                if (!name.equals(type.primary()) && io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly.fillFor(socket, data,
+                        event.getItemStack(), located.get(), true, false, new int[1]) != null)
+                    roles.computeIfAbsent(name, k -> new java.util.ArrayList<>()).add(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id).getDescription());
+            }));
+            // One role asks for different foods in different dishes (a plant is a main in a pie only), so a role not every dish gives it names its dishes.
             if (!roles.isEmpty())
-                event.getToolTip().add(Component.translatable("tooltip.feedback.food.dish_part", roles.stream()
-                        .map(r -> Component.translatable("modular.feedback.role." + r)).reduce((a, b) -> a.copy().append(", ").append(b)).orElse(Component.empty()))
+                event.getToolTip().add(Component.translatable("tooltip.feedback.food.dish_part", net.minecraft.network.chat.ComponentUtils.formatList(
+                        roles.entrySet().stream().map(e -> {
+                            var role = Component.translatable("modular.feedback.role." + e.getKey());
+                            boolean everywhere = data.dishes().values().stream().filter(t -> t.sockets().containsKey(e.getKey())).count() == e.getValue().size();
+                            return everywhere ? role : role.append(" (").append(net.minecraft.network.chat.ComponentUtils.formatList(e.getValue(), Component.literal(", "))).append(")");
+                        }).toList(), Component.literal(", ")))
                         .withStyle(ChatFormatting.DARK_GREEN));
         }
         Cooking.findPerishable(level, event.getItemStack()).ifPresent(entry -> {

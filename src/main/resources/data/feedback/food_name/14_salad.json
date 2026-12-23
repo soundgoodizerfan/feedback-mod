@@ -1,1 +1,15 @@
-{"name": "salad", "is": {"container": "ceramic_bowl"}, "roles": {"base": ["vegetal"]}, "without": ["broth"]}
+{
+  "name": "salad",
+  "is": {
+    "container": "ceramic_bowl",
+    "mainless": "yes"
+  },
+  "roles": {
+    "side": [
+      "vegetal"
+    ]
+  },
+  "without": [
+    "broth"
+  ]
+}

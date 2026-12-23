@@ -1,1 +1,15 @@
-{"name": "veg_skewer", "is": {"type": "skewer"}, "roles": {"main": ["vegetal"]}, "args": ["main"]}
+{
+  "name": "veg_skewer",
+  "is": {
+    "type": "skewer",
+    "mainless": "yes"
+  },
+  "roles": {
+    "side": [
+      "vegetal"
+    ]
+  },
+  "args": [
+    "side"
+  ]
+}

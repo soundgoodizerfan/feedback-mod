@@ -768,9 +768,9 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return dish ? GearData.on(level).dishes() : Map.of();
     }
 
-    /** The types whose parts the shapes list makes: this table's own (the dish's containers and laid doughs are shaped at the Prep Table). */
+    /** The types whose parts the shapes list scans: dishes at the Prep Table, every type elsewhere. {@link #unlocked} says which of the shapes are this table's. */
     public Map<ResourceLocation, GearType> shapes(Level level) {
-        return ModularAssembly.ofKind(GearData.on(level), kind);
+        return dish ? GearData.on(level).dishes() : GearData.on(level).all();
     }
 
     /** The treatise volumes the player holds here (inventory, a binder in it, a shelf touching the table), one bit each: what the shapes list is gated by. */
@@ -780,9 +780,16 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.mask(player, ContainerLevelAccess.create(level, pos));
     }
 
-    /** The shapes ({@link PartBenchShaping#key}) the player's treatises let them make; any other is not on their list. */
+    /**
+     * The shapes ({@link PartBenchShaping#key}) of this table the player's treatises let them make; any other is not on their list. Food is
+     * shaped at the Prep Table and nothing else is.
+     */
     public java.util.Set<String> unlocked(Level level) {
-        return PartBenchShaping.drawable(shapes(level), treatiseMask(level));
+        java.util.Set<String> out = PartBenchShaping.drawable(shapes(level), treatiseMask(level));
+        for (PartBenchShaping.Option o : PartBenchShaping.options(shapes(level)))
+            if (PartBenchShaping.foodShape(o) != dish)
+                out.remove(PartBenchShaping.key(o));
+        return out;
     }
 
     /** The dish types the Prep Table's picker offers, in the picker's order. */

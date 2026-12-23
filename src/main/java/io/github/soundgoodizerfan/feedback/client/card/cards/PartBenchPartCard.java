@@ -51,11 +51,6 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
     private static final Map<PartBenchShaping.Option, List<Entry>> ENTRIES = new IdentityHashMap<>();
     private static Object entriesFor;
 
-    /** Whether the part belongs to a dish, which is shaped at the Prep Table: a knife where the other tables take a hammer. */
-    private static boolean kitchen(PartBenchShaping.Option option) {
-        return io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().dishes().containsKey(option.type());
-    }
-
     private static ItemStack first(List<ItemStack> list) {
         return list.isEmpty() ? ItemStack.EMPTY : list.get(0);
     }
@@ -85,9 +80,10 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
                                 Map.of(option.part().materials().keySet().iterator().next(), id), f, 1, Map.of(), 1f, 0));
                         boolean metal = m.kind().filter(k -> k == Material.Kind.METAL).isPresent() || m.minTemperature().value() > 0f;
                         boolean organic = m.kind().filter(k -> k == Material.Kind.ORGANIC).isPresent();
-                        ItemStack tool = kitchen(option) ? knife : metal ? hammer : organic ? axe : saw;
+                        boolean food = PartBenchShaping.foodShape(option);
+                        ItemStack tool = food ? knife : metal ? hammer : organic ? axe : saw;
                         // The table follows the same split as the tool, so the card never shows a smithing hammer on wood.
-                        ItemStack station = new ItemStack(kitchen(option) ? FModular.PREP_TABLE_ITEM.get() : metal ? FModular.SMITHING_TABLE_ITEM.get()
+                        ItemStack station = new ItemStack(food ? FModular.PREP_TABLE_ITEM.get() : metal ? FModular.SMITHING_TABLE_ITEM.get()
                                 : organic ? FModular.WOODWORKING_TABLE_ITEM.get() : FModular.STONECUTTER_ITEM.get());
                         out.add(new Entry(stock, tool.isEmpty() ? hammer : tool, station, part, m.minTemperature().value() > 0f));
                     }));

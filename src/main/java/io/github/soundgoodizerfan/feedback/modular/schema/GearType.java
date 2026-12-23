@@ -77,6 +77,23 @@ public record GearType(String behaviour, String equip, String school, Map<String
         return out;
     }
 
+    /** What fills in for a required socket left empty: {@code count} fills between the {@code sockets} (a dish of three sides needs no main). */
+    public record StandIn(int count, List<String> sockets) {
+        /** How many more fills it wants, given how many each socket has; 0 or less when it holds. */
+        public int missing(Map<String, Integer> filled) {
+            return count - sockets.stream().mapToInt(s -> filled.getOrDefault(s, 0)).sum();
+        }
+    }
+
+    /** What stands in for required socket {@code name} ({@code carry.stand_in}), or null when nothing does. */
+    public StandIn standIn(String name) {
+        com.google.gson.JsonObject c = carried();
+        if (!c.has("stand_in") || !c.getAsJsonObject("stand_in").has(name))
+            return null;
+        com.google.gson.JsonObject s = c.getAsJsonObject("stand_in").getAsJsonObject(name);
+        return new StandIn(s.get("count").getAsInt(), s.getAsJsonArray("sockets").asList().stream().map(JsonElement::getAsString).toList());
+    }
+
     /** The socket the type is named by and shown as (its main part): {@code carry.primary}, else the wearing socket, else the first. */
     public String primary() {
         com.google.gson.JsonObject c = carried();

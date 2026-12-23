@@ -1,6 +1,6 @@
 # Prep Table
 
-Where a **dish** is put together from a container and foods. It is one screen: a wooden board of six cells for foods, a container zone where the dish is built, a strip of tools, and a sheet that says in words what the dish is. A **hand knife** goes in the knife slot, where a forging bench takes a hammer, and the table is where the containers are made.
+Where a **dish** is put together from a container and foods. It is one screen: a wooden board of six cells for foods, a container zone where the dish is built, a strip of tools, and a sheet that says in words what the dish is. A **hand knife** goes in the knife slot, where a forging bench takes a hammer. The containers are made at the part benches (see [Making the containers](#making-the-containers)); the table shapes dough and takes finished containers.
 
 The screen has two tabs, **Prep** and **Recipe**. Everything below belongs to the Prep tab unless it says otherwise; see [Recipe tab](#recipe-tab).
 
@@ -20,21 +20,21 @@ A tray under the board lists the foods you carry. Left-drag a food from the tray
 
 ## Making a dish
 
-1. Put a **hand knife** in the knife slot. Shaping a container and serving a dish each cost it a point; plating and cutting do not, and kneading needs no knife.
-2. **Container**: drag a container (a bowl, a plate, a skewer, a dough or a flatbread) onto the container zone, or stock that can be shaped into one, and pick the shape from the choices around it. A shape that cannot be made is struck out and says why. A pile spends only what the shape needs and the rest comes back to you. A bowl can be shaped as a **crock** and a skewer as a **satay stick** (see *The dishes*). The same choices shape foods from [dough](Dough.md): **Flatbread Dough** (one dough, rolled thin; the wrap's container once baked) and **Noodles** (three dough in a row, three noodles: a starchy base, drier than dough, so it keeps longer and cooks quicker). The dough's state and knead carry over.
+1. Put a **hand knife** in the knife slot. Shaping dough and serving a dish each cost it a point; plating and cutting do not, and kneading needs no knife.
+2. **Container**: drag a finished container (a Ceramic Bowl, a Ceramic Plate, a Wooden Skewer, a dough or a baked flatbread) onto the container zone. Stock such as bricks, clay balls or sticks cannot be set there; make the container first (see [Making the containers](#making-the-containers)). A bowl made as a **crock** and a skewer made as a **satay stick** keep that shape (see *The dishes*). Dough in the container zone offers shape choices around it. A shape that cannot be made is struck out and says why. These choices shape foods from [dough](Dough.md): **Flatbread Dough** (one dough, rolled thin; the wrap's container once baked) and **Noodles** (three dough in a row, three noodles: a starchy base, drier than dough, so it keeps longer and cooks quicker). The dough's state and knead carry over.
 3. **Dish type**: the arrows at the top of the bench pick the dish type, and offer only the types the container suits (Bowl Dish, Skewer). A Ceramic Plate as the container makes a plate dish.
 4. **Plate**: the container zone shows the dish as a map of named cells. Drag a piece from the board onto a cell, one piece per cell. While a piece is dragged, the cells that take it light up and lines show which cells touch. A cell refuses a piece whose role it does not take, and says why; hovering a cell names it, the roles it takes and the cells it touches. A food's kind sets its role:
    - **base**: a starchy food (potato, bread)
-   - **main**: a protein (meat, fish). Every dish needs at least one
+   - **main**: a protein (meat, fish). A dish needs one, or three other foods in its place (see the cells below)
    - **side**: a plant (carrot, apple, berries, kelp)
 
-   A dish takes several foods of one role, as many as its cells hold. A food of two kinds fills one role at a time: soybean and rabbit stew (protein and plant) are a main or a side, and corn and pumpkin pie (starch and plant) a base or a side. It takes the role of the cell it lies in, and in a cell that takes both it fills the role still empty.
+   A dish takes several foods of one role, as many as its cells hold. A food of two kinds fills one role at a time: soybean and rabbit stew (protein and plant) are a main or a side, and corn and pumpkin pie (starch and plant) a base or a side. It takes the role of the cell it lies in, and in a cell that takes both it fills the role still empty. A food's tooltip lists its roles under *Dish part*; a role it has only in some dishes names them, so a plant reads *main (Pie)*: it is a main in a pie and nowhere else.
 
    The cells of each dish:
-   - **Bowl Dish and plate dish**: the center takes a main or a base; the north, west, east and south cells take a side or a base. One main (in the center), up to 4 bases and up to 4 sides share the four outer cells.
-   - **Skewer**: five cells from the tip to the handle, each taking a main or a side. 1 to 5 mains and up to 4 sides.
-   - **Wrap**: three bands (spread, middle, edge), each taking a main or a side. 1 to 3 mains and up to 2 sides. A rolled wrap folds the bands together.
-   - **Pie**: crown, middle and floor. The crown takes a top or a side; the middle and floor take a main or a side. 1 to 2 mains, up to 2 sides and up to 1 top.
+   - **Bowl Dish and plate dish**: the center takes a main or a base; the north, west, east and south cells take a side or a base. A dish of this type needs a main in the center, or any three foods that are bases or sides, mixed freely. Up to 1 main, 5 bases and 4 sides, 5 cells in all.
+   - **Skewer**: five cells from the tip to the handle, each taking a main or a side. Needs a main or three sides. Up to 5 mains and 5 sides, 5 cells in all.
+   - **Wrap**: three bands (spread, middle, edge), each taking a main or a side. Needs a main or three sides. Up to 3 mains and 3 sides, 3 cells in all. A rolled wrap folds the bands together.
+   - **Pie**: crown, middle and floor. The crown takes a top or a side; the middle and floor take a main or a side. Always needs a main. 1 to 2 mains, up to 2 sides and up to 1 top.
    - **Soup Bowl**: one pool, taking a base.
    - **Bread**: heart and crumb, taking enrichments.
 
@@ -43,26 +43,40 @@ A tray under the board lists the foods you carry. Left-drag a food from the tray
 
 A seasoning is not plated: it goes on the finished dish (*Finish*). Cooked and raw foods both go in; a food goes in as it is, with whatever you have done to it.
 
-The live sheet beside the counter names the dish, lists what is on the plate with the work done on each piece, and says what is still missing.
+The live sheet beside the counter names the dish, lists what is on the plate with the work done on each piece, and says what is still missing, for example *main (or 1 more: base, side)*.
 
 ## The dishes
 
 | Dish | Container | Made from | Holds | Eating time | Foods |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Bowl Dish** | Ceramic Bowl | 3 bricks or clay balls | 0.6 L (up to 12 hunger) | 2.4 s | 1 main, up to 4 bases, up to 4 sides |
-| **Bowl Dish** with a Ceramic Plate (a plate dish) | Ceramic Plate | 4 bricks or clay balls | 0.9 L (up to 18 hunger) | 3.3 s | 1 main, up to 4 bases, up to 4 sides |
-| **Skewer** | Wooden Skewer | 1 stick | 0.2 L (up to 4 hunger) | 1.2 s | 1 to 5 mains, up to 4 sides (no base) |
-| **Wrap** | a baked Flatbread | [dough](Dough.md) | 0.5 L (up to 10 hunger) | 2.1 s | 1 to 3 mains, up to 2 sides (no base) |
+| **Bowl Dish** | Ceramic Bowl | 3 bricks, clay balls or shards | 0.6 L (up to 12 hunger) | 2.4 s | a main or 3 other foods; up to 1 main, 5 bases, 4 sides |
+| **Bowl Dish** with a Ceramic Plate (a plate dish) | Ceramic Plate | 4 bricks, clay balls or shards | 0.9 L (up to 18 hunger) | 3.3 s | a main or 3 other foods; up to 1 main, 5 bases, 4 sides |
+| **Skewer** | Wooden Skewer | 1 stick | 0.2 L (up to 4 hunger) | 1.2 s | a main or 3 sides; up to 5 mains, 5 sides (no base) |
+| **Wrap** | a baked Flatbread | [dough](Dough.md) | 0.5 L (up to 10 hunger) | 2.1 s | a main or 3 sides; up to 3 mains, 3 sides (no base) |
 
-A **crock** is a deep lidded pot of clay that takes 4 bricks or clay balls: a bowl dish made in one holds 1.4 times as much and its lid keeps the soup in, so a stew stays moist and does not slop. A **shish skewer** is the ordinary long skewer. A **satay stick** is a short thin stick that holds half as much: a bite or two of meat, quick to cook.
+A **crock** is a deep lidded pot of clay that takes 4 pieces: a bowl dish made in one holds 1.4 times as much and its lid keeps the soup in, so a stew stays moist and does not slop. A **shish skewer** is the ordinary long skewer. A **satay stick** is a short thin stick that holds half as much: a bite or two of meat, quick to cook.
 
-A container makes only the dish type it suits. A wrap's container is a food, not a shaped part: put a baked **Flatbread** in the container zone (it counts as food for the dish, so a raw flatbread dough feeds almost nothing). A plate is the big meal you cannot eat in a hurry; a skewer is a bite you can eat mid-fight. Every dish needs a main food. It is named from what is in it: *Beef and Potato Bowl with Honey*, *Beef and Carrot Plate*, *Beef Skewer*.
+A container makes only the dish type it suits. A wrap's container is a food, not a shaped part: put a baked **Flatbread** in the container zone (it counts as food for the dish, so a raw flatbread dough feeds almost nothing). A plate is the big meal you cannot eat in a hurry; a skewer is a bite you can eat mid-fight. A bowl, plate, skewer or wrap dish needs a main, or three other foods in its place (bases or sides in a bowl or plate, sides on a skewer or wrap); a pie needs a main. It is named from what is in it: *Beef and Potato Bowl with Honey*, *Beef and Carrot Plate*, *Beef Skewer*, *Onion Skewer*. A Ceramic Bowl with no main and a plant as a side is a *Salad*, or a *Salsa* when the chopped sides are acidic.
 
 **Hot dog.** A hot dog is a name, not a separate dish: a **Wrap** with a meat **Rod** (the [Rod](Food.md#meat-blocks-and-rods) form of beef, pork, mutton, chicken, rabbit or a fish) as its main is called a *Beef Hot Dog*, *Pork Hot Dog* and so on, for the meat.
 
 **Pies.** A pie is formed, then cooked, then eaten. Put **Pastry Dough** (a dough and an egg, two from the bench) in as the container, a vegetable or fruit filling, optionally a meat and a second pastry as a lid, and form it at the Prep Table with Serve. It comes out raw: it feeds little and carries whatever was live in the filling. Set the whole pie in a heated vessel (a hearth, an oven) and it bakes through, killing the load and filling out the meal. Left on, it dries and then chars like any food. Sugar in the Prep tab sweetens it. A pie's crust is shaped by hand: put one Pastry Dough in the container zone and pick **Closed** or **Lattice** from the shape choices. A closed crust seals the pie, so it neither dries, rots nor spills; a lattice is open, so it dries and cooks fastest. Named from its filling: *Pumpkin Pie*.
 
 **Bread.** Bread is formed raw and baked whole, like a pie. Put a **dough** in as the container (kneaded first for a better loaf), up to two enrichments (egg, sugar, honey, butter), and serve it. To choose a shape, first put one dough in the container zone and pick Loaf, Flat or Roll from the shape choices, or two dough for Laminated. A roll holds more and a flat one less than a loaf; a loaf and a roll are covered, a flat one is open. Bake the raw bread in a heated vessel. Named from the shape and the enrichments: *Lean Bread*, *Enriched Flatbread*, *Bread Roll*, *Laminated Bread*.
+
+## Making the containers
+
+A container is shaped at the part bench for its material, in the same way as any other [part](Smithing_Table.md): put the stock in the center, pick the shape in the fan.
+
+| Container | Stock | Bench | Tool |
+| :--- | :--- | :--- | :--- |
+| Ceramic Bowl (standard 3 pieces, crock 4) | brick, nether brick, clay ball, shard | [Stonecutter](Stonecutter.md) | sawblade |
+| Ceramic Plate (4 pieces) | brick, nether brick, clay ball, shard | [Stonecutter](Stonecutter.md) | sawblade |
+| Wooden Skewer (shish skewer or satay stick, 1 stick) | stick | [Woodworking Table](Woodworking_Table.md) | axe |
+| Wooden Skewer | metal rod | [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md) | hammer; hot when the metal has a hot-working window |
+| Wooden Skewer | blaze rod, breeze rod | [Stonecutter](Stonecutter.md) | sawblade |
+
+The recipe viewer's part card for each container shows the bench and tool for each material.
 
 ## What the dish is
 
@@ -139,4 +153,4 @@ A skewer is still something you can hit with. Material perks on a dish's parts a
 
 ### What containers are made of
 
-A ceramic bowl or plate takes any ceramic that comes in small pieces: bricks, nether bricks, clay balls, shards, or the electronics Ceramic and Glazed Ceramic (one piece each). Terracotta and mud bricks only come as blocks, so a block breaks into 9 **shards** at the crafting table, and shards make bowls and plates. A vanilla bowl (sawn at the Woodworking Table, looted, bought) is a plain bowl in vanilla; here it turns into a **Wood Bowl** in your inventory, a bowl part made of wood that works as a dish container like a ceramic one (0.6 L). A skewer takes a stick, or any rod. A **blaze rod skewer** holds its dish warm wherever it is, and a warm meal comforts you when you eat it (a little Regeneration, and the cold shaken off). A **breeze rod skewer** is eaten faster. A metal rod skewer has no special effect.
+A ceramic bowl or plate is shaped from any ceramic that comes in small pieces: bricks, nether bricks, clay balls, shards, or the electronics Ceramic and Glazed Ceramic (one piece each). Terracotta and mud bricks only come as blocks, so a block breaks into 9 **shards** at the crafting table, and shards make bowls and plates at the Stonecutter. A vanilla bowl (sawn at the Woodworking Table, looted, bought) is a plain bowl in vanilla; here it turns into a **Wood Bowl** in your inventory, a bowl part made of wood that works as a dish container like a ceramic one (0.6 L). A skewer is shaped from a stick, or any rod. A **blaze rod skewer** holds its dish warm wherever it is, and a warm meal comforts you when you eat it (a little Regeneration, and the cold shaken off). A **breeze rod skewer** is eaten faster. A metal rod skewer has no special effect.

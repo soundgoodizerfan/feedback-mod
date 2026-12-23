@@ -192,6 +192,11 @@ public final class PartBenchShaping {
         return out;
     }
 
+    /** Whether a shape is laid food (a dough, noodles, pastry), which the Prep Table makes; a dish's bowl, plate or skewer is a part like any other. */
+    public static boolean foodShape(Option option) {
+        return GearData.known().dishes().containsKey(option.type()) && !(BuiltInRegistries.ITEM.get(option.item()) instanceof ModularPartItem);
+    }
+
     /** The key a shape goes by in {@link #drawable}: its part and variant. */
     public static String key(Option option) {
         return option.partId() + "/" + option.variant().name();
