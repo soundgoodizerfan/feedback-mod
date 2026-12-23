@@ -173,6 +173,13 @@ public final class ModularAssembly {
             used.add(i);
         used.sort(java.util.Comparator.comparing((Integer i) -> sortKey(merged.get(i))));
         GearData data = GearData.known();
+        // On the plate a food with one role claims it first, so one that could be a main or a side goes where it is still wanted.
+        if (zoneRoles != null)
+            used.sort(java.util.Comparator.comparingInt((Integer i) -> {
+                List<String> roles = zoneRoles.get(origin.get(i).get(0));
+                return roles == null ? 0 : (int) types.values().stream().flatMap(t -> roles.stream().map(t.sockets()::get))
+                        .filter(s -> s != null && fillFor(s, data, merged.get(i), what.get(i), true, false, new int[1]) != null).count();
+            }));
         List<GearBuild> sheets = ModularBlueprints.designs(plan);
         // By id, so the same parts always make the same type when two types take them (a flintlock's parts also make a gun).
         for (Map.Entry<ResourceLocation, GearType> e : types.entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()) {
@@ -364,7 +371,9 @@ public final class ModularAssembly {
         ItemStack stack = merged.get(used.get(i));
         Material.Located l = what.get(used.get(i));
         List<String> zoned = zoneRoles == null || slotOf[i] >= zoneRoles.size() ? null : zoneRoles.get(slotOf[i]);
-        for (String name : names) {
+        // On the plate an empty role is filled before a second food joins a filled one.
+        List<String> order = zoned == null ? names : names.stream().sorted(java.util.Comparator.comparing((String n) -> filled.getOrDefault(n, 0) > 0)).toList();
+        for (String name : order) {
             if (zoned != null && !zoned.contains(name))
                 continue;
             GearType.Socket socket = type.sockets().get(name);
@@ -544,13 +553,13 @@ public final class ModularAssembly {
         List<ResourceLocation> out = new ArrayList<>();
         types.forEach((id, type) -> {
             String finish = DishBake.finish(type);
-            List<GearType.Socket> open = new ArrayList<>();
+            List<String> open = new ArrayList<>();
             type.sockets().forEach((name, socket) -> {
                 if (!name.equals(finish))
                     for (int i = 0; i < socket.max(); i++)
-                        open.add(socket);
+                        open.add(name);
             });
-            if (reaches(open, data, stacks, what, 0))
+            if (reaches(type, open, data, stacks, what, null, 0))
                 out.add(id);
         });
         return out;
@@ -560,30 +569,35 @@ public final class ModularAssembly {
      * The sockets (by name) of the dish types that {@code dragged} could fill while the foods already in {@code slots} stay on their own sockets:
      * the roles a dragged piece can go to. Built on the same search as {@link #candidates}: a type counts for a socket when a distinct socket
      * can still be found for every other stack once the dragged piece has taken that one. Empty when the piece is not a food of the table or
-     * fits no type. The finish socket is never offered (it is poured on after).
+     * fits no type. The finish socket is never offered (it is poured on after). {@code zoneRoles.get(i)} is the roles the zone under slot
+     * {@code i} takes, as in {@link #inferOnZones} (null for any; the whole list null with no zones): a plated food only ever counts as one of those.
      */
     public static java.util.Set<String> rolesFor(List<ItemStack> slots, ItemStack dragged, Map<ResourceLocation, Material> materials, GearData data,
-                                                 Map<ResourceLocation, GearType> types) {
+                                                 Map<ResourceLocation, GearType> types, List<List<String>> zoneRoles) {
         Optional<Material.Located> held = Material.find(materials, dragged);
         if (dragged.isEmpty() || held.isEmpty())
             return java.util.Set.of();
         List<ItemStack> stacks = new ArrayList<>();
         List<Material.Located> what = new ArrayList<>();
-        for (ItemStack s : slots)
-            if (!s.isEmpty()) {
-                Optional<Material.Located> l = Material.find(materials, s);
-                if (l.isEmpty())
-                    return java.util.Set.of();
-                stacks.add(s);
-                what.add(l.get());
-            }
+        List<List<String>> zoned = new ArrayList<>();
+        for (int k = 0; k < slots.size(); k++) {
+            ItemStack s = slots.get(k);
+            if (s.isEmpty())
+                continue;
+            Optional<Material.Located> l = Material.find(materials, s);
+            if (l.isEmpty())
+                return java.util.Set.of();
+            stacks.add(s);
+            what.add(l.get());
+            zoned.add(zoneRoles == null ? null : zoneRoles.get(k));
+        }
         java.util.Set<String> out = new java.util.LinkedHashSet<>();
         types.forEach((id, type) -> {
             String finish = DishBake.finish(type);
             type.sockets().forEach((name, socket) -> {
                 if (name.equals(finish) || out.contains(name) || fillFor(socket, data, dragged, held.get(), true, false, new int[1]) == null)
                     return;
-                List<GearType.Socket> open = new ArrayList<>();
+                List<String> open = new ArrayList<>();
                 boolean taken = false;
                 for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
                     if (e.getKey().equals(finish))
@@ -593,24 +607,31 @@ public final class ModularAssembly {
                             taken = true;
                             continue;
                         }
-                        open.add(e.getValue());
+                        open.add(e.getKey());
                     }
                 }
-                if (taken && reaches(open, data, stacks, what, 0))
+                if (taken && reaches(type, open, data, stacks, what, zoned, 0))
                     out.add(name);
             });
         });
         return out;
     }
 
-    private static boolean reaches(List<GearType.Socket> open, GearData data, List<ItemStack> stacks, List<Material.Located> what, int i) {
+    /** Whether stacks {@code i} on each find a place of their own among the {@code open} sockets, keeping to the roles in {@code zoned} (null for any). */
+    private static boolean reaches(GearType type, List<String> open, GearData data, List<ItemStack> stacks, List<Material.Located> what,
+                                   List<List<String>> zoned, int i) {
         if (i == stacks.size())
             return true;
-        for (int r = 0; r < open.size(); r++) {
-            GearType.Socket socket = open.remove(r);
-            if (fillFor(socket, data, stacks.get(i), what.get(i), true, false, new int[1]) != null && reaches(open, data, stacks, what, i + 1))
+        List<String> roles = zoned == null ? null : zoned.get(i);
+        // Places in one socket are alike, so each socket is tried once.
+        for (String name : new java.util.LinkedHashSet<>(open)) {
+            if (roles != null && !roles.contains(name)
+                    || fillFor(type.sockets().get(name), data, stacks.get(i), what.get(i), true, false, new int[1]) == null)
+                continue;
+            open.remove(name);
+            if (reaches(type, open, data, stacks, what, zoned, i + 1))
                 return true;
-            open.add(r, socket);
+            open.add(name);
         }
         return false;
     }

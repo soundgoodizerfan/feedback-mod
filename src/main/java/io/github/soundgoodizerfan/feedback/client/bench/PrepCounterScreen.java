@@ -484,12 +484,8 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         if (type == null || menu.centre(level()) != PartBenchMenu.Centre.PART)
             return;
         zones = menu.zones(level());
-        var materials = ClientMaterials.on(level());
-        var data = GearData.on(level());
-        var types = menu.assemblyTypes(level());
         String finish = DishBake.finish(type);
         Map<String, Integer> filled = new java.util.LinkedHashMap<>();
-        List<ItemStack> parts = menu.parts();
         for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet())
             if (!e.getKey().equals(finish) && !e.getKey().equals("container"))
                 filled.put(e.getKey(), 0);
@@ -497,9 +493,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         for (int k = 0; k < asm.size(); k++) {
             if (asm.get(k).isEmpty())
                 continue;
-            List<ItemStack> others = new ArrayList<>(parts);
-            others.remove(asm.get(k));
-            Set<String> can = new java.util.LinkedHashSet<>(ModularAssembly.rolesFor(others, asm.get(k), materials, data, types));
+            Set<String> can = new java.util.LinkedHashSet<>(menu.plateRolesFor(level(), asm.get(k), k));
             if (zones.any() && k < zones.count())
                 can.retainAll(zones.cells().get(k).roles());
             for (String r : filled.keySet())
@@ -744,8 +738,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
             return -1;
         }
         if (menu.zoneRolesFor(level(), k, food).isEmpty()) {
-            boolean elsewhere = !ModularAssembly.rolesFor(menu.parts(), food.copyWithCount(1), ClientMaterials.on(level()), GearData.on(level()),
-                    menu.assemblyTypes(level())).isEmpty();
+            boolean elsewhere = !menu.plateRolesFor(level(), food, -1).isEmpty();
             refuse(Component.translatable(elsewhere ? "gui.feedback.prep_counter.zone.not_here" : "gui.feedback.prep_counter.plate.no_fit"));
             return -1;
         }
@@ -793,7 +786,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     private void startDrag(boolean fromTray, int from, int button, ItemStack stack) {
         Set<String> can = Set.of();
         if (menu.centre(level()) == PartBenchMenu.Centre.PART)
-            can = ModularAssembly.rolesFor(menu.parts(), stack.copyWithCount(1), ClientMaterials.on(level()), GearData.on(level()), menu.assemblyTypes(level()));
+            can = menu.plateRolesFor(level(), stack, -1);
         ItemStack shown = fromTray && button == 1 ? stack.copyWithCount(1) : stack.copy();
         drag = new Drag(fromTray, from, button, shown, stack.copy(), can);
         dragX = 0;

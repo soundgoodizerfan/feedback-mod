@@ -25,14 +25,16 @@ A tray under the board lists the foods you carry. Left-drag a food from the tray
 3. **Dish type**: the arrows at the top of the bench pick the dish type, and offer only the types the container suits (Bowl Dish, Skewer). A Ceramic Plate as the container makes a plate dish.
 4. **Plate**: the container zone shows the dish as a map of named cells. Drag a piece from the board onto a cell, one piece per cell. While a piece is dragged, the cells that take it light up and lines show which cells touch. A cell refuses a piece whose role it does not take, and says why; hovering a cell names it, the roles it takes and the cells it touches. A food's kind sets its role:
    - **base**: a starchy food (potato, bread)
-   - **main**: a protein (meat, fish). Every dish needs one
+   - **main**: a protein (meat, fish). Every dish needs at least one
    - **side**: a plant (carrot, apple, berries, kelp)
 
+   A dish takes several foods of one role, as many as its cells hold. A food of two kinds fills one role at a time: soybean and rabbit stew (protein and plant) are a main or a side, and corn and pumpkin pie (starch and plant) a base or a side. It takes the role of the cell it lies in, and in a cell that takes both it fills the role still empty.
+
    The cells of each dish:
-   - **Bowl Dish and plate dish**: the center takes a main or a base; the north, west, east and south cells take a side or a base.
-   - **Skewer**: five cells from the tip to the handle, each taking a main or a side.
-   - **Wrap**: three bands (spread, middle, edge), each taking a main or a side. A rolled wrap folds the bands together.
-   - **Pie**: crown, middle and floor. The crown takes a top or a side; the middle and floor take a main or a side.
+   - **Bowl Dish and plate dish**: the center takes a main or a base; the north, west, east and south cells take a side or a base. One main (in the center), up to 4 bases and up to 4 sides share the four outer cells.
+   - **Skewer**: five cells from the tip to the handle, each taking a main or a side. 1 to 5 mains and up to 4 sides.
+   - **Wrap**: three bands (spread, middle, edge), each taking a main or a side. 1 to 3 mains and up to 2 sides. A rolled wrap folds the bands together.
+   - **Pie**: crown, middle and floor. The crown takes a top or a side; the middle and floor take a main or a side. 1 to 2 mains, up to 2 sides and up to 1 top.
    - **Soup Bowl**: one pool, taking a base.
    - **Bread**: heart and crumb, taking enrichments.
 
@@ -47,10 +49,10 @@ The live sheet beside the counter names the dish, lists what is on the plate wit
 
 | Dish | Container | Made from | Holds | Eating time | Foods |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Bowl Dish** | Ceramic Bowl | 3 bricks or clay balls | 0.6 L (up to 12 hunger) | 2.4 s | base, main, side |
-| **Bowl Dish** with a Ceramic Plate (a plate dish) | Ceramic Plate | 4 bricks or clay balls | 0.9 L (up to 18 hunger) | 3.3 s | base, main, side |
-| **Skewer** | Wooden Skewer | 1 stick | 0.2 L (up to 4 hunger) | 1.2 s | main, side (no base) |
-| **Wrap** | a baked Flatbread | [dough](Dough.md) | 0.5 L (up to 10 hunger) | 2.1 s | main, side (no base) |
+| **Bowl Dish** | Ceramic Bowl | 3 bricks or clay balls | 0.6 L (up to 12 hunger) | 2.4 s | 1 main, up to 4 bases, up to 4 sides |
+| **Bowl Dish** with a Ceramic Plate (a plate dish) | Ceramic Plate | 4 bricks or clay balls | 0.9 L (up to 18 hunger) | 3.3 s | 1 main, up to 4 bases, up to 4 sides |
+| **Skewer** | Wooden Skewer | 1 stick | 0.2 L (up to 4 hunger) | 1.2 s | 1 to 5 mains, up to 4 sides (no base) |
+| **Wrap** | a baked Flatbread | [dough](Dough.md) | 0.5 L (up to 10 hunger) | 2.1 s | 1 to 3 mains, up to 2 sides (no base) |
 
 A **crock** is a deep lidded pot of clay that takes 4 bricks or clay balls: a bowl dish made in one holds 1.4 times as much and its lid keeps the soup in, so a stew stays moist and does not slop. A **shish skewer** is the ordinary long skewer. A **satay stick** is a short thin stick that holds half as much: a bite or two of meat, quick to cook.
 

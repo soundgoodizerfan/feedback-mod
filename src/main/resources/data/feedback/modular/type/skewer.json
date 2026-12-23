@@ -11,6 +11,10 @@
     "main": {
       "wants": "dish_main",
       "on": "container",
+      "count": [
+        1,
+        5
+      ],
       "carry": {
         "layer": 2
       }
@@ -20,7 +24,7 @@
       "on": "container",
       "count": [
         0,
-        1
+        4
       ],
       "carry": {
         "layer": 3

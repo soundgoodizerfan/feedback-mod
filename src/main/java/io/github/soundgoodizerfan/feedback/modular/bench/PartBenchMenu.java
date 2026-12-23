@@ -372,13 +372,23 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return ModularAssembly.inferOnZones(plateSlots(), ClientMaterials.on(level), assemblyTypes(level), zoneRoles(zones));
     }
 
+    /** The roles {@code stack} could fill somewhere on the plate beside what lies there, each plated food keeping to its zone; the food on zone {@code except} is left out (-1 for none). */
+    public java.util.Set<String> plateRolesFor(Level level, ItemStack stack, int except) {
+        DishZones zones = zones(level);
+        List<ItemStack> slots = plateSlots();
+        if (except >= 0)
+            slots.set(except + 1, ItemStack.EMPTY);
+        return ModularAssembly.rolesFor(slots, stack.copyWithCount(1), ClientMaterials.on(level), GearData.on(level), assemblyTypes(level),
+                zones.any() ? zoneRoles(zones) : null);
+    }
+
     /**
      * The roles {@code stack} could fill that zone {@code zone} takes, given what already lies on the plate: empty when the zone does not take it
      * (or does not exist, or is occupied). With a type that has no zones, any role it could fill.
      */
     public java.util.Set<String> zoneRolesFor(Level level, int zone, ItemStack stack) {
         DishZones zones = zones(level);
-        java.util.Set<String> can = ModularAssembly.rolesFor(parts(), stack.copyWithCount(1), ClientMaterials.on(level), GearData.on(level), assemblyTypes(level));
+        java.util.Set<String> can = plateRolesFor(level, stack, -1);
         if (!zones.any())
             return can;
         if (zone < 0 || zone >= zones.count() || zone >= ModularAssembly.DISH_SLOTS || !assembly().get(zone).isEmpty())

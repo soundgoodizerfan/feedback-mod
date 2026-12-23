@@ -232,7 +232,14 @@ public final class DishBake {
         boolean shell = containerPart.stockFills().isEmpty();
         String finish = finish(type);
         List<Map.Entry<String, Fill>> parts = new java.util.ArrayList<>();
-        build.sockets().forEach((socket, fills) -> fills.forEach(f -> parts.add(Map.entry(socket, f))));
+        // A drawing holds several of one food as one fill with a count; on the plate each is its own piece.
+        build.sockets().forEach((socket, fills) -> fills.forEach(f -> {
+            if (f == container || f.count() <= 1)
+                parts.add(Map.entry(socket, f));
+            else
+                for (int i = 0; i < f.count(); i++)
+                    parts.add(Map.entry(socket, f.withCount(1)));
+        }));
         // Moisture migration: each food part's water in laying order, and where it ends up for its doneness and soaking.
         java.util.IdentityHashMap<Fill, Integer> slot = new java.util.IdentityHashMap<>();
         float[] water = new float[parts.size()];
