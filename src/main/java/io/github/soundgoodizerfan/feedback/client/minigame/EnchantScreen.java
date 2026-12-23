@@ -49,14 +49,14 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 /**
- * The Enchanting Table ({@code docs/specs/feedback_enchanting_spec.md} 7). Left: the part's socket (a marching gold ring when
- * a part sits in it), its name, a column per element showing what it holds, and the list of effects -- every row dimmed when it
- * does nothing on this part's role, marked when the part has it. Right: the <em>pad</em>, where the effect's name is
+ * The Enchanting Table. Left: the picker, a column per element with its + side over its mirror, each bar filled by what the
+ * seated part holds of it; clicking a bar lists that side's effects under it, only those that act on the part. Right: the
+ * part's socket (a marching gold ring when a part sits in it) and name, then the <em>pad</em>, where the effect's name is
  * written in the Standard Galactic Alphabet one letter at a time: the letter's stars glow, and holding the left button
  * and dragging the pen through them lights them; lifting the pen finishes the letter. The pen follows the mouse with the
- * part's material as its inertia, ink runs down in a gauge at the pad's edge, and a Flip box (for effects with a mirror)
- * draws the guide reversed. The part's heat sits beside the pad; under it four lamps for what stands between you and
- * Begin; then the button. A result lands as a stamp with a burst of sparks, and the word stays written until the next Begin.
+ * part's material as its inertia, and ink runs down in a gauge at the pad's edge. An effect picked from a mirror side
+ * draws its guide reversed. The part's heat sits beside the pad; the button under it names what is missing, or the price.
+ * A result lands as a stamp with a burst of sparks, and the word stays written until the next Begin.
  *
  * <p>The game ends when the part locks, the word is written, or on Commit; the pen samples go to the server, which
  * replays them. The pen drawn is the same {@link Sigil.Pen} the server runs, so what is shown is what is judged.
@@ -65,30 +65,32 @@ import io.github.soundgoodizerfan.feedback.registry.FModular;
  */
 public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
 
-    /** Left page: the list, full height. Right page: the showcase (spinning part, its socket, name, pips), the pad, lamps, Begin. */
-    private static final int LIST_X = 10, LIST_Y = 24, LIST_W = 120, LIST_H = 148, ROW = 16, ROWS = 9;
+    /** Left page: the element picker over the picked side's list. Right page: the showcase (spinning part, its socket, name), the pad, the best-level line, Begin. */
+    private static final int LIST_X = 10, LIST_Y = 72, LIST_W = 120, LIST_H = 100, ROW = 16, ROWS = 6;
     private static final int SHOW_X = 140, SHOW_Y = 8, SHOW_W = 156, SHOW_H = 52;
     private static final int SCOPE_X = 140, SCOPE_Y = 74, SCOPE_W = 138, SCOPE_H = 84;
     private static final int HEAT_X = 284, HEAT_W = 10;
-    private static final int LAMP_Y = 166;
+    private static final int BEST_Y = 165;
     private static final int BTN_X = 140, BTN_Y = 180, BTN_W = 154;
     private static final int GOLD = 0xF2CC5A, GOLD_HI = 0xF6DD8A, VIOLET = 0x9A6AE0, ROSE = 0xFF6A8A, AMBER = 0xFFB060;
     private static final int PART_NAME_X = 200;
-    private static final int PIP_X = 224, ROOM_Y = 42;
-    /** The element columns beside the socket: left edge, top, width, step and the height of one bar. */
-    private static final int COL_X = 226, COL_Y = 25, COL_W = 6, COL_STEP = 10, COL_H = 7, OVER = 0xE03030;
-    private static final String[] LAMPS = {"part", "heat", "effect", "xp"};
+    /** The picker: top, one bar's width and height, the step between columns; the picked side's name under it. */
+    private static final int COL_Y = 24, COL_W = 15, COL_STEP = 17, COL_H = 14, SIDE_Y = 60, OVER = 0xE03030;
 
     private final List<Attunements.Effect> effects = new ArrayList<>(Attunements.known().values());
     private int chosen = -1;
     private final GuiStyle.RowList list = new GuiStyle.RowList(ROW, ROW * ROWS);
-    /** Dropdowns by what an effect loads; a group in this set shows its effects. All start shut. */
-    private final java.util.Set<Integer> open = new java.util.HashSet<>();
-    /**
-     * The rows showing: {@code 2 * index into effects + side} (side 1 = listed under its mirror element), or {@code -1 - group} for a header.
-     * A group is {@code 2 * element ordinal + side}: each element has a plain group ("Loads Ember") and a mirror one ("Loads Stasis").
-     */
+    /** The element side whose effects are listed: {@code 2 * element ordinal + (mirror ? 1 : 0)}. */
+    private int group;
+    /** The {@link #view} code of the row that counts the side's effects with no rite here. */
+    private static final int UNKNOWN = -2;
+    /** The rows showing: {@code 2 * index into effects + side} (side 1 = the effect's mirror), or {@link #UNKNOWN}. */
     private final List<Integer> view = new ArrayList<>();
+    /** Per element side, how many effects that act on the seated part have a rite here, and how many have none. */
+    private final int[] knownIn = new int[AttunementElement.values().length * 2], unknownIn = new int[knownIn.length];
+    /** The seated part the view was built for, and its roles. */
+    private net.minecraft.world.item.ItemStack viewPart = net.minecraft.world.item.ItemStack.EMPTY;
+    private java.util.Map<String, String> partRoles = java.util.Map.of();
     /** The panel's current hue (RGB) and how far it is pulled toward it, eased each frame. */
     private int hueRgb;
     private float hueAmount;
@@ -101,7 +103,6 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     private boolean dragging, flip;
     private double mouseX, mouseY;
     private Sigil.Pen pen;
-    private Button flipBox;
     /** The effect's word and its glyph cells, cached so drawing allocates nothing. */
     private String word = "";
     private int[][][] glyphs = new int[0][][];
@@ -146,7 +147,6 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             effects.addAll(Attunements.known().values());
             effects.sort(Comparator.<Attunements.Effect, Integer>comparing(e -> e.element().ordinal()).thenComparing(e -> labelOf(e).getString()));
         }
-        rebuildView();
         initials = new int[effects.size()][][];
         for (int i = 0; i < initials.length; i++) {
             String w = Sigil.word(effects.get(i));
@@ -157,40 +157,48 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         glyphs = new int[word.length()][][];
         for (int k = 0; k < word.length(); k++)
             glyphs[k] = SgaGlyphs.cells(word.charAt(k));
+        flip = false;
         pen = null;
         playing = false;
         dragging = false;
         result = "";
+        rebuildView();
     }
 
-    /** Whether an effect is listed in a group: its plain side under its element, its mirror side under the mirror element (so a mirror-only effect lives only there). */
-    private static boolean inGroup(Attunements.Effect e, int group) {
-        if (e.element().ordinal() != group >> 1)
-            return false;
-        return (group & 1) == 1 ? e.writes(true) : e.writes(false) || !e.hasMirror();
+    /** Whether a side of an effect does anything on the seated part; with no part seated, whether it does anything at all. */
+    private boolean acts(Attunements.Effect e, boolean mirror) {
+        return e.writes(mirror) && (partRoles.isEmpty() || partRoles.entrySet().stream().anyMatch(r -> e.on(r.getKey(), r.getValue(), mirror) != null));
     }
 
-    /** The rows to draw: the infusion tab's one row bare, otherwise a header per element side with its effects under it while open. */
+    /** The rows to draw: the infusion tab's one row, otherwise the picked side's effects that act on the seated part and have a rite here, then one row counting those with none. */
     private void rebuildView() {
+        viewPart = menu.part().copy();
+        partRoles = shownInfusing ? java.util.Map.of() : menu.roles();
         view.clear();
+        java.util.Arrays.fill(knownIn, 0);
+        java.util.Arrays.fill(unknownIn, 0);
         if (shownInfusing) {
-            for (int i = 0; i < effects.size(); i++)
-                view.add(i * 2);
+            view.add(0);
             return;
         }
-        for (int group = 0; group < AttunementElement.values().length * 2; group++) {
-            final int g = group;
-            if (effects.stream().noneMatch(e -> inGroup(e, g)))
+        for (int code = 0; code < effects.size() * 2; code++) {
+            Attunements.Effect e = effects.get(code >> 1);
+            if (!acts(e, (code & 1) == 1))
                 continue;
-            view.add(-1 - group);
-            if (open.contains(group))
-                for (int i = 0; i < effects.size(); i++)
-                    if (inGroup(effects.get(i), group))
-                        view.add(i * 2 + (group & 1));
+            int side = e.element().ordinal() * 2 + (code & 1);
+            (known(e) ? knownIn : unknownIn)[side]++;
+            if (side == group && known(e))
+                view.add(code);
         }
+        view.sort(Comparator.comparing(c -> labelOf(effects.get(c >> 1), (c & 1) == 1).getString()));
+        if (unknownIn[group] > 0)
+            view.add(UNKNOWN);
+        // A part the picked effect does nothing on puts the pick down.
+        if (!playing && effect() != null && !acts(effect(), flip))
+            pick(-1, false);
     }
 
-    /** Whether the hovered row sits under a mirror header, which flips what the tooltip shows by default. */
+    /** Whether the hovered row is an effect's mirror, which flips what the tooltip shows by default. */
     private boolean hoverMirror;
 
     /** The side the tooltip shows: the hovered group's, flipped while Shift is held. */
@@ -206,9 +214,6 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         commit = addRenderableWidget(GuiStyle.button(skin, Component.translatable("gui.feedback.enchant.commit"), b -> finish(),
                 leftPos + BTN_X, topPos + BTN_Y, BTN_W, 14));
         commit.visible = false;
-        flipBox = addRenderableWidget(GuiStyle.checkbox(skin, Component.translatable("gui.feedback.enchant.flip"), () -> flip,
-                b -> flip = !flip, leftPos + SCOPE_X + 3, topPos + SCOPE_Y + SCOPE_H - 14, 40));
-        flipBox.visible = false;
         // With Apothic Enchanting the table has a second tab, Infusion, with its own seat and the word of the same name.
         if (io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.available())
             addRenderableWidget(GuiStyle.tabs(skin, leftPos + LIST_X, topPos + 177, LIST_W, 14,
@@ -246,9 +251,9 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         return menu.library().top(e) > 0;
     }
 
-    /** What the list and the pad call an effect: its name, or a blank while no rite of it is shelved. */
-    private Component shown(Attunements.Effect e) {
-        return known(e) ? labelOf(e) : Component.translatable("gui.feedback.enchant.unknown");
+    /** Whether the part has no room for level 1 of this side of the effect. */
+    private boolean noRoom(Attunements.Effect e, boolean mirror) {
+        return menu.material() != null && (menu.full(e.id()) || menu.fit(e, mirror ? -1 : 1) == 0);
     }
 
     /** The chosen effect has no rite here: no guide on the pad, no description. */
@@ -258,7 +263,11 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     }
 
     private static Component labelOf(Attunements.Effect e) {
-        return Component.translatable("attunement.feedback." + e.id().getPath());
+        return labelOf(e, false);
+    }
+
+    private static Component labelOf(Attunements.Effect e, boolean mirror) {
+        return Component.translatable("attunement.feedback." + e.id().getPath() + (mirror ? ".mirror" : ""));
     }
 
     /** One tooltip entry: a role group's line on one side of an effect. {@code lead} names the group, {@code exact} the roles (shown on Ctrl). */
@@ -302,7 +311,6 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     /** The tooltip of one effect: its name, what it loads, and the one entry the arrow keys have reached. */
     private List<Component> effectLines(Attunements.Effect e) {
         List<Component> lines = new ArrayList<>();
-        lines.add(labelOf(e).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
         if (wantMirror() != lastShift) {
             lastShift = wantMirror();
             entryIdx = 0;
@@ -311,12 +319,12 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         entryIdx = all.isEmpty() ? 0 : Mth.clamp(entryIdx, 0, all.size() - 1);
         Entry en = all.isEmpty() ? null : all.get(entryIdx);
         boolean mirror = en != null && en.mirror();
+        lines.add(labelOf(e, mirror).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
         if (!mirror)
             e.reagent().ifPresent(r -> lines.add(Component.translatable("gui.feedback.enchant.effect.reagent",
                     io.github.soundgoodizerfan.feedback.potion.PotionEffects.name(r)).withStyle(ChatFormatting.GRAY)));
-        else
-            lines.add(Component.translatable("gui.feedback.enchant.effect.mirror",
-                    Component.translatable("attunement.feedback." + e.id().getPath() + ".mirror")).withStyle(ChatFormatting.LIGHT_PURPLE));
+        else if (e.writes(false))
+            lines.add(Component.translatable("gui.feedback.enchant.effect.mirror", labelOf(e)).withStyle(ChatFormatting.GRAY));
         if (e.writes(false) || mirror)
             lines.add(Component.translatable("gui.feedback.enchant.effect.element", e.element().label(mirror)).withStyle(ChatFormatting.GRAY));
         if (en == null)
@@ -495,16 +503,10 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         });
     }
 
-    /** Whether the part in the slot has a role the effect does nothing on; false when the part's roles are not known. */
-    private boolean inert(Attunements.Effect e) {
-        java.util.Map<String, String> roles = menu.roles();
-        return !roles.isEmpty() && roles.entrySet().stream().noneMatch(r -> e.acts(r.getKey(), r.getValue()));
-    }
-
-    /** What the effect does on this part, from the first role the part could fill that it acts on; null when nothing. */
+    /** What the picked side of the effect does on this part, from the first role the part could fill that it acts on; null when nothing. */
     private Component behaviour(Attunements.Effect e) {
-        for (var role : menu.roles().entrySet()) {
-            Attunements.Behaviour b = e.on(role.getKey(), role.getValue(), !e.writes(false));
+        for (var role : new TreeMap<>(partRoles).entrySet()) {
+            Attunements.Behaviour b = e.on(role.getKey(), role.getValue(), flip);
             if (b != null)
                 return Component.translatable(descKey(b.kind(), role.getKey()));
         }
@@ -563,38 +565,26 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             return "pick";
         if (!known(e))
             return "no_rite";
-        if (menu.full(e.id()))
+        if (noRoom(e, flip))
             return "no_room";
         return "ready";
     }
 
-    /** Panel-relative x of lamp {@code i}: lamps and their labels run left to right with a gap, so none overlaps. */
-    private int lampX(int i) {
-        int x = SCOPE_X + 2;
-        for (int k = 0; k < i; k++)
-            x += 9 + font.width(Component.translatable("gui.feedback.enchant.lamp." + LAMPS[k])) + 9;
-        return x;
-    }
-
-    /** Each lamp: 0 dark, 1 lit, 2 refusing. In the order of {@link #LAMPS}. */
-    private int[] gates() {
-        Material.Attuning p = attuning();
-        Attunements.Effect e = effect();
-        boolean paid = minecraft.player != null && (minecraft.player.isCreative()
+    /** Whether the player's own experience covers the price; an XP run or source beside the table may pay where this is false, so it never shuts Begin. */
+    private boolean paid() {
+        return minecraft.player != null && (minecraft.player.isCreative()
                 || io.github.soundgoodizerfan.feedback.modular.research.Researching.points(minecraft.player) >= cost());
-        if (menu.infusing())
-            return new int[] {menu.part().isEmpty() ? 0 : 1, 0, menu.infusionState() == EnchantMenu.INF_READY ? 1 : menu.part().isEmpty() ? 0 : 2, paid ? 1 : 0};
-        return new int[] {
-                p != null ? 1 : 0,
-                p == null ? 0 : EnchantGame.held(p, playing ? startTemperature : heat()) ? 0 : 1,
-                e == null ? 0 : !known(e) || menu.full(e.id()) ? 2 : 1,
-                paid ? 1 : 0};
     }
 
-    private void pick(int i) {
-        if (i == chosen)
+    private Component price() {
+        return Component.translatable("feedback.unit.xpu", Readout.figure(Quantity.EXPERIENCE, cost()));
+    }
+
+    private void pick(int i, boolean mirror) {
+        if (i == chosen && mirror == flip)
             return;
         chosen = i;
+        flip = mirror;
         Attunements.Effect e = effect();
         word = e == null ? "" : Sigil.word(e);
         glyphs = new int[word.length()][][];
@@ -602,7 +592,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             glyphs[k] = SgaGlyphs.cells(word.charAt(k));
         pen = null;
         result = "";
-        flip = false;
+        if (i < 0)
+            return;
         Material m = menu.material();
         skin.cue(GuiSkin.Cue.SEAT, m == null ? null : m.kind().orElse(null), 1f);
     }
@@ -678,7 +669,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         return topPos + SCOPE_Y + 1 + 3 + i % 4 * 18;
     }
 
-    /** The guide cell's display column: mirrored when Flip is on. */
+    /** The guide cell's display column: reversed for a mirror. */
     private int col(int[] cell) {
         return flip ? SgaGlyphs.COLUMNS - 1 - cell[0] : cell[0];
     }
@@ -705,6 +696,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         super.containerTick();
         if (menu.infusing() != shownInfusing)
             rebuildList();
+        else if (!net.minecraft.world.item.ItemStack.isSameItemSameComponents(viewPart, menu.part()))
+            rebuildView();
         specks.tick(0.03f);
         boolean has = !menu.part().isEmpty();
         if (has && !hadPart) {
@@ -718,11 +711,11 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             specks.spawn(leftPos + SCOPE_X + 6 + r.nextFloat() * (SCOPE_W - 12), topPos + SCOPE_Y + SCOPE_H - 6,
                     (r.nextFloat() - 0.5f) * 0.3f, -0.35f - r.nextFloat() * 0.3f, ready ? GOLD_HI : VIOLET, 40, 1);
         }
-        Attunements.Effect picked = effect();
+        String why = why();
         begin.visible = !playing;
-        begin.active = !playing && why().equals("ready");
+        begin.active = !playing && why.equals("ready");
+        begin.setMessage(begin.active ? Component.translatable("gui.feedback.enchant.begin_for", price()) : Component.translatable("gui.feedback.enchant.need." + why));
         commit.visible = playing;
-        flipBox.visible = effect() != null && effect().hasMirror();
         if (!playing) {
             if (!has) {
                 result = "";
@@ -765,7 +758,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             if (!quiet)
                 for (int[] c : glyphs[done]) {
                     float cx = padX(col(c) + 0.5f), cy = padY(c[1] + 0.5f);
-                    specks.spawn(cx, cy, (slotX(done) + c[0] * 2 - cx) / 18f, (slotY(done) + c[1] * 2 - cy) / 18f, GOLD_HI, 18, 2);
+                    specks.spawn(cx, cy, (slotX(done) + col(c) * 2 - cx) / 18f, (slotY(done) + c[1] * 2 - cy) / 18f, GOLD_HI, 18, 2);
                 }
             GuiSkin.play(FSounds.ENCHANT_TONE.get(), 0.8f + 0.12f * done);
             GuiSkin.play((accuracy[done] >= 0.75f ? FSounds.ENCHANT_BAND : FSounds.ENCHANT_FLAW).get(), 1f);
@@ -797,17 +790,19 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         return mx >= leftPos + x && mx < leftPos + x + w && my >= topPos + y && my < topPos + y + h;
     }
 
-    /** The effect row under the pointer, or -1. */
+    /** The {@link #view} code of the row under the pointer, or -1. */
     private int rowAt(double mx, double my) {
-        int v = viewAt(mx, my);
-        return v >= 0 && v < view.size() && view.get(v) >= 0 ? view.get(v) >> 1 : -1;
-    }
-
-    /** The row of {@link #view} under the pointer, or -1. */
-    private int viewAt(double mx, double my) {
         if (!over(mx, my, LIST_X + 1, LIST_Y + 2, LIST_W - 6, ROW * ROWS))
             return -1;
-        return list.rowAt(my, topPos + LIST_Y + 2);
+        int v = list.rowAt(my, topPos + LIST_Y + 2);
+        return v >= 0 && v < view.size() ? view.get(v) : -1;
+    }
+
+    /** The element side whose picker bar is under the pointer (numbered as {@link #group}), or -1. */
+    private int barAt(double mx, double my) {
+        if (menu.infusing() || !over(mx, my, LIST_X, COL_Y, COL_STEP * AttunementElement.values().length, COL_H * 2 + 1))
+            return -1;
+        return (int) (mx - leftPos - LIST_X) / COL_STEP * 2 + (my >= topPos + COL_Y + COL_H ? 1 : 0);
     }
 
     @Override
@@ -822,23 +817,21 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (settled() && button == 0) {
-            int v = viewAt(mx, my);
-            if (v >= 0 && v < view.size() && view.get(v) < 0) {
-                int group = -1 - view.get(v);
-                if (!open.remove(group))
-                    open.add(group);
-                rebuildView();
-                return true;
-            }
-            int row = rowAt(mx, my);
-            if (row >= 0) {
+            int bar = barAt(mx, my), row = rowAt(mx, my);
+            if (bar >= 0 || row >= 0) {
                 if (playing)
                     skin.cue(GuiSkin.Cue.REJECT);
-                else
-                    pick(row);
+                else if (row >= 0)
+                    pick(row >> 1, (row & 1) == 1);
+                else if (bar != group) {
+                    group = bar;
+                    list.snapTo(0);
+                    rebuildView();
+                    skin.cue(GuiSkin.Cue.SEAT);
+                }
                 return true;
             }
-            if (playing && over(mx, my, SCOPE_X, SCOPE_Y, SCOPE_W, SCOPE_H) && !(flipBox.visible && flipBox.isMouseOver(mx, my))) {
+            if (playing && over(mx, my, SCOPE_X, SCOPE_Y, SCOPE_W, SCOPE_H)) {
                 dragging = true;
                 mouseX = mx;
                 mouseY = my;
@@ -873,35 +866,30 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         return super.mouseReleased(mx, my, button);
     }
 
-    /** Seven narrow columns in element order, each a + bar rising over a - bar falling: how much of the seated part's capacity is used. */
-    private void columns(GuiGraphics g, Attunements.Effect picked) {
+    /**
+     * The picker: seven columns in element order, each a + bar rising over a mirror bar falling, filled by how much of the seated
+     * part's capacity is used. A side with an effect to write here has a bright rim; the listed side has a pale one.
+     */
+    private void columns(GuiGraphics g, int mx, int my) {
         Material m = menu.material();
-        if (m == null || menu.infusing())
+        if (menu.infusing())
             return;
         var materials = ClientMaterials.on(minecraft.level);
-        int[] load = AttunementField.single(menu.held(), m, materials).load();
-        for (AttunementElement element : AttunementElement.values()) {
-            int x = leftPos + COL_X + element.ordinal() * COL_STEP, y = topPos + COL_Y;
-            if (picked != null && picked.element() == element)
-                g.renderOutline(x - 2, y - 2, COL_W + 4, COL_H * 2 + 5, 0xFF000000 | skin.accent());
-            for (boolean mirror : new boolean[] {false, true}) {
-                int used = load[AttunementField.side(element, mirror)];
-                int cap = AttunementField.capacity(m, element, mirror, materials);
-                int top = y + (mirror ? COL_H + 1 : 0);
-                g.fill(x, top, x + COL_W, top + COL_H, 0x30000000 | element.colour());
-                int fill = used <= 0 ? 0 : used >= cap ? COL_H : Math.max(1, Math.round(COL_H * used / (float) cap));
-                int colour = 0xFF000000 | (used > cap ? OVER : element.colour());
-                g.fill(x, mirror ? top : top + COL_H - fill, x + COL_W, mirror ? top + fill : top + COL_H, colour);
-            }
-        }
-    }
-
-    /** The element of the column under the pointer, or null. */
-    private AttunementElement columnAt(int mx, int my) {
+        int[] load = m == null ? null : AttunementField.single(menu.held(), m, materials).load();
+        int hovered = playing ? -1 : barAt(mx, my);
         for (AttunementElement element : AttunementElement.values())
-            if (over(mx, my, COL_X + element.ordinal() * COL_STEP - 1, COL_Y, COL_STEP, COL_H * 2 + 1))
-                return element;
-        return null;
+            for (boolean mirror : new boolean[] {false, true}) {
+                int side = element.ordinal() * 2 + (mirror ? 1 : 0), rgb = element.colour(mirror);
+                int x = leftPos + LIST_X + element.ordinal() * COL_STEP, top = topPos + COL_Y + (mirror ? COL_H + 1 : 0);
+                g.fill(x, top, x + COL_W, top + COL_H, (side == hovered ? 0x70 : knownIn[side] > 0 ? 0x48 : 0x20) << 24 | rgb);
+                if (load != null) {
+                    int used = load[AttunementField.side(element, mirror)], cap = AttunementField.capacity(m, element, mirror, materials);
+                    int fill = used <= 0 ? 0 : used >= cap ? COL_H : Math.max(1, Math.round(COL_H * used / (float) cap));
+                    g.fill(x, mirror ? top : top + COL_H - fill, x + COL_W, mirror ? top + fill : top + COL_H, 0xFF000000 | (used > cap ? OVER : rgb));
+                }
+                if (side == group || knownIn[side] > 0)
+                    g.renderOutline(x, top, COL_W, COL_H, 0xFF000000 | (side == group ? skin.ink() : rgb));
+            }
     }
 
     private static void pip(GuiGraphics g, int cx, int cy, int colour) {
@@ -924,10 +912,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         GuiSkin.panelHueAmount = hueAmount;
         skin.panel(g, leftPos, topPos, imageWidth, imageHeight);
         GuiSkin.panelHueAmount = 0f;
-        skin.slot(g, leftPos + EnchantMenu.PART_X, topPos + EnchantMenu.PART_Y);
         inventory(g, EnchantMenu.INV_X, EnchantMenu.INV_Y);
         if (menu.infusing()) {
-            skin.slot(g, leftPos + EnchantMenu.PART_X + 40, topPos + EnchantMenu.PART_Y);
             int iy = topPos + 206;
             g.drawString(font, Component.translatable("gui.feedback.enchant.infusion.needs", menu.infusionEterna()), leftPos + 244, iy, skin.ink(), false);
             g.drawString(font, Component.translatable("gui.feedback.enchant.infusion.has", menu.library().room().eterna()), leftPos + 244, iy + 10, skin.dim(), false);
@@ -962,6 +948,9 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         Material.Attuning p = attuning();
 
         showcase(g, t);
+        skin.slot(g, leftPos + EnchantMenu.PART_X, topPos + EnchantMenu.PART_Y);
+        if (menu.infusing())
+            skin.slot(g, leftPos + EnchantMenu.PART_X + 40, topPos + EnchantMenu.PART_Y);
         // The socket: a gold ring marches round a part that is seated, faster while it is being worked.
         if (!menu.part().isEmpty()) {
             int x0 = leftPos + EnchantMenu.PART_X - 3, y0 = topPos + EnchantMenu.PART_Y - 3;
@@ -971,7 +960,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
                 for (int k = 0; k < 84; k += 12)
                     GuiStyle.perimeter(g, x0, y0, x0 + 22, y0 + 22, (int) (t * (playing ? 1.6f : 0.5f)) + k, 6, skin.accent());
         }
-        columns(g, e);
+        columns(g, mx, my);
 
         // The effect list.
         int lx = leftPos + LIST_X, ly = topPos + LIST_Y;
@@ -982,30 +971,28 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         for (int r = 0; r < list.drawn(); r++) {
             int vi = list.first() + r;
             int ry = ly + 2 + r * ROW - list.offset(), rx = lx + 1, rw = LIST_W - 6;
-            if (view.get(vi) < 0) {
-                int group = -1 - view.get(vi);
-                var el = AttunementElement.values()[group >> 1];
-                boolean side = (group & 1) == 1;
-                skin.row(g, rx, ry, rw, ROW, false, !playing && over(mx, my, LIST_X + 1, ry - topPos, rw, ROW));
-                g.fill(rx, ry + 1, rx + 2, ry + ROW - 1, 0xFF000000 | el.colour(side));
-                g.drawString(font, (open.contains(group) ? "- " : "+ ") + Component.translatable("gui.feedback.enchant.group", el.label(side)).getString(),
-                        rx + 6, ry + 4, 0xFF000000 | el.colour(side), false);
+            if (view.get(vi) == UNKNOWN) {
+                g.drawString(font, Component.translatable("gui.feedback.enchant.unknown", unknownIn[group]), rx + 4 + SgaGlyphs.COLUMNS * 2 + 5, ry + 4, skin.dim(), false);
                 continue;
             }
             int idx = view.get(vi) >> 1;
+            boolean mirror = (view.get(vi) & 1) == 1;
             Attunements.Effect row = effects.get(idx);
-            boolean picked = idx == chosen;
+            boolean picked = idx == chosen && mirror == flip;
             skin.row(g, rx, ry, rw, ROW, picked, !playing && over(mx, my, LIST_X + 1, ry - topPos, rw, ROW));
-            int colour = picked ? skin.accent() : inert(row) || menu.full(row.id()) ? skin.dim() : skin.ink();
-            if (known(row))
-                for (int[] c : initials[idx])
-                    g.fill(rx + 4 + c[0] * 2, ry + 1 + c[1] * 2, rx + 6 + c[0] * 2, ry + 3 + c[1] * 2, 0xFF000000 | colour);
-            g.drawString(font, font.plainSubstrByWidth(shown(row).getString(), rw - 27), rx + 4 + SgaGlyphs.COLUMNS * 2 + 5, ry + 4, colour, false);
+            int colour = picked ? skin.accent() : noRoom(row, mirror) ? skin.dim() : skin.ink();
+            for (int[] c : initials[idx]) {
+                int gx = rx + 4 + (mirror ? SgaGlyphs.COLUMNS - 1 - c[0] : c[0]) * 2;
+                g.fill(gx, ry + 1 + c[1] * 2, gx + 2, ry + 3 + c[1] * 2, 0xFF000000 | colour);
+            }
+            g.drawString(font, font.plainSubstrByWidth(labelOf(row, mirror).getString(), rw - 27), rx + 4 + SgaGlyphs.COLUMNS * 2 + 5, ry + 4, colour, false);
             if (owned(row))
                 pip(g, rx + rw - 6, ry + ROW / 2, skin.accent());
         }
         list.end(g);
         list.bar(g, skin, lx + LIST_W - 4, ly + 2, ROW * ROWS);
+        if (view.isEmpty())
+            paragraph(g, Component.translatable("gui.feedback.enchant.side_empty"), lx + 6, ly + 8, LIST_W - 12, skin.dim());
 
         pad(g, t, e, p, mx, my);
 
@@ -1032,19 +1019,6 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             int bx = leftPos + BTN_X - 2, by = topPos + BTN_Y - 2;
             for (int k = 0; k < 348; k += 29)
                 GuiStyle.perimeter(g, bx, by, bx + BTN_W + 4, by + 18, (int) (t * 0.8f) + k, 10, skin.accent());
-        }
-
-        // Lamps: what stands between you and Begin.
-        int[] gates = gates();
-        for (int i = 0; i < LAMPS.length; i++) {
-            int x = leftPos + lampX(i), y = topPos + LAMP_Y;
-            int colour = gates[i] == 1 ? skin.accent() : gates[i] == 2 ? skin.warn() : 0x50FFFFFF & (skin.dim() | 0xFF000000);
-            g.fill(x + 1, y, x + 5, y + 6, colour);
-            g.fill(x, y + 1, x + 6, y + 5, colour);
-            if (gates[i] == 1)
-                g.fill(x - 2, y - 2, x + 8, y + 8, 0x18000000 | GOLD);
-            Component label = Component.translatable("gui.feedback.enchant.lamp." + LAMPS[i]);
-            g.drawString(font, label, x + 9, y - 1, gates[i] == 0 ? skin.dim() : skin.ink(), false);
         }
     }
 
@@ -1092,10 +1066,10 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         }
     }
 
-    /** A glyph's lit cells as {@code cell}-px squares from (x, y). */
+    /** A glyph's lit cells as {@code cell}-px squares from (x, y), reversed for a mirror. */
     private void glyph(GuiGraphics g, int[][] cells, int x, int y, int cell, int colour) {
         for (int[] c : cells)
-            g.fill(x + c[0] * cell, y + c[1] * cell, x + c[0] * cell + cell, y + c[1] * cell + cell, colour);
+            g.fill(x + col(c) * cell, y + c[1] * cell, x + col(c) * cell + cell, y + c[1] * cell + cell, colour);
     }
 
     /** The pad: the letter's stars, the pen's trail and head, written letters, ink, and the word or hint when idle. */
@@ -1152,17 +1126,19 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
                 int base = !session ? skin.ink() : accuracy[i] >= 0.75f ? GOLD : skin.dim();
                 int halo = (int) (0x14 + 0x30 * wave);
                 for (int[] c : glyphs[i])
-                    g.fill(wx + i * step + c[0] * cell - 1, wy + c[1] * cell - 1, wx + i * step + c[0] * cell + cell + 1, wy + c[1] * cell + cell + 1, halo << 24 | VIOLET);
+                    g.fill(wx + i * step + col(c) * cell - 1, wy + c[1] * cell - 1, wx + i * step + col(c) * cell + cell + 1, wy + c[1] * cell + cell + 1, halo << 24 | VIOLET);
                 glyph(g, glyphs[i], wx + i * step, wy, cell, 0xFF000000 | GuiSkin.lerp(base, GOLD_HI, wave));
             }
         }
         if (session && !result.isEmpty()) {
             g.drawString(font, Component.translatable(result, Math.abs(resultLevel)), ix + 4, iy + ih - 11, skin.accent(), false);
-        } else {
-            String why = why();
-            Component line = Component.translatable(why.equals("ready") ? "gui.feedback.enchant.begin_hint" : "gui.feedback.enchant.state." + why);
-            int y = word.isEmpty() ? iy + (ih - 10 * font.split(line, iw - 16).size()) / 2 : iy + 42;
-            paragraph(g, line, ix + 8, y, iw - 16, why.equals("ready") ? lerpHint(t) : skin.warn());
+        } else if (e != null && !blind()) {
+            // What this will do on this part, before anything is spent; as much as fits, the row's tooltip has it whole.
+            Component does = behaviour(e);
+            List<FormattedCharSequence> lines = does == null ? List.of()
+                    : font.split(Component.literal(org.apache.commons.lang3.StringUtils.capitalize(does.getString())), iw - 12);
+            for (int i = 0; i < Math.min(4, lines.size()); i++)
+                g.drawString(font, lines.get(i), ix + 6, iy + 41 + i * 10, skin.ink(), false);
         }
     }
 
@@ -1187,91 +1163,88 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         if (hoveredSlot != null)
             return;
         int row = rowAt(mouseX, mouseY);
-        if (row != before)
+        if (row >> 1 != before)
             entryIdx = 0;
         if (row >= 0) {
-            hoverRow = row;
-            hoverMirror = (view.get(viewAt(mouseX, mouseY)) & 1) == 1;
-            Attunements.Effect e = effects.get(row);
-            List<Component> lines = known(e) ? new ArrayList<>(effectLines(e)) : new ArrayList<>(List.of(
-                    shown(e).copy().withStyle(ChatFormatting.LIGHT_PURPLE),
-                    Component.translatable("gui.feedback.enchant.unknown_tip").withStyle(ChatFormatting.GRAY)));
+            hoverRow = row >> 1;
+            hoverMirror = (row & 1) == 1;
+            Attunements.Effect e = effects.get(hoverRow);
+            List<Component> lines = effectLines(e);
             if (owned(e))
                 lines.add(Component.translatable("gui.feedback.enchant.owned").withStyle(ChatFormatting.YELLOW));
-            if (inert(e))
-                lines.add(Component.translatable("gui.feedback.enchant.inert").withStyle(ChatFormatting.GRAY));
-            g.renderComponentTooltip(font, lines, mouseX, mouseY);
+            if (noRoom(e, hoverMirror))
+                lines.add(Component.translatable("gui.feedback.enchant.state.no_room").withStyle(ChatFormatting.RED));
+            wrapped(g, lines, mouseX, mouseY);
             return;
         }
-        for (int i = 0; i < LAMPS.length; i++)
-            if (over(mouseX, mouseY, lampX(i) - 2, LAMP_Y - 3, 9 + font.width(Component.translatable("gui.feedback.enchant.lamp." + LAMPS[i])) + 4, 12)) {
-                int state = gates()[i];
-                String key = "gui.feedback.enchant.gate." + LAMPS[i] + (state == 1 ? ".ok" : state == 2 ? ".no" : ".off");
-                MutableComponent tip = Component.translatable(key);
-                if (i == 3)
-                    tip = Component.translatable(key, Component.translatable("feedback.unit.xpu",
-                            Readout.figure(Quantity.EXPERIENCE, cost())));
-                g.renderTooltip(font, tip, mouseX, mouseY);
-                return;
+        int bar = barAt(mouseX, mouseY);
+        if (row == UNKNOWN)
+            wrapped(g, List.of(Component.translatable("gui.feedback.enchant.unknown_tip")), mouseX, mouseY);
+        else if (bar >= 0) {
+            AttunementElement element = AttunementElement.values()[bar >> 1];
+            boolean mirror = (bar & 1) == 1;
+            List<Component> lines = new ArrayList<>();
+            lines.add(element.label(mirror).copy().withColor(element.colour(mirror)));
+            if (menu.material() != null) {
+                var materials = ClientMaterials.on(minecraft.level);
+                lines.add(Component.translatable("gui.feedback.enchant.side_load",
+                        AttunementField.single(menu.held(), menu.material(), materials).load()[AttunementField.side(element, mirror)],
+                        AttunementField.capacity(menu.material(), element, mirror, materials)).withStyle(ChatFormatting.GRAY));
             }
-        AttunementElement column = menu.material() == null ? null : columnAt(mouseX, mouseY);
-        if (column != null) {
-            var materials = ClientMaterials.on(minecraft.level);
-            int[] load = AttunementField.single(menu.held(), menu.material(), materials).load();
-            List<Component> lines = new ArrayList<>(List.of(column.label()));
-            for (boolean mirror : new boolean[] {false, true})
-                lines.add(Component.translatable("gui.feedback.enchant.column." + (mirror ? "minus" : "plus"), load[AttunementField.side(column, mirror)],
-                        AttunementField.capacity(menu.material(), column, mirror, materials)).withStyle(ChatFormatting.GRAY));
-            g.renderComponentTooltip(font, lines, mouseX, mouseY);
-        } else if (over(mouseX, mouseY, SCOPE_X, SCOPE_Y, SCOPE_W, SCOPE_H))
-            g.renderTooltip(font, Component.translatable("gui.feedback.enchant.tip.gauge"), mouseX, mouseY);
-        else if (over(mouseX, mouseY, HEAT_X - 1, SCOPE_Y, HEAT_W + 2, SCOPE_H))
-            g.renderTooltip(font, Component.translatable("gui.feedback.enchant.tip.heat"), mouseX, mouseY);
+            lines.add(Component.translatable("gui.feedback.enchant.side_count", knownIn[bar], unknownIn[bar]).withStyle(ChatFormatting.GRAY));
+            wrapped(g, lines, mouseX, mouseY);
+        } else if (!playing && over(mouseX, mouseY, BTN_X, BTN_Y, BTN_W, 14)) {
+            String why = why();
+            List<Component> lines = new ArrayList<>();
+            lines.add(Component.translatable("gui.feedback.enchant.state." + why));
+            if (why.equals("ready") && !paid())
+                lines.add(Component.translatable("gui.feedback.enchant.unpaid_tip").withStyle(ChatFormatting.RED));
+            int off = Math.round((1f - menu.library().costFactor()) * 100f);
+            if (off > 0)
+                lines.add(Component.translatable("gui.feedback.enchant.room", off).withStyle(ChatFormatting.GRAY));
+            wrapped(g, lines, mouseX, mouseY);
+        } else if (effect() == null && over(mouseX, mouseY, SCOPE_X, SCOPE_Y, SCOPE_W, SCOPE_H)) // never over a word: it would hide what is read or written
+            wrapped(g, List.of(Component.translatable("gui.feedback.enchant.tip.gauge")), mouseX, mouseY);
+        else if (over(mouseX, mouseY, HEAT_X - 1, SCOPE_Y, HEAT_W + 2, SCOPE_H)) {
+            Material.Attuning p = attuning();
+            wrapped(g, List.of(p == null ? Component.translatable("gui.feedback.enchant.tip.heat")
+                    : Component.translatable("gui.feedback.enchant.heat." + (EnchantGame.held(p, playing ? startTemperature : heat()) ? "cold" : "hot"))), mouseX, mouseY);
+        }
     }
 
-    /** The room in a line: its fitting (what it takes off the price) and the highest level the chosen effect's rite allows. */
-    private Component room(Attunements.Effect e) {
-        var lib = menu.library();
-        int off = Math.round((1f - lib.costFactor()) * 100f);
-        if (e == null || !known(e))
-            return Component.translatable("gui.feedback.enchant.room", off);
-        int top = lib.top(e);
-        // The best result: the rite's level, or what the seated part will take on each side if that is lower.
-        boolean seated = menu.material() != null;
-        int plus = seated ? menu.fit(e, top) : top;
-        if (!e.hasMirror())
-            return Component.translatable("gui.feedback.enchant.room.rite", off, plus).append(grain(e, false, seated));
-        return Component.translatable("gui.feedback.enchant.room.rite.mirror", off, plus, seated ? -menu.fit(e, -top) : top)
-                .append(grain(e, true, seated));
+    /** A tooltip wrapped to a readable width. */
+    private void wrapped(GuiGraphics g, List<Component> lines, int mouseX, int mouseY) {
+        g.renderTooltip(font, lines.stream().flatMap(l -> font.split(l, 220).stream()).toList(), mouseX, mouseY);
     }
 
-    /** The seated part's grain for each side of the chosen effect, in words: with it, against it, or neither. */
-    private Component grain(Attunements.Effect e, boolean mirror, boolean seated) {
-        if (!seated)
-            return Component.empty();
-        Component plus = grainWord(menu.grain(e, false));
-        return mirror ? Component.translatable("gui.feedback.enchant.grain.mirror", plus, grainWord(menu.grain(e, true)))
-                : Component.translatable("gui.feedback.enchant.grain", plus);
-    }
-
-    private static Component grainWord(float grain) {
-        return Component.translatable("gui.feedback.enchant.grain." + (grain >= ModularTuning.ATTUNE_GRAIN_WITH ? "with"
-                : grain <= -ModularTuning.ATTUNE_GRAIN_WITH ? "against" : "none"));
+    /** The best level the picked side can reach here (the rite's, or what the seated part takes if lower), and the part's grain for it when it has one. */
+    private Component best(Attunements.Effect e) {
+        int top = menu.library().top(e);
+        MutableComponent line = Component.translatable("gui.feedback.enchant.best", Math.abs(menu.fit(e, flip ? -top : top)));
+        float grain = menu.grain(e, flip);
+        if (Math.abs(grain) >= ModularTuning.ATTUNE_GRAIN_WITH)
+            line.append(Component.translatable("gui.feedback.enchant.grain." + (grain > 0 ? "with" : "against")));
+        return line;
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         super.renderLabels(g, mouseX, mouseY);
-        // Beside the socket: the part, or the invitation.
-        if (menu.part().isEmpty())
-            g.drawString(font, Component.translatable(menu.infusing() ? "gui.feedback.enchant.seat_item" : "gui.feedback.enchant.seat"), PIP_X, 32, skin.dim(), false);
-        else
+        if (!menu.part().isEmpty())
             g.drawString(font, font.plainSubstrByWidth(menu.part().getHoverName().getString(), SHOW_X + SHOW_W - 200 - 4), PART_NAME_X, 13, skin.ink(), false);
+        if (!menu.infusing()) {
+            AttunementElement side = AttunementElement.values()[group >> 1];
+            g.drawString(font, side.label((group & 1) == 1), LIST_X + 1, SIDE_Y, 0xFF000000 | side.colour((group & 1) == 1), false);
+        }
         Attunements.Effect e = effect();
-        g.drawString(font, e == null ? Component.translatable("gui.feedback.enchant.no_effect").getString() : font.plainSubstrByWidth(shown(e).getString(), SCOPE_W - 4),
-                SCOPE_X + 2, SCOPE_Y - 11, e == null ? skin.dim() : skin.accent(), false);
-        // Wrapped to the page's right edge: the line is longer than the room beside the socket and spilled out under JEI.
-        g.drawWordWrap(font, room(e), PIP_X, ROOM_Y, SHOW_X + SHOW_W - PIP_X - 2, skin.dim());
+        if (e != null)
+            g.drawString(font, font.plainSubstrByWidth(labelOf(e, flip).getString(), SCOPE_W - 4), SCOPE_X + 2, SCOPE_Y - 11, skin.accent(), false);
+        // One line under the pad: too little experience, else what the best word would give.
+        boolean ready = why().equals("ready");
+        if (!playing && ready && !paid())
+            g.drawString(font, Component.translatable("gui.feedback.enchant.unpaid"), SCOPE_X + 2, BEST_Y, skin.warn(), false);
+        else if (ready && !menu.infusing())
+            g.drawString(font, best(e), SCOPE_X + 2, BEST_Y, skin.dim(), false);
         g.drawString(font, Component.translatable("gui.feedback.enchant.heat"), HEAT_X + HEAT_W / 2 - font.width(Component.translatable("gui.feedback.enchant.heat")) / 2,
                 SCOPE_Y - 11, skin.dim(), false);
     }

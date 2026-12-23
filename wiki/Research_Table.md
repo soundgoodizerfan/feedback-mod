@@ -28,13 +28,13 @@ Ward's entry takes two kinds of offering. One that meets its toughness bar write
 
 | Material holds 40 or more of | Rite | Wards it can write |
 |---|---|---|
-| Ember or Stasis | Frost Ward | Frost Ward, or Fire Ward with Flip |
-| Oleum | Water Ward | Water Ward, with Flip |
-| Plastos | Nature Ward | Nature Ward, with Flip |
-| Desmos | Wind Ward | Wind Ward, with Flip |
-| Obex | Lightning Ward | Lightning Ward, with Flip |
-| Anima or Eidolon | Soul Ward | Soul Ward, or Life Ward with Flip |
-| Moros or Thelema | Arcane Ward | Arcane Ward, or Decay Ward with Flip |
+| Ember or Stasis | Frost Ward | Frost Ward, or Fire Ward from the mirror side |
+| Oleum | Water Ward | Water Ward, from the mirror side |
+| Plastos | Nature Ward | Nature Ward, from the mirror side |
+| Desmos | Wind Ward | Wind Ward, from the mirror side |
+| Obex | Lightning Ward | Lightning Ward, from the mirror side |
+| Anima or Eidolon | Soul Ward | Soul Ward, or Life Ward from the mirror side |
+| Moros or Thelema | Arcane Ward | Arcane Ward, or Decay Ward from the mirror side |
 
 ### Blobs
 

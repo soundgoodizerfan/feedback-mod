@@ -182,22 +182,22 @@ A modular armor piece whose **plate** material is [null](Materials.md#null-mater
 
 An elemental ward is an [attunement](Enchanting_Table.md#elements-and-capacity) written on an armor **plate** or a shield **face**. It loads one element side and wards the damage of the opposite side, vanilla and modded alike. Each level takes **5%** off that damage, counted over all worn armor and a shield while it is raised, at most **60%**. It adds to the protection of null plates.
 
-Its rite is [researched](Research_Table.md#elemental-wards) with a material as the offering. A ward written **Flip** is written with that box ticked on the [Enchanting Table](Enchanting_Table.md#the-screen).
+Its rite is [researched](Research_Table.md#elemental-wards) with a material as the offering. A ward on a mirror side is picked from that side's bar on the [Enchanting Table](Enchanting_Table.md#the-screen).
 
-| Ward | Written | Loads | Damage warded (row above) |
+| Ward | Picked from | Loads | Damage warded (row above) |
 |---|---|---|---|
-| Frost Ward | normal | Ember | Stasis |
-| Fire Ward | Flip | Stasis | Ember |
-| Water Ward | Flip | Oleum | Brine |
-| Nature Ward | Flip | Plastos | Loam |
-| Wind Ward | Flip | Desmos | Zephyr |
-| Lightning Ward | Flip | Obex | Fulgur |
-| Soul Ward | normal | Anima | Eidolon |
-| Life Ward | Flip | Eidolon | Anima |
-| Arcane Ward | normal | Moros | Thelema |
-| Decay Ward | Flip | Thelema | Moros |
+| Frost Ward | written side | Ember | Stasis |
+| Fire Ward | mirror side | Stasis | Ember |
+| Water Ward | mirror side | Oleum | Brine |
+| Nature Ward | mirror side | Plastos | Loam |
+| Wind Ward | mirror side | Desmos | Zephyr |
+| Lightning Ward | mirror side | Obex | Fulgur |
+| Soul Ward | written side | Anima | Eidolon |
+| Life Ward | mirror side | Eidolon | Anima |
+| Arcane Ward | written side | Moros | Thelema |
+| Decay Ward | mirror side | Thelema | Moros |
 
-Water, Nature, Wind and Lightning Ward have only the Flip side: written normally, they take nothing.
+Water, Nature, Wind and Lightning Ward exist only on the mirror side: written on the written side, they take nothing.
 
 A ward can also be written on the casing of a placed machine (its housing, case, plates, frame, shell, vessel, tank or chassis). A warded machine standing on the straight line between the source of a blow and its victim takes **5%** per ward level off that damage, for each such machine, within the same **60%** limit as worn armor. The blow needs a source with a position, such as a spell, a blast or a creature. The machine's wear is unchanged.
 

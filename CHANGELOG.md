@@ -2,6 +2,11 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-23
+
+- The Enchanting Table's screen is simpler. Click an element's bar to list its effects; only those that do something on the seated part show, and effects with no rite are one counted row. Picking from a mirror bar turns the word round by itself, so the Flip box is gone. The pad says what the effect does on this part, and the button names what is missing or the price.
+- Fixed: the table's empty part slot can be seen.
+
 ## 2026-12-22
 
 - The skill trees are rebuilt. Six trees replace the old seven, in two halves: Tank, Dodge and Parry keep you alive; Heavy, Pressure and Finisher kill the other one. In each half one tree can be learned all the way, a second gives its first three skills, and the third stays closed. A respec undoes everything. **Skills and points from the old trees are gone** (see Skills).
