@@ -18,6 +18,7 @@ import io.github.soundgoodizerfan.feedback.registry.FMenus;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Rites;
+import io.github.soundgoodizerfan.feedback.modular.attunement.Twist;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
@@ -304,15 +305,20 @@ public class EnchantMenu extends AbstractContainerMenu {
     public boolean full(ResourceLocation effect) {
         Material m = material();
         Attunements.Effect e = Attunements.known().get(effect);
-        return m != null && e != null && !AttunementField.room(held(), e, m, ClientMaterials.on(player.level()));
+        return m != null && e != null && !AttunementField.room(Twist.NONE.on(held(), e.key()), e, m, ClientMaterials.on(player.level()));
     }
 
-    /** The level of {@code e} the part takes of {@code signed}: lowered until it fits, 0 when level 1 does not. */
-    public int fit(Attunements.Effect e, int signed) {
+    /** Whether a twist means anything on one side of {@code e} on the seated part: some role it could fill has someone holding or wearing it. */
+    public boolean twists(Attunements.Effect e, boolean mirror) {
+        return roles().entrySet().stream().map(r -> e.on(r.getKey(), r.getValue(), mirror)).anyMatch(b -> b != null && b.twist());
+    }
+
+    /** The level of {@code e} the part takes of {@code signed} with {@code twist} on it: lowered until it fits, 0 when level 1 does not. */
+    public int fit(Attunements.Effect e, int signed, Twist twist) {
         if (e.id().equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID))
             return signed;
         Material m = material();
-        return m == null ? 0 : AttunementField.fit(held(), e, signed, m, ClientMaterials.on(player.level()), room().writeHeadroom());
+        return m == null ? 0 : AttunementField.fit(twist.on(held(), e.key()), e, signed, m, ClientMaterials.on(player.level()), room().writeHeadroom());
     }
 
     /** The seated part's grain for one side of {@code e}: its material's lean toward that side, 0 with nothing seated. */
@@ -465,7 +471,7 @@ public class EnchantMenu extends AbstractContainerMenu {
     }
 
     /** The pen the player held, tick by tick: replay it, judge it, and mark the part. Never trusts a client result. */
-    public void finish(ServerPlayer server, ResourceLocation effect, float start, List<Integer> samples) {
+    public void finish(ServerPlayer server, ResourceLocation effect, Twist picked, float start, List<Integer> samples) {
         if (effect.equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID)) {
             finishInfusion(server, samples);
             return;
@@ -509,8 +515,9 @@ public class EnchantMenu extends AbstractContainerMenu {
             else
                 server.giveExperiencePoints(-cost);
         }
+        Twist twist = twists(e, result.negative()) ? picked : Twist.NONE;
         // The judged level is lowered to what the part will take on that side.
-        int level = verdict.none() ? 0 : fit(e, verdict.level());
+        int level = verdict.none() ? 0 : fit(e, verdict.level(), twist);
         if (level == 0) {
             say(server, "nothing");
             return;
@@ -519,7 +526,8 @@ public class EnchantMenu extends AbstractContainerMenu {
         GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made == null) // raw stock: the stamp carries the attunement, the item still says what it is
             made = GearBuild.Fill.stock(located().id(), located().form(), 1);
-        stack.set(FModular.FILL.get(), made.withFlaw(Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + verdict.flaw())).withAttuned(e.key(), level));
+        stack.set(FModular.FILL.get(), made.withFlaw(Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + verdict.flaw()))
+                .withAttuned(twist.on(made.attuned(), e.key())).withAttuned(e.key(), level));
         broadcastChanges();
         say(server, verdict.flaw() > 0 ? "flawed" : "clean");
     }

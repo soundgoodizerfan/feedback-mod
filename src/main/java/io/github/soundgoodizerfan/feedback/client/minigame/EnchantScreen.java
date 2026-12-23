@@ -13,6 +13,7 @@ import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
+import io.github.soundgoodizerfan.feedback.modular.attunement.Twist;
 import io.github.soundgoodizerfan.feedback.modular.enchant.EnchantGame;
 import io.github.soundgoodizerfan.feedback.modular.enchant.EnchantMenu;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -74,6 +75,10 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     private static final int BTN_X = 140, BTN_Y = 180, BTN_W = 154;
     private static final int GOLD = 0xF2CC5A, GOLD_HI = 0xF6DD8A, VIOLET = 0x9A6AE0, ROSE = 0xFF6A8A, AMBER = 0xFFB060;
     private static final int PART_NAME_X = 200;
+    /** The twist sockets at the right end of the picked word's line, one per twist, each showing the first letter of its name. */
+    private static final List<Twist> TWISTS = List.of(Twist.MOMENTUM, Twist.STANCE);
+    private static final int TWIST_W = 11, TWIST_Y = 61, TWIST_X = SCOPE_X + SCOPE_W - TWISTS.size() * (TWIST_W + 2) - 4;
+    private static final List<int[][]> TWIST_GLYPHS = TWISTS.stream().map(t -> SgaGlyphs.cells(t.name().charAt(0))).toList();
     /** The picker: top, one bar's width and height, the step between columns; the picked side's name under it. */
     private static final int COL_Y = 24, COL_W = 15, COL_STEP = 17, COL_H = 14, SIDE_Y = 60, OVER = 0xE03030;
 
@@ -101,6 +106,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     /** One packed pen sample per tick ({@link Sigil#pack}). */
     private final List<Integer> samples = new ArrayList<>();
     private boolean dragging, flip;
+    /** The twist the word will be written with. */
+    private Twist twist = Twist.NONE;
     private double mouseX, mouseY;
     private Sigil.Pen pen;
     /** The effect's word and its glyph cells, cached so drawing allocates nothing. */
@@ -158,6 +165,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         for (int k = 0; k < word.length(); k++)
             glyphs[k] = SgaGlyphs.cells(word.charAt(k));
         flip = false;
+        twist = Twist.NONE;
         pen = null;
         playing = false;
         dragging = false;
@@ -196,6 +204,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         // A part the picked effect does nothing on puts the pick down.
         if (!playing && effect() != null && !acts(effect(), flip))
             pick(-1, false);
+        if (!playing && twist != Twist.NONE && !twists())
+            twist = Twist.NONE;
     }
 
     /** Whether the hovered row is an effect's mirror, which flips what the tooltip shows by default. */
@@ -251,9 +261,21 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         return menu.library().top(e) > 0;
     }
 
+    /** Whether the picked word takes a twist on the seated part. */
+    private boolean twists() {
+        return effect() != null && !menu.infusing() && menu.twists(effect(), flip);
+    }
+
+    /** The twist whose socket is under the pointer, or null; only a picked word has sockets. */
+    private Twist twistAt(double mx, double my) {
+        if (effect() == null || menu.infusing() || !over(mx, my, TWIST_X, TWIST_Y, TWISTS.size() * (TWIST_W + 2) - 2, TWIST_W))
+            return null;
+        return TWISTS.get((int) (mx - leftPos - TWIST_X) / (TWIST_W + 2));
+    }
+
     /** Whether the part has no room for level 1 of this side of the effect. */
     private boolean noRoom(Attunements.Effect e, boolean mirror) {
-        return menu.material() != null && (menu.full(e.id()) || menu.fit(e, mirror ? -1 : 1) == 0);
+        return menu.material() != null && (menu.full(e.id()) || menu.fit(e, mirror ? -1 : 1, Twist.NONE) == 0);
     }
 
     /** The chosen effect has no rite here: no guide on the pad, no description. */
@@ -448,7 +470,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     private static void roleLines(List<Entry> out, boolean mirror, java.util.Map<String, Attunements.Behaviour> roles, java.util.Map<String, String> part) {
         record Group(Attunements.Behaviour b, String key) {}
         java.util.Map<Group, java.util.List<String>> byBehaviour = new java.util.LinkedHashMap<>();
-        new TreeMap<>(roles).forEach((role, b) -> byBehaviour.computeIfAbsent(new Group(b, descKey(b.kind(), role)), k -> new ArrayList<>()).add(role));
+        new TreeMap<>(roles).forEach((role, b) -> byBehaviour.computeIfAbsent(new Group(new Attunements.Behaviour(b.kind(), b.flaw(), false), descKey(b.kind(), role)), k -> new ArrayList<>()).add(role));
         byBehaviour.forEach((g, names) -> {
             // A part in the slot: only the roles it fills, named as they are ("On a head:"), nothing for the rest.
             java.util.List<String> mine = part.entrySet().stream()
@@ -567,6 +589,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             return "no_rite";
         if (noRoom(e, flip))
             return "no_room";
+        if (twist != Twist.NONE && menu.fit(e, flip ? -1 : 1, twist) == 0)
+            return "no_twist_room";
         return "ready";
     }
 
@@ -585,6 +609,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             return;
         chosen = i;
         flip = mirror;
+        twist = Twist.NONE;
         Attunements.Effect e = effect();
         word = e == null ? "" : Sigil.word(e);
         glyphs = new int[word.length()][][];
@@ -629,7 +654,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             accuracy[i] = Math.max(pen.letterAccuracy(i, false), pen.letterAccuracy(i, true));
         EnchantGame.Verdict v = EnchantGame.judge(e, Math.max(1, menu.library().top(e)),
                 menu.library().bandFactor() * EnchantGame.bandScale(menu.grain(e, r.negative())), r.accuracy(), r.negative(), r.reached());
-        resultLevel = v.none() ? 0 : menu.fit(e, v.level());
+        resultLevel = v.none() ? 0 : menu.fit(e, v.level(), twist);
         if (resultLevel == 0)
             v = new EnchantGame.Verdict(0, 0);
         result = v.none() ? "screen.feedback.enchant.result.none" : v.flaw() > 0 ? "screen.feedback.enchant.result.flawed"
@@ -649,7 +674,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             impact(v.flaw() > 0 ? 1.2f : 2f + Math.min(3, Math.abs(v.level())) * 0.6f);
             GuiSkin.play(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, 0.9f + 0.12f * Math.min(4, Math.abs(v.level())));
         }
-        PacketDistributor.sendToServer(new EnchantFinishPayload(menu.containerId, e.id(), startTemperature, List.copyOf(samples)));
+        PacketDistributor.sendToServer(new EnchantFinishPayload(menu.containerId, e.id(), twist.ordinal(), startTemperature, List.copyOf(samples)));
     }
 
     /** Panel-absolute px of a pad position in cell units. */
@@ -817,6 +842,16 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (settled() && button == 0) {
+            Twist socket = twistAt(mx, my);
+            if (socket != null) {
+                if (playing || !twists())
+                    skin.cue(GuiSkin.Cue.REJECT);
+                else {
+                    twist = twist == socket ? Twist.NONE : socket;
+                    skin.cue(GuiSkin.Cue.SEAT);
+                }
+                return true;
+            }
             int bar = barAt(mx, my), row = rowAt(mx, my);
             if (bar >= 0 || row >= 0) {
                 if (playing)
@@ -892,6 +927,23 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             }
     }
 
+    /** The twist sockets: the picked one filled and bright, all of them dim where the word takes no twist on this part. */
+    private void sockets(GuiGraphics g, int mx, int my) {
+        if (effect() == null || menu.infusing())
+            return;
+        boolean open = twists();
+        Twist hovered = playing ? null : twistAt(mx, my);
+        for (int i = 0; i < TWISTS.size(); i++) {
+            Twist t = TWISTS.get(i);
+            int x = leftPos + TWIST_X + i * (TWIST_W + 2), y = topPos + TWIST_Y;
+            int colour = 0xFF000000 | (!open ? skin.dim() : t == twist ? GOLD_HI : skin.ink());
+            g.fill(x, y, x + TWIST_W, y + TWIST_W, t == twist ? 0x70000000 | GOLD : open && t == hovered ? 0x50000000 | VIOLET : 0x40000000);
+            g.renderOutline(x, y, TWIST_W, TWIST_W, colour);
+            for (int[] c : TWIST_GLYPHS.get(i))
+                g.fill(x + 3 + c[0], y + 2 + c[1], x + 4 + c[0], y + 3 + c[1], colour);
+        }
+    }
+
     private static void pip(GuiGraphics g, int cx, int cy, int colour) {
         g.fill(cx, cy - 2, cx + 1, cy + 3, colour);
         g.fill(cx - 2, cy, cx + 3, cy + 1, colour);
@@ -961,6 +1013,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
                     GuiStyle.perimeter(g, x0, y0, x0 + 22, y0 + 22, (int) (t * (playing ? 1.6f : 0.5f)) + k, 6, skin.accent());
         }
         columns(g, mx, my);
+        sockets(g, mx, my);
 
         // The effect list.
         int lx = leftPos + LIST_X, ly = topPos + LIST_Y;
@@ -1136,7 +1189,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             // What this will do on this part, before anything is spent; as much as fits, the row's tooltip has it whole.
             Component does = behaviour(e);
             List<FormattedCharSequence> lines = does == null ? List.of()
-                    : font.split(Component.literal(org.apache.commons.lang3.StringUtils.capitalize(does.getString())), iw - 12);
+                    : font.split(twist == Twist.NONE ? Component.literal(org.apache.commons.lang3.StringUtils.capitalize(does.getString()))
+                            : Component.translatable("gui.feedback.enchant.twist." + twist.id() + ".says", does), iw - 12);
             for (int i = 0; i < Math.min(4, lines.size()); i++)
                 g.drawString(font, lines.get(i), ix + 6, iy + 41 + i * 10, skin.ink(), false);
         }
@@ -1162,6 +1216,17 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         hoverRow = -1;
         if (hoveredSlot != null)
             return;
+        Twist socket = playing ? null : twistAt(mouseX, mouseY);
+        if (socket != null) {
+            List<Component> lines = new ArrayList<>();
+            lines.add(Component.translatable("gui.feedback.enchant.twist." + socket.id()).withStyle(ChatFormatting.LIGHT_PURPLE));
+            lines.add(Component.translatable("gui.feedback.enchant.twist." + socket.id() + ".tip"));
+            lines.add(twists() ? Component.translatable("gui.feedback.enchant.twist.load").withStyle(ChatFormatting.GRAY)
+                    : Component.translatable(menu.part().isEmpty() ? "gui.feedback.enchant.state.put" : effect().element() == AttunementElement.EMBER && acts(effect(), flip)
+                            ? "gui.feedback.enchant.twist.unheld" : "gui.feedback.enchant.twist.no_word").withStyle(ChatFormatting.RED));
+            wrapped(g, lines, mouseX, mouseY);
+            return;
+        }
         int row = rowAt(mouseX, mouseY);
         if (row >> 1 != before)
             entryIdx = 0;
@@ -1220,7 +1285,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     /** The best level the picked side can reach here (the rite's, or what the seated part takes if lower), and the part's grain for it when it has one. */
     private Component best(Attunements.Effect e) {
         int top = menu.library().top(e);
-        MutableComponent line = Component.translatable("gui.feedback.enchant.best", Math.abs(menu.fit(e, flip ? -top : top)));
+        MutableComponent line = Component.translatable("gui.feedback.enchant.best", Math.abs(menu.fit(e, flip ? -top : top, twist)));
         float grain = menu.grain(e, flip);
         if (Math.abs(grain) >= ModularTuning.ATTUNE_GRAIN_WITH)
             line.append(Component.translatable("gui.feedback.enchant.grain." + (grain > 0 ? "with" : "against")));
@@ -1238,7 +1303,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         }
         Attunements.Effect e = effect();
         if (e != null)
-            g.drawString(font, font.plainSubstrByWidth(labelOf(e, flip).getString(), SCOPE_W - 4), SCOPE_X + 2, SCOPE_Y - 11, skin.accent(), false);
+            g.drawString(font, font.plainSubstrByWidth(labelOf(e, flip).getString(), TWIST_X - SCOPE_X - 6), SCOPE_X + 2, SCOPE_Y - 11, skin.accent(), false);
         // One line under the pad: too little experience, else what the best word would give.
         boolean ready = why().equals("ready");
         if (!playing && ready && !paid())

@@ -52,12 +52,14 @@ public final class AttunementField {
      *                 cancel, moved one by the part's grain.
      * @param grain    per effect, +1 where the part is with the grain (the level is a step higher), -1 where it is against it (a step lower, never
      *                 under 1), 0 where it is neither.
+     * @param twist    the twist on each acting effect that has one: the part's own, else the one that leaked in with it.
      * @param load     load per element side ({@link #side}), after cancel.
      * @param overload flaws from load past capacity.
      */
-    public record Resolved(Map<Attunements.Effect, Integer> acting, Map<Attunements.Effect, Integer> grain, int[] load, int overload) {
+    public record Resolved(Map<Attunements.Effect, Integer> acting, Map<Attunements.Effect, Integer> grain, Map<Attunements.Effect, Twist> twist,
+            int[] load, int overload) {
 
-        static final Resolved NONE = new Resolved(Map.of(), Map.of(), new int[AttunementElement.values().length * 2], 0);
+        static final Resolved NONE = new Resolved(Map.of(), Map.of(), Map.of(), new int[AttunementElement.values().length * 2], 0);
 
         /** Flaws this adds to the part in a role of this name and class: overload, plus each behaviour's flaw times its acting level. */
         public int flaw(String role, String cls) {
@@ -114,7 +116,7 @@ public final class AttunementField {
 
     /** A thing that is one part (raw stock, a cutter head, a lone shaped part): no leaking. */
     public static Resolved single(Map<String, Float> attuned, Material material, Map<ResourceLocation, Material> materials) {
-        return attuned.isEmpty() || material == null ? Resolved.NONE : resolve(written(attuned), material, materials);
+        return attuned.isEmpty() || material == null ? Resolved.NONE : resolve(written(attuned), twists(attuned), Map.of(), material, materials);
     }
 
     private static Field compute(GearBuild design, Map<ResourceLocation, Material> materials) {
@@ -133,6 +135,7 @@ public final class AttunementField {
         // The socket name and the class (a word the part answers to) a part is read under; null where the part is not part-built.
         String[] roles = new String[n], classes = new String[n];
         List<Map<Attunements.Effect, Integer>> written = new ArrayList<>(n), incoming = new ArrayList<>(n);
+        List<Map<Attunements.Effect, Twist>> twists = new ArrayList<>(n), carried = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
             GearBuild.Fill p = parts.get(i);
             GearPart part = data.parts().get(p.part());
@@ -144,6 +147,8 @@ public final class AttunementField {
             }
             written.add(stuff[i] == null || roles[i] == null ? Map.of() : written(p.attuned()));
             incoming.add(new LinkedHashMap<>());
+            twists.add(written.get(i).isEmpty() ? Map.of() : twists(p.attuned()));
+            carried.add(new LinkedHashMap<>());
         }
         List<Leak> raw = new ArrayList<>();
         if (!type.behaviour().equals("dish")) {
@@ -155,12 +160,15 @@ public final class AttunementField {
                         continue;
                     for (Map.Entry<Attunements.Effect, Integer> e : written.get(from).entrySet()) {
                         AttunementElement element = e.getKey().element();
-                        double carried = Math.sqrt(carries(stuff[from], element) * carries(stuff[to], element));
+                        double share = Math.sqrt(carries(stuff[from], element) * carries(stuff[to], element));
                         int level = e.getValue();
-                        int leaked = Integer.signum(level) * (int) Math.floor(Math.abs(level) * ModularTuning.ATTUNE_LEAK_SHARE * carried + 0.5);
+                        int leaked = Integer.signum(level) * (int) Math.floor(Math.abs(level) * ModularTuning.ATTUNE_LEAK_SHARE * share + 0.5);
                         if (leaked == 0)
                             continue;
                         incoming.get(to).merge(e.getKey(), leaked, Integer::sum);
+                        // A twisted word leaks twisted, unless the part has the word written on itself.
+                        if (twists.get(from).containsKey(e.getKey()) && !written.get(to).containsKey(e.getKey()))
+                            carried.get(to).put(e.getKey(), twists.get(from).get(e.getKey()));
                         raw.add(new Leak(from, to, e.getKey(), leaked));
                     }
                 }
@@ -190,7 +198,7 @@ public final class AttunementField {
                     if (l.receiver() == i && l.effect().equals(effect))
                         counted.add(l);
             }
-            out.add(resolve(combined, stuff[i], materials));
+            out.add(resolve(combined, twists.get(i), carried.get(i), stuff[i], materials));
         }
         return new Field(List.copyOf(out), List.copyOf(counted));
     }
@@ -211,16 +219,31 @@ public final class AttunementField {
         return out;
     }
 
-    /** Load of each element side from {@code levels}, before cancel. */
-    private static int[] loads(Map<Attunements.Effect, Integer> levels) {
+    /** The twists written on a part, by the effect each is on. */
+    private static Map<Attunements.Effect, Twist> twists(Map<String, Float> attuned) {
+        Map<Attunements.Effect, Twist> out = new LinkedHashMap<>();
+        for (String key : attuned.keySet()) {
+            Attunements.Effect effect = Twist.is(key) ? Attunements.byKey(key.substring(0, key.length() - Twist.SUFFIX.length())) : null;
+            if (effect != null)
+                out.put(effect, Twist.of(attuned, effect.key()));
+        }
+        return out;
+    }
+
+    /** Load of each element side from {@code levels}, before cancel. A twist, written on the part or leaked in, loads as one more level of its word. */
+    private static int[] loads(Map<Attunements.Effect, Integer> levels, Map<Attunements.Effect, Twist> twists) {
         int[] load = new int[AttunementElement.values().length * 2];
-        levels.forEach((effect, level) -> load[side(effect.element(), level < 0)] += ModularTuning.ATTUNE_LOAD_PER_LEVEL * Math.abs(level));
+        levels.forEach((effect, level) -> load[side(effect.element(), level < 0)] +=
+                ModularTuning.ATTUNE_LOAD_PER_LEVEL * (Math.abs(level) + (twists.containsKey(effect) ? 1 : 0)));
         return load;
     }
 
-    /** Cancel and overload for one part holding {@code combined} levels. */
-    private static Resolved resolve(Map<Attunements.Effect, Integer> combined, Material material, Map<ResourceLocation, Material> materials) {
-        int[] load = loads(combined);
+    /** Cancel and overload for one part holding {@code combined} levels, with the {@code twists} written on it and those {@code carried} in by a leak. */
+    private static Resolved resolve(Map<Attunements.Effect, Integer> combined, Map<Attunements.Effect, Twist> twists, Map<Attunements.Effect, Twist> carried,
+            Material material, Map<ResourceLocation, Material> materials) {
+        Map<Attunements.Effect, Twist> bent = new LinkedHashMap<>(carried);
+        bent.putAll(twists);
+        int[] load = loads(combined, bent);
         boolean[] opposed = new boolean[AttunementElement.values().length];
         for (AttunementElement element : AttunementElement.values()) {
             int plus = side(element, false), minus = side(element, true);
@@ -249,7 +272,7 @@ public final class AttunementField {
                 if (over > 0)
                     overload += (over + ModularTuning.ATTUNE_OVER_PER_FLAW - 1) / ModularTuning.ATTUNE_OVER_PER_FLAW;
             }
-        return new Resolved(acting, moved, load, overload);
+        return new Resolved(acting, moved, bent, load, overload);
     }
 
     // --- writing ----------------------------------------------------------------------------------
@@ -257,7 +280,7 @@ public final class AttunementField {
     /**
      * The level of {@code effect} that fits a part already holding {@code attuned}, on the side {@code signed} names: {@code signed} lowered
      * until that side's load, with any older writing of the effect replaced, is within capacity plus {@code headroom}. 0 when level 1 does
-     * not fit, or the side is a mirror the effect lacks.
+     * not fit, or the side is a mirror the effect lacks. A twist {@code attuned} already has on the effect counts in the load.
      */
     public static int fit(Map<String, Float> attuned, Attunements.Effect effect, int signed, Material material,
                           Map<ResourceLocation, Material> materials, int headroom) {
@@ -266,9 +289,10 @@ public final class AttunementField {
             return 0;
         int limit = capacity(material, effect.element(), sign < 0, materials) + headroom(material, effect.element(), sign < 0, materials, headroom);
         Map<Attunements.Effect, Integer> held = written(attuned);
+        Map<Attunements.Effect, Twist> twists = twists(attuned);
         for (int level = Math.min(Math.abs(signed), ModularTuning.riteCeiling()); level > 0; level--) {
             held.put(effect, sign * level);
-            if (resolve(held, material, materials).load()[side(effect.element(), sign < 0)] <= limit)
+            if (resolve(held, twists, Map.of(), material, materials).load()[side(effect.element(), sign < 0)] <= limit)
                 return sign * level;
         }
         return 0;

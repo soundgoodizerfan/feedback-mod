@@ -71,6 +71,7 @@ public class DisenchantStoneBlock extends Block {
         if (holder != null) {
             Map<String, Float> kept = new HashMap<>(holder.attuned());
             kept.remove(key);
+            kept.remove(key + io.github.soundgoodizerfan.feedback.modular.attunement.Twist.SUFFIX);
             final GearBuild.Fill held = holder;
             stack.set(FModular.BUILD.get(), design.with(holderSocket, design.sockets().get(holderSocket).stream()
                     .map(p -> p == held ? held.withAttuned(kept) : p).toList()));
@@ -78,6 +79,7 @@ public class DisenchantStoneBlock extends Block {
         } else {
             Map<String, Float> kept = new HashMap<>(made.attuned());
             kept.remove(key);
+            kept.remove(key + io.github.soundgoodizerfan.feedback.modular.attunement.Twist.SUFFIX);
             ItemStack one = stack.copyWithCount(1);
             one.set(FModular.FILL.get(), made.withAttuned(kept));
             stack.shrink(1);

@@ -71,7 +71,7 @@ public final class ApothicVirtual {
                         if (m == null)
                             continue;
                         Attunements.Behaviour b = effect.on(socket.getKey(), cls, mirrored);
-                        if (b == null || b.kind().isEmpty())
+                        if (b == null || b.kind().isEmpty() || Attunements.onHolder(b))
                             continue;
                         int score = -10 * b.flaw() + ("working_face".equals(cls) ? 5 : 0);
                         if (score > bestScore) {

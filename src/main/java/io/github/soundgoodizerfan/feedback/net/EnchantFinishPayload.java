@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.net;
 import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.modular.attunement.Twist;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.enchant.EnchantMenu;
 
@@ -23,15 +24,16 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * fabricated result is only ever a fabricated pen path ({@link EnchantMenu#finish}). It does
  * send the heat it started from: Begin crosses the network and the part cooled meanwhile, so replaying from the server's
  * own figure judged the screen's result differently near a grade's edge. The menu takes it when it is within a few ticks'
- * cooling of its own.
+ * cooling of its own. {@code twist} is the picked {@link Twist} by number; the menu drops one that means nothing on the part.
  */
-public record EnchantFinishPayload(int container, ResourceLocation effect, float start, List<Integer> samples) implements CustomPacketPayload {
+public record EnchantFinishPayload(int container, ResourceLocation effect, int twist, float start, List<Integer> samples) implements CustomPacketPayload {
 
     public static final Type<EnchantFinishPayload> TYPE = new Type<>(Feedback.id("enchant_finish"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, EnchantFinishPayload> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, EnchantFinishPayload::container,
             ResourceLocation.STREAM_CODEC, EnchantFinishPayload::effect,
+            ByteBufCodecs.VAR_INT, EnchantFinishPayload::twist,
             ByteBufCodecs.FLOAT, EnchantFinishPayload::start,
             ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(ModularTuning.ENCHANT_MAX_TICKS)), EnchantFinishPayload::samples,
             EnchantFinishPayload::new);
@@ -45,7 +47,7 @@ public record EnchantFinishPayload(int container, ResourceLocation effect, float
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player && player.containerMenu instanceof EnchantMenu menu
                     && menu.containerId == payload.container())
-                menu.finish(player, payload.effect(), payload.start(), payload.samples());
+                menu.finish(player, payload.effect(), Twist.byIndex(payload.twist()), payload.start(), payload.samples());
         });
     }
 }

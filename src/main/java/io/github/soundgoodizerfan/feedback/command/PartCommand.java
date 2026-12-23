@@ -19,6 +19,7 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
+import io.github.soundgoodizerfan.feedback.modular.attunement.Twist;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
@@ -59,7 +60,8 @@ import net.minecraft.world.item.ItemStack;
  */
 final class PartCommand {
 
-    private static final String ATTUNE = "attune.";
+    private static final String ATTUNE = "attune.", TWIST = "twist.";
+    private static final List<String> TWISTS = List.of(Twist.MOMENTUM.id(), Twist.STANCE.id());
     private static final int MAX_COUNT = 64;
 
     private PartCommand() {
@@ -174,6 +176,11 @@ final class PartCommand {
                     if (level == 0 || !effect.writes(level < 0))
                         throw FCommands.error("part.no_side", key, value);
                     attuned.put(effect.key(), (float) level);
+                } else if (key.startsWith(TWIST)) {
+                    var effect = effect(key.substring(TWIST.length()));
+                    if (!TWISTS.contains(value))
+                        throw FCommands.error("part.unknown_key", value, String.join(", ", TWISTS));
+                    attuned.putAll(Twist.valueOf(value.toUpperCase(java.util.Locale.ROOT)).on(Map.of(), effect.key()));
                 } else if (axes.containsKey(key) && (isNumber(value) || !choices.contains(key)))
                     measured.put(key, number(key, value, axes.get(key).min(), axes.get(key).max()));
                 else if (choices.contains(key))
@@ -258,7 +265,7 @@ final class PartCommand {
     }
 
     private static List<String> keys(Option o, Map<String, GearAxis> axes) {
-        List<String> out = new ArrayList<>(List.of("variant", "form", "work", "flaw", "dye", "count", ATTUNE + "<effect>"));
+        List<String> out = new ArrayList<>(List.of("variant", "form", "work", "flaw", "dye", "count", ATTUNE + "<effect>", TWIST + "<effect>"));
         out.addAll(axes.keySet());
         o.choices().forEach(e -> out.add(e.getKey()));
         return out;
@@ -290,7 +297,10 @@ final class PartCommand {
                 offers.add("variant=");
             axes.keySet().forEach(a -> offers.add(a + "="));
             o.choices().forEach(e -> offers.add(e.getKey() + "="));
-            Attunements.get().effects().values().forEach(e -> offers.add(ATTUNE + e.id().getPath() + "="));
+            Attunements.get().effects().values().forEach(e -> {
+                offers.add(ATTUNE + e.id().getPath() + "=");
+                offers.add(TWIST + e.id().getPath() + "=");
+            });
             offers.removeIf(k -> before.stream().anyMatch(t -> t.startsWith(k)));
         } else {
             String key = token.substring(0, eq);
@@ -317,6 +327,8 @@ final class PartCommand {
                 if (key.startsWith(ATTUNE))
                     for (int level = 1; level <= ModularTuning.riteCeiling(); level++)
                         out.addAll(List.of(String.valueOf(level), String.valueOf(-level)));
+                if (key.startsWith(TWIST))
+                    out.addAll(TWISTS);
                 GearAxis axis = axes.get(key);
                 if (axis != null)
                     for (float v : new float[] {axis.min(), axis.clamp(axis.def()), axis.max()})

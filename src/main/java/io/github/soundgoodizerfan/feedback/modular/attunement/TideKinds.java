@@ -120,7 +120,16 @@ public final class TideKinds {
     public static int worn(net.minecraft.world.entity.LivingEntity wearer, String kind) {
         int n = 0;
         for (ItemStack piece : GearKinds.worn(wearer))
-            n += level(piece, kind);
+            n += level(piece, kind, wearer);
+        return n;
+    }
+
+    /** As {@link #level(ItemStack, String)}, counting twisted words at the level they act at for {@code holder} now. */
+    public static int level(ItemStack stack, String kind, net.minecraft.world.entity.LivingEntity holder) {
+        int n = 0;
+        for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack, holder))
+            if (a.kind().equals(kind))
+                n += a.level();
         return n;
     }
 

@@ -65,6 +65,9 @@ public final class MomentumKinds {
     private static final int WORN_RECHECK = 10, SPEED_PERIOD = 5;
     private static final ResourceLocation SPRINT_ID = ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "momentum_worn_sprint");
 
+    /** Twist: the straight run in blocks, and the ticks stood still, at which a twisted word is fully met, and what it then acts at. [OPEN] until played. */
+    private static final float TWIST_RUN = 16f, TWIST_STILL = 200f, TWIST_FULL = 2f;
+
     private static final class Track {
         int wornSprint;
         boolean seen;
@@ -112,6 +115,12 @@ public final class MomentumKinds {
             return 1f;
         int n = TideKinds.level(gun, "brace_gun");
         return n == 0 ? 1f : 1f - Math.min(BRACE_GUN_CAP, BRACE_GUN_PER_LEVEL * n);
+    }
+
+    /** What a twisted word is multiplied by for {@code holder} now: 0 with the condition missing, rising to {@link #TWIST_FULL}. Only a player's run is tracked. */
+    static float twist(LivingEntity holder, boolean stance) {
+        Track t = holder == null ? null : TRACKS.get(holder.getUUID());
+        return t == null ? 0f : TWIST_FULL * Math.min(1f, stance ? t.still / TWIST_STILL : t.run / TWIST_RUN);
     }
 
     private static Track track(LivingIncomingDamageEvent event) {

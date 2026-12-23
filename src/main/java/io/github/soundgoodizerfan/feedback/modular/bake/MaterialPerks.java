@@ -24,6 +24,7 @@ import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.GearKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.Twist;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.modular.combat.ThrownWeapon;
@@ -85,15 +86,43 @@ public final class MaterialPerks {
         return out;
     }
 
-    /** An attuned effect resolved for the role its part sits in: what it does there, its acting level, and the part's material. */
-    public record Attunement(String kind, int level, Material material) {}
+    /** An attuned effect resolved for the role its part sits in: what it does there, its acting level, the part's material, and the twist that says when it acts. */
+    public record Attunement(String kind, int level, Material material, Twist twist) {
+        public Attunement(String kind, int level, Material material) {
+            this(kind, level, material, Twist.NONE);
+        }
+    }
 
     /**
-     * The attunements acting on a tool's parts, written there or leaked in ({@link AttunementField}), each resolved through the
+     * The attunements acting on {@code stack}'s parts whatever its holder does: twisted words are left out, since only someone running or
+     * standing can meet a twist. A reader that knows who holds the thing asks {@link #attunements(ItemStack, LivingEntity)}.
+     */
+    public static java.util.List<Attunement> attunements(ItemStack stack) {
+        return untwisted(written(stack));
+    }
+
+    /** The attunements acting on {@code stack}'s parts for {@code holder} at this moment: a twisted word at the level its twist gives it now, or not at all. */
+    public static java.util.List<Attunement> attunements(ItemStack stack, LivingEntity holder) {
+        return resolved(written(stack), holder);
+    }
+
+    private static java.util.List<Attunement> untwisted(java.util.List<Attunement> all) {
+        return all.stream().allMatch(a -> a.twist() == Twist.NONE) ? all : all.stream().filter(a -> a.twist() == Twist.NONE).toList();
+    }
+
+    private static java.util.List<Attunement> resolved(java.util.List<Attunement> all, LivingEntity holder) {
+        if (all.stream().allMatch(a -> a.twist() == Twist.NONE))
+            return all;
+        return all.stream().map(a -> a.twist() == Twist.NONE ? a : new Attunement(a.kind(), a.twist().level(a.level(), holder), a.material()))
+                .filter(a -> a.level() > 0).toList();
+    }
+
+    /**
+     * The attunements on a tool's parts, twisted ones included, written there or leaked in ({@link AttunementField}), each resolved through the
      * effect's entry for <em>that part's role</em> (its mirror entry when the level is negative) -- never by what the
      * whole tool is called. A role the effect has no entry for does nothing. The level is the acting magnitude; the side is already in the kind.
      */
-    public static java.util.List<Attunement> attunements(ItemStack stack) {
+    private static java.util.List<Attunement> written(ItemStack stack) {
         // A saw or plasma head is a single stamped part with attunements of its own, in the role of a working face.
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem) {
             java.util.List<Attunement> out = new java.util.ArrayList<>();
@@ -108,18 +137,22 @@ public final class MaterialPerks {
         // A blueprint's design is a drawing: it has no made parts to attune.
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprintItem)
             return java.util.List.of();
-        java.util.List<Attunement> all = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicVirtual.addTo(stack, attunements(ModularStacks.build(stack)));
+        java.util.List<Attunement> all = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicVirtual.addTo(stack, written(ModularStacks.build(stack)));
         if (!(stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCurio))
             return all;
         GearBuild design = ModularStacks.build(stack);
         if (design == null || !CurioTuning.PASSIVE_JEWELS.contains(design.type().getPath()))
             return all;
         // Jewellery is no second armour set: a pendant, circlet or mask acts at half a level, rounded up so a single level still does something.
-        return all.stream().map(a -> new Attunement(a.kind(), (a.level() + 1) / 2, a.material())).toList();
+        return all.stream().map(a -> new Attunement(a.kind(), (a.level() + 1) / 2, a.material(), a.twist())).toList();
     }
 
-    /** The same for a bare design: a placed machine keeps the design it was built from, not the stack. */
+    /** The same for a bare design: a placed machine keeps the design it was built from, not the stack. Nobody holds it, so no twisted word acts. */
     public static java.util.List<Attunement> attunements(GearBuild design) {
+        return untwisted(written(design));
+    }
+
+    private static java.util.List<Attunement> written(GearBuild design) {
         if (design == null)
             return new java.util.ArrayList<>();
         // Pure in the design and the data, material and attunement tables: one immutable answer per design instance until any reloads
@@ -152,7 +185,7 @@ public final class MaterialPerks {
                     GearBuild held = ModularStacks.build(part.held());
                     GearType heldType = held == null ? null : data.types().get(held.type());
                     if (heldType != null && heldType.behaviour().equals("held_module"))
-                        out.addAll(attunements(held));
+                        out.addAll(written(held));
                     continue;
                 }
                 GearPart gp = data.parts().get(part.part());
@@ -167,12 +200,12 @@ public final class MaterialPerks {
         part.acting().forEach((effect, level) -> {
             Attunements.Behaviour b = effect.on(role, cls, level < 0);
             if (b != null && !b.kind().isEmpty())
-                out.add(new Attunement(b.kind(), Math.abs(level), m));
+                out.add(new Attunement(b.kind(), Math.abs(level), m, part.twist().getOrDefault(effect, Twist.NONE)));
         });
     }
 
-    /** The hottest flame among the parts of {@code stack} that give fire aspect, or null. */
-    private static Tu flame(ItemStack stack) {
+    /** The hottest flame among the parts of {@code stack} that give fire aspect, or null, as it burns {@code holder} now. */
+    private static Tu flame(ItemStack stack, Player holder) {
         // A blueprint (or any non-modular stack) carries a design as a drawing, not as parts: its ignitium is paper, not a flame.
         GearBuild design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular ? ModularStacks.build(stack) : null;
         Tu hottest = null;
@@ -187,7 +220,7 @@ public final class MaterialPerks {
                 if (t != null && (hottest == null || t.value() > hottest.value()))
                     hottest = t;
             }
-        for (Attunement attunement : attunements(stack)) {
+        for (Attunement attunement : attunements(stack, holder)) {
             Tu t = AttunementKinds.flame(attunement);
             if (t != null && (hottest == null || t.value() > hottest.value()))
                 hottest = t;
@@ -200,7 +233,7 @@ public final class MaterialPerks {
             return;
         // A thrown weapon carries its attunements too; its perks are applied by the projectile itself.
         if (event.getSource().getDirectEntity() instanceof ThrownWeapon thrown) {
-            for (Attunement attunement : attunements(thrown.getWeaponItem()))
+            for (Attunement attunement : attunements(thrown.getWeaponItem(), attacker))
                 AttunementKinds.strike(event, attunement);
             return;
         }
@@ -211,7 +244,7 @@ public final class MaterialPerks {
             punch(event, puncher);
             return;
         }
-        for (Attunement attunement : attunements(weapon))
+        for (Attunement attunement : attunements(weapon, attacker))
             AttunementKinds.strike(event, attunement);
         Map<Perk, Integer> perks = of(weapon);
         if (perks.isEmpty())
@@ -251,7 +284,7 @@ public final class MaterialPerks {
                 continue;
             java.util.List<Attunement> written = new java.util.ArrayList<>();
             add(written, field.part(i), socket, Attunements.classOf(gp), m);
-            for (Attunement a : written)
+            for (Attunement a : resolved(written, puncher))
                 AttunementKinds.strike(event, new Attunement(a.kind(), (int) Math.ceil(a.level() * share), a.material()));
             Map<Perk, Integer> perks = new EnumMap<>(Perk.class);
             m.get(MaterialFacets.PERKS).forEach((perk, level) -> perks.put(perk, (int) Math.ceil(level * share)));
@@ -269,7 +302,7 @@ public final class MaterialPerks {
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || event.getEntity().level().isClientSide)
             return;
         for (ItemStack worn : GearKinds.worn(event.getEntity())) {
-            for (Attunement attunement : attunements(worn))
+            for (Attunement attunement : attunements(worn, event.getEntity()))
                 AttunementKinds.struck(attacker, attunement);
             // A worn plate answers a blow with the perks that only need a target: it burns, chills, clings, poisons whoever struck.
             Map<Perk, Integer> answer = new EnumMap<>(Perk.class);
@@ -375,7 +408,7 @@ public final class MaterialPerks {
             return;
         float safe = Protection.handlesUpToTu(player);
         for (InteractionHand hand : InteractionHand.values()) {
-            Tu flame = flame(player.getItemInHand(hand));
+            Tu flame = flame(player.getItemInHand(hand), player);
             if (flame != null && flame.value() > safe && HotContact.burn(player, flame)
                     && player instanceof ServerPlayer sp)
                 sp.displayClientMessage(Component.translatable("hazard.feedback.hot_hand"), true);

@@ -3,54 +3,30 @@
   "stages": 2,
   "target": 0.5,
   "band": 0.1,
+  "contacts": {
+    "struck": {
+      "kind": "rile",
+      "twist": true
+    },
+    "holder": {
+      "kind": "rile_wielder",
+      "twist": true
+    },
+    "attacker": {
+      "kind": "worn_rile",
+      "twist": true
+    },
+    "wearer": {
+      "kind": "worn_rile",
+      "twist": true
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "rile"
-    },
-    "blade": {
-      "kind": "rile"
-    },
-    "tip": {
-      "kind": "rile"
-    },
-    "barrel": {
-      "kind": "rile"
-    },
-    "second_barrel": {
-      "kind": "rile"
-    },
     "wheel": {
       "kind": "rile"
     },
     "bit": {
       "kind": "rile"
-    },
-    "plate": {
-      "kind": "worn_rile"
-    },
-    "lining": {
-      "kind": "worn_rile"
-    },
-    "studs": {
-      "kind": "worn_rile"
-    },
-    "shell": {
-      "kind": "worn_rile"
-    },
-    "hard_liner": {
-      "kind": "worn_rile"
-    },
-    "strap": {
-      "kind": "worn_rile"
-    },
-    "pack_frame": {
-      "kind": "worn_rile"
-    },
-    "hip_belt": {
-      "kind": "worn_rile"
-    },
-    "buckle": {
-      "kind": "worn_rile"
     },
     "pendant_stone": {
       "kind": "worn_rile"
@@ -83,54 +59,30 @@
       "kind": "cast_rile"
     }
   },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "lull",
+      "twist": true
+    },
+    "holder": {
+      "kind": "lull_wielder",
+      "twist": true
+    },
+    "attacker": {
+      "kind": "worn_lull",
+      "twist": true
+    },
+    "wearer": {
+      "kind": "worn_lull",
+      "twist": true
+    }
+  },
   "mirror": {
-    "head": {
-      "kind": "lull"
-    },
-    "blade": {
-      "kind": "lull"
-    },
-    "tip": {
-      "kind": "lull"
-    },
-    "barrel": {
-      "kind": "lull"
-    },
-    "second_barrel": {
-      "kind": "lull"
-    },
     "wheel": {
       "kind": "lull"
     },
     "bit": {
       "kind": "lull"
-    },
-    "plate": {
-      "kind": "worn_lull"
-    },
-    "lining": {
-      "kind": "worn_lull"
-    },
-    "studs": {
-      "kind": "worn_lull"
-    },
-    "shell": {
-      "kind": "worn_lull"
-    },
-    "hard_liner": {
-      "kind": "worn_lull"
-    },
-    "strap": {
-      "kind": "worn_lull"
-    },
-    "pack_frame": {
-      "kind": "worn_lull"
-    },
-    "hip_belt": {
-      "kind": "worn_lull"
-    },
-    "buckle": {
-      "kind": "worn_lull"
     },
     "pendant_stone": {
       "kind": "worn_lull"

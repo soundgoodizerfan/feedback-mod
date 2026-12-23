@@ -54,6 +54,8 @@ final class AnvilTomes {
         else if (design != null)
             for (GearBuild.Fill p : design.fills())
                 held.putAll(p.attuned());
+        // A twist has no rite of its own: it goes with the word it was on.
+        held.keySet().removeIf(io.github.soundgoodizerfan.feedback.modular.attunement.Twist::is);
         if (held.isEmpty())
             return null;
         List<String> keys = new ArrayList<>(held.keySet());

@@ -59,7 +59,7 @@ public final class GearKinds {
     /** Levels of {@code kind} on the pack a player wears (0 with none). */
     public static int packLevel(Player p, String kind) {
         ItemStack pack = ModularBackpack.wornStack(p);
-        return pack.isEmpty() ? 0 : TideKinds.level(pack, kind);
+        return pack.isEmpty() ? 0 : TideKinds.level(pack, kind, p);
     }
 
     /** Share of a pack's carry rating its strap parts leave: clamp holds more, slip lets the load ride and carries less. */

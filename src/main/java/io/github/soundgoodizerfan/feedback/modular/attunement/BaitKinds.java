@@ -46,14 +46,14 @@ public final class BaitKinds {
         int n = 0;
         for (ItemStack piece : GearKinds.worn(wearer))
             if (!piece.isEmpty())
-                n += TideKinds.level(piece, kind);
+                n += TideKinds.level(piece, kind, wearer);
         return n;
     }
 
     /** As {@link #worn} but only the piece in {@code slot}. */
     public static int wornAt(LivingEntity wearer, EquipmentSlot slot, String kind) {
         ItemStack piece = wearer.getItemBySlot(slot);
-        return piece.isEmpty() ? 0 : TideKinds.level(piece, kind);
+        return piece.isEmpty() ? 0 : TideKinds.level(piece, kind, wearer);
     }
 
     @SubscribeEvent

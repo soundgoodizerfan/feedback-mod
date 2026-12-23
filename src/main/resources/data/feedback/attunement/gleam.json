@@ -3,45 +3,27 @@
   "stages": 2,
   "target": 0.8,
   "band": 0.07,
+  "contacts": {
+    "struck": {
+      "kind": "glow",
+      "twist": true
+    },
+    "holder": {
+      "kind": "glow",
+      "twist": true
+    },
+    "attacker": {
+      "kind": "worn_glow",
+      "twist": true
+    },
+    "wearer": {
+      "kind": "worn_glow",
+      "twist": true
+    }
+  },
   "roles": {
-    "blade": {
-      "kind": "glow"
-    },
-    "head": {
-      "kind": "glow"
-    },
-    "tip": {
-      "kind": "glow"
-    },
-    "plate": {
-      "kind": "worn_glow"
-    },
-    "lining": {
-      "kind": "worn_glow"
-    },
-    "studs": {
-      "kind": "worn_glow"
-    },
     "lamp_filament": {
       "kind": "glow"
-    },
-    "shell": {
-      "kind": "worn_glow"
-    },
-    "hard_liner": {
-      "kind": "worn_glow"
-    },
-    "strap": {
-      "kind": "worn_glow"
-    },
-    "pack_frame": {
-      "kind": "worn_glow"
-    },
-    "hip_belt": {
-      "kind": "worn_glow"
-    },
-    "buckle": {
-      "kind": "worn_glow"
     },
     "container": {
       "kind": "glow"
@@ -55,12 +37,6 @@
     "mattress": {
       "kind": "bed_glow"
     },
-    "module_casing": {
-      "kind": "worn_glow"
-    },
-    "module_plating": {
-      "kind": "worn_glow"
-    },
     "wiring": {
       "kind": "worn_glow"
     },
@@ -71,9 +47,6 @@
       "kind": "glow"
     },
     "muzzle_brake": {
-      "kind": "glow"
-    },
-    "barrel": {
       "kind": "glow"
     },
     "wheel": {
@@ -133,51 +106,6 @@
     "bowl": {
       "kind": "glow"
     },
-    "module_optic": {
-      "kind": "worn_glow"
-    },
-    "module_filter": {
-      "kind": "worn_glow"
-    },
-    "module_thermal": {
-      "kind": "worn_glow"
-    },
-    "module_actuator": {
-      "kind": "worn_glow"
-    },
-    "module_thruster": {
-      "kind": "worn_glow"
-    },
-    "module_coil": {
-      "kind": "worn_glow"
-    },
-    "module_spring": {
-      "kind": "worn_glow"
-    },
-    "module_tread": {
-      "kind": "worn_glow"
-    },
-    "module_dispenser": {
-      "kind": "worn_glow"
-    },
-    "module_heatpump": {
-      "kind": "worn_glow"
-    },
-    "module_mask": {
-      "kind": "worn_glow"
-    },
-    "module_winch": {
-      "kind": "worn_glow"
-    },
-    "module_blade": {
-      "kind": "worn_glow"
-    },
-    "module_mount": {
-      "kind": "worn_glow"
-    },
-    "module_program": {
-      "kind": "worn_glow"
-    },
     "thermo_wire": {
       "kind": "worn_glow"
     },
@@ -230,45 +158,27 @@
       "kind": "cast_gleam"
     }
   },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "dim",
+      "twist": true
+    },
+    "holder": {
+      "kind": "dim",
+      "twist": true
+    },
+    "attacker": {
+      "kind": "worn_dim",
+      "twist": true
+    },
+    "wearer": {
+      "kind": "worn_dim",
+      "twist": true
+    }
+  },
   "mirror": {
-    "blade": {
-      "kind": "dim"
-    },
-    "head": {
-      "kind": "dim"
-    },
-    "tip": {
-      "kind": "dim"
-    },
-    "plate": {
-      "kind": "worn_dim"
-    },
-    "lining": {
-      "kind": "worn_dim"
-    },
-    "studs": {
-      "kind": "worn_dim"
-    },
     "lamp_filament": {
       "kind": "dim"
-    },
-    "shell": {
-      "kind": "worn_dim"
-    },
-    "hard_liner": {
-      "kind": "worn_dim"
-    },
-    "strap": {
-      "kind": "worn_dim"
-    },
-    "pack_frame": {
-      "kind": "worn_dim"
-    },
-    "hip_belt": {
-      "kind": "worn_dim"
-    },
-    "buckle": {
-      "kind": "worn_dim"
     },
     "container": {
       "kind": "dim"
@@ -278,12 +188,6 @@
     },
     "casing": {
       "kind": "dim"
-    },
-    "module_casing": {
-      "kind": "worn_dim"
-    },
-    "module_plating": {
-      "kind": "worn_dim"
     },
     "wiring": {
       "kind": "worn_dim"
@@ -295,9 +199,6 @@
       "kind": "dim"
     },
     "muzzle_brake": {
-      "kind": "dim"
-    },
-    "barrel": {
       "kind": "dim"
     },
     "mattress": {
@@ -359,51 +260,6 @@
     },
     "bowl": {
       "kind": "dim"
-    },
-    "module_optic": {
-      "kind": "worn_dim"
-    },
-    "module_filter": {
-      "kind": "worn_dim"
-    },
-    "module_thermal": {
-      "kind": "worn_dim"
-    },
-    "module_actuator": {
-      "kind": "worn_dim"
-    },
-    "module_thruster": {
-      "kind": "worn_dim"
-    },
-    "module_coil": {
-      "kind": "worn_dim"
-    },
-    "module_spring": {
-      "kind": "worn_dim"
-    },
-    "module_tread": {
-      "kind": "worn_dim"
-    },
-    "module_dispenser": {
-      "kind": "worn_dim"
-    },
-    "module_heatpump": {
-      "kind": "worn_dim"
-    },
-    "module_mask": {
-      "kind": "worn_dim"
-    },
-    "module_winch": {
-      "kind": "worn_dim"
-    },
-    "module_blade": {
-      "kind": "worn_dim"
-    },
-    "module_mount": {
-      "kind": "worn_dim"
-    },
-    "module_program": {
-      "kind": "worn_dim"
     },
     "thermo_wire": {
       "kind": "worn_dim"

@@ -42,6 +42,11 @@ public final class HeatKinds {
     /** Frozen ticks past the point where freezing starts to hurt, the most blows can stack. [OPEN] until played */
     private static final int FREEZE_OVERSTACK = 40;
 
+    /** Frozen ticks a Cold grip keeps its holder at: a base plus a step per level; past the freezing line it hurts, as a hot grip burns. [OPEN] until played */
+    private static final int CHILL_BASE = 50, CHILL_PER_LEVEL = 50, CHILL_OVER = 10;
+    /** Ticks between chills. */
+    private static final int CHILL_PERIOD = 5;
+
     /** Gun barrel cooling: share added per level of {@code vent_cold}, and the most the barrel may cool at (a trade, not a freeze). [OPEN] until played */
     private static final float VENT_COLD_PER_LEVEL = 0.3f, VENT_COLD_MAX = 3f;
     /** Gun barrel heat: share of extra heat per shot per level of {@code vent_hot}, and its ceiling. [OPEN] until played */
@@ -109,7 +114,21 @@ public final class HeatKinds {
     }
 
     /**
-     * Fire on a wearer or holder of Cold (insulate) parts: each turns away a share, weighted by how poor a conductor its material is; worn
+     * A Cold grip chills the hand on it: the holder is kept part frozen, slowed, and from level 2 hurt by it. Leather worn anywhere turns it,
+     * as it does powder snow.
+     */
+    @SubscribeEvent
+    public static void onHold(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        var p = event.getEntity();
+        if (p.level().isClientSide || p.tickCount % CHILL_PERIOD != 0 || p.isCreative() || p.isSpectator() || !p.canFreeze())
+            return;
+        int level = TideKinds.level(p.getMainHandItem(), "chill_wielder", p) + TideKinds.level(p.getOffhandItem(), "chill_wielder", p);
+        if (level > 0)
+            p.setTicksFrozen(Math.max(p.getTicksFrozen(), Math.min(p.getTicksRequiredToFreeze() + CHILL_OVER, CHILL_BASE + level * CHILL_PER_LEVEL)));
+    }
+
+    /**
+     * Fire on a wearer or holder of Cold (insulate, or chill_wielder on a grip) parts: each turns away a share, weighted by how poor a conductor its material is; worn
      * Heat (burn_wielder) gear adds a share instead.
      */
     public static void onFire(LivingIncomingDamageEvent event) {
@@ -119,24 +138,24 @@ public final class HeatKinds {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             ItemStack stack = event.getEntity().getItemBySlot(slot);
             if (slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) {
-                kept *= insulateKept(stack);
-                scorch += TideKinds.level(stack, "burn_wielder");
+                kept *= insulateKept(stack, event.getEntity());
+                scorch += TideKinds.level(stack, "burn_wielder", event.getEntity());
             } else if (slot.getType() == EquipmentSlot.Type.HAND)
-                kept *= insulateKept(stack);
+                kept *= insulateKept(stack, event.getEntity());
         }
         if (event.getEntity() instanceof net.minecraft.world.entity.player.Player p) {
             ItemStack pack = io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(p);
-            kept *= insulateKept(pack);
-            scorch += TideKinds.level(pack, "burn_wielder");
+            kept *= insulateKept(pack, p);
+            scorch += TideKinds.level(pack, "burn_wielder", p);
         }
         float factor = Math.max(kept, 1f - INSULATE_MAX) * (1f + Math.min(SCORCH_MAX, scorch * SCORCH_PER_LEVEL));
         event.setAmount(event.getAmount() * factor);
     }
 
-    private static float insulateKept(ItemStack worn) {
+    private static float insulateKept(ItemStack worn, LivingEntity wearer) {
         float kept = 1f;
-        for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn)) {
-            if (!a.kind().equals("insulate"))
+        for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn, wearer)) {
+            if (!a.kind().equals("insulate") && !a.kind().equals("chill_wielder"))
                 continue;
             float k = a.material().thermal().conductivity().map(c -> c.workPerTickPerTu())
                     .orElse(INSULATE_FALLBACK_CONDUCTIVITY);

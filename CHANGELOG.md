@@ -6,6 +6,8 @@ Newest first. Player-facing changes only.
 
 - Dish containers are shaped at the part benches: Ceramic Bowls and Plates at the Stonecutter with a sawblade, Wooden Skewers at the Woodworking Table with an axe, at the Smithing Table or Anvil with a hammer from a metal rod, or at the Stonecutter from a blaze or breeze rod. The Prep Table takes only finished containers (see Prep Table).
 - The Enchanting Table's screen is simpler. Click an element's bar to list its effects; only those that do something on the seated part show, and effects with no rite are one counted row. Picking from a mirror bar turns the word round by itself, so the Flip box is gone. The pad says what the effect does on this part, and the button names what is missing or the price.
+- Twists: Heat, Cold, Gleam, Shade, Rile and Lull can be written with Momentum or Stance at the Enchanting Table. Momentum makes the word grow the further you run, Stance the longer you stand still, from nothing up to double. A twist loads the part like one more level and only works on things you hold or wear.
+- Heat, Cold, Gleam, Shade, Rile and Lull now do the same thing to a part wherever it sits, and work on more held and worn parts. A cold grip chills your hands instead of shielding you, though it still turns some fire away. Rile on a grip makes you work faster and tire faster; Lull on a grip slows you and steadies you.
 - Fixed: the table's empty part slot can be seen.
 
 ## 2026-12-22

@@ -101,7 +101,7 @@ public final class ModularTooltip {
                     int way = resolved.grain().getOrDefault(effect, 0);
                     if (way != 0)
                         line.append(Component.translatable("tooltip.feedback.attuned.grain." + (way > 0 ? "with" : "against")));
-                    tooltip.add(line);
+                    tooltip.add(line.append(resolved.twist().getOrDefault(effect, io.github.soundgoodizerfan.feedback.modular.attunement.Twist.NONE).note()));
                 }
             });
         }

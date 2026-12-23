@@ -5,31 +5,25 @@
   "reagent": "feedback:ignite",
   "target": 0.6,
   "band": 0.12,
+  "contacts": {
+    "struck": {
+      "kind": "ignite_target",
+      "twist": true
+    },
+    "holder": {
+      "kind": "burn_wielder",
+      "twist": true
+    },
+    "attacker": {
+      "kind": "ignite_attacker",
+      "twist": true
+    },
+    "wearer": {
+      "kind": "burn_wielder",
+      "twist": true
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "ignite_target"
-    },
-    "blade": {
-      "kind": "ignite_target"
-    },
-    "tip": {
-      "kind": "ignite_target"
-    },
-    "handle": {
-      "kind": "burn_wielder"
-    },
-    "grip": {
-      "kind": "burn_wielder"
-    },
-    "plate": {
-      "kind": "ignite_attacker"
-    },
-    "barrel": {
-      "kind": "ignite_target"
-    },
-    "second_barrel": {
-      "kind": "ignite_target"
-    },
     "vent": {
       "kind": "vent_hot"
     },
@@ -48,24 +42,6 @@
     "machine_winding": {
       "kind": "ignite_target"
     },
-    "shell": {
-      "kind": "ignite_attacker"
-    },
-    "hard_liner": {
-      "kind": "ignite_attacker"
-    },
-    "strap": {
-      "kind": "ignite_attacker"
-    },
-    "pack_frame": {
-      "kind": "ignite_attacker"
-    },
-    "hip_belt": {
-      "kind": "ignite_attacker"
-    },
-    "buckle": {
-      "kind": "ignite_attacker"
-    },
     "container": {
       "kind": "burn_wielder"
     },
@@ -77,12 +53,6 @@
     },
     "mattress": {
       "kind": "bed_warm"
-    },
-    "module_casing": {
-      "kind": "ignite_attacker"
-    },
-    "module_plating": {
-      "kind": "ignite_attacker"
     },
     "wiring": {
       "kind": "ignite_attacker"
@@ -144,51 +114,6 @@
     "bowl": {
       "kind": "ignite_target"
     },
-    "module_optic": {
-      "kind": "ignite_attacker"
-    },
-    "module_filter": {
-      "kind": "ignite_attacker"
-    },
-    "module_thermal": {
-      "kind": "ignite_attacker"
-    },
-    "module_actuator": {
-      "kind": "ignite_attacker"
-    },
-    "module_thruster": {
-      "kind": "ignite_attacker"
-    },
-    "module_coil": {
-      "kind": "ignite_attacker"
-    },
-    "module_spring": {
-      "kind": "ignite_attacker"
-    },
-    "module_tread": {
-      "kind": "ignite_attacker"
-    },
-    "module_dispenser": {
-      "kind": "ignite_attacker"
-    },
-    "module_heatpump": {
-      "kind": "ignite_attacker"
-    },
-    "module_mask": {
-      "kind": "ignite_attacker"
-    },
-    "module_winch": {
-      "kind": "ignite_attacker"
-    },
-    "module_blade": {
-      "kind": "ignite_attacker"
-    },
-    "module_mount": {
-      "kind": "ignite_attacker"
-    },
-    "module_program": {
-      "kind": "ignite_attacker"
-    },
     "thermo_wire": {
       "kind": "ignite_attacker"
     },
@@ -197,9 +122,6 @@
     },
     "die": {
       "kind": "ignite_target"
-    },
-    "lining": {
-      "kind": "burn_wielder"
     },
     "lagging": {
       "kind": "ignite_attacker"
@@ -244,25 +166,25 @@
       "kind": "cast_heat"
     }
   },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "freeze",
+      "twist": true
+    },
+    "holder": {
+      "kind": "chill_wielder",
+      "twist": true
+    },
+    "attacker": {
+      "kind": "chill_attacker",
+      "twist": true
+    },
+    "wearer": {
+      "kind": "insulate",
+      "twist": true
+    }
+  },
   "mirror": {
-    "lining": {
-      "kind": "insulate"
-    },
-    "head": {
-      "kind": "freeze"
-    },
-    "blade": {
-      "kind": "freeze"
-    },
-    "tip": {
-      "kind": "freeze"
-    },
-    "barrel": {
-      "kind": "freeze"
-    },
-    "second_barrel": {
-      "kind": "freeze"
-    },
     "vent": {
       "kind": "vent_cold"
     },
@@ -287,29 +209,11 @@
     "housing": {
       "kind": "chill_attacker"
     },
-    "hard_liner": {
-      "kind": "chill_attacker"
-    },
-    "strap": {
-      "kind": "chill_attacker"
-    },
-    "pack_frame": {
-      "kind": "chill_attacker"
-    },
-    "hip_belt": {
-      "kind": "chill_attacker"
-    },
-    "buckle": {
-      "kind": "chill_attacker"
-    },
     "container": {
       "kind": "insulate"
     },
     "mattress": {
       "kind": "bed_cool"
-    },
-    "module_plating": {
-      "kind": "chill_attacker"
     },
     "wiring": {
       "kind": "chill_attacker"
@@ -371,26 +275,11 @@
     "die": {
       "kind": "freeze"
     },
-    "handle": {
-      "kind": "insulate"
-    },
-    "grip": {
-      "kind": "insulate"
-    },
-    "plate": {
-      "kind": "chill_attacker"
-    },
-    "shell": {
-      "kind": "chill_attacker"
-    },
     "vial": {
       "kind": "insulate"
     },
     "casing": {
       "kind": "insulate"
-    },
-    "module_casing": {
-      "kind": "chill_attacker"
     },
     "crucible_shell": {
       "kind": "wall_cold"
@@ -409,51 +298,6 @@
     },
     "robot_head": {
       "kind": "insulate"
-    },
-    "module_optic": {
-      "kind": "chill_attacker"
-    },
-    "module_filter": {
-      "kind": "chill_attacker"
-    },
-    "module_thermal": {
-      "kind": "chill_attacker"
-    },
-    "module_actuator": {
-      "kind": "chill_attacker"
-    },
-    "module_thruster": {
-      "kind": "chill_attacker"
-    },
-    "module_coil": {
-      "kind": "chill_attacker"
-    },
-    "module_spring": {
-      "kind": "chill_attacker"
-    },
-    "module_tread": {
-      "kind": "chill_attacker"
-    },
-    "module_dispenser": {
-      "kind": "chill_attacker"
-    },
-    "module_heatpump": {
-      "kind": "chill_attacker"
-    },
-    "module_mask": {
-      "kind": "chill_attacker"
-    },
-    "module_winch": {
-      "kind": "chill_attacker"
-    },
-    "module_blade": {
-      "kind": "chill_attacker"
-    },
-    "module_mount": {
-      "kind": "chill_attacker"
-    },
-    "module_program": {
-      "kind": "chill_attacker"
     },
     "ring_stone": {
       "kind": "cast_heat_mirror"

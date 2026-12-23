@@ -46,11 +46,13 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
      * @param kind what happens (handlers in {@link MaterialPerks}); one the code does not know does nothing.
      * @param flaw flaws it adds to the part per level when the tool is baked: positive makes it brittle, negative
      *             tougher. This is how keen costs toughness and ward's plate resists fracture.
+     * @param twist whether a {@link Twist} means anything here: someone holds or wears the part, so there is a runner or a stander.
      */
-    public record Behaviour(String kind, int flaw) {
+    public record Behaviour(String kind, int flaw, boolean twist) {
         static final Codec<Behaviour> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.optionalFieldOf("kind", "").forGetter(Behaviour::kind),
-                Codec.INT.optionalFieldOf("flaw", 0).forGetter(Behaviour::flaw)
+                Codec.INT.optionalFieldOf("flaw", 0).forGetter(Behaviour::flaw),
+                Codec.BOOL.optionalFieldOf("twist", false).forGetter(Behaviour::twist)
         ).apply(i, Behaviour::new));
     }
 
@@ -147,11 +149,48 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
         return true;
     }
 
+    /** The part table: who feels a word written on a part, by contact ({@code struck}, {@code holder}, {@code attacker}, {@code wearer}), each listing sockets. */
+    private static final ResourceLocation PARTS = io.github.soundgoodizerfan.feedback.Feedback.id("attunement_parts.json");
+    /** The part table as last read, for {@link #prepare}; only the server reads it, the synced rows carry its result. */
+    private com.google.gson.JsonObject parts = new com.google.gson.JsonObject();
+
+    @Override
+    protected void apply(Map<ResourceLocation, com.google.gson.JsonElement> json, net.minecraft.server.packs.resources.ResourceManager resources,
+            net.minecraft.util.profiling.ProfilerFiller profiler) {
+        try (var in = resources.getResourceOrThrow(PARTS).openAsReader()) {
+            parts = net.minecraft.util.GsonHelper.parse(in);
+        } catch (java.io.IOException | com.google.gson.JsonParseException e) {
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.error("Bad attunement part table {}", PARTS, e);
+        }
+        super.apply(json, resources, profiler);
+    }
+
     @Override
     protected com.google.gson.JsonElement prepare(ResourceLocation id, com.google.gson.JsonElement file) {
-        if (file.isJsonObject())
+        if (file.isJsonObject()) {
             file.getAsJsonObject().addProperty("id", id.toString());
+            spread(file.getAsJsonObject(), "contacts", "roles");
+            spread(file.getAsJsonObject(), "mirror_contacts", "mirror");
+        }
         return file;
+    }
+
+    /** Gives every socket the part table lists under a contact what the word does at that contact, unless the row names the socket itself. */
+    private void spread(com.google.gson.JsonObject row, String contacts, String side) {
+        if (!row.has(contacts))
+            return;
+        if (!row.has(side))
+            row.add(side, new com.google.gson.JsonObject());
+        com.google.gson.JsonObject roles = row.getAsJsonObject(side);
+        row.getAsJsonObject(contacts).entrySet().forEach(contact -> {
+            if (!parts.has(contact.getKey())) {
+                io.github.soundgoodizerfan.feedback.Feedback.LOGGER.error("Attunement {} names contact '{}', which {} does not list", row.get("id"), contact.getKey(), PARTS);
+                return;
+            }
+            for (com.google.gson.JsonElement socket : parts.getAsJsonArray(contact.getKey()))
+                if (!roles.has(socket.getAsString()))
+                    roles.add(socket.getAsString(), contact.getValue());
+        });
     }
 
     @Override
@@ -160,6 +199,11 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
         rows.forEach(e -> map.put(e.id(), e));
         byId = java.util.Collections.unmodifiableMap(map);
         AttunementField.clear();
+    }
+
+    /** Whether a behaviour turns on whoever holds the part (the {@code _wielder} kinds): nothing written for the player, as a converted enchantment is, picks such a part. */
+    public static boolean onHolder(Behaviour b) {
+        return b.kind().endsWith("_wielder");
     }
 
     /** Every effect, by id, in id order. */

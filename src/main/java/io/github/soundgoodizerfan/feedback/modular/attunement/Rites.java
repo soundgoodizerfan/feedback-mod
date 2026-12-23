@@ -355,10 +355,10 @@ public final class Rites {
                         continue;
                     String cls = Attunements.classOf(part);
                     Attunements.Behaviour b = effect.on(socket, cls, mirrored);
-                    if (b == null || p.attuned().containsKey(effect.key())
+                    if (b == null || Attunements.onHolder(b) || p.attuned().containsKey(effect.key())
                             || AttunementField.fit(p.attuned(), effect, mirrored ? -1 : 1, m, materials, 0) == 0)
                         continue;
-                    int score = -10 * b.flaw() + ("working_face".equals(cls) ? 5 : 0);
+                    int score = -10 * b.flaw() + ("working_face".equals(cls) || socket.equals(type.wearing()) ? 5 : 0);
                     if (score > bestScore) {
                         best = socket;
                         bestIndex = i;
