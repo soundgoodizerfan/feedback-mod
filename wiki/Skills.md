@@ -238,8 +238,8 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Challenge radius | 10 blocks | 15 blocks | 5 blocks |
 | Hook pin | 2 s | 3 s | 1 s |
 | Bind | 3 s | 4.5 s | 1.5 s |
-| Cauterize health back | 12 | 18 | 6 |
-| Cauterize burn | 6 | 9 | 3 |
+| Cauterize health back, searing piece | 12 | 18 | 6 |
+| Cauterize health back, burning piece | 6 | 9 | 3 |
 | Shadow Step dash | 3.5 blocks | about 5 blocks | about 2 blocks |
 | Vault loses you | 3 s | 4.5 s | 1.5 s |
 | Chase range | 14 blocks | 21 blocks | 7 blocks |
