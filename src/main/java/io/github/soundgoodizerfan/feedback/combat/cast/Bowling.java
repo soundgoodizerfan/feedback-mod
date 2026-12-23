@@ -31,14 +31,15 @@ public final class Bowling {
     private Bowling() {
     }
 
-    private record Ball(UUID body, long until, Set<Integer> hit) {
+    /** {@code power} is the throw's own ({@link Casts#power}), which is over by the time the ball strikes. */
+    private record Ball(UUID body, long until, float power, Set<Integer> hit) {
     }
 
     private static final io.github.soundgoodizerfan.feedback.core.Transient<Ball> BALLS = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** Throw upgrade: a thrown body strikes what it meets, staggering each by its mass; it takes the knocks too. */
     public static void launch(ServerPlayer p, LivingEntity body) {
-        BALLS.put(p.getUUID(), new Ball(body.getUUID(), p.level().getGameTime() + 25, new HashSet<>()));
+        BALLS.put(p.getUUID(), new Ball(body.getUUID(), p.level().getGameTime() + 25, Casts.power(p), new HashSet<>()));
         CastFx.sound(p.serverLevel(), p.position(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1f, 0.6f);
     }
 
@@ -58,9 +59,9 @@ public final class Bowling {
             if (e == body || !b.hit().add(e.getId()))
                 continue;
             e.invulnerableTime = 0;
-            e.hurt(p.damageSources().playerAttack(p), 4f);
+            e.hurt(p.damageSources().playerAttack(p), 4f * b.power());
             body.hurt(p.damageSources().playerAttack(p), 2f);
-            if (stagger(p, e, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.5f)))
+            if (stagger(p, e, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.5f * b.power())))
                 StateMoves.land(p, "bowling", e);
             Vec3 c = e.getBoundingBox().getCenter();
             lv.sendParticles(ParticleTypes.CRIT, c.x, c.y, c.z, 14, 0.3, 0.3, 0.3, 0.4);

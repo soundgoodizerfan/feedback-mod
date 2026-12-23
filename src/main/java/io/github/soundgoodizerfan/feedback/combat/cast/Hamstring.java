@@ -30,7 +30,7 @@ final class Hamstring {
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), Casts.blow(p) * SHARE);
         StateMoves.land(p, "hamstring", t);
-        Hobble.pin(p, t, TICKS, SLOW);
+        Hobble.pin(p, t, Casts.span(p, TICKS), SLOW);
         p.swing(InteractionHand.MAIN_HAND, true);
         CastFx.clip(p, "one_handed_slash_switch_blade_right", CastFx.MAIN, 12, 3);
         ServerLevel lv = p.serverLevel();

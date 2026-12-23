@@ -44,14 +44,15 @@ public final class Barge {
         Vec3 way = p.getLookAngle().multiply(1, 0, 1);
         way = way.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, p.getYRot()) : way.normalize();
         ServerLevel lv = p.serverLevel();
-        CastFx.trail(lv, p, new Vec3(0, 1, 0), CastFx.STEEL, 0.15f, TICKS);
+        int ticks = Casts.span(p, TICKS);
+        CastFx.trail(lv, p, new Vec3(0, 1, 0), CastFx.STEEL, 0.15f, ticks);
         CastFx.sound(lv, p.position(), FSounds.CAST_WHOOSH.get(), 1f, 0.7f);
-        run(p, way, Grabbing.held(p), new HashSet<>(), TICKS);
+        run(p, way, Grabbing.held(p), new HashSet<>(), ticks, true);
         return true;
     }
 
-    private static void run(ServerPlayer p, Vec3 way, LivingEntity held, Set<UUID> met, int left) {
-        if (left <= 0 || p.isPassenger() || left < TICKS && p.horizontalCollision)
+    private static void run(ServerPlayer p, Vec3 way, LivingEntity held, Set<UUID> met, int left, boolean first) {
+        if (left <= 0 || p.isPassenger() || !first && p.horizontalCollision)
             return;
         boolean ram = held != null && Grabbing.held(p) == held;
         p.setDeltaMovement(way.x * SPEED, p.getDeltaMovement().y, way.z * SPEED);
@@ -71,7 +72,7 @@ public final class Barge {
             if (!ram)
                 return;
         }
-        later(p, 1, () -> run(p, way, held, met, left - 1));
+        later(p, 1, () -> run(p, way, held, met, left - 1, false));
     }
 
     private static void strike(ServerPlayer p, LivingEntity t, LivingEntity ram, Vec3 way) {
@@ -85,7 +86,7 @@ public final class Barge {
         }
         if (stagger(p, t, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2)))
             StateMoves.land(p, "barge", t);
-        double v = Mth.clamp(mine / Math.max(1f, theirs) * SPEED_PER_RATIO, 1f, MAX_SPEED) / FTuning.TICKS_PER_SECOND;
+        double v = Mth.clamp(mine / Math.max(1f, theirs) * SPEED_PER_RATIO, 1f, MAX_SPEED) / FTuning.TICKS_PER_SECOND * Casts.power(p);
         Casts.fling(t, way.x * v, Math.min(0.4, v * 0.5), way.z * v);
         ServerLevel lv = p.serverLevel();
         Vec3 c = t.getBoundingBox().getCenter();

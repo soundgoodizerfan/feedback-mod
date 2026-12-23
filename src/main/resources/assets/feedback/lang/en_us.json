@@ -15339,7 +15339,7 @@
   "skill.feedback.modifier.high_ground.desc": "Your blows and shots land 10% harder for each block you stand above the target, up to 50%. In trade, they land as much weaker from below.",
   "skill.feedback.node.heavy.high_ground": "High Ground",
   "skill.feedback.modifier.wind_up": "Wind-Up",
-  "skill.feedback.modifier.wind_up.desc": "Hold a cast key to wind the cast up: a full second's hold hits half again as hard and staggers what it hits. In trade, a tap is only half as strong, and a real blow taken while winding spoils the cast. A cast picked from the wheel is a tap.",
+  "skill.feedback.modifier.wind_up.desc": "Hold a cast key to wind the cast up: a full second's hold makes what the cast does half again as strong, long or far, and staggers what it hurts. In trade, a tap gives only half of it, and a real blow taken while winding spoils the cast. A cast picked from the wheel is a tap.",
   "skill.feedback.node.heavy.wind_up": "Wind-Up",
   "skill.feedback.move.ground_shock": "Ground Shock",
   "skill.feedback.move.ground_shock.desc": "A blow of 5 damage or more, from any weapon or a plated fist, shakes the ground: bodies within 2.5 blocks of the target are knocked back and staggered. At most once every three seconds.",

@@ -40,7 +40,8 @@ final class WalkingFire {
     static boolean act(ServerPlayer p) {
         if (!loaded(p, p.getMainHandItem()))
             return false;
-        for (int i = 0; i < SHOTS; i++) {
+        int shots = Casts.span(p, SHOTS); // a round lands after the cast is over, so its power is more or fewer of them
+        for (int i = 0; i < shots; i++) {
             int n = i;
             later(p, n * EVERY, () -> shoot(p, n));
         }

@@ -46,7 +46,7 @@ final class ShadowStep {
         Vec3 way = blind.subtract(p.position()).multiply(1, 0, 1);
         if (way.length() < 0.6)
             return false;
-        Vec3 to = p.position().add(way.normalize().scale(Math.min(way.length(), CastTuning.FLANK_SIDE)));
+        Vec3 to = p.position().add(way.normalize().scale(Math.min(way.length(), CastTuning.FLANK_SIDE * Casts.power(p))));
         if (!p.level().noCollision(p, p.getBoundingBox().move(way.normalize().scale(0.6)).move(0, 0.1, 0)))
             return false; // no room to start; a wall further on ends the dash there
         ServerLevel level = p.serverLevel();

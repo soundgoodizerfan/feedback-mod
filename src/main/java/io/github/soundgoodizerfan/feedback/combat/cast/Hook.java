@@ -35,7 +35,7 @@ final class Hook {
         if (t.isBlocking())
             Kicking.breakGuard(t, KickTuning.DISABLE_MAX);
         StateMoves.land(p, "hook", t);
-        Hobble.pin(p, t, PIN, 0.75);
+        Hobble.pin(p, t, Casts.span(p, PIN), 0.75);
         double pull = PULL * Math.min(1, (BodyMass.of(p) + BodyMass.worn(p)) / (BodyMass.of(t) + BodyMass.worn(t)));
         if (!Unmoved.on(t))
             drag(p, t, pull, TICKS);

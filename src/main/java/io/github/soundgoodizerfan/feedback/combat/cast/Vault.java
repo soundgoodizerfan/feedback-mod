@@ -47,7 +47,7 @@ final class Vault {
         p.hurtMarked = true;
         StateMoves.land(p, "vault", t);
         if (t instanceof Mob m)
-            Evade.lose(m, p, LOST);
+            Evade.lose(m, p, Casts.span(p, LOST));
         later(p, air, () -> land(p, t));
         ServerLevel lv = p.serverLevel();
         Vec3 shoulders = t.position().add(0, t.getBbHeight(), 0);

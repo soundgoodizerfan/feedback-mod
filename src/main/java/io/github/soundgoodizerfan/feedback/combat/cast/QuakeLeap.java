@@ -29,7 +29,7 @@ final class QuakeLeap {
     private QuakeLeap() {
     }
 
-    /** In the air: the highest point it reached, for the fall that lands it. */
+    /** In the air: the highest point it reached, for the fall that lands it, the tick it began and the cast's power, which is over by the landing. */
     private static final io.github.soundgoodizerfan.feedback.core.Transient<double[]> LEAPING = io.github.soundgoodizerfan.feedback.core.Transient.create();
 
     /** Vaults forward and up; the landing shakes everything near, by the mass that comes down and how far. */
@@ -40,7 +40,7 @@ final class QuakeLeap {
         f = f.lengthSqr() < 1e-6 ? Vec3.ZERO : f.normalize().scale(0.7);
         p.setDeltaMovement(f.x, 1.05, f.z);
         p.hurtMarked = true;
-        LEAPING.put(p.getUUID(), new double[]{p.getY(), p.level().getGameTime()});
+        LEAPING.put(p.getUUID(), new double[]{p.getY(), p.level().getGameTime(), Casts.power(p)});
         io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(p, io.github.soundgoodizerfan.feedback.combat.state.FightState.AIRBORNE, io.github.soundgoodizerfan.feedback.combat.state.FightStates.DEFAULT_TICKS, p);
         ServerLevel lv = p.serverLevel();
         Vec3 at = p.position().add(0, 0.1, 0);
@@ -72,7 +72,7 @@ final class QuakeLeap {
         double fall = Math.max(0.5, air[0] - p.getY() + 1.5);
         float work = (float) ((BodyMass.of(p) + BodyMass.worn(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * fall);
         ServerLevel level = p.serverLevel();
-        for (LivingEntity e : near(p, p.position(), 4.5 + io.github.soundgoodizerfan.feedback.combat.skill.Stats.of(p, io.github.soundgoodizerfan.feedback.combat.skill.Stat.GROUND_REACH))) {
+        for (LivingEntity e : near(p, p.position(), 4.5 * air[2] +io.github.soundgoodizerfan.feedback.combat.skill.Stats.of(p, io.github.soundgoodizerfan.feedback.combat.skill.Stat.GROUND_REACH))) {
             Vec3 away = e.position().subtract(p.position()).multiply(1, 0, 1);
             away = away.lengthSqr() < 1e-6 ? Vec3.ZERO : away.normalize();
             Casts.push(e, away.x * 0.6, 0.35, away.z * 0.6);

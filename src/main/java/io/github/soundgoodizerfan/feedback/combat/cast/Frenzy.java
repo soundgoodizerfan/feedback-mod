@@ -41,7 +41,7 @@ final class Frenzy {
         int steps = Combo.spend(p);
         if (steps == 0)
             return false;
-        int ticks = steps * TICKS_PER_STEP;
+        int ticks = Casts.span(p, steps * TICKS_PER_STEP);
         var speed = p.getAttribute(Attributes.ATTACK_SPEED);
         speed.removeModifier(FAST);
         speed.addTransientModifier(new AttributeModifier(FAST, SPEED, Operation.ADD_MULTIPLIED_TOTAL));

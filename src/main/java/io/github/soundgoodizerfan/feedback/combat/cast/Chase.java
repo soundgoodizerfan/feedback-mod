@@ -30,11 +30,12 @@ final class Chase {
 
     static boolean act(ServerPlayer p) {
         LivingEntity t = LAST.get(p.getUUID());
-        if (t == null || !t.isAlive() || t.level() != p.level() || t.distanceTo(p) > REACH || !p.hasLineOfSight(t))
+        if (t == null || !t.isAlive() || t.level() != p.level() || t.distanceTo(p) > REACH * Casts.power(p) || !p.hasLineOfSight(t))
             return Casts.refuse(p, "chase");
-        CastFx.trail(p.serverLevel(), p, new Vec3(0, 0.9, 0), CastFx.GOLD, 0.14f, TICKS);
+        int ticks = Casts.span(p, TICKS);
+        CastFx.trail(p.serverLevel(), p, new Vec3(0, 0.9, 0), CastFx.GOLD, 0.14f, ticks);
         CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_WHOOSH.get(), 1f, 1.4f);
-        run(p, t, TICKS);
+        run(p, t, ticks);
         return true;
     }
 

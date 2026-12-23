@@ -26,9 +26,9 @@ final class CrackVial {
         LivingEntity t = ahead(p, 3.2, 0.5);
         if (t == null)
             return false;
-        FluidStack drawn = Vials.draw(p, PotionTuning.SPRAY_DOSE_MB);
+        FluidStack drawn = Vials.draw(p, Casts.span(p, PotionTuning.SPRAY_DOSE_MB));
         if (!drawn.isEmpty()) {
-            Vials.dose(p, t, drawn);
+            Vials.dose(p, t, drawn, Math.max(1f, Casts.power(p)));
             StateMoves.land(p, "crack_vial", t);
         } else if (Vials.water(p))
             io.github.soundgoodizerfan.feedback.combat.skill.Weakness.soak(t);

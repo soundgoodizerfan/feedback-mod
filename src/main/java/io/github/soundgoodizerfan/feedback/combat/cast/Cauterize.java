@@ -42,8 +42,9 @@ final class Cauterize {
             if (band != HotContact.Band.BURN && band != HotContact.Band.SEAR)
                 continue;
             HotContact.burn(p, tu);
-            p.heal(band == HotContact.Band.SEAR ? HEAL_SEAR : HEAL_BURN);
-            ItemHeat.drain(stack, p.level(), SPENT);
+            float power = Casts.power(p);
+            p.heal((band == HotContact.Band.SEAR ? HEAL_SEAR : HEAL_BURN) * power);
+            ItemHeat.drain(stack, p.level(), SPENT * power);
             Vec3 at = p.position().add(0, 1, 0);
             CastFx.gather(p.serverLevel(), at, CastFx.EMBER, 1f, 6);
             CastFx.column(p.serverLevel(), p.position(), CastFx.EMBER, 1.6f, 8);

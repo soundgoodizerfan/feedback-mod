@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -61,9 +62,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class CoinShot {
 
-    private record Coin(int id, int rgb, UUID owner, Vec3 origin, long born, float hardness, float massMu, ItemStack stack) {
+    /** {@code hang} stretches the arc in time (the flip's {@link Casts#power}): the same height, reached and left slower. */
+    private record Coin(int id, int rgb, UUID owner, Vec3 origin, long born, float hang, float hardness, float massMu, ItemStack stack) {
         Vec3 at(long now) {
-            long t = now - born;
+            double t = (now - born) / hang;
             return origin.add(0, GunFuTuning.COIN_UP * t - 0.5 * GunFuTuning.COIN_GRAVITY * t * t, 0);
         }
     }
@@ -99,10 +101,10 @@ public final class CoinShot {
             Vec3 to = c.at(now).subtract(eye);
             if (to.length() > 3.5 || to.normalize().dot(look) < 0.3)
                 continue;
-            up.set(i, new Coin(c.id(), c.rgb(), c.owner(), c.at(now), now, c.hardness(), c.massMu(), c.stack()));
+            up.set(i, new Coin(c.id(), c.rgb(), c.owner(), c.at(now), now, c.hang(), c.hardness(), c.massMu(), c.stack()));
             ServerLevel level = p.serverLevel();
             Vec3 at = c.at(now);
-            io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(level, c.id(), false, at, now, c.rgb());
+            io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(level, c.id(), false, at, now, c.hang(), c.rgb());
             level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 8, 0.1, 0.1, 0.1, 0.3);
             cue(level, at, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), 1f, 1.8f);
         }
@@ -118,10 +120,10 @@ public final class CoinShot {
             Coin c = up.get(i);
             if (c.at(now).distanceTo(point) > radius)
                 continue;
-            up.set(i, new Coin(c.id(), c.rgb(), c.owner(), c.at(now), now, c.hardness(), c.massMu(), c.stack()));
+            up.set(i, new Coin(c.id(), c.rgb(), c.owner(), c.at(now), now, c.hang(), c.hardness(), c.massMu(), c.stack()));
             ServerLevel level = p.serverLevel();
             Vec3 at = c.at(now);
-            io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(level, c.id(), false, at, now, c.rgb());
+            io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(level, c.id(), false, at, now, c.hang(), c.rgb());
             level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 8, 0.1, 0.1, 0.1, 0.3);
             cue(level, at, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), 1f, 1.8f);
         }
@@ -149,10 +151,10 @@ public final class CoinShot {
             // The second coin goes up beside the first and a little higher, so one can be shot into the other.
             Vec3 origin = p.getEyePosition().add(fwd.scale(0.6)).add(0, -0.3 + 0.3 * up.size(), 0).add(right.scale(0.35 * up.size()));
             int rgb = 0xFF000000 | io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(found.get().id());
-            Coin made = new Coin(NEXT_ID++, rgb, p.getUUID(), origin, p.level().getGameTime(), m.hardness().value(),
+            Coin made = new Coin(NEXT_ID++, rgb, p.getUUID(), origin, p.level().getGameTime(), Casts.power(p), m.hardness().value(),
                     m.density().muPerMb() * GunFuTuning.COIN_MB, one);
             up.add(made);
-            io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(p.serverLevel(), made.id(), false, origin, made.born(), rgb);
+            io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(p.serverLevel(), made.id(), false, origin, made.born(), made.hang(), rgb);
             CombatCues.everyone(p, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, up.size() == 1 ? 1.9f : 2f);
             return true;
         }
@@ -172,9 +174,9 @@ public final class CoinShot {
             ServerLevel level = p.serverLevel();
             long now = level.getGameTime();
             entry.getValue().removeIf(c -> {
-                if (now - c.born() > GunFuTuning.COIN_TICKS) {
+                if (now - c.born() > GunFuTuning.COIN_TICKS * c.hang()) {
                     GunAmmo.give(p, c.stack()); // not struck: it falls back into the hand
-                    io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(level, c.id(), true, c.at(now), c.born(), c.rgb());
+                    io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(level, c.id(), true, c.at(now), c.born(), c.hang(), c.rgb());
                     cue(level, c.at(now), net.minecraft.sounds.SoundEvents.NOTE_BLOCK_HAT.value(), 1f, 1.2f);
                     return true;
                 }
@@ -217,7 +219,7 @@ public final class CoinShot {
         if (c == null)
             return null;
         coins.remove(c);
-        io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(level, c.id(), true, near, c.born(), c.rgb());
+        io.github.soundgoodizerfan.feedback.net.CoinFlipPayload.send(level, c.id(), true, near, c.born(), c.hang(), c.rgb());
         if (coins.isEmpty())
             COINS.remove(shooter.getUUID());
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, c.stack()), near.x, near.y, near.z, 6, 0.05, 0.05, 0.05, 0.1);

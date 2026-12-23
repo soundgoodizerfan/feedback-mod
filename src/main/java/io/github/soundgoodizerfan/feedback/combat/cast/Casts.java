@@ -126,6 +126,11 @@ public final class Casts {
         return a != null && a.who().equals(p.getUUID()) ? a.power() : 1f;
     }
 
+    /** {@code ticks} by {@link #power}: how long the effect of a cast that deals no blow lasts. */
+    static int span(ServerPlayer p, int ticks) {
+        return Math.round(ticks * power(p));
+    }
+
     /** The share Banked adds to the blows of {@code p}'s running cast (0 outside one). */
     public static float bank(net.minecraft.world.entity.player.Player p) {
         return acting(p) ? ACT.bank() : 0f;
@@ -342,7 +347,7 @@ public final class Casts {
         // a jewel cast pays, wears and starts its own cooldown inside its act (JewelCasts), a charge at a time
         if (c.rearms() && !followUp && !jewel && !reflex) {
             Rearms.spend(p, c.id()); // after the act, so a stagger it dealt does not rearm it at once
-            Rearms.sooner(p, c.id(), -LASTS.getOrDefault(c.id(), 0));
+            Rearms.sooner(p, c.id(), -Math.round(LASTS.getOrDefault(c.id(), 0) * power));
             Modifiers.readyNext(p, c.id());
         }
         Modifiers.emptyBank(p);

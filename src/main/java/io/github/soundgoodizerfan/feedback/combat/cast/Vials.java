@@ -103,10 +103,15 @@ public final class Vials {
 
     /** {@code drawn} lands on one body: its status, and any act that happens where it stands (a blast, a fire, a place effect). */
     public static void dose(ServerPlayer p, LivingEntity body, FluidStack drawn) {
+        dose(p, body, drawn, 1f);
+    }
+
+    /** {@link #dose(ServerPlayer, LivingEntity, FluidStack)} where up to {@code most} full doses count. */
+    static void dose(ServerPlayer p, LivingEntity body, FluidStack drawn, float most) {
         if (drawn.isEmpty())
             return;
         ServerLevel lv = p.serverLevel();
-        PotionSpray.body(lv, p, body, drawn, drawn.getAmount());
+        PotionSpray.body(lv, p, body, drawn, drawn.getAmount(), most);
         PotionSpray.landing(lv, p, body.position(), drawn, drawn.getAmount());
         splash(lv, body.position().add(0, body.getBbHeight() * 0.6, 0), drawn);
     }

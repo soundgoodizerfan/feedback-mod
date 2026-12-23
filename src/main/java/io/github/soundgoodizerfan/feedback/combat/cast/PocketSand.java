@@ -38,7 +38,7 @@ final class PocketSand {
         for (LivingEntity e : near(p, eye.add(look.scale(2)), 3.2)) {
             if (e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) < 0.5)
                 continue;
-            e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, blind));
+            e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, Casts.span(p, blind)));
             e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
             if (e instanceof Mob m)
                 m.setTarget(null);

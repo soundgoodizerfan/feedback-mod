@@ -26,7 +26,8 @@ final class Challenge {
     static boolean act(ServerPlayer p) {
         Vec3 c = p.position().add(0, 1, 0);
         int drawn = 0;
-        for (LivingEntity e : near(p, c, 10))
+        float reach = 10 * Casts.power(p);
+        for (LivingEntity e : near(p, c, reach))
             if (e instanceof Mob m && e instanceof Enemy) {
                 m.setTarget(p);
                 drawn++;
@@ -37,8 +38,8 @@ final class Challenge {
         if (weapon.isDamageableItem())
             weapon.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
         p.swing(InteractionHand.MAIN_HAND, true);
-        CastFx.pulse(p.serverLevel(), p.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.CRIMSON, 10f, 12);
-        CastFx.pulse(p.serverLevel(), p.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.CRIMSON, 6f, 9);
+        CastFx.pulse(p.serverLevel(), p.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.CRIMSON, reach, 12);
+        CastFx.pulse(p.serverLevel(), p.position().add(0, 0.1, 0), Vec3.ZERO, CastFx.CRIMSON, reach * 0.6f, 9);
         CastFx.shards(p.serverLevel(), c.add(0, 0.5, 0), CastFx.CRIMSON, 2.5f, 8);
         CastFx.sound(p.serverLevel(), c, FSounds.CAST_SURGE.get(), 1.2f, 0.8f);
         CastFx.sound(p.serverLevel(), c, FSounds.CAST_SLAM.get(), 0.7f, 1.2f);

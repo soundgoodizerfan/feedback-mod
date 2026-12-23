@@ -82,7 +82,7 @@ final class Uproot {
         ROCKS.put(rock, p);
         rock.setDeltaMovement(0, 0.5, 0);
         rock.hurtMarked = true;
-        double speed = Math.min(FASTEST, Math.sqrt(2 * HEAVE / mass) / FTuning.TICKS_PER_SECOND);
+        double speed = Math.min(FASTEST, Math.sqrt(2 * HEAVE / mass) / FTuning.TICKS_PER_SECOND) * Casts.power(p);
         later(p, RISE, () -> {
             if (rock.isRemoved())
                 return;

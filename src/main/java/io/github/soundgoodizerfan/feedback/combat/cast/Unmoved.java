@@ -44,11 +44,12 @@ public final class Unmoved {
     }
 
     static boolean act(ServerPlayer p) {
-        UNTIL.put(p.getUUID(), p.level().getGameTime() + TICKS);
+        int ticks = Casts.span(p, TICKS);
+        UNTIL.put(p.getUUID(), p.level().getGameTime() + ticks);
         root(p, true);
         Vec3 feet = p.position().add(0, 0.1, 0);
-        CastFx.crack(p.serverLevel(), feet, Vec3.ZERO, 0, 1.8f, TICKS);
-        CastFx.rooted(p, TICKS);
+        CastFx.crack(p.serverLevel(), feet, Vec3.ZERO, 0, 1.8f, ticks);
+        CastFx.rooted(p, ticks);
         CastFx.debris(p.serverLevel(), feet, 16, 0.5);
         CastFx.sound(p.serverLevel(), feet, FSounds.CAST_ROOT.get(), 1f, 1f);
         CastFx.sound(p.serverLevel(), feet, FSounds.CAST_SLAM.get(), 0.7f, 0.6f);

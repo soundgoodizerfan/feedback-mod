@@ -45,7 +45,7 @@ public final class Throwing {
         Vec3 dir = p.getLookAngle().multiply(1, 0, 1);
         dir = dir.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, p.getYRot()) : dir.normalize();
         double speed = Mth.clamp(GrabTuning.THROW_SPEED * BodyMass.of(p) / BodyMass.of(target),
-                GrabTuning.THROW_MIN, GrabTuning.THROW_MAX) * (1f + Stats.of(p, Stat.THROW_POWER));
+                GrabTuning.THROW_MIN, GrabTuning.THROW_MAX) * (1f + Stats.of(p, Stat.THROW_POWER)) * Casts.power(p);
         Casts.fling(target, dir.x * speed, GrabTuning.THROW_UP, dir.z * speed);
         if (Skills.unlocked(p, SkillKey.BOWLING))
             Bowling.launch(p, target);

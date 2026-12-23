@@ -32,7 +32,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
 public final class CoinFx {
 
-    private record Coin(Vec3 origin, long born, int rgb) {
+    private record Coin(Vec3 origin, long born, float hang, int rgb) {
     }
 
     private static final Map<Integer, Coin> COINS = new HashMap<>();
@@ -47,7 +47,7 @@ public final class CoinFx {
         if (p.gone())
             COINS.remove(p.id());
         else
-            COINS.put(p.id(), new Coin(new Vec3(p.x(), p.y(), p.z()), p.born(), p.rgb()));
+            COINS.put(p.id(), new Coin(new Vec3(p.x(), p.y(), p.z()), p.born(), p.hang(), p.rgb()));
     }
 
     @SubscribeEvent
@@ -68,9 +68,9 @@ public final class CoinFx {
         pose.pushPose();
         pose.translate(-cam.x, -cam.y, -cam.z);
         PoseStack.Pose last = pose.last();
-        COINS.values().removeIf(c -> now - c.born > GunFuTuning.COIN_TICKS + 4);
+        COINS.values().removeIf(c -> now - c.born > GunFuTuning.COIN_TICKS * c.hang + 4);
         for (Coin c : COINS.values()) {
-            float t = Math.max(0f, now - c.born);
+            float t = Math.max(0f, now - c.born) / c.hang;
             Vec3 at = c.origin.add(0, GunFuTuning.COIN_UP * t - 0.5 * GunFuTuning.COIN_GRAVITY * t * t, 0);
             // Turning about the horizontal axis across the flipper's view: the face swings from flat to edge-on and round again.
             float angle = t * SPIN;

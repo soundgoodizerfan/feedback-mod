@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
 import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
 import io.github.soundgoodizerfan.feedback.combat.cast.SteamBurst;
 import io.github.soundgoodizerfan.feedback.combat.state.FightState;
@@ -72,7 +73,8 @@ public final class Weakness {
     /** Hardness stand-ins: an unknown weapon, a bare hand, and a vanilla piece's hardness per point of defence. */
     private static final float WEAPON_DEFAULT = 4.5f, WEAPON_BARE = 1f, PIECE_PER_DEFENCE = 0.75f;
 
-    private record Armed(UUID target, long until) {
+    /** An Exploit waiting for its hit: {@code share} is what it adds, by the power it was cast at. */
+    private record Armed(UUID target, long until, float share) {
     }
 
     private static final Map<UUID, Map<UUID, Long>> READ = new HashMap<>();
@@ -213,7 +215,7 @@ public final class Weakness {
         LivingEntity t = look(p);
         if (t == null)
             return false;
-        int ticks = READ_TICKS + (int) Stats.of(p, Stat.MARK_TIME);
+        int ticks = Math.round((READ_TICKS + Stats.of(p, Stat.MARK_TIME)) * Casts.power(p));
         READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + ticks);
         FightStates.put(t, FightState.MARKED, ticks, p);
         EventTrigger.fire(p, "progress/combat/size_up");
@@ -229,7 +231,7 @@ public final class Weakness {
         LivingEntity t = look(p);
         if (t == null || !StateMoves.ready(p, SkillKey.EXPLOIT, t))
             return false;
-        ARMED.put(p.getUUID(), new Armed(t.getUUID(), p.level().getGameTime() + ARMED_TICKS));
+        ARMED.put(p.getUUID(), new Armed(t.getUUID(), p.level().getGameTime() + ARMED_TICKS, EXPLOIT * Casts.power(p)));
         p.serverLevel().playSound(null, p.getX(), p.getEyeY(), p.getZ(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 0.7f, 1.6f);
         push(p);
         return true;
@@ -288,7 +290,7 @@ public final class Weakness {
         boolean exploit = armed != null && !io.github.soundgoodizerfan.feedback.combat.cast.Finishers.striking() && armed.until() > p.level().getGameTime() && armed.target().equals(t.getUUID());
         boolean opening = Skills.unlocked(p, SkillKey.OPENING);
         SteamBurst.struck(p, t);
-        float bonus = exploit ? EXPLOIT : 0f;
+        float bonus = exploit ? armed.share() : 0f;
         if (FightStates.has(t, FightState.MARKED))
             bonus += Stats.of(p, Stat.MARKED_DAMAGE);
         if (opening) {

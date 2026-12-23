@@ -39,9 +39,10 @@ final class ShieldWall {
         if (p.getMainHandItem().getUseAnimation() != net.minecraft.world.item.UseAnim.BLOCK
                 && p.getOffhandItem().getUseAnimation() != net.minecraft.world.item.UseAnim.BLOCK)
             return false;
-        WALLS.put(p.getUUID(), new Wall(p.level().getGameTime() + TICKS, new java.util.HashSet<>()));
+        int ticks = Casts.span(p, TICKS);
+        WALLS.put(p.getUUID(), new Wall(p.level().getGameTime() + ticks, new java.util.HashSet<>()));
         Vec3 feet = p.position().add(0, 0.1, 0);
-        CastFx.shield(p, CastFx.ICE, 2.4f, TICKS);
+        CastFx.shield(p, CastFx.ICE, 2.4f, ticks);
         CastFx.debris(p.serverLevel(), feet.add(p.getLookAngle().multiply(1, 0, 1)), 10, 0.5);
         CastFx.sound(p.serverLevel(), feet, FSounds.CAST_WALL.get(), 1f, 1f);
         CombatCues.everyone(p, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 1.2f);

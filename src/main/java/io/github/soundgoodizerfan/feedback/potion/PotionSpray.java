@@ -61,16 +61,21 @@ public final class PotionSpray {
 
     /** What the stream does to a body that takes {@code mb} of it this tick. */
     public static void body(ServerLevel level, Entity owner, LivingEntity body, FluidStack fluid, int mb) {
+        body(level, owner, body, fluid, mb, 1f);
+    }
+
+    /** {@link #body(ServerLevel, Entity, LivingEntity, FluidStack, int)} where up to {@code most} (at least 1) full doses count, so a larger one lasts past the bottle's own length. */
+    public static void body(ServerLevel level, Entity owner, LivingEntity body, FluidStack fluid, int mb, float most) {
         PotionState state = live(level, fluid);
         if (state == null || mb <= 0)
             return;
         int amplifier = state.amplifierNow(level);
         var id = state.effect().get();
-        float share = Math.min(1f, mb / (float) PotionTuning.SPRAY_DOSE_MB);
+        float share = Math.min(most, mb / (float) PotionTuning.SPRAY_DOSE_MB);
         if (PotionEffects.EXPLOSION.equals(id) || PotionEffects.placeOnly(id))
             return; // acts where it lands
         if (PotionEffects.IGNITE.equals(id)) {
-            body.igniteForSeconds(Math.max(1f, state.duration() / FTuning.TICKS_PER_SECOND * (1 + amplifier) * Math.min(1f, mb / (float) PotionTuning.SPRAY_FIRE_MB)));
+            body.igniteForSeconds(Math.max(1f, state.duration() / FTuning.TICKS_PER_SECOND * (1 + amplifier) * Math.min(most, mb / (float) PotionTuning.SPRAY_FIRE_MB)));
             return;
         }
         if (PotionEffects.oneShot(id)) {
@@ -83,7 +88,7 @@ public final class PotionSpray {
             MobEffectInstance have = body.getEffect(h);
             return have != null && have.getAmplifier() >= amplifier ? have.getDuration() : 0;
         }).orElse(0);
-        PotionEffects.touch(body, id, amplifier, Math.min(state.duration(), left + add), 1f);
+        PotionEffects.touch(body, id, amplifier, Math.min(Math.round(state.duration() * most), left + add), 1f);
     }
 
     /** What the stream does where it lands: a place effect, a fire, a blast, each with the chance of its share of a bottle. */

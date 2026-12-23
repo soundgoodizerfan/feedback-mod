@@ -15,9 +15,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
  * A flipped coin for the clients to draw (the coin itself is a point on the server's arc, never an entity): it goes up at
- * {@code (x, y, z)} on game tick {@code born} in the colour of its metal, until a later message with {@code gone} says it is struck or fallen.
+ * {@code (x, y, z)} on game tick {@code born} in the colour of its metal, its arc {@code hang} times as slow, until a later message with
+ * {@code gone} says it is struck or fallen.
  */
-public record CoinFlipPayload(int id, boolean gone, double x, double y, double z, long born, int rgb) implements CustomPacketPayload {
+public record CoinFlipPayload(int id, boolean gone, double x, double y, double z, long born, float hang, int rgb) implements CustomPacketPayload {
 
     public static final Type<CoinFlipPayload> TYPE = new Type<>(Feedback.id("coin_flip"));
 
@@ -29,18 +30,19 @@ public record CoinFlipPayload(int id, boolean gone, double x, double y, double z
                 buf.writeDouble(p.y);
                 buf.writeDouble(p.z);
                 buf.writeLong(p.born);
+                buf.writeFloat(p.hang);
                 buf.writeInt(p.rgb);
             },
             buf -> new CoinFlipPayload(ByteBufCodecs.VAR_INT.decode(buf), buf.readBoolean(), buf.readDouble(), buf.readDouble(), buf.readDouble(),
-                    buf.readLong(), buf.readInt()));
+                    buf.readLong(), buf.readFloat(), buf.readInt()));
 
     @Override
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 
-    public static void send(ServerLevel level, int id, boolean gone, Vec3 at, long born, int rgb) {
-        PacketDistributor.sendToPlayersNear(level, null, at.x, at.y, at.z, 64, new CoinFlipPayload(id, gone, at.x, at.y, at.z, born, rgb));
+    public static void send(ServerLevel level, int id, boolean gone, Vec3 at, long born, float hang, int rgb) {
+        PacketDistributor.sendToPlayersNear(level, null, at.x, at.y, at.z, 64, new CoinFlipPayload(id, gone, at.x, at.y, at.z, born, hang, rgb));
     }
 
     public static void handle(CoinFlipPayload payload, IPayloadContext context) {

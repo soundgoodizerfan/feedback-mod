@@ -30,8 +30,9 @@ public final class Bind {
 
     /** Whose blow each fighter last parried; each fighter's lock; and who holds each foe. */
     private static final Transient<LivingEntity> PARRIED = Transient.create(AFTER);
-    private static final Transient<Lock> LOCKS = Transient.create(TICKS);
-    private static final Transient<UUID> HOLDER = Transient.create(TICKS);
+    private static final int LONGEST = Math.round(TICKS * CastTuning.WIND_FULL_POWER);
+    private static final Transient<Lock> LOCKS = Transient.create(LONGEST);
+    private static final Transient<UUID> HOLDER = Transient.create(LONGEST);
 
     private Bind() {
     }
@@ -47,10 +48,10 @@ public final class Bind {
         if (foe == null || !foe.isAlive() || foe.level() != p.level() || foe.distanceTo(p) > REACH)
             return Casts.refuse(p, "bind");
         PARRIED.remove(p.getUUID());
-        int ticks = Hobble.ticks(foe, TICKS);
+        int span = Casts.span(p, TICKS), ticks = Hobble.ticks(foe, span);
         foe.stopUsingItem();
         StateMoves.land(p, "bind", foe);
-        LOCKS.put(p.getUUID(), new Lock(foe, p.level().getGameTime() + ticks, Hobble.pin(p, foe, TICKS, 1), Hobble.put(p, ticks, 1)));
+        LOCKS.put(p.getUUID(), new Lock(foe, p.level().getGameTime() + ticks, Hobble.pin(p, foe, span, 1), Hobble.put(p, ticks, 1)));
         HOLDER.put(foe.getUUID(), p.getUUID());
         Vec3 mid = p.getEyePosition().add(foe.getEyePosition()).scale(0.5);
         CastFx.shards(p.serverLevel(), mid, CastFx.STEEL, 1.2f, 8);
