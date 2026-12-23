@@ -4,7 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-23
 
-- Doughs, noodles, breads, Pastry Shell and the Ceramic Plate have their own icons, and dish, soup, pie, wrap and bread icons take their colors from what is in them (see Food, Reading what you made).
+- Doughs, noodles, breads, Pastry Shell, Roasted Pumpkin, stockpot meals, the Glass Jar, Jar of Food and the Ceramic Plate have their own icons, and dish, soup, pie, wrap and bread icons take their colors from what is in them (see Food, Reading what you made).
 - Dish containers are shaped at the part benches: Ceramic Bowls and Plates at the Stonecutter with a sawblade, Wooden Skewers at the Woodworking Table with an axe, at the Smithing Table or Anvil with a hammer from a metal rod, or at the Stonecutter from a blaze or breeze rod. The Prep Table takes only finished containers (see Prep Table).
 - The Enchanting Table's screen is simpler. Click an element's bar to list its effects; only those that do something on the seated part show, and effects with no rite are one counted row. Picking from a mirror bar turns the word round by itself, so the Flip box is gone. The pad says what the effect does on this part, and the button names what is missing or the price.
 - Fixed: the table's empty part slot can be seen.
