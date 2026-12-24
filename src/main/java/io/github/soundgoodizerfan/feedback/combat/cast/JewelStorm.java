@@ -19,7 +19,6 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.RingKinds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
@@ -35,7 +34,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Fulgur and Obex sides of the jewel casts: Charge, Drain, Conduct, Baffle, Grudge, Calm, Piezo, Spend, Ring, Hush, Gauge and the lightning
+ * The Fulgur and Obex sides of the jewel casts: Charge, Drain, Conduct, Baffle, Piezo, Motor, Ring, Hush and the lightning
  * guard. Charge is the one a Charge tool already keeps ({@link ChargeKinds}): a cast spends what the caster carries, so with none carried
  * the stored-charge casts do nothing and cost nothing.
  */
@@ -56,17 +55,14 @@ final class JewelStorm {
     }
 
     static {
-        put("charge", Tier.MEDIUM, JewelStorm::spark, c -> discharge(c, false));
+        put("charge", Tier.MEDIUM, JewelStorm::spark, JewelStorm::discharge);
         put("charge_mirror", Tier.MEDIUM, JewelStorm::drainAimed, JewelStorm::drainAll);
         put("conduct", Tier.HIGH, JewelStorm::bolt, JewelStorm::becomeRod);
         put("conduct_mirror", Tier.LOW, JewelStorm::earth, JewelStorm::insulate);
-        put("grudge", Tier.MEDIUM, JewelStorm::blow, c -> discharge(c, true));
-        put("grudge_mirror", Tier.MEDIUM, JewelStorm::settle, JewelStorm::cleanse);
         put("piezo", Tier.MEDIUM, JewelStorm::jolt, JewelStorm::arcBack);
         put("piezo_mirror", Tier.MEDIUM, JewelStorm::force, JewelStorm::stiffen);
         put("ring", Tier.LOW, JewelStorm::bellAimed, JewelStorm::clang);
         put("ring_mirror", Tier.MEDIUM, JewelStorm::hushAimed, JewelStorm::hushSelf);
-        put("gauge", Tier.LOW, JewelStorm::readAimed, JewelStorm::readAll);
         put("ward_fulgur", Tier.MEDIUM, c -> JewelEffects.guardAimed(c, ELEMENT_LIGHTNING), c -> JewelEffects.guardAll(c, ELEMENT_LIGHTNING));
         put("ward_fulgur_mirror", Tier.MEDIUM, c -> JewelEffects.guardAimed(c, ELEMENT_LIGHTNING), c -> JewelEffects.guardAll(c, ELEMENT_LIGHTNING));
     }
@@ -113,13 +109,13 @@ final class JewelStorm {
         return true;
     }
 
-    /** Spends carried charge on everything near (the whole of it for Grudge). */
-    private static boolean discharge(Ctx c, boolean all) {
+    /** Spends carried charge on everything near. */
+    private static boolean discharge(Ctx c) {
         float drawn = spend(c);
         if (drawn <= 0f)
             return false;
         List<LivingEntity> near = JewelEffects.around(c);
-        float each = drawn * DAMAGE_PER_CHARGE / Math.max(1, near.size()) * (all ? 1.5f : 1f);
+        float each = drawn * DAMAGE_PER_CHARGE / Math.max(1, near.size());
         near.forEach(e -> shock(c, e, Math.max(1f, each)));
         JewelEffects.puff(c, ParticleTypes.ELECTRIC_SPARK, c.p().position().add(0, 1, 0), 40);
         return true;
@@ -205,41 +201,6 @@ final class JewelStorm {
         insulateOne(c, c.p());
         JewelEffects.puff(c, ParticleTypes.SMOKE, c.p().position().add(0, 1, 0), 14);
         return true;
-    }
-
-    /** Charge carried, spent as one blow at the aimed creature. */
-    private static boolean blow(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null || !JewelEffects.harmable(c, target))
-            return false;
-        float drawn = spend(c);
-        if (drawn <= 0f)
-            return false;
-        shock(c, target, Math.max(1f, drawn * DAMAGE_PER_CHARGE * 1.5f));
-        JewelEffects.puff(c, ParticleTypes.ELECTRIC_SPARK, target.getBoundingBox().getCenter(), 16);
-        return true;
-    }
-
-    /** Settles a creature: it drops its anger. */
-    private static boolean settle(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null)
-            return false;
-        target.setLastHurtByMob(null);
-        if (target instanceof Mob mob) {
-            mob.setTarget(null);
-            mob.setAggressive(false);
-        }
-        JewelEffects.puff(c, ParticleTypes.HAPPY_VILLAGER, target.getBoundingBox().getCenter(), 8);
-        return true;
-    }
-
-    private static boolean cleanse(Ctx c) {
-        boolean any = false;
-        for (var effect : List.of(MobEffects.POISON, MobEffects.CONFUSION, MobEffects.WEAKNESS, MobEffects.HUNGER))
-            any |= c.p().removeEffect(effect);
-        JewelEffects.puff(c, ParticleTypes.HAPPY_VILLAGER, c.p().position().add(0, 1, 0), 12);
-        return any;
     }
 
     /** A jolt as large as half the last blow the caster took. */
@@ -334,37 +295,5 @@ final class JewelStorm {
         RingKinds.hushFor(c.p(), c.ticks());
         JewelEffects.puff(c, ParticleTypes.SMOKE, c.p().position().add(0, 1, 0), 12);
         return true;
-    }
-
-    /** Names a creature in words: health, armour, mass and its effects. */
-    private static Component read(LivingEntity e) {
-        StringBuilder effects = new StringBuilder();
-        for (MobEffectInstance m : e.getActiveEffects())
-            effects.append(effects.isEmpty() ? "" : ", ").append(m.getEffect().value().getDisplayName().getString()).append(' ').append(m.getAmplifier() + 1);
-        return Component.translatable("feedback.jewel.gauge.creature", e.getDisplayName(), Math.round(e.getHealth()), Math.round(e.getMaxHealth()),
-                Math.round(e.getArmorValue()), Math.round(BodyMass.of(e)), effects.isEmpty() ? Component.translatable("feedback.jewel.gauge.none") : effects.toString());
-    }
-
-    private static boolean readAimed(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target != null) {
-            c.p().displayClientMessage(read(target), false);
-            return true;
-        }
-        BlockHitResult hit = JewelEffects.aimedBlock(c, false);
-        if (hit == null)
-            return false;
-        var state = c.p().level().getBlockState(hit.getBlockPos());
-        c.p().displayClientMessage(Component.translatable("feedback.jewel.gauge.block", state.getBlock().getName(),
-                state.getDestroySpeed(c.p().level(), hit.getBlockPos())), false);
-        return true;
-    }
-
-    private static boolean readAll(Ctx c) {
-        List<LivingEntity> near = JewelEffects.around(c);
-        near.stream().limit(6).forEach(e -> c.p().displayClientMessage(read(e), false));
-        if (near.size() > 6)
-            c.p().displayClientMessage(Component.translatable("feedback.jewel.gauge.more", near.size() - 6), false);
-        return !near.isEmpty();
     }
 }

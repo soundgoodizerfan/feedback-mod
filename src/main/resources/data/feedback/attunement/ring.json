@@ -4,30 +4,26 @@
   "draw_level": 10,
   "target": 0.5,
   "band": 0.07,
+  "contacts": {
+    "struck": {
+      "kind": "ring"
+    },
+    "holder": {
+      "kind": "ring_wielder"
+    },
+    "attacker": {
+      "kind": "ring_attacker"
+    },
+    "wearer": {
+      "kind": "ring_wielder"
+    }
+  },
   "roles": {
-    "blade": {
-      "kind": "ring"
-    },
-    "head": {
-      "kind": "ring"
-    },
-    "tip": {
-      "kind": "ring"
-    },
-    "plate": {
-      "kind": "worn_ring"
-    },
-    "lining": {
-      "kind": "worn_ring"
-    },
-    "studs": {
-      "kind": "worn_ring"
-    },
     "muzzle_brake": {
-      "kind": "ring"
+      "kind": "ring_wielder"
     },
     "suppressor": {
-      "kind": "ring"
+      "kind": "ring_wielder"
     },
     "flywheel_disc": {
       "kind": "ring"
@@ -40,24 +36,6 @@
     },
     "compressor_rotor": {
       "kind": "ring"
-    },
-    "shell": {
-      "kind": "worn_ring"
-    },
-    "hard_liner": {
-      "kind": "worn_ring"
-    },
-    "strap": {
-      "kind": "worn_ring"
-    },
-    "pack_frame": {
-      "kind": "worn_ring"
-    },
-    "hip_belt": {
-      "kind": "worn_ring"
-    },
-    "buckle": {
-      "kind": "worn_ring"
     },
     "bed_frame": {
       "kind": "ring"
@@ -65,15 +43,6 @@
     "container": {
       "kind": "meal_ring"
     },
-    "module_casing": {
-      "kind": "worn_ring"
-    },
-    "module_plating": {
-      "kind": "worn_ring"
-    },
-    "wiring": {
-      "kind": "worn_ring"
-    },
     "wheel": {
       "kind": "ring"
     },
@@ -86,15 +55,6 @@
     "centrifuge_rotor": {
       "kind": "ring"
     },
-    "body": {
-      "kind": "worn_ring"
-    },
-    "coil_element": {
-      "kind": "worn_ring"
-    },
-    "whip": {
-      "kind": "worn_ring"
-    },
     "jet_compressor": {
       "kind": "ring"
     },
@@ -104,80 +64,14 @@
     "second_noisemaker": {
       "kind": "ring"
     },
-    "resonator_electrode": {
-      "kind": "worn_ring"
-    },
-    "face_piece": {
-      "kind": "worn_ring"
-    },
-    "robot_radio": {
-      "kind": "worn_ring"
-    },
     "roll": {
       "kind": "ring"
     },
     "bowl": {
       "kind": "ring"
     },
-    "module_optic": {
-      "kind": "worn_ring"
-    },
-    "module_filter": {
-      "kind": "worn_ring"
-    },
-    "module_thermal": {
-      "kind": "worn_ring"
-    },
-    "module_actuator": {
-      "kind": "worn_ring"
-    },
-    "module_thruster": {
-      "kind": "worn_ring"
-    },
-    "module_coil": {
-      "kind": "worn_ring"
-    },
-    "module_spring": {
-      "kind": "worn_ring"
-    },
-    "module_tread": {
-      "kind": "worn_ring"
-    },
-    "module_dispenser": {
-      "kind": "worn_ring"
-    },
-    "module_heatpump": {
-      "kind": "worn_ring"
-    },
-    "module_mask": {
-      "kind": "worn_ring"
-    },
-    "module_winch": {
-      "kind": "worn_ring"
-    },
-    "module_mount": {
-      "kind": "worn_ring"
-    },
-    "module_program": {
-      "kind": "worn_ring"
-    },
-    "thermo_wire": {
-      "kind": "worn_ring"
-    },
-    "thermo_leg": {
-      "kind": "worn_ring"
-    },
     "die": {
       "kind": "ring"
-    },
-    "circlet_stone": {
-      "kind": "worn_ring"
-    },
-    "mask_shell": {
-      "kind": "worn_ring"
-    },
-    "pendant_stone": {
-      "kind": "worn_ring"
     },
     "ring_stone": {
       "kind": "cast_ring"
@@ -205,32 +99,64 @@
     },
     "bead_5": {
       "kind": "cast_ring"
+    },
+    "wiring": {
+      "kind": "ring_attacker"
+    },
+    "coil_element": {
+      "kind": "ring_attacker"
+    },
+    "whip": {
+      "kind": "ring_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "ring_attacker"
+    },
+    "robot_radio": {
+      "kind": "ring_attacker"
+    },
+    "thermo_wire": {
+      "kind": "ring_attacker"
+    },
+    "thermo_leg": {
+      "kind": "ring_attacker"
+    },
+    "body": {
+      "kind": "ring_attacker"
+    },
+    "face_piece": {
+      "kind": "ring_attacker"
+    },
+    "circlet_stone": {
+      "kind": "ring_wielder"
+    },
+    "mask_shell": {
+      "kind": "ring_wielder"
+    },
+    "pendant_stone": {
+      "kind": "ring_wielder"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "hush"
+    },
+    "holder": {
+      "kind": "hush_wielder"
+    },
+    "attacker": {
+      "kind": "hush_attacker"
+    },
+    "wearer": {
+      "kind": "hush_wielder"
     }
   },
   "mirror": {
-    "blade": {
-      "kind": "hush"
-    },
-    "head": {
-      "kind": "hush"
-    },
-    "tip": {
-      "kind": "hush"
-    },
-    "plate": {
-      "kind": "worn_hush"
-    },
-    "lining": {
-      "kind": "worn_hush"
-    },
-    "studs": {
-      "kind": "worn_hush"
-    },
     "muzzle_brake": {
-      "kind": "hush"
+      "kind": "hush_wielder"
     },
     "suppressor": {
-      "kind": "hush"
+      "kind": "hush_wielder"
     },
     "flywheel_disc": {
       "kind": "hush"
@@ -244,35 +170,8 @@
     "compressor_rotor": {
       "kind": "hush"
     },
-    "shell": {
-      "kind": "worn_hush"
-    },
-    "hard_liner": {
-      "kind": "worn_hush"
-    },
-    "strap": {
-      "kind": "worn_hush"
-    },
-    "pack_frame": {
-      "kind": "worn_hush"
-    },
-    "hip_belt": {
-      "kind": "worn_hush"
-    },
-    "buckle": {
-      "kind": "worn_hush"
-    },
     "bed_frame": {
       "kind": "hush"
-    },
-    "module_casing": {
-      "kind": "worn_hush"
-    },
-    "module_plating": {
-      "kind": "worn_hush"
-    },
-    "wiring": {
-      "kind": "worn_hush"
     },
     "wheel": {
       "kind": "hush"
@@ -286,15 +185,6 @@
     "centrifuge_rotor": {
       "kind": "hush"
     },
-    "body": {
-      "kind": "worn_hush"
-    },
-    "coil_element": {
-      "kind": "worn_hush"
-    },
-    "whip": {
-      "kind": "worn_hush"
-    },
     "jet_compressor": {
       "kind": "hush"
     },
@@ -304,83 +194,17 @@
     "second_noisemaker": {
       "kind": "hush"
     },
-    "resonator_electrode": {
-      "kind": "worn_hush"
-    },
-    "face_piece": {
-      "kind": "worn_hush"
-    },
-    "robot_radio": {
-      "kind": "worn_hush"
-    },
     "roll": {
       "kind": "hush"
     },
     "bowl": {
       "kind": "hush"
     },
-    "module_optic": {
-      "kind": "worn_hush"
-    },
-    "module_filter": {
-      "kind": "worn_hush"
-    },
-    "module_thermal": {
-      "kind": "worn_hush"
-    },
-    "module_actuator": {
-      "kind": "worn_hush"
-    },
-    "module_thruster": {
-      "kind": "worn_hush"
-    },
-    "module_coil": {
-      "kind": "worn_hush"
-    },
-    "module_spring": {
-      "kind": "worn_hush"
-    },
-    "module_tread": {
-      "kind": "worn_hush"
-    },
-    "module_dispenser": {
-      "kind": "worn_hush"
-    },
-    "module_heatpump": {
-      "kind": "worn_hush"
-    },
-    "module_mask": {
-      "kind": "worn_hush"
-    },
-    "module_winch": {
-      "kind": "worn_hush"
-    },
-    "module_mount": {
-      "kind": "worn_hush"
-    },
-    "module_program": {
-      "kind": "worn_hush"
-    },
-    "thermo_wire": {
-      "kind": "worn_hush"
-    },
-    "thermo_leg": {
-      "kind": "worn_hush"
-    },
     "die": {
       "kind": "hush"
     },
     "container": {
       "kind": "meal_hush"
-    },
-    "circlet_stone": {
-      "kind": "worn_hush"
-    },
-    "mask_shell": {
-      "kind": "worn_hush"
-    },
-    "pendant_stone": {
-      "kind": "worn_hush"
     },
     "ring_stone": {
       "kind": "cast_ring_mirror"
@@ -408,6 +232,42 @@
     },
     "bead_5": {
       "kind": "cast_ring_mirror"
+    },
+    "wiring": {
+      "kind": "hush_attacker"
+    },
+    "coil_element": {
+      "kind": "hush_attacker"
+    },
+    "whip": {
+      "kind": "hush_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "hush_attacker"
+    },
+    "robot_radio": {
+      "kind": "hush_attacker"
+    },
+    "thermo_wire": {
+      "kind": "hush_attacker"
+    },
+    "thermo_leg": {
+      "kind": "hush_attacker"
+    },
+    "body": {
+      "kind": "hush_attacker"
+    },
+    "face_piece": {
+      "kind": "hush_attacker"
+    },
+    "circlet_stone": {
+      "kind": "hush_wielder"
+    },
+    "mask_shell": {
+      "kind": "hush_wielder"
+    },
+    "pendant_stone": {
+      "kind": "hush_wielder"
     }
   },
   "offering": "conductivity"

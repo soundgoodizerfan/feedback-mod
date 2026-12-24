@@ -3,39 +3,23 @@
   "stages": 2,
   "target": 0.35,
   "band": 0.08,
-  "roles": {
-    "head": {
+  "contacts": {
+    "struck": {
       "kind": "pulse"
     },
-    "second_head": {
-      "kind": "pulse"
+    "holder": {
+      "kind": "pulse_wielder"
     },
-    "blade": {
-      "kind": "pulse"
-    },
-    "plate": {
+    "attacker": {
       "kind": "arc"
     },
+    "wearer": {
+      "kind": "squeeze_wielder"
+    }
+  },
+  "roles": {
     "pistons": {
       "kind": "pulse"
-    },
-    "shell": {
-      "kind": "arc"
-    },
-    "hard_liner": {
-      "kind": "arc"
-    },
-    "strap": {
-      "kind": "arc"
-    },
-    "pack_frame": {
-      "kind": "arc"
-    },
-    "hip_belt": {
-      "kind": "arc"
-    },
-    "buckle": {
-      "kind": "arc"
     },
     "bed_frame": {
       "kind": "bed_pulse"
@@ -43,104 +27,17 @@
     "container": {
       "kind": "meal_pulse"
     },
-    "module_casing": {
-      "kind": "arc"
-    },
-    "module_plating": {
-      "kind": "arc"
-    },
-    "wiring": {
-      "kind": "arc"
-    },
-    "stock": {
-      "kind": "pulse"
-    },
     "bayonet": {
       "kind": "pulse"
     },
     "wheel": {
       "kind": "pulse"
     },
-    "body": {
-      "kind": "arc"
-    },
-    "coil_element": {
-      "kind": "arc"
-    },
-    "whip": {
-      "kind": "arc"
-    },
-    "resonator_electrode": {
-      "kind": "arc"
-    },
-    "face_piece": {
-      "kind": "arc"
-    },
-    "robot_radio": {
-      "kind": "arc"
-    },
     "roll": {
       "kind": "pulse"
     },
-    "module_optic": {
-      "kind": "arc"
-    },
-    "module_filter": {
-      "kind": "arc"
-    },
-    "module_thermal": {
-      "kind": "arc"
-    },
-    "module_actuator": {
-      "kind": "arc"
-    },
-    "module_thruster": {
-      "kind": "arc"
-    },
-    "module_coil": {
-      "kind": "arc"
-    },
-    "module_spring": {
-      "kind": "arc"
-    },
-    "module_tread": {
-      "kind": "arc"
-    },
-    "module_dispenser": {
-      "kind": "arc"
-    },
-    "module_heatpump": {
-      "kind": "arc"
-    },
-    "module_mask": {
-      "kind": "arc"
-    },
-    "module_winch": {
-      "kind": "arc"
-    },
-    "module_mount": {
-      "kind": "arc"
-    },
-    "module_program": {
-      "kind": "arc"
-    },
-    "thermo_wire": {
-      "kind": "arc"
-    },
-    "thermo_leg": {
-      "kind": "arc"
-    },
     "die": {
       "kind": "pulse"
-    },
-    "circlet_stone": {
-      "kind": "arc"
-    },
-    "mask_shell": {
-      "kind": "arc"
-    },
-    "pendant_stone": {
-      "kind": "arc"
     },
     "ring_stone": {
       "kind": "cast_piezo"
@@ -168,41 +65,61 @@
     },
     "bead_5": {
       "kind": "cast_piezo"
+    },
+    "wiring": {
+      "kind": "arc"
+    },
+    "coil_element": {
+      "kind": "arc"
+    },
+    "whip": {
+      "kind": "arc"
+    },
+    "resonator_electrode": {
+      "kind": "arc"
+    },
+    "robot_radio": {
+      "kind": "arc"
+    },
+    "thermo_wire": {
+      "kind": "arc"
+    },
+    "thermo_leg": {
+      "kind": "arc"
+    },
+    "body": {
+      "kind": "arc"
+    },
+    "face_piece": {
+      "kind": "arc"
+    },
+    "circlet_stone": {
+      "kind": "squeeze_wielder"
+    },
+    "mask_shell": {
+      "kind": "squeeze_wielder"
+    },
+    "pendant_stone": {
+      "kind": "squeeze_wielder"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "drive"
+    },
+    "holder": {
+      "kind": "drive_wielder"
+    },
+    "attacker": {
+      "kind": "drive_attacker"
+    },
+    "wearer": {
+      "kind": "run_wielder"
     }
   },
   "mirror": {
-    "head": {
-      "kind": "drive"
-    },
-    "second_head": {
-      "kind": "drive"
-    },
-    "blade": {
-      "kind": "drive"
-    },
-    "plate": {
-      "kind": "stiffen"
-    },
     "pistons": {
       "kind": "drive"
-    },
-    "shell": {
-      "kind": "stiffen"
-    },
-    "hard_liner": {
-      "kind": "stiffen"
-    },
-    "strap": {
-      "kind": "stiffen"
-    },
-    "pack_frame": {
-      "kind": "stiffen"
-    },
-    "hip_belt": {
-      "kind": "stiffen"
-    },
-    "buckle": {
-      "kind": "stiffen"
     },
     "bed_frame": {
       "kind": "bed_drive"
@@ -210,104 +127,17 @@
     "container": {
       "kind": "meal_drive"
     },
-    "module_casing": {
-      "kind": "stiffen"
-    },
-    "module_plating": {
-      "kind": "stiffen"
-    },
-    "wiring": {
-      "kind": "stiffen"
-    },
-    "stock": {
-      "kind": "drive"
-    },
     "bayonet": {
       "kind": "drive"
     },
     "wheel": {
       "kind": "drive"
     },
-    "body": {
-      "kind": "stiffen"
-    },
-    "coil_element": {
-      "kind": "stiffen"
-    },
-    "whip": {
-      "kind": "stiffen"
-    },
-    "resonator_electrode": {
-      "kind": "stiffen"
-    },
-    "face_piece": {
-      "kind": "stiffen"
-    },
-    "robot_radio": {
-      "kind": "stiffen"
-    },
     "roll": {
       "kind": "drive"
     },
-    "module_optic": {
-      "kind": "stiffen"
-    },
-    "module_filter": {
-      "kind": "stiffen"
-    },
-    "module_thermal": {
-      "kind": "stiffen"
-    },
-    "module_actuator": {
-      "kind": "stiffen"
-    },
-    "module_thruster": {
-      "kind": "stiffen"
-    },
-    "module_coil": {
-      "kind": "stiffen"
-    },
-    "module_spring": {
-      "kind": "stiffen"
-    },
-    "module_tread": {
-      "kind": "stiffen"
-    },
-    "module_dispenser": {
-      "kind": "stiffen"
-    },
-    "module_heatpump": {
-      "kind": "stiffen"
-    },
-    "module_mask": {
-      "kind": "stiffen"
-    },
-    "module_winch": {
-      "kind": "stiffen"
-    },
-    "module_mount": {
-      "kind": "stiffen"
-    },
-    "module_program": {
-      "kind": "stiffen"
-    },
-    "thermo_wire": {
-      "kind": "stiffen"
-    },
-    "thermo_leg": {
-      "kind": "stiffen"
-    },
     "die": {
       "kind": "drive"
-    },
-    "circlet_stone": {
-      "kind": "stiffen"
-    },
-    "mask_shell": {
-      "kind": "stiffen"
-    },
-    "pendant_stone": {
-      "kind": "stiffen"
     },
     "ring_stone": {
       "kind": "cast_piezo_mirror"
@@ -335,6 +165,42 @@
     },
     "bead_5": {
       "kind": "cast_piezo_mirror"
+    },
+    "wiring": {
+      "kind": "drive_attacker"
+    },
+    "coil_element": {
+      "kind": "drive_attacker"
+    },
+    "whip": {
+      "kind": "drive_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "drive_attacker"
+    },
+    "robot_radio": {
+      "kind": "drive_attacker"
+    },
+    "thermo_wire": {
+      "kind": "drive_attacker"
+    },
+    "thermo_leg": {
+      "kind": "drive_attacker"
+    },
+    "body": {
+      "kind": "drive_attacker"
+    },
+    "face_piece": {
+      "kind": "drive_attacker"
+    },
+    "circlet_stone": {
+      "kind": "run_wielder"
+    },
+    "mask_shell": {
+      "kind": "run_wielder"
+    },
+    "pendant_stone": {
+      "kind": "run_wielder"
     }
   },
   "offering": "hardness"

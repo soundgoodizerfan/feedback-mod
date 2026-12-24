@@ -424,9 +424,9 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
                 if (level.getGameTime() % 10 == 0) {
                     level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ANVIL_HIT,
                             net.minecraft.sounds.SoundSource.BLOCKS, 0.4f, 1.6f);
-                    // The pistons under knock are a working face under strain: a piezo part charges a jar beside the engine, a sensing one says how hard.
+                    // The pistons under knock are a working face under strain: a piezo part charges a jar beside the engine.
                     io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.strain(level, pos,
-                            io.github.soundgoodizerfan.feedback.modular.attunement.MachineAura.levelsOf(this), opening(), 1f);
+                            io.github.soundgoodizerfan.feedback.modular.attunement.MachineAura.levelsOf(this));
                 }
             }
         }

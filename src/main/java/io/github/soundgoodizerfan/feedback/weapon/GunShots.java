@@ -448,8 +448,6 @@ public final class GunShots {
             if (shooter instanceof Player holder)
                 holder.displayClientMessage(net.minecraft.network.chat.Component.translatable("gun.feedback.fitting_melted",
                         net.minecraft.network.chat.Component.translatable(lostFitting.langKey())), true);
-        if (shooter instanceof Player attuned)
-            io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.fired(attuned, gun, figures);
         io.github.soundgoodizerfan.feedback.modular.attunement.RecallKinds.refund(gun, level, round);
         var projectile = materials.get(round.slugMaterial());
         io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launching(shooter, gun, round);

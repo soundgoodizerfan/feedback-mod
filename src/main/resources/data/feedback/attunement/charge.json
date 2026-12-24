@@ -3,27 +3,25 @@
   "stages": 3,
   "target": 0.7,
   "band": 0.06,
+  "contacts": {
+    "struck": {
+      "kind": "build",
+      "flaw": 1
+    },
+    "holder": {
+      "kind": "gather_wielder",
+      "flaw": 1
+    },
+    "attacker": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "wearer": {
+      "kind": "capacitor",
+      "flaw": 1
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "build",
-      "flaw": 1
-    },
-    "second_head": {
-      "kind": "build",
-      "flaw": 1
-    },
-    "blade": {
-      "kind": "build",
-      "flaw": 1
-    },
-    "plate": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "lining": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
     "foil": {
       "kind": "build"
     },
@@ -42,55 +40,11 @@
     "case": {
       "kind": "capacitor"
     },
-    "shell": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "hard_liner": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "strap": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "pack_frame": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "hip_belt": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "buckle": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
     "seat": {
       "kind": "pulse_bank"
     },
     "casing": {
       "kind": "blast_arc"
-    },
-    "module_casing": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_plating": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "wiring": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "barrel": {
-      "kind": "build",
-      "flaw": 1
-    },
-    "second_barrel": {
-      "kind": "build",
-      "flaw": 1
     },
     "mattress": {
       "kind": "bed_charge"
@@ -102,102 +56,14 @@
     "burner_nozzle": {
       "kind": "blast_arc"
     },
-    "body": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "coil_element": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "whip": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
     "jet_nozzle": {
       "kind": "blast_arc"
-    },
-    "resonator_electrode": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "face_piece": {
-      "kind": "capacitor",
-      "flaw": 1
     },
     "robot_head": {
       "kind": "blast_arc"
     },
-    "robot_radio": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
     "roll": {
       "kind": "build",
-      "flaw": 1
-    },
-    "module_optic": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_filter": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_thermal": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_actuator": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_thruster": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_coil": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_spring": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_tread": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_dispenser": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_heatpump": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_mask": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_winch": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_mount": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "module_program": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "thermo_wire": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "thermo_leg": {
-      "kind": "capacitor",
       "flaw": 1
     },
     "tube_envelope": {
@@ -205,26 +71,6 @@
     },
     "die": {
       "kind": "build",
-      "flaw": 1
-    },
-    "handle": {
-      "kind": "build",
-      "flaw": 1
-    },
-    "grip": {
-      "kind": "build",
-      "flaw": 1
-    },
-    "circlet_stone": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "mask_shell": {
-      "kind": "capacitor",
-      "flaw": 1
-    },
-    "pendant_stone": {
-      "kind": "capacitor",
       "flaw": 1
     },
     "ring_stone": {
@@ -253,32 +99,122 @@
     },
     "bead_5": {
       "kind": "cast_charge"
+    },
+    "wiring": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "coil_element": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "whip": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "resonator_electrode": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "robot_radio": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "thermo_wire": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "thermo_leg": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "body": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "face_piece": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "capacitor",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "capacitor",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "capacitor",
+      "flaw": 1
+    },
+    "housing": {
+      "kind": "grudge"
+    },
+    "volute": {
+      "kind": "grudge"
+    },
+    "engine_block": {
+      "kind": "grudge"
+    },
+    "vessel_shell": {
+      "kind": "grudge"
+    },
+    "boiler_shell": {
+      "kind": "grudge"
+    },
+    "tank_shell": {
+      "kind": "grudge"
+    },
+    "gearbox_case": {
+      "kind": "grudge"
+    },
+    "bed_frame": {
+      "kind": "grudge"
+    },
+    "tank": {
+      "kind": "grudge"
+    },
+    "crucible_shell": {
+      "kind": "grudge"
+    },
+    "note_body": {
+      "kind": "grudge"
+    },
+    "robot_drive": {
+      "kind": "grudge"
+    },
+    "robot_loader": {
+      "kind": "grudge"
+    },
+    "tube_plate": {
+      "kind": "grudge"
+    },
+    "container": {
+      "kind": "meal_grudge"
+    },
+    "bayonet": {
+      "kind": "build",
+      "flaw": 1
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "bleed"
+    },
+    "holder": {
+      "kind": "earth_wielder"
+    },
+    "attacker": {
+      "kind": "sap_attacker"
+    },
+    "wearer": {
+      "kind": "shunt"
     }
   },
   "mirror": {
-    "handle": {
-      "kind": "bleed"
-    },
-    "grip": {
-      "kind": "bleed"
-    },
     "mattress": {
       "kind": "bed_ground"
-    },
-    "head": {
-      "kind": "bleed"
-    },
-    "second_head": {
-      "kind": "bleed"
-    },
-    "blade": {
-      "kind": "bleed"
-    },
-    "plate": {
-      "kind": "shunt"
-    },
-    "lining": {
-      "kind": "shunt"
     },
     "foil": {
       "kind": "bleed"
@@ -298,44 +234,11 @@
     "case": {
       "kind": "shunt"
     },
-    "shell": {
-      "kind": "shunt"
-    },
-    "hard_liner": {
-      "kind": "shunt"
-    },
-    "strap": {
-      "kind": "shunt"
-    },
-    "pack_frame": {
-      "kind": "shunt"
-    },
-    "hip_belt": {
-      "kind": "shunt"
-    },
-    "buckle": {
-      "kind": "shunt"
-    },
     "seat": {
       "kind": "pulse_drain"
     },
     "casing": {
       "kind": "blast_dry"
-    },
-    "module_casing": {
-      "kind": "shunt"
-    },
-    "module_plating": {
-      "kind": "shunt"
-    },
-    "wiring": {
-      "kind": "shunt"
-    },
-    "barrel": {
-      "kind": "bleed"
-    },
-    "second_barrel": {
-      "kind": "bleed"
     },
     "wheel": {
       "kind": "bleed"
@@ -343,95 +246,20 @@
     "burner_nozzle": {
       "kind": "blast_dry"
     },
-    "body": {
-      "kind": "shunt"
-    },
-    "coil_element": {
-      "kind": "shunt"
-    },
-    "whip": {
-      "kind": "shunt"
-    },
     "jet_nozzle": {
       "kind": "blast_dry"
-    },
-    "resonator_electrode": {
-      "kind": "shunt"
-    },
-    "face_piece": {
-      "kind": "shunt"
     },
     "robot_head": {
       "kind": "blast_dry"
     },
-    "robot_radio": {
-      "kind": "shunt"
-    },
     "roll": {
       "kind": "bleed"
-    },
-    "module_optic": {
-      "kind": "shunt"
-    },
-    "module_filter": {
-      "kind": "shunt"
-    },
-    "module_thermal": {
-      "kind": "shunt"
-    },
-    "module_actuator": {
-      "kind": "shunt"
-    },
-    "module_thruster": {
-      "kind": "shunt"
-    },
-    "module_coil": {
-      "kind": "shunt"
-    },
-    "module_spring": {
-      "kind": "shunt"
-    },
-    "module_tread": {
-      "kind": "shunt"
-    },
-    "module_dispenser": {
-      "kind": "shunt"
-    },
-    "module_heatpump": {
-      "kind": "shunt"
-    },
-    "module_mask": {
-      "kind": "shunt"
-    },
-    "module_winch": {
-      "kind": "shunt"
-    },
-    "module_mount": {
-      "kind": "shunt"
-    },
-    "module_program": {
-      "kind": "shunt"
-    },
-    "thermo_wire": {
-      "kind": "shunt"
-    },
-    "thermo_leg": {
-      "kind": "shunt"
     },
     "tube_envelope": {
       "kind": "shunt"
     },
     "die": {
       "kind": "bleed"
-    },
-    "circlet_stone": {
-      "kind": "shunt"
-    },
-    "mask_shell": {
-      "kind": "shunt"
-    },
-    "pendant_stone": {
-      "kind": "shunt"
     },
     "ring_stone": {
       "kind": "cast_charge_mirror"
@@ -459,13 +287,97 @@
     },
     "bead_5": {
       "kind": "cast_charge_mirror"
+    },
+    "wiring": {
+      "kind": "sap_attacker"
+    },
+    "coil_element": {
+      "kind": "sap_attacker"
+    },
+    "whip": {
+      "kind": "sap_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "sap_attacker"
+    },
+    "robot_radio": {
+      "kind": "sap_attacker"
+    },
+    "thermo_wire": {
+      "kind": "sap_attacker"
+    },
+    "thermo_leg": {
+      "kind": "sap_attacker"
+    },
+    "body": {
+      "kind": "sap_attacker"
+    },
+    "face_piece": {
+      "kind": "sap_attacker"
+    },
+    "circlet_stone": {
+      "kind": "shunt"
+    },
+    "mask_shell": {
+      "kind": "shunt"
+    },
+    "pendant_stone": {
+      "kind": "shunt"
+    },
+    "housing": {
+      "kind": "calm"
+    },
+    "volute": {
+      "kind": "calm"
+    },
+    "engine_block": {
+      "kind": "calm"
+    },
+    "vessel_shell": {
+      "kind": "calm"
+    },
+    "boiler_shell": {
+      "kind": "calm"
+    },
+    "tank_shell": {
+      "kind": "calm"
+    },
+    "gearbox_case": {
+      "kind": "calm"
+    },
+    "bed_frame": {
+      "kind": "calm"
+    },
+    "tank": {
+      "kind": "calm"
+    },
+    "crucible_shell": {
+      "kind": "calm"
+    },
+    "note_body": {
+      "kind": "calm"
+    },
+    "robot_drive": {
+      "kind": "calm"
+    },
+    "robot_loader": {
+      "kind": "calm"
+    },
+    "tube_plate": {
+      "kind": "calm"
+    },
+    "container": {
+      "kind": "meal_calm"
+    },
+    "bayonet": {
+      "kind": "bleed"
     }
   },
+  "offering": "conductivity",
   "books": [
     "minecraft:power",
     "minecraft:impaling",
     "goety:potency",
     "malum:animated"
-  ],
-  "offering": "conductivity"
+  ]
 }

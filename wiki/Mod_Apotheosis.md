@@ -32,7 +32,7 @@ Four attunements exist for Apothic enchantments:
 - **Felling** (Chainsaw; its mirror is Prune): a log it cuts brings down the logs joined to it, each costing a point of wear. It also acts on a cutter head, wheel or bit.
 - **Chromatic**: the part's name cycles through colors. It is written reversed.
 
-Other Apothic enchantments are attunements too: Crescendo of Bolts is **Echo**, Growth Serum and Nature's Blessing **Bloom**, Tempting **Bait**, Stable Footing **Cling**, Reflective Defenses **Grudge**, Rebounding and Shield Bash **Impulse**, Life Mending **Mend**, Miner's Fervor **Momentum**, Endless Quiver **Reservoir**, and Boon of the Earth, Scavenger and Worker Exploitation **Yield**. Icy Thorns is a mirror reading of **Heat**.
+Other Apothic enchantments are attunements too: Crescendo of Bolts is **Echo**, Growth Serum and Nature's Blessing **Bloom**, Tempting **Bait**, Stable Footing **Cling**, Rebounding, Shield Bash and Reflective Defenses **Impulse**, Life Mending **Mend**, Miner's Fervor **Momentum**, Endless Quiver **Reservoir**, and Boon of the Earth, Scavenger and Worker Exploitation **Yield**. Icy Thorns is a mirror reading of **Heat**.
 
 **Virtual enchantment levels** granted by Apotheosis affixes and gems act on a modular item as attunements on the part where the effect does most good. They are not written.
 

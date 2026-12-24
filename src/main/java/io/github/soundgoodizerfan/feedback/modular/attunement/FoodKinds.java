@@ -46,8 +46,6 @@ public final class FoodKinds {
     /** Chance a level of intact leaves the dish uneaten, and its ceiling; blocks a belch of shove or pull reaches, and the knock per level. Placeholder. */
     private static final float INTACT_PER_LEVEL = 0.15f, INTACT_CAP = 0.6f, SHOVE_PER_LEVEL = 0.4f;
     private static final double SHOVE_REACH = 6;
-    /** Food points at which a meal reads as light or heavy on a piezo gauge. */
-    private static final int LIGHT_MEAL = 4, HEAVY_MEAL = 8;
 
     private FoodKinds() {
     }
@@ -142,18 +140,13 @@ public final class FoodKinds {
             if (others.isEmpty() && alone > 0)
                 p.getFoodData().eat(alone * FOOD_PER_LEVEL * 2, 0.3f);
         }
-        int sense = level(dish, "meal_sense");
-        var food = dish.getFoodProperties(p);
-        if (sense > 0 && food != null)
-            p.displayClientMessage(net.minecraft.network.chat.Component.translatable(food.nutrition() < LIGHT_MEAL ? "feedback.piezo.meal_light"
-                    : food.nutrition() < HEAVY_MEAL ? "feedback.piezo.meal_fair" : "feedback.piezo.meal_heavy"), true);
         int shove = level(dish, "meal_shove") - level(dish, "meal_pull");
         if (shove != 0)
             for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SHOVE_REACH), m -> m instanceof Enemy))
                 m.knockback(SHOVE_PER_LEVEL * Math.abs(shove), (shove > 0 ? 1 : -1) * (p.getX() - m.getX()), (shove > 0 ? 1 : -1) * (p.getZ() - m.getZ()));
         int pulse = level(dish, "meal_pulse");
         if (pulse > 0)
-            PiezoKinds.strain(level, p.blockPosition(), java.util.Map.of("pulse", pulse), 1f, 0f);
+            PiezoKinds.strain(level, p.blockPosition(), java.util.Map.of("pulse", pulse));
         int drive = level(dish, "meal_drive");
         if (drive > 0)
             PiezoKinds.drive(p, ItemStack.EMPTY, drive, DRIVE_MEAL_TICKS);

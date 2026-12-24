@@ -64,7 +64,7 @@ A [Skillet](Skillet.md), [Stockpot](Stockpot.md), [Brewing Stand](Brewing_Stand.
 
 ## Enchanting Apparatus
 
-The Enchanting Apparatus works on a book catalyst only. The enchanted book it makes turns into a [rite](Enchanting_Table.md#rites). Ars Nouveau's three enchantments are attunements: Mana Boost is **Reservoir**, Mana Regen is **Mend** and Reactive is **Grudge**.
+The Enchanting Apparatus works on a book catalyst only. The enchanted book it makes turns into a [rite](Enchanting_Table.md#rites). Ars Nouveau's three enchantments are attunements: Mana Boost is **Reservoir**, Mana Regen is **Mend** and Reactive is **Impulse**.
 
 ## Enchanter's Sword blade
 

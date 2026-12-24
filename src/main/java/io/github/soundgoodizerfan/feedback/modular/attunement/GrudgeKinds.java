@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -11,19 +10,15 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /**
- * The runtime kinds of the Grudge effect. {@code grudge} (plate, lining,
- * head, blade): damage the wearer takes is added to the Charge meter of the tool in the main hand
- * ({@link ChargeKinds#add}: the same {@code CHARGE_STORED}, the same capacity), so the next armed Charge release spends
- * it. A Charge tool's own grudge part fills its own bar; with no Charge build on the held tool it does nothing.
- * {@code calm} (the mirror, same roles): damage taken bleeds the held bar instead.
+ * The Charge word on a plate and on a housing. {@code grudge} on a plate: damage the wearer takes goes onto the Charge meter of the tool in the
+ * main hand ({@link ChargeKinds#add}: the same {@code CHARGE_STORED}, the same capacity), so the next armed release spends it; with no build on
+ * the held tool it does nothing. On a housing it banks a blast, and {@code calm} (the mirror, housings only) sheds one ({@link #onBlast}).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class GrudgeKinds {
 
     /** Charge added per point of damage taken, per level of grudge. [OPEN] until played */
     private static final float CHARGE_PER_DAMAGE = 1f;
-    /** Charge a level of calm bleeds per hit taken. [OPEN] until played */
-    private static final float CALM_PER_LEVEL = 2f;
 
     private static final net.neoforged.neoforge.registries.DeferredRegister<net.neoforged.neoforge.attachment.AttachmentType<?>> ATTACHMENTS =
             net.neoforged.neoforge.registries.DeferredRegister.create(net.neoforged.neoforge.registries.NeoForgeRegistries.ATTACHMENT_TYPES, Feedback.MOD_ID);
@@ -82,27 +77,14 @@ public final class GrudgeKinds {
     private GrudgeKinds() {
     }
 
-    public static void register() {
-    }
-
     @SubscribeEvent
     public static void onDamaged(LivingDamageEvent.Post event) {
         if (!(event.getEntity() instanceof Player wearer) || wearer.level().isClientSide
                 || event.getNewDamage() <= 0)
             return;
         ItemStack held = wearer.getMainHandItem();
-        if (TideKinds.level(held, "build") == 0)
-            return;
-        int grudge = TideKinds.level(held, "grudge"), calm = TideKinds.level(held, "calm");
-        for (ItemStack worn : GearKinds.worn(wearer))
-            for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn)) {
-                if (a.kind().equals("grudge"))
-                    grudge += a.level();
-                else if (a.kind().equals("calm"))
-                    calm += a.level();
-            }
-        float delta = CHARGE_PER_DAMAGE * event.getNewDamage() * grudge - CALM_PER_LEVEL * calm;
-        if (delta != 0)
-            ChargeKinds.add(held, wearer, delta);
+        int grudge = TideKinds.level(held, "build") == 0 ? 0 : TideKinds.worn(wearer, "grudge");
+        if (grudge > 0)
+            ChargeKinds.add(held, wearer, CHARGE_PER_DAMAGE * event.getNewDamage() * grudge);
     }
 }

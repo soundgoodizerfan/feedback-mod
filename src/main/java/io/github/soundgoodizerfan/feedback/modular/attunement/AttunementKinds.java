@@ -99,7 +99,6 @@ public final class AttunementKinds {
         EchoKinds.register();
         WagerKinds.register();
         HungerKinds.register();
-        GrudgeKinds.register();
         BloomKinds.register();
         BaitKinds.register();
         LodeKinds.register();

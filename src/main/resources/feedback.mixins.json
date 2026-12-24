@@ -8,6 +8,8 @@
     "IngredientMixin",
     "VillagerTradesMixin",
     "CampfireTakeoverMixin",
+    "CallForHelpMixin",
+    "PiglinCallMixin",
     "artifacts.PickaxeHeaterMixin",
     "ars.EnchantApparatusMixin",
     "ars.ApparatusResultMixin",

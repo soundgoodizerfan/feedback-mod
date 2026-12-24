@@ -3,15 +3,25 @@
   "stages": 2,
   "target": 0.75,
   "band": 0.08,
+  "contacts": {
+    "struck": {
+      "kind": "channel",
+      "flaw": 1
+    },
+    "holder": {
+      "kind": "channel_wielder",
+      "flaw": 1
+    },
+    "attacker": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "wearer": {
+      "kind": "rod",
+      "flaw": 1
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "channel",
-      "flaw": 1
-    },
-    "blade": {
-      "kind": "channel",
-      "flaw": 1
-    },
     "barrel": {
       "kind": "charged_round"
     },
@@ -42,10 +52,6 @@
       "kind": "channel",
       "flaw": 1
     },
-    "plate": {
-      "kind": "rod",
-      "flaw": 1
-    },
     "housing": {
       "kind": "rod"
     },
@@ -61,67 +67,11 @@
     "yoke": {
       "kind": "rod"
     },
-    "shell": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "hard_liner": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "strap": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "pack_frame": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "hip_belt": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "buckle": {
-      "kind": "rod",
-      "flaw": 1
-    },
     "bed_frame": {
       "kind": "rod"
     },
-    "module_casing": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_plating": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "wiring": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "body": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "coil_element": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "whip": {
-      "kind": "rod",
-      "flaw": 1
-    },
     "note_body": {
       "kind": "rod"
-    },
-    "resonator_electrode": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "face_piece": {
-      "kind": "rod",
-      "flaw": 1
     },
     "robot_drive": {
       "kind": "rod"
@@ -129,88 +79,8 @@
     "robot_loader": {
       "kind": "rod"
     },
-    "robot_radio": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_optic": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_filter": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_thermal": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_actuator": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_thruster": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_coil": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_spring": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_tread": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_dispenser": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_heatpump": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_mask": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_winch": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_mount": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "module_program": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "thermo_wire": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "thermo_leg": {
-      "kind": "rod",
-      "flaw": 1
-    },
     "tube_plate": {
       "kind": "rod"
-    },
-    "circlet_stone": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "mask_shell": {
-      "kind": "rod",
-      "flaw": 1
-    },
-    "pendant_stone": {
-      "kind": "rod",
-      "flaw": 1
     },
     "ring_stone": {
       "kind": "cast_conduct"
@@ -238,13 +108,73 @@
     },
     "bead_5": {
       "kind": "cast_conduct"
+    },
+    "wiring": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "coil_element": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "whip": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "resonator_electrode": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "robot_radio": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "thermo_wire": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "thermo_leg": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "body": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "face_piece": {
+      "kind": "discharge_attacker",
+      "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "rod",
+      "flaw": 1
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "baffle"
+    },
+    "holder": {
+      "kind": "baffle_wielder"
+    },
+    "attacker": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "wearer": {
+      "kind": "shed",
+      "flaw": -1
     }
   },
   "mirror": {
-    "plate": {
-      "kind": "shed",
-      "flaw": -1
-    },
     "barrel": {
       "kind": "grounded_round"
     },
@@ -266,67 +196,11 @@
     "yoke": {
       "kind": "shed"
     },
-    "shell": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "hard_liner": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "strap": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "pack_frame": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "hip_belt": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "buckle": {
-      "kind": "shed",
-      "flaw": -1
-    },
     "bed_frame": {
       "kind": "shed"
     },
-    "module_casing": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_plating": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "wiring": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "body": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "coil_element": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "whip": {
-      "kind": "shed",
-      "flaw": -1
-    },
     "note_body": {
       "kind": "shed"
-    },
-    "resonator_electrode": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "face_piece": {
-      "kind": "shed",
-      "flaw": -1
     },
     "robot_drive": {
       "kind": "shed"
@@ -334,82 +208,8 @@
     "robot_loader": {
       "kind": "shed"
     },
-    "robot_radio": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_optic": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_filter": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_thermal": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_actuator": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_thruster": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_coil": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_spring": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_tread": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_dispenser": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_heatpump": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_mask": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_winch": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_mount": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "module_program": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "thermo_wire": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "thermo_leg": {
-      "kind": "shed",
-      "flaw": -1
-    },
     "tube_plate": {
       "kind": "shed"
-    },
-    "head": {
-      "kind": "lightproof"
-    },
-    "blade": {
-      "kind": "lightproof"
     },
     "machine_winding": {
       "kind": "choke"
@@ -421,28 +221,16 @@
       "kind": "stir"
     },
     "wheel": {
-      "kind": "lightproof"
+      "kind": "baffle"
     },
     "motor_winding": {
       "kind": "choke"
     },
     "roll": {
-      "kind": "lightproof"
+      "kind": "baffle"
     },
     "die": {
-      "kind": "lightproof"
-    },
-    "circlet_stone": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "mask_shell": {
-      "kind": "shed",
-      "flaw": -1
-    },
-    "pendant_stone": {
-      "kind": "shed",
-      "flaw": -1
+      "kind": "baffle"
     },
     "ring_stone": {
       "kind": "cast_conduct_mirror"
@@ -470,10 +258,58 @@
     },
     "bead_5": {
       "kind": "cast_conduct_mirror"
+    },
+    "wiring": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "coil_element": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "whip": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "resonator_electrode": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "robot_radio": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "thermo_wire": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "thermo_leg": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "body": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "face_piece": {
+      "kind": "baffle_attacker",
+      "flaw": -1
+    },
+    "circlet_stone": {
+      "kind": "shed",
+      "flaw": -1
+    },
+    "mask_shell": {
+      "kind": "shed",
+      "flaw": -1
+    },
+    "pendant_stone": {
+      "kind": "shed",
+      "flaw": -1
     }
   },
+  "offering": "conductivity",
   "books": [
     "minecraft:channeling"
-  ],
-  "offering": "conductivity"
+  ]
 }

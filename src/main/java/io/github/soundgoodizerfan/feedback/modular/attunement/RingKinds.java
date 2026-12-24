@@ -18,10 +18,10 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The runtime kinds of the Ring effect (sound). Weapon: {@code ring}, a
- * landed blow rings (a loud vibration for sculk, and hostile mobs without a target come to look); {@code hush} (the
- * mirror), the blow and the victim's hurt make no vibration. Armour: {@code worn_ring}, steps and hits taken ring;
- * {@code worn_hush}, steps and hits taken make no vibration. Nothing wears.
+ * The runtime kinds of Ring and Hush: whoever feels the part is loud, or silent. {@code ring} on a head, {@code ring_attacker} on a plate: what
+ * is struck, or who strikes, rings, and hostile mobs near turn on it ({@link #turn}). {@code ring_wielder} on a grip or lining: its holder's
+ * steps, blows and hits taken ring, for sculk and for mobs with no target. {@code hush}: the blow makes no vibration and its target cannot call
+ * others to help ({@link #muted}); {@code hush_attacker}: nor does a blow the wearer takes; {@code hush_wielder}: nor anything its holder does.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class RingKinds {
@@ -31,6 +31,11 @@ public final class RingKinds {
     /** Ticks between a ringing wearer's steps. [OPEN] until played */
     private static final int STEP_PERIOD = 20;
     private static final String HUSH = "feedback_hush";
+    /** Hostile mobs a level of ring turns on what rings. [OPEN] until played */
+    private static final int TURN_PER_LEVEL = 2;
+    /** Game time until which a struck creature cannot call others, and how long a hushed blow keeps it so. [OPEN] until played */
+    private static final String MUTED_UNTIL = "feedback_muted_until";
+    private static final int MUTED_TICKS = 100;
     /** Game time until which a meal hushes its eater's steps and actions, set per level of meal_hush. */
     private static final String HUSH_UNTIL = "feedback_hush_until";
     private static final int HUSH_MEAL_TICKS = 1200;
@@ -49,16 +54,42 @@ public final class RingKinds {
     }
 
     public static void register() {
-        onStrike("ring", (event, a) -> {
+        onStrike("ring", (event, a) -> turn(event.getEntity(), a.level()));
+        AttunementKinds.onStruck("ring_attacker", (attacker, a) -> turn(attacker, a.level()));
+        onStrike("ring_wielder", (event, a) -> {
             if (event.getSource().getEntity() instanceof LivingEntity who)
                 ring(who, a.level());
         });
         onStrike("hush", (event, a) -> {
-            // Marks both ends for this tick; onGameEvent drops the vibrations they cause.
-            long now = event.getEntity().level().getGameTime();
-            event.getEntity().getPersistentData().putLong(HUSH, now);
-            event.getSource().getEntity().getPersistentData().putLong(HUSH, now);
+            silence(event.getEntity(), event.getSource().getEntity());
+            event.getEntity().getPersistentData().putLong(MUTED_UNTIL, event.getEntity().level().getGameTime() + MUTED_TICKS);
         });
+    }
+
+    /** Marks both ends of a blow for this tick; {@link #onGameEvent} drops the vibrations they cause. */
+    private static void silence(LivingEntity victim, Entity striker) {
+        long now = victim.level().getGameTime();
+        victim.getPersistentData().putLong(HUSH, now);
+        striker.getPersistentData().putLong(HUSH, now);
+    }
+
+    /** Whether a hushed blow has just silenced {@code who}, so it calls no others to help. */
+    public static boolean muted(LivingEntity who) {
+        return who.getPersistentData().getLong(MUTED_UNTIL) > who.level().getGameTime();
+    }
+
+    /** {@code who} rings, and the nearest hostile mobs in earshot turn on it. */
+    private static void turn(LivingEntity who, int level) {
+        who.level().gameEvent(who, GameEvent.EXPLODE, who.position());
+        who.level().getEntitiesOfClass(Mob.class, who.getBoundingBox().inflate(HEAR_PER_LEVEL * level),
+                m -> m instanceof Enemy && m != who && m.getTarget() != who && !m.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES))
+                .stream().sorted(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(who))).limit((long) TURN_PER_LEVEL * level)
+                .forEach(m -> m.setTarget(who));
+    }
+
+    /** The level of {@code kind} someone has in either hand and in their clothes. */
+    private static int on(LivingEntity who, String kind) {
+        return TideKinds.level(who.getMainHandItem(), kind, who) + TideKinds.level(who.getOffhandItem(), kind, who) + TideKinds.worn(who, kind);
     }
 
     private static void ring(Entity who, int level) {
@@ -74,20 +105,28 @@ public final class RingKinds {
         if (p.level().isClientSide || p.tickCount % STEP_PERIOD != 0 || !p.onGround() || p.isCrouching()
                 || p.getDeltaMovement().horizontalDistanceSqr() < 0.0025)
             return;
-        int n = BaitKinds.worn(p, "worn_ring");
+        int n = on(p, "ring_wielder");
         if (n > 0)
             ring(p, n);
     }
 
     public static void onHurt(LivingIncomingDamageEvent event) {
         LivingEntity victim = event.getEntity();
-        if (victim.level().isClientSide || !(victim instanceof Player))
+        if (victim.level().isClientSide)
             return;
-        int n = BaitKinds.worn(victim, "worn_ring");
+        Entity striker = event.getSource().getEntity();
+        if (striker instanceof Player p && on(p, "hush_wielder") > 0)
+            silence(victim, p);
+        if (!(victim instanceof Player))
+            return;
+        int n = on(victim, "ring_wielder");
         if (n > 0)
             ring(victim, n);
-        if (BaitKinds.worn(victim, "worn_hush") > 0)
+        if (on(victim, "hush_wielder") > 0)
             victim.getPersistentData().putLong(HUSH, victim.level().getGameTime());
+        if (striker != null && event.getSource().getDirectEntity() == striker && !io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet()
+                && TideKinds.worn(victim, "hush_attacker") > 0)
+            silence(victim, striker);
     }
 
     @SubscribeEvent
@@ -107,7 +146,7 @@ public final class RingKinds {
                 && (event.getVanillaEvent().is(GameEvent.ENTITY_DAMAGE.key()) || event.getVanillaEvent().is(GameEvent.ENTITY_ACTION.key())))
             event.setCanceled(true);
         else if (cause instanceof Player p && event.getVanillaEvent().is(GameEvent.STEP.key())
-                && BaitKinds.worn(p, "worn_hush") > 0)
+                && on(p, "hush_wielder") > 0)
             event.setCanceled(true);
         else if (cause.getPersistentData().getLong(HUSH_UNTIL) > event.getLevel().getGameTime()
                 && (event.getVanillaEvent().is(GameEvent.STEP.key()) || event.getVanillaEvent().is(GameEvent.EAT.key())

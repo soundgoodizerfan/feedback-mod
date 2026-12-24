@@ -134,7 +134,7 @@ public final class RestKinds {
             player.getPersistentData().putLong(GleamKinds.DIM_UNTIL, level.getGameTime() + (long) DIM_TICKS * dim);
         int pulse = lv(bed, "bed_pulse");
         if (pulse > 0)
-            PiezoKinds.strain(level, player.getSleepingPos().orElse(player.blockPosition()), java.util.Map.of("pulse", pulse), 1f, 0f);
+            PiezoKinds.strain(level, player.getSleepingPos().orElse(player.blockPosition()), java.util.Map.of("pulse", pulse));
         int motor = lv(bed, "bed_drive");
         if (motor > 0)
             PiezoKinds.drive(player, ItemStack.EMPTY, motor, SWIFT_TICKS);

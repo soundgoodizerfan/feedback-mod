@@ -336,6 +336,9 @@
     "minecraft:punch",
     "goety:velocity",
     "apothic_enchanting:rebounding",
-    "apothic_enchanting:shield_bash"
+    "apothic_enchanting:shield_bash",
+    "minecraft:thorns",
+    "ars_nouveau:reactive",
+    "apothic_enchanting:reflective_defenses"
   ]
 }

@@ -340,7 +340,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Blend | **Throw Effect**: Throw one of your potion effects onto the creature you aim at | **Share Effects**: Share your potion effects with everything near |
 | Bloom | **Bloom**: Grow the crop or sapling you aim at, or bring a young animal on | **Bloom All**: Grow the crops around you |
 | Blunt | **Blunt Pad**: A blunt pad at the creature you aim at: it staggers, little damage | **Ring of Stagger**: Everything near staggers |
-| Calm | **Settle**: Settle the creature you aim at: it drops its anger | **Clear Ills**: Clear your poison, nausea, weakness and hunger |
 | Charge | **Spark**: A spark at the creature you aim at that jumps on to nearby creatures in metal | **Discharge**: Spend the charge you carry on everything near |
 | Chromatic | **Turn Color**: Turn the color of the sheep, bed, wool or glass you aim at to the next | **Burst of Color**: Every sheep near turns a random color |
 | Cling | **Glob**: A glob that sticks the creature you aim at and slows it | **Tacky Ground**: Everything near is slowed |
@@ -359,11 +358,9 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Free | **Shake Loose**: The aimed creature drops what it holds | **Break Free**: Shed slowing grabs and webs about you |
 | Frost Ward | **Frost Guard**: Give the creature you aim at a guard against frost | **Frost Guard All**: A guard against frost on you and everything near that is not set against you |
 | Fury | **Goad**: Goad the creature you aim at: it hits harder and takes more | **Rage**: Pay health for a few seconds of harder blows |
-| Gauge | **Read**: Read the creature or block you aim at in words | **Read All**: Read the creatures near in words |
 | Give | **Soft Landing**: The creature you aim at lands soft | **Soft Landings**: Every fall near is softened, your armor paying a point of wear |
 | Glaze | **Grease**: A grease patch where you aim: what stands on it slides on, and burns longer if it burns | **Grease Round**: Grease all around you |
 | Gleam | **Gleam**: Make the creature you aim at glow, so it shows through walls | **Flash**: A flash that dazzles what faces you |
-| Grudge | **Release**: The charge you carry spent as one blow at the creature you aim at | **Release All**: The charge you carry released round you |
 | Heat | **Heat Dart**: A fire dart at the creature you aim at. It is set alight and hurt; aimed at a block it sets fire where fire can stand | **Flame Ring**: A ring of flame. Everything near burns |
 | Hedge | **Hedge**: A small sure bolt | **Hedge Ward**: A small sure ward |
 | Hold | **Clamp**: The aimed creature cannot drop what it holds for a while | **Clamp Self**: You cannot drop what you hold for a while |
@@ -414,7 +411,7 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Wind Ward | **Wind Guard**: Give the creature you aim at a guard against wind magic | **Wind Guard All**: A guard against wind magic on you and everything near that is not set against you |
 | Yield | **Rich Strike**: Break the block you aim at; it drops more | **Rich Run**: Your next few breaks drop more |
 
-Discharge, Release, Release All, Spend and Stiffen spend the charge you carry on your Charge meters and do nothing without any. Drain and Drain All take charge from creatures that carry it. Gather stores orbs in the stone's own experience store, which a stone has only when its material holds one, and Spill Own empties the experience stores you carry. A cast that finds nothing to act on costs nothing.
+Discharge, Spend and Stiffen spend the charge you carry on your Charge meters and do nothing without any. Drain and Drain All take charge from creatures that carry it. Gather stores orbs in the stone's own experience store, which a stone has only when its material holds one, and Spill Own empties the experience stores you carry. A cast that finds nothing to act on costs nothing.
 
 A ring cast draws a tapered streak from your hand to the target in the color of the effect's element, with a spark where it lands; a mirror-side ring draws a jagged bolt instead. A bangle or charm cast draws two rings that expand to the burst radius; a mirror-side one draws rings that close in. A cast that does nothing says why on the action bar in red: still rearming (with the seconds left), too little experience (or mana), nothing to act on, or the curio gone or worn out. Charm triggers give no message.
 
