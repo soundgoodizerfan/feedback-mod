@@ -52,8 +52,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -1392,7 +1390,7 @@ public class SkillTreeScreen extends Screen {
         return r.y() + r.r() + 5;
     }
 
-    /** The centre a half's arms grow from: armour or a sword in a ring, no node and nothing to buy. */
+    /** The centre a half's arms grow from: a shield or crossed swords in a ring, no node and nothing to buy. */
     private void hub(GuiGraphics g, int cx, int cy, int acc) {
         g.pose().pushPose();
         g.pose().translate(cx, cy, 0);
@@ -1401,10 +1399,11 @@ public class SkillTreeScreen extends Screen {
         disc(g, ROUND, 13, 0xFF05070C);
         ring(g, ROUND, 13, 1, argb(0xFF, acc));
         g.pose().popPose();
-        g.renderItem(shownHalf() == SkillTree.Half.DEFENCE ? HUB_DEFENCE : HUB_OFFENCE, cx - 8, cy - 8);
+        g.blit(shownHalf() == SkillTree.Half.DEFENCE ? HUB_DEFENCE : HUB_OFFENCE, cx - 8, cy - 8, 0, 0, 16, 16, 16, 16);
     }
 
-    private static final ItemStack HUB_DEFENCE = new ItemStack(Items.IRON_CHESTPLATE), HUB_OFFENCE = new ItemStack(Items.IRON_SWORD);
+    private static final ResourceLocation HUB_DEFENCE = ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "textures/gui/skill/hub_defence.png"),
+            HUB_OFFENCE = ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "textures/gui/skill/hub_offence.png");
 
     /** The dimming is the opening's. */
     @Override
