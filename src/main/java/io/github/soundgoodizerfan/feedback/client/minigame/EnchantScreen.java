@@ -175,6 +175,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
 
     /** Whether a side of an effect does anything on the seated part; with no part seated, whether it does anything at all. */
     private boolean acts(Attunements.Effect e, boolean mirror) {
+        if (!menu.vessel().isEmpty())
+            return menu.vessel().stream().anyMatch(w -> w.effect().id().equals(e.id()) && w.mirror() == mirror);
         return e.writes(mirror) && (partRoles.isEmpty() || partRoles.entrySet().stream().anyMatch(r -> e.on(r.getKey(), r.getValue(), mirror) != null));
     }
 
@@ -355,7 +357,10 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             lines.add(Component.translatable("gui.feedback.enchant.effect.mirror", labelOf(e)).withStyle(ChatFormatting.GRAY));
         if (e.writes(false) || mirror)
             lines.add(Component.translatable("gui.feedback.enchant.effect.element", e.element().label(mirror)).withStyle(ChatFormatting.GRAY));
-        if (en == null)
+        menu.vessel().stream().filter(w -> w.effect().id().equals(e.id()))
+                .forEach(w -> lines.add(Component.translatable("gui.feedback.enchant.effect.vessel", w.enchantment().value().description())
+                        .withStyle(ChatFormatting.GOLD)));
+        if (en == null || !menu.vessel().isEmpty())
             return lines;
         boolean ctrl = Screen.hasControlDown();
         lines.add((ctrl ? en.exact() : en.lead()).copy().withStyle(ChatFormatting.GOLD).append(" ").append(en.what().copy().withStyle(ChatFormatting.WHITE)));
@@ -917,7 +922,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         if (menu.infusing())
             return;
         var materials = ClientMaterials.on(minecraft.level);
-        int[] load = m == null ? null : AttunementField.single(menu.held(), m, materials).load();
+        int[] load = m == null || !menu.vessel().isEmpty() ? null : AttunementField.single(menu.held(), m, materials).load();
         int hovered = playing ? -1 : barAt(mx, my);
         for (AttunementElement element : AttunementElement.values())
             for (boolean mirror : new boolean[] {false, true}) {
@@ -1263,7 +1268,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             boolean mirror = (bar & 1) == 1;
             List<Component> lines = new ArrayList<>();
             lines.add(element.label(mirror).copy().withColor(element.colour(mirror)));
-            if (menu.material() != null) {
+            if (menu.material() != null && menu.vessel().isEmpty()) {
                 var materials = ClientMaterials.on(minecraft.level);
                 lines.add(Component.translatable("gui.feedback.enchant.side_load",
                         AttunementField.single(menu.held(), menu.material(), materials).load()[AttunementField.side(element, mirror)],

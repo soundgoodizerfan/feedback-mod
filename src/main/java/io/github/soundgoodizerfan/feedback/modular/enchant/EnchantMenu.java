@@ -215,6 +215,8 @@ public class EnchantMenu extends AbstractContainerMenu {
      * bone) -- the parts that are not shaped but still sit in a tool.
      */
     private boolean takes(ItemStack stack) {
+        if (!Vessel.of(stack, player.level()).isEmpty())
+            return true;
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem)
             return stack.has(FModular.FILL.get());
         if (stack.getItem() instanceof ModularPartItem)
@@ -236,9 +238,29 @@ public class EnchantMenu extends AbstractContainerMenu {
         return out;
     }
 
+    /** What the seated item takes by its own enchantments; empty for a part or stock. */
+    public List<Vessel.Word> vessel() {
+        if (infusing())
+            return List.of();
+        ItemStack stack = part();
+        // Asked every frame: the registry is walked once a seated stack.
+        if (stack != vesselOf) {
+            vesselOf = stack;
+            vessel = Vessel.of(stack, player.level());
+        }
+        return vessel;
+    }
+
+    private ItemStack vesselOf;
+    private List<Vessel.Word> vessel = List.of();
+
+    private Vessel.Word word(Attunements.Effect e, boolean mirror) {
+        return vessel().stream().filter(w -> w.effect().id().equals(e.id()) && w.mirror() == mirror).findFirst().orElse(null);
+    }
+
     private Material.Located located() {
-        // The infusion seat holds any item: the pen is judged against a fixed reference, so the medium is a gem of amethyst, the resonating crystal.
-        if (infusing()) {
+        // The infusion seat and a vessel have no material: the pen is judged against a fixed reference, so the medium is a gem of amethyst, the resonating crystal.
+        if (infusing() || !vessel().isEmpty()) {
             var id = io.github.soundgoodizerfan.feedback.Feedback.id("amethyst");
             Material m = ClientMaterials.on(player.level()).get(id);
             return m == null ? null : new Material.Located(id, m, "gem");
@@ -255,6 +277,8 @@ public class EnchantMenu extends AbstractContainerMenu {
     /** The names (and classes) of the roles the part in the slot could fill in some tool; empty when it is not known or the slot is empty. */
     public java.util.Map<String, String> roles() {
         ItemStack stack = part();
+        if (!vessel().isEmpty())
+            return java.util.Map.of();
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem)
             return java.util.Map.of(io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem.ROLE, "working_face");
         Material.Located l = located();
@@ -294,6 +318,8 @@ public class EnchantMenu extends AbstractContainerMenu {
 
     /** What the seated part already holds. */
     public java.util.Map<String, Float> held() {
+        if (!vessel().isEmpty())
+            return java.util.Map.of();
         GearBuild.Fill made = part().get(FModular.FILL.get());
         return made == null ? java.util.Map.of() : made.attuned();
     }
@@ -305,6 +331,8 @@ public class EnchantMenu extends AbstractContainerMenu {
     public boolean full(ResourceLocation effect) {
         Material m = material();
         Attunements.Effect e = Attunements.known().get(effect);
+        if (e != null && !vessel().isEmpty())
+            return word(e, false) == null && word(e, true) == null; // nothing this item takes: refused before it costs anything
         return m != null && e != null && !AttunementField.room(Twist.write(Twist.NONE, held(), e.key()), e, m, ClientMaterials.on(player.level()));
     }
 
@@ -340,6 +368,10 @@ public class EnchantMenu extends AbstractContainerMenu {
     public int fit(Attunements.Effect e, int signed, java.util.Set<Twist> twists) {
         if (e.id().equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID))
             return signed;
+        if (!vessel().isEmpty()) {
+            Vessel.Word w = word(e, signed < 0);
+            return w == null ? 0 : Integer.signum(signed) * Math.min(Math.abs(signed), w.enchantment().value().getMaxLevel());
+        }
         Material m = material();
         return m == null ? 0 : AttunementField.fit(Twist.write(twists, held(), e.key()), e, signed, m, ClientMaterials.on(player.level()), room().writeHeadroom());
     }
@@ -347,7 +379,7 @@ public class EnchantMenu extends AbstractContainerMenu {
     /** The seated part's grain for one side of {@code e}: its material's lean toward that side, 0 with nothing seated. */
     public float grain(Attunements.Effect e, boolean mirror) {
         Material m = material();
-        return m == null ? 0f : AttunementField.grain(m, e.element(), mirror, ClientMaterials.on(player.level()));
+        return m == null || !vessel().isEmpty() ? 0f : AttunementField.grain(m, e.element(), mirror, ClientMaterials.on(player.level()));
     }
 
     /** The grain of the side {@code e} is written on for a pen that has not yet named one: the worst of the sides it can be written on, so the price asked up front covers either. */
@@ -547,6 +579,13 @@ public class EnchantMenu extends AbstractContainerMenu {
             return;
         }
         ItemStack stack = part();
+        Vessel.Word written = word(e, result.negative());
+        if (written != null) {
+            net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(stack, held -> held.set(written.enchantment(), Math.abs(level)));
+            broadcastChanges();
+            say(server, "clean");
+            return;
+        }
         GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made == null) // raw stock: the stamp carries the attunement, the item still says what it is
             made = GearBuild.Fill.stock(located().id(), located().form(), 1);

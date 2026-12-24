@@ -273,7 +273,6 @@
   },
   "offering": "density",
   "mirror_books": [
-    "goety:magnet",
     "goety:fealty",
     {
       "id": "minecraft:loyalty",

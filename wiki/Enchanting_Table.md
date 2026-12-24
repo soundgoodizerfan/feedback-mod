@@ -14,7 +14,7 @@ Every attunement is one axis with two sides. The written side and its **mirror**
 
 ## The screen
 
-Put one part in the slot: a shaped part, or raw stock that some tool takes as a part (a rod, a grip, a bone). Any part can be attuned, hot or cold. A part you have just heated in a [furnace](Furnaces.md) or the [Hearth](Hearth.md) and carried over costs less experience, but it cools while you write and the window closes; a cold part costs full price and takes as long as it needs.
+Put one part in the slot: a shaped part, or raw stock that some tool takes as a part (a rod, a grip, a bone). Any part can be attuned, hot or cold. With Goety installed, the slot also takes [Goety items](Mod_Goety.md#goety-items-at-the-enchanting-table) such as foci. A part you have just heated in a [furnace](Furnaces.md) or the [Hearth](Hearth.md) and carried over costs less experience, but it cools while you write and the window closes; a cold part costs full price and takes as long as it needs.
 
 The left page holds the **picker**: seven columns of bars, one per [element](#elements-and-capacity), in the order Ember, Brine, Loam, Zephyr, Fulgur, Anima, Moros. Each column has the written side's bar over the mirror side's bar, each in its own color. A bar fills by how much of the seated part's [capacity](#elements-and-capacity) is loaded, and is red past capacity. A rim in the bar's color means an effect with a rite at the table can be written on that side for this part; the side being listed has a pale rim. Click a bar to list its side. Hover a bar to read the side's name, *used* and *held*, and how many effects act on this part with and without a rite.
 

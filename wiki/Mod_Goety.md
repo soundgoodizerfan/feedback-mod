@@ -15,6 +15,14 @@
 
 The Black Book carries entries on the channeler and the foci.
 
+### Goety items at the Enchanting Table
+
+A Goety item that takes Goety enchantments goes in the [Enchanting Table](Enchanting_Table.md)'s slot: a focus, a Haunted Broom, a throne, a plinth, a Ring of Want, a Black Crystal, a sculk device or an Infernal Tome. The list shows the words that match the enchantments the item takes (see the names under [Combat](#combat)).
+
+- Writing a word puts that Goety enchantment on the item, at the level written.
+- The [rite](Enchanting_Table.md#rites) sets the highest level, as for any word, and the enchantment's own maximum caps it.
+- The item's material sets no capacity, and the word takes no twists. The pen writes as it does on an amethyst gem.
+
 ## Rituals and the anvil
 
 Goety's forge, magic and geoturgy rituals count Feedback's [furnaces](Furnaces.md), [Anvil](Anvil.md), [Enchanting Table](Enchanting_Table.md) and [Smithing Table](Smithing_Table.md) as the vanilla blocks they replace. A Feedback Anvil also counts as a vanilla anvil for the gravestone and for brew catalysts.
@@ -100,4 +108,4 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 - A caster in the stagger state loses the cast they were making or starting. A caster under a [Quell](Enchanting_Table.md#effects) effect casts no Goety spell. A creature that becomes a lich keeps half of its stamina bar.
 - A blow from a modular heavy weapon grades with Goety's poise by the mass of its head, so a heavy head can stagger like a Goety hammer.
 - The Frozen Blade, Stormlander, Philosopher's Mace and Dark Scythe convert to [relic](Relics.md) parts. The Frozen Blade carries Chill, the Stormlander and the Dark Scythe Arc, the Philosopher's Mace Covet. Hammers and maces convert to hammer heads, and scythes to a sickle head on a long handle. Goety's spell damage counts as magic.
-- Goety's enchantments are attunements: Potency is **Charge**, Burning **Heat**, Velocity **Impulse**, Range **Lode**, Radius **Scatter**, Duration **Hold**, Absorb **Hunger**, Homing **Mark**, Magnet and Fealty **Recall**, Soul Eater and Wanting **Yield**, and Hardy and Royalty **Ward**. A Goety enchanted book or enchant ritual makes a [rite](Enchanting_Table.md#rites).
+- Goety's enchantments are attunements: Potency is **Charge**, Burning **Heat**, Velocity **Impulse**, Range **Spring**, Radius **Scatter**, Duration **Hold**, Absorb **Hunger**, Homing **Mark**, Magnet **Lode**, Fealty **Recall**, Soul Eater and Wanting **Yield**, and Hardy and Royalty **Ward**. A Goety enchanted book or enchant ritual makes a [rite](Enchanting_Table.md#rites). Yield on a weapon's head, blade or tip, or on a gun's barrel, also works as Soul Eater at the same level, so kills give more souls.

@@ -302,6 +302,7 @@
     }
   ],
   "mirror_books": [
+    "goety:range",
     {
       "id": "minecraft:power",
       "parts": [

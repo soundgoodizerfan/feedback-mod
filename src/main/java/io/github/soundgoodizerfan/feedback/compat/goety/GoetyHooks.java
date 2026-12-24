@@ -50,6 +50,7 @@ public final class GoetyHooks {
                 Feedback.LOGGER.warn("Goety is present but {} could not be hooked: {}", name, e.toString());
             }
         NeoForge.EVENT_BUS.addListener(GoetyHooks::lichTick);
+        NeoForge.EVENT_BUS.addListener(GoetyHooks::soulEater);
         try {
             poiseType = Class.forName("com.Polarice3.Goety.api.entities.IPoise");
             var l = java.lang.invoke.MethodHandles.publicLookup();
@@ -59,6 +60,16 @@ public final class GoetyHooks {
         } catch (ReflectiveOperationException e) {
             Feedback.LOGGER.warn("Goety is present but its poise could not be hooked: {}", e.toString());
         }
+    }
+
+    /** A modular weapon's Yield also reads as Goety's Soul Eater, level for level. Only a direct ask: listing queries stay as written. */
+    private static void soulEater(net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent event) {
+        var target = event.getTargetEnchant();
+        if (target == null || !target.unwrapKey().map(k -> k.location().toString().equals("goety:soul_eater")).orElse(false))
+            return;
+        for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(event.getStack()))
+            if (a.kind().equals("fortune") && a.level() > 0)
+                event.getEnchantments().upgrade(target, a.level());
     }
 
     private static void staggered(LivingEvent event) {
