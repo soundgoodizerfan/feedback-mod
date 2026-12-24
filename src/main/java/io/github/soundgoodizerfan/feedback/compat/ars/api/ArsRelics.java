@@ -85,7 +85,8 @@ final class ArsRelics {
 
     private static boolean reactive(ItemStack stack, LivingEntity holder) {
         return ArsReactive.level(stack, "reactive", holder) + ArsReactive.level(stack, "reactive_wielder", holder)
-                + ArsReactive.level(stack, "reactive_attacker", holder) > 0;
+                + ArsReactive.level(stack, "reactive_attacker", holder)
+                + ArsReactive.level(stack, "bed_reactive", holder) > 0;
     }
 
     private static void hit(LivingDamageEvent.Post event) {

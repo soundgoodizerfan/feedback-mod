@@ -18,7 +18,7 @@ Some volumes also need volumes of other schools held before they can be research
 
 ### Attunements
 
-The Rites tab lists the attunements, and any of them can be researched again and again. The [elemental wards](#elemental-wards) are reached through Ward's entry. Each attunement is about one material property: hardness, toughness, strength, weight, lightness, heat resistance, conduction or heat capacity. Its power sets a bar. The **offering** is any stock of a material, and it must rank at least that far up the property among the solid materials (fluids are not counted); the screen calls the bar modest, good, fine or exceptional. The further the offering is over the bar, the more ink it gives, up to 4 extra. **Mend** is about toughness and asks for an offering in the top tenth of materials by toughness.
+The Rites tab lists the attunements, and each except [Reactive](Enchanting_Table.md#reactive) can be researched again and again. The [elemental wards](#elemental-wards) are reached through Ward's entry. Each attunement is about one material property: hardness, toughness, strength, weight, lightness, heat resistance, conduction or heat capacity. Its power sets a bar. The **offering** is any stock of a material, and it must rank at least that far up the property among the solid materials (fluids are not counted); the screen calls the bar modest, good, fine or exceptional. The further the offering is over the bar, the more ink it gives, up to 4 extra. **Mend** is about toughness and asks for an offering in the top tenth of materials by toughness.
 
 The **reagent** is an optional brewed potion.
 
