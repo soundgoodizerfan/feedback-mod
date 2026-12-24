@@ -22,6 +22,7 @@ import io.github.soundgoodizerfan.feedback.client.combat.CombatKeys;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.client.gui.Opening;
+import io.github.soundgoodizerfan.feedback.client.hud.FightPips;
 import io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads;
 import io.github.soundgoodizerfan.feedback.combat.cast.CastState;
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
@@ -1013,8 +1014,7 @@ public class SkillTreeScreen extends Screen {
             overChipSays = null;
         }
         g.fill(x - 1, y - 1, x + CHIP + 1, y + CHIP + 1, 0xFF05070C);
-        g.fill(x, y, x + CHIP, y + CHIP, 0xFF000000 | s.colour);
-        g.drawCenteredString(font, s.letter, x + CHIP / 2, y + 1, 0xFFFFFFFF);
+        FightPips.icon(g, s, x + 1, y + 1);
         return over;
     }
 
