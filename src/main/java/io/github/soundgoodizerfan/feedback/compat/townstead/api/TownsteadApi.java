@@ -16,6 +16,9 @@ public final class TownsteadApi {
     }
 
     public static void init(IEventBus modBus) {
+        FireStations.register();
+        BenchStations.register();
+        VillageUpkeep.register();
         Feedback.LOGGER.info("townstead compat: api linked");
     }
 }
