@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-24
 
+- With Goety installed, the Enchanting Table writes Goety's own enchantments on foci, the Haunted Broom, thrones and other Goety items (see Goety Integration).
 - With Ars Nouveau installed, the Radiant Sourcelink turns radiation into Source and the Resonant Sourcelink turns shaft power into Source (see Radiant Sourcelink, Resonant Sourcelink).
 - With Ars Nouveau installed, the Thermal Sourcelink turns heat into Source through a crystal set in it. The Volcanic Sourcelink can no longer be crafted (see Thermal Sourcelink).
 - Ars Nouveau's enchantments have their own words. Well and Font grow a mana pool and refill it faster, with Hollow and Siphon as their mirrors, and Reactive casts a spell you scribe on gear, a shell or a bed. Quell and Kindle act on mana too (see Enchanting Table).
