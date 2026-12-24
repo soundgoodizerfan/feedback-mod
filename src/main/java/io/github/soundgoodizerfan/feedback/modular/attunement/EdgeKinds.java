@@ -105,7 +105,7 @@ public final class EdgeKinds {
     public static void onDeflect(LivingIncomingDamageEvent event) {
         if (!event.getSource().is(DamageTypeTags.IS_PROJECTILE)) {
             // The cut has no attacker of its own (a cactus prick), so two keen suits do not cut each other without end.
-            if (!event.getEntity().level().isClientSide && event.getSource().isDirect() && event.getSource().getEntity() instanceof LivingEntity striker) {
+            if (!event.getEntity().level().isClientSide && event.getSource().isDirect() && !io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() && event.getSource().getEntity() instanceof LivingEntity striker) {
                 int keen = TideKinds.worn(event.getEntity(), "deflect");
                 if (keen > 0)
                     striker.hurt(striker.damageSources().cactus(), keen * PLATE_CUT_PER_LEVEL);

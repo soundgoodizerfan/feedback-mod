@@ -152,15 +152,23 @@ public final class ImpulseKinds {
             attacker.hurt(wearer.damageSources().thorns(wearer), event.getAmount() * share);
     }
 
-    /** Impulse- worn: whoever strikes the wearer is drawn in toward them, as reflect throws the blow back. */
+    /**
+     * Worn, against a blow by hand: a pull plate ({@code draw_in}) draws whoever strikes the wearer in toward them; a lining moves the wearer
+     * instead, thrown further from the striker ({@code thrown_wielder}) or dragged toward them ({@code dragged_wielder}).
+     */
     public static void onDrawIn(LivingIncomingDamageEvent event) {
         if (event.getEntity().level().isClientSide || !(event.getSource().getEntity() instanceof LivingEntity attacker)
-                || event.getSource().getDirectEntity() != attacker)
+                || event.getSource().getDirectEntity() != attacker || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet())
             return;
         LivingEntity wearer = event.getEntity();
-        int n = 0;
-        for (ItemStack worn : GearKinds.worn(wearer))
-            n += TideKinds.level(worn, "draw_in");
+        int thrown = TideKinds.worn(wearer, "thrown_wielder") - TideKinds.worn(wearer, "dragged_wielder");
+        if (thrown != 0) {
+            double side = Math.signum(thrown);
+            wearer.knockback(Math.abs(thrown) * KNOCKBACK_PER_LEVEL * Math.min(1f, REFERENCE_MASS / Math.max(1f, BodyMass.of(wearer))),
+                    side * (attacker.getX() - wearer.getX()), side * (attacker.getZ() - wearer.getZ()));
+            wearer.hurtMarked = true;
+        }
+        int n = TideKinds.worn(wearer, "draw_in");
         if (n <= 0)
             return;
         float scale = Math.min(1f, REFERENCE_MASS / Math.max(1f, BodyMass.of(attacker)));

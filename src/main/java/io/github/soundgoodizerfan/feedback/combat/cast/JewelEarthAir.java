@@ -31,7 +31,6 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -77,10 +76,6 @@ final class JewelEarthAir {
         put("scatter_mirror", Tier.LOW, JewelEarthAir::yank, JewelEarthAir::drawItems);
         put("ward_zephyr", Tier.MEDIUM, c -> JewelEffects.guardAimed(c, ELEMENT_WIND), c -> JewelEffects.guardAll(c, ELEMENT_WIND));
         put("ward_zephyr_mirror", Tier.MEDIUM, c -> JewelEffects.guardAimed(c, ELEMENT_WIND), c -> JewelEffects.guardAll(c, ELEMENT_WIND));
-        for (String property : new String[] {"magnetic", "dense", "conductive", "flammable"}) {
-            put("dowse_" + property, Tier.LOW, c -> shunt(c, property, true), c -> shunt(c, property, false));
-            put("dowse_" + property + "_mirror", Tier.LOW, c -> beam(c, property), c -> lightUp(c, property));
-        }
     }
 
     // ---- shared -----------------------------------------------------------------------------------------------------------
@@ -381,56 +376,5 @@ final class JewelEarthAir {
         items.forEach(i -> push(i, c.p().position().subtract(i.position()).normalize().scale(0.9).add(0, 0.2, 0)));
         JewelEffects.puff(c, ParticleTypes.CLOUD, c.p().position().add(0, 1, 0), 16);
         return !items.isEmpty();
-    }
-
-    /** Shoves the loose items of {@code property} away where aimed (or from around the caster). */
-    private static boolean shunt(Ctx c, String property, boolean aimed) {
-        Vec3 centre;
-        if (aimed) {
-            BlockHitResult hit = JewelEffects.aimedBlock(c, false);
-            ItemEntity ahead = itemAhead(c);
-            centre = ahead != null ? ahead.position() : hit == null ? null : Vec3.atCenterOf(hit.getBlockPos());
-            if (centre == null)
-                return false;
-        } else
-            centre = c.p().position();
-        double r = aimed ? 3 : c.radius();
-        List<ItemEntity> items = c.p().level().getEntitiesOfClass(ItemEntity.class, new AABB(centre, centre).inflate(r),
-                i -> DowseKinds.hasItem(property, i.getItem()));
-        for (ItemEntity i : items) {
-            Vec3 d = i.position().subtract(centre);
-            push(i, new Vec3(d.x, 0, d.z).normalize().scale(1.1).add(0, 0.3, 0));
-        }
-        JewelEffects.puff(c, ParticleTypes.CLOUD, centre, 12);
-        return !items.isEmpty();
-    }
-
-    /** A beam to the nearest block of {@code property} along the look: a line of sparks, and its distance said. */
-    private static boolean beam(Ctx c, String property) {
-        BlockPos found = DowseKinds.nearest(c.p().level(), c.p().blockPosition(), property, 8 + 4 * c.level());
-        if (found == null) {
-            c.p().displayClientMessage(net.minecraft.network.chat.Component.translatable("feedback.jewel.dowse.none"), true);
-            return false;
-        }
-        Vec3 from = c.p().getEyePosition(), to = Vec3.atCenterOf(found);
-        for (int i = 1; i <= 12; i++)
-            JewelEffects.puff(c, ParticleTypes.END_ROD, from.lerp(to, i / 12.0), 1);
-        c.p().displayClientMessage(net.minecraft.network.chat.Component.translatable("feedback.jewel.dowse.found",
-                (int) Math.round(Math.sqrt(found.distToCenterSqr(from.x, from.y, from.z)))), true);
-        return true;
-    }
-
-    /** Every block of {@code property} within reach shows in sparks (the nearest few dozen). */
-    private static boolean lightUp(Ctx c, String property) {
-        BlockPos at = c.p().blockPosition();
-        int r = (int) Math.min(12, Math.ceil(c.radius() * 2)), n = 0;
-        ServerLevel level = c.p().serverLevel();
-        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-r, -r, -r), at.offset(r, r, r)))
-            if (n < 48 && DowseKinds.hasBlock(property, level.getBlockState(pos).getBlock())) {
-                JewelEffects.puff(c, ParticleTypes.END_ROD, Vec3.atCenterOf(pos), 3);
-                n++;
-            }
-        c.p().displayClientMessage(net.minecraft.network.chat.Component.translatable("feedback.jewel.dowse.count", n), true);
-        return n > 0;
     }
 }

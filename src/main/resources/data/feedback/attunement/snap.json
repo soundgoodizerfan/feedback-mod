@@ -3,6 +3,20 @@
   "stages": 2,
   "target": 0.65,
   "band": 0.1,
+  "contacts": {
+    "struck": {
+      "kind": "slam"
+    },
+    "holder": {
+      "kind": "deaden_wielder"
+    },
+    "attacker": {
+      "kind": "slam_attacker"
+    },
+    "wearer": {
+      "kind": "deaden_wielder"
+    }
+  },
   "roles": {
     "string": {
       "kind": "release",
@@ -23,14 +37,6 @@
     "prod": {
       "kind": "release"
     },
-    "plate": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "lining": {
-      "kind": "hop",
-      "flaw": 1
-    },
     "housing": {
       "kind": "deaden"
     },
@@ -43,67 +49,11 @@
     "gearbox_case": {
       "kind": "deaden"
     },
-    "shell": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "hard_liner": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "strap": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "pack_frame": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "hip_belt": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "buckle": {
-      "kind": "hop",
-      "flaw": 1
-    },
     "mattress": {
       "kind": "deaden"
     },
-    "module_casing": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_plating": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "wiring": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "body": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "coil_element": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "whip": {
-      "kind": "hop",
-      "flaw": 1
-    },
     "note_body": {
       "kind": "deaden"
-    },
-    "resonator_electrode": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "face_piece": {
-      "kind": "hop",
-      "flaw": 1
     },
     "robot_drive": {
       "kind": "deaden"
@@ -111,88 +61,8 @@
     "robot_loader": {
       "kind": "deaden"
     },
-    "robot_radio": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_optic": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_filter": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_thermal": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_actuator": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_thruster": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_coil": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_spring": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_tread": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_dispenser": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_heatpump": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_mask": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_winch": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_mount": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "module_program": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "thermo_wire": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "thermo_leg": {
-      "kind": "hop",
-      "flaw": 1
-    },
     "tube_plate": {
       "kind": "deaden"
-    },
-    "circlet_stone": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "mask_shell": {
-      "kind": "hop",
-      "flaw": 1
-    },
-    "pendant_stone": {
-      "kind": "hop",
-      "flaw": 1
     },
     "ring_stone": {
       "kind": "cast_snap"
@@ -220,6 +90,56 @@
     },
     "bead_5": {
       "kind": "cast_snap"
+    },
+    "wiring": {
+      "kind": "slam_attacker"
+    },
+    "coil_element": {
+      "kind": "slam_attacker"
+    },
+    "whip": {
+      "kind": "slam_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "slam_attacker"
+    },
+    "robot_radio": {
+      "kind": "slam_attacker"
+    },
+    "thermo_wire": {
+      "kind": "slam_attacker"
+    },
+    "thermo_leg": {
+      "kind": "slam_attacker"
+    },
+    "body": {
+      "kind": "slam_attacker"
+    },
+    "face_piece": {
+      "kind": "slam_attacker"
+    },
+    "circlet_stone": {
+      "kind": "deaden_wielder"
+    },
+    "mask_shell": {
+      "kind": "deaden_wielder"
+    },
+    "pendant_stone": {
+      "kind": "deaden_wielder"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "launch"
+    },
+    "holder": {
+      "kind": "hop_wielder"
+    },
+    "attacker": {
+      "kind": "launch_attacker"
+    },
+    "wearer": {
+      "kind": "coil"
     }
   },
   "mirror": {
@@ -229,14 +149,6 @@
     },
     "prod": {
       "kind": "store",
-      "flaw": 1
-    },
-    "plate": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "lining": {
-      "kind": "coil",
       "flaw": 1
     },
     "store_core": {
@@ -254,30 +166,6 @@
     "gearbox_case": {
       "kind": "coil"
     },
-    "shell": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "hard_liner": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "strap": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "pack_frame": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "hip_belt": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "buckle": {
-      "kind": "coil",
-      "flaw": 1
-    },
     "launcher_seat": {
       "kind": "store"
     },
@@ -287,40 +175,8 @@
     "container": {
       "kind": "meal_spring"
     },
-    "module_casing": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_plating": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "wiring": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "body": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "coil_element": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "whip": {
-      "kind": "coil",
-      "flaw": 1
-    },
     "note_body": {
       "kind": "coil"
-    },
-    "resonator_electrode": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "face_piece": {
-      "kind": "coil",
-      "flaw": 1
     },
     "robot_drive": {
       "kind": "coil"
@@ -328,91 +184,11 @@
     "robot_loader": {
       "kind": "coil"
     },
-    "robot_radio": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_optic": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_filter": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_thermal": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_actuator": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_thruster": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_coil": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_spring": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_tread": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_dispenser": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_heatpump": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_mask": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_winch": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_mount": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "module_program": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "thermo_wire": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "thermo_leg": {
-      "kind": "coil",
-      "flaw": 1
-    },
     "tube_plate": {
       "kind": "coil"
     },
     "string": {
       "kind": "store"
-    },
-    "circlet_stone": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "mask_shell": {
-      "kind": "coil",
-      "flaw": 1
-    },
-    "pendant_stone": {
-      "kind": "coil",
-      "flaw": 1
     },
     "ring_stone": {
       "kind": "cast_snap_mirror"
@@ -440,10 +216,47 @@
     },
     "bead_5": {
       "kind": "cast_snap_mirror"
+    },
+    "wiring": {
+      "kind": "launch_attacker"
+    },
+    "coil_element": {
+      "kind": "launch_attacker"
+    },
+    "whip": {
+      "kind": "launch_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "launch_attacker"
+    },
+    "robot_radio": {
+      "kind": "launch_attacker"
+    },
+    "thermo_wire": {
+      "kind": "launch_attacker"
+    },
+    "thermo_leg": {
+      "kind": "launch_attacker"
+    },
+    "body": {
+      "kind": "launch_attacker"
+    },
+    "face_piece": {
+      "kind": "launch_attacker"
+    },
+    "circlet_stone": {
+      "kind": "coil"
+    },
+    "mask_shell": {
+      "kind": "coil"
+    },
+    "pendant_stone": {
+      "kind": "coil"
     }
   },
   "offering": "lightness",
-  "books": [
+  "books": [],
+  "mirror_books": [
     "malum:ascension"
   ]
 }

@@ -7,7 +7,6 @@ import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -26,7 +25,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * The runtime kinds of the Lode effect (magnetism). Weapon head/tip:
  * {@code draw} sends the drops of what the blow kills flying to the wielder, {@code fling} (the mirror) throws them
- * away. Armour: {@code worn_draw} is an item magnet, {@code worn_fling} turns metal-bearing arrows and tridents aside.
+ * away; on a tip ({@code needle}, {@code needle_away}) it is also the dowsing needle ({@link DowseKinds}). In a grip or a lining,
+ * {@code draw_wielder} draws loose items to the holder and {@code fling_wielder} drives them off. A plate turns metal-bearing arrows and
+ * tridents aside ({@code fling_attacker}) or bends them in toward the wearer ({@code draw_attacker}).
  * A barrel bends its round ({@code draw_round}/{@code fling_round}). Every kind goes dead while its part is hotter than its material's Curie point. Wears nothing.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -34,6 +35,8 @@ public final class LodeKinds {
 
     /** Blocks the magnet reaches per level, and the pull per tick of it. [OPEN] until played */
     private static final double MAGNET_RANGE_PER_LEVEL = 2.5, MAGNET_PULL = 0.15;
+    /** Blocks from which a drawing plate bends arrows in, per level and at most, and the share of the aim it turns a tick per level. [OPEN] until played */
+    private static final double LURE_RANGE_PER_LEVEL = 4, LURE_MOST = 12, LURE_BEND_PER_LEVEL = 0.15;
     /** Ticks between magnet pulls. [OPEN] until played */
     private static final int MAGNET_PERIOD = 4;
     /** Drops: speed a draw/fling gives, per block of distance, and the cap. [OPEN] until played */
@@ -113,7 +116,7 @@ public final class LodeKinds {
         if (!(event.getSource().getEntity() instanceof Player p))
             return;
         ItemStack held = p.getMainHandItem();
-        int draw = live(held, p.level(), "draw"), fling = live(held, p.level(), "fling");
+        int draw = live(held, p.level(), "draw") + live(held, p.level(), "needle"), fling = live(held, p.level(), "fling") + live(held, p.level(), "needle_away");
         if (draw + fling == 0)
             return;
         for (ItemEntity drop : event.getDrops()) {
@@ -124,21 +127,52 @@ public final class LodeKinds {
         }
     }
 
-    /** Worn magnet: loose items near the wearer drift toward them. */
+    /** Draw levels of each player's plates, looked up every {@link #MAGNET_PERIOD} ticks; no entry means none. */
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Integer> LURING = io.github.soundgoodizerfan.feedback.core.Transient.create();
+
+    /** A magnet held or worn: loose items near the player drift toward them, or away. A drawing plate bends metal arrows in flight toward them. */
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
         Player p = event.getEntity();
-        if (p.level().isClientSide || p.tickCount % MAGNET_PERIOD != 0)
+        if (p.level().isClientSide)
             return;
-        int n = worn(p, "worn_draw");
+        boolean look = p.tickCount % MAGNET_PERIOD == 0;
+        if (look) {
+            int lure = worn(p, "draw_attacker");
+            if (lure > 0)
+                LURING.put(p.getUUID(), lure);
+            else
+                LURING.remove(p.getUUID());
+        }
+        Integer lure = LURING.get(p.getUUID());
+        if (lure != null)
+            lure(p, lure);
+        if (!look)
+            return;
+        int n = worn(p, "draw_wielder") - worn(p, "fling_wielder");
+        for (ItemStack held : new ItemStack[] {p.getMainHandItem(), p.getOffhandItem()})
+            n += live(held, p.level(), "draw_wielder") - live(held, p.level(), "fling_wielder");
         if (n == 0)
             return;
-        for (ItemEntity item : p.level().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(n * MAGNET_RANGE_PER_LEVEL))) {
+        double pull = Math.signum(n) * MAGNET_PULL;
+        for (ItemEntity item : p.level().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(Math.abs(n) * MAGNET_RANGE_PER_LEVEL))) {
             Vec3 to = p.position().add(0, 0.5, 0).subtract(item.position());
             if (to.lengthSqr() > 0.25) {
-                item.setDeltaMovement(item.getDeltaMovement().add(to.normalize().scale(MAGNET_PULL)));
+                item.setDeltaMovement(item.getDeltaMovement().add(to.normalize().scale(pull)));
                 item.hurtMarked = true;
             }
+        }
+    }
+
+    /** Turns the metal arrows and tridents flying near {@code p}, speed kept, toward them. */
+    private static void lure(Player p, int level) {
+        for (AbstractArrow arrow : p.level().getEntitiesOfClass(AbstractArrow.class, p.getBoundingBox().inflate(Math.min(LURE_MOST, level * LURE_RANGE_PER_LEVEL)),
+                a -> a.getOwner() != p && a.getDeltaMovement().lengthSqr() > 0.01 && metal(a))) {
+            Vec3 v = arrow.getDeltaMovement(), to = p.getBoundingBox().getCenter().subtract(arrow.position());
+            if (to.lengthSqr() < 1e-3)
+                continue;
+            arrow.setDeltaMovement(v.normalize().add(to.normalize().scale(Math.min(0.5, level * LURE_BEND_PER_LEVEL))).normalize().scale(v.length()));
+            arrow.hurtMarked = true;
         }
     }
 
@@ -146,7 +180,7 @@ public final class LodeKinds {
     @SubscribeEvent
     public static void onImpact(ProjectileImpactEvent event) {
         if (!(event.getProjectile() instanceof AbstractArrow arrow) || !(event.getRayTraceResult() instanceof EntityHitResult hit)
-                || !(hit.getEntity() instanceof LivingEntity target) || worn(target, "worn_fling") == 0 || !metal(arrow))
+                || !(hit.getEntity() instanceof LivingEntity target) || worn(target, "fling_attacker") == 0 || !metal(arrow))
             return;
         event.setCanceled(true);
         arrow.setDeltaMovement(arrow.getDeltaMovement().scale(-DEFLECT));

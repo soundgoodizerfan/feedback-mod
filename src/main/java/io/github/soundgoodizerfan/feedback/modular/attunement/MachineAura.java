@@ -90,11 +90,16 @@ public final class MachineAura {
         return LEVELS.computeIfAbsent(be, b -> {
             if (!BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(b.getType()).getNamespace().equals(Feedback.MOD_ID))
                 return Map.of();
-            // A placed bed keeps its stack, not a design component.
-            var design = b instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularBedBlockEntity bed
-                    ? io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(bed.bed()) : b.collectComponents().get(FModular.BUILD.get());
+            var design = design(b);
             return design == null ? Map.of() : MachineKinds.levels(design);
         });
+    }
+
+    /** The design a placed block was made to, or null. */
+    public static io.github.soundgoodizerfan.feedback.modular.schema.GearBuild design(BlockEntity b) {
+        // A placed bed keeps its stack, not a design component.
+        return b instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularBedBlockEntity bed
+                ? io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(bed.bed()) : b.collectComponents().get(FModular.BUILD.get());
     }
 
     /** Drops a block entity's cached kinds (a bed whose stack was just set). */

@@ -15,7 +15,7 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IServerDataProvider;
 
 /**
- * The needles of a machine's dowse parts (attunement kinds {@code point_*} and {@code away_*}), read at the machine for the one block looked at:
+ * The needles of a machine's dowse parts (attunement kinds {@code needle} and {@code needle_away}), read at the machine for the one block looked at:
  * per needle the property, whether it points away, and the compass direction of the nearest such block as an eighth (0 north, clockwise), -1
  * when none is near and -2 when it is right over it. Words only: no distance.
  */
@@ -31,14 +31,17 @@ public class DowseServerData implements IServerDataProvider<BlockAccessor> {
         if (be == null || be.getLevel() == null)
             return;
         ListTag list = new ListTag();
-        MachineAura.levelsOf(be).forEach((kind, level) -> {
-            String property = DowseKinds.property(kind);
-            if (property == null || kind.startsWith("worn_"))
+        if (MachineAura.levelsOf(be).keySet().stream().noneMatch(DowseKinds::needle))
+            return;
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(MachineAura.design(be)).forEach(a -> {
+            String property = DowseKinds.needle(a.kind()) ? DowseKinds.property(a.material()) : null;
+            if (property == null || !seen.add(a.kind() + property))
                 return;
             BlockPos at = be.getBlockPos(), near = DowseKinds.nearest(be.getLevel(), at, property);
             CompoundTag entry = new CompoundTag();
             entry.putString("Property", property);
-            boolean away = kind.startsWith("away_");
+            boolean away = a.kind().equals("needle_away");
             entry.putBoolean("Away", away);
             int dir = -1;
             if (near != null) {

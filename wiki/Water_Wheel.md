@@ -68,4 +68,4 @@ The Fish Wheel is built on the Water Wheel it is crafted from: it has the same r
 
 ## Attunements
 
-**Ward** and **Mend** on the rim or rim ring handle the wear a wheel takes when held still in flowing water; a worn wheel turns less. **Impulse** on the rim pushes harder from the flow, **Momentum** carries more momentum, and **Bloom**, **Reap**, **Bane**, **Kin**, **Mark** and **Dowse** work on the land and creatures around it. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+**Ward** and **Mend** on the rim or rim ring handle the wear a wheel takes when held still in flowing water; a worn wheel turns less. **Impulse** on the rim pushes harder from the flow, **Momentum** carries more momentum, and **Bloom**, **Reap**, **Bane**, **Kin** and **Mark** work on the land and creatures around it; **Scatter** and **Lode** on the rim ring give a dowsing needle in Jade. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

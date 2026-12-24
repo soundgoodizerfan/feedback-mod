@@ -3,22 +3,21 @@
   "stages": 3,
   "target": 0.2,
   "band": 0.07,
+  "contacts": {
+    "struck": {
+      "kind": "fling"
+    },
+    "holder": {
+      "kind": "fling_wielder"
+    },
+    "attacker": {
+      "kind": "fling_attacker"
+    },
+    "wearer": {
+      "kind": "fling_wielder"
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "fling"
-    },
-    "tip": {
-      "kind": "fling"
-    },
-    "plate": {
-      "kind": "worn_fling"
-    },
-    "lining": {
-      "kind": "worn_fling"
-    },
-    "studs": {
-      "kind": "worn_fling"
-    },
     "barrel": {
       "kind": "fling_round"
     },
@@ -27,24 +26,6 @@
     },
     "magnet_core": {
       "kind": "fling"
-    },
-    "shell": {
-      "kind": "worn_fling"
-    },
-    "hard_liner": {
-      "kind": "worn_fling"
-    },
-    "strap": {
-      "kind": "worn_fling"
-    },
-    "pack_frame": {
-      "kind": "worn_fling"
-    },
-    "hip_belt": {
-      "kind": "worn_fling"
-    },
-    "buckle": {
-      "kind": "worn_fling"
     },
     "bed_frame": {
       "kind": "bed_fling"
@@ -52,110 +33,26 @@
     "container": {
       "kind": "meal_fling"
     },
-    "module_casing": {
-      "kind": "worn_fling"
-    },
-    "module_plating": {
-      "kind": "worn_fling"
-    },
-    "wiring": {
-      "kind": "worn_fling"
-    },
     "wheel": {
       "kind": "fling"
     },
     "bit": {
-      "kind": "fling"
-    },
-    "body": {
-      "kind": "worn_fling"
-    },
-    "coil_element": {
-      "kind": "worn_fling"
-    },
-    "whip": {
-      "kind": "worn_fling"
+      "kind": "needle_away"
     },
     "noisemaker": {
-      "kind": "fling"
+      "kind": "needle_away"
     },
     "second_noisemaker": {
-      "kind": "fling"
-    },
-    "resonator_electrode": {
-      "kind": "worn_fling"
-    },
-    "face_piece": {
-      "kind": "worn_fling"
-    },
-    "robot_radio": {
-      "kind": "worn_fling"
+      "kind": "needle_away"
     },
     "roll": {
       "kind": "fling"
     },
     "bowl": {
-      "kind": "fling"
-    },
-    "module_optic": {
-      "kind": "worn_fling"
-    },
-    "module_filter": {
-      "kind": "worn_fling"
-    },
-    "module_thermal": {
-      "kind": "worn_fling"
-    },
-    "module_actuator": {
-      "kind": "worn_fling"
-    },
-    "module_thruster": {
-      "kind": "worn_fling"
-    },
-    "module_coil": {
-      "kind": "worn_fling"
-    },
-    "module_spring": {
-      "kind": "worn_fling"
-    },
-    "module_tread": {
-      "kind": "worn_fling"
-    },
-    "module_dispenser": {
-      "kind": "worn_fling"
-    },
-    "module_heatpump": {
-      "kind": "worn_fling"
-    },
-    "module_mask": {
-      "kind": "worn_fling"
-    },
-    "module_winch": {
-      "kind": "worn_fling"
-    },
-    "module_mount": {
-      "kind": "worn_fling"
-    },
-    "module_program": {
-      "kind": "worn_fling"
-    },
-    "thermo_wire": {
-      "kind": "worn_fling"
-    },
-    "thermo_leg": {
-      "kind": "worn_fling"
+      "kind": "needle_away"
     },
     "die": {
       "kind": "fling"
-    },
-    "circlet_stone": {
-      "kind": "worn_fling"
-    },
-    "mask_shell": {
-      "kind": "worn_fling"
-    },
-    "pendant_stone": {
-      "kind": "worn_fling"
     },
     "ring_stone": {
       "kind": "cast_scatter"
@@ -183,24 +80,95 @@
     },
     "bead_5": {
       "kind": "cast_scatter"
+    },
+    "wiring": {
+      "kind": "fling_attacker"
+    },
+    "coil_element": {
+      "kind": "fling_attacker"
+    },
+    "whip": {
+      "kind": "fling_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "fling_attacker"
+    },
+    "robot_radio": {
+      "kind": "fling_attacker"
+    },
+    "thermo_wire": {
+      "kind": "fling_attacker"
+    },
+    "thermo_leg": {
+      "kind": "fling_attacker"
+    },
+    "body": {
+      "kind": "fling_attacker"
+    },
+    "face_piece": {
+      "kind": "fling_attacker"
+    },
+    "circlet_stone": {
+      "kind": "fling_wielder"
+    },
+    "mask_shell": {
+      "kind": "fling_wielder"
+    },
+    "pendant_stone": {
+      "kind": "fling_wielder"
+    },
+    "tip": {
+      "kind": "needle_away"
+    },
+    "frame": {
+      "kind": "needle_away"
+    },
+    "bearing": {
+      "kind": "needle_away"
+    },
+    "crankshaft": {
+      "kind": "needle_away"
+    },
+    "flywheel_bearing": {
+      "kind": "needle_away"
+    },
+    "crank_arm": {
+      "kind": "needle_away"
+    },
+    "rim_ring": {
+      "kind": "needle_away"
+    },
+    "drive": {
+      "kind": "needle_away"
+    },
+    "lattice_frame": {
+      "kind": "needle_away"
+    },
+    "piston_rod": {
+      "kind": "needle_away"
+    },
+    "robot_chassis": {
+      "kind": "needle_away"
+    },
+    "tray_deck": {
+      "kind": "needle_away"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "draw"
+    },
+    "holder": {
+      "kind": "draw_wielder"
+    },
+    "attacker": {
+      "kind": "draw_attacker"
+    },
+    "wearer": {
+      "kind": "draw_wielder"
     }
   },
   "mirror": {
-    "head": {
-      "kind": "draw"
-    },
-    "tip": {
-      "kind": "draw"
-    },
-    "plate": {
-      "kind": "worn_draw"
-    },
-    "lining": {
-      "kind": "worn_draw"
-    },
-    "studs": {
-      "kind": "worn_draw"
-    },
     "barrel": {
       "kind": "draw_round"
     },
@@ -210,134 +178,32 @@
     "magnet_core": {
       "kind": "draw"
     },
-    "shell": {
-      "kind": "worn_draw"
-    },
-    "hard_liner": {
-      "kind": "worn_draw"
-    },
-    "strap": {
-      "kind": "worn_draw"
-    },
-    "pack_frame": {
-      "kind": "worn_draw"
-    },
-    "hip_belt": {
-      "kind": "worn_draw"
-    },
-    "buckle": {
-      "kind": "worn_draw"
-    },
     "bed_frame": {
       "kind": "bed_draw"
     },
     "container": {
       "kind": "meal_draw"
     },
-    "module_casing": {
-      "kind": "worn_draw"
-    },
-    "module_plating": {
-      "kind": "worn_draw"
-    },
-    "wiring": {
-      "kind": "worn_draw"
-    },
     "wheel": {
       "kind": "draw"
     },
     "bit": {
-      "kind": "draw"
-    },
-    "body": {
-      "kind": "worn_draw"
-    },
-    "coil_element": {
-      "kind": "worn_draw"
-    },
-    "whip": {
-      "kind": "worn_draw"
+      "kind": "needle"
     },
     "noisemaker": {
-      "kind": "draw"
+      "kind": "needle"
     },
     "second_noisemaker": {
-      "kind": "draw"
-    },
-    "resonator_electrode": {
-      "kind": "worn_draw"
-    },
-    "face_piece": {
-      "kind": "worn_draw"
-    },
-    "robot_radio": {
-      "kind": "worn_draw"
+      "kind": "needle"
     },
     "roll": {
       "kind": "draw"
     },
     "bowl": {
-      "kind": "draw"
-    },
-    "module_optic": {
-      "kind": "worn_draw"
-    },
-    "module_filter": {
-      "kind": "worn_draw"
-    },
-    "module_thermal": {
-      "kind": "worn_draw"
-    },
-    "module_actuator": {
-      "kind": "worn_draw"
-    },
-    "module_thruster": {
-      "kind": "worn_draw"
-    },
-    "module_coil": {
-      "kind": "worn_draw"
-    },
-    "module_spring": {
-      "kind": "worn_draw"
-    },
-    "module_tread": {
-      "kind": "worn_draw"
-    },
-    "module_dispenser": {
-      "kind": "worn_draw"
-    },
-    "module_heatpump": {
-      "kind": "worn_draw"
-    },
-    "module_mask": {
-      "kind": "worn_draw"
-    },
-    "module_winch": {
-      "kind": "worn_draw"
-    },
-    "module_mount": {
-      "kind": "worn_draw"
-    },
-    "module_program": {
-      "kind": "worn_draw"
-    },
-    "thermo_wire": {
-      "kind": "worn_draw"
-    },
-    "thermo_leg": {
-      "kind": "worn_draw"
+      "kind": "needle"
     },
     "die": {
       "kind": "draw"
-    },
-    "circlet_stone": {
-      "kind": "worn_draw"
-    },
-    "mask_shell": {
-      "kind": "worn_draw"
-    },
-    "pendant_stone": {
-      "kind": "worn_draw"
     },
     "ring_stone": {
       "kind": "cast_scatter_mirror"
@@ -365,6 +231,78 @@
     },
     "bead_5": {
       "kind": "cast_scatter_mirror"
+    },
+    "wiring": {
+      "kind": "draw_attacker"
+    },
+    "coil_element": {
+      "kind": "draw_attacker"
+    },
+    "whip": {
+      "kind": "draw_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "draw_attacker"
+    },
+    "robot_radio": {
+      "kind": "draw_attacker"
+    },
+    "thermo_wire": {
+      "kind": "draw_attacker"
+    },
+    "thermo_leg": {
+      "kind": "draw_attacker"
+    },
+    "body": {
+      "kind": "draw_attacker"
+    },
+    "face_piece": {
+      "kind": "draw_attacker"
+    },
+    "circlet_stone": {
+      "kind": "draw_wielder"
+    },
+    "mask_shell": {
+      "kind": "draw_wielder"
+    },
+    "pendant_stone": {
+      "kind": "draw_wielder"
+    },
+    "tip": {
+      "kind": "needle"
+    },
+    "frame": {
+      "kind": "needle"
+    },
+    "bearing": {
+      "kind": "needle"
+    },
+    "crankshaft": {
+      "kind": "needle"
+    },
+    "flywheel_bearing": {
+      "kind": "needle"
+    },
+    "crank_arm": {
+      "kind": "needle"
+    },
+    "rim_ring": {
+      "kind": "needle"
+    },
+    "drive": {
+      "kind": "needle"
+    },
+    "lattice_frame": {
+      "kind": "needle"
+    },
+    "piston_rod": {
+      "kind": "needle"
+    },
+    "robot_chassis": {
+      "kind": "needle"
+    },
+    "tray_deck": {
+      "kind": "needle"
     }
   },
   "offering": "lightness",

@@ -85,7 +85,7 @@ public final class BlendKinds {
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || event.getEntity().level().isClientSide)
             return;
         LivingEntity wearer = event.getEntity();
-        int out = wearer.getActiveEffects().isEmpty() ? 0 : worn(wearer, "blend_attacker");
+        int out = wearer.getActiveEffects().isEmpty() || event.getSource().getDirectEntity() != attacker || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() ? 0 : worn(wearer, "blend_attacker");
         if (out > 0)
             pass(wearer, attacker, out);
         int level = attacker.getActiveEffects().isEmpty() ? 0 : worn(wearer, "worn_blend");

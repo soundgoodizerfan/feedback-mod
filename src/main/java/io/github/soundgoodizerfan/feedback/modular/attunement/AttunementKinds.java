@@ -103,6 +103,7 @@ public final class AttunementKinds {
         BloomKinds.register();
         BaitKinds.register();
         LodeKinds.register();
+        SpringKinds.register();
         RingKinds.register();
         ClingKinds.register();
         GleamKinds.register();

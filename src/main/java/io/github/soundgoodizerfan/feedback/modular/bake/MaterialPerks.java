@@ -297,9 +297,10 @@ public final class MaterialPerks {
         }
     }
 
-    /** An attuned plate worn sets whoever struck the wearer alight. */
+    /** A worn plate acts on whoever touches it with a blow: an archer or a gunner is out of its reach. */
     public static void onWornHit(LivingIncomingDamageEvent event) {
-        if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || event.getEntity().level().isClientSide)
+        if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || event.getEntity().level().isClientSide
+                || event.getSource().getDirectEntity() != attacker || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet())
             return;
         for (ItemStack worn : GearKinds.worn(event.getEntity())) {
             for (Attunement attunement : attunements(worn, event.getEntity()))
@@ -310,7 +311,7 @@ public final class MaterialPerks {
                 if (HIT_BACK.contains(perk))
                     answer.put(perk, level);
             });
-            if (!answer.isEmpty() && event.getSource().getDirectEntity() == attacker)
+            if (!answer.isEmpty())
                 affect(answer, attacker, event.getEntity());
         }
     }

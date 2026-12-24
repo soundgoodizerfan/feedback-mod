@@ -225,7 +225,7 @@ A pair with a stone casts the stone's attunement as a **held cast**, aimed at th
 - **Charge**: hold the key to gather, up to about 2 seconds. Each moment held adds up to 2 levels to the cast, and releasing fires it at the level reached. An early release fires at the charge so far. The experience is paid on release, scaled by the level reached. A blow taken while charging breaks the charge and pays nothing.
 - **Channel**: while the key is held, the aimed cast repeats every half second. Each pulse costs a quarter of a cast's experience, so 2 seconds held cost one ring cast. It ends on release, when experience runs out or when nothing is aimed at. The cooldown starts when it ends, and the spectacles wear one cast's worth for every 4 pulses.
 
-Channeled effects, on both sides: Heat, Rile, Gleam, Charge, Impulse, Mend, Hunger, Fury, every Ward and every Dowse. One side only: Water Jet (Tide), Bloom and Yank (Scatter) (the side named). Every other effect charges.
+Channeled effects, on both sides: Heat, Rile, Gleam, Charge, Impulse, Mend, Hunger, Fury and every Ward. One side only: Water Jet (Tide), Bloom and Yank (Scatter) (the side named). Every other effect charges.
 
 ## Quiver
 
@@ -348,10 +348,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Conduct | **Call Bolt**: A bolt where you aim in a storm under open sky; elsewhere a short arc at the creature you aim at | **Become a Rod**: Lightning near is drawn to you and charges you instead of hurting |
 | Decay Ward | **Decay Guard**: Give the creature you aim at a guard against wither and fate magic | **Decay Guard All**: A guard against wither and fate magic on you and everything near that is not set against you |
 | Decoy | **Decoy**: Hostile mobs near the creature you aim at turn on it | **Draw Fire**: Hostile mobs near turn on you; you take less |
-| Dowse: Conductive | **Dowse Conductive**: A beam of sparks to the nearest conductive block, and how far it is | **Light Up Conductive**: Every conductive block near shows in sparks |
-| Dowse: Dense | **Dowse Dense**: A beam of sparks to the nearest dense block, and how far it is | **Light Up Dense**: Every dense block near shows in sparks |
-| Dowse: Flammable | **Dowse Flammable**: A beam of sparks to the nearest flammable block, and how far it is | **Light Up Flammable**: Every flammable block near shows in sparks |
-| Dowse: Magnetic | **Dowse Magnetic**: A beam of sparks to the nearest magnetic block, and how far it is | **Light Up Magnetic**: Every magnetic block near shows in sparks |
 | Drain | **Drain**: Take the charge the aimed creature carries onto your Charge meter | **Drain All**: Take the charge everything near carries |
 | Echo | **Echo**: Repeat the last blow you landed on the creature you aim at | **Double Blows**: Your next few blows land twice |
 | Edge | **Cutting Shard**: A thrown cutting shard at the creature you aim at | **Ring of Cuts**: A ring of cuts that hurts everything near |
@@ -401,10 +397,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Roll | **Roll With It**: The aimed creature is thrown further by blows and hurt less | **Ride Blows**: You ride blows: knocked far, hurt little |
 | Scatter | **Fling Metal**: The aimed creature's metal held item is flung away | **Throw Off**: Arrows, tridents and loose metal near are thrown off |
 | Shade | **Shade**: Blind the creature you aim at, briefly | **Veil of Shadow**: In low light, hostiles lose you |
-| Shun: Conductive | **Shun Conductive**: Shove loose conductive items away from where you aim | **Shun Conductive All**: Clear loose conductive items from around you |
-| Shun: Dense | **Shun Dense**: Shove loose dense items away from where you aim | **Shun Dense All**: Clear loose dense items from around you |
-| Shun: Flammable | **Shun Flammable**: Shove loose flammable items away from where you aim | **Shun Flammable All**: Clear loose flammable items from around you |
-| Shun: Magnetic | **Shun Magnetic**: Shove loose magnetic items away from where you aim | **Shun Magnetic All**: Clear loose magnetic items from around you |
 | Sift | **Sift**: Strip one effect from the creature you aim at, a harmful one first | **Shed Harm**: Shed your harmful effects |
 | Snap | **Leap**: A flat leap along the look | **Pop Off**: Everything near is popped off its feet |
 | Soul Ward | **Soul Guard**: Give the creature you aim at a guard against soul and blood magic | **Soul Guard All**: A guard against soul and blood magic on you and everything near that is not set against you |

@@ -11,8 +11,6 @@ import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -26,15 +24,12 @@ import java.util.Map;
 import java.util.function.Predicate;
 
 /**
- * The runtime kinds of the Dowse effects: a needle that leans toward
- * the nearest block with a property, one effect per property (the choice is which effect is attuned, so each
- * costs a pole of its own): magnetic, dense, conductive, flammable. {@code point_<property>} points at it,
- * {@code away_<property>} (the mirror) points the other way. It shows in the action bar as an arrow relative to
- * where the holder faces, and reads and does nothing else: no distance, no unlock. It reads the <em>nearest</em>
- * such block, so a vein behind a wall of the same property reads as the wall. A magnetic needle in a part whose
- * material has a Curie point stops pointing once the stack is heated past it. Not built: neighbouring metal in
- * the same kit pulling it off true. Armour face ({@code worn_point_*}/{@code worn_away_*}, roster 6b): the same
- * needle read from a worn helmet or chestplate part when nothing held reads.
+ * The dowsing needle: a Scatter or Lode tip held in the main hand leans toward ({@code needle}) or away from ({@code needle_away}) the
+ * nearest block that shares the property its own material is strongest in, against iron, copper and lead: magnetic, conductive or dense, or
+ * flammable for what burns ({@link #property(Material)}). It shows in the action bar as an arrow relative to where the holder faces, and
+ * reads and does nothing else: no distance, no unlock. It reads the <em>nearest</em> such block, so a vein behind a wall of the same property
+ * reads as the wall. A magnetic needle stops pointing once the stack is heated past its material's Curie point. A machine part's needle
+ * shows in Jade.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class DowseKinds {
@@ -45,8 +40,6 @@ public final class DowseKinds {
     private static final int REACH_PER_LEVEL = 6;
     /** Density (Mu/mB) above which a block is dense: over iron's, so the heavy seams, not the common metal. [OPEN] until played */
     private static final float DENSE_MIN = 8f;
-    /** Prefix of the armour face of a needle kind: read only from a helmet or chestplate part, a worn instrument. */
-    private static final String WORN = "worn_";
     /** A reading outlives the next one by half a second, so the needle holds steady between them. */
     private static final int NEEDLE_TICKS = INTERVAL_TICKS + 10;
 
@@ -63,14 +56,31 @@ public final class DowseKinds {
     private DowseKinds() {
     }
 
-    /** The property of a needle kind, or null: {@code point_magnetic} and {@code worn_point_magnetic} are {@code magnetic}. */
-    public static String property(String kind) {
-        if (kind.startsWith(WORN))
-            kind = kind.substring(WORN.length());
-        for (String prefix : new String[]{"point_", "away_"})
-            if (kind.startsWith(prefix) && PROPERTIES.containsKey(kind.substring(prefix.length())))
-                return kind.substring(prefix.length());
-        return null;
+    /** Whether {@code kind} is a needle's, of either side. */
+    public static boolean needle(String kind) {
+        return kind.equals("needle") || kind.equals("needle_away");
+    }
+
+    /** Magnetism of iron and density (Mu/mB) of lead, the marks a material is measured against (copper's conductivity is 1). */
+    private static final float IRON_MAGNETISM = 0.75f, LEAD_DENSITY = 11.3f;
+
+    /** What a needle of {@code m} seeks: the property it is strongest in, or null when it has none. */
+    public static String property(Material m) {
+        String best = null;
+        float most = 0f;
+        for (String p : new String[] {"magnetic", "conductive", "dense", "flammable"}) {
+            float n = !PROPERTIES.get(p).test(m) ? 0f : switch (p) {
+                case "magnetic" -> m.separation().magnetism() / IRON_MAGNETISM;
+                case "conductive" -> m.electrical().conductivity().orElse(0f);
+                case "dense" -> m.density().muPerMb() / LEAD_DENSITY;
+                default -> 1f;
+            };
+            if (n > most) {
+                most = n;
+                best = p;
+            }
+        }
+        return best;
     }
 
     private static boolean has(String property, Block block) {
@@ -93,56 +103,47 @@ public final class DowseKinds {
         return found.isPresent() && PROPERTIES.get(property).test(found.get().material());
     }
 
-    /** Whether the block has {@code property}. */
-    public static boolean hasBlock(String property, Block block) {
-        return PROPERTIES.containsKey(property) && has(property, block);
-    }
-
-    public static void register() {
-    }
-
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         if (player.level().isClientSide || player.tickCount % INTERVAL_TICKS != 0)
             return;
-        // Held needle first, then a helmet, then a chestplate; the first that reads owns the needle.
-        if (!read(player, player.getMainHandItem(), false) && !read(player, player.getItemBySlot(EquipmentSlot.HEAD), true))
-            if (!read(player, player.getItemBySlot(EquipmentSlot.CHEST), true)
-                    && GearKinds.jewels(player).stream().noneMatch(jewel -> read(player, jewel, true)))
-                read(player, io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(player), true);
+        read(player, player.getMainHandItem());
     }
 
-    /** Shows {@code stack}'s needle, if it has one of the right face (worn kinds only on worn stacks); true if it did. */
-    private static boolean read(Player player, ItemStack stack, boolean worn) {
+    /** Shows {@code stack}'s needle, if it has one. */
+    private static void read(Player player, ItemStack stack) {
         if (stack.isEmpty())
-            return false;
+            return;
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack)) {
-            String property = property(a.kind());
-            if (property == null || a.kind().startsWith(WORN) != worn)
+            if (!needle(a.kind()))
                 continue;
+            String property = property(a.material());
+            if (property == null) {
+                io.github.soundgoodizerfan.feedback.net.AimPayloads.bearing(player, false, 0, 0, Component.translatable("feedback.dowse.nothing"), NEEDLE_TICKS);
+                return;
+            }
             if (property.equals("magnetic") && a.material().separation().curieTemperature()
                     .map(c -> ItemHeat.get(stack, player.level()).value() > c.value()).orElse(false)) {
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.bearing(player, false, 0, 0, Component.translatable("feedback.dowse.dead"), NEEDLE_TICKS);
-                return true;
+                return;
             }
             BlockPos near = nearest(player.level(), player.blockPosition(), property, RANGE + REACH_PER_LEVEL * a.material().get(MaterialFacets.PERKS).getOrDefault(Material.Perk.DOWSE_REACH, 0));
             if (near == null) {
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.bearing(player, false, 0, 0, Component.translatable("feedback.dowse.none"), NEEDLE_TICKS);
-                return true;
+                return;
             }
             double dx = near.getX() + 0.5 - player.getX(), dz = near.getZ() + 0.5 - player.getZ();
             // Bearing from the way the holder faces: yaw 0 is south (+z), and the arrow's up is straight ahead.
             // World bearing in Minecraft's yaw; the client turns it against the holder's facing and snaps it to an eighth.
             double bearing = Math.toDegrees(Math.atan2(-dx, dz));
-            if (a.kind().contains("away_"))
+            if (a.kind().equals("needle_away"))
                 bearing += 180;
             // Directly over or under it, there is nothing to lean toward.
             boolean here = dx * dx + dz * dz < 1.5;
             io.github.soundgoodizerfan.feedback.net.AimPayloads.bearing(player, !here, (float) bearing, 45, here ? Component.translatable("feedback.dowse.here") : Component.empty(), NEEDLE_TICKS);
-            return true;
+            return;
         }
-        return false;
     }
 
     /** The nearest block with {@code property} within reach of {@code centre}, or null. A machine's needle reads it the same way a held one does. */

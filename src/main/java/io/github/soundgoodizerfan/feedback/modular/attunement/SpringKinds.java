@@ -7,6 +7,8 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularBow;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularCrossbow;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -15,7 +17,10 @@ import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 
 /**
  * The runtime kinds of the Spring effect. {@code store} (limbs, prod): the
- * same draw leaves the bow faster. {@code release} (string, mirror): the draw or load takes less time.
+ * same draw leaves the bow faster. {@code release} (string, mirror): the draw or load takes less time. On a face a spring tosses what it
+ * strikes up ({@code launch}) and snap, dead weight, drops what is in the air hard ({@code slam}); a plate does it to whoever strikes the
+ * wearer ({@code *_attacker}). In a grip {@code hop_wielder} lifts the holder off a landed blow; {@code deaden_wielder}, in a grip or a
+ * lining, makes them land harder; a lining's {@code coil} is a charged jump.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class SpringKinds {
@@ -38,13 +43,49 @@ public final class SpringKinds {
     private SpringKinds() {
     }
 
+    /** Upward speed a level of launch or hop gives, and the most. [OPEN] until played. */
+    private static final double LAUNCH_PER_LEVEL = 0.2, LAUNCH_CAP = 0.9, HOP_PER_LEVEL = 0.15, HOP_CAP = 0.6;
+    /** Downward speed a level of slam gives a body in the air, the most, and the blocks of fall it adds to the landing. [OPEN] until played. */
+    private static final double SLAM_PER_LEVEL = 0.4, SLAM_CAP = 1.6;
+    private static final float SLAM_FALL_PER_LEVEL = 1.5f;
+
+    public static void register() {
+        AttunementKinds.onStrike("launch", (event, a) -> launch(event.getEntity(), a.level()));
+        AttunementKinds.onStruck("launch_attacker", (attacker, a) -> launch(attacker, a.level()));
+        AttunementKinds.onStrike("slam", (event, a) -> slam(event.getEntity(), a.level()));
+        AttunementKinds.onStruck("slam_attacker", (attacker, a) -> slam(attacker, a.level()));
+        AttunementKinds.onStrike("hop_wielder", (event, a) -> {
+            if (event.getSource().isDirect() && !io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() && event.getSource().getEntity() instanceof LivingEntity wielder)
+                up(wielder, Math.min(HOP_CAP, a.level() * HOP_PER_LEVEL));
+        });
+    }
+
+    private static void launch(LivingEntity body, int level) {
+        up(body, Math.min(LAUNCH_CAP, level * LAUNCH_PER_LEVEL) * Math.min(1f, REFERENCE_MASS / Math.max(1f, BodyMass.of(body))));
+    }
+
+    /** Off the ground first: the blow's own knockback flattens the rise of a body that stands on it. */
+    private static void up(LivingEntity body, double speed) {
+        body.setDeltaMovement(body.getDeltaMovement().x, Math.max(body.getDeltaMovement().y, speed), body.getDeltaMovement().z);
+        body.setOnGround(false);
+        body.hurtMarked = true;
+    }
+
+    private static void slam(LivingEntity body, int level) {
+        if (body.onGround() || body.isInWater())
+            return;
+        body.setDeltaMovement(body.getDeltaMovement().x, Math.min(body.getDeltaMovement().y, -Math.min(SLAM_CAP, level * SLAM_PER_LEVEL)), body.getDeltaMovement().z);
+        body.fallDistance += level * SLAM_FALL_PER_LEVEL;
+        body.hurtMarked = true;
+    }
+
     private static int coil(net.minecraft.world.entity.player.Player player, boolean wear) {
         return worn(player, "coil", wear);
     }
 
-    /** Snap, the flip: every jump a little higher, no charge-up (a lift per level of hop on legs, boots and pack). [OPEN] until played. */
-    private static final double HOP_LIFT_PER_LEVEL = 0.06;
-    /** Extra fall damage per level of deaden: the housing gives the energy back as a hard stop. [OPEN] until played. */
+    /** Mass (Mu) up to which a body is launched at full speed. */
+    private static final float REFERENCE_MASS = 80f;
+    /** Extra fall damage per level of deaden: nothing gives, so the landing is a hard stop. [OPEN] until played. */
     private static final float DEADEN_PER_LEVEL = 0.25f;
 
     private static int worn(net.minecraft.world.entity.player.Player player, String kind, boolean wear) {
@@ -79,11 +120,6 @@ public final class SpringKinds {
     public static void onJump(net.neoforged.neoforge.event.entity.living.LivingEvent.LivingJumpEvent event) {
         if (!(event.getEntity() instanceof net.minecraft.world.entity.player.Player player) || player.level().isClientSide)
             return;
-        int hop = worn(player, "hop", false);
-        if (hop > 0) {
-            player.setDeltaMovement(player.getDeltaMovement().add(0, HOP_LIFT_PER_LEVEL * hop, 0));
-            player.hurtMarked = true;
-        }
         if (!player.getPersistentData().contains(COIL_START))
             return;
         long start = player.getPersistentData().getLong(COIL_START);
@@ -144,6 +180,9 @@ public final class SpringKinds {
         var e = event.getEntity();
         if (e.level().isClientSide || event.getDistance() < 1f)
             return;
+        int dead = level(e.getMainHandItem(), "deaden_wielder") + level(e.getOffhandItem(), "deaden_wielder") + TideKinds.worn(e, "deaden_wielder");
+        if (dead > 0)
+            event.setDamageMultiplier(event.getDamageMultiplier() * (1f + DEADEN_PER_LEVEL * dead));
         var be = e.level().getBlockEntity(e.blockPosition().below());
         var levels = be == null ? java.util.Map.<String, Integer>of() : MachineAura.levelsOf(be);
         int coil = levels.getOrDefault("coil", 0), deaden = levels.getOrDefault("deaden", 0);

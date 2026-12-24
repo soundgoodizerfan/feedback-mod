@@ -59,4 +59,4 @@ The rim of a flywheel in finespace holds **4 times** the full-size speed before 
 
 ## Attunements
 
-**Ward** and **Mend** on the disc, rim band or bearing handle the wear of running past the rim speed. **Hold** on the bearing, and **Stance** on the disc, raise the speed the rim holds to; **Momentum** on the disc carries more momentum, **Glaze** drags less. **Bane**, **Kin**, **Mark**, **Ring**, **Hush**, **Bait** and **Dowse** act on the world around it. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+**Ward** and **Mend** on the disc, rim band or bearing handle the wear of running past the rim speed. **Hold** on the bearing, and **Stance** on the disc, raise the speed the rim holds to; **Momentum** on the disc carries more momentum, **Glaze** drags less. **Bane**, **Kin**, **Mark**, **Ring**, **Hush** and **Bait** act on the world around it; **Scatter** and **Lode** on the bearing give a dowsing needle in Jade. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

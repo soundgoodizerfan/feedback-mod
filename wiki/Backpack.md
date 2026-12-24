@@ -53,7 +53,7 @@ A finished pack takes **fittings**: fit them on the [Fit tab](Engineering_Table.
 
 ## Attunements
 
-A worn pack takes [attunements](Enchanting_Table.md#on-a-pack) on its parts, and counts with your armor for every effect that reads what you wear. Hold on a mount changes how much you carry before you slow; Ward slows the wear from overloading and scorching; Bead on the shell keeps cloth dry; Tide on the shell puts out the fire of whoever strikes you; Bloom spills seed and grows crops underfoot as you walk, and Reap harvests and replants them.
+A worn pack takes [attunements](Enchanting_Table.md#on-a-pack) on its parts, and counts with your armor for every effect that reads what you wear. Hold on a mount carries more before you slow, and Free carries less but wears the strap slower; Scatter, Lode, Snap, Spring, Impulse and Pull on the shell or straps act on whoever strikes you, and on the warm liner they act on you; Ward slows the wear from overloading and scorching; Bead on the shell keeps cloth dry; Tide on the shell puts out the fire of whoever strikes you; Bloom spills seed and grows crops underfoot as you walk, and Reap harvests and replants them.
 
 ## Store slots
 

@@ -13,6 +13,10 @@ Newest first. Player-facing changes only.
 - Sponge, Shed, Bore, Mold, Rigid and Pliant are gone as separate effects. Edge digs hard blocks faster and Blunt soft ones; Bead pushes water and lava back; three levels of Ward keep a thing at full strength until it is spent, and three of Give let it bend instead of breaking. Nothing drinks water any more, and the jewel casts of the six are gone.
 - A Heat lining now burns you, as a hot grip does. **Take off such a piece unless you wear heat-proof gloves.**
 - An Edge plate also cuts whoever hits you by hand.
+- What a worn plate does to whoever hits you takes a blow by hand: archers and gunners are out of its reach.
+- Free, Hold, Impulse, Pull, Scatter, Lode, Snap and Spring follow the rule too. Free shakes weapons from hands and makes a quick, light grip; Hold stops a target for a moment and makes a slow, heavy one. Spring tosses what it strikes into the air and hops you off a landed blow; Snap drops what is in the air hard, and makes you land harder. Scatter and Lode drive loose items off you or draw them in, and a Lode plate pulls metal arrows at you. A lining of Impulse or Pull now moves you, not whoever hit you.
+- The four Dowse and four Shun effects are gone: a Lode tip is the dowsing needle, and what it finds depends on what it is made of. Iron finds magnetic rock, copper finds metals that carry current, lead finds dense rock and wood finds what burns; Scatter points away. Worn needles and the eight jewel casts are gone.
+- A Free grip no longer drops your weapon (Glaze does) and a Hold grip no longer keeps it in your hand (Cling does). Worn Snap no longer raises your jumps. Unbreaking books turn into Ward instead of Hold.
 - Fixed: the table's empty part slot can be seen.
 
 ## 2026-12-22

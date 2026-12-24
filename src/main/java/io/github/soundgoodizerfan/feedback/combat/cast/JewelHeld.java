@@ -40,7 +40,7 @@ final class JewelHeld {
     /** Whether a side of an effect channels (else it charges). */
     static boolean channels(String effect, boolean mirror) {
         String key = effect + (mirror ? "_mirror" : "");
-        return CHANNELS.contains(key) || effect.startsWith("ward_") || effect.startsWith("dowse_");
+        return CHANNELS.contains(key) || effect.startsWith("ward_");
     }
 
     private static final class State {

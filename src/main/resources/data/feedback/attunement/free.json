@@ -3,21 +3,26 @@
   "stages": 1,
   "target": 0.65,
   "band": 0.1,
-  "roles": {
-    "lining": {
+  "starter": true,
+  "contacts": {
+    "struck": {
+      "kind": "loosen"
+    },
+    "holder": {
+      "kind": "loose_wielder",
+      "flaw": -1
+    },
+    "attacker": {
+      "kind": "loosen_attacker"
+    },
+    "wearer": {
       "kind": "limber",
       "flaw": 1
-    },
-    "handle": {
-      "kind": "slip",
-      "flaw": -1
-    },
-    "grip": {
-      "kind": "slip",
-      "flaw": -1
-    },
+    }
+  },
+  "roles": {
     "binding": {
-      "kind": "slip",
+      "kind": "loose_wielder",
       "flaw": -1
     },
     "frame": {
@@ -41,14 +46,6 @@
     },
     "bed_frame": {
       "kind": "bed_slip"
-    },
-    "stock": {
-      "kind": "slip",
-      "flaw": -1
-    },
-    "foregrip": {
-      "kind": "slip",
-      "flaw": -1
     },
     "container": {
       "kind": "meal_slip"
@@ -77,10 +74,6 @@
     "robot_head": {
       "kind": "blast_vent"
     },
-    "pendant_stone": {
-      "kind": "limber",
-      "flaw": 1
-    },
     "ring_stone": {
       "kind": "cast_free"
     },
@@ -107,19 +100,36 @@
     },
     "bead_5": {
       "kind": "cast_free"
+    },
+    "pendant_stone": {
+      "kind": "limber",
+      "flaw": 1
+    },
+    "body": {
+      "kind": "loosen_attacker"
+    },
+    "face_piece": {
+      "kind": "loosen_attacker"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "grab"
+    },
+    "holder": {
+      "kind": "locked_wielder",
+      "flaw": 1
+    },
+    "attacker": {
+      "kind": "grab_attacker"
+    },
+    "wearer": {
+      "kind": "stiff"
     }
   },
   "mirror": {
-    "handle": {
-      "kind": "clamp",
-      "flaw": 1
-    },
-    "grip": {
-      "kind": "clamp",
-      "flaw": 1
-    },
     "binding": {
-      "kind": "clamp",
+      "kind": "locked_wielder",
       "flaw": 1
     },
     "flywheel_bearing": {
@@ -150,14 +160,6 @@
     "bed_frame": {
       "kind": "bed_snug"
     },
-    "stock": {
-      "kind": "clamp",
-      "flaw": 1
-    },
-    "foregrip": {
-      "kind": "clamp",
-      "flaw": 1
-    },
     "container": {
       "kind": "meal_hold"
     },
@@ -178,12 +180,6 @@
     },
     "tray_deck": {
       "kind": "clamp"
-    },
-    "lining": {
-      "kind": "stiff"
-    },
-    "pendant_stone": {
-      "kind": "stiff"
     },
     "ring_stone": {
       "kind": "cast_free_mirror"
@@ -211,13 +207,20 @@
     },
     "bead_5": {
       "kind": "cast_free_mirror"
+    },
+    "pendant_stone": {
+      "kind": "stiff"
+    },
+    "body": {
+      "kind": "grab_attacker"
+    },
+    "face_piece": {
+      "kind": "grab_attacker"
     }
   },
-  "starter": true,
   "offering": "lightness",
   "books": [],
   "mirror_books": [
-    "minecraft:unbreaking",
     "goety:duration"
   ]
 }

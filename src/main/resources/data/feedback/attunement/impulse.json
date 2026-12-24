@@ -3,44 +3,26 @@
   "stages": 2,
   "target": 0.45,
   "band": 0.12,
+  "contacts": {
+    "struck": {
+      "kind": "shove"
+    },
+    "holder": {
+      "kind": "recoil",
+      "flaw": 1
+    },
+    "attacker": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "wearer": {
+      "kind": "thrown_wielder"
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "shove",
-      "flaw": 0
-    },
-    "blade": {
-      "kind": "shove",
-      "flaw": 0
-    },
-    "tip": {
-      "kind": "shove",
-      "flaw": 0
-    },
-    "handle": {
-      "kind": "recoil",
-      "flaw": 1
-    },
-    "grip": {
-      "kind": "recoil",
-      "flaw": 1
-    },
-    "plate": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "studs": {
-      "kind": "reflect",
-      "flaw": 1
-    },
     "stock": {
       "kind": "kickback",
       "flaw": 1
-    },
-    "barrel": {
-      "kind": "shove"
-    },
-    "second_barrel": {
-      "kind": "shove"
     },
     "thruster_nozzle": {
       "kind": "shove"
@@ -48,47 +30,11 @@
     "wheel_rim": {
       "kind": "shove"
     },
-    "shell": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "hard_liner": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "strap": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "pack_frame": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "hip_belt": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "buckle": {
-      "kind": "reflect",
-      "flaw": 1
-    },
     "casing": {
       "kind": "blast_shove"
     },
     "bed_frame": {
       "kind": "bed_launch"
-    },
-    "module_casing": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_plating": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "wiring": {
-      "kind": "reflect",
-      "flaw": 1
     },
     "container": {
       "kind": "meal_shove"
@@ -104,18 +50,6 @@
       "kind": "shove",
       "flaw": 0
     },
-    "body": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "coil_element": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "whip": {
-      "kind": "reflect",
-      "flaw": 1
-    },
     "jet_nozzle": {
       "kind": "blast_shove"
     },
@@ -127,20 +61,8 @@
       "kind": "shove",
       "flaw": 0
     },
-    "resonator_electrode": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "face_piece": {
-      "kind": "reflect",
-      "flaw": 1
-    },
     "robot_head": {
       "kind": "blast_shove"
-    },
-    "robot_radio": {
-      "kind": "reflect",
-      "flaw": 1
     },
     "roll": {
       "kind": "shove",
@@ -150,76 +72,9 @@
       "kind": "shove",
       "flaw": 0
     },
-    "module_optic": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_filter": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_thermal": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_actuator": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_thruster": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_coil": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_spring": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_tread": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_dispenser": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_heatpump": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_mask": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_winch": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_mount": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "module_program": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "thermo_wire": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "thermo_leg": {
-      "kind": "reflect",
-      "flaw": 1
-    },
     "die": {
       "kind": "shove",
       "flaw": 0
-    },
-    "lining": {
-      "kind": "reflect"
     },
     "pump_impeller": {
       "kind": "shove"
@@ -248,17 +103,6 @@
     "metacarpal": {
       "kind": "reflect"
     },
-    "circlet_stone": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "mask_shell": {
-      "kind": "reflect",
-      "flaw": 1
-    },
-    "pendant_stone": {
-      "kind": "reflect"
-    },
     "ring_stone": {
       "kind": "cast_impulse"
     },
@@ -285,32 +129,70 @@
     },
     "bead_5": {
       "kind": "cast_impulse"
+    },
+    "wiring": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "coil_element": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "whip": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "resonator_electrode": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "robot_radio": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "thermo_wire": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "thermo_leg": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "body": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "face_piece": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "thrown_wielder"
+    },
+    "mask_shell": {
+      "kind": "thrown_wielder"
+    },
+    "pendant_stone": {
+      "kind": "thrown_wielder"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "pull"
+    },
+    "holder": {
+      "kind": "lunge"
+    },
+    "attacker": {
+      "kind": "draw_in"
+    },
+    "wearer": {
+      "kind": "dragged_wielder"
     }
   },
   "mirror": {
-    "plate": {
-      "kind": "draw_in"
-    },
-    "lining": {
-      "kind": "draw_in"
-    },
-    "head": {
-      "kind": "pull"
-    },
-    "blade": {
-      "kind": "pull"
-    },
-    "tip": {
-      "kind": "pull"
-    },
     "stock": {
       "kind": "drag"
-    },
-    "barrel": {
-      "kind": "pull"
-    },
-    "second_barrel": {
-      "kind": "pull"
     },
     "pump_impeller": {
       "kind": "pull"
@@ -327,35 +209,8 @@
     "reinforcing_bands": {
       "kind": "damp"
     },
-    "shell": {
-      "kind": "draw_in"
-    },
-    "hard_liner": {
-      "kind": "draw_in"
-    },
-    "strap": {
-      "kind": "draw_in"
-    },
-    "pack_frame": {
-      "kind": "draw_in"
-    },
-    "hip_belt": {
-      "kind": "draw_in"
-    },
-    "buckle": {
-      "kind": "draw_in"
-    },
     "casing": {
       "kind": "blast_pull"
-    },
-    "module_casing": {
-      "kind": "draw_in"
-    },
-    "module_plating": {
-      "kind": "draw_in"
-    },
-    "wiring": {
-      "kind": "draw_in"
     },
     "mattress": {
       "kind": "bed_damp"
@@ -381,16 +236,7 @@
     "bit": {
       "kind": "pull"
     },
-    "body": {
-      "kind": "draw_in"
-    },
     "metacarpal": {
-      "kind": "draw_in"
-    },
-    "coil_element": {
-      "kind": "draw_in"
-    },
-    "whip": {
       "kind": "draw_in"
     },
     "jet_nozzle": {
@@ -402,17 +248,8 @@
     "second_noisemaker": {
       "kind": "pull"
     },
-    "resonator_electrode": {
-      "kind": "draw_in"
-    },
-    "face_piece": {
-      "kind": "draw_in"
-    },
     "robot_head": {
       "kind": "blast_pull"
-    },
-    "robot_radio": {
-      "kind": "draw_in"
     },
     "roll": {
       "kind": "pull"
@@ -420,80 +257,14 @@
     "bowl": {
       "kind": "pull"
     },
-    "module_optic": {
-      "kind": "draw_in"
-    },
-    "module_filter": {
-      "kind": "draw_in"
-    },
-    "module_thermal": {
-      "kind": "draw_in"
-    },
-    "module_actuator": {
-      "kind": "draw_in"
-    },
-    "module_thruster": {
-      "kind": "draw_in"
-    },
-    "module_coil": {
-      "kind": "draw_in"
-    },
-    "module_spring": {
-      "kind": "draw_in"
-    },
-    "module_tread": {
-      "kind": "draw_in"
-    },
-    "module_dispenser": {
-      "kind": "draw_in"
-    },
-    "module_heatpump": {
-      "kind": "draw_in"
-    },
-    "module_mask": {
-      "kind": "draw_in"
-    },
-    "module_winch": {
-      "kind": "draw_in"
-    },
-    "module_mount": {
-      "kind": "draw_in"
-    },
-    "module_program": {
-      "kind": "draw_in"
-    },
-    "thermo_wire": {
-      "kind": "draw_in"
-    },
-    "thermo_leg": {
-      "kind": "draw_in"
-    },
     "die": {
       "kind": "pull"
-    },
-    "handle": {
-      "kind": "lunge"
-    },
-    "grip": {
-      "kind": "lunge"
-    },
-    "studs": {
-      "kind": "draw_in"
     },
     "thruster_nozzle": {
       "kind": "pull"
     },
     "wheel_rim": {
       "kind": "pull"
-    },
-    "circlet_stone": {
-      "kind": "draw_in"
-    },
-    "mask_shell": {
-      "kind": "draw_in"
-    },
-    "pendant_stone": {
-      "kind": "draw_in"
     },
     "ring_stone": {
       "kind": "cast_impulse_mirror"
@@ -521,14 +292,50 @@
     },
     "bead_5": {
       "kind": "cast_impulse_mirror"
+    },
+    "wiring": {
+      "kind": "draw_in"
+    },
+    "coil_element": {
+      "kind": "draw_in"
+    },
+    "whip": {
+      "kind": "draw_in"
+    },
+    "resonator_electrode": {
+      "kind": "draw_in"
+    },
+    "robot_radio": {
+      "kind": "draw_in"
+    },
+    "thermo_wire": {
+      "kind": "draw_in"
+    },
+    "thermo_leg": {
+      "kind": "draw_in"
+    },
+    "body": {
+      "kind": "draw_in"
+    },
+    "face_piece": {
+      "kind": "draw_in"
+    },
+    "circlet_stone": {
+      "kind": "dragged_wielder"
+    },
+    "mask_shell": {
+      "kind": "dragged_wielder"
+    },
+    "pendant_stone": {
+      "kind": "dragged_wielder"
     }
   },
+  "offering": "lightness",
   "books": [
     "minecraft:knockback",
     "minecraft:punch",
     "goety:velocity",
     "apothic_enchanting:rebounding",
     "apothic_enchanting:shield_bash"
-  ],
-  "offering": "lightness"
+  ]
 }
