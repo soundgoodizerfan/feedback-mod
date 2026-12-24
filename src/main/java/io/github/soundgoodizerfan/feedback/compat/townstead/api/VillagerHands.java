@@ -21,7 +21,10 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import net.minecraft.world.level.block.entity.BlockEntity;
+
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.process.CookCredit;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -138,6 +141,9 @@ final class VillagerHands {
 
     static void tender(BlockPos pos, VillagerEntityMCA who) {
         TENDERS.put(pos.asLong(), new Tender(who));
+        // The villager's food is not the last player's cooking.
+        if (who.level().getBlockEntity(pos) instanceof BlockEntity station)
+            CookCredit.hand(station, null);
     }
 
     static void release(BlockPos pos) {

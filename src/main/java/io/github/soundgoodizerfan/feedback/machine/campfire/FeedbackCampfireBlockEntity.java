@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.machine.skillet.SkilletBlock;
+import io.github.soundgoodizerfan.feedback.process.CookCredit;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.ThermalProcess;
 import io.github.soundgoodizerfan.feedback.process.ThermalProcessTable;
@@ -105,6 +106,7 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
             tpu[i] = 0f;
             ItemHeat.enter(held, level);
             placeFood(who, held, 0);
+            CookCredit.hand(this, who instanceof Player player ? player : null);
             return true;
         }
         return false;
@@ -150,7 +152,7 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
             var entry = Cooking.findCookable(level, in);
             if (entry.isEmpty())
                 continue;
-            ItemStack out = Cooking.tick(in, entry.get(), new Tu(fire.tu[i]), 0f, level, "roasted");
+            ItemStack out = CookCredit.tick(fire, in, entry.get(), new Tu(fire.tu[i]), 0f, "roasted");
             if (out != in) {
                 fire.getItems().set(i, out);
                 changed = true;

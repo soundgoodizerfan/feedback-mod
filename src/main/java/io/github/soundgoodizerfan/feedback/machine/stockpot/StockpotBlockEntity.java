@@ -77,6 +77,8 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     // Salt in the mixture (from salted food) as a mass; saltItems is the crust a sea-water boil-dry left, boiled the water gone since the last dry.
     private float saltMass, saltItems, boiled;
     private long stirTick, skimTick;
+    // Raw foods added since the batch was last done: what its cook is credited with. Not saved; a reload mid-cook loses only the credit.
+    private int uncredited;
     private final java.util.Map<String, Float> compoundMass = new java.util.HashMap<>();
     // Mass added per food material path, so a serving can be named from what went in.
     private final java.util.Map<String, Float> ingredientMass = new java.util.HashMap<>();
@@ -203,6 +205,8 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         if (done == null || food.getItem() == entry.cooked().orElse(null))
             done = held;
         var state = Cooking.current(food, entry, level, AmbientTable.at(level, worldPosition).value());
+        if (state.cook() < 1f)
+            uncredited++;
         float total = volume();
         cook = total + vol <= 0f ? 0f : (cook * total + state.cook() * vol) / (total + vol);
         rawNutrition += held.nutrition();
@@ -356,6 +360,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     }
 
     public void empty() {
+        uncredited = 0;
         water = solid = massSum = rawNutrition = cookedNutrition = rawSaturation = cookedSaturation = toxinMass = pathogenMass = saltMass = boiled = cook = charred = fatMass = fibreMass = mixed = scum = folded = 0f;
         compoundMass.clear();
         ingredientMass.clear();
@@ -422,6 +427,10 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
             float speed = Math.min(1f, (temperature - FTuning.FOOD_COOK_TU.value())
                     / (FTuning.FOOD_COOK_FULL_TU.value() - FTuning.FOOD_COOK_TU.value()));
             cook = Math.min(1f, cook + speed * (1f + VesselTuning.POT_STIR_COOK_BONUS * mixed) / (FTuning.FOOD_COOK_TICKS * (solid > 0f ? massSum / solid : 1f)));
+            if (cook >= 1f && uncredited > 0) {
+                io.github.soundgoodizerfan.feedback.process.CookCredit.done(this, new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.MEAL.get()), uncredited, "boiled");
+                uncredited = 0;
+            }
         }
         if (temperature > FTuning.FOOD_CHAR_TU.value())
             charred = Mth.clamp(charred + (temperature - FTuning.FOOD_CHAR_TU.value()) * FTuning.FOOD_CHAR_PER_TU_TICK, 0f, 1f);

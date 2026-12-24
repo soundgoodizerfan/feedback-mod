@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.process.CookCredit;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
 
@@ -309,7 +310,7 @@ public class SkilletBlockEntity extends BlockEntity implements io.github.soundgo
                     held.workPerTu() / (VesselTuning.SKILLET_LAG_TICKS * entry.get().food().mass()));
             FoodState before = Cooking.state(stack, entry.get());
             Cooking.Doneness was = Cooking.doneness(entry.get(), before);
-            pieces[i] = Cooking.tick(stack, entry.get(), new Tu(foodTu[i]), 0f, level, "fried");
+            pieces[i] = CookCredit.tick(this, stack, entry.get(), new Tu(foodTu[i]), 0f, "fried");
             FoodState after = Cooking.state(pieces[i], entry.get());
             Cooking.Doneness is = Cooking.doneness(entry.get(), after);
             if (was != is && level instanceof ServerLevel sl) {

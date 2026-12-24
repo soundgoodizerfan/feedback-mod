@@ -131,8 +131,11 @@ public class SkilletBlock extends BaseEntityBlock {
             ItemStack piece = pan.take(slot);
             Cooking.served(player, level, piece);
             net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, piece);
-        } else if (pan.lay(slot, held.copyWithCount(1)) && !player.getAbilities().instabuild)
-            held.shrink(1);
+        } else if (pan.lay(slot, held.copyWithCount(1))) {
+            io.github.soundgoodizerfan.feedback.process.CookCredit.hand(pan, player);
+            if (!player.getAbilities().instabuild)
+                held.shrink(1);
+        }
         return ItemInteractionResult.CONSUME;
     }
 

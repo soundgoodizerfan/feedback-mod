@@ -105,8 +105,11 @@ public class StockpotBlock extends BaseEntityBlock {
             if (pot.addPinch(food.get()) && !player.getAbilities().instabuild)
                 held.shrink(1);
         } else if (food.isPresent()) {
-            if (pot.addFood(held, food.get()) && !player.getAbilities().instabuild)
-                held.shrink(1);
+            if (pot.addFood(held, food.get())) {
+                io.github.soundgoodizerfan.feedback.process.CookCredit.hand(pot, player);
+                if (!player.getAbilities().instabuild)
+                    held.shrink(1);
+            }
         } else {
             ItemStack meal = pot.ladle();
             if (meal.isEmpty() && pot.servings() > 0)

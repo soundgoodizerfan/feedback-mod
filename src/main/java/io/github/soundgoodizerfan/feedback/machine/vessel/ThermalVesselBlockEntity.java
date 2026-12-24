@@ -495,6 +495,7 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory playerInventory, Player player) {
+        io.github.soundgoodizerfan.feedback.process.CookCredit.hand(this, player);
         return new ThermalVesselMenu(id, playerInventory, this);
     }
 
