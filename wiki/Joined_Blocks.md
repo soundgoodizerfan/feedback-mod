@@ -1,6 +1,6 @@
 # Joined Blocks
 
-Blocks of the same kind that touch merge into one machine. The [Boiler](Boiler.md), [Gas Tank](Gas_Tank.md), [Pressure Vessel](Pressure_Vessel.md), [Condenser](Condenser.md), [Thermal Store](Thermal_Store.md), [Ice Box](Ice_Box.md), [Heat Exchanger](Heat_Exchanger.md), [Galvanic Cell](Galvanic_Cell.md), [Crystal Bank](Experience.md#crystal-bank) and [Pallet Rack](Pallet_Rack.md) join this way, and [Fireboxes](Firebox.md#merged-hearths) join side by side.
+Blocks of the same kind that touch merge into one machine. The [Boiler](Boiler.md), [Gas Tank](Gas_Tank.md), [Pressure Vessel](Pressure_Vessel.md), [Condenser](Condenser.md), [Thermal Store](Thermal_Store.md), [Ice Box](Ice_Box.md), [Heat Exchanger](Heat_Exchanger.md), [Galvanic Cell](Galvanic_Cell.md), [Crystal Bank](Experience.md#crystal-bank), [Pallet Rack](Pallet_Rack.md) and [Thermal Sourcelink](Thermal_Sourcelink.md) join this way, and [Fireboxes](Firebox.md#merged-hearths) join side by side.
 
 ## What joins
 
