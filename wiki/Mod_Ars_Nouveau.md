@@ -1,6 +1,6 @@
 # Overview: Ars Nouveau Integration
 
-**Optional.** With Ars Nouveau installed, Feedback adds a gauge, three blocks, a spell gun part and a set of glyphs, and changes the Smelt glyph and the Enchanting Apparatus.
+**Optional.** With Ars Nouveau installed, Feedback adds a gauge, five blocks, a spell gun part and a set of glyphs, and changes the Smelt glyph and the Enchanting Apparatus.
 
 ## Blocks and instruments
 
@@ -8,6 +8,8 @@
 - [Spell Receiver](Spell_Receiver.md): a target that reports the spell that strikes it.
 - [Source Hearth](Source_Hearth.md): a flame fed by Source.
 - [Thermal Sourcelink](Thermal_Sourcelink.md): makes Source from heat.
+- [Radiant Sourcelink](Radiant_Sourcelink.md): makes Source from radiation.
+- [Resonant Sourcelink](Resonant_Sourcelink.md): makes Source from shaft power.
 
 The Volcanic Sourcelink has no crafting recipe.
 
