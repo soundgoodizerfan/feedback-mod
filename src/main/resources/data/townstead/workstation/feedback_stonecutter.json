@@ -1,0 +1,10 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "craft_surface",
+  "adapter": "feedback:cutter",
+  "work_task": "townstead_work:craft",
+  "blocks": ["feedback:stonecutter"],
+  "recipe_type": "minecraft:stonecutting",
+  "cook_time": 40,
+  "orderable": "all"
+}

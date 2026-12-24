@@ -1,0 +1,17 @@
+{
+  "schema": "townstead:career_provider/v1",
+  "profession": "minecraft:armorer",
+  "priority": 30,
+  "contributes": {
+    "profession": {
+      "tasks": [
+        {
+          "type": "townstead_work:craft",
+          "workstations": ["feedback:engineering_table"],
+          "recipes": ["#feedback:townstead/armour_work"],
+          "weight": 10
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "townstead:career_provider/v1",
+  "profession": "minecraft:toolsmith",
+  "priority": 30,
+  "contributes": {
+    "profession": {
+      "poi": [{ "type": "townstead:job_block", "block": "feedback:smithing_table" }],
+      "tasks": [
+        {
+          "type": "townstead_work:craft",
+          "workstations": ["feedback:engineering_table"],
+          "deny_recipes": ["#feedback:townstead/armour_work", "#feedback:townstead/weapon_work"],
+          "weight": 10
+        }
+      ]
+    }
+  }
+}

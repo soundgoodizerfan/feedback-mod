@@ -1,0 +1,11 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "passive_station",
+  "adapter": "feedback:brewing_stand",
+  "work_task": "townstead_work:brew_potion",
+  "shift_end": "finish",
+  "blocks": ["feedback:brewing_stand"],
+  "recipe_type": "feedback:remembered_brew",
+  "cook_time": 200,
+  "orderable": "all"
+}

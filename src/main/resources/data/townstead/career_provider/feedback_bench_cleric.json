@@ -1,0 +1,17 @@
+{
+  "schema": "townstead:career_provider/v1",
+  "profession": "minecraft:cleric",
+  "priority": 30,
+  "contributes": {
+    "profession": {
+      "poi": [{ "type": "townstead:job_block", "block": "feedback:brewing_stand" }],
+      "tasks": [
+        {
+          "type": "townstead_work:brew_potion",
+          "workstations": ["feedback:brewing_stand"],
+          "weight": 10
+        }
+      ]
+    }
+  }
+}

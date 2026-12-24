@@ -1,0 +1,18 @@
+{
+  "schema": "townstead:career_provider/v1",
+  "profession": "minecraft:mason",
+  "priority": 30,
+  "contributes": {
+    "profession": {
+      "poi": [{ "type": "townstead:job_block", "block": "feedback:stonecutter" }],
+      "tasks": [
+        {
+          "type": "townstead_work:craft",
+          "workstations": ["feedback:stonecutter"],
+          "recipes": ["block"],
+          "weight": 10
+        }
+      ]
+    }
+  }
+}

@@ -85,10 +85,105 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
     private float stir;
     private UUID stirrer;
     private String last = "";
+    /** The ingredients stirred in so far in this brew, in order (what {@link #memory} is made of when a player's brew lands). */
+    private final List<BrewMemory.Step> trail = new ArrayList<>();
+    /** This brew was thinned with the ladle, which a repeat cannot do, so it is not one to remember. */
+    private boolean ladled;
+    /** Told of each good brew a player makes (who, one bottle of it, how many): another mod's experience. Null when nobody wants to know. */
+    public static volatile BrewListener brewed;
+
+    @FunctionalInterface
+    public interface BrewListener {
+        void brewed(ServerPlayer brewer, ItemStack bottle, int bottles);
+    }
+
+    /** The last good brew a player made here; it saves with the block. */
+    private BrewMemory memory;
+    /** A helper's repeat of {@link #memory} is under way: the stand stirs it itself, tick by tick, and cooks it when the last ingredient is far enough in. */
+    private boolean replaying;
+
+    /** Every stand holding a memory, by place, for whoever wants to know what could be repeated (a village's helpers). Changed only on the server thread. */
+    private static final Map<net.minecraft.core.GlobalPos, BrewMemory> REMEMBERED = new java.util.concurrent.ConcurrentHashMap<>();
+    private static volatile int rememberedVersion;
 
     public BrewingStandBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.BREWING_STAND.get(), pos, state);
         slots.addListener(c -> sync());
+    }
+
+    public BrewMemory memory() {
+        return memory;
+    }
+
+    public boolean replaying() {
+        return replaying;
+    }
+
+    /** The memories of the stands loaded now, by place. */
+    public static Map<net.minecraft.core.GlobalPos, BrewMemory> remembered() {
+        return java.util.Collections.unmodifiableMap(REMEMBERED);
+    }
+
+    /** Changes whenever {@link #remembered} does. */
+    public static int rememberedVersion() {
+        return rememberedVersion;
+    }
+
+    private void remember(BrewMemory now) {
+        memory = now;
+        track();
+        setChanged();
+    }
+
+    private void track() {
+        if (level == null || level.isClientSide)
+            return;
+        net.minecraft.core.GlobalPos at = net.minecraft.core.GlobalPos.of(level.dimension(), worldPosition);
+        if (memory == null ? REMEMBERED.remove(at) != null : !memory.equals(REMEMBERED.put(at, memory)))
+            rememberedVersion++;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        track();
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (level != null && !level.isClientSide && REMEMBERED.remove(net.minecraft.core.GlobalPos.of(level.dimension(), worldPosition)) != null)
+            rememberedVersion++;
+    }
+
+    /**
+     * A helper repeats the remembered brew: the water is in and the ingredients lie in the slots in order, and from now the stand stirs them in
+     * (at {@link BrewMemory#REPLAY_PACE}) and cooks it through the same code a player's stirring and brewing run. False when it cannot start
+     * (nothing remembered, no water or ingredients, a pot not at the remembered heat, one already under way).
+     */
+    public boolean startReplay() {
+        if (memory == null || replaying || water < PotionTuning.BOTTLE_MB || queue.isEmpty() || bottles() > 0 || !memory.heatMatches(temperature))
+            return false;
+        replaying = true;
+        setChanged();
+        return true;
+    }
+
+    /** One tick of a repeat: stir the front ingredient until it is as far in as the memory says, move on, and cook after the last. */
+    private void replay() {
+        int want = memory == null ? 0 : memory.steps().size();
+        if (consumed >= want || queue.isEmpty() && consumed < want) {
+            replaying = false;
+            if (consumed >= want)
+                brew(null);
+            return;
+        }
+        if (consumed == want - 1 && progress >= memory.steps().get(consumed).stirred()) {
+            replaying = false;
+            brew(null);
+            return;
+        }
+        stir((UUID) null, BrewMemory.REPLAY_PACE);
     }
 
     public Container container() {
@@ -217,21 +312,28 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
 
     private void reset() {
         queue.clear();
+        trail.clear();
         java.util.Arrays.fill(done, 0f);
         consumed = 0;
         progress = ax = ay = 0f;
         potency = 1f;
+        replaying = ladled = false;
     }
 
     /** The player is stirring at this pace (0 to 1); it holds for half a second. */
     public void stir(ServerPlayer player, float pace) {
+        stir(player.getUUID(), pace);
+    }
+
+    /** Someone (or a helper, {@code who} null) is stirring at this pace; the one stirring path. */
+    public void stir(UUID who, float pace) {
         long now = level.getGameTime();
         if (now - packetTick < 3L)
             return;
         packetTick = now;
         stir = Mth.clamp(pace, 0f, 1f);
         stirTick = now;
-        stirrer = player.getUUID();
+        stirrer = who;
     }
 
     private List<Map.Entry<ResourceLocation, PotionFeature>> map() {
@@ -275,8 +377,12 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         float target = water > 0 ? Math.min(fire, io.github.soundgoodizerfan.feedback.core.FTuning.POT_BOIL_TU.value()) : fire;
         target = Math.max(target, AmbientTable.at(level, worldPosition).value());
         io.github.soundgoodizerfan.feedback.core.thermal.Heat.tick(this, new io.github.soundgoodizerfan.feedback.core.unit.Tu(target), io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition), true, FIT.contact());
-        if (water <= 0)
+        if (water <= 0) {
+            replaying = false;
             return;
+        }
+        if (replaying)
+            replay();
         var map = map();
         float stepped = 0f;
         if (level.getGameTime() - stirTick <= PotionTuning.STIR_HOLD_TICKS && !queue.isEmpty() && stir > 0f) {
@@ -291,6 +397,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
                 ax += v[0];
                 ay += v[1];
                 accumulate(done, ing, 1f);
+                trail.add(new BrewMemory.Step(ing.key().copyWithCount(1), 1f));
                 consumed++;
                 progress = 0f;
                 queue.remove(0);
@@ -388,6 +495,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         ax -= p[0] * k;
         ay -= p[1] * k;
         potency -= PotionTuning.LADLE_POTENCY;
+        ladled = true;
         level.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6f, 1.2f);
         setChanged();
         return null;
@@ -402,7 +510,8 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
             return "feedback.stand.nothing";
         if (temperature < PotionTuning.COOK_TU)
             return "feedback.stand.cold";
-        stirrer = player.getUUID();
+        if (player != null)
+            stirrer = player.getUUID();
         float[] p = marker();
         // The stabilisers in what was stirred tighten a near miss.
         float[] given = given();
@@ -422,6 +531,8 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
             state = new PotionState(landing.feature().effect().map(PotionFeature.Effect::effect), PotionBrew.amplifier(landing), PotionBrew.duration(landing),
                     potency, BASE, List.of(taste[0], taste[1], taste[2]), level.getGameTime(), temperature, -1);
             message = "feedback.stand.made";
+            if (player != null)
+                rememberBrew(state);
             if (who != null)
                 who.setData(PotionAttachments.KNOWLEDGE.get(), who.getData(PotionAttachments.KNOWLEDGE.get()).made(landing.id()));
         } else {
@@ -446,6 +557,8 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
             ItemStack bottle = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.POTION.get());
             bottle.set(FDataComponents.POTION_STATE.get(), state);
             slots.setItem(FIRST_BOTTLE + k, bottle);
+            if (k == 0 && landing != null && player != null && brewed != null)
+                brewed.brewed(player, bottle, n);
         }
         if (level instanceof ServerLevel server) {
             double cx = worldPosition.getX() + 0.5, cy = worldPosition.getY() + 0.9, cz = worldPosition.getZ() + 0.5;
@@ -454,6 +567,16 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         }
         changed();
         return message;
+    }
+
+    /** Keeps what a player's good brew was made of (before the pot is spent): the ingredients stirred in, the one part way in, the heat, the effect. */
+    private void rememberBrew(PotionState state) {
+        List<BrewMemory.Step> steps = new ArrayList<>(trail);
+        if (!queue.isEmpty() && progress > 0f)
+            steps.add(new BrewMemory.Step(meta[queue.get(0)].key().copyWithCount(1), progress));
+        // shortcut: a repeat lays every ingredient out at once, so a brew of more than the stand's slots is not remembered; feed them in turn if long brews matter.
+        if (!ladled && !steps.isEmpty() && steps.size() <= INGREDIENTS && state.effect().isPresent())
+            remember(new BrewMemory(List.copyOf(steps), temperature, state.effect().get()));
     }
 
     /** The plant family the nearest node this player has not made leans toward (its own {@code family} field), or empty. */
@@ -591,6 +714,12 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         tag.putFloat("Ay", ay);
         tag.putFloat("Potency", potency);
         tag.put("Slots", slots.createTag(registries));
+        var ops = registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+        if (memory != null)
+            BrewMemory.CODEC.encodeStart(ops, memory).result().ifPresent(t -> tag.put("Memory", t));
+        tag.put("Trail", BrewMemory.Step.CODEC.listOf().encodeStart(ops, trail).result().orElseGet(ListTag::new));
+        tag.putBoolean("Replaying", replaying);
+        tag.putBoolean("Ladled", ladled);
         ListTag list = new ListTag();
         for (int i = 0; i < INGREDIENTS; i++) {
             Ingredient ing = meta[i];
@@ -636,6 +765,13 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         ay = tag.getFloat("Ay");
         potency = tag.contains("Potency") ? tag.getFloat("Potency") : 1f;
         slots.fromTag(tag.getList("Slots", Tag.TAG_COMPOUND), registries);
+        var ops = registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+        memory = tag.contains("Memory") ? BrewMemory.CODEC.parse(ops, tag.get("Memory")).result().orElse(null) : null;
+        trail.clear();
+        if (tag.contains("Trail"))
+            trail.addAll(BrewMemory.Step.CODEC.listOf().parse(ops, tag.get("Trail")).result().orElse(List.of()));
+        replaying = tag.getBoolean("Replaying");
+        ladled = tag.getBoolean("Ladled");
         java.util.Arrays.fill(meta, null);
         for (Tag raw : tag.getList("Ingredients", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) raw;

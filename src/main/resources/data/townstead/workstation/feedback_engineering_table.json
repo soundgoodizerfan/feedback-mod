@@ -1,0 +1,10 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "craft_surface",
+  "adapter": "feedback:engineering",
+  "work_task": "townstead_work:craft",
+  "blocks": ["feedback:engineering_table"],
+  "recipe_type": "feedback:engineering",
+  "cook_time": 100,
+  "orderable": "all"
+}
