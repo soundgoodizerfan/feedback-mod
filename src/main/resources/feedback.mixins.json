@@ -70,7 +70,8 @@
     "thaumaturge.InventoryScanMixin",
     "thaumaturge.LensReadoutMixin",
     "thaumaturge.RequirementIconMixin",
-    "guide.NavigationTreeMixin"
+    "guide.NavigationTreeMixin",
+    "jei.ModNameMixin"
   ],
   "injectors": {
     "defaultRequire": 1

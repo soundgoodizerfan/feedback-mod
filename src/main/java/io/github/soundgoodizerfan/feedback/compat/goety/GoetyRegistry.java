@@ -50,9 +50,9 @@ public final class GoetyRegistry {
         modBus.addListener(GoetyRegistry::tabs);
     }
 
-    /** Whether {@code item} is one of these and Goety is absent (read by {@code Interop.hidden}). */
-    public static boolean hidden(Item item) {
-        return (item == SOUL_GAUGE_ITEM.get() || item == SOUL_COIL_ITEM.get()) && !ModList.get().isLoaded(GoetyLink.MOD);
+    /** Whether {@code item} is one of these (read by {@code compat/Interop}). */
+    public static boolean owns(Item item) {
+        return item == SOUL_GAUGE_ITEM.get() || item == SOUL_COIL_ITEM.get();
     }
 
     private static void tabs(BuildCreativeModeTabContentsEvent event) {

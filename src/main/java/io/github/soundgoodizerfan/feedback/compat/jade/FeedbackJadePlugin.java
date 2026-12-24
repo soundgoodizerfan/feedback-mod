@@ -74,6 +74,8 @@ public class FeedbackJadePlugin implements IWailaPlugin {
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
+        // Items and blocks made for another mod print as "Feedback: <mod>"; null leaves Jade's own name.
+        registration.addItemModNameCallback(stack -> io.github.soundgoodizerfan.feedback.compat.Interop.brand(stack.getItem()));
         // Registered against Block rather than each rotating block in turn: what makes a block
         // rotate is its block entity, not its class, and a list here would silently miss the next
         // machine somebody adds. The provider checks the block entity itself.

@@ -36,33 +36,50 @@ public final class Interop {
     public static boolean hidden(Item item) {
         if (item == FItems.ENERGY_FITTING.get())
             return !energyModPresent();
-        if (arsNouveau(item) && !ModList.get().isLoaded(ARS_NOUVEAU))
-            return true;
+        String mod = modOf(item);
+        return mod != null && !ModList.get().isLoaded(mod);
+    }
+
+    /** The mod name JEI and Jade print for an item made for another mod ("Feedback: Goety"), or null for every other item. */
+    public static String brand(Item item) {
+        String mod = modOf(item);
+        if (mod == null)
+            return null;
+        return ModList.get().getModContainerById(mod).map(c -> "Feedback: " + c.getModInfo().getDisplayName()).orElse(null);
+    }
+
+    /** The mod one of the mod's own items is made for, or null. */
+    private static String modOf(Item item) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+        if (!id.getNamespace().equals(Feedback.MOD_ID))
+            return null;
+        if (arsNouveau(item))
+            return ARS_NOUVEAU;
         if (item == FItems.ORDER_READER.get())
-            return !ModList.get().isLoaded("townstead");
-        if (item == FItems.WARD_GAUGE.get() && !ModList.get().isLoaded(IRONS_SPELLBOOKS))
-            return true;
-        if (ironsGear(item))
-            return !ModList.get().isLoaded(IRONS_SPELLBOOKS);
+            return "townstead";
+        if (item == FItems.WARD_GAUGE.get() || ironsGear(item))
+            return IRONS_SPELLBOOKS;
         if (item instanceof io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem core)
-            return !ModList.get().isLoaded(core.kind().mod);
-        if (io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.hidden(item))
-            return true;
-        if (io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.hidden(item))
-            return true;
+            return core.kind().mod;
+        if (io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.owns(item))
+            return io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat.MOD;
+        if (io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.owns(item))
+            return io.github.soundgoodizerfan.feedback.compat.goety.GoetyLink.MOD;
         if (item == FItems.MATRIX_TALLY.get() || item == FItems.BINDING_BRAZIER.get() || item == FItems.DEMON_CORE.get())
-            return !ModList.get().isLoaded(OCCULTISM);
+            return OCCULTISM;
         if (item == FItems.MANA_GAUGE.get() || item == FItems.AMPERELLIA.get() || item == FItems.AMPERELLIA_COLLECTOR.get())
-            return !ModList.get().isLoaded(BOTANIA);
+            return BOTANIA;
         if (item == FModular.RAVEN_ENCHANTING_TABLE_ITEM.get())
-            return !ModList.get().isLoaded(APOTHIC_ENCHANTING);
-        return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
+            return APOTHIC_ENCHANTING;
+        // The molten buckets are registered only with Thaumaturge, so hiding never reaches them; the name does.
+        if (thaumaturge(item) || id.getPath().startsWith("molten_thaumium") || id.getPath().startsWith("molten_essentia_"))
+            return THAUMATURGE;
+        return null;
     }
 
     private static boolean ironsGear(Item item) {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-        return id.getNamespace().equals(Feedback.MOD_ID)
-                && (id.getPath().equals("spellbook") || id.getPath().startsWith("spellbook_") || id.getPath().equals("staff_focus")
+        return (id.getPath().equals("spellbook") || id.getPath().startsWith("spellbook_") || id.getPath().equals("staff_focus")
                         || item == FItems.RADIATION_LINED_CLOTH.get());
     }
 

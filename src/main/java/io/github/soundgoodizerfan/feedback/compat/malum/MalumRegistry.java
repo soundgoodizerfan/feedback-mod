@@ -40,8 +40,8 @@ public final class MalumRegistry {
         modBus.addListener(MalumRegistry::tabs);
     }
 
-    public static boolean hidden(Item item) {
-        return (item == SOUL_TRIGGER_ITEM.get() || item == SPIRIT_GAUGE.get()) && !MalumCompat.loaded();
+    public static boolean owns(Item item) {
+        return item == SOUL_TRIGGER_ITEM.get() || item == SPIRIT_GAUGE.get();
     }
 
     private static void tabs(BuildCreativeModeTabContentsEvent event) {
