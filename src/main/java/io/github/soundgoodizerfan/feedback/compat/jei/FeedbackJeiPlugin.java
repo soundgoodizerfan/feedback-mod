@@ -775,6 +775,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.SPELL_RECEIVER.get(), "spell_receiver");
         info(registration, FItems.ORDER_READER.get(), "order_reader");
         info(registration, FItems.SOURCE_HEARTH.get(), "source_hearth");
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(io.github.soundgoodizerfan.feedback.Feedback.id("thermal_sourcelink"))
+                .ifPresent(link -> info(registration, link, "thermal_sourcelink"));
         info(registration, FItems.BINDING_BRAZIER.get(), "binding_brazier");
         info(registration, FItems.WARD_GAUGE.get(), "ward_gauge");
         if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau"))
@@ -893,6 +895,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 .filter(s -> s.is(net.minecraft.world.item.Items.POTION) || s.is(net.minecraft.world.item.Items.SPLASH_POTION)
                         || s.is(net.minecraft.world.item.Items.LINGERING_POTION) || s.is(net.minecraft.world.item.Items.TIPPED_ARROW))
                 .forEach(hidden::add);
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("ars_nouveau", "volcanic_sourcelink"))
+                .ifPresent(volcanic -> hidden.add(new net.minecraft.world.item.ItemStack(volcanic)));
         jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(
                 mezz.jei.api.constants.VanillaTypes.ITEM_STACK, hidden);
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();

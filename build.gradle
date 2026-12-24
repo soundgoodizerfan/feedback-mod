@@ -115,7 +115,8 @@ if (thaumaturgeApi.exists()) {
 // the build and the rest compiles as before; Feedback reaches those packages only by reflection, when the mod is loaded.
 def arsJar = file('libs/ars_nouveau.jar')
 if (arsJar.exists()) {
-    dependencies { compileOnly files(arsJar) }
+    // Ars's block entities implement GeckoLib's interfaces, which extending one needs to compile.
+    dependencies { compileOnly files(arsJar); compileOnly "software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}" }
 } else {
     sourceSets.main.java.exclude 'io/github/soundgoodizerfan/feedback/compat/ars/api/**'
     logger.warn('\n!!! libs/ars_nouveau.jar MISSING: this build has NO Ars Nouveau integration (spell receiver, gauge glyph, guide entries).\n')
@@ -338,6 +339,15 @@ tasks.named('jar', Jar).configure {
 repositories {
     mavenLocal()
     mavenCentral()
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'GeckoLib'
+                url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+            }
+        }
+        filter { includeGroup 'software.bernie.geckolib' }
+    }
     maven {
         name = 'BlameJared'          // JEI, Veil (Sable's base)
         url = 'https://maven.blamejared.com'

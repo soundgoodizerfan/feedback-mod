@@ -294,6 +294,8 @@ public final class FormData {
             });
             FormItems.all().stream().filter(g -> g.block() != null && g.form().equals("machine_casing")).forEach(g -> put(
                     tag(io.github.soundgoodizerfan.feedback.registry.FTags.INSTRUMENT_CARRIERS), net.minecraft.core.registries.BuiltInRegistries.BLOCK, g.block().get()));
+            // Registered only with Ars Nouveau (compat/ars/api), so datagen cannot see the block.
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(Feedback.id("thermal_sourcelink"));
             tag(io.github.soundgoodizerfan.feedback.registry.FTags.INSTRUMENT_CARRIERS)
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.CONTROLLER.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.ELECTRIC_CONTROLLER.get())
