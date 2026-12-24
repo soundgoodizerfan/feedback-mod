@@ -88,7 +88,7 @@ public class SkillTreeScreen extends Screen {
     private static final int POP_SPREAD = 420, POP_MS = 180, POP_GAP = 40;
     /** Orb shapes: what a node is, and what a slot takes. */
     private static final int ROUND = 0, SQUARE = 1, DIAMOND = 2;
-    private static final int CAST_W = 26, SOCK_W = 38, SLOT_R = 10, ABOUT_W = 130, SLOTS = CastState.SLOTS, SOCKETS = Modifier.Slot.values().length;
+    private static final int CAST_W = 26, SOCK_W = 38, SLOT_R = 10, MOD_R = 15, ABOUT_W = 130, SLOTS = CastState.SLOTS, SOCKETS = Modifier.Slot.values().length;
     private static final GuiSkin SKIN = GuiSkin.GLASS;
 
     private enum State { OWNED, BUYABLE, SHORT, LOCKED }
@@ -498,7 +498,7 @@ public class SkillTreeScreen extends Screen {
             Modifier mod = n.effect().modifier().orElse(null);
             rows.add(new Row(n.id(), t, n, cast, mod, nodeName(t, n.id()), NO_LABEL,
                     Math.round(left + room / 2f + (p[0] - (min + max) / 2) * col), Math.round(p[1] == 0 ? ground : ground - first - (p[1] - 1) * step),
-                    mod != null ? 13 - small : cast != null ? 11 - small : n.effect().stat().isPresent() ? 6 : 9 - small, mod != null ? DIAMOND : cast != null ? SQUARE : ROUND,
+                    mod != null ? MOD_R : cast != null ? 11 - small : n.effect().stat().isPresent() ? 6 : 9 - small, mod != null ? DIAMOND : cast != null ? SQUARE : ROUND,
                     parents.get((int) p[2]), n.needs(), n.leaves(), tex(n.id()), icon(n.id()), mix(SKIN.accent(), TreeHue.of(t.tree()), 0.85f)));
         }
         wornFrom = rows.size();
@@ -945,7 +945,7 @@ public class SkillTreeScreen extends Screen {
         ring(g, shape, r, 2, s == State.BUYABLE ? argb(0xFF, mix(acc, 0xFFFFFF, beat * 0.5f)) : argb(0xFF, tone));
         if (sel)
             ring(g, shape, r + 3, 1, argb(0xFF, SKIN.ink()));
-        int icon = shape == DIAMOND ? r : r * 3 / 2;
+        int icon = shape == DIAMOND ? 16 : r * 3 / 2; // modifier icons are drawn for the diamond, pixel for pixel
         if (tex != null && side > 0) {
             RenderSystem.enableBlend();
             g.setColor(1f, 1f, 1f, s == State.LOCKED ? 0.35f : 1f);
@@ -1337,7 +1337,7 @@ public class SkillTreeScreen extends Screen {
 
     /** The cast slots and modifier sockets, with their key and socket names beneath. */
     private void bar(GuiGraphics g, int mouseX, int mouseY, float beat) {
-        int top = height - BAR_H, cy = top + 18, over = opening.settled() ? slotAt(mouseX, mouseY) : -1;
+        int top = height - BAR_H, cy = top + 17, over = opening.settled() ? slotAt(mouseX, mouseY) : -1;
         Row dragged = dragRow < 0 ? null : rows.get(dragRow);
         String pickedCast = armed && pickedIdx >= 0 ? rows.get(pickedIdx).cast() : null;
         Modifier pickedMod = pickedIdx >= 0 && st[pickedIdx] == State.OWNED ? rows.get(pickedIdx).mod() : null;
@@ -1354,9 +1354,9 @@ public class SkillTreeScreen extends Screen {
             g.pose().pushPose();
             g.pose().translate(slotCx[i], cy, 0);
             if (target || (sock ? pickedMod != null && pickedMod.slot.ordinal() == i - SLOTS : pickedCast != null))
-                ring(g, sock ? DIAMOND : SQUARE, SLOT_R + (sock ? 6 : 3), 1, argb((int) (0x60 + 0xA0 * beat), accent()));
+                ring(g, sock ? DIAMOND : SQUARE, sock ? MOD_R + 2 : SLOT_R + 3, 1, argb((int) (0x60 + 0xA0 * beat), accent()));
             g.pose().popPose();
-            orb(g, slotCx[i], cy, sock ? DIAMOND : SQUARE, sock ? SLOT_R + 3 : SLOT_R, full ? State.OWNED : State.LOCKED, pickedCast != null && slotMove[i].equals(pickedCast), hot, beat, slotTex[i], slotSide[i],
+            orb(g, slotCx[i], cy, sock ? DIAMOND : SQUARE, sock ? MOD_R : SLOT_R, full ? State.OWNED : State.LOCKED, pickedCast != null && slotMove[i].equals(pickedCast), hot, beat, slotTex[i], slotSide[i],
                 full ? slotMove[i] : "", accent());
             g.drawCenteredString(font, slotLabel[i], slotCx[i], top + 33, full ? SKIN.ink() : SKIN.dim());
         }
