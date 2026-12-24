@@ -28,6 +28,8 @@ public final class AttunedGlint extends RenderType {
 
     private static final Map<Integer, RenderType> GLINT = new HashMap<>(), TRANSLUCENT = new HashMap<>();
 
+    private static boolean loggedNoFixed;
+
     private AttunedGlint() {
         super("", DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS, 0, false, false, () -> {
         }, () -> {
@@ -42,8 +44,14 @@ public final class AttunedGlint extends RenderType {
         int key = tint & 0xF8F8F8;
         RenderType kind = (translucent ? TRANSLUCENT : GLINT).computeIfAbsent(key, k -> create(k, translucent));
         // As vanilla's glints have: without its own buffer the item's own texture would end this one's batch while both are drawn to (a shield, a staff, a gun).
-        net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource().fixedBuffers
-                .computeIfAbsent(kind, k -> new com.mojang.blaze3d.vertex.ByteBufferBuilder(k.bufferSize()));
+        var fixed = net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource().fixedBuffers;
+        // Iris (in the level) and ImmediatelyFast have sources with an immutable empty map; they batch by render type themselves.
+        if (fixed != it.unimi.dsi.fastutil.objects.Object2ObjectSortedMaps.EMPTY_MAP)
+            fixed.computeIfAbsent(kind, k -> new com.mojang.blaze3d.vertex.ByteBufferBuilder(k.bufferSize()));
+        else if (!loggedNoFixed) {
+            loggedNoFixed = true;
+            Feedback.LOGGER.debug("Attuned glint: buffer source takes no fixed buffers, using it as it is");
+        }
         return kind;
     }
 
