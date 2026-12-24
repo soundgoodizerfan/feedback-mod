@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 public final class WardKinds {
 
     /** Give, the flip of soak: extra points of wear a level costs a part per point, and the share of a blow a level takes off the wearer (the most the outfit can), which the parts wear for. [OPEN] until played */
-    private static final float GIVE_WEAR_PER_LEVEL = 0.5f, GIVE_SHARE_PER_LEVEL = 0.1f, GIVE_SHARE_MOST = 0.5f, GIVE_WORN_PER_POINT = 0.5f;
+    private static final float GIVE_WEAR_PER_LEVEL = 0.5f, GIVE_SHARE_PER_LEVEL = 0.04f, GIVE_SHARE_MOST = 0.64f, GIVE_WORN_PER_POINT = 0.5f;
 
     private WardKinds() {
     }
