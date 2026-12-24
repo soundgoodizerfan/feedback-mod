@@ -1079,6 +1079,18 @@
     "feedback:zinc_loose_rock",
     "feedback:zinc_machine_casing",
     "feedback:zinc_pipe",
+    {
+      "id": "feedback:thermal_sourcelink",
+      "required": false
+    },
+    {
+      "id": "feedback:radiant_sourcelink",
+      "required": false
+    },
+    {
+      "id": "feedback:resonant_sourcelink",
+      "required": false
+    },
     "feedback:furnace",
     "feedback:smoker",
     "feedback:blast_furnace",
@@ -1881,18 +1893,6 @@
     },
     "feedback:source_hearth",
     "feedback:spell_receiver",
-    {
-      "id": "feedback:thermal_sourcelink",
-      "required": false
-    },
-    {
-      "id": "feedback:radiant_sourcelink",
-      "required": false
-    },
-    {
-      "id": "feedback:resonant_sourcelink",
-      "required": false
-    },
     "feedback:spent_fuel_pool",
     "feedback:spent_fuel_rod_pipe",
     "feedback:sperrylite_deepslate_ore",
