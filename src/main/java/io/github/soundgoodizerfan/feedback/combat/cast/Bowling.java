@@ -39,7 +39,7 @@ public final class Bowling {
 
     /** Throw upgrade: a thrown body strikes what it meets, staggering each by its mass; it takes the knocks too. */
     public static void launch(ServerPlayer p, LivingEntity body) {
-        BALLS.put(p.getUUID(), new Ball(body.getUUID(), p.level().getGameTime() + 25, Casts.power(p), new HashSet<>()));
+        BALLS.put(p.getUUID(), new Ball(body.getUUID(), p.level().getGameTime() + 40, Casts.power(p), new HashSet<>()));
         CastFx.sound(p.serverLevel(), p.position(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1f, 0.6f);
     }
 
@@ -50,7 +50,7 @@ public final class Bowling {
         Ball b = BALLS.get(p.getUUID());
         ServerLevel lv = p.serverLevel();
         if (!(lv.getEntity(b.body()) instanceof LivingEntity body) || !body.isAlive() || p.level().getGameTime() >= b.until()
-                || body.onGround() && p.level().getGameTime() > b.until() - 22) {
+                || body.onGround() && p.level().getGameTime() > b.until() - 37) {
             BALLS.remove(p.getUUID());
             return;
         }

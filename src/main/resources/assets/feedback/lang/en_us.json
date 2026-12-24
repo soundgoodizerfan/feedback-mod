@@ -15130,7 +15130,7 @@
   "skill.feedback.stat.throw_power": "Bodies you throw fly 30% faster.",
   "skill.feedback.node.heavy.throw_power": "Long Arm",
   "skill.feedback.move.throw": "Throw",
-  "skill.feedback.move.throw.desc": "Cast: throw something staggered, airborne or held. The body in reach flies along your look, and mass decides how far. It leaves you recovering.",
+  "skill.feedback.move.throw.desc": "Cast: throw something staggered, airborne or held. The body in reach flies along your look (look up to lob it), and mass decides how far. A wall or creature it hits hurts it. It leaves you recovering.",
   "skill.feedback.node.heavy.throw": "Throw",
   "skill.feedback.move.uproot": "Uproot",
   "skill.feedback.move.uproot.desc": "Cast, on the ground: tear out the block at your feet and hurl it. Light blocks fly far and heavy ones barely, and a harder one hurts more. Soft ground bursts on a body and blinds it; stone or metal staggers it. It comes to rest as a block where you may build, and breaks up where you may not. It has to be a block you could dig, with the tool for it on your hotbar.",

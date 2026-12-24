@@ -37,7 +37,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Bodies a kick has launched, watched until they hit something. A launched body takes its impact when it
+ * Bodies a kick or a throw has launched, watched until they hit something. A launched body takes its impact when it
  * really meets a block or another creature, by its speed and mass there; a second creature it strikes takes
  * a share, is shoved on and is watched in turn. Wall Smash adds the struck body's armour to the stagger of a
  * wall impact. The floor is left to fall damage. Server only.
@@ -58,15 +58,18 @@ public final class Launches {
         final ServerPlayer kicker;
         /** Every body this kick has already struck or launched, so one pair never collides twice. */
         final Set<UUID> struck;
+        /** Whether it strikes the creatures it meets, or blocks alone. */
+        final boolean bodies;
         /** Horizontal blocks per tick the body is moving on the tick being judged. */
         Vec3 velocity;
         Vec3 last;
         int ticks;
 
-        Flight(ServerPlayer kicker, LivingEntity body, Set<UUID> struck) {
+        Flight(ServerPlayer kicker, LivingEntity body, Set<UUID> struck, boolean bodies) {
             this.kicker = kicker;
             this.body = body;
             this.struck = struck;
+            this.bodies = bodies;
             this.velocity = body.getDeltaMovement().multiply(1, 0, 1);
             this.last = body.position();
             struck.add(body.getUUID());
@@ -78,9 +81,9 @@ public final class Launches {
     private Launches() {
     }
 
-    /** Watches {@code body}, which {@code kicker}'s kick has just given its velocity. */
-    static void launch(ServerPlayer kicker, LivingEntity body) {
-        start(new Flight(kicker, body, new HashSet<>(List.of(kicker.getUUID()))));
+    /** Watches {@code body}, which {@code kicker} has just given its velocity; without {@code bodies} it strikes blocks alone. */
+    public static void launch(ServerPlayer kicker, LivingEntity body, boolean bodies) {
+        start(new Flight(kicker, body, new HashSet<>(List.of(kicker.getUUID())), bodies));
     }
 
     private static void start(Flight f) {
@@ -123,7 +126,7 @@ public final class Launches {
         if (step.length() > KickTuning.FLIGHT_MAX_STEP)
             return false;
         KickFx.trail((ServerLevel) body.level(), body, work(ParryTuning.standInMass(body), f.velocity.length()));
-        LivingEntity other = met(f, step);
+        LivingEntity other = f.bodies ? met(f, step) : null;
         if (other != null && collide(f, other))
             return f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
         Vec3 blocked = blocked(body, f.velocity);
@@ -217,7 +220,7 @@ public final class Launches {
                 dir, work, null);
         cue(other, FSounds.FEEL_HEAVY.get(), 1f);
         f.velocity = on;
-        start(new Flight(f.kicker, other, f.struck));
+        start(new Flight(f.kicker, other, f.struck, true));
         return true;
     }
 

@@ -31,8 +31,8 @@ public final class GrabTuning {
     /** Blocks per tick of the yank a too-heavy target gives the grabber. */
     public static final double YANK = 0.45;
 
-    /** Throw: blocks per tick for equal masses (times thrower mass over target mass, within the bounds), the lift, and ticks the thrower is left recovering. */
-    public static final double THROW_SPEED = 1.0, THROW_MIN = 0.25, THROW_MAX = 1.8, THROW_UP = 0.3;
+    /** Throw: blocks per tick for equal masses (times thrower mass over target mass, within the bounds), the least and most lift the aim gives, and ticks the thrower is left recovering. */
+    public static final double THROW_SPEED = 1.0, THROW_MIN = 0.25, THROW_MAX = 1.8, THROW_UP = 0.5, THROW_UP_MAX = 1.25;
     public static final int THROW_RECOVERY = 14;
 
     /** Blocks a Throw reaches to take hold of a staggered or airborne body. */

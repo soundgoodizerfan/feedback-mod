@@ -8,6 +8,7 @@ import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
+import io.github.soundgoodizerfan.feedback.combat.kick.Launches;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
@@ -23,10 +24,10 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Throw (cast): a body in reach that is held, staggered or airborne is hurled along the look, fast or slow by
- * thrower mass over its own ({@link BodyMass}) so a goat flies and a golem barely stumbles. No damage is
- * dealt here: the thrown body meets whatever stands there (a wall, a drop, a fence) and that hazard code
+ * thrower mass over its own ({@link BodyMass}) so a goat flies and a golem barely stumbles; looking up lobs it.
+ * No damage is dealt here: {@link Launches} hurts the body by what it meets, as it does a kicked one, and a drop
  * does the rest. The price is position: the thrower is left in reach, recovering as after a missed parry.
- * With the {@code bowling} node the flight is a ball: everything it strikes is staggered by its mass.
+ * With the {@code bowling} node the flight is a ball: {@link Bowling} strikes the creatures it meets instead.
  */
 public final class Throwing {
 
@@ -42,12 +43,17 @@ public final class Throwing {
         StateMoves.land(p, "throw", target);
         if (held != null)
             Grabbing.drop(p);
-        Vec3 dir = p.getLookAngle().multiply(1, 0, 1);
-        dir = dir.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, p.getYRot()) : dir.normalize();
         double speed = Mth.clamp(GrabTuning.THROW_SPEED * BodyMass.of(p) / BodyMass.of(target),
                 GrabTuning.THROW_MIN, GrabTuning.THROW_MAX) * (1f + Stats.of(p, Stat.THROW_POWER)) * Casts.power(p);
-        Casts.fling(target, dir.x * speed, GrabTuning.THROW_UP, dir.z * speed);
-        if (Skills.unlocked(p, SkillKey.BOWLING))
+        Vec3 v = p.getLookAngle().scale(speed);
+        Casts.fling(target, v.x, Mth.clamp(v.y, GrabTuning.THROW_UP, GrabTuning.THROW_UP_MAX), v.z);
+        // Else ground friction eats nearly half the speed on the first tick.
+        target.setOnGround(false);
+        // What it dies of on the way is the thrower's kill.
+        target.setLastHurtByPlayer(p);
+        boolean bowling = Skills.unlocked(p, SkillKey.BOWLING);
+        Launches.launch(p, target, !bowling);
+        if (bowling)
             Bowling.launch(p, target);
         CombatState s = CombatState.of(p);
         CombatState.set(p, new CombatState(CombatPhase.PARRY_RECOVERY, GrabTuning.THROW_RECOVERY, 0, s.iFrames()));

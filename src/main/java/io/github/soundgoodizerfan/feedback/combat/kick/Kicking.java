@@ -152,7 +152,7 @@ public final class Kicking {
                 .ifPresent(w -> io.github.soundgoodizerfan.feedback.modular.trait.Billhook.open(target, player,
                         w.params().get("bleed_seconds", 4f), w.params().get("bleed_damage", 1f)));
         // What the body hits on its way, it takes then.
-        Launches.launch(player, target);
+        Launches.launch(player, target, true);
         // A body much heavier than the kicker gives less than it takes: the rest goes back into the kicker.
         float ratio = (BodyMass.of(target) + BodyMass.worn(target)) / (BodyMass.of(player) + BodyMass.worn(player));
         if (ratio >= KickTuning.RECOIL_MASS_RATIO)
