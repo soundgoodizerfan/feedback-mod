@@ -5,7 +5,13 @@ package io.github.soundgoodizerfan.feedback.client.item;
 import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.item.Canned;
+import io.github.soundgoodizerfan.feedback.item.Meal;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.process.Material;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FItems;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.client.combat.ChargeClient;
@@ -45,6 +51,64 @@ public final class ModularClient {
             var state = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.POTION_STATE.get());
             return state != null && state.dud() && state.tint() >= 0 && layer == 0 ? 0xFF000000 | state.tint() : 0xFFFFFFFF;
         }, io.github.soundgoodizerfan.feedback.registry.FItems.POTION.get());
+    }
+
+    /** What a jar holds colours it; a serving from the pot shows its two main ingredients in a liquid of them all. */
+    @SubscribeEvent
+    public static void registerFoodColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, layer) -> {
+            Canned can = stack.get(FDataComponents.CANNED.get());
+            if (layer != 1)
+                return 0xFFFFFFFF;
+            if (can == null)
+                return 0xFF000000 | STEW;
+            Meal meal = can.food().get(FDataComponents.MEAL.get());
+            return 0xFF000000 | (meal != null ? serving(meal, 1) : Material.find(ClientMaterials.known(), can.food())
+                    .map(at -> MaterialColors.ofFood(at.id(), at.form()))
+                    .orElseGet(() -> MaterialColors.ofItem(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(can.food().getItem()), STEW)));
+        }, FItems.JARRED_FOOD.get());
+        event.register((stack, layer) -> {
+            Meal meal = stack.get(FDataComponents.MEAL.get());
+            if (layer == 0)
+                return 0xFFFFFFFF;
+            boolean broth = meal != null && meal.dish().equals("broth");
+            if (layer > 1 && broth != (layer == 4))
+                return 0x00FFFFFF; // a broth has no pieces, only the glints and herb of layer 4, painted in their own colours
+            if (layer == 4)
+                return 0xFFFFFFFF;
+            return 0xFF000000 | (meal == null ? PLAIN[layer - 1] : serving(meal, layer));
+        }, FItems.MEAL.get());
+    }
+
+    private static final int BROTH = 0xF4BE4C, STEW = 0xA8683A;
+    /** Liquid, first and second pieces: of a stew nobody recorded, and of a scorched one. */
+    private static final int[] PLAIN = { STEW, 0xE8842A, 0x8A4A30 }, SCORCHED = { 0x3A2A1E, 0x261C16, 0x4A382C };
+
+    /** Layer 1 is the liquid, its own colour with its ingredients mixed in by share, a quarter in a broth and half in a stew; layers 2 and 3 are the largest and the next. */
+    private static int serving(Meal meal, int layer) {
+        if (meal.dish().equals("scorched"))
+            return SCORCHED[layer - 1];
+        if (meal.ingredients().isEmpty())
+            return meal.dish().equals("broth") ? BROTH : PLAIN[layer - 1];
+        List<java.util.Map.Entry<String, Float>> most = new java.util.ArrayList<>(meal.ingredients().entrySet());
+        most.sort(java.util.Map.Entry.<String, Float>comparingByValue().reversed().thenComparing(java.util.Map.Entry.comparingByKey()));
+        if (layer > 1)
+            return food(most.get(Math.min(layer - 2, most.size() - 1)).getKey());
+        boolean broth = meal.dish().equals("broth");
+        int base = broth ? BROTH : STEW;
+        float own = broth ? 3f : 1f;
+        float r = (base >> 16 & 0xFF) * own, g = (base >> 8 & 0xFF) * own, b = (base & 0xFF) * own;
+        for (var e : most) {
+            int rgb = food(e.getKey());
+            r += (rgb >> 16 & 0xFF) * e.getValue();
+            g += (rgb >> 8 & 0xFF) * e.getValue();
+            b += (rgb & 0xFF) * e.getValue();
+        }
+        return Math.min(255, (int) (r / (own + 1))) << 16 | Math.min(255, (int) (g / (own + 1))) << 8 | Math.min(255, (int) (b / (own + 1)));
+    }
+
+    private static int food(String material) {
+        return MaterialColors.ofFood(Feedback.id(material), "cooked");
     }
 
     @SubscribeEvent
@@ -240,11 +304,14 @@ public final class ModularClient {
         // A relic's own sprite is painted whole: no material tints it.
         if (stack.is(FModular.curio("bracer")) && relicSprite(stack) > 0)
             return 0xFFFFFFFF;
+        // A named dish's own sprite (salsa, FoodNames) is painted whole too.
+        if (stack.has(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA))
+            return 0xFFFFFFFF;
         GearBuild design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
                 ? ModularStacks.build(stack) : null; // a blueprint carries a build and is paper, not parts
         GearType type = design == null ? null : GearData.known().types().get(design.type());
-        if (type == null)
-            return 0xFFFFFFFF;
+        if (type == null) // a dish nobody made (a quest's icon) is its empty vessel
+            return layer > 0 && stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.prep.DishItem ? 0x00FFFFFF : 0xFFFFFFFF;
         List<String> order = order(type);
         // An optional layer of a type that hides absent parts (a book with no clasp) is not seen at all.
         if (type.carried().has("hide_absent") && layer < order.size() && design.fill(order.get(layer)) == null)

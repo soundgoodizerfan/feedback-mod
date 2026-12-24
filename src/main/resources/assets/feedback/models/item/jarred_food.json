@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/honey_bottle"
+    "layer0": "feedback:item/jar",
+    "layer1": "feedback:item/jar_contents"
   }
 }

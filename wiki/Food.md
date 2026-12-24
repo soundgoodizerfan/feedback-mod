@@ -47,6 +47,8 @@ Every animal and seafood material (beef, pork, mutton, chicken, rabbit, cod, sal
 
 A tooltip shows how far a food is cooked through, dried out, smoked, salted or frozen, but not what has gone wrong in it; the bite and the Test Strip do that. A dish shows adjectives worked out from what is in it, and holding `Ctrl` says what each one means: *soggy* or *dry* (how much water the parts blend to), *rich* (fat), *dense* or *light* (hunger for the size of the container), *bright* (a strong compound in it) or *bland* (none), and *risky* (something live is in it).
 
+A dish, soup, pie, wrap or bread icon is drawn from what is in it: the container, base, main, side and finish (for a pie, crust, filling, side and top) each take the color of the food in that role, and an empty role is not drawn. A role holding several foods shows the first one's color. A dish or soup in a plain ceramic bowl shows the bowl with its contents on it, a dish on a ceramic plate shows the plate, and only a crock shows the closed pot. A food in a dish is drawn in its cooked or raw color, whichever form went in. A pot serving is drawn as its kind: a broth is a golden liquid with oil glints and herb and no pieces, a stew shows pieces in the colors of its two largest ingredients, and a scorched stew is dark. A flat wrap shows its toppings; a rolled one shows its filling at the cut end. Salsa and Mashed Potatoes have icons of their own.
+
 Figures cost an instrument, carried in your inventory. A [Test Strip](Instruments.md#test-strip) reads a food's toxin in four bands. A [Cook Probe](Instruments.md#cook-probe) adds *Cooked*, *Charred* and water lines to the tooltip, and reads every piece on a skillet or campfire at once. Live load has no instrument and only shows in the bite.
 
 **The bite.** Sneak and tap right-click on a food or dish to take a nibble (sneak and hold eats it as usual; if you are too full to eat, the tap nibbles as well). It eats nothing, but you take a small share of whatever it would do to you, and the screen says which kind of bad it is: *fine*, *something live in it*, *poisonous*, *spoiled* or *burnt*. You can nibble again after a second.
@@ -57,7 +59,7 @@ Figures cost an instrument, carried in your inventory. A [Test Strip](Instrument
 feedback:jar
 ```
 
-Put one **Glass Jar** and one food (or one ladled serving) in the crafting grid, any arrangement, to get a *Jar of* that food. An unsealed jar is only food in glass: it spoils like the food does, and eating it hands back the empty jar.
+Put one **Glass Jar** and one food (or one ladled serving) in the crafting grid, any arrangement, to get a *Jar of* that food. The jar shows its contents in the color of the food inside, or of the serving. An unsealed jar is only food in glass: it spoils like the food does, and eating it hands back the empty jar.
 
 To seal it, put it in a [Pressure Vessel](Pressure_Vessel.md) on a fire. The vessel needs to hold about 2.7 to 5 Pu so the inside gets hotter than boiling (116 Tu); about thirty seconds there seals the jar. A *Sealed* jar has nothing live in it (so no Hunger from a raw or going-off food) and does not rot. Toxin stays: canning does not cure it. Leave the jars at that heat after they seal and they go to mush: the tooltip says *Mushy* and the food feeds less, down to a tenth after two minutes. Eating a jar gives the contained food's buffs.
 

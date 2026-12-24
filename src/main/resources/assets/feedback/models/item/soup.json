@@ -1,12 +1,14 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/mushroom_stew"
+    "layer0": "feedback:item/modular/dish/soup_bowl",
+    "layer1": "feedback:item/modular/dish/soup_base",
+    "layer2": "feedback:item/modular/dish/soup_finish"
   },
   "overrides": [
     {
       "predicate": {
-        "feedback:variant": 1
+        "feedback:variant": 2
       },
       "model": "feedback:item/soup_crock"
     }

@@ -1,4 +1,5 @@
 {
+  "color": "#352c21",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

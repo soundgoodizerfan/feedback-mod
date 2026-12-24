@@ -1,6 +1,10 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/rabbit_stew"
+    "layer0": "feedback:item/meal_bowl",
+    "layer1": "feedback:item/meal_liquid",
+    "layer2": "feedback:item/meal_first",
+    "layer3": "feedback:item/meal_second",
+    "layer4": "feedback:item/meal_broth"
   }
 }
