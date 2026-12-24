@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import static io.github.soundgoodizerfan.feedback.modular.attunement.AttunementKinds.onStrike;
 
 import net.minecraft.nbt.CompoundTag;
@@ -13,17 +12,16 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The runtime kinds of the Mark effect. {@code mark}: a blow marks its
- * target, which glows, and the next blow on it from anyone does extra. {@code taunt}: the mirror, a worn part that
- * marks its wearer, so hostile mobs nearby turn on them. Mark state lives on the target's persistent data (a
- * timestamped bonus), so it survives nothing worse than a reload.
+ * The runtime kinds of Forget and Mark: attention slides off the part, or sticks to it. {@code mark} and {@code mark_attacker}: the target or the
+ * striker glows, and the next blow on it from anyone does extra; {@code mark_wielder}: whoever holds or wears it stays marked, and
+ * hostile mobs near turn on them. {@code forget} and {@code forget_attacker}: the creature loses track of its foe; {@code forget_wielder}: monsters
+ * notice the holder only from close by (both in {@link BaitKinds}, which holds what a creature minds). Mark state lives on the target's persistent data.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class MarkKinds {
@@ -43,14 +41,12 @@ public final class MarkKinds {
 
     public static void register() {
         onStrike("mark", (event, a) -> mark(event.getEntity(), a.level()));
-        // Decoy: the blow marks the wielder, taunt-like: they glow, the next blow on them does extra, and hostile mobs near them turn on them.
-        onStrike("decoy", (event, a) -> {
-            if (event.getSource().getEntity() instanceof LivingEntity wielder && !wielder.level().isClientSide) {
-                mark(wielder, a.level());
-                if (wielder instanceof net.minecraft.world.entity.player.Player p)
-                    pull(p, a.level());
-            }
+        AttunementKinds.onStruck("mark_attacker", (attacker, a) -> mark(attacker, a.level()));
+        onStrike("forget", (event, a) -> {
+            if (event.getSource().getEntity() instanceof LivingEntity foe)
+                BaitKinds.forget(event.getEntity(), foe, a.level());
         });
+        AttunementKinds.onAnswer("forget_attacker", (attacker, wearer, a) -> BaitKinds.forget(attacker, wearer, a.level()));
     }
 
     /** Turns the hostile mobs within a taunt's reach for {@code level} onto {@code p}. */
@@ -59,17 +55,6 @@ public final class MarkKinds {
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().move(io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.areaCentre(p).subtract(p.position())).inflate(r),
                 m -> m instanceof Enemy && m.getTarget() != p && m.canAttack(p)))
             m.setTarget(p);
-    }
-
-    /** Brand, the + side worn: whoever strikes the wearer is marked, glowing, and the next blow on them does extra. */
-    public static void onBranded(LivingIncomingDamageEvent event) {
-        if (event.getEntity().level().isClientSide || !(event.getSource().getEntity() instanceof LivingEntity attacker))
-            return;
-        int level = 0;
-        for (ItemStack worn : GearKinds.worn(event.getEntity()))
-            level += TideKinds.level(worn, "brand");
-        if (level > 0)
-            mark(attacker, level);
     }
 
     /** Marks {@code victim}: it glows, and the next blow on it, from anyone, does extra. A machine's marking face does this to what stands near it. */
@@ -107,20 +92,18 @@ public final class MarkKinds {
         }
     }
 
-    /** A worn taunt part turns hostile mobs in range onto the wearer. */
+    /** Whoever holds or wears a mark draws the hostile mobs in range. */
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % TAUNT_PERIOD != 0
                 || p.isCreative() || p.isSpectator())
             return;
-        int level = 0;
-        for (ItemStack worn : GearKinds.worn(p))
-            if (!worn.isEmpty())
-                for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn))
-                    if (a.kind().equals("taunt"))
-                        level += a.level();
+        int level = TideKinds.carried(p, "mark_wielder");
         if (level == 0)
             return;
+        // The mark is the holder's own state: it stands again a moment after a blow has spent it.
+        if (p.getPersistentData().getLong(UNTIL) <= p.level().getGameTime() + TAUNT_PERIOD)
+            mark(p, level);
         pull(p, level);
     }
 }

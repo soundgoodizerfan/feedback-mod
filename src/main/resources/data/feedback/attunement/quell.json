@@ -1,0 +1,313 @@
+{
+  "element": "moros",
+  "stages": 3,
+  "target": 0.45,
+  "band": 0.14,
+  "contacts": {
+    "struck": {
+      "kind": "quell"
+    },
+    "holder": {
+      "kind": "quell_wielder",
+      "flaw": 1
+    },
+    "attacker": {
+      "kind": "quell_attacker"
+    },
+    "wearer": {
+      "kind": "quell_wielder",
+      "flaw": 1
+    }
+  },
+  "roles": {
+    "ring_stone": {
+      "kind": "cast_quell"
+    },
+    "bangle_inlay": {
+      "kind": "cast_quell"
+    },
+    "spectacle_stone": {
+      "kind": "cast_quell"
+    },
+    "charm_body": {
+      "kind": "cast_quell"
+    },
+    "bead_1": {
+      "kind": "cast_quell"
+    },
+    "bead_2": {
+      "kind": "cast_quell"
+    },
+    "bead_3": {
+      "kind": "cast_quell"
+    },
+    "bead_4": {
+      "kind": "cast_quell"
+    },
+    "bead_5": {
+      "kind": "cast_quell"
+    },
+    "wiring": {
+      "kind": "quell_attacker"
+    },
+    "coil_element": {
+      "kind": "quell_attacker"
+    },
+    "whip": {
+      "kind": "quell_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "quell_attacker"
+    },
+    "robot_radio": {
+      "kind": "quell_attacker"
+    },
+    "thermo_wire": {
+      "kind": "quell_attacker"
+    },
+    "thermo_leg": {
+      "kind": "quell_attacker"
+    },
+    "body": {
+      "kind": "quell_attacker"
+    },
+    "face_piece": {
+      "kind": "quell_attacker"
+    },
+    "circlet_stone": {
+      "kind": "quell_wielder",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "quell_wielder",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "quell_wielder",
+      "flaw": 1
+    },
+    "wheel": {
+      "kind": "quell"
+    },
+    "bit": {
+      "kind": "quell"
+    },
+    "noisemaker": {
+      "kind": "quell"
+    },
+    "second_noisemaker": {
+      "kind": "quell"
+    },
+    "roll": {
+      "kind": "quell"
+    },
+    "bowl": {
+      "kind": "quell"
+    },
+    "die": {
+      "kind": "quell"
+    },
+    "cutter_head": {
+      "kind": "quell"
+    },
+    "flywheel_disc": {
+      "kind": "quell"
+    },
+    "pistons": {
+      "kind": "quell"
+    },
+    "wheel_rim": {
+      "kind": "quell"
+    },
+    "mattress": {
+      "kind": "quell"
+    },
+    "bed_frame": {
+      "kind": "quell"
+    },
+    "centrifuge_rotor": {
+      "kind": "quell"
+    },
+    "housing": {
+      "kind": "quell"
+    },
+    "case": {
+      "kind": "quell"
+    },
+    "frame": {
+      "kind": "quell"
+    },
+    "engine_block": {
+      "kind": "quell"
+    },
+    "vessel_shell": {
+      "kind": "quell"
+    },
+    "boiler_shell": {
+      "kind": "quell"
+    },
+    "tank_shell": {
+      "kind": "quell"
+    },
+    "gearbox_case": {
+      "kind": "quell"
+    },
+    "crucible_shell": {
+      "kind": "quell"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "kindle"
+    },
+    "holder": {
+      "kind": "kindle_wielder",
+      "flaw": 1
+    },
+    "attacker": {
+      "kind": "kindle_attacker"
+    },
+    "wearer": {
+      "kind": "kindle_wielder",
+      "flaw": 1
+    }
+  },
+  "mirror": {
+    "ring_stone": {
+      "kind": "cast_quell_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_quell_mirror"
+    },
+    "spectacle_stone": {
+      "kind": "cast_quell_mirror"
+    },
+    "charm_body": {
+      "kind": "cast_quell_mirror"
+    },
+    "bead_1": {
+      "kind": "cast_quell_mirror"
+    },
+    "bead_2": {
+      "kind": "cast_quell_mirror"
+    },
+    "bead_3": {
+      "kind": "cast_quell_mirror"
+    },
+    "bead_4": {
+      "kind": "cast_quell_mirror"
+    },
+    "bead_5": {
+      "kind": "cast_quell_mirror"
+    },
+    "wiring": {
+      "kind": "kindle_attacker"
+    },
+    "coil_element": {
+      "kind": "kindle_attacker"
+    },
+    "whip": {
+      "kind": "kindle_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "kindle_attacker"
+    },
+    "robot_radio": {
+      "kind": "kindle_attacker"
+    },
+    "thermo_wire": {
+      "kind": "kindle_attacker"
+    },
+    "thermo_leg": {
+      "kind": "kindle_attacker"
+    },
+    "body": {
+      "kind": "kindle_attacker"
+    },
+    "face_piece": {
+      "kind": "kindle_attacker"
+    },
+    "circlet_stone": {
+      "kind": "kindle_wielder",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "kindle_wielder",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "kindle_wielder",
+      "flaw": 1
+    },
+    "wheel": {
+      "kind": "kindle"
+    },
+    "bit": {
+      "kind": "kindle"
+    },
+    "noisemaker": {
+      "kind": "kindle"
+    },
+    "second_noisemaker": {
+      "kind": "kindle"
+    },
+    "roll": {
+      "kind": "kindle"
+    },
+    "bowl": {
+      "kind": "kindle"
+    },
+    "die": {
+      "kind": "kindle"
+    },
+    "cutter_head": {
+      "kind": "kindle"
+    },
+    "flywheel_disc": {
+      "kind": "kindle"
+    },
+    "pistons": {
+      "kind": "kindle"
+    },
+    "wheel_rim": {
+      "kind": "kindle"
+    },
+    "mattress": {
+      "kind": "kindle"
+    },
+    "bed_frame": {
+      "kind": "kindle"
+    },
+    "centrifuge_rotor": {
+      "kind": "kindle"
+    },
+    "housing": {
+      "kind": "kindle"
+    },
+    "case": {
+      "kind": "kindle"
+    },
+    "frame": {
+      "kind": "kindle"
+    },
+    "engine_block": {
+      "kind": "kindle"
+    },
+    "vessel_shell": {
+      "kind": "kindle"
+    },
+    "boiler_shell": {
+      "kind": "kindle"
+    },
+    "tank_shell": {
+      "kind": "kindle"
+    },
+    "gearbox_case": {
+      "kind": "kindle"
+    },
+    "crucible_shell": {
+      "kind": "kindle"
+    }
+  },
+  "offering": "density"
+}

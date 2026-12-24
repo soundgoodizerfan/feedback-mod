@@ -59,8 +59,6 @@ final class JewelEarthAir {
         put("edge_mirror", Tier.MEDIUM, JewelEarthAir::blunt, JewelEarthAir::bluntAll);
         put("ward", Tier.HIGH, JewelEarthAir::noWearAimed, JewelEarthAir::noWearSelf);
         put("ward_mirror", Tier.MEDIUM, c -> state(c, JewelStates.SOFT, true), JewelEarthAir::softAll);
-        put("stand", Tier.LOW, c -> state(c, JewelStates.STAND, true), c -> state(c, JewelStates.STAND, false));
-        put("stand_mirror", Tier.LOW, c -> state(c, JewelStates.ROLL, true), c -> state(c, JewelStates.ROLL, false));
         put("ward_loam", Tier.MEDIUM, c -> JewelEffects.guardAimed(c, ELEMENT_NATURE), c -> JewelEffects.guardAll(c, ELEMENT_NATURE));
         put("ward_loam_mirror", Tier.MEDIUM, c -> JewelEffects.guardAimed(c, ELEMENT_NATURE), c -> JewelEffects.guardAll(c, ELEMENT_NATURE));
         // Zephyr, Desmos

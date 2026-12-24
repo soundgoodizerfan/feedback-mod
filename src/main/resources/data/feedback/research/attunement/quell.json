@@ -1,0 +1,88 @@
+{
+  "title": "Where magic dies",
+  "concepts": {
+    "spell": {
+      "label": "Spell",
+      "traits": [
+        "words",
+        "spell"
+      ]
+    },
+    "voice": {
+      "label": "Voice",
+      "traits": [
+        "words",
+        "voice"
+      ]
+    },
+    "silence": {
+      "label": "Silence",
+      "traits": [
+        "voice",
+        "quiet"
+      ]
+    },
+    "lead": {
+      "label": "Lead",
+      "traits": [
+        "quiet",
+        "dense"
+      ]
+    },
+    "stone": {
+      "label": "Stone",
+      "traits": [
+        "dense",
+        "ground"
+      ]
+    },
+    "ash": {
+      "label": "Ash",
+      "traits": [
+        "ground",
+        "waste"
+      ]
+    },
+    "ember": {
+      "label": "Ember",
+      "traits": [
+        "waste",
+        "spell"
+      ]
+    },
+    "grave": {
+      "label": "Grave",
+      "traits": [
+        "ground",
+        "quiet"
+      ]
+    },
+    "rune": {
+      "label": "Rune",
+      "traits": [
+        "spell",
+        "voice"
+      ]
+    },
+    "dust": {
+      "label": "Dust",
+      "traits": [
+        "waste",
+        "dense"
+      ]
+    }
+  },
+  "start": "spell",
+  "goal": "lead",
+  "replay": [
+    "A spell is words. Take the voice from the words and what is left is quiet, and lead is the quietest metal there is.",
+    "Magic dies in the part."
+  ],
+  "question": "What does a quell rite do to a spell?",
+  "options": [
+    "Makes it stronger",
+    "Lets it die",
+    "Turns it back on its caster"
+  ],
+  "answer": 1
+}

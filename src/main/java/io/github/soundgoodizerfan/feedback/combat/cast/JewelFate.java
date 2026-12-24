@@ -9,27 +9,23 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelEffects.Ctx;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelEffects.Effect;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelTuning.Tier;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
+import io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ReservoirKinds;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.monster.Enemy;
@@ -51,9 +47,6 @@ final class JewelFate {
     private JewelFate() {
     }
 
-    private static final TagKey<DamageType> ARCANE = TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/moros")),
-            DECAY = TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/moros_mirror"));
-
     static final Map<String, Effect> TABLE = new HashMap<>();
 
     private static void put(String key, Tier tier, JewelEffects.Act aimed, JewelEffects.Act burst) {
@@ -63,8 +56,7 @@ final class JewelFate {
     static {
         put("echo", Tier.HIGH, JewelFate::echoAimed, c -> counted(c, JewelStates.ECHO, 2 + c.level()));
         put("echo_mirror", Tier.HIGH, JewelFate::lagAimed, JewelFate::lagSelf);
-        put("mark", Tier.LOW, JewelFate::markAimed, JewelFate::markAll);
-        put("mark_mirror", Tier.MEDIUM, JewelFate::decoyAimed, JewelFate::decoySelf);
+        put("forget_mirror", Tier.LOW, JewelFate::markAimed, JewelFate::markAll);
         put("pack", Tier.MEDIUM, JewelFate::packAimed, JewelFate::packAll);
         put("pack_mirror", Tier.MEDIUM, JewelFate::loneStrike, JewelFate::loneGuard);
         put("wager", Tier.LOW, JewelFate::coinAimed, JewelFate::coinAll);
@@ -75,11 +67,10 @@ final class JewelFate {
         put("recall_mirror", Tier.HIGH, JewelFate::recallAimed, JewelFate::snapBack);
         put("reservoir", Tier.LOW, JewelFate::spillAimed, JewelFate::spillOwn);
         put("reservoir_mirror", Tier.LOW, JewelFate::passXp, JewelFate::gatherOrbs);
-        put("lore", Tier.MEDIUM, c -> JewelSoul.forget(c, e -> true, true), c -> JewelSoul.forget(c, e -> true, false));
-        put("lore_mirror", Tier.MEDIUM, JewelFate::loreStrike, JewelFate::swellOrbs);
+        put("forget", Tier.MEDIUM, c -> JewelSoul.forget(c, e -> true, true), c -> JewelSoul.forget(c, e -> true, false));
         put("chromatic_mirror", Tier.LOW, JewelFate::dyeAimed, JewelFate::dyeAll);
-        put("ward_moros", Tier.MEDIUM, c -> JewelEffects.guardAimed(c, ARCANE), c -> JewelEffects.guardAll(c, ARCANE));
-        put("ward_moros_mirror", Tier.MEDIUM, c -> JewelEffects.guardAimed(c, DECAY), c -> JewelEffects.guardAll(c, DECAY));
+        put("quell", Tier.MEDIUM, c -> quellAimed(c, false), c -> quellAll(c, false));
+        put("quell_mirror", Tier.LOW, c -> quellAimed(c, true), c -> quellAll(c, true));
     }
 
     private static boolean counted(Ctx c, String kind, int count) {
@@ -117,7 +108,7 @@ final class JewelFate {
         return true;
     }
 
-    // ---- Mark, Decoy -------------------------------------------------------------------------------------------------------
+    // ---- Mark -------------------------------------------------------------------------------------------------------
 
     private static boolean markAimed(Ctx c) {
         LivingEntity target = JewelEffects.aimedAt(c);
@@ -132,33 +123,6 @@ final class JewelFate {
         List<LivingEntity> near = JewelEffects.around(c).stream().filter(e -> e instanceof Enemy).toList();
         near.forEach(e -> e.addEffect(new MobEffectInstance(MobEffects.GLOWING, c.ticks(), 0)));
         return !near.isEmpty();
-    }
-
-    /** Hostile mobs near the aimed creature turn on it. */
-    private static boolean decoyAimed(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null || !JewelEffects.harmable(c, target))
-            return false;
-        boolean any = false;
-        for (Mob mob : c.p().level().getEntitiesOfClass(Mob.class, target.getBoundingBox().inflate(12 + 2 * c.level()), m -> m instanceof Enemy && m != target)) {
-            mob.setTarget(target);
-            any = true;
-        }
-        JewelEffects.puff(c, ParticleTypes.NOTE, target.getBoundingBox().getCenter(), 6);
-        return any;
-    }
-
-    /** Hostile mobs near turn on the caster, who takes less for a while. */
-    private static boolean decoySelf(Ctx c) {
-        boolean any = false;
-        for (LivingEntity e : Casts.near(c.p(), c.p().position(), c.radius() * 2))
-            if (e instanceof Mob mob && e instanceof Enemy) {
-                mob.setTarget(c.p());
-                any = true;
-            }
-        c.p().addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, c.ticks(), Math.max(0, c.level() - 1)));
-        JewelEffects.puff(c, ParticleTypes.NOTE, c.p().position().add(0, 2, 0), 8);
-        return any;
     }
 
     // ---- Pack, Lone --------------------------------------------------------------------------------------------------------
@@ -433,7 +397,7 @@ final class JewelFate {
     /** Gathers the orbs near into the stone's own store; what does not fit stays as an orb. */
     private static boolean gatherOrbs(Ctx c) {
         int total = 0;
-        List<ExperienceOrb> orbs = c.p().level().getEntitiesOfClass(ExperienceOrb.class, c.p().getBoundingBox().inflate(c.radius() * 2));
+        List<ExperienceOrb> orbs = c.p().level().getEntitiesOfClass(ExperienceOrb.class, c.p().getBoundingBox().inflate(c.radius() * 2), o -> !ReservoirKinds.leaked(o));
         for (ExperienceOrb o : orbs)
             total += o.getValue();
         if (total <= 0)
@@ -447,27 +411,31 @@ final class JewelFate {
         return true;
     }
 
-    // ---- Lore, Chromatic -----------------------------------------------------------------------------------------------------
+    // ---- Quell, Kindle -------------------------------------------------------------------------------------------------------
 
-    /** A ranged strike that sheds extra experience where it lands. */
-    private static boolean loreStrike(Ctx c) {
+    private static void quell(Ctx c, LivingEntity e, boolean kindle) {
+        if (kindle)
+            QuellKinds.kindle(e, c.level(), c.ticks());
+        else
+            QuellKinds.silence(e, c.ticks());
+        JewelEffects.puff(c, kindle ? ParticleTypes.ENCHANT : ParticleTypes.SMOKE, e.getBoundingBox().getCenter(), 14);
+    }
+
+    private static boolean quellAimed(Ctx c, boolean kindle) {
         LivingEntity target = JewelEffects.aimedAt(c);
         if (target == null || !JewelEffects.harmable(c, target))
             return false;
-        target.hurt(c.p().damageSources().indirectMagic(c.p(), c.p()), c.damage() * 0.7f);
-        orbs(c, target.position().add(0, 1, 0), 2 + c.level());
+        quell(c, target, kindle);
         return true;
     }
 
-    private static boolean swellOrbs(Ctx c) {
-        List<ExperienceOrb> orbs = c.p().level().getEntitiesOfClass(ExperienceOrb.class, c.p().getBoundingBox().inflate(c.radius() * 2));
-        for (ExperienceOrb o : orbs) {
-            int more = Math.round(o.getValue() * 0.5f);
-            if (more > 0)
-                orbs(c, o.position(), more);
-        }
-        return !orbs.isEmpty();
+    private static boolean quellAll(Ctx c, boolean kindle) {
+        List<LivingEntity> near = JewelEffects.around(c);
+        near.forEach(e -> quell(c, e, kindle));
+        return !near.isEmpty();
     }
+
+    // ---- Chromatic -----------------------------------------------------------------------------------------------------------
 
     private static DyeColor next(DyeColor from) {
         return DyeColor.byId((from.getId() + 1) % 16);

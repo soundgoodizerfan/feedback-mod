@@ -28,6 +28,10 @@ final class ArsHooks {
 
     static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EffectResolveEvent.Pre.class, ArsHooks::resolve);
+        NeoForge.EVENT_BUS.addListener(com.hollingsworth.arsnouveau.api.event.SpellCastEvent.class, event -> {
+            if (!event.getEntity().level().isClientSide && io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds.silenced(event.getEntity()))
+                event.setCanceled(true);
+        });
         NeoForge.EVENT_BUS.addListener(EffectResolveEvent.Post.class, ArsHooks::resolved);
         NeoForge.EVENT_BUS.addListener(EntityStruckByLightningEvent.class, ArsHooks::struck);
     }

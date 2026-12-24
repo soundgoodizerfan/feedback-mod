@@ -1,5 +1,5 @@
 {
-  "title": "Making a person visible",
+  "title": "Being noticed, or not",
   "concepts": {
     "footprint": {
       "label": "Footprint",
@@ -76,13 +76,13 @@
   "goal": "mark",
   "replay": [
     "A footprint leaves a trace. Put the trace in a signal and the trace can be seen from far off, with a name on it.",
-    "The part broadcasts who it marks."
+    "The part broadcasts what it marks. Turned about, it is forgotten."
   ],
-  "question": "What does a mark rite do to a person?",
+  "question": "What does a forget rite do to a creature?",
   "options": [
-    "Makes them visible from afar",
-    "Makes them invisible",
-    "Makes them stronger"
+    "Makes it lose track of you",
+    "Makes it run from you",
+    "Makes it stronger"
   ],
   "answer": 0
 }

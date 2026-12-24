@@ -37,11 +37,13 @@ public final class BaitKinds {
     /** Most max health a hostile can have and still be scared off. [OPEN] until played */
     private static final float WEAK_HEALTH = 20f;
 
-    /** Ticks a level of entice or repel lasts. [OPEN] until played */
-    private static final int ENTICE_TICKS_PER_LEVEL = 100, REPEL_TICKS_PER_LEVEL = 40;
+    /** Ticks a level of entice, repel or forget lasts. [OPEN] until played */
+    private static final int ENTICE_TICKS_PER_LEVEL = 100, REPEL_TICKS_PER_LEVEL = 40, FORGET_TICKS_PER_LEVEL = 60;
     /** Share a level of bait adds to how far off monsters notice its holder. [OPEN] until played */
     private static final double VISIBILITY_PER_LEVEL = 0.2;
-    private static final String MINDFUL_UNTIL = "feedback_mindful_until", MINDFUL_OF = "feedback_mindful_of", WANTS = "feedback_mindful_wants", LURE = "feedback_lure";
+    /** Share a level of forget takes off it, and the least left. [OPEN] until played */
+    private static final double OVERLOOKED_PER_LEVEL = 0.25, OVERLOOKED_LEAST = 0.2;
+    private static final String MINDFUL_UNTIL = "feedback_mindful_until", MINDFUL_OF = "feedback_mindful_of", WANTS = "feedback_mindful_wants", LURE = "feedback_lure", OVERLOOKED = "feedback_overlooked";
 
     private BaitKinds() {
     }
@@ -84,13 +86,24 @@ public final class BaitKinds {
         flee(mob, owner);
     }
 
+    /** {@code body} loses track of {@code of} for a while, then minds them for as long before it can forget again. */
+    static void forget(LivingEntity body, LivingEntity of, int level) {
+        int ticks = FORGET_TICKS_PER_LEVEL * level;
+        if (!(body instanceof Mob mob) || mob.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)
+                || mob.getPersistentData().getLong(MINDFUL_UNTIL) + ticks > mob.level().getGameTime())
+            return;
+        remember(mob, of, false, ticks);
+        mob.setTarget(null);
+        mob.getNavigation().stop();
+    }
+
     private static void flee(PathfinderMob mob, LivingEntity from) {
         Vec3 away = DefaultRandomPos.getPosAway(mob, 8, 4, from.position());
         if (away != null)
             mob.getNavigation().moveTo(away.x, away.y, away.z, 1.3);
     }
 
-    /** An enticed creature turns on no one else, and a repelled one not on whoever repelled it. */
+    /** An enticed creature turns on no one else, and a repelled or forgetful one not on whoever made it so. */
     @SubscribeEvent
     public static void onRetarget(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent event) {
         LivingEntity next = event.getNewAboutToBeSetTarget();
@@ -102,7 +115,7 @@ public final class BaitKinds {
             event.setCanceled(true);
     }
 
-    /** Whoever smells of bait is noticed from further off. */
+    /** Whoever smells of bait is noticed from further off, and whoever is forgotten only from close by. */
     @SubscribeEvent
     public static void onVisibility(net.neoforged.neoforge.event.entity.living.LivingEvent.LivingVisibilityEvent event) {
         if (!(event.getEntity() instanceof Player player) || !(event.getLookingEntity() instanceof Enemy))
@@ -110,6 +123,9 @@ public final class BaitKinds {
         int lure = player.getPersistentData().getInt(LURE); // read by onTick: every monster looking for a target comes through here
         if (lure > 0)
             event.modifyVisibility(1.0 + VISIBILITY_PER_LEVEL * lure);
+        int overlooked = player.getPersistentData().getInt(OVERLOOKED);
+        if (overlooked > 0)
+            event.modifyVisibility(Math.max(OVERLOOKED_LEAST, 1.0 - OVERLOOKED_PER_LEVEL * overlooked));
     }
 
     /** The summed level of {@code kind} across the player's worn armour parts. Allocates; call gated. */
@@ -139,6 +155,9 @@ public final class BaitKinds {
         }
         if (lure != player.getPersistentData().getInt(LURE))
             player.getPersistentData().putInt(LURE, lure);
+        int overlooked = TideKinds.carried(player, "forget_wielder");
+        if (overlooked != player.getPersistentData().getInt(OVERLOOKED))
+            player.getPersistentData().putInt(OVERLOOKED, overlooked);
         if (lure + scare == 0)
             return;
         boolean scares = scare > 0;

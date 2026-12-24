@@ -22,7 +22,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -44,7 +43,7 @@ public final class JewelStates {
     }
 
     /** The kinds. A guard is {@code guard_<tag>}; {@code adapt_<type>} is a guard against one damage type. */
-    static final String GOAD = "goad", FURY = "fury", CALM = "calm", ALOOF = "aloof", ROD = "rod", ECHO = "echo", MARK = "mark", LAG = "lag",  STAND = "stand", ROLL = "roll", SOFT = "soft", HOLDFAST = "holdfast", HOLD = "hold", YIELD = "yield", INTACT = "intact";
+    static final String GOAD = "goad", FURY = "fury", CALM = "calm", ALOOF = "aloof", ROD = "rod", ECHO = "echo", MARK = "mark", LAG = "lag", STAND = "stand", SOFT = "soft", HOLDFAST = "holdfast", HOLD = "hold", YIELD = "yield", INTACT = "intact";
 
     record State(long until, int level, int count) {
     }
@@ -169,8 +168,6 @@ public final class JewelStates {
                     use(who, kind, s);
                 }
             }
-        if (get(who, ROLL) != null)
-            amount *= 0.4f;
         State mark = get(who, MARK);
         if (mark != null) {
             amount *= 1f + 0.3f * mark.level();
@@ -222,8 +219,6 @@ public final class JewelStates {
             return;
         if (get(event.getEntity(), STAND) != null)
             event.setCanceled(true);
-        else if (get(event.getEntity(), ROLL) != null)
-            event.setStrength(event.getStrength() * 2.5f);
     }
 
     /** The next breaks of a digger who holds a yield or an intact state: more drops, or the block itself. */

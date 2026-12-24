@@ -278,7 +278,7 @@ feedback:pendant
 - **Stone** (gem, lump or nugget), with a stone size.
 - **Locket** (optional; gem, lump, nugget or cord): one small keepsake. Its material adds its own attunements.
 
-With a locket, a long chain widens the reach of area effects you carry (lure, scare, taunt and [jewel casts](#ring-and-bangle-casts)) by up to 50% (**Area reach**). A chain in the shortest tenth of its range (20 cm up to about 27 cm) makes a **choker**: area effects you carry act from your head instead of your feet (**Head height**).
+With a locket, a long chain widens the reach of area effects you carry (lure, scare and [jewel casts](#ring-and-bangle-casts)) by up to 50% (**Area reach**). A chain in the shortest tenth of its range (20 cm up to about 27 cm) makes a **choker**: area effects you carry act from your head instead of your feet (**Head height**).
 
 The pendant hangs on your chest. Chain length lets it down and stone size grows the stone. The Torc is drawn larger than the other settings.
 
@@ -332,7 +332,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Adapt | **Teach Skin**: Harden the aimed creature's skin against the last kind of damage it took | **Harden**: Harden yourself against the last kind of damage you took |
 | Aloof | **Aloof**: The next first hit the aimed creature takes is cut | **Aloof Self**: The next first hit you take, of any kind, is cut |
 | Anchor | **Anchor**: Plant the creature you aim at: it cannot move | **Anchor All**: Plant everything near, you too |
-| Arcane Ward | **Arcane Guard**: Give the creature you aim at a guard against raw and arcane magic | **Arcane Guard All**: A guard against raw and arcane magic on you and everything near that is not set against you |
 | Baffle | **Earth**: Earth the creature you aim at: its charge is lost and it takes no lightning for a while | **Insulate**: You take no lightning for a while |
 | Bait | **Lure**: Lure the creature you aim at to where you aim | **Call Animals**: Animals near come to you |
 | Bane of Arthropods | **Bane Bolt**: A bolt that cuts the many-legged | **Bane Ring**: A ring that drives the many-legged back and hurts them |
@@ -346,8 +345,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Cling | **Glob**: A glob that sticks the creature you aim at and slows it | **Tacky Ground**: Everything near is slowed |
 | Cold | **Frost Lance**: Stack freezing on the creature you aim at, or freeze the water or cool the lava you aim at | **Frost Ring**: A ring of frost. Everything near chills and nearby fires go out |
 | Conduct | **Call Bolt**: A bolt where you aim in a storm under open sky; elsewhere a short arc at the creature you aim at | **Become a Rod**: Lightning near is drawn to you and charges you instead of hurting |
-| Decay Ward | **Decay Guard**: Give the creature you aim at a guard against wither and fate magic | **Decay Guard All**: A guard against wither and fate magic on you and everything near that is not set against you |
-| Decoy | **Decoy**: Hostile mobs near the creature you aim at turn on it | **Draw Fire**: Hostile mobs near turn on you; you take less |
 | Drain | **Drain**: Take the charge the aimed creature carries onto your Charge meter | **Drain All**: Take the charge everything near carries |
 | Echo | **Echo**: Repeat the last blow you landed on the creature you aim at | **Double Blows**: Your next few blows land twice |
 | Edge | **Cutting Shard**: A thrown cutting shard at the creature you aim at | **Ring of Cuts**: A ring of cuts that hurts everything near |
@@ -369,13 +366,13 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Hush | **Hush**: Silence the creature you aim at: no sound, no vibration | **Quiet**: You make no sound or vibration for a while |
 | Impulse | **Shove**: Shove the creature you aim at; heavy ones go less far | **Blast**: Blast everything near away; your own fall is softened |
 | Intact | **Whole Strike**: Break the block you aim at out whole | **Whole Run**: Your next few breaks come out whole |
+| Kindle | **Kindle**: Magic does the creature you aim at more harm for a while | **Kindle All**: Magic does everything near you more harm for a while |
 | Lag | **Lag**: Hold the aimed creature's next action back | **Put Off**: The damage you take for a few seconds comes due later |
 | Liberate | **Liberate**: Tear a soul loose and let it go: damage, and you heal | **Liberate All**: Tear souls loose near, much weaker than Liberate |
 | Life Ward | **Life Guard**: Give the creature you aim at a guard against holy and living magic | **Life Guard All**: A guard against holy and living magic on you and everything near that is not set against you |
 | Lightning Ward | **Lightning Guard**: Give the creature you aim at a guard against lightning | **Lightning Guard All**: A guard against lightning on you and everything near that is not set against you |
 | Lode | **Yank**: Yank the aimed loose item, or a metal item from the aimed hand, toward you | **Draw Items**: Draw every loose item near |
 | Lone | **Lone Strike**: A blow that is doubled on a target with no ally near | **Lone Guard**: Guard yourself, only while alone |
-| Lore | **Lore Strike**: A ranged strike that yields extra experience | **Swell**: Swell the orbs near |
 | Lull | **Lull**: Slow and calm the creature you aim at | **Lull All**: Slow and calm everything near |
 | Mark | **Mark**: The creature you aim at glows and the next blow on it hits harder | **Mark All**: Every hostile near glows |
 | Mend | **Mend**: Close wear on the item the aimed creature holds, for your experience | **Mend All**: Close wear on all you wear and hold, for your experience |
@@ -386,12 +383,12 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Piezo | **Jolt**: A jolt as large as half the last blow you took | **Arc Back**: Arc back at everything that struck you in the last ten seconds |
 | Prune | **Prune**: Cut one log or leaf clean | **Prune All**: Trim the leaves and outer logs near |
 | Pull | **Drag**: Drag the aimed creature to you, or you to a heavier one | **Draw In**: Draw everything near inward |
+| Quell | **Quell**: The creature you aim at cannot cast or teleport for a while | **Quell All**: Nothing near you can cast or teleport for a while |
 | Reap | **Reap**: Harvest and replant the ripe crop you aim at | **Reap All**: Harvest and replant the ripe crops around you |
 | Recall | **Recall**: Pull your thrown weapon or the item you aim at back to you | **Snap Back**: Snap back to where you stood seconds ago |
 | Reservoir | **Pass On**: Pass experience to the player you aim at | **Gather**: Gather every orb near into the stone's store |
 | Rile | **Rile**: Speed the creature you aim at | **Rile All**: Speed you and everything near, foes too |
 | Ring | **Bell**: A bell strike where you aim; it calls mobs and sculk | **Clang**: A clang that staggers what is near and gives you away |
-| Roll | **Roll With It**: The aimed creature is thrown further by blows and hurt less | **Ride Blows**: You ride blows: knocked far, hurt little |
 | Scatter | **Fling Metal**: The aimed creature's metal held item is flung away | **Throw Off**: Arrows, tridents and loose metal near are thrown off |
 | Shade | **Shade**: Blind the creature you aim at, briefly | **Veil of Shadow**: In low light, hostiles lose you |
 | Sift | **Sift**: Strip one effect from the creature you aim at, a harmful one first | **Shed Harm**: Shed your harmful effects |
@@ -401,7 +398,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Spook | **Spook**: The creature you aim at flees | **Spook All**: Animals and weak hostiles near flee |
 | Spring | **Fling Up**: Fling the aimed creature upward | **Spring Up**: Launch yourself high |
 | Stance | **Root**: Root the aimed creature's footing: slow, no knockback | **Unmovable**: You are tough and cannot be knocked back for a while |
-| Stand | **Plant Feet**: The creature you aim at cannot be knocked back for a while | **Plant Feet Self**: You cannot be knocked back for a while |
 | Temper | **Soft Blow**: A soft blow at the creature you aim at that returns the same health to you | **Calm All**: Everything near strikes softer, and you heal a little |
 | Tide | **Water Jet**: A jet of water that douses the creature you aim at and hurts what water hurts | **Drench**: Drench everything near; it is doused and what water hurts is hurt |
 | Tithe | **Tithe**: Wear the aimed creature's gear and take experience from it | **Tithe Gear**: Wear your own gear for experience |

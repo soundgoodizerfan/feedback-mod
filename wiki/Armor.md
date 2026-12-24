@@ -194,8 +194,6 @@ Its rite is [researched](Research_Table.md#elemental-wards) with a material as t
 | Lightning Ward | mirror side | Obex | Fulgur |
 | Soul Ward | written side | Anima | Eidolon |
 | Life Ward | mirror side | Eidolon | Anima |
-| Arcane Ward | written side | Moros | Thelema |
-| Decay Ward | mirror side | Thelema | Moros |
 
 Water, Nature, Wind and Lightning Ward exist only on the mirror side: written on the written side, they take nothing.
 

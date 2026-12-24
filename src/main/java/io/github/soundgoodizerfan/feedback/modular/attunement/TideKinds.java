@@ -176,6 +176,11 @@ public final class TideKinds {
         return n;
     }
 
+    /** The level of {@code kind} in either hand and in the clothes. */
+    public static int carried(net.minecraft.world.entity.LivingEntity who, String kind) {
+        return level(who.getMainHandItem(), kind, who) + level(who.getOffhandItem(), kind, who) + worn(who, kind);
+    }
+
     /** As {@link #level(ItemStack, String)}, counting twisted words at the level they act at for {@code holder} now. */
     public static int level(ItemStack stack, String kind, net.minecraft.world.entity.LivingEntity holder) {
         int n = 0;

@@ -210,17 +210,20 @@ public final class MachineAura {
         }
     }
 
+    /** Ticks a machine's quell or kindle stays on a creature: past the next read. */
+    private static final int AURA_HOLD = 60;
+
     /**
      * Where a machine part meets a creature standing near it: {@code grow} hurts the undead and {@code bane} the arthropods within a few blocks, {@code blight} makes
-     * undead nearby lose interest, {@code mark} marks hostiles nearby (they glow and the next blow on one does extra).
+     * undead nearby lose interest, {@code mark} marks hostiles nearby (they glow and the next blow on one does extra), {@code forget} makes them lose
+     * their target, {@code quell} silences them, {@code kindle} opens them to magic and {@code anchor} keeps them from teleporting and holds them now and then.
      */
     private static void creatures(ServerLevel level, BlockPos pos, Map<String, Integer> levels) {
         int bane = levels.getOrDefault("bane", 0), grow = levels.getOrDefault("grow", 0), blight = levels.getOrDefault("blight", 0), mark = levels.getOrDefault("mark", 0);
         int stick = levels.getOrDefault("bed_stick", 0), slick = levels.getOrDefault("bed_slick", 0), keen = levels.getOrDefault("bed_keen", 0),
                 pull = levels.getOrDefault("bed_pull", 0);
-        // Decoy parts (a machine's flip of mark): the machine draws hostile creatures near it toward itself.
-        int decoy = levels.getOrDefault("taunt", 0) + levels.getOrDefault("decoy", 0);
-        if (bane + grow + blight + mark + stick + slick + keen + pull + decoy == 0)
+        int forget = levels.getOrDefault("forget", 0), quell = levels.getOrDefault("quell", 0), kindle = levels.getOrDefault("kindle", 0), anchor = levels.getOrDefault("anchor", 0);
+        if (bane + grow + blight + mark + stick + slick + keen + pull + forget + quell + kindle + anchor == 0)
             return;
         var box = new net.minecraft.world.phys.AABB(pos).inflate(CREATURE_REACH);
         // A living part harms the undead near and Bane the arthropods: one read's worth is paid the first time one is near, and a run that cannot pay leaves them be.
@@ -237,8 +240,14 @@ public final class MachineAura {
                 m.setTarget(null);
             if (mark > 0)
                 MarkKinds.mark(e, mark);
-            if (decoy > 0 && e instanceof Mob m && m.getTarget() == null)
-                m.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.0);
+            if (forget > 0 && e instanceof Mob m)
+                m.setTarget(null);
+            if (quell > 0)
+                QuellKinds.silence(e, AURA_HOLD);
+            if (kindle > 0)
+                QuellKinds.kindle(e, kindle, AURA_HOLD);
+            if (anchor > 0)
+                RecallKinds.plant(e, anchor);
             // A placed bed's frame and mattress: sticky sheets hold a hostile creature at its side, slick ones throw it off, a keen frame cuts it, a pulling one reels it in.
             if (stick > 0)
                 e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, BED_HOLD_TICKS, 1));

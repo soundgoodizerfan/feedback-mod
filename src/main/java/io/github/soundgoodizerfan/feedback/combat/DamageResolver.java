@@ -32,8 +32,8 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.MarkKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.MomentumKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.PackKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds;
+import io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.RingKinds;
-import io.github.soundgoodizerfan.feedback.modular.attunement.StandKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.WagerKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.WardKinds;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
@@ -127,13 +127,12 @@ public final class DamageResolver {
             ImpulseKinds::onReflect,
             ImpulseKinds::onDrawIn,
             ImpulseKinds::onDamp,
-            MarkKinds::onBranded,
             MarkKinds::onMarked,
             MomentumKinds::onWearerHurt,
             PackKinds::onGuard,
             PiezoKinds::onWornHit,
+            QuellKinds::onDamage,
             RingKinds::onHurt,
-            StandKinds::onHit,
             WagerKinds::onHit,
             WardKinds::onGive,
             WardKinds::onIncoming,

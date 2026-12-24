@@ -19,7 +19,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Everything of Feedback's that names an Iron's Spells 'n Spellbooks type, loaded only through {@link #init} (called by reflection from
  * {@code Feedback} when {@code irons_spellbooks} is loaded; this package is compile-only against a local copy of the Iron's jar).
- * A staggered fighter cannot start a cast and loses the one they are in; and the ward gauge reads the mana pool through {@link #fill}.
+ * A staggered or silenced fighter cannot start a cast and loses the one they are in; and the ward gauge reads the mana pool through {@link #fill}.
  * Casting costs no stamina and no stamina meter is read or written here.
  *
  * <p>Taken from Iron's Spells 'n Spellbooks (All Rights Reserved; addons and datapacks that use it as a dependency are permitted by its licence):
@@ -41,23 +41,33 @@ public final class IronsApi {
         IronsStaff.init();
         NeoForge.EVENT_BUS.addListener(IronsApi::preCast);
         NeoForge.EVENT_BUS.addListener(IronsApi::tick);
+        NeoForge.EVENT_BUS.addListener(IronsApi::mobTick);
         IronsRelics.init();
     }
 
+    /** Staggered, or silenced by a quelled part. */
     private static boolean staggered(Player player) {
-        return CombatState.of(player).phase() == CombatPhase.STAGGER;
+        return CombatState.of(player).phase() == CombatPhase.STAGGER || !player.level().isClientSide && io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds.silenced(player);
     }
 
-    /** A staggered fighter cannot begin a cast. */
+    /** A staggered or silenced fighter cannot begin a cast. */
     private static void preCast(SpellPreCastEvent event) {
         if (staggered(event.getEntity()))
             event.setCanceled(true);
     }
 
-    /** A cast already running is broken by the blow that staggers the caster. */
+    /** A cast already running is broken by the blow that staggers or silences the caster. */
     private static void tick(PlayerTickEvent.Post event) {
-        if (event.getEntity() instanceof ServerPlayer player && staggered(player) && MagicData.getPlayerMagicData(player).isCasting())
+        if (event.getEntity() instanceof ServerPlayer player && MagicData.getPlayerMagicData(player).isCasting() && staggered(player))
             Utils.serverSideCancelCast(player);
+    }
+
+    /** The same for Iron's own casters, which fire no cast event. */
+    private static void mobTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Post event) {
+        if (event.getEntity() instanceof io.redspace.ironsspellbooks.api.entity.IMagicEntity caster && caster.isCasting()
+                && event.getEntity() instanceof net.minecraft.world.entity.LivingEntity mob && !mob.level().isClientSide
+                && io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds.silenced(mob))
+            caster.cancelCast();
     }
 
     /** Whether the player's Iron's pool holds {@code mana}; takes it too when {@code take}. */

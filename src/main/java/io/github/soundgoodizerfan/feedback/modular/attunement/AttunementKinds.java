@@ -106,6 +106,7 @@ public final class AttunementKinds {
         MomentumKinds.register();
         PackKinds.register();
         MarkKinds.register();
+        QuellKinds.register();
         EchoKinds.register();
         WagerKinds.register();
         HungerKinds.register();
@@ -116,7 +117,6 @@ public final class AttunementKinds {
         RingKinds.register();
         ClingKinds.register();
         GleamKinds.register();
-        LoreKinds.register();
         FuryKinds.register();
         RileKinds.register();
         BlendKinds.register();

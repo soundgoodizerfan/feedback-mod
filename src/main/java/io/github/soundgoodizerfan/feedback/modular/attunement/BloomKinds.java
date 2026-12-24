@@ -135,18 +135,13 @@ public final class BloomKinds {
             }
     }
 
-    /** The level of {@code kind} in either hand and in the clothes. */
-    private static int on(LivingEntity who, String kind) {
-        return TideKinds.level(who.getMainHandItem(), kind, who) + TideKinds.level(who.getOffhandItem(), kind, who) + TideKinds.worn(who, kind);
-    }
-
     /** A living grip or lining heals out of the holder's food; an undead one drains them. */
     @SubscribeEvent
     public static void onFlesh(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         if (player.level().isClientSide || player.tickCount % HEAL_TICKS != 0)
             return;
-        float heal = player.isHurt() && player.getFoodData().getFoodLevel() > 0 ? FLESH_PER_LEVEL * on(player, "quicken_wielder") : 0f;
+        float heal = player.isHurt() && player.getFoodData().getFoodLevel() > 0 ? FLESH_PER_LEVEL * TideKinds.carried(player, "quicken_wielder") : 0f;
         if (heal > 0f) {
             float before = player.getHealth();
             player.heal(heal);
@@ -154,7 +149,7 @@ public final class BloomKinds {
         }
         if (player.tickCount % DRAIN_TICKS != 0)
             return;
-        int blight = on(player, "blight_wielder");
+        int blight = TideKinds.carried(player, "blight_wielder");
         if (blight > 0)
             player.hurt(player.damageSources().wither(), FLESH_PER_LEVEL * blight);
     }
@@ -163,7 +158,7 @@ public final class BloomKinds {
     @SubscribeEvent
     public static void onRetarget(LivingChangeTargetEvent event) {
         if (event.getNewAboutToBeSetTarget() instanceof Player next && undead(event.getEntity()) && event.getEntity().getLastHurtByMob() != next
-                && !event.getEntity().getType().is(Tags.EntityTypes.BOSSES) && on(next, "blight_wielder") > 0)
+                && !event.getEntity().getType().is(Tags.EntityTypes.BOSSES) && TideKinds.carried(next, "blight_wielder") > 0)
             event.setNewAboutToBeSetTarget(null);
     }
 

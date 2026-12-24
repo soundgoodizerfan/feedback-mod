@@ -63,7 +63,8 @@ public final class GoetyHooks {
 
     private static void staggered(LivingEvent event) {
         LivingEntity caster = event.getEntity();
-        if (event instanceof ICancellableEvent cancellable && !caster.level().isClientSide && CombatState.of(caster).phase() == CombatPhase.STAGGER)
+        if (event instanceof ICancellableEvent cancellable && !caster.level().isClientSide 
+                && (CombatState.of(caster).phase() == CombatPhase.STAGGER || io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds.silenced(caster)))
             cancellable.setCanceled(true);
     }
 

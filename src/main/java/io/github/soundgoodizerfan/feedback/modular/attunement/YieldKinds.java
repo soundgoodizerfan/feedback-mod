@@ -30,41 +30,7 @@ public final class YieldKinds {
     /** Chance per fortune level that each drop is doubled, capped at 1. Per-level, not a table. [OPEN] until played. */
     private static final float CHANCE_PER_LEVEL = 0.25f;
 
-    /** Extra experience share per level of scavenge (worn) or spill (worn or held) on an orb picked up, its cap, and the most forget can take off. [OPEN] until played. */
-    private static final float SCAVENGE_PER_LEVEL = 0.2f, SPILL_PER_LEVEL = 0.15f;
-    private static final float SCAVENGE_CAP = 1.0f, FORGET_CAP = 0.8f;
-
     private YieldKinds() {
-    }
-
-    /** Worn parts add a share of each orb picked up (random rounding, so small orbs still pay on average). */
-    @SubscribeEvent
-    public static void onXp(net.neoforged.neoforge.event.entity.player.PlayerXpEvent.PickupXp event) {
-        Player player = event.getEntity();
-        if (player.level().isClientSide)
-            return;
-        // Scavenge and spill add to an orb, forget takes from it; a net loss gives the player the smaller amount and spends the orb.
-        int scavenge = 0, forget = 0, spill = level(player.getMainHandItem(), "spill");
-        for (ItemStack worn : GearKinds.worn(player))
-            if (!worn.isEmpty()) {
-                scavenge += level(worn, "scavenge");
-                forget += level(worn, "forget");
-                spill += level(worn, "spill");
-            }
-        if (scavenge + forget + spill == 0)
-            return;
-        float share = Math.max(-FORGET_CAP, Math.min(SCAVENGE_CAP, SCAVENGE_PER_LEVEL * (scavenge - forget) + SPILL_PER_LEVEL * spill));
-        int value = event.getOrb().getValue();
-        float extra = value * share;
-        if (extra < 0f) {
-            event.setCanceled(true);
-            event.getOrb().discard();
-            player.giveExperiencePoints(Math.max(0, value + Math.round(extra)));
-            return;
-        }
-        int bonus = (int) extra + (player.getRandom().nextFloat() < extra % 1f ? 1 : 0);
-        if (bonus > 0)
-            player.giveExperiencePoints(bonus);
     }
 
     public static void register() {

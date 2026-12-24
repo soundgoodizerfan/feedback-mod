@@ -3,35 +3,23 @@
   "stages": 3,
   "target": 0.5,
   "band": 0.06,
+  "contacts": {
+    "struck": {
+      "kind": "leak"
+    },
+    "holder": {
+      "kind": "leak_wielder",
+      "flaw": 1
+    },
+    "attacker": {
+      "kind": "leak_attacker"
+    },
+    "wearer": {
+      "kind": "leak_wielder",
+      "flaw": 1
+    }
+  },
   "roles": {
-    "handle": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "grip": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "binding": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "plate": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "lining": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "pommel": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "stock": {
-      "kind": "spill",
-      "flaw": 1
-    },
     "housing": {
       "kind": "spill",
       "flaw": 1
@@ -60,55 +48,7 @@
       "kind": "spill",
       "flaw": 1
     },
-    "shell": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "hard_liner": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "strap": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "pack_frame": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "hip_belt": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "buckle": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "container": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "vial": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "casing": {
-      "kind": "spill",
-      "flaw": 1
-    },
     "mattress": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_casing": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_plating": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "wiring": {
       "kind": "spill",
       "flaw": 1
     },
@@ -124,31 +64,11 @@
       "kind": "spill",
       "flaw": 1
     },
-    "body": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "coil_element": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "whip": {
-      "kind": "spill",
-      "flaw": 1
-    },
     "jet_nozzle": {
       "kind": "spill",
       "flaw": 1
     },
     "note_body": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "resonator_electrode": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "face_piece": {
       "kind": "spill",
       "flaw": 1
     },
@@ -160,87 +80,7 @@
       "kind": "spill",
       "flaw": 1
     },
-    "robot_radio": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_optic": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_filter": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_thermal": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_actuator": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_thruster": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_coil": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_spring": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_tread": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_dispenser": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_heatpump": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_mask": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_winch": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_mount": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "module_program": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "thermo_wire": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "thermo_leg": {
-      "kind": "spill",
-      "flaw": 1
-    },
     "tube_plate": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "circlet_stone": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "mask_shell": {
-      "kind": "spill",
-      "flaw": 1
-    },
-    "pendant_stone": {
       "kind": "spill",
       "flaw": 1
     },
@@ -270,28 +110,63 @@
     },
     "bead_5": {
       "kind": "cast_reservoir"
+    },
+    "wiring": {
+      "kind": "leak_attacker"
+    },
+    "coil_element": {
+      "kind": "leak_attacker"
+    },
+    "whip": {
+      "kind": "leak_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "leak_attacker"
+    },
+    "robot_radio": {
+      "kind": "leak_attacker"
+    },
+    "thermo_wire": {
+      "kind": "leak_attacker"
+    },
+    "thermo_leg": {
+      "kind": "leak_attacker"
+    },
+    "body": {
+      "kind": "leak_attacker"
+    },
+    "face_piece": {
+      "kind": "leak_attacker"
+    },
+    "circlet_stone": {
+      "kind": "leak_wielder",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "leak_wielder",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "leak_wielder",
+      "flaw": 1
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "bank"
+    },
+    "holder": {
+      "kind": "reserve"
+    },
+    "attacker": {
+      "kind": "bank_attacker"
+    },
+    "wearer": {
+      "kind": "reserve"
     }
   },
   "mirror": {
-    "handle": {
-      "kind": "reserve"
-    },
-    "grip": {
-      "kind": "reserve"
-    },
     "binding": {
-      "kind": "reserve"
-    },
-    "plate": {
-      "kind": "reserve"
-    },
-    "lining": {
-      "kind": "reserve"
-    },
-    "pommel": {
-      "kind": "reserve"
-    },
-    "stock": {
       "kind": "reserve"
     },
     "housing": {
@@ -313,24 +188,6 @@
       "kind": "reserve"
     },
     "tank_shell": {
-      "kind": "reserve"
-    },
-    "shell": {
-      "kind": "reserve"
-    },
-    "hard_liner": {
-      "kind": "reserve"
-    },
-    "strap": {
-      "kind": "reserve"
-    },
-    "pack_frame": {
-      "kind": "reserve"
-    },
-    "hip_belt": {
-      "kind": "reserve"
-    },
-    "buckle": {
       "kind": "reserve"
     },
     "container": {
@@ -345,15 +202,6 @@
     "mattress": {
       "kind": "reserve"
     },
-    "module_casing": {
-      "kind": "reserve"
-    },
-    "module_plating": {
-      "kind": "reserve"
-    },
-    "wiring": {
-      "kind": "reserve"
-    },
     "burner_nozzle": {
       "kind": "reserve"
     },
@@ -363,25 +211,10 @@
     "crucible_shell": {
       "kind": "reserve"
     },
-    "body": {
-      "kind": "reserve"
-    },
-    "coil_element": {
-      "kind": "reserve"
-    },
-    "whip": {
-      "kind": "reserve"
-    },
     "jet_nozzle": {
       "kind": "reserve"
     },
     "note_body": {
-      "kind": "reserve"
-    },
-    "resonator_electrode": {
-      "kind": "reserve"
-    },
-    "face_piece": {
       "kind": "reserve"
     },
     "robot_head": {
@@ -390,67 +223,7 @@
     "robot_loader": {
       "kind": "reserve"
     },
-    "robot_radio": {
-      "kind": "reserve"
-    },
-    "module_optic": {
-      "kind": "reserve"
-    },
-    "module_filter": {
-      "kind": "reserve"
-    },
-    "module_thermal": {
-      "kind": "reserve"
-    },
-    "module_actuator": {
-      "kind": "reserve"
-    },
-    "module_thruster": {
-      "kind": "reserve"
-    },
-    "module_coil": {
-      "kind": "reserve"
-    },
-    "module_spring": {
-      "kind": "reserve"
-    },
-    "module_tread": {
-      "kind": "reserve"
-    },
-    "module_dispenser": {
-      "kind": "reserve"
-    },
-    "module_heatpump": {
-      "kind": "reserve"
-    },
-    "module_mask": {
-      "kind": "reserve"
-    },
-    "module_winch": {
-      "kind": "reserve"
-    },
-    "module_mount": {
-      "kind": "reserve"
-    },
-    "module_program": {
-      "kind": "reserve"
-    },
-    "thermo_wire": {
-      "kind": "reserve"
-    },
-    "thermo_leg": {
-      "kind": "reserve"
-    },
     "tube_plate": {
-      "kind": "reserve"
-    },
-    "circlet_stone": {
-      "kind": "reserve"
-    },
-    "mask_shell": {
-      "kind": "reserve"
-    },
-    "pendant_stone": {
       "kind": "reserve"
     },
     "ring_stone": {
@@ -479,6 +252,42 @@
     },
     "bead_5": {
       "kind": "cast_reservoir_mirror"
+    },
+    "wiring": {
+      "kind": "bank_attacker"
+    },
+    "coil_element": {
+      "kind": "bank_attacker"
+    },
+    "whip": {
+      "kind": "bank_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "bank_attacker"
+    },
+    "robot_radio": {
+      "kind": "bank_attacker"
+    },
+    "thermo_wire": {
+      "kind": "bank_attacker"
+    },
+    "thermo_leg": {
+      "kind": "bank_attacker"
+    },
+    "body": {
+      "kind": "bank_attacker"
+    },
+    "face_piece": {
+      "kind": "bank_attacker"
+    },
+    "circlet_stone": {
+      "kind": "reserve"
+    },
+    "mask_shell": {
+      "kind": "reserve"
+    },
+    "pendant_stone": {
+      "kind": "reserve"
     }
   },
   "offering": "hardness",
@@ -487,5 +296,8 @@
     "ars_nouveau:mana_boost",
     "malum:capacitor",
     "apothic_enchanting:endless_quiver"
+  ],
+  "books": [
+    "apothic_enchanting:knowledge_of_the_ages"
   ]
 }

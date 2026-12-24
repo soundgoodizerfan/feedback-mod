@@ -3,17 +3,24 @@
   "stages": 3,
   "target": 0.55,
   "band": 0.12,
+  "contacts": {
+    "struck": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "holder": {
+      "kind": "anchor_wielder"
+    },
+    "attacker": {
+      "kind": "anchor_attacker"
+    },
+    "wearer": {
+      "kind": "anchor_wielder"
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "anchor",
-      "flaw": 1
-    },
-    "tip": {
-      "kind": "anchor",
-      "flaw": 1
-    },
     "receiver": {
-      "kind": "anchor_round",
+      "kind": "anchor",
       "flaw": 1
     },
     "bed_frame": {
@@ -47,117 +54,6 @@
       "kind": "anchor",
       "flaw": 1
     },
-    "plate": {
-      "kind": "unmoved"
-    },
-    "lining": {
-      "kind": "unmoved"
-    },
-    "studs": {
-      "kind": "unmoved"
-    },
-    "shell": {
-      "kind": "unmoved"
-    },
-    "hard_liner": {
-      "kind": "unmoved"
-    },
-    "strap": {
-      "kind": "unmoved"
-    },
-    "pack_frame": {
-      "kind": "unmoved"
-    },
-    "hip_belt": {
-      "kind": "unmoved"
-    },
-    "buckle": {
-      "kind": "unmoved"
-    },
-    "module_casing": {
-      "kind": "unmoved"
-    },
-    "module_plating": {
-      "kind": "unmoved"
-    },
-    "wiring": {
-      "kind": "unmoved"
-    },
-    "body": {
-      "kind": "unmoved"
-    },
-    "coil_element": {
-      "kind": "unmoved"
-    },
-    "whip": {
-      "kind": "unmoved"
-    },
-    "resonator_electrode": {
-      "kind": "unmoved"
-    },
-    "face_piece": {
-      "kind": "unmoved"
-    },
-    "robot_radio": {
-      "kind": "unmoved"
-    },
-    "module_optic": {
-      "kind": "unmoved"
-    },
-    "module_filter": {
-      "kind": "unmoved"
-    },
-    "module_thermal": {
-      "kind": "unmoved"
-    },
-    "module_actuator": {
-      "kind": "unmoved"
-    },
-    "module_thruster": {
-      "kind": "unmoved"
-    },
-    "module_coil": {
-      "kind": "unmoved"
-    },
-    "module_spring": {
-      "kind": "unmoved"
-    },
-    "module_tread": {
-      "kind": "unmoved"
-    },
-    "module_dispenser": {
-      "kind": "unmoved"
-    },
-    "module_heatpump": {
-      "kind": "unmoved"
-    },
-    "module_mask": {
-      "kind": "unmoved"
-    },
-    "module_winch": {
-      "kind": "unmoved"
-    },
-    "module_mount": {
-      "kind": "unmoved"
-    },
-    "module_program": {
-      "kind": "unmoved"
-    },
-    "thermo_wire": {
-      "kind": "unmoved"
-    },
-    "thermo_leg": {
-      "kind": "unmoved"
-    },
-    "circlet_stone": {
-      "kind": "unmoved"
-    },
-    "mask_shell": {
-      "kind": "unmoved"
-    },
-    "pendant_stone": {
-      "kind": "unmoved"
-    },
     "ring_stone": {
       "kind": "cast_recall"
     },
@@ -184,67 +80,62 @@
     },
     "bead_5": {
       "kind": "cast_recall"
+    },
+    "wiring": {
+      "kind": "anchor_attacker"
+    },
+    "coil_element": {
+      "kind": "anchor_attacker"
+    },
+    "whip": {
+      "kind": "anchor_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "anchor_attacker"
+    },
+    "robot_radio": {
+      "kind": "anchor_attacker"
+    },
+    "thermo_wire": {
+      "kind": "anchor_attacker"
+    },
+    "thermo_leg": {
+      "kind": "anchor_attacker"
+    },
+    "body": {
+      "kind": "anchor_attacker"
+    },
+    "face_piece": {
+      "kind": "anchor_attacker"
+    },
+    "circlet_stone": {
+      "kind": "anchor_wielder"
+    },
+    "mask_shell": {
+      "kind": "anchor_wielder"
+    },
+    "pendant_stone": {
+      "kind": "anchor_wielder"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "snap_back",
+      "flaw": 1
+    },
+    "holder": {
+      "kind": "recall"
+    },
+    "attacker": {
+      "kind": "snap_back_attacker"
+    },
+    "wearer": {
+      "kind": "rewind"
     }
   },
   "mirror": {
-    "head": {
-      "kind": "recall",
-      "flaw": 1
-    },
-    "tip": {
-      "kind": "recall",
-      "flaw": 1
-    },
-    "plate": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "lining": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "studs": {
-      "kind": "rewind",
-      "flaw": 1
-    },
     "receiver": {
       "kind": "brass_return",
-      "flaw": 1
-    },
-    "shell": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "hard_liner": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "strap": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "pack_frame": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "hip_belt": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "buckle": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_casing": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_plating": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "wiring": {
-      "kind": "rewind",
       "flaw": 1
     },
     "bed_frame": {
@@ -258,36 +149,12 @@
       "kind": "recall",
       "flaw": 1
     },
-    "body": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "coil_element": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "whip": {
-      "kind": "rewind",
-      "flaw": 1
-    },
     "noisemaker": {
       "kind": "recall",
       "flaw": 1
     },
     "second_noisemaker": {
       "kind": "recall",
-      "flaw": 1
-    },
-    "resonator_electrode": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "face_piece": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "robot_radio": {
-      "kind": "rewind",
       "flaw": 1
     },
     "roll": {
@@ -298,84 +165,8 @@
       "kind": "recall",
       "flaw": 1
     },
-    "module_optic": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_filter": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_thermal": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_actuator": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_thruster": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_coil": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_spring": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_tread": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_dispenser": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_heatpump": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_mask": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_winch": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_mount": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "module_program": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "thermo_wire": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "thermo_leg": {
-      "kind": "rewind",
-      "flaw": 1
-    },
     "die": {
       "kind": "recall",
-      "flaw": 1
-    },
-    "circlet_stone": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "mask_shell": {
-      "kind": "rewind",
-      "flaw": 1
-    },
-    "pendant_stone": {
-      "kind": "rewind",
       "flaw": 1
     },
     "ring_stone": {
@@ -404,6 +195,42 @@
     },
     "bead_5": {
       "kind": "cast_recall_mirror"
+    },
+    "wiring": {
+      "kind": "snap_back_attacker"
+    },
+    "coil_element": {
+      "kind": "snap_back_attacker"
+    },
+    "whip": {
+      "kind": "snap_back_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "snap_back_attacker"
+    },
+    "robot_radio": {
+      "kind": "snap_back_attacker"
+    },
+    "thermo_wire": {
+      "kind": "snap_back_attacker"
+    },
+    "thermo_leg": {
+      "kind": "snap_back_attacker"
+    },
+    "body": {
+      "kind": "snap_back_attacker"
+    },
+    "face_piece": {
+      "kind": "snap_back_attacker"
+    },
+    "circlet_stone": {
+      "kind": "rewind"
+    },
+    "mask_shell": {
+      "kind": "rewind"
+    },
+    "pendant_stone": {
+      "kind": "rewind"
     }
   },
   "offering": "density",

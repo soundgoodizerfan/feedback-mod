@@ -188,6 +188,10 @@ public final class JewelCasts {
         JewelEffects.Effect effect = JewelEffects.get(spec.effect(), spec.mirror());
         if (effect == null || curios.isEmpty())
             return false;
+        if (io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds.silenced(p)) {
+            deny(p, id, Component.translatable("gui.feedback.cast.fail.quelled"));
+            return false;
+        }
         if (!ready(p, id)) {
             int w = wait(p, id);
             deny(p, id, w >= 10 ? Component.translatable("gui.feedback.cast.fail.wait", ((w - 10) * 5 + 19) / 20) : Component.translatable("gui.feedback.cast.fail.wait.soon"));
@@ -217,7 +221,7 @@ public final class JewelCasts {
             deny(p, id, Component.translatable("gui.feedback.cast.fail.worn"));
             return false;
         }
-        level += bonus;
+        level += bonus + io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds.kindled(p);
         float size = stoneView.axis("stone_size");
         GearBuild.Fill bandFill = charm ? null : design.fill(kind + "_band");
         GearBake.View band = bandFill == null ? null : GearBake.View.of(bandFill, data);

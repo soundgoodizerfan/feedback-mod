@@ -13,6 +13,8 @@
 
 The Iron's guide book carries entries on the Nuclear school and spell guns.
 
+A caster under a [Quell](Enchanting_Table.md#effects) effect casts no Iron's spell, and Iron's own spell-casting mobs lose their casts the same way.
+
 ## Linings, casters and gear
 
 - **Linings.** The [Armor Lining](Armor.md#lining-and-studs) part made of **Mithril** adds mana regeneration to the worn piece. Made of **Arcane Cloth** it adds spell resistance. The effect grows with the lining's stock count. The [Radiation-Lined Arcane Cloth](Nuclear_Gear.md#radiation-lined-arcane-cloth) lining also adds max mana.

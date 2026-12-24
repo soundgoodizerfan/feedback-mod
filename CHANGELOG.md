@@ -24,6 +24,10 @@ Newest first. Player-facing changes only.
 - Hunger eats from whoever the part touches: a blade from what it strikes, a grip from you for a harder blow, a plate from whoever hits you. Famine stops healing: what a Famine blade strikes cannot heal for a while, and a Famine grip or lining saves your food but a full stomach no longer heals you.
 - What a Bait blade strikes comes after you and forgets everyone else; what a Spook blade strikes runs. Plates do it to whoever hits you. Wearing or holding Bait also makes monsters notice you from further away.
 - Tithe pays for every use: tools for blocks mined and armor for hits taken, as well as kills.
+- Moros is where magic dies now, and Thelema is will, and magic. New words: a Quell blade stops what it strikes from casting or teleporting, and a Quell grip or lining stops you casting but magic barely hurts you. A Kindle blade opens its target to magic; a Kindle grip makes your own magic stronger, and magic against you too.
+- Anchor holds what it strikes in place, and a grip or lining keeps you from being knocked back or teleported. Recall snaps what it strikes back to where the blow found it, brings a thrown or dropped tool back to you whatever it is made of, and on a lining turns a deadly hit into a return to where you stood. Rewind by sneak-use is gone. Stand and Roll are gone.
+- Spill makes what it strikes leak experience, and yours too when you hold it. Reservoir takes experience out of what it strikes and keeps it. Lore is gone; Knowledge of the Ages books turn into Spill.
+- Forget is the other side of Mark now: what a Forget blade strikes loses track of you, and monsters overlook whoever holds one. Holding or wearing Mark makes you glow, take harder blows and draw monsters. Decoy is gone. Arcane Ward and Decay Ward are gone. Quell and Kindle have jewel casts; the casts of Lore, Decoy, Stand, Roll and the two wards are gone.
 - Fixed: the table's empty part slot can be seen.
 
 ## 2026-12-22

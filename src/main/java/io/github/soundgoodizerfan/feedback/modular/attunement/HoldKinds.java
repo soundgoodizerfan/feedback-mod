@@ -79,6 +79,7 @@ public final class HoldKinds {
         net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(body.level(), body.getX(), body.getEyeY() - 0.3, body.getZ(), held);
         drop.setPickUpDelay(20);
         body.level().addFreshEntity(drop);
+        RecallKinds.comeBack(drop, body);
     }
 
     private static void grab(LivingEntity body, int level) {

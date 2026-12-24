@@ -19,14 +19,17 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * The runtime kind of the Reservoir effect: {@code reserve}, a part that holds experience as an {@link XpStore},
+ * The runtime kinds of Spill and Reservoir. {@code leak}, {@code leak_attacker} and {@code leak_wielder} let experience go ({@link #leak},
+ * {@link #spillFrom}); {@code bank} and {@code bank_attacker} take it from who is struck or strikes ({@link #bank}) into the part's own store. {@code reserve}, a part that holds experience as an {@link XpStore},
  * summed over the parts of a tool. Its ceiling is {@link #POINTS_PER_LEVEL} points per attunement level; how many points
  * a level of charge is comes from the part material's {@code Material.xpStore} top level, so a part of a high-level material holds more points per level
  * (progression roadmap L2). It stores and never makes. Charged by sneak-use in the air against the holder's level
@@ -86,17 +89,20 @@ public final class ReservoirKinds {
         int spill = MachineAura.levelsOf(be).getOrDefault("spill", 0);
         if (spill > 0)
             // A spilling housing holds none and makes the orbs near it worth more, once each.
-            for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, new AABB(be.getBlockPos()).inflate(ORB_REACH))) {
+            for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, new AABB(be.getBlockPos()).inflate(ORB_REACH), o -> !leaked(o))) {
                 if (orb.getPersistentData().getBoolean(SPILLED))
                     continue;
                 orb.getPersistentData().putBoolean(SPILLED, true);
                 int extra = Math.round(orb.getValue() * SPILL_SHARE_PER_LEVEL * spill);
-                if (extra > 0)
-                    ExperienceOrb.award(level, orb.position(), extra);
+                if (extra <= 0)
+                    continue;
+                ExperienceOrb more = new ExperienceOrb(level, orb.getX(), orb.getY(), orb.getZ(), extra);
+                more.getPersistentData().putBoolean(SPILLED, true);
+                level.addFreshEntity(more);
             }
         if (MachineAura.levelsOf(be).getOrDefault("reserve", 0) == 0)
             return;
-        for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, new AABB(be.getBlockPos()).inflate(ORB_REACH))) {
+        for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, new AABB(be.getBlockPos()).inflate(ORB_REACH), o -> !leaked(o))) {
             int value = orb.getValue(), took = machineAdd(be, value);
             if (took == 0)
                 continue;
@@ -120,7 +126,132 @@ public final class ReservoirKinds {
     /** Share of its ceiling a level of xp_bank adds to a reserve. [OPEN] until played */
     private static final float BANK_PER_LEVEL = 0.2f;
 
+    /** Experience a level of leak spills from a struck player and the mana with it, and the ticks a leaked orb lies there. [OPEN] until played */
+    private static final int LEAK_XP = 2, LEAK_MANA = 10, LEAK_TICKS = 200;
+    /** Share a level of leak adds to what a struck creature or a broken ore drops, and the most; ticks between a holder's own leaks. [OPEN] until played */
+    private static final float LEAK_SHARE = 0.2f, LEAK_CAP = 1f;
+    private static final int LEAK_EVERY = 100;
+    /** Experience a level of bank takes a blow, and the share of a kill's or an ore's it takes in, to the most. [OPEN] until played */
+    private static final int BANK_XP = 1;
+    private static final float BANK_SHARE = 0.25f;
+    private static final String LEAKING = "feedback_leaking", BANKED = "feedback_banked", REWARD = "feedback_bank_reward", LEAKED_FROM = "feedback_leaked_from";
+
     public static void register() {
+        AttunementKinds.onStrike("leak", (event, a) -> leak(event.getEntity(), a.level()));
+        AttunementKinds.onStruck("leak_attacker", (attacker, a) -> leak(attacker, a.level()));
+        AttunementKinds.onStrike("bank", (event, a) -> {
+            if (event.getSource().getEntity() instanceof LivingEntity wielder)
+                bank(event.getEntity(), wielder, java.util.List.of(StrikeSource.weapon(wielder, event.getSource())), a.level());
+        });
+        AttunementKinds.onAnswer("bank_attacker", (attacker, wearer, a) -> bank(attacker, wearer, GearKinds.worn(wearer), a.level()));
+    }
+
+    /** A leaking player drops some experience and mana; any other creature drops more when it dies. */
+    private static void leak(LivingEntity body, int level) {
+        if (body instanceof Player p) {
+            spillFrom(p, LEAK_XP * level);
+            // The pool is all or nothing, so a nearly empty one is asked for less.
+            for (int mana = LEAK_MANA * level; mana > 0 && !io.github.soundgoodizerfan.feedback.compat.JewelMana.spend(p, mana, true);)
+                mana /= 2;
+        } else if (body.getPersistentData().getInt(LEAKING) < level) {
+            body.getPersistentData().putInt(LEAKING, level);
+        }
+    }
+
+    /** Drops {@code points} of the player's own as an orb they cannot take back, which is gone in a while. */
+    private static void spillFrom(Player p, int points) {
+        int n = (int) Math.min(points, io.github.soundgoodizerfan.feedback.modular.research.Researching.points(p));
+        if (n <= 0)
+            return;
+        p.giveExperiencePoints(-n);
+        ExperienceOrb orb = new ExperienceOrb(p.level(), p.getX(), p.getY() + 0.5, p.getZ(), n);
+        orb.getPersistentData().putUUID(LEAKED_FROM, p.getUUID());
+        p.level().addFreshEntity(orb);
+        RecallKinds.later(LEAK_TICKS, orb::discard);
+    }
+
+    /** Whether {@code orb} leaked out of a player: no store takes it in. */
+    public static boolean leaked(ExperienceOrb orb) {
+        return orb.getPersistentData().hasUUID(LEAKED_FROM);
+    }
+
+    /** A leaked orb saved with its chunk has outlived its moment. */
+    @SubscribeEvent
+    public static void onLoad(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (event.loadedFromDisk() && event.getEntity() instanceof ExperienceOrb orb && leaked(orb))
+            event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onPickup(net.neoforged.neoforge.event.entity.player.PlayerXpEvent.PickupXp event) {
+        var data = event.getOrb().getPersistentData();
+        if (data.hasUUID(LEAKED_FROM) && data.getUUID(LEAKED_FROM).equals(event.getEntity().getUUID()))
+            event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onLeak(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        Player p = event.getEntity();
+        if (p.level().isClientSide || p.tickCount % LEAK_EVERY != 0 || p.isCreative() || p.isSpectator())
+            return;
+        int level = TideKinds.carried(p, "leak_wielder");
+        if (level > 0)
+            spillFrom(p, level);
+    }
+
+    /** Takes experience out of {@code body} into the first of {@code stores} with room: a player's own, or what a creature would have dropped. */
+    private static void bank(LivingEntity body, LivingEntity by, java.util.List<ItemStack> stores, int level) {
+        boolean player = body instanceof Player;
+        int banked = body.getPersistentData().getInt(BANKED);
+        int left = (int) Math.min(BANK_XP * level, player ? io.github.soundgoodizerfan.feedback.modular.research.Researching.points((Player) body)
+                : reward(body, by) - banked);
+        int took = 0;
+        for (ItemStack store : stores)
+            if (left > took)
+                took += add(store, left - took);
+        if (took <= 0)
+            return;
+        if (player)
+            ((Player) body).giveExperiencePoints(-took);
+        else
+            body.getPersistentData().putInt(BANKED, banked + took);
+    }
+
+    /** What {@code body} is worth, rolled once and kept, so a blow never banks more than its death pays out. Nothing for one that would drop none. */
+    private static int reward(LivingEntity body, LivingEntity by) {
+        if (!body.shouldDropExperience() || !body.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT))
+            return 0;
+        var data = body.getPersistentData();
+        if (!data.contains(REWARD))
+            data.putInt(REWARD, body.getExperienceReward((ServerLevel) body.level(), by));
+        return data.getInt(REWARD);
+    }
+
+    /** What is left of {@code dropped} once the tool in {@code killer}'s hand has banked its share. */
+    private static int afterBank(Player killer, int dropped) {
+        ItemStack held = killer.getMainHandItem();
+        int level = TideKinds.level(held, "bank", killer);
+        return level == 0 ? dropped : dropped - add(held, Math.round(dropped * Math.min(1f, BANK_SHARE * level)));
+    }
+
+    private static int swell(int dropped, int leak) {
+        return Math.round(dropped * (1f + Math.min(LEAK_CAP, LEAK_SHARE * leak)));
+    }
+
+    /** Before the readers that take a share of the drop, so they see what is truly left. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGH)
+    public static void onKill(net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent event) {
+        var data = event.getEntity().getPersistentData();
+        // The reward a blow banked from stands in for the fresh roll.
+        int paid = data.contains(REWARD) ? data.getInt(REWARD) - event.getOriginalExperience() - data.getInt(BANKED) : 0;
+        int dropped = swell(Math.max(0, event.getDroppedExperience() + paid), data.getInt(LEAKING));
+        event.setDroppedExperience(event.getAttackingPlayer() == null ? dropped : afterBank(event.getAttackingPlayer(), dropped));
+    }
+
+    @SubscribeEvent
+    public static void onOre(net.neoforged.neoforge.event.level.BlockDropsEvent event) {
+        if (event.getDroppedExperience() > 0 && event.getBreaker() instanceof Player p)
+            event.setDroppedExperience(afterBank(p, swell(event.getDroppedExperience(), TideKinds.level(p.getMainHandItem(), "leak", p))));
     }
 
     /**
@@ -133,7 +264,7 @@ public final class ReservoirKinds {
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
             if (a.kind().equals("spill"))
                 levels -= a.level(); // Spill, the flip: a spilling part holds none and takes the place of a reserving one.
-            else if (a.kind().equals("reserve") || a.kind().equals("xp_bank")) {
+            else if (a.kind().equals("reserve") || a.kind().equals("bank") || a.kind().equals("bank_attacker") || a.kind().equals("xp_bank")) {
                 // A vial's Reservoir row is xp_bank: it is a reserve level and raises the ceiling too.
                 levels += a.level();
                 top += a.level() * a.material().xpStore().map(Material.XpCapacity::topLevel).orElse(DEFAULT_TOP_LEVEL);

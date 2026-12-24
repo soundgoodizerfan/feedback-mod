@@ -34,7 +34,6 @@ Ward's entry takes two kinds of offering. One that meets its toughness bar write
 | Desmos | Wind Ward | Wind Ward, from the mirror side |
 | Obex | Lightning Ward | Lightning Ward, from the mirror side |
 | Anima or Eidolon | Soul Ward | Soul Ward, or Life Ward from the mirror side |
-| Moros or Thelema | Arcane Ward | Arcane Ward, or Decay Ward from the mirror side |
 
 ### Blobs
 

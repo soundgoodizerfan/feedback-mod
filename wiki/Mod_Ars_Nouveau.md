@@ -32,7 +32,7 @@ The Ars guide book carries eight entries about Feedback.
 | [Weather](Glyph_of_Weather.md) | 15 | ages copper and corrodes metal gear |
 | [Weld](Glyph_of_Weld.md) | 15 | welds two blocks |
 
-Where these spells harm or move another player, they follow the server's PvP and team settings.
+Where these spells harm or move another player, they follow the server's PvP and team settings. A caster under a [Quell](Enchanting_Table.md#effects) effect casts no Ars Nouveau spell.
 
 ## Lightning
 

@@ -124,13 +124,13 @@ public final class FoodKinds {
                 Vec3 to = p.position().subtract(item.position()).normalize().scale(draw > 0 ? 0.6 : -0.6);
                 item.setDeltaMovement(to.x, 0.2, to.z);
             }
-        int mark = level(dish, "meal_mark"), taunt = level(dish, "meal_taunt");
-        if (mark + taunt > 0)
+        int mark = level(dish, "meal_mark"), forget = level(dish, "meal_forget");
+        if (mark + forget > 0)
             for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(MARK_REACH), m -> m instanceof Enemy)) {
                 if (mark > 0)
                     MarkKinds.mark(m, mark);
-                if (taunt > 0)
-                    m.setTarget(p);
+                if (forget > 0)
+                    BaitKinds.forget(m, p, forget);
             }
         int share = level(dish, "meal_share"), alone = level(dish, "meal_alone");
         if (share + alone > 0) {
