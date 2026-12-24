@@ -22,3 +22,7 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 |---|---|---|---|---|---|---|---|
 | Resonarium | 19/33 | 25/25 | 34/18 | 33/19 | 40/13 | 19/33 | 25/25 |
 | Soul Crystal | 17/34 | 25/25 | 26/24 | 25/25 | 8/45 | 0/55 | 13/40 |
+
+## Enchantments
+
+Deeper and Darker enchantments are attunements: Catalysis is **Reap**, Sculk Smite **Hush**, Volume **Ring** and Reverberation **Lode**. A book of one makes a [rite](Enchanting_Table.md#rites) of that effect, and converted gear gets the effect on a part it acts on.

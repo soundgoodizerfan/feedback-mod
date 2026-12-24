@@ -17,3 +17,7 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
 | Thauminite | 20/31 | 25/25 | 40/13 | 19/32 | 28/22 | 25/25 | 12/40 |
+
+## Enchantments
+
+Thaumic Bases enchantments are attunements: Elder Knowledge is **Spill**, Eldritch Bane **Anchor** and Tainted **Blight**. A book of one makes a [rite](Enchanting_Table.md#rites) of that effect, and converted gear gets the effect on a part it acts on.

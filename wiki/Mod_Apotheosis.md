@@ -30,7 +30,7 @@ Two attunements exist for Apothic enchantments:
 - **Felling** (Chainsaw; its mirror is Prune): a log it cuts brings down the logs joined to it, each costing a point of wear. It also acts on a cutter head, wheel or bit.
 - **Chromatic**: the part's name cycles through colors. It is written reversed.
 
-Other Apothic enchantments are attunements too: Miner's Fervor is **Edge**, Berserker's Fury **Edge** with the Fury [twist](Enchanting_Table.md#twists), Crescendo of Bolts **Edge** with the Echo twist, Growth Serum and Nature's Blessing **Bloom**, Tempting **Bait**, Stable Footing **Cling**, Rebounding, Shield Bash and Reflective Defenses **Impulse**, Life Mending **Mend**, Endless Quiver **Reservoir**, Knowledge of the Ages **Spill**, and Boon of the Earth, Scavenger and Worker Exploitation **Yield**. Icy Thorns is a mirror reading of **Heat**.
+Other Apothic enchantments are attunements too: Miner's Fervor is **Edge**, Berserker's Fury **Edge** with the Fury [twist](Enchanting_Table.md#twists), Crescendo of Bolts **Edge** with the Echo twist, Growth Serum and Nature's Blessing **Bloom**, Tempting **Bait**, Stable Footing **Cling**, Rebounding, Shield Bash and Reflective Defenses **Impulse**, Life Mending **Mend**, Endless Quiver **Reservoir**, Knowledge of the Ages **Spill**, and Boon of the Earth, Scavenger and Worker Exploitation **Yield**. With Apothic Spawners, Capturing is **Yield**. Icy Thorns is a mirror reading of **Heat**.
 
 **Virtual enchantment levels** granted by Apotheosis affixes and gems act on a modular item as attunements on the part where the effect does most good. They are not written.
 

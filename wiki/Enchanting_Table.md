@@ -372,9 +372,31 @@ Ways to get a rite:
 | Depth Strider, Riptide | Tide |
 | Efficiency | Edge |
 | Sweeping Edge | Edge with Momentum |
+| Respiration | Bead (Tide's mirror) |
+| Aqua Affinity | Tide |
+| Frost Walker | Cold (Heat's mirror) |
+| Soul Speed | Glaze (Cling's mirror); on boots it skates faster |
+| Swift Sneak | Free |
+| Quick Charge | Snap; the weapon loads sooner |
+| Piercing | Spring (Snap's mirror); the shot leaves faster |
+| Multishot | Scatter |
+| Density | Snap |
+| Wind Burst | Spring |
+| Breach | Edge with Hedge |
 | Power, Impaling | Charge |
 | Infinity | Reservoir (Spill's mirror) |
 | Channeling | Conduct |
 | Silk Touch | Intact (Yield's mirror) |
+
+Curse of Binding and Curse of Vanishing stand for no effect. A converted crossbow has no part Scatter acts on, so Multishot is left off it; a Multishot book still gives the Scatter rite.
+
+Opposing Force enchantments, when that mod is installed:
+
+| Enchantment | Effect |
+|---|---|
+| Freeze, Frost Aspect | Cold |
+| Magic Protection | Quell |
+| Magic Attunement | Kindle |
+| Mana Thrifter | Reservoir |
 
 In Creative, the Knowledge tab holds an exact rite for every attunement.
