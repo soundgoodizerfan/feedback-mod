@@ -39,6 +39,12 @@ public final class AttunementKinds {
         void apply(LivingEntity attacker, MaterialPerks.Attunement attunement);
     }
 
+    /** {@code wearer} was struck by {@code attacker}, for a plate that also acts on or for whoever wears it. */
+    @FunctionalInterface
+    public interface Answer {
+        void apply(LivingEntity attacker, LivingEntity wearer, MaterialPerks.Attunement attunement);
+    }
+
     /** The heat the part burns the holder at, or null. */
     @FunctionalInterface
     public interface Flame {
@@ -46,7 +52,7 @@ public final class AttunementKinds {
     }
 
     private static final Map<String, Strike> STRIKE = new HashMap<>();
-    private static final Map<String, Struck> STRUCK = new HashMap<>();
+    private static final Map<String, Answer> STRUCK = new HashMap<>();
     private static final Map<String, Flame> FLAME = new HashMap<>();
 
     public static void onStrike(String kind, Strike handler) {
@@ -54,6 +60,10 @@ public final class AttunementKinds {
     }
 
     public static void onStruck(String kind, Struck handler) {
+        STRUCK.put(kind, (attacker, wearer, attunement) -> handler.apply(attacker, attunement));
+    }
+
+    public static void onAnswer(String kind, Answer handler) {
         STRUCK.put(kind, handler);
     }
 
@@ -67,10 +77,10 @@ public final class AttunementKinds {
             handler.apply(event, attunement);
     }
 
-    public static void struck(LivingEntity attacker, MaterialPerks.Attunement attunement) {
-        Struck handler = STRUCK.get(attunement.kind());
+    public static void struck(LivingEntity attacker, LivingEntity wearer, MaterialPerks.Attunement attunement) {
+        Answer handler = STRUCK.get(attunement.kind());
         if (handler != null)
-            handler.apply(attacker, attunement);
+            handler.apply(attacker, wearer, attunement);
     }
 
     /** The heat {@code attunement} burns its holder at, or null if its kind is not a flame. */

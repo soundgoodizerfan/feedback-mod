@@ -32,15 +32,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Anima and Eidolon sides of the jewel casts: Mend and Tithe (wear for experience), Bane and Kin (the undead and the many-legged), Bloom and
- * Reap (crops), Hunger and Famine (food), Bait and Spook (where creatures go), Liberate and Fracture (souls), and the soul and life guards.
+ * The Anima and Eidolon sides of the jewel casts: Mend and Tithe (wear for experience), Bane (the many-legged), Bloom, Blight (kin to
+ * the undead) and Reap (crops), Hunger and Famine (food), Bait and Spook (where creatures go), Liberate and Fracture (souls), and the soul and life guards.
  * Experience here is the caster's own, taken only when it is there to take.
  */
 final class JewelSoul {
@@ -61,9 +60,9 @@ final class JewelSoul {
         put("mend", Tier.HIGH, JewelSoul::mendAimed, JewelSoul::mendWorn);
         put("mend_mirror", Tier.MEDIUM, JewelSoul::titheAimed, JewelSoul::titheWorn);
         put("bane", Tier.MEDIUM, JewelSoul::baneAimed, JewelSoul::baneRing);
-        put("bane_mirror", Tier.MEDIUM, c -> forget(c, JewelSoul::kin, true), c -> forget(c, JewelSoul::kin, false));
+        put("bloom_mirror", Tier.MEDIUM, c -> forget(c, JewelSoul::kin, true), c -> forget(c, JewelSoul::kin, false));
         put("bloom", Tier.MEDIUM, JewelSoul::bloomAimed, c -> bloomAround(c, false));
-        put("bloom_mirror", Tier.LOW, JewelSoul::reapAimed, c -> bloomAround(c, true));
+        put("reap_mirror", Tier.LOW, JewelSoul::reapAimed, c -> bloomAround(c, true));
         put("hunger", Tier.MEDIUM, JewelSoul::biteAimed, JewelSoul::biteAll);
         put("hunger_mirror", Tier.MEDIUM, JewelSoul::famineAimed, JewelSoul::famineAll);
         put("bait", Tier.LOW, JewelSoul::lure, JewelSoul::callAnimals);
@@ -149,10 +148,10 @@ final class JewelSoul {
         return xp > 0;
     }
 
-    // ---- Bane, Kin -----------------------------------------------------------------------------------------------------------
+    // ---- Bane, Blight -----------------------------------------------------------------------------------------------------------
 
     private static boolean bane(LivingEntity e) {
-        return e.getType().is(EntityTypeTags.UNDEAD) || e.getType().is(EntityTypeTags.ARTHROPOD);
+        return e.getType().is(EntityTypeTags.ARTHROPOD);
     }
 
     private static boolean baneAimed(Ctx c) {
@@ -164,7 +163,7 @@ final class JewelSoul {
         return true;
     }
 
-    /** A ring that drives the undead and arthropods back and hurts them. */
+    /** A ring that drives arthropods back and hurts them. */
     private static boolean baneRing(Ctx c) {
         boolean any = false;
         for (LivingEntity e : JewelEffects.around(c))
@@ -180,7 +179,7 @@ final class JewelSoul {
     }
 
     private static boolean kin(LivingEntity e) {
-        return bane(e);
+        return e.getType().is(EntityTypeTags.UNDEAD);
     }
 
     /** Makes mobs forget the caster: one aimed, or all near that fit {@code who}; for a while none of them takes the caster as a target. */

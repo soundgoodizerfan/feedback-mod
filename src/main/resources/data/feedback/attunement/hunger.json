@@ -3,78 +3,33 @@
   "stages": 2,
   "target": 0.3,
   "band": 0.04,
+  "contacts": {
+    "struck": {
+      "kind": "feed"
+    },
+    "holder": {
+      "kind": "hunger_wielder"
+    },
+    "attacker": {
+      "kind": "feed_attacker"
+    },
+    "wearer": {
+      "kind": "hungry_wielder",
+      "flaw": 1
+    }
+  },
   "roles": {
-    "head": {
-      "kind": "feed"
-    },
-    "blade": {
-      "kind": "feed"
-    },
-    "tip": {
-      "kind": "feed"
-    },
-    "plate": {
-      "kind": "worn_reserve"
-    },
-    "lining": {
-      "kind": "worn_reserve"
-    },
-    "studs": {
-      "kind": "worn_reserve"
-    },
-    "barrel": {
-      "kind": "feed"
-    },
-    "second_barrel": {
-      "kind": "feed"
-    },
-    "shell": {
-      "kind": "worn_reserve"
-    },
-    "hard_liner": {
-      "kind": "worn_reserve"
-    },
-    "strap": {
-      "kind": "worn_reserve"
-    },
-    "pack_frame": {
-      "kind": "worn_reserve"
-    },
-    "hip_belt": {
-      "kind": "worn_reserve"
-    },
-    "buckle": {
-      "kind": "worn_reserve"
-    },
     "container": {
       "kind": "nourish"
     },
     "mattress": {
       "kind": "bed_feed"
     },
-    "module_casing": {
-      "kind": "worn_reserve"
-    },
-    "module_plating": {
-      "kind": "worn_reserve"
-    },
-    "wiring": {
-      "kind": "worn_reserve"
-    },
     "wheel": {
       "kind": "feed"
     },
     "bit": {
       "kind": "feed"
-    },
-    "body": {
-      "kind": "worn_reserve"
-    },
-    "coil_element": {
-      "kind": "worn_reserve"
-    },
-    "whip": {
-      "kind": "worn_reserve"
     },
     "noisemaker": {
       "kind": "feed"
@@ -82,83 +37,14 @@
     "second_noisemaker": {
       "kind": "feed"
     },
-    "resonator_electrode": {
-      "kind": "worn_reserve"
-    },
-    "face_piece": {
-      "kind": "worn_reserve"
-    },
-    "robot_radio": {
-      "kind": "worn_reserve"
-    },
     "roll": {
       "kind": "feed"
     },
     "bowl": {
       "kind": "feed"
     },
-    "module_optic": {
-      "kind": "worn_reserve"
-    },
-    "module_filter": {
-      "kind": "worn_reserve"
-    },
-    "module_thermal": {
-      "kind": "worn_reserve"
-    },
-    "module_actuator": {
-      "kind": "worn_reserve"
-    },
-    "module_thruster": {
-      "kind": "worn_reserve"
-    },
-    "module_coil": {
-      "kind": "worn_reserve"
-    },
-    "module_spring": {
-      "kind": "worn_reserve"
-    },
-    "module_tread": {
-      "kind": "worn_reserve"
-    },
-    "module_dispenser": {
-      "kind": "worn_reserve"
-    },
-    "module_heatpump": {
-      "kind": "worn_reserve"
-    },
-    "module_mask": {
-      "kind": "worn_reserve"
-    },
-    "module_winch": {
-      "kind": "worn_reserve"
-    },
-    "module_blade": {
-      "kind": "worn_reserve"
-    },
-    "module_mount": {
-      "kind": "worn_reserve"
-    },
-    "module_program": {
-      "kind": "worn_reserve"
-    },
-    "thermo_wire": {
-      "kind": "worn_reserve"
-    },
-    "thermo_leg": {
-      "kind": "worn_reserve"
-    },
     "die": {
       "kind": "feed"
-    },
-    "circlet_stone": {
-      "kind": "worn_reserve"
-    },
-    "mask_shell": {
-      "kind": "worn_reserve"
-    },
-    "pendant_stone": {
-      "kind": "worn_reserve"
     },
     "ring_stone": {
       "kind": "cast_hunger"
@@ -186,164 +72,88 @@
     },
     "bead_5": {
       "kind": "cast_hunger"
+    },
+    "wiring": {
+      "kind": "feed_attacker"
+    },
+    "coil_element": {
+      "kind": "feed_attacker"
+    },
+    "whip": {
+      "kind": "feed_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "feed_attacker"
+    },
+    "robot_radio": {
+      "kind": "feed_attacker"
+    },
+    "thermo_wire": {
+      "kind": "feed_attacker"
+    },
+    "thermo_leg": {
+      "kind": "feed_attacker"
+    },
+    "body": {
+      "kind": "feed_attacker"
+    },
+    "face_piece": {
+      "kind": "feed_attacker"
+    },
+    "circlet_stone": {
+      "kind": "hungry_wielder",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "hungry_wielder",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "hungry_wielder",
+      "flaw": 1
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "famish"
+    },
+    "holder": {
+      "kind": "famish_wielder"
+    },
+    "attacker": {
+      "kind": "famish_attacker"
+    },
+    "wearer": {
+      "kind": "famish_wielder"
     }
   },
   "mirror": {
-    "head": {
-      "kind": "drain"
-    },
-    "blade": {
-      "kind": "drain"
-    },
-    "tip": {
-      "kind": "drain"
-    },
-    "plate": {
-      "kind": "worn_famine"
-    },
-    "lining": {
-      "kind": "worn_famine"
-    },
-    "studs": {
-      "kind": "worn_famine"
-    },
-    "barrel": {
-      "kind": "drain"
-    },
-    "second_barrel": {
-      "kind": "drain"
-    },
-    "shell": {
-      "kind": "worn_famine"
-    },
-    "hard_liner": {
-      "kind": "worn_famine"
-    },
-    "strap": {
-      "kind": "worn_famine"
-    },
-    "pack_frame": {
-      "kind": "worn_famine"
-    },
-    "hip_belt": {
-      "kind": "worn_famine"
-    },
-    "buckle": {
-      "kind": "worn_famine"
-    },
     "container": {
       "kind": "thin"
     },
     "mattress": {
       "kind": "bed_drain"
     },
-    "module_casing": {
-      "kind": "worn_famine"
-    },
-    "module_plating": {
-      "kind": "worn_famine"
-    },
-    "wiring": {
-      "kind": "worn_famine"
-    },
     "wheel": {
-      "kind": "drain"
+      "kind": "famish"
     },
     "bit": {
-      "kind": "drain"
-    },
-    "body": {
-      "kind": "worn_famine"
-    },
-    "coil_element": {
-      "kind": "worn_famine"
-    },
-    "whip": {
-      "kind": "worn_famine"
+      "kind": "famish"
     },
     "noisemaker": {
-      "kind": "drain"
+      "kind": "famish"
     },
     "second_noisemaker": {
-      "kind": "drain"
-    },
-    "resonator_electrode": {
-      "kind": "worn_famine"
-    },
-    "face_piece": {
-      "kind": "worn_famine"
-    },
-    "robot_radio": {
-      "kind": "worn_famine"
+      "kind": "famish"
     },
     "roll": {
-      "kind": "drain"
+      "kind": "famish"
     },
     "bowl": {
-      "kind": "drain"
-    },
-    "module_optic": {
-      "kind": "worn_famine"
-    },
-    "module_filter": {
-      "kind": "worn_famine"
-    },
-    "module_thermal": {
-      "kind": "worn_famine"
-    },
-    "module_actuator": {
-      "kind": "worn_famine"
-    },
-    "module_thruster": {
-      "kind": "worn_famine"
-    },
-    "module_coil": {
-      "kind": "worn_famine"
-    },
-    "module_spring": {
-      "kind": "worn_famine"
-    },
-    "module_tread": {
-      "kind": "worn_famine"
-    },
-    "module_dispenser": {
-      "kind": "worn_famine"
-    },
-    "module_heatpump": {
-      "kind": "worn_famine"
-    },
-    "module_mask": {
-      "kind": "worn_famine"
-    },
-    "module_winch": {
-      "kind": "worn_famine"
-    },
-    "module_blade": {
-      "kind": "worn_famine"
-    },
-    "module_mount": {
-      "kind": "worn_famine"
-    },
-    "module_program": {
-      "kind": "worn_famine"
-    },
-    "thermo_wire": {
-      "kind": "worn_famine"
-    },
-    "thermo_leg": {
-      "kind": "worn_famine"
+      "kind": "famish"
     },
     "die": {
-      "kind": "drain"
-    },
-    "circlet_stone": {
-      "kind": "worn_famine"
-    },
-    "mask_shell": {
-      "kind": "worn_famine"
-    },
-    "pendant_stone": {
-      "kind": "worn_famine"
+      "kind": "famish"
     },
     "ring_stone": {
       "kind": "cast_hunger_mirror"
@@ -371,6 +181,42 @@
     },
     "bead_5": {
       "kind": "cast_hunger_mirror"
+    },
+    "wiring": {
+      "kind": "famish_attacker"
+    },
+    "coil_element": {
+      "kind": "famish_attacker"
+    },
+    "whip": {
+      "kind": "famish_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "famish_attacker"
+    },
+    "robot_radio": {
+      "kind": "famish_attacker"
+    },
+    "thermo_wire": {
+      "kind": "famish_attacker"
+    },
+    "thermo_leg": {
+      "kind": "famish_attacker"
+    },
+    "body": {
+      "kind": "famish_attacker"
+    },
+    "face_piece": {
+      "kind": "famish_attacker"
+    },
+    "circlet_stone": {
+      "kind": "famish_wielder"
+    },
+    "mask_shell": {
+      "kind": "famish_wielder"
+    },
+    "pendant_stone": {
+      "kind": "famish_wielder"
     }
   },
   "offering": "specific_heat",

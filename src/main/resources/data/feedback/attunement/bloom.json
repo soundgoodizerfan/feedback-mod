@@ -4,17 +4,22 @@
   "draw_level": 10,
   "target": 0.4,
   "band": 0.1,
-  "roles": {
-    "head": {
+  "contacts": {
+    "struck": {
       "kind": "grow",
       "flaw": 1
     },
-    "plate": {
-      "kind": "worn_grow"
+    "holder": {
+      "kind": "quicken_wielder"
     },
-    "lining": {
-      "kind": "worn_grow"
+    "attacker": {
+      "kind": "quicken_attacker"
     },
+    "wearer": {
+      "kind": "quicken_wielder"
+    }
+  },
+  "roles": {
     "barrel": {
       "kind": "field_round",
       "flaw": 1
@@ -28,12 +33,6 @@
     },
     "wheel_rim": {
       "kind": "grow"
-    },
-    "shell": {
-      "kind": "worn_grow"
-    },
-    "hard_liner": {
-      "kind": "worn_grow"
     },
     "mattress": {
       "kind": "grow"
@@ -44,80 +43,17 @@
     "container": {
       "kind": "meal_grow"
     },
-    "module_casing": {
-      "kind": "worn_grow"
-    },
-    "module_plating": {
-      "kind": "worn_grow"
-    },
     "wheel": {
       "kind": "grow",
       "flaw": 1
-    },
-    "body": {
-      "kind": "worn_grow"
-    },
-    "face_piece": {
-      "kind": "worn_grow"
     },
     "roll": {
       "kind": "grow",
       "flaw": 1
     },
-    "module_optic": {
-      "kind": "worn_grow"
-    },
-    "module_filter": {
-      "kind": "worn_grow"
-    },
-    "module_thermal": {
-      "kind": "worn_grow"
-    },
-    "module_actuator": {
-      "kind": "worn_grow"
-    },
-    "module_thruster": {
-      "kind": "worn_grow"
-    },
-    "module_coil": {
-      "kind": "worn_grow"
-    },
-    "module_spring": {
-      "kind": "worn_grow"
-    },
-    "module_tread": {
-      "kind": "worn_grow"
-    },
-    "module_dispenser": {
-      "kind": "worn_grow"
-    },
-    "module_heatpump": {
-      "kind": "worn_grow"
-    },
-    "module_mask": {
-      "kind": "worn_grow"
-    },
-    "module_winch": {
-      "kind": "worn_grow"
-    },
-    "module_mount": {
-      "kind": "worn_grow"
-    },
-    "module_program": {
-      "kind": "worn_grow"
-    },
     "die": {
       "kind": "grow",
       "flaw": 1
-    },
-    "circlet_stone": {
-      "kind": "worn_grow"
-    },
-    "mask_shell": {
-      "kind": "worn_grow"
-    },
-    "pendant_stone": {
-      "kind": "worn_grow"
     },
     "ring_stone": {
       "kind": "cast_bloom"
@@ -145,122 +81,124 @@
     },
     "bead_5": {
       "kind": "cast_bloom"
+    },
+    "wiring": {
+      "kind": "quicken_attacker"
+    },
+    "coil_element": {
+      "kind": "quicken_attacker"
+    },
+    "whip": {
+      "kind": "quicken_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "quicken_attacker"
+    },
+    "robot_radio": {
+      "kind": "quicken_attacker"
+    },
+    "thermo_wire": {
+      "kind": "quicken_attacker"
+    },
+    "thermo_leg": {
+      "kind": "quicken_attacker"
+    },
+    "body": {
+      "kind": "quicken_attacker"
+    },
+    "face_piece": {
+      "kind": "quicken_attacker"
+    },
+    "circlet_stone": {
+      "kind": "quicken_wielder"
+    },
+    "mask_shell": {
+      "kind": "quicken_wielder"
+    },
+    "pendant_stone": {
+      "kind": "quicken_wielder"
+    },
+    "cutter_head": {
+      "kind": "grow"
+    },
+    "flywheel_disc": {
+      "kind": "grow"
+    },
+    "pistons": {
+      "kind": "grow"
+    },
+    "centrifuge_rotor": {
+      "kind": "grow"
+    },
+    "bit": {
+      "kind": "grow",
+      "flaw": 1
+    },
+    "noisemaker": {
+      "kind": "grow",
+      "flaw": 1
+    },
+    "second_noisemaker": {
+      "kind": "grow",
+      "flaw": 1
+    },
+    "bowl": {
+      "kind": "grow",
+      "flaw": 1
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "blight",
+      "flaw": 1
+    },
+    "holder": {
+      "kind": "blight_wielder",
+      "flaw": 1
+    },
+    "attacker": {
+      "kind": "blight_attacker"
+    },
+    "wearer": {
+      "kind": "blight_wielder",
+      "flaw": 1
     }
   },
   "mirror": {
-    "head": {
-      "kind": "reap",
-      "flaw": 1
-    },
-    "plate": {
-      "kind": "worn_reap"
-    },
-    "lining": {
-      "kind": "worn_reap"
-    },
     "barrel": {
-      "kind": "reap_round",
+      "kind": "blight_round",
       "flaw": 1
     },
     "second_barrel": {
-      "kind": "reap_round",
+      "kind": "blight_round",
       "flaw": 1
     },
     "pump_impeller": {
-      "kind": "reap"
+      "kind": "blight"
     },
     "wheel_rim": {
-      "kind": "reap"
-    },
-    "shell": {
-      "kind": "worn_reap"
-    },
-    "hard_liner": {
-      "kind": "worn_reap"
+      "kind": "blight"
     },
     "mattress": {
-      "kind": "reap"
+      "kind": "blight"
     },
     "bed_frame": {
-      "kind": "reap"
+      "kind": "blight"
     },
     "container": {
-      "kind": "meal_reap"
-    },
-    "module_casing": {
-      "kind": "worn_reap"
-    },
-    "module_plating": {
-      "kind": "worn_reap"
+      "kind": "meal_blight"
     },
     "wheel": {
-      "kind": "reap",
+      "kind": "blight",
       "flaw": 1
-    },
-    "body": {
-      "kind": "worn_reap"
-    },
-    "face_piece": {
-      "kind": "worn_reap"
     },
     "roll": {
-      "kind": "reap",
+      "kind": "blight",
       "flaw": 1
-    },
-    "module_optic": {
-      "kind": "worn_reap"
-    },
-    "module_filter": {
-      "kind": "worn_reap"
-    },
-    "module_thermal": {
-      "kind": "worn_reap"
-    },
-    "module_actuator": {
-      "kind": "worn_reap"
-    },
-    "module_thruster": {
-      "kind": "worn_reap"
-    },
-    "module_coil": {
-      "kind": "worn_reap"
-    },
-    "module_spring": {
-      "kind": "worn_reap"
-    },
-    "module_tread": {
-      "kind": "worn_reap"
-    },
-    "module_dispenser": {
-      "kind": "worn_reap"
-    },
-    "module_heatpump": {
-      "kind": "worn_reap"
-    },
-    "module_mask": {
-      "kind": "worn_reap"
-    },
-    "module_winch": {
-      "kind": "worn_reap"
-    },
-    "module_mount": {
-      "kind": "worn_reap"
-    },
-    "module_program": {
-      "kind": "worn_reap"
     },
     "die": {
-      "kind": "reap",
+      "kind": "blight",
       "flaw": 1
-    },
-    "circlet_stone": {
-      "kind": "worn_reap"
-    },
-    "mask_shell": {
-      "kind": "worn_reap"
-    },
-    "pendant_stone": {
-      "kind": "worn_reap"
     },
     "ring_stone": {
       "kind": "cast_bloom_mirror"
@@ -288,11 +226,80 @@
     },
     "bead_5": {
       "kind": "cast_bloom_mirror"
+    },
+    "wiring": {
+      "kind": "blight_attacker"
+    },
+    "coil_element": {
+      "kind": "blight_attacker"
+    },
+    "whip": {
+      "kind": "blight_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "blight_attacker"
+    },
+    "robot_radio": {
+      "kind": "blight_attacker"
+    },
+    "thermo_wire": {
+      "kind": "blight_attacker"
+    },
+    "thermo_leg": {
+      "kind": "blight_attacker"
+    },
+    "body": {
+      "kind": "blight_attacker"
+    },
+    "face_piece": {
+      "kind": "blight_attacker"
+    },
+    "circlet_stone": {
+      "kind": "blight_wielder",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "blight_wielder",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "blight_wielder",
+      "flaw": 1
+    },
+    "cutter_head": {
+      "kind": "blight"
+    },
+    "flywheel_disc": {
+      "kind": "blight"
+    },
+    "pistons": {
+      "kind": "blight"
+    },
+    "centrifuge_rotor": {
+      "kind": "blight"
+    },
+    "bit": {
+      "kind": "blight",
+      "flaw": 1
+    },
+    "noisemaker": {
+      "kind": "blight",
+      "flaw": 1
+    },
+    "second_noisemaker": {
+      "kind": "blight",
+      "flaw": 1
+    },
+    "bowl": {
+      "kind": "blight",
+      "flaw": 1
     }
   },
+  "offering": "specific_heat",
   "books": [
     "apothic_enchanting:growth_serum",
-    "apothic_enchanting:natures_blessing"
-  ],
-  "offering": "specific_heat"
+    "apothic_enchanting:natures_blessing",
+    "minecraft:smite",
+    "malum:haunted"
+  ]
 }

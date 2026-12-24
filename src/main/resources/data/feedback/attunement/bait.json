@@ -4,22 +4,21 @@
   "draw_level": 10,
   "target": 0.3,
   "band": 0.08,
+  "contacts": {
+    "struck": {
+      "kind": "entice"
+    },
+    "holder": {
+      "kind": "lure"
+    },
+    "attacker": {
+      "kind": "entice_attacker"
+    },
+    "wearer": {
+      "kind": "worn_lure"
+    }
+  },
   "roles": {
-    "handle": {
-      "kind": "lure"
-    },
-    "grip": {
-      "kind": "lure"
-    },
-    "plate": {
-      "kind": "worn_lure"
-    },
-    "lining": {
-      "kind": "worn_lure"
-    },
-    "studs": {
-      "kind": "worn_lure"
-    },
     "frame": {
       "kind": "lure"
     },
@@ -38,24 +37,6 @@
     "rim_ring": {
       "kind": "lure"
     },
-    "shell": {
-      "kind": "worn_lure"
-    },
-    "hard_liner": {
-      "kind": "worn_lure"
-    },
-    "strap": {
-      "kind": "worn_lure"
-    },
-    "pack_frame": {
-      "kind": "worn_lure"
-    },
-    "hip_belt": {
-      "kind": "worn_lure"
-    },
-    "buckle": {
-      "kind": "worn_lure"
-    },
     "container": {
       "kind": "lure"
     },
@@ -71,29 +52,11 @@
     "bed_frame": {
       "kind": "lure"
     },
-    "module_casing": {
-      "kind": "worn_lure"
-    },
-    "module_plating": {
-      "kind": "worn_lure"
-    },
-    "wiring": {
-      "kind": "worn_lure"
-    },
     "burner_nozzle": {
       "kind": "lure"
     },
     "drive": {
       "kind": "lure"
-    },
-    "body": {
-      "kind": "worn_lure"
-    },
-    "coil_element": {
-      "kind": "worn_lure"
-    },
-    "whip": {
-      "kind": "worn_lure"
     },
     "jet_nozzle": {
       "kind": "lure"
@@ -104,80 +67,14 @@
     "piston_rod": {
       "kind": "lure"
     },
-    "resonator_electrode": {
-      "kind": "worn_lure"
-    },
-    "face_piece": {
-      "kind": "worn_lure"
-    },
     "robot_chassis": {
       "kind": "lure"
     },
     "robot_head": {
       "kind": "lure"
     },
-    "robot_radio": {
-      "kind": "worn_lure"
-    },
-    "module_optic": {
-      "kind": "worn_lure"
-    },
-    "module_filter": {
-      "kind": "worn_lure"
-    },
-    "module_thermal": {
-      "kind": "worn_lure"
-    },
-    "module_actuator": {
-      "kind": "worn_lure"
-    },
-    "module_thruster": {
-      "kind": "worn_lure"
-    },
-    "module_coil": {
-      "kind": "worn_lure"
-    },
-    "module_spring": {
-      "kind": "worn_lure"
-    },
-    "module_tread": {
-      "kind": "worn_lure"
-    },
-    "module_dispenser": {
-      "kind": "worn_lure"
-    },
-    "module_heatpump": {
-      "kind": "worn_lure"
-    },
-    "module_mask": {
-      "kind": "worn_lure"
-    },
-    "module_winch": {
-      "kind": "worn_lure"
-    },
-    "module_mount": {
-      "kind": "worn_lure"
-    },
-    "module_program": {
-      "kind": "worn_lure"
-    },
-    "thermo_wire": {
-      "kind": "worn_lure"
-    },
-    "thermo_leg": {
-      "kind": "worn_lure"
-    },
     "tray_deck": {
       "kind": "lure"
-    },
-    "circlet_stone": {
-      "kind": "worn_lure"
-    },
-    "mask_shell": {
-      "kind": "worn_lure"
-    },
-    "pendant_stone": {
-      "kind": "worn_lure"
     },
     "ring_stone": {
       "kind": "cast_bait"
@@ -205,24 +102,59 @@
     },
     "bead_5": {
       "kind": "cast_bait"
+    },
+    "wiring": {
+      "kind": "entice_attacker"
+    },
+    "coil_element": {
+      "kind": "entice_attacker"
+    },
+    "whip": {
+      "kind": "entice_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "entice_attacker"
+    },
+    "robot_radio": {
+      "kind": "entice_attacker"
+    },
+    "thermo_wire": {
+      "kind": "entice_attacker"
+    },
+    "thermo_leg": {
+      "kind": "entice_attacker"
+    },
+    "body": {
+      "kind": "entice_attacker"
+    },
+    "face_piece": {
+      "kind": "entice_attacker"
+    },
+    "circlet_stone": {
+      "kind": "worn_lure"
+    },
+    "mask_shell": {
+      "kind": "worn_lure"
+    },
+    "pendant_stone": {
+      "kind": "worn_lure"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "repel"
+    },
+    "holder": {
+      "kind": "scare"
+    },
+    "attacker": {
+      "kind": "repel_attacker"
+    },
+    "wearer": {
+      "kind": "worn_scare"
     }
   },
   "mirror": {
-    "handle": {
-      "kind": "scare"
-    },
-    "grip": {
-      "kind": "scare"
-    },
-    "plate": {
-      "kind": "worn_scare"
-    },
-    "lining": {
-      "kind": "worn_scare"
-    },
-    "studs": {
-      "kind": "worn_scare"
-    },
     "frame": {
       "kind": "scare"
     },
@@ -241,24 +173,6 @@
     "rim_ring": {
       "kind": "scare"
     },
-    "shell": {
-      "kind": "worn_scare"
-    },
-    "hard_liner": {
-      "kind": "worn_scare"
-    },
-    "strap": {
-      "kind": "worn_scare"
-    },
-    "pack_frame": {
-      "kind": "worn_scare"
-    },
-    "hip_belt": {
-      "kind": "worn_scare"
-    },
-    "buckle": {
-      "kind": "worn_scare"
-    },
     "container": {
       "kind": "scare"
     },
@@ -274,29 +188,11 @@
     "bed_frame": {
       "kind": "scare"
     },
-    "module_casing": {
-      "kind": "worn_scare"
-    },
-    "module_plating": {
-      "kind": "worn_scare"
-    },
-    "wiring": {
-      "kind": "worn_scare"
-    },
     "burner_nozzle": {
       "kind": "scare"
     },
     "drive": {
       "kind": "scare"
-    },
-    "body": {
-      "kind": "worn_scare"
-    },
-    "coil_element": {
-      "kind": "worn_scare"
-    },
-    "whip": {
-      "kind": "worn_scare"
     },
     "jet_nozzle": {
       "kind": "scare"
@@ -307,80 +203,14 @@
     "piston_rod": {
       "kind": "scare"
     },
-    "resonator_electrode": {
-      "kind": "worn_scare"
-    },
-    "face_piece": {
-      "kind": "worn_scare"
-    },
     "robot_chassis": {
       "kind": "scare"
     },
     "robot_head": {
       "kind": "scare"
     },
-    "robot_radio": {
-      "kind": "worn_scare"
-    },
-    "module_optic": {
-      "kind": "worn_scare"
-    },
-    "module_filter": {
-      "kind": "worn_scare"
-    },
-    "module_thermal": {
-      "kind": "worn_scare"
-    },
-    "module_actuator": {
-      "kind": "worn_scare"
-    },
-    "module_thruster": {
-      "kind": "worn_scare"
-    },
-    "module_coil": {
-      "kind": "worn_scare"
-    },
-    "module_spring": {
-      "kind": "worn_scare"
-    },
-    "module_tread": {
-      "kind": "worn_scare"
-    },
-    "module_dispenser": {
-      "kind": "worn_scare"
-    },
-    "module_heatpump": {
-      "kind": "worn_scare"
-    },
-    "module_mask": {
-      "kind": "worn_scare"
-    },
-    "module_winch": {
-      "kind": "worn_scare"
-    },
-    "module_mount": {
-      "kind": "worn_scare"
-    },
-    "module_program": {
-      "kind": "worn_scare"
-    },
-    "thermo_wire": {
-      "kind": "worn_scare"
-    },
-    "thermo_leg": {
-      "kind": "worn_scare"
-    },
     "tray_deck": {
       "kind": "scare"
-    },
-    "circlet_stone": {
-      "kind": "worn_scare"
-    },
-    "mask_shell": {
-      "kind": "worn_scare"
-    },
-    "pendant_stone": {
-      "kind": "worn_scare"
     },
     "ring_stone": {
       "kind": "cast_bait_mirror"
@@ -408,12 +238,48 @@
     },
     "bead_5": {
       "kind": "cast_bait_mirror"
+    },
+    "wiring": {
+      "kind": "repel_attacker"
+    },
+    "coil_element": {
+      "kind": "repel_attacker"
+    },
+    "whip": {
+      "kind": "repel_attacker"
+    },
+    "resonator_electrode": {
+      "kind": "repel_attacker"
+    },
+    "robot_radio": {
+      "kind": "repel_attacker"
+    },
+    "thermo_wire": {
+      "kind": "repel_attacker"
+    },
+    "thermo_leg": {
+      "kind": "repel_attacker"
+    },
+    "body": {
+      "kind": "repel_attacker"
+    },
+    "face_piece": {
+      "kind": "repel_attacker"
+    },
+    "circlet_stone": {
+      "kind": "worn_scare"
+    },
+    "mask_shell": {
+      "kind": "worn_scare"
+    },
+    "pendant_stone": {
+      "kind": "worn_scare"
     }
   },
+  "offering": "density",
   "books": [
     "minecraft:lure",
     "minecraft:luck_of_the_sea",
     "apothic_enchanting:tempting"
-  ],
-  "offering": "density"
+  ]
 }

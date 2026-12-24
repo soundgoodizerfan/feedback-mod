@@ -304,7 +304,7 @@ public final class MaterialPerks {
             return;
         for (ItemStack worn : GearKinds.worn(event.getEntity())) {
             for (Attunement attunement : attunements(worn, event.getEntity()))
-                AttunementKinds.struck(attacker, attunement);
+                AttunementKinds.struck(attacker, event.getEntity(), attunement);
             // A worn plate answers a blow with the perks that only need a target: it burns, chills, clings, poisons whoever struck.
             Map<Perk, Integer> answer = new EnumMap<>(Perk.class);
             of(worn).forEach((perk, level) -> {

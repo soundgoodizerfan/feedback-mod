@@ -10,6 +10,7 @@
     "CampfireTakeoverMixin",
     "CallForHelpMixin",
     "PiglinCallMixin",
+    "FoodDataMixin",
     "artifacts.PickaxeHeaterMixin",
     "ars.EnchantApparatusMixin",
     "ars.ApparatusResultMixin",

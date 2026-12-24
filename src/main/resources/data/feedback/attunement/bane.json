@@ -17,18 +17,6 @@
       "kind": "bane",
       "flaw": 0
     },
-    "plate": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "lining": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "studs": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
     "barrel": {
       "kind": "bane"
     },
@@ -46,30 +34,6 @@
     },
     "wheel_rim": {
       "kind": "bane"
-    },
-    "shell": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "hard_liner": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "strap": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "pack_frame": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "hip_belt": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "buckle": {
-      "kind": "bane_ward",
-      "flaw": 0
     },
     "container": {
       "kind": "pest_ward"
@@ -80,18 +44,6 @@
     "bed_frame": {
       "kind": "bane"
     },
-    "module_casing": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_plating": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "wiring": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
     "wheel": {
       "kind": "bane",
       "flaw": 0
@@ -103,36 +55,12 @@
     "centrifuge_rotor": {
       "kind": "bane"
     },
-    "body": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "coil_element": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "whip": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
     "noisemaker": {
       "kind": "bane",
       "flaw": 0
     },
     "second_noisemaker": {
       "kind": "bane",
-      "flaw": 0
-    },
-    "resonator_electrode": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "face_piece": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "robot_radio": {
-      "kind": "bane_ward",
       "flaw": 0
     },
     "roll": {
@@ -143,84 +71,8 @@
       "kind": "bane",
       "flaw": 0
     },
-    "module_optic": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_filter": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_thermal": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_actuator": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_thruster": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_coil": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_spring": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_tread": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_dispenser": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_heatpump": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_mask": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_winch": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_mount": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "module_program": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "thermo_wire": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "thermo_leg": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
     "die": {
       "kind": "bane",
-      "flaw": 0
-    },
-    "circlet_stone": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "mask_shell": {
-      "kind": "bane_ward",
-      "flaw": 0
-    },
-    "pendant_stone": {
-      "kind": "bane_ward",
       "flaw": 0
     },
     "ring_stone": {
@@ -251,257 +103,9 @@
       "kind": "cast_bane"
     }
   },
-  "mirror": {
-    "head": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "blade": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "tip": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "plate": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "lining": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "studs": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "barrel": {
-      "kind": "kin_calm"
-    },
-    "second_barrel": {
-      "kind": "kin_calm"
-    },
-    "cutter_head": {
-      "kind": "kin_calm"
-    },
-    "flywheel_disc": {
-      "kind": "kin_calm"
-    },
-    "pistons": {
-      "kind": "kin_calm"
-    },
-    "wheel_rim": {
-      "kind": "kin_calm"
-    },
-    "shell": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "hard_liner": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "strap": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "pack_frame": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "hip_belt": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "buckle": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "container": {
-      "kind": "pest_lure"
-    },
-    "mattress": {
-      "kind": "kin_calm"
-    },
-    "bed_frame": {
-      "kind": "kin_calm"
-    },
-    "module_casing": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_plating": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "wiring": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "wheel": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "bit": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "centrifuge_rotor": {
-      "kind": "kin_calm"
-    },
-    "body": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "coil_element": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "whip": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "noisemaker": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "second_noisemaker": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "resonator_electrode": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "face_piece": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "robot_radio": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "roll": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "bowl": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "module_optic": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_filter": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_thermal": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_actuator": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_thruster": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_coil": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_spring": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_tread": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_dispenser": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_heatpump": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_mask": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_winch": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_mount": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "module_program": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "thermo_wire": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "thermo_leg": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "die": {
-      "kind": "kin_calm",
-      "flaw": 0
-    },
-    "circlet_stone": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "mask_shell": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "pendant_stone": {
-      "kind": "kin_hide",
-      "flaw": 0
-    },
-    "ring_stone": {
-      "kind": "cast_bane_mirror"
-    },
-    "bangle_inlay": {
-      "kind": "cast_bane_mirror"
-    },
-    "spectacle_stone": {
-      "kind": "cast_bane_mirror"
-    },
-    "charm_body": {
-      "kind": "cast_bane_mirror"
-    },
-    "bead_1": {
-      "kind": "cast_bane_mirror"
-    },
-    "bead_2": {
-      "kind": "cast_bane_mirror"
-    },
-    "bead_3": {
-      "kind": "cast_bane_mirror"
-    },
-    "bead_4": {
-      "kind": "cast_bane_mirror"
-    },
-    "bead_5": {
-      "kind": "cast_bane_mirror"
-    }
-  },
+  "mirror": {},
   "books": [
-    "minecraft:smite",
-    "minecraft:bane_of_arthropods",
-    "malum:haunted"
+    "minecraft:bane_of_arthropods"
   ],
   "offering": "hardness"
 }

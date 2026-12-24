@@ -1,0 +1,88 @@
+{
+  "title": "Taking what is ripe",
+  "concepts": {
+    "grain": {
+      "label": "Grain",
+      "traits": [
+        "ripe",
+        "stalk"
+      ]
+    },
+    "straw": {
+      "label": "Straw",
+      "traits": [
+        "stalk",
+        "dry"
+      ]
+    },
+    "sickle": {
+      "label": "Sickle",
+      "traits": [
+        "dry",
+        "cut"
+      ]
+    },
+    "sheaf": {
+      "label": "Sheaf",
+      "traits": [
+        "cut",
+        "gather"
+      ]
+    },
+    "barn": {
+      "label": "Barn",
+      "traits": [
+        "gather",
+        "store"
+      ]
+    },
+    "seedcorn": {
+      "label": "Seed corn",
+      "traits": [
+        "store",
+        "sow"
+      ]
+    },
+    "furrow": {
+      "label": "Furrow",
+      "traits": [
+        "sow",
+        "field"
+      ]
+    },
+    "autumn": {
+      "label": "Autumn",
+      "traits": [
+        "ripe",
+        "dry"
+      ]
+    },
+    "scarecrow": {
+      "label": "Scarecrow",
+      "traits": [
+        "stalk",
+        "field"
+      ]
+    },
+    "mill": {
+      "label": "Mill",
+      "traits": [
+        "gather",
+        "cut"
+      ]
+    }
+  },
+  "start": "grain",
+  "goal": "furrow",
+  "replay": [
+    "Cut the ripe grain, bind it, and keep back enough seed for the next furrow.",
+    "The part harvests what is ripe and plants it again."
+  ],
+  "question": "What does a reap rite do with a ripe crop?",
+  "options": [
+    "Harvests it and plants it again",
+    "Makes it grow faster",
+    "Withers it"
+  ],
+  "answer": 0
+}

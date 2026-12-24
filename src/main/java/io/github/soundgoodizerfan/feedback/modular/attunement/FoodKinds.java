@@ -66,7 +66,7 @@ public final class FoodKinds {
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(dish))
             switch (a.kind()) {
                 case "seal", "pest_ward", "cure", "glow", "insulate", "meal_hold" -> slow += a.level();
-                case "pest_lure", "burn_wielder", "meal_slip", "stir" -> quick += a.level();
+                case "meal_blight", "burn_wielder", "meal_slip", "stir" -> quick += a.level();
                 default -> {
                 }
             }
@@ -186,7 +186,7 @@ public final class FoodKinds {
     }
 
     private static final java.util.Map<String, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> EFFECTS = java.util.Map.of(
-            "meal_grow", MobEffects.REGENERATION, "meal_reap", MobEffects.HUNGER, "meal_edge", MobEffects.DAMAGE_BOOST,
+            "meal_grow", MobEffects.REGENERATION, "meal_blight", MobEffects.HUNGER, "meal_edge", MobEffects.DAMAGE_BOOST,
             "meal_pad", MobEffects.ABSORPTION, "meal_grudge", MobEffects.DIG_SPEED, "meal_swift", MobEffects.MOVEMENT_SPEED,
             "meal_brace", MobEffects.DAMAGE_RESISTANCE, "meal_spring", MobEffects.JUMP);
 }

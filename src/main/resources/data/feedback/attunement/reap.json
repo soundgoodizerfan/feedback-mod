@@ -1,0 +1,77 @@
+{
+  "element": "anima",
+  "stages": 2,
+  "draw_level": 10,
+  "target": 0.4,
+  "band": 0.1,
+  "offering": "specific_heat",
+  "roles": {},
+  "mirror": {
+    "head": {
+      "kind": "reap",
+      "flaw": 1
+    },
+    "barrel": {
+      "kind": "reap_round",
+      "flaw": 1
+    },
+    "second_barrel": {
+      "kind": "reap_round",
+      "flaw": 1
+    },
+    "pump_impeller": {
+      "kind": "reap"
+    },
+    "wheel_rim": {
+      "kind": "reap"
+    },
+    "mattress": {
+      "kind": "reap"
+    },
+    "bed_frame": {
+      "kind": "reap"
+    },
+    "wheel": {
+      "kind": "reap",
+      "flaw": 1
+    },
+    "roll": {
+      "kind": "reap",
+      "flaw": 1
+    },
+    "die": {
+      "kind": "reap",
+      "flaw": 1
+    },
+    "plate": {
+      "kind": "worn_reap"
+    },
+    "ring_stone": {
+      "kind": "cast_reap_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_reap_mirror"
+    },
+    "spectacle_stone": {
+      "kind": "cast_reap_mirror"
+    },
+    "charm_body": {
+      "kind": "cast_reap_mirror"
+    },
+    "bead_1": {
+      "kind": "cast_reap_mirror"
+    },
+    "bead_2": {
+      "kind": "cast_reap_mirror"
+    },
+    "bead_3": {
+      "kind": "cast_reap_mirror"
+    },
+    "bead_4": {
+      "kind": "cast_reap_mirror"
+    },
+    "bead_5": {
+      "kind": "cast_reap_mirror"
+    }
+  }
+}

@@ -20,7 +20,6 @@ import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
 import io.github.soundgoodizerfan.feedback.machine.creeper.CreeperEvents;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AdaptKinds;
-import io.github.soundgoodizerfan.feedback.modular.attunement.BaneKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.BlendKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ChargeKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ConductKinds;
@@ -117,8 +116,6 @@ public final class DamageResolver {
             Tethers::onIncomingDamage, WitherCore::onDamage, GritTeeth::onIncoming,
             CreeperEvents::onCarrierHurt,
             AdaptKinds::onHit,
-            BaneKinds::onKinHit,
-            BaneKinds::onWard,
             BlendKinds::onRub,
             ConductKinds::onDamage,
             EchoKinds::onHit,

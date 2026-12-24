@@ -335,9 +335,10 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Arcane Ward | **Arcane Guard**: Give the creature you aim at a guard against raw and arcane magic | **Arcane Guard All**: A guard against raw and arcane magic on you and everything near that is not set against you |
 | Baffle | **Earth**: Earth the creature you aim at: its charge is lost and it takes no lightning for a while | **Insulate**: You take no lightning for a while |
 | Bait | **Lure**: Lure the creature you aim at to where you aim | **Call Animals**: Animals near come to you |
-| Bane | **Bane Bolt**: A bolt that cuts the undead and the many-legged | **Bane Ring**: A ring that drives the undead and the many-legged back and hurts them |
+| Bane of Arthropods | **Bane Bolt**: A bolt that cuts the many-legged | **Bane Ring**: A ring that drives the many-legged back and hurts them |
 | Bead | **Bead**: Dry the creature you aim at: fire out, frost off | **Push Back Water**: Water is pushed back from around you for a while; from level 2 lava too |
 | Blend | **Throw Effect**: Throw one of your potion effects onto the creature you aim at | **Share Effects**: Share your potion effects with everything near |
+| Blight | **Blight**: One undead creature forgets you for a while | **Blight All**: The undead near forget you for a while |
 | Bloom | **Bloom**: Grow the crop or sapling you aim at, or bring a young animal on | **Bloom All**: Grow the crops around you |
 | Blunt | **Blunt Pad**: A blunt pad at the creature you aim at: it staggers, little damage | **Ring of Stagger**: Everything near staggers |
 | Charge | **Spark**: A spark at the creature you aim at that jumps on to nearby creatures in metal | **Discharge**: Spend the charge you carry on everything near |
@@ -368,7 +369,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Hush | **Hush**: Silence the creature you aim at: no sound, no vibration | **Quiet**: You make no sound or vibration for a while |
 | Impulse | **Shove**: Shove the creature you aim at; heavy ones go less far | **Blast**: Blast everything near away; your own fall is softened |
 | Intact | **Whole Strike**: Break the block you aim at out whole | **Whole Run**: Your next few breaks come out whole |
-| Kin | **Kin**: One undead or many-legged creature forgets you for a while | **Kin All**: The undead and the many-legged near forget you for a while |
 | Lag | **Lag**: Hold the aimed creature's next action back | **Put Off**: The damage you take for a few seconds comes due later |
 | Liberate | **Liberate**: Tear a soul loose and let it go: damage, and you heal | **Liberate All**: Tear souls loose near, much weaker than Liberate |
 | Life Ward | **Life Guard**: Give the creature you aim at a guard against holy and living magic | **Life Guard All**: A guard against holy and living magic on you and everything near that is not set against you |

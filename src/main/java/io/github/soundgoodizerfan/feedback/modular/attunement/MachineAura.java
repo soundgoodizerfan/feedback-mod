@@ -30,11 +30,7 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
@@ -182,9 +178,9 @@ public final class MachineAura {
         int lure = levels.getOrDefault("lure", 0), scare = levels.getOrDefault("scare", 0);
         if (lure + scare > 0 && MachineKinds.draw(level, pos, lure >= scare ? "lure" : "scare", FIELD_XP))
             draw(level, at, lure, scare);
-        int grow = levels.getOrDefault("grow", 0), reap = levels.getOrDefault("reap", 0);
-        if (grow + reap > 0 && period % WORK_EVERY == 0 && MachineKinds.draw(level, pos, grow >= reap ? "grow" : "reap", FIELD_XP))
-            crops(level, at, grow, reap);
+        int grow = levels.getOrDefault("grow", 0), reap = levels.getOrDefault("reap", 0), blight = levels.getOrDefault("blight", 0);
+        if (grow + reap + blight > 0 && period % WORK_EVERY == 0 && MachineKinds.draw(level, pos, grow > 0 ? "grow" : reap > 0 ? "reap" : "blight", FIELD_XP))
+            crops(level, at, grow, reap, blight);
         int ring = levels.getOrDefault("ring", 0);
         if (ring > 0 && period % RING_EVERY == 0 && MachineKinds.draw(level, pos, "ring", FIELD_XP)) {
             level.gameEvent(null, GameEvent.EXPLODE, Vec3.atCenterOf(at));
@@ -215,29 +211,29 @@ public final class MachineAura {
     }
 
     /**
-     * Where a machine part meets a creature standing near it: {@code bane} cuts undead and arthropods within a few blocks, {@code kin_calm} makes
+     * Where a machine part meets a creature standing near it: {@code grow} hurts the undead and {@code bane} the arthropods within a few blocks, {@code blight} makes
      * undead nearby lose interest, {@code mark} marks hostiles nearby (they glow and the next blow on one does extra).
      */
     private static void creatures(ServerLevel level, BlockPos pos, Map<String, Integer> levels) {
-        int bane = levels.getOrDefault("bane", 0), calm = levels.getOrDefault("kin_calm", 0), mark = levels.getOrDefault("mark", 0);
+        int bane = levels.getOrDefault("bane", 0), grow = levels.getOrDefault("grow", 0), blight = levels.getOrDefault("blight", 0), mark = levels.getOrDefault("mark", 0);
         int stick = levels.getOrDefault("bed_stick", 0), slick = levels.getOrDefault("bed_slick", 0), keen = levels.getOrDefault("bed_keen", 0),
                 pull = levels.getOrDefault("bed_pull", 0);
         // Decoy parts (a machine's flip of mark): the machine draws hostile creatures near it toward itself.
         int decoy = levels.getOrDefault("taunt", 0) + levels.getOrDefault("decoy", 0);
-        if (bane + calm + mark + stick + slick + keen + pull + decoy == 0)
+        if (bane + grow + blight + mark + stick + slick + keen + pull + decoy == 0)
             return;
         var box = new net.minecraft.world.phys.AABB(pos).inflate(CREATURE_REACH);
-        // Bane pays one read's worth the first time a quarry is near; a run that cannot pay leaves it quiet.
-        Boolean baneFed = null;
+        // A living part harms the undead near and Bane the arthropods: one read's worth is paid the first time one is near, and a run that cannot pay leaves them be.
+        Boolean fed = null;
         for (net.minecraft.world.entity.LivingEntity e : level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, box, x -> x instanceof Enemy)) {
-            boolean quarry = e.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD) || e.getType().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD);
-            if (bane > 0 && quarry) {
-                if (baneFed == null)
-                    baneFed = MachineKinds.draw(level, pos, "bane", FIELD_XP);
-                if (baneFed)
-                    e.hurt(level.damageSources().generic(), BANE_DAMAGE_PER_LEVEL * bane);
+            int harm = (BloomKinds.undead(e) ? grow : 0) + (e.getType().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD) ? bane : 0);
+            if (harm > 0) {
+                if (fed == null)
+                    fed = MachineKinds.draw(level, pos, bane > 0 ? "bane" : "grow", FIELD_XP);
+                if (fed)
+                    e.hurt(level.damageSources().generic(), BANE_DAMAGE_PER_LEVEL * harm);
             }
-            if (calm > 0 && e.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD) && e instanceof Mob m)
+            if (blight > 0 && BloomKinds.undead(e) && e instanceof Mob m)
                 m.setTarget(null);
             if (mark > 0)
                 MarkKinds.mark(e, mark);
@@ -274,18 +270,10 @@ public final class MachineAura {
         }
     }
 
-    private static void crops(ServerLevel level, BlockPos pos, int grow, int reap) {
-        int r = Math.min(CROP_MAX, grow + reap);
-        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, -1, -r), pos.offset(r, 1, r))) {
-            BlockState state = level.getBlockState(p);
-            if (grow > 0 && state.getBlock() instanceof BonemealableBlock b
-                    && b.isValidBonemealTarget(level, p, state) && b.isBonemealSuccess(level, level.random, p, state))
-                b.performBonemeal(level, level.random, p, state);
-            else if (reap > 0 && state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)) {
-                Block.dropResources(state, level, p);
-                level.setBlock(p, crop.getStateForAge(0), Block.UPDATE_ALL);
-            }
-        }
+    private static void crops(ServerLevel level, BlockPos pos, int grow, int reap, int blight) {
+        int r = Math.min(CROP_MAX, grow + reap + blight);
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, -1, -r), pos.offset(r, 1, r)))
+            BloomKinds.work(level, p.immutable(), grow, reap, blight);
     }
 
     private static void mend(ServerLevel level, BlockEntity be, int mend) {

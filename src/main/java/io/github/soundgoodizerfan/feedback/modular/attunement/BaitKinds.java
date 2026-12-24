@@ -20,9 +20,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The runtime kinds of the Bait effect, on a handle or grip held in the
- * main hand, or (kinds {@code worn_lure} / {@code worn_scare}, armour plate/lining/studs) worn on any piece. {@code lure}: passive animals within a short radius walk toward the holder. {@code scare} (the mirror):
- * animals and weak hostiles flee. Checked once a second; tamed pets are left alone. Nothing wears.
+ * The runtime kinds of Bait and Spook: a part creatures want, or flee. {@code lure} in the hand and {@code worn_lure} on a lining: animals near
+ * walk to the holder, and monsters notice them from further off; {@code scare} and {@code worn_scare}: animals and weak monsters keep away
+ * (checked once a second; tamed pets are left alone). {@code entice} on a head and {@code entice_attacker} on a plate: the creature struck, or the
+ * one that struck, wants its owner and no one else for a while; {@code repel} and {@code repel_attacker}: it runs from them, and does not turn back until that
+ * has passed. Nothing wears.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class BaitKinds {
@@ -35,10 +37,79 @@ public final class BaitKinds {
     /** Most max health a hostile can have and still be scared off. [OPEN] until played */
     private static final float WEAK_HEALTH = 20f;
 
+    /** Ticks a level of entice or repel lasts. [OPEN] until played */
+    private static final int ENTICE_TICKS_PER_LEVEL = 100, REPEL_TICKS_PER_LEVEL = 40;
+    /** Share a level of bait adds to how far off monsters notice its holder. [OPEN] until played */
+    private static final double VISIBILITY_PER_LEVEL = 0.2;
+    private static final String MINDFUL_UNTIL = "feedback_mindful_until", MINDFUL_OF = "feedback_mindful_of", WANTS = "feedback_mindful_wants", LURE = "feedback_lure";
+
     private BaitKinds() {
     }
 
     public static void register() {
+        AttunementKinds.onStrike("entice", (event, a) -> {
+            if (event.getSource().getEntity() instanceof LivingEntity owner)
+                entice(event.getEntity(), owner, a.level());
+        });
+        AttunementKinds.onAnswer("entice_attacker", (attacker, wearer, a) -> entice(attacker, wearer, a.level()));
+        AttunementKinds.onStrike("repel", (event, a) -> {
+            if (event.getSource().getEntity() instanceof LivingEntity owner)
+                repel(event.getEntity(), owner, a.level());
+        });
+        AttunementKinds.onAnswer("repel_attacker", (attacker, wearer, a) -> repel(attacker, wearer, a.level()));
+    }
+
+    private static void remember(LivingEntity who, LivingEntity of, boolean wants, int ticks) {
+        var data = who.getPersistentData();
+        data.putLong(MINDFUL_UNTIL, who.level().getGameTime() + ticks);
+        data.putUUID(MINDFUL_OF, of.getUUID());
+        data.putBoolean(WANTS, wants);
+    }
+
+    private static void entice(LivingEntity body, LivingEntity owner, int level) {
+        if (!(body instanceof Mob mob))
+            return;
+        remember(mob, owner, true, ENTICE_TICKS_PER_LEVEL * level);
+        if (mob instanceof Enemy || mob instanceof net.minecraft.world.entity.NeutralMob)
+            mob.setTarget(owner);
+        else
+            mob.getNavigation().moveTo(owner, 1.3);
+    }
+
+    private static void repel(LivingEntity body, LivingEntity owner, int level) {
+        if (!(body instanceof PathfinderMob mob) || mob.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES))
+            return;
+        remember(mob, owner, false, REPEL_TICKS_PER_LEVEL * level);
+        mob.setTarget(null);
+        flee(mob, owner);
+    }
+
+    private static void flee(PathfinderMob mob, LivingEntity from) {
+        Vec3 away = DefaultRandomPos.getPosAway(mob, 8, 4, from.position());
+        if (away != null)
+            mob.getNavigation().moveTo(away.x, away.y, away.z, 1.3);
+    }
+
+    /** An enticed creature turns on no one else, and a repelled one not on whoever repelled it. */
+    @SubscribeEvent
+    public static void onRetarget(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent event) {
+        LivingEntity next = event.getNewAboutToBeSetTarget();
+        var data = event.getEntity().getPersistentData();
+        if (next == null || data.getLong(MINDFUL_UNTIL) <= event.getEntity().level().getGameTime())
+            return;
+        boolean same = next.getUUID().equals(data.getUUID(MINDFUL_OF)), wants = data.getBoolean(WANTS);
+        if (wants != same)
+            event.setCanceled(true);
+    }
+
+    /** Whoever smells of bait is noticed from further off. */
+    @SubscribeEvent
+    public static void onVisibility(net.neoforged.neoforge.event.entity.living.LivingEvent.LivingVisibilityEvent event) {
+        if (!(event.getEntity() instanceof Player player) || !(event.getLookingEntity() instanceof Enemy))
+            return;
+        int lure = player.getPersistentData().getInt(LURE); // read by onTick: every monster looking for a target comes through here
+        if (lure > 0)
+            event.modifyVisibility(1.0 + VISIBILITY_PER_LEVEL * lure);
     }
 
     /** The summed level of {@code kind} across the player's worn armour parts. Allocates; call gated. */
@@ -61,11 +132,13 @@ public final class BaitKinds {
         Player player = event.getEntity();
         if (player.level().isClientSide || player.tickCount % PERIOD != 0)
             return;
-        ItemStack held = player.getMainHandItem();
-        int lure = held.isEmpty() ? 0 : TideKinds.level(held, "lure"), scare = held.isEmpty() ? 0 : TideKinds.level(held, "scare");
-        // Worn parts work like the held one, no item needed (roster 6b).
-        lure += worn(player, "worn_lure");
-        scare += worn(player, "worn_scare");
+        int lure = worn(player, "worn_lure"), scare = worn(player, "worn_scare");
+        for (ItemStack held : player.getHandSlots()) {
+            lure += TideKinds.level(held, "lure", player);
+            scare += TideKinds.level(held, "scare", player);
+        }
+        if (lure != player.getPersistentData().getInt(LURE))
+            player.getPersistentData().putInt(LURE, lure);
         if (lure + scare == 0)
             return;
         boolean scares = scare > 0;
@@ -75,13 +148,12 @@ public final class BaitKinds {
         for (Mob mob : near) {
             if (mob instanceof TamableAnimal pet && pet.isTame())
                 continue;
-            if (lure > 0) {
+            // Worn together, the stronger decides for animals; a monster only ever flees.
+            if (mob instanceof Animal && lure > scare) {
                 if (mob.distanceToSqr(player) > 4)
                     mob.getNavigation().moveTo(player, 1.0);
-            } else {
-                Vec3 away = !(mob instanceof PathfinderMob pm) ? null : DefaultRandomPos.getPosAway(pm, 8, 4, player.position());
-                if (away != null)
-                    mob.getNavigation().moveTo(away.x, away.y, away.z, 1.3);
+            } else if ((scare > lure || !(mob instanceof Animal)) && mob instanceof PathfinderMob pm) {
+                flee(pm, player);
             }
         }
     }

@@ -115,4 +115,4 @@ Breaking an engine keeps its design (compression included) and the wear of its s
 
 ## Attunements
 
-**Mend** on the block, pistons, crankshaft or cylinder head closes the knock wear. **Piezo** on the pistons charges a jar or battery beside the engine at the knock beat, and **Motor** draws on one for more strength. The block takes **Reservoir**, **Charge** and **Drain**; the pistons also take **Bane**, **Kin**, **Mark**, **Ring** and **Hush**. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+**Mend** on the block, pistons, crankshaft or cylinder head closes the knock wear. **Piezo** on the pistons charges a jar or battery beside the engine at the knock beat, and **Motor** draws on one for more strength. The block takes **Reservoir**, **Charge** and **Drain**; the pistons also take **Bane of Arthropods**, **Bloom**, **Blight**, **Mark**, **Ring** and **Hush**. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

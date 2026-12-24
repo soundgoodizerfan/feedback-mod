@@ -35,6 +35,9 @@ public final class MendKinds {
     /** Experience points a level of tithe pays out per kill, and the durability it takes in exchange. [OPEN] until played */
     private static final int TITHE_XP_PER_LEVEL = 3, TITHE_WEAR_PER_LEVEL = 1;
 
+    /** Experience a level of tithe pays for a block mined or a hit taken; one block in this many pays. [OPEN] until played */
+    private static final int TITHE_USE_XP = 1, TITHE_BLOCKS = 4;
+
     /** Bore wear (0 as built, condition floors at 0.6) Mend closes per level per mend, and Tithe adds per level per kill. [OPEN] until played */
     private static final float GUN_REPAIR_PER_LEVEL = 0.0005f, TITHE_GUN_WEAR_PER_LEVEL = 0.002f;
 
@@ -78,27 +81,46 @@ public final class MendKinds {
     public static void register() {
     }
 
-    /** Mend-: the weapon pays out experience for what it kills and is worn a little for it; never worn to nothing. */
+    /** Tithe: the item pays out experience for its use, and is worn a little for it. With no wear left to give it pays nothing, so it never breaks the item. */
+    private static void tithe(Player owner, ItemStack stack, int xpPerLevel, net.minecraft.world.phys.Vec3 at) {
+        int level = TideKinds.level(stack, "tithe", owner);
+        // Two points stay: the use itself may still take one.
+        if (level == 0 || stack.isDamageableItem() && stack.getDamageValue() + level * TITHE_WEAR_PER_LEVEL > stack.getMaxDamage() - 2)
+            return;
+        // A reservoir on the same item takes the points before orbs drop.
+        int pay = level * xpPerLevel;
+        pay -= ReservoirKinds.add(stack, pay);
+        if (pay > 0)
+            ExperienceOrb.award((ServerLevel) owner.level(), at, pay);
+        if (stack.isDamageableItem())
+            stack.setDamageValue(stack.getDamageValue() + level * TITHE_WEAR_PER_LEVEL);
+        else if (stack.has(FWeapons.GUN_WEAR.get()) || stack.getItem() instanceof io.github.soundgoodizerfan.feedback.weapon.GunItem
+                || stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularLauncher)
+            stack.set(FWeapons.GUN_WEAR.get(), GunCondition.wear(stack) + level * TITHE_GUN_WEAR_PER_LEVEL);
+    }
+
     @SubscribeEvent
     public static void onKill(LivingDeathEvent event) {
-        if (!(event.getSource().getEntity() instanceof Player killer) || killer.level().isClientSide)
+        if (event.getSource().getEntity() instanceof Player killer && !killer.level().isClientSide)
+            tithe(killer, StrikeSource.weapon(killer, event.getSource()), TITHE_XP_PER_LEVEL, event.getEntity().position());
+    }
+
+    /** A block the tool is right for, one time in a few. Last, so a break something else forbids pays nothing. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void onBreak(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event) {
+        Player miner = event.getPlayer();
+        if (miner.level().isClientSide || miner.isCreative() || miner.getRandom().nextInt(TITHE_BLOCKS) != 0
+                || event.getState().getDestroySpeed(event.getLevel(), event.getPos()) <= 0f || !miner.getMainHandItem().isCorrectToolForDrops(event.getState()))
             return;
-        ItemStack weapon = StrikeSource.weapon(killer, event.getSource());
-        int level = 0;
-        for (MaterialPerks.Attunement a : MaterialPerks.attunements(weapon))
-            if (a.kind().equals("tithe"))
-                level += a.level();
-        if (level == 0)
-            return;
-        // A reservoir on the same weapon takes the points before orbs drop.
-        int pay = level * TITHE_XP_PER_LEVEL;
-        pay -= ReservoirKinds.add(weapon, pay);
-        if (pay > 0)
-            ExperienceOrb.award((ServerLevel) killer.level(), event.getEntity().position(), pay);
-        if (weapon.isDamageableItem())
-            weapon.setDamageValue(Math.min(weapon.getMaxDamage() - 1, weapon.getDamageValue() + level * TITHE_WEAR_PER_LEVEL));
-        else if (weapon.has(FWeapons.GUN_WEAR.get()) || weapon.getItem() instanceof io.github.soundgoodizerfan.feedback.weapon.GunItem
-                || weapon.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularLauncher)
-            weapon.set(FWeapons.GUN_WEAR.get(), GunCondition.wear(weapon) + level * TITHE_GUN_WEAR_PER_LEVEL);
+        tithe(miner, miner.getMainHandItem(), TITHE_USE_XP, event.getPos().getCenter());
+    }
+
+    /** Every worn piece pays for a hit its wearer takes. */
+    @SubscribeEvent
+    public static void onHurt(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
+        if (event.getEntity() instanceof Player wearer && !wearer.level().isClientSide && event.getNewDamage() > 0f && event.getSource().getEntity() != null
+                && event.getSource().getEntity() != wearer)
+            for (ItemStack worn : GearKinds.worn(wearer))
+                tithe(wearer, worn, TITHE_USE_XP, wearer.position());
     }
 }

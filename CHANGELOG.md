@@ -19,6 +19,11 @@ Newest first. Player-facing changes only.
 - A Free grip no longer drops your weapon (Glaze does) and a Hold grip no longer keeps it in your hand (Cling does). Worn Snap no longer raises your jumps. Unbreaking books turn into Ward instead of Hold.
 - Charge, Drain, Conduct, Baffle, Piezo, Motor (was Spend), Ring and Hush follow the rule too. A Charge grip gathers charge in you: you hit harder until it shocks you. A Conduct plate shocks whoever hits you with the charge you hold, and a Baffle grip keeps every shock and bolt off you. A Motor grip swings faster and a Motor lining runs faster while you have charge to spend. What a Ring blade strikes rings, and hostile mobs turn on it instead of you; what a Hush blade strikes cannot call for help.
 - Grudge and Calm are part of Charge and Drain now: a Charge plate banks the damage you take. Gauge is gone. Their jewel casts are gone with them. Thorns books turn into Impulse.
+- Bloom is life now, and its other side is Blight, undeath. A Bloom blade harms the undead and heals the living; a Bloom grip or lining heals you slowly and burns your food. A Blight blade harms the living and heals the undead; a Blight grip or lining drains you, but the undead leave you alone. Plates do the same to whoever hits you. Bloom hoes grow crops, Blight hoes wither them.
+- Bane is Bane of Arthropods and only cuts arthropods. Smite and Malum's Haunted books turn into Bloom. Kin is gone; its ring and bangle casts are Blight's. Reap is a rite of its own.
+- Hunger eats from whoever the part touches: a blade from what it strikes, a grip from you for a harder blow, a plate from whoever hits you. Famine stops healing: what a Famine blade strikes cannot heal for a while, and a Famine grip or lining saves your food but a full stomach no longer heals you.
+- What a Bait blade strikes comes after you and forgets everyone else; what a Spook blade strikes runs. Plates do it to whoever hits you. Wearing or holding Bait also makes monsters notice you from further away.
+- Tithe pays for every use: tools for blocks mined and armor for hits taken, as well as kills.
 - Fixed: the table's empty part slot can be seen.
 
 ## 2026-12-22
