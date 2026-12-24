@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "crystal=none,lit=false": {
+      "model": "feedback:block/radiant_sourcelink"
+    },
+    "crystal=none,lit=true": {
+      "model": "feedback:block/radiant_sourcelink"
+    },
+    "crystal=whole,lit=false": {
+      "model": "feedback:block/radiant_sourcelink_crystal"
+    },
+    "crystal=whole,lit=true": {
+      "model": "feedback:block/radiant_sourcelink_lit"
+    },
+    "crystal=cracked,lit=false": {
+      "model": "feedback:block/radiant_sourcelink_cracked"
+    },
+    "crystal=cracked,lit=true": {
+      "model": "feedback:block/radiant_sourcelink_cracked"
+    }
+  }
+}

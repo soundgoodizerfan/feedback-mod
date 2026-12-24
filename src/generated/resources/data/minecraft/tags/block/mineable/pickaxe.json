@@ -1885,6 +1885,14 @@
       "id": "feedback:thermal_sourcelink",
       "required": false
     },
+    {
+      "id": "feedback:radiant_sourcelink",
+      "required": false
+    },
+    {
+      "id": "feedback:resonant_sourcelink",
+      "required": false
+    },
     "feedback:spent_fuel_pool",
     "feedback:spent_fuel_rod_pipe",
     "feedback:sperrylite_deepslate_ore",

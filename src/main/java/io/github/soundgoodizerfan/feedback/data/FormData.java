@@ -296,6 +296,8 @@ public final class FormData {
                     tag(io.github.soundgoodizerfan.feedback.registry.FTags.INSTRUMENT_CARRIERS), net.minecraft.core.registries.BuiltInRegistries.BLOCK, g.block().get()));
             // Registered only with Ars Nouveau (compat/ars/api), so datagen cannot see the block.
             tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(Feedback.id("thermal_sourcelink"));
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(Feedback.id("radiant_sourcelink"));
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(Feedback.id("resonant_sourcelink"));
             tag(io.github.soundgoodizerfan.feedback.registry.FTags.INSTRUMENT_CARRIERS)
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.CONTROLLER.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.ELECTRIC_CONTROLLER.get())

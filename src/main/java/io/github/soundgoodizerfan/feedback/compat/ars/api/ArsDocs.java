@@ -37,7 +37,8 @@ final class ArsDocs {
     private static void add(ReloadDocumentationEvent.AddEntries event) {
         item(DocumentationRegistry.SOURCE, FItems.SOURCE_GAUGE.get(), 900, BlockRegistry.SOURCE_JAR.asItem());
         item(DocumentationRegistry.SOURCE, FItems.SOURCE_HEARTH.get(), 910, BlockRegistry.SOURCE_JAR.asItem());
-        item(DocumentationRegistry.SOURCE, ThermalSourcelink.ITEM.get(), 920, BlockRegistry.SOURCE_JAR.asItem());
+        for (int i = 0; i < Sourcelinks.LINKS.size(); i++)
+            item(DocumentationRegistry.SOURCE, Sourcelinks.LINKS.get(i).get(), 920 + i, BlockRegistry.SOURCE_JAR.asItem());
         item(DocumentationRegistry.CRAFTING, FItems.SPELL_RECEIVER.get(), 900, BlockRegistry.SPELL_SENSOR.asItem());
         item(DocumentationRegistry.CRAFTING, io.github.soundgoodizerfan.feedback.registry.FWeapons.SOURCE_TUNER.get(), 910, BlockRegistry.SCRIBES_BLOCK.asItem());
         named(DocumentationRegistry.GETTING_STARTED, "machines_and_spells", FItems.SPELL_RECEIVER.get(), 900);

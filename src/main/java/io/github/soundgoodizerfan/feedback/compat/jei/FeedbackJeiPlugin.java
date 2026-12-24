@@ -775,8 +775,9 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.SPELL_RECEIVER.get(), "spell_receiver");
         info(registration, FItems.ORDER_READER.get(), "order_reader");
         info(registration, FItems.SOURCE_HEARTH.get(), "source_hearth");
-        net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(io.github.soundgoodizerfan.feedback.Feedback.id("thermal_sourcelink"))
-                .ifPresent(link -> info(registration, link, "thermal_sourcelink"));
+        for (String sourcelink : new String[] {"thermal_sourcelink", "radiant_sourcelink", "resonant_sourcelink"})
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(io.github.soundgoodizerfan.feedback.Feedback.id(sourcelink))
+                    .ifPresent(link -> info(registration, link, sourcelink));
         info(registration, FItems.BINDING_BRAZIER.get(), "binding_brazier");
         info(registration, FItems.WARD_GAUGE.get(), "ward_gauge");
         if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau"))

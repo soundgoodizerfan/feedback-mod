@@ -51,7 +51,7 @@ public final class ArsApi {
         ArsArmor.init();
         ArsRelics.init();
         ArsReactive.init();
-        ThermalSourcelink.init(modBus);
+        Sourcelinks.init(modBus);
         ArsSpellGun.init();
         ArsPotions.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())

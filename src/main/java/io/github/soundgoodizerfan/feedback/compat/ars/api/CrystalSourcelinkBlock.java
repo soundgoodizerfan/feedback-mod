@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** A crystal is set in by hand and taken out with an empty one; a cracked crystal crumbles on the way out. */
-public class ThermalSourcelinkBlock extends BaseEntityBlock {
+public class CrystalSourcelinkBlock extends BaseEntityBlock {
 
     public enum Crystal implements StringRepresentable {
         NONE, WHOLE, CRACKED;
@@ -41,16 +41,19 @@ public class ThermalSourcelinkBlock extends BaseEntityBlock {
 
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final EnumProperty<Crystal> CRYSTAL = EnumProperty.create("crystal", Crystal.class);
-    public static final MapCodec<ThermalSourcelinkBlock> CODEC = simpleCodec(ThermalSourcelinkBlock::new);
+    private final BlockEntityType.BlockEntitySupplier<? extends CrystalSourcelinkBlockEntity> entity;
+    private final MapCodec<CrystalSourcelinkBlock> codec;
 
-    public ThermalSourcelinkBlock(Properties properties) {
+    public CrystalSourcelinkBlock(Properties properties, BlockEntityType.BlockEntitySupplier<? extends CrystalSourcelinkBlockEntity> entity) {
         super(properties);
+        this.entity = entity;
+        this.codec = simpleCodec(p -> new CrystalSourcelinkBlock(p, entity));
         registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(CRYSTAL, Crystal.NONE));
     }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
+        return codec;
     }
 
     @Override
@@ -65,18 +68,18 @@ public class ThermalSourcelinkBlock extends BaseEntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new ThermalSourcelinkBlockEntity(pos, state);
+        return entity.create(pos, state);
     }
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return (l, p, s, be) -> ((ThermalSourcelinkBlockEntity) be).tick();
+        return (l, p, s, be) -> ((CrystalSourcelinkBlockEntity) be).tick();
     }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof ThermalSourcelinkBlockEntity link) || !link.crystal().isEmpty()
-                || ThermalSourcelinkBlockEntity.asCrystal(stack) == null)
+        if (!(level.getBlockEntity(pos) instanceof CrystalSourcelinkBlockEntity link) || !link.crystal().isEmpty()
+                || CrystalSourcelinkBlockEntity.asCrystal(stack) == null)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide)
             link.setCrystal(stack.consumeAndReturn(1, player));
@@ -85,7 +88,7 @@ public class ThermalSourcelinkBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof ThermalSourcelinkBlockEntity link) || link.crystal().isEmpty())
+        if (!(level.getBlockEntity(pos) instanceof CrystalSourcelinkBlockEntity link) || link.crystal().isEmpty())
             return InteractionResult.PASS;
         if (!level.isClientSide) {
             if (link.cracked())
@@ -99,7 +102,7 @@ public class ThermalSourcelinkBlock extends BaseEntityBlock {
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
-        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof ThermalSourcelinkBlockEntity link && !link.cracked())
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof CrystalSourcelinkBlockEntity link && !link.cracked())
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), link.crystal());
         super.onRemove(state, level, pos, newState, moved);
     }
