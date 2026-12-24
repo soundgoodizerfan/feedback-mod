@@ -34,6 +34,8 @@
     "mca.VillagerReputationMixin",
     "mca.ChoreToolMixin",
     "townstead.ProvidersMixin",
+    "townstead.RodMixin",
+    "townstead.PickaxeMixin",
     "mca.GuardBrainMixin",
     "mca.RangedHoldMixin",
     "mca.GuardEquipmentMixin",

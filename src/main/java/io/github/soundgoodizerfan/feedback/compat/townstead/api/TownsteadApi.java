@@ -2,7 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.townstead.api;
 
+import com.aetherianartificer.townstead.hunger.VillagerConsumptionManager;
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.compat.mca.GuardGuns;
+import net.conczin.mca.entity.VillagerEntityMCA;
 
 import net.neoforged.bus.api.IEventBus;
 
@@ -16,6 +19,10 @@ public final class TownsteadApi {
     }
 
     public static void init(IEventBus modBus) {
+        GuardGuns.freeHand = v -> {
+            if (v instanceof VillagerEntityMCA m)
+                VillagerConsumptionManager.finishRecreationalDrink(m);
+        };
         FireStations.register();
         BenchStations.register();
         VillageUpkeep.register();
