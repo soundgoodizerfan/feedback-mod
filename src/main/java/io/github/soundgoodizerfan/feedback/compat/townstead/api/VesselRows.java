@@ -92,13 +92,17 @@ final class VesselRows {
         return row.minTemperature().value() <= kind.ceilingTu() && (kind.sealed() || !row.airless());
     }
 
-    /** The solid job {@code stack} is the input of in a vessel of {@code kind}, or null: the first that fits, in table order. */
+    /**
+     * The solid job {@code stack} is the input of in a vessel of {@code kind}, or null: the first that fits, in table order, and that the vessel would
+     * not pass over for a melt of the same input at the job's own heat.
+     */
     static @Nullable ThermalProcess jobFor(ServerLevel level, ItemStack stack, VesselKind kind) {
         if (stack.isEmpty())
             return null;
         ensure(level);
         for (ThermalProcess row : rows)
-            if (runsIn(row, kind) && row.inputs().get(0).test(stack))
+            if (runsIn(row, kind) && row.inputs().get(0).test(stack)
+                    && ThermalProcessTable.get().findSingle(level, stack, row.optimalTemperature(), kind.sealed()).filter(VesselRows::solidJob).isPresent())
                 return row;
         return null;
     }
@@ -131,7 +135,7 @@ final class VesselRows {
                 continue;
             List<ResourceLocation> ids = new ArrayList<>();
             for (ItemStack option : row.inputs().get(0).getItems())
-                if (!option.isEmpty())
+                if (jobFor(level, option, kind) == row)
                     ids.add(BuiltInRegistries.ITEM.getKey(option.getItem()));
             if (ids.isEmpty())
                 continue;

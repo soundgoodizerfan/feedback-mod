@@ -1252,7 +1252,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (!station.usesTool())
             return;
         if (station == Station.STONECUTTING)
-            points *= sawWear();
+            points *= sawWear(hammer(), stuff(player.level()));
         hammer().hurtAndBreak(points, player, EquipmentSlot.MAINHAND);
         ModularStacks.wetUse(hammer(), player);
         table.setChanged();
@@ -1263,9 +1263,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
      * outclasses wears it by the usual point; stock harder than it chews it up, so a diamond-tipped saw outlasts a plain one on rock.
      * The stock is the centre's material, or a cut's input (a vanilla block) when it has one.
      */
-    private int sawWear() {
-        ModularFigures f = ModularStacks.figures(hammer());
-        Optional<Material.Located> what = stuff(player.level());
+    public static int sawWear(ItemStack saw, Optional<Material.Located> what) {
+        ModularFigures f = ModularStacks.figures(saw);
         if (f == null || what.isEmpty() || f.get(ModularFigures.Fig.HARDNESS) <= 0)
             return 1;
         float ratio = what.get().material().hardness().value() / f.get(ModularFigures.Fig.HARDNESS);

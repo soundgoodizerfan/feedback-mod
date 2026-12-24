@@ -169,18 +169,18 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         return true;
     }
 
-    /** One tick of a repeat: stir the front ingredient until it is as far in as the memory says, move on, and cook after the last. */
+    /** One tick of a repeat: stir the front ingredient until it is as far in as the memory says, move on, and cook after the last. A pot gone cold waits, still repeating, until it is hot enough to cook. */
     private void replay() {
         int want = memory == null ? 0 : memory.steps().size();
-        if (consumed >= want || queue.isEmpty() && consumed < want) {
-            replaying = false;
-            if (consumed >= want)
-                brew(null);
-            return;
-        }
-        if (consumed == want - 1 && progress >= memory.steps().get(consumed).stirred()) {
+        if (consumed >= want || consumed == want - 1 && !queue.isEmpty() && progress >= memory.steps().get(consumed).stirred()) {
+            if (temperature < PotionTuning.COOK_TU)
+                return;
             replaying = false;
             brew(null);
+            return;
+        }
+        if (queue.isEmpty()) {
+            replaying = false;
             return;
         }
         stir((UUID) null, BrewMemory.REPLAY_PACE);
@@ -397,7 +397,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
                 ax += v[0];
                 ay += v[1];
                 accumulate(done, ing, 1f);
-                trail.add(new BrewMemory.Step(ing.key().copyWithCount(1), 1f));
+                trail.add(new BrewMemory.Step(ing.key().copyWithCount(1), 1f, ing.rot()));
                 consumed++;
                 progress = 0f;
                 queue.remove(0);
@@ -573,7 +573,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
     private void rememberBrew(PotionState state) {
         List<BrewMemory.Step> steps = new ArrayList<>(trail);
         if (!queue.isEmpty() && progress > 0f)
-            steps.add(new BrewMemory.Step(meta[queue.get(0)].key().copyWithCount(1), progress));
+            steps.add(new BrewMemory.Step(meta[queue.get(0)].key().copyWithCount(1), progress, meta[queue.get(0)].rot()));
         // shortcut: a repeat lays every ingredient out at once, so a brew of more than the stand's slots is not remembered; feed them in turn if long brews matter.
         if (!ladled && !steps.isEmpty() && steps.size() <= INGREDIENTS && state.effect().isPresent())
             remember(new BrewMemory(List.copyOf(steps), temperature, state.effect().get()));

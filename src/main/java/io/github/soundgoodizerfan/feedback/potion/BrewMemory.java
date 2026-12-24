@@ -21,12 +21,13 @@ import net.minecraft.world.item.ItemStack;
  */
 public record BrewMemory(List<Step> steps, float heat, ResourceLocation effect) {
 
-    /** One ingredient: a single unit of the stack as it went in (cut and rot included) and the fraction of its curve that was stirred in. */
-    public record Step(ItemStack stack, float stirred) {
+    /** One ingredient: a single unit of the stack as it went in (its cut included), the fraction of its curve that was stirred in, and how rotten it was then. */
+    public record Step(ItemStack stack, float stirred, float rot) {
 
         public static final Codec<Step> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ItemStack.STRICT_CODEC.fieldOf("stack").forGetter(Step::stack),
-                Codec.FLOAT.fieldOf("stirred").forGetter(Step::stirred)).apply(i, Step::new));
+                Codec.FLOAT.fieldOf("stirred").forGetter(Step::stirred),
+                Codec.FLOAT.fieldOf("rot").forGetter(Step::rot)).apply(i, Step::new));
     }
 
     public static final Codec<BrewMemory> CODEC = RecordCodecBuilder.create(i -> i.group(

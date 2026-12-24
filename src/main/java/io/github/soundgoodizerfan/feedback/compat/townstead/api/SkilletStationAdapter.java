@@ -99,6 +99,8 @@ final class SkilletStationAdapter implements StationAdapters.Adapter {
         VillagerEntityMCA who = VillagerHands.due(level, anchor);
         if (who == null)
             return;
+        if (VillagerHands.beat(level, anchor, VesselFuel.LOOK_EVERY))
+            VesselFuel.stokeBelow(level, who, anchor);
         ItemStack spatula = VillagerHands.tool(who, FTags.SPATULA);
         if (spatula.isEmpty())
             return;

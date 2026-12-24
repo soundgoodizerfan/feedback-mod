@@ -6,5 +6,6 @@
   "blocks": ["feedback:engineering_table"],
   "recipe_type": "feedback:engineering",
   "cook_time": 100,
+  "shift_end": "finish",
   "orderable": "all"
 }

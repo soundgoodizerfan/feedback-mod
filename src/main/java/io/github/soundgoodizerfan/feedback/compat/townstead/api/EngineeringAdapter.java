@@ -190,6 +190,8 @@ final class EngineeringAdapter implements StationAdapters.Adapter {
         ItemStack made = plan.result().copy();
         plan.take().accept(in, null);
         clear(table, villager);
+        // before the product is handed over, which may be a tool itself
+        VillagerHands.returnAll(level, villager, s -> ToolAbilities.isTool(s) || Fasteners.is(s) || Treatises.mask(s) != 0, anchor);
         StationProtocols.giveBack(villager, made);
         table.setChanged();
         TownsteadCompat.applied("engineering table: a villager worked a recipe through the real check");

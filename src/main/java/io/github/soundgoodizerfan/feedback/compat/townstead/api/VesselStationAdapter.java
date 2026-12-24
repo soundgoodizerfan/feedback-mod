@@ -125,7 +125,7 @@ final class VesselStationAdapter implements StationAdapters.Adapter {
             VillagerHands.release(anchor);
             return StationAdapters.StationPhase.IDLE;
         }
-        pump(level, v, anchor, need);
+        tend(level, v, anchor, def, need);
         return StationAdapters.StationPhase.WORKING;
     }
 
@@ -137,12 +137,21 @@ final class VesselStationAdapter implements StationAdapters.Adapter {
         return job == null ? 0f : job.minTemperature().value();
     }
 
-    /** The tender squeezes a hand bellows beside the vessel when it is lit and still too cool, through the call a player's squeeze makes. */
-    private static void pump(ServerLevel level, ThermalVesselBlockEntity v, BlockPos anchor, float need) {
-        if (!v.lit() || v.getTemperature().value() >= need)
+    /**
+     * The tender feeds a fire that went out before the job was done, and squeezes a hand bellows beside the vessel when it is lit and still too
+     * cool, through the call a player's squeeze makes.
+     */
+    private static void tend(ServerLevel level, ThermalVesselBlockEntity v, BlockPos anchor, WorkstationDef def, float need) {
+        if (v.lit() && v.getTemperature().value() >= need)
             return;
-        if (VillagerHands.due(level, anchor) == null)
+        VillagerEntityMCA who = VillagerHands.due(level, anchor);
+        if (who == null)
             return;
+        if (!v.lit()) {
+            if (VillagerHands.beat(level, anchor, VesselFuel.LOOK_EVERY))
+                VesselFuel.stoke(level, who, anchor, def.alongside());
+            return;
+        }
         for (Direction d : Direction.values()) {
             BlockPos at = anchor.relative(d);
             BlockState state = level.getBlockState(at);

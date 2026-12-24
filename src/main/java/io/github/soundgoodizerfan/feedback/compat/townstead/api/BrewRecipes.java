@@ -42,6 +42,9 @@ final class BrewRecipes {
     /** How much the crushed fraction of an ingredient may differ from the remembered one and still be ground the same way. */
     static final float CRUSH_SLACK = 0.05f;
 
+    /** How much more or less rotten than the remembered one an ingredient may be: rot shortens and bends its path, so a rotten herb makes a dud of a good brew. */
+    private static final float ROT_SLACK = 0.1f;
+
     private static final String PREFIX = "remembered_brew/";
 
     private static int builtFor = -1, builtVersion = -1;
@@ -63,17 +66,18 @@ final class BrewRecipes {
         return stack.getOrDefault(FDataComponents.CRUSHED_FRACTION.get(), 0f);
     }
 
-    /** Whether {@code stack} is the stuff and the cut of {@code step}. */
+    /** Whether {@code stack} is the stuff and the cut of {@code step}, about as fresh. */
     static boolean same(ServerLevel level, BrewMemory.Step step, ItemStack stack) {
-        return !stack.isEmpty() && kind(level, stack).equals(kind(level, step.stack())) && Math.abs(crush(stack) - crush(step.stack())) <= CRUSH_SLACK;
+        return !stack.isEmpty() && kind(level, stack).equals(kind(level, step.stack())) && Math.abs(crush(stack) - crush(step.stack())) <= CRUSH_SLACK
+                && Math.abs(BrewingStandBlockEntity.rotOf(level, stack) - step.rot()) <= ROT_SLACK;
     }
 
     private static ResourceLocation line(ServerLevel level, BrewMemory.Step step) {
         String kind = kind(level, step.stack());
         int cut = Math.round(crush(step.stack()) / CRUSH_SLACK);
         float want = crush(step.stack());
-        return BenchLines.line("bench/brew/ingredient/" + Integer.toHexString((kind + "|" + cut).hashCode()),
-                (s, l) -> !s.isEmpty() && kind(l, s).equals(kind) && Math.abs(crush(s) - want) <= CRUSH_SLACK,
+        return BenchLines.line("bench/brew/ingredient/" + Integer.toHexString((kind + "|" + cut + "|" + Math.round(step.rot() / ROT_SLACK)).hashCode()),
+                (s, l) -> same(l, step, s),
                 s -> Math.max(1, 100 - Math.round(Math.abs(crush(s) - want) * 100f)));
     }
 
@@ -82,7 +86,7 @@ final class BrewRecipes {
         StringBuilder key = new StringBuilder();
         for (BrewMemory.Step step : memory.steps())
             key.append(kind(level, step.stack())).append('|').append(Math.round(crush(step.stack()) / CRUSH_SLACK)).append('|')
-                    .append(Math.round(step.stirred() / CRUSH_SLACK)).append(';');
+                    .append(Math.round(step.stirred() / CRUSH_SLACK)).append('|').append(Math.round(step.rot() / ROT_SLACK)).append(';');
         key.append(Math.round(memory.heat() / BrewMemory.HEAT_SLACK)).append(memory.effect());
         return Feedback.id(PREFIX + Integer.toHexString(key.toString().hashCode()));
     }

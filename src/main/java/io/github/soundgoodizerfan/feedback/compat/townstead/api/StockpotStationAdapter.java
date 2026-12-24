@@ -93,12 +93,15 @@ final class StockpotStationAdapter implements StationAdapters.Adapter {
         VillagerEntityMCA who = VillagerHands.due(level, anchor);
         if (who == null)
             return;
+        // A player's spoon wears by time held; one use per POT_STIR_WEAR_TICKS here too, and the fire gets a look as often.
+        boolean beat = VillagerHands.beat(level, anchor, io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.POT_STIR_WEAR_TICKS);
+        if (beat)
+            VesselFuel.stokeBelow(level, who, anchor);
         ItemStack spoon = VillagerHands.tool(who, FTags.SPOON);
         if (spoon.isEmpty())
             return;
         pot.stir(ModularSpoon.stir(spoon));
-        // A player's spoon wears by time held; one use per POT_STIR_WEAR_TICKS here too.
-        if ((level.getGameTime() / 10L) % Math.max(1, io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.POT_STIR_WEAR_TICKS / 10) == 0L)
+        if (beat)
             VillagerHands.wear(who, spoon);
         if (pot.scum() > SCUM_AT && pot.skim(ModularSpoon.scoop(spoon)))
             VillagerHands.wear(who, spoon);
@@ -116,8 +119,11 @@ final class StockpotStationAdapter implements StationAdapters.Adapter {
             return false;
         Set<Long> bounds = VillagerHands.bounds(level, villager);
         // Meat or fish first (any there is), then different plants and grains before repeats.
-        StationSupplies.pullDistinct(level, villager, MEAT, 2, anchor, bounds);
-        StationSupplies.pullDistinct(level, villager, PLANTS, FOODS - 2, anchor, bounds);
+        int meat = StationSupplies.pullDistinct(level, villager, MEAT, 2, anchor, bounds);
+        int plants = StationSupplies.pullDistinct(level, villager, PLANTS, FOODS - meat, anchor, bounds);
+        // Few kinds in storage: fill the pot with more of whatever there is.
+        if (meat + plants < FOODS)
+            StationSupplies.pullMatching(level, villager, s -> (s.is(PLANTS) || s.is(MEAT)) && wholesome(level, s), FOODS - meat - plants, anchor, bounds);
         List<ItemStack> foods = pick(level, villager);
         if (foods.isEmpty())
             return false;

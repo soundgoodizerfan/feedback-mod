@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.townstead.api;
 
+import java.util.function.ToIntFunction;
+
 import com.aetherianartificer.townstead.supply.SupplyLines;
 import com.aetherianartificer.townstead.supply.TownsteadSupplyLines;
 
@@ -40,6 +42,9 @@ final class VesselFuel {
     static final ResourceLocation SMELTING = Feedback.id("smelting_fuel");
     private static final TagKey<Item> PLAIN_FUEL = TagKey.create(Registries.ITEM, Feedback.id("village/fuel"));
 
+    /** How often, in ticks, a tender whose fire is out looks through storage for more fuel. */
+    static final int LOOK_EVERY = 100;
+
     private VesselFuel() {
     }
 
@@ -66,13 +71,17 @@ final class VesselFuel {
      * storage and put in the fuel slot as a hand would.
      */
     static boolean stokeBelow(ServerLevel level, VillagerEntityMCA villager, BlockPos above) {
-        BlockPos pos = above.below();
+        return stoke(level, villager, above.below(), false);
+    }
+
+    /** {@link #stokeBelow} for the fire at {@code pos} itself, with the hottest fuel there is ({@code hottest}, a smith's) or the coolest that cooks. */
+    static boolean stoke(ServerLevel level, VillagerEntityMCA villager, BlockPos pos, boolean hottest) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof ThermalVesselBlockEntity v) {
             if (v.lit() || !v.getItem(ThermalVesselBlockEntity.SLOT_FUEL).isEmpty())
                 return true;
-            ItemStack piece = cookingPiece(level, villager, pos);
-            if (piece.isEmpty() || !v.canPlaceItem(ThermalVesselBlockEntity.SLOT_FUEL, piece)) {
+            ItemStack piece = piece(level, villager, pos, hottest);
+            if (piece.isEmpty() ||!v.canPlaceItem(ThermalVesselBlockEntity.SLOT_FUEL, piece)) {
                 VillagerHands.give(villager, piece);
                 return false;
             }
@@ -80,7 +89,7 @@ final class VesselFuel {
         } else if (be instanceof FireboxBlockEntity box) {
             if (box.isLit() || !box.getFuel().isEmpty())
                 return true;
-            ItemStack piece = cookingPiece(level, villager, pos);
+            ItemStack piece = piece(level, villager, pos, hottest);
             if (piece.isEmpty())
                 return false;
             boolean took = box.insertFuel(piece);
@@ -93,9 +102,9 @@ final class VesselFuel {
         return true;
     }
 
-    private static ItemStack cookingPiece(ServerLevel level, VillagerEntityMCA villager, BlockPos near) {
-        var matcher = SupplyLines.matcher(level, COOKING);
-        ItemStack piece = VillagerHands.takeBest(villager, matcher, VesselFuel::cookRank);
+    private static ItemStack piece(ServerLevel level, VillagerEntityMCA villager, BlockPos near, boolean hottest) {
+        ToIntFunction<ItemStack> rank = hottest ? VesselFuel::heatRank : VesselFuel::cookRank;
+        ItemStack piece = VillagerHands.takeBest(villager, VesselFuel::burns, rank);
         if (!piece.isEmpty())
             return piece;
         // The storage fetch takes the first match, so look first (taking nothing) for the best rank there is, then fetch only that.
@@ -103,12 +112,12 @@ final class VesselFuel {
         int[] best = { 0 };
         StationSupplies.pullMatching(level, villager, s -> {
             if (burns(s))
-                best[0] = Math.max(best[0], cookRank(s));
+                best[0] = Math.max(best[0], rank.applyAsInt(s));
             return false;
         }, 1, near, bounds);
-        if (best[0] == 0 || StationSupplies.pullMatching(level, villager, s -> burns(s) && cookRank(s) == best[0], 1, near, bounds) <= 0)
+        if (best[0] == 0 || StationSupplies.pullMatching(level, villager, s -> burns(s) && rank.applyAsInt(s) == best[0], 1, near, bounds) <= 0)
             return ItemStack.EMPTY;
-        return VillagerHands.takeBest(villager, matcher, VesselFuel::cookRank);
+        return VillagerHands.takeBest(villager, VesselFuel::burns, rank);
     }
 
     /** What a villager will put on a fire: the item tag of plain fuels, as far as the material table says they burn. Much else burns (wool, feathers, a cloth hood) and is not theirs to burn. */
@@ -120,6 +129,10 @@ final class VesselFuel {
         float tu = Fuel.findInAir(stack).map(f -> f.temperature().value()).orElse(0f);
         // Positive, so the engine reads it as a preference: fuels that cook rank by how cool they are, those too cool to cook last.
         return tu >= FTuning.FOOD_COOK_TU.value() ? 1_000_000 - Math.min(900_000, Math.round(tu)) : 1;
+    }
+
+    private static int heatRank(ItemStack stack) {
+        return Math.max(1, Math.round(Fuel.findInAir(stack).map(f -> f.temperature().value()).orElse(0f)));
     }
 
     private record Line(ResourceLocation id, boolean hottest) implements SupplyLines.Line {
@@ -135,9 +148,7 @@ final class VesselFuel {
 
         @Override
         public int preference(ItemStack stack, ServerLevel level) {
-            if (!hottest)
-                return cookRank(stack);
-            return Math.max(1, Math.round(Fuel.findInAir(stack).map(f -> f.temperature().value()).orElse(0f)));
+            return hottest ? heatRank(stack) : cookRank(stack);
         }
     }
 

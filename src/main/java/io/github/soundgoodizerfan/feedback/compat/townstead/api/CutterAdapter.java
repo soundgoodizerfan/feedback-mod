@@ -14,8 +14,11 @@ import com.aetherianartificer.townstead.work.station.WorkstationDef;
 
 import io.github.soundgoodizerfan.feedback.compat.townstead.TownsteadCompat;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity;
+import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
 import io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.process.Material;
 
 import net.conczin.mca.entity.VillagerEntityMCA;
 import net.minecraft.core.BlockPos;
@@ -34,8 +37,7 @@ import net.minecraft.world.item.crafting.RecipeType;
  * Like Townstead's own craft surface the bench holds nothing: the stock and the saw stay in the villager's pockets and the cut is one exchange in
  * {@link #collect}, so an interruption loses nothing.
  *
- * <p>shortcut: the saw wears one point a cut, where a player's saw also wears more on stock harder than its edge; when villagers cut rock a
- * soft saw cannot take, give the wear the same figure ({@code PartBenchMenu#sawWear}) from the stock's material.
+ * <p>The saw wears by the stock's hardness over its edge, as a player's does ({@link PartBenchMenu#sawWear}), and goes back to storage after the cut.
  *
  * <p>Interop only: the adapter interface is Townstead's.
  */
@@ -124,7 +126,8 @@ final class CutterAdapter implements StationAdapters.Adapter {
                 }
                 taken.add(one);
             }
-        ToolAbilities.wear(saw, 1);
+        ToolAbilities.wear(saw, PartBenchMenu.sawWear(saw, Material.find(ClientMaterials.on(level), taken.get(0))));
+        VillagerHands.returnAll(level, villager, s -> ToolAbilities.can(s, ToolAbilities.SAW), anchor);
         StationProtocols.giveBack(villager, new ItemStack(output, Math.max(1, recipe.outputCount())));
         TownsteadCompat.applied("stonecutter: a villager cut stock with a saw");
         return true;

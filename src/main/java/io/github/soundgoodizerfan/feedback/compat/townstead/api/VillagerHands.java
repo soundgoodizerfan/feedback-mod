@@ -45,9 +45,11 @@ final class VillagerHands {
     private static final class Tender {
         final WeakReference<VillagerEntityMCA> who;
         long last;
+        long beat;
 
         Tender(VillagerEntityMCA who) {
             this.who = new WeakReference<>(who);
+            this.beat = who.level().getGameTime();
         }
     }
 
@@ -123,6 +125,14 @@ final class VillagerHands {
         store(level, villager, out, center);
     }
 
+    /** Put every borrowed stack {@code borrowed} accepts back in village storage: the engine returns tools only for its own kind of station. */
+    static void returnAll(ServerLevel level, VillagerEntityMCA villager, Predicate<ItemStack> borrowed, BlockPos center) {
+        var inv = villager.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++)
+            if (!inv.getItem(i).isEmpty() && borrowed.test(inv.getItem(i)))
+                store(level, villager, inv.removeItemNoUpdate(i), center);
+    }
+
     /** Put a stack into village storage near {@code center}; what does not fit goes back to the villager. */
     static void store(ServerLevel level, VillagerEntityMCA villager, ItemStack stack, BlockPos center) {
         if (stack.isEmpty())
@@ -148,6 +158,15 @@ final class VillagerHands {
 
     static void release(BlockPos pos) {
         TENDERS.remove(pos.asLong());
+    }
+
+    /** True once per {@code ticks} of tending this station: for what a tender does slowly (wear a stirring spoon, look for more fuel). */
+    static boolean beat(ServerLevel level, BlockPos pos, int ticks) {
+        Tender t = TENDERS.get(pos.asLong());
+        if (t == null || level.getGameTime() - t.beat < ticks)
+            return false;
+        t.beat = level.getGameTime();
+        return true;
     }
 
     /** The villager tending this station if one is, alive and close, and it has been long enough since they last acted; else null. */

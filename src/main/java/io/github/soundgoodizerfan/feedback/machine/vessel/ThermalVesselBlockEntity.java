@@ -471,6 +471,9 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
             resetSlotProgress(slot);
         if (slot < SLOTS && !ItemStack.isSameItemSameComponents(items.get(slot), stack))
             soakStart(slot, stack);
+        // A new piece belongs to no cook until a player's hand claims it (the menu's slots do, right after this), so a hopper's food credits nobody.
+        if (slot < SLOTS && items.get(slot).isEmpty() && !stack.isEmpty())
+            io.github.soundgoodizerfan.feedback.process.CookCredit.hand(this, null);
         items.set(slot, stack);
         stack.limitSize(getMaxStackSize(stack));
         setChanged();
@@ -495,7 +498,6 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory playerInventory, Player player) {
-        io.github.soundgoodizerfan.feedback.process.CookCredit.hand(this, player);
         return new ThermalVesselMenu(id, playerInventory, this);
     }
 

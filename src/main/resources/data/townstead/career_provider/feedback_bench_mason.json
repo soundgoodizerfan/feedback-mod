@@ -10,6 +10,7 @@
           "type": "townstead_work:craft",
           "workstations": ["feedback:stonecutter"],
           "recipes": ["block"],
+          "on_their_own": { "pick": "first", "keep": 16 },
           "weight": 10
         }
       ]

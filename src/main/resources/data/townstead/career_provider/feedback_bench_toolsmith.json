@@ -10,6 +10,7 @@
           "type": "townstead_work:craft",
           "workstations": ["feedback:engineering_table"],
           "deny_recipes": ["#feedback:townstead/armour_work", "#feedback:townstead/weapon_work"],
+          "on_their_own": { "pick": "first", "keep": 1 },
           "weight": 10
         }
       ]

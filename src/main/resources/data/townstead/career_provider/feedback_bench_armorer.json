@@ -9,6 +9,7 @@
           "type": "townstead_work:craft",
           "workstations": ["feedback:engineering_table"],
           "recipes": ["#feedback:townstead/armour_work"],
+          "on_their_own": { "pick": "first", "keep": 1 },
           "weight": 10
         }
       ]

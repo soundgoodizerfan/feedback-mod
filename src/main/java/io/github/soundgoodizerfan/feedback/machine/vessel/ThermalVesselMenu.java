@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.thermal.LiveHeat;
 import net.minecraft.world.level.Level;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
+import io.github.soundgoodizerfan.feedback.process.CookCredit;
 import io.github.soundgoodizerfan.feedback.process.Fuel;
 import io.github.soundgoodizerfan.feedback.registry.FMenus;
 
@@ -104,7 +105,7 @@ public class ThermalVesselMenu extends AbstractContainerMenu {
         for (int slot = 0; slot < ThermalVesselBlockEntity.SLOTS; slot++) {
             int column = slot % GRID_COLUMNS;
             int row = slot / GRID_COLUMNS;
-            addSlot(new HeatStampingSlot(container, slot,
+            addSlot(new HeatStampingSlot(playerInventory.player, container, slot,
                     GRID_X + column * SLOT_PX, GRID_Y + row * SLOT_PX));
         }
         addSlot(new FuelSlot(container, ThermalVesselBlockEntity.SLOT_FUEL, FUEL_X, FUEL_Y));
@@ -215,11 +216,21 @@ public class ThermalVesselMenu extends AbstractContainerMenu {
     /**
      * A workpiece slot that stamps whatever leaves it with the vessel's own temperature (§9: a
      * workpiece is stamped at the moment it leaves, the same as the crucible's own {@code
-     * removeItem}).
+     * removeItem}). A piece a player puts in is their cooking.
      */
     private static final class HeatStampingSlot extends Slot {
-        HeatStampingSlot(Container container, int slot, int x, int y) {
+        private final Player player;
+
+        HeatStampingSlot(Player player, Container container, int slot, int x, int y) {
             super(container, slot, x, y);
+            this.player = player;
+        }
+
+        @Override
+        public void setByPlayer(ItemStack now, ItemStack before) {
+            super.setByPlayer(now, before);
+            if (!now.isEmpty() && container instanceof net.minecraft.world.level.block.entity.BlockEntity vessel)
+                CookCredit.hand(vessel, player);
         }
 
         @Override

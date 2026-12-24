@@ -19,7 +19,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
  * the credit falls at the tick a food passes done, which happens once in a food's life: taking it out and putting it back earns nothing. With no
  * {@link #listener} nothing is stored or compared.
  *
- * <p>shortcut: food a hopper brings to a station still counts for the player who last used it; forget the hand on automated input if that gets farmed.
+ * <p>One hand per station, not per piece: a hopper's or a villager's piece put in a vessel beside a player's makes the whole load nobody's.
  *
  * <p>Townstead (GPL-3.0) keeps the same memory on the block entity ({@code PlayerWorkHooks.rememberCookingPlayer}). Rejected: calling it, since it forgets the
  * player after the first piece and our stations finish pieces one by one.
