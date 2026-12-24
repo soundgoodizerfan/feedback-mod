@@ -161,6 +161,14 @@ versionRange = "[1.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Townstead (optional, on top of MCA). After it, so Feedback's copies of its files (data/townstead) replace its own.
+[[dependencies.${mod_id}]]
+modId = "townstead"
+type = "optional"
+versionRange = "[0.8,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Mixins (mixin/): other mods' recipes accept what a vanilla item is converted into.
 [[mixins]]
 config = "feedback.mixins.json"

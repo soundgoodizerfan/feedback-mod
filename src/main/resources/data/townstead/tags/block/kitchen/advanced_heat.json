@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "feedback:improved_furnace",
+    "feedback:burner",
+    "feedback:induction_stove"
+  ]
+}

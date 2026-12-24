@@ -1,0 +1,11 @@
+{
+  "color": "ff6b6b72",
+  "visible": true,
+  "priority": 7,
+  "icon": false,
+  "iconU": 240,
+  "iconV": 212,
+  "blocks": {
+    "#feedback:village/blast_furnaces": 1
+  }
+}

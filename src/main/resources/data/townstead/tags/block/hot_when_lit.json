@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "feedback:furnace",
+    "feedback:improved_furnace",
+    "feedback:smoker",
+    "feedback:blast_furnace",
+    "feedback:improved_blast_furnace",
+    "feedback:kiln",
+    "feedback:annealing_furnace",
+    "feedback:puddling_furnace",
+    "feedback:firebox",
+    "feedback:burner",
+    "feedback:flare",
+    "feedback:binding_brazier",
+    "feedback:source_hearth",
+    "feedback:campfire",
+    "feedback:soul_campfire"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "townstead:profession/v2",
+  "mods": {
+    "any": [
+      "legendarysurvivaloverhaul",
+      "cold_sweat",
+      "feedback"
+    ],
+    "not": "toughasnails"
+  },
+  "display_name": {
+    "translate": "career.townstead.climatologist"
+  },
+  "description": {
+    "translate": "career.townstead.climatologist.description"
+  },
+  "icon": "minecraft:campfire",
+  "skills": [
+    "weathered",
+    "forecast"
+  ],
+  "unlock_model": "experiential"
+}

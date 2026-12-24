@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "feedback:skillet",
+    "feedback:stockpot",
+    "feedback:firebox",
+    "feedback:burner"
+  ]
+}

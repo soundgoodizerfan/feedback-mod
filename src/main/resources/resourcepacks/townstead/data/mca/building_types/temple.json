@@ -1,0 +1,11 @@
+{
+  "color": "ffa891bd",
+  "visible": true,
+  "priority": 7,
+  "icon": false,
+  "iconU": 249,
+  "iconV": 212,
+  "blocks": {
+    "#feedback:village/brewing_stands": 1
+  }
+}

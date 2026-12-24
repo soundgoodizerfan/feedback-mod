@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "feedback:furnace",
+    "feedback:improved_furnace",
+    "feedback:smoker",
+    "feedback:firebox",
+    "feedback:burner"
+  ]
+}

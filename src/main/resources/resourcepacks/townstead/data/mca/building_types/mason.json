@@ -1,0 +1,11 @@
+{
+  "color": "ff7d7d7d",
+  "visible": true,
+  "priority": 7,
+  "icon": false,
+  "iconU": 247,
+  "iconV": 212,
+  "blocks": {
+    "#feedback:village/stonecutters": 1
+  }
+}

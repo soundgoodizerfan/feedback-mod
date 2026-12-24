@@ -1,0 +1,11 @@
+{
+  "color": "ff777f87",
+  "visible": true,
+  "priority": 7,
+  "icon": false,
+  "iconU": 250,
+  "iconV": 212,
+  "blocks": {
+    "#feedback:village/smithing_tables": 1
+  }
+}

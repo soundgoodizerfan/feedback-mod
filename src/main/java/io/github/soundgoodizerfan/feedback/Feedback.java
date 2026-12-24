@@ -125,6 +125,9 @@ public class Feedback {
         // Minecraft Comes Alive: by name and reflection only (compat/mca); its data is under data/mca and data/feedback.
         if (net.neoforged.fml.ModList.get().isLoaded("mca"))
             io.github.soundgoodizerfan.feedback.compat.mca.McaCompat.init();
+        // Townstead, on top of it: villagers work Feedback's stations (compat/townstead/api is compile-only against its jar).
+        if (net.neoforged.fml.ModList.get().isLoaded("townstead"))
+            io.github.soundgoodizerfan.feedback.compat.townstead.TownsteadCompat.init(modBus);
 
         if (net.neoforged.fml.ModList.get().isLoaded("malum"))
             io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat.initCommon();

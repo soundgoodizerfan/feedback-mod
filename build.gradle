@@ -138,6 +138,16 @@ if (goetyJar.exists()) {
     logger.warn('\n!!! libs/goety.jar MISSING: this build has NO Goety spells (foci, soul channeler casting).\n')
 }
 
+// Townstead and the MCA release it needs, for compat/townstead/api (villagers working Feedback's stations). Compile-only against local copies of the
+// release jars in libs/ (git-ignored, never committed, never in our jar). Both go to the dev client too: Townstead accepts exactly one MCA release.
+def townsteadJars = files('libs/mca.jar', 'libs/townstead.jar')
+if (townsteadJars.every { it.exists() }) {
+    dependencies { compileOnly townsteadJars }
+} else {
+    sourceSets.main.java.exclude 'io/github/soundgoodizerfan/feedback/compat/townstead/api/**'
+    logger.warn('\n!!! libs/mca.jar or libs/townstead.jar MISSING: this build has NO Townstead integration (villagers at Feedback stations).\n')
+}
+
 // Mods we want present in the dev client but never in our jar and never in our
 // published dependencies. FML in a dev run does not scan the runtime classpath for
 // mods, so putting them on it does nothing -- they have to land in the run's mods
@@ -148,6 +158,7 @@ configurations {
 
 tasks.register('syncDevMods', Sync) {
     from configurations.devMods
+    from townsteadJars.filter { it.exists() }
     into file('run/mods')
 }
 

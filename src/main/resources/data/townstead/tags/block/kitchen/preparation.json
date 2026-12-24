@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "feedback:prep_table",
+    "feedback:churn",
+    "feedback:drying_rack"
+  ]
+}

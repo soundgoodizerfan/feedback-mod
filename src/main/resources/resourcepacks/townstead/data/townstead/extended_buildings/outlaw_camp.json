@@ -1,0 +1,17 @@
+{
+  "schema": "townstead:extended_building/v1",
+  "core": "#minecraft:campfires",
+  "requires": [
+    {
+      "ground": true
+    }
+  ],
+  "catalog": {
+    "node_item": "minecraft:campfire"
+  },
+  "spirit": {
+    "clandestine": 4,
+    "martial": 4
+  },
+  "enclosure": "none"
+}
