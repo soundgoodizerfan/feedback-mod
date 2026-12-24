@@ -17,6 +17,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -44,7 +45,9 @@ public final class BuffEvents {
 
     @SubscribeEvent
     public static void onEaten(LivingEntityUseItemEvent.Finish event) {
-        if (!(event.getEntity() instanceof ServerPlayer player))
+        // A villager's meal ends the same way a player's does; the perks, the ward and the HUD line stay with the player.
+        LivingEntity player = event.getEntity();
+        if (player.level().isClientSide)
             return;
         // A jar is the container: its dose is the contained food's, and a sealed jar's spoilage clock is stopped.
         io.github.soundgoodizerfan.feedback.item.Canned can = event.getItem().get(FDataComponents.CANNED.get());
@@ -57,11 +60,11 @@ public final class BuffEvents {
         io.github.soundgoodizerfan.feedback.potion.Lacing lace = eaten.get(FDataComponents.LACING.get());
         if (meal != null && lace != null) {
             // A potion laced in (spec 7): a hidden dose through the same path, slowed by fat and fibre; the whole dish counts as eaten.
-            float absorb = Math.max(0f, (meal.fat() + meal.fibre()) * (1f + FoodPerk.get().tune(meal.compounds(), "absorb")));
+            float absorb = Math.max(0f, (meal.fat() + meal.fibre()) * (1f + tune(player, meal.compounds(), "absorb")));
             schedule(player, player.level().getGameTime() + Math.round(absorb * ProcessTuning.FOOD_BUFF_DELAY_TICKS), lace.effect(), lace.amplifier(), lace.duration());
             run(player, player.level().getGameTime());
-            if (lace.detectable(meal, player))
-                io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(player, net.minecraft.network.chat.Component.translatable("message.feedback.taste.off"), ProcessTuning.BITE_HUD_TICKS);
+            if (player instanceof ServerPlayer eater && lace.detectable(meal, eater))
+                io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(eater, net.minecraft.network.chat.Component.translatable("message.feedback.taste.off"), ProcessTuning.BITE_HUD_TICKS);
         }
         if (meal != null) {
             // Rotten food has nothing left in it to dose from (a dish carries its spoilage; a ladled serving carries none).
@@ -73,7 +76,7 @@ public final class BuffEvents {
             if (io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(eaten, player.level()).value() > ThermalTuning.WARM_TU.value()) {
                 player.setTicksFrozen(0);
                 player.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION,
-                        Math.round(ProcessTuning.WARM_MEAL_REGEN_TICKS * (1f + FoodPerk.get().tune(meal.compounds(), "warm_regen")))));
+                        Math.round(ProcessTuning.WARM_MEAL_REGEN_TICKS * (1f + tune(player, meal.compounds(), "warm_regen")))));
             }
             return;
         }
@@ -88,11 +91,16 @@ public final class BuffEvents {
         });
     }
 
-    private static void dose(ServerPlayer player, Map<String, Float> compounds, float absorb, float scale) {
+    /** The food perks reshape a player's doses only; anyone else eats the plain figures. */
+    private static float tune(LivingEntity who, Map<String, Float> compounds, String trait) {
+        return who instanceof ServerPlayer ? FoodPerk.get().tune(compounds, trait) : 0f;
+    }
+
+    private static void dose(LivingEntity player, Map<String, Float> compounds, float absorb, float scale) {
         long now = player.level().getGameTime();
         // Tune perks in the same meal reshape every dose: absorb moves the delay (and with it the crash and the stretch), duration lengthens up to double.
-        absorb = Math.max(0f, absorb * (1f + FoodPerk.get().tune(compounds, "absorb")));
-        float stretch = 1f + Math.max(0f, Math.min(1f, FoodPerk.get().tune(compounds, "duration")));
+        absorb = Math.max(0f, absorb * (1f + tune(player, compounds, "absorb")));
+        float stretch = 1f + Math.max(0f, Math.min(1f, tune(player, compounds, "duration")));
         for (Map.Entry<String, Float> e : compounds.entrySet()) {
             float strength = e.getValue() * scale;
             if (strength < ProcessTuning.FOOD_BUFF_MIN_STRENGTH)
@@ -100,8 +108,8 @@ public final class BuffEvents {
             int delay = Math.round(absorb * ProcessTuning.FOOD_BUFF_DELAY_TICKS);
             if (e.getKey().startsWith(FoodPerk.PREFIX)) {
                 String perk = e.getKey().substring(FoodPerk.PREFIX.length());
-                if (FoodPerk.get().dosed(perk))
-                    schedulePerk(player, now + delay, perk, strength);
+                if (player instanceof ServerPlayer p && FoodPerk.get().dosed(perk))
+                    schedulePerk(p, now + delay, perk, strength);
                 continue;
             }
             Compound c = CompoundTable.get().find(e.getKey()).orElse(null);
@@ -115,7 +123,7 @@ public final class BuffEvents {
         run(player, now);
     }
 
-    private static void schedule(ServerPlayer player, long due, ResourceLocation effect, int amplifier, int duration) {
+    private static void schedule(LivingEntity player, long due, ResourceLocation effect, int amplifier, int duration) {
         CompoundTag entry = new CompoundTag();
         entry.putLong("due", due);
         entry.putString("effect", effect.toString());
@@ -125,6 +133,38 @@ public final class BuffEvents {
         ListTag list = data.getList(KEY, Tag.TAG_COMPOUND);
         list.add(entry);
         data.put(KEY, list);
+        track(player);
+    }
+
+    /**
+     * Anyone who is not a player (a villager) has no tick of ours: the ones with a dose waiting are held here, and one server tick
+     * handler looks at them twice a second. Empty, it costs one check a tick, and nobody else is touched. A villager who comes back from
+     * an unloaded chunk with doses saved is held again on joining.
+     */
+    private static final java.util.Set<LivingEntity> WAITING = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+    private static void track(LivingEntity who) {
+        if (!(who instanceof net.minecraft.world.entity.player.Player))
+            WAITING.add(who);
+    }
+
+    @SubscribeEvent
+    public static void onJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (!event.getLevel().isClientSide && event.getEntity() instanceof LivingEntity who && who.getPersistentData().contains(KEY))
+            track(who);
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        if (WAITING.isEmpty() || event.getServer().getTickCount() % 10 != 0)
+            return;
+        for (var it = WAITING.iterator(); it.hasNext();) {
+            LivingEntity who = it.next();
+            if (who.isRemoved() || !who.getPersistentData().contains(KEY))
+                it.remove();
+            else
+                run(who, who.level().getGameTime());
+        }
     }
 
     private static void schedulePerk(ServerPlayer player, long due, String perk, float strength) {
@@ -179,7 +219,7 @@ public final class BuffEvents {
     }
 
     /** Start every dose that has come due. */
-    private static void run(ServerPlayer player, long now) {
+    private static void run(LivingEntity player, long now) {
         CompoundTag data = player.getPersistentData();
         if (!data.contains(KEY))
             return;
@@ -191,7 +231,8 @@ public final class BuffEvents {
             list.remove(i);
             // A perk dose names its perk; the original effect dose does not.
             if (entry.contains("perk")) {
-                FoodPerk.get().apply(player, entry.getString("perk"), entry.getFloat("strength"));
+                if (player instanceof ServerPlayer p)
+                    FoodPerk.get().apply(p, entry.getString("perk"), entry.getFloat("strength"));
                 continue;
             }
             ResourceLocation id = ResourceLocation.tryParse(entry.getString("effect"));

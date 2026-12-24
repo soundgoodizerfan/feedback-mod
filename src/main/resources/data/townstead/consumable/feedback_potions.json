@@ -1,0 +1,12 @@
+{
+  "schema": "townstead:consumable/v2",
+  "mods": ["feedback"],
+  "items": ["feedback:potion"],
+  "transaction": {
+    "mode": "observe_native",
+    "accounting": "consume_one",
+    "consumers": ["player"],
+    "servings": 1,
+    "remainder": { "mode": "none", "destination": "holder" }
+  }
+}
