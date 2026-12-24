@@ -205,5 +205,6 @@ public final class AttunementKinds {
         BlendKinds.register();
         FellKinds.register();
         ChromaKinds.register();
+        ManaKinds.register();
     }
 }

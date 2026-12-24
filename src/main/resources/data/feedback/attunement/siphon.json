@@ -1,0 +1,89 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ]
+    }
+  ],
+  "element": "moros",
+  "stages": 2,
+  "target": 0.5,
+  "band": 0.1,
+  "contacts": {
+    "struck": {
+      "kind": "siphon",
+      "twist": "blow"
+    },
+    "holder": {
+      "kind": "siphon_wielder",
+      "flaw": 1,
+      "twist": "always"
+    },
+    "attacker": {
+      "kind": "siphon_attacker",
+      "twist": "blow"
+    },
+    "wearer": {
+      "kind": "siphon_wielder",
+      "flaw": 1,
+      "twist": "always"
+    }
+  },
+  "roles": {
+    "mattress": {
+      "kind": "bed_siphon"
+    },
+    "bed_frame": {
+      "kind": "bed_siphon"
+    }
+  },
+  "mirror_contacts": {
+    "struck": {
+      "kind": "font",
+      "twist": "blow"
+    },
+    "holder": {
+      "kind": "font_wielder",
+      "flaw": 1,
+      "twist": "always"
+    },
+    "attacker": {
+      "kind": "font_attacker",
+      "twist": "blow"
+    },
+    "wearer": {
+      "kind": "font_wielder",
+      "flaw": 1,
+      "twist": "always"
+    }
+  },
+  "mirror": {
+    "mattress": {
+      "kind": "bed_font"
+    },
+    "bed_frame": {
+      "kind": "bed_font"
+    }
+  },
+  "offering": "specific_heat",
+  "mirror_books": [
+    {
+      "id": "ars_nouveau:mana_regen",
+      "parts": [
+        "lining",
+        "underlayer",
+        "handle",
+        "grip"
+      ]
+    }
+  ]
+}

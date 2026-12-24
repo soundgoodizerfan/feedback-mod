@@ -359,7 +359,6 @@
     "minecraft:knockback",
     "goety:velocity",
     "apothic_enchanting:shield_bash",
-    "ars_nouveau:reactive",
     "apothic_enchanting:reflective_defenses",
     {
       "id": "minecraft:punch",

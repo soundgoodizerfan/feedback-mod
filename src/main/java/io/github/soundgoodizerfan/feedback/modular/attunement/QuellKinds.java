@@ -43,10 +43,17 @@ public final class QuellKinds {
     }
 
     public static void register() {
-        AttunementKinds.onStrike("quell", (event, a) -> silence(event.getEntity(), QUELL_TICKS * a.level()));
-        AttunementKinds.onStruck("quell_attacker", (attacker, a) -> silence(attacker, QUELL_TICKS * a.level()));
+        AttunementKinds.onStrike("quell", (event, a) -> quell(event.getEntity(), a.level()));
+        AttunementKinds.onStruck("quell_attacker", (attacker, a) -> quell(attacker, a.level()));
         AttunementKinds.onStrike("kindle", (event, a) -> kindle(event.getEntity(), a.level(), KINDLE_TICKS));
         AttunementKinds.onStruck("kindle_attacker", (attacker, a) -> kindle(attacker, a.level(), KINDLE_TICKS));
+    }
+
+    /** A quelling blow or answer: silence, and the mana goes with it. */
+    private static void quell(LivingEntity who, int level) {
+        silence(who, QUELL_TICKS * level);
+        if (who instanceof net.minecraft.server.level.ServerPlayer player)
+            io.github.soundgoodizerfan.feedback.compat.JewelMana.drain(player);
     }
 
     /** {@code who} casts nothing and teleports nowhere for {@code ticks}. */

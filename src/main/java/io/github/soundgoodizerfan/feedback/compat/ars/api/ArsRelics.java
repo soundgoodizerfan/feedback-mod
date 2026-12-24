@@ -68,7 +68,8 @@ final class ArsRelics {
                 || held.getItem() == ItemsRegistry.MANIPULATION_ESSENCE.asItem()))
             return;
         GearBuild design = table.getItem() instanceof Modular ? ModularStacks.build(table) : null;
-        if (design == null || design.fills().stream().noneMatch(part -> BLADE.equals(GearBake.main(part, GearData.known()))))
+        boolean blade = design != null && design.fills().stream().anyMatch(part -> BLADE.equals(GearBake.main(part, GearData.known())));
+        if (!blade && !reactive(table, event.player))
             return;
         if (!event.level.isClientSide) {
             if (!table.has(DataComponentRegistry.SPELL_CASTER))
@@ -82,12 +83,18 @@ final class ArsRelics {
         event.setCanceled(true);
     }
 
+    private static boolean reactive(ItemStack stack, LivingEntity holder) {
+        return ArsReactive.level(stack, "reactive", holder) + ArsReactive.level(stack, "reactive_wielder", holder)
+                + ArsReactive.level(stack, "reactive_attacker", holder) > 0;
+    }
+
     private static void hit(LivingDamageEvent.Post event) {
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || !(attacker.level() instanceof ServerLevel level)
                 || event.getSource().getDirectEntity() != event.getSource().getEntity())
             return;
         ItemStack stack = attacker.getMainHandItem();
-        if (!(stack.getItem() instanceof Modular))
+        // A Reactive build casts its one spell by the word's own rules (ArsReactive), not twice.
+        if (!(stack.getItem() instanceof Modular) || reactive(stack, attacker))
             return;
         AbstractCaster<?> caster = SpellCasterRegistry.from(stack);
         if (caster == null || caster.getSpell().isEmpty())

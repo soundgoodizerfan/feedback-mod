@@ -27,6 +27,16 @@ public final class ArsMana {
         return true;
     }
 
+    /** Puts {@code mana} into the pool (negative takes), never past empty or full; returns the change made. */
+    public static float add(Player player, float mana) {
+        var pool = CapabilityRegistry.getMana(player);
+        if (pool == null)
+            return 0f;
+        double before = pool.getCurrentMana();
+        pool.setMana(Math.max(0d, Math.min(pool.getMaxMana(), before + mana)));
+        return (float) (pool.getCurrentMana() - before);
+    }
+
     public static float fill(Player player) {
         var mana = CapabilityRegistry.getMana(player);
         return mana == null || mana.getMaxMana() <= 0 ? 0f : (float) Math.min(1d, mana.getCurrentMana() / mana.getMaxMana());

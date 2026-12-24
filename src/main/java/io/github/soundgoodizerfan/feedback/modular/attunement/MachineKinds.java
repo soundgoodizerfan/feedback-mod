@@ -269,6 +269,9 @@ public final class MachineKinds {
         if (!(level instanceof ServerLevel server) || (before >= 1f && condition >= 1f))
             return condition;
         Map<String, Integer> levels = levels(design);
+        int reactive = levels.getOrDefault("reactive_shell", 0);
+        if (reactive > 0 && before > condition)
+            ReactiveHooks.shell.worn(server, pos, reactive);
         int tithe = levels.getOrDefault("tithe", 0);
         if (tithe > 0 && before > condition) {
             float xp = (before - condition) * TITHE_XP_PER_CONDITION * tithe;

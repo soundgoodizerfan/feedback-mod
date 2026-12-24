@@ -115,6 +115,13 @@ public class ModularBedBlock extends BedBlock {
         float damp = level.getBlockEntity(pos) instanceof ModularBedBlockEntity be
                 ? io.github.soundgoodizerfan.feedback.modular.attunement.RestKinds.dampShare(be.bed()) : 0f;
         super.fallOn(level, state, pos, entity, fallDistance * (1f - damp));
+        // A hop is not a landing: a fall of a block or more is.
+        if (fallDistance >= 1f && level instanceof net.minecraft.server.level.ServerLevel server && entity instanceof net.minecraft.world.entity.LivingEntity living
+                && level.getBlockEntity(pos) instanceof ModularBedBlockEntity bed) {
+            int reactive = io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.level(bed.bed(), "bed_reactive");
+            if (reactive > 0)
+                io.github.soundgoodizerfan.feedback.modular.attunement.ReactiveHooks.bed.used(server, pos, bed.bed(), living, reactive);
+        }
     }
 
     /** How much slower each level of anchor makes the planted bed to break. */

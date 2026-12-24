@@ -318,7 +318,6 @@
   },
   "offering": "hardness",
   "mirror_books": [
-    "ars_nouveau:mana_boost",
     "malum:capacitor",
     "opposing_force:mana_thrifter"
   ],

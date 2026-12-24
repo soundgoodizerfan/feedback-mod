@@ -88,6 +88,9 @@ public final class RestKinds {
         int tithe = lv(bed, "bed_tithe");
         if (tithe > 0)
             ExperienceOrb.award(level, player.position(), tithe * TITHE_XP_PER_LEVEL);
+        ManaKinds.wake(player, lv(bed, "bed_well") - lv(bed, "bed_hollow"), lv(bed, "bed_font"), lv(bed, "bed_siphon"));
+        if (lv(bed, "bed_reactive") > 0)
+            ReactiveHooks.bed.used(level, player.getSleepingPos().orElse(player.blockPosition()), bed, player, lv(bed, "bed_reactive"));
         int glow = lv(bed, "bed_glow");
         if (glow > 0)
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, GLOW_TICKS * glow));

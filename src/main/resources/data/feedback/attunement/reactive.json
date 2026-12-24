@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "element": "moros",
+  "stages": 2,
+  "target": 0.5,
+  "band": 0.1,
+  "mirror_contacts": {
+    "struck": {
+      "kind": "reactive",
+      "twist": "blow"
+    },
+    "holder": {
+      "kind": "reactive_wielder",
+      "flaw": 1,
+      "twist": "always"
+    },
+    "attacker": {
+      "kind": "reactive_attacker",
+      "twist": "blow"
+    },
+    "wearer": {
+      "kind": "reactive_wielder",
+      "flaw": 1,
+      "twist": "always"
+    }
+  },
+  "mirror": {
+    "vessel_shell": {
+      "kind": "reactive_shell"
+    },
+    "boiler_shell": {
+      "kind": "reactive_shell"
+    },
+    "tank_shell": {
+      "kind": "reactive_shell"
+    },
+    "mattress": {
+      "kind": "bed_reactive"
+    },
+    "bed_frame": {
+      "kind": "bed_reactive"
+    }
+  },
+  "mirror_books": [
+    {
+      "id": "ars_nouveau:reactive",
+      "parts": [
+        "blade",
+        "head",
+        "lining",
+        "plate"
+      ]
+    }
+  ]
+}

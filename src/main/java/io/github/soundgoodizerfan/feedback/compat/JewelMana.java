@@ -23,7 +23,7 @@ public final class JewelMana {
     private static final String IRONS = "irons_spellbooks", ARS = "ars_nouveau";
 
     private static boolean resolved;
-    private static MethodHandle ironsSpend, arsSpend;
+    private static MethodHandle ironsSpend, arsSpend, ironsAdd, arsAdd;
 
     private JewelMana() {
     }
@@ -33,12 +33,16 @@ public final class JewelMana {
             return;
         resolved = true;
         try {
-            if (ModList.get().isLoaded(IRONS))
-                ironsSpend = MethodHandles.publicLookup().findStatic(Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsApi"), "spend",
-                        MethodType.methodType(boolean.class, Player.class, float.class, boolean.class));
-            if (ModList.get().isLoaded(ARS))
-                arsSpend = MethodHandles.publicLookup().findStatic(Class.forName("io.github.soundgoodizerfan.feedback.compat.ars.api.ArsMana"), "spend",
-                        MethodType.methodType(boolean.class, Player.class, double.class, boolean.class));
+            if (ModList.get().isLoaded(IRONS)) {
+                Class<?> api = Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsApi");
+                ironsSpend = MethodHandles.publicLookup().findStatic(api, "spend", MethodType.methodType(boolean.class, Player.class, float.class, boolean.class));
+                ironsAdd = MethodHandles.publicLookup().findStatic(api, "add", MethodType.methodType(float.class, Player.class, float.class));
+            }
+            if (ModList.get().isLoaded(ARS)) {
+                Class<?> api = Class.forName("io.github.soundgoodizerfan.feedback.compat.ars.api.ArsMana");
+                arsSpend = MethodHandles.publicLookup().findStatic(api, "spend", MethodType.methodType(boolean.class, Player.class, double.class, boolean.class));
+                arsAdd = MethodHandles.publicLookup().findStatic(api, "add", MethodType.methodType(float.class, Player.class, float.class));
+            }
         } catch (ReflectiveOperationException | LinkageError e) {
             Feedback.LOGGER.warn("jewel mana: a mana pool could not be reached ({})", e.toString());
         }
@@ -67,6 +71,35 @@ public final class JewelMana {
         } catch (Throwable t) {
             Feedback.LOGGER.warn("jewel mana: the pool could not be billed ({})", t.toString());
             return false;
+        }
+    }
+
+    /** Puts {@code mana} into the preferred pool (negative takes), within what it holds; returns the change made. Server side. */
+    public static float add(Player player, float mana) {
+        resolve();
+        return change(arsFirst() ? arsAdd : ironsAdd, player, mana);
+    }
+
+    /** Empties every pool the player has. */
+    public static void drain(Player player) {
+        resolve();
+        change(ironsAdd, player, -Float.MAX_VALUE);
+        change(arsAdd, player, -Float.MAX_VALUE);
+    }
+
+    /** Fills the preferred pool. */
+    public static void fill(Player player) {
+        add(player, Float.MAX_VALUE);
+    }
+
+    private static float change(MethodHandle handle, Player player, float mana) {
+        if (handle == null)
+            return 0f;
+        try {
+            return (float) handle.invoke(player, mana);
+        } catch (Throwable t) {
+            Feedback.LOGGER.warn("jewel mana: the pool could not be changed ({})", t.toString());
+            return 0f;
         }
     }
 }

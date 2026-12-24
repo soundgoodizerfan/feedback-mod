@@ -50,6 +50,7 @@ public final class ArsApi {
         modBus.addListener(ArsApi::capabilities);
         ArsArmor.init();
         ArsRelics.init();
+        ArsReactive.init();
         ArsSpellGun.init();
         ArsPotions.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())

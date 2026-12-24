@@ -80,6 +80,15 @@ public final class IronsApi {
         return true;
     }
 
+    /** Puts {@code mana} into the pool (negative takes), never past empty or full; returns the change made. */
+    public static float add(Player player, float mana) {
+        MagicData data = MagicData.getPlayerMagicData(player);
+        float before = data.getMana();
+        float max = (float) player.getAttributeValue(AttributeRegistry.MAX_MANA);
+        data.setMana(Math.max(0f, Math.min(max, before + mana)));
+        return data.getMana() - before;
+    }
+
     /** The share of the player's Iron's mana pool that is full, 0 to 1. */
     public static float fill(Player player) {
         float max = (float) player.getAttributeValue(AttributeRegistry.MAX_MANA);
