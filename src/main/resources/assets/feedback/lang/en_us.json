@@ -754,6 +754,7 @@
   "tooltip.feedback.instrument_bag.count": "%s / %s instruments",
   "feedback.readout.more": "Scroll: %s above, %s below",
   "config.jade.plugin_feedback.radiation": "Radiation",
+  "config.jade.plugin_feedback.brew_memory": "Remembered brew",
   "config.jade.plugin_feedback.wearing": "Worn gear",
   "config.jade.plugin_feedback.pen": "Pen",
   "config.jade.plugin_feedback.counter": "Counter",

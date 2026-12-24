@@ -4,11 +4,7 @@ A data block that reads a Townstead order sheet and gives a [Controller](Control
 
 ## Crafting
 
-Made at the [Engineering Table](Engineering_Table.md) with a driver and two screws, from an order sheet, a coherer and Fine Copper Wire, with Electrical volume 2. The recipe exists only with Townstead installed.
-
-```recipe
-feedback:order_reader
-```
+Made at the [Engineering Table](Engineering_Table.md) with a driver and two screws, from an order sheet, a coherer and Fine Copper Wire, with Electrical volume 2. The three ingredients sit in one row, left to right: order sheet, coherer, Fine Copper Wire. The recipe exists only with Townstead installed.
 
 ## Using it
 
