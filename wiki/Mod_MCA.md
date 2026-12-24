@@ -1,6 +1,6 @@
 # Minecraft Comes Alive Reborn Compatibility and Integration
 
-**Optional.** With Minecraft Comes Alive Reborn (MCA) installed, its villagers use Feedback's [village economy](Villagers.md), its buildings recognize Feedback's blocks, and its rose gold is a material.
+**Optional.** With Minecraft Comes Alive Reborn (MCA) installed, its villagers use Feedback's [village economy](Villagers.md), its buildings recognize Feedback's blocks, and its rose gold is a material. With Townstead on top, see [Townstead](Mod_Townstead.md).
 
 ## Rose Gold
 

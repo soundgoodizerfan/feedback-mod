@@ -61,6 +61,10 @@ Landing inside a node makes its effect: the flask's center must be inside the no
 
 A dud leaves a **residue mark** on your map where the brew ended (or where a zone drained it away). Hovering the mark says what the nearest node you have not made *smells of*: the class of compound that node leans on, such as resin. The Dud Draft itself tastes of that class too. The mark stays until you make that node's potion.
 
+### Remembered brew
+
+The stand remembers the last good brew a player made in it, and with Jade installed it shows the potion when you look at it. A brew thinned with the ladle, or made of more than six ingredients, is not remembered. With Townstead installed a cleric repeats the remembered brew (see [Townstead](Mod_Townstead.md#brewing)).
+
 ### Potions
 
 A bottle of potion carries the effect, its level and length from where the brew landed, and a **potency** that fades. A bottle loses potency over a few days, faster in the warm and slower in the cold, and fading lowers its strength while its length stays the same. A bottle that has faded away has no effect. Drinking applies the effect. The fire potion sets the drinker alight for the bottle's length times one plus its level. The explosion potion detonates on the drinker like a stick of TNT: it breaks blocks around you and hurts hard, more so at higher levels. Do not drink it unprotected. A Dud Draft gives a short nausea, and its color leans toward the class of the nearest node you have not made (plain water-blue when there is none). Each family has a color.

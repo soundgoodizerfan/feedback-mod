@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-24
 
+- With Townstead installed, villagers cook and smelt at Feedback's vessels, campfires, Skillet and Stockpot, craft at the Engineering Table, repeat a Brewing Stand's remembered brew, and stoke Fireboxes and stock Ice Boxes. The Order Reader gives a program the lines of an order sheet (see Townstead, Order Reader).
 - Enchanted gear keeps what it could do. Each enchantment now goes on the part, and turns into the word, that comes closest to what it did before, for vanilla and every mod in the test pack (see Enchanting Table).
 - Words on a bow or crossbow string are carried by the arrow: Heat lights the target, Impulse shoves it. Scatter looses more arrows for the price of one, Edge pierces bodies and shields, and Recall brings the arrow back.
 - A Tide grip on a trident dashes you forward instead of throwing it, in water or rain.

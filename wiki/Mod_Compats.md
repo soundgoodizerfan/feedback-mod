@@ -40,6 +40,7 @@ The mods Feedback works with, and what each one gives you. Each has its own page
 | [Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners](Mod_Apotheosis.md) | Optional | The enchanting table reads Apothic room stats, the Enchanting Table of the Raven, an Infusion tab, rites for the Apothic enchantments, gun affixes, spawner harvest |
 | [Hex Casting](Mod_Hex_Casting.md) | Optional | Slate and Edified Wood count as materials, amethyst dust, a Directrix recipe that takes Feedback parts |
 | [Minecraft Comes Alive Reborn](Mod_MCA.md) | Optional | Rose Gold material, MCA recipes as heat rows, Feedback blocks in its buildings, hearts that raise a villager's standing toward you, a Counter button |
+| [Townstead](Mod_Townstead.md) | Optional | Villagers cook, smelt, craft at the Engineering Table, repeat brews and keep rooms warm or cool with Feedback's blocks, Cook and Cleric experience, the Order Reader |
 | [Other mods](#other-mods) | Optional | Fluid tags, shared biome and stone tags, and Feedback blocks accepted in place of vanilla ones |
 
 ## Other mods' foods
