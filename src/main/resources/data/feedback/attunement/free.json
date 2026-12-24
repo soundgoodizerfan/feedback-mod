@@ -242,7 +242,18 @@
   "offering": "lightness",
   "books": [
     "malum:weavers_haste",
-    "minecraft:swift_sneak"
+    {
+      "id": "minecraft:swift_sneak",
+      "parts": [
+        "underlayer"
+      ]
+    },
+    {
+      "id": "minecraft:sweeping_edge",
+      "parts": [
+        "haft"
+      ]
+    }
   ],
   "mirror_books": [
     "goety:duration"

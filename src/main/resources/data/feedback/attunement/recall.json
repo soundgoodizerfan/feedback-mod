@@ -265,14 +265,40 @@
     "pendant_stone": {
       "kind": "rewind",
       "twist": "always"
+    },
+    "string": {
+      "kind": "recall_shot",
+      "twist": "always"
     }
   },
   "offering": "density",
   "mirror_books": [
-    "minecraft:loyalty",
     "goety:magnet",
-    "malum:rebound",
-    "goety:fealty"
+    "goety:fealty",
+    {
+      "id": "minecraft:loyalty",
+      "parts": [
+        "haft"
+      ]
+    },
+    {
+      "id": "malum:rebound",
+      "parts": [
+        "haft"
+      ]
+    },
+    {
+      "id": "minecraft:infinity",
+      "parts": [
+        "string"
+      ]
+    },
+    {
+      "id": "apothic_enchanting:endless_quiver",
+      "parts": [
+        "string"
+      ]
+    }
   ],
   "books": [
     "thaumicbases:eldritch_bane"

@@ -357,12 +357,29 @@
   "offering": "lightness",
   "books": [
     "minecraft:knockback",
-    "minecraft:punch",
     "goety:velocity",
-    "apothic_enchanting:rebounding",
     "apothic_enchanting:shield_bash",
-    "minecraft:thorns",
     "ars_nouveau:reactive",
-    "apothic_enchanting:reflective_defenses"
+    "apothic_enchanting:reflective_defenses",
+    {
+      "id": "minecraft:punch",
+      "parts": [
+        "string"
+      ]
+    },
+    {
+      "id": "minecraft:thorns",
+      "parts": [
+        "plate"
+      ]
+    }
+  ],
+  "mirror_books": [
+    {
+      "id": "minecraft:blast_protection",
+      "parts": [
+        "underlayer"
+      ]
+    }
   ]
 }

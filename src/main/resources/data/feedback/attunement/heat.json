@@ -353,14 +353,29 @@
   },
   "books": [
     "minecraft:fire_aspect",
-    "minecraft:flame",
-    "goety:burning"
+    "goety:burning",
+    {
+      "id": "minecraft:flame",
+      "parts": [
+        "string"
+      ]
+    }
   ],
   "mirror_books": [
     "apothic_enchanting:icy_thorns",
-    "opposing_force:freeze",
     "opposing_force:frost_aspect",
-    "minecraft:frost_walker"
+    {
+      "id": "minecraft:frost_walker",
+      "parts": [
+        "plate"
+      ]
+    },
+    {
+      "id": "opposing_force:freeze",
+      "parts": [
+        "string"
+      ]
+    }
   ],
   "offering": "melting_point"
 }

@@ -260,25 +260,57 @@ public final class Rites {
         return phraseOf(enchantment).map(Phrase::effect);
     }
 
-    /** A word as another mod's enchantment says it: the effect, whether it is the mirror side, and its twists. */
-    public record Phrase(Attunements.Effect effect, boolean mirrored, List<Twist> twists) {
+    /** A word as another mod's enchantment says it: the effect, whether it is the mirror side, its twists, and the parts it belongs on (none: any). */
+    public record Phrase(Attunements.Effect effect, boolean mirrored, Attunements.Book book) {
+        public List<Twist> twists() {
+            return book.twists();
+        }
+
         /** The twists that mean anything on a part of this role and class; the rest are left off it. */
         public java.util.Set<Twist> on(String role, String cls) {
-            return twists.stream().filter(t -> effect.takes(t, role, cls, mirrored)).collect(java.util.stream.Collectors.toSet());
+            return twists().stream().filter(t -> effect.takes(t, role, cls, mirrored)).collect(java.util.stream.Collectors.toSet());
+        }
+
+        /**
+         * How well a part in {@code socket} suits the phrase, higher better, {@link Integer#MIN_VALUE} for not at all: the order the enchantment
+         * names its parts in, or for one that names none the fewest flaws, a face over any other, never a part that turns on its holder.
+         */
+        public int suits(String socket, String cls, boolean face) {
+            Attunements.Behaviour b = effect.on(socket, cls, mirrored);
+            if (b == null || b.kind().isEmpty())
+                return Integer.MIN_VALUE;
+            if (!book.parts().isEmpty())
+                return book.parts().contains(socket) ? -book.parts().indexOf(socket) : Integer.MIN_VALUE;
+            return Attunements.onHolder(b) ? Integer.MIN_VALUE : -10 * b.flaw() + (face ? 5 : 0);
         }
     }
 
+    /** The phrases a vanilla enchantment stands for, in the order they are tried on an item: fallbacks last. */
+    public static List<Phrase> phrasesOf(ResourceLocation enchantment) {
+        Phrases now = phrases;
+        if (now == null || now.of() != Attunements.known())
+            phrases = now = Phrases.read(Attunements.known());
+        return now.byEnchantment().getOrDefault(enchantment, List.of());
+    }
+
+    /** Every phrase by its enchantment, for the table of effects it was read from: a reload brings a new table. */
+    private record Phrases(Map<ResourceLocation, Attunements.Effect> of, Map<ResourceLocation, List<Phrase>> byEnchantment) {
+        static Phrases read(Map<ResourceLocation, Attunements.Effect> effects) {
+            Map<ResourceLocation, List<Phrase>> out = new java.util.HashMap<>();
+            for (Attunements.Effect e : effects.values()) {
+                e.books().forEach(b -> out.computeIfAbsent(b.id(), k -> new ArrayList<>()).add(new Phrase(e, false, b)));
+                e.mirrorBooks().forEach(b -> out.computeIfAbsent(b.id(), k -> new ArrayList<>()).add(new Phrase(e, true, b)));
+            }
+            out.values().forEach(l -> l.sort(java.util.Comparator.comparing(p -> p.book().fallback())));
+            return new Phrases(effects, out);
+        }
+    }
+
+    private static volatile Phrases phrases;
+
     /** The phrase a vanilla enchantment stands for, if an attunement names it. */
     public static Optional<Phrase> phraseOf(ResourceLocation enchantment) {
-        for (Attunements.Effect e : Attunements.known().values()) {
-            for (Attunements.Book b : e.books())
-                if (b.id().equals(enchantment))
-                    return Optional.of(new Phrase(e, false, b.twists()));
-            for (Attunements.Book b : e.mirrorBooks())
-                if (b.id().equals(enchantment))
-                    return Optional.of(new Phrase(e, true, b.twists()));
-        }
-        return Optional.empty();
+        return phrasesOf(enchantment).stream().findFirst();
     }
 
     /**
@@ -345,57 +377,74 @@ public final class Rites {
         return stack.is(Items.ENCHANTED_BOOK);
     }
 
+    /** The optional sockets of {@code type} that {@code enchantments} belong on first: a converted piece is given those it lacks (a boot's lining, for Feather Falling). */
+    public static java.util.Set<String> wants(GearType type, ItemEnchantments enchantments) {
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        enchantments.keySet().forEach(e -> e.unwrapKey().flatMap(k -> phraseOf(k.location()))
+                .flatMap(p -> p.book().parts().stream().filter(type.sockets()::containsKey).findFirst())
+                .filter(s -> type.sockets().get(s).optional()).ifPresent(out::add));
+        return out;
+    }
+
     /**
-     * A vanilla enchanted tool's enchantments laid onto the parts of its converted design: each goes on the part whose role does the most good with
-     * its effect (a row with the fewest flaws, a working face over any other, the first in the type's order), at the vanilla level up to five, while
-     * level 1 fits within the part's capacity of its element,
-     * lowered to what fits. An enchantment no attunement names, or no part fits, is dropped.
+     * A vanilla enchanted tool's enchantments laid onto the parts of its converted design, each where it does what the enchantment did
+     * ({@link Phrase#suits}): the first part the enchantment names that has room for its whole level, else the one with room for most of it.
+     * Levels are lowered to what fits: within capacity on the working part, whose flaws would show, and as far over it elsewhere as a player may write. An enchantment no attunement names, or no part fits, is dropped.
      */
     public static GearBuild attuneConverted(GearBuild build, GearType type, ItemEnchantments enchantments, Map<ResourceLocation, Material> materials) {
-        GearData data = GearData.known();
         GearBuild out = build;
-        List<Map.Entry<Phrase, Integer>> phrases = new ArrayList<>();
-        enchantments.entrySet().forEach(entry -> entry.getKey().unwrapKey().flatMap(k -> phraseOf(k.location()))
-                .ifPresent(p -> phrases.add(Map.entry(p, entry.getIntValue()))));
-        // A part holds a word once, so of two that share one the plain comes before the twisted, then the higher level: Sharpness is never lost to Sweeping Edge.
-        phrases.sort(java.util.Comparator.<Map.Entry<Phrase, Integer>>comparingInt(e -> e.getKey().twists().size()).thenComparing(e -> -e.getValue()));
-        for (var entry : phrases) {
-            Phrase phrase = entry.getKey();
-            Attunements.Effect effect = phrase.effect();
-            // An enchantment the effect stands for on its mirror side is written reversed, on the parts the mirror acts on.
-            boolean mirrored = phrase.mirrored();
-            String best = null;
-            int bestIndex = -1, bestScore = Integer.MIN_VALUE;
-            for (String socket : type.sockets().keySet()) {
-                java.util.List<GearBuild.Fill> in = out.sockets().getOrDefault(socket, java.util.List.of());
-                for (int i = 0; i < in.size(); i++) {
-                    GearBuild.Fill p = in.get(i);
-                    GearPart part = data.parts().get(p.part());
-                    Material m = materials.get(GearBake.main(p, data));
-                    if (part == null || m == null)
-                        continue;
-                    String cls = Attunements.classOf(part);
-                    Attunements.Behaviour b = effect.on(socket, cls, mirrored);
-                    if (b == null || Attunements.onHolder(b) || p.attuned().containsKey(effect.key())
-                            || AttunementField.fit(Twist.write(phrase.on(socket, cls), p.attuned(), effect.key()), effect, mirrored ? -1 : 1, m, materials, 0) == 0)
-                        continue;
-                    int score = -10 * b.flaw() + ("working_face".equals(cls) || socket.equals(type.wearing()) ? 5 : 0);
-                    if (score > bestScore) {
-                        best = socket;
-                        bestIndex = i;
-                        bestScore = score;
-                    }
+        List<Map.Entry<List<Phrase>, Integer>> all = new ArrayList<>();
+        enchantments.entrySet().forEach(entry -> entry.getKey().unwrapKey().map(k -> phrasesOf(k.location())).filter(p -> !p.isEmpty())
+                .ifPresent(p -> all.add(Map.entry(p, entry.getIntValue()))));
+        // A part holds a word once, so of two that share one the plain comes before the twisted, then the higher level: Sharpness is never lost to Breach.
+        all.sort(java.util.Comparator.<Map.Entry<List<Phrase>, Integer>>comparingInt(e -> e.getKey().get(0).twists().size()).thenComparing(e -> -e.getValue()));
+        for (var entry : all)
+            for (Phrase phrase : entry.getKey()) {
+                GearBuild placed = place(out, type, phrase, entry.getValue(), materials);
+                if (placed != null) {
+                    out = placed;
+                    break;
                 }
             }
-            if (best != null) {
-                java.util.List<GearBuild.Fill> in = new ArrayList<>(out.sockets().get(best));
-                GearBuild.Fill p = in.get(bestIndex);
-                p = p.withAttuned(Twist.write(phrase.on(best, Attunements.classOf(data.parts().get(p.part()))), p.attuned(), effect.key()));
-                int level = AttunementField.fit(p.attuned(), effect, mirrored ? -entry.getValue() : entry.getValue(), materials.get(GearBake.main(p, data)), materials, 0);
-                in.set(bestIndex, p.withAttuned(effect.key(), level));
-                out = out.with(best, in);
+        return out;
+    }
+
+    /** {@code build} with {@code phrase} written on the part that suits it best, or null when none takes it. */
+    private static GearBuild place(GearBuild build, GearType type, Phrase phrase, int level, Map<ResourceLocation, Material> materials) {
+        GearData data = GearData.known();
+        Attunements.Effect effect = phrase.effect();
+        int signed = phrase.mirrored() ? -level : level, bestIndex = -1, bestFit = 0;
+        String best = null;
+        long bestScore = Long.MIN_VALUE;
+        for (String socket : type.sockets().keySet()) {
+            List<GearBuild.Fill> in = build.sockets().getOrDefault(socket, List.of());
+            for (int i = 0; i < in.size(); i++) {
+                GearBuild.Fill p = in.get(i);
+                GearPart part = data.parts().get(p.part());
+                Material m = materials.get(GearBake.main(p, data));
+                if (part == null || m == null || p.attuned().containsKey(effect.key()))
+                    continue;
+                String cls = Attunements.classOf(part);
+                int suits = phrase.suits(socket, cls, "working_face".equals(cls) || socket.equals(type.wearing()));
+                int fit = suits == Integer.MIN_VALUE ? 0
+                        : AttunementField.fit(Twist.write(phrase.on(socket, cls), p.attuned(), effect.key()), effect, signed, m, materials,
+                                socket.equals(type.primary()) ? 0 : ModularTuning.ATTUNE_WRITE_OVER);
+                // A named part with no room for the whole level gives way to the next one named; an unnamed one is chosen by what the word does there.
+                long score = suits + (phrase.book().parts().isEmpty() ? 0L : 100L * Math.abs(fit));
+                if (fit != 0 && score > bestScore) {
+                    best = socket;
+                    bestIndex = i;
+                    bestFit = fit;
+                    bestScore = score;
+                }
             }
         }
-        return out;
+        if (best == null)
+            return null;
+        List<GearBuild.Fill> in = new ArrayList<>(build.sockets().get(best));
+        GearBuild.Fill p = in.get(bestIndex);
+        in.set(bestIndex, p.withAttuned(Twist.write(phrase.on(best, Attunements.classOf(data.parts().get(p.part()))), p.attuned(), effect.key()))
+                .withAttuned(effect.key(), bestFit));
+        return build.with(best, in);
     }
 }

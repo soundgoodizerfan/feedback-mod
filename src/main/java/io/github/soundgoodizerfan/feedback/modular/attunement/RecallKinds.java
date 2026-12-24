@@ -182,6 +182,57 @@ public final class RecallKinds {
         });
     }
 
+    /** Ticks between looks at an arrow that is to come back. */
+    private static final int ARROW_LOOK = 10;
+    /** Set on an arrow that is on its way back, so that a copy loaded from disk can be picked up. */
+    private static final String RETURNING = "feedback_returning";
+
+    /**
+     * An arrow off a recalling string goes back to {@code owner} about two seconds after it was loosed, or as soon as it has stopped if it flew
+     * longer. Nobody else can pick it up meanwhile. An arrow that could not have been picked up anyway stays as it is.
+     * One saved to disk while it waits is an ordinary arrow again when it loads ({@link #onArrowLoaded}).
+     */
+    static void returnArrow(net.minecraft.world.entity.projectile.AbstractArrow arrow, net.minecraft.world.entity.player.Player owner) {
+        if (arrow.pickup != net.minecraft.world.entity.projectile.AbstractArrow.Pickup.ALLOWED)
+            return;
+        arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
+        arrow.getPersistentData().putBoolean(RETURNING, true);
+        ItemStack back = arrow.getPickupItemStackOrigin().copy();
+        later(COME_BACK_TICKS, () -> bringBack(arrow, owner, back, null));
+    }
+
+    private static void bringBack(net.minecraft.world.entity.projectile.AbstractArrow arrow, net.minecraft.world.entity.player.Player owner, ItemStack back,
+                                  net.minecraft.world.phys.Vec3 last) {
+        // Gone with its chunk, not used up: the saved arrow is the one that counts.
+        if (arrow.getRemovalReason() != null && arrow.getRemovalReason().shouldSave())
+            return;
+        boolean there = !arrow.isRemoved();
+        if (there && !arrow.position().equals(last)) {
+            net.minecraft.world.phys.Vec3 now = arrow.position();
+            later(last == null ? 1 : ARROW_LOOK, () -> bringBack(arrow, owner, back, now));
+            return;
+        }
+        if (owner.isRemoved() || !owner.isAlive()) {
+            if (there)
+                arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.ALLOWED;
+            else
+                arrow.spawnAtLocation(back);
+            return;
+        }
+        arrow.discard();
+        if (!owner.getInventory().add(back))
+            owner.drop(back, false);
+        owner.level().playSound(null, owner, net.minecraft.sounds.SoundEvents.TRIDENT_RETURN, net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 1.5f);
+    }
+
+    @SubscribeEvent
+    public static void onArrowLoaded(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (event.loadedFromDisk() && event.getEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow && arrow.getPersistentData().getBoolean(RETURNING)) {
+            arrow.getPersistentData().remove(RETURNING);
+            arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.ALLOWED;
+        }
+    }
+
     @SubscribeEvent
     public static void onToss(net.neoforged.neoforge.event.entity.item.ItemTossEvent event) {
         comeBack(event.getEntity(), event.getPlayer());

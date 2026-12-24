@@ -286,12 +286,49 @@
   },
   "offering": "lightness",
   "books": [
-    "minecraft:density",
-    "minecraft:quick_charge"
+    {
+      "id": "minecraft:density",
+      "parts": [
+        "head"
+      ]
+    },
+    {
+      "id": "minecraft:quick_charge",
+      "parts": [
+        "prod",
+        "string",
+        "limbs"
+      ]
+    }
   ],
   "mirror_books": [
-    "malum:ascension",
-    "minecraft:wind_burst",
-    "minecraft:piercing"
+    {
+      "id": "minecraft:power",
+      "parts": [
+        "string",
+        "limbs",
+        "prod"
+      ]
+    },
+    {
+      "id": "minecraft:feather_falling",
+      "parts": [
+        "underlayer"
+      ]
+    },
+    {
+      "id": "minecraft:wind_burst",
+      "parts": [
+        "haft",
+        "pommel"
+      ]
+    },
+    {
+      "id": "malum:ascension",
+      "parts": [
+        "haft",
+        "pommel"
+      ]
+    }
   ]
 }

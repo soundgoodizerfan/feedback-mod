@@ -82,6 +82,8 @@ public final class Throwing {
         ModularFigures figures = ModularStacks.figures(weapon);
         if (figures == null || ModularStacks.broken(weapon))
             return false;
+        if (io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.dash(weapon, player, figures.get(Fig.DAMAGE)))
+            return true;
         float effort = effort(held, params);
         float mass = Math.max(0.1f, figures.get(Fig.MASS));
         float speed = launchSpeed(mass) * effort;

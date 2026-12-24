@@ -69,9 +69,15 @@ public class ModularCrossbow extends net.minecraft.world.item.CrossbowItem imple
     @Override
     protected void shoot(ServerLevel level, LivingEntity shooter, InteractionHand hand, ItemStack weapon, List<ItemStack> ammo,
                          float velocity, float inaccuracy, boolean crit, @Nullable LivingEntity target) {
-        super.shoot(level, shooter, hand, weapon, ammo, RangedDispatch.launch(weapon, ModularStacks.launch(weapon, velocity)),
-                RangedDispatch.spread(weapon, inaccuracy), crit, target);
+        RangedDispatch.split(weapon, shooter, ammo, shot -> super.shoot(level, shooter, hand, weapon, shot,
+                RangedDispatch.launch(weapon, ModularStacks.launch(weapon, velocity)), RangedDispatch.spread(weapon, inaccuracy), crit, target));
         ModularStacks.strain(weapon, shooter, hand);
+    }
+
+    @Override
+    protected void shootProjectile(LivingEntity shooter, net.minecraft.world.entity.projectile.Projectile projectile, int index, float velocity,
+                                   float inaccuracy, float angle, @Nullable LivingEntity target) {
+        super.shootProjectile(shooter, projectile, index, velocity, inaccuracy, angle + RangedDispatch.splitAngle(), target);
     }
 
     /** Ticks held for a full load: the baked draw of the prod and string (as the bow's), times the archetype's load multiple. */

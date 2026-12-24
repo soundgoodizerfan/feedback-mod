@@ -286,12 +286,38 @@
     }
   },
   "books": [
-    "minecraft:depth_strider",
-    "minecraft:riptide",
-    "minecraft:aqua_affinity"
+    {
+      "id": "minecraft:depth_strider",
+      "parts": [
+        "plate"
+      ]
+    },
+    {
+      "id": "minecraft:aqua_affinity",
+      "parts": [
+        "plate"
+      ]
+    },
+    {
+      "id": "minecraft:riptide",
+      "parts": [
+        "haft"
+      ]
+    }
   ],
   "offering": "specific_heat",
   "mirror_books": [
-    "minecraft:respiration"
+    {
+      "id": "minecraft:respiration",
+      "parts": [
+        "underlayer"
+      ]
+    },
+    {
+      "id": "minecraft:impaling",
+      "parts": [
+        "head"
+      ]
+    }
   ]
 }

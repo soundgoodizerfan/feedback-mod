@@ -96,6 +96,14 @@ public final class HoldKinds {
             event.setAmount(event.getAmount() * (1f + Math.max(-GRIP_MOST, Math.min(GRIP_MOST, level * GRIP_BLOW_PER_LEVEL))));
     }
 
+    /** How much further round, and how much harder on everything but the one struck, a level of a loose grip lets a swing carry. [OPEN] until played */
+    private static final float CARRY_PER_LEVEL = 0.15f;
+
+    /** The multiple of a swing's width, and of what it does to those beside its target, in a loose grip. */
+    public static float carry(ItemStack weapon, LivingEntity wielder) {
+        return 1f + CARRY_PER_LEVEL * TideKinds.level(weapon, "loose_wielder", wielder);
+    }
+
     /** The share of a shot's strain that reaches the hand: a locked grip takes some up, a loose one lets more through. */
     public static float gripKick(ItemStack gun, LivingEntity shooter) {
         return 1f - Math.max(-GRIP_MOST, Math.min(GRIP_MOST, (TideKinds.level(gun, "locked_wielder", shooter) - TideKinds.level(gun, "loose_wielder", shooter)) * GRIP_KICK_PER_LEVEL));

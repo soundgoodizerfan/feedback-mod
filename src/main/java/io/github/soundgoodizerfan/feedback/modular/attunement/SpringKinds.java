@@ -54,10 +54,29 @@ public final class SpringKinds {
         AttunementKinds.onStruck("launch_attacker", (attacker, a) -> launch(attacker, a.level()));
         AttunementKinds.onStrike("slam", (event, a) -> slam(event.getEntity(), a.level()));
         AttunementKinds.onStruck("slam_attacker", (attacker, a) -> slam(attacker, a.level()));
+        // Its fall smash is burst's, once the smash has settled how the wielder moves.
         AttunementKinds.onStrike("hop_wielder", (event, a) -> {
             if (event.getSource().isDirect() && !io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() && event.getSource().getEntity() instanceof LivingEntity wielder)
                 up(wielder, Math.min(HOP_CAP, a.level() * HOP_PER_LEVEL));
         });
+    }
+
+    /** Upward speed a falling smash gives with one level of hop and what each more adds (vanilla Wind Burst's), after a fall of {@link #BURST_FALL} blocks; a longer fall gives more, a shorter less. */
+    private static final double BURST = 1.2, BURST_PER_LEVEL = 0.5, BURST_LEAST = 0.7, BURST_MOST = 1.5;
+    private static final float BURST_FALL = 7f;
+    /** Damage a level of slam adds to a falling smash per block fallen (vanilla Density's). */
+    private static final float SLAM_SMASH_PER_BLOCK = 0.5f;
+
+    /** A falling smash landed: a sprung grip throws its holder back up, higher the further they fell. */
+    public static void burst(LivingEntity wielder, ItemStack weapon, float fall) {
+        int level = TideKinds.level(weapon, "hop_wielder", wielder);
+        if (level > 0)
+            up(wielder, (BURST + BURST_PER_LEVEL * (level - 1)) * Math.min(BURST_MOST, BURST_LEAST + (1 - BURST_LEAST) * fall / BURST_FALL));
+    }
+
+    /** What a dead-weight head adds to a falling smash after a fall of {@code fall} blocks. */
+    public static float smash(LivingEntity wielder, ItemStack weapon, float fall) {
+        return TideKinds.level(weapon, "slam", wielder) * SLAM_SMASH_PER_BLOCK * fall;
     }
 
     private static void launch(LivingEntity body, int level) {
@@ -87,6 +106,8 @@ public final class SpringKinds {
     private static final float REFERENCE_MASS = 80f;
     /** Extra fall damage per level of deaden: nothing gives, so the landing is a hard stop. [OPEN] until played. */
     private static final float DEADEN_PER_LEVEL = 0.25f;
+    /** Share of a fall's damage a level of coil in the legs and boots takes off (vanilla Feather Falling's), and the most. */
+    private static final float SOFT_PER_LEVEL = 0.12f, SOFT_MOST = 0.75f;
 
     private static int worn(net.minecraft.world.entity.player.Player player, String kind, boolean wear) {
         int total = 0;
@@ -143,7 +164,7 @@ public final class SpringKinds {
 
     @SubscribeEvent
     public static void onShot(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide || !(event.getEntity() instanceof AbstractArrow arrow) || arrow.tickCount > 0)
+        if (event.getLevel().isClientSide || event.loadedFromDisk() || !(event.getEntity() instanceof AbstractArrow arrow) || arrow.tickCount > 0)
             return;
         ItemStack weapon = arrow.getWeaponItem();
         if (weapon == null || !(weapon.getItem() instanceof ModularBow || weapon.getItem() instanceof ModularCrossbow))
@@ -151,6 +172,13 @@ public final class SpringKinds {
         int level = level(weapon, "store");
         if (level > 0)
             arrow.setDeltaMovement(arrow.getDeltaMovement().scale(1f + STORE_PER_LEVEL * level));
+        // Edge on the string: the arrow cuts through what it strikes and flies on, one body more a level.
+        LivingEntity shooter = arrow.getOwner() instanceof LivingEntity l ? l : null;
+        int through = shooter == null ? 0 : TideKinds.level(weapon, "pierce_shot", shooter);
+        if (through > 0)
+            io.github.soundgoodizerfan.feedback.modular.combat.RangedDispatch.pierce(arrow, Math.min(Byte.MAX_VALUE, arrow.getPierceLevel() + through));
+        if (shooter instanceof net.minecraft.world.entity.player.Player player && TideKinds.level(weapon, "recall_shot", player) > 0)
+            RecallKinds.returnArrow(arrow, player);
     }
 
     /** Takes an extra tick off the remaining draw now and then, so a drawn bow reaches full charge sooner by that share. */
@@ -183,6 +211,10 @@ public final class SpringKinds {
         int dead = TideKinds.level(e.getMainHandItem(), "deaden_wielder", e) + TideKinds.level(e.getOffhandItem(), "deaden_wielder", e) + TideKinds.worn(e, "deaden_wielder");
         if (dead > 0)
             event.setDamageMultiplier(event.getDamageMultiplier() * (1f + DEADEN_PER_LEVEL * dead));
+        // Snap's flip: a sprung lining gives under the landing.
+        int soft = e instanceof net.minecraft.world.entity.player.Player player ? coil(player, false) : 0;
+        if (soft > 0)
+            event.setDamageMultiplier(event.getDamageMultiplier() * (1f - Math.min(SOFT_MOST, SOFT_PER_LEVEL * soft)));
         var be = e.level().getBlockEntity(e.blockPosition().below());
         var levels = be == null ? java.util.Map.<String, Integer>of() : MachineAura.levelsOf(be);
         int coil = levels.getOrDefault("coil", 0), deaden = levels.getOrDefault("deaden", 0);

@@ -120,7 +120,8 @@ public final class MeleeSweep {
                 continue;
             float base = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
             float bonus = EnchantmentHelper.modifyDamage(level, weapon, target, source, base) - base;
-            float amount = base * (0.2f + charge * charge * 0.8f) + bonus * charge;
+            float amount = (base * (0.2f + charge * charge * 0.8f) + bonus * charge)
+                    * io.github.soundgoodizerfan.feedback.modular.attunement.HoldKinds.carry(weapon, player);
             if (target.hurt(source, amount)) {
                 landed = true;
                 if (!sweeping) // a sweep shoves sideways, in StyleEffects

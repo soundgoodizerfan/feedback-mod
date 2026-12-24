@@ -182,7 +182,8 @@
     "wear_litres": 0.3,
     "primary": "plate",
     "defaults": {
-      "plate": "feedback:wrought_iron"
+      "plate": "feedback:wrought_iron",
+      "underlayer": "feedback:leather"
     },
     "vanilla": {
       "chestplate": "ingot",

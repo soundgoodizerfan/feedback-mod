@@ -4,7 +4,14 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-24
 
-- Books and gear with these enchantments now turn into words instead of nothing: Respiration, Aqua Affinity, Frost Walker, Soul Speed, Swift Sneak, Quick Charge, Multishot, Piercing, Density, Breach and Wind Burst, and those of Opposing Force, Thaumic Bases, Deeper and Darker and Apothic Spawners (see Enchanting Table).
+- Enchanted gear keeps what it could do. Each enchantment now goes on the part, and turns into the word, that comes closest to what it did before, for vanilla and every mod in the test pack (see Enchanting Table).
+- Words on a bow or crossbow string are carried by the arrow: Heat lights the target, Impulse shoves it. Scatter looses more arrows for the price of one, Edge pierces bodies and shields, and Recall brings the arrow back.
+- A Tide grip on a trident dashes you forward instead of throwing it, in water or rain.
+- A Snap head hits harder the further you fall, and a Spring haft or pommel throws you back up after a falling smash. A Spring lining softens landings.
+- Bead on a weapon hurts sea life, and moves water and lava away only while you sneak. A Tide helmet digs under water at full speed.
+- Glaze boots are fast on soul sand and Cold boots freeze water. A Pull lining weakens explosions. A Free grip hits the others in a sweep harder.
+- Vanilla armor gains a leather lining when its enchantments need one: Protection, Feather Falling, Respiration and Swift Sneak sit there.
+- Fixed: the game crashed when an attuned shield was drawn.
 
 ## 2026-12-23
 

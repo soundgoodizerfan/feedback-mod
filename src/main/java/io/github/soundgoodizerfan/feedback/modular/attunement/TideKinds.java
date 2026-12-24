@@ -49,11 +49,18 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class TideKinds {
 
     /** Extra breath (the Respiration attribute) per level of seal. [OPEN] until played */
-    private static final double SEAL_PER_LEVEL = 0.5;
+    private static final double SEAL_PER_LEVEL = 1;
     /** Water movement efficiency per level of stride. [OPEN] until played */
     private static final double STRIDE_PER_LEVEL = 0.2;
     /** Submerged mining speed per level of affinity. [OPEN] until played */
     private static final double AFFINITY_PER_LEVEL = 0.3;
+    /** Submerged mining speed any level of a wet helmet plate gives: what vanilla Aqua Affinity adds, which is all that water takes. */
+    private static final double HELMET_AFFINITY = 0.8;
+    /** Speed (blocks a tick) a wet grip's dash gives at one level and what each more adds, vanilla Riptide's, the least of it that lifts a body off the ground, and the ticks it spins. */
+    private static final double DASH = 1.5, DASH_PER_LEVEL = 0.75, DASH_LIFT = 0.4;
+    private static final int DASH_TICKS = 20;
+    /** Extra damage a level of a water-shedding head does what lives in water (vanilla Impaling's). */
+    private static final float DRY_OUT_PER_LEVEL = 2.5f;
 
     private static final ResourceLocation SEAL = id("tide_seal");
     private static final ResourceLocation STRIDE = id("tide_stride");
@@ -95,7 +102,12 @@ public final class TideKinds {
                 event.setAmount(event.getAmount() * Math.max(0f, 1f - a.level() * DRY_LOSS_PER_LEVEL));
         });
         // Oleum on a head: the blow beads water off what it strikes, so a fire on it burns on.
-        AttunementKinds.onStrike("dry_blow", (event, a) -> keepFire(event.getEntity(), a.level()));
+        // It draws the water out of what lives in it, as a dousing head hurts what water hurts.
+        AttunementKinds.onStrike("dry_blow", (event, a) -> {
+            keepFire(event.getEntity(), a.level());
+            if (event.getEntity().getType().is(net.minecraft.tags.EntityTypeTags.SENSITIVE_TO_IMPALING))
+                event.setAmount(event.getAmount() + a.level() * DRY_OUT_PER_LEVEL);
+        });
         AttunementKinds.onStruck("dry_attacker", (attacker, a) -> keepFire(attacker, a.level()));
         AttunementKinds.onStruck("douse_attacker", (attacker, a) -> {
             if (attacker.isSensitiveToWater())
@@ -113,6 +125,26 @@ public final class TideKinds {
     private static void keepFire(LivingEntity target, int level) {
         if (target.isOnFire() && !target.isInWaterOrRain())
             target.setRemainingFireTicks(target.getRemainingFireTicks() + level * KEEP_FIRE_TICKS_PER_LEVEL);
+    }
+
+    /**
+     * A wet grip in water or rain: the water takes hold of the weapon, so letting go of a throw carries the holder along their look instead, spinning
+     * into whatever is in the way for {@code damage}. False when the grip is dry or there is no water, and the weapon is thrown as ever.
+     */
+    public static boolean dash(ItemStack weapon, Player player, float damage) {
+        int level = level(weapon, "wet_wielder", player);
+        if (level <= 0 || !player.isInWaterOrRain() || player.isPassenger())
+            return false;
+        weapon.hurtAndBreak(io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.cap(weapon, 1), player,
+                net.minecraft.world.entity.LivingEntity.getSlotForHand(player.getUsedItemHand()));
+        var go = player.getDeltaMovement().add(player.getLookAngle().scale(DASH + DASH_PER_LEVEL * (level - 1)));
+        player.setDeltaMovement(go.x, player.onGround() ? Math.max(go.y, DASH_LIFT) : go.y, go.z);
+        player.hurtMarked = true;
+        player.startAutoSpinAttack(DASH_TICKS, damage, weapon);
+        player.level().playSound(null, player, (level >= 3 ? SoundEvents.TRIDENT_RIPTIDE_3 : level == 2 ? SoundEvents.TRIDENT_RIPTIDE_2 : SoundEvents.TRIDENT_RIPTIDE_1).value(),
+                SoundSource.PLAYERS, 1f, 1f);
+        Feedback.LOGGER.debug("[dash] {} level {} speed {}", player.getScoreboardName(), level, go.length());
+        return true;
     }
 
     private static int held(Player player, String kind) {
@@ -240,6 +272,8 @@ public final class TideKinds {
         ItemStack held = player.getMainHandItem();
         double mining = (level(held, "affinity", player) + level(held, "douse", player)) * AFFINITY_PER_LEVEL
                 - (level(held, "balk", player) + level(held, "dry_blow", player)) * BALK_PER_LEVEL;
+        if (level(player.getItemBySlot(EquipmentSlot.HEAD), "douse_attacker", player) > 0)
+            mining += HELMET_AFFINITY;
         sync(player, Attributes.SUBMERGED_MINING_SPEED, AFFINITY, Math.max(BALK_LEAST, mining));
         sync(player, Attributes.MOVEMENT_SPEED, WADE, player.isInWater()
                 ? -level(player.getItemBySlot(EquipmentSlot.FEET), "dry_attacker", player) * WADE_DRAG_PER_LEVEL : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
@@ -252,7 +286,15 @@ public final class TideKinds {
         }
     }
 
-    /** Cold on boots (chill_attacker on the plate or body of a boot): lava source under the wearer's feet cools to obsidian, which runs again soon after. */
+    /** Cold boots keep the heat of a floor (magma, a campfire) from their wearer. */
+    @SubscribeEvent
+    public static void onHotFloor(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
+        if (event.getSource().is(net.minecraft.tags.DamageTypeTags.BURN_FROM_STEPPING)
+                && level(event.getEntity().getItemBySlot(EquipmentSlot.FEET), "chill_attacker", event.getEntity()) > 0)
+            event.setCanceled(true);
+    }
+
+    /** Cold on boots (chill_attacker on the plate or body of a boot): lava source under the wearer's feet cools to obsidian and water freezes to frosted ice, both of which run again soon after. */
     @SubscribeEvent
     public static void onWalk(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
@@ -278,6 +320,12 @@ public final class TideKinds {
                         && state.getFluidState().isSource() && level.getBlockState(at.above()).isAir()) {
                     level.setBlockAndUpdate(at, Blocks.OBSIDIAN.defaultBlockState());
                     crust.put(at.immutable(), level.getGameTime() + WALKER_TICKS);
+                } else if (player.onGround() && state.getBlock() instanceof LiquidBlock && state.getFluidState().is(FluidTags.WATER)
+                        && state.getFluidState().isSource() && level.getBlockState(at.above()).isAir()
+                        && level.isUnobstructed(Blocks.FROSTED_ICE.defaultBlockState(), at, net.minecraft.world.phys.shapes.CollisionContext.empty())) {
+                    // Vanilla's own ice: it thaws by itself.
+                    level.setBlockAndUpdate(at, Blocks.FROSTED_ICE.defaultBlockState());
+                    level.scheduleTick(at.immutable(), Blocks.FROSTED_ICE, net.minecraft.util.Mth.nextInt(level.random, 60, 120));
                 }
             }
     }

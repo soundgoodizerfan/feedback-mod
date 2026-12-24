@@ -17,7 +17,7 @@
   },
   "roles": {
     "plate": {
-      "kind": "fracture",
+      "kind": "soak",
       "flaw": -1
     },
     "binding": {
@@ -532,14 +532,24 @@
   },
   "starter": true,
   "books": [
-    "minecraft:protection",
-    "minecraft:unbreaking",
-    "minecraft:projectile_protection",
-    "minecraft:blast_protection",
-    "minecraft:fire_protection",
-    "minecraft:feather_falling",
     "goety:hardy",
-    "goety:royalty"
+    "goety:royalty",
+    {
+      "id": "minecraft:unbreaking",
+      "parts": [
+        "binding",
+        "plate",
+        "underlayer",
+        "limbs",
+        "stock",
+        "pivot",
+        "rim",
+        "pommel",
+        "haft",
+        "guard",
+        "head"
+      ]
+    }
   ],
   "mirror_contacts": {
     "struck": {
@@ -1067,5 +1077,14 @@
       "kind": "cast_ward_mirror"
     }
   },
-  "offering": "toughness"
+  "offering": "toughness",
+  "mirror_books": [
+    {
+      "id": "minecraft:protection",
+      "parts": [
+        "underlayer",
+        "plate"
+      ]
+    }
+  ]
 }

@@ -40,7 +40,11 @@ public final class AttunedGlint extends RenderType {
             return vanilla;
         // 5 bits a channel: the averages of a few elements are few, and the cache stays small
         int key = tint & 0xF8F8F8;
-        return (translucent ? TRANSLUCENT : GLINT).computeIfAbsent(key, k -> create(k, translucent));
+        RenderType kind = (translucent ? TRANSLUCENT : GLINT).computeIfAbsent(key, k -> create(k, translucent));
+        // As vanilla's glints have: without its own buffer the item's own texture would end this one's batch while both are drawn to (a shield, a staff, a gun).
+        net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource().fixedBuffers
+                .computeIfAbsent(kind, k -> new com.mojang.blaze3d.vertex.ByteBufferBuilder(k.bufferSize()));
+        return kind;
     }
 
     private static RenderType create(int rgb, boolean translucent) {

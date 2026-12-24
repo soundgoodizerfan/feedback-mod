@@ -327,6 +327,11 @@
   "books": [
     "minecraft:lure",
     "minecraft:luck_of_the_sea",
-    "apothic_enchanting:tempting"
+    {
+      "id": "apothic_enchanting:tempting",
+      "parts": [
+        "haft"
+      ]
+    }
   ]
 }

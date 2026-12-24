@@ -176,13 +176,25 @@ public final class ImpulseKinds {
         attacker.hurtMarked = true;
     }
 
+    /** Share of a blast's shove a level of a dragging lining takes off (vanilla Blast Protection's). */
+    private static final double BLAST_HOLD_PER_LEVEL = 0.15;
+
+    @SubscribeEvent
+    public static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (!player.level().isClientSide && player.tickCount % 10 == 0)
+            TideKinds.sync(player, net.minecraft.world.entity.ai.attributes.Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, Feedback.id("impulse_blast"),
+                    Math.min(1, TideKinds.worn(player, "dragged_wielder") * BLAST_HOLD_PER_LEVEL));
+    }
+
+    /** Blast and fall damage a damping piece takes off, and blast damage alone for a lining that pulls the wearer in against the push. */
     public static void onDamp(LivingIncomingDamageEvent event) {
         if (!event.getSource().is(DamageTypeTags.IS_EXPLOSION) && !event.getSource().is(DamageTypeTags.IS_FALL))
             return;
         float share = 0f;
         for (ItemStack worn : GearKinds.worn(event.getEntity()))
             for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn))
-                if (a.kind().equals("damp"))
+                if (a.kind().equals("damp") || a.kind().equals("dragged_wielder") && event.getSource().is(DamageTypeTags.IS_EXPLOSION))
                     share += a.level() * DAMP_PER_LEVEL;
         if (share > 0f)
             event.setAmount(event.getAmount() * (1f - Math.min(DAMP_CAP, share)));

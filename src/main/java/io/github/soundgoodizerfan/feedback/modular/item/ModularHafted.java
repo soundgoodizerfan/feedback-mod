@@ -230,7 +230,8 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         ItemStack weapon = source.getWeaponItem() != null ? source.getWeaponItem() : ItemStack.EMPTY;
         if (!(source.getDirectEntity() instanceof LivingEntity attacker) || !smashes(weapon, attacker))
             return 0f;
-        return super.getAttackDamageBonus(target, damage, source) * Hammer.weight(weapon);
+        return (super.getAttackDamageBonus(target, damage, source)
+                + io.github.soundgoodizerfan.feedback.modular.attunement.SpringKinds.smash(attacker, weapon, attacker.fallDistance)) * Hammer.weight(weapon);
     }
 
     /** A chop style brings a raised shield down for vanilla's own time (a skill's longer disable replaces it). */
@@ -255,8 +256,10 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
             GearFaces.useHead(style.head());
         try {
             if (smashes(stack, attacker)) {
+                float fall = attacker.fallDistance;
                 Hammer.paySmash(attacker, stack);
                 super.postHurtEnemy(stack, target, attacker);
+                io.github.soundgoodizerfan.feedback.modular.attunement.SpringKinds.burst(attacker, stack, fall);
                 return;
             }
             String combat = GearFaces.combat(stack);

@@ -161,7 +161,8 @@
     "wear_litres": 0.28,
     "primary": "plate",
     "defaults": {
-      "plate": "feedback:wrought_iron"
+      "plate": "feedback:wrought_iron",
+      "underlayer": "feedback:leather"
     },
     "vanilla": {
       "leggings": "ingot",

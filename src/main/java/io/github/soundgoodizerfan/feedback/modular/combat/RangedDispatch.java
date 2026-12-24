@@ -34,6 +34,39 @@ public final class RangedDispatch {
     /** True for the length of a hushed bow's release, on the server thread only. */
     private static boolean hush;
 
+    /** Degrees between the arrows of a split shot (vanilla Multishot's). */
+    private static final float SPLIT_DEGREES = 10f;
+    /** How far to the side the arrow being loosed goes, on the server thread only; 0 outside {@link #split}. */
+    private static float splitAngle;
+
+    public static float splitAngle() {
+        return splitAngle;
+    }
+
+    /**
+     * Looses {@code ammo} through {@code shoot}, and with a splitting string ({@code split_shot}) two more of it for every two levels, fanned out
+     * to either side. The extra ones are never picked up, and each costs the weapon a use, as vanilla's do.
+     */
+    public static void split(ItemStack weapon, LivingEntity shooter, java.util.List<ItemStack> ammo, java.util.function.Consumer<java.util.List<ItemStack>> shoot) {
+        // Rounded up: with its material's help a single level acts as two, and it is one pair of arrows still, as Multishot's is.
+        int sides = (io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.level(weapon, "split_shot", shooter) + 1) / 2;
+        java.util.List<ItemStack> extra = sides == 0 ? java.util.List.of() : ammo.stream().filter(a -> !a.isEmpty()).map(a -> {
+            ItemStack copy = a.copy();
+            copy.set(net.minecraft.core.component.DataComponents.INTANGIBLE_PROJECTILE, net.minecraft.util.Unit.INSTANCE);
+            return copy;
+        }).toList();
+        shoot.accept(ammo);
+        try {
+            for (int i = 1; i <= sides; i++)
+                for (int side = -1; side <= 1 && !extra.isEmpty() && !weapon.isEmpty(); side += 2) {
+                    splitAngle = side * i * SPLIT_DEGREES;
+                    shoot.accept(extra);
+                }
+        } finally {
+            splitAngle = 0f;
+        }
+    }
+
     /** The product of {@code name} over the traits the weapon has (its archetype and its addons); {@code fallback} when none names it. */
     private static float param(ItemStack weapon, String name, float fallback) {
         return param(ModularTraits.actives(weapon), name, fallback);

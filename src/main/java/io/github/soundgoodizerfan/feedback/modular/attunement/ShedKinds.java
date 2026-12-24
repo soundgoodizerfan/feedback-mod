@@ -24,7 +24,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * How Bead (Brine's mirror) keeps water off: with a {@code dry_blow} or {@code balk} head in the main hand or a {@code dry_attacker} boot, water and
+ * How Bead (Brine's mirror) keeps water off: with a {@code dry_blow} or {@code balk} head in the main hand of a sneaking holder, or a {@code dry_attacker} boot, water and
  * lava flow back from the holder: the cells around the holder's feet and head, as far as the level, are kept clear of fluid. The
  * checks run every few ticks and do nothing without a part that carries the kind. A source block shed is only held back, as frost walker's
  * ice is: it is remembered and put back once the holder has gone beyond reach of it or no longer carries the kind (and on server stop);
@@ -51,7 +51,10 @@ public final class ShedKinds {
 
     private static int shed(Player player) {
         ItemStack held = player.getMainHandItem();
-        return Math.min(SHED_MOST, TideKinds.level(held, "dry_blow", player) + TideKinds.level(held, "balk", player)
+        // Held low (sneaking), and not in a wet grip, which holds the water to it: else no one could swim or dive with such a head.
+        int head = player.isShiftKeyDown() && TideKinds.level(held, "wet_wielder", player) == 0
+                ? TideKinds.level(held, "dry_blow", player) + TideKinds.level(held, "balk", player) : 0;
+        return Math.min(SHED_MOST, head
                 + TideKinds.level(player.getItemBySlot(EquipmentSlot.FEET), "dry_attacker", player));
     }
 

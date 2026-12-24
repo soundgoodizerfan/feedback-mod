@@ -163,6 +163,10 @@
     },
     "tray_deck": {
       "kind": "needle_away"
+    },
+    "string": {
+      "kind": "split_shot",
+      "twist": "always"
     }
   },
   "mirror_contacts": {
@@ -331,7 +335,18 @@
   "books": [
     "goety:radius",
     "malum:weavers_propagation",
-    "minecraft:multishot"
+    {
+      "id": "minecraft:multishot",
+      "parts": [
+        "string"
+      ]
+    },
+    {
+      "id": "apothic_enchanting:crescendo_of_bolts",
+      "parts": [
+        "string"
+      ]
+    }
   ],
   "mirror_books": [
     "goety:range",

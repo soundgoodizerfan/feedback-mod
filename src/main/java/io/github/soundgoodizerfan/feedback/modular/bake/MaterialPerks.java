@@ -275,6 +275,15 @@ public final class MaterialPerks {
                 AttunementKinds.strike(event, attunement);
             return;
         }
+        // An arrow carries what the string that threw it says; a word on what the archer holds acts on the archer, not on the arrow.
+        if (event.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow && arrow.getWeaponItem() != null
+                && (arrow.getWeaponItem().getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularBow
+                || arrow.getWeaponItem().getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCrossbow)) {
+            for (Attunement attunement : attunements(arrow.getWeaponItem(), attacker))
+                if (!Attunements.onHolder(attunement.kind()))
+                    AttunementKinds.strike(event, attunement);
+            return;
+        }
         if (event.getSource().getDirectEntity() != attacker)
             return;
         ItemStack weapon = StrikeSource.weapon(attacker, event.getSource());

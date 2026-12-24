@@ -27,8 +27,8 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 /**
  * Virtual enchantment levels from Apotheosis affixes and gems, as attunement effects on modular gear. Apotheosis grants those levels through
  * {@code GetEnchantmentLevelEvent} (what {@code ItemStack.getAllEnchantments} reports), which modular gear has no vanilla effect for. Here each
- * level an attunement names (its {@code books}, or {@code mirror_books} for the reversed side) acts as that attunement, with its twists, on the part whose role does the
- * most good with it (fewest flaws, a working face over any other), exactly as a converted tool's enchantments are laid ({@code Rites.attuneConverted}),
+ * level an attunement names (its {@code books}, or {@code mirror_books} for the reversed side) acts as that attunement, with its twists, on the part that suits
+ * it ({@code Rites.Phrase.suits}), as a converted tool's enchantments are laid ({@code Rites.attuneConverted}),
  * but never written: it lives while the affix or gem does. Only a stack carrying Apotheosis affixes or socketed gems is asked; a re-entrant ask
  * (our own events asking the same stack) is answered with none. Taken: the component ids and the event. Rejected: their level-boosting rules.
  */
@@ -55,39 +55,40 @@ public final class ApothicVirtual {
             var enchantments = stack.getAllEnchantments(server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT));
             for (var entry : enchantments.entrySet()) {
                 ResourceLocation id = entry.getKey().unwrapKey().map(k -> k.location()).orElse(null);
-                Rites.Phrase phrase = id == null ? null : Rites.phraseOf(id).orElse(null);
-                if (phrase == null)
-                    continue;
-                Attunements.Effect effect = phrase.effect();
-                boolean mirrored = phrase.mirrored();
                 int level = Math.min(ModularTuning.riteCeiling(), entry.getIntValue());
-                int bestScore = Integer.MIN_VALUE;
-                MaterialPerks.Attunement best = null;
-                for (Map.Entry<String, List<GearBuild.Fill>> socket : build.sockets().entrySet()) {
-                    // shortcut: the new sockets carry no attunement class; the wearing socket stands in for working_face, fix when sockets name one.
-                    String cls = socket.getKey().equals(type.wearing()) ? "working_face" : "";
-                    for (GearBuild.Fill p : socket.getValue()) {
-                        Material m = MaterialIngredient.materialsNow().get(GearBake.main(p, data));
-                        if (m == null)
-                            continue;
-                        Attunements.Behaviour b = effect.on(socket.getKey(), cls, mirrored);
-                        if (b == null || b.kind().isEmpty() || Attunements.onHolder(b))
-                            continue;
-                        int score = -10 * b.flaw() + ("working_face".equals(cls) ? 5 : 0);
-                        if (score > bestScore) {
-                            bestScore = score;
-                            Attunements.Behaviour other = effect.on(socket.getKey(), cls, !mirrored);
-                            best = new MaterialPerks.Attunement(b.kind(), level, m, phrase.on(socket.getKey(), cls), b.reach(), other == null ? "" : other.kind());
-                        }
+                for (Rites.Phrase phrase : id == null ? List.<Rites.Phrase>of() : Rites.phrasesOf(id)) {
+                    MaterialPerks.Attunement acts = act(build, data, type, phrase, level);
+                    if (acts != null) {
+                        out.add(acts);
+                        break;
                     }
                 }
-                if (best != null)
-                    out.add(best);
             }
             return out;
         } finally {
             ASKING.set(false);
         }
+    }
+
+    /** {@code phrase} acting on the part of {@code build} that suits it best, or null when none does. */
+    private static MaterialPerks.Attunement act(GearBuild build, GearData data, GearType type, Rites.Phrase phrase, int level) {
+        MaterialPerks.Attunement best = null;
+        int bestScore = Integer.MIN_VALUE;
+        for (Map.Entry<String, List<GearBuild.Fill>> socket : build.sockets().entrySet()) {
+            // shortcut: the new sockets carry no attunement class; the wearing socket stands in for working_face, fix when sockets name one.
+            boolean face = socket.getKey().equals(type.wearing());
+            String cls = face ? "working_face" : "";
+            int score = phrase.suits(socket.getKey(), cls, face);
+            for (GearBuild.Fill p : socket.getValue()) {
+                Material m = MaterialIngredient.materialsNow().get(GearBake.main(p, data));
+                if (m == null || score <= bestScore)
+                    continue;
+                bestScore = score;
+                Attunements.Behaviour b = phrase.effect().on(socket.getKey(), cls, phrase.mirrored()), other = phrase.effect().on(socket.getKey(), cls, !phrase.mirrored());
+                best = new MaterialPerks.Attunement(b.kind(), level, m, phrase.on(socket.getKey(), cls), b.reach(), other == null ? "" : other.kind());
+            }
+        }
+        return best;
     }
 
     /** Whether the stack carries Apotheosis affixes or socketed gems at all (a cheap component read, so plain gear is never asked). */

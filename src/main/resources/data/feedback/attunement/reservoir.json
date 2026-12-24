@@ -318,10 +318,8 @@
   },
   "offering": "hardness",
   "mirror_books": [
-    "minecraft:infinity",
     "ars_nouveau:mana_boost",
     "malum:capacitor",
-    "apothic_enchanting:endless_quiver",
     "opposing_force:mana_thrifter"
   ],
   "books": [

@@ -69,9 +69,27 @@ public final class ClingKinds {
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.min(SLOW_CAP, (int) (SLOW_TICKS * friction(a) * a.level())), SLOW_AMP));
     }
 
+    /** Walking speed a slick boot adds on a soul block at one level and what each more adds (vanilla Soul Speed's). */
+    private static final double SOUL = 0.0405, SOUL_PER_LEVEL = 0.0105;
+    private static final net.minecraft.resources.ResourceLocation SOUL_ID = Feedback.id("cling_soul");
+
+    /** Nothing in soul sand gets a hold on a slick boot: it does not slow the wearer, who runs faster there. */
+    private static void soul(Player p) {
+        int level = TideKinds.level(p.getItemBySlot(EquipmentSlot.FEET), "slick_attacker", p);
+        // In the air what the last step gave lasts, but not once the boots are off.
+        if (level > 0 && !p.onGround())
+            return;
+        if (!p.level().getBlockState(p.getBlockPosBelowThatAffectsMyMovement()).is(net.minecraft.tags.BlockTags.SOUL_SPEED_BLOCKS))
+            level = 0;
+        TideKinds.sync(p, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, SOUL_ID, level > 0 ? SOUL + SOUL_PER_LEVEL * (level - 1) : 0);
+        TideKinds.sync(p, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_EFFICIENCY, SOUL_ID, level > 0 ? 1 : 0);
+    }
+
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
         Player p = event.getEntity();
+        if (!p.level().isClientSide && p.tickCount % PERIOD == 0)
+            soul(p);
         if (p.level().isClientSide || p.tickCount % PERIOD != 0 || !p.onGround() || p.getItemBySlot(EquipmentSlot.FEET).isEmpty())
             return;
         boolean pushing = p.zza != 0 || p.xxa != 0;

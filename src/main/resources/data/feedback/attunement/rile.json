@@ -117,6 +117,34 @@
       "kind": "cast_rile_mirror"
     }
   },
-  "books": [],
+  "books": [
+    {
+      "id": "minecraft:efficiency",
+      "parts": [
+        "haft"
+      ]
+    },
+    {
+      "id": "apothic_enchanting:miners_fervor",
+      "parts": [
+        "haft"
+      ]
+    },
+    {
+      "id": "malum:animated",
+      "parts": [
+        "haft"
+      ]
+    },
+    {
+      "id": "apothic_enchanting:berserkers_fury",
+      "parts": [
+        "underlayer"
+      ],
+      "twists": [
+        "fury"
+      ]
+    }
+  ],
   "offering": "melting_point"
 }

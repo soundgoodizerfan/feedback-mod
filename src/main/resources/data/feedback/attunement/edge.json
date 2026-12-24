@@ -151,6 +151,10 @@
     },
     "bead_5": {
       "kind": "cast_edge"
+    },
+    "string": {
+      "kind": "pierce_shot",
+      "twist": "always"
     }
   },
   "mirror_contacts": {
@@ -163,6 +167,10 @@
       "twist": "always"
     },
     "attacker": {
+      "kind": "catch",
+      "twist": "always"
+    },
+    "wearer": {
       "kind": "catch",
       "twist": "always"
     }
@@ -284,32 +292,34 @@
   "starter": true,
   "books": [
     "minecraft:sharpness",
-    "minecraft:efficiency",
-    "apothic_enchanting:miners_fervor",
-    {
-      "id": "minecraft:sweeping_edge",
-      "twists": [
-        "momentum"
-      ]
-    },
-    {
-      "id": "apothic_enchanting:berserkers_fury",
-      "twists": [
-        "fury"
-      ]
-    },
-    {
-      "id": "apothic_enchanting:crescendo_of_bolts",
-      "twists": [
-        "echo"
-      ]
-    },
     {
       "id": "minecraft:breach",
       "twists": [
         "hedge"
       ]
+    },
+    {
+      "id": "minecraft:efficiency",
+      "parts": [
+        "blade"
+      ],
+      "fallback": true
+    },
+    {
+      "id": "minecraft:piercing",
+      "parts": [
+        "string"
+      ]
     }
   ],
-  "offering": "hardness"
+  "offering": "hardness",
+  "mirror_books": [
+    {
+      "id": "minecraft:projectile_protection",
+      "parts": [
+        "underlayer",
+        "plate"
+      ]
+    }
+  ]
 }

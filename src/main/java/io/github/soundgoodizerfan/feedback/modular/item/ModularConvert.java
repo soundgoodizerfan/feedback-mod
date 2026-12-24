@@ -275,11 +275,23 @@ public final class ModularConvert {
     /** The stack of {@code build}: what vanilla enchanted it with becomes attunements, and its name, trim, carried attributes and wear stay. */
     private static ItemStack finish(ItemStack vanilla, GearBuild build, GearType type, ResourceLocation typeId, Map<ResourceLocation, Material> materials,
                                     float carried) {
-        // What vanilla enchanted it with becomes attunements on the parts that do most with them; the vanilla enchantments go, so nothing counts twice.
+        // What vanilla enchanted it with becomes attunements on the parts where they do what they did; the vanilla enchantments go, so nothing counts twice.
         net.minecraft.world.item.enchantment.ItemEnchantments enchants = vanilla.getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS,
                 net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
-        if (!enchants.isEmpty())
+        if (!enchants.isEmpty()) {
+            // A part an enchantment belongs on that vanilla never drew (an armour piece's lining) is there if the type names what it is made of.
+            for (String socket : io.github.soundgoodizerfan.feedback.modular.attunement.Rites.wants(type, enchants)) {
+                com.google.gson.JsonObject defaults = type.carried().has("defaults") ? type.carried().getAsJsonObject("defaults") : new com.google.gson.JsonObject();
+                if (!build.sockets().getOrDefault(socket, List.of()).isEmpty() || !defaults.has(socket))
+                    continue;
+                GearType.Socket s = type.sockets().get(socket);
+                PartBenchShaping.Option shape = ToolDesigns.standard(s, GearData.known().types());
+                Optional<Material.Located> stock = ToolDesigns.located(s, shape, ResourceLocation.parse(defaults.get(socket).getAsString()), materials);
+                if (stock.isPresent())
+                    build = build.with(socket, List.of(ToolDesigns.part(socket, s, stock.get(), shape, Math.max(1, s.min()))));
+            }
             build = io.github.soundgoodizerfan.feedback.modular.attunement.Rites.attuneConverted(build, type, enchants, materials);
+        }
         ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(typeId), vanilla.getCount());
         out.applyComponents(vanilla.getComponentsPatch());
         out.remove(net.minecraft.core.component.DataComponents.ENCHANTMENTS);

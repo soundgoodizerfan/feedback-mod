@@ -58,13 +58,20 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
         ).apply(i, Behaviour::new));
     }
 
-    /** Another enchantment this effect stands for, with the twists that make it the same phrase; in a file, a bare id is one with none. */
-    public record Book(ResourceLocation id, java.util.List<Twist> twists) {
+    /**
+     * Another enchantment this effect stands for, with the twists that make it the same phrase; in a file, a bare id is one with none.
+     *
+     * @param parts the sockets where the word does what the enchantment did, best first; empty leaves the part to {@link Rites#place}.
+     * @param fallback for an item the enchantment's other word has no part on (shears have no haft): tried last, and never what its book becomes.
+     */
+    public record Book(ResourceLocation id, java.util.List<Twist> twists, java.util.List<String> parts, boolean fallback) {
         // Always written in full: a list that mixed ids and rows would not survive every format the row is synced in.
         static final Codec<Book> CODEC = Codec.withAlternative(RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("id").forGetter(Book::id),
-                Twist.CODEC.sizeLimitedListOf(Twist.MOST).optionalFieldOf("twists", java.util.List.of()).forGetter(Book::twists)
-        ).apply(i, Book::new)), ResourceLocation.CODEC, id -> new Book(id, java.util.List.of()));
+                Twist.CODEC.sizeLimitedListOf(Twist.MOST).optionalFieldOf("twists", java.util.List.of()).forGetter(Book::twists),
+                Codec.STRING.listOf().optionalFieldOf("parts", java.util.List.of()).forGetter(Book::parts),
+                Codec.BOOL.optionalFieldOf("fallback", false).forGetter(Book::fallback)
+        ).apply(i, Book::new)), ResourceLocation.CODEC, id -> new Book(id, java.util.List.of(), java.util.List.of(), false));
     }
 
     /**
@@ -219,9 +226,13 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
         AttunementField.clear();
     }
 
-    /** Whether a behaviour turns on whoever holds the part (the {@code _wielder} kinds): nothing written for the player, as a converted enchantment is, picks such a part. */
+    /** Whether a behaviour turns on whoever holds the part (the {@code _wielder} kinds): a converted enchantment lands on such a part only when its {@link Book} names it. */
     public static boolean onHolder(Behaviour b) {
-        return b.kind().endsWith("_wielder");
+        return onHolder(b.kind());
+    }
+
+    public static boolean onHolder(String kind) {
+        return kind.endsWith("_wielder");
     }
 
     /** Every effect, by id, in id order. */

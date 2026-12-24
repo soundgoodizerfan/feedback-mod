@@ -147,7 +147,8 @@
     "wear_litres": 0.2,
     "primary": "plate",
     "defaults": {
-      "plate": "feedback:wrought_iron"
+      "plate": "feedback:wrought_iron",
+      "underlayer": "feedback:leather"
     },
     "vanilla": {
       "helmet": "ingot",

@@ -386,9 +386,6 @@
   },
   "offering": "conductivity",
   "books": [
-    "minecraft:power",
-    "minecraft:impaling",
-    "goety:potency",
-    "malum:animated"
+    "goety:potency"
   ]
 }

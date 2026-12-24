@@ -182,6 +182,17 @@
   ],
   "offering": "yield",
   "mirror_books": [
-    "minecraft:soul_speed"
+    {
+      "id": "minecraft:soul_speed",
+      "parts": [
+        "plate"
+      ]
+    },
+    {
+      "id": "apothic_enchanting:rebounding",
+      "parts": [
+        "plate"
+      ]
+    }
   ]
 }

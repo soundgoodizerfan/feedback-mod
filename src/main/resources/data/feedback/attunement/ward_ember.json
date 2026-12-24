@@ -81,6 +81,9 @@
     },
     "shell": {
       "kind": "ward_ember_mirror"
+    },
+    "underlayer": {
+      "kind": "ward_ember_mirror"
     }
   },
   "mirror": {
@@ -161,7 +164,19 @@
     },
     "shell": {
       "kind": "ward_ember"
+    },
+    "underlayer": {
+      "kind": "ward_ember"
     }
   },
-  "variant_of": "feedback:ward"
+  "variant_of": "feedback:ward",
+  "mirror_books": [
+    {
+      "id": "minecraft:fire_protection",
+      "parts": [
+        "underlayer",
+        "plate"
+      ]
+    }
+  ]
 }
