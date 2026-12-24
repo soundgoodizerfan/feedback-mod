@@ -93,13 +93,18 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
 
     /** Put one of {@code held} on the first free slot, at the heat it already has. */
     boolean put(Player player, ItemStack held) {
+        return put((net.minecraft.world.entity.LivingEntity) player, held);
+    }
+
+    /** As {@link #put(Player, ItemStack)} for any hand (a villager's); the piece placed is {@code held} itself, so pass a one-piece stack. */
+    public boolean put(@org.jetbrains.annotations.Nullable net.minecraft.world.entity.LivingEntity who, ItemStack held) {
         for (int i = 0; i < getItems().size(); i++) {
             if (!getItems().get(i).isEmpty())
                 continue;
             tu[i] = ItemHeat.get(held, level).value();
             tpu[i] = 0f;
             ItemHeat.enter(held, level);
-            placeFood(player, held, 0);
+            placeFood(who, held, 0);
             return true;
         }
         return false;
@@ -107,18 +112,25 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
 
     /** Hand over the most recently placed piece, carrying its heat. */
     void take(Player player) {
-        for (int i = getItems().size() - 1; i >= 0; i--) {
+        ItemStack stack = take(-1);
+        if (!stack.isEmpty())
+            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, stack);
+    }
+
+    /** Take the piece in {@code slot}, or the most recently placed one for -1, carrying its heat; empty when there is none. */
+    public ItemStack take(int slot) {
+        for (int i = slot >= 0 ? slot : getItems().size() - 1; i >= 0 && i < getItems().size(); i = slot >= 0 ? getItems().size() : i - 1) {
             ItemStack stack = getItems().get(i);
             if (stack.isEmpty())
                 continue;
             ItemHeat.set(stack, new Tu(tu[i]), level);
             tpu[i] = 0f;
             getItems().set(i, ItemStack.EMPTY);
-            net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, stack);
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
             setChanged();
-            return;
+            return stack;
         }
+        return ItemStack.EMPTY;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FeedbackCampfireBlockEntity fire) {

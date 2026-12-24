@@ -1,0 +1,11 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "furnace_station",
+  "blocks": [
+    "feedback:furnace",
+    "feedback:improved_furnace"
+  ],
+  "recipe_type": "minecraft:smelting",
+  "adapter": "feedback:vessel",
+  "shift_end": "finish"
+}

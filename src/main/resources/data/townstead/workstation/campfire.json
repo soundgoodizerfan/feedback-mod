@@ -1,0 +1,10 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "fire_station",
+  "blocks": [
+    "#minecraft:campfires"
+  ],
+  "adapter": "feedback:campfire",
+  "shift_end": "finish",
+  "open_top": true
+}

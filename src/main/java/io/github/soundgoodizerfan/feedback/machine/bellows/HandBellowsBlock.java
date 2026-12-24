@@ -89,16 +89,22 @@ public class HandBellowsBlock extends Block implements EntityBlock {
                                                BlockHitResult hit) {
         if (state.getValue(SQUEEZED))
             return InteractionResult.sidedSuccess(level.isClientSide);
-        if (!level.isClientSide) {
-            boolean blew = BellowsBlockEntity.blowAround(level, pos, VesselTuning.HAND_BELLOWS_AIR);
-            level.setBlock(pos, state.setValue(SQUEEZED, true), Block.UPDATE_ALL);
-            level.scheduleTick(pos, this, VesselTuning.HAND_BELLOWS_RECOVER_TICKS);
+        if (!level.isClientSide && squeeze(level, pos, state))
             player.causeFoodExhaustion(VesselTuning.HAND_BELLOWS_EXHAUSTION);
-            // Same as the powered one: it cannot know it is pointed at a wall, so it sounds either way.
-            level.playSound(null, pos, SoundEvents.BIG_DRIPLEAF_TILT_DOWN, SoundSource.BLOCKS,
-                    blew ? 0.5f : 0.35f, 0.7f);
-        }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** One squeeze of the bag, by whoever's hand: a player's use and a villager's pump are this same call. False while the bag is still refilling. */
+    public boolean squeeze(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide || state.getValue(SQUEEZED))
+            return false;
+        boolean blew = BellowsBlockEntity.blowAround(level, pos, VesselTuning.HAND_BELLOWS_AIR);
+        level.setBlock(pos, state.setValue(SQUEEZED, true), Block.UPDATE_ALL);
+        level.scheduleTick(pos, this, VesselTuning.HAND_BELLOWS_RECOVER_TICKS);
+        // Same as the powered one: it cannot know it is pointed at a wall, so it sounds either way.
+        level.playSound(null, pos, SoundEvents.BIG_DRIPLEAF_TILT_DOWN, SoundSource.BLOCKS,
+                blew ? 0.5f : 0.35f, 0.7f);
+        return true;
     }
 
     @Override

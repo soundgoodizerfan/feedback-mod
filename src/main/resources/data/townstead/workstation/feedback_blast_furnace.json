@@ -1,0 +1,11 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "furnace_station",
+  "blocks": [
+    "feedback:blast_furnace",
+    "feedback:improved_blast_furnace"
+  ],
+  "recipe_type": "minecraft:blasting",
+  "adapter": "feedback:vessel",
+  "shift_end": "finish"
+}

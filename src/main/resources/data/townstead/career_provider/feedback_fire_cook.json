@@ -1,0 +1,40 @@
+{
+  "schema": "townstead:career_provider/v1",
+  "profession": "townstead:cook",
+  "mods": [
+    "feedback"
+  ],
+  "priority": 30,
+  "contributes": {
+    "profession": {
+      "tasks": [
+        {
+          "type": "townstead_work:cook",
+          "workstations": [
+            "feedback:campfire",
+            "feedback:soul_campfire",
+            "feedback:skillet",
+            "feedback:stockpot"
+          ],
+          "weight": 10
+        },
+        {
+          "type": "townstead_work:cook",
+          "workstations": [
+            "feedback:furnace",
+            "feedback:improved_furnace",
+            "feedback:smoker",
+            "feedback:blast_furnace",
+            "feedback:improved_blast_furnace"
+          ],
+          "recipes": [
+            "edible",
+            "#townstead:cook_smeltable"
+          ],
+          "scope": "village",
+          "weight": 4
+        }
+      ]
+    }
+  }
+}

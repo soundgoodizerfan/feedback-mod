@@ -203,6 +203,11 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
         return kind;
     }
 
+    /** Whether the fire is burning right now (a fuel in the slot that has not yet lit does not count). */
+    public boolean lit() {
+        return fuelTicksLeft > 0;
+    }
+
     public ContainerData getContainerData() {
         return data;
     }

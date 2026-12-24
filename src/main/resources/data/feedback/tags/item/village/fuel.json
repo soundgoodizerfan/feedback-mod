@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:coal",
+    "minecraft:charcoal",
+    "minecraft:coal_block",
+    "feedback:coke",
+    "#minecraft:logs_that_burn",
+    "#minecraft:planks",
+    "minecraft:stick"
+  ]
+}

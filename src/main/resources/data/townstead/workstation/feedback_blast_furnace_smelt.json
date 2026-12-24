@@ -1,0 +1,13 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "passive_station",
+  "work_task": "townstead_work:smelt",
+  "alongside": true,
+  "blocks": [
+    "feedback:blast_furnace",
+    "feedback:improved_blast_furnace"
+  ],
+  "recipe_type": "feedback:vessel_smelting",
+  "adapter": "feedback:vessel",
+  "shift_end": "finish"
+}

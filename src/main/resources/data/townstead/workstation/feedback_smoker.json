@@ -1,0 +1,10 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "furnace_station",
+  "blocks": [
+    "feedback:smoker"
+  ],
+  "recipe_type": "minecraft:smoking",
+  "adapter": "feedback:vessel",
+  "shift_end": "finish"
+}

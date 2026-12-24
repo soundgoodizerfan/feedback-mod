@@ -1,0 +1,41 @@
+{
+  "values": [
+    "minecraft:potato",
+    "minecraft:carrot",
+    "minecraft:beetroot",
+    "minecraft:wheat",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:pumpkin",
+    "minecraft:kelp",
+    "minecraft:dried_kelp",
+    {
+      "id": "feedback:cabbage",
+      "required": false
+    },
+    {
+      "id": "feedback:onion",
+      "required": false
+    },
+    {
+      "id": "feedback:garlic",
+      "required": false
+    },
+    {
+      "id": "feedback:corn",
+      "required": false
+    },
+    {
+      "id": "feedback:rice",
+      "required": false
+    },
+    {
+      "id": "feedback:tomato",
+      "required": false
+    },
+    {
+      "id": "feedback:soybean",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "townstead:career_provider/v1",
+  "profession": "minecraft:mason",
+  "mods": [
+    "feedback"
+  ],
+  "priority": 30,
+  "contributes": {
+    "profession": {
+      "tasks": [
+        {
+          "type": "townstead_work:smelt",
+          "workstations": [
+            "feedback:furnace",
+            "feedback:improved_furnace",
+            "feedback:kiln"
+          ],
+          "recipes": [
+            "block",
+            "minecraft:brick",
+            "minecraft:nether_brick",
+            "minecraft:quartz"
+          ],
+          "weight": 8
+        }
+      ]
+    }
+  }
+}

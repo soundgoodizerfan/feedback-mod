@@ -1,0 +1,26 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "passive_station",
+  "blocks": [
+    "feedback:stockpot"
+  ],
+  "adapter": "feedback:stockpot",
+  "shift_end": "finish",
+  "open_top": true,
+  "produces": [
+    {
+      "inputs": [
+        "minecraft:water_bucket",
+        "#feedback:ladle_containers",
+        "#feedback:ladle_containers",
+        "#feedback:ladle_containers",
+        "#feedback:ladle_containers",
+        "#feedback:ladle_containers"
+      ],
+      "output": "feedback:meal",
+      "count": 5,
+      "time": 400,
+      "name": "Village stew"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "townstead:career_provider/v1",
+  "profession": "townstead:baker",
+  "mods": [
+    "feedback"
+  ],
+  "priority": 30,
+  "contributes": {
+    "profession": {
+      "tasks": [
+        {
+          "type": "townstead_work:cook",
+          "workstations": [
+            "feedback:furnace",
+            "feedback:improved_furnace",
+            "feedback:smoker"
+          ],
+          "recipes": [
+            "#townstead:orders/baker_goods"
+          ],
+          "weight": 8
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "townstead:workstation/v1",
+  "type": "fire_station",
+  "blocks": [
+    "feedback:skillet"
+  ],
+  "adapter": "feedback:skillet",
+  "shift_end": "finish",
+  "open_top": true
+}

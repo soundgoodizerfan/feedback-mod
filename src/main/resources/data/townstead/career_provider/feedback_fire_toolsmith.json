@@ -1,0 +1,27 @@
+{
+  "schema": "townstead:career_provider/v1",
+  "profession": "minecraft:toolsmith",
+  "mods": [
+    "feedback"
+  ],
+  "priority": 30,
+  "contributes": {
+    "profession": {
+      "tasks": [
+        {
+          "type": "townstead_work:smelt",
+          "workstations": [
+            "feedback:blast_furnace",
+            "feedback:improved_blast_furnace",
+            "feedback:furnace",
+            "feedback:improved_furnace"
+          ],
+          "recipes": [
+            "#townstead:smelts/metals"
+          ],
+          "weight": 8
+        }
+      ]
+    }
+  }
+}
