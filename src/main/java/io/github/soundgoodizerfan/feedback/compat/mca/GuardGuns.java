@@ -191,8 +191,7 @@ public final class GuardGuns {
     public static void stash(LivingEntity v) {
         if (v.level().isClientSide || !isGuard(v) || GunSpec.of(v.getMainHandItem()).isEmpty())
             return;
-        ItemStack left = inventory(v).addItem(v.getMainHandItem());
-        v.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        ItemStack left = inventory(v).addItem(takeHand(v));
         if (!left.isEmpty())
             v.spawnAtLocation(left);
     }
@@ -201,6 +200,17 @@ public final class GuardGuns {
     public static void restore(LivingEntity v) {
         if (!v.level().isClientSide && isGuard(v) && GunSpec.of(v.getMainHandItem()).isEmpty() && onDuty(v))
             equipBest(v);
+    }
+
+    /** Makes a guard with a target put down a drink it is only sipping (Townstead fills this in). */
+    public static java.util.function.Consumer<LivingEntity> freeHand = v -> {
+    };
+
+    /** The gun out of the hand. Emptied before the slot is set: MCA files whatever real item a set displaces into the inventory, a second copy of it. */
+    private static ItemStack takeHand(LivingEntity v) {
+        ItemStack gun = v.getMainHandItem().copyAndClear();
+        v.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        return gun;
     }
 
     private static MemoryModuleType<?> wearsArmor;
@@ -216,7 +226,7 @@ public final class GuardGuns {
         }
     }
 
-    /** The best gun in the inventory (most rounds in it and for it) goes in hand, what was in hand into the inventory. True if one moved. */
+    /** The best gun in the inventory (most rounds in it and for it) goes in hand; MCA files what was there. True if one moved (not while it eats). */
     public static boolean equipBest(LivingEntity v) {
         SimpleContainer inv = inventory(v);
         int best = -1, bestScore = -1;
@@ -233,13 +243,11 @@ public final class GuardGuns {
         if (best < 0)
             return false;
         ItemStack gun = inv.getItem(best);
-        ItemStack was = v.getMainHandItem();
         inv.setItem(best, ItemStack.EMPTY);
         v.setItemSlot(EquipmentSlot.MAINHAND, gun);
-        if (!was.isEmpty() && !shared(inv, was)) {
-            ItemStack left = inv.addItem(was);
-            if (!left.isEmpty())
-                v.spawnAtLocation(left);
+        if (v.getMainHandItem() != gun) { // Townstead refuses any change of a hand that holds a meal
+            inv.setItem(best, gun);
+            return false;
         }
         Feedback.LOGGER.debug("mca compat: {} takes a gun in hand ({} loaded, {} loose rounds for it)", v.getName().getString(),
                 GunAmmo.count(gun), GunSpec.of(gun).map(s -> loose(inv, s.boreMm())).orElse(0));
@@ -247,20 +255,11 @@ public final class GuardGuns {
         return true;
     }
 
-    /** MCA keeps its sword both in the hand and in the inventory (one object); it is not added a second time. */
-    private static boolean shared(Container inv, ItemStack s) {
-        for (int i = 0; i < inv.getContainerSize(); i++)
-            if (inv.getItem(i) == s)
-                return true;
-        return false;
-    }
-
     /** A guard dying: MCA empties the hands before it drops anything, so the gun in hand drops here, whole, with what it holds. */
     public static void dropHand(LivingEntity v) {
         if (v.level().isClientSide || !isGuard(v) || GunSpec.of(v.getMainHandItem()).isEmpty())
             return;
-        ItemStack gun = v.getMainHandItem().copy();
-        v.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        ItemStack gun = takeHand(v);
         v.spawnAtLocation(gun);
         Feedback.LOGGER.debug("mca compat: guard {} dies, its gun drops with {} rounds", v.getName().getString(), GunAmmo.count(gun));
         McaCompat.applied("a dying guard's gun drops");

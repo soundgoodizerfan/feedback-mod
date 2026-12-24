@@ -60,8 +60,11 @@ public final class GuardGunBehavior extends Behavior<Villager> {
         if (!GuardGuns.isGuard(v) || target(v) == null)
             return false;
         // No gun in hand or inventory: look for one in a container, but not every tick.
-        if (GunSpec.of(v.getMainHandItem()).isEmpty() && !GuardGuns.equipBest(v))
-            return errand(level, v, true);
+        if (GunSpec.of(v.getMainHandItem()).isEmpty()) {
+            GuardGuns.freeHand.accept(v);
+            if (!GuardGuns.equipBest(v)) // its own gun waits while it eats: no errand for a second one
+                return GuardGuns.guns(GuardGuns.inventory(v)) == 0 && errand(level, v, true);
+        }
         if (!GuardGuns.armed(v))
             return false;
         if (GuardGuns.hasRounds(v) || v.getData(FWeapons.GUARD_AMMO_RUN.get()).isPresent())
