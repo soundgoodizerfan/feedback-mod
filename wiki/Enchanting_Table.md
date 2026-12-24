@@ -316,12 +316,28 @@ Mend on any worn piece is paid first by that piece's own Reservoir, then by a Re
 
 ## Twists
 
-A word written with a **twist** acts only while a condition holds. A twist is picked in the two small sockets to the right of the picked word, **Momentum** (first letter M) and **Stance** (first letter S); clicking a socket sets the twist and clicking it again takes it off. Writing a twist costs no rite, ink or experience beyond the word, and it loads the part like one more level of the word.
+A word written with a **twist** acts only while a condition holds, and acts more strongly when it does. Picking a word shows twelve small sockets beside the part's slot, in six columns with each twist over its flip. Click a socket to set the twist and click it again to take it off. A word takes up to two twists, never a twist and its flip. Writing a twist costs no rite, ink or experience beyond the word, and each one loads the part like one more level of the word.
 
-- **Momentum twist:** the word does nothing at rest and grows the further you run in a straight line, acting at double its level after 16 blocks.
-- **Stance twist:** the word does nothing while you move and grows the longer you stand still, acting at double its level after 10 seconds.
+Two twists multiply: with both met the word acts at four times its level, and with either missing it does nothing. A level that comes to half is rounded down, so half of level 1 is nothing.
 
-Heat, Cold, Gleam, Shade, Rile and Lull take twists, and only on held or worn parts: a socket is dim on a machine, bed, food container or cast, on a part nobody holds or wears, and on a word that takes none, and its tooltip says which. The Momentum and Stance twists are separate from the Momentum and Stance words in the table above. Writing the word again replaces its twist, removing the word removes the twist, and an Extraction tome gives back the word's rite only. The item's tooltip shows the twist after the word.
+| Twist | On a held or worn part | On a machine |
+| --- | --- | --- |
+| **Momentum** | Nothing at rest; grows as you sprint in a straight line, to twice the level after 16 blocks. | Grows while the machine turns, to twice the level after 30 seconds. |
+| **Stance** | Nothing while you move; grows as you stand still, to twice the level after 10 seconds. | Twice the level while the machine stands still, nothing while it turns. |
+| **Echo** | Acts when the blow lands and again half a second later, if both of you are still there. | Acts on creatures near the machine a second time, one second later. |
+| **Lag** | Nothing when the blow lands; three seconds later it acts at twice the level. | Acts every other time, at twice the level. |
+| **Pack** | Nothing alone; grows with each ally within 6 blocks, to twice the level with three. | Grows with each machine running within 6 blocks, to twice the level with two. |
+| **Lone** | Twice the level with at most one other creature within 6 blocks, nothing with more. | Twice the level with no other machine running within 6 blocks, nothing with one. |
+| **Wager** | A coin decides: won, twice the level; lost, the word's opposite acts on you. Words that are always at work toss again every 10 seconds. | A coin every 2 seconds: won, twice the level; lost, the opposite acts. |
+| **Hedge** | Half the level, but nothing resists it: bosses, fireproof creatures and armor do not reduce it. | Does not apply. |
+| **Fury** | Twice the level, at a cost of a quarter heart per level, each blow or every 5 seconds. It stops at your last half heart. | Twice the level, and the machine wears while it acts. It stops when the machine is badly worn, and does nothing on a machine that cannot wear. |
+| **Temper** | Half the level, and heals the same amount: a quarter heart per level, each blow or every 5 seconds. | Half the level, and the machine slowly mends. |
+| **Adapt** | Nothing on the first blow between you and a creature; grows with each blow, to twice the level on the fifth. Thirty seconds without a blow starts it over. | Does not apply. |
+| **Aloof** | Twice the level on the first blow, fading to nothing by the fifth. Thirty seconds without a blow starts it over. | Does not apply. |
+
+Twists work on tools, armor, jewelry, guns and other parts people hold or wear, and on the parts of placed machines. Words that are part of what a piece is (Ward, Reservoir, the stores of Charge) take none. The figures of a [Dynamotor](Dynamotor.md), [Battery](Battery.md), [Engine](Engine.md), jet or thruster take none. A socket is dim when the word does not take that twist on the seated part, and its tooltip says why: a word that is always at work has no blow for Echo, Lag, Adapt or Aloof to follow, a word that only changes the blow it lands with has nothing to repeat later, a word nothing resists has nothing for Hedge to get past, and a word with no opposite there gives Wager no loss.
+
+The twists Echo, Pack, Wager, Fury, Adapt and Momentum are separate from the effects of those names in the table above. Writing the word again replaces its twists, removing the word removes them, and an Extraction tome gives back the word's rite only. The item's tooltip shows the twists after the word.
 
 ## Attunements on parts
 
