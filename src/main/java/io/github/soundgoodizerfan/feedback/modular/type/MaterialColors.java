@@ -11,6 +11,7 @@ import java.util.function.Function;
 
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -33,10 +34,33 @@ public final class MaterialColors {
     public static volatile Function<ResourceLocation, OptionalInt> sampler;
 
     private static final Map<ResourceLocation, Integer> CACHE = new ConcurrentHashMap<>();
+    private static final Map<ResourceLocation, OptionalInt> ITEMS = new ConcurrentHashMap<>();
 
     /** Forget sampled colours: a resource reload may have changed a texture or a material. */
     public static void clear() {
         CACHE.clear();
+        ITEMS.clear();
+    }
+
+    private static Material find(ResourceLocation material) {
+        Material m = ClientMaterials.get().get(material);
+        if (m == null)
+            m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(material);
+        return m != null ? m : io.github.soundgoodizerfan.feedback.registry.FormItems.materials().get(material);
+    }
+
+    /** RGB average of an item's own texture, or {@code fallback} when there is none to read. */
+    public static int ofItem(ResourceLocation item, int fallback) {
+        Function<ResourceLocation, OptionalInt> sample = sampler;
+        return sample == null ? fallback : ITEMS.computeIfAbsent(item, sample).orElse(fallback);
+    }
+
+    /** A food in one of its forms: cooked beef is brown and raw beef red. A chosen colour, or a form it does not have, gives {@link #of(ResourceLocation)}. */
+    public static int ofFood(ResourceLocation material, String form) {
+        Material m = find(material);
+        if (m == null || m.color().isPresent() || m.get(MaterialFacets.FOOD).isEmpty() || !m.forms().containsKey(form))
+            return of(material);
+        return ofItem(m.forms().get(form), of(material));
     }
 
     /** RGB, no alpha. */
@@ -44,11 +68,7 @@ public final class MaterialColors {
         Integer cached = CACHE.get(material);
         if (cached != null)
             return cached;
-        Material m = ClientMaterials.get().get(material);
-        if (m == null)
-            m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(material);
-        if (m == null)
-            m = io.github.soundgoodizerfan.feedback.registry.FormItems.materials().get(material);
+        Material m = find(material);
         if (m == null)
             return KIND_FALLBACK;
         int rgb = m.color().isPresent() ? m.color().get() : derive(m);
@@ -62,7 +82,7 @@ public final class MaterialColors {
             return fill.dye();
         ResourceLocation main = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(fill,
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.known());
-        return main == null ? KIND_FALLBACK : of(main);
+        return main == null ? KIND_FALLBACK : ofFood(main, fill.form());
     }
 
     private static final int KIND_FALLBACK = 0xC0C0C0;
@@ -77,8 +97,10 @@ public final class MaterialColors {
                     items.add(m.forms().get(form));
             m.forms().values().forEach(items::add);
             for (ResourceLocation item : items) {
-                if (item.getNamespace().equals("feedback"))
-                    continue; // generated forms are one grey sprite, tinted by this very colour
+                // Generated forms are one grey sprite, tinted by this very colour. A food's raw and cooked items are drawn in their own.
+                boolean drawn = m.get(MaterialFacets.FOOD).isPresent() && (item.equals(m.forms().get("raw")) || item.equals(m.forms().get("cooked")));
+                if (item.getNamespace().equals("feedback") && !drawn)
+                    continue;
                 OptionalInt rgb = sample.apply(item);
                 if (rgb.isPresent())
                     return rgb.getAsInt();

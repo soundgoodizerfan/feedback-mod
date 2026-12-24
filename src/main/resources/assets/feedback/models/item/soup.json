@@ -8,7 +8,7 @@
   "overrides": [
     {
       "predicate": {
-        "feedback:variant": 1
+        "feedback:variant": 2
       },
       "model": "feedback:item/soup_crock"
     }

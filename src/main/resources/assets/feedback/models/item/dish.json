@@ -12,6 +12,12 @@
       "predicate": {
         "feedback:variant": 1
       },
+      "model": "feedback:item/dish_bowl"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 2
+      },
       "model": "feedback:item/dish_crock"
     },
     {

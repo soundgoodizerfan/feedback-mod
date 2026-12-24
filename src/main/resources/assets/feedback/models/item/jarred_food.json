@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "feedback:item/jarred_food"
+    "layer0": "feedback:item/jar",
+    "layer1": "feedback:item/jar_contents"
   }
 }
