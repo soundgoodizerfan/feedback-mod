@@ -361,5 +361,11 @@
       "twist": "field"
     }
   },
-  "offering": "density"
+  "offering": "density",
+  "books": [
+    "opposing_force:magic_protection"
+  ],
+  "mirror_books": [
+    "opposing_force:magic_attunement"
+  ]
 }

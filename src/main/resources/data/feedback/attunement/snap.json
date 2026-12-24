@@ -285,8 +285,13 @@
     }
   },
   "offering": "lightness",
-  "books": [],
+  "books": [
+    "minecraft:density",
+    "minecraft:quick_charge"
+  ],
   "mirror_books": [
-    "malum:ascension"
+    "malum:ascension",
+    "minecraft:wind_burst",
+    "minecraft:piercing"
   ]
 }

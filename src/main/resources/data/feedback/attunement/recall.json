@@ -273,5 +273,8 @@
     "goety:magnet",
     "malum:rebound",
     "goety:fealty"
+  ],
+  "books": [
+    "thaumicbases:eldritch_bane"
   ]
 }

@@ -303,6 +303,12 @@
       "twists": [
         "echo"
       ]
+    },
+    {
+      "id": "minecraft:breach",
+      "twists": [
+        "hedge"
+      ]
     }
   ],
   "offering": "hardness"

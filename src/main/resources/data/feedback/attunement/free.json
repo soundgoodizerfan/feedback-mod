@@ -241,7 +241,8 @@
   },
   "offering": "lightness",
   "books": [
-    "malum:weavers_haste"
+    "malum:weavers_haste",
+    "minecraft:swift_sneak"
   ],
   "mirror_books": [
     "goety:duration"

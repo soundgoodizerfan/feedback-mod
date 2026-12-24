@@ -73,5 +73,8 @@
     "bead_5": {
       "kind": "cast_reap_mirror"
     }
-  }
+  },
+  "books": [
+    "deeperdarker:catalysis"
+  ]
 }

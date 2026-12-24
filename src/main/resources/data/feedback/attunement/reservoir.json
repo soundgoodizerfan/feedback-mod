@@ -321,9 +321,11 @@
     "minecraft:infinity",
     "ars_nouveau:mana_boost",
     "malum:capacitor",
-    "apothic_enchanting:endless_quiver"
+    "apothic_enchanting:endless_quiver",
+    "opposing_force:mana_thrifter"
   ],
   "books": [
-    "apothic_enchanting:knowledge_of_the_ages"
+    "apothic_enchanting:knowledge_of_the_ages",
+    "thaumicbases:elder_knowledge"
   ]
 }

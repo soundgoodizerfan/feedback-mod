@@ -341,5 +341,8 @@
     "apothic_enchanting:natures_blessing",
     "minecraft:smite",
     "malum:haunted"
+  ],
+  "mirror_books": [
+    "thaumicbases:tainted"
   ]
 }

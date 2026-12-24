@@ -2,6 +2,10 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-24
+
+- Books and gear with these enchantments now turn into words instead of nothing: Respiration, Aqua Affinity, Frost Walker, Soul Speed, Swift Sneak, Quick Charge, Multishot, Piercing, Density, Breach and Wind Burst, and those of Opposing Force, Thaumic Bases, Deeper and Darker and Apothic Spawners (see Enchanting Table).
+
 ## 2026-12-23
 
 - Doughs, noodles, breads, Pastry Shell, Roasted Pumpkin, Salt, stockpot meals, the Glass Jar, Jar of Food and the Ceramic Plate have their own icons, and dish, soup, pie, wrap and bread icons take their colors from what is in them. A jar shows the color of its food, broth, stew and scorched stew look different, and a dish in a ceramic bowl shows the bowl (see Food, Reading what you made).

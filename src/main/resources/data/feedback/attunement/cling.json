@@ -180,5 +180,8 @@
   "books": [
     "apothic_enchanting:stable_footing"
   ],
-  "offering": "yield"
+  "offering": "yield",
+  "mirror_books": [
+    "minecraft:soul_speed"
+  ]
 }

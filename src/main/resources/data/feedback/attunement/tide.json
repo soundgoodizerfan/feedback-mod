@@ -287,7 +287,11 @@
   },
   "books": [
     "minecraft:depth_strider",
-    "minecraft:riptide"
+    "minecraft:riptide",
+    "minecraft:aqua_affinity"
   ],
-  "offering": "specific_heat"
+  "offering": "specific_heat",
+  "mirror_books": [
+    "minecraft:respiration"
+  ]
 }

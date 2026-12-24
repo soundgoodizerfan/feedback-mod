@@ -357,7 +357,10 @@
     "goety:burning"
   ],
   "mirror_books": [
-    "apothic_enchanting:icy_thorns"
+    "apothic_enchanting:icy_thorns",
+    "opposing_force:freeze",
+    "opposing_force:frost_aspect",
+    "minecraft:frost_walker"
   ],
   "offering": "melting_point"
 }

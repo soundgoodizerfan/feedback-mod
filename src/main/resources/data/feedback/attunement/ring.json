@@ -306,5 +306,11 @@
       "twist": "always"
     }
   },
-  "offering": "conductivity"
+  "offering": "conductivity",
+  "mirror_books": [
+    "deeperdarker:sculk_smite"
+  ],
+  "books": [
+    "deeperdarker:volume"
+  ]
 }

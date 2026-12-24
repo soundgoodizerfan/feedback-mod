@@ -330,9 +330,11 @@
   "offering": "lightness",
   "books": [
     "goety:radius",
-    "malum:weavers_propagation"
+    "malum:weavers_propagation",
+    "minecraft:multishot"
   ],
   "mirror_books": [
-    "goety:range"
+    "goety:range",
+    "deeperdarker:reverberation"
   ]
 }
