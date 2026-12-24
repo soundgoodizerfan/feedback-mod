@@ -1,0 +1,23 @@
+{
+  "schema": "townstead:career_provider/v1",
+  "profession": "townstead:climatologist",
+  "mods": ["feedback"],
+  "priority": 30,
+  "contributes": {
+    "profession": {
+      "poi": [
+        { "type": "townstead:job_block", "block": "feedback:firebox", "sites_per_worker": 8 },
+        { "type": "townstead:job_block", "block": "feedback:ice_box", "sites_per_worker": 8 }
+      ],
+      "tasks": [
+        {
+          "type": "townstead_work:maintain_climate",
+          "workstations": ["feedback:firebox", "feedback:ice_box"],
+          "scope": "village",
+          "weight": 10,
+          "order": { "name": "Stoke fireboxes and stock ice boxes", "icon": "feedback:firebox" }
+        }
+      ]
+    }
+  }
+}

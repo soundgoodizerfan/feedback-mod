@@ -9,5 +9,9 @@ final class VillageUpkeep {
     }
 
     static void register() {
+        StokeFirebox.register();
+        IceStock.register();
+        StokeRoom.register();
+        OrderReading.register();
     }
 }

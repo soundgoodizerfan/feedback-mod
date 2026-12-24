@@ -281,6 +281,7 @@
     "feedback:note_block",
     "feedback:optical_terminal",
     "feedback:orb_absorber",
+    "feedback:order_reader",
     "feedback:ore_tap",
     "feedback:oscilloscope",
     "feedback:overspeed_trip",

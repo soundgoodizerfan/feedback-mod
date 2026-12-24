@@ -38,6 +38,8 @@ public final class Interop {
             return !energyModPresent();
         if (arsNouveau(item) && !ModList.get().isLoaded(ARS_NOUVEAU))
             return true;
+        if (item == FItems.ORDER_READER.get())
+            return !ModList.get().isLoaded("townstead");
         if (item == FItems.WARD_GAUGE.get() && !ModList.get().isLoaded(IRONS_SPELLBOOKS))
             return true;
         if (ironsGear(item))

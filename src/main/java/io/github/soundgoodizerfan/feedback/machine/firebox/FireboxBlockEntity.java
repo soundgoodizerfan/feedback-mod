@@ -190,6 +190,27 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
         return false;
     }
 
+    /**
+     * Whether every box of this hearth is burned out, holds no fuel and has no block entity standing on it (a vessel, a pot, anything that
+     * takes heat): the only hearth a villager may feed, since {@link #insertFuel} can fill any of its boxes.
+     */
+    public boolean bareAndBurnedOut() {
+        for (FireboxBlockEntity box : hearth())
+            if (box.isRemoved() || box.isLit() || !box.fuel.isEmpty() || box.level == null || box.level.getBlockEntity(box.worldPosition.above()) != null)
+                return false;
+        return true;
+    }
+
+    /** Whether {@link #insertFuel} would take a piece of {@code stack} as fuel, without taking it. */
+    public boolean canTakeFuel(ItemStack stack) {
+        if (stack.isEmpty() || Fuel.find(stack).isEmpty())
+            return false;
+        for (FireboxBlockEntity box : hearth())
+            if (!box.isRemoved() && (box.fuel.isEmpty() || ItemStack.isSameItemSameComponents(box.fuel, stack) && box.fuel.getCount() < box.fuel.getMaxStackSize()))
+                return true;
+        return false;
+    }
+
     /** Draws one piece from the best stocked box of the hearth into this one's empty fuel slot. */
     private void borrowFuel() {
         FireboxBlockEntity donor = null;

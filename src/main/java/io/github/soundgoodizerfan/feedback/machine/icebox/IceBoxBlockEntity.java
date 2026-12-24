@@ -59,7 +59,7 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements io.gi
         super(FBlockEntities.ICE_BOX.get(), pos, state);
     }
 
-    private static boolean isCoolant(ItemStack stack) {
+    public static boolean isCoolant(ItemStack stack) {
         if (coolantGeneration != MaterialTable.generation()) {
             coolants.clear();
             coolantGeneration = MaterialTable.generation();
@@ -194,6 +194,41 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements io.gi
         return lead().cold > 0f;
     }
 
+    /** Whether the box and every box joined to it hold no ice, no ice is melting and no pump is holding it cold, so one more piece would start the cooling. */
+    public boolean needsCoolant() {
+        if (level == null || hasCold() || pumped())
+            return false;
+        for (IceBoxBlockEntity m : members())
+            for (ItemStack stack : m.items)
+                if (!stack.isEmpty() && isCoolant(stack))
+                    return false;
+        return true;
+    }
+
+    /** Puts one piece of {@code stack} into the first slot of this box that takes it; false when none does. */
+    public boolean insertCoolant(ItemStack stack) {
+        for (int i = 0; i < SIZE; i++) {
+            ItemStack held = items.get(i);
+            if (held.isEmpty()) {
+                items.set(i, stack.split(1));
+            } else if (ItemStack.isSameItemSameComponents(held, stack) && held.getCount() < held.getMaxStackSize()) {
+                held.grow(1);
+                stack.shrink(1);
+            } else
+                continue;
+            setChanged();
+            return true;
+        }
+        return false;
+    }
+
+    /** Follows the state to the block, only when it flips. */
+    private void showActive(boolean on) {
+        BlockState state = getBlockState();
+        if (level != null && state.hasProperty(IceBoxBlock.ACTIVE) && state.getValue(IceBoxBlock.ACTIVE) != on)
+            level.setBlock(worldPosition, state.setValue(IceBoxBlock.ACTIVE, on), 3);
+    }
+
     private final io.github.soundgoodizerfan.feedback.core.thermal.Catchup offline = new io.github.soundgoodizerfan.feedback.core.thermal.Catchup();
 
     public void tickServer() {
@@ -226,10 +261,13 @@ public class IceBoxBlockEntity extends BaseContainerBlockEntity implements io.gi
             Heat.relax(this, new Tu(target), roomTu, true, 20L, VesselTuning.ICEBOX_CHILL_CONTACT);
         } else
             Heat.relax(this, roomTu, roomTu, false, 20L);
-        for (IceBoxBlockEntity m : all)
+        boolean chilling = cold > 0f || pumped;
+        for (IceBoxBlockEntity m : all) {
+            m.showActive(chilling);
             for (ItemStack stack : m.items)
                 if (!stack.isEmpty())
                     Cooking.settle(stack, level, boxTu);
+        }
         setChanged();
     }
 

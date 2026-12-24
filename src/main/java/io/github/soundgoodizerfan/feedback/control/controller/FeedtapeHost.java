@@ -336,7 +336,13 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
                     default -> out.number(screen.screen().rows(), Dim.NONE, 0);
                 }
             }
-            default -> read(c, device.name(), method, integer(args, 0), out);
+            default -> {
+                String text = node.readText(method, integer(args, 0));
+                if (text != null)
+                    out.value(text);
+                else
+                    read(c, device.name(), method, integer(args, 0), out);
+            }
         }
     }
 

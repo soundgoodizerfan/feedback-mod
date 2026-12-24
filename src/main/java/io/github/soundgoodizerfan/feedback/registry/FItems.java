@@ -460,6 +460,7 @@ public class FItems {
             ITEMS.register("source_gauge", () -> new io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<BlockItem> SPELL_RECEIVER = ITEMS.registerSimpleBlockItem(FBlocks.SPELL_RECEIVER);
+    public static final DeferredItem<BlockItem> ORDER_READER = ITEMS.registerSimpleBlockItem(FBlocks.ORDER_READER);
     public static final DeferredItem<BlockItem> SOURCE_HEARTH = ITEMS.registerSimpleBlockItem(FBlocks.SOURCE_HEARTH);
     public static final DeferredItem<BlockItem> BINDING_BRAZIER = ITEMS.registerSimpleBlockItem(FBlocks.BINDING_BRAZIER);
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyItem> MATRIX_TALLY =

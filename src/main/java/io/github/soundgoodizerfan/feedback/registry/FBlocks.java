@@ -1381,6 +1381,11 @@ public class FBlocks {
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(1.5f)
                     .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.compat.townstead.OrderReaderBlock> ORDER_READER = BLOCKS.register("order_reader",
+            () -> new io.github.soundgoodizerfan.feedback.compat.townstead.OrderReaderBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlock> SOURCE_HEARTH = BLOCKS.register("source_hearth",
             () -> new io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)

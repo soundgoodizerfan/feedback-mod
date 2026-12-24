@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "townstead" }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "T": { "item": "townstead:room_thermometer" },
+    "C": { "tag": "feedback:circuits" },
+    "R": { "tag": "feedback:circuit_relays" }
+  },
+  "pattern": [ "TCR" ],
+  "result": { "count": 1, "id": "townstead:room_thermostat" },
+  "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
+  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
+  "school": "electrical:2"
+}

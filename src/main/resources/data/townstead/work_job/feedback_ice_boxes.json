@@ -1,0 +1,21 @@
+{
+  "schema": "townstead:job/v3",
+  "mods": ["feedback"],
+  "task": "townstead_work:maintain_climate",
+  "type": "townstead:block_interaction",
+  "target": {
+    "buildings": ["*"],
+    "blocks": ["feedback:ice_box"],
+    "interactions": [
+      {
+        "item": "#townstead:thermal/feedback_cooling_fuel",
+        "item_condition": { "type": "feedback_coolant" },
+        "condition": { "type": "feedback_room_comfort", "outside": "above" },
+        "action": { "type": "feedback:stock_ice_box", "item": "item" },
+        "activity": "townstead:climatologist_cooling",
+        "xp": 1,
+        "source_buildings": ["compat/toughasnails/climate_icehouse", "compat.toughasnails.climate_icehouse"]
+      }
+    ]
+  }
+}

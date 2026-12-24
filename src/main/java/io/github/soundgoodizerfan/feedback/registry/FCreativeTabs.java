@@ -135,7 +135,7 @@ public class FCreativeTabs {
     /** Signals: a note, a redstone line, then sensors by what they sense. */
     private static final List<DeferredItem<?>> SIGNALS = of(FItems.REDSTONE_EMITTER, FItems.REDSTONE_RECEIVER,
             FItems.ANALOG_ADAPTER, FItems.PHOTOCELL, FItems.DATA_SENSOR, FItems.AURA_SENSOR, FItems.MATRIX_TALLY, FItems.MANA_GAUGE, FItems.MEMBRANE_SENSOR,
-            FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.WARD_GAUGE, FItems.RADIATION_LINED_CLOTH);
+            FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.ORDER_READER, FItems.WARD_GAUGE, FItems.RADIATION_LINED_CLOTH);
 
     /** Controllers: mechanical, electric, then computing; media and cards last. */
     private static final List<DeferredItem<?>> CONTROLLERS = of(FItems.TIMER, FItems.CONTROLLER, FItems.PROGRAMMER,

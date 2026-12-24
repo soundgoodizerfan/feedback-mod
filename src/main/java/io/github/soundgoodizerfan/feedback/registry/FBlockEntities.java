@@ -659,6 +659,9 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlockEntity>> SPELL_RECEIVER =
             BLOCK_ENTITIES.register("spell_receiver", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlockEntity::new, FBlocks.SPELL_RECEIVER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.compat.townstead.OrderReaderBlockEntity>> ORDER_READER =
+            BLOCK_ENTITIES.register("order_reader", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.compat.townstead.OrderReaderBlockEntity::new, FBlocks.ORDER_READER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlockEntity>> SOURCE_HEARTH =
             BLOCK_ENTITIES.register("source_hearth", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlockEntity::new, FBlocks.SOURCE_HEARTH.get()).build(null));

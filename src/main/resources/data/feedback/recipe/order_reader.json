@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "townstead" }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "S": { "item": "townstead:order_sheet" },
+    "C": { "tag": "feedback:circuit_coherers" },
+    "W": { "item": "feedback:copper_fine_wire" }
+  },
+  "pattern": [ "SCW" ],
+  "result": { "count": 1, "id": "feedback:order_reader" },
+  "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
+  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
+  "school": "electrical:2"
+}

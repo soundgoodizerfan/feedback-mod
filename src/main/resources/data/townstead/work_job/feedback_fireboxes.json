@@ -1,0 +1,29 @@
+{
+  "schema": "townstead:job/v3",
+  "mods": ["feedback"],
+  "task": "townstead_work:maintain_climate",
+  "type": "townstead:block_interaction",
+  "target": {
+    "buildings": ["*"],
+    "blocks": ["feedback:firebox"],
+    "interactions": [
+      {
+        "item": "#townstead:thermal/feedback_heating_fuel",
+        "item_condition": { "type": "feedback_fuel" },
+        "condition": {
+          "type": "and",
+          "conditions": [
+            { "type": "block_entity", "property": "lit", "value": false },
+            { "type": "block_entity", "property": "fuel", "non_empty": false },
+            { "type": "offset", "y": 1, "condition": { "type": "block_entity" }, "inverted": true },
+            { "type": "feedback_room_comfort", "outside": "below" }
+          ]
+        },
+        "action": { "type": "feedback:stoke_firebox", "item": "item" },
+        "activity": "townstead:climatologist_heating",
+        "xp": 1,
+        "source_buildings": ["compat/toughasnails/climate_fuel_store", "compat.toughasnails.climate_fuel_store"]
+      }
+    ]
+  }
+}

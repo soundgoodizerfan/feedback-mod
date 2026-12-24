@@ -72,6 +72,15 @@ public interface DataNode {
     }
 
     /**
+     * A reading that is words, not a number (a name on one of this node's lines), asked by a program as {@code device.method(channel)}.
+     * Null when this node has none by that name or channel; a node with only numbers never overrides it.
+     */
+    @Nullable
+    default String readText(String method, int channel) {
+        return null;
+    }
+
+    /**
      * A card drives this node with a Boolean or a Float on {@code channel}. Returns 1 if it just switched on, -1 if it
      * just switched off, 0 otherwise (the Computer's console prints the change).
      */

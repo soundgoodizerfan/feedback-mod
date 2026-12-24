@@ -773,6 +773,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FItems.AURA_SENSOR.get(), "aura_sensor");
         info(registration, FItems.SOURCE_GAUGE.get(), "source_gauge");
         info(registration, FItems.SPELL_RECEIVER.get(), "spell_receiver");
+        info(registration, FItems.ORDER_READER.get(), "order_reader");
         info(registration, FItems.SOURCE_HEARTH.get(), "source_hearth");
         info(registration, FItems.BINDING_BRAZIER.get(), "binding_brazier");
         info(registration, FItems.WARD_GAUGE.get(), "ward_gauge");

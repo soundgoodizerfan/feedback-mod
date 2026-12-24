@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "feedback:nitrogen_ice"
+    "feedback:nitrogen_ice",
+    "feedback:ice_box"
   ]
 }
