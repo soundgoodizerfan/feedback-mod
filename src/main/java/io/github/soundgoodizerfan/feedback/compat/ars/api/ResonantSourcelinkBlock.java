@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ResonantSourcelinkBlock extends CrystalSourcelinkBlock implements Rotatable {
 
     public ResonantSourcelinkBlock(Properties properties) {
-        super(properties, ResonantSourcelinkBlockEntity::new);
+        super(properties, ResonantSourcelinkBlockEntity::new, 16, 16);
     }
 
     @Override

@@ -29,9 +29,9 @@ final class Sourcelinks {
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Feedback.MOD_ID);
 
     private static final DeferredBlock<CrystalSourcelinkBlock> THERMAL = BLOCKS.register("thermal_sourcelink",
-            () -> new CrystalSourcelinkBlock(properties(), ThermalSourcelinkBlockEntity::new));
+            () -> new CrystalSourcelinkBlock(properties(), ThermalSourcelinkBlockEntity::new, 10, 14));
     private static final DeferredBlock<CrystalSourcelinkBlock> RADIANT = BLOCKS.register("radiant_sourcelink",
-            () -> new CrystalSourcelinkBlock(properties(), RadiantSourcelinkBlockEntity::new));
+            () -> new CrystalSourcelinkBlock(properties(), RadiantSourcelinkBlockEntity::new, 16, 15));
     private static final DeferredBlock<ResonantSourcelinkBlock> RESONANT = BLOCKS.register("resonant_sourcelink",
             () -> new ResonantSourcelinkBlock(properties()));
 
@@ -56,6 +56,8 @@ final class Sourcelinks {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
+            SourcelinkRenderer.init(modBus);
         modBus.addListener((RegisterCapabilitiesEvent event) -> {
             for (var type : List.of(THERMAL_ENTITY, RADIANT_ENTITY, RESONANT_ENTITY))
                 event.registerBlockEntity(CapabilityRegistry.SOURCE_CAPABILITY, type.get(), (link, side) -> link.getSourceStorage());

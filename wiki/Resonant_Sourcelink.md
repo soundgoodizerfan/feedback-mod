@@ -10,7 +10,7 @@ Made at the [Engineering Table](Engineering_Table.md) with a screwdriver and thr
 
 Right-click it with a crystal to set the crystal in, and with an empty hand to take it out. Any material that passes mana and has a service temperature works, such as a **Source Gem**. A material with more mana flow gives more Source.
 
-Drive it with a [shaft](Shaft.md) from above or below. The block lights up while it makes Source.
+Drive it with a [shaft](Shaft.md) from above or below. The frame is slim and open, and the crystal shows inside it as the block texture of its own material. A cracked crystal shows cracks. The crystal glows pale violet while it makes Source, and it turns with the shaft network.
 
 ## Ringing speed
 

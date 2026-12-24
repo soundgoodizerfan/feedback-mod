@@ -10,7 +10,9 @@ Made at the [Engineering Table](Engineering_Table.md) with a screwdriver and thr
 
 Right-click it with a crystal to set the crystal in, and with an empty hand to take it out. Any material that passes mana and has a service temperature works, such as a **Source Gem**. A material with more mana flow gives more Source.
 
-Heat it as you would a vessel, with [any heat source](Heat.md#heat-sources-have-a-facing). The block lights up while it makes Source.
+Its hitbox is lower than a full block. The frame is slim and open, and the crystal shows inside it as the block texture of its own material. A cracked crystal shows cracks.
+
+Heat it as you would a vessel, with [any heat source](Heat.md#heat-sources-have-a-facing). The crystal glows orange while it makes Source.
 
 ## Output
 

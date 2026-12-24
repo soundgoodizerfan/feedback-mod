@@ -20,7 +20,6 @@ import io.github.soundgoodizerfan.feedback.process.Material;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -117,7 +116,7 @@ final class StaffSurface {
     }
 
     private static int colour(ResourceLocation id, @Nullable Material m, String form) {
-        ResourceLocation block = m == null ? null : block(m, form);
+        ResourceLocation block = m == null ? null : FlatCopy.blockOf(m, form);
         FlatCopy.Side side = block == null ? null : FlatCopy.side(block);
         if (side == null)
             return MaterialColors.of(id);
@@ -137,26 +136,5 @@ final class StaffSurface {
                 return MaterialColors.of(id);
             return (int) (r / n) << 16 | (int) (g / n) << 8 | (int) (b / n);
         }
-    }
-
-    @Nullable
-    private static ResourceLocation block(Material m, String form) {
-        ResourceLocation block = placeable(m.forms().get("block"));
-        // A wood: the planks of the species the piece was shaped from, else any it has.
-        int cut = form.lastIndexOf('_');
-        for (String suffix : new String[]{"planks", "log"}) {
-            if (block == null && cut > 0)
-                block = placeable(m.forms().get(form.substring(0, cut) + "_" + suffix));
-            if (block == null)
-                block = m.forms().keySet().stream().sorted()
-                        .filter(k -> (k.equals(suffix) || k.endsWith("_" + suffix)) && !k.startsWith("stripped"))
-                        .map(k -> placeable(m.forms().get(k))).filter(java.util.Objects::nonNull).findFirst().orElse(null);
-        }
-        return block;
-    }
-
-    @Nullable
-    private static ResourceLocation placeable(@Nullable ResourceLocation item) {
-        return item != null && BuiltInRegistries.ITEM.get(item) instanceof net.minecraft.world.item.BlockItem ? item : null;
     }
 }

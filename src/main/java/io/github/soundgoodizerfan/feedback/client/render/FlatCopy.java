@@ -6,6 +6,8 @@ import javax.annotation.Nullable;
 
 import com.mojang.blaze3d.platform.NativeImage;
 
+import io.github.soundgoodizerfan.feedback.process.Material;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -34,6 +36,28 @@ public final class FlatCopy {
     public record Side(TextureAtlasSprite sprite, int tint) {
     }
 
+    /** The block {@code m} is seen as: its block form, else for a wood the planks or log of the species {@code form} names, else any it has; null when it has none. */
+    @Nullable
+    public static ResourceLocation blockOf(Material m, String form) {
+        ResourceLocation block = placeable(m.forms().get("block"));
+        // A wood: the planks of the species the piece was shaped from, else any it has.
+        int cut = form.lastIndexOf('_');
+        for (String suffix : new String[]{"planks", "log"}) {
+            if (block == null && cut > 0)
+                block = placeable(m.forms().get(form.substring(0, cut) + "_" + suffix));
+            if (block == null)
+                block = m.forms().keySet().stream().sorted()
+                        .filter(k -> (k.equals(suffix) || k.endsWith("_" + suffix)) && !k.startsWith("stripped"))
+                        .map(k -> placeable(m.forms().get(k))).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+        }
+        return block;
+    }
+
+    @Nullable
+    private static ResourceLocation placeable(@Nullable ResourceLocation item) {
+        return item != null && BuiltInRegistries.ITEM.get(item) instanceof BlockItem ? item : null;
+    }
+
     /** The north side of the block {@code item} places, or null when it places none. */
     @Nullable
     public static Side side(ResourceLocation item) {
@@ -54,6 +78,11 @@ public final class FlatCopy {
      * multiplied by the block's tint. Alpha is the texture's, or solid where {@code opaque}. The caller owns the image.
      */
     public static NativeImage of(Side side, boolean opaque) {
+        return of(side, opaque, FLATTEN);
+    }
+
+    /** As {@link #of(Side, boolean)}, each channel pulled {@code flatten} of the way to its mean: 0 keeps the block's own pattern. */
+    public static NativeImage of(Side side, boolean opaque, float flatten) {
         TextureAtlasSprite sprite = side.sprite();
         NativeImage from = sprite.contents().getOriginalImage();
         int w = Math.min(SIZE, sprite.contents().width()), h = Math.min(SIZE, sprite.contents().height());
@@ -77,7 +106,7 @@ public final class FlatCopy {
                 for (int k = 0; k < 3; k++) {
                     // NativeImage packs red in the low byte; the tint packs it in the high one.
                     float ch = (c >>> 24) == 0 ? mean[k] : c >> (k * 8) & 0xFF;
-                    float v = (ch + (mean[k] - ch) * FLATTEN) * (side.tint() >> ((2 - k) * 8) & 0xFF) / 255f;
+                    float v = (ch + (mean[k] - ch) * flatten) * (side.tint() >> ((2 - k) * 8) & 0xFF) / 255f;
                     flat |= (Math.round(v) & 0xFF) << (k * 8);
                 }
                 out.setPixelRGBA(x, y, flat);

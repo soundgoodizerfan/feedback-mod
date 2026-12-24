@@ -13,6 +13,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -26,6 +27,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A crystal is set in by hand and taken out with an empty one; a cracked crystal crumbles on the way out. */
 public class CrystalSourcelinkBlock extends BaseEntityBlock {
@@ -44,10 +48,17 @@ public class CrystalSourcelinkBlock extends BaseEntityBlock {
     private final BlockEntityType.BlockEntitySupplier<? extends CrystalSourcelinkBlockEntity> entity;
     private final MapCodec<CrystalSourcelinkBlock> codec;
 
-    public CrystalSourcelinkBlock(Properties properties, BlockEntityType.BlockEntitySupplier<? extends CrystalSourcelinkBlockEntity> entity) {
+    private final VoxelShape shape;
+
+    /**
+     * @param fins how high the two crossed fins stand, in sixteenths, as in {@code scripts/sourcelink_model.py}.
+     * @param core how high the crystal on its column stands.
+     */
+    public CrystalSourcelinkBlock(Properties properties, BlockEntityType.BlockEntitySupplier<? extends CrystalSourcelinkBlockEntity> entity, int fins, int core) {
         super(properties);
         this.entity = entity;
-        this.codec = simpleCodec(p -> new CrystalSourcelinkBlock(p, entity));
+        this.shape = Shapes.or(Block.box(0, 0, 7, 16, fins, 9), Block.box(7, 0, 0, 9, fins, 16), Block.box(4, 0, 4, 12, core, 12));
+        this.codec = simpleCodec(p -> new CrystalSourcelinkBlock(p, entity, fins, core));
         registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(CRYSTAL, Crystal.NONE));
     }
 
@@ -64,6 +75,11 @@ public class CrystalSourcelinkBlock extends BaseEntityBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return shape;
     }
 
     @Override

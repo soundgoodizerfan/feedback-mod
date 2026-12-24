@@ -59,6 +59,18 @@ final class ResonantSourcelinkBlockEntity extends CrystalSourcelinkBlockEntity i
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        if (level != null && level.isClientSide)
+            port.tickClient();
+    }
+
+    /** How far the crystal and its shaft have turned, in degrees. */
+    float angle(float partialTick) {
+        return port.getVisualAngle(partialTick);
+    }
+
+    @Override
     void setCrystal(net.minecraft.world.item.ItemStack stack) {
         super.setCrystal(stack);
         port.loadChanged();
