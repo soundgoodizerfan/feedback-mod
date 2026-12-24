@@ -240,7 +240,9 @@
     }
   },
   "offering": "lightness",
-  "books": [],
+  "books": [
+    "malum:weavers_haste"
+  ],
   "mirror_books": [
     "goety:duration"
   ]

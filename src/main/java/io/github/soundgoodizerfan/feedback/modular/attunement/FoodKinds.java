@@ -40,8 +40,8 @@ public final class FoodKinds {
 
     /** Ticks of effect a level gives; saturation per level; reaches in blocks; share of a level of echo. Placeholder. */
     private static final int EFFECT_TICKS = 200;
-    private static final float SATURATION_PER_LEVEL = 1f, ECHO_PER_LEVEL = 0.25f, FORTUNE_PER_LEVEL = 0.3f;
-    private static final double DRAW_REACH = 4.0, MARK_REACH = 16, SHARE_REACH = 8, RING_PER_LEVEL = 6, LAUNCH_PER_LEVEL = 0.45;
+    private static final float SATURATION_PER_LEVEL = 1f, FORTUNE_PER_LEVEL = 0.3f;
+    private static final double DRAW_REACH = 4.0, MARK_REACH = 16, RING_PER_LEVEL = 6, LAUNCH_PER_LEVEL = 0.45;
 
     /** Chance a level of intact leaves the dish uneaten, and its ceiling; blocks a belch of shove or pull reaches, and the knock per level. Placeholder. */
     private static final float INTACT_PER_LEVEL = 0.15f, INTACT_CAP = 0.6f, SHOVE_PER_LEVEL = 0.4f;
@@ -110,11 +110,6 @@ public final class FoodKinds {
         int sat = level(dish, "meal_stick") - level(dish, "meal_slick");
         if (sat != 0)
             p.getFoodData().setSaturation(Math.max(0f, Math.min(p.getFoodData().getFoodLevel(), p.getFoodData().getSaturationLevel() + sat * SATURATION_PER_LEVEL)));
-        int echo = level(dish, "meal_echo") - level(dish, "meal_lag");
-        if (echo != 0)
-            for (MobEffectInstance e : new java.util.ArrayList<>(p.getActiveEffects()))
-                p.addEffect(new MobEffectInstance(e.getEffect(), Math.max(20, Math.round(e.getDuration() * (1f + ECHO_PER_LEVEL * echo))), e.getAmplifier(),
-                        e.isAmbient(), e.isVisible(), e.showIcon()));
         if (level(dish, "meal_calm") > 0)
             for (var bad : List.of(MobEffects.POISON, MobEffects.CONFUSION, MobEffects.WEAKNESS, MobEffects.HUNGER))
                 p.removeEffect(bad);
@@ -132,14 +127,6 @@ public final class FoodKinds {
                 if (forget > 0)
                     BaitKinds.forget(m, p, forget, false);
             }
-        int share = level(dish, "meal_share"), alone = level(dish, "meal_alone");
-        if (share + alone > 0) {
-            var others = level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(SHARE_REACH), o -> o != p);
-            for (ServerPlayer o : others)
-                o.getFoodData().eat(share * FOOD_PER_LEVEL, 0.3f);
-            if (others.isEmpty() && alone > 0)
-                p.getFoodData().eat(alone * FOOD_PER_LEVEL * 2, 0.3f);
-        }
         int shove = level(dish, "meal_shove") - level(dish, "meal_pull");
         if (shove != 0)
             for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SHOVE_REACH), m -> m instanceof Enemy))
@@ -164,12 +151,7 @@ public final class FoodKinds {
             p.setDeltaMovement(p.getDeltaMovement().add(0, LAUNCH_PER_LEVEL * release, 0));
             p.hurtMarked = true;
         }
-        int gamble = level(dish, "meal_gamble"), fortune = level(dish, "meal_fortune");
-        int hedge = level(dish, "meal_hedge");
-        if (hedge > 0)
-            p.getFoodData().eat(hedge * FOOD_PER_LEVEL * 2, 0.3f);
-        if (gamble > 0 && level.random.nextFloat() < 0.5f)
-            p.getFoodData().eat(gamble * FOOD_PER_LEVEL * 4, 0.3f);
+        int fortune = level(dish, "meal_fortune");
         if (fortune > 0 && level.random.nextFloat() < FORTUNE_PER_LEVEL * fortune)
             p.getFoodData().eat(FOOD_PER_LEVEL * 4, 0.3f);
     }
@@ -187,6 +169,6 @@ public final class FoodKinds {
 
     private static final java.util.Map<String, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> EFFECTS = java.util.Map.of(
             "meal_grow", MobEffects.REGENERATION, "meal_blight", MobEffects.HUNGER, "meal_edge", MobEffects.DAMAGE_BOOST,
-            "meal_pad", MobEffects.ABSORPTION, "meal_grudge", MobEffects.DIG_SPEED, "meal_swift", MobEffects.MOVEMENT_SPEED,
-            "meal_brace", MobEffects.DAMAGE_RESISTANCE, "meal_spring", MobEffects.JUMP);
+            "meal_pad", MobEffects.ABSORPTION, "meal_grudge", MobEffects.DIG_SPEED,
+            "meal_spring", MobEffects.JUMP);
 }

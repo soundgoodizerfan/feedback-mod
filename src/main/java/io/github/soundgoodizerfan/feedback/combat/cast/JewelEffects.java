@@ -88,8 +88,6 @@ final class JewelEffects {
             Map.entry("tide_mirror", new Effect(Tier.LOW, JewelEffects::beadAimed, c -> hold(c, Math.min(2, c.level())))),
             Map.entry("yield", new Effect(Tier.HIGH, c -> breakAimed(c, JewelStates.YIELD), c -> nextBreaks(c, JewelStates.YIELD))),
             Map.entry("yield_mirror", new Effect(Tier.HIGH, c -> breakAimed(c, JewelStates.INTACT), c -> nextBreaks(c, JewelStates.INTACT))),
-            Map.entry("fury", new Effect(Tier.MEDIUM, JewelEffects::goad, JewelEffects::rage)),
-            Map.entry("fury_mirror", new Effect(Tier.MEDIUM, JewelEffects::softBlow, JewelEffects::calmAll)),
             Map.entry("ward_ember", new Effect(Tier.MEDIUM, c -> guardAimed(c, ELEMENT_FROST), c -> guardAll(c, ELEMENT_FROST))),
             Map.entry("ward_ember_mirror", new Effect(Tier.MEDIUM, c -> guardAimed(c, ELEMENT_FIRE), c -> guardAll(c, ELEMENT_FIRE))),
             Map.entry("ward_brine", new Effect(Tier.MEDIUM, c -> guardAimed(c, ELEMENT_WATER), c -> guardAll(c, ELEMENT_WATER))),
@@ -97,9 +95,7 @@ final class JewelEffects {
             Map.entry("cling", new Effect(Tier.LOW, JewelEffects::stickAimed, JewelEffects::stickAll)),
             Map.entry("cling_mirror", new Effect(Tier.MEDIUM, c -> glaze(c, aimPoint(c)), c -> glaze(c, c.p().position()))),
             Map.entry("blend", new Effect(Tier.MEDIUM, JewelEffects::throwEffect, JewelEffects::shareEffects)),
-            Map.entry("blend_mirror", new Effect(Tier.MEDIUM, JewelEffects::stripAimed, JewelEffects::shedHarm)),
-            Map.entry("adapt", new Effect(Tier.MEDIUM, JewelEffects::teachSkin, JewelEffects::hardenSelf)),
-            Map.entry("adapt_mirror", new Effect(Tier.MEDIUM, JewelEffects::aloofAimed, JewelEffects::aloofSelf)));
+            Map.entry("blend_mirror", new Effect(Tier.MEDIUM, JewelEffects::stripAimed, JewelEffects::shedHarm)));
 
     /** Every side built: this file's (Ember, Stasis, Brine, Oleum) and the earth and air sides (JewelEarthAir). */
     private static final Map<String, Effect> TABLE = new java.util.HashMap<>();
@@ -374,48 +370,6 @@ final class JewelEffects {
         return true;
     }
 
-    /** The aimed creature hits harder and takes more. */
-    private static boolean goad(Ctx c) {
-        LivingEntity target = aimedAt(c);
-        if (target == null || !harmable(c, target))
-            return false;
-        JewelStates.put(target, JewelStates.GOAD, c.level(), c.ticks(), -1);
-        JewelStates.put(target, JewelStates.FURY, c.level(), c.ticks(), -1);
-        puff(c, ParticleTypes.ANGRY_VILLAGER, target.getBoundingBox().getCenter(), 6);
-        return true;
-    }
-
-    /** Pays health for harder blows. */
-    private static boolean rage(Ctx c) {
-        float cost = 2f * c.level();
-        if (c.p().getHealth() <= cost + 2f)
-            return false;
-        c.p().setHealth(c.p().getHealth() - cost);
-        JewelStates.put(c.p(), JewelStates.FURY, c.level(), c.ticks(), -1);
-        puff(c, ParticleTypes.ANGRY_VILLAGER, c.p().position().add(0, 1.5, 0), 8);
-        return true;
-    }
-
-    /** A soft blow of half the damage that returns the same to the caster. */
-    private static boolean softBlow(Ctx c) {
-        LivingEntity target = aimedAt(c);
-        if (target == null || !harmable(c, target))
-            return false;
-        float dealt = c.damage() / 2f;
-        target.hurt(c.p().damageSources().indirectMagic(c.p(), c.p()), dealt);
-        c.p().heal(dealt);
-        puff(c, ParticleTypes.HEART, c.p().position().add(0, 1.5, 0), 4);
-        return true;
-    }
-
-    /** What is near strikes softer; the caster heals a little. */
-    private static boolean calmAll(Ctx c) {
-        around(c).forEach(e -> JewelStates.put(e, JewelStates.CALM, c.level(), c.ticks(), -1));
-        c.p().heal(c.level());
-        puff(c, ParticleTypes.HAPPY_VILLAGER, c.p().position().add(0, 1, 0), 16);
-        return true;
-    }
-
     static boolean guardAimed(Ctx c, TagKey<DamageType> tag) {
         LivingEntity target = aimedAt(c);
         if (target == null)
@@ -524,41 +478,6 @@ final class JewelEffects {
                 any |= c.p().removeEffect(m.getEffect());
         puff(c, ParticleTypes.POOF, c.p().position().add(0, 1, 0), 12);
         return any;
-    }
-
-    /** The aimed creature's skin hardens against the last kind of damage it took. */
-    private static boolean teachSkin(Ctx c) {
-        LivingEntity target = aimedAt(c);
-        var type = target == null ? null : JewelStates.last(target);
-        if (type == null)
-            return false;
-        JewelStates.guardType(target, type, c.level(), c.size(), c.ticks());
-        puff(c, ParticleTypes.ENCHANT, target.getBoundingBox().getCenter(), 14);
-        return true;
-    }
-
-    private static boolean hardenSelf(Ctx c) {
-        var type = JewelStates.last(c.p());
-        if (type == null)
-            return false;
-        JewelStates.guardType(c.p(), type, c.level(), c.size(), c.ticks());
-        puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 14);
-        return true;
-    }
-
-    private static boolean aloofAimed(Ctx c) {
-        LivingEntity target = aimedAt(c);
-        if (target == null)
-            return false;
-        JewelStates.put(target, JewelStates.ALOOF, c.level(), c.ticks() * 2, 1);
-        puff(c, ParticleTypes.ENCHANT, target.getBoundingBox().getCenter(), 10);
-        return true;
-    }
-
-    private static boolean aloofSelf(Ctx c) {
-        JewelStates.put(c.p(), JewelStates.ALOOF, c.level(), c.ticks() * 2, 1);
-        puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 10);
-        return true;
     }
 
     /** Dries the aimed creature: fire out, frost off. */

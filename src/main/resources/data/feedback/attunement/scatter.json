@@ -328,5 +328,11 @@
     }
   },
   "offering": "lightness",
-  "books": []
+  "books": [
+    "goety:radius",
+    "malum:weavers_propagation"
+  ],
+  "mirror_books": [
+    "goety:range"
+  ]
 }

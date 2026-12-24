@@ -35,7 +35,7 @@ final class JewelHeld {
     /** The effects (attunement file name, with {@code _mirror}) that channel; every other side charges. Whole families by prefix below. */
     private static final Set<String> CHANNELS = Set.of("heat", "heat_mirror", "rile", "rile_mirror", "gleam", "gleam_mirror",
             "tide", "charge", "charge_mirror", "impulse", "impulse_mirror", "scatter_mirror", "mend", "mend_mirror", "hunger", "hunger_mirror",
-            "bloom", "fury", "fury_mirror");
+            "bloom");
 
     /** Whether a side of an effect channels (else it charges). */
     static boolean channels(String effect, boolean mirror) {

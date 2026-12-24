@@ -283,7 +283,27 @@
   },
   "starter": true,
   "books": [
-    "minecraft:sharpness"
+    "minecraft:sharpness",
+    "minecraft:efficiency",
+    "apothic_enchanting:miners_fervor",
+    {
+      "id": "minecraft:sweeping_edge",
+      "twists": [
+        "momentum"
+      ]
+    },
+    {
+      "id": "apothic_enchanting:berserkers_fury",
+      "twists": [
+        "fury"
+      ]
+    },
+    {
+      "id": "apothic_enchanting:crescendo_of_bolts",
+      "twists": [
+        "echo"
+      ]
+    }
   ],
   "offering": "hardness"
 }

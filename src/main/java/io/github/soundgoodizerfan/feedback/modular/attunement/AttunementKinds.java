@@ -191,12 +191,8 @@ public final class AttunementKinds {
         YieldKinds.register();
         PiezoKinds.register();
         ChargeKinds.register();
-        MomentumKinds.register();
-        PackKinds.register();
         MarkKinds.register();
         QuellKinds.register();
-        EchoKinds.register();
-        WagerKinds.register();
         HungerKinds.register();
         BloomKinds.register();
         BaitKinds.register();
@@ -205,7 +201,6 @@ public final class AttunementKinds {
         RingKinds.register();
         ClingKinds.register();
         GleamKinds.register();
-        FuryKinds.register();
         RileKinds.register();
         BlendKinds.register();
         FellKinds.register();

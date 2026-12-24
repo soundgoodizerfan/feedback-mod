@@ -81,7 +81,7 @@ public class WireDrawerBlockEntity extends HeadedShopMachineBlockEntity {
         boolean fast = isFastDraw();
         boolean changed = false;
         for (int due = strokesDue(); due > 0 && !workpiece.isEmpty() && !dieBlocks(workpiece); due--) {
-            St strength = new St(getHead().stroke(level.random, this).value() * (fast ? 1f : MachineTuning.WIRE_DRAWER_SLOW_SHARE));
+            St strength = new St(getHead().stroke(this).value() * (fast ? 1f : MachineTuning.WIRE_DRAWER_SLOW_SHARE));
             String headDie = die();
             Deforming.Blow blow = Deforming.apply(workpiece, strength, level, OPERATION, headDie.isEmpty() ? dieFamily(workpiece) : headDie);
             if (!blow.landed()) {

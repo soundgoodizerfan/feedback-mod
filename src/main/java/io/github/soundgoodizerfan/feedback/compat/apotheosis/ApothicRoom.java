@@ -109,7 +109,7 @@ public final class ApothicRoom {
                 ((Holder<Enchantment>) holder).unwrapKey().ifPresent(k -> banned.add(k.location()));
             Set<ResourceLocation> hidden = new HashSet<>();
             for (Attunements.Effect e : Attunements.known().values())
-                if (e.books().stream().anyMatch(banned::contains) || e.mirrorBooks().stream().anyMatch(banned::contains))
+                if (java.util.stream.Stream.concat(e.books().stream(), e.mirrorBooks().stream()).anyMatch(b -> banned.contains(b.id())))
                     hidden.add(e.id());
             return new Rites.Room(Math.round(eterna), q, a, c, hidden);
         } catch (ReflectiveOperationException | RuntimeException broken) {

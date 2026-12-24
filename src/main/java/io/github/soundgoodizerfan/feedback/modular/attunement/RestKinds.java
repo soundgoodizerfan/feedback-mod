@@ -15,23 +15,23 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * What an attuned bed or bedroll does for the night's rest ({@link io.github.soundgoodizerfan.feedback.modular.part.ModularBed#soothe}): its
- * mattress and frame add to comfort and warmth, change the healing, and give the sleeper something on waking. The kinds that act on the world around
+ * mattress and frame add to comfort and warmth, and give the sleeper something on waking. The kinds that act on the world around
  * a placed bed (lure, scare, grow, ring, hush, bane, mark, grudge, reserve, coil, shed and the rest) run through {@link MachineAura}, which reads a
  * placed bed's design like a machine's.
  */
 public final class RestKinds {
 
-    /** Comfort or warmth a level adds or takes; share of the healing a level of echo adds; food points a level of feed gives or drain takes. Placeholder. */
-    public static final float COMFORT_PER_LEVEL = 0.08f, WARMTH_PER_LEVEL = 0.15f, ECHO_PER_LEVEL = 0.25f;
-    private static final int FEED_PER_LEVEL = 2, MEND_PER_LEVEL = 3, TITHE_XP_PER_LEVEL = 3, GLOW_TICKS = 400, SWIFT_TICKS = 1200, DOUSE_FIRE_TICKS = 1200;
+    /** Comfort or warmth a level adds or takes; food points a level of feed gives or drain takes. Placeholder. */
+    public static final float COMFORT_PER_LEVEL = 0.08f, WARMTH_PER_LEVEL = 0.15f;
+    private static final int FEED_PER_LEVEL = 2, MEND_PER_LEVEL = 3, TITHE_XP_PER_LEVEL = 3, GLOW_TICKS = 400, DRIVE_TICKS = 1200, DOUSE_FIRE_TICKS = 1200;
     private static final double DRAW_REACH = 4.0, LAUNCH_PER_LEVEL = 0.45;
     /** Charge a level of bed_charge puts into (or bed_ground takes out of) each Charge tool the sleeper carries; ticks a level of bed_dim keeps the sleeper unseen in the dark. Placeholder. */
     private static final float CHARGE_PER_LEVEL = 4f;
     private static final int DIM_TICKS = 1200;
     /** Share of a fall a level of bed_damp takes off a creature landing on the placed bed, and its ceiling. Placeholder. */
     private static final float DAMP_PER_LEVEL = 0.2f, DAMP_MAX = 0.8f;
-    /** Chance a level of fortune leaves the night unworn; chance of the gamble's win. */
-    private static final float FORTUNE_PER_LEVEL = 0.3f, WIN = 0.5f;
+    /** Chance a level of fortune leaves the night unworn. */
+    private static final float FORTUNE_PER_LEVEL = 0.3f;
 
     private RestKinds() {
     }
@@ -48,24 +48,6 @@ public final class RestKinds {
     /** Warmth added to the bed's own: a warm mattress keeps more in, a cool one less. */
     public static float warmth(ItemStack bed) {
         return WARMTH_PER_LEVEL * (lv(bed, "bed_warm") - lv(bed, "bed_cool"));
-    }
-
-    /** Multiplier on the night's healing: echo repeats the rest, a gamble doubles it or loses it, a pack sleeps better among allies (lone alone). */
-    public static float heal(ItemStack bed, ServerPlayer player) {
-        float m = 1f + ECHO_PER_LEVEL * lv(bed, "bed_echo");
-        int pack = lv(bed, "bed_pack"), lone = lv(bed, "bed_lone");
-        if (pack + lone > 0)
-            m *= PackKinds.share(PackKinds.allies(player, null), pack, lone);
-        m *= 1f + WagerKinds.HEDGE_PER_LEVEL * lv(bed, "bed_hedge");
-        if (lv(bed, "bed_gamble") > 0)
-            m *= player.getRandom().nextFloat() < WIN ? 2f : 0f;
-        return m;
-    }
-
-    /** Gives the night's healing: a lagging mattress holds a share back and hands it over a second at a time. */
-    public static void restore(ItemStack bed, ServerPlayer player, float amount) {
-        int lag = lv(bed, "bed_lag");
-        player.heal(lag > 0 ? EchoKinds.healLater(player, amount, lag) : amount);
     }
 
     /** Whether a placed bed's frame comes back to whoever breaks it: a recall part whose material is magnetic. */
@@ -109,11 +91,6 @@ public final class RestKinds {
         int glow = lv(bed, "bed_glow");
         if (glow > 0)
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, GLOW_TICKS * glow));
-        int swift = lv(bed, "bed_swift"), brace = lv(bed, "bed_brace");
-        if (swift > 0)
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, SWIFT_TICKS * swift));
-        if (brace > 0)
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SWIFT_TICKS * brace));
         int douse = lv(bed, "bed_douse"), cool = lv(bed, "bed_cool");
         if (douse > 0 || cool > 0) {
             player.clearFire();
@@ -137,7 +114,7 @@ public final class RestKinds {
             PiezoKinds.strain(level, player.getSleepingPos().orElse(player.blockPosition()), java.util.Map.of("pulse", pulse));
         int motor = lv(bed, "bed_drive");
         if (motor > 0)
-            PiezoKinds.drive(player, ItemStack.EMPTY, motor, SWIFT_TICKS);
+            PiezoKinds.drive(player, ItemStack.EMPTY, motor, DRIVE_TICKS);
         int draw = lv(bed, "bed_draw") - lv(bed, "bed_fling");
         if (draw != 0)
             for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(DRAW_REACH * Math.abs(draw)))) {

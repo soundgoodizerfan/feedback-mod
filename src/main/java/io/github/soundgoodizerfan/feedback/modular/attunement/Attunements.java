@@ -58,6 +58,15 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
         ).apply(i, Behaviour::new));
     }
 
+    /** Another enchantment this effect stands for, with the twists that make it the same phrase; in a file, a bare id is one with none. */
+    public record Book(ResourceLocation id, java.util.List<Twist> twists) {
+        // Always written in full: a list that mixed ids and rows would not survive every format the row is synced in.
+        static final Codec<Book> CODEC = Codec.withAlternative(RecordCodecBuilder.create(i -> i.group(
+                ResourceLocation.CODEC.fieldOf("id").forGetter(Book::id),
+                Twist.CODEC.sizeLimitedListOf(Twist.MOST).optionalFieldOf("twists", java.util.List.of()).forGetter(Book::twists)
+        ).apply(i, Book::new)), ResourceLocation.CODEC, id -> new Book(id, java.util.List.of()));
+    }
+
     /**
      * @param target where P must land, 0..1 of saturation.
      * @param band   half-width of the good zone; narrower for a stronger effect.
@@ -78,7 +87,7 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
      *                (potions spec 12.4, 14.9).
      */
     public record Effect(ResourceLocation id, float target, float band, Map<String, Behaviour> roles, Map<String, Behaviour> mirror,
-            java.util.Optional<ResourceLocation> reagent, boolean starter, java.util.List<ResourceLocation> books, java.util.List<ResourceLocation> mirrorBooks, java.util.Optional<String> offering,
+            java.util.Optional<ResourceLocation> reagent, boolean starter, java.util.List<Book> books, java.util.List<Book> mirrorBooks, java.util.Optional<String> offering,
             int stages, float drawLevel, AttunementElement element,
             java.util.Optional<ResourceLocation> variantOf) {
         public static final Codec<Effect> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -89,8 +98,8 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
                 Codec.unboundedMap(Codec.STRING, Behaviour.CODEC).optionalFieldOf("mirror", Map.of()).forGetter(Effect::mirror),
                 ResourceLocation.CODEC.optionalFieldOf("reagent").forGetter(Effect::reagent),
                 Codec.BOOL.optionalFieldOf("starter", false).forGetter(Effect::starter),
-                ResourceLocation.CODEC.listOf().optionalFieldOf("books", java.util.List.of()).forGetter(Effect::books),
-                ResourceLocation.CODEC.listOf().optionalFieldOf("mirror_books", java.util.List.of()).forGetter(Effect::mirrorBooks),
+                Book.CODEC.listOf().optionalFieldOf("books", java.util.List.of()).forGetter(Effect::books),
+                Book.CODEC.listOf().optionalFieldOf("mirror_books", java.util.List.of()).forGetter(Effect::mirrorBooks),
                 Codec.STRING.optionalFieldOf("offering").forGetter(Effect::offering),
                 Codec.intRange(1, 3).fieldOf("stages").forGetter(Effect::stages),
                 Codec.floatRange(0f, 60f).optionalFieldOf("draw_level", 0f).forGetter(Effect::drawLevel),

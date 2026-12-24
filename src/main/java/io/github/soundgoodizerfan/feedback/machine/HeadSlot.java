@@ -6,9 +6,7 @@ import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.unit.St;
-import io.github.soundgoodizerfan.feedback.modular.attunement.EchoKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.EdgeKinds;
-import io.github.soundgoodizerfan.feedback.modular.attunement.WagerKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularHandTool;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -142,39 +140,14 @@ public final class HeadSlot {
     }
 
     /**
-     * The St of one stroke: the ceiling, as a coin flip if the head carries {@code gamble} (double or a stroke that does nothing) and
-     * repeated a beat later at a share if it carries {@code echo_blow}. Used where a machine strikes once per stroke.
-     */
-    public St stroke(net.minecraft.util.RandomSource random) {
-        float st = ceiling().value();
-        if (st <= 0f)
-            return ceiling();
-        st *= EchoKinds.strokeShare(head) * WagerKinds.strokeCoin(head, random);
-        return new St(st);
-    }
-
-    /** The stroke the lagging head holds back, and the game time it was struck. Not kept across a reload. */
-    private float lagBank;
-    private long lagAt;
-
-    /**
-     * One stroke of a placed machine's head: {@link #stroke(RandomSource)} times what its pack and lone make of the machines beside it. A head with
-     * {@code lag_blow} lands each stroke one stroke late (the first lands nothing, one held longer than a few seconds is lost); a head with
+     * One stroke of a placed machine's head: the ceiling. A head with
      * {@code pulse} charges a jar or battery beside the machine, one with {@code sense} says how hard the stroke was.
      */
-    public St stroke(net.minecraft.util.RandomSource random, net.minecraft.world.level.block.entity.BlockEntity at) {
-        float st = stroke(random).value();
+    public St stroke(net.minecraft.world.level.block.entity.BlockEntity at) {
+        float st = ceiling().value();
         if (st <= 0f || at == null || at.getLevel() == null)
             return new St(st);
         net.minecraft.world.level.Level level = at.getLevel();
-        st *= io.github.soundgoodizerfan.feedback.modular.attunement.PackKinds.strokeShare(head, at);
-        if (io.github.soundgoodizerfan.feedback.modular.attunement.EchoKinds.lagLevel(head) > 0) {
-            long now = level.getGameTime();
-            float held = now - lagAt <= io.github.soundgoodizerfan.feedback.modular.attunement.EchoKinds.LAG_WINDOW ? lagBank : 0f;
-            lagBank = st;
-            lagAt = now;
-            st = held;
-        }
         var levels = levels();
         // A motor head draws charge from a jar or battery beside the machine for a harder stroke while it lasts.
         st *= io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.boost(level, at.getBlockPos(), levels);

@@ -12,7 +12,6 @@ import java.util.Set;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelEffects.Ctx;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelEffects.Effect;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelTuning.Tier;
-import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ReservoirKinds;
 
@@ -26,7 +25,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -54,13 +52,7 @@ final class JewelFate {
     }
 
     static {
-        put("echo", Tier.HIGH, JewelFate::echoAimed, c -> counted(c, JewelStates.ECHO, 2 + c.level()));
-        put("echo_mirror", Tier.HIGH, JewelFate::lagAimed, JewelFate::lagSelf);
         put("forget_mirror", Tier.LOW, JewelFate::markAimed, JewelFate::markAll);
-        put("pack", Tier.MEDIUM, JewelFate::packAimed, JewelFate::packAll);
-        put("pack_mirror", Tier.MEDIUM, JewelFate::loneStrike, JewelFate::loneGuard);
-        put("wager", Tier.LOW, JewelFate::coinAimed, JewelFate::coinAll);
-        put("wager_mirror", Tier.LOW, JewelFate::hedgeBolt, JewelFate::hedgeWard);
         put("felling", Tier.HIGH, c -> fell(c, false), c -> fell(c, true));
         put("felling_mirror", Tier.LOW, JewelFate::pruneAimed, JewelFate::pruneAll);
         put("recall", Tier.HIGH, JewelFate::anchorAimed, JewelFate::anchorAll);
@@ -71,41 +63,6 @@ final class JewelFate {
         put("chromatic_mirror", Tier.LOW, JewelFate::dyeAimed, JewelFate::dyeAll);
         put("quell", Tier.MEDIUM, c -> quellAimed(c, false), c -> quellAll(c, false));
         put("quell_mirror", Tier.LOW, c -> quellAimed(c, true), c -> quellAll(c, true));
-    }
-
-    private static boolean counted(Ctx c, String kind, int count) {
-        JewelStates.put(c.p(), kind, c.level(), c.ticks() * 3, count);
-        JewelEffects.puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 12);
-        return true;
-    }
-
-    // ---- Echo, Lag --------------------------------------------------------------------------------------------------------
-
-    /** The last blow the caster landed, again on the aimed creature. */
-    private static boolean echoAimed(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        JewelStates.Blow blow = JewelStates.lastBlow(c.p());
-        if (target == null || blow == null || !JewelEffects.harmable(c, target) || c.p().level().getGameTime() - blow.at() > 400)
-            return false;
-        target.hurt(c.p().damageSources().indirectMagic(c.p(), c.p()), blow.amount());
-        JewelEffects.puff(c, ParticleTypes.ENCHANTED_HIT, target.getBoundingBox().getCenter(), 14);
-        return true;
-    }
-
-    private static boolean lagAimed(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null || !JewelEffects.harmable(c, target))
-            return false;
-        CombatTicker.stagger(target, c.ticks() / 3, 0.95);
-        JewelEffects.puff(c, ParticleTypes.PORTAL, target.getBoundingBox().getCenter(), 14);
-        return true;
-    }
-
-    /** The damage taken from now for a few seconds comes due later. */
-    private static boolean lagSelf(Ctx c) {
-        JewelStates.put(c.p(), JewelStates.LAG, c.level(), c.ticks() / 2, -1);
-        JewelEffects.puff(c, ParticleTypes.PORTAL, c.p().position().add(0, 1, 0), 20);
-        return true;
     }
 
     // ---- Mark -------------------------------------------------------------------------------------------------------
@@ -123,96 +80,6 @@ final class JewelFate {
         List<LivingEntity> near = JewelEffects.around(c).stream().filter(e -> e instanceof Enemy).toList();
         near.forEach(e -> e.addEffect(new MobEffectInstance(MobEffects.GLOWING, c.ticks(), 0)));
         return !near.isEmpty();
-    }
-
-    // ---- Pack, Lone --------------------------------------------------------------------------------------------------------
-
-    private static boolean ally(Ctx c, LivingEntity e) {
-        return e == c.p() || e instanceof Player other && other.isAlliedTo(c.p()) || e instanceof TamableAnimal pet && pet.isOwnedBy(c.p());
-    }
-
-    /** The aimed ally hits harder for every ally beside it. */
-    private static boolean packAimed(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null || !ally(c, target))
-            return false;
-        long beside = c.p().level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(8), e -> e != target && ally(c, e)).size();
-        JewelStates.put(target, JewelStates.FURY, (int) Math.min(6, 1 + beside), c.ticks(), -1);
-        JewelEffects.puff(c, ParticleTypes.ANGRY_VILLAGER, target.getBoundingBox().getCenter(), 6);
-        return true;
-    }
-
-    private static boolean packAll(Ctx c) {
-        List<LivingEntity> allies = Casts.around(c.p(), c.p().position(), c.radius()).stream().filter(e -> ally(c, e)).toList();
-        int level = Math.min(6, 1 + allies.size());
-        allies.forEach(e -> {
-            JewelStates.put(e, JewelStates.FURY, level, c.ticks(), -1);
-            e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, c.ticks(), 0));
-        });
-        JewelStates.put(c.p(), JewelStates.FURY, level, c.ticks(), -1);
-        JewelEffects.puff(c, ParticleTypes.ANGRY_VILLAGER, c.p().position().add(0, 1, 0), 10);
-        return true;
-    }
-
-    private static boolean alone(Ctx c, LivingEntity centre, double r) {
-        return c.p().level().getEntitiesOfClass(LivingEntity.class, centre.getBoundingBox().inflate(r), e -> e != centre && e != c.p() && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand)).isEmpty();
-    }
-
-    /** A blow doubled on a target with no ally near it. */
-    private static boolean loneStrike(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null || !JewelEffects.harmable(c, target))
-            return false;
-        target.hurt(c.p().damageSources().indirectMagic(c.p(), c.p()), c.damage() * (alone(c, target, 6) ? 2f : 1f));
-        JewelEffects.puff(c, ParticleTypes.ENCHANTED_HIT, target.getBoundingBox().getCenter(), 12);
-        return true;
-    }
-
-    private static boolean loneGuard(Ctx c) {
-        if (!alone(c, c.p(), 8))
-            return false;
-        c.p().addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, c.ticks(), Math.max(0, c.level() - 1)));
-        JewelEffects.puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 14);
-        return true;
-    }
-
-    // ---- Wager, Hedge ------------------------------------------------------------------------------------------------------
-
-    private static void flip(Ctx c, LivingEntity e) {
-        if (c.p().getRandom().nextBoolean())
-            e.hurt(c.p().damageSources().indirectMagic(c.p(), c.p()), c.damage() * 2f);
-        else
-            e.heal(c.damage());
-    }
-
-    private static boolean coinAimed(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null || !JewelEffects.harmable(c, target))
-            return false;
-        flip(c, target);
-        JewelEffects.puff(c, ParticleTypes.CRIT, target.getBoundingBox().getCenter(), 8);
-        return true;
-    }
-
-    private static boolean coinAll(Ctx c) {
-        List<LivingEntity> near = JewelEffects.around(c);
-        near.forEach(e -> flip(c, e));
-        return !near.isEmpty();
-    }
-
-    private static boolean hedgeBolt(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null || !JewelEffects.harmable(c, target))
-            return false;
-        target.hurt(c.p().damageSources().indirectMagic(c.p(), c.p()), c.damage() * 0.5f);
-        JewelEffects.puff(c, ParticleTypes.ENCHANTED_HIT, target.getBoundingBox().getCenter(), 8);
-        return true;
-    }
-
-    private static boolean hedgeWard(Ctx c) {
-        c.p().addEffect(new MobEffectInstance(MobEffects.ABSORPTION, c.ticks(), Math.max(0, c.level() - 1)));
-        JewelEffects.puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 12);
-        return true;
     }
 
     // ---- Felling, Prune ----------------------------------------------------------------------------------------------------

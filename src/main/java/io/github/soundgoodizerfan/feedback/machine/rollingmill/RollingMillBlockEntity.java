@@ -147,7 +147,7 @@ public class RollingMillBlockEntity extends HeadedShopMachineBlockEntity {
                 changed |= clad();
                 continue;
             }
-            St strength = getHead().stroke(level.random, this);
+            St strength = getHead().stroke(this);
             Deforming.Blow blow = Deforming.apply(workpiece, strength, level, OPERATION, dieFamily(workpiece));
             if (!blow.landed()) {
                 wear(strength.value());

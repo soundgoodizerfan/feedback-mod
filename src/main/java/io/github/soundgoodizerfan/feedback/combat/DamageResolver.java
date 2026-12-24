@@ -19,22 +19,17 @@ import io.github.soundgoodizerfan.feedback.combat.roll.Rolling;
 import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
 import io.github.soundgoodizerfan.feedback.machine.creeper.CreeperEvents;
-import io.github.soundgoodizerfan.feedback.modular.attunement.AdaptKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.BlendKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ChargeKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ConductKinds;
-import io.github.soundgoodizerfan.feedback.modular.attunement.EchoKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.EdgeKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ElementWard;
 import io.github.soundgoodizerfan.feedback.modular.attunement.HeatKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ImpulseKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.MarkKinds;
-import io.github.soundgoodizerfan.feedback.modular.attunement.MomentumKinds;
-import io.github.soundgoodizerfan.feedback.modular.attunement.PackKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.QuellKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.RingKinds;
-import io.github.soundgoodizerfan.feedback.modular.attunement.WagerKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.WardKinds;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.combat.BladeCharge;
@@ -115,10 +110,8 @@ public final class DamageResolver {
             // the defender's side
             Tethers::onIncomingDamage, WitherCore::onDamage, GritTeeth::onIncoming,
             CreeperEvents::onCarrierHurt,
-            AdaptKinds::onHit,
             BlendKinds::onRub,
             ConductKinds::onDamage,
-            EchoKinds::onHit,
             EdgeKinds::onDeflect,
             EdgeKinds::onCatch,
             ElementWard::onIncoming,
@@ -128,12 +121,9 @@ public final class DamageResolver {
             ImpulseKinds::onDrawIn,
             ImpulseKinds::onDamp,
             MarkKinds::onMarked,
-            MomentumKinds::onWearerHurt,
-            PackKinds::onGuard,
             PiezoKinds::onWornHit,
             QuellKinds::onDamage,
             RingKinds::onHurt,
-            WagerKinds::onHit,
             WardKinds::onGive,
             WardKinds::onIncoming,
             MaterialPerks::onWornHit,

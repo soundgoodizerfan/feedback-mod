@@ -76,7 +76,7 @@ public final class MachineAura {
     /** Ticks after a read an echoing word acts on the creatures again; condition a level of Fury wears off a machine a read, and Temper gives back. Placeholder. */
     private static final int ECHO_TICKS = 20;
     private static final float TWIST_WEAR = 0.001f;
-    private static final double FELLOW_REACH = PackKinds.MACHINE_RADIUS;
+    private static final double FELLOW_REACH = 6;
 
     /** What a placed machine's words are doing: its plain levels, its twisted words, and both together as the last read settled them. */
     private static final class State {
@@ -355,15 +355,6 @@ public final class MachineAura {
             echo(level, be, at, running ? headRead.echo() : Map.of());
             creatures(level, at, head);
             HungerKinds.aura(level, at, head);
-            if (head.containsKey("pack") || head.containsKey("lone")) {
-                int n = 0;
-                for (BlockEntity other : all)
-                    if (other != be && other.getBlockPos().distSqr(pos) <= PackKinds.MACHINE_RADIUS * PackKinds.MACHINE_RADIUS
-                            && (!levelsOf(other).isEmpty() || other instanceof Headed h && !h.getHead().isEmpty()
-                                    && !MachineKinds.levels(h.getHead().get()).isEmpty()))
-                        n++;
-                PackKinds.fellows(be, n);
-            }
         }
     }
 

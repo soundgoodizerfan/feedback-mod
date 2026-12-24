@@ -26,7 +26,6 @@ import io.github.soundgoodizerfan.feedback.core.Haste;
 import io.github.soundgoodizerfan.feedback.machine.battery.BatteryStack;
 import io.github.soundgoodizerfan.feedback.modular.bake.ElectricGunSpec.Governor;
 import io.github.soundgoodizerfan.feedback.modular.bake.ElectricGunSpec.Seat;
-import io.github.soundgoodizerfan.feedback.modular.attunement.MomentumKinds;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.GunCondition;
 import io.github.soundgoodizerfan.feedback.weapon.FireMode;
@@ -231,7 +230,7 @@ public final class ElectricMechanism implements GunMechanism {
 
         GunFigures figures = p.figures();
         if (shooter instanceof Player player)
-            figures = figures.withSpread(GunStance.of(player, aimed) * MomentumKinds.braceSpread(player, gun));
+            figures = figures.withSpread(GunStance.of(player, aimed));
         int pumps = spec.pump() ? ModularElectricGun.pumps(gun) : 0;
         boolean blasted = pumps >= ModularTuning.EGUN_PUMP_MAX;
         // The third pump drives the lever hardest: a weak lever bends, which wears the gun.

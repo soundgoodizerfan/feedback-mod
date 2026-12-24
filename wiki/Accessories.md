@@ -225,7 +225,7 @@ A pair with a stone casts the stone's attunement as a **held cast**, aimed at th
 - **Charge**: hold the key to gather, up to about 2 seconds. Each moment held adds up to 2 levels to the cast, and releasing fires it at the level reached. An early release fires at the charge so far. The experience is paid on release, scaled by the level reached. A blow taken while charging breaks the charge and pays nothing.
 - **Channel**: while the key is held, the aimed cast repeats every half second. Each pulse costs a quarter of a cast's experience, so 2 seconds held cost one ring cast. It ends on release, when experience runs out or when nothing is aimed at. The cooldown starts when it ends, and the spectacles wear one cast's worth for every 4 pulses.
 
-Channeled effects, on both sides: Heat, Rile, Gleam, Charge, Impulse, Mend, Hunger, Fury and every Ward. One side only: Water Jet (Tide), Bloom and Yank (Scatter) (the side named). Every other effect charges.
+Channeled effects, on both sides: Heat, Rile, Gleam, Charge, Impulse, Mend, Hunger and every Ward. One side only: Water Jet (Tide), Bloom and Yank (Scatter) (the side named). Every other effect charges.
 
 ## Quiver
 
@@ -329,8 +329,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 
 | Attunement | Ring | Bangle |
 | --- | --- | --- |
-| Adapt | **Teach Skin**: Harden the aimed creature's skin against the last kind of damage it took | **Harden**: Harden yourself against the last kind of damage you took |
-| Aloof | **Aloof**: The next first hit the aimed creature takes is cut | **Aloof Self**: The next first hit you take, of any kind, is cut |
 | Anchor | **Anchor**: Plant the creature you aim at: it cannot move | **Anchor All**: Plant everything near, you too |
 | Baffle | **Earth**: Earth the creature you aim at: its charge is lost and it takes no lightning for a while | **Insulate**: You take no lightning for a while |
 | Bait | **Lure**: Lure the creature you aim at to where you aim | **Call Animals**: Animals near come to you |
@@ -346,7 +344,6 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Cold | **Frost Lance**: Stack freezing on the creature you aim at, or freeze the water or cool the lava you aim at | **Frost Ring**: A ring of frost. Everything near chills and nearby fires go out |
 | Conduct | **Call Bolt**: A bolt where you aim in a storm under open sky; elsewhere a short arc at the creature you aim at | **Become a Rod**: Lightning near is drawn to you and charges you instead of hurting |
 | Drain | **Drain**: Take the charge the aimed creature carries onto your Charge meter | **Drain All**: Take the charge everything near carries |
-| Echo | **Echo**: Repeat the last blow you landed on the creature you aim at | **Double Blows**: Your next few blows land twice |
 | Edge | **Cutting Shard**: A thrown cutting shard at the creature you aim at | **Ring of Cuts**: A ring of cuts that hurts everything near |
 | Famine | **Famine**: Take food from the player you aim at, or weaken the mob | **Famine All**: Take food from the players near and weaken the mobs near |
 | Felling | **Fell**: Fell the tree you aim at | **Fell All**: Fell every trunk within reach |
@@ -355,31 +352,25 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Fracture | **Rend Soul**: Tear at a soul: a kill leaves a shard | **Rend All**: Tear at the souls near, much weaker than Rend Soul |
 | Free | **Shake Loose**: The aimed creature drops what it holds | **Break Free**: Shed slowing grabs and webs about you |
 | Frost Ward | **Frost Guard**: Give the creature you aim at a guard against frost | **Frost Guard All**: A guard against frost on you and everything near that is not set against you |
-| Fury | **Goad**: Goad the creature you aim at: it hits harder and takes more | **Rage**: Pay health for a few seconds of harder blows |
 | Give | **Soft Landing**: The creature you aim at lands soft | **Soft Landings**: Every fall near is softened, your armor paying a point of wear |
 | Glaze | **Grease**: A grease patch where you aim: what stands on it slides on, and burns longer if it burns | **Grease Round**: Grease all around you |
 | Gleam | **Gleam**: Make the creature you aim at glow, so it shows through walls | **Flash**: A flash that dazzles what faces you |
 | Heat | **Heat Dart**: A fire dart at the creature you aim at. It is set alight and hurt; aimed at a block it sets fire where fire can stand | **Flame Ring**: A ring of flame. Everything near burns |
-| Hedge | **Hedge**: A small sure bolt | **Hedge Ward**: A small sure ward |
 | Hold | **Clamp**: The aimed creature cannot drop what it holds for a while | **Clamp Self**: You cannot drop what you hold for a while |
 | Hunger | **Bite**: A ranged bite at the creature you aim at; food flows to you | **Draw Food**: Draw food from everything near |
 | Hush | **Hush**: Silence the creature you aim at: no sound, no vibration | **Quiet**: You make no sound or vibration for a while |
 | Impulse | **Shove**: Shove the creature you aim at; heavy ones go less far | **Blast**: Blast everything near away; your own fall is softened |
 | Intact | **Whole Strike**: Break the block you aim at out whole | **Whole Run**: Your next few breaks come out whole |
 | Kindle | **Kindle**: Magic does the creature you aim at more harm for a while | **Kindle All**: Magic does everything near you more harm for a while |
-| Lag | **Lag**: Hold the aimed creature's next action back | **Put Off**: The damage you take for a few seconds comes due later |
 | Liberate | **Liberate**: Tear a soul loose and let it go: damage, and you heal | **Liberate All**: Tear souls loose near, much weaker than Liberate |
 | Life Ward | **Life Guard**: Give the creature you aim at a guard against holy and living magic | **Life Guard All**: A guard against holy and living magic on you and everything near that is not set against you |
 | Lightning Ward | **Lightning Guard**: Give the creature you aim at a guard against lightning | **Lightning Guard All**: A guard against lightning on you and everything near that is not set against you |
 | Lode | **Yank**: Yank the aimed loose item, or a metal item from the aimed hand, toward you | **Draw Items**: Draw every loose item near |
-| Lone | **Lone Strike**: A blow that is doubled on a target with no ally near | **Lone Guard**: Guard yourself, only while alone |
 | Lull | **Lull**: Slow and calm the creature you aim at | **Lull All**: Slow and calm everything near |
 | Mark | **Mark**: The creature you aim at glows and the next blow on it hits harder | **Mark All**: Every hostile near glows |
 | Mend | **Mend**: Close wear on the item the aimed creature holds, for your experience | **Mend All**: Close wear on all you wear and hold, for your experience |
-| Momentum | **Launch**: Launch yourself along the look | **Build Speed**: Speed for a while |
 | Motor | **Spend**: Spend the charge you carry as force: a heavy blow that throws the aimed creature back | **Stiffen**: Spend the charge you carry to take less damage for a while |
 | Nature Ward | **Nature Guard**: Give the creature you aim at a guard against nature magic | **Nature Guard All**: A guard against nature magic on you and everything near that is not set against you |
-| Pack | **Pack**: The ally you aim at hits harder for every ally beside it | **Rally**: All allies near hit harder and take less |
 | Piezo | **Jolt**: A jolt as large as half the last blow you took | **Arc Back**: Arc back at everything that struck you in the last ten seconds |
 | Prune | **Prune**: Cut one log or leaf clean | **Prune All**: Trim the leaves and outer logs near |
 | Pull | **Drag**: Drag the aimed creature to you, or you to a heavier one | **Draw In**: Draw everything near inward |
@@ -397,11 +388,8 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Spill | **Spill**: Burst the experience store the aimed creature holds into orbs, with extra | **Spill Own**: Scatter the experience stores you carry as richer orbs |
 | Spook | **Spook**: The creature you aim at flees | **Spook All**: Animals and weak hostiles near flee |
 | Spring | **Fling Up**: Fling the aimed creature upward | **Spring Up**: Launch yourself high |
-| Stance | **Root**: Root the aimed creature's footing: slow, no knockback | **Unmovable**: You are tough and cannot be knocked back for a while |
-| Temper | **Soft Blow**: A soft blow at the creature you aim at that returns the same health to you | **Calm All**: Everything near strikes softer, and you heal a little |
 | Tide | **Water Jet**: A jet of water that douses the creature you aim at and hurts what water hurts | **Drench**: Drench everything near; it is doused and what water hurts is hurt |
 | Tithe | **Tithe**: Wear the aimed creature's gear and take experience from it | **Tithe Gear**: Wear your own gear for experience |
-| Wager | **Coin Shot**: A coin shot at the creature you aim at: double damage, or it heals | **Toss Up**: A coin flip on everything near |
 | Ward | **Gear Ward**: The gear of the creature you aim at takes no wear for a while | **Gear Ward Self**: Your own gear takes no wear for a while |
 | Water Ward | **Water Guard**: Give the creature you aim at a guard against water magic | **Water Guard All**: A guard against water magic on you and everything near that is not set against you |
 | Wind Ward | **Wind Guard**: Give the creature you aim at a guard against wind magic | **Wind Guard All**: A guard against wind magic on you and everything near that is not set against you |

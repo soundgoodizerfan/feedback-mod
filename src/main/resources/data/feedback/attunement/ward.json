@@ -538,7 +538,8 @@
     "minecraft:blast_protection",
     "minecraft:fire_protection",
     "minecraft:feather_falling",
-    "goety:hardy"
+    "goety:hardy",
+    "goety:royalty"
   ],
   "mirror_contacts": {
     "struck": {

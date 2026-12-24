@@ -451,8 +451,7 @@ public final class GunShots {
         io.github.soundgoodizerfan.feedback.modular.attunement.RecallKinds.refund(gun, level, round);
         var projectile = materials.get(round.slugMaterial());
         io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launching(shooter, gun, round);
-        fire(level, shooter, figures.withSpread(GunStance.of(shooter, aimed) * round.shape().spread()
-                        * io.github.soundgoodizerfan.feedback.modular.attunement.MomentumKinds.braceSpread(shooter, gun)), yaw, pitch,
+        fire(level, shooter, figures.withSpread(GunStance.of(shooter, aimed) * round.shape().spread()), yaw, pitch,
                 round.tracer(materials), round.incendiary(materials), round.pellets(),
                 round.hardness(materials), gun,
                 round.blast(materials), RubberRounds.isRubber(projectile), Flight.of(round, materials));

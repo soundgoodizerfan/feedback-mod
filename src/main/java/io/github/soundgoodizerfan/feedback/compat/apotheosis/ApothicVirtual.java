@@ -27,7 +27,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 /**
  * Virtual enchantment levels from Apotheosis affixes and gems, as attunement effects on modular gear. Apotheosis grants those levels through
  * {@code GetEnchantmentLevelEvent} (what {@code ItemStack.getAllEnchantments} reports), which modular gear has no vanilla effect for. Here each
- * level an attunement names (its {@code books}, or {@code mirror_books} for the reversed side) acts as that attunement on the part whose role does the
+ * level an attunement names (its {@code books}, or {@code mirror_books} for the reversed side) acts as that attunement, with its twists, on the part whose role does the
  * most good with it (fewest flaws, a working face over any other), exactly as a converted tool's enchantments are laid ({@code Rites.attuneConverted}),
  * but never written: it lives while the affix or gem does. Only a stack carrying Apotheosis affixes or socketed gems is asked; a re-entrant ask
  * (our own events asking the same stack) is answered with none. Taken: the component ids and the event. Rejected: their level-boosting rules.
@@ -55,14 +55,14 @@ public final class ApothicVirtual {
             var enchantments = stack.getAllEnchantments(server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT));
             for (var entry : enchantments.entrySet()) {
                 ResourceLocation id = entry.getKey().unwrapKey().map(k -> k.location()).orElse(null);
-                Attunements.Effect effect = id == null ? null : Rites.effectOf(id).orElse(null);
-                if (effect == null)
+                Rites.Phrase phrase = id == null ? null : Rites.phraseOf(id).orElse(null);
+                if (phrase == null)
                     continue;
-                boolean mirrored = effect.mirrorBooks().contains(id) && !effect.books().contains(id);
+                Attunements.Effect effect = phrase.effect();
+                boolean mirrored = phrase.mirrored();
                 int level = Math.min(ModularTuning.riteCeiling(), entry.getIntValue());
                 int bestScore = Integer.MIN_VALUE;
-                Attunements.Behaviour best = null;
-                Material bestMaterial = null;
+                MaterialPerks.Attunement best = null;
                 for (Map.Entry<String, List<GearBuild.Fill>> socket : build.sockets().entrySet()) {
                     // shortcut: the new sockets carry no attunement class; the wearing socket stands in for working_face, fix when sockets name one.
                     String cls = socket.getKey().equals(type.wearing()) ? "working_face" : "";
@@ -76,13 +76,13 @@ public final class ApothicVirtual {
                         int score = -10 * b.flaw() + ("working_face".equals(cls) ? 5 : 0);
                         if (score > bestScore) {
                             bestScore = score;
-                            best = b;
-                            bestMaterial = m;
+                            Attunements.Behaviour other = effect.on(socket.getKey(), cls, !mirrored);
+                            best = new MaterialPerks.Attunement(b.kind(), level, m, phrase.on(socket.getKey(), cls), b.reach(), other == null ? "" : other.kind());
                         }
                     }
                 }
                 if (best != null)
-                    out.add(new MaterialPerks.Attunement(best.kind(), level, bestMaterial));
+                    out.add(best);
             }
             return out;
         } finally {

@@ -31,6 +31,8 @@ import net.minecraft.world.entity.LivingEntity;
 public enum Twist {
     MOMENTUM, STANCE, ECHO, LAG, PACK, LONE, WAGER, HEDGE, FURY, TEMPER, ADAPT, ALOOF;
 
+    /** A twist by its {@link #id}. */
+    public static final Codec<Twist> CODEC = Codec.stringResolver(Twist::id, id -> java.util.Arrays.stream(values()).filter(t -> t.id().equals(id)).findFirst().orElse(null));
     /** Most twists one word takes. */
     public static final int MOST = 2;
     /** What a met condition multiplies a word by, and what the half-strength twists do. */

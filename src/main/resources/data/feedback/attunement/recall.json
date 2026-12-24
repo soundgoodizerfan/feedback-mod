@@ -271,6 +271,7 @@
   "mirror_books": [
     "minecraft:loyalty",
     "goety:magnet",
-    "malum:rebound"
+    "malum:rebound",
+    "goety:fealty"
   ]
 }

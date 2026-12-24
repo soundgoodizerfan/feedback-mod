@@ -21,7 +21,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -64,8 +63,6 @@ final class JewelEarthAir {
         // Zephyr, Desmos
         put("impulse", Tier.MEDIUM, c -> shove(c, 1.4), JewelEarthAir::blast);
         put("impulse_mirror", Tier.MEDIUM, JewelEarthAir::pull, JewelEarthAir::drawIn);
-        put("momentum", Tier.MEDIUM, JewelEarthAir::launch, c -> speed(c));
-        put("momentum_mirror", Tier.MEDIUM, JewelEarthAir::root, JewelEarthAir::unmovable);
         put("snap", Tier.MEDIUM, JewelEarthAir::leap, JewelEarthAir::popOff);
         put("snap_mirror", Tier.MEDIUM, c -> fling(c, 0.9), c -> upSelf(c, 1.0));
         put("free", Tier.MEDIUM, JewelEarthAir::shakeLoose, JewelEarthAir::breakFree);
@@ -213,36 +210,6 @@ final class JewelEarthAir {
         for (LivingEntity e : JewelEffects.around(c))
             push(e, c.p().position().subtract(e.position()).normalize().scale(0.8 * mass(c, e)).add(0, 0.1, 0));
         JewelEffects.puff(c, ParticleTypes.CLOUD, c.p().position().add(0, 1, 0), 24);
-        return true;
-    }
-
-    private static boolean launch(Ctx c) {
-        push(c.p(), c.p().getLookAngle().scale(1.1 + 0.3 * c.level()));
-        JewelEffects.puff(c, ParticleTypes.CLOUD, c.p().position(), 12);
-        return true;
-    }
-
-    private static boolean speed(Ctx c) {
-        c.p().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, c.ticks(), Math.max(0, c.level() - 1)));
-        JewelEffects.puff(c, ParticleTypes.CLOUD, c.p().position(), 12);
-        return true;
-    }
-
-    /** The aimed creature's footing is rooted: slow, and no knockback. */
-    private static boolean root(Ctx c) {
-        LivingEntity target = JewelEffects.aimedAt(c);
-        if (target == null || !JewelEffects.harmable(c, target))
-            return false;
-        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, c.ticks(), 3));
-        JewelStates.put(target, JewelStates.STAND, c.level(), c.ticks(), -1);
-        JewelEffects.puff(c, ParticleTypes.POOF, target.position(), 10);
-        return true;
-    }
-
-    private static boolean unmovable(Ctx c) {
-        c.p().addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, c.ticks(), Math.max(0, c.level() - 1)));
-        JewelStates.put(c.p(), JewelStates.STAND, c.level(), c.ticks(), -1);
-        JewelEffects.puff(c, ParticleTypes.POOF, c.p().position(), 12);
         return true;
     }
 

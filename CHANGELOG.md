@@ -30,6 +30,8 @@ Newest first. Player-facing changes only.
 - Anchor holds what it strikes in place, and a grip or lining keeps you from being knocked back or teleported. Recall snaps what it strikes back to where the blow found it, brings a thrown or dropped tool back to you whatever it is made of, and on a lining turns a deadly hit into a return to where you stood. Rewind by sneak-use is gone. Stand and Roll are gone.
 - Spill makes what it strikes leak experience, and yours too when you hold it. Reservoir takes experience out of what it strikes and keeps it. Lore is gone; Knowledge of the Ages books turn into Spill.
 - Forget is the other side of Mark now: what a Forget blade strikes loses track of you, and monsters overlook whoever holds one. Holding or wearing Mark makes you glow, take harder blows and draw monsters. Decoy is gone. Arcane Ward and Decay Ward are gone. Quell and Kindle have jewel casts; the casts of Lore, Decoy, Stand, Roll and the two wards are gone.
+- Echo, Pack, Wager, Fury, Adapt, Momentum and their other sides are only twists now, no longer words of their own. **A part that carries one of the old words loses it.** Their rites, research, ring and bangle casts, and what they did in beds, dishes and machine heads are gone with them.
+- An enchanted book can stand for a word with twists: gear found with Sweeping Edge gets Edge with Momentum, and Berserker's Fury is Edge with Fury. Efficiency and Miner's Fervor turn into Edge, which digs hard blocks faster. Books of Goety and Malum that gave one of the old words give another rite (see their pages).
 - Fixed: the table's empty part slot can be seen.
 
 ## 2026-12-22
