@@ -6,16 +6,20 @@
   "band": 0.07,
   "contacts": {
     "struck": {
-      "kind": "ring"
+      "kind": "ring",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "ring_wielder"
+      "kind": "ring_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "ring_attacker"
+      "kind": "ring_attacker",
+      "twist": "blow"
     },
     "wearer": {
-      "kind": "ring_wielder"
+      "kind": "ring_wielder",
+      "twist": "always"
     }
   },
   "roles": {
@@ -26,16 +30,20 @@
       "kind": "ring_wielder"
     },
     "flywheel_disc": {
-      "kind": "ring"
+      "kind": "ring",
+      "twist": "machine"
     },
     "pistons": {
-      "kind": "ring"
+      "kind": "ring",
+      "twist": "machine"
     },
     "pump_impeller": {
-      "kind": "ring"
+      "kind": "ring",
+      "twist": "machine"
     },
     "compressor_rotor": {
-      "kind": "ring"
+      "kind": "ring",
+      "twist": "machine"
     },
     "bed_frame": {
       "kind": "ring"
@@ -53,16 +61,20 @@
       "kind": "ring"
     },
     "centrifuge_rotor": {
-      "kind": "ring"
+      "kind": "ring",
+      "twist": "machine"
     },
     "jet_compressor": {
-      "kind": "ring"
+      "kind": "ring",
+      "twist": "machine"
     },
     "noisemaker": {
-      "kind": "ring"
+      "kind": "ring",
+      "twist": "machine"
     },
     "second_noisemaker": {
-      "kind": "ring"
+      "kind": "ring",
+      "twist": "machine"
     },
     "roll": {
       "kind": "ring"
@@ -101,7 +113,8 @@
       "kind": "cast_ring"
     },
     "wiring": {
-      "kind": "ring_attacker"
+      "kind": "ring_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "ring_attacker"
@@ -122,33 +135,42 @@
       "kind": "ring_attacker"
     },
     "body": {
-      "kind": "ring_attacker"
+      "kind": "ring_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "ring_attacker"
+      "kind": "ring_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
-      "kind": "ring_wielder"
+      "kind": "ring_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "ring_wielder"
+      "kind": "ring_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "ring_wielder"
+      "kind": "ring_wielder",
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "hush"
+      "kind": "hush",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "hush_wielder"
+      "kind": "hush_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "hush_attacker"
+      "kind": "hush_attacker",
+      "twist": "always"
     },
     "wearer": {
-      "kind": "hush_wielder"
+      "kind": "hush_wielder",
+      "twist": "always"
     }
   },
   "mirror": {
@@ -159,16 +181,20 @@
       "kind": "hush_wielder"
     },
     "flywheel_disc": {
-      "kind": "hush"
+      "kind": "hush",
+      "twist": "machine"
     },
     "pistons": {
-      "kind": "hush"
+      "kind": "hush",
+      "twist": "machine"
     },
     "pump_impeller": {
-      "kind": "hush"
+      "kind": "hush",
+      "twist": "machine"
     },
     "compressor_rotor": {
-      "kind": "hush"
+      "kind": "hush",
+      "twist": "machine"
     },
     "bed_frame": {
       "kind": "hush"
@@ -183,16 +209,20 @@
       "kind": "hush"
     },
     "centrifuge_rotor": {
-      "kind": "hush"
+      "kind": "hush",
+      "twist": "machine"
     },
     "jet_compressor": {
-      "kind": "hush"
+      "kind": "hush",
+      "twist": "machine"
     },
     "noisemaker": {
-      "kind": "hush"
+      "kind": "hush",
+      "twist": "machine"
     },
     "second_noisemaker": {
-      "kind": "hush"
+      "kind": "hush",
+      "twist": "machine"
     },
     "roll": {
       "kind": "hush"
@@ -234,7 +264,8 @@
       "kind": "cast_ring_mirror"
     },
     "wiring": {
-      "kind": "hush_attacker"
+      "kind": "hush_attacker",
+      "twist": "always"
     },
     "coil_element": {
       "kind": "hush_attacker"
@@ -255,19 +286,24 @@
       "kind": "hush_attacker"
     },
     "body": {
-      "kind": "hush_attacker"
+      "kind": "hush_attacker",
+      "twist": "always"
     },
     "face_piece": {
-      "kind": "hush_attacker"
+      "kind": "hush_attacker",
+      "twist": "always"
     },
     "circlet_stone": {
-      "kind": "hush_wielder"
+      "kind": "hush_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "hush_wielder"
+      "kind": "hush_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "hush_wielder"
+      "kind": "hush_wielder",
+      "twist": "always"
     }
   },
   "offering": "conductivity"

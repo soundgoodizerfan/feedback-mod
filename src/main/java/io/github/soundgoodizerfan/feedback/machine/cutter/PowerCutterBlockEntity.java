@@ -125,7 +125,7 @@ public class PowerCutterBlockEntity extends ElectricNode implements Headed, Wear
             circuit.heat(level, io.github.soundgoodizerfan.feedback.control.ControlTuning.CIRCUIT_HEAT_EVERY_TICKS);
         if (!(level instanceof ServerLevel server) || !working() || rate <= 0f)
             return;
-        progress += rate * head.condition() * io.github.soundgoodizerfan.feedback.modular.attunement.EdgeKinds.headBlow(head.get()) * circuit.pace(server);
+        progress += rate * head.condition() * head.blowShare() * circuit.pace(server);
         if (progress < MachineTuning.CUTTER_TICKS_PER_CUT)
             return;
         progress -= MachineTuning.CUTTER_TICKS_PER_CUT;

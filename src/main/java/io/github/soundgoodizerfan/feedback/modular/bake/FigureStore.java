@@ -24,10 +24,19 @@ public final class FigureStore {
     private CompoundTag figs = new CompoundTag();
     private GearBuild design;
     private ModularFigures figures;
+    /** What the machine's twisted words make of its figures now: a factor per figure, set by the aura read, neither saved nor sent. */
+    private java.util.Map<String, Float> live = java.util.Map.of();
 
     /** The figure called {@code key}, or {@code fallback} when the block was not built from a design. */
     public float get(String key, float fallback) {
-        return figs.contains(key) ? figs.getFloat(key) : fallback;
+        return figs.contains(key) ? figs.getFloat(key) * live.getOrDefault(key, 1f) : fallback;
+    }
+
+    /** Sets the factors on the figures; whether they changed. */
+    public boolean live(java.util.Map<String, Float> factors) {
+        boolean changed = !factors.equals(live);
+        live = factors;
+        return changed;
     }
 
     /** What the part weighs as the Blueprint Table's mass figure said, 0 when the block was not built from a design. */

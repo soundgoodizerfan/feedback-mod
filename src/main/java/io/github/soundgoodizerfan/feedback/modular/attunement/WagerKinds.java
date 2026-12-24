@@ -41,6 +41,15 @@ public final class WagerKinds {
         });
     }
 
+    /** Ticks a worn or held word keeps the side its coin fell on. [OPEN] until played */
+    private static final long HOLD_TICKS = 200;
+
+    /** Whether the coin of {@code holder}'s wagered {@code kind} lies in their favour now: one toss each few seconds, the same however often it is asked. */
+    static boolean holds(LivingEntity holder, String kind) {
+        return new java.util.SplittableRandom(holder.getUUID().getLeastSignificantBits() ^ kind.hashCode()
+                ^ holder.level().getGameTime() / HOLD_TICKS * 0x9E3779B97F4A7C15L).nextBoolean();
+    }
+
     /** A machine head's coin: double the stroke, or a stroke that does nothing; 1 with no {@code gamble}. */
     public static float strokeCoin(net.minecraft.world.item.ItemStack head, net.minecraft.util.RandomSource random) {
         if (TideKinds.level(head, "hedge") > 0)

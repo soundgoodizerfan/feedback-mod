@@ -545,7 +545,7 @@ final class ArsWorkings {
     private static void disarm(ArsInvert.Cast c, LivingEntity body, Vec3 at, boolean repel) {
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND}) {
             ItemStack held = body.getItemBySlot(slot);
-            if (magnetism(c, held) <= 0f || io.github.soundgoodizerfan.feedback.modular.attunement.HoldKinds.fast(held))
+            if (magnetism(c, held) <= 0f || io.github.soundgoodizerfan.feedback.modular.attunement.HoldKinds.fast(held, body))
                 continue;
             ItemEntity drop = new ItemEntity(c.level(), body.getX(), body.getEyeY() - 0.3, body.getZ(), held.copy());
             Vec3 way = at.subtract(drop.position()).normalize().scale(repel ? -0.8 : 0.5);

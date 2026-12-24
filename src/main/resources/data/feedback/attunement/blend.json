@@ -5,21 +5,26 @@
   "band": 0.1,
   "contacts": {
     "struck": {
-      "kind": "blend"
+      "kind": "blend",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "blend_wielder"
+      "kind": "blend_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "blend_attacker"
+      "kind": "blend_attacker",
+      "twist": "always"
     },
     "wearer": {
-      "kind": "worn_blend"
+      "kind": "worn_blend",
+      "twist": "always"
     }
   },
   "roles": {
     "pendant_stone": {
-      "kind": "worn_blend"
+      "kind": "worn_blend",
+      "twist": "always"
     },
     "ring_stone": {
       "kind": "cast_blend"
@@ -51,21 +56,26 @@
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "sift"
+      "kind": "sift",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "sift_wielder"
+      "kind": "sift_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "sift_attacker"
+      "kind": "sift_attacker",
+      "twist": "blow"
     },
     "wearer": {
-      "kind": "worn_sift"
+      "kind": "worn_sift",
+      "twist": "always"
     }
   },
   "mirror": {
     "pendant_stone": {
-      "kind": "worn_sift"
+      "kind": "worn_sift",
+      "twist": "always"
     },
     "ring_stone": {
       "kind": "cast_blend_mirror"

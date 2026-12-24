@@ -5,16 +5,22 @@
   "band": 0.07,
   "contacts": {
     "struck": {
-      "kind": "forget"
+      "kind": "forget",
+      "twist": "blow",
+      "resisted": true
     },
     "holder": {
-      "kind": "forget_wielder"
+      "kind": "forget_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "forget_attacker"
+      "kind": "forget_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "wearer": {
-      "kind": "forget_wielder"
+      "kind": "forget_wielder",
+      "twist": "always"
     }
   },
   "roles": {
@@ -25,16 +31,20 @@
       "kind": "forget"
     },
     "cutter_head": {
-      "kind": "forget"
+      "kind": "forget",
+      "twist": "field"
     },
     "flywheel_disc": {
-      "kind": "forget"
+      "kind": "forget",
+      "twist": "field"
     },
     "pistons": {
-      "kind": "forget"
+      "kind": "forget",
+      "twist": "field"
     },
     "wheel_rim": {
-      "kind": "forget"
+      "kind": "forget",
+      "twist": "field"
     },
     "mattress": {
       "kind": "forget"
@@ -52,13 +62,16 @@
       "kind": "forget"
     },
     "centrifuge_rotor": {
-      "kind": "forget"
+      "kind": "forget",
+      "twist": "field"
     },
     "noisemaker": {
-      "kind": "forget"
+      "kind": "forget",
+      "twist": "field"
     },
     "second_noisemaker": {
-      "kind": "forget"
+      "kind": "forget",
+      "twist": "field"
     },
     "robot_sensor": {
       "kind": "forget"
@@ -100,7 +113,9 @@
       "kind": "cast_forget"
     },
     "wiring": {
-      "kind": "forget_attacker"
+      "kind": "forget_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "coil_element": {
       "kind": "forget_attacker"
@@ -121,35 +136,46 @@
       "kind": "forget_attacker"
     },
     "body": {
-      "kind": "forget_attacker"
+      "kind": "forget_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "face_piece": {
-      "kind": "forget_attacker"
+      "kind": "forget_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "circlet_stone": {
-      "kind": "forget_wielder"
+      "kind": "forget_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "forget_wielder"
+      "kind": "forget_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "forget_wielder"
+      "kind": "forget_wielder",
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "mark"
+      "kind": "mark",
+      "twist": "blow"
     },
     "holder": {
       "kind": "mark_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "attacker": {
-      "kind": "mark_attacker"
+      "kind": "mark_attacker",
+      "twist": "blow"
     },
     "wearer": {
       "kind": "mark_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "mirror": {
@@ -160,16 +186,20 @@
       "kind": "mark"
     },
     "cutter_head": {
-      "kind": "mark"
+      "kind": "mark",
+      "twist": "field"
     },
     "flywheel_disc": {
-      "kind": "mark"
+      "kind": "mark",
+      "twist": "field"
     },
     "pistons": {
-      "kind": "mark"
+      "kind": "mark",
+      "twist": "field"
     },
     "wheel_rim": {
-      "kind": "mark"
+      "kind": "mark",
+      "twist": "field"
     },
     "mattress": {
       "kind": "mark"
@@ -189,15 +219,18 @@
       "flaw": 0
     },
     "centrifuge_rotor": {
-      "kind": "mark"
+      "kind": "mark",
+      "twist": "field"
     },
     "noisemaker": {
       "kind": "mark",
-      "flaw": 0
+      "flaw": 0,
+      "twist": "field"
     },
     "second_noisemaker": {
       "kind": "mark",
-      "flaw": 0
+      "flaw": 0,
+      "twist": "field"
     },
     "robot_sensor": {
       "kind": "mark"
@@ -242,7 +275,8 @@
       "kind": "cast_forget_mirror"
     },
     "wiring": {
-      "kind": "mark_attacker"
+      "kind": "mark_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "mark_attacker"
@@ -263,22 +297,27 @@
       "kind": "mark_attacker"
     },
     "body": {
-      "kind": "mark_attacker"
+      "kind": "mark_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "mark_attacker"
+      "kind": "mark_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
       "kind": "mark_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "mask_shell": {
       "kind": "mark_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "pendant_stone": {
       "kind": "mark_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "offering": "melting_point",

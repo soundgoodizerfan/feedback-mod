@@ -5,13 +5,16 @@
   "band": 0.07,
   "contacts": {
     "struck": {
-      "kind": "stick"
+      "kind": "stick",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "stick_wielder"
+      "kind": "stick_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "stick_attacker"
+      "kind": "stick_attacker",
+      "twist": "blow"
     }
   },
   "roles": {
@@ -34,7 +37,8 @@
       "kind": "stick"
     },
     "body": {
-      "kind": "stick_attacker"
+      "kind": "stick_attacker",
+      "twist": "blow"
     },
     "noisemaker": {
       "kind": "stick"
@@ -52,7 +56,8 @@
       "kind": "stick"
     },
     "flywheel_disc": {
-      "kind": "stick"
+      "kind": "stick",
+      "twist": "machine"
     },
     "centrifuge_rotor": {
       "kind": "stick"
@@ -87,18 +92,22 @@
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "slick"
+      "kind": "slick",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "slick_wielder"
+      "kind": "slick_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "slick_attacker"
+      "kind": "slick_attacker",
+      "twist": "blow"
     }
   },
   "mirror": {
     "flywheel_disc": {
-      "kind": "slick"
+      "kind": "slick",
+      "twist": "machine"
     },
     "container": {
       "kind": "meal_slick"
@@ -119,7 +128,8 @@
       "kind": "slick"
     },
     "body": {
-      "kind": "slick_attacker"
+      "kind": "slick_attacker",
+      "twist": "blow"
     },
     "noisemaker": {
       "kind": "slick"

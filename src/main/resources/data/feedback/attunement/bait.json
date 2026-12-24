@@ -6,36 +6,46 @@
   "band": 0.08,
   "contacts": {
     "struck": {
-      "kind": "entice"
+      "kind": "entice",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "entice_attacker"
+      "kind": "entice_attacker",
+      "twist": "blow"
     },
     "wearer": {
-      "kind": "worn_lure"
+      "kind": "worn_lure",
+      "twist": "always"
     }
   },
   "roles": {
     "frame": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "bearing": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "crankshaft": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "flywheel_bearing": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "crank_arm": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "rim_ring": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "container": {
       "kind": "lure"
@@ -53,19 +63,23 @@
       "kind": "lure"
     },
     "burner_nozzle": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "drive": {
       "kind": "lure"
     },
     "jet_nozzle": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "lattice_frame": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "piston_rod": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "robot_chassis": {
       "kind": "lure"
@@ -74,7 +88,8 @@
       "kind": "lure"
     },
     "tray_deck": {
-      "kind": "lure"
+      "kind": "lure",
+      "twist": "machine"
     },
     "ring_stone": {
       "kind": "cast_bait"
@@ -104,7 +119,8 @@
       "kind": "cast_bait"
     },
     "wiring": {
-      "kind": "entice_attacker"
+      "kind": "entice_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "entice_attacker"
@@ -125,53 +141,70 @@
       "kind": "entice_attacker"
     },
     "body": {
-      "kind": "entice_attacker"
+      "kind": "entice_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "entice_attacker"
+      "kind": "entice_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
-      "kind": "worn_lure"
+      "kind": "worn_lure",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "worn_lure"
+      "kind": "worn_lure",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "worn_lure"
+      "kind": "worn_lure",
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "repel"
+      "kind": "repel",
+      "twist": "blow",
+      "resisted": true
     },
     "holder": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "repel_attacker"
+      "kind": "repel_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "wearer": {
-      "kind": "worn_scare"
+      "kind": "worn_scare",
+      "twist": "always"
     }
   },
   "mirror": {
     "frame": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "bearing": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "crankshaft": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "flywheel_bearing": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "crank_arm": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "rim_ring": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "container": {
       "kind": "scare"
@@ -189,19 +222,23 @@
       "kind": "scare"
     },
     "burner_nozzle": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "drive": {
       "kind": "scare"
     },
     "jet_nozzle": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "lattice_frame": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "piston_rod": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "robot_chassis": {
       "kind": "scare"
@@ -210,7 +247,8 @@
       "kind": "scare"
     },
     "tray_deck": {
-      "kind": "scare"
+      "kind": "scare",
+      "twist": "machine"
     },
     "ring_stone": {
       "kind": "cast_bait_mirror"
@@ -240,7 +278,9 @@
       "kind": "cast_bait_mirror"
     },
     "wiring": {
-      "kind": "repel_attacker"
+      "kind": "repel_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "coil_element": {
       "kind": "repel_attacker"
@@ -261,19 +301,26 @@
       "kind": "repel_attacker"
     },
     "body": {
-      "kind": "repel_attacker"
+      "kind": "repel_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "face_piece": {
-      "kind": "repel_attacker"
+      "kind": "repel_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "circlet_stone": {
-      "kind": "worn_scare"
+      "kind": "worn_scare",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "worn_scare"
+      "kind": "worn_scare",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "worn_scare"
+      "kind": "worn_scare",
+      "twist": "always"
     }
   },
   "offering": "density",

@@ -106,6 +106,28 @@ public final class PackKinds {
         return Math.min(ALLY_CAP, n);
     }
 
+    /** Allies that fill a Pack twist, the creatures near a Lone one stands (the one being fought), and the ticks a count is kept. [OPEN] until played. */
+    private static final float TWIST_PACK = 3f;
+    private static final int LONE_MOST = 1, COUNT_TICKS = 10;
+
+    private record Count(int tick, int allies, int others) {
+    }
+
+    /** The last count around each holder of a twisted word; both sides of a single-player game share it, by their own entities. */
+    private static final java.util.Map<LivingEntity, Count> COUNTS = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    /** What Pack or Lone multiplies a word by for {@code holder} now. */
+    static float twist(LivingEntity holder, boolean lone) {
+        Count c = COUNTS.get(holder);
+        if (c == null || holder.tickCount - c.tick() >= COUNT_TICKS || holder.tickCount < c.tick()) {
+            int others = holder.level().getEntitiesOfClass(LivingEntity.class, holder.getBoundingBox().inflate(RADIUS),
+                    o -> o != holder && o.isAlive() && !o.isSpectator() && !(o instanceof net.minecraft.world.entity.decoration.ArmorStand)).size();
+            c = new Count(holder.tickCount, allies(holder, null), others);
+            COUNTS.put(holder, c);
+        }
+        return lone ? c.others() <= LONE_MOST ? Twist.FULL : 0f : Twist.FULL * Math.min(1f, c.allies() / TWIST_PACK);
+    }
+
     /** Worn pack and lone parts act on the hit the wearer takes. */
     public static void onGuard(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();

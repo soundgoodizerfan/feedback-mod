@@ -333,7 +333,7 @@ public class ModularBackpack extends ModularItem {
             ItemStack bag = r.stack();
             ModularFigures f = ModularStacks.figures(bag);
             float load = load(bag);
-            boolean wet = player.isInWaterOrRain() && !fitted(bag, COAT) && TideKinds.level(bag, "seal") + TideKinds.level(bag, "dry_attacker") == 0 && shellIs(bag, Material.Trait.FIBROUS);
+            boolean wet = player.isInWaterOrRain() && !fitted(bag, COAT) && TideKinds.level(bag, "seal", player) + TideKinds.level(bag, "dry_attacker", player) == 0 && shellIs(bag, Material.Trait.FIBROUS);
             player.getPersistentData().putBoolean(WET, wet);
             if (wet)
                 load *= ModularTuning.PACK_WET_FACTOR;
@@ -431,7 +431,7 @@ public class ModularBackpack extends ModularItem {
         }
         if (player.getTicksFrozen() > 0 && fitted(bag, WARM))
             player.setTicksFrozen(Math.max(0, player.getTicksFrozen() - ModularTuning.PACK_THAW_TICKS));
-        if (wear || over || data.getBoolean(WET) != (player.isInWaterOrRain() && !fitted(bag, COAT) && TideKinds.level(bag, "seal") + TideKinds.level(bag, "dry_attacker") == 0 && shellIs(bag, Material.Trait.FIBROUS)))
+        if (wear || over || data.getBoolean(WET) != (player.isInWaterOrRain() && !fitted(bag, COAT) && TideKinds.level(bag, "seal", player) + TideKinds.level(bag, "dry_attacker", player) == 0 && shellIs(bag, Material.Trait.FIBROUS)))
             weigh(player);
         else if (player.tickCount % ModularTuning.PACK_FALLBACK_TICKS == 0)
             weigh(player);

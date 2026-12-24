@@ -111,7 +111,7 @@ public final class ConductKinds {
         if (!(wielder.level() instanceof ServerLevel level) || !level.isThundering() || !level.canSeeSky(BlockPos.containing(at)))
             return;
         boolean draws = false;
-        for (MaterialPerks.Attunement a : MaterialPerks.attunements(weapon))
+        for (MaterialPerks.Attunement a : MaterialPerks.attunements(weapon, wielder))
             draws |= a.kind().equals("channel");
         if (draws)
             strike(wielder, weapon, at);
@@ -127,16 +127,16 @@ public final class ConductKinds {
         bolt.moveTo(at);
         if (wielder instanceof ServerPlayer sp)
             bolt.setCause(sp);
-        if (insulated(weapon))
+        if (insulated(weapon, wielder))
             bolt.getPersistentData().putUUID(SPARED, wielder.getUUID());
         level.addFreshEntity(bolt);
     }
 
     /** Whether the grip keeps the tool's current from the hand: baffled, or made of what insulates by the shock hazard's own rule and not turned conductor. */
-    static boolean insulated(ItemStack stack) {
-        if (TideKinds.level(stack, "channel_wielder") > 0)
+    static boolean insulated(ItemStack stack, LivingEntity holder) {
+        if (TideKinds.level(stack, "channel_wielder", holder) > 0)
             return false;
-        if (TideKinds.level(stack, "baffle_wielder") > 0)
+        if (TideKinds.level(stack, "baffle_wielder", holder) > 0)
             return true;
         GearBuild design = ModularStacks.build(stack);
         if (design == null)

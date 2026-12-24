@@ -5,16 +5,20 @@
   "band": 0.07,
   "contacts": {
     "struck": {
-      "kind": "fling"
+      "kind": "fling",
+      "twist": "always"
     },
     "holder": {
-      "kind": "fling_wielder"
+      "kind": "fling_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "fling_attacker"
+      "kind": "fling_attacker",
+      "twist": "always"
     },
     "wearer": {
-      "kind": "fling_wielder"
+      "kind": "fling_wielder",
+      "twist": "always"
     }
   },
   "roles": {
@@ -25,7 +29,8 @@
       "kind": "fling_round"
     },
     "magnet_core": {
-      "kind": "fling"
+      "kind": "fling",
+      "twist": "machine"
     },
     "bed_frame": {
       "kind": "bed_fling"
@@ -82,7 +87,8 @@
       "kind": "cast_scatter"
     },
     "wiring": {
-      "kind": "fling_attacker"
+      "kind": "fling_attacker",
+      "twist": "always"
     },
     "coil_element": {
       "kind": "fling_attacker"
@@ -103,19 +109,24 @@
       "kind": "fling_attacker"
     },
     "body": {
-      "kind": "fling_attacker"
+      "kind": "fling_attacker",
+      "twist": "always"
     },
     "face_piece": {
-      "kind": "fling_attacker"
+      "kind": "fling_attacker",
+      "twist": "always"
     },
     "circlet_stone": {
-      "kind": "fling_wielder"
+      "kind": "fling_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "fling_wielder"
+      "kind": "fling_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "fling_wielder"
+      "kind": "fling_wielder",
+      "twist": "always"
     },
     "tip": {
       "kind": "needle_away"
@@ -156,16 +167,20 @@
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "draw"
+      "kind": "draw",
+      "twist": "always"
     },
     "holder": {
-      "kind": "draw_wielder"
+      "kind": "draw_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "draw_attacker"
+      "kind": "draw_attacker",
+      "twist": "always"
     },
     "wearer": {
-      "kind": "draw_wielder"
+      "kind": "draw_wielder",
+      "twist": "always"
     }
   },
   "mirror": {
@@ -176,7 +191,8 @@
       "kind": "draw_round"
     },
     "magnet_core": {
-      "kind": "draw"
+      "kind": "draw",
+      "twist": "machine"
     },
     "bed_frame": {
       "kind": "bed_draw"
@@ -233,7 +249,8 @@
       "kind": "cast_scatter_mirror"
     },
     "wiring": {
-      "kind": "draw_attacker"
+      "kind": "draw_attacker",
+      "twist": "always"
     },
     "coil_element": {
       "kind": "draw_attacker"
@@ -254,19 +271,24 @@
       "kind": "draw_attacker"
     },
     "body": {
-      "kind": "draw_attacker"
+      "kind": "draw_attacker",
+      "twist": "always"
     },
     "face_piece": {
-      "kind": "draw_attacker"
+      "kind": "draw_attacker",
+      "twist": "always"
     },
     "circlet_stone": {
-      "kind": "draw_wielder"
+      "kind": "draw_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "draw_wielder"
+      "kind": "draw_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "draw_wielder"
+      "kind": "draw_wielder",
+      "twist": "always"
     },
     "tip": {
       "kind": "needle"

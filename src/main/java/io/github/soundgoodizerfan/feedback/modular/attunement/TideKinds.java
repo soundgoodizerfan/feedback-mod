@@ -116,7 +116,7 @@ public final class TideKinds {
     }
 
     private static int held(Player player, String kind) {
-        return level(player.getMainHandItem(), kind) + level(player.getOffhandItem(), kind);
+        return level(player.getMainHandItem(), kind, player) + level(player.getOffhandItem(), kind, player);
     }
 
     /** A wet grip puts out fire on its holder and keeps the cold in them; a dry one keeps water from their fire and lets the cold go. */
@@ -154,7 +154,7 @@ public final class TideKinds {
     @SubscribeEvent
     public static void onDouseBlock(PlayerInteractEvent.RightClickBlock event) {
         BlockPos at = event.getPos().relative(event.getFace());
-        if (level(event.getItemStack(), "douse") <= 0 || !event.getLevel().getBlockState(at).is(BlockTags.FIRE))
+        if (level(event.getItemStack(), "douse", event.getEntity()) <= 0 || !event.getLevel().getBlockState(at).is(BlockTags.FIRE))
             return;
         if (!event.getLevel().isClientSide) {
             event.getLevel().removeBlock(at, false);
@@ -190,7 +190,16 @@ public final class TideKinds {
         return n;
     }
 
-    /** The summed level of {@code kind} across the parts of {@code stack}. */
+    /** The written level of {@code kind} on {@code stack}, whatever its twists: what the word makes the part, not when it acts. */
+    static int written(ItemStack stack, String kind) {
+        int n = 0;
+        for (MaterialPerks.Attunement a : MaterialPerks.all(stack))
+            if (a.kind().equals(kind))
+                n += a.level();
+        return n;
+    }
+
+    /** The summed level of {@code kind} across the parts of {@code stack}, twisted words left out. */
     public static int level(ItemStack stack, String kind) {
         int n = 0;
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
@@ -222,22 +231,22 @@ public final class TideKinds {
         Player player = event.getEntity();
         if (player.level().isClientSide || player.tickCount % 10 != 0)
             return;
-        int seal = level(player.getItemBySlot(EquipmentSlot.HEAD), "seal");
+        int seal = level(player.getItemBySlot(EquipmentSlot.HEAD), "seal", player);
         for (ItemStack jewel : GearKinds.jewels(player))
-            seal += level(jewel, "seal");
+            seal += level(jewel, "seal", player);
         sync(player, Attributes.OXYGEN_BONUS, SEAL, seal * SEAL_PER_LEVEL);
-        sync(player, Attributes.WATER_MOVEMENT_EFFICIENCY, STRIDE, level(player.getItemBySlot(EquipmentSlot.FEET), "douse_attacker") * STRIDE_PER_LEVEL);
+        sync(player, Attributes.WATER_MOVEMENT_EFFICIENCY, STRIDE, level(player.getItemBySlot(EquipmentSlot.FEET), "douse_attacker", player) * STRIDE_PER_LEVEL);
         // Oleum's balk and dry_blow are the flip: a part that refuses water works worse under it. A head's douse is at home in it as affinity is.
         ItemStack held = player.getMainHandItem();
-        double mining = (level(held, "affinity") + level(held, "douse")) * AFFINITY_PER_LEVEL
-                - (level(held, "balk") + level(held, "dry_blow")) * BALK_PER_LEVEL;
+        double mining = (level(held, "affinity", player) + level(held, "douse", player)) * AFFINITY_PER_LEVEL
+                - (level(held, "balk", player) + level(held, "dry_blow", player)) * BALK_PER_LEVEL;
         sync(player, Attributes.SUBMERGED_MINING_SPEED, AFFINITY, Math.max(BALK_LEAST, mining));
         sync(player, Attributes.MOVEMENT_SPEED, WADE, player.isInWater()
-                ? -level(player.getItemBySlot(EquipmentSlot.FEET), "dry_attacker") * WADE_DRAG_PER_LEVEL : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+                ? -level(player.getItemBySlot(EquipmentSlot.FEET), "dry_attacker", player) * WADE_DRAG_PER_LEVEL : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         if (player.isOnFire()) {
             int douse = 0;
             for (ItemStack worn : GearKinds.worn(player))
-                douse += level(worn, "douse");
+                douse += level(worn, "douse", player);
             if (douse > 0)
                 player.clearFire();
         }
@@ -250,7 +259,7 @@ public final class TideKinds {
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
         if (!(player.level() instanceof ServerLevel level) || player.tickCount % 2 != 0 || boots.isEmpty() || player.isShiftKeyDown())
             return;
-        int walker = level(boots, "chill_attacker");
+        int walker = level(boots, "chill_attacker", player);
         if (walker <= 0)
             return;
         int r = WALKER_RADIUS_BASE + walker;

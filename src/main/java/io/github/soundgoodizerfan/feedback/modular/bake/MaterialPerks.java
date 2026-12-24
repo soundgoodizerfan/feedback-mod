@@ -86,16 +86,29 @@ public final class MaterialPerks {
         return out;
     }
 
-    /** An attuned effect resolved for the role its part sits in: what it does there, its acting level, the part's material, and the twist that says when it acts. */
-    public record Attunement(String kind, int level, Material material, Twist twist) {
+    /**
+     * An attuned effect resolved for the role its part sits in: what it does there, its acting level, the part's material, the twists that say
+     * when it acts, how it acts there, and what the opposite word does there (empty for nothing).
+     */
+    public record Attunement(String kind, int level, Material material, java.util.Set<Twist> twists, Twist.Reach reach, String opposite) {
         public Attunement(String kind, int level, Material material) {
-            this(kind, level, material, Twist.NONE);
+            this(kind, level, material, java.util.Set.of(), Twist.Reach.NONE, "");
+        }
+
+        /** The same at another level, as the opposite word when {@code lost}. */
+        public Attunement at(int level, boolean lost) {
+            return new Attunement(lost ? opposite : kind, level, material, twists, reach, lost ? kind : opposite);
+        }
+
+        /** Hedged: nothing resists it. */
+        public boolean sure() {
+            return twists.contains(Twist.HEDGE);
         }
     }
 
     /**
-     * The attunements acting on {@code stack}'s parts whatever its holder does: twisted words are left out, since only someone running or
-     * standing can meet a twist. A reader that knows who holds the thing asks {@link #attunements(ItemStack, LivingEntity)}.
+     * The attunements acting on {@code stack}'s parts whatever its holder does: twisted words are left out, since a twist is met by
+     * someone. A reader that knows who holds the thing asks {@link #attunements(ItemStack, LivingEntity)}.
      */
     public static java.util.List<Attunement> attunements(ItemStack stack) {
         return untwisted(written(stack));
@@ -107,14 +120,31 @@ public final class MaterialPerks {
     }
 
     private static java.util.List<Attunement> untwisted(java.util.List<Attunement> all) {
-        return all.stream().allMatch(a -> a.twist() == Twist.NONE) ? all : all.stream().filter(a -> a.twist() == Twist.NONE).toList();
+        return all.stream().allMatch(a -> a.twists().isEmpty()) ? all : all.stream().filter(a -> a.twists().isEmpty()).toList();
+    }
+
+    /** Every attunement on {@code stack}'s parts at its written level, whatever its twists: for what a word makes the part (a store's size), not when it acts. */
+    public static java.util.List<Attunement> all(ItemStack stack) {
+        return written(stack);
+    }
+
+    /** The twisted words alone, unresolved. */
+    public static java.util.List<Attunement> twisted(ItemStack stack) {
+        return twisted(written(stack));
+    }
+
+    public static java.util.List<Attunement> twisted(GearBuild design) {
+        return twisted(written(design));
+    }
+
+    private static java.util.List<Attunement> twisted(java.util.List<Attunement> all) {
+        return all.stream().allMatch(a -> a.twists().isEmpty()) ? java.util.List.of() : all.stream().filter(a -> !a.twists().isEmpty()).toList();
     }
 
     private static java.util.List<Attunement> resolved(java.util.List<Attunement> all, LivingEntity holder) {
-        if (all.stream().allMatch(a -> a.twist() == Twist.NONE))
+        if (all.stream().allMatch(a -> a.twists().isEmpty()))
             return all;
-        return all.stream().map(a -> a.twist() == Twist.NONE ? a : new Attunement(a.kind(), a.twist().level(a.level(), holder), a.material()))
-                .filter(a -> a.level() > 0).toList();
+        return all.stream().map(a -> a.twists().isEmpty() ? a : Twist.resolve(a, holder)).filter(java.util.Objects::nonNull).toList();
     }
 
     /**
@@ -144,10 +174,10 @@ public final class MaterialPerks {
         if (design == null || !CurioTuning.PASSIVE_JEWELS.contains(design.type().getPath()))
             return all;
         // Jewellery is no second armour set: a pendant, circlet or mask acts at half a level, rounded up so a single level still does something.
-        return all.stream().map(a -> new Attunement(a.kind(), (a.level() + 1) / 2, a.material(), a.twist())).toList();
+        return all.stream().map(a -> a.at((a.level() + 1) / 2, false)).toList();
     }
 
-    /** The same for a bare design: a placed machine keeps the design it was built from, not the stack. Nobody holds it, so no twisted word acts. */
+    /** The same for a bare design: a placed machine keeps the design it was built from, not the stack. Its twisted words are settled by {@link io.github.soundgoodizerfan.feedback.modular.attunement.MachineAura}. */
     public static java.util.List<Attunement> attunements(GearBuild design) {
         return untwisted(written(design));
     }
@@ -200,8 +230,16 @@ public final class MaterialPerks {
         part.acting().forEach((effect, level) -> {
             Attunements.Behaviour b = effect.on(role, cls, level < 0);
             if (b != null && !b.kind().isEmpty())
-                out.add(new Attunement(b.kind(), Math.abs(level), m, part.twist().getOrDefault(effect, Twist.NONE)));
+                out.add(attunement(effect, b, level, role, cls, m, part.twists().getOrDefault(effect, java.util.Set.of())));
         });
+    }
+
+    /** The word as it sits on the part, with the twists that mean something there. */
+    private static Attunement attunement(Attunements.Effect effect, Attunements.Behaviour b, int level, String role, String cls, Material m, java.util.Set<Twist> on) {
+        Attunements.Behaviour other = on.isEmpty() ? null : effect.on(role, cls, level >= 0);
+        return new Attunement(b.kind(), Math.abs(level), m,
+                on.isEmpty() ? on : on.stream().filter(t -> effect.takes(t, role, cls, level < 0)).collect(java.util.stream.Collectors.toUnmodifiableSet()),
+                b.reach(), other == null ? "" : other.kind());
     }
 
     /** The hottest flame among the parts of {@code stack} that give fire aspect, or null, as it burns {@code holder} now. */
@@ -229,7 +267,7 @@ public final class MaterialPerks {
     }
 
     public static void onHurt(LivingIncomingDamageEvent event) {
-        if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker.level().isClientSide)
+        if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker.level().isClientSide || AttunementKinds.landing())
             return;
         // A thrown weapon carries its attunements too; its perks are applied by the projectile itself.
         if (event.getSource().getDirectEntity() instanceof ThrownWeapon thrown) {
@@ -285,7 +323,7 @@ public final class MaterialPerks {
             java.util.List<Attunement> written = new java.util.ArrayList<>();
             add(written, field.part(i), socket, Attunements.classOf(gp), m);
             for (Attunement a : resolved(written, puncher))
-                AttunementKinds.strike(event, new Attunement(a.kind(), (int) Math.ceil(a.level() * share), a.material()));
+                AttunementKinds.strike(event, a.at((int) Math.ceil(a.level() * share), false));
             Map<Perk, Integer> perks = new EnumMap<>(Perk.class);
             m.get(MaterialFacets.PERKS).forEach((perk, level) -> perks.put(perk, (int) Math.ceil(level * share)));
             if (perks.isEmpty())
@@ -300,7 +338,7 @@ public final class MaterialPerks {
     /** A worn plate acts on whoever touches it with a blow: an archer or a gunner is out of its reach. */
     public static void onWornHit(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || event.getEntity().level().isClientSide
-                || event.getSource().getDirectEntity() != attacker || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet())
+                || event.getSource().getDirectEntity() != attacker || AttunementKinds.landing() || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet())
             return;
         for (ItemStack worn : GearKinds.worn(event.getEntity())) {
             for (Attunement attunement : attunements(worn, event.getEntity()))
@@ -400,6 +438,11 @@ public final class MaterialPerks {
                     SoundSource.PLAYERS, 0.6f, 1.2f);
     }
 
+    /** Whether {@code stack} burns {@code holder} with a hedged word, which no glove turns. */
+    private static boolean sureFlame(ItemStack stack, Player holder) {
+        return attunements(stack, holder).stream().anyMatch(a -> a.sure() && AttunementKinds.flame(a) != null);
+    }
+
     /** A flame in the hand, checked as often as any other hot thing held. */
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
@@ -410,19 +453,22 @@ public final class MaterialPerks {
         float safe = Protection.handlesUpToTu(player);
         for (InteractionHand hand : InteractionHand.values()) {
             Tu flame = flame(player.getItemInHand(hand), player);
-            if (flame != null && flame.value() > safe && HotContact.burn(player, flame)
+            if (flame != null && (flame.value() > safe || sureFlame(player.getItemInHand(hand), player)) && HotContact.burn(player, flame)
                     && player instanceof ServerPlayer sp)
                 sp.displayClientMessage(Component.translatable("hazard.feedback.hot_hand"), true);
         }
         // A Heat lining burns its wearer the same way.
         Tu lining = null;
-        for (ItemStack piece : GearKinds.worn(player))
+        boolean sure = false;
+        for (ItemStack piece : GearKinds.worn(player)) {
+            sure |= sureFlame(piece, player);
             for (Attunement attunement : attunements(piece, player)) {
                 Tu t = AttunementKinds.flame(attunement);
                 if (t != null && (lining == null || t.value() > lining.value()))
                     lining = t;
             }
-        if (lining != null && lining.value() > safe && HotContact.burn(player, lining) && player instanceof ServerPlayer sp)
+        }
+        if (lining != null && (lining.value() > safe || sure) && HotContact.burn(player, lining) && player instanceof ServerPlayer sp)
             sp.displayClientMessage(Component.translatable("hazard.feedback.hot_worn"), true);
     }
 }

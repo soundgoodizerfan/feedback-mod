@@ -115,7 +115,15 @@ public final class MachineKinds {
         SHAPES.put(kind, m);
     }
 
-    /** The levels of every kind on the machine's parts, summed. */
+    /** The factor each figure takes from {@code levels}, for words that come and go on a machine already built. */
+    static Map<String, Float> factors(Map<String, Integer> levels) {
+        Map<String, Float> out = new HashMap<>();
+        levels.forEach((kind, n) -> SHAPES.getOrDefault(kind, Map.of())
+                .forEach((key, per) -> out.merge(key, Math.max(0.2f, 1f + per * n), (a, b) -> a * b)));
+        return out;
+    }
+
+    /** The levels of every kind on the machine's parts, summed. Twisted words are left out: they come and go ({@link MachineAura#levelsOf}). */
     public static Map<String, Integer> levels(GearBuild design) {
         Map<String, Integer> out = new HashMap<>();
         if (design != null)

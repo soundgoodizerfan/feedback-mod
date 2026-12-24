@@ -5,18 +5,22 @@
   "band": 0.12,
   "contacts": {
     "struck": {
-      "kind": "shove"
+      "kind": "shove",
+      "twist": "blow"
     },
     "holder": {
       "kind": "recoil",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "attacker": {
       "kind": "reflect",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "wearer": {
-      "kind": "thrown_wielder"
+      "kind": "thrown_wielder",
+      "twist": "always"
     }
   },
   "roles": {
@@ -28,7 +32,8 @@
       "kind": "shove"
     },
     "wheel_rim": {
-      "kind": "shove"
+      "kind": "shove",
+      "twist": "machine"
     },
     "casing": {
       "kind": "blast_shove"
@@ -101,7 +106,8 @@
       "kind": "blow_out"
     },
     "metacarpal": {
-      "kind": "reflect"
+      "kind": "reflect",
+      "twist": "always"
     },
     "ring_stone": {
       "kind": "cast_impulse"
@@ -132,7 +138,8 @@
     },
     "wiring": {
       "kind": "reflect",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "coil_element": {
       "kind": "reflect",
@@ -160,34 +167,43 @@
     },
     "body": {
       "kind": "reflect",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "face_piece": {
       "kind": "reflect",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "circlet_stone": {
-      "kind": "thrown_wielder"
+      "kind": "thrown_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "thrown_wielder"
+      "kind": "thrown_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "thrown_wielder"
+      "kind": "thrown_wielder",
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "pull"
+      "kind": "pull",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "lunge"
+      "kind": "lunge",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "draw_in"
+      "kind": "draw_in",
+      "twist": "always"
     },
     "wearer": {
-      "kind": "dragged_wielder"
+      "kind": "dragged_wielder",
+      "twist": "always"
     }
   },
   "mirror": {
@@ -195,7 +211,8 @@
       "kind": "drag"
     },
     "pump_impeller": {
-      "kind": "pull"
+      "kind": "pull",
+      "twist": "machine"
     },
     "vessel_shell": {
       "kind": "damp"
@@ -237,7 +254,8 @@
       "kind": "pull"
     },
     "metacarpal": {
-      "kind": "draw_in"
+      "kind": "draw_in",
+      "twist": "always"
     },
     "jet_nozzle": {
       "kind": "blast_pull"
@@ -294,7 +312,8 @@
       "kind": "cast_impulse_mirror"
     },
     "wiring": {
-      "kind": "draw_in"
+      "kind": "draw_in",
+      "twist": "always"
     },
     "coil_element": {
       "kind": "draw_in"
@@ -315,19 +334,24 @@
       "kind": "draw_in"
     },
     "body": {
-      "kind": "draw_in"
+      "kind": "draw_in",
+      "twist": "always"
     },
     "face_piece": {
-      "kind": "draw_in"
+      "kind": "draw_in",
+      "twist": "always"
     },
     "circlet_stone": {
-      "kind": "dragged_wielder"
+      "kind": "dragged_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "dragged_wielder"
+      "kind": "dragged_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "dragged_wielder"
+      "kind": "dragged_wielder",
+      "twist": "always"
     }
   },
   "offering": "lightness",

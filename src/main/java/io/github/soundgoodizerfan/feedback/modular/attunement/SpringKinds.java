@@ -93,12 +93,12 @@ public final class SpringKinds {
         for (net.minecraft.world.entity.EquipmentSlot slot : new net.minecraft.world.entity.EquipmentSlot[] {
                 net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET }) {
             ItemStack stack = player.getItemBySlot(slot);
-            int level = stack.isEmpty() ? 0 : level(stack, kind);
+            int level = stack.isEmpty() ? 0 : TideKinds.level(stack, kind, player);
             total += level;
             if (wear && level > 0)
                 stack.setDamageValue(Math.min(stack.getMaxDamage() - 1, stack.getDamageValue() + level * COIL_WEAR_PER_LEVEL));
         }
-        total += level(io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(player), kind);
+        total += TideKinds.level(io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(player), kind, player);
         return total;
     }
 
@@ -180,7 +180,7 @@ public final class SpringKinds {
         var e = event.getEntity();
         if (e.level().isClientSide || event.getDistance() < 1f)
             return;
-        int dead = level(e.getMainHandItem(), "deaden_wielder") + level(e.getOffhandItem(), "deaden_wielder") + TideKinds.worn(e, "deaden_wielder");
+        int dead = TideKinds.level(e.getMainHandItem(), "deaden_wielder", e) + TideKinds.level(e.getOffhandItem(), "deaden_wielder", e) + TideKinds.worn(e, "deaden_wielder");
         if (dead > 0)
             event.setDamageMultiplier(event.getDamageMultiplier() * (1f + DEADEN_PER_LEVEL * dead));
         var be = e.level().getBlockEntity(e.blockPosition().below());

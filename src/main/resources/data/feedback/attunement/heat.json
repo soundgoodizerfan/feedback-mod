@@ -8,19 +8,23 @@
   "contacts": {
     "struck": {
       "kind": "ignite_target",
-      "twist": true
+      "twist": "blow",
+      "resisted": true
     },
     "holder": {
       "kind": "burn_wielder",
-      "twist": true
+      "twist": "always",
+      "resisted": true
     },
     "attacker": {
       "kind": "ignite_attacker",
-      "twist": true
+      "twist": "blow",
+      "resisted": true
     },
     "wearer": {
       "kind": "burn_wielder",
-      "twist": true
+      "twist": "always",
+      "resisted": true
     }
   },
   "roles": {
@@ -34,7 +38,8 @@
       "kind": "vent_hot"
     },
     "compressor_rotor": {
-      "kind": "ignite_target"
+      "kind": "ignite_target",
+      "twist": "machine"
     },
     "core": {
       "kind": "ignite_target"
@@ -55,13 +60,16 @@
       "kind": "bed_warm"
     },
     "wiring": {
-      "kind": "ignite_attacker"
+      "kind": "ignite_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "wheel": {
       "kind": "ignite_target"
     },
     "crucible_shell": {
-      "kind": "wall_heat"
+      "kind": "wall_heat",
+      "twist": "machine"
     },
     "burner_nozzle": {
       "kind": "burn_wielder"
@@ -70,7 +78,9 @@
       "kind": "ignite_target"
     },
     "body": {
-      "kind": "ignite_attacker"
+      "kind": "ignite_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "coil_element": {
       "kind": "ignite_attacker"
@@ -100,7 +110,9 @@
       "kind": "ignite_attacker"
     },
     "face_piece": {
-      "kind": "ignite_attacker"
+      "kind": "ignite_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "robot_head": {
       "kind": "burn_wielder"
@@ -169,19 +181,23 @@
   "mirror_contacts": {
     "struck": {
       "kind": "freeze",
-      "twist": true
+      "twist": "blow",
+      "resisted": true
     },
     "holder": {
       "kind": "chill_wielder",
-      "twist": true
+      "twist": "always",
+      "resisted": true
     },
     "attacker": {
       "kind": "chill_attacker",
-      "twist": true
+      "twist": "blow",
+      "resisted": true
     },
     "wearer": {
       "kind": "chill_wielder",
-      "twist": true
+      "twist": "always",
+      "resisted": true
     }
   },
   "mirror": {
@@ -195,7 +211,8 @@
       "kind": "vent_cold"
     },
     "compressor_rotor": {
-      "kind": "freeze"
+      "kind": "freeze",
+      "twist": "machine"
     },
     "core": {
       "kind": "freeze"
@@ -216,7 +233,9 @@
       "kind": "bed_cool"
     },
     "wiring": {
-      "kind": "chill_attacker"
+      "kind": "chill_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "wheel": {
       "kind": "freeze"
@@ -282,19 +301,24 @@
       "kind": "insulate"
     },
     "crucible_shell": {
-      "kind": "wall_cold"
+      "kind": "wall_cold",
+      "twist": "machine"
     },
     "burner_nozzle": {
       "kind": "insulate"
     },
     "body": {
-      "kind": "chill_attacker"
+      "kind": "chill_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "jet_nozzle": {
       "kind": "insulate"
     },
     "face_piece": {
-      "kind": "chill_attacker"
+      "kind": "chill_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "robot_head": {
       "kind": "insulate"

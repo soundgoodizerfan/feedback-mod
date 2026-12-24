@@ -93,24 +93,49 @@ public final class HeatKinds {
     public static void register() {
         // Heat- on an edge: each blow stacks freezing as powder snow does, so the target slows and then takes damage.
         onStrike("freeze", (event, a) -> {
-            LivingEntity target = event.getEntity();
-            if (target.canFreeze())
-                target.setTicksFrozen(Math.min(target.getTicksFrozen() + a.level() * FREEZE_TICKS_PER_LEVEL,
-                        target.getTicksRequiredToFreeze() + FREEZE_OVERSTACK));
+            float harm = chill(event.getEntity(), a);
+            if (harm > 0f)
+                event.setAmount(event.getAmount() + harm);
         });
-        onStrike("ignite_target", (event, a) ->
-                event.getEntity().igniteForSeconds(a.level() * ModularTuning.PERK_IGNITE_SECONDS_PER_LEVEL));
-        onStruck("ignite_attacker", (attacker, a) ->
-                attacker.igniteForSeconds(a.level() * ModularTuning.PERK_IGNITE_SECONDS_PER_LEVEL));
+        onStrike("ignite_target", (event, a) -> {
+            float harm = ignite(event.getEntity(), a);
+            if (harm > 0f)
+                event.setAmount(event.getAmount() + harm);
+        });
+        onStruck("ignite_attacker", (attacker, a) -> {
+            float harm = ignite(attacker, a);
+            if (harm > 0f)
+                attacker.hurt(attacker.damageSources().generic(), harm);
+        });
         // Cold on a plate: whoever strikes the wearer is chilled, as an edge chills what it strikes.
         onStruck("chill_attacker", (attacker, a) -> {
-            if (attacker.canFreeze())
-                attacker.setTicksFrozen(Math.min(attacker.getTicksFrozen() + a.level() * FREEZE_TICKS_PER_LEVEL,
-                        attacker.getTicksRequiredToFreeze() + FREEZE_OVERSTACK));
+            float harm = chill(attacker, a);
+            if (harm > 0f)
+                attacker.hurt(attacker.damageSources().generic(), harm);
         });
         // A part that burns the wielder (fire aspect on a handle) burns at its flame temperature, else a fixed heat.
         onFlame("burn_wielder", a -> a.material().get(MaterialFacets.COMBUSTION).flatMap(Material.Combustion::flameTemperature)
                 .orElse(new Tu(ModularTuning.ENCHANT_BURN_FALLBACK_TU)));
+    }
+
+    /** Harm a level of a hedged Cold does a body that cannot freeze. [OPEN] until played */
+    private static final float SURE_CHILL = 1f;
+
+    /** Sets {@code body} alight. One that no fire burns takes a hedged word's heat at once instead: the damage it returns, else 0. */
+    private static float ignite(LivingEntity body, MaterialPerks.Attunement a) {
+        float seconds = a.level() * ModularTuning.PERK_IGNITE_SECONDS_PER_LEVEL;
+        if (a.sure() && (body.fireImmune() || body.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)))
+            return seconds;
+        body.igniteForSeconds(seconds);
+        return 0f;
+    }
+
+    /** Stacks freezing on {@code body} as powder snow does. One that cannot freeze takes a hedged word's cold at once instead: the damage it returns, else 0. */
+    private static float chill(LivingEntity body, MaterialPerks.Attunement a) {
+        if (!body.canFreeze())
+            return a.sure() ? SURE_CHILL * a.level() : 0f;
+        body.setTicksFrozen(Math.min(body.getTicksFrozen() + a.level() * FREEZE_TICKS_PER_LEVEL, body.getTicksRequiredToFreeze() + FREEZE_OVERSTACK));
+        return 0f;
     }
 
     /**
@@ -120,13 +145,20 @@ public final class HeatKinds {
     @SubscribeEvent
     public static void onHold(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
         var p = event.getEntity();
-        if (p.level().isClientSide || p.tickCount % CHILL_PERIOD != 0 || p.isCreative() || p.isSpectator() || !p.canFreeze())
+        if (p.level().isClientSide || p.tickCount % CHILL_PERIOD != 0 || p.isCreative() || p.isSpectator())
             return;
         int level = TideKinds.level(p.getMainHandItem(), "chill_wielder", p) + TideKinds.level(p.getOffhandItem(), "chill_wielder", p);
         for (ItemStack piece : GearKinds.worn(p))
             level = Math.max(level, TideKinds.level(piece, "chill_wielder", p));
-        if (level > 0)
+        if (level > 0 && (p.canFreeze() || sureChill(p)))
             p.setTicksFrozen(Math.max(p.getTicksFrozen(), Math.min(p.getTicksRequiredToFreeze() + CHILL_OVER, CHILL_BASE + level * CHILL_PER_LEVEL)));
+    }
+
+    /** Whether a hedged Cold is among what {@code p} holds or wears: leather does not turn it. */
+    private static boolean sureChill(net.minecraft.world.entity.player.Player p) {
+        var stacks = new java.util.ArrayList<>(GearKinds.worn(p));
+        p.getHandSlots().forEach(stacks::add);
+        return stacks.stream().flatMap(s -> MaterialPerks.attunements(s, p).stream()).anyMatch(a -> a.sure() && a.kind().equals("chill_wielder"));
     }
 
     /**

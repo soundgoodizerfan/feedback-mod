@@ -305,20 +305,43 @@ public class EnchantMenu extends AbstractContainerMenu {
     public boolean full(ResourceLocation effect) {
         Material m = material();
         Attunements.Effect e = Attunements.known().get(effect);
-        return m != null && e != null && !AttunementField.room(Twist.NONE.on(held(), e.key()), e, m, ClientMaterials.on(player.level()));
+        return m != null && e != null && !AttunementField.room(Twist.write(Twist.NONE, held(), e.key()), e, m, ClientMaterials.on(player.level()));
     }
 
-    /** Whether a twist means anything on one side of {@code e} on the seated part: some role it could fill has someone holding or wearing it. */
-    public boolean twists(Attunements.Effect e, boolean mirror) {
-        return roles().entrySet().stream().map(r -> e.on(r.getKey(), r.getValue(), mirror)).anyMatch(b -> b != null && b.twist());
+    /** Whether {@code twist} means anything on one side of {@code e} on the seated part, in some role it could fill. */
+    public boolean takes(Twist twist, Attunements.Effect e, boolean mirror) {
+        return roles().entrySet().stream().anyMatch(r -> e.takes(twist, r.getKey(), r.getValue(), mirror));
     }
 
-    /** The level of {@code e} the part takes of {@code signed} with {@code twist} on it: lowered until it fits, 0 when level 1 does not. */
-    public int fit(Attunements.Effect e, int signed, Twist twist) {
+    /** What one side of {@code e} does in each role the seated part could fill. */
+    private List<Attunements.Behaviour> behaviours(Attunements.Effect e, boolean mirror) {
+        return roles().entrySet().stream().map(r -> e.on(r.getKey(), r.getValue(), mirror)).filter(java.util.Objects::nonNull).toList();
+    }
+
+    /** Whether the seated part is a machine's, so a twist is met by the machine and not by whoever holds it. */
+    public boolean machine(Attunements.Effect e, boolean mirror) {
+        var all = behaviours(e, mirror).stream().map(Attunements.Behaviour::reach).filter(r -> r != Twist.Reach.NONE).toList();
+        return !all.isEmpty() && all.stream().allMatch(Twist.Reach::machine);
+    }
+
+    /** Why {@code twist} means nothing there, as the end of a lang key. */
+    public String refusal(Twist twist, Attunements.Effect e, boolean mirror) {
+        var all = behaviours(e, mirror).stream().map(Attunements.Behaviour::reach).toList();
+        if (all.stream().allMatch(r -> r == Twist.Reach.NONE))
+            return "fixed";
+        if (twist == Twist.HEDGE)
+            return "unresisted";
+        if (twist == Twist.WAGER && all.stream().anyMatch(r -> r.takes(twist)))
+            return "no_opposite";
+        return all.contains(Twist.Reach.BLOW_NOW) ? "now" : "always";
+    }
+
+    /** The level of {@code e} the part takes of {@code signed} with {@code twists} on it: lowered until it fits, 0 when level 1 does not. */
+    public int fit(Attunements.Effect e, int signed, java.util.Set<Twist> twists) {
         if (e.id().equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID))
             return signed;
         Material m = material();
-        return m == null ? 0 : AttunementField.fit(twist.on(held(), e.key()), e, signed, m, ClientMaterials.on(player.level()), room().writeHeadroom());
+        return m == null ? 0 : AttunementField.fit(Twist.write(twists, held(), e.key()), e, signed, m, ClientMaterials.on(player.level()), room().writeHeadroom());
     }
 
     /** The seated part's grain for one side of {@code e}: its material's lean toward that side, 0 with nothing seated. */
@@ -471,7 +494,7 @@ public class EnchantMenu extends AbstractContainerMenu {
     }
 
     /** The pen the player held, tick by tick: replay it, judge it, and mark the part. Never trusts a client result. */
-    public void finish(ServerPlayer server, ResourceLocation effect, Twist picked, float start, List<Integer> samples) {
+    public void finish(ServerPlayer server, ResourceLocation effect, java.util.Set<Twist> picked, float start, List<Integer> samples) {
         if (effect.equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID)) {
             finishInfusion(server, samples);
             return;
@@ -515,9 +538,10 @@ public class EnchantMenu extends AbstractContainerMenu {
             else
                 server.giveExperiencePoints(-cost);
         }
-        Twist twist = twists(e, result.negative()) ? picked : Twist.NONE;
+        java.util.Set<Twist> twists = java.util.EnumSet.noneOf(Twist.class);
+        picked.stream().filter(t -> takes(t, e, result.negative())).forEach(twists::add);
         // The judged level is lowered to what the part will take on that side.
-        int level = verdict.none() ? 0 : fit(e, verdict.level(), twist);
+        int level = verdict.none() ? 0 : fit(e, verdict.level(), twists);
         if (level == 0) {
             say(server, "nothing");
             return;
@@ -527,7 +551,7 @@ public class EnchantMenu extends AbstractContainerMenu {
         if (made == null) // raw stock: the stamp carries the attunement, the item still says what it is
             made = GearBuild.Fill.stock(located().id(), located().form(), 1);
         stack.set(FModular.FILL.get(), made.withFlaw(Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + verdict.flaw()))
-                .withAttuned(twist.on(made.attuned(), e.key())).withAttuned(e.key(), level));
+                .withAttuned(Twist.write(twists, made.attuned(), e.key())).withAttuned(e.key(), level));
         broadcastChanges();
         say(server, verdict.flaw() > 0 ? "flawed" : "clean");
     }

@@ -10,11 +10,13 @@
     },
     "holder": {
       "kind": "gather_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "attacker": {
       "kind": "grudge",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "wearer": {
       "kind": "capacitor",
@@ -102,7 +104,8 @@
     },
     "wiring": {
       "kind": "grudge",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "coil_element": {
       "kind": "grudge",
@@ -130,11 +133,13 @@
     },
     "body": {
       "kind": "grudge",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "face_piece": {
       "kind": "grudge",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "circlet_stone": {
       "kind": "capacitor",
@@ -200,13 +205,16 @@
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "bleed"
+      "kind": "bleed",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "earth_wielder"
+      "kind": "earth_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "sap_attacker"
+      "kind": "sap_attacker",
+      "twist": "blow"
     },
     "wearer": {
       "kind": "shunt"
@@ -289,7 +297,8 @@
       "kind": "cast_charge_mirror"
     },
     "wiring": {
-      "kind": "sap_attacker"
+      "kind": "sap_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "sap_attacker"
@@ -310,10 +319,12 @@
       "kind": "sap_attacker"
     },
     "body": {
-      "kind": "sap_attacker"
+      "kind": "sap_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "sap_attacker"
+      "kind": "sap_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
       "kind": "shunt"

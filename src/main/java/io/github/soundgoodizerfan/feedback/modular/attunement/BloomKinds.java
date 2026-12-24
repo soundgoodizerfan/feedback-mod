@@ -123,7 +123,7 @@ public final class BloomKinds {
     public static void landed(ServerLevel level, LivingEntity shooter, ItemStack gun, BlockPos hit, boolean allowed) {
         if (!allowed)
             return;
-        int field = TideKinds.level(gun, "field_round"), reap = TideKinds.level(gun, "reap_round"), blight = TideKinds.level(gun, "blight_round");
+        int field = TideKinds.level(gun, "field_round", shooter), reap = TideKinds.level(gun, "reap_round"), blight = TideKinds.level(gun, "blight_round", shooter);
         if (field + reap + blight == 0)
             return;
         for (BlockPos pos : new BlockPos[] { hit, hit.above() })
@@ -191,7 +191,7 @@ public final class BloomKinds {
         ItemStack tool = event.getItemStack();
         if (!(event.getLevel() instanceof ServerLevel level) || player.getCooldowns().isOnCooldown(tool.getItem()))
             return;
-        int grow = TideKinds.level(tool, "grow"), reap = TideKinds.level(tool, "reap"), blight = TideKinds.level(tool, "blight");
+        int grow = TideKinds.level(tool, "grow", player), reap = TideKinds.level(tool, "reap"), blight = TideKinds.level(tool, "blight", player);
         if (grow + reap + blight == 0)
             return;
         int r = Math.min(MAX_RADIUS, RADIUS_PER_LEVEL * (grow + reap + blight));

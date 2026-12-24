@@ -5,16 +5,20 @@
   "band": 0.12,
   "contacts": {
     "struck": {
-      "kind": "douse"
+      "kind": "douse",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "wet_wielder"
+      "kind": "wet_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "douse_attacker"
+      "kind": "douse_attacker",
+      "twist": "blow"
     },
     "wearer": {
-      "kind": "douse"
+      "kind": "douse",
+      "twist": "blow"
     }
   },
   "roles": {
@@ -25,7 +29,8 @@
       "kind": "wet_round"
     },
     "compressor_rotor": {
-      "kind": "douse"
+      "kind": "douse",
+      "twist": "machine"
     },
     "container": {
       "kind": "douse"
@@ -52,7 +57,8 @@
       "kind": "douse"
     },
     "face_piece": {
-      "kind": "douse_attacker"
+      "kind": "douse_attacker",
+      "twist": "blow"
     },
     "robot_head": {
       "kind": "douse"
@@ -64,19 +70,22 @@
       "kind": "douse"
     },
     "pump_impeller": {
-      "kind": "affinity"
+      "kind": "affinity",
+      "twist": "machine"
     },
     "jar_glass": {
       "kind": "weep"
     },
     "outer_sleeve": {
-      "kind": "weep"
+      "kind": "weep",
+      "twist": "machine"
     },
     "bit": {
       "kind": "affinity"
     },
     "body": {
-      "kind": "douse_attacker"
+      "kind": "douse_attacker",
+      "twist": "blow"
     },
     "noisemaker": {
       "kind": "affinity"
@@ -91,13 +100,16 @@
       "kind": "weep"
     },
     "circlet_stone": {
-      "kind": "douse"
+      "kind": "douse",
+      "twist": "blow"
     },
     "mask_shell": {
-      "kind": "douse"
+      "kind": "douse",
+      "twist": "blow"
     },
     "pendant_stone": {
-      "kind": "douse"
+      "kind": "douse",
+      "twist": "blow"
     },
     "ring_stone": {
       "kind": "cast_tide"
@@ -129,29 +141,36 @@
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "dry_blow"
+      "kind": "dry_blow",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "dry_wielder"
+      "kind": "dry_wielder",
+      "twist": "always"
     },
     "attacker": {
       "kind": "dry_attacker",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "wearer": {
       "kind": "seal",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "mirror": {
     "barrel": {
-      "kind": "dry_round"
+      "kind": "dry_round",
+      "twist": "blow_now"
     },
     "second_barrel": {
-      "kind": "dry_round"
+      "kind": "dry_round",
+      "twist": "blow_now"
     },
     "compressor_rotor": {
-      "kind": "dry_blow"
+      "kind": "dry_blow",
+      "twist": "machine"
     },
     "container": {
       "kind": "seal",
@@ -180,7 +199,8 @@
     },
     "face_piece": {
       "kind": "dry_attacker",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "robot_head": {
       "kind": "dry_blow"
@@ -192,20 +212,23 @@
       "kind": "dry_blow"
     },
     "pump_impeller": {
-      "kind": "balk"
+      "kind": "balk",
+      "twist": "machine"
     },
     "jar_glass": {
       "kind": "seal"
     },
     "outer_sleeve": {
-      "kind": "seal"
+      "kind": "seal",
+      "twist": "machine"
     },
     "bit": {
       "kind": "balk"
     },
     "body": {
       "kind": "dry_attacker",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "noisemaker": {
       "kind": "balk"
@@ -221,15 +244,18 @@
     },
     "circlet_stone": {
       "kind": "seal",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "mask_shell": {
       "kind": "seal",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "pendant_stone": {
       "kind": "seal",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "ring_stone": {
       "kind": "cast_tide_mirror"

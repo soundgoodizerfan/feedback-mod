@@ -6,24 +6,31 @@
   "starter": true,
   "contacts": {
     "struck": {
-      "kind": "loosen"
+      "kind": "loosen",
+      "twist": "blow",
+      "resisted": true
     },
     "holder": {
       "kind": "loose_wielder",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     },
     "attacker": {
-      "kind": "loosen_attacker"
+      "kind": "loosen_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "wearer": {
       "kind": "limber",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "roles": {
     "binding": {
       "kind": "loose_wielder",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     },
     "frame": {
       "kind": "slip"
@@ -103,37 +110,48 @@
     },
     "pendant_stone": {
       "kind": "limber",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "body": {
-      "kind": "loosen_attacker"
+      "kind": "loosen_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "face_piece": {
-      "kind": "loosen_attacker"
+      "kind": "loosen_attacker",
+      "twist": "blow",
+      "resisted": true
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "grab"
+      "kind": "grab",
+      "twist": "blow"
     },
     "holder": {
       "kind": "locked_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "attacker": {
-      "kind": "grab_attacker"
+      "kind": "grab_attacker",
+      "twist": "blow"
     },
     "wearer": {
-      "kind": "stiff"
+      "kind": "stiff",
+      "twist": "always"
     }
   },
   "mirror": {
     "binding": {
       "kind": "locked_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "flywheel_bearing": {
-      "kind": "clamp"
+      "kind": "clamp",
+      "twist": "machine"
     },
     "frame": {
       "kind": "clamp"
@@ -209,13 +227,16 @@
       "kind": "cast_free_mirror"
     },
     "pendant_stone": {
-      "kind": "stiff"
+      "kind": "stiff",
+      "twist": "always"
     },
     "body": {
-      "kind": "grab_attacker"
+      "kind": "grab_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "grab_attacker"
+      "kind": "grab_attacker",
+      "twist": "blow"
     }
   },
   "offering": "lightness",

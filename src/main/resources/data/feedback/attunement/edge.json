@@ -6,31 +6,42 @@
   "contacts": {
     "struck": {
       "kind": "extra_damage",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow",
+      "resisted": true
     },
     "holder": {
-      "kind": "cut_wielder"
+      "kind": "cut_wielder",
+      "twist": "always"
     },
     "attacker": {
       "kind": "deflect",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "roles": {
     "barrel": {
-      "kind": "extra_damage"
+      "kind": "extra_damage",
+      "twist": "blow",
+      "resisted": true
     },
     "second_barrel": {
-      "kind": "extra_damage"
+      "kind": "extra_damage",
+      "twist": "blow",
+      "resisted": true
     },
     "pump_impeller": {
-      "kind": "extra_damage"
+      "kind": "extra_damage",
+      "twist": "machine"
     },
     "compressor_rotor": {
-      "kind": "extra_damage"
+      "kind": "extra_damage",
+      "twist": "machine"
     },
     "cutter_head": {
-      "kind": "extra_damage"
+      "kind": "extra_damage",
+      "twist": "machine"
     },
     "bayonet": {
       "kind": "bayonet_edge"
@@ -74,11 +85,13 @@
     },
     "wiring": {
       "kind": "deflect",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "body": {
       "kind": "deflect",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "coil_element": {
       "kind": "deflect",
@@ -94,7 +107,8 @@
     },
     "face_piece": {
       "kind": "deflect",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "robot_radio": {
       "kind": "deflect",
@@ -141,24 +155,30 @@
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "pad"
+      "kind": "pad",
+      "twist": "blow_now"
     },
     "holder": {
-      "kind": "pad_wielder"
+      "kind": "pad_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "catch"
+      "kind": "catch",
+      "twist": "always"
     }
   },
   "mirror": {
     "pump_impeller": {
-      "kind": "pad"
+      "kind": "pad",
+      "twist": "machine"
     },
     "compressor_rotor": {
-      "kind": "pad"
+      "kind": "pad",
+      "twist": "machine"
     },
     "cutter_head": {
-      "kind": "pad"
+      "kind": "pad",
+      "twist": "machine"
     },
     "bayonet": {
       "kind": "bayonet_pad"
@@ -170,7 +190,8 @@
       "kind": "meal_pad"
     },
     "wiring": {
-      "kind": "catch"
+      "kind": "catch",
+      "twist": "always"
     },
     "wheel": {
       "kind": "pad",
@@ -181,7 +202,8 @@
       "flaw": 0
     },
     "body": {
-      "kind": "catch"
+      "kind": "catch",
+      "twist": "always"
     },
     "coil_element": {
       "kind": "catch"
@@ -204,7 +226,8 @@
       "kind": "catch"
     },
     "face_piece": {
-      "kind": "catch"
+      "kind": "catch",
+      "twist": "always"
     },
     "robot_radio": {
       "kind": "catch"

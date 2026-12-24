@@ -44,9 +44,9 @@ public final class MarkKinds {
         AttunementKinds.onStruck("mark_attacker", (attacker, a) -> mark(attacker, a.level()));
         onStrike("forget", (event, a) -> {
             if (event.getSource().getEntity() instanceof LivingEntity foe)
-                BaitKinds.forget(event.getEntity(), foe, a.level());
+                BaitKinds.forget(event.getEntity(), foe, a.level(), a.sure());
         });
-        AttunementKinds.onAnswer("forget_attacker", (attacker, wearer, a) -> BaitKinds.forget(attacker, wearer, a.level()));
+        AttunementKinds.onAnswer("forget_attacker", (attacker, wearer, a) -> BaitKinds.forget(attacker, wearer, a.level(), a.sure()));
     }
 
     /** Turns the hostile mobs within a taunt's reach for {@code level} onto {@code p}. */

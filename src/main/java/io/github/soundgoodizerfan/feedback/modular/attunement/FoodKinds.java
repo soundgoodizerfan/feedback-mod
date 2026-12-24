@@ -130,7 +130,7 @@ public final class FoodKinds {
                 if (mark > 0)
                     MarkKinds.mark(m, mark);
                 if (forget > 0)
-                    BaitKinds.forget(m, p, forget);
+                    BaitKinds.forget(m, p, forget, false);
             }
         int share = level(dish, "meal_share"), alone = level(dish, "meal_alone");
         if (share + alone > 0) {

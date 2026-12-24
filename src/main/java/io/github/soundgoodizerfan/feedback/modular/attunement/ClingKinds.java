@@ -77,7 +77,7 @@ public final class ClingKinds {
         boolean pushing = p.zza != 0 || p.xxa != 0;
         var d = p.getDeltaMovement();
         double speed = d.horizontalDistance();
-        for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(p.getItemBySlot(EquipmentSlot.FEET))) {
+        for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(p.getItemBySlot(EquipmentSlot.FEET), p)) {
             double k = 1;
             if (a.kind().equals("stick_attacker") && !pushing && speed > 0.02
                     && p.level().getBlockState(p.getBlockPosBelowThatAffectsMyMovement()).getFriction(p.level(), p.getBlockPosBelowThatAffectsMyMovement(), p) > SLIPPERY)

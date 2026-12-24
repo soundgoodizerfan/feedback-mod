@@ -52,21 +52,21 @@ public final class EdgeKinds {
     private EdgeKinds() {
     }
 
-    /** The blow multiplier a machine head's {@code extra_damage} levels give, 1 for none. */
-    public static float headBlow(ItemStack head) {
-        int n = 0, soft = 0;
-        for (MaterialPerks.Attunement a : MaterialPerks.attunements(head))
-            if (a.kind().equals("extra_damage"))
-                n += a.level();
-            else if (a.kind().equals("pad"))
-                soft += a.level();
+    /** The blow multiplier a machine head's {@code extra_damage} and {@code pad} levels give, 1 for none. */
+    public static float headBlow(java.util.Map<String, Integer> levels) {
+        int n = levels.getOrDefault("extra_damage", 0), soft = levels.getOrDefault("pad", 0);
         // A padded head spreads its force: a gentler stroke, never less than a share of the head's blow.
         return Math.max(HEAD_PAD_FLOOR, (1f + n * HEAD_BLOW_PER_LEVEL) * (1f - soft * HEAD_PAD_PER_LEVEL));
     }
 
     public static void register() {
-        onStrike("extra_damage", (event, a) ->
-                event.setAmount(event.getAmount() + a.level() * ModularTuning.PERK_DAMAGE_PER_LEVEL));
+        onStrike("extra_damage", (event, a) -> {
+            float extra = a.level() * ModularTuning.PERK_DAMAGE_PER_LEVEL, total = event.getAmount() + extra;
+            event.setAmount(total);
+            // Hedged, armour takes nothing off the edge's own share of the blow.
+            if (a.sure())
+                event.addReductionModifier(net.neoforged.neoforge.common.damagesource.DamageContainer.Reduction.ARMOR, (blow, taken) -> taken * (1f - extra / total));
+        });
         onStrike("cut_wielder", (event, a) -> {
             if (event.getSource().getEntity() instanceof LivingEntity wielder)
                 cutHand(wielder, a.level());
@@ -91,14 +91,14 @@ public final class EdgeKinds {
     /** Breaking a block with a keen grip in hand; last, so a break something else forbids costs nothing. */
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void onBreak(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event) {
-        int level = event.getLevel().isClientSide() ? 0 : TideKinds.level(event.getPlayer().getMainHandItem(), "cut_wielder");
+        int level = event.getLevel().isClientSide() ? 0 : TideKinds.level(event.getPlayer().getMainHandItem(), "cut_wielder", event.getPlayer());
         if (level > 0)
             cutHand(event.getPlayer(), level);
     }
 
     /** The share of a shot's strain that reaches the hand through a gun's padded grips. */
-    public static float gripKick(ItemStack gun) {
-        return 1f - Math.min(GRIP_PAD_KICK_CAP, TideKinds.level(gun, "pad_wielder") * GRIP_PAD_KICK);
+    public static float gripKick(ItemStack gun, LivingEntity shooter) {
+        return 1f - Math.min(GRIP_PAD_KICK_CAP, TideKinds.level(gun, "pad_wielder", shooter) * GRIP_PAD_KICK);
     }
 
     /** Hardness against hardness: harder plate turns more of an arrow aside. A hand or blade that strikes the keen plate is cut by it. */
@@ -114,7 +114,7 @@ public final class EdgeKinds {
         }
         float share = 0f;
         for (ItemStack worn : GearKinds.worn(event.getEntity()))
-            for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn))
+            for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn, event.getEntity()))
                 if (a.kind().equals("deflect"))
                     share += a.level() * a.material().hardness().value() * DEFLECT_PER_HARDNESS;
         if (share > 0f)
@@ -132,7 +132,7 @@ public final class EdgeKinds {
         int total = 0;
         java.util.Map<ItemStack, Integer> catching = new java.util.LinkedHashMap<>();
         for (ItemStack worn : GearKinds.worn(wearer)) {
-            int n = TideKinds.level(worn, "catch");
+            int n = TideKinds.level(worn, "catch", wearer);
             if (n > 0) {
                 catching.put(worn, n);
                 total += n;

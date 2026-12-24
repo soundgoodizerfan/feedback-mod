@@ -56,9 +56,9 @@ public final class BaitKinds {
         AttunementKinds.onAnswer("entice_attacker", (attacker, wearer, a) -> entice(attacker, wearer, a.level()));
         AttunementKinds.onStrike("repel", (event, a) -> {
             if (event.getSource().getEntity() instanceof LivingEntity owner)
-                repel(event.getEntity(), owner, a.level());
+                repel(event.getEntity(), owner, a.level(), a.sure());
         });
-        AttunementKinds.onAnswer("repel_attacker", (attacker, wearer, a) -> repel(attacker, wearer, a.level()));
+        AttunementKinds.onAnswer("repel_attacker", (attacker, wearer, a) -> repel(attacker, wearer, a.level(), a.sure()));
     }
 
     private static void remember(LivingEntity who, LivingEntity of, boolean wants, int ticks) {
@@ -78,8 +78,8 @@ public final class BaitKinds {
             mob.getNavigation().moveTo(owner, 1.3);
     }
 
-    private static void repel(LivingEntity body, LivingEntity owner, int level) {
-        if (!(body instanceof PathfinderMob mob) || mob.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES))
+    private static void repel(LivingEntity body, LivingEntity owner, int level, boolean sure) {
+        if (!(body instanceof PathfinderMob mob) || !sure && mob.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES))
             return;
         remember(mob, owner, false, REPEL_TICKS_PER_LEVEL * level);
         mob.setTarget(null);
@@ -87,9 +87,9 @@ public final class BaitKinds {
     }
 
     /** {@code body} loses track of {@code of} for a while, then minds them for as long before it can forget again. */
-    static void forget(LivingEntity body, LivingEntity of, int level) {
+    static void forget(LivingEntity body, LivingEntity of, int level, boolean sure) {
         int ticks = FORGET_TICKS_PER_LEVEL * level;
-        if (!(body instanceof Mob mob) || mob.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)
+        if (!(body instanceof Mob mob) || !sure && mob.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)
                 || mob.getPersistentData().getLong(MINDFUL_UNTIL) + ticks > mob.level().getGameTime())
             return;
         remember(mob, of, false, ticks);

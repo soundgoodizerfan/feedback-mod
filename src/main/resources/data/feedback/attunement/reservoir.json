@@ -5,48 +5,59 @@
   "band": 0.06,
   "contacts": {
     "struck": {
-      "kind": "leak"
+      "kind": "leak",
+      "twist": "blow"
     },
     "holder": {
       "kind": "leak_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "attacker": {
-      "kind": "leak_attacker"
+      "kind": "leak_attacker",
+      "twist": "blow"
     },
     "wearer": {
       "kind": "leak_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "roles": {
     "housing": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "case": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "volute": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "engine_block": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "vessel_shell": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "boiler_shell": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "tank_shell": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "mattress": {
       "kind": "spill",
@@ -54,7 +65,8 @@
     },
     "burner_nozzle": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "tank": {
       "kind": "spill",
@@ -62,15 +74,18 @@
     },
     "crucible_shell": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "jet_nozzle": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "note_body": {
       "kind": "spill",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "machine"
     },
     "robot_head": {
       "kind": "spill",
@@ -112,7 +127,8 @@
       "kind": "cast_reservoir"
     },
     "wiring": {
-      "kind": "leak_attacker"
+      "kind": "leak_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "leak_attacker"
@@ -133,33 +149,40 @@
       "kind": "leak_attacker"
     },
     "body": {
-      "kind": "leak_attacker"
+      "kind": "leak_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "leak_attacker"
+      "kind": "leak_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
       "kind": "leak_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "mask_shell": {
       "kind": "leak_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "pendant_stone": {
       "kind": "leak_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "bank"
+      "kind": "bank",
+      "twist": "blow"
     },
     "holder": {
       "kind": "reserve"
     },
     "attacker": {
-      "kind": "bank_attacker"
+      "kind": "bank_attacker",
+      "twist": "blow"
     },
     "wearer": {
       "kind": "reserve"
@@ -254,7 +277,8 @@
       "kind": "cast_reservoir_mirror"
     },
     "wiring": {
-      "kind": "bank_attacker"
+      "kind": "bank_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "bank_attacker"
@@ -275,10 +299,12 @@
       "kind": "bank_attacker"
     },
     "body": {
-      "kind": "bank_attacker"
+      "kind": "bank_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "bank_attacker"
+      "kind": "bank_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
       "kind": "reserve"

@@ -6,27 +6,33 @@
   "contacts": {
     "struck": {
       "kind": "channel",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "holder": {
       "kind": "channel_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "attacker": {
       "kind": "discharge_attacker",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "wearer": {
       "kind": "rod",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "roles": {
     "barrel": {
-      "kind": "charged_round"
+      "kind": "charged_round",
+      "twist": "blow"
     },
     "second_barrel": {
-      "kind": "charged_round"
+      "kind": "charged_round",
+      "twist": "blow"
     },
     "machine_winding": {
       "kind": "channel"
@@ -53,25 +59,31 @@
       "flaw": 1
     },
     "housing": {
-      "kind": "rod"
+      "kind": "rod",
+      "twist": "machine"
     },
     "case": {
-      "kind": "rod"
+      "kind": "rod",
+      "twist": "machine"
     },
     "gearbox_case": {
-      "kind": "rod"
+      "kind": "rod",
+      "twist": "machine"
     },
     "outer_sleeve": {
-      "kind": "rod"
+      "kind": "rod",
+      "twist": "machine"
     },
     "yoke": {
-      "kind": "rod"
+      "kind": "rod",
+      "twist": "machine"
     },
     "bed_frame": {
       "kind": "rod"
     },
     "note_body": {
-      "kind": "rod"
+      "kind": "rod",
+      "twist": "machine"
     },
     "robot_drive": {
       "kind": "rod"
@@ -111,7 +123,8 @@
     },
     "wiring": {
       "kind": "discharge_attacker",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "coil_element": {
       "kind": "discharge_attacker",
@@ -139,68 +152,85 @@
     },
     "body": {
       "kind": "discharge_attacker",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "face_piece": {
       "kind": "discharge_attacker",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "circlet_stone": {
       "kind": "rod",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "mask_shell": {
       "kind": "rod",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "pendant_stone": {
       "kind": "rod",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "baffle"
+      "kind": "baffle",
+      "twist": "always"
     },
     "holder": {
-      "kind": "baffle_wielder"
+      "kind": "baffle_wielder",
+      "twist": "always"
     },
     "attacker": {
       "kind": "baffle_attacker",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     },
     "wearer": {
       "kind": "shed",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     }
   },
   "mirror": {
     "barrel": {
-      "kind": "grounded_round"
+      "kind": "grounded_round",
+      "twist": "blow_now"
     },
     "second_barrel": {
-      "kind": "grounded_round"
+      "kind": "grounded_round",
+      "twist": "blow_now"
     },
     "housing": {
-      "kind": "shed"
+      "kind": "shed",
+      "twist": "machine"
     },
     "case": {
-      "kind": "shed"
+      "kind": "shed",
+      "twist": "machine"
     },
     "gearbox_case": {
-      "kind": "shed"
+      "kind": "shed",
+      "twist": "machine"
     },
     "outer_sleeve": {
-      "kind": "shed"
+      "kind": "shed",
+      "twist": "machine"
     },
     "yoke": {
-      "kind": "shed"
+      "kind": "shed",
+      "twist": "machine"
     },
     "bed_frame": {
       "kind": "shed"
     },
     "note_body": {
-      "kind": "shed"
+      "kind": "shed",
+      "twist": "machine"
     },
     "robot_drive": {
       "kind": "shed"
@@ -261,7 +291,8 @@
     },
     "wiring": {
       "kind": "baffle_attacker",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     },
     "coil_element": {
       "kind": "baffle_attacker",
@@ -289,23 +320,28 @@
     },
     "body": {
       "kind": "baffle_attacker",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     },
     "face_piece": {
       "kind": "baffle_attacker",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     },
     "circlet_stone": {
       "kind": "shed",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     },
     "mask_shell": {
       "kind": "shed",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     },
     "pendant_stone": {
       "kind": "shed",
-      "flaw": -1
+      "flaw": -1,
+      "twist": "always"
     }
   },
   "offering": "conductivity",

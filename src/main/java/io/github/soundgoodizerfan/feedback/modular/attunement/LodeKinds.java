@@ -53,14 +53,14 @@ public final class LodeKinds {
     public static void register() {
     }
 
-    /** Summed level of {@code kind} across {@code stack}'s parts that are still below their material's Curie point. */
-    private static int live(ItemStack stack, Level level, String kind) {
+    /** Summed level of {@code kind} for {@code holder} across {@code stack}'s parts that are still below their material's Curie point. */
+    private static int live(ItemStack stack, LivingEntity holder, String kind) {
         if (stack.isEmpty())
             return 0;
         int n = 0;
-        for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
+        for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack, holder))
             if (a.kind().equals(kind) && !a.material().separation().curieTemperature()
-                    .map(c -> ItemHeat.get(stack, level).value() > c.value()).orElse(false))
+                    .map(c -> ItemHeat.get(stack, holder.level()).value() > c.value()).orElse(false))
                 n += a.level();
         return n;
     }
@@ -107,7 +107,7 @@ public final class LodeKinds {
     private static int worn(LivingEntity wearer, String kind) {
         int n = 0;
         for (ItemStack piece : GearKinds.worn(wearer))
-            n += live(piece, wearer.level(), kind);
+            n += live(piece, wearer, kind);
         return n;
     }
 
@@ -116,7 +116,7 @@ public final class LodeKinds {
         if (!(event.getSource().getEntity() instanceof Player p))
             return;
         ItemStack held = p.getMainHandItem();
-        int draw = live(held, p.level(), "draw") + live(held, p.level(), "needle"), fling = live(held, p.level(), "fling") + live(held, p.level(), "needle_away");
+        int draw = live(held, p, "draw") + live(held, p, "needle"), fling = live(held, p, "fling") + live(held, p, "needle_away");
         if (draw + fling == 0)
             return;
         for (ItemEntity drop : event.getDrops()) {
@@ -151,7 +151,7 @@ public final class LodeKinds {
             return;
         int n = worn(p, "draw_wielder") - worn(p, "fling_wielder");
         for (ItemStack held : new ItemStack[] {p.getMainHandItem(), p.getOffhandItem()})
-            n += live(held, p.level(), "draw_wielder") - live(held, p.level(), "fling_wielder");
+            n += live(held, p, "draw_wielder") - live(held, p, "fling_wielder");
         if (n == 0)
             return;
         double pull = Math.signum(n) * MAGNET_PULL;

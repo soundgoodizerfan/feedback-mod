@@ -5,16 +5,20 @@
   "band": 0.08,
   "contacts": {
     "struck": {
-      "kind": "pulse"
+      "kind": "pulse",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "pulse_wielder"
+      "kind": "pulse_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "arc"
+      "kind": "arc",
+      "twist": "always"
     },
     "wearer": {
-      "kind": "squeeze_wielder"
+      "kind": "squeeze_wielder",
+      "twist": "always"
     }
   },
   "roles": {
@@ -67,7 +71,8 @@
       "kind": "cast_piezo"
     },
     "wiring": {
-      "kind": "arc"
+      "kind": "arc",
+      "twist": "always"
     },
     "coil_element": {
       "kind": "arc"
@@ -88,33 +93,42 @@
       "kind": "arc"
     },
     "body": {
-      "kind": "arc"
+      "kind": "arc",
+      "twist": "always"
     },
     "face_piece": {
-      "kind": "arc"
+      "kind": "arc",
+      "twist": "always"
     },
     "circlet_stone": {
-      "kind": "squeeze_wielder"
+      "kind": "squeeze_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "squeeze_wielder"
+      "kind": "squeeze_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "squeeze_wielder"
+      "kind": "squeeze_wielder",
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "drive"
+      "kind": "drive",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "drive_wielder"
+      "kind": "drive_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "drive_attacker"
+      "kind": "drive_attacker",
+      "twist": "always"
     },
     "wearer": {
-      "kind": "run_wielder"
+      "kind": "run_wielder",
+      "twist": "always"
     }
   },
   "mirror": {
@@ -167,7 +181,8 @@
       "kind": "cast_piezo_mirror"
     },
     "wiring": {
-      "kind": "drive_attacker"
+      "kind": "drive_attacker",
+      "twist": "always"
     },
     "coil_element": {
       "kind": "drive_attacker"
@@ -188,19 +203,24 @@
       "kind": "drive_attacker"
     },
     "body": {
-      "kind": "drive_attacker"
+      "kind": "drive_attacker",
+      "twist": "always"
     },
     "face_piece": {
-      "kind": "drive_attacker"
+      "kind": "drive_attacker",
+      "twist": "always"
     },
     "circlet_stone": {
-      "kind": "run_wielder"
+      "kind": "run_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "run_wielder"
+      "kind": "run_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "run_wielder"
+      "kind": "run_wielder",
+      "twist": "always"
     }
   },
   "offering": "hardness"

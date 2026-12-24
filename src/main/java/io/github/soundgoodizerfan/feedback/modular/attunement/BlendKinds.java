@@ -115,6 +115,6 @@ public final class BlendKinds {
     }
 
     private static int held(LivingEntity who, String kind) {
-        return TideKinds.level(who.getMainHandItem(), kind) + TideKinds.level(who.getOffhandItem(), kind);
+        return TideKinds.level(who.getMainHandItem(), kind, who) + TideKinds.level(who.getOffhandItem(), kind, who);
     }
 }

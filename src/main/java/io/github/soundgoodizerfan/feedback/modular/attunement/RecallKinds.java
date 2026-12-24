@@ -118,20 +118,20 @@ public final class RecallKinds {
         return true;
     }
 
-    /** Holds {@code who} where it stands, not again until {@link #PLANT_REARM} has passed, and keeps it from teleporting for longer. Bosses still walk. */
-    static void plant(LivingEntity who, int level) {
+    /** Holds {@code who} where it stands, not again until {@link #PLANT_REARM} has passed, and keeps it from teleporting for longer. Bosses still walk, unless it is {@code sure}. */
+    static void plant(LivingEntity who, int level, boolean sure) {
         long now = who.level().getGameTime();
         who.getPersistentData().putLong(FIXED_UNTIL, Math.max(who.getPersistentData().getLong(FIXED_UNTIL), now + (long) FIXED_TICKS * level));
-        if (who.getPersistentData().getLong(PLANTED_UNTIL) > now || who.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES))
+        if (who.getPersistentData().getLong(PLANTED_UNTIL) > now || !sure && who.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES))
             return;
         who.getPersistentData().putLong(PLANTED_UNTIL, now + PLANT_REARM);
         who.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ANCHOR_TICKS * level, ANCHOR_SLOW, false, false));
     }
 
-    /** {@code who} is back where it stands now in a moment; one return at a time, and never a boss. */
-    private static void snapBack(LivingEntity who, int level) {
+    /** {@code who} is back where it stands now in a moment; one return at a time, and never a boss unless it is {@code sure}. */
+    private static void snapBack(LivingEntity who, int level, boolean sure) {
         long now = who.level().getGameTime();
-        if (who.getPersistentData().getLong(SNAPPING_UNTIL) > now || who.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES))
+        if (who.getPersistentData().getLong(SNAPPING_UNTIL) > now || !sure && who.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES))
             return;
         int ticks = SNAP_TICKS + SNAP_PER_LEVEL * level;
         who.getPersistentData().putLong(SNAPPING_UNTIL, now + ticks);
@@ -172,7 +172,7 @@ public final class RecallKinds {
 
     /** A recalling tool on the ground goes back to {@code owner} in a moment. */
     static void comeBack(net.minecraft.world.entity.item.ItemEntity item, LivingEntity owner) {
-        if (owner.level().isClientSide || TideKinds.level(item.getItem(), "recall") == 0)
+        if (owner.level().isClientSide || TideKinds.level(item.getItem(), "recall", owner) == 0)
             return;
         later(COME_BACK_TICKS, () -> {
             if (!item.isAlive() || !owner.isAlive() || item.level() != owner.level() || item.distanceToSqr(owner) > SNAP_REACH * SNAP_REACH)
@@ -214,10 +214,10 @@ public final class RecallKinds {
     }
 
     public static void register() {
-        AttunementKinds.onStrike("anchor", (event, a) -> plant(event.getEntity(), a.level()));
-        AttunementKinds.onStruck("anchor_attacker", (attacker, a) -> plant(attacker, a.level()));
-        AttunementKinds.onStrike("snap_back", (event, a) -> snapBack(event.getEntity(), a.level()));
-        AttunementKinds.onStruck("snap_back_attacker", (attacker, a) -> snapBack(attacker, a.level()));
+        AttunementKinds.onStrike("anchor", (event, a) -> plant(event.getEntity(), a.level(), a.sure()));
+        AttunementKinds.onStruck("anchor_attacker", (attacker, a) -> plant(attacker, a.level(), a.sure()));
+        AttunementKinds.onStrike("snap_back", (event, a) -> snapBack(event.getEntity(), a.level(), a.sure()));
+        AttunementKinds.onStruck("snap_back_attacker", (attacker, a) -> snapBack(attacker, a.level(), a.sure()));
     }
 
     /** Brass return: after a shot, a magnetic receiver below its Curie point may put the spent round back (never above capacity). */
@@ -235,8 +235,8 @@ public final class RecallKinds {
     }
 
     /** The return rate attunement gives {@code weapon} when thrown. */
-    public static float returns(ItemStack weapon) {
-        return TideKinds.level(weapon, "recall") > 0 ? RETURN : 0f;
+    public static float returns(ItemStack weapon, LivingEntity thrower) {
+        return TideKinds.level(weapon, "recall", thrower) > 0 ? RETURN : 0f;
     }
 
     /** The head of a machine, when it is taken off {@code at} by a break or a blast: with {@code recall} or {@code snap_back}, it goes to {@code to} instead of falling loose. */

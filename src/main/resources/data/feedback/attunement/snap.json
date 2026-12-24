@@ -5,16 +5,20 @@
   "band": 0.1,
   "contacts": {
     "struck": {
-      "kind": "slam"
+      "kind": "slam",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "deaden_wielder"
+      "kind": "deaden_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "slam_attacker"
+      "kind": "slam_attacker",
+      "twist": "blow"
     },
     "wearer": {
-      "kind": "deaden_wielder"
+      "kind": "deaden_wielder",
+      "twist": "always"
     }
   },
   "roles": {
@@ -38,22 +42,27 @@
       "kind": "release"
     },
     "housing": {
-      "kind": "deaden"
+      "kind": "deaden",
+      "twist": "machine"
     },
     "case": {
-      "kind": "deaden"
+      "kind": "deaden",
+      "twist": "machine"
     },
     "volute": {
-      "kind": "deaden"
+      "kind": "deaden",
+      "twist": "machine"
     },
     "gearbox_case": {
-      "kind": "deaden"
+      "kind": "deaden",
+      "twist": "machine"
     },
     "mattress": {
       "kind": "deaden"
     },
     "note_body": {
-      "kind": "deaden"
+      "kind": "deaden",
+      "twist": "machine"
     },
     "robot_drive": {
       "kind": "deaden"
@@ -92,7 +101,8 @@
       "kind": "cast_snap"
     },
     "wiring": {
-      "kind": "slam_attacker"
+      "kind": "slam_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "slam_attacker"
@@ -113,33 +123,42 @@
       "kind": "slam_attacker"
     },
     "body": {
-      "kind": "slam_attacker"
+      "kind": "slam_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "slam_attacker"
+      "kind": "slam_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
-      "kind": "deaden_wielder"
+      "kind": "deaden_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "deaden_wielder"
+      "kind": "deaden_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "deaden_wielder"
+      "kind": "deaden_wielder",
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "launch"
+      "kind": "launch",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "hop_wielder"
+      "kind": "hop_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "launch_attacker"
+      "kind": "launch_attacker",
+      "twist": "blow"
     },
     "wearer": {
-      "kind": "coil"
+      "kind": "coil",
+      "twist": "always"
     }
   },
   "mirror": {
@@ -155,16 +174,20 @@
       "kind": "store"
     },
     "housing": {
-      "kind": "coil"
+      "kind": "coil",
+      "twist": "machine"
     },
     "case": {
-      "kind": "coil"
+      "kind": "coil",
+      "twist": "machine"
     },
     "volute": {
-      "kind": "coil"
+      "kind": "coil",
+      "twist": "machine"
     },
     "gearbox_case": {
-      "kind": "coil"
+      "kind": "coil",
+      "twist": "machine"
     },
     "launcher_seat": {
       "kind": "store"
@@ -176,7 +199,8 @@
       "kind": "meal_spring"
     },
     "note_body": {
-      "kind": "coil"
+      "kind": "coil",
+      "twist": "machine"
     },
     "robot_drive": {
       "kind": "coil"
@@ -218,7 +242,8 @@
       "kind": "cast_snap_mirror"
     },
     "wiring": {
-      "kind": "launch_attacker"
+      "kind": "launch_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "launch_attacker"
@@ -239,19 +264,24 @@
       "kind": "launch_attacker"
     },
     "body": {
-      "kind": "launch_attacker"
+      "kind": "launch_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "launch_attacker"
+      "kind": "launch_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
-      "kind": "coil"
+      "kind": "coil",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "coil"
+      "kind": "coil",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "coil"
+      "kind": "coil",
+      "twist": "always"
     }
   },
   "offering": "lightness",

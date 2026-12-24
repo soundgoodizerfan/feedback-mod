@@ -7,32 +7,40 @@
   "contacts": {
     "struck": {
       "kind": "grow",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "holder": {
-      "kind": "quicken_wielder"
+      "kind": "quicken_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "quicken_attacker"
+      "kind": "quicken_attacker",
+      "twist": "blow"
     },
     "wearer": {
-      "kind": "quicken_wielder"
+      "kind": "quicken_wielder",
+      "twist": "always"
     }
   },
   "roles": {
     "barrel": {
       "kind": "field_round",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "second_barrel": {
       "kind": "field_round",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "pump_impeller": {
-      "kind": "grow"
+      "kind": "grow",
+      "twist": "field"
     },
     "wheel_rim": {
-      "kind": "grow"
+      "kind": "grow",
+      "twist": "field"
     },
     "mattress": {
       "kind": "grow"
@@ -83,7 +91,8 @@
       "kind": "cast_bloom"
     },
     "wiring": {
-      "kind": "quicken_attacker"
+      "kind": "quicken_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "quicken_attacker"
@@ -104,31 +113,40 @@
       "kind": "quicken_attacker"
     },
     "body": {
-      "kind": "quicken_attacker"
+      "kind": "quicken_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "quicken_attacker"
+      "kind": "quicken_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
-      "kind": "quicken_wielder"
+      "kind": "quicken_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "quicken_wielder"
+      "kind": "quicken_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "quicken_wielder"
+      "kind": "quicken_wielder",
+      "twist": "always"
     },
     "cutter_head": {
-      "kind": "grow"
+      "kind": "grow",
+      "twist": "field"
     },
     "flywheel_disc": {
-      "kind": "grow"
+      "kind": "grow",
+      "twist": "field"
     },
     "pistons": {
-      "kind": "grow"
+      "kind": "grow",
+      "twist": "field"
     },
     "centrifuge_rotor": {
-      "kind": "grow"
+      "kind": "grow",
+      "twist": "field"
     },
     "bit": {
       "kind": "grow",
@@ -136,11 +154,13 @@
     },
     "noisemaker": {
       "kind": "grow",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "field"
     },
     "second_noisemaker": {
       "kind": "grow",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "field"
     },
     "bowl": {
       "kind": "grow",
@@ -150,34 +170,42 @@
   "mirror_contacts": {
     "struck": {
       "kind": "blight",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "holder": {
       "kind": "blight_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "attacker": {
-      "kind": "blight_attacker"
+      "kind": "blight_attacker",
+      "twist": "blow"
     },
     "wearer": {
       "kind": "blight_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "mirror": {
     "barrel": {
       "kind": "blight_round",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "second_barrel": {
       "kind": "blight_round",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow"
     },
     "pump_impeller": {
-      "kind": "blight"
+      "kind": "blight",
+      "twist": "field"
     },
     "wheel_rim": {
-      "kind": "blight"
+      "kind": "blight",
+      "twist": "field"
     },
     "mattress": {
       "kind": "blight"
@@ -228,7 +256,8 @@
       "kind": "cast_bloom_mirror"
     },
     "wiring": {
-      "kind": "blight_attacker"
+      "kind": "blight_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "blight_attacker"
@@ -249,34 +278,43 @@
       "kind": "blight_attacker"
     },
     "body": {
-      "kind": "blight_attacker"
+      "kind": "blight_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "blight_attacker"
+      "kind": "blight_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
       "kind": "blight_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "mask_shell": {
       "kind": "blight_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "pendant_stone": {
       "kind": "blight_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "cutter_head": {
-      "kind": "blight"
+      "kind": "blight",
+      "twist": "field"
     },
     "flywheel_disc": {
-      "kind": "blight"
+      "kind": "blight",
+      "twist": "field"
     },
     "pistons": {
-      "kind": "blight"
+      "kind": "blight",
+      "twist": "field"
     },
     "centrifuge_rotor": {
-      "kind": "blight"
+      "kind": "blight",
+      "twist": "field"
     },
     "bit": {
       "kind": "blight",
@@ -284,11 +322,13 @@
     },
     "noisemaker": {
       "kind": "blight",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "field"
     },
     "second_noisemaker": {
       "kind": "blight",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "field"
     },
     "bowl": {
       "kind": "blight",

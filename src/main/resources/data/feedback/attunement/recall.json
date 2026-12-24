@@ -6,22 +6,30 @@
   "contacts": {
     "struck": {
       "kind": "anchor",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow",
+      "resisted": true
     },
     "holder": {
-      "kind": "anchor_wielder"
+      "kind": "anchor_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "anchor_attacker"
+      "kind": "anchor_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "wearer": {
-      "kind": "anchor_wielder"
+      "kind": "anchor_wielder",
+      "twist": "always"
     }
   },
   "roles": {
     "receiver": {
       "kind": "anchor",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow",
+      "resisted": true
     },
     "bed_frame": {
       "kind": "bed_anchor"
@@ -36,11 +44,13 @@
     },
     "noisemaker": {
       "kind": "anchor",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "field"
     },
     "second_noisemaker": {
       "kind": "anchor",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "field"
     },
     "roll": {
       "kind": "anchor",
@@ -82,7 +92,9 @@
       "kind": "cast_recall"
     },
     "wiring": {
-      "kind": "anchor_attacker"
+      "kind": "anchor_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "coil_element": {
       "kind": "anchor_attacker"
@@ -103,34 +115,47 @@
       "kind": "anchor_attacker"
     },
     "body": {
-      "kind": "anchor_attacker"
+      "kind": "anchor_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "face_piece": {
-      "kind": "anchor_attacker"
+      "kind": "anchor_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "circlet_stone": {
-      "kind": "anchor_wielder"
+      "kind": "anchor_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "anchor_wielder"
+      "kind": "anchor_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "anchor_wielder"
+      "kind": "anchor_wielder",
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
       "kind": "snap_back",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "blow",
+      "resisted": true
     },
     "holder": {
-      "kind": "recall"
+      "kind": "recall",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "snap_back_attacker"
+      "kind": "snap_back_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "wearer": {
-      "kind": "rewind"
+      "kind": "rewind",
+      "twist": "always"
     }
   },
   "mirror": {
@@ -197,7 +222,9 @@
       "kind": "cast_recall_mirror"
     },
     "wiring": {
-      "kind": "snap_back_attacker"
+      "kind": "snap_back_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "coil_element": {
       "kind": "snap_back_attacker"
@@ -218,19 +245,26 @@
       "kind": "snap_back_attacker"
     },
     "body": {
-      "kind": "snap_back_attacker"
+      "kind": "snap_back_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "face_piece": {
-      "kind": "snap_back_attacker"
+      "kind": "snap_back_attacker",
+      "twist": "blow",
+      "resisted": true
     },
     "circlet_stone": {
-      "kind": "rewind"
+      "kind": "rewind",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "rewind"
+      "kind": "rewind",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "rewind"
+      "kind": "rewind",
+      "twist": "always"
     }
   },
   "offering": "density",

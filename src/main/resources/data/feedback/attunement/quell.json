@@ -5,18 +5,22 @@
   "band": 0.14,
   "contacts": {
     "struck": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "blow"
     },
     "holder": {
       "kind": "quell_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "attacker": {
-      "kind": "quell_attacker"
+      "kind": "quell_attacker",
+      "twist": "blow"
     },
     "wearer": {
       "kind": "quell_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "roles": {
@@ -48,7 +52,8 @@
       "kind": "cast_quell"
     },
     "wiring": {
-      "kind": "quell_attacker"
+      "kind": "quell_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "quell_attacker"
@@ -69,22 +74,27 @@
       "kind": "quell_attacker"
     },
     "body": {
-      "kind": "quell_attacker"
+      "kind": "quell_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "quell_attacker"
+      "kind": "quell_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
       "kind": "quell_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "mask_shell": {
       "kind": "quell_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "pendant_stone": {
       "kind": "quell_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "wheel": {
       "kind": "quell"
@@ -93,10 +103,12 @@
       "kind": "quell"
     },
     "noisemaker": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "second_noisemaker": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "roll": {
       "kind": "quell"
@@ -108,16 +120,20 @@
       "kind": "quell"
     },
     "cutter_head": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "flywheel_disc": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "pistons": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "wheel_rim": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "mattress": {
       "kind": "quell"
@@ -126,50 +142,64 @@
       "kind": "quell"
     },
     "centrifuge_rotor": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "housing": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "case": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "frame": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "engine_block": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "vessel_shell": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "boiler_shell": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "tank_shell": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "gearbox_case": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     },
     "crucible_shell": {
-      "kind": "quell"
+      "kind": "quell",
+      "twist": "field"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "blow"
     },
     "holder": {
       "kind": "kindle_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "attacker": {
-      "kind": "kindle_attacker"
+      "kind": "kindle_attacker",
+      "twist": "blow"
     },
     "wearer": {
       "kind": "kindle_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "mirror": {
@@ -201,7 +231,8 @@
       "kind": "cast_quell_mirror"
     },
     "wiring": {
-      "kind": "kindle_attacker"
+      "kind": "kindle_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "kindle_attacker"
@@ -222,22 +253,27 @@
       "kind": "kindle_attacker"
     },
     "body": {
-      "kind": "kindle_attacker"
+      "kind": "kindle_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "kindle_attacker"
+      "kind": "kindle_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
       "kind": "kindle_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "mask_shell": {
       "kind": "kindle_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "pendant_stone": {
       "kind": "kindle_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "wheel": {
       "kind": "kindle"
@@ -246,10 +282,12 @@
       "kind": "kindle"
     },
     "noisemaker": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "second_noisemaker": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "roll": {
       "kind": "kindle"
@@ -261,16 +299,20 @@
       "kind": "kindle"
     },
     "cutter_head": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "flywheel_disc": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "pistons": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "wheel_rim": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "mattress": {
       "kind": "kindle"
@@ -279,34 +321,44 @@
       "kind": "kindle"
     },
     "centrifuge_rotor": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "housing": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "case": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "frame": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "engine_block": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "vessel_shell": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "boiler_shell": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "tank_shell": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "gearbox_case": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     },
     "crucible_shell": {
-      "kind": "kindle"
+      "kind": "kindle",
+      "twist": "field"
     }
   },
   "offering": "density"

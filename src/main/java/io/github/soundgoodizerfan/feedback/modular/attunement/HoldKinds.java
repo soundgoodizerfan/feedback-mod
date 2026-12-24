@@ -50,8 +50,8 @@ public final class HoldKinds {
     }
 
     public static void register() {
-        AttunementKinds.onStrike("loosen", (event, a) -> loosen(event.getEntity(), a.level()));
-        AttunementKinds.onStruck("loosen_attacker", (attacker, a) -> loosen(attacker, a.level()));
+        AttunementKinds.onStrike("loosen", (event, a) -> loosen(event.getEntity(), a.level(), a.sure()));
+        AttunementKinds.onStruck("loosen_attacker", (attacker, a) -> loosen(attacker, a.level(), a.sure()));
         AttunementKinds.onStrike("grab", (event, a) -> grab(event.getEntity(), a.level()));
         AttunementKinds.onStruck("grab_attacker", (attacker, a) -> grab(attacker, a.level()));
         AttunementKinds.onStrike("loose_wielder", (event, a) -> weigh(event, -a.level()));
@@ -69,11 +69,11 @@ public final class HoldKinds {
             player.setItemInHand(hand, ItemStack.EMPTY);
     }
 
-    /** What {@code body} holds may fall from its hand, unless it is stuck there or a vambrace or lanyard keeps it. */
-    private static void loosen(LivingEntity body, int level) {
+    /** What {@code body} holds may fall from its hand, unless it is stuck there or a vambrace or lanyard keeps it; nothing keeps it from a {@code sure} blow. */
+    private static void loosen(LivingEntity body, int level, boolean sure) {
         ItemStack held = body.getMainHandItem();
-        if (held.isEmpty() || body.getRandom().nextFloat() >= level * LOOSEN_PER_LEVEL || fast(held)
-                || io.github.soundgoodizerfan.feedback.modular.trait.Vambrace.resistsDisarm(body))
+        if (held.isEmpty() || body.getRandom().nextFloat() >= level * LOOSEN_PER_LEVEL 
+                || !sure && (fast(held, body) || io.github.soundgoodizerfan.feedback.modular.trait.Vambrace.resistsDisarm(body)))
             return;
         body.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(body.level(), body.getX(), body.getEyeY() - 0.3, body.getZ(), held);
@@ -97,19 +97,19 @@ public final class HoldKinds {
     }
 
     /** The share of a shot's strain that reaches the hand: a locked grip takes some up, a loose one lets more through. */
-    public static float gripKick(ItemStack gun) {
-        return 1f - Math.max(-GRIP_MOST, Math.min(GRIP_MOST, (TideKinds.level(gun, "locked_wielder") - TideKinds.level(gun, "loose_wielder")) * GRIP_KICK_PER_LEVEL));
+    public static float gripKick(ItemStack gun, LivingEntity shooter) {
+        return 1f - Math.max(-GRIP_MOST, Math.min(GRIP_MOST, (TideKinds.level(gun, "locked_wielder", shooter) - TideKinds.level(gun, "loose_wielder", shooter)) * GRIP_KICK_PER_LEVEL));
     }
 
     /** Whether {@code stack} is stuck to the hand that holds it, so nothing takes it out. */
-    public static boolean fast(ItemStack stack) {
-        return TideKinds.level(stack, "stick_wielder") > 0;
+    public static boolean fast(ItemStack stack, LivingEntity holder) {
+        return TideKinds.level(stack, "stick_wielder", holder) > 0;
     }
 
     /** A stuck tool does not leave the hand by a toss; vanilla hands the stack back to the inventory. */
     @SubscribeEvent
     public static void onToss(ItemTossEvent event) {
-        if (fast(event.getEntity().getItem()))
+        if (fast(event.getEntity().getItem(), event.getPlayer()))
             event.setCanceled(true);
     }
 
@@ -120,11 +120,11 @@ public final class HoldKinds {
             return;
         ItemStack held = player.getMainHandItem();
         TideKinds.sync(player, Attributes.ATTACK_SPEED, SWING, Math.max(-GRIP_MOST, Math.min(GRIP_MOST,
-                (TideKinds.level(held, "loose_wielder") - TideKinds.level(held, "locked_wielder")) * GRIP_SPEED_PER_LEVEL)),
+                (TideKinds.level(held, "loose_wielder", player) - TideKinds.level(held, "locked_wielder", player)) * GRIP_SPEED_PER_LEVEL)),
                 net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         ItemStack legs = player.getItemBySlot(EquipmentSlot.LEGS);
         // Stiff, the flip of limber: a legging lining that crouches slower. Never below a share of the base speed.
         TideKinds.sync(player, Attributes.SNEAKING_SPEED, LIMBER,
-                Math.max(-STIFF_LEAST, (TideKinds.level(legs, "limber") - TideKinds.level(legs, "stiff")) * LIMBER_PER_LEVEL));
+                Math.max(-STIFF_LEAST, (TideKinds.level(legs, "limber", player) - TideKinds.level(legs, "stiff", player)) * LIMBER_PER_LEVEL));
     }
 }

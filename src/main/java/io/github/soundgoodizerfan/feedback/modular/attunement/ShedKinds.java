@@ -51,8 +51,8 @@ public final class ShedKinds {
 
     private static int shed(Player player) {
         ItemStack held = player.getMainHandItem();
-        return Math.min(SHED_MOST, TideKinds.level(held, "dry_blow") + TideKinds.level(held, "balk")
-                + TideKinds.level(player.getItemBySlot(EquipmentSlot.FEET), "dry_attacker"));
+        return Math.min(SHED_MOST, TideKinds.level(held, "dry_blow", player) + TideKinds.level(held, "balk", player)
+                + TideKinds.level(player.getItemBySlot(EquipmentSlot.FEET), "dry_attacker", player));
     }
 
     @SubscribeEvent

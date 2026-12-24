@@ -61,7 +61,7 @@ import net.minecraft.world.item.ItemStack;
 final class PartCommand {
 
     private static final String ATTUNE = "attune.", TWIST = "twist.";
-    private static final List<String> TWISTS = List.of(Twist.MOMENTUM.id(), Twist.STANCE.id());
+    private static final List<String> TWISTS = Twist.ALL.stream().map(Twist::id).toList();
     private static final int MAX_COUNT = 64;
 
     private PartCommand() {
@@ -180,7 +180,8 @@ final class PartCommand {
                     var effect = effect(key.substring(TWIST.length()));
                     if (!TWISTS.contains(value))
                         throw FCommands.error("part.unknown_key", value, String.join(", ", TWISTS));
-                    attuned.putAll(Twist.valueOf(value.toUpperCase(java.util.Locale.ROOT)).on(Map.of(), effect.key()));
+                    var twists = Twist.valueOf(value.toUpperCase(java.util.Locale.ROOT)).toggle(Twist.of(attuned, effect.key()));
+                    attuned = Twist.write(twists, attuned, effect.key());
                 } else if (axes.containsKey(key) && (isNumber(value) || !choices.contains(key)))
                     measured.put(key, number(key, value, axes.get(key).min(), axes.get(key).max()));
                 else if (choices.contains(key))

@@ -137,7 +137,7 @@ public final class PiezoKinds {
         if (event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START || event.getLevel().isClientSide())
             return;
         ItemStack stack = event.getItemStack();
-        int level = TideKinds.level(stack, "pulse");
+        int level = TideKinds.level(stack, "pulse", event.getEntity());
         if (level > 0 && event.getLevel().getBlockEntity(event.getPos()) instanceof LeydenJarBlockEntity jar)
             jar.inject(PULSE_SHARE_PER_LEVEL * level * jar.capacity(), JAR_CAP_SHARE);
     }
@@ -149,7 +149,7 @@ public final class PiezoKinds {
         if (player.level().isClientSide || player.tickCount % 10 != 0)
             return;
         var times = net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
-        int swing = TideKinds.level(player.getMainHandItem(), "drive_wielder"), run = player.isSprinting() ? TideKinds.worn(player, "run_wielder") : 0;
+        int swing = TideKinds.level(player.getMainHandItem(), "drive_wielder", player), run = player.isSprinting() ? TideKinds.worn(player, "run_wielder") : 0;
         TideKinds.sync(player, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED, SWING,
                 swing > 0 && ChargeKinds.carried(player) > 0f ? Math.min(SWING_MOST, SWING_PER_LEVEL * swing) : 0, times);
         TideKinds.sync(player, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, RUN,
@@ -174,7 +174,7 @@ public final class PiezoKinds {
         // A plate answers whoever touches it: a blow by hand, not an arrow or a bullet. A baffled head carries no current back up to its holder.
         LivingEntity striker = event.getSource().getEntity() instanceof LivingEntity by && by != wearer && event.getSource().getDirectEntity() == by
                 && !io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() ? by : null;
-        boolean live = striker != null && TideKinds.level(striker.getMainHandItem(), "baffle") == 0;
+        boolean live = striker != null && TideKinds.level(striker.getMainHandItem(), "baffle", striker) == 0;
         for (ItemStack worn : GearKinds.worn(wearer)) {
             if (worn.isEmpty())
                 continue;

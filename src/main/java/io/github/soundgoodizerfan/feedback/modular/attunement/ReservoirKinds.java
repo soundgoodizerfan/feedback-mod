@@ -261,7 +261,7 @@ public final class ReservoirKinds {
     public static XpStore store(ItemStack stack) {
         int levels = 0, bank = 0;
         float top = 0;
-        for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
+        for (MaterialPerks.Attunement a : MaterialPerks.all(stack))
             if (a.kind().equals("spill"))
                 levels -= a.level(); // Spill, the flip: a spilling part holds none and takes the place of a reserving one.
             else if (a.kind().equals("reserve") || a.kind().equals("bank") || a.kind().equals("bank_attacker") || a.kind().equals("xp_bank")) {

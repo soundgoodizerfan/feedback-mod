@@ -111,7 +111,7 @@ public final class ImpulseKinds {
 
     /** An impulse grip throws the shooter opposite the shot's line, up and down as well as sideways, whether or not it hits. */
     public static void fired(Player shooter, ItemStack gun) {
-        int level = recoilLevel(gun);
+        int level = recoilLevel(gun, shooter);
         if (level == 0)
             return;
         shooter.setDeltaMovement(shooter.getDeltaMovement().add(shooter.getLookAngle().scale(-level * RECOIL_PER_LEVEL)));
@@ -119,8 +119,8 @@ public final class ImpulseKinds {
     }
 
     /** The impulse grip levels of a gun: with any, recoil cannot knock it from the hand and throws the shooter instead. */
-    public static int recoilLevel(ItemStack gun) {
-        return TideKinds.level(gun, "recoil");
+    public static int recoilLevel(ItemStack gun, LivingEntity shooter) {
+        return TideKinds.level(gun, "recoil", shooter);
     }
 
     /** A stock's net kick: kickback throws shooter and target apart (positive), drag draws them together (negative). */
@@ -145,7 +145,7 @@ public final class ImpulseKinds {
         LivingEntity wearer = event.getEntity();
         float share = 0f;
         for (ItemStack worn : GearKinds.worn(wearer))
-            for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn))
+            for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn, wearer))
                 if (a.kind().equals("reflect"))
                     share += a.level() * REFLECT_PER_LEVEL;
         if (share > 0f)

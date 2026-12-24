@@ -104,7 +104,7 @@ public final class Throwing {
         float returns = Math.max(params.get("return", 0f), lanyard == null ? 0f : lanyard.params().get("return", 0.1f));
         if (level instanceof ServerLevel server)
             returns = Math.max(returns, EnchantmentHelper.getTridentReturnToOwnerAcceleration(server, weapon, player));
-        returns = Math.max(returns, RecallKinds.returns(weapon));
+        returns = Math.max(returns, RecallKinds.returns(weapon, player));
         returns *= Mth.clamp(1f / (float) Math.sqrt(mass), ModularTuning.RETURN_MASS_MIN, ModularTuning.RETURN_MASS_MAX);
 
         ThrownWeapon.Flight flight = new ThrownWeapon.Flight(figures.get(Fig.DAMAGE) * effort,

@@ -46,13 +46,15 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
      * @param kind what happens (handlers in {@link MaterialPerks}); one the code does not know does nothing.
      * @param flaw flaws it adds to the part per level when the tool is baked: positive makes it brittle, negative
      *             tougher. This is how keen costs toughness and ward's plate resists fracture.
-     * @param twist whether a {@link Twist} means anything here: someone holds or wears the part, so there is a runner or a stander.
+     * @param reach how the word acts here ({@link Twist.Reach}), which decides the twists that mean anything on it.
+     * @param resisted whether something can resist the word here, so there is something for Hedge to get past.
      */
-    public record Behaviour(String kind, int flaw, boolean twist) {
+    public record Behaviour(String kind, int flaw, Twist.Reach reach, boolean resisted) {
         static final Codec<Behaviour> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.optionalFieldOf("kind", "").forGetter(Behaviour::kind),
                 Codec.INT.optionalFieldOf("flaw", 0).forGetter(Behaviour::flaw),
-                Codec.BOOL.optionalFieldOf("twist", false).forGetter(Behaviour::twist)
+                Twist.Reach.CODEC.optionalFieldOf("twist", Twist.Reach.NONE).forGetter(Behaviour::reach),
+                Codec.BOOL.optionalFieldOf("resisted", false).forGetter(Behaviour::resisted)
         ).apply(i, Behaviour::new));
     }
 
@@ -124,6 +126,13 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
         public Behaviour on(String role, String cls, boolean negative) {
             Behaviour b = on(role, negative);
             return b != null || cls == null || cls.isEmpty() ? b : on(CLASS_KEY + cls, negative);
+        }
+
+        /** Whether {@code twist} means anything on this side of the effect on a role of this name and class. A lost Wager needs an opposite word to turn on its holder. */
+        public boolean takes(Twist twist, String role, String cls, boolean negative) {
+            Behaviour b = on(role, cls, negative);
+            return b != null && (twist == Twist.HEDGE ? b.resisted() : b.reach().takes(twist))
+                    && (twist != Twist.WAGER || on(role, cls, !negative) != null);
         }
 
         /** Whether the effect does anything (either side) on a role of this name and class. */

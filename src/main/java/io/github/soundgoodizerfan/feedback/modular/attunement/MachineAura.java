@@ -41,7 +41,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * The one throttled tick for placed machines with attuned parts: every {@link #PERIOD} ticks, the machines in the chunks near a player are read through
  * the design they keep ({@link MachineKinds#levels}, cached per block entity) and the kinds that act on the world around a machine run. A machine
- * far from every player is not read; nothing here costs the machine anything for running (wear is only from misuse).
+ * far from every player is not read; nothing here costs the machine anything for running (wear is only from misuse), save a word the player twisted with Fury.
+ * Each read also settles the machine's twisted words ({@link Twist.Works}): how long it has turned, what runs beside it, the coin.
  * <ul>
  * <li>{@code lure}/{@code scare} (bait, mount): animals nearby walk toward or away from the machine.</li>
  * <li>{@code grow}/{@code reap} (bloom, working face): crops beside the machine take a bone-meal step or are harvested, every {@link #WORK_EVERY} periods.</li>
@@ -71,7 +72,31 @@ public final class MachineAura {
     /** Crop radius cap. */
     private static final int CROP_MAX = 2;
 
-    private static final Map<BlockEntity, Map<String, Integer>> LEVELS = new WeakHashMap<>();
+    private static final Map<BlockEntity, State> LEVELS = new WeakHashMap<>();
+    /** Ticks after a read an echoing word acts on the creatures again; condition a level of Fury wears off a machine a read, and Temper gives back. Placeholder. */
+    private static final int ECHO_TICKS = 20;
+    private static final float TWIST_WEAR = 0.001f;
+    private static final double FELLOW_REACH = PackKinds.MACHINE_RADIUS;
+
+    /** What a placed machine's words are doing: its plain levels, its twisted words, and both together as the last read settled them. */
+    private static final class State {
+        private final Map<String, Integer> plain;
+        private final List<MaterialPerks.Attunement> twisted;
+        private Map<String, Integer> now;
+        /** Game time its works began to turn, -1 while they stand. */
+        private long since = -1;
+
+        private State(Map<String, Integer> plain, List<MaterialPerks.Attunement> twisted) {
+            this.plain = plain;
+            this.twisted = twisted;
+            this.now = plain;
+        }
+    }
+
+    /** What a set of twisted words comes to at one read: all of them, those that act on a stopped machine, and those that act again. */
+    private record Read(Map<String, Integer> all, Map<String, Integer> still, Map<String, Integer> echo) {
+        private static final Read NONE = new Read(Map.of(), Map.of(), Map.of());
+    }
     /**
      * Where hushing machines stood at the last read: per level, the positions of the hushing machines filed under every chunk their reach touches,
      * rebuilt each read. A game event looks up its own chunk (nothing in most) and only then measures.
@@ -81,13 +106,17 @@ public final class MachineAura {
     private MachineAura() {
     }
 
-    /** The kinds a placed machine's parts carry, summed (cached; empty for a block entity that is not ours). */
+    /** The kinds a placed machine's parts carry as they act now, summed (cached; empty for a block entity that is not ours). A twisted word is in it only while its twist is met. */
     public static Map<String, Integer> levelsOf(BlockEntity be) {
+        return state(be).now;
+    }
+
+    private static State state(BlockEntity be) {
         return LEVELS.computeIfAbsent(be, b -> {
             if (!BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(b.getType()).getNamespace().equals(Feedback.MOD_ID))
-                return Map.of();
+                return new State(Map.of(), List.of());
             var design = design(b);
-            return design == null ? Map.of() : MachineKinds.levels(design);
+            return design == null ? new State(Map.of(), List.of()) : new State(MachineKinds.levels(design), MaterialPerks.twisted(design));
         });
     }
 
@@ -135,10 +164,15 @@ public final class MachineAura {
                         for (var holder : body.getPlot().getLoadedChunks())
                             holder.getChunk().getBlockEntities().forEach(seen::putIfAbsent);
                 }
+            // What counts beside a machine with Pack or Lone: gathered once, not once per machine. A shaft or pulley asks no work, so it is no machine here.
+            List<BlockEntity> working = new ArrayList<>();
+            for (BlockEntity be : seen.values())
+                if (be instanceof Wearing w && !(be instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode n && n.getLoadSu().value() <= 0f) && w.isRunning())
+                    working.add(be);
             for (BlockEntity be : seen.values()) {
-                Map<String, Integer> levels = levelsOf(be);
-                if (!levels.isEmpty() || be instanceof Headed)
-                    act(level, be, levels, period, hush, seen.values());
+                State state = state(be);
+                if (!state.plain.isEmpty() || !state.twisted.isEmpty() || be instanceof Headed)
+                    act(level, be, state, period, hush, seen.values(), working);
             }
             if (hush.isEmpty())
                 HUSH.remove(level);
@@ -155,11 +189,131 @@ public final class MachineAura {
         return !(be instanceof Wearing w) || w.isRunning();
     }
 
-    private static void act(ServerLevel level, BlockEntity be, Map<String, Integer> levels, long period, Map<Long, List<BlockPos>> hush,
-            java.util.Collection<BlockEntity> all) {
+    /** Whether the machine's works turn now; null for one that has none. */
+    private static Boolean turning(BlockEntity be) {
+        return be instanceof Wearing w ? (Boolean) w.isRunning()
+                : be instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode n ? (Boolean) (n.getRpm().value() != 0f) : null;
+    }
+
+    /** The machine as its twists see it, {@code condition} being what Fury would wear. */
+    private static Twist.Works works(ServerLevel level, BlockEntity be, State state, float condition, long period, List<BlockEntity> working) {
+        Boolean turning = turning(be);
+        long now = level.getGameTime();
+        if (turning == null || !turning)
+            state.since = -1;
+        else if (state.since < 0)
+            state.since = now;
+        int fellows = 0;
+        for (BlockEntity other : working)
+            if (other != be && other.getBlockPos().distSqr(be.getBlockPos()) <= FELLOW_REACH * FELLOW_REACH)
+                fellows++;
+        return new Twist.Works(turning, state.since < 0 ? 0 : now - state.since, fellows, condition, period, level.random);
+    }
+
+    /** Settles {@code words} for this read; {@code wear} takes the condition Fury wears (negative: what Temper gives back) of those that act. */
+    private static Read read(List<MaterialPerks.Attunement> words, Twist.Works works, boolean running, java.util.function.Consumer<Float> wear) {
+        Map<String, Integer> now = new HashMap<>(), still = new HashMap<>(), echo = new HashMap<>();
+        float worn = 0f;
+        for (MaterialPerks.Attunement word : words) {
+            MaterialPerks.Attunement a = Twist.resolve(word, works);
+            if (a == null)
+                continue;
+            boolean stands = a.twists().contains(Twist.STANCE);
+            now.merge(a.kind(), a.level(), Integer::sum);
+            if (stands)
+                still.merge(a.kind(), a.level(), Integer::sum);
+            if (a.twists().contains(Twist.ECHO))
+                echo.merge(a.kind(), a.level(), Integer::sum);
+            if (running || stands)
+                worn += (a.twists().contains(Twist.FURY) ? a.level() : 0) - (a.twists().contains(Twist.TEMPER) ? a.level() : 0);
+        }
+        if (worn != 0f)
+            wear.accept(worn * TWIST_WEAR);
+        return new Read(now, still, echo);
+    }
+
+    private static Map<String, Integer> sum(Map<String, Integer> a, Map<String, Integer> b) {
+        if (b.isEmpty())
+            return a;
+        Map<String, Integer> out = new HashMap<>(a);
+        b.forEach((kind, n) -> out.merge(kind, n, Integer::sum));
+        return out;
+    }
+
+    /** The machine's own condition, or -1 when it has none to wear. */
+    private static float condition(BlockEntity be) {
+        return be instanceof Weldable w ? w.getCondition() : be instanceof io.github.soundgoodizerfan.feedback.machine.Figured f ? f.figureStore().get("Condition", 1f)
+                : be instanceof io.github.soundgoodizerfan.feedback.machine.Mendable m ? m.mendableCondition()
+                : be instanceof io.github.soundgoodizerfan.feedback.machine.shaft.ShaftBlockEntity s ? s.getCondition() : be instanceof EngineBlockEntity e ? e.condition() : -1f;
+    }
+
+    /** Moves the machine's condition by {@code by}, between the floor Fury stops at and as built; nothing on one that has none. */
+    private static void turn(BlockEntity be, float by) {
+        float at = condition(be), most = be instanceof Weldable w ? w.maxCondition() : 1f;
+        if (at < 0f || by > 0f && at >= most || by < 0f && at <= Twist.MACHINE_FLOOR)
+            return;
+        float to = Mth.clamp(at + by, Math.min(at, Twist.MACHINE_FLOOR), Math.max(at, most));
+        if (be instanceof Weldable w)
+            w.weld(to, w.maxCondition());
+        else if (be instanceof io.github.soundgoodizerfan.feedback.machine.Figured f)
+            f.figureStore().put("Condition", to);
+        else if (be instanceof io.github.soundgoodizerfan.feedback.machine.Mendable m)
+            m.mend(to - at);
+        else if (be instanceof io.github.soundgoodizerfan.feedback.machine.shaft.ShaftBlockEntity s)
+            s.mend(to - at);
+        else if (be instanceof EngineBlockEntity e)
+            e.mend(to - at);
+        be.setChanged();
+    }
+
+    /** The figures the machine runs on, scaled by what its twisted words are worth now. */
+    private static void figures(BlockEntity be, Map<String, Integer> twisted) {
+        var store = be instanceof io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder h ? h.figures()
+                : be instanceof io.github.soundgoodizerfan.feedback.machine.Figured f ? f.figureStore() : null;
+        if (store != null && store.live(MachineKinds.factors(twisted)) && be instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode n)
+            n.loadChanged();
+    }
+
+    /** An echoing word acts on the creatures once more, if the machine still stands. */
+    private static void echo(ServerLevel level, BlockEntity be, BlockPos at, Map<String, Integer> words) {
+        if (!words.isEmpty())
+            RecallKinds.later(ECHO_TICKS, () -> {
+                if (!be.isRemoved()) {
+                    creatures(level, at, words);
+                    HungerKinds.aura(level, at, words);
+                }
+            });
+    }
+
+    private static void act(ServerLevel level, BlockEntity be, State state, long period, Map<Long, List<BlockPos>> hush,
+            java.util.Collection<BlockEntity> all, List<BlockEntity> working) {
         BlockPos pos = be.getBlockPos();
         // Where the machine stands in the world: the same block unless it rides a vehicle, whose blocks sit in a plot far from where it is.
         BlockPos at = BlockPos.containing(dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.projectOutOfSubLevel(level, Vec3.atCenterOf(pos)));
+        boolean running = running(be);
+        Read read = Read.NONE;
+        if (!state.twisted.isEmpty()) {
+            read = read(state.twisted, works(level, be, state, condition(be), period, working), running, by -> turn(be, -by));
+            state.now = sum(state.plain, read.all());
+            figures(be, read.all());
+        }
+        ItemStack seated = be instanceof Headed h ? h.getHead().get() : ItemStack.EMPTY;
+        List<MaterialPerks.Attunement> edge = MaterialPerks.twisted(seated);
+        Read headRead = Read.NONE;
+        if (!edge.isEmpty()) {
+            float sound = seated.getOrDefault(FDataComponents.TOOL_CONDITION.get(), 1f);
+            headRead = read(edge, works(level, be, state, sound, period, working), running, by -> {
+                float to = Mth.clamp(sound - by, Math.min(sound, Twist.MACHINE_FLOOR), Math.max(sound, seated.getOrDefault(FDataComponents.MAX_CONDITION.get(), 1f)));
+                if (to != sound) {
+                    seated.set(FDataComponents.TOOL_CONDITION.get(), to);
+                    be.setChanged();
+                    if (io.github.soundgoodizerfan.feedback.core.FTuning.conditionBand(to) != io.github.soundgoodizerfan.feedback.core.FTuning.conditionBand(sound))
+                        level.sendBlockUpdated(pos, be.getBlockState(), be.getBlockState(), 2);
+                }
+            });
+            ((Headed) be).getHead().twisted(headRead.all());
+        }
+        Map<String, Integer> levels = state.now;
         int mend = levels.getOrDefault("mend", 0);
         if (mend > 0)
             mend(level, be, mend);
@@ -173,8 +327,10 @@ public final class MachineAura {
             c.wallCold(cold, c.holdsAnything() && MachineKinds.draw(level, pos, "wall_cold", HEAT_XP_PER_LEVEL * cold), level.getGameTime());
         ReservoirKinds.absorb(level, be);
         GrudgeKinds.aura(level, be, levels.getOrDefault("grudge", 0));
-        if (!running(be))
-            return;
+        // A stopped machine does nothing to what is around it but what a word with Stance does.
+        if (!running)
+            levels = read.still();
+        echo(level, be, at, running ? read.echo() : Map.of());
         int lure = levels.getOrDefault("lure", 0), scare = levels.getOrDefault("scare", 0);
         if (lure + scare > 0 && MachineKinds.draw(level, pos, lure >= scare ? "lure" : "scare", FIELD_XP))
             draw(level, at, lure, scare);
@@ -195,7 +351,8 @@ public final class MachineAura {
         creatures(level, at, levels);
         if (be instanceof Headed headed && !headed.getHead().isEmpty()) {
             // A seated head's own kinds are read every time: it can be swapped without the machine being rebuilt.
-            Map<String, Integer> head = MachineKinds.levels(headed.getHead().get());
+            Map<String, Integer> head = running ? headed.getHead().levels() : headRead.still();
+            echo(level, be, at, running ? headRead.echo() : Map.of());
             creatures(level, at, head);
             HungerKinds.aura(level, at, head);
             if (head.containsKey("pack") || head.containsKey("lone")) {
@@ -247,7 +404,7 @@ public final class MachineAura {
             if (kindle > 0)
                 QuellKinds.kindle(e, kindle, AURA_HOLD);
             if (anchor > 0)
-                RecallKinds.plant(e, anchor);
+                RecallKinds.plant(e, anchor, false);
             // A placed bed's frame and mattress: sticky sheets hold a hostile creature at its side, slick ones throw it off, a keen frame cuts it, a pulling one reels it in.
             if (stick > 0)
                 e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, BED_HOLD_TICKS, 1));

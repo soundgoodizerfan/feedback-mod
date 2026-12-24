@@ -25,7 +25,7 @@ public final class StandKinds {
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
         ItemStack held = event.getEntity().getMainHandItem();
-        int bore = TideKinds.level(held, "extra_damage") - TideKinds.level(held, "pad");
+        int bore = TideKinds.level(held, "extra_damage", event.getEntity()) - TideKinds.level(held, "pad", event.getEntity());
         if (bore == 0)
             return;
         float hardness = event.getState().getDestroySpeed(event.getEntity().level(), event.getPosition().orElse(net.minecraft.core.BlockPos.ZERO));

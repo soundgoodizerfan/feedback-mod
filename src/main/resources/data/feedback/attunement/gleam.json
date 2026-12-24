@@ -6,19 +6,19 @@
   "contacts": {
     "struck": {
       "kind": "glow",
-      "twist": true
+      "twist": "always"
     },
     "holder": {
       "kind": "glow",
-      "twist": true
+      "twist": "always"
     },
     "attacker": {
       "kind": "glow_attacker",
-      "twist": true
+      "twist": "blow"
     },
     "wearer": {
       "kind": "worn_glow",
-      "twist": true
+      "twist": "always"
     }
   },
   "roles": {
@@ -38,7 +38,8 @@
       "kind": "bed_glow"
     },
     "wiring": {
-      "kind": "glow_attacker"
+      "kind": "glow_attacker",
+      "twist": "blow"
     },
     "sight": {
       "kind": "glow"
@@ -65,7 +66,8 @@
       "kind": "glow"
     },
     "body": {
-      "kind": "glow_attacker"
+      "kind": "glow_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "glow_attacker"
@@ -89,7 +91,8 @@
       "kind": "glow_attacker"
     },
     "face_piece": {
-      "kind": "glow_attacker"
+      "kind": "glow_attacker",
+      "twist": "blow"
     },
     "robot_head": {
       "kind": "glow"
@@ -122,13 +125,16 @@
       "kind": "glow"
     },
     "circlet_stone": {
-      "kind": "worn_glow"
+      "kind": "worn_glow",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "worn_glow"
+      "kind": "worn_glow",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "worn_glow"
+      "kind": "worn_glow",
+      "twist": "always"
     },
     "ring_stone": {
       "kind": "cast_gleam"
@@ -161,19 +167,19 @@
   "mirror_contacts": {
     "struck": {
       "kind": "dim",
-      "twist": true
+      "twist": "always"
     },
     "holder": {
       "kind": "dim",
-      "twist": true
+      "twist": "always"
     },
     "attacker": {
       "kind": "dim_attacker",
-      "twist": true
+      "twist": "blow"
     },
     "wearer": {
       "kind": "worn_dim",
-      "twist": true
+      "twist": "always"
     }
   },
   "mirror": {
@@ -190,7 +196,8 @@
       "kind": "dim"
     },
     "wiring": {
-      "kind": "dim_attacker"
+      "kind": "dim_attacker",
+      "twist": "blow"
     },
     "sight": {
       "kind": "dim"
@@ -220,7 +227,8 @@
       "kind": "dim"
     },
     "body": {
-      "kind": "dim_attacker"
+      "kind": "dim_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "dim_attacker"
@@ -244,7 +252,8 @@
       "kind": "dim_attacker"
     },
     "face_piece": {
-      "kind": "dim_attacker"
+      "kind": "dim_attacker",
+      "twist": "blow"
     },
     "robot_head": {
       "kind": "dim"
@@ -277,13 +286,16 @@
       "kind": "dim"
     },
     "circlet_stone": {
-      "kind": "worn_dim"
+      "kind": "worn_dim",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "worn_dim"
+      "kind": "worn_dim",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "worn_dim"
+      "kind": "worn_dim",
+      "twist": "always"
     },
     "ring_stone": {
       "kind": "cast_gleam_mirror"

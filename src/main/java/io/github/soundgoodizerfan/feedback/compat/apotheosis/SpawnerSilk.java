@@ -37,7 +37,8 @@ public final class SpawnerSilk {
         if (weapon == null || weapon.isEmpty())
             return;
         int level = 0;
-        for (MaterialPerks.Attunement a : MaterialPerks.attunements(weapon))
+        for (MaterialPerks.Attunement a : event.getSource().getEntity() instanceof net.minecraft.world.entity.LivingEntity killer
+                ? MaterialPerks.attunements(weapon, killer) : MaterialPerks.attunements(weapon))
             if (a.kind().equals("mark"))
                 level += a.level();
         var egg = net.minecraft.world.item.SpawnEggItem.byId(event.getEntity().getType());

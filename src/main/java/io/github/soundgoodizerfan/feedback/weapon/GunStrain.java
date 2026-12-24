@@ -39,7 +39,7 @@ public final class GunStrain {
     /** One more shot from {@code shooter}'s {@code hand}; throws the gun or hurts them when it is too much. */
     public static void shot(ServerPlayer shooter, ItemStack gun, InteractionHand hand, float kickDeg, boolean aimed) {
         ImpulseKinds.fired(shooter, gun);
-        float kick = kickDeg * (aimed ? GunTuning.GUN_ADS_KICK : 1f) * EdgeKinds.gripKick(gun) * HoldKinds.gripKick(gun);
+        float kick = kickDeg * (aimed ? GunTuning.GUN_ADS_KICK : 1f) * EdgeKinds.gripKick(gun, shooter) * HoldKinds.gripKick(gun, shooter);
         long now = shooter.level().getGameTime();
         float[] s = STRAIN.computeIfAbsent(shooter.getUUID(), k -> new float[] {0f, now});
         s[0] = add(s[0], now - (long) s[1], kick);
@@ -50,7 +50,7 @@ public final class GunStrain {
         float over = (s[0] - limit) / limit;
         s[0] = 0f;
         io.github.soundgoodizerfan.feedback.core.Awards.give(shooter, "combat/newton_was_right");
-        if (ImpulseKinds.recoilLevel(gun) > 0 || HoldKinds.fast(gun)) {
+        if (ImpulseKinds.recoilLevel(gun, shooter) > 0 || HoldKinds.fast(gun, shooter)) {
             // The grip holds; the shooter goes instead, back along the line of the shot.
             Vec3 back = shooter.getLookAngle().scale(-Math.min(over, 2f) * GunTuning.GUN_STRAIN_THROW_SPEED);
             shooter.setDeltaMovement(shooter.getDeltaMovement().add(back));

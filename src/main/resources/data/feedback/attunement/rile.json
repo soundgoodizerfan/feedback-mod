@@ -6,19 +6,19 @@
   "contacts": {
     "struck": {
       "kind": "rile",
-      "twist": true
+      "twist": "blow"
     },
     "holder": {
       "kind": "rile_wielder",
-      "twist": true
+      "twist": "always"
     },
     "attacker": {
       "kind": "rile_attacker",
-      "twist": true
+      "twist": "blow"
     },
     "wearer": {
       "kind": "worn_rile",
-      "twist": true
+      "twist": "always"
     }
   },
   "roles": {
@@ -29,7 +29,8 @@
       "kind": "rile"
     },
     "pendant_stone": {
-      "kind": "worn_rile"
+      "kind": "worn_rile",
+      "twist": "always"
     },
     "ring_stone": {
       "kind": "cast_rile"
@@ -62,19 +63,19 @@
   "mirror_contacts": {
     "struck": {
       "kind": "lull",
-      "twist": true
+      "twist": "blow"
     },
     "holder": {
       "kind": "lull_wielder",
-      "twist": true
+      "twist": "always"
     },
     "attacker": {
       "kind": "lull_attacker",
-      "twist": true
+      "twist": "blow"
     },
     "wearer": {
       "kind": "worn_lull",
-      "twist": true
+      "twist": "always"
     }
   },
   "mirror": {
@@ -85,7 +86,8 @@
       "kind": "lull"
     },
     "pendant_stone": {
-      "kind": "worn_lull"
+      "kind": "worn_lull",
+      "twist": "always"
     },
     "ring_stone": {
       "kind": "cast_rile_mirror"

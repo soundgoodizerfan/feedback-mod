@@ -77,12 +77,12 @@ public final class ChargeKinds {
     /** How full a Charge tool is, 0..1 (the safe amount is half); negative when it has no build. For the HUD bar. */
     public static float fill(ItemStack stack, LivingEntity wearer) {
         float level = capacity(stack, wearer);
-        return TideKinds.level(stack, "build") == 0 ? -1f : Math.min(1f, stored(stack) / (2 * SAFE_PER_LEVEL * level));
+        return TideKinds.written(stack, "build") == 0 ? -1f : Math.min(1f, stored(stack) / (2 * SAFE_PER_LEVEL * level));
     }
 
     /** Levels the bar holds: the tool's build, and what the wearer's linings add (capacitor) or take (shunt). */
     static float capacity(ItemStack weapon, LivingEntity wearer) {
-        float n = TideKinds.level(weapon, "build");
+        float n = TideKinds.written(weapon, "build");
         return n == 0 ? 0 : Math.max(MIN_BAR, n + lining(wearer));
     }
 
@@ -92,7 +92,7 @@ public final class ChargeKinds {
 
     /** Whether a strap in the hand or a shunt in the clothes takes charge to ground, so it never arcs the holder. */
     private static boolean earthed(LivingEntity wearer, ItemStack weapon) {
-        return TideKinds.level(weapon, "earth_wielder") > 0 || TideKinds.worn(wearer, "shunt") > 0;
+        return TideKinds.level(weapon, "earth_wielder", wearer) > 0 || TideKinds.worn(wearer, "shunt") > 0;
     }
 
     /**
@@ -100,13 +100,13 @@ public final class ChargeKinds {
      * it hits; past what they can hold it arcs out through them and is gone. An earthed grip empties them.
      */
     private static void gather(LivingIncomingDamageEvent event, Player wielder, ItemStack weapon) {
-        if (TideKinds.level(weapon, "earth_wielder") > 0) {
+        if (TideKinds.level(weapon, "earth_wielder", wielder) > 0) {
             BODY.remove(wielder.getUUID());
             return;
         }
         Body body = BODY.getOrDefault(wielder.getUUID(), NO_CHARGE);
         event.setAmount(event.getAmount() + body.charge() * DAMAGE_PER_CHARGE);
-        int level = TideKinds.level(weapon, "gather_wielder");
+        int level = TideKinds.level(weapon, "gather_wielder", wielder);
         long now = wielder.level().getGameTime();
         if (level == 0 || body.tick() == now)
             return;
@@ -200,8 +200,8 @@ public final class ChargeKinds {
             ItemStack weapon = StrikeSource.weapon(wielder, event.getSource());
             float capacity = capacity(weapon, wielder);
             float held = stored(weapon), limit = 2 * SAFE_PER_LEVEL * capacity;
-            if (held > SAFE_PER_LEVEL * capacity && TideKinds.level(weapon, "bleed") == 0
-                    && !ConductKinds.insulated(weapon) && !earthed(wielder, weapon))
+            if (held > SAFE_PER_LEVEL * capacity && TideKinds.level(weapon, "bleed", wielder) == 0
+                    && !ConductKinds.insulated(weapon, wielder) && !earthed(wielder, weapon))
                 Shock.apply(wielder, ARC_BAND, ARC_PACKETS * io.github.soundgoodizerfan.feedback.core.electric.ElectricRules.packetEu(ARC_BAND));
             weapon.set(FDataComponents.CHARGE_STORED.get(), Math.min(limit, held + BUILD_PER_BLOW * a.level()));
         });
@@ -224,9 +224,9 @@ public final class ChargeKinds {
     public static void onUse(PlayerInteractEvent.RightClickItem event) {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
-        if (player.level().isClientSide || !player.isShiftKeyDown() || TideKinds.level(stack, "build") == 0 || stored(stack) <= 0)
+        if (player.level().isClientSide || !player.isShiftKeyDown() || TideKinds.written(stack, "build") == 0 || stored(stack) <= 0)
             return;
-        if (TideKinds.level(stack, "baffle") > 0) {
+        if (TideKinds.level(stack, "baffle", player) > 0) {
             player.displayClientMessage(Component.translatable("feedback.charge.baffled"), true);
             return;
         }
@@ -244,9 +244,9 @@ public final class ChargeKinds {
             return;
         float held = stored(weapon);
         wielder.getPersistentData().remove(ARMED);
-        if (held <= 0 || TideKinds.level(weapon, "build") == 0 || TideKinds.level(weapon, "baffle") > 0)
+        if (held <= 0 || TideKinds.written(weapon, "build") == 0 || TideKinds.level(weapon, "baffle", wielder) > 0)
             return;
-        if (held >= BOLT_COST && TideKinds.level(weapon, "channel") > 0) {
+        if (held >= BOLT_COST && TideKinds.level(weapon, "channel", wielder) > 0) {
             ConductKinds.strike(wielder, weapon, event.getEntity().position());
             weapon.set(FDataComponents.CHARGE_STORED.get(), held - BOLT_COST);
             return;

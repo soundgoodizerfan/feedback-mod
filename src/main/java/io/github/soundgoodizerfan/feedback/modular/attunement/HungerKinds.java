@@ -147,7 +147,7 @@ public final class HungerKinds {
         if (!(event.getSource().getEntity() instanceof Player killer) || killer.level().isClientSide
                 || event.getSource().getDirectEntity() != killer)
             return;
-        int n = TideKinds.level(StrikeSource.weapon(killer, event.getSource()), "feed");
+        int n = TideKinds.level(StrikeSource.weapon(killer, event.getSource()), "feed", killer);
         if (n > 0)
             killer.getFoodData().eat(FEED_FOOD_PER_LEVEL * n, FEED_SATURATION_MODIFIER);
     }

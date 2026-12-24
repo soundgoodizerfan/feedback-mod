@@ -36,6 +36,24 @@ import net.minecraft.world.item.ItemStack;
 public final class HeadSlot {
 
     private ItemStack head = ItemStack.EMPTY;
+    /** The levels the head's twisted words act at on this machine now, as the last aura read left them; not kept across a reload. */
+    private java.util.Map<String, Integer> twisted = java.util.Map.of();
+
+    public void twisted(java.util.Map<String, Integer> levels) {
+        twisted = levels;
+    }
+
+    /** The levels of every kind on the head as it acts now. */
+    public java.util.Map<String, Integer> levels() {
+        var out = MachineKinds.levels(head);
+        twisted.forEach((kind, n) -> out.merge(kind, n, Integer::sum));
+        return out;
+    }
+
+    /** What the head's edge and padding make of its blow now. */
+    public float blowShare() {
+        return EdgeKinds.headBlow(levels());
+    }
 
     public ItemStack get() {
         return head;
@@ -58,12 +76,14 @@ public final class HeadSlot {
     public ItemStack swap(ItemStack in) {
         ItemStack out = part();
         head = mounted(in.split(1));
+        twisted = java.util.Map.of();
         return out;
     }
 
     public ItemStack take() {
         ItemStack out = part();
         head = ItemStack.EMPTY;
+        twisted = java.util.Map.of();
         return out;
     }
 
@@ -113,7 +133,7 @@ public final class HeadSlot {
     public St ceiling() {
         float blow = head.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularMachineHead
                 ? io.github.soundgoodizerfan.feedback.modular.item.ModularMachineHead.ceiling(head) : ModularHandTool.blow(head);
-        return new St(blow * EdgeKinds.headBlow(head) * condition());
+        return new St(blow * blowShare() * condition());
     }
 
     /** The hardness of a machine head's edge as built, wear not taken off; zero with no head or one that carries none. */
@@ -155,7 +175,7 @@ public final class HeadSlot {
             lagAt = now;
             st = held;
         }
-        var levels = MachineKinds.levels(head);
+        var levels = levels();
         // A motor head draws charge from a jar or battery beside the machine for a harder stroke while it lasts.
         st *= io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.boost(level, at.getBlockPos(), levels);
         io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.strain(level, at.getBlockPos(), levels);
@@ -184,5 +204,6 @@ public final class HeadSlot {
 
     public void load(CompoundTag tag, HolderLookup.Provider registries) {
         head = ItemStack.parseOptional(registries, tag.getCompound("Head"));
+        twisted = java.util.Map.of();
     }
 }

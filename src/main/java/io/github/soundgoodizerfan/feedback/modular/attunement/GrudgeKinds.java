@@ -83,7 +83,7 @@ public final class GrudgeKinds {
                 || event.getNewDamage() <= 0)
             return;
         ItemStack held = wearer.getMainHandItem();
-        int grudge = TideKinds.level(held, "build") == 0 ? 0 : TideKinds.worn(wearer, "grudge");
+        int grudge = TideKinds.written(held, "build") == 0 ? 0 : TideKinds.worn(wearer, "grudge");
         if (grudge > 0)
             ChargeKinds.add(held, wearer, CHARGE_PER_DAMAGE * event.getNewDamage() * grudge);
     }

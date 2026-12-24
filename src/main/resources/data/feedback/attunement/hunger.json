@@ -5,17 +5,21 @@
   "band": 0.04,
   "contacts": {
     "struck": {
-      "kind": "feed"
+      "kind": "feed",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "hunger_wielder"
+      "kind": "hunger_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "feed_attacker"
+      "kind": "feed_attacker",
+      "twist": "blow"
     },
     "wearer": {
       "kind": "hungry_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "roles": {
@@ -74,7 +78,8 @@
       "kind": "cast_hunger"
     },
     "wiring": {
-      "kind": "feed_attacker"
+      "kind": "feed_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "feed_attacker"
@@ -95,36 +100,45 @@
       "kind": "feed_attacker"
     },
     "body": {
-      "kind": "feed_attacker"
+      "kind": "feed_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "feed_attacker"
+      "kind": "feed_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
       "kind": "hungry_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "mask_shell": {
       "kind": "hungry_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     },
     "pendant_stone": {
       "kind": "hungry_wielder",
-      "flaw": 1
+      "flaw": 1,
+      "twist": "always"
     }
   },
   "mirror_contacts": {
     "struck": {
-      "kind": "famish"
+      "kind": "famish",
+      "twist": "blow"
     },
     "holder": {
-      "kind": "famish_wielder"
+      "kind": "famish_wielder",
+      "twist": "always"
     },
     "attacker": {
-      "kind": "famish_attacker"
+      "kind": "famish_attacker",
+      "twist": "blow"
     },
     "wearer": {
-      "kind": "famish_wielder"
+      "kind": "famish_wielder",
+      "twist": "always"
     }
   },
   "mirror": {
@@ -183,7 +197,8 @@
       "kind": "cast_hunger_mirror"
     },
     "wiring": {
-      "kind": "famish_attacker"
+      "kind": "famish_attacker",
+      "twist": "blow"
     },
     "coil_element": {
       "kind": "famish_attacker"
@@ -204,19 +219,24 @@
       "kind": "famish_attacker"
     },
     "body": {
-      "kind": "famish_attacker"
+      "kind": "famish_attacker",
+      "twist": "blow"
     },
     "face_piece": {
-      "kind": "famish_attacker"
+      "kind": "famish_attacker",
+      "twist": "blow"
     },
     "circlet_stone": {
-      "kind": "famish_wielder"
+      "kind": "famish_wielder",
+      "twist": "always"
     },
     "mask_shell": {
-      "kind": "famish_wielder"
+      "kind": "famish_wielder",
+      "twist": "always"
     },
     "pendant_stone": {
-      "kind": "famish_wielder"
+      "kind": "famish_wielder",
+      "twist": "always"
     }
   },
   "offering": "specific_heat",
