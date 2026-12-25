@@ -411,7 +411,7 @@ public final class ChemistryRules {
     private static void oreRoasting(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> authored, List<ThermalProcess> out) {
         materials.forEach((id, material) -> {
             var anion = material.get(MaterialFacets.ANION).flatMap(table::find).flatMap(a -> a.anion().isPresent() ? Optional.of(a) : Optional.empty());
-            if (anion.isEmpty() || anion.get().anion().get().roastsTo().isEmpty())
+            if (anion.isEmpty() || anion.get().anion().get().roastsTo().isEmpty() || material.get(MaterialFacets.BEARS).isEmpty())
                 return;
             var items = material.items(id);
             Item concentrate = items.get("concentrate"), calcine = items.get("calcine");

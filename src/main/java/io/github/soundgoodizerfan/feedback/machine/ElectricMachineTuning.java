@@ -254,7 +254,7 @@ public final class ElectricMachineTuning {
      * this mod's units: Work per volt-amp per tick (no type, as Faraday's {@link #QU_PER_PACKET}
      * has none). Chosen so a fine dynamo at a steam engine's speed (6 V at 2 A) holds a small
      * vessel near 290 Tu -- just under a copper element's limit -- and a hand-cranked one near
-     * 560 Tu, past copper's and iron's both. Not yet a smelter: that is power a later source owes (todo id:electrolytic-cathode-smelter).
+     * 560 Tu, past copper's and iron's both. Not a smelter, by intention.
      */
     public static final float COIL_AMPS = 2f;
 

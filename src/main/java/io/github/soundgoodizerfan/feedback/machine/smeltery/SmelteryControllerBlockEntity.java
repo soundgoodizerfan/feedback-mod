@@ -247,7 +247,7 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         if (!formed)
             return ThermalTuning.VESSEL_LEAK;
         return new Conductance(faces * SmelteryTuning.FACE_LEAK.workPerTickPerTu() * meanConductivity / SmelteryTuning.REFERENCE_CONDUCTIVITY.workPerTickPerTu()
-                + openDampers * VesselTuning.DAMPER_LEAK_BONUS.workPerTickPerTu());
+                + openDampers * SmelteryTuning.WALL_DAMPER_LEAK.workPerTickPerTu());
     }
 
     // --- contents ---------------------------------------------------------------------------

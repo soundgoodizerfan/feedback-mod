@@ -32,6 +32,12 @@ public final class SmelteryTuning {
      */
     public static final Conductance FACE_LEAK = new Conductance(0.01f);
 
+    /**
+     * Invented. Leak each open Damper set in the wall adds, on a smeltery or a coke oven. A 3 x 3 x 2 brick oven leaks about 0.42 through
+     * its faces, so one open damper brings a single campfire's oven from about 550 Tu down into charcoal's band.
+     */
+    public static final Conductance WALL_DAMPER_LEAK = new Conductance(0.2f);
+
     /** A brick wall's conductivity ({@code material/brick.json}); a wall block's own figure scales the leak against it. */
     public static final Conductance REFERENCE_CONDUCTIVITY = new Conductance(0.000175f);
 

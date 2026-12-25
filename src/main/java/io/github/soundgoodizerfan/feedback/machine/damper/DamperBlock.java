@@ -23,12 +23,10 @@ import net.minecraft.world.phys.BlockHitResult;
  * Damper needs no force input at all -- a vent flap is binary, open or shut, so it is a plain
  * {@code Switchable}, exactly philosophy 14's actuator vocabulary.
  * <p>
- * Crucible-only, same scope as {@code InsulationBlock} -- the Furnace/Smoker/Blast Furnace family
- * never grew a neighbour-scan for insulation either, and this follows that existing line rather
- * than drawing a new one.
+ * Stacked against a vessel it acts on a Crucible only, the same scope as {@code InsulationBlock}.
  * <p>
  * Set in a smeltery's or coke oven's wall it stands in for a wall block (a {@code SmelteryWalls.Fitting}): shut it is wall, open it
- * adds {@code VesselTuning.DAMPER_LEAK_BONUS} to the box's leak, read in the controller's periodic scan.
+ * adds {@code SmelteryTuning.WALL_DAMPER_LEAK} to the box's leak, read in the controller's periodic scan.
  */
 public class DamperBlock extends Block implements EntityBlock, io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.Routed,
         io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryWalls.Fitting {
