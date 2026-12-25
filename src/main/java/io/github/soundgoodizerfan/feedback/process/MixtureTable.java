@@ -52,6 +52,8 @@ public class MixtureTable extends DataTable<Mixture> {
     /** The width either side of the balanced share of oxidiser that still burns as a powder. */
     private static final float OXIDISER_WIDTH = 0.1f;
     /** The window of fuel any powder takes, as a share of the whole. */
+    /** The least share of a nitro powder in a mix that still burns as it. */
+    private static final float NITRO_MIN = 0.6f;
     private static final float FUEL_MIN = 0.05f, FUEL_MAX = 0.25f;
 
     private List<Mixture> derived = List.of();
@@ -98,6 +100,17 @@ public class MixtureTable extends DataTable<Mixture> {
             }
         });
         List<Mixture> out = new ArrayList<>();
+        // A nitrated fuel carries its own oxygen: it with any fuel as a diluent is its own powder (figures thinned in Powder.of).
+        for (var e : materials.entrySet()) {
+            var item = e.getValue().items(e.getKey()).get("dust");
+            if (item == null || e.getValue().propellant().isEmpty() || !item.builtInRegistryHolder().is(net.minecraft.tags.TagKey.create(
+                    net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath("feedback", "group/nitro"))))
+                continue;
+            for (ResourceLocation fuel : fuels)
+                out.add(new Mixture(Map.of(e.getKey(), new Mixture.Range(NITRO_MIN, 1f, false), fuel, new Mixture.Range(0f, 1f - NITRO_MIN, false)), 0.1f,
+                        new ItemStack(item), net.neoforged.neoforge.fluids.FluidStack.EMPTY,
+                        new io.github.soundgoodizerfan.feedback.core.unit.Tu(-Float.MAX_VALUE), new io.github.soundgoodizerfan.feedback.core.unit.Tu(Float.MAX_VALUE), false));
+        }
         for (ResourceLocation ox : oxidisers) {
             float balance = materials.get(ox).get(MaterialFacets.COMBUSTION).get().oxygenBalance();
             float centre = (FUEL_DEMAND * (1f - share) + share * sulfurNeed) / (balance + FUEL_DEMAND);

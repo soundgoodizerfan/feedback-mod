@@ -85,6 +85,8 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
     public static final int OUTPUT = FTuning.MIXER_INPUT_SLOTS;
 
     private final List<Cartridge.Charge> contents = new ArrayList<>();
+    /** Per material, the stamped powder poured in: {charges, summed pressure, summed burn rate}. A stamp is a figure the Mixer must hand back, not lose. */
+    private final Map<ResourceLocation, float[]> stamps = new java.util.HashMap<>();
     private final Map<ResourceLocation, Integer> fluids = new LinkedHashMap<>();
     /** Input slots, then the drawn item. */
     private final SimpleContainer slots = new SimpleContainer(FTuning.MIXER_INPUT_SLOTS + 1);
@@ -192,6 +194,13 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
         turns *= load() / (load() + 1);
         contents.clear();
         contents.addAll(next);
+        Powder stamp = stack.get(FDataComponents.POWDER.get());
+        if (stamp != null) {
+            float[] sum = stamps.computeIfAbsent(id, k -> new float[3]);
+            sum[0]++;
+            sum[1] += stamp.pressure().value();
+            sum[2] += stamp.burnRate();
+        }
         stack.shrink(1);
         sync();
         return true;
@@ -278,7 +287,10 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
             if (n > 0)
                 usableFluids.add(new Mixture.FluidPart(material, n));
         });
+        var stamped = Map.copyOf(stamps);
+        var poured = new ArrayList<>(contents);
         contents.clear();
+        stamps.clear();
         fluids.clear();
         turns = 0;
         heat = 0;
@@ -287,6 +299,9 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
         usableFluids.forEach(f -> table.add(f.asCharge()));
         if (table.isEmpty())
             return ItemStack.EMPTY;
+        ItemStack again = restamped(usable, usableFluids, stamped, poured);
+        if (!again.isEmpty())
+            return again;
         int parts = table.stream().mapToInt(Cartridge.Charge::count).sum();
         var row = Mixture.resolve(Mixture.table(level), table, temperature);
         if (row.isPresent()) {
@@ -308,6 +323,29 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
         if (!usableFluids.isEmpty())
             out.set(FWeapons.MIXTURE_FLUID.get(), usableFluids);
         return out;
+    }
+
+    /**
+     * A drum of one powder material that was poured in stamped comes out as that powder again, its figures the mean over the charges (a stamped
+     * charge by its stamp, an unstamped one by the material's own chamber figures), so stamped powder survives a pass through the drum.
+     */
+    private static ItemStack restamped(List<Cartridge.Charge> usable, List<Mixture.FluidPart> fluidParts, Map<ResourceLocation, float[]> stamped,
+                                       List<Cartridge.Charge> poured) {
+        if (usable.size() != 1 || !fluidParts.isEmpty() || stamped.isEmpty() || poured.size() != 1)
+            return ItemStack.EMPTY;
+        ResourceLocation id = usable.get(0).material();
+        float[] sum = stamped.get(id);
+        var materials = MaterialTable.get().materials();
+        Material m = materials.get(id);
+        var dust = m == null ? null : m.items(id).get("dust");
+        if (sum == null || dust == null || m.propellant().isEmpty())
+            return ItemStack.EMPTY;
+        int total = poured.get(0).count();
+        float plain = Math.max(0f, total - sum[0]);
+        var own = m.propellant().get();
+        ItemStack made = new ItemStack(dust, Math.min(new ItemStack(dust).getMaxStackSize(), usable.get(0).count()));
+        made.set(FDataComponents.POWDER.get(), Powder.mean(sum[1] + plain * own.peakPressure().value(), sum[2] + plain * own.burnRate(), total));
+        return made;
     }
 
     /** The draw button: the batch goes to the output slot. False (nothing drawn) while the output or port is still occupied. */
@@ -513,6 +551,16 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
             list.add(e);
         }
         tag.put("Contents", list);
+        ListTag stampList = new ListTag();
+        stamps.forEach((material, sum) -> {
+            CompoundTag e = new CompoundTag();
+            e.putString("material", material.toString());
+            e.putFloat("n", sum[0]);
+            e.putFloat("pressure", sum[1]);
+            e.putFloat("burn", sum[2]);
+            stampList.add(e);
+        });
+        tag.put("Stamps", stampList);
         ListTag fluidList = new ListTag();
         fluids.forEach((material, mb) -> {
             CompoundTag e = new CompoundTag();
@@ -537,6 +585,11 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
         for (Tag t : tag.getList("Contents", Tag.TAG_COMPOUND)) {
             CompoundTag e = (CompoundTag) t;
             contents.add(new Cartridge.Charge(ResourceLocation.parse(e.getString("material")), e.getInt("count")));
+        }
+        stamps.clear();
+        for (Tag t : tag.getList("Stamps", Tag.TAG_COMPOUND)) {
+            CompoundTag e = (CompoundTag) t;
+            stamps.put(ResourceLocation.parse(e.getString("material")), new float[] {e.getFloat("n"), e.getFloat("pressure"), e.getFloat("burn")});
         }
         fluids.clear();
         for (Tag t : tag.getList("Fluids", Tag.TAG_COMPOUND)) {

@@ -75,7 +75,7 @@ public record Powder(Pu pressure, float burnRate) {
             }
         }
         if (fuel == null || oxidiser == null || total <= 0)
-            return Optional.empty();
+            return nitro(parts, materials, total);
         var f = materials.get(fuel.material()).get(MaterialFacets.COMBUSTION).get();
         var o = materials.get(oxidiser.material()).get(MaterialFacets.COMBUSTION).get();
         var r = charcoal.get(MaterialFacets.COMBUSTION).get();
@@ -86,6 +86,33 @@ public record Powder(Pu pressure, float burnRate) {
         float speed = clamp((float) Math.pow(r.burnTicks().get() / (float) f.burnTicks().get(), GunTuning.POWDER_SPEED_EXPONENT))
                 * (1f + GunTuning.POWDER_PROMOTER_SPEED * (promoted / total - ref.promoterShare()));
         return Optional.of(new Powder(new Pu(quantise(stock.peakPressure().value() * strength)), quantise(stock.burnRate() * speed)));
+    }
+
+    /**
+     * A nitrated fuel carries its own oxygen, so it needs no oxidiser: the mix burns as the nitro material's own chamber figures, thinned by the
+     * share the rest of the drum takes ({@code feedback:group/nitro} on the material's dust, the same tag {@code Fuel.find} reads).
+     */
+    private static Optional<Powder> nitro(List<Cartridge.Charge> parts, Map<ResourceLocation, Material> materials, int total) {
+        Cartridge.Charge best = null;
+        for (var c : parts) {
+            Material m = materials.get(c.material());
+            var dust = m == null ? null : m.items(c.material()).get("dust");
+            if (dust != null && m.propellant().isPresent() && dust.builtInRegistryHolder().is(NITRO) && (best == null || c.count() > best.count()))
+                best = c;
+        }
+        if (best == null || total <= 0)
+            return Optional.empty();
+        float share = best.count() / (float) total;
+        var chamber = materials.get(best.material()).propellant().get();
+        return Optional.of(new Powder(new Pu(quantise(chamber.peakPressure().value() * share)), quantise(chamber.burnRate() * share)));
+    }
+
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> NITRO = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("feedback", "group/nitro"));
+
+    /** Figures of a drum of stamped powders of one material: the mean over {@code n} charges, the stamps' sums given (unstamped charges counted by the caller). Quantised like any mix. */
+    public static Powder mean(float pressureSum, float burnSum, float n) {
+        return new Powder(new Pu(quantise(pressureSum / n)), quantise(burnSum / n));
     }
 
     private static float clamp(float x) {
