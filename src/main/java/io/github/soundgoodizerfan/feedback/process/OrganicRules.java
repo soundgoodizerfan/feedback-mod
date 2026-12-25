@@ -124,7 +124,9 @@ public final class OrganicRules {
             epoxidation(o, out);
             hydration(o, out);
             fermentation(o, out);
+            polymerisation(o, out);
         }
+        condensation(table, out);
         esterification(out);
         hydrolysis(table, out);
     }
@@ -230,6 +232,38 @@ public final class OrganicRules {
         Organic.Fermentation f = o.ferments().get();
         out.add(process(List.of(Ingredient.of(BuiltInRegistries.ITEM.get(o.item().get()))), f.min(), f.at(), f.max(), f.tpu(), Float.MAX_VALUE, Float.MAX_VALUE, ItemStack.EMPTY, // by-item-ok: sugar and wheat are vanilla items named by the organic file, not material forms
                 reaction(List.of(new Amount(WATER, f.waterMb())), f.out(), Optional.empty(), Optional.empty(), Optional.empty(), List.of(), 0, Optional.empty(), 0)));
+    }
+
+    /** An alkene chains into its addition polymer: the monomer (and a water emulsion, for PTFE), pressure and a catalyst bed as the file says. */
+    private static void polymerisation(Organic o, List<ThermalProcess> out) {
+        if (o.polymerises().isEmpty() || !inFluidGroup(o.id(), "alkene"))
+            return;
+        Organic.Polymerisation p = o.polymerises().get();
+        List<Amount> in = new ArrayList<>(List.of(new Amount(o.id(), p.inMb())));
+        in.addAll(p.with());
+        out.add(chain(in, p));
+    }
+
+    /** A diacid with any diol, water off: the condensation polymer the diacid's file names (terephthalic acid: polyester). */
+    private static void condensation(OrganicTable table, List<ThermalProcess> out) {
+        for (ResourceLocation diacid : members("diacid")) {
+            Optional<Organic.Condensation> c = table.find(diacid).flatMap(Organic::condenses);
+            if (c.isEmpty())
+                continue;
+            for (ResourceLocation diol : members("diol")) {
+                Organic.Polymerisation p = c.get().step();
+                List<Amount> in = new ArrayList<>(List.of(new Amount(diacid, p.inMb()), new Amount(diol, p.inMb())));
+                in.addAll(p.with());
+                out.add(chain(in, p));
+            }
+        }
+    }
+
+    private static ThermalProcess chain(List<Amount> in, Organic.Polymerisation p) {
+        ItemStack result = p.item().orElse(ItemStack.EMPTY);
+        return process(List.of(), p.min(), p.at(), p.max(), p.tpu(), 6, p.spoil(), result,
+                reaction(in, p.out(), p.pu() > 0 ? Optional.of(new Pu(p.pu())) : Optional.empty(), p.pu() > 0 ? Optional.of(new Pu(p.pu() * 2)) : Optional.empty(),
+                        catalyst(p.catalyst()), p.over(), p.heat(), Optional.empty(), 0));
     }
 
     /** An epoxide opens with water. */

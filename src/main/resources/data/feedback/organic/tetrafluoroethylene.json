@@ -1,0 +1,21 @@
+{
+  "polymerises": {
+    "in_mb": 100,
+    "with": [
+      {
+        "fluid": "minecraft:water",
+        "mb": 100
+      }
+    ],
+    "item": {
+      "id": "feedback:ptfe_powder",
+      "count": 4
+    },
+    "min": 40,
+    "at": 70,
+    "max": 110,
+    "tpu": 200,
+    "pu": 2,
+    "heat": 10
+  }
+}

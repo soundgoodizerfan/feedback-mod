@@ -2,5 +2,22 @@
   "epoxidises_to": "feedback:ethylene_oxide",
   "at": {
     "epoxidise": 250
+  },
+  "polymerises": {
+    "in_mb": 100,
+    "out": [
+      {
+        "fluid": "feedback:polyethylene_melt",
+        "mb": 10
+      }
+    ],
+    "min": 120,
+    "at": 160,
+    "max": 220,
+    "tpu": 200,
+    "spoil": 400,
+    "pu": 1,
+    "catalyst": "feedback:cracking_catalysts",
+    "heat": 8
   }
 }

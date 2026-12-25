@@ -1,5 +1,5 @@
 {
-  "exception": "organic or polymer chemistry: the functional-group rules (oxidation ladder, esterification, nitration, cracking) are unbuilt",
+  "exception": "carbon-carbon step: resin pyrolysed in a fibre plate at furnace heat, a physical step (ruled to stay a hand row)",
   "inputs": [
     {
       "item": "feedback:carbon_fibre_plate"

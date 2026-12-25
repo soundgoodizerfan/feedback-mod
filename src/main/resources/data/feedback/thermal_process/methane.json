@@ -1,5 +1,5 @@
 {
-  "exception": "organic or polymer chemistry: the functional-group rules (oxidation ladder, esterification, nitration, cracking) are unbuilt",
+  "exception": "coal hydrogenated to methane: carbon, not a functional group, takes the hydrogen, so the group rules do not open to it",
   "inputs": [
     {
       "item": "minecraft:coal"

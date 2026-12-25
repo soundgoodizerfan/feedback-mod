@@ -1,5 +1,5 @@
 {
-  "exception": "organic or polymer chemistry: the functional-group rules (oxidation ladder, esterification, nitration, cracking) are unbuilt",
+  "exception": "phenolic resin, ammonia and chlorine spun to fibre: a spinning step with three feeds and no diacid or diol pair for the condensation rule",
   "inputs": [],
   "min_temperature": 100,
   "optimal_temperature": 140,

@@ -1,5 +1,5 @@
 {
-  "exception": "organic or polymer chemistry: the functional-group rules (oxidation ladder, esterification, nitration, cracking) are unbuilt",
+  "exception": "alkaline breakdown of sugar to glycerol with lye: a one-off, not the culture rule (fermentation) or esterification",
   "inputs": [
     {
       "item": "minecraft:sugar"
