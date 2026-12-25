@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "feedback:item/food_slice_wedge",
+    "layer1": "feedback:item/food_slice_wedge_flesh"
+  }
+}

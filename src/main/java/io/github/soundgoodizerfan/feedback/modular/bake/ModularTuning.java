@@ -1405,10 +1405,7 @@ public final class ModularTuning {
     public static final float CUT_FAT_SLIDE = 60f;
 
     /** Invented. The most cut marks a knife pass can place on a piece. */
-    public static final int CUT_MAX_MARKS = 6;
-
-    /** Invented. The mark count a minced cut uses. */
-    public static final int CUT_MINCED_MARKS = 4;
+    public static final int CUT_MAX_MARKS = 5;
 
     /** Invented. Ticks a mark may be placed no faster than (the server refuses a result sent quicker than that), and the slack for the begin packet's travel. */
     public static final int CUT_TICKS_PER_MARK = 4;

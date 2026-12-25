@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "feedback:item/food_slice_round"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:slice": 0.125
+      },
+      "model": "feedback:item/food_slice_meat"
+    },
+    {
+      "predicate": {
+        "feedback:slice": 0.25
+      },
+      "model": "feedback:item/food_slice_fish"
+    },
+    {
+      "predicate": {
+        "feedback:slice": 0.375
+      },
+      "model": "feedback:item/food_slice_wedge"
+    },
+    {
+      "predicate": {
+        "feedback:slice": 0.5
+      },
+      "model": "feedback:item/food_slice_bread"
+    },
+    {
+      "predicate": {
+        "feedback:slice": 0.625
+      },
+      "model": "feedback:item/food_slice_mince"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "feedback:item/french_fries"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "feedback:item/potato_chips"
+    }
+  ]
+}

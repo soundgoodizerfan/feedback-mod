@@ -216,7 +216,10 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
     static ItemStack clean(ItemStack stack) {
         ItemStack c = stack.copyWithCount(Math.max(1, stack.getCount()));
         c.remove(DataComponents.ITEM_NAME);
-        c.remove(FDataComponents.FOOD_CUT.get());
+        // A slice keeps what it is a slice of; an unknown grade prints none.
+        FoodCut cut = FoodCut.of(c);
+        if (cut != null)
+            c.set(FDataComponents.FOOD_CUT.get(), new FoodCut(cut.food(), cut.pieces(), cut.level(), -1));
         c.remove(FDataComponents.FOOD_KNEAD.get());
         return c;
     }
@@ -1233,7 +1236,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         g.fill(bx + 1, by + 1, bx + 2, by + bh - 1, BOARD_HI);
     }
 
-    /** A board piece: its item at twice the size, its count in the corner, and marks across it for how finely it is cut (a stand-in look). */
+    /** A board piece: its item at twice the size, its count in the corner. */
     private void piece(GuiGraphics g, ItemStack s, int x, int y) {
         ItemStack look = clean(s).copyWithCount(1);
         g.pose().pushPose();
@@ -1241,10 +1244,6 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         g.pose().scale(2f, 2f, 1f);
         g.renderItem(look, 0, 0);
         g.pose().popPose();
-        FoodCut cut = s.get(FDataComponents.FOOD_CUT.get());
-        if (cut != null && cut.level() > 0)
-            for (int k = 1; k <= cut.level() * 2 + 1; k++)
-                g.fill(x + k * 32 / (cut.level() * 2 + 2), y + 2, x + k * 32 / (cut.level() * 2 + 2) + 1, y + 30, 0x70000000 | skin.dim() & 0xFFFFFF);
         if (s.getCount() > 1) {
             String n = Integer.toString(s.getCount());
             g.pose().pushPose();

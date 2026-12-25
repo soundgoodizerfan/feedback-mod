@@ -306,7 +306,7 @@ public final class PrepCounter {
         FoodKnead knead = stack.get(FDataComponents.FOOD_KNEAD.get());
         FoodCut cut = stack.get(FDataComponents.FOOD_CUT.get());
         Component k = knead == null ? null : Component.translatable("prep.feedback.knead." + knead.grade());
-        Component c = cut == null || cut.level() == 0 ? null : PartBenchMenu.cutName(cut);
+        Component c = cut == null ? null : PartBenchMenu.cutName(cut);
         return k == null ? c : c == null ? k : Component.empty().append(k).append(", ").append(c);
     }
 
@@ -333,7 +333,7 @@ public final class PrepCounter {
         if (w.isEmpty())
             return false;
         if (game == KIND_CUT)
-            return Cooking.find(level, w).isPresent() && !PartBenchMenu.isSeasoning(level, w) && host.knifeReady();
+            return FoodCut.levelOf(w) < FoodCut.MINCED && Cooking.find(level, w).isPresent() && !PartBenchMenu.isSeasoning(level, w) && host.knifeReady();
         if (game == KIND_KNEAD)
             return Cooking.find(level, w).filter(Cooking.Entry::kneadable).isPresent();
         return game == KIND_POUR && on == CENTRE && PartBenchMenu.isDish(w) && PartBenchMenu.isSeasoning(level, seasoning())
@@ -420,18 +420,30 @@ public final class PrepCounter {
                 return false;
             ItemStack done = stack.copy();
             int[] landed = marks.stream().mapToInt(m -> PrepWork.land(m, entry.food(), PrepWork.Edge.of(host.knife()))).toArray();
-            FoodCut cut = PrepWork.cut(landed, landed.length);
-            if (cut.level() == 0)
-                done.remove(FDataComponents.FOOD_CUT.get());
+            if (landed.length == 0)
+                return true;
+            int grade = PrepWork.cutGrade(landed, landed.length);
+            FoodCut was0 = FoodCut.of(stack);
+            ItemStack rest = ItemStack.EMPTY;
+            if (was0 != null)
+                done.set(FDataComponents.FOOD_CUT.get(), new FoodCut(was0.food(), was0.pieces(), FoodCut.MINCED, grade));
             else {
-                done.set(FDataComponents.FOOD_CUT.get(), cut);
-                host.wearKnife();
+                // As many of the stack as their slices still make one stack; the rest stays whole, and the cut is refused if it has nowhere to go.
+                int pieces = landed.length + 1, wholes = Math.min(stack.getCount(), stack.getMaxStackSize() == 1 ? 1 : 64 / pieces);
+                rest = stack.copyWithCount(stack.getCount() - wholes);
+                if (!rest.isEmpty() && !canGiveBack(server, rest)) {
+                    HudReadoutPayload.send(server, Component.translatable("gui.feedback.prep_counter.no_room.part"), 60);
+                    return false;
+                }
+                done = FoodCut.slice(stack, wholes, pieces, grade);
             }
-            Cooking.apply(done, entry, Cooking.state(done, entry));
-            said = cut.level() == 0 ? Component.translatable("prep.feedback.cut.whole") : PartBenchMenu.cutName(cut);
+            host.wearKnife();
+            Cooking.apply(done, entry, Cooking.state(stack, entry));
+            said = PartBenchMenu.cutName(FoodCut.of(done));
             put(on, done);
-            if (cut.level() > 0)
-                host.note(PrepRecipe.CUT, stack, cut.level(), "");
+            if (!rest.isEmpty())
+                giveBack(server, rest, true);
+            host.note(PrepRecipe.CUT, stack, FoodCut.levelOf(done), "");
         } else if (game == KIND_KNEAD) {
             // The press samples (0..100, one per KNEAD_STEP_TICKS) cannot outnumber the ticks that have passed.
             Optional<Cooking.Entry> entry = Cooking.find(level, stack);

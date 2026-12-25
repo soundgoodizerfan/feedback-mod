@@ -9,6 +9,7 @@
     "raw": "minecraft:melon_slice"
   },
   "food": {
+    "skin": "#6e9628",
     "moisture": 0.92,
     "fibre": 0.1,
     "compounds": {

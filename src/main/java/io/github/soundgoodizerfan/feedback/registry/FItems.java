@@ -290,6 +290,9 @@ public class FItems {
             new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).build()));
     public static final DeferredItem<net.minecraft.world.item.Item> FRIED_EGG = ITEMS.registerSimpleItem("fried_egg",
             new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()));
+    /** A piece of any food, cut at the Prep Table; which food, and into how many, is its {@code food_cut} component. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.FoodSliceItem> FOOD_SLICE = ITEMS.register("food_slice",
+            () -> new io.github.soundgoodizerfan.feedback.item.FoodSliceItem(new Item.Properties()));
     /** An empty glass jar; filled with a food at the crafting table, sterilised in the Pressure Vessel (food spec 8). */
     public static final DeferredItem<net.minecraft.world.item.Item> JAR = ITEMS.registerSimpleItem("jar");
     /** A jar with one food in it; the food, and how far canning has taken it, are on the stack. */

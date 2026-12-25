@@ -78,9 +78,10 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
 
     /** Name and sprite this stack from its facts, or restore the vanilla ones when no rule holds. Server side. */
     public static void stamp(ItemStack stack, Cooking.Entry entry, FoodState state) {
+        FoodCut cut = FoodCut.of(stack);
         Optional<Named> named = stack.has(FDataComponents.DISH_FIGURES.get()) ? dish(stack)
-                : single(stack, entry, state).map(r -> new Named(r, Component.translatable("food.feedback.name." + r.name()), cutOf(stack).ragged(), -1,
-                        cutOf(stack).level() > 0 && cutOf(stack).grade() == FoodCut.EVEN ? "hand_cut" : null));
+                : single(stack, entry, state).map(r -> new Named(r, Component.translatable("food.feedback.name." + r.name()), cut != null && cut.ragged(), -1,
+                        cut != null && cut.grade() == FoodCut.EVEN ? "hand_cut" : null));
         if (named.isPresent()) {
             stack.set(DataComponents.ITEM_NAME, prefixed(named.get(), state));
             stack.set(FDataComponents.FOOD_DISH.get(), named.get().rule().name());
@@ -92,11 +93,6 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(named.get().rule().model()));
         else
             stack.remove(DataComponents.CUSTOM_MODEL_DATA);
-    }
-
-    private static FoodCut cutOf(ItemStack stack) {
-        FoodCut cut = stack.get(FDataComponents.FOOD_CUT.get());
-        return cut == null ? new FoodCut(0, FoodCut.EVEN) : cut;
     }
 
     /** The name with the one word its state earns: spoiled, stale, burnt, unbaked (a dish not yet baked), chunky the dough's knead (glossy, crumbly, tough), a clean pour (silky) or an even cut (hand-cut), in that order of say. */
@@ -237,8 +233,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
     }
 
     private static Optional<Designation> single(ItemStack stack, Cooking.Entry entry, FoodState state) {
-        FoodCut cut = stack.get(FDataComponents.FOOD_CUT.get());
-        int level = cut == null ? 0 : cut.level();
+        int level = FoodCut.levelOf(stack);
         // Salt and smoke past half a coat are facts a rule may test (biltong, cured meat, pickles).
         Map<String, String> facts = new java.util.HashMap<>(Map.of("doneness", Cooking.doneness(entry, state).name().toLowerCase(java.util.Locale.ROOT)));
         String method = stack.get(FDataComponents.FOOD_METHOD.get());

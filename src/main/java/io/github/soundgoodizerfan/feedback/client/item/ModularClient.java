@@ -9,6 +9,7 @@ import io.github.soundgoodizerfan.feedback.item.Canned;
 import io.github.soundgoodizerfan.feedback.item.Meal;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
@@ -81,6 +82,51 @@ public final class ModularClient {
                 return 0xFFFFFFFF;
             return 0xFF000000 | (meal == null ? PLAIN[layer - 1] : serving(meal, layer));
         }, FItems.MEAL.get());
+        // Fries and chips are drawn in their own colours; every other slice is a grey shape in its food's colour, a fruit's cut face a second layer.
+        event.register((stack, layer) -> {
+            if (stack.has(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA) || FoodCut.of(stack) == null)
+                return 0xFFFFFFFF;
+            ItemStack whole = FoodCut.whole(stack);
+            boolean inside = layer == 1 || FoodCut.levelOf(stack) == FoodCut.MINCED;
+            return 0xFF000000 | Material.find(ClientMaterials.known(), whole).map(at -> sliceColour(at, inside))
+                    .orElseGet(() -> flesh(MaterialColors.ofItem(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(whole.getItem()), STEW)));
+        }, FItems.FOOD_SLICE.get());
+    }
+
+    /** What a fruit's pale flesh leans to: three parts of this to one of its skin's colour. */
+    private static final int PALE_FLESH = 0xFFF2CE;
+
+    /** A slice's colour. Only a fruit's inside differs from its outside: pale, unless its material's colour is already its flesh ({@code Food.skin}). */
+    private static int sliceColour(Material.Located at, boolean inside) {
+        int own = flesh(MaterialColors.ofFood(at.id(), at.form()));
+        if (at.material().kind().orElse(null) != Material.Kind.FRUIT)
+            return own;
+        java.util.Optional<Integer> skin = at.material().get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).flatMap(Material.Food::skin);
+        if (skin.isPresent())
+            return inside ? own : skin.get();
+        return inside ? net.minecraft.util.FastColor.ARGB32.lerp(0.75f, own, PALE_FLESH) & 0xFFFFFF : own;
+    }
+
+    /** A food's sampled colour averages in its dark outline; its cut face is about this much lighter. */
+    private static final float FLESH = 1.4f;
+
+    private static int flesh(int rgb) {
+        return Math.min(255, (int) ((rgb >> 16 & 0xFF) * FLESH)) << 16 | Math.min(255, (int) ((rgb >> 8 & 0xFF) * FLESH)) << 8
+                | Math.min(255, (int) ((rgb & 0xFF) * FLESH));
+    }
+
+    /** {@code feedback:slice}: which shape a slice is drawn as, in eighths. 0 a round, 1 meat, 2 fish, 3 a wedge of fruit, 4 bread, 5 mince. */
+    private static float sliceShape(ItemStack stack) {
+        if (FoodCut.levelOf(stack) == FoodCut.MINCED)
+            return 5 / 8f;
+        Material.Kind kind = Material.find(ClientMaterials.known(), FoodCut.whole(stack)).flatMap(at -> at.material().kind()).orElse(null);
+        return kind == null ? 0f : switch (kind) {
+            case ANIMAL -> 1 / 8f;
+            case SEAFOOD -> 2 / 8f;
+            case FRUIT -> 3 / 8f;
+            case DOUGH -> 4 / 8f;
+            default -> 0f;
+        };
     }
 
     private static final int BROTH = 0xF4BE4C, STEW = 0xA8683A;
@@ -162,6 +208,8 @@ public final class ModularClient {
             // The hafted tool is drawn as its front face's tool: 1 plus the place of the face's head kind in ModularFaces.KINDS.
             net.minecraft.client.renderer.item.ItemProperties.register(FModular.HAFTED_TOOL.get(), Feedback.id("face"),
                     (stack, level, entity, seed) -> face(stack));
+            net.minecraft.client.renderer.item.ItemProperties.register(FItems.FOOD_SLICE.get(), Feedback.id("slice"),
+                    (stack, level, entity, seed) -> sliceShape(stack));
             // The XP vial shows liquid in its glass once it holds any (1), an empty glass otherwise (0).
             net.minecraft.client.renderer.item.ItemProperties.register(FModular.XP_CONTAINER.get(), Feedback.id("xp_filled"),
                     (stack, level, entity, seed) -> {

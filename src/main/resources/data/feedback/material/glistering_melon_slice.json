@@ -1,4 +1,5 @@
 {
+  "color": "#e0503a",
   "kind": "fruit",
   "traits": [
     "vegetal"
@@ -8,6 +9,7 @@
     "raw": "minecraft:glistering_melon_slice"
   },
   "food": {
+    "skin": "#e8c040",
     "moisture": 0.8,
     "compounds": {
       "sugar": 0.05,

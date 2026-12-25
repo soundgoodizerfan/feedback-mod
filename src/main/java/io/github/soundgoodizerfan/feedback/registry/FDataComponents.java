@@ -724,7 +724,7 @@ public class FDataComponents {
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
                     .build());
 
-    /** How a food was cut at the Prep Table -- see {@code process/FoodCut}. Absent is whole. */
+    /** Which food a slice is a piece of, and how it was cut -- see {@code process/FoodCut}. Absent is whole. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.FoodCut>> FOOD_CUT =
             COMPONENTS.register("food_cut", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.FoodCut>builder()
                     .persistent(io.github.soundgoodizerfan.feedback.process.FoodCut.CODEC)

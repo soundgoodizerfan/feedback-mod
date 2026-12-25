@@ -187,7 +187,11 @@ public final class ProcessTuning {
      */
     public static final float CUT_ROT_PER_LEVEL = 0.5f;
 
-    public static final float CUT_HEAT_PER_LEVEL = 0.3f;
+    /** A minced piece over a slice of the same size: its extra surface. The slice itself heats by its share of the whole's mass. */
+    public static final float CUT_HEAT_MINCED = 0.5f;
+
+    /** The shortest a slice takes to eat, in seconds. */
+    public static final float SLICE_EAT_SECONDS_MIN = 0.5f;
 
     public static final float KNEAD_GLOSSY_SCALE = 1.15f, KNEAD_GOOD_SCALE = 1.0f, KNEAD_CRUMBLY_SCALE = 0.8f, KNEAD_TOUGH_SCALE = 0.7f;
 

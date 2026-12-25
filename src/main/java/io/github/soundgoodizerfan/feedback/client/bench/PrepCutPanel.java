@@ -54,7 +54,8 @@ final class PrepCutPanel implements PiecePanel {
     /** Where each stroke was aimed (what the server is sent) and where it landed, in placing order; {@code sorted} is the landed ones in line order. */
     private final int[] aimed = new int[ModularTuning.CUT_MAX_MARKS], landed = new int[ModularTuning.CUT_MAX_MARKS], sorted = new int[ModularTuning.CUT_MAX_MARKS];
     private int count, stroke, flourish, ticks, piece;
-    private FoodCut cut = new FoodCut(0, FoodCut.EVEN);
+    /** Cutting a slice again minces it. */
+    private boolean mince;
     private int wordFor = -1;
     private Component word;
     private List<FormattedCharSequence> hint = List.of();
@@ -81,7 +82,7 @@ final class PrepCutPanel implements PiecePanel {
             return false;
         var menu = host.menu();
         ItemStack stack = menu.piece(cell).copyWithCount(1);
-        Optional<Material.Located> what = Material.find(ClientMaterials.on(host.level()), stack);
+        Optional<Material.Located> what = Material.find(ClientMaterials.on(host.level()), FoodCut.whole(stack));
         if (what.isEmpty() || what.get().material().get(MaterialFacets.FOOD).isEmpty() || !menu.preparable(host.level(), PrepCounter.KIND_CUT, cell))
             return false;
         PacketDistributor.sendToServer(new PrepareBeginPayload(menu.containerId, PrepCounter.KIND_CUT, cell));
@@ -94,7 +95,7 @@ final class PrepCutPanel implements PiecePanel {
         count = 0;
         stroke = 0;
         ticks = 0;
-        cut = new FoodCut(0, FoodCut.EVEN);
+        mince = FoodCut.of(stack) != null;
         wordFor = -1;
         fx.clear();
         phase = Phase.PLAY;
@@ -187,11 +188,10 @@ final class PrepCutPanel implements PiecePanel {
         return GuiSkin.lerp(0xFF000000 | a, 0xFF000000 | b, t) & 0xFFFFFF;
     }
 
-    /** Keep the landed cuts in line order, and grade them the way the server will. */
+    /** Keep the landed cuts in line order. */
     private void resort() {
         System.arraycopy(landed, 0, sorted, 0, count);
         java.util.Arrays.sort(sorted, 0, count);
-        cut = PrepWork.cut(landed, count);
     }
 
     @Override
@@ -252,9 +252,10 @@ final class PrepCutPanel implements PiecePanel {
         int sx = sx(), sy = sy(), sw = sw(), sh = sh();
         host.worktop(g, true);
         slab(g, partial);
-        if (cut.level() != wordFor) {
-            wordFor = cut.level();
-            word = Component.translatable("prep.feedback.cut.level." + cut.level());
+        if (count != wordFor) {
+            wordFor = count;
+            word = count == 0 ? Component.translatable(mince ? "prep.feedback.cut.level.1" : "prep.feedback.cut.whole")
+                    : mince ? Component.translatable("prep.feedback.cut.level.2") : Component.translatable("gui.feedback.prep_cut.pieces", count + 1);
         }
         g.drawString(font, word, boardX() + boardW() - 6 - font.width(word), boardY() + 6, PrepCounterScreen.WOOD_ACCENT, false);
         fx.draw(g, partial);

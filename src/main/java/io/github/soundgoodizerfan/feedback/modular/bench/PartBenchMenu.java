@@ -1445,7 +1445,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** Whether {@code stack} is a seasoning (poured or sprinkled, not cut), by its material's trait. */
     public static boolean isSeasoning(Level level, ItemStack stack) {
-        return Material.find(ClientMaterials.on(level), stack).filter(l -> l.material().traits().contains(Material.Trait.SEASONING)).isPresent();
+        return Material.find(ClientMaterials.on(level), io.github.soundgoodizerfan.feedback.process.FoodCut.whole(stack)).filter(l -> l.material().traits().contains(Material.Trait.SEASONING)).isPresent();
     }
 
     /** Whether the dish already has its one finish. */
@@ -1728,7 +1728,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** "Sliced, even": a cut in words. Shared with the food's tooltip. */
     public static net.minecraft.network.chat.MutableComponent cutName(FoodCut cut) {
-        return Component.translatable("prep.feedback.cut", Component.translatable("prep.feedback.cut.level." + cut.level()),
+        return cut.grade() < 0 ? Component.translatable("prep.feedback.cut.level." + cut.level())
+                : Component.translatable("prep.feedback.cut", Component.translatable("prep.feedback.cut.level." + cut.level()),
                 Component.translatable("prep.feedback.cut.grade." + cut.grade()));
     }
 

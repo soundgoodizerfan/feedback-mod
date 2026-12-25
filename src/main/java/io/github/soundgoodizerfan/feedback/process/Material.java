@@ -1006,9 +1006,11 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                   through, and its core lags a pan {@code mass} times as long. One temperature for the item; mass sets the rate.
      * @param charTemperature where it burns; absent, the material's {@code oxidation_temperature},
      *                   else {@link FTuning#FOOD_CHAR_TU}.
+     * @param skin       the skin or rind's colour (24-bit RGB) of a fruit whose own colour is its flesh (a melon). Absent, a fruit's
+     *                   colour is its skin and a cut one shows pale flesh. Looks only.
      */
     public record Food(float moisture, float pathogen, float toxin, Optional<Tu> charTemperature,
-                       float fat, float fibre, Map<String, Float> compounds, Map<String, Float> perks, float shelf, float mass) {
+                       float fat, float fibre, Map<String, Float> compounds, Map<String, Float> perks, float shelf, float mass, Optional<Integer> skin) {
         /**
          * An amount of an active in Qu on disk, a strength in memory: the one read site of
          * {@link ProcessTuning#FOOD_QU_PER_STRENGTH}. Over a full strength's worth is refused.
@@ -1027,7 +1029,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
             if (cp.isEmpty())
                 return this;
             float heft = Math.max(0.2f, Math.min(10f, mass * cp.get().workPerMuPerTu() / FTuning.FOOD_REFERENCE_SPECIFIC_HEAT));
-            return new Food(moisture, pathogen, toxin, charTemperature, fat, fibre, compounds, perks, shelf, heft);
+            return new Food(moisture, pathogen, toxin, charTemperature, fat, fibre, compounds, perks, shelf, heft, skin);
         }
 
         /** A strength (the held figure) as the Qu it stands for, for display. */
@@ -1045,7 +1047,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Codec.unboundedMap(Codec.STRING, QU_AS_STRENGTH).optionalFieldOf("compounds", Map.of()).forGetter(Food::compounds),
                 Codec.unboundedMap(Codec.STRING, QU_AS_STRENGTH).optionalFieldOf("perks", Map.of()).forGetter(Food::perks),
                 Codec.floatRange(1f, 1000f).optionalFieldOf("shelf", 1f).forGetter(Food::shelf),
-                Codec.floatRange(0.2f, 10f).optionalFieldOf("mass", 1f).forGetter(Food::mass)
+                Codec.floatRange(0.2f, 10f).optionalFieldOf("mass", 1f).forGetter(Food::mass),
+                HEX.optionalFieldOf("skin").forGetter(Food::skin)
         ).apply(instance, Food::new));
 
         /** Compounds and perks as one map, perks under {@code perk:<id>}: the blends and the dose carry both the same way. */

@@ -185,6 +185,18 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.registerSubtypeInterpreter(FModular.VACUUM_TUBE.get(), component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.TUBE.get()));
         registration.registerSubtypeInterpreter(FModular.RESONATOR.get(), component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.ELEMENT.get()));
         registration.registerSubtypeInterpreter(FModular.LATTICE.get(), component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.ELEMENT.get()));
+        // A slice is told apart by its food alone, never how many pieces it was cut in or how evenly.
+        registration.registerSubtypeInterpreter(FItems.FOOD_SLICE.get(), new mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter<>() {
+            @Override
+            public Object getSubtypeData(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext context) {
+                return io.github.soundgoodizerfan.feedback.process.FoodCut.food(stack);
+            }
+
+            @Override
+            public String getLegacyStringSubtypeInfo(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext context) {
+                return String.valueOf(getSubtypeData(stack, context));
+            }
+        });
         // A bottle is told apart by its effect alone, never its stamp or potency.
         registration.registerSubtypeInterpreter(FItems.POTION.get(), new mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter<>() {
             @Override
@@ -498,6 +510,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         // Food: the crafting-grid recipes that read a food's state have no fixed output for JEI to show.
         info(registration, FItems.JAR.get(), "jar");
         info(registration, FItems.JARRED_FOOD.get(), "jarred_food");
+        registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FCreativeTabs.foodSlices(), mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                Component.translatable("feedback.jei.info.food_slice"));
         info(registration, FItems.SALT.get(), "salt");
         info(registration, net.minecraft.world.item.Items.GUNPOWDER, "gunpowder");
         info(registration, FItems.DOUGH.get(), "dough");

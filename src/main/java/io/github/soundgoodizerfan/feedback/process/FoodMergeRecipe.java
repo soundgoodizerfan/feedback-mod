@@ -38,7 +38,7 @@ public class FoodMergeRecipe extends CustomRecipe {
                 first = stack;
                 if (Cooking.find(level, stack).isEmpty())
                     return false;
-            } else if (stack.getItem() != first.getItem())
+            } else if (stack.getItem() != first.getItem() || !java.util.Objects.equals(FoodCut.of(stack), FoodCut.of(first)))
                 return false;
             seen++;
         }

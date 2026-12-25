@@ -552,6 +552,25 @@ public class FCreativeTabs {
                 }));
     }
 
+    /** Each food material's first edible form cut in half, with half its figures: what the tab and JEI show of slices. */
+    public static List<ItemStack> foodSlices() {
+        List<ItemStack> slices = new java.util.ArrayList<>();
+        forMaterials((id, m) -> {
+            if (m.get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).isEmpty())
+                return;
+            m.forms().values().stream().map(net.minecraft.core.registries.BuiltInRegistries.ITEM::get)
+                    .filter(item -> item.components().has(net.minecraft.core.component.DataComponents.FOOD)).findFirst().ifPresent(item -> {
+                        var whole = item.components().get(net.minecraft.core.component.DataComponents.FOOD);
+                        ItemStack slice = io.github.soundgoodizerfan.feedback.process.FoodCut.slice(new ItemStack(item), 1, 2,
+                                io.github.soundgoodizerfan.feedback.process.FoodCut.EVEN).copyWithCount(1);
+                        slice.set(net.minecraft.core.component.DataComponents.FOOD, new net.minecraft.world.food.FoodProperties(whole.nutrition() / 2,
+                                whole.saturation() / 2, whole.canAlwaysEat(), whole.eatSeconds() / 2, whole.usingConvertsTo(), List.of()));
+                        slices.add(slice);
+                    });
+        });
+        return slices;
+    }
+
     private static void fillFood(CreativeModeTab.Output out) {
         all(out, KITCHEN);
         // One skillet and one stock pot per material that is plate and conducts heat.
@@ -565,6 +584,7 @@ public class FCreativeTabs {
                 out.accept(io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotItem.of(id));
         });
         all(out, FOOD_ITEMS);
+        foodSlices().forEach(out::accept);
         // One fresh bottle per effect node on the brewing map, at its base length and first level.
         io.github.soundgoodizerfan.feedback.potion.PotionMap.get().<io.github.soundgoodizerfan.feedback.potion.PotionFeature.Effect>projected().forEach(e -> {
             ItemStack bottle = new ItemStack(FItems.POTION.get());

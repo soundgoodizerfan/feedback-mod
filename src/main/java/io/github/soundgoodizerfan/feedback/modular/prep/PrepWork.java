@@ -33,10 +33,8 @@ public final class PrepWork {
     private PrepWork() {
     }
 
-    /** The cut {@code n} marks (in any order) make; level 0 is whole. A ragged cut is bad, never refused. */
-    public static FoodCut cut(int[] marks, int n) {
-        if (n <= 0)
-            return new FoodCut(0, FoodCut.EVEN);
+    /** How even the pieces {@code n} marks (in any order) make are: a {@link FoodCut} grade. A ragged cut is bad, never refused. */
+    public static int cutGrade(int[] marks, int n) {
         int[] at = Arrays.copyOf(marks, n);
         Arrays.sort(at);
         float mean = (float) LINE / (n + 1), spread = 0;
@@ -48,8 +46,7 @@ public final class PrepWork {
             last = to;
         }
         float cv = (float) Math.sqrt(spread / (n + 1)) / mean;
-        int level = n >= ModularTuning.CUT_MINCED_MARKS ? 2 : 1;
-        return new FoodCut(level, cv < ModularTuning.CUT_EVEN_CV ? FoodCut.EVEN : cv < ModularTuning.CUT_MIXED_CV ? FoodCut.MIXED : FoodCut.RAGGED);
+        return cv < ModularTuning.CUT_EVEN_CV ? FoodCut.EVEN : cv < ModularTuning.CUT_MIXED_CV ? FoodCut.MIXED : FoodCut.RAGGED;
     }
 
     /**
@@ -158,7 +155,7 @@ public final class PrepWork {
         if (n == 0)
             return 0f;
         int[] at = marks.stream().mapToInt(Integer::intValue).toArray();
-        int grade = cut(at, n).grade();
+        int grade = cutGrade(at, n);
         float share = grade == FoodCut.EVEN ? 1f : grade == FoodCut.MIXED ? ModularTuning.PLACE_MIXED_SHARE : ModularTuning.PLACE_RAGGED_SHARE;
         return Mth.clamp(n * share / ModularTuning.PLACE_TARGET, ModularTuning.POUR_MIN, ModularTuning.POUR_MAX);
     }
