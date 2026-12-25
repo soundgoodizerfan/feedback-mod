@@ -4,6 +4,17 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-24
 
+- The Solar Mirror throws sunlight at a block, up to 32 blocks, and heats it; several mirrors aimed at one block add up (see Solar Mirror).
+- The Crucible Lid shuts air out of a crucible: crucible steel, Bone Char and Bone Oil from bone, and ore reduced with carbon that pays more metal run under it, and reactive metals stop scaling in the melt (see Crucible Lid).
+- A Damper set in a coke oven or smeltery wall lets heat out while open. Logs held hotter than charcoal's band in a coke oven become Hard Charcoal, a fuel between charcoal and coke (see Damper, Coke Oven).
+- The Liquid Thermometer reads a range and step set by its liquid and glass, mercury in glass among them (see Instruments).
+- The Gimbal Nozzle swings a thruster's jet up to 15 degrees on two controller channels (see Thruster).
+- A diamond coat grows on a cutting head in the Reactor from methane and hydrogen, and hardens its edge (see Reactor, Tools and Weapons).
+- Pipes fill and drain molten metal in a crucible or smeltery (see Pipe).
+- A sulfide concentrate roasts to its calcine with sulfur dioxide, and the electrolytic cell gives scrap of each metal that plated on a cathode (see Ore Processing, Electrolytic Cell).
+- Nitro powder can be thinned with fuel in the Mixer down to 60% nitro, and stamped powder poured back keeps its figures (see Mixer).
+- The Cook Probe reads food in any heat vessel (see Instruments).
+- With MCA Reborn installed, hafted tool gifts are valued by what they do. With Townstead installed, village cooks take only food a villager loaded (see the MCA and Townstead pages).
 - A weapon too heavy for its grip also strikes worse in its style, most in wide arcs (see Tools and Weapons, Combat). Off-hand chop and hook have their effects.
 - The Recipe Data Stick records wood cuts at the Woodworking Table as well as stone cuts (see Recipe Data Stick).
 - Every armor and exosuit shape has its own icon, on the finished piece and on the loose plate or frame, and shows the lining's color as well as the plate's (see Armor, Exosuit).

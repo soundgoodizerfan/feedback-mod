@@ -42,7 +42,7 @@ What that means in practice:
 ## Other routes
 
 - **Iron Ingot from ore.** Raw iron, crushed ore, concentrate or dust with charcoal, held between **1420 and 1650 Tu**, fastest near 1500, spoiling to Burnt Iron above 1750, gives the Iron Ingot ([Iron](Iron.md#getting-it)).
-- **Wrought iron to steel.** A Wrought Iron Ingot (nugget, scrap, swarf or dust) with charcoal held between **1000 and 1250 Tu**, fastest near 1100, spoiling to Burnt Iron above 1400, gives steel more slowly ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)). Dust or swarf holds for less than an ingot: a finer form carburizes sooner.
+- **Wrought iron to steel.** A Wrought Iron Ingot (scrap or dust) with charcoal held between **1000 and 1250 Tu**, fastest near 1100, spoiling to Burnt Iron above 1400, gives steel more slowly ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)). Dust holds for less than an ingot: a finer form carburizes sooner. Under a shut [Crucible Lid](Crucible_Lid.md) the same route holds between **1000 and 1500 Tu**, fastest near 1250, with charcoal, hard charcoal or coke.
 - **Four Steel Swarf** (from [drilling](Drill_Press.md), [turning](Lathe.md) or [grinding](Grinding_Wheel.md) steel) can be melted back into a steel ingot in the same band, with an even shorter hold.
 
 ## After steel

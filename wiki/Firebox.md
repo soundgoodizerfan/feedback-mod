@@ -41,6 +41,7 @@ An item burns according to what it's *made of*: logs, stripped logs, wood blocks
 | Logs | 760 Tu | 1140 Tu | 21.5 to 50 s | 12% |
 | Coal | 1180 Tu | 1770 Tu | 2 min | 10% |
 | Charcoal | 1220 Tu | 1830 Tu | 80 s | 6% |
+| Hard Charcoal | 1285 Tu | 1928 Tu | 2 min | 5.5% |
 | Coke | 1350 Tu | 2025 Tu | 2 min 40 s | 5% |
 | Block of Coal | 1180 Tu | 1770 Tu | 18 min | 10% |
 | Blaze Powder | 2000 Tu | 3000 Tu | 20 s | 12% |

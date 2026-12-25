@@ -33,6 +33,7 @@ The [Coke Oven](Coke_Oven.md) is a closed box built the same way, for charcoal a
 
 - **Right-click the controller with an empty hand** to open its screen, laid out like the [Crucible](Crucible.md#using-it): charge slots on the left, the Heat gauge and Melt tank on the right and a status line over the slots. The screen is drawn in the smeltery's own brick inside an iron band, and embers and firelight rise from the bottom as it heats. Hover the tank for amounts. The tank shows a [layered melt](Casting.md#layered-melts) the same way.
 - **Drop items into the open top** and they fall into free charge slots one at a time, then melt as they heat. Anything living that stands in the pit while it is hot and holds melt is burned.
+- A [pipe](Pipe.md) against the walls fills the tank with molten metal and drains it, top layer first.
 - Every interior cell holds **1296 mB** of melt (a block of metal), and every floor cell gives one charge slot.
 - The screen shows three rows of nine slots. With more slots than that, scroll the rows with the mouse wheel. Shift-clicking a stack fills free slots out of sight too.
 - Melt amounts read as blocks, ingots, nuggets and leftover mB. Every layer in the tank gauge is at least 4 pixels tall.
@@ -63,6 +64,10 @@ The hottest the smeltery can run is the **service temperature of its weakest wal
 A smeltery of Smeltery Bricks, at 1300 Tu, melts copper, bronze, brass, gold and cast iron, but not steel or wrought iron ([melting points](Casting.md#melting)).
 
 Run hotter than that and the block wears and smokes. The weakest wall block glows white-hot and pulses as it wears, with smoke, sparks and crackle, so you can see which block will fail. When it is spent it breaks, and the melt runs out of the hole and settles into the world as [molten metal](Molten_Metal.md). Someone standing near the hole is burned by it. Replace the weakest block with one that stands more heat, or run the box cooler.
+
+## Damper in the wall
+
+A [Damper](Damper.md) set into the wall in place of a wall block counts as wall while it is shut. Open, it lets heat out of the box, which cools the smeltery.
 
 ## Drain
 

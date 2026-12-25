@@ -1,6 +1,6 @@
 # Coke Oven
 
-The coke oven is a closed box of brick with a fire under its floor. It chars whole stacks of logs into charcoal and bakes coal into **Coke**, and it collects the tar that comes off. It is crafted at a plain crafting table.
+The coke oven is a closed box of brick with a fire under its floor. It chars whole stacks of logs into charcoal or **Hard Charcoal** and bakes coal into **Coke**, and it collects the tar that comes off. It is crafted at a plain crafting table.
 
 ## Crafting
 
@@ -17,7 +17,7 @@ Build a closed box of wall blocks and set the **Coke Oven Controller** into any 
 - The inside is **3 to 7 blocks** wide, **3 to 7** deep and **2 to 7** high.
 - The floor, the four walls and the roof are solid blocks, each made of a material that has a service temperature (brick, stone, metal and the like). Brick walls hold about **1000 Tu**.
 - The inside is empty.
-- The controller, the Hatch and the Tap count as wall blocks.
+- The controller, the Hatch and the Tap count as wall blocks. So does a [Damper](Damper.md): shut it is wall, and open it lets heat out of the box.
 
 When the box is not whole, Jade shows "Not a sealed oven: open to the air".
 
@@ -33,16 +33,17 @@ When the box is not whole, Jade shows "Not a sealed oven: open to the air".
 
 Put fire under the floor: a [Firebox](Firebox.md), a [Campfire](Campfire.md) or any other source that heats the floor cells. The box loses heat through its surface, so more fire reaching the floor settles it hotter as well as faster.
 
-About one wood fire under a 3x3 floor gives the charcoal band. Several coal or charcoal fires give coke heat. Charcoal fuel in a single firebox on a small oven runs near 700 Tu, which ruins logs. A [Thermometer](Instruments.md#thermometer) reads the box.
+About one wood fire under a 3x3 floor gives the charcoal band. Several coal or charcoal fires give coke heat. Charcoal fuel in a single firebox on a small oven runs near 700 Tu, which makes hard charcoal from logs. A [Thermometer](Instruments.md#thermometer) reads the box.
 
 ## Recipes
 
 | Charge | Heat | Holds for | Gives per item |
 | --- | --- | --- | --- |
-| Logs | 300 to 500 Tu, best near 400; spoils at 700 Tu | 1200 ticks | Charcoal and 20 mB Wood Tar |
+| Logs | 300 to 500 Tu, best near 400 | 1200 ticks | Charcoal and 20 mB Wood Tar |
+| Logs, two per result | 500 to 900 Tu, best near 700; spoils at 1100 Tu | 1800 ticks | [Hard Charcoal](#hard-charcoal) and 40 mB Wood Tar |
 | Coal | 900 to 1300 Tu, best near 1100; spoils at 1500 Tu | 1800 ticks | Coke and 25 mB [Phenolic Resin](Polymer_Materials.md#phenolic-resin-and-its-plastics) |
 
-Logs past 700 Tu become [Charred Remains](Heat.md#failed-batches).
+Logs held past 1100 Tu become [Charred Remains](Heat.md#failed-batches).
 
 The run is airless only while the box is sealed. A hole, a missing roof or a worn-out wall makes it an open vessel: it cools and nothing chars.
 
@@ -53,6 +54,10 @@ The oven can run only as hot as its weakest wall block stands. A wall block past
 ## Wood Tar
 
 **Wood Tar** is a fluid from charring logs, in the oven's tank and also in the tank of a [Kiln or Annealing Furnace](Furnaces.md#charcoal), 20 mB a log.
+
+## Hard Charcoal
+
+**Hard Charcoal** is logs charred past charcoal's band, two logs to one piece. It is a fuel between charcoal and coke: it burns at 1285 Tu for 2 min in a [Firebox](Firebox.md#fuels), and it supplies the carbon of [steel](Steel.md#making-it) like charcoal. Open a [Damper](Damper.md) in the wall to hold the oven in the charcoal band when the fire runs hot, or leave it shut to reach this one.
 
 ## Coke
 

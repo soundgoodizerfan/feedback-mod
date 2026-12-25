@@ -20,11 +20,15 @@ public final class LiquidThermometerPairs {
     private LiquidThermometerPairs() {
     }
 
-    /** Material id to a bucket of it, for every material that has a fluid of ours (molten or plain) or is plain water. */
+    /** The highest melting point (Tu) of a liquid listed here: any melt fills a column, but a list of every molten metal in every glass is no use to read. */
+    private static final float LISTED_MELTS_BY_TU = 50f;
+
+    /** Material id to a bucket of it, for every material liquid near room heat that has a fluid of ours (molten or plain) or is plain water. */
     public static Map<ResourceLocation, ItemStack> buckets(Map<ResourceLocation, Material> materials) {
         Map<ResourceLocation, ItemStack> out = new LinkedHashMap<>();
         materials.forEach((id, m) -> {
-            if (m.thermal().expansion().isEmpty() || m.thermal().meltingPoint().isEmpty() || m.thermal().boilingPoint().isEmpty())
+            if (m.thermal().expansion().isEmpty() || m.thermal().boilingPoint().isEmpty()
+                    || m.thermal().meltingPoint().filter(t -> t.value() <= LISTED_MELTS_BY_TU).isEmpty())
                 return;
             for (String name : new String[] { id.getPath(), "molten_" + id.getPath() }) {
                 var fluid = BuiltInRegistries.FLUID.getOptional(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), name));

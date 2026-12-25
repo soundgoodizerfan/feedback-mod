@@ -1,6 +1,6 @@
 # Damper
 
-A vent flap that you build against a [Crucible](Crucible.md). Open, it **lets heat out**.
+A vent flap that you build against a [Crucible](Crucible.md), or set into the wall of a [Smeltery](Smeltery.md) or [Coke Oven](Coke_Oven.md). Open, it **lets heat out**.
 
 ## Crafting
 
@@ -14,6 +14,10 @@ Place it against the crucible's side, the same way as [Insulation](Insulation.md
 
 - **Right-click** to open or close it.
 - A [Timer](Timer.md), [Bimetallic Strip](Bimetallic_Strip.md) or [Controller](Controller.md) can open and close it for you.
+
+## In a wall
+
+Set into the wall of a smeltery or coke oven in place of a wall block, a damper counts as wall while it is shut. Each open one lets heat out of the box. In a coke oven it brings a box that runs too hot for charcoal back into its band.
 
 ## Uses
 

@@ -92,6 +92,7 @@ Some reactions give off heat, which warms the reactor.
 | **Diamond (vapor)** | one Diamond Seed, 8 mB [methane](Chemicals.md#fluorine-and-ptfe), 72 mB hydrogen, **1.5 Pu** at least (best at 2 Pu) | 2 Diamonds and 64 mB hydrogen; over 950 Tu, a Graphite instead | 780 to 950 Tu, best 880 |
 | **Purify redstone** | one Redstone dust, 50 mB sulfuric or hydrochloric acid | one [Purified Redstone](Metals.md#superconductor) | 40 to 120 Tu, best 60 |
 | **Superconductor anneal** | one fine wire of Redstone Filament with texture 1, 2 or 3, 160 mB oxygen, **3.8 Pu** at least (best at 4.6 Pu) | a poor, fair or best Redstone Superconductor Wire (by texture), the oxygen returned; too hot, redstone dust | 840 to 920 Tu, best 880 |
+| **Diamond coat (CVD)** | one cutting head, 8 mB methane and 72 mB hydrogen, **1.5 Pu** at least (best at 2 Pu) | the head wearing a diamond coat, 64 mB of the hydrogen returned | 780 to 950 Tu, best 880 |
 | **Synthesize cryolite** | one alumina, 300 mB hydrofluoric acid, 150 mB [lye](Chemicals.md#lye) | 2 Cryolite Dust, and some heat | 80 to 160 Tu, best 110 |
 | **Molten cryolite** | one Cryolite Ore | 144 mB [cryolite bath](Chemicals.md#cryolite-bath) | melts at 1010 Tu |
 | **Molten cryolite dust** | one Cryolite Dust | 72 mB cryolite bath | melts at 1010 Tu |

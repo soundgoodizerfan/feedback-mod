@@ -25,6 +25,8 @@ The screen has three input slots, an output slot, a **Draw** button, a tank gaug
 - A row that makes an item puts it in the output slot, one per part of the mixture.
 - A row that makes a fluid holds it at the fluid port until a pipe drains it. Meanwhile the drum refuses more fluid and Draw is blocked.
 - With no row, the output is a **Mixture** item. Its tooltip gives rough shares (*mostly* one part, *some* of another, *a little* of a third) and lists any fluid parts. Powder Mixtures go in a charge slot of the press; the press refuses a Mixture with fluid parts.
+- A nitro powder (nitrocellulose or dynamite dust) with up to 40% of any fuel, so at least **60% nitro**, comes out as that powder, weaker for the thinning. It needs no saltpeter.
+- Stamped powder poured back into the drum comes out as that powder again with its figures averaged over the charges.
 - Any fuel with saltpeter, and optionally sulfur, comes out as gunpowder items that carry the mix's figures ([Ammunition](Ammunition.md#gunpowder)).
 - Drawn hotter than a row's top temperature, the result is a **Mixture** item.
 - Molten metal in a drum colder than its melting point is set solid. It stays a part, but Draw refuses until the drum is heated.

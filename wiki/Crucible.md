@@ -40,6 +40,7 @@ A built crucible is drawn as a plain square box with straight vertical walls, a 
 ## Using it
 
 - **Right-click with an item** to drop one in. A bucket or other fluid container is poured into the crucible's tank as far as it has room, and the empty bucket comes back (water in the tank is what turns dipped dirt into clay and sets concrete powder into concrete). It holds as many items as it has charge slots.
+- A [pipe](Pipe.md) against the crucible fills its tank with molten metal and drains it, top layer first.
 - A different ionic fluid poured into a tank that holds one reacts with it, and a hot solution boils down to its salt dust ([Chemistry](Chemistry.md#mixing-solutions)).
 - **Right-click with an empty hand** to open its screen. The item slots fill the left in rows of six; the **Heat** gauge and the **Melt** tank stand against the right edge, each labelled above, and a status line sits over the slots. A vessel with more than five rows of slots scrolls with the mouse wheel over them. Inputs and finished products share the slots: a product lands in a free slot.
 - The **status line** says what the charge is doing (*Melting*), or why it is not (for example *Waiting for heat*). With no charge in progress and metal in the tank it reads *Holding melt*; with nothing inside it is empty.
@@ -73,6 +74,7 @@ The crucible notices what's built against it:
 - A **heat source** against the crucible heats it through the face the source points at; see [Heat](Heat.md#heat-sources-have-a-facing). An [Arc Head](Arc_Furnace.md#the-arc-head) set on top lets it melt what no fire can, though the [Arc Hearth](Arc_Furnace.md#the-arc-hearth) holds more. An [Induction Coil](Induction.md#induction-coil) set against it melts metal cleanly, but only while the crucible holds metal.
 - **[Insulation](Insulation.md)** blocks against its sides help it hold heat.
 - **[Dampers](Damper.md)** against its sides let you dump heat on demand.
+- A **[Crucible Lid](Crucible_Lid.md)** fitted on top shuts the air out for the rows that want none.
 - A **[Bimetallic Strip](Bimetallic_Strip.md)** against it makes a simple thermostat.
 - A **[Thermometer mounted](Instruments.md#thermostats)** on any face lets a [Controller](Controller.md) read it.
 - A **[Powered Bellows](Powered_Bellows.md)** goes against the **firebox**, not the crucible.

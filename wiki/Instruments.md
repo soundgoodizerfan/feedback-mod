@@ -19,6 +19,7 @@ Every reading has a limit, shown in the last column. Sorted by what they measure
 | [Test Strip](#test-strip) | Toxin in a food | Steps of 0.025 Qu/mB |
 | [Cook Probe](#cook-probe) | How far a food has cooked and charred, and its water | Nearest 0.1% |
 | [Thermometer](#thermometer) | Temperature of items and blocks | 25 Tu steps |
+| [Liquid Thermometer](#liquid-thermometer) | Temperature of items and blocks, within its liquid's range | Steps set by the liquid and glass |
 | [Pyrometer](Optics.md#pyrometer) | Temperature of a vessel up to 24 blocks away | 10 Tu steps |
 | [Pressure Gauge](#pressure-gauge) | Pressure in a boiler, vessel, pipe or tank | 0.5 Pu steps |
 | [Manometer](#manometer-and-bourdon-standard) | Pressure, coarsely | 2 Pu steps |
@@ -76,7 +77,7 @@ What a mounted instrument reads depends on the block under it:
 | Balance Scale, Analytical Balance | Mass of the piece on a station |
 | Scratch File Set, Indenter | Hardness of the piece on a station |
 | Spectrometer | Share of each constituent of a station's piece, or of the block; the card's channel picks one, largest first |
-| Cook Probe | A skillet or campfire: the least cooked, the most charred and the driest of its pieces |
+| Cook Probe | A skillet, campfire or other vessel holding food: the least cooked, the most charred and the driest of its pieces |
 | Component Tester | Response and condition of a placed part |
 | Flux Meter | Flux of a reactor core |
 | XP Meter | Level and points of an XP holder or wire |
@@ -245,7 +246,7 @@ feedback:cook_probe
 
 Carry it anywhere in your inventory. A food's tooltip gains *Cooked* and *Charred* lines beside the water line, each in percent to the nearest tenth.
 
-**Right-click a [Skillet](Skillet.md) or a [Campfire](Campfire.md)** and it reads every piece on it at once: the name, then cooked, charred and water percent for each. An empty pan or fire says *"Nothing on it to read."* See [Food](Food.md#reading-what-you-made).
+**Right-click a [Skillet](Skillet.md), a [Campfire](Campfire.md) or any other heat vessel holding food** (a furnace, smoker, kiln or [Crucible](Crucible.md), for example) and it reads every piece in it at once: the name, then cooked, charred and water percent for each. A crucible under a shut [lid](Crucible_Lid.md) reads nothing. An empty pan or fire says *"Nothing on it to read."* See [Food](Food.md#reading-what-you-made).
 
 ## Thermometer
 
@@ -271,6 +272,24 @@ It reads in steps of **25 Tu**. Steel's window is 60 Tu wide, about two steps. F
 
 - **Bellows thermostat**: *Input → Less Than (window bottom) → Switch* on the bellows' shaft.
 - **Two-sided control**: one comparison runs the bellows, another opens a [Damper](Damper.md) when it is too hot.
+
+## Liquid Thermometer
+
+A thermometer made of a chosen liquid in a chosen glass. It is carried, read and mounted like the Thermometer, and the Thermometer's readings and [thermostats](#thermostats) apply to it. Its step and range come from what it is made of.
+
+Crafted in the crafting grid in one column, top to bottom: a glass bottle or glass ingot of any glass, a bucket of a liquid and a plate of any metal. The empty bucket comes back.
+
+- **Range.** It reads from the liquid's melting point up to the lower of the liquid's boiling point and the glass's service temperature.
+- **Step.** The more the liquid expands over the glass, the finer the step.
+- **Out of range** it gives words only, and a plain Thermometer you also carry is read instead.
+
+| Liquid and glass | Range | Step |
+| --- | --- | --- |
+| Mercury in plain glass | -38.8 to 357 Tu | 5 Tu |
+| Ethanol | -114 to 78 Tu | 0.5 Tu |
+| Water | 0 to 100 Tu | 4 Tu |
+| Gallium in plain glass | 29.8 to 500 Tu | 26 Tu |
+| Gallium in quartz glass | 29.8 to 1000 Tu | 14 Tu |
 
 ## Pressure Gauge
 

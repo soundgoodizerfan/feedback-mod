@@ -20,6 +20,8 @@ Cooks and other villagers use Feedback's vessels (the furnace, smoker, blast fur
 - **Village stew.** A cook makes stew from a water bucket and six foods whenever storage has them: a meat or fish if there is one, then foods of different kinds, and nothing rotten. With few kinds in storage the foods repeat. The stew is ladled into bowls.
 - **Smelting.** Villagers smelt only what comes out solid: brick, ceramic and charcoal. They do not melt sand, ore or metal.
 
+Village cooks take out only food a villager loaded. Food you put in a vessel, campfire, skillet or stockpot stays there, and adding food to a pot a villager loaded makes the pot yours.
+
 Players who cook a food through at a vessel, campfire, skillet or stockpot earn Townstead's Cook experience for it. At a vessel it goes to the player who put the food in. Opening the screen earns nothing, and a piece added by a hopper or a villager makes the whole load nobody's.
 
 ## The Engineering Table

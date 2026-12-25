@@ -26,7 +26,7 @@ MCA's building scans count Feedback's Blast Furnace, Improved Blast Furnace, Smo
 ## Chores and gifts
 
 - MCA villagers accept Feedback's axes, hoes, blades and fishing tools for their chores: chopping, harvesting, hunting and fishing.
-- Feedback's furnaces, enchanting table, treatises and books, blueprints, platinum, silver, electrum and titanium ingots, and hafted tools are valued gifts.
+- Feedback's furnaces, enchanting table, treatises and books, blueprints, platinum, silver, electrum and titanium ingots, and hafted tools are valued gifts. A hafted tool is valued by what it does: a digging tool by its dig speed, as a pickaxe, shovel, hoe or axe of that speed would be, any other by its damage, as a sword. A broken tool is worth nothing.
 
 ## Hearts and standing
 

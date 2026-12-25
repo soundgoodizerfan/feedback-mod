@@ -13,6 +13,7 @@ Pipes that touch join into one run. An arm shows towards every neighbor the pipe
 - **Each pipe block adds 500 mB** to the run's capacity. Fluid belongs to the run, not to any one block, so it can be drawn from any pipe in it.
 - **A pipe only pushes:** each tick the run hands up to **200 mB** to whatever it touches. Something has to put fluid in: a [Pump](Pump.md), a [Gas Compressor](Gas_Compressor.md), or a [tray](Fractionating_Column.md#trays) with something drawn off it (a tray pushes its draw into a pipe beside it).
 - A run holds one fluid at a time, at one temperature. Hot fluid makes a hot line; it cools as the line's contents mix.
+- A pipe against a [Crucible](Crucible.md) or [Smeltery](Smeltery.md) fills it with molten metal and drains it. A drain takes the top layer first, at the vessel's own heat.
 
 **Right-click** a pipe with an empty hand to read its run: the fluid, how much it holds of what it can, its temperature in Tu, its pressure in Pu and how many pipes it has.
 

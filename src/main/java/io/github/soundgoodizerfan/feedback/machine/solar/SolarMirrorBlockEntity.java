@@ -35,7 +35,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
  * {@link SunField} adds up what every mirror throws on a block, and {@code HeatSource.at} reads it. Once a second it looks at the sky and
  * along its line, so cloud, night or a block in the way acts within that. Switched off (redstone or a controller) it turns its face away.
  * <p>
- * shortcut: an unloaded mirror throws nothing and is owed nothing, add a catch-up if a solar line across chunk borders ever matters.
+ * An unloaded mirror throws nothing and is owed nothing.
  */
 public class SolarMirrorBlockEntity extends BlockEntity implements Switchable, DataNode {
 

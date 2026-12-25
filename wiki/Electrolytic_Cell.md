@@ -56,7 +56,7 @@ A metal outside the window does not plate at any current.
 
 ### Taking the copper off
 
-Right-click with an empty hand to strip every whole ingot's worth off the cathode. If at least **95%** of the deposit is one metal, you get **ingots** of it. Below that, you get that metal's **scrap**. Anything less than a full ingot stays on the cathode.
+Right-click with an empty hand to strip every whole ingot's worth off the cathode. If at least **95%** of the deposit is one metal, you get **ingots** of it. Below that, you get **scrap**: the main metal's, and each other metal that plated in a whole ingot's worth gets its own scrap. Anything less than a full ingot stays on the cathode.
 
 Scrap can be hung as an anode again and refined.
 
@@ -65,7 +65,7 @@ Scrap can be hung as an anode again and refined.
 Once the anode is gone, the only thing left to do is split the water, which needs the **MV** band.
 
 - **On LV** the cell stops.
-- **On MV or higher** it keeps going, stripping whatever is left in the water onto your finished cathode, zinc included. Leave it too long and a cathode of pure copper becomes copper scrap.
+- **On MV or higher** it keeps going, stripping whatever is left in the water onto your finished cathode, zinc included. Leave it too long and a cathode of pure copper becomes scrap of the copper and of whatever plated with it.
 
 ### Dissolved metal
 
