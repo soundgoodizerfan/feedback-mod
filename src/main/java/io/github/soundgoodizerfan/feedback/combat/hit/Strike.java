@@ -81,11 +81,6 @@ public final class Strike {
         return offered(stack).stream().anyMatch(o -> o.style().delivery() == StrikeStyle.Delivery.LINE);
     }
 
-    /** How the build itself would rather strike: the best fit among the styles Auto may pick; null when it offers none. */
-    public static Offered preferred(ItemStack stack) {
-        return preferred(offered(stack), 0f);
-    }
-
     /** {@code o}'s fit in a grip over its limit by {@code strain}: a style that levers the head further from the hand pays more. */
     private static float strained(Offered o, float strain) {
         return strain <= 0f ? o.fit() : o.fit() / (1f + ModularTuning.strainWeight(o.style().id()) * strain);
@@ -96,6 +91,7 @@ public final class Strike {
         return who instanceof Player p ? Wielding.strain(p, stack) : 0f;
     }
 
+    /** Auto's pick: the best fit, as {@code strain} leaves it, among the styles Auto may pick; null when the build offers none. */
     private static Offered preferred(List<Offered> all, float strain) {
         Offered best = null, any = null;
         float bestFit = 0f, anyFit = 0f;
@@ -138,14 +134,9 @@ public final class Strike {
     }
 
     /**
-     * The share of its damage a blow struck in {@code chosen} keeps: its fit, as {@code who}'s grip strains it, over the best
-     * unstrained fit the build offers. The reference stays unstrained so a grip over its limit costs damage; with no strain it is
-     * the plain fit over the best fit.
+     * The share of its damage a blow struck in {@code chosen} keeps: its fit as {@code strain} leaves it, over the best unstrained
+     * fit the build offers. The reference stays unstrained so a grip over its limit costs damage.
      */
-    public static float share(LivingEntity who, ItemStack stack, Offered chosen) {
-        return share(offered(stack), chosen, strain(who, stack));
-    }
-
     private static float share(List<Offered> all, Offered chosen, float strain) {
         float best = 0f;
         for (Offered o : all)

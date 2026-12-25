@@ -115,7 +115,7 @@ public final class OffhandStrike {
         float bonus = EnchantmentHelper.modifyDamage(level, weapon, target, source, base) - base;
         // Vanilla's shield disable asks the attacker's main hand (LivingEntity.canDisableShield), so an off-hand chop answers here:
         // whether the shield takes this blow is read before the hurt, which then returns false.
-        Player blocker = target instanceof Player p && StyleEffects.has(player, weapon, "chop") && p.isDamageSourceBlocked(source) ? p : null;
+        Player blocker = target instanceof Player p && player.canHarmPlayer(p) && StyleEffects.has(player, weapon, "chop") && p.isDamageSourceBlocked(source) ? p : null;
         boolean landed = target.hurt(source, base * (0.2f + charge * charge * 0.8f) + bonus * charge);
         if (blocker != null && blocker.isUsingItem()) { // not already brought down by a main-hand chop this tick
             blocker.disableShield();
