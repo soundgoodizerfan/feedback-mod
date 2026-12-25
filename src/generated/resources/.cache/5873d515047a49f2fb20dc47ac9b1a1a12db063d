@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-24T20:03:18.944988427	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-24T20:14:24.109160667	Tags for minecraft:item mod id feedback
 803f163a6f8dd15ae63f694358034fec873ad9ed data/c/tags/item/bayonet_dies/bronze.json
 bc53525f995332ff20de75cd6b9e6fbe466e190a data/c/tags/item/bayonet_dies/cermet.json
 7c73b5fb58d2c671dcb934a0b62efa40f29a30ed data/c/tags/item/bayonet_dies/chromium.json
@@ -1894,6 +1894,7 @@ f802066f0bfeac8b2104cfb6bdc87a0c32b2a480 data/c/tags/item/dusts/blaze_powder.jso
 226b3620a78ce6f0a331588856791ae48281d824 data/c/tags/item/dusts/blazing_quartz.json
 44d38f6baf7b09e9e0d30de9f0da68b5be5c1c84 data/c/tags/item/dusts/bleached_soil.json
 13b20b03488c118b187f2990581a212ae54033fe data/c/tags/item/dusts/bloomery_slag.json
+a5a80207de427d8b1038dd35815b2be70b3fd41c data/c/tags/item/dusts/bone_char.json
 39ef2b8954503415f6d76215ae0acca003b69e2f data/c/tags/item/dusts/borax.json
 f8032ed878016c137778458ee945bb0f5d75c42d data/c/tags/item/dusts/boron.json
 13c93917b3d611d02eaea4ce7958782774fe4b5a data/c/tags/item/dusts/borosilicate_glass.json
@@ -4099,6 +4100,7 @@ b689e0d6152ae100dbf5e51399bbef53ef6123d9 data/c/tags/item/lumps/arcane_charcoal.
 4158f91f30f98c200e1ebd82e00fefa747fd1d89 data/c/tags/item/lumps/beryl.json
 7c29f5012e95f833a42ea4672b56dbc2b3076f38 data/c/tags/item/lumps/black_sand.json
 0479edbc4219bea74c04ab918a4e81b8a56e82c3 data/c/tags/item/lumps/bleached_soil.json
+e2a65724e5e0cbe21bcfd6c060a0de18f406378a data/c/tags/item/lumps/bone_char.json
 fe564b146ca95cd6f2c48bfcf66e28b9f222c72e data/c/tags/item/lumps/borax.json
 64e4d453b9d562180e421ad16dc94eb3a9907b1e data/c/tags/item/lumps/brilliance.json
 abd828c38073beb06a0ef0774587f98ef4d0cd7d data/c/tags/item/lumps/chalcopyrite.json

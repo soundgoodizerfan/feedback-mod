@@ -8638,6 +8638,22 @@
         "aspect": "thaumaturge:fabrico"
       }
     ],
+    "feedback:bone_char": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:bone_char_dust": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:bone_grip": [
       {
         "amount": 4,
@@ -17474,6 +17490,20 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:crucible_lid": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ignis"
       }
     ],
     "feedback:crucible_shell": [
