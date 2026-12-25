@@ -350,7 +350,7 @@ In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** mean
 | **Arroz con (food)** | bowl or plate, Mexican cuisine: a meat, fish or soybean and rice |
 | **Bolognese** | bowl or plate: minced meat, tomato and noodles |
 | **(food) Borscht** | bowl or plate, Eastern European cuisine, soup: beetroot or turnip |
-| **Burger** | bowl or plate, dry: minced meat and bread, dough or flatbread |
+| **Burger** | closed sandwich: minced meat |
 | **(food) Burrito** | rolled wrap, Mexican cuisine: a meat, fish or soybean |
 | **Calzone** | closed pie, Italian cuisine: a protein and tomato |
 | **Carbonara** | bowl or plate: pork, an egg and noodles |
@@ -362,7 +362,8 @@ In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** mean
 | **(food) Fried Rice** | bowl or plate, dry: a meat, fish, soybean or plant food, an egg and rice |
 | **Fruit Salad** | bowl or plate, dry: two different fruits, and no protein, starch, vegetable or mushroom |
 | **(food) Goulash** | bowl or plate, soup: a meat, onion and chile pepper |
-| **(food) Hot Dog** | rolled wrap: minced pork |
+| **(food) Gyro** | rolled wrap: minced meat |
+| **(food) Hot Dog** | rolled wrap: a sausage |
 | **(food) Kebab** | skewer: a protein |
 | **Loaded Fries** | bowl or plate, dry: sliced tuber and a cut meat or a cut fatty food |
 | **Mashed Potatoes** | bowl or plate, dry: minced tuber |
@@ -381,7 +382,7 @@ In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** mean
 | **Roast Dinner** | bowl or plate, dry: cooked meat, a tuber and a vegetable, no tomato |
 | **Salad** | bowl or plate, dry: a vegetable or mushroom, no protein, no starch |
 | **Salsa** | bowl or plate, dry: minced tomato, no protein, no starch |
-| **(food) Sandwich** | plate, dry: a protein, plant food or fat, and bread or dough |
+| **(food) Sandwich** | closed sandwich: a protein, plant food or fat |
 | **Shepherd's Pie** | pie: minced meat and a tuber |
 | **(food) Skewer** | skewer: a plant food, no protein |
 | **(food) Soup** | bowl or plate, soup: a plant food or protein |

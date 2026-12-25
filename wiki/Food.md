@@ -41,7 +41,7 @@ Knead [dough](Dough.md) by hand at the [Prep Table](Prep_Table.md) and bake it i
 
 ## Meat blocks and rods
 
-Every animal and seafood material (beef, pork, mutton, chicken, rabbit, cod, salmon, tropical fish, pufferfish, rotten flesh) has a **Block** (*Block of Beef*, nine raw items' worth, placeable, soft, mined fastest with a hoe) and a **Rod** (*Beef Rod*, one raw item's worth). Both can be eaten: hunger and saturation are the raw item's, times the number of raw items they hold. Eggs, spider eyes and phantom membrane have none. In a vessel the blocks and rods cook, dry, char and rot as the plain meat does. A meat rod also works as a tool handle.
+Every animal and seafood material (beef, pork, mutton, chicken, rabbit, cod, salmon, tropical fish, pufferfish, rotten flesh) has a **Block** (*Block of Beef*, nine raw items' worth, placeable, soft, mined fastest with a hoe) and a **Sausage** (*Beef Sausage*, one raw item's worth). Both can be eaten: hunger and saturation are the raw item's, times the number of raw items they hold. Raw they feed as raw meat; cooked through they feed as the cooked meat, and a sausage stays the same item when cooked. Eggs, spider eyes and phantom membrane have none. In a vessel the blocks and sausages cook, dry, char and rot as the plain meat does. A sausage is made at the [Prep Table](Prep_Table.md#cut-knead-shape) from minced raw meat, or in the [Rolling Mill](Rolling_Mill.md#what-it-makes) from raw, uncut meat, and keeps the meat's age and salt. A sausage in a rolled flatbread is a hot dog (see [Designations](Designations.md#food)).
 
 ## Reading what you made
 
@@ -98,11 +98,12 @@ A **dish** is a container with foods laid on it, one at a time, in the order you
 
 ### Putting one together
 
-- **Set a container down.** Sneak and right-click a block with a container in your main hand: a Ceramic Bowl, a Ceramic Plate, a Wooden Skewer, a baked Flatbread, a Pastry Dough or a [dough](Dough.md) (see [Making the containers](#making-the-containers)). It stands on the block as a **Placed Dish** and drops away if the block under it goes. A finished dish is set down the same way.
+- **Set a container down.** Sneak and right-click a block with a container in your main hand: a Ceramic Bowl, a Ceramic Plate, a Wooden Skewer, a baked Flatbread, a slice of bread (bread cut at the [Prep Table](Prep_Table.md#slices)), a Pastry Dough or a [dough](Dough.md) (see [Making the containers](#making-the-containers)). It stands on the block as a **Placed Dish**, turned to face you, and drops away if the block under it goes. [Jade](Mod_Jade.md) shows the dish's name, and the helpings left once it has been eaten from. A finished dish is set down the same way.
 - **Lay a food.** Right-click the dish with a food in your main hand. One of it goes on top of the foods already there. Raw and cooked foods both go on, as they are, with whatever was done to them ([cut](Prep_Table.md#slices), kneaded, salted, smoked). A food lying on another touches it: they share water and warmth (see [What the dish is](#what-the-dish-is)). A [potion poured over a serving](Brewing_Stand.md) goes into the dish with it. A food that leaves a container behind (a stew's bowl, a honey bottle) gives it back to you. A refusal is said on the screen and the food stays in your hand.
 - **Season it.** A dry seasoning (salt, pepper, sugar) is laid like a food, up to four pinches of one kind. It takes no room and needs a food under it.
 - **Take a food off.** Right-click with a [hand knife](Prep_Table.md#crafting). The top food comes back to you as it was laid, with its cut, knead and state. A liquid and a pinch of seasoning cannot be lifted off. The knife does not wear.
 - **Roll a wrap.** Sneak and right-click a flatbread that has food on it with a hand knife: it rolls up over its filling, which holds more and covers it. Do it again and it lies flat. Nothing goes on or comes off a rolled wrap until it is opened.
+- **Make a sandwich.** Set a slice of bread down, lay foods on it and lay a second slice last: that closes it. Nothing more is laid on a closed sandwich until a knife lifts the top slice off. An open slice has no special name. Whole bread and slices of other foods start no dish.
 - **Close a pie.** A pastry laid last closes a pie; without one it stays open. A pastry shaped as **Lattice** at the [Prep Table](Prep_Table.md#cut-knead-shape) lets the steam out; any other closes the pie shut. Nothing more is laid on a pie with a lid until a knife lifts the lid off.
 - **Pick it up.** Right-click with an empty main hand. The dish goes into your hand; a hot one burns it (see [Hazards](Hazards.md)), and an overfull one spills as it is lifted.
 - **Eat from it.** Sneak and right-click with an empty main hand to eat one helping. You need room in your hunger bar to eat. A dish is eaten in as many helpings as it has hunger points, at most four, each a share of its hunger and saturation with the dish's effects whole, so a risky dish is as risky in every helping. A dish that has been eaten from cannot be added to, taken from or picked up. The last helping leaves the bare container standing, and a dish whose container is dough leaves nothing. Breaking a dish nobody has eaten from drops it whole; breaking one that has been eaten from drops its container.
@@ -123,6 +124,7 @@ Hold a [Recipe Card](Prep_Table.md#recipe-cards) in your off hand and each food 
 | **Flatbread**, flat | baked [dough](Dough.md#flatbread) | 0.35 L (up to 7 hunger) | 0.95 s | runs off |
 | **Flatbread**, rolled | the same, rolled | 0.7 L (up to 14 hunger), covered | 1.3 s | runs off |
 | **Pastry Dough** (a pie) | a dough and an egg | 0.6 L (up to 12 hunger), sealed when closed | 1.2 s | stays |
+| **Slice of bread**, sandwich | bread cut at the [Prep Table](Prep_Table.md#slices) | 0.5 L, covered when closed | eaten whole | no liquid |
 | **Dough** (bread) | a dough kneaded and shaped | 0.35 to 0.7 L by shape | 0.95 to 1.3 s | runs off |
 
 A container's tooltip shows its volume. A **crock** is a deep lidded pot of clay: it holds twice what a bowl does and its lid keeps the soup in, so a stew stays moist and does not slop. A **shish skewer** is the ordinary long skewer. A **satay stick** is a short thin stick that holds half as much: a bite or two of meat, quick to cook. A wrap's container is a food, not a shaped part: it counts toward the dish, so a raw flatbread dough feeds almost nothing. A plate is the big meal you cannot eat in a hurry; a skewer is a bite you can eat mid-fight.
@@ -143,7 +145,7 @@ The recipe viewer's part card for each container shows the bench and tool for ea
 
 ### Pies and wraps
 
-**Pies.** Set a **Pastry Dough** (a dough and an egg, two from the bench) down as the container, lay a vegetable or fruit filling and optionally a meat, and close it with a second pastry. A pie is baked after it is put together: pick it up and set it in a heated vessel (a hearth, an oven). Raw, it feeds little and carries whatever was live in the filling; baked through, it kills the load and fills out the meal. Left on, it dries and then chars like any food. A closed crust seals the pie, so it neither dries, rots nor spills; a lattice is open, so it dries and cooks fastest. Named from its filling: *Pumpkin Pie*.
+**Pies.** Set a **Pastry Dough** (a dough and an egg, two from the bench) down as the container, lay a vegetable or fruit filling and optionally a meat, and close it with a second pastry. A pie is baked after it is put together: pick it up and set it in a heated vessel (a hearth, an oven). Raw, it feeds little and carries whatever was live in the filling; baked through, it kills the load and fills out the meal. Left on, it dries and then chars like any food. A closed crust seals the pie: it does not dry out or spill, and it cooks through as fast as an open one. A lattice is open, so it dries. Named from its filling: *Pumpkin Pie*.
 
 **Wraps.** A baked Flatbread is the container. Lay the filling, then roll it with a knife. A flat wrap is open and holds less; a rolled one is covered, so water creeps and food spills half as fast, and it dries out slower on a rack.
 
@@ -153,7 +155,7 @@ The recipe viewer's part card for each container shows the bench and tool for ea
 - **Something live**: one raw food taints the whole dish. Cook the foods first.
 - **Toxin** is a concentration over the whole mixture, not a sum: more food dilutes it without removing it.
 - **Buffs** work as in a stew: the foods' compounds are blended by amount, and fat and fiber delay and stretch them.
-- Eating it from the hand returns the container (bowl, plate, skewer) as the same part in the same material, ready to use again. It goes to your hand if the stack empties, else to your inventory, else drops at your feet. A loaf of bread leaves nothing behind.
+- Eating it from the hand returns the container (bowl, plate, skewer) as the same part in the same material, ready to use again; a stew eaten from a Feedback wooden bowl gives that wooden bowl back. It goes to your hand if the stack empties, else to your inventory, else drops at your feet. A loaf of bread leaves nothing behind, and neither does a sandwich.
 
 **Dishes spoil.** A finished dish is as good as its worst food: it rots on the same clock as any food (warmer and wetter rots faster, in a chest or a pocket too), a rotten dish feeds less and can make you sick, and the [Ice Box](Ice_Box.md), a [Refrigeration Unit](Refrigeration_Unit.md) and a [Drying Rack](Drying_Rack.md) keep or dry it like any food. The clock starts when you first carry it or drop it. Taking a food off and laying it again neither freshens nor spoils it. A dish cannot be cooked again.
 
