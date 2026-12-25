@@ -2,6 +2,10 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-25
+
+- Cutting food at the Prep Table makes Sliced Food: one to five cuts give two to six slices, each with its share of the food's hunger, saturation and the rest, and cutting slices again minces them (see Prep Table, Slices).
+
 ## 2026-12-24
 
 - The Hammer Cam, Levitation Plate, Levitation Sleeve, Coupling Sleeve and Pyroelectric Plate can be crafted (see Mechanical Hammer, Levitation, Coupling Sleeve, Pyroelectric Plate).

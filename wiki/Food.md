@@ -34,7 +34,7 @@ Cook one piece by hand in the [Skillet](Skillet.md).
 
 Cook a whole batch in the [Stockpot](Stockpot.md).
 
-Put a bowl and foods together into a dish at the [Prep Table](Prep_Table.md).  Names for cut, dried and baked foods are under [Naming](#naming).
+Put a bowl and foods together into a dish at the [Prep Table](Prep_Table.md).  Names for cut, dried and baked foods are under [Naming](#naming). A food cut at the board becomes [Sliced Food](Prep_Table.md#slices).
 
 Knead [dough](Dough.md) by hand at the Prep Table and bake it into a better or worse loaf; bake flatbread to wrap a dish in.
 
