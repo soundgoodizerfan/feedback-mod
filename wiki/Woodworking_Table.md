@@ -35,4 +35,6 @@ Click a shape with measurable axes and a set-up row appears: **Piece**, which ax
 
 Plain cuts on the Saw tab, and parts with no measurable axes, stay one click.
 
+A [Recipe Data Stick](Data_Stick.md) in the off hand records a cut made on the Saw tab, for a [Power Cutter](Power_Cutter.md) to repeat.
+
 Metal parts are made at the [Smithing Table](Smithing_Table.md); stone, ceramic, glass and crystal at the [Stonecutter](Stonecutter.md). Parts are put together at the [Crafting Table](Crafting_Table.md) or the [Engineering Table](Engineering_Table.md). The pointer over the work area is the axe or saw.

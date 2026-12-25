@@ -1,6 +1,6 @@
 # Power Cutter
 
-A machine that cuts stock fed to it, two cuts a second, repeating a cut recorded on a [Recipe Data Stick](Data_Stick.md).
+A machine that cuts stock fed to it, two cuts a second, repeating a stone or wood cut recorded on a [Recipe Data Stick](Data_Stick.md).
 
 ## Crafting
 

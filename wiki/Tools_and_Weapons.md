@@ -146,7 +146,7 @@ The heads set how the tool fights, whatever it is named. [Combat](Combat.md#two-
 
 ### Strike styles
 
-Each head offers its own styles, and the [stance wheel](Combat.md#stance-wheel) picks one. On Auto the best fit for the build is used. A blow delivered in a style the build fits poorly does less damage, down to half. Two heads on one tool that offer the same style: the front head delivers it and takes the wear, and each blow wears the head that delivered it. Skills that cast their own blow ignore the style.
+Each head offers its own styles, and the [stance wheel](Combat.md#stance-wheel) picks one. On Auto the best fit for the build is used. A blow delivered in a style the build fits poorly does less damage, down to half. A weapon too heavy for its grip ([strain](Combat.md#two-hands-or-one-in-each)) fits every style worse: sweep and smash lose the most, chop somewhat less, slash, hook and pierce about half as much as the wide arcs, and thrust least. On Auto the style the grip handles best is used. A weapon within its grip is unaffected. Two heads on one tool that offer the same style: the front head delivers it and takes the wear, and each blow wears the head that delivered it. Skills that cast their own blow ignore the style.
 
 | Head | Styles |
 | --- | --- |
@@ -163,8 +163,8 @@ Each head offers its own styles, and the [stance wheel](Combat.md#stance-wheel) 
 - **Smash** hits one target and staggers it, longer the harder the impact, up to 3 seconds. On a shovel or hoe head it is a plain blow with no stagger.
 - **Sweep** hits a wider arc. The damage is split across everyone hit, and each is shoved sideways. It swings the shaft, so it is a blunt blow.
 - **Pierce** hits one target and ignores part of its armor, more the smaller the face: a pick's point is small, a broad hammer face ignores little. A point through mail opens a bleed.
-- **Chop** hits one target and knocks a raised shield down for as long as a vanilla axe does.
-- **Hook** pulls the target toward you. It does not bind or disable.
+- **Chop** hits one target and knocks a raised shield down for as long as a vanilla axe does. An off-hand chop does the same.
+- **Hook** pulls the target toward you, from the off hand too. It does not bind or disable.
 - **Strike** is the staff's swing ([Staff](Staff.md#striking)).
 
 Slash, chop and hook are edge blows; thrust and pierce are point blows; smash, sweep and strike are blunt.
