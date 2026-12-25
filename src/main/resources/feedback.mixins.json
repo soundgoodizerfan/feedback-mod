@@ -31,6 +31,7 @@
     "goety.CrusherServantFireMixin",
     "goety.CauldronFireMixin",
     "mca.ShiftTradeMixin",
+    "mca.ToolGiftMixin",
     "mca.VillagerReputationMixin",
     "mca.ChoreToolMixin",
     "townstead.ProvidersMixin",
