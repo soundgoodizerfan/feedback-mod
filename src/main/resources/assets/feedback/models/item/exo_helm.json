@@ -1,6 +1,33 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/helmet_0"
-  }
+    "layer0": "feedback:item/modular/armour/exo_helm_full_0",
+    "layer1": "feedback:item/modular/armour/exo_helm_full_1"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:variant": 1
+      },
+      "model": "feedback:item/armour/exo_helm_full"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 2
+      },
+      "model": "feedback:item/armour/exo_helm_half"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 3
+      },
+      "model": "feedback:item/armour/exo_helm_fishbowl"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 4
+      },
+      "model": "feedback:item/armour/exo_helm_trapezoid"
+    }
+  ]
 }

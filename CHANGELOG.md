@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-24
 
+- Every armor and exosuit shape has its own icon, on the finished piece and on the loose plate or frame, and shows the lining's color as well as the plate's (see Armor, Exosuit).
 - Throw sends bodies about twice as far, and looking up lobs them. A thrown body takes damage from the wall or creature it hits, as a kicked one does, and hurts that creature too (see Combat).
 - With Goety installed, the Enchanting Table writes Goety's own enchantments on foci, the Haunted Broom, thrones and other Goety items (see Goety Integration).
 - With Ars Nouveau installed, the Radiant Sourcelink turns radiation into Source and the Resonant Sourcelink turns shaft power into Source (see Radiant Sourcelink, Resonant Sourcelink).

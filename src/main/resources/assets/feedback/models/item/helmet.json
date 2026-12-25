@@ -1,6 +1,45 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/helmet_0"
-  }
+    "layer0": "feedback:item/modular/armour/round_0",
+    "layer1": "feedback:item/modular/armour/round_1"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:variant": 1
+      },
+      "model": "feedback:item/armour/round"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 2
+      },
+      "model": "feedback:item/armour/conical"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 3
+      },
+      "model": "feedback:item/armour/ridged"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 4
+      },
+      "model": "feedback:item/armour/tailed"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 5
+      },
+      "model": "feedback:item/armour/pointed_face"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 6
+      },
+      "model": "feedback:item/armour/pointed_hat"
+    }
+  ]
 }

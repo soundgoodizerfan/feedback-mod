@@ -70,7 +70,7 @@ public final class GearModels {
                 .map(inv -> inv.findCurios(s -> s.is(FModular.curio("bracer"))).stream().anyMatch(r -> r.slotContext().visible()))
                 .orElse(false);
     }
-    private static final int DEFAULT_SUIT = 0xFF2A3040;
+    static final int DEFAULT_SUIT = 0xFF2A3040;
     /** The tint of see-through glass: pale blue at a little under half opacity. */
     private static final int GLASS_TINT = 0x66A8D8F0;
 

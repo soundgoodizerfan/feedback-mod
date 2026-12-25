@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/modular/armour/exo_boots_boot_0",
+    "layer1": "feedback:item/modular/armour/exo_boots_boot_1"
+  }
+}

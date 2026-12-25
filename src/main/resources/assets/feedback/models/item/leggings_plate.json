@@ -1,6 +1,44 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/leggings_0"
-  }
+    "layer0": "feedback:item/modular/armour/plain_leggings_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:variant": 1
+      },
+      "model": "feedback:item/armour/plain_leggings"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 2
+      },
+      "model": "feedback:item/armour/articulated"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 3
+      },
+      "model": "feedback:item/armour/mail_chausses"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 4
+      },
+      "model": "feedback:item/armour/quilted"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 5
+      },
+      "model": "feedback:item/armour/sash_trousers"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 6
+      },
+      "model": "feedback:item/armour/long_skirt"
+    }
+  ]
 }

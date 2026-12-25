@@ -85,6 +85,8 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 
 ### Worn look
 
+Each frame variant has its own inventory icon, in the frame's color with the underlayer's color on a second layer. A loose frame shows the same icon as the finished piece.
+
 The dark cubes of the suit take the underlayer's color. Exo chests and their undersuit sleeves end at the wrist and leave the hand bare for a [glove](Accessories.md#glove) or [Exo Gloves](#exo-gloves). A worn [bracer](Accessories.md#bracer) with its Curios visibility on hides the chest's vambraces so the bracer shows. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted view's material (glass is pale blue).
 
 An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Full helm the trim is a faceplate with a different design per pattern, and on the Slab chest, legs and boots it is a paint job on the vambraces and thighs, and a badge on the breastplate. A fitted pauldron takes the chest's trim pattern, and the slab pauldron shows the painted livery.

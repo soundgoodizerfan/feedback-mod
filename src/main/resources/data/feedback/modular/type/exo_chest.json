@@ -3,12 +3,6 @@
   "equip": "chest",
   "school": "robotics:1",
   "sockets": {
-    "camo_netting": {
-      "wants": "camo_netting",
-      "on": "frame",
-      "optional": true,
-      "school": "robotics:1"
-    },
     "frame": {
       "wants": "exo_chest_frame",
       "wears": true,
@@ -25,6 +19,12 @@
       "carry": {
         "layer": 1
       }
+    },
+    "camo_netting": {
+      "wants": "camo_netting",
+      "on": "frame",
+      "optional": true,
+      "school": "robotics:1"
     },
     "gauge": {
       "wants": "gauge",

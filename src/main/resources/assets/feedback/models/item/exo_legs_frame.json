@@ -1,6 +1,33 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/leggings_0"
-  }
+    "layer0": "feedback:item/modular/armour/exo_legs_slim_0",
+    "layer1": "feedback:item/modular/armour/exo_legs_slim_1"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:variant": 1
+      },
+      "model": "feedback:item/armour/exo_legs_slim"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 2
+      },
+      "model": "feedback:item/armour/exo_legs_strut"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 3
+      },
+      "model": "feedback:item/armour/exo_legs_heavy"
+    },
+    {
+      "predicate": {
+        "feedback:variant": 4
+      },
+      "model": "feedback:item/armour/exo_legs_slab"
+    }
+  ]
 }

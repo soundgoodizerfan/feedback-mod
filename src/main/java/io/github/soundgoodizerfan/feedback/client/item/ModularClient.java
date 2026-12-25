@@ -40,7 +40,10 @@ public final class ModularClient {
         event.register((stack, layer) -> {
             GearBuild.Fill made = stack.get(FModular.FILL.get());
             // A relic's drawn head is painted whole: no material tints it.
-            return made == null || layer != 0 || relicPart(stack) > 0 ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(made);
+            if (made == null || relicPart(stack) > 0)
+                return 0xFFFFFFFF;
+            // Of the parts only a loose armour plate or frame has a second layer, the lining it does not hold yet.
+            return layer == 0 ? 0xFF000000 | MaterialColors.of(made) : layer == 1 ? GearModels.DEFAULT_SUIT : 0xFFFFFFFF;
         }, FModular.PARTS.stream().map(p -> (net.minecraft.world.item.Item) p.get()).toArray(net.minecraft.world.item.Item[]::new));
     }
 
@@ -320,6 +323,9 @@ public final class ModularClient {
         // A hafted tool's model (HaftedModel) tints by the socket's place in the order, and its binding, tip, edge guard and spring have no layer number, so they are tinted all the same.
         boolean drawn = !type.heads().isEmpty() || (layer < order.size() && layer(type.sockets().get(order.get(layer))) < 9);
         GearBuild.Fill part = layer < order.size() && drawn ? design.fill(order.get(layer)) : null;
+        // The second layer of an armour icon is its lining; a piece with none shows the same dark suit there as on the body.
+        if (part == null && layer == 1 && stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularArmor)
+            return GearModels.DEFAULT_SUIT;
         return part == null ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(part);
     }
 }
