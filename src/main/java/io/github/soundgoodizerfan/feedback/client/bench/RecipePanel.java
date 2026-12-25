@@ -339,7 +339,7 @@ final class RecipePanel {
         // a food on the cursor gives the step its material
         ItemStack carried = menu.getCarried();
         if (!carried.isEmpty()) {
-            Optional<Material.Located> what = Material.find(ClientMaterials.on(Minecraft.getInstance().level), carried);
+            Optional<Material.Located> what = Material.find(ClientMaterials.on(Minecraft.getInstance().level), io.github.soundgoodizerfan.feedback.process.FoodCut.whole(carried));
             if (what.isPresent() && !step(i).material().isEmpty()) {
                 skin.cue(GuiSkin.Cue.SEAT, null, 1f);
                 plan.set(i, new Entry(plan.get(i).from(), what.get().id().toString()));

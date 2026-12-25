@@ -31,7 +31,7 @@ public class FoodTooltip {
         var level = Minecraft.getInstance().level;
         // Which part of a dish it can be, read off the dish types' own roles: by its traits, never by what it is called.
         var located = io.github.soundgoodizerfan.feedback.process.Material.find(
-                io.github.soundgoodizerfan.feedback.process.ClientMaterials.get(), event.getItemStack().getItem());
+                io.github.soundgoodizerfan.feedback.process.ClientMaterials.get(), io.github.soundgoodizerfan.feedback.process.FoodCut.food(event.getItemStack()));
         if (located.isPresent()) {
             java.util.Map<String, java.util.List<Component>> roles = new java.util.LinkedHashMap<>();
             var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();

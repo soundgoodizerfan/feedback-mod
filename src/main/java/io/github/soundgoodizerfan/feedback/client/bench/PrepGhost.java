@@ -55,7 +55,7 @@ final class PrepGhost {
     }
 
     private static boolean of(ItemStack stack, String material, java.util.Map<net.minecraft.resources.ResourceLocation, Material> materials) {
-        return !stack.isEmpty() && Material.find(materials, stack).map(l -> l.id().toString().equals(material)).orElse(false);
+        return !stack.isEmpty() && Material.find(materials, io.github.soundgoodizerfan.feedback.process.FoodCut.whole(stack)).map(l -> l.id().toString().equals(material)).orElse(false);
     }
 
     /** Whether a piece has had what a lay, cut or knead step does to it. */

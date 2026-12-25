@@ -114,6 +114,8 @@ public final class DishBake {
 
     /** A food part's cut (level, grade) and pour off its state; absent state is whole, and a finish nobody poured is the automation floor. */
     private static final String CUT = "cut", EVENNESS = "evenness", POUR = "pour";
+    /** How much of the whole food a part is ({@link FoodCut#share}): its volume and nutrition go by it. Absent is a whole food. */
+    public static final String SHARE = "share";
 
     public static FoodState stateOf(Fill p, Material.Food food) {
         FoodState f = fresh(food, p.form());
@@ -342,7 +344,8 @@ public final class DishBake {
                 held = new FoodProperties(0, 0f, false, done.eatSeconds(), Optional.empty(), java.util.List.of());
             if (p.form().equals("cooked"))
                 done = held;
-            float scale = switch (Cooking.doneness(new Cooking.Entry(food, FTuning.FOOD_CHAR_TU, Optional.empty()), wetted)) {
+            float share = p.state(SHARE, 1f);
+            float scale = share * switch (Cooking.doneness(new Cooking.Entry(food, FTuning.FOOD_CHAR_TU, Optional.empty()), wetted)) {
                 case DRIED -> soak ? 1f : FTuning.FOOD_DRIED_SCALE;
                 case CHARRED -> FTuning.FOOD_CHARRED_SCALE;
                 default -> 1f;
@@ -361,7 +364,7 @@ public final class DishBake {
             if (ragged && s.cook() >= 1f)
                 pathogen = Math.max(pathogen, Math.min(food.pathogen(), FTuning.CUT_RAGGED_PATHOGEN_FLOOR));
             charred = Math.max(charred, s.charred());
-            float v = FTuning.DISH_PART_MB;
+            float v = FTuning.DISH_PART_MB * share;
             // Rot is the worst part's, and takes its share off the whole dish when it is read; the rest blend by volume.
             rot = Math.max(rot, s.rot());
             moistureSum += s.moisture() * v;

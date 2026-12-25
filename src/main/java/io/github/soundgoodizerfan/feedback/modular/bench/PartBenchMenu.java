@@ -409,7 +409,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 continue;
             if (k >= zones.count())
                 return false;
-            Optional<Material.Located> what = Material.find(ClientMaterials.on(level), s);
+            Optional<Material.Located> what = Material.find(ClientMaterials.on(level), io.github.soundgoodizerfan.feedback.process.FoodCut.whole(s));
             boolean takes = what.isPresent() && zones.cells().get(k).roles().stream().anyMatch(r -> {
                 GearType.Socket socket = t.sockets().get(r);
                 return socket != null && ModularAssembly.fillFor(socket, GearData.on(level), s, what.get(), true, false, new int[1]) != null;
@@ -803,7 +803,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         var card = card();
         if (card == null)
             return true;
-        Optional<Material.Located> what = Material.find(materials, stack);
+        Optional<Material.Located> what = Material.find(materials, io.github.soundgoodizerfan.feedback.process.FoodCut.whole(stack));
         return what.isEmpty() || what.get().material().get(MaterialFacets.FOOD).isEmpty() || what.get().material().kind().map(card::takes).orElse(true);
     }
 
@@ -2499,7 +2499,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         var fill = stack.get(FModular.FILL.get());
         if (fill != null && fill.material() != null)
             return fill.material().toString();
-        return Material.find(ClientMaterials.on(player.level()), stack).map(l -> l.id().toString()).orElse("");
+        return Material.find(ClientMaterials.on(player.level()), io.github.soundgoodizerfan.feedback.process.FoodCut.whole(stack)).map(l -> l.id().toString()).orElse("");
     }
 
     /**

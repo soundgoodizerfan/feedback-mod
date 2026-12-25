@@ -24,6 +24,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularFit;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.FormShape;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialNeeds;
@@ -152,7 +153,7 @@ public final class ModularAssembly {
             ItemStack s = slots.get(i);
             if (s.isEmpty())
                 continue;
-            Optional<Material.Located> l = Material.find(materials, s);
+            Optional<Material.Located> l = located(materials, s, types);
             if (l.isEmpty())
                 return Optional.empty();
             int into = merge && mergeable(s, l.get()) ? indexOfStock(merged, what, l.get()) : -1;
@@ -513,11 +514,18 @@ public final class ModularAssembly {
         return what.material().get(MaterialFacets.FOOD).isPresent() ? foodStateMap(stack, what) : Map.of();
     }
 
-    /** A food's state plus what the Prep Table did to it: its cut level and evenness grade. */
+    /** What {@code stack} is made of, for a build of one of {@code types}. A food slice is its whole food to a dish and nothing to any other build, so a slice is never gear stock. */
+    private static Optional<Material.Located> located(Map<ResourceLocation, Material> materials, ItemStack stack, Map<ResourceLocation, GearType> types) {
+        boolean dishes = FoodCut.of(stack) != null && types.values().stream().allMatch(t -> t.behaviour().equals(GearType.DISH));
+        return Material.find(materials, dishes ? FoodCut.whole(stack) : stack);
+    }
+
+    /** A food's state plus what the Prep Table did to it: its cut level, its share of the whole and evenness grade. */
     private static java.util.Map<String, Float> foodStateMap(ItemStack stack, Material.Located what) {
         java.util.Map<String, Float> state = DishBake.stateOf(foodState(stack, what));
-        io.github.soundgoodizerfan.feedback.process.FoodCut cut = stack.get(FDataComponents.FOOD_CUT.get());
+        FoodCut cut = FoodCut.of(stack);
         if (cut != null) {
+            state.put(DishBake.SHARE, FoodCut.share(stack));
             state.put("cut", (float) cut.level());
             state.put("evenness", (float) cut.grade());
         }
@@ -546,7 +554,7 @@ public final class ModularAssembly {
         List<Material.Located> what = new ArrayList<>();
         for (ItemStack s : slots)
             if (!s.isEmpty()) {
-                Optional<Material.Located> l = Material.find(materials, s);
+                Optional<Material.Located> l = located(materials, s, types);
                 if (l.isEmpty())
                     return List.of();
                 stacks.add(s);
@@ -578,7 +586,7 @@ public final class ModularAssembly {
      */
     public static java.util.Set<String> rolesFor(List<ItemStack> slots, ItemStack dragged, Map<ResourceLocation, Material> materials, GearData data,
                                                  Map<ResourceLocation, GearType> types, List<List<String>> zoneRoles) {
-        Optional<Material.Located> held = Material.find(materials, dragged);
+        Optional<Material.Located> held = located(materials, dragged, types);
         if (dragged.isEmpty() || held.isEmpty())
             return java.util.Set.of();
         List<ItemStack> stacks = new ArrayList<>();
@@ -588,7 +596,7 @@ public final class ModularAssembly {
             ItemStack s = slots.get(k);
             if (s.isEmpty())
                 continue;
-            Optional<Material.Located> l = Material.find(materials, s);
+            Optional<Material.Located> l = located(materials, s, types);
             if (l.isEmpty())
                 return java.util.Set.of();
             stacks.add(s);
