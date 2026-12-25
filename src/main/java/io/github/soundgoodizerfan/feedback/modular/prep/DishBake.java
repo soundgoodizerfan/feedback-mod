@@ -154,8 +154,14 @@ public final class DishBake {
                         || eaten(m, "raw").isPresent() || eaten(m, "cooked").isPresent());
     }
 
+    /** Whether a food in {@code form} can be laid in a dish: as it comes, cooked, or packed into a sausage (a rod). */
+    public static boolean laid(String form) {
+        return form.equals("raw") || form.equals("cooked") || form.equals("rod");
+    }
+
     private static Optional<FoodProperties> eaten(Material m, String form) {
-        ResourceLocation id = m.forms().get(form);
+        // A sausage is one raw item's worth of the same meat.
+        ResourceLocation id = m.forms().get(form.equals("rod") ? "raw" : form);
         return id == null ? Optional.empty()
                 : BuiltInRegistries.ITEM.getOptional(id).map(i -> i.components().get(DataComponents.FOOD));
     }
@@ -243,25 +249,36 @@ public final class DishBake {
         return part != null && param(part, f.variant(), "liquid", 0f) > 0f;
     }
 
-    /** The pastry closing a pie: the last food laid, when it and the container {@code container} are both pastry; null when the pie is open or it is no pie. */
+    /**
+     * What closes the dish: the last food laid, when it is the same stuff as the container it lies in, a pastry over a crust or a second slice
+     * over a slice of bread with something between them. Null while it is open, and for a dish nothing laid can close.
+     */
     public static Fill lid(Fill container, List<Fill> foods, Map<ResourceLocation, Material> materials) {
-        if (foods.isEmpty() || !pastry(container, materials))
+        if (foods.isEmpty())
             return null;
         Fill last = foods.get(foods.size() - 1);
-        return pastry(last, materials) ? last : null;
+        boolean closes = is(container, Material.Trait.PASTRY, materials) ? is(last, Material.Trait.PASTRY, materials)
+                : is(container, Material.Trait.LOAF, materials) && foods.size() > 1 && last.count() == 1
+                && is(last, Material.Trait.LOAF, materials) && Math.round(last.state(CUT, 0f)) == FoodCut.SLICED;
+        return closes ? last : null;
     }
 
-    private static boolean pastry(Fill f, Map<ResourceLocation, Material> materials) {
+    /** Whether something laid last can close a dish in {@code container} ({@link #lid}): a pie's crust, a sandwich's slice. */
+    public static boolean closable(Fill container, Map<ResourceLocation, Material> materials) {
+        return is(container, Material.Trait.PASTRY, materials) || is(container, Material.Trait.LOAF, materials);
+    }
+
+    private static boolean is(Fill f, Material.Trait trait, Map<ResourceLocation, Material> materials) {
         Material m = materials.get(f.material());
-        return m != null && m.traits().contains(Material.Trait.PASTRY);
+        return m != null && m.traits().contains(trait);
     }
 
     /**
      * How well the container covers what is in it: 0 open, 1 covered, 2 sealed. Its shape says so (a crock has a lid, a rolled flatbread is
-     * shut), except that a pastry crust is as open as the piece laid over it: none is an open pie, a lattice lets the steam out.
+     * shut), except that a crust or a slice of bread is as open as the piece laid over it: none is an open pie, a lattice lets the steam out.
      */
     private static int seal(GearPart part, Fill container, List<Fill> foods, Map<ResourceLocation, Material> materials) {
-        if (!pastry(container, materials))
+        if (!closable(container, materials))
             return Math.round(param(part, container.variant(), "seal", 0f));
         Fill lid = lid(container, foods, materials);
         if (lid == null)

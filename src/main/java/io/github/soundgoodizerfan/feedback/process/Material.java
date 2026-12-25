@@ -351,6 +351,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         WRAPPER,
         /** Dough that bakes to a pie's shell and lid (modular foods spec, pies): what a pie's container takes, and what closes it when laid last. */
         PASTRY,
+        /** Bread that is cut in slices: one slice is a sandwich's base, and one laid last closes it. */
+        LOAF,
         /** Worked into a dough to make it rich (egg, sugar, honey): a dish takes it though nobody eats it alone, and it names a loaf enriched, not lean (foods spec 10). */
         ENRICHING,
         /** A fat (butter, lard): what lets a dough be laminated. */

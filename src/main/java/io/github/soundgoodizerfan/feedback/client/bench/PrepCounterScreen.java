@@ -379,7 +379,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
         var level = level();
         Optional<Material.Located> stuff = menu.stuff(level);
         if (menu.centre(level) == PartBenchMenu.Centre.STOCK && stuff.isPresent()) {
-            int have = menu.centreStack().getCount() * FormItems.volume(stuff.get().form());
+            int have = PartBenchShaping.mb(menu.centreStack(), menu.centreStack().getCount(), stuff.get().form());
             java.util.Set<String> unlocked = menu.unlocked(level);
             for (int i = 0; i < options.size(); i++) {
                 PartBenchShaping.Option o = options.get(i);
@@ -391,7 +391,7 @@ public final class PrepCounterScreen extends SkinnedScreen<PartBenchMenu> {
                 if (!menu.hasHammer())
                     why = Component.translatable("gui.feedback.prep_table.status.no_hammer");
                 else if (have < o.stockMb(1f))
-                    why = Component.translatable("gui.feedback.bench.short", o.cells());
+                    why = Component.translatable("gui.feedback.prep_counter.short", PartBenchShaping.items(menu.centreStack(), o.stockMb(1f), stuff.get().form()));
                 else if (stock.isEmpty() || !PartBenchShaping.strongEnough(menu.station(), o, stock.get(), menu.strikes()))
                     why = Component.translatable("gui.feedback.tool_table.status." + PartBenchShaping.refusal(menu.station(), o, menu.stock(),
                             ClientMaterials.on(level), level, 1f, menu.strikes()));

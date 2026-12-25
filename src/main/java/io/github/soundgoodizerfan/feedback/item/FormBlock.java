@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.process.Material;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -52,6 +53,11 @@ public class FormBlock extends Block {
         return material;
     }
 
+    /** The form of the material this block is. */
+    public String form() {
+        return form;
+    }
+
     /** Whether this is a block of foodstuff. */
     public boolean food() {
         return food;
@@ -92,8 +98,15 @@ public class FormBlock extends Block {
 
     private static final java.util.Set<String> COLLAPSED = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
+    /** Meat or fish to eat, whose rod is a sausage. */
+    private static boolean meat(ResourceLocation id) {
+        Material m = io.github.soundgoodizerfan.feedback.registry.FormItems.materials().get(id);
+        return m != null && m.get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).isPresent()
+                && m.kind().filter(k -> k == Material.Kind.ANIMAL || k == Material.Kind.SEAFOOD).isPresent();
+    }
+
     public static MutableComponent name(ResourceLocation material, String form) {
-        String formKey = "form." + material.getNamespace() + "." + form, materialKey = "material." + material.getNamespace() + "." + material.getPath();
+        String formKey = "form." + material.getNamespace() + "." + form + (form.equals("rod") && meat(material) ? "_meat" : ""), materialKey = "material." + material.getNamespace() + "." + material.getPath();
         MutableComponent materialName = Component.translatable(materialKey);
         // A material that already ends in the form's noun ("Frozen Blade" as a blade) is that name, never "Frozen Blade Blade".
         net.minecraft.locale.Language lang = net.minecraft.locale.Language.getInstance();

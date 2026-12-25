@@ -451,6 +451,9 @@ public final class Cooking {
         FoodProperties base = FoodCut.food(stack).components().get(DataComponents.FOOD);
         if (base == null)
             return;
+        // A sausage or a block of meat stays the same item when it is done, so its cooked figures are looked up.
+        if (state.cook() >= 1f)
+            base = io.github.soundgoodizerfan.feedback.registry.FormItems.cooked(FoodCut.food(stack)).orElse(base);
         float share = FoodCut.share(stack);
         float scale = switch (doneness(entry, state)) {
             case DRIED -> FTuning.FOOD_DRIED_SCALE;

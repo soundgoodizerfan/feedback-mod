@@ -173,7 +173,16 @@ public final class Deforming {
             // step by accident.
             Tu carried = ItemHeat.get(result, level);
             int texture = WorkHardening.texture(result);
+            FoodState food = result.get(FDataComponents.FOOD_STATE.get());
             result = stage.result().copy();
+            // Meat rolled into a sausage is as old and as raw as it went in.
+            if (food != null) {
+                ItemStack shaped = result;
+                Cooking.find(level, shaped).ifPresent(entry -> {
+                    shaped.set(FDataComponents.FOOD_STATE.get(), food);
+                    Cooking.apply(shaped, entry, food);
+                });
+            }
             if (texture > 0)
                 result.set(FDataComponents.TEXTURE.get(), texture);
             ItemHeat.set(result, carried, level);

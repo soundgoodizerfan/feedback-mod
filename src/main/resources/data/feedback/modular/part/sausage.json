@@ -1,0 +1,20 @@
+{
+  "answers": [
+    "dish_food"
+  ],
+  "item": "feedback:pork_rod",
+  "cells": 1,
+  "litres": 0.15,
+  "materials": {
+    "main": {
+      "takes": [
+        "minced"
+      ],
+      "kinds": [
+        "animal",
+        "seafood"
+      ],
+      "default_material": "feedback:pork"
+    }
+  }
+}

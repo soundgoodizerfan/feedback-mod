@@ -618,7 +618,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** What the stock in the centre is made of, or empty with no stock or a part among it. */
     public Optional<Material.Located> stuff(Level level) {
         ItemStack s = centreStack();
-        return s.isEmpty() || s.has(FModular.FILL.get()) ? Optional.empty() : Material.find(ClientMaterials.on(level), s);
+        return s.isEmpty() || s.has(FModular.FILL.get()) ? Optional.empty()
+                : dish ? PartBenchShaping.located(ClientMaterials.on(level), s) : Material.find(ClientMaterials.on(level), s);
     }
 
     /** The stock to shape, as the shaping code reads it: the centre's stack. */
@@ -638,10 +639,10 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (!dish || c.getCount() < 2 || centre(level) != Centre.STOCK)
             return 0;
         Optional<PartBenchShaping.Option> o = option(level);
-        Optional<Material.Located> what = Material.find(ClientMaterials.on(level), c);
+        Optional<Material.Located> what = stuff(level);
         if (o.isEmpty() || what.isEmpty())
             return 0;
-        return Math.max(1, (int) Math.ceil(o.get().stockMb(aimScale(o.get())) / (double) FormItems.volume(what.get().form())));
+        return Math.max(1, PartBenchShaping.items(c, o.get().stockMb(aimScale(o.get())), what.get().form()));
     }
 
     /** The stock slot beside the centre (the first extra slot): the second material of a part of several slots, which the bench shows against the centre's. Empty at the Prep Table, whose stock slot is inactive. */
@@ -830,9 +831,9 @@ public class PartBenchMenu extends AbstractContainerMenu {
     private void spendFrom(int slot, Material.Located what, int spent, float coldest, ServerPlayer server) {
         PartBenchShaping.Stock stock = new PartBenchShaping.Stock(what, 0, spent, coldest, 0);
         ItemStack s = table.getItem(slot);
-        int volume = FormItems.volume(stock.what().form());
-        int n = Math.min(s.getCount(), (stock.spent() + volume - 1) / volume);
-        int left = n * volume - stock.spent();
+        String form = stock.what().form();
+        int n = Math.min(s.getCount(), PartBenchShaping.items(s, stock.spent(), form));
+        int left = PartBenchShaping.mb(s, n, form) - stock.spent();
         s = s.copy();
         s.shrink(n);
         table.setItem(slot, s.isEmpty() ? ItemStack.EMPTY : s);
@@ -1233,7 +1234,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
     public boolean canSeat(Level level, ItemStack stack) {
         if (stack.isEmpty() || stack.has(FModular.FILL.get()))
             return false;
-        Optional<Material.Located> what = Material.find(ClientMaterials.on(level), stack);
+        Optional<Material.Located> what = PartBenchShaping.located(ClientMaterials.on(level), stack);
         if (what.isEmpty() || DishBake.buildOf(stack) != null)
             return false;
         java.util.Set<String> unlocked = unlocked(level);

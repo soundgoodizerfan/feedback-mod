@@ -267,8 +267,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             add(foods, new Food(f.material(), words, DishBake.amount(f), DishBake.pinch(m)));
         }
         Map<String, String> facts = new HashMap<>(Map.of("type", design.type().getPath(), "container", DishBake.containerKind(container, data), "wet", wet,
-                "shape", materials.containsKey(container.material()) && materials.get(container.material()).traits().contains(Material.Trait.PASTRY)
-                        ? lid == null ? "open" : lid.variant().isEmpty() ? "closed" : lid.variant() : container.variant()));
+                "shape", DishBake.closable(container, materials) ? lid == null ? "open" : lid.variant().isEmpty() ? "closed" : lid.variant() : container.variant()));
         Match hit = match(facts, new ArrayList<>(foods.values()), materials).orElse(null);
         if (hit == null)
             return Optional.empty();
@@ -342,8 +341,8 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             if (!DishBake.edible(m))
                 return;
             for (int cut = 0; cut <= FoodCut.MINCED; cut++)
-                for (String form : List.of("raw", "cooked"))
-                    if (m.forms().containsKey(form)) {
+                for (String form : List.of("raw", "cooked", "rod"))
+                    if (m.item(id, form).isPresent()) {
                         Set<String> words = words(id, m, cut);
                         words.add(form);
                         foods.add(new Food(id, words, 1f, DishBake.pinch(m)));
@@ -414,6 +413,8 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
                     return;
                 List<String> shapes = new ArrayList<>(part.variants().stream().map(GearPart.Variant::name).toList());
                 shapes.add("open");
+                if (part.params().containsKey("sliced"))
+                    shapes.add("closed");
                 List<String> kinds = part.stockFills().isEmpty() ? List.of(partId.getPath())
                         : materials.keySet().stream().filter(id -> materials.get(id).kind().orElse(null) == Material.Kind.DOUGH).map(ResourceLocation::getPath).toList();
                 for (String kind : kinds)

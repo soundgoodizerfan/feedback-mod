@@ -1,13 +1,11 @@
 {
   "name": "sandwich",
   "is": {
-    "type": "dish",
-    "container": "ceramic_plate",
-    "wet": "dry"
+    "type": "sandwich",
+    "shape": "closed"
   },
   "has": [
-    "protein|vegetal|fat",
-    "bread|dough"
+    "protein|vegetal|fat"
   ],
   "args": [
     0

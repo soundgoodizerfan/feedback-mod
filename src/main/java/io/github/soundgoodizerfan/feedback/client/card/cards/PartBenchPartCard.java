@@ -10,8 +10,11 @@ import io.github.soundgoodizerfan.feedback.client.card.CardTools;
 import io.github.soundgoodizerfan.feedback.client.card.CardView;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
+import io.github.soundgoodizerfan.feedback.item.FormItem;
+import io.github.soundgoodizerfan.feedback.modular.bench.Station;
 import io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -41,6 +44,8 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
 
     private static final int WIDTH = 150, HEIGHT = 56;
     private static final int TITLE_COLOUR = 0xFF3F3F3F;
+    /** Pieces the mince on a card was cut into: any number does, as long as they add up to one whole food. */
+    private static final int MINCE_PIECES = 4;
     private static final int STOCK_Y = 18, TOOL_X = 40, STATION_X = 60, PART_X = WIDTH - 25;
 
     /** One material's row of the card: its stock, the tool and table that work it, the part it makes and whether it is worked hot. */
@@ -71,6 +76,13 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
             // Same trait gate as PartBenchShaping.check: a food shape takes only dough (kneadable).
             if (!option.admits(m))
                 return;
+            // A shape packed from mince (a sausage): the raw food as it comes off the knife, and the material's own item out.
+            if (BuiltInRegistries.ITEM.get(option.item()) instanceof FormItem form) {
+                if (PartBenchShaping.takes(Station.PREP, option, new Material.Located(id, m, PartBenchShaping.MINCED)))
+                    m.stack(id, "raw").ifPresent(raw -> out.add(new Entry(FoodCut.mince(FoodCut.slice(raw, 1, MINCE_PIECES, FoodCut.EVEN), FoodCut.EVEN),
+                            knife, new ItemStack(FModular.PREP_TABLE_ITEM.get()), new ItemStack(m.item(id, form.form()).orElseThrow()), false)));
+                return;
+            }
             m.stockForms(id).stream()
                     .filter(f -> option.stock().stream().anyMatch(s -> FormShape.fits(s, f)))
                     .filter(f -> option.stockMb(1f) % FormItems.volume(f) == 0)

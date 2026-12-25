@@ -79,23 +79,27 @@ public final class Plating {
 
     /** What a food is made of: a slice is its whole food. */
     private static Optional<Material.Located> located(ItemStack stack, Level level) {
-        return Material.find(ClientMaterials.on(level), FoodCut.whole(stack)).filter(l -> l.form().equals("raw") || l.form().equals("cooked"));
+        return Material.find(ClientMaterials.on(level), FoodCut.whole(stack)).filter(l -> DishBake.laid(l.form()));
     }
 
-    /** The build of a dish, or the empty one a bare container starts. A bare flatbread starts flat, whatever it was shaped to: it is rolled over its filling. */
+    /**
+     * The build of a dish, or the empty one a bare container starts. A bare flatbread starts flat, whatever it was shaped to: it is rolled over
+     * its filling. A slice starts only a part that is one (its {@code sliced} figure: a sandwich's bread), and a whole food never does.
+     */
     private static Optional<GearBuild> open(ItemStack stack, GearData data, Map<ResourceLocation, Material> materials) {
         if (stack.isEmpty())
             return Optional.empty();
         GearBuild made = DishBake.buildOf(stack);
         if (made != null)
             return Optional.of(made);
-        Optional<Material.Located> what = stack.getItem() instanceof DishItem ? Optional.empty() : Material.find(materials, stack);
-        if (what.isEmpty())
+        int cut = FoodCut.levelOf(stack);
+        Optional<Material.Located> what = stack.getItem() instanceof DishItem ? Optional.empty() : Material.find(materials, FoodCut.whole(stack));
+        if (what.isEmpty() || cut > FoodCut.SLICED)
             return Optional.empty();
         for (Map.Entry<ResourceLocation, GearType> e : data.dishes().entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()) {
             GearType.Socket socket = e.getValue().sockets().get(e.getValue().primary());
             Fill fill = ModularAssembly.fillFor(socket, data, stack.copyWithCount(1), what.get(), true, false, new int[1]);
-            if (fill != null)
+            if (fill != null && data.parts().get(fill.part()).params().getOrDefault("sliced", 0f) == cut)
                 return Optional.of(new GearBuild(e.getKey(), Map.of(e.getValue().primary(), List.of(rolls(fill, data, materials) ? shaped(fill, "flat") : fill))));
         }
         return Optional.empty();
@@ -292,8 +296,7 @@ public final class Plating {
     }
 
     private static ItemStack item(Fill f, Material m, Level level) {
-        ResourceLocation id = m.forms().get(f.form());
-        var item = id == null ? null : BuiltInRegistries.ITEM.getOptional(id).orElse(null);
+        var item = m.item(f.material(), f.form()).orElse(null);
         if (item == null)
             return ItemStack.EMPTY;
         ItemStack out = new ItemStack(item);

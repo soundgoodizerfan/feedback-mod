@@ -1,0 +1,68 @@
+{
+  "behaviour": "dish",
+  "sockets": {
+    "container": {
+      "wants": "bread_slice",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "food": {
+      "wants": "dish_food",
+      "on": "container",
+      "count": [
+        1,
+        64
+      ],
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "hunger",
+        "saturation",
+        "fat",
+        "fibre",
+        "charred",
+        "toxin",
+        "pathogen",
+        "litres",
+        "dish.buffs",
+        "dish.eat",
+        "dish.seal"
+      ],
+      "sort": [
+        "hunger",
+        "saturation",
+        "fat",
+        "fibre",
+        "charred",
+        "toxin",
+        "pathogen",
+        "litres",
+        "dish.eat",
+        "dish.seal"
+      ],
+      "roles": {
+        "container": [
+          "litres",
+          "dish.seal"
+        ],
+        "food": [
+          "hunger",
+          "saturation"
+        ]
+      }
+    },
+    "primary": "container",
+    "defaults": {
+      "container": "feedback:bread",
+      "food": "feedback:beef"
+    }
+  }
+}

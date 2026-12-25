@@ -363,8 +363,8 @@ public final class ModularClient {
     private static int[] dishColours = new int[0];
 
     /**
-     * A dish's layers: its container, up to three foods with the most of it first, and the first seasoning over them. A pie shows two
-     * foods and then the pastry closing it. A layer with nothing to show is clear.
+     * A dish's layers: its container, up to three foods with the most of it first, and the first seasoning over them. A pie or
+     * a sandwich shows two foods and then what closes it. A layer with nothing to show is clear.
      */
     private static int dishTint(GearBuild dish, GearType type, int layer) {
         var materials = ClientMaterials.known();
@@ -374,9 +374,12 @@ public final class ModularClient {
             GearBuild.Fill lid = container == null ? null : DishBake.lid(container, DishBake.foods(dish), materials);
             GearBuild.Fill pinch = DishBake.foods(dish).stream()
                     .filter(f -> materials.containsKey(f.material()) && DishBake.pinch(materials.get(f.material()))).findFirst().orElse(null);
-            boolean pie = container != null && materials.containsKey(container.material())
-                    && materials.get(container.material()).traits().contains(Material.Trait.PASTRY);
-            dishColours = new int[] {colour(container), colour(at(foods, 0)), colour(at(foods, 1)), colour(pie ? lid : at(foods, 2)), colour(pinch)};
+            boolean closable = container != null && DishBake.closable(container, materials);
+            GearBuild.Fill third = closable ? lid : at(foods, 2);
+            boolean bread = closable && materials.get(container.material()).traits().contains(Material.Trait.LOAF);
+            dishColours = bread
+                    ? new int[] {cutColour(container), cutColour(at(foods, 0)), cutColour(at(foods, 1)), cutColour(third), colour(pinch)}
+                    : new int[] {colour(container), colour(at(foods, 0)), colour(at(foods, 1)), colour(third), colour(pinch)};
             tintedDish = dish;
             tintedWith = materials;
         }
@@ -389,6 +392,11 @@ public final class ModularClient {
 
     private static int colour(GearBuild.Fill f) {
         return f == null ? 0x00FFFFFF : 0xFF000000 | MaterialColors.of(f);
+    }
+
+    /** As {@link #colour}, as light as a slice of the food is drawn: what a sandwich shows of its bread and its filling is their cut side. */
+    private static int cutColour(GearBuild.Fill f) {
+        return f == null ? 0x00FFFFFF : 0xFF000000 | flesh(MaterialColors.of(f));
     }
 
     private static int tint(ItemStack stack, int layer) {

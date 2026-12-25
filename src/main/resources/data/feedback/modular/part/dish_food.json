@@ -7,7 +7,8 @@
     "main": {
       "takes": [
         "raw",
-        "cooked"
+        "cooked",
+        "rod"
       ],
       "default_material": "feedback:beef"
     }
@@ -15,7 +16,8 @@
   "stock_fills": {
     "forms": [
       "raw",
-      "cooked"
+      "cooked",
+      "rod"
     ],
     "count": 1
   },

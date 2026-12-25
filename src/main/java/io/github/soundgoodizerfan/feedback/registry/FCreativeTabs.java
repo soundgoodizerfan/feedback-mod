@@ -124,7 +124,7 @@ public class FCreativeTabs {
     private static final List<DeferredItem<?>> FOOD_ITEMS = of(FItems.DISH_CODEX, FItems.LIDDED_POT, FItems.DOUGH, FItems.LOAF, FItems.FLATBREAD_DOUGH,
             FItems.FLATBREAD, FItems.PASTRY_DOUGH, FItems.PASTRY_SHELL, FItems.NOODLES, FItems.COOKED_NOODLES,
             FItems.RICE, FItems.STEAMED_RICE, FItems.FRIED_EGG, FItems.ROASTED_PUMPKIN,
-            FModular.DISH, FModular.SKEWER, FModular.WRAP, FModular.PIE, FModular.BREAD);
+            FModular.DISH, FModular.SKEWER, FModular.WRAP, FModular.SANDWICH, FModular.PIE, FModular.BREAD);
 
     private static final List<DeferredItem<?>> CROPS = of(FItems.TURNIP, FItems.TOMATO, FItems.ONION, FItems.GARLIC,
             FItems.CABBAGE, FItems.CORN, FItems.SOYBEAN, FItems.CHILE_PEPPER, FItems.GINGER, FItems.PEPPER,

@@ -162,6 +162,10 @@ public final class FModular {
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> WRAP = ITEMS.register("wrap",
             () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
 
+    /** A dish laid on a slice of bread, closed by a second one. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> SANDWICH = ITEMS.register("sandwich",
+            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
+
     /** A dish of a pastry crust, its filling and an optional pastry laid last to close it, baked whole. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> PIE = ITEMS.register("pie",
             () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
