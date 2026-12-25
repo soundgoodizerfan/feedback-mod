@@ -118,12 +118,12 @@ public class FCapabilities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.FURNACE_HEARTH.get(), (hearth, side) -> hearth.items());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.TUYERE.get(), (tuyere, side) -> tuyere.handler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.COOLING_TOWER.get(), (tower, side) -> tower.handler());
-        // Read-only, so Jade and any other reader can see a melt; filling and draining stay the mold's.
+        // A melt fills and drains through the vessel's alloy ledger (MeltFace); the arc hearth keeps its own face.
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.CRUCIBLE.get(),
                 (vessel, side) -> vessel.isArcHearth() ? new io.github.soundgoodizerfan.feedback.machine.crucible.HearthFluidFace(vessel)
-                        : new io.github.soundgoodizerfan.feedback.process.MoltenReadout((io.github.soundgoodizerfan.feedback.process.MoltenVessel) vessel));
+                        : new io.github.soundgoodizerfan.feedback.machine.vessel.MeltFace(vessel));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.SMELTERY.get(),
-                (smeltery, side) -> new io.github.soundgoodizerfan.feedback.process.MoltenReadout(smeltery));
+                (smeltery, side) -> new io.github.soundgoodizerfan.feedback.machine.vessel.MeltFace(smeltery));
         // The coke oven's tap: drain only, what the charge gave off.
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.COKE_OVEN_PORT.get(),
                 (port, side) -> port.isTap() ? new io.github.soundgoodizerfan.feedback.machine.cokeoven.CokeOvenTapHandler(port) : null);
