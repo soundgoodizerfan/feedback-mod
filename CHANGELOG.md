@@ -6,7 +6,7 @@ Newest first. Player-facing changes only.
 
 - Dishes are put together in the world. Sneak-use a bowl, plate, skewer, flatbread or dough on a block to set it down, then use foods on it, one at a time. A knife takes the top piece off, an empty hand picks the dish up, and an empty hand while sneaking eats a helping (see Food, Dishes).
 - Any food goes in any container, up to its volume. Each food touches the one laid under it and the one laid on it. Soups are poured into a bowl like any other food.
-- Pastry laid last closes a pie; without it the pie stays open. Sneak-use a knife on a flatbread to roll it up or lay it flat.
+- Pastry laid last closes a pie; without it the pie stays open. Hold use with an empty hand on a flatbread and sweep across it to roll it up or open it.
 - The Prep Table cuts, kneads, shapes doughs and writes Recipe Cards. Its plate, Serve button, pouring game and Recipe tab are gone, and dish blueprints with them. Villagers sell Recipe Cards instead (see Prep Table).
 - Sandwiches: sneak-use a slice of bread to set it down, lay foods on it, and close it with a second slice. Minced meat inside makes it a Burger (see Food, Dishes).
 - Minced raw meat or fish is packed into a Sausage at the Prep Table, and a Rolling Mill rolls one from raw meat. A sausage in a rolled flatbread is a Hot Dog; minced meat in one is a Gyro (see Food, Prep Table).

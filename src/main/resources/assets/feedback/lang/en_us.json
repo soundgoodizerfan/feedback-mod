@@ -6899,6 +6899,8 @@
   "gui.feedback.bench.template": "Template",
   "gui.feedback.bench.parts_tab": "Parts and tools are worked on the first tab.",
   "feedback.jade.feast.left": "%s of %s helpings left",
+  "feedback.jade.feast.roll": "Hold use with an empty hand and sweep across to roll it up",
+  "feedback.jade.feast.unroll": "Hold use with an empty hand and sweep across to open it",
   "feedback.jade.canning.jars": "%s of %s jars",
   "feedback.jade.canning.sealed": "%s sealed",
   "feedback.jade.canning.mushy": "%s gone mushy",
@@ -15174,7 +15176,7 @@
   "skill.feedback.node.basics.staff_guard": "Staff Guard",
   "skill.feedback.tree.basics": "Everyone",
   "skill.feedback.tree.basics.desc": "What anyone can do. No points needed.",
-  "plating.feedback.rolled": "It is rolled up. Sneak-use a knife to open it.",
+  "plating.feedback.rolled": "It is rolled up. Hold use with an empty hand and sweep across it to open it.",
   "plating.feedback.closed": "It is closed. Lift the top off with a knife first.",
   "plating.feedback.runs_out": "A liquid runs off that. Use a bowl.",
   "plating.feedback.no": "That does not go in a dish.",
@@ -15185,7 +15187,6 @@
   "plating.feedback.overfull": "Overfull: it spills when you pick it up.",
   "plating.feedback.begun": "Someone has eaten from this. Finish it first.",
   "plating.feedback.nothing_to_take": "Nothing on it can be lifted off.",
-  "plating.feedback.no_roll": "Only a flatbread with food on it rolls up.",
   "plating.feedback.card.done": "The card has all it asks for.",
   "plating.feedback.card.missing": "The card still asks for: %s",
   "item.feedback.dish_name.three": "%s, %s and %s",
@@ -15199,6 +15200,6 @@
   "gui.feedback.prep_counter.sheet.shaped": "Shaped. Take it from the center.",
   "gui.feedback.prep_counter.sheet.plating": "Cut and knead here. To plate a dish, sneak-use a bowl, plate, skewer, flatbread or slice of bread on a block, then use foods on it.",
   "gui.feedback.prep_counter.zone.shaped": "Shaped. Take it out.",
-  "feedback.jei.info.dish": "A meal plated by hand. Sneak-use a bowl, plate, skewer, flatbread, slice of bread, pastry crust or dough on a block to set it down. Use a food on it to lay one, in any order you like: each food shares water and warmth with the one under it. A knife lifts the top food off, and sneaking with a knife rolls a flatbread up. An empty hand picks the dish up, and sneaking with an empty hand eats a helping. Pastry laid last closes a pie, and a second slice of bread closes a sandwich. Wiki: Food (Dishes)",
+  "feedback.jei.info.dish": "A meal plated by hand. Sneak-use a bowl, plate, skewer, flatbread, slice of bread, pastry crust or dough on a block to set it down. Use a food on it to lay one, in any order you like: each food shares water and warmth with the one under it. A knife lifts the top food off. An empty hand picks the dish up, holding use and sweeping it across a flatbread rolls it up or opens it, and sneaking with an empty hand eats a helping. Pastry laid last closes a pie, and a second slice of bread closes a sandwich. Wiki: Food (Dishes)",
   "feedback.jei.info.dish_card": "A recipe written as kinds of food. Hold it in your other hand while you plate, and it says what is still missing. Write one at the Prep Table from a finished dish, a knife and blank blueprint paper. Farmers and butchers sell them, and village houses hold them. Wiki: Food (Dishes)"
 }

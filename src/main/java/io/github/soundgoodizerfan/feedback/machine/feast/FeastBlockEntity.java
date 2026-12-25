@@ -174,18 +174,20 @@ public class FeastBlockEntity extends BlockEntity {
         set(taken.dish());
     }
 
-    /** A flatbread rolled up over its filling, or laid flat again. */
-    void roll(ServerPlayer player) {
-        if (begun()) {
-            say(player, Component.translatable("plating.feedback.begun"));
+    /** Whether it is a flatbread with food on it that nobody has eaten from, rolled up or flat: a hand swept across it rolls or opens it. */
+    public boolean rolls() {
+        return !begun() && Plating.rolls(dish, level);
+    }
+
+    /** A flatbread rolled up over its filling, or laid flat again, by hand. */
+    public void roll(ServerPlayer player) {
+        if (!rolls())
             return;
-        }
         settle(dish);
         ItemStack rolled = Plating.roll(dish, level);
-        if (rolled.isEmpty()) {
-            say(player, Component.translatable("plating.feedback.no_roll"));
+        if (rolled.isEmpty())
             return;
-        }
+        HotContact.burn(player, ItemHeat.get(dish, level));
         sound(SoundEvents.WOOL_PLACE);
         set(rolled);
     }

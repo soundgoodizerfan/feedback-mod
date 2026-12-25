@@ -551,6 +551,9 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.MinigameSamplesPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.MinigameSamplesPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.MinigameSamplesPayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.FeastRollPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.FeastRollPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.FeastRollPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.PrepareFinishPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.PrepareFinishPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.PrepareFinishPayload::handle)

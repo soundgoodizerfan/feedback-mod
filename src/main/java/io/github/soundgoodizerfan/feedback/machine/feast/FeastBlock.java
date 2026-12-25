@@ -35,7 +35,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A dish set down on a block ({@link FeastBlockEntity}; {@link FeastClicks} sets it there). Use a food on it to lay one, a knife to take the
- * top piece off, a sneaking knife to roll a flatbread, an empty hand to pick it up and an empty sneaking hand to eat a helping. It is drawn
+ * top piece off, an empty hand to pick it up, held and swept across to roll a flatbread, and an empty sneaking hand to eat a helping. It is drawn
  * by its block entity alone. Breaking it drops the dish, or the container of one somebody has eaten from.
  */
 public class FeastBlock extends BaseEntityBlock {
@@ -104,12 +104,10 @@ public class FeastBlock extends BaseEntityBlock {
         if (hand != InteractionHand.MAIN_HAND || !knife && !Plating.food(level, stack))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast) {
-            if (!knife)
-                feast.lay(sp, stack);
-            else if (player.isSecondaryUseActive())
-                feast.roll(sp);
-            else
+            if (knife)
                 feast.takeOff(sp);
+            else
+                feast.lay(sp, stack);
         }
         // A refused food is still spent on the dish: passing it on would start the player eating it.
         return ItemInteractionResult.sidedSuccess(level.isClientSide);

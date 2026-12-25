@@ -117,6 +117,13 @@ public final class Plating {
         return part != null && m != null && m.traits().contains(Material.Trait.WRAPPER) && part.variant("roll").isPresent() && part.variant("flat").isPresent();
     }
 
+    /** Whether {@code dish} is a sheet with food on it, rolled up or flat. */
+    public static boolean rolls(ItemStack dish, Level level) {
+        GearBuild build = DishBake.buildOf(dish);
+        GearData data = GearData.on(level);
+        return build != null && rolls(containerOf(build, data), data, ClientMaterials.on(level));
+    }
+
     /** Whether {@code dish} is rolled up over its filling: nothing goes in or comes out until it is opened. */
     public static boolean rolled(ItemStack dish, Level level) {
         GearBuild build = DishBake.buildOf(dish);
