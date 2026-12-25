@@ -166,7 +166,7 @@ final class GoetyFoci {
     }
 
     static void register(IEventBus modBus) {
-        ITEMS.register(modBus);
+        io.github.soundgoodizerfan.feedback.compat.Interop.register(io.github.soundgoodizerfan.feedback.compat.goety.GoetyLink.MOD, ITEMS, modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTab() == FCreativeTabs.WEAPONS.get())
                 ALL.forEach(focus -> event.accept(focus.get()));

@@ -54,7 +54,7 @@ final class Sourcelinks {
 
     static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
-        ITEMS.register(modBus);
+        io.github.soundgoodizerfan.feedback.compat.Interop.register(io.github.soundgoodizerfan.feedback.compat.Interop.ARS_NOUVEAU, ITEMS, modBus);
         ENTITIES.register(modBus);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
             SourcelinkRenderer.init(modBus);

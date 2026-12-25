@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -10,13 +13,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Which of the mod's own items do nothing without another mod. Such an item is left out of the creative tabs (and so out of JEI) while
  * that mod is absent, and its recipes carry the matching load condition. A new interop item is added here in the same change as its recipe.
- * Items generated from another mod's material need no entry: they are not registered at all without it.
+ * Items generated from another mod's material need no entry: they are not registered at all without it. A register whose items exist only
+ * with their mod goes through {@link #register}, which gives them its name.
  */
 public final class Interop {
 
@@ -29,7 +35,16 @@ public final class Interop {
 
     private static Boolean energyMod;
 
+    /** Items registered only while the mod they are made for is loaded, by id. */
+    private static final Map<ResourceLocation, String> OWNED = new HashMap<>();
+
     private Interop() {
+    }
+
+    /** Registers {@code items}, all made for {@code mod} and only registered with it, so they carry its name in JEI and Jade. */
+    public static void register(String mod, DeferredRegister.Items items, IEventBus modBus) {
+        items.getEntries().forEach(entry -> OWNED.put(entry.getId(), mod));
+        items.register(modBus);
     }
 
     /** Whether {@code item} has nothing to work with in this pack. */
@@ -53,6 +68,9 @@ public final class Interop {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         if (!id.getNamespace().equals(Feedback.MOD_ID))
             return null;
+        String owner = OWNED.get(id);
+        if (owner != null)
+            return owner;
         if (arsNouveau(item))
             return ARS_NOUVEAU;
         if (item == FItems.ORDER_READER.get())
