@@ -1,6 +1,6 @@
 {
   "inputs": [
-    { "type": "feedback:material", "material": "feedback:wrought_iron", "forms": ["ingot", "nugget", "scrap", "swarf", "dust"] },
+    { "type": "feedback:material", "material": "feedback:wrought_iron", "forms": ["ingot", "scrap", "dust"] },
     { "item": "minecraft:charcoal" }
   ],
   "min_temperature": 1000,
