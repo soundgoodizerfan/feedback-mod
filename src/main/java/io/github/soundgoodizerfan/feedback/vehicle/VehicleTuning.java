@@ -314,6 +314,10 @@ public final class VehicleTuning {
 
     /** Invented. Tunnelling guard: the farthest (blocks) a thruster body may move in one physics step; its speed ceiling is this over the step. Sable steps 1/40 s by default (2 substeps), so 1.0 is 40 blocks/s. */
     public static final float THRUSTER_MAX_STEP_BLOCKS = 1.0f;
+    /** Invented. Degrees a gimbal nozzle turns toward its commanded angle each tick: a full swing of 15 degrees takes half a second. */
+    public static final float GIMBAL_SLEW_DEG_PER_TICK = 1.5f;
+    /** Invented. A gimbal's angle is told to clients only in steps this large (degrees), so a steady jet sends nothing. */
+    public static final float GIMBAL_SYNC_STEP_DEG = 0.5f;
 
     /** Invented. Air thinner than this share of the overworld's gives an air-breathing thruster nothing to burn. */
     public static final float THRUSTER_MIN_AIR_DENSITY = 0.05f;

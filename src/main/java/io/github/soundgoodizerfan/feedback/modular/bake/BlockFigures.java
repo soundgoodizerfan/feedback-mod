@@ -357,6 +357,10 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
             case "thruster" -> {
                 float b = role.axis("bore") / 20f;
                 out.putFloat("Force", b * b * ModularBake.param(type, part, "thrust", 1f));
+                // A gimbal nozzle swings its jet up to this many degrees; a fixed one bakes no figure, so it stays out of the lists.
+                float gimbal = ModularBake.param(type, part, "gimbal", 0f);
+                if (gimbal > 0f)
+                    out.putFloat("Gimbal", gimbal);
                 out.putFloat("Burn", io.github.soundgoodizerfan.feedback.core.FTuning.THRUSTER_FUEL_MB_PER_TICK * b * b * ModularBake.param(type, part, "burn", 1f) * regenJacket(design, data, materials));
             }
             // Jet: the compressor sets the intake (its diameter) and the stages; the nozzle is converging or converging-diverging; the combustor

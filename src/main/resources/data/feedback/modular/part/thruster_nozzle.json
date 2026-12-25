@@ -48,6 +48,15 @@
         "thrust": 0.7,
         "burn": 0.5
       }
+    },
+    {
+      "name": "nozzle_gimbal",
+      "cells": 9,
+      "params": {
+        "thrust": 0.9,
+        "burn": 1.0,
+        "gimbal": 15
+      }
     }
   ],
   "axes": {

@@ -41,10 +41,99 @@ import net.minecraft.world.level.block.state.BlockState;
  * the fuel's own {@code oxygen_balance}: a fuel that carries oxygen burns anywhere, and a mixture is
  * judged by the sum. With neither, it makes no thrust: a physical impossibility, not a refusal.
  * There is no wear, because nothing about running it correctly or not damages it yet.
- * [OPEN] nozzle vectoring: thrust is along the facing (todo id:thruster-vectoring).
+ * <p>
+ * A gimbal nozzle ({@code Gimbal} figure, degrees) swings the thrust off the facing by two analog channels, pitch and yaw, each a
+ * level from -1 to 1 of the nozzle's range; it turns toward the commanded angle at {@link VehicleTuning#GIMBAL_SLEW_DEG_PER_TICK}, and with
+ * nothing commanded it is centred. The push stays at the same point of the block, so any torque comes from the body's own physics.
  */
 public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLevelActor,
-        io.github.soundgoodizerfan.feedback.control.Switchable, io.github.soundgoodizerfan.feedback.control.data.DataNode {
+        io.github.soundgoodizerfan.feedback.control.Switchable, io.github.soundgoodizerfan.feedback.control.data.DataNode,
+        io.github.soundgoodizerfan.feedback.control.Analog {
+
+    /** A gimbal's commanded levels, -1 to 1 (not saved: a thruster that loads has no signal and is centred), and its angles in degrees. */
+    private float pitchLevel, yawLevel;
+    private volatile float pitch, yaw;
+    /** The angles last told to clients, in {@link VehicleTuning#GIMBAL_SYNC_STEP_DEG} steps. */
+    private float sentPitch, sentYaw;
+
+    /** The nozzle's range in degrees; 0 for a fixed one. */
+    private float gimbal() {
+        return figures.get("Gimbal", 0f);
+    }
+
+    @Override
+    public void setLevel(int channel, float level) {
+        if (gimbal() <= 0f)
+            return;
+        if (channel == 1)
+            yawLevel = Math.clamp(level, -1f, 1f);
+        else
+            pitchLevel = Math.clamp(level, -1f, 1f);
+    }
+
+    /** Only a gimbal nozzle has channels; a fixed one offers none, so a program sees a plain switch. */
+    @Override
+    public String[] channelKeys() {
+        return gimbal() > 0f ? new String[] {"feedback.analog.gimbal_pitch", "feedback.analog.gimbal_yaw"} : new String[0];
+    }
+
+    public float gimbalPitch() {
+        return pitch;
+    }
+
+    public float gimbalYaw() {
+        return yaw;
+    }
+
+    /** Turns toward the commanded angles, and tells clients when they have moved a step. */
+    private void steer() {
+        float max = gimbal();
+        if (max <= 0f)
+            return;
+        float step = VehicleTuning.GIMBAL_SLEW_DEG_PER_TICK;
+        pitch += Math.clamp(pitchLevel * max - pitch, -step, step);
+        yaw += Math.clamp(yawLevel * max - yaw, -step, step);
+        float qp = quantised(pitch), qy = quantised(yaw);
+        if ((qp != sentPitch || qy != sentYaw) && level != null) {
+            sentPitch = qp;
+            sentYaw = qy;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    private static float quantised(float degrees) {
+        return Math.round(degrees / VehicleTuning.GIMBAL_SYNC_STEP_DEG) * VehicleTuning.GIMBAL_SYNC_STEP_DEG;
+    }
+
+    /** The push direction in the world, unit length: the facing, turned by the gimbal's two angles about the up-drawn model's x and z axes. */
+    private Vector3d thrustDirection() {
+        Direction facing = getBlockState().getValue(ThrusterBlock.FACING);
+        Vector3d along = new Vector3d(facing.getStepX(), facing.getStepY(), facing.getStepZ());
+        if (gimbal() <= 0f || pitch == 0f && yaw == 0f)
+            return along;
+        double p = Math.toRadians(pitch), w = Math.toRadians(yaw);
+        return ThrusterBlock.turned(facing, new Vector3d(-Math.sin(w), Math.cos(w) * Math.cos(p), Math.cos(w) * Math.sin(p)));
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        tag.putFloat("GimbalPitch", sentPitch);
+        tag.putFloat("GimbalYaw", sentYaw);
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    /** The client takes the two angles only: the rest of the thruster is the server's. */
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        pitch = tag.getFloat("GimbalPitch");
+        yaw = tag.getFloat("GimbalYaw");
+    }
 
     // A switch, never a dial (the jet is the throttled one): redstone, a Timer and a Controller's actuator card start and stop the burn.
     @Override
@@ -154,6 +243,7 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
         if (!(level instanceof ServerLevel server))
             return;
         carried.tick(this, figures.mass());
+        steer();
         float flame = running && !fuel.isEmpty() ? fuel.flame() : 0f;
         if (flame <= 0f || (!hasAir(server) && fuel.oxygen() <= 0f)) {
             power = 0f;
@@ -169,14 +259,14 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
         if (drawn > 0)
             fuel.burn(drawn);
         if (server.getGameTime() % 2 == 0) {
-            Direction out = getBlockState().getValue(ThrusterBlock.FACING).getOpposite();
+            Vector3d out = thrustDirection().negate();
             // A particle's size is fixed, so on a scaled body (the Gap) the flame is an orange dust of the body's scale and spread.
             double k = SableCompanion.INSTANCE.getContaining(this) instanceof ServerSubLevel body ? BodyScale.of(body) : 1.0;
             net.minecraft.core.particles.ParticleOptions fire = k < 1.0
                     ? new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1f, 0.55f, 0.12f), (float) Math.max(0.01, k))
                     : ParticleTypes.FLAME;
-            server.sendParticles(fire, worldPosition.getX() + 0.5 + out.getStepX() * 0.7,
-                    worldPosition.getY() + 0.5 + out.getStepY() * 0.7, worldPosition.getZ() + 0.5 + out.getStepZ() * 0.7,
+            server.sendParticles(fire, worldPosition.getX() + 0.5 + out.x * 0.7,
+                    worldPosition.getY() + 0.5 + out.y * 0.7, worldPosition.getZ() + 0.5 + out.z * 0.7,
                     2, 0.1 * k, 0.1 * k, 0.1 * k, 0.02 * k);
         }
     }
@@ -187,9 +277,8 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
         float p = power;
         if (p <= 0f)
             return;
-        Direction thrust = getBlockState().getValue(ThrusterBlock.FACING);
         Vector3d at = new Vector3d(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5);
-        Vector3d impulse = new Vector3d(thrust.getStepX(), thrust.getStepY(), thrust.getStepZ())
+        Vector3d impulse = thrustDirection()
                 .mul(force() * p * timeStep * io.github.soundgoodizerfan.feedback.space.BodyScale.force(subLevel));
         ForceTotal one = new ForceTotal();
         one.applyImpulseAtPoint(subLevel.getMassTracker(), at, impulse);

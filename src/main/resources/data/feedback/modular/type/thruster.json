@@ -23,6 +23,7 @@
       "show": [
         "block.Force",
         "block.Burn",
+        "block.Gimbal",
         "block.Economy",
         "block.Eaten"
       ]

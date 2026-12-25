@@ -34,7 +34,7 @@ public class ThrusterBlock extends Block implements EntityBlock {
 
     /** The nozzle shape the part was made in ({@code nozzle_*} variants of the thruster_nozzle part), kept on the state so the model can differ. */
     public enum Nozzle implements net.minecraft.util.StringRepresentable {
-        BELL("bell"), CONE("cone"), THROAT("throat");
+        BELL("bell"), CONE("cone"), THROAT("throat"), GIMBAL("gimbal");
 
         private final String id;
 
@@ -64,15 +64,27 @@ public class ThrusterBlock extends Block implements EntityBlock {
     private static final int[][][] NOZZLE_BOXES = {
             {{6, 4, 6, 10, 6, 10}, {3, 2, 3, 13, 4, 13}, {2, 0, 2, 14, 2, 14}},
             {{5, 4, 5, 11, 6, 11}, {4, 2, 4, 12, 4, 12}, {3, 0, 3, 13, 2, 13}},
-            {{5, 3, 5, 11, 6, 11}, {6, 0, 6, 10, 3, 10}}};
+            {{5, 3, 5, 11, 6, 11}, {6, 0, 6, 10, 3, 10}},
+            {{6, 4, 6, 10, 6, 10}, {3, 2, 3, 13, 4, 13}, {2, 0, 2, 14, 2, 14}}}; // the gimbal's shape is the bell's, centred
     private static final net.minecraft.world.phys.shapes.VoxelShape[][] SHAPES = shapes();
+
+    /** The blockstate's turn of a model drawn thrusting up, as degrees about x then y (the order the state applies them). */
+    public static int[] turnDegrees(Direction facing) {
+        return new int[] {switch (facing) { case UP -> 0; case DOWN -> 180; default -> 90; },
+                switch (facing) { case SOUTH -> 180; case WEST -> 270; case EAST -> 90; default -> 0; }};
+    }
+
+    /** Turns a vector in the up-drawn model's frame into the world, the way the blockstate turns the model. */
+    public static org.joml.Vector3d turned(Direction facing, org.joml.Vector3d local) {
+        int[] t = turnDegrees(facing);
+        return new org.joml.Matrix3d().rotateY(Math.toRadians(-t[1])).rotateX(Math.toRadians(-t[0])).transform(local, new org.joml.Vector3d());
+    }
 
     /** One shape per facing and nozzle: the boxes turned the way the blockstate turns the model (x first, then y). */
     private static net.minecraft.world.phys.shapes.VoxelShape[][] shapes() {
         net.minecraft.world.phys.shapes.VoxelShape[][] out = new net.minecraft.world.phys.shapes.VoxelShape[6][Nozzle.values().length];
         for (Direction facing : Direction.values()) {
-            int x = switch (facing) { case UP -> 0; case DOWN -> 180; default -> 90; };
-            int y = switch (facing) { case SOUTH -> 180; case WEST -> 270; case EAST -> 90; default -> 0; };
+            int x = turnDegrees(facing)[0], y = turnDegrees(facing)[1];
             for (Nozzle n : Nozzle.values()) {
                 net.minecraft.world.phys.shapes.VoxelShape shape = net.minecraft.world.phys.shapes.Shapes.empty();
                 for (int[][] set : new int[][][] {CHAMBER, NOZZLE_BOXES[n.ordinal()]})

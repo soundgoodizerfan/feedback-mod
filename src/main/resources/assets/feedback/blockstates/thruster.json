@@ -77,6 +77,32 @@
       "model": "feedback:block/thruster_throat",
       "x": 90,
       "y": 90
+    },
+    "facing=up,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal"
+    },
+    "facing=down,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal",
+      "x": 180
+    },
+    "facing=north,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal",
+      "x": 90
+    },
+    "facing=south,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal",
+      "x": 90,
+      "y": 90
     }
   }
 }
