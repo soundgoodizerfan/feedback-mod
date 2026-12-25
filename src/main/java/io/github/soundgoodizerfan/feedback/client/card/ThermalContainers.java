@@ -83,8 +83,10 @@ public final class ThermalContainers {
 
     /** The crucibles and self-fired vessels that reach {@code need} Tu and offer what else the row asks. */
     private static void vessels(List<ItemLike> out, float need, boolean airless, boolean rabble) {
-        if (!airless && !rabble) {
+        // A crucible under a lid runs the airless rows too.
+        if (!rabble)
             out.add(FModular.CRUCIBLE.get());
+        if (!airless && !rabble) {
             out.add(FItems.SMELTERY_CONTROLLER.get());
             if (need <= ElectricMachineTuning.ARC_MAX_TU.value())
                 out.add(FItems.ARC_HEARTH.get());

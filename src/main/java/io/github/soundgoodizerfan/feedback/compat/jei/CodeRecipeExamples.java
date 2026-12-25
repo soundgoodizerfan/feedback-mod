@@ -50,6 +50,7 @@ final class CodeRecipeExamples {
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.levitation.LevitationSleeveRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.bearing.CouplingSleeveRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
+        crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleLidRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.fishwheel.FishWheelRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.process.TorchRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.weapon.MagazineLoadRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
@@ -249,6 +250,18 @@ final class CodeRecipeExamples {
         });
         if (!couplingPlates.isEmpty())
             out.add(holder("coupling_sleeve", List.of(couplingPlates, couplingRods), 2, 1, couplings));
+
+        // Crucible lid: a plate and a rod of one material with a service temperature.
+        List<ItemStack> lidPlates = new ArrayList<>(), lidRods = new ArrayList<>(), lids = new ArrayList<>();
+        materials.forEach((id, m) -> {
+            if (m.thermal().serviceTemperature().isPresent() && m.stack(id, "plate").isPresent() && m.stack(id, "rod").isPresent()) {
+                lidPlates.add(m.stack(id, "plate").get());
+                lidRods.add(m.stack(id, "rod").get());
+                lids.add(io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleLidItem.of(id));
+            }
+        });
+        if (!lidPlates.isEmpty())
+            out.add(holder("crucible_lid", List.of(lidPlates, lidRods), 2, 1, lids));
 
         // Pyroelectric plate: one crystal plate of a pyroelectric material and two wires.
         List<ItemStack> pyroCrystals = new ArrayList<>(), pyroPlates = new ArrayList<>();

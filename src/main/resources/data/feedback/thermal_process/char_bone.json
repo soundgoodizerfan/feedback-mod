@@ -1,0 +1,26 @@
+{
+  "airless": true,
+  "inputs": [
+    {
+      "type": "feedback:material",
+      "material": "feedback:bone",
+      "forms": [
+        "bone",
+        "meal",
+        "block"
+      ]
+    }
+  ],
+  "min_temperature": 400,
+  "optimal_temperature": 650,
+  "max_temperature": 900,
+  "required_tpu": 900,
+  "result": {
+    "id": "feedback:bone_char"
+  },
+  "spoil_temperature": 1100,
+  "result_fluid": {
+    "id": "feedback:bone_oil",
+    "amount": 30
+  }
+}

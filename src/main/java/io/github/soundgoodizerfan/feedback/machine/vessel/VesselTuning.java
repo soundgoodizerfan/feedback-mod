@@ -52,6 +52,13 @@ public final class VesselTuning {
      */
     /** A built crucible whose wall condition falls to this share has given way. */
     public static final float CRUCIBLE_WALL_BREAK = 0.1f;
+
+    /** Wear a crucible lid takes per Tu its heat is past its material's service temperature, a tick; a spent lid is gone at {@link #LID_BREAK}. Invented, the wall's rate. */
+    public static final float LID_WEAR_PER_TU_EXCESS = 0.00002f;
+    /** The condition at which a worn-through lid gives way. Invented. */
+    public static final float LID_BREAK = 0.1f;
+    /** A shut lid keeps air out while it is at least this whole; a more worn one lets it in again. Invented. */
+    public static final float LID_SEALS_ABOVE = 0.5f;
     /** Tu above ambient a level of wall heat (experience fed to a crucible's attuned wall) lifts the crucible's heat source to. Placeholder. */
     public static final float WALL_HEAT_TU_PER_LEVEL = 60f;
     /** Tu a level of cold on the crucible wall draws the heat source down by. */

@@ -37,6 +37,7 @@ public class ThermalServerData implements IServerDataProvider<BlockAccessor> {
     static final String READABLE = "Readable";
     static final String HEATING_RATE = "HeatingRate";
     static final String INSULATION = "Insulation";
+    static final String LID_SHUT = "LidShut";
     static final String FIRE_TU = "FireTu";
     static final String FLUIDS = "FluidHeat";
     static final String HELD = "HeldHeat";
@@ -73,6 +74,8 @@ public class ThermalServerData implements IServerDataProvider<BlockAccessor> {
         if (be instanceof CrucibleBlockEntity crucible) {
             data.putFloat(HEATING_RATE, crucible.getHeatingRate().tuPerTick());
             data.putInt(INSULATION, crucible.getInsulation());
+            if (crucible.lid() != null)
+                data.putBoolean(LID_SHUT, crucible.isClosed());
         }
 
         if (be instanceof io.github.soundgoodizerfan.feedback.core.thermal.HeatedTanks tanks) {

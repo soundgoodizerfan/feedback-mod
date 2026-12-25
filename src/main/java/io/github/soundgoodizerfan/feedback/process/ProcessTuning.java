@@ -231,6 +231,10 @@ public final class ProcessTuning {
 
     /** Invented placeholder. Most of a melt any dust can burn off. */
     public static final float DUST_BURNOFF_MAX = 0.5f;
+    /** A metal whose standard electrode potential is at or below this is reactive enough to lose part of any open melt to oxide, coarse stock too. Invented: magnesium, aluminium and titanium sit under it. */
+    public static final float REACTIVE_MELT_POTENTIAL = -1.6f;
+    /** The share of an open melt of such a metal lost to oxide. Invented. */
+    public static final float REACTIVE_MELT_LOSS = 0.1f;
 
     /**
      * Invented placeholder. Share of its material's own fume level a toxic dust throws up per unit of fineness when a vessel

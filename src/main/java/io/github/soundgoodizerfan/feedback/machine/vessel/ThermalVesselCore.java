@@ -23,6 +23,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.fitting.Fittable;
 import io.github.soundgoodizerfan.feedback.fitting.SidedFitting;
 import io.github.soundgoodizerfan.feedback.fitting.UpgradeFitting;
+import io.github.soundgoodizerfan.feedback.fitting.upgrade.CrucibleLidFitting;
 import io.github.soundgoodizerfan.feedback.fitting.upgrade.RefractoryLiningFitting;
 import io.github.soundgoodizerfan.feedback.process.AlloyMix;
 import io.github.soundgoodizerfan.feedback.process.Failure;
@@ -1069,7 +1070,23 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
     /** A vessel folds an upgrade's added mass into its thermal mass, one of each kind. */
     @Override
     public boolean canAdd(UpgradeFitting upgrade) {
+        if (upgrade instanceof CrucibleLidFitting && !takesLid())
+            return false;
         return upgrades.stream().noneMatch(held -> held.getClass() == upgrade.getClass());
+    }
+
+    /** Whether a plate lid may be fitted on this vessel: only the crucible says yes. */
+    protected boolean takesLid() {
+        return false;
+    }
+
+    /** The fitted lid, or none. */
+    @javax.annotation.Nullable
+    public final CrucibleLidFitting lid() {
+        for (UpgradeFitting u : upgrades)
+            if (u instanceof CrucibleLidFitting lid)
+                return lid;
+        return null;
     }
 
     @Override
@@ -1136,6 +1153,12 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         alloy.writeNbt(tag);
         // One concrete UpgradeFitting, stateless: a flag is its whole persistence.
         tag.putBoolean("Lining", upgrades.stream().anyMatch(RefractoryLiningFitting.class::isInstance));
+        CrucibleLidFitting lid = lid();
+        if (lid != null) {
+            tag.putString("LidMaterial", lid.material().toString());
+            tag.putBoolean("LidOpen", lid.isOpen());
+            tag.putFloat("LidCondition", lid.condition());
+        }
     }
 
     protected void loadCore(CompoundTag tag) {
@@ -1160,6 +1183,12 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         upgrades.clear();
         if (tag.getBoolean("Lining"))
             upgrades.add(new RefractoryLiningFitting());
+        if (tag.contains("LidMaterial")) {
+            CrucibleLidFitting lid = new CrucibleLidFitting(net.minecraft.resources.ResourceLocation.parse(tag.getString("LidMaterial")));
+            lid.setOpen(tag.getBoolean("LidOpen"));
+            lid.setCondition(tag.getFloat("LidCondition"));
+            upgrades.add(lid);
+        }
     }
 
     @Override

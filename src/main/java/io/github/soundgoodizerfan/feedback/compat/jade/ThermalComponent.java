@@ -97,6 +97,10 @@ public class ThermalComponent implements IBlockComponentProvider {
                         .withStyle(ChatFormatting.DARK_GRAY));
         }
 
+        if (data.contains(ThermalServerData.LID_SHUT))
+            tooltip.add(Component.translatable(data.getBoolean(ThermalServerData.LID_SHUT) ? "feedback.spec.lid_shut" : "feedback.spec.lid_open")
+                    .withStyle(ChatFormatting.DARK_GRAY));
+
         if (data.getBoolean(ThermalServerData.LINED))
             tooltip.add(Component.translatable("feedback.spec.lined").withStyle(ChatFormatting.DARK_GRAY));
 

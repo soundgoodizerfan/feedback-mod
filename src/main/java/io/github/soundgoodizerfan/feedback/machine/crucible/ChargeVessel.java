@@ -36,6 +36,11 @@ public interface ChargeVessel extends MoltenVessel {
 
     void sync();
 
+    /** Whether the vessel is shut and takes nothing by hand or hopper (a crucible under a shut lid). */
+    default boolean isClosed() {
+        return false;
+    }
+
     /** The settled layers of a melt that stands in two or more, bottom first. */
     java.util.List<io.github.soundgoodizerfan.feedback.process.AlloyMix.Layer> meltLayers();
 

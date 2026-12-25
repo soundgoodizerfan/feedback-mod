@@ -39,7 +39,7 @@ public class CrucibleItemHandler implements IItemHandler {
 
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-        if (stack.isEmpty() || !crucible.getItem(slot).isEmpty())
+        if (stack.isEmpty() || crucible.isClosed() || !crucible.getItem(slot).isEmpty())
             return stack;
         if (simulate) {
             ItemStack remainder = stack.copy();

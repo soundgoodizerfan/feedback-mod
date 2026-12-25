@@ -88,6 +88,14 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         ring(quads, m, side, 2 + t, h, ow, t, clay, lit);
         slab(quads, m, inside, 8 - (ow - 2 * t) / 2, 2 + t, 8 + (ow - 2 * t) / 2, 2 + t, clay, lit);
 
+        // The lid: a plate over the mouth, or propped aside and lifted when open.
+        var lid = crucible.lid();
+        if (lid != null) {
+            int lidRgb = SkilletRenderer.lerp(MaterialColors.of(lid.material()), tint, mix);
+            int off = lid.isOpen() ? 4 : 0, lift = lid.isOpen() ? 2 : 0;
+            slab(quads, m, side, 8 - ow / 2 + off, h + lift, 8 + ow / 2 + off, h + lift + 1, lidRgb, lit);
+        }
+
         // The charge, one lump a slot, sitting on the floor.
         List<ItemStack> charge = crucible.getContents();
         int inner = w + 2 - 2 * t;

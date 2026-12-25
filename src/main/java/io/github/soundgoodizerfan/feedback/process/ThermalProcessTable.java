@@ -187,6 +187,24 @@ public class ThermalProcessTable extends io.github.soundgoodizerfan.feedback.cor
                     new net.neoforged.neoforge.fluids.FluidStack(fluid.get(),
                             Math.round(FormType.DEFAULT_MB * best.get().getValue() * OreLadder.ORE_CONTENT * recovery)),
                     false)));
+            // Reduced with carbon under a shut lid (the airless route): the same melt, one carbon beside the ore, a better rung of the ladder.
+            // Tailings keep only the open melt.
+            rungs.forEach((recovery, forms) -> {
+                if (recovery < OreLadder.MELT)
+                    return;
+                float sealed = OreLadder.sealed(forms.get(0));
+                out.add(new ThermalProcess(List.of(
+                        new MaterialIngredient(Optional.empty(), Optional.empty(), Optional.empty(), Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY,
+                                Optional.of(id), forms.size() == material.items(id).size() ? List.of() : List.copyOf(forms)).toVanilla(),
+                        net.minecraft.world.item.crafting.Ingredient.of(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                                Feedback.id("steel_carbon")))),
+                        melt, melt, new Tu(Float.MAX_VALUE), ProcessTuning.MELT_HOLD_TPU, new TuRate(Float.MAX_VALUE),
+                        id.getPath().equals("silicate_slag") ? ItemStack.EMPTY : ironSecond ? OreLadder.ironSlag(recovery) : OreLadder.slag(recovery, material.items(id)),
+                        new Tu(Float.MAX_VALUE), ItemStack.EMPTY,
+                        new net.neoforged.neoforge.fluids.FluidStack(fluid.get(),
+                                Math.round(FormType.DEFAULT_MB * best.get().getValue() * OreLadder.ORE_CONTENT * sealed)),
+                        false, Optional.empty(), true, Optional.empty(), ThermalProcess.Special.NONE));
+            });
         });
         return out;
     }

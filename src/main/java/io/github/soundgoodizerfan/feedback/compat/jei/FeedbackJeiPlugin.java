@@ -516,6 +516,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.COKE_OVEN_HATCH.get(), "coke_oven_hatch");
         info(registration, FItems.COKE_OVEN_TAP.get(), "coke_oven_tap");
         info(registration, FItems.HARD_CHARCOAL.get(), "hard_charcoal");
+        info(registration, FItems.BONE_CHAR.get(), "bone_char");
         info(registration, FItems.COKE.get(), "coke");
         info(registration, FItems.CLAY_BLANK.get(), "clay_blank");
         info(registration, FModular.WOODWORKING_TABLE_ITEM.get(), "woodworking_table");
@@ -727,6 +728,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
                     .ifPresent(item -> info(registration, item, id));
         info(registration, FItems.LEVITATION_SLEEVE.get(), "levitation_sleeve");
         info(registration, FItems.COUPLING_SLEEVE.get(), "coupling_sleeve");
+        info(registration, FItems.CRUCIBLE_LID.get(), "crucible_lid");
         info(registration, FModular.GAS_TANK.get(), "gas_tank");
         info(registration, FItems.TUBE.get(), "tube");
         info(registration, FItems.LINED_TUBE.get(), "lined_tube");

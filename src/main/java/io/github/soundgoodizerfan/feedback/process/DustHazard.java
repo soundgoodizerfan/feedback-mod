@@ -32,7 +32,7 @@ public final class DustHazard {
     /** The share (0 to {@link ProcessTuning#DUST_BURNOFF_MAX}) of a melt of {@code stack} lost to oxide at {@code temperature} Tu. */
     public static float burnOff(ItemStack stack, float temperature, boolean airless) {
         float fineness = fineness(stack);
-        if (airless || fineness <= 0f)
+        if (airless)
             return 0f;
         var located = MaterialIngredient.locate(stack.getItem());
         if (located.isEmpty() || located.get().material().kind().filter(k -> k == Material.Kind.METAL).isEmpty())
@@ -40,7 +40,10 @@ public final class DustHazard {
         var oxidises = located.get().material().thermal().oxidationTemperature();
         if (oxidises.isEmpty() || temperature <= oxidises.get().value())
             return 0f;
-        return Math.min(ProcessTuning.DUST_BURNOFF_MAX, fineness * ProcessTuning.DUST_BURNOFF_PER_FINENESS);
+        // A very reactive metal scales in any open melt, whatever the form; fine stock loses more still.
+        float reactive = located.get().material().electrical().electrodePotential()
+                .filter(e -> e <= ProcessTuning.REACTIVE_MELT_POTENTIAL).isPresent() ? ProcessTuning.REACTIVE_MELT_LOSS : 0f;
+        return Math.max(reactive, Math.min(ProcessTuning.DUST_BURNOFF_MAX, fineness * ProcessTuning.DUST_BURNOFF_PER_FINENESS));
     }
 
     /**

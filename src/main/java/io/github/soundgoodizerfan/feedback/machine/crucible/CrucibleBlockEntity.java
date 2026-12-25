@@ -263,7 +263,7 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
     }
 
     public boolean insert(ItemStack stack) {
-        if (stack.isEmpty())
+        if (stack.isEmpty() || isClosed())
             return false;
         for (int slot = 0; slot < contents.size(); slot++) {
             if (!contents.get(slot).isEmpty())
@@ -380,10 +380,57 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
                 wall = Math.max(VesselTuning.ARC_HEARTH_CONDITION_FLOOR, wall - VesselTuning.ARC_HEARTH_WEAR_PER_TU_EXCESS * excess);
         }
 
+        wearLid();
         boilOff();
         runProcess();
         glow();
         setChanged();
+    }
+
+    /** A plate lid fits a built or plain crucible, never the arc hearth. */
+    @Override
+    protected boolean takesLid() {
+        return !isArcHearth();
+    }
+
+    /** Shut under a lid that keeps air out: nothing is loaded by hand or hopper, and the airless rows run. */
+    @Override
+    public boolean isClosed() {
+        var lid = lid();
+        return lid != null && !lid.isOpen();
+    }
+
+    @Override
+    protected boolean airlessRun() {
+        var lid = lid();
+        return lid != null && lid.sealed() || noOxygenHere();
+    }
+
+    /** Sneak-click with an empty hand: the lid opens or shuts. Whether one is fitted is for the caller to know. */
+    public void toggleLid() {
+        var lid = lid();
+        if (level == null || level.isClientSide || lid == null)
+            return;
+        lid.setOpen(!lid.isOpen());
+        level.playSound(null, worldPosition, lid.isOpen() ? net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_OPEN : net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE,
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.5f, 0.9f);
+        sync();
+    }
+
+    /** A lid hotter than its material stands wears a tick at a time and, spent, is gone: the crucible is open again. */
+    private void wearLid() {
+        var lid = lid();
+        if (lid == null)
+            return;
+        float excess = temperature - lid.serviceTu();
+        if (excess <= 0f)
+            return;
+        lid.setCondition(Math.max(0f, lid.condition() - VesselTuning.LID_WEAR_PER_TU_EXCESS * excess));
+        if (lid.condition() <= VesselTuning.LID_BREAK) {
+            upgrades.remove(lid);
+            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.ANVIL_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 0.4f, 0.8f);
+        }
+        sync();
     }
 
     @Override

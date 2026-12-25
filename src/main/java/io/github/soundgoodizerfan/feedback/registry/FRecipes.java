@@ -108,6 +108,11 @@ public class FRecipes {
             COUPLING_SLEEVE = SERIALIZERS.register("coupling_sleeve",
                     () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.machine.bearing.CouplingSleeveRecipe::new));
 
+    /** One plate and one rod of one material with a service temperature -> a crucible lid in that material. */
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleLidRecipe>>
+            CRUCIBLE_LID = SERIALIZERS.register("crucible_lid",
+                    () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleLidRecipe::new));
+
     /** One crystal plate of a pyroelectric material and two wires -> a pyroelectric plate in that material. */
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateRecipe>>
             PYRO_PLATE = SERIALIZERS.register("pyro_plate",

@@ -40,6 +40,11 @@ public final class OreLadder {
     public static final float CONCENTRATE = 0.67f;
     /** Recovery of a leach and win: authored into the leach rows' liquor amounts. Invented. */
     public static final float LEACH = 0.95f;
+    /**
+     * Recovery of reducing an ore piece with carbon under a shut lid: the open melt's rung and this much more, never past the cap, which is
+     * under {@link #LEACH} so a leach and win stays the best way to get metal out of rock. One piece and one carbon a hold. Invented.
+     */
+    public static final float SEALED_GAIN = 0.15f, SEALED_CAP = 0.8f;
     /** Recovery of melting tailings, the metal separation could not report to the concentrate. Invented. */
     public static final float TAILINGS_MELT = 0.10f;
     /** Recovery of leaching tailings. Invented. */
@@ -88,6 +93,11 @@ public final class OreLadder {
             case "tailings" -> TAILINGS_MELT;
             default -> MELT;
         };
+    }
+
+    /** What reducing a piece of {@code form} with carbon under a lid pays: its rung and {@link #SEALED_GAIN} over, up to {@link #SEALED_CAP}. */
+    public static float sealed(String form) {
+        return Math.min(SEALED_CAP, recovery(form) + SEALED_GAIN);
     }
 
     /** What dissolving a piece in an acid cell pays: a leach of a concentrate or calcine, a poorer one of tailings, else the melt's own rung. */

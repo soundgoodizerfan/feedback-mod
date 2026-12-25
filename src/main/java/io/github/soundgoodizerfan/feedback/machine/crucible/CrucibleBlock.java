@@ -119,6 +119,12 @@ public class CrucibleBlock extends Block implements EntityBlock, io.github.sound
                                                BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible))
             return InteractionResult.PASS;
+        // A sneak-click with an empty hand opens or shuts the lid; a shut lid keeps the pot closed to the hand.
+        if (crucible.lid() != null && (player.isShiftKeyDown() || crucible.isClosed())) {
+            if (player.isShiftKeyDown())
+                crucible.toggleLid();
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide)
             player.openMenu(crucible, buf -> {
                 buf.writeVarInt(crucible.getContents().size());
