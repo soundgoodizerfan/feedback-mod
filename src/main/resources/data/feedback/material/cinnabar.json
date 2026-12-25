@@ -34,6 +34,7 @@
     "reflectivity": 0.3,
     "gangue": "feedback:calcite"
   },
+  "anion": "feedback:sulfide",
   "bears": {
     "feedback:mercury": 0.862
   },

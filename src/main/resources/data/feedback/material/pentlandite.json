@@ -30,6 +30,7 @@
     "magnetism": 0.2,
     "gangue": "feedback:basalt"
   },
+  "anion": "feedback:sulfide",
   "bears": {
     "feedback:nickel": 0.6
   },

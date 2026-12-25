@@ -98,6 +98,8 @@ public final class MaterialFacets {
     /** The metals this material is an ore of, each with how many ingots one piece yields. */
     public static final MaterialFacet<Map<ResourceLocation, Float>> BEARS = MaterialFacet.register("bears",
             Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).optionalFieldOf("bears", Map.of()), Map.of());
+    /** The ion-grid anion this mineral is the salt of with its {@code bears} metal (a sulfide ore: {@code feedback:sulfide}); {@link ChemistryRules#oreRoasting} reads it. */
+    public static final MaterialFacet<Optional<ResourceLocation>> ANION = some("anion", ResourceLocation.CODEC);
     /** An alloy's constituent materials and their shares. */
     public static final MaterialFacet<Map<ResourceLocation, Float>> COMPOSITION = MaterialFacet.register("composition",
             Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).optionalFieldOf("composition", Map.of()), Map.of());

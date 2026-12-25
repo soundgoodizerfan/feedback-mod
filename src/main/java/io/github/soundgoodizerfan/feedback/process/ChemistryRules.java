@@ -73,6 +73,7 @@ public final class ChemistryRules {
         solutionRedox(table, materials, out);
         OrganicRules.rows(table, out);
         roasting(table, materials, out);
+        oreRoasting(table, materials, authored, out);
         glassColour(table, materials, out);
         slagging(table, materials, out);
         sodaLimeGlass(table, materials, out);
@@ -93,6 +94,12 @@ public final class ChemistryRules {
     private static ThermalProcess row(List<Ingredient> inputs, float min, float optimal, float max, float tpu, ItemStack result,
                                       ThermalProcess.Reaction reaction) {
         return new ThermalProcess(inputs, new Tu(min), new Tu(optimal), new Tu(max), tpu, new TuRate(Float.MAX_VALUE), result, new Tu(Float.MAX_VALUE),
+                ItemStack.EMPTY, net.neoforged.neoforge.fluids.FluidStack.EMPTY, false, Optional.of(reaction), false, Optional.empty(), ThermalProcess.Special.NONE);
+    }
+
+    private static ThermalProcess rowSpoiling(List<Ingredient> inputs, float min, float optimal, float max, float tpu, float spoil, ItemStack result,
+                                              ThermalProcess.Reaction reaction) {
+        return new ThermalProcess(inputs, new Tu(min), new Tu(optimal), new Tu(max), tpu, new TuRate(Float.MAX_VALUE), result, new Tu(spoil),
                 ItemStack.EMPTY, net.neoforged.neoforge.fluids.FluidStack.EMPTY, false, Optional.of(reaction), false, Optional.empty(), ThermalProcess.Special.NONE);
     }
 
@@ -135,7 +142,8 @@ public final class ChemistryRules {
             var items = material.items(id);
             for (String form : List.of("concentrate", "calcine", "tailings")) {
                 Item item = items.get(form);
-                if (item == null || covered(authored, new ItemStack(item)))
+                // a sulfide roasts before it leaches ({@link #oreRoasting}); its concentrate is not leached as it is
+                if (item == null || covered(authored, new ItemStack(item)) || form.equals("concentrate") && material.get(MaterialFacets.ANION).isPresent())
                     continue;
                 float recovery = form.equals("tailings") ? OreLadder.TAILINGS_LEACH : OreLadder.LEACH;
                 int mb = Math.round(FormType.DEFAULT_MB * OreLadder.ORE_CONTENT * best.get().getValue() * recovery);
@@ -392,6 +400,35 @@ public final class ChemistryRules {
                                 List.of(new ThermalProcess.Amount(anion.anion().get().roastsTo().get(), 100)), 8f)));
             }
         }
+    }
+
+    /**
+     * A sulfide ore's concentrate roasted in air gives its calcine (the ore's roasted form, which the leach takes), the anion's roast gas, the
+     * anion's element as a byproduct (sulfur) and each metal beside the main one in {@code bears} as nuggets, a tenth of an ingot per point of
+     * share. Past the band the batch is ruined. The calcine is the rung's own recovery, so the route gains nothing over the ladder. A concentrate an authored row
+     * already takes (smelts, thermites, and roasts whose products carry more than the grid can say) is left to it.
+     */
+    private static void oreRoasting(IonTable table, Map<ResourceLocation, Material> materials, List<ThermalProcess> authored, List<ThermalProcess> out) {
+        materials.forEach((id, material) -> {
+            var anion = material.get(MaterialFacets.ANION).flatMap(table::find).flatMap(a -> a.anion().isPresent() ? Optional.of(a) : Optional.empty());
+            if (anion.isEmpty() || anion.get().anion().get().roastsTo().isEmpty())
+                return;
+            var items = material.items(id);
+            Item concentrate = items.get("concentrate"), calcine = items.get("calcine");
+            if (concentrate == null || calcine == null || covered(authored, new ItemStack(concentrate)))
+                return;
+            List<ThermalProcess.Byproduct> by = new ArrayList<>();
+            anion.get().material().flatMap(m -> piece(materials, m, "lump")).ifPresent(s -> by.add(new ThermalProcess.Byproduct(new ItemStack(s), 1f)));
+            ResourceLocation main = material.get(MaterialFacets.BEARS).entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey();
+            material.get(MaterialFacets.BEARS).forEach((metal, share) -> {
+                if (!metal.equals(main))
+                    piece(materials, metal, "nugget").ifPresent(n -> by.add(new ThermalProcess.Byproduct(new ItemStack(n, Math.max(1, Math.round(share * 10f))), 1f)));
+            });
+            out.add(rowSpoiling(List.of(of(id, List.of("concentrate"))), 500, 700, 900, 200, 1000, new ItemStack(calcine),
+                    new ThermalProcess.Reaction(List.of(new ThermalProcess.Amount(OXYGEN, 100)),
+                            List.of(new ThermalProcess.Amount(anion.get().anion().get().roastsTo().get(), 100)), Optional.empty(), Optional.empty(),
+                            Optional.empty(), 0f, List.of(), Optional.empty(), by, 0f)));
+        });
     }
 
     /** A coloured cation's oxide stirred into a molten glass stains it the dye nearest the cation's colour (cobalt blue, copper green, iron amber). */

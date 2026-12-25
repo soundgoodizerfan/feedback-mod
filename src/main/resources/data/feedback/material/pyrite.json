@@ -38,6 +38,7 @@
     "lump": "feedback:pyrite",
     "ore": "feedback:pyrite_ore"
   },
+  "anion": "feedback:sulfide",
   "bears": {
     "feedback:cast_iron": 0.4
   },

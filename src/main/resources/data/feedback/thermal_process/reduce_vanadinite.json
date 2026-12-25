@@ -1,5 +1,5 @@
 {
-  "exception": "roasting or smelting of a sulfide or ore by air or carbon: the redox rule reads oxides of the grid, and no sulfide anion or bearer-to-oxide link exists yet",
+  "exception": "aluminothermic reduction of an oxide-bearing lead vanadate to a metal with no ion file (vanadium), leaving slag: the redox rule reads oxides of ion-file metals",
   "inputs": [
     { "type": "feedback:material", "material": "feedback:vanadinite", "forms": ["concentrate"] },
     { "type": "feedback:material", "material": "feedback:aluminium", "forms": ["nugget", "scrap", "swarf"] },

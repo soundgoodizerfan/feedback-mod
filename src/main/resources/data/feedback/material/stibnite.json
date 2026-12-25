@@ -29,6 +29,7 @@
     "reflectivity": 0.6,
     "gangue": "feedback:quartz"
   },
+  "anion": "feedback:sulfide",
   "bears": {
     "feedback:antimony": 0.717
   },

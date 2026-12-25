@@ -33,6 +33,7 @@
     "lump": "feedback:galena",
     "ore": "feedback:galena_ore"
   },
+  "anion": "feedback:sulfide",
   "bears": {
     "feedback:lead": 0.85
   },

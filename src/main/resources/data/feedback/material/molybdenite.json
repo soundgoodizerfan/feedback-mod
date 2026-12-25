@@ -29,6 +29,7 @@
     "reflectivity": 0.45,
     "gangue": "feedback:granite"
   },
+  "anion": "feedback:sulfide",
   "bears": {
     "feedback:molybdenum": 0.6,
     "feedback:rhenium": 0.02

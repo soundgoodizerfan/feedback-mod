@@ -29,6 +29,7 @@
     "reflectivity": 0.5,
     "gangue": "feedback:granite"
   },
+  "anion": "feedback:sulfide",
   "bears": {
     "feedback:cobalt": 0.6
   },

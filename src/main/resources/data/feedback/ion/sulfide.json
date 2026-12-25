@@ -1,6 +1,7 @@
 {
   "colour": 16777215,
   "solubility": -6,
+  "material": "feedback:sulfur",
   "weight": 3.0,
   "melt": 900,
   "toxicity": 1.0,
