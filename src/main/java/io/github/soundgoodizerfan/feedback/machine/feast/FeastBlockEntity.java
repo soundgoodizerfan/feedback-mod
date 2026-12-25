@@ -149,6 +149,10 @@ public class FeastBlockEntity extends BlockEntity {
             say(player, Component.translatable("plating.feedback.begun"));
             return;
         }
+        if (Plating.rolled(dish, level)) {
+            say(player, Component.translatable("plating.feedback.rolled"));
+            return;
+        }
         settle(dish);
         Plating.Taken taken = Plating.takeOff(dish, level);
         if (taken == null) {

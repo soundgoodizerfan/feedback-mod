@@ -113,6 +113,13 @@ public final class Plating {
         return part != null && m != null && m.traits().contains(Material.Trait.WRAPPER) && part.variant("roll").isPresent() && part.variant("flat").isPresent();
     }
 
+    /** Whether {@code dish} is rolled up over its filling: nothing goes in or comes out until it is opened. */
+    public static boolean rolled(ItemStack dish, Level level) {
+        GearBuild build = DishBake.buildOf(dish);
+        GearData data = GearData.on(level);
+        return build != null && containerOf(build, data).variant().equals("roll") && rolls(containerOf(build, data), data, ClientMaterials.on(level));
+    }
+
     private static Fill containerOf(GearBuild build, GearData data) {
         return build.fill(data.dishes().get(build.type()).primary());
     }
@@ -147,7 +154,7 @@ public final class Plating {
         if (open == null || what == null)
             return null;
         Fill container = containerOf(open, data);
-        if (rolls(container, data, materials) && container.variant().equals("roll"))
+        if (rolled(base, level))
             return Laid.refused("rolled");
         if (DishBake.lid(container, DishBake.foods(open), materials) != null)
             return Laid.refused("closed");
@@ -187,7 +194,15 @@ public final class Plating {
             return Laid.refused("no");
         if (!pinch)
             warm(out, base, pieces(open), food, level);
+        laced(out, food);
         return new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull", out.getHoverName()) : out.getHoverName());
+    }
+
+    /** A potion laced into {@code from} goes with it into {@code to}; the first one in stays, as when pouring a bottle. */
+    private static void laced(ItemStack to, ItemStack from) {
+        var lacing = from.get(FDataComponents.LACING.get());
+        if (lacing != null && !to.has(FDataComponents.LACING.get()))
+            to.set(FDataComponents.LACING.get(), lacing);
     }
 
     private static int pieces(GearBuild build) {
@@ -198,8 +213,7 @@ public final class Plating {
     private static void warm(ItemStack out, ItemStack base, int pieces, ItemStack food, Level level) {
         if (!ItemHeat.tracked(base, level) && !ItemHeat.tracked(food, level))
             return;
-        float on = pieces == 0 ? ItemHeat.get(food, level).value() : ItemHeat.get(base, level).value();
-        ItemHeat.set(out, new Tu((on * pieces + ItemHeat.get(food, level).value()) / (pieces + 1)), level);
+        ItemHeat.set(out, new Tu((ItemHeat.get(base, level).value() * pieces + ItemHeat.get(food, level).value()) / (pieces + 1)), level);
     }
 
     /** State words that must match exactly for two pieces to be the same food; the rest (its water, its cook) may differ a little. */
@@ -260,6 +274,8 @@ public final class Plating {
                 if (!any)
                     ItemHeat.clear(rest);
             }
+            if (!any)
+                laced(piece, base);
             return new Taken(rest, piece);
         }
         return null;

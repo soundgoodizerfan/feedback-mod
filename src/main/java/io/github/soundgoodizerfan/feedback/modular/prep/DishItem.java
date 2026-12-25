@@ -55,13 +55,11 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
             return super.getName(stack);
         GearBuild.Fill holder = design.fill(type.primary());
         Component container = Component.translatable("modular.feedback.container." + (holder == null ? "default" : DishBake.containerKind(holder, data)));
-        // A soup is its serving: named for the broth or stew ladled in, not for a material.
-        for (GearBuild.Fill p : DishBake.foods(design))
-            if (p.state(DishBake.SERVING, -1f) >= 0f)
-                return Component.translatable("item.feedback.soup_name", Component.translatable("item.feedback.meal." + DishBake.SERVINGS.get(Math.round(p.state(DishBake.SERVING, 0f)))));
         List<GearBuild.Fill> foods = DishBake.leading(design, data, ClientMaterials.known());
-        List<Component> lead = foods.stream().limit(3).map(f -> (Component) Material.name(f.material())).toList();
-        // A finished soup alone in its bowl keeps its own name.
+        // A pot serving is named for the broth or stew it is, not for a material.
+        List<Component> lead = foods.stream().limit(3).map(f -> (Component) (f.state(DishBake.SERVING, -1f) < 0f ? Material.name(f.material())
+                : Component.translatable("item.feedback.meal." + DishBake.SERVINGS.get(Math.round(f.state(DishBake.SERVING, 0f)))))).toList();
+        // A soup alone in its bowl is a bowl of it.
         if (lead.size() == 1 && DishBake.liquid(ClientMaterials.known().get(foods.get(0).material())))
             return Component.translatable("item.feedback.soup_name", lead.get(0));
         return switch (lead.size()) {

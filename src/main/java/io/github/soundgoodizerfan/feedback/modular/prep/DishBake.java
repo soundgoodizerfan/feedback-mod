@@ -149,8 +149,8 @@ public final class DishBake {
 
     /** Whether a dish takes it at all: it is eaten raw or cooked, or it is a serving, a seasoning or an enrichment (sugar, butter). */
     public static boolean edible(Material m) {
-        return m.traits().contains(Material.Trait.BROTH) || m.traits().contains(Material.Trait.SALINE) || m.get(MaterialFacets.FOOD).isPresent()
-                && (m.traits().contains(Material.Trait.SEASONING) || m.traits().contains(Material.Trait.ENRICHING)
+        return m.traits().contains(Material.Trait.BROTH) || m.get(MaterialFacets.FOOD).isPresent()
+                && (m.traits().contains(Material.Trait.SALINE) || m.traits().contains(Material.Trait.SEASONING) || m.traits().contains(Material.Trait.ENRICHING)
                         || eaten(m, "raw").isPresent() || eaten(m, "cooked").isPresent());
     }
 

@@ -306,66 +306,91 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 
 ## Food
 
-A single food is named from its material, its cut, whether it is raw, cooked or dried, and how salted or smoked it is. A dish is named from its parts: its container, and what sits in each of its main, base and side parts. A dish's parts vote for a cuisine through their materials (tomato leans Italian and Mexican, soy and ginger East Asian, potato and cabbage Eastern European, noodles Italian and East Asian, rice East Asian and Mexican); a tie lets every leading cuisine try its names in order. A name in brackets is filled in with the name of that part ("Beef Kebab"). Bread is named under [Bread](Food.md#bread). Stale, spoiled, burnt and chunky foods get a word in front; see [Food](Food.md#naming).
+A single food is named from its material, its cut, whether it is raw, cooked or dried, how it was cooked, and how salted or smoked it is. A dish is named from the foods in it, wherever they lie, from its container and from its cuisine. A dish's foods vote for a cuisine through their materials (tomato leans Italian and Mexican, soy and ginger East Asian, potato and cabbage Eastern European, noodles Italian and East Asian, rice East Asian and Mexican); a tie is no cuisine, and a name that asks for one does not apply. Of the names that fit, the one that asks for the most wins. A name in brackets is filled in with the name of that food ("Beef Kebab"); the [dish codex](Food.md#dish-codex) shows "…" there. Bread is named under [Bread](Food.md#bread). Stale, spoiled, burnt and chunky foods get a word in front; see [Food](Food.md#naming).
+
+In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** means no ladled broth or stew in it, and **soup** means a ladled broth or stew in it. **Sliced** and **minced** are the two cuts; **cut** is either. Both tables are sorted by name.
+
+### Single foods
 
 | Name | What gives it |
 | --- | --- |
-| **Pasta e (main)** | in a bowl, Italian cuisine, main: a protein, base: noodles |
-| **Biltong** | a protein, dried, salted |
-| **Cured Meat** | a protein, salted, smoked |
-| **Smoked Meat** | a protein, smoked |
-| **Salt Meat** | a protein, salted |
-| **Chipotle** | a seasoning and a vegetable, dried, smoked |
-| **Sauerkraut** | a vegetable, salted, sliced or finer |
-| **Pickles** | a vegetable, salted |
-| **Croutons** | a starch, dried or charred, sliced or finer, no tuber |
-| **Pasta al (side)** | in a bowl, Italian cuisine, base: noodles, side: a sharp vegetable |
-| **Hardtack** | a starch, dried, no tuber, no noodles |
-| **Potato Chips** | a tuber, dried, sliced or finer |
-| **Boiled Egg** | a protein and an enriching food (egg, honey, sugar), cooked through in a thermal vessel |
-| **Boiled Potato** | a tuber, cooked through in a thermal vessel |
-| **Fried Egg** | a protein and an enriching food (egg, honey, sugar), cooked |
-| **Hash Browns** | a tuber, cooked, minced |
-| **Stir-fried (main) Noodles** | in a bowl, East Asian cuisine, main: a protein, base: noodles |
-| **Patty** | a protein, cooked, minced |
-| **Sashimi** | a protein, raw, sliced or finer |
-| **Scrambled Eggs** | a protein and an enriching food (egg, honey, sugar), cooked, minced |
-| **Tartare** | a protein, raw, minced |
-| **Arroz con (main)** | in a bowl, Mexican cuisine, main: a protein, base: a starch, no noodles |
-| **Fries** | a tuber, cooked, sliced or finer |
-| **Chili con (main)** | in a bowl, Mexican cuisine, main: a protein, side: a sharp vegetable |
-| **(main) Fried Rice** | in a bowl, East Asian cuisine, main: a protein, base: a starch, side: an enriching food (egg, honey, sugar) |
-| **(main) Hot Dog** | in a wrap, main: a protein, main in rod form |
-| **(main) Kebab** | on a skewer, main: a protein |
-| **Pizza** | in a flatbread wrap, Italian cuisine, side: a sharp vegetable |
-| **(main) Rice Bowl** | in a bowl, East Asian cuisine, main: a protein, base: a starch, no noodles |
-| **(main) Sushi Roll** | in a wrap, East Asian cuisine, main: a protein, base: a starch, side: a vegetable |
-| **(main) Taco** | in a flatbread wrap, Mexican cuisine, main: a protein, side: a sharp vegetable |
-| **(main) Skewer** | on a skewer, main: a vegetable |
 | **Baked Potato** | a tuber, cooked |
-| **(main) Burrito** | in a flatbread wrap, Mexican cuisine, main: a protein |
-| **(main) Dumplings** | in a flatbread wrap, East Asian cuisine, main: a protein |
-| **(main) Goulash** | in a bowl, Eastern European cuisine, main: a protein, base: broth, side: a seasoning |
-| **(side) Stew** | in a bowl, Eastern European cuisine, main: a protein, side: a root |
-| **(main) Wrap** | in a flatbread wrap, main: a protein |
-| **(base) Pierogi** | in a flatbread wrap, Eastern European cuisine, base: a tuber |
-| **Hunter's (main)** | in a bowl, Eastern European cuisine, main: a protein, side: a mushroom |
-| **(main) and Eggs** | in a bowl, main: a protein, side: an enriching food (egg, honey, sugar) |
+| **Biltong** | a protein, dried, salted |
+| **Boiled Egg** | an egg, cooked through in a thermal vessel |
+| **Boiled Potato** | a tuber, cooked through in a thermal vessel |
+| **Chipotle** | a chile pepper, dried, smoked |
+| **Croutons** | a starch, dried or charred, cut, no tuber or noodles |
+| **Cured Fish** | a fish, salted, smoked |
+| **Cured Meat** | a meat, salted, smoked |
+| **Flatbread** | a baked flatbread |
+| **Fried Egg** | an egg, cooked |
+| **Fried Potato** | a tuber, fried in a skillet, uncut |
+| **Fries** | a tuber, cooked, sliced |
+| **Hardtack** | a starch, dried, no tuber or noodles |
+| **Hash Browns** | a tuber, cooked, minced |
 | **Jerky** | a protein, dried |
-| **Noodles with (main)** | in a bowl, main: a protein, base: noodles |
-| **Mashed Potatoes** | in a bowl, base: a tuber, minced |
-| **Porridge** | in a bowl, base: a starch, no tuber, no noodles |
-| **Salsa** | in a bowl, side: a sharp vegetable, minced |
-| **(base) Borscht** | in a bowl, Eastern European cuisine, base: broth and a root |
-| **Mushroom Soup** | in a bowl, base: broth and a mushroom |
-| **Noodle Soup** | in a bowl, base: broth and noodles |
-| **Ramen** | in a bowl, East Asian cuisine, base: broth and noodles |
-| **(base) Stew** | in a bowl, base: broth and a protein |
-| **Salad** | in a bowl, base: a vegetable, no broth |
-| **(base) Soup** | in a bowl, base: broth and a vegetable |
-| **Calzone** | in a pastry, Italian cuisine, main: a protein, side: a sharp vegetable |
-| **(main) Empanada** | in a pastry, Mexican cuisine, main: a protein |
-| **(main) Pot Pie** | in a pastry, main: a protein, side: a root |
-| **Quiche** | in a pastry, side: an enriching food (egg, honey, sugar) |
-| **Shepherd's Pie** | in a pastry, main: a protein, base: a tuber |
-| **(main) Pie** | in a pastry |
+| **Lean Bread** | a kneadable dough, baked |
+| **Patty** | a meat, cooked, minced |
+| **Pickles** | a plant food, salted |
+| **Potato Chips** | a tuber, dried, sliced |
+| **Salt Fish** | a fish, salted |
+| **Salt Meat** | a meat, salted |
+| **Sashimi** | a fish, raw, sliced |
+| **Sauerkraut** | cabbage, salted, cut |
+| **Scrambled Eggs** | an egg, cooked, minced |
+| **Smoked Fish** | a fish, smoked |
+| **Smoked Meat** | a meat, smoked |
+| **Tartare** | a meat or fish, raw, minced |
+
+### Dishes
+
+| Name | What gives it |
+| --- | --- |
+| **(food) and Eggs** | bowl or plate, dry: a meat or fish and an egg |
+| **Arroz con (food)** | bowl or plate, Mexican cuisine: a meat, fish or soybean and rice |
+| **Bolognese** | bowl or plate: minced meat, tomato and noodles |
+| **(food) Borscht** | bowl or plate, Eastern European cuisine, soup: beetroot or turnip |
+| **Burger** | bowl or plate, dry: minced meat and bread, dough or flatbread |
+| **(food) Burrito** | rolled wrap, Mexican cuisine: a meat, fish or soybean |
+| **Calzone** | closed pie, Italian cuisine: a protein and tomato |
+| **Carbonara** | bowl or plate: pork, an egg and noodles |
+| **Chili con (food)** | bowl or plate: a meat, tomato and chile pepper |
+| **(food) Curry** | bowl or plate: a meat, fish, soybean or plant food, ginger and chile pepper |
+| **(food) Dumplings** | rolled wrap, East Asian cuisine: a meat, fish or soybean |
+| **(food) Empanada** | closed pie, Mexican cuisine: a protein |
+| **Fish and Chips** | bowl or plate, dry: a fish and sliced tuber |
+| **(food) Fried Rice** | bowl or plate, dry: a meat, fish, soybean or plant food, an egg and rice |
+| **Fruit Salad** | bowl or plate, dry: two different fruits, and no protein, starch, vegetable or mushroom |
+| **(food) Goulash** | bowl or plate, soup: a meat, onion and chile pepper |
+| **(food) Hot Dog** | rolled wrap: minced pork |
+| **(food) Kebab** | skewer: a protein |
+| **Loaded Fries** | bowl or plate, dry: sliced tuber and a cut meat or a cut fatty food |
+| **Mashed Potatoes** | bowl or plate, dry: minced tuber |
+| **Mushroom Soup** | bowl or plate, soup: a mushroom, no protein |
+| **Noodle Soup** | bowl or plate, soup: noodles |
+| **Noodles with (food)** | bowl or plate, dry: a protein or plant food, and noodles |
+| **Omelette** | bowl or plate, dry: an egg and a plant food or fat, no other protein, no starch |
+| **(food) Pie** | pie: any food |
+| **(food) Pierogi** | rolled wrap, Eastern European cuisine: a tuber |
+| **Pizza** | flat wrap: tomato |
+| **Porridge** | bowl or plate: a minced grain, no protein, no other plant food |
+| **(food) Pot Pie** | pie: a meat and a root |
+| **Quiche** | open pie: an egg |
+| **Ramen** | bowl or plate, East Asian cuisine, soup: noodles |
+| **(food) Rice Bowl** | bowl or plate, East Asian cuisine: a meat, fish or soybean and rice |
+| **Roast Dinner** | bowl or plate, dry: cooked meat, a tuber and a vegetable, no tomato |
+| **Salad** | bowl or plate, dry: a vegetable or mushroom, no protein, no starch |
+| **Salsa** | bowl or plate, dry: minced tomato, no protein, no starch |
+| **(food) Sandwich** | plate, dry: a protein, plant food or fat, and bread or dough |
+| **Shepherd's Pie** | pie: minced meat and a tuber |
+| **(food) Skewer** | skewer: a plant food, no protein |
+| **(food) Soup** | bowl or plate, soup: a plant food or protein |
+| **Spaghetti Marinara** | bowl or plate, dry: tomato, garlic and noodles, no protein |
+| **Steak and Potatoes** | bowl or plate, dry: beef and a tuber |
+| **(food) Stew** | bowl or plate, stew: a protein |
+| **(food) Stew** | bowl or plate, Eastern European cuisine, soup: beetroot or turnip, and a meat |
+| **Stir-fried (food) Noodles** | bowl or plate, East Asian cuisine, dry: a meat, fish or soybean, and noodles |
+| **Surf and Turf** | bowl or plate, dry: a meat and a fish |
+| **(food) Sushi Roll** | bowl or plate, dry: a fish, rice and kelp |
+| **(food) Taco** | flat wrap, Mexican cuisine: a meat, fish or soybean, and tomato, chile pepper, corn or cabbage |
+| **(food) Wrap** | wrap: a protein |

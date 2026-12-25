@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /**
- * A recipe card ({@link DishCard}): a blueprint for food in kinds. Put in the Prep Table's card slot it narrows the fan and picks the dish
- * type; it is never consumed and never a lock.
+ * A recipe card ({@link DishCard}): a blueprint for food in kinds. In the Prep Table's card slot it lists its kinds and dims the foods it
+ * does not name; in the off hand it says what a placed dish still lacks. It is never consumed and never a lock.
  */
 public class DishCardItem extends Item {
 

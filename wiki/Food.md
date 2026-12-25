@@ -28,15 +28,15 @@ With Legendary Survival Overhaul installed, food also hydrates and warms or chil
 
 - **Food figures are in Qu.** What a food carries (its sugar, vitamins, perks, live germs and toxin) is an amount in **Qu** per item, and a pot or dish holds it as a concentration in **Qu/mB**, so more water thins it. One Qu is the amount of metal in a nugget, a ninth of an ingot: A full dose of any one active is 0.1 Qu, a tenth of a nugget. JEI's *Material: Chemical* tab lists each figure in Qu.
 - **Food gives buffs.** The tooltip lists what a food carries (quick sugar, stimulant, protein, minerals, vitamins). Eating it gives the matching effect. Fat and fiber slow it: a fatty or fibrous food comes on later and lasts longer; bare sugar comes on at once, ends fast and leaves a short crash. Dry food comes on later too. Charred food gives nothing. A stew's buffs are diluted by its water like its toxin is, so a thin soup is a weak dose.
-- **Food spoils.** It rots at a rate set by how warm it is and how wet it is, even in a chest or a pocket. A dish dropped in the world spoils at the temperature of the place it lies, so one dropped in a [Cold Room](Cold_Room.md) keeps and one dropped in the Nether does not. On a server, food does not spoil or thaw while no player is online. A going-off food (the bite says *something live*, then *spoiled*) is first carrying something live (cooking cures that) and later turns toxic (cooking does not). Cold slows it: an [Ice Box](Ice_Box.md), kept cold by ice or by an electric [Refrigeration Unit](Refrigeration_Unit.md), which can also hold a whole [Cold Room](Cold_Room.md) cold. Cold below freezing stops it altogether (see [Freezing](#freezing)). Dry food keeps: a [Drying Rack](Drying_Rack.md). Food is timeless until it is first dropped or put in a machine. A finished [dish](Prep_Table.md) spoils too, as fast as its worst part, and keeps in the same Ice Box and Drying Rack. An attuned container slows or speeds that rot, and eating its dish can pay out the container's effects (see [food containers](Enchanting_Table.md#on-a-food-container)).
+- **Food spoils.** It rots at a rate set by how warm it is and how wet it is, even in a chest or a pocket. A dish dropped in the world spoils at the temperature of the place it lies, so one dropped in a [Cold Room](Cold_Room.md) keeps and one dropped in the Nether does not. On a server, food does not spoil or thaw while no player is online. A going-off food (the bite says *something live*, then *spoiled*) is first carrying something live (cooking cures that) and later turns toxic (cooking does not). Cold slows it: an [Ice Box](Ice_Box.md), kept cold by ice or by an electric [Refrigeration Unit](Refrigeration_Unit.md), which can also hold a whole [Cold Room](Cold_Room.md) cold. Cold below freezing stops it altogether (see [Freezing](#freezing)). Dry food keeps: a [Drying Rack](Drying_Rack.md). Food is timeless until it is first dropped or put in a machine. A finished [dish](#dishes) spoils too, as fast as its worst part, and keeps in the same Ice Box and Drying Rack. An attuned container slows or speeds that rot, and eating its dish can pay out the container's effects (see [food containers](Enchanting_Table.md#on-a-food-container)).
 
 Cook one piece by hand in the [Skillet](Skillet.md).
 
 Cook a whole batch in the [Stockpot](Stockpot.md).
 
-Put a bowl and foods together into a dish at the [Prep Table](Prep_Table.md).  Names for cut, dried and baked foods are under [Naming](#naming). A food cut at the board becomes [Sliced Food](Prep_Table.md#slices).
+Put foods together on a bowl, plate, skewer or flatbread into a [dish](#dishes). Names for cut, dried and baked foods are under [Naming](#naming). A food cut at the board becomes [Sliced Food](Prep_Table.md#slices).
 
-Knead [dough](Dough.md) by hand at the Prep Table and bake it into a better or worse loaf; bake flatbread to wrap a dish in.
+Knead [dough](Dough.md) by hand at the [Prep Table](Prep_Table.md) and bake it into a better or worse loaf; bake flatbread to wrap a dish in.
 
 
 ## Meat blocks and rods
@@ -47,7 +47,7 @@ Every animal and seafood material (beef, pork, mutton, chicken, rabbit, cod, sal
 
 A tooltip shows how far a food is cooked through, dried out, smoked, salted or frozen, but not what has gone wrong in it; the bite and the Test Strip do that. A dish shows adjectives worked out from what is in it, and holding `Ctrl` says what each one means: *soggy* or *dry* (how much water the parts blend to), *rich* (fat), *dense* or *light* (hunger for the size of the container), *bright* (a strong compound in it) or *bland* (none), and *risky* (something live is in it).
 
-A dish, soup, pie, wrap or bread icon is drawn from what is in it: the container, base, main, side and finish (for a pie, crust, filling, side and top) each take the color of the food in that role, and an empty role is not drawn. A role holding several foods shows the first one's color. A dish or soup in a plain ceramic bowl shows the bowl with its contents on it, a dish on a ceramic plate shows the plate, and only a crock shows the closed pot. A food in a dish is drawn in its cooked or raw color, whichever form went in. A pot serving is drawn as its kind: a broth is a golden liquid with oil glints and herb and no pieces, a stew shows pieces in the colors of its two largest ingredients, and a scorched stew is dark. A flat wrap shows its toppings; a rolled one shows its filling at the cut end. Salsa and Mashed Potatoes have icons of their own.
+A dish, pie, wrap or bread icon is drawn in layers from what is in it: the container, then up to three foods (the ones there is most of, the biggest first) and the first seasoning over them, each in the color of that food. A pie shows two foods and then the crust that closes it. A layer with nothing to show is not drawn. A dish or soup in a plain ceramic bowl shows the bowl with its contents on it, a dish on a ceramic plate shows the plate, and only a crock shows the closed pot. A food in a dish is drawn in its cooked or raw color, whichever form went in. A pot serving is drawn as its kind: a broth is a golden liquid with oil glints and herb and no pieces, a stew shows pieces in the colors of its two largest ingredients, and a scorched stew is dark. A flat wrap shows its toppings; a rolled one shows its filling at the cut end. Salsa and Mashed Potatoes have icons of their own.
 
 Figures cost an instrument, carried in your inventory. A [Test Strip](Instruments.md#test-strip) reads a food's toxin in four bands. A [Cook Probe](Instruments.md#cook-probe) adds *Cooked*, *Charred* and water lines to the tooltip, and reads every piece on a skillet or campfire at once. Live load has no instrument and only shows in the bite.
 
@@ -69,7 +69,7 @@ Food at or under 0 Tu is **Frozen solid** (the tooltip says so). It does not rot
 
 ## Lidded Pot
 
-A sealed [Lidded Pot](Lidded_Pot.md) holds one dish and stops its spoilage while the lid is on. Set down on a block, the dish becomes a Feast eaten a helping at a time.
+A sealed [Lidded Pot](Lidded_Pot.md) holds one dish and stops its spoilage while the lid is on. Set down on a block, the dish becomes a placed dish eaten a helping at a time.
 
 ## Smoke and salt
 
@@ -92,6 +92,81 @@ Perks come in a few kinds, and all of them scale with how much of the meal carri
 
 A few perks also cost you something, such as a little hunger or a short slowness, scaled to how much of the meal carries them. Eating more of the same perk makes it last longer without stacking it, and dying clears them.
 
+## Dishes
+
+A **dish** is a container with foods laid on it, one at a time, in the order you lay them. Any food goes on any container that can hold it. The container sets how much fits, whether a liquid stays in and how well it covers the food. A dish is put together in the world, on a block.
+
+### Putting one together
+
+- **Set a container down.** Sneak and right-click a block with a container in your main hand: a Ceramic Bowl, a Ceramic Plate, a Wooden Skewer, a baked Flatbread, a Pastry Dough or a [dough](Dough.md) (see [Making the containers](#making-the-containers)). It stands on the block as a **Placed Dish** and drops away if the block under it goes. A finished dish is set down the same way.
+- **Lay a food.** Right-click the dish with a food in your main hand. One of it goes on top of the foods already there. Raw and cooked foods both go on, as they are, with whatever was done to them ([cut](Prep_Table.md#slices), kneaded, salted, smoked). A food lying on another touches it: they share water and warmth (see [What the dish is](#what-the-dish-is)). A [potion poured over a serving](Brewing_Stand.md) goes into the dish with it. A food that leaves a container behind (a stew's bowl, a honey bottle) gives it back to you. A refusal is said on the screen and the food stays in your hand.
+- **Season it.** A dry seasoning (salt, pepper, sugar) is laid like a food, up to four pinches of one kind. It takes no room and needs a food under it.
+- **Take a food off.** Right-click with a [hand knife](Prep_Table.md#crafting). The top food comes back to you as it was laid, with its cut, knead and state. A liquid and a pinch of seasoning cannot be lifted off. The knife does not wear.
+- **Roll a wrap.** Sneak and right-click a flatbread that has food on it with a hand knife: it rolls up over its filling, which holds more and covers it. Do it again and it lies flat. Nothing goes on or comes off a rolled wrap until it is opened.
+- **Close a pie.** A pastry laid last closes a pie; without one it stays open. A pastry shaped as **Lattice** at the [Prep Table](Prep_Table.md#cut-knead-shape) lets the steam out; any other closes the pie shut. Nothing more is laid on a pie with a lid until a knife lifts the lid off.
+- **Pick it up.** Right-click with an empty main hand. The dish goes into your hand; a hot one burns it (see [Hazards](Hazards.md)), and an overfull one spills as it is lifted.
+- **Eat from it.** Sneak and right-click with an empty main hand to eat one helping. You need room in your hunger bar to eat. A dish is eaten in as many helpings as it has hunger points, at most four, each a share of its hunger and saturation with the dish's effects whole, so a risky dish is as risky in every helping. A dish that has been eaten from cannot be added to, taken from or picked up. The last helping leaves the bare container standing, and a dish whose container is dough leaves nothing. Breaking a dish nobody has eaten from drops it whole; breaking one that has been eaten from drops its container.
+
+A dish takes up to eight different foods; foods alike laid one on another count as one food. It takes as much as twice its volume, and a refusal says when it is *heaped as high as it goes*. A liquid (a ladled broth or stew) runs off a plate, a skewer, a wrap or a loaf and stays in a bowl or a pie crust.
+
+Hold a [Recipe Card](Prep_Table.md#recipe-cards) in your off hand and each food you lay is followed by the kinds of food the card still asks for, or by *The card has all it asks for*.
+
+### Containers
+
+| Container | Made from | Holds | Eating time | Liquid |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ceramic Bowl** | 3 bricks, clay balls or shards | 1.8 L (up to 36 hunger) | 2.4 s | stays |
+| **Ceramic Bowl**, crock | 4 bricks, clay balls or shards | 3.6 L (up to 72 hunger), covered | 4.2 s | stays |
+| **Ceramic Plate** | 4 bricks, clay balls or shards | 2.4 L (up to 48 hunger) | 3.0 s | runs off |
+| **Wooden Skewer**, shish | 1 stick or rod | 0.6 L (up to 12 hunger) | 1.2 s | runs off |
+| **Wooden Skewer**, satay stick | 1 stick or rod | 0.3 L (up to 6 hunger) | 0.9 s | runs off |
+| **Flatbread**, flat | baked [dough](Dough.md#flatbread) | 0.35 L (up to 7 hunger) | 0.95 s | runs off |
+| **Flatbread**, rolled | the same, rolled | 0.7 L (up to 14 hunger), covered | 1.3 s | runs off |
+| **Pastry Dough** (a pie) | a dough and an egg | 0.6 L (up to 12 hunger), sealed when closed | 1.2 s | stays |
+| **Dough** (bread) | a dough kneaded and shaped | 0.35 to 0.7 L by shape | 0.95 to 1.3 s | runs off |
+
+A container's tooltip shows its volume. A **crock** is a deep lidded pot of clay: it holds twice what a bowl does and its lid keeps the soup in, so a stew stays moist and does not slop. A **shish skewer** is the ordinary long skewer. A **satay stick** is a short thin stick that holds half as much: a bite or two of meat, quick to cook. A wrap's container is a food, not a shaped part: it counts toward the dish, so a raw flatbread dough feeds almost nothing. A plate is the big meal you cannot eat in a hurry; a skewer is a bite you can eat mid-fight.
+
+### Making the containers
+
+A container is shaped at the part bench for its material, in the same way as any other [part](Smithing_Table.md): put the stock in the center, pick the shape in the fan.
+
+| Container | Stock | Bench | Tool |
+| :--- | :--- | :--- | :--- |
+| Ceramic Bowl (standard 3 pieces, crock 4) | brick, nether brick, clay ball, shard | [Stonecutter](Stonecutter.md) | sawblade |
+| Ceramic Plate (4 pieces) | brick, nether brick, clay ball, shard | [Stonecutter](Stonecutter.md) | sawblade |
+| Wooden Skewer (shish skewer or satay stick, 1 stick) | stick | [Woodworking Table](Woodworking_Table.md) | axe |
+| Wooden Skewer | metal rod | [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md) | hammer; hot when the metal has a hot-working window |
+| Wooden Skewer | blaze rod, breeze rod | [Stonecutter](Stonecutter.md) | sawblade |
+
+The recipe viewer's part card for each container shows the bench and tool for each material. A ceramic bowl or plate is shaped from any ceramic that comes in small pieces: bricks, nether bricks, clay balls, shards, or the electronics Ceramic and Glazed Ceramic (one piece each). Terracotta and mud bricks only come as blocks, so a block breaks into 9 **shards** at the crafting table, and shards make bowls and plates at the Stonecutter. A vanilla bowl (sawn at the Woodworking Table, looted, bought) is a plain bowl in vanilla; here it turns into a **Wood Bowl** in your inventory, a bowl part made of wood that works as a dish container like a ceramic one (1.8 L). A skewer is shaped from a stick, or any rod. A **blaze rod skewer** holds its dish warm wherever it is, and a warm meal comforts you when you eat it (a little Regeneration, and the cold shaken off). A **breeze rod skewer** is eaten faster. A metal rod skewer has no special effect.
+
+### Pies and wraps
+
+**Pies.** Set a **Pastry Dough** (a dough and an egg, two from the bench) down as the container, lay a vegetable or fruit filling and optionally a meat, and close it with a second pastry. A pie is baked after it is put together: pick it up and set it in a heated vessel (a hearth, an oven). Raw, it feeds little and carries whatever was live in the filling; baked through, it kills the load and fills out the meal. Left on, it dries and then chars like any food. A closed crust seals the pie, so it neither dries, rots nor spills; a lattice is open, so it dries and cooks fastest. Named from its filling: *Pumpkin Pie*.
+
+**Wraps.** A baked Flatbread is the container. Lay the filling, then roll it with a knife. A flat wrap is open and holds less; a rolled one is covered, so water creeps and food spills half as fast, and it dries out slower on a rack.
+
+### What the dish is
+
+- **Hunger and saturation** are the foods' own figures at their state (cooked through, dried, charred, going off), added up and then **held to what the container can hold**. A bigger container is a bigger meal and takes longer to eat, and a dish of cut food goes down faster (sliced a little, minced more).
+- **Something live**: one raw food taints the whole dish. Cook the foods first.
+- **Toxin** is a concentration over the whole mixture, not a sum: more food dilutes it without removing it.
+- **Buffs** work as in a stew: the foods' compounds are blended by amount, and fat and fiber delay and stretch them.
+- Eating it from the hand returns the container (bowl, plate, skewer) as the same part in the same material, ready to use again. It goes to your hand if the stack empties, else to your inventory, else drops at your feet. A loaf of bread leaves nothing behind.
+
+**Dishes spoil.** A finished dish is as good as its worst food: it rots on the same clock as any food (warmer and wetter rots faster, in a chest or a pocket too), a rotten dish feeds less and can make you sick, and the [Ice Box](Ice_Box.md), a [Refrigeration Unit](Refrigeration_Unit.md) and a [Drying Rack](Drying_Rack.md) keep or dry it like any food. The clock starts when you first carry it or drop it. Taking a food off and laying it again neither freshens nor spoils it. A dish cannot be cooked again.
+
+**Wet and dry.** Water creeps only between foods lying against each other, the one under and the one on top: a dry food beside a soggy one is **soaked**, and foods that do not touch pass nothing. It takes on water (the dish as a whole holds the same), a dried-out food counts as merely done, and a soaked food feeds a little less. A covered container (a crock, a rolled wrap, a loaf or roll) halves the creeping, the drying and the spilling, and a sealed one (a closed pie) stops them. A bowl, plate or skewer is open; the tooltip says *Covered* or *Sealed*.
+
+**Warmth.** A hot food warms the dish it is laid on, and foods touching share their warmth. The dish leaves at the mean temperature of its foods.
+
+**Overfull.** A container holds only so much. Lay more food on than it can hold and the dish still stands, but the screen says it is overfull and the dish's tooltip lists a *Spilling* line. Each time you pick it up, throw it down, or spill it out of your pack when you die, it loses some of its wettest food (less hunger and saturation, then a *Spilled* line with the share lost), until it is down to what the container holds. The water goes; anything live or toxic in it does not, so the rest is no cleaner.
+
+**Soup.** One serving ladled from a [Stockpot](Stockpot.md) (broth, stew or scorched stew) goes into a bowl or a pie crust like any food. It is counted once (the pot already watered it down), and the container still caps how much it feeds. A bowl holding only a soup or stew is named *Bowl of Stew*.
+
+**Honey on a skewer.** A skewer can be swung at a target. Material perks on a dish's foods apply to a struck target, so a skewer with honey on it slows what you hit, as honey does everywhere else. Other foods whose material has a perk do the same.
+
 ## Naming
 
 ### What vanilla does
@@ -102,9 +177,9 @@ A food has one fixed name and cannot be sliced, dried or mashed. Bread is crafte
 
 Foods and dishes are named from what they are and what was done to them. Hunger, saturation, hazards and buffs come from the food's state.
 
-Every name a food or a dish can earn (fries, chips, croutons, kebab, ramen, pizza, biltong and the rest) is listed under [Food](Designations.md#food) on the Designations page.
+Every name a food or a dish can earn (fries, chips, croutons, kebab, ramen, pizza, biltong and the rest) is listed under [Food](Designations.md#food) on the Designations page. A dish is named from the foods in it, wherever they lie, from what the container is and from the cuisine its foods lean to. When several names fit, the one that asks for the most wins. A dish no name fits is called after its biggest foods and its container: *Beef Bowl*, *Beef and Carrot Plate*, *Beef, Carrot and Potato Skewer*, or only the container when nothing is on it.
 
-Stale, spoiled, burnt and chunky (a ragged cut) put a word in front of any name: "Stale Fries", "Burnt Croutons". Spoiled wins over stale, then burnt, then chunky. A cleanly worked food earns a word too, when nothing worse applies: a dough's knead (glossy, crumbly, tough), a runny finish poured cleanly to the line ("Silky"), and an evenly cut food ("Hand-cut Carrot"). A cooked potato mashed in a bowl is Mashed Potatoes.
+Stale, spoiled, burnt and chunky (a ragged cut) put a word in front of any name: "Stale Fries", "Burnt Croutons". Spoiled wins over stale, then burnt, then chunky. A cleanly worked food earns a word too, when nothing worse applies: a dough's knead (glossy, crumbly, tough), and an evenly cut food ("Hand-cut Carrot"). 
 
 A food remembers how it was cooked: fried in a [Skillet](Skillet.md), boiled in a thermal vessel such as the [Stockpot](Stockpot.md), baked in a kiln, roasted on a [Campfire](Campfire.md). Some names depend on it: an egg cooked through in a vessel is a Boiled Egg and a potato is a Boiled Potato, while the same egg from a Skillet is a Fried Egg.
 
@@ -120,11 +195,11 @@ Carry it in your inventory. Each named food or dish you eat is written into it o
 
 ## Bread
 
-Bread is a dish: formed raw at the Prep Table from a dough, optional enrichments and a shape, then baked whole in a heated vessel like a pie. All baked bread is one Bread item, named from what went in.
+Bread is a [dish](#dishes) whose container is a dough: set down raw, with optional enrichments laid on it, then picked up and baked whole in a heated vessel like a pie. All baked bread is one Bread item, named from what went in.
 
-- **Dough** (the container): [kneaded dough](Dough.md) is best, but any dough forms. How it was kneaded scales the baked bread's hunger and saturation, and a glossy, crumbly or tough dough names the bread so.
-- **Enrichment** (up to two, optional): an egg, sugar, honey or [butter](Churn.md#butter) worked in. A rich dough feeds more than a lean one.
-- **Shape**: put one dough in the container zone of the Prep Table and pick its shape from the choices: **Loaf**, **Flat**, **Roll** or **Laminated** (two dough folded over fat in layers, a loaf-sized open bread). Unshaped dough forms a loaf.
+- **Dough** (the container): [kneaded dough](Dough.md) is best, but any dough makes bread. How it was kneaded scales the baked bread's hunger and saturation, and a glossy, crumbly or tough dough names the bread so.
+- **Enrichment** (optional): an egg, sugar, honey or [butter](Churn.md#butter) laid on the dough. A rich dough feeds more than a lean one.
+- **Shape**: shape the dough at the [Prep Table](Prep_Table.md#cut-knead-shape) as **Loaf**, **Flat**, **Roll** or **Laminated** (two dough folded over fat in layers, a loaf-sized open bread). Unshaped dough is a loaf.
 
 | Name | What makes it |
 | :--- | :--- |

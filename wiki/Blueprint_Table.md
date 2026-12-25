@@ -159,7 +159,3 @@ feedback:blueprint_book
 ```
 
 Click a blueprint onto the book to put it in. Click the book on an empty slot to take a sheet out. In the Engineering Table's blueprint slot, every sheet in the book counts as if it lay in the slot on its own.
-
-## See also
-
-- [Prep Table](Prep_Table.md#recipe-tab): its Recipe tab records a dish's steps onto paper and writes them as a blueprint.
