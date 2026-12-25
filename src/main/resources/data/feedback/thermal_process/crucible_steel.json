@@ -6,9 +6,7 @@
       "material": "feedback:wrought_iron",
       "forms": [
         "ingot",
-        "nugget",
         "scrap",
-        "swarf",
         "dust"
       ]
     },
