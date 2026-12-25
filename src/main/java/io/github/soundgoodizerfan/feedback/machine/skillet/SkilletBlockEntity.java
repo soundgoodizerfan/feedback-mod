@@ -49,7 +49,12 @@ import org.jetbrains.annotations.Nullable;
  *
  * <p>An empty pan does nothing: its temperature is settled from the time since it was last awake when something is laid in.
  */
-public class SkilletBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
+public class SkilletBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody, io.github.soundgoodizerfan.feedback.process.CookingHolder {
+
+    @Override
+    public java.util.List<ItemStack> cookingPieces() {
+        return java.util.Arrays.asList(pieces);
+    }
 
     public static final int SLOTS = 4;
 

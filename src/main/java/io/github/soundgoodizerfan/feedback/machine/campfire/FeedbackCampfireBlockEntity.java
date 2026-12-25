@@ -36,7 +36,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * food in a pan does, and {@link Cooking#tick} cooks, dries and chars it from that heat.
  * Also the {@link HeatSource} for whatever sits on the fire.
  */
-public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements HeatSource {
+public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements HeatSource, io.github.soundgoodizerfan.feedback.process.CookingHolder {
+
+    @Override
+    public java.util.List<net.minecraft.world.item.ItemStack> cookingPieces() {
+        return getItems();
+    }
 
     private final float[] tu = new float[4];
     /** Progress of each slot's airless thermal process (TPu), as a vessel keeps it. */

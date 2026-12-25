@@ -67,7 +67,13 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * <p>The tank is a view of the ledger only while a melt is in it. A vessel's tank may hold a foreign fluid too (a crude, a gas for an
  * atmosphere); a melt then stays solid rather than mixing into it.
  */
-public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity implements ThermalBody, MoltenVessel, Fittable {
+public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity implements ThermalBody, MoltenVessel, Fittable, io.github.soundgoodizerfan.feedback.process.CookingHolder {
+
+    /** What a Cook Probe reads: the charge, unless the vessel is shut (a crucible under a shut lid). */
+    @Override
+    public List<ItemStack> cookingPieces() {
+        return this instanceof io.github.soundgoodizerfan.feedback.machine.crucible.ChargeVessel cv && cv.isClosed() ? List.of() : processSlots();
+    }
 
     /** One slot per face, a sensor or an adapter, never both. Indexed by {@link Direction#get3DDataValue()}. */
     protected final SidedFitting[] fittings = new SidedFitting[Direction.values().length];

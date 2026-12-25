@@ -263,7 +263,7 @@
   "feedback.readout.char": "Charred: %s",
   "feedback.readout.cook_probe": "%s: %s%% cooked, %s%% charred, %s%% water",
   "feedback.readout.cook_probe.none": "Nothing on it to read",
-  "feedback.jei.info.cook_probe": "A spike that shows how cooked and how charred a food is. Carry it and food tooltips gain the figures; right-click a skillet or campfire to read every piece on it at once. Wiki: Instruments (Cook Probe)",
+  "feedback.jei.info.cook_probe": "A spike that shows how cooked and how charred a food is. Carry it and food tooltips gain the figures; right-click a skillet, a campfire or any vessel holding food to read every piece in it at once. Wiki: Instruments (Cook Probe)",
   "feedback.battery.charge": "Charge %s%%",
   "feedback.battery.dry": "No acid: the cells are dry",
   "gui.feedback.blueprint_table.vessel.points": "Holds: %s points",

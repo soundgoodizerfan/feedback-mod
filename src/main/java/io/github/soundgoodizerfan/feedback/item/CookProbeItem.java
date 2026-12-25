@@ -8,9 +8,8 @@ import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
-import io.github.soundgoodizerfan.feedback.machine.campfire.FeedbackCampfireBlockEntity;
-import io.github.soundgoodizerfan.feedback.machine.skillet.SkilletBlockEntity;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
+import io.github.soundgoodizerfan.feedback.process.CookingHolder;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -26,7 +25,7 @@ import java.util.List;
 /**
  * A spike pushed into a piece of food: it reads how far the food has cooked, how much of it has charred and how much water is left, to a step
  * of {@link ItemTuning#COOK_PROBE_RESOLUTION}. Carried, it adds the same lines to a food's tooltip ({@code FoodTooltip.readings}); used on a
- * skillet or a campfire it reads every piece on it at once. Read-only.
+ * skillet, a campfire or any heat vessel holding food it reads every piece on it at once. Read-only.
  */
 public class CookProbeItem extends Item implements Mountable {
 
@@ -57,11 +56,8 @@ public class CookProbeItem extends Item implements Mountable {
             return InteractionResult.PASS;
         List<ItemStack> pieces = new ArrayList<>();
         var be = level.getBlockEntity(context.getClickedPos());
-        if (be instanceof SkilletBlockEntity pan) {
-            for (int i = 0; i < SkilletBlockEntity.SLOTS; i++)
-                pieces.add(pan.piece(i));
-        } else if (be instanceof FeedbackCampfireBlockEntity fire)
-            pieces.addAll(fire.getItems());
+        if (be instanceof CookingHolder holder)
+            pieces.addAll(holder.cookingPieces());
         else
             return InteractionResult.PASS;
         if (!level.isClientSide) {
@@ -98,20 +94,16 @@ public class CookProbeItem extends Item implements Mountable {
 
     @Override
     public boolean reads(Mount mount, Quantity quantity) {
-        return mount.find(SkilletBlockEntity.class) != null || mount.find(FeedbackCampfireBlockEntity.class) != null;
+        return mount.find(CookingHolder.class) != null;
     }
 
     /** Over every piece there: the least cooked, the most charred and the driest, so a stop on any of them is the safe one. */
     @Override
     public float truth(Mount mount, Quantity quantity, int channel) {
         List<ItemStack> pieces = new ArrayList<>();
-        SkilletBlockEntity pan = mount.find(SkilletBlockEntity.class);
-        FeedbackCampfireBlockEntity fire = mount.find(FeedbackCampfireBlockEntity.class);
-        if (pan != null)
-            for (int i = 0; i < SkilletBlockEntity.SLOTS; i++)
-                pieces.add(pan.piece(i));
-        else if (fire != null)
-            pieces.addAll(fire.getItems());
+        CookingHolder holder = mount.find(CookingHolder.class);
+        if (holder != null)
+            pieces.addAll(holder.cookingPieces());
         float out = Float.NaN;
         var level = mount.level();
         for (ItemStack piece : pieces) {

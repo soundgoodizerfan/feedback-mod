@@ -47,7 +47,12 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * speed: a slow car gives a clean result, a fast one leaves ware raw. A <em>stopped</em> car is the overrun: the ware sits in the fire and
  * keeps going past done to char, crack or ruin. Wear plays no part; the ware is what is spoiled.
  */
-public class KilnZoneBlockEntity extends RotationNode implements Switchable, DataNode {
+public class KilnZoneBlockEntity extends RotationNode implements Switchable, DataNode, io.github.soundgoodizerfan.feedback.process.CookingHolder {
+
+    @Override
+    public java.util.List<ItemStack> cookingPieces() {
+        return java.util.Arrays.asList(car);
+    }
 
     /** Invented. Heat above ambient each of the four positions sees, as a share of the zone's. */
     public static final float[] ZONE_SHARE = {0.4f, 1f, 1f, 0.4f};
