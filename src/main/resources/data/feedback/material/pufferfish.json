@@ -7,6 +7,8 @@
     "raw": "minecraft:pufferfish"
   },
   "food": {
+    "skin": "#d8a82c",
+    "flesh": "#f4ead0",
     "moisture": 0.75,
     "toxin": 0.1,
     "compounds": {

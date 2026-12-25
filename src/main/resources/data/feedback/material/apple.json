@@ -8,6 +8,7 @@
     "raw": "minecraft:apple"
   },
   "food": {
+    "flesh": "#faecc4",
     "moisture": 0.8,
     "fibre": 0.3,
     "compounds": {

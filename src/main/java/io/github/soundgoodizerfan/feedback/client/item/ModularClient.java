@@ -84,29 +84,34 @@ public final class ModularClient {
                 return 0xFFFFFFFF;
             return 0xFF000000 | (meal == null ? PLAIN[layer - 1] : serving(meal, layer));
         }, FItems.MEAL.get());
-        // Fries and chips are drawn in their own colours; every other slice is a grey shape in its food's colour, a fruit's cut face a second layer.
+        // Fries and chips are drawn in their own colours; every other slice is a grey shape in its food's colour, with a second layer for a fruit's cut face or a fish's skin.
         event.register((stack, layer) -> {
             if (stack.has(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA) || FoodCut.of(stack) == null)
                 return 0xFFFFFFFF;
             ItemStack whole = FoodCut.whole(stack);
-            boolean inside = layer == 1 || FoodCut.levelOf(stack) == FoodCut.MINCED;
+            boolean inside = layer == (sliceShape(stack) == FISH ? 0 : 1) || FoodCut.levelOf(stack) == FoodCut.MINCED;
             return 0xFF000000 | Material.find(ClientMaterials.known(), whole).map(at -> sliceColour(at, inside))
                     .orElseGet(() -> flesh(MaterialColors.ofItem(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(whole.getItem()), STEW)));
         }, FItems.FOOD_SLICE.get());
     }
 
-    /** What a fruit's pale flesh leans to: three parts of this to one of its skin's colour. */
-    private static final int PALE_FLESH = 0xFFF2CE;
+    /** What a fruit's pale flesh leans to, nine parts of this to one of its skin's colour, and what cooking leans a fish's to, a third of the way. */
+    private static final int PALE_FLESH = 0xFFF2CE, BROWNED = 0xB87840;
 
-    /** A slice's colour. Only a fruit's inside differs from its outside: pale, unless its material's colour is already its flesh ({@code Food.skin}). */
+    /**
+     * A slice's colour. A fruit and a fish are one colour inside and another outside: as their food says ({@code Food.flesh}, {@code Food.skin}),
+     * else a fruit is pale inside, unless it names a skin, when its material's colour is its flesh.
+     */
     private static int sliceColour(Material.Located at, boolean inside) {
         int own = flesh(MaterialColors.ofFood(at.id(), at.form()));
-        if (at.material().kind().orElse(null) != Material.Kind.FRUIT)
+        Material.Food food = at.material().get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).orElse(null);
+        if (food == null)
             return own;
-        java.util.Optional<Integer> skin = at.material().get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).flatMap(Material.Food::skin);
-        if (skin.isPresent())
-            return inside ? own : skin.get();
-        return inside ? net.minecraft.util.FastColor.ARGB32.lerp(0.75f, own, PALE_FLESH) & 0xFFFFFF : own;
+        java.util.Optional<Integer> said = inside ? food.flesh() : food.skin();
+        if (said.isPresent())
+            return at.form().equals("cooked") ? net.minecraft.util.FastColor.ARGB32.lerp(0.35f, said.get(), BROWNED) & 0xFFFFFF : said.get();
+        boolean pale = inside && at.material().kind().orElse(null) == Material.Kind.FRUIT && food.skin().isEmpty();
+        return pale ? net.minecraft.util.FastColor.ARGB32.lerp(0.9f, own, PALE_FLESH) & 0xFFFFFF : own;
     }
 
     /** A food's sampled colour averages in its dark outline; its cut face is about this much lighter. */
@@ -117,6 +122,8 @@ public final class ModularClient {
                 | Math.min(255, (int) ((rgb & 0xFF) * FLESH));
     }
 
+    private static final float FISH = 2 / 8f;
+
     /** {@code feedback:slice}: which shape a slice is drawn as, in eighths. 0 a round, 1 meat, 2 fish, 3 a wedge of fruit, 4 bread, 5 mince. */
     private static float sliceShape(ItemStack stack) {
         if (FoodCut.levelOf(stack) == FoodCut.MINCED)
@@ -124,7 +131,7 @@ public final class ModularClient {
         Material.Kind kind = Material.find(ClientMaterials.known(), FoodCut.whole(stack)).flatMap(at -> at.material().kind()).orElse(null);
         return kind == null ? 0f : switch (kind) {
             case ANIMAL -> 1 / 8f;
-            case SEAFOOD -> 2 / 8f;
+            case SEAFOOD -> FISH;
             case FRUIT -> 3 / 8f;
             case DOUGH -> 4 / 8f;
             default -> 0f;

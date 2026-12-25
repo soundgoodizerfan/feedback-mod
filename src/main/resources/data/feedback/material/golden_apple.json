@@ -8,6 +8,7 @@
     "raw": "minecraft:golden_apple"
   },
   "food": {
+    "flesh": "#fff0aa",
     "moisture": 0.85,
     "compounds": {
       "vitamin": 0.07,
