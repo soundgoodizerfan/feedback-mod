@@ -63,6 +63,7 @@ public final class SkillKey {
     public static final String UPPERCUT = "uppercut";
     public static final String VANISH = "vanish";
     public static final String WALKING_FIRE = "walking_fire";
+    public static final String DEAD_TO_RIGHTS = "dead_to_rights";
     public static final String WALL_KICK = "wall_kick";
 
     /** Ids that only worn gear grants, so no tree node names them. */

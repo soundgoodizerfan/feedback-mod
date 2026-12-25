@@ -411,7 +411,10 @@ public final class GunShots {
             if (fanned)
                 figures = figures.withSpread(GunTuning.FAN_SPREAD).withKick(GunTuning.FAN_KICK).withHeat(GunTuning.FAN_HEAT);
         }
-        if (!together && !fanned && !accept(shooter, figures, nowMs, hand))
+        // a volley is exact and does not wait on the cycle
+        if (cameraTurned)
+            figures = figures.withSpread(0f);
+        if (!together && !fanned && !cameraTurned && !accept(shooter, figures, nowMs, hand))
             return false;
         // A box or belt feed whose lip is bent by the recoil jams: the pull is spent and nothing fires.
         if (!cookOff && (design.layout().feed() == GunLayout.Feed.BOX || design.layout().feed() == GunLayout.Feed.BELT)
@@ -451,7 +454,7 @@ public final class GunShots {
         io.github.soundgoodizerfan.feedback.modular.attunement.RecallKinds.refund(gun, level, round);
         var projectile = materials.get(round.slugMaterial());
         io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launching(shooter, gun, round);
-        fire(level, shooter, figures.withSpread(GunStance.of(shooter, aimed) * round.shape().spread()), yaw, pitch,
+        fire(level, shooter, figures.withSpread(cameraTurned ? 0f : GunStance.of(shooter, aimed) * round.shape().spread()), yaw, pitch,
                 round.tracer(materials), round.incendiary(materials), round.pellets(),
                 round.hardness(materials), gun,
                 round.blast(materials), RubberRounds.isRubber(projectile), Flight.of(round, materials));

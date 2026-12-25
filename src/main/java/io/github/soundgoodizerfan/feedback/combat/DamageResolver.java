@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat;
 
+import io.github.soundgoodizerfan.feedback.combat.cast.MarkAndFire;
 import io.github.soundgoodizerfan.feedback.combat.cast.Unmoved;
 import io.github.soundgoodizerfan.feedback.combat.cast.Planted;
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -82,7 +83,7 @@ public final class DamageResolver {
 
     private static final List<Consumer<LivingIncomingDamageEvent>> AVOID = List.of(Rolling::onIncoming, Bind::onIncoming, StaffGuard::onIncoming, Parrying::onIncoming,
             JewelCharms::onHurt);
-    private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(HumanShield::onIncoming, Brace::onBraced,
+    private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(HumanShield::onIncoming, Brace::onBraced, MarkAndFire::onDamage,
             Unmoved::onIncoming, Parrying::onAnswer);
     /**
      * The blow, in three groups whose order is the rule (multipliers commute, flats and the armour-through ones do not): first what the attacker

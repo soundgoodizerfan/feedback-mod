@@ -295,8 +295,8 @@ public final class GunClient {
         boolean ready = mc.screen == null && mc.mouseHandler.isMouseGrabbed() && !player.isSpectator();
         // Barehanded mode: the fire buttons swing the guns and nothing fires; leaving it makes them guns again.
         boolean stance = ready && Stances.bare(player);
-        boolean canAct = built && ready && !stance;
-        boolean offCanAct = offFires && ready && !stance;
+        boolean canAct = !io.github.soundgoodizerfan.feedback.client.hud.MarkHud.active() && built && ready && !stance;
+        boolean offCanAct = !io.github.soundgoodizerfan.feedback.client.hud.MarkHud.active() && offFires && ready && !stance;
         // A nose-heavy gun sinks the view while it is held: a recoil the hand fights without a shot being fired.
         if (canAct && !player.isSpectator() && !player.isPassenger()) {
             float sink = io.github.soundgoodizerfan.feedback.weapon.GunBalance.drift(player, held);

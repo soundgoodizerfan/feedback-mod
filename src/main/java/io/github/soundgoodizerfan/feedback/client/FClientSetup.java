@@ -238,6 +238,7 @@ public class FClientSetup {
         SizeUpHud.register(event);
         io.github.soundgoodizerfan.feedback.client.hud.CombatDebugHud.register(event);
         io.github.soundgoodizerfan.feedback.client.hud.ComboPips.register(event);
+        io.github.soundgoodizerfan.feedback.client.hud.MarkHud.register(event);
     }
 
     @SubscribeEvent
@@ -250,6 +251,10 @@ public class FClientSetup {
         event.register(OffhandStrikeClient.STANCE);
         event.register(PackKey.KEY);
         event.register(SuitKeys.SCREEN);
+        event.register(io.github.soundgoodizerfan.feedback.client.combat.MarkKeys.LEFT);
+        event.register(io.github.soundgoodizerfan.feedback.client.combat.MarkKeys.RIGHT);
+        event.register(io.github.soundgoodizerfan.feedback.client.combat.MarkKeys.UP);
+        event.register(io.github.soundgoodizerfan.feedback.client.combat.MarkKeys.DOWN);
         event.register(CombatKeys.PARRY);
         event.register(CombatKeys.ROLL);
         for (var k : CombatKeys.CAST)

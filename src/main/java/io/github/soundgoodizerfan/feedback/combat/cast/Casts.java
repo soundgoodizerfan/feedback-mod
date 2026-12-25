@@ -182,6 +182,7 @@ public final class Casts {
             new Cast("chase", 15, Chase::act),
             new Cast("medley", 30, Medley::act),
             new Cast("frenzy", 30, Frenzy::act),
+            new Cast("mark_and_fire", 10, MarkAndFire::act, MarkAndFire.HOLD),
             new Cast("size_up", 15, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::sizeUp),
             new Cast("coin_flip", 15, CoinShot::flip),
             new Cast("crack_vial", 15, CrackVial::act),

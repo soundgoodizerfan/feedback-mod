@@ -608,6 +608,15 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Equip.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Equip.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Equip::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkInput.TYPE,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkInput.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkInput::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkState.TYPE,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkState.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.MarkState::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Turn.TYPE,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Turn.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Turn::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot::handle)
