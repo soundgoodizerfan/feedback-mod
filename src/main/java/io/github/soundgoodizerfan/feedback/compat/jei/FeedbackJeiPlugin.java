@@ -235,7 +235,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 new MixtureCategory(g),
                 // Shaping and building.
                 new DeformationCategory(g),
-                new RemovalCategory(g),
+                new RemovalCategory(),
                 new PartBenchPartCategory(g),
                 new PartBenchToolCategory(g),
                 new EngineeringCategory(g),
