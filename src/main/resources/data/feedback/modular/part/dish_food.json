@@ -1,6 +1,6 @@
 {
   "answers": [
-    "pie_main"
+    "dish_food"
   ],
   "item": "",
   "materials": {
@@ -8,10 +8,6 @@
       "takes": [
         "raw",
         "cooked"
-      ],
-      "any_needs": [
-        "vegetal",
-        "protein"
       ],
       "default_material": "feedback:beef"
     }
@@ -23,5 +19,5 @@
     ],
     "count": 1
   },
-  "litres": 0.2
+  "litres": 0.15
 }

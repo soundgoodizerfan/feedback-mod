@@ -112,26 +112,29 @@ public final class DishProfile {
         GearType type = data.dishes().get(design.type());
         float meat = 0, sea = 0, plant = 0, starch = 0, total = 0;
         float[] votes = new float[CUISINES.length];
-        for (Map.Entry<String, List<GearBuild.Fill>> socket : design.sockets().entrySet())
-        for (GearBuild.Fill p : socket.getValue()) {
-            if (DishBake.shell(type, socket.getKey(), p, data))
+        for (GearBuild.Fill p : design.fills()) {
+            if (p == design.fill(type.primary()) && DishBake.shell(p, data))
                 continue; // a shaped container is no food
             Material m = MaterialTable.get().materials().get(p.material());
             if (m == null || m.get(MaterialFacets.FOOD).isEmpty())
                 continue;
-            total++;
-            var kind = m.kind().orElse(null);
-            if (kind == Material.Kind.ANIMAL)
-                meat++;
-            else if (kind == Material.Kind.SEAFOOD)
-                sea++;
-            else if (kind == Material.Kind.VEGETABLE || kind == Material.Kind.FRUIT || kind == Material.Kind.FUNGUS)
-                plant++;
-            else if (kind == Material.Kind.GRAIN || kind == Material.Kind.DOUGH)
-                starch++;
+            float much = DishBake.amount(p);
             for (int i = 0; i < CUISINES.length; i++)
                 if (m.traits().contains(CUISINES[i]))
-                    votes[i]++;
+                    votes[i] += much;
+            // A pinch sways the cuisine and is no share of the food.
+            if (DishBake.pinch(m))
+                continue;
+            total += much;
+            var kind = m.kind().orElse(null);
+            if (kind == Material.Kind.ANIMAL)
+                meat += much;
+            else if (kind == Material.Kind.SEAFOOD)
+                sea += much;
+            else if (kind == Material.Kind.VEGETABLE || kind == Material.Kind.FRUIT || kind == Material.Kind.FUNGUS)
+                plant += much;
+            else if (kind == Material.Kind.GRAIN || kind == Material.Kind.DOUGH)
+                starch += much;
         }
         if (total <= 0)
             return;
@@ -140,6 +143,6 @@ public final class DishProfile {
         out.put(Fig.SHARE_PLANT, plant / total);
         out.put(Fig.SHARE_STARCH, starch / total);
         for (int i = 0; i < CUISINES.length; i++)
-            out.put(CUISINE_FIGS[i], votes[i] / total);
+            out.put(CUISINE_FIGS[i], Math.min(1f, votes[i] / total));
     }
 }

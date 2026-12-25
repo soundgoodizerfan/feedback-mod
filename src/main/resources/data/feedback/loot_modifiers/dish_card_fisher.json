@@ -18,15 +18,9 @@
   "cards": [
     {
       "type": "feedback:dish",
-      "slots": [
-        {
-          "role": "M",
-          "kind": "seafood"
-        },
-        {
-          "role": "B",
-          "kind": "grain"
-        }
+      "kinds": [
+        "seafood",
+        "grain"
       ],
       "profile": {
         "DISH_COOK": 1.0,

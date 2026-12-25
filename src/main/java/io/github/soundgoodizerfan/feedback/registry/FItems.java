@@ -618,7 +618,7 @@ public class FItems {
             ITEMS.registerItem("dish_codex", io.github.soundgoodizerfan.feedback.item.DishCodexItem::new,
                     new Item.Properties().stacksTo(1));
 
-    /** A waxed pot that seals one dish against spoilage and sets it down as a feast. See {@code LiddedPotItem}. */
+    /** A waxed pot that seals one dish against spoilage and sets it down as a placed dish. See {@code LiddedPotItem}. */
     public static final DeferredItem<Item> LIDDED_POT =
             ITEMS.registerItem("lidded_pot", io.github.soundgoodizerfan.feedback.item.LiddedPotItem::new,
                     new Item.Properties().stacksTo(1));

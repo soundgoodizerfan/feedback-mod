@@ -21,10 +21,23 @@
     },
     {
       "level": 2,
-      "item": "feedback:modular_blueprint",
+      "item": "feedback:dish_card",
       "price": 6,
       "stock": 1,
-      "blueprint": "feedback:skewer"
+      "card": {
+        "type": "feedback:skewer",
+        "kinds": [
+          "animal",
+          "animal",
+          "vegetable"
+        ],
+        "profile": {
+          "DISH_COOK": 1.0,
+          "SHARE_MEAT": 0.5,
+          "SHARE_PLANT": 0.5
+        },
+        "title": "Butcher's skewer"
+      }
     }
   ]
 }

@@ -11,9 +11,8 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
- * The Prep Table's menu: {@link PartBenchMenu} for dishes. Parts shapes the containers (bowl, plate, skewer) with the
- * knife; Assemble builds the dish type the picker names; the third tab is Prepare, the Cut minigame's place. A knife takes the hammer's slot and loses a point per container or dish; there is no rework (a dish is
- * eaten, not taken apart) and its plan slot is the seasoning. Each assembly slot holds one food, since a role's count here is one.
+ * The Prep Table's menu: {@link PartBenchMenu} for food. The board ({@link PrepCounter}) cuts and kneads, the centre shapes a dough or
+ * holds a dish a recipe card is written from. A knife takes the hammer's slot and loses a point per cut, shape and card.
  */
 public class PrepTableMenu extends PartBenchMenu {
 

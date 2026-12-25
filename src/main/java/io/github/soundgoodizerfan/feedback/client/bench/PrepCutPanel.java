@@ -32,7 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The Prep Table's cut, played in place over the counter's board and container zone: the piece as a slab, a knife that follows the pointer.
+ * The Prep Table's cut, played in place over the counter's board and shaping zone: the piece as a slab, a knife that follows the pointer.
  * Left-click lays a cut, right-click lifts the nearest. The food's own figures change the stroke: fibre pulls a cut toward the grain, fat lets
  * the blade slide on, water makes it squirt and squish ({@link PrepWork#land}, the function the server grades with). Pieces are drawn between
  * the cuts, so an uneven cut looks uneven; there is no target and no number, and the word names only how finely it is cut, never how evenly
@@ -211,7 +211,7 @@ final class PrepCutPanel implements PiecePanel {
         List<Integer> marks = new ArrayList<>(count);
         for (int i = 0; i < count; i++)
             marks.add(aimed[i]);
-        PacketDistributor.sendToServer(new PrepareFinishPayload(host.menu().containerId, PrepCounter.KIND_CUT, marks, 0));
+        PacketDistributor.sendToServer(new PrepareFinishPayload(host.menu().containerId, PrepCounter.KIND_CUT, marks));
         io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("prep counter: cut on cell {} finished with {} marks", piece, count);
         phase = Phase.REVEAL;
         flourish = FLOURISH;

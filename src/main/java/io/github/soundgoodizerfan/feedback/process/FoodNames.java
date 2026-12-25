@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.process;
 
-import io.github.soundgoodizerfan.feedback.core.FTuning;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -20,7 +19,6 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.prep.PrepWork;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.core.component.DataComponents;
@@ -95,7 +93,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             stack.remove(DataComponents.CUSTOM_MODEL_DATA);
     }
 
-    /** The name with the one word its state earns: spoiled, stale, burnt, unbaked (a dish not yet baked), chunky the dough's knead (glossy, crumbly, tough), a clean pour (silky) or an even cut (hand-cut), in that order of say. */
+    /** The name with the one word its state earns: spoiled, stale, burnt, unbaked (a dish not yet baked), chunky the dough's knead (glossy, crumbly, tough) or an even cut (hand-cut), in that order of say. */
     private static Component prefixed(Named named, FoodState state) {
         int spoilage = Cooking.spoilage(state);
         String word = spoilage == 2 ? "spoiled" : spoilage == 1 ? "stale" : state.charred() >= 1f ? "burnt"
@@ -104,7 +102,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         return word == null ? named.name() : Component.translatable("food.feedback.prefix." + word, named.name());
     }
 
-    /** A rule that held, with the name it gives (its lang key filled from the dish's parts); {@code knead} is the container dough's grade, -1 for none; {@code grade} the word a clean hand-work class earns (hand_cut, silky) or null. */
+    /** A rule that held, with the name it gives (its lang key filled from the dish's parts); {@code knead} is the container dough's grade, -1 for none; {@code grade} the word a clean hand-work class earns (hand_cut) or null. */
     private record Named(Designation rule, Component name, boolean ragged, int knead, String grade) {
     }
 
@@ -126,12 +124,10 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         GearType type = design == null ? null : data.dishes().get(design.type());
         if (type == null)
             return Optional.empty();
-        String finish = DishBake.finish(type);
         Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
         String container = "", shapeLaid = "";
         int kneadGrade = -1;
-        boolean silky = false;
-        Map<String, List<Piece>> roles = new java.util.HashMap<>();
+        List<Piece> extras = new ArrayList<>();
         Map<Material.Trait, Integer> votes = new java.util.EnumMap<>(Material.Trait.class);
         for (Map.Entry<String, List<GearBuild.Fill>> socket : design.sockets().entrySet())
         for (GearBuild.Fill p : socket.getValue()) {
@@ -166,19 +162,16 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             for (Material.Trait t : CUISINES)
                 if (m != null && m.traits().contains(t))
                     votes.merge(t, 1, Integer::sum);
-            if (role.equals(finish)) {
-                // A runny finish poured to the line is silky (a shaken or placed one has no pour to judge).
-                if (m != null && p.state("pour", -1f) >= 0f && PrepWork.mode(m) == PrepWork.POUR && Math.abs(p.state("pour", 0f) - 1f) <= FTuning.POUR_CLEAN)
-                    silky = true;
-                continue;
-            }
             if (role.equals(type.primary())) {
-                container = DishBake.containerKind(type, p, data);
+                container = DishBake.containerKind(p, data);
                 shapeLaid = p.variant();
                 kneadGrade = Math.round(p.state(DishBake.KNEAD, -1f));
                 continue;
             }
-            roles.computeIfAbsent(role, k -> new ArrayList<>()).add(new Piece(traits,
+            // A pinch sways the cuisine and is no part of the name.
+            if (m != null && DishBake.pinch(m))
+                continue;
+            extras.add(new Piece(traits,
                     pieceName, Math.round(p.state("cut", 0f)),
                     p.state("cut", 0f) > 0f && Math.round(p.state("evenness", 0f)) == FoodCut.RAGGED, p.form()));
         }
@@ -188,14 +181,13 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             if (n == best)
                 top.add(t);
         });
-        boolean ragged = roles.values().stream().flatMap(List::stream).anyMatch(Piece::ragged);
-        int cut = roles.values().stream().flatMap(List::stream).mapToInt(Piece::cut).max().orElse(0);
-        final String boxed = container, shape = shapeLaid, typeId = design.type().getPath();
+        boolean ragged = extras.stream().anyMatch(Piece::ragged);
+        int cut = extras.stream().mapToInt(Piece::cut).max().orElse(0);
+        final String boxed = container;
         final int knead = kneadGrade;
-        List<Piece> extras = roles.values().stream().flatMap(List::stream).toList();
-        Map<String, String> facts = new java.util.HashMap<>(Map.of("container", boxed, "type", typeId, "shape", shape));
-        // A dish of sides alone (a salad) may be asked for by having no main.
-        if (!roles.containsKey("main"))
+        Map<String, String> facts = new java.util.HashMap<>(Map.of("container", boxed, "type", design.type().getPath(), "shape", shapeLaid));
+        // A dish of plants alone (a salad) may be asked for by having no meat.
+        if (extras.stream().noneMatch(pc -> pc.traits().contains(Material.Trait.PROTEIN)))
             facts.put("mainless", "yes");
         for (Designation r : INSTANCE.rules) {
             if (!dish(r) || cut < r.cut())
@@ -208,17 +200,19 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             facts.remove("main_form");
             Map<String, Component> filled = new java.util.HashMap<>();
             boolean ok = true;
+            List<Piece> used = new ArrayList<>();
             for (String role : List.of("main", "base", "side")) {
                 List<String> need = r.roles().getOrDefault(role, List.of());
                 if (need.isEmpty() && !r.args().contains(role))
                     continue;
-                Piece hit = roles.getOrDefault(role, List.of()).stream()
-                        .filter(pc -> names(pc.traits()).containsAll(need) && r.without().stream().noneMatch(names(pc.traits())::contains)
+                Piece hit = extras.stream()
+                        .filter(pc -> !used.contains(pc) && names(pc.traits()).containsAll(need) && r.without().stream().noneMatch(names(pc.traits())::contains)
                         ).findFirst().orElse(null);
                 if (hit == null) {
                     ok = false;
                     break;
                 }
+                used.add(hit);
                 filled.put(role, hit.name());
                 // The main part's form is a fact the rule may test (main_form).
                 if (role.equals("main"))
@@ -227,7 +221,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             if (ok && r.isHolds(facts))
                 return Optional.of(new Named(r, Component.translatable("food.feedback.name." + r.name(),
                         r.args().stream().map(filled::get).toArray()), ragged, knead,
-                        silky ? "silky" : cut > 0 && !ragged ? "hand_cut" : null));
+                        cut > 0 && !ragged ? "hand_cut" : null));
         }
         return Optional.empty();
     }

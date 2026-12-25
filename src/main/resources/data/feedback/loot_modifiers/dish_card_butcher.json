@@ -18,15 +18,9 @@
   "cards": [
     {
       "type": "feedback:dish",
-      "slots": [
-        {
-          "role": "M",
-          "kind": "animal"
-        },
-        {
-          "role": "S",
-          "kind": "vegetable"
-        }
+      "kinds": [
+        "animal",
+        "vegetable"
       ],
       "profile": {
         "DISH_COOK": 1.0,

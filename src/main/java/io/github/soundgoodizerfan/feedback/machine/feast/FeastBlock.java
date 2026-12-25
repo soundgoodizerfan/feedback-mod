@@ -4,10 +4,16 @@ package io.github.soundgoodizerfan.feedback.machine.feast;
 
 import com.mojang.serialization.MapCodec;
 
+import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity;
+import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -20,11 +26,15 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A dish set down on a block, eaten a helping at a time (use it); see {@link FeastBlockEntity}. Breaking it spills what is left whole. */
+/**
+ * A dish set down on a block ({@link FeastBlockEntity}; {@link FeastClicks} sets it there). Use a food on it to lay one, a knife to take the
+ * top piece off, a sneaking knife to roll a flatbread, an empty hand to pick it up and an empty sneaking hand to eat a helping. It is drawn
+ * by its block entity alone. Breaking it drops the dish, or the container of one somebody has eaten from.
+ */
 public class FeastBlock extends BaseEntityBlock {
 
     public static final MapCodec<FeastBlock> CODEC = simpleCodec(FeastBlock::new);
-    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 4, 14);
+    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 3, 14);
 
     public FeastBlock(Properties properties) {
         super(properties);
@@ -42,7 +52,7 @@ public class FeastBlock extends BaseEntityBlock {
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 
     @Override
@@ -59,17 +69,45 @@ public class FeastBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        boolean knife = PartBenchBlockEntity.isKnife(stack);
+        if (hand != InteractionHand.MAIN_HAND || !knife && !Plating.food(level, stack))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast) {
+            if (!knife)
+                feast.lay(sp, stack);
+            else if (player.isSecondaryUseActive())
+                feast.roll(sp);
+            else
+                feast.takeOff(sp);
+        }
+        // A refused food is still spent on the dish: passing it on would start the player eating it.
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast)
-            feast.serve(sp);
+        // Called with something in the hand too, when that thing had no use here.
+        if (!player.getMainHandItem().isEmpty())
+            return InteractionResult.PASS;
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast) {
+            if (player.isSecondaryUseActive())
+                feast.serve(sp);
+            else
+                feast.pickUp(sp);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        return level.getBlockEntity(pos) instanceof FeastBlockEntity feast ? feast.dish().copy() : ItemStack.EMPTY;
+    }
+
+    @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
-        if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof FeastBlockEntity feast
-                && !feast.dish().isEmpty() && feast.left() == FeastBlockEntity.BITES)
-            Block.popResource(level, pos, feast.dish());
+        if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof FeastBlockEntity feast)
+            Block.popResource(level, pos, feast.drop());
         super.onRemove(state, level, pos, newState, moved);
     }
 

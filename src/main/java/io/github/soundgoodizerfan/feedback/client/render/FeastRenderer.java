@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.item.ItemDisplayContext;
 
-/** Draws the dish lying on its plate, smaller as helpings are eaten (a stand-in: the dish item laid flat). */
+/** Draws a placed dish: its item laid flat, smaller as helpings are eaten. */
 public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
 
     public FeastRenderer(BlockEntityRendererProvider.Context context) {
@@ -21,11 +21,11 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
     public void render(FeastBlockEntity feast, float partial, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
         if (feast.dish().isEmpty() || feast.getLevel() == null)
             return;
-        float share = Math.max(0.25f, feast.left() / (float) FeastBlockEntity.BITES);
+        float size = 0.6f * feast.share() + 0.4f;
         pose.pushPose();
-        pose.translate(0.5, 0.15, 0.5);
+        pose.translate(0.5, 0.05, 0.5);
         pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
-        pose.scale(0.9f * share + 0.2f, 0.9f * share + 0.2f, 0.9f * share + 0.2f);
+        pose.scale(size, size, size);
         Minecraft.getInstance().getItemRenderer().renderStatic(feast.dish(), ItemDisplayContext.FIXED, light, overlay, pose, buffer,
                 feast.getLevel(), (int) feast.getBlockPos().asLong());
         pose.popPose();

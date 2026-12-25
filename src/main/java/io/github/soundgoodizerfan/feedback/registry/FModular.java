@@ -153,23 +153,20 @@ public final class FModular {
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.weapon.ModularCharge> CHARGE = ITEMS.register("charge",
             () -> new io.github.soundgoodizerfan.feedback.weapon.ModularCharge(new Item.Properties().stacksTo(16)));
 
-    /** A meal put together at the Prep Table from a bowl and foods (dish spec): modular, baked once, eaten as vanilla food. */
+    /** A meal of foods laid by hand in a bowl or on a plate, soup included: modular, baked at each food laid, eaten as vanilla food. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> DISH = ITEMS.register("dish",
             () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> SKEWER = ITEMS.register("skewer",
             () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
-    /** A dish whose base is a pot serving (broth, stew) in a bowl (dish spec 2.1). */
-    public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> SOUP = ITEMS.register("soup",
-            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
-    /** A dish whose container is a baked flatbread, a food and not a shaped part (food spec 6). */
+    /** A dish whose container is a baked flatbread, a food and not a shaped part. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> WRAP = ITEMS.register("wrap",
             () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
 
-    /** A dish of a pastry shell, a filling and an optional lid, formed raw and baked whole (modular foods spec, pies). */
+    /** A dish of a pastry crust, its filling and an optional pastry laid last to close it, baked whole. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> PIE = ITEMS.register("pie",
             () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
 
-    /** A dish of a dough, optional enrichments and a shape, formed raw and baked whole (foods spec 10). */
+    /** A dish of a dough, whatever is worked into it and a shape, baked whole. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> BREAD = ITEMS.register("bread",
             () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
 
@@ -340,7 +337,7 @@ public final class FModular {
                             .sound(net.minecraft.world.level.block.SoundType.WOOD)));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> TREATISE_SHELF_ITEM = ITEMS.registerSimpleBlockItem(TREATISE_SHELF);
 
-    /** Where dishes are made: the part benches' code with the dish filter and a knife slot (dish spec 3). */
+    /** Where food is cut, kneaded and shaped and Recipe Cards are written: the part benches' code with a knife slot. */
     public static final net.neoforged.neoforge.registries.DeferredBlock<io.github.soundgoodizerfan.feedback.modular.prep.PrepTableBlock> PREP_TABLE =
             BLOCKS.register("prep_table", () -> new io.github.soundgoodizerfan.feedback.modular.prep.PrepTableBlock(
                     net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()

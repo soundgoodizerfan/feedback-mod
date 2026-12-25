@@ -57,7 +57,7 @@ public final class ToolDesigns {
 
     // --- what exists ----------------------------------------------------------------------------
 
-    /** The types a blueprint can be drawn of: every one (a gun too, since 2026-10-21). A dish is drawn at the Prep Table, and is not a gear type. */
+    /** The types a blueprint can be drawn of: every one, a gun too. A dish is not a gear type: it is written on a recipe card, not drawn. */
     public static List<ResourceLocation> drawable(Map<ResourceLocation, GearType> types) {
         return types.keySet().stream().sorted().toList();
     }

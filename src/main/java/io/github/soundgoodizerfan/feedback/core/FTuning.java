@@ -198,8 +198,6 @@ public final class FTuning {
 
     public static final float CUT_RAGGED_PATHOGEN_FLOOR = 0.08f;
 
-    public static final float POUR_CLEAN = 0.10f;
-
     public static final float KNEAD_UNKNEADED_SCALE = 0.9f;
 
     /**

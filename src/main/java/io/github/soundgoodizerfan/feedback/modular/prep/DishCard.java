@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.prep;
 
-import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -15,39 +13,29 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
-import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
-import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
 /**
- * A recipe card: a blueprint for food, written in kinds and never in item ids. It holds the layout (the dish type, and the kind of food each
- * food slot took), the process grades and composition of the dish it was written from (cook, char, salt, smoke and the shares, the
- * {@link DishProfile#AXES}) and the cuisine. The Prep Table never refuses a legal composition because of a card: a card in its slot only
- * narrows the fan to parts of the card's kinds, picks the card's dish type and tells the target in adjectives.
+ * A recipe card: a blueprint for food, written in kinds and never in item ids. It holds the dish type, the kind of each piece laid, the
+ * process grades and composition of the dish it was written from (cook, char, salt, smoke and the shares, the {@link DishProfile#AXES}) and
+ * the cuisine. A card never refuses anything: held in the off hand while plating it says which kinds are still missing, and in the Prep
+ * Table's slot it dims the foods it does not ask for.
  *
  * @param type    the dish type the card was written for.
- * @param slots   one entry per food slot: the role and the kind of food that filled it. A container is not listed.
+ * @param kinds   the kind of each piece of food, bottom first. A shaped container is not listed.
  * @param profile the target figures by {@link Fig} name, the axes of {@link DishProfile#AXES}.
  * @param cuisine the {@code CUISINE_*} figure name the dish leaned to, empty for none.
  * @param title   what the dish was called; empty when written from a dish with no name.
  */
-public record DishCard(ResourceLocation type, List<Slot> slots, Map<String, Float> profile, String cuisine, String title) {
-
-    /** A food slot of the card: the role and what kind of food it takes. */
-    public record Slot(String role, Material.Kind kind) {
-        static final Codec<Slot> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.STRING.fieldOf("role").forGetter(Slot::role),
-                Material.Kind.CODEC.fieldOf("kind").forGetter(Slot::kind)).apply(i, Slot::new));
-    }
+public record DishCard(ResourceLocation type, List<Material.Kind> kinds, Map<String, Float> profile, String cuisine, String title) {
 
     public static final Codec<DishCard> CODEC = RecordCodecBuilder.create(i -> i.group(
             ResourceLocation.CODEC.fieldOf("type").forGetter(DishCard::type),
-            Slot.CODEC.listOf().fieldOf("slots").forGetter(DishCard::slots),
+            Material.Kind.CODEC.listOf().fieldOf("kinds").forGetter(DishCard::kinds),
             Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("profile", Map.of()).forGetter(DishCard::profile),
             Codec.STRING.optionalFieldOf("cuisine", "").forGetter(DishCard::cuisine),
             Codec.STRING.optionalFieldOf("title", "").forGetter(DishCard::title)).apply(i, DishCard::new));
@@ -55,12 +43,11 @@ public record DishCard(ResourceLocation type, List<Slot> slots, Map<String, Floa
     public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, DishCard> STREAM_CODEC =
             net.minecraft.network.codec.ByteBufCodecs.fromCodec(CODEC);
 
-    /** Whether a part of this material kind fits some food slot of the card. */
-    public boolean takes(Material.Kind kind) {
-        for (Slot s : slots)
-            if (s.kind() == kind)
-                return true;
-        return false;
+    /** The kinds the card asks for that {@code has} does not cover, piece for piece. */
+    public List<Material.Kind> missing(List<Material.Kind> has) {
+        List<Material.Kind> out = new ArrayList<>(kinds);
+        has.forEach(out::remove);
+        return out;
     }
 
     /**
@@ -69,27 +56,17 @@ public record DishCard(ResourceLocation type, List<Slot> slots, Map<String, Floa
      */
     public static DishCard from(net.minecraft.world.item.ItemStack dish, Level level, String title) {
         GearBuild design = DishBake.buildOf(dish);
-        GearData data = GearData.known();
-        GearType type = design == null ? null : data.dishes().get(design.type());
-        ModularFigures figures = DishProfile.read(dish, level);
-        if (type == null || figures == null || !DishProfile.is(dish))
+        ModularFigures figures = design == null ? null : DishProfile.read(dish, level);
+        if (figures == null)
             return null;
-        List<Slot> slots = new ArrayList<>();
-        for (Map.Entry<String, List<GearBuild.Fill>> socket : design.sockets().entrySet())
-            for (GearBuild.Fill p : socket.getValue()) {
-                if (DishBake.shell(type, socket.getKey(), p, data))
-                    continue;
-                Material m = MaterialTable.get().materials().get(p.material());
-                if (m != null && !m.get(MaterialFacets.FOOD).isEmpty() && m.kind().isPresent())
-                    slots.add(new Slot(socket.getKey(), m.kind().get()));
-            }
-        if (slots.isEmpty())
+        List<Material.Kind> kinds = Plating.kinds(dish, level);
+        if (kinds.isEmpty())
             return null;
         Map<String, Float> profile = new java.util.LinkedHashMap<>();
         for (DishProfile.Axis axis : DishProfile.AXES)
             profile.put(axis.fig().name(), figures.get(axis.fig()));
         Fig lean = DishProfile.cuisine(figures);
-        return new DishCard(design.type(), slots, profile, lean == null ? "" : lean.name(), title);
+        return new DishCard(design.type(), kinds, profile, lean == null ? "" : lean.name(), title);
     }
 
     /** The target in adjectives, one line per axis that is not at the bottom of its span: the same words the tasting spoon says. */

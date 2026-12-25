@@ -8,45 +8,15 @@
         "layer": 0
       }
     },
-    "main": {
-      "wants": "pie_main",
+    "food": {
+      "wants": "dish_food",
       "on": "container",
       "count": [
         1,
-        2
+        64
       ],
       "carry": {
-        "layer": 2
-      }
-    },
-    "side": {
-      "wants": "pie_side",
-      "on": "container",
-      "count": [
-        0,
-        2
-      ],
-      "carry": {
-        "layer": 3
-      }
-    },
-    "top": {
-      "wants": "pie_top",
-      "on": "container",
-      "count": [
-        0,
-        1
-      ],
-      "carry": {
-        "layer": 4
-      }
-    },
-    "finish": {
-      "wants": "dish_finish",
-      "on": "container",
-      "optional": true,
-      "carry": {
-        "layer": 5
+        "layer": 1
       }
     }
   },
@@ -61,6 +31,7 @@
         "charred",
         "toxin",
         "pathogen",
+        "litres",
         "dish.buffs",
         "dish.eat",
         "dish.seal"
@@ -73,23 +44,17 @@
         "charred",
         "toxin",
         "pathogen",
+        "litres",
         "dish.eat",
         "dish.seal"
       ],
       "roles": {
         "container": [
-          "dish.seal"
+          "litres"
         ],
-        "main": [
+        "food": [
           "hunger",
           "saturation"
-        ],
-        "side": [
-          "hunger",
-          "saturation"
-        ],
-        "finish": [
-          "dish.buffs"
         ]
       }
     },
@@ -97,54 +62,7 @@
     "bakes": true,
     "defaults": {
       "container": "feedback:pastry",
-      "main": "feedback:pumpkin"
-    },
-    "zones": {
-      "cells": [
-        {
-          "name": "crown",
-          "x": 33,
-          "y": 1,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "top",
-            "side"
-          ]
-        },
-        {
-          "name": "middle",
-          "x": 33,
-          "y": 19,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "side",
-            "main"
-          ]
-        },
-        {
-          "name": "floor",
-          "x": 33,
-          "y": 37,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "main",
-            "side"
-          ]
-        }
-      ],
-      "adjacent": [
-        [
-          "crown",
-          "middle"
-        ],
-        [
-          "middle",
-          "floor"
-        ]
-      ]
+      "food": "feedback:pumpkin"
     }
   }
 }

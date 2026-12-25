@@ -34,9 +34,9 @@ public class DishCardItem extends Item {
         if (card == null)
             return;
         tooltip.add(Component.translatable("item." + card.type().getNamespace() + "." + card.type().getPath()).withStyle(ChatFormatting.WHITE));
-        for (DishCard.Slot s : card.slots())
+        for (var kind : card.kinds())
             tooltip.add(Component.translatable("tooltip.feedback.dish_card.slot",
-                    Component.translatable("feedback.jei.kind." + s.kind().getSerializedName())).withStyle(ChatFormatting.GRAY));
+                    Component.translatable("feedback.jei.kind." + kind.getSerializedName())).withStyle(ChatFormatting.GRAY));
         if (!card.cuisine().isEmpty())
             tooltip.add(Component.translatable("tooltip.feedback.dish_card.cuisine",
                     Component.translatable("village.feedback.noun." + card.cuisine().toLowerCase(java.util.Locale.ROOT))).withStyle(ChatFormatting.AQUA));

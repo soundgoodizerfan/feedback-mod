@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishCard;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
@@ -23,17 +24,18 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
  * @param material      the stack is a shaped part (the line's item) made of this material
  * @param form          the stock form that part was cut from
  * @param built         the stack is a finished modular item of this type, put together from its starter design
+ * @param card          the stack is a recipe card with this written on it
  */
 public record Good(ResourceLocation profession, int level, Item item, int count, int price, int stock,
                    boolean enchantedBook, java.util.Optional<ResourceLocation> blueprint, int guildTier, java.util.List<String> types,
                    boolean calibrated, java.util.Optional<ResourceLocation> material, String form,
-                   java.util.Optional<ResourceLocation> built) {
+                   java.util.Optional<ResourceLocation> built, java.util.Optional<DishCard> card) {
 
     /** A line as a file writes it, under its profession. */
     public record Line(int level, Item item, int count, int price, int stock, boolean enchantedBook,
                        java.util.Optional<ResourceLocation> blueprint, int guildTier, java.util.List<String> types,
                        boolean calibrated, java.util.Optional<ResourceLocation> material, String form,
-                       java.util.Optional<ResourceLocation> built) {
+                       java.util.Optional<ResourceLocation> built, java.util.Optional<DishCard> card) {
 
         public static final Codec<Line> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(1, 5).optionalFieldOf("level", 1).forGetter(Line::level),
@@ -48,7 +50,8 @@ public record Good(ResourceLocation profession, int level, Item item, int count,
                 Codec.BOOL.optionalFieldOf("calibrated", false).forGetter(Line::calibrated),
                 ResourceLocation.CODEC.optionalFieldOf("material").forGetter(Line::material),
                 Codec.STRING.optionalFieldOf("form", "ingot").forGetter(Line::form),
-                ResourceLocation.CODEC.optionalFieldOf("built").forGetter(Line::built)).apply(i, Line::new));
+                ResourceLocation.CODEC.optionalFieldOf("built").forGetter(Line::built),
+                DishCard.CODEC.optionalFieldOf("card").forGetter(Line::card)).apply(i, Line::new));
     }
 
     /** A whole shop file. */
@@ -73,7 +76,8 @@ public record Good(ResourceLocation profession, int level, Item item, int count,
             Codec.BOOL.optionalFieldOf("calibrated", false).forGetter(Good::calibrated),
             ResourceLocation.CODEC.optionalFieldOf("material").forGetter(Good::material),
             Codec.STRING.optionalFieldOf("form", "ingot").forGetter(Good::form),
-            ResourceLocation.CODEC.optionalFieldOf("built").forGetter(Good::built)).apply(i, Good::new));
+            ResourceLocation.CODEC.optionalFieldOf("built").forGetter(Good::built),
+            DishCard.CODEC.optionalFieldOf("card").forGetter(Good::card)).apply(i, Good::new));
 
     public ItemStack stack() {
         ItemStack s = new ItemStack(item, count);
@@ -90,6 +94,7 @@ public record Good(ResourceLocation profession, int level, Item item, int count,
             s.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(),
                     new GearBuild.Fill(BuiltInRegistries.ITEM.getKey(item), variant, slots, form, 1, java.util.Map.of(), 1f, 0));
         });
+        card.ifPresent(c -> s.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.DISH_CARD.get(), c));
         if (calibrated)
             s.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CALIBRATED.get(), true);
         return s;

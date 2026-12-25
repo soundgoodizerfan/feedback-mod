@@ -8,41 +8,15 @@
         "layer": 0
       }
     },
-    "base": {
-      "wants": "dish_base",
+    "food": {
+      "wants": "dish_food",
       "on": "container",
       "count": [
-        0,
-        5
+        1,
+        64
       ],
       "carry": {
         "layer": 1
-      }
-    },
-    "main": {
-      "wants": "dish_main",
-      "on": "container",
-      "carry": {
-        "layer": 2
-      }
-    },
-    "side": {
-      "wants": "dish_side",
-      "on": "container",
-      "count": [
-        0,
-        4
-      ],
-      "carry": {
-        "layer": 3
-      }
-    },
-    "finish": {
-      "wants": "dish_finish",
-      "on": "container",
-      "optional": true,
-      "carry": {
-        "layer": 4
       }
     }
   },
@@ -79,134 +53,16 @@
           "litres",
           "dish.seal"
         ],
-        "base": [
+        "food": [
           "hunger",
           "saturation"
-        ],
-        "main": [
-          "hunger",
-          "saturation"
-        ],
-        "side": [
-          "hunger",
-          "saturation"
-        ],
-        "finish": [
-          "dish.buffs"
         ]
       }
     },
     "primary": "container",
     "defaults": {
       "container": "feedback:brick",
-      "main": "feedback:beef"
-    },
-    "zones": {
-      "cells": [
-        {
-          "name": "centre",
-          "x": 33,
-          "y": 19,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "main",
-            "base"
-          ],
-          "round": true
-        },
-        {
-          "name": "north",
-          "x": 33,
-          "y": 1,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "side",
-            "base"
-          ],
-          "round": true
-        },
-        {
-          "name": "west",
-          "x": 13,
-          "y": 19,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "side",
-            "base"
-          ],
-          "round": true
-        },
-        {
-          "name": "east",
-          "x": 53,
-          "y": 19,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "side",
-            "base"
-          ],
-          "round": true
-        },
-        {
-          "name": "south",
-          "x": 33,
-          "y": 37,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "side",
-            "base"
-          ],
-          "round": true
-        }
-      ],
-      "adjacent": [
-        [
-          "centre",
-          "north"
-        ],
-        [
-          "centre",
-          "west"
-        ],
-        [
-          "centre",
-          "east"
-        ],
-        [
-          "centre",
-          "south"
-        ],
-        [
-          "north",
-          "west"
-        ],
-        [
-          "north",
-          "east"
-        ],
-        [
-          "south",
-          "west"
-        ],
-        [
-          "south",
-          "east"
-        ]
-      ]
-    },
-    "stand_in": {
-      "main": {
-        "count": 3,
-        "sockets": [
-          "base",
-          "side"
-        ]
-      }
+      "food": "feedback:beef"
     }
   }
 }

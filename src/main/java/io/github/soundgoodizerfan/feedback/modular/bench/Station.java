@@ -32,7 +32,7 @@ public enum Station implements StringRepresentable {
     ANVIL("ANVIL", "hammer", "gui.feedback.tool_table.hammer", List.of(tab("forge"), tab("trim"), tab("repair")), Panel.FORGE),
     WOODWORKING("WOOD", "axe", "gui.feedback.tool_table.axe", List.of(tab("parts"), tab("saw"))),
     STONECUTTING("STONE", "saw", "gui.feedback.tool_table.saw", List.of(tab("parts"), tab("cut"))),
-    PREP("BRICK", "knife", "gui.feedback.prep_table.knife", List.of(tab("prep"), tab("blueprint"))),
+    PREP("BRICK", "knife", "gui.feedback.prep_table.knife", List.of()),
     /** The operator's table: any stock, no tool, no heat window, no treatise, forged shapes made at once, one Cut tab for the wood and the stone lists. */
     CREATIVE("STONE", "hammer", "gui.feedback.tool_table.hammer", List.of(tab("parts"), tab("cut")));
 
@@ -88,7 +88,7 @@ public enum Station implements StringRepresentable {
         return toolLabel;
     }
 
-    /** The Prep Table: dishes and foods, a type picker, a knife. */
+    /** The Prep Table: foods, doughs and a knife. */
     public boolean dishes() {
         return this == PREP;
     }
@@ -98,16 +98,12 @@ public enum Station implements StringRepresentable {
         return this == WOODWORKING;
     }
 
-    /** The tooltip key of an empty slot of {@code slot} ({@code hammer, centre, stock, plan}) here. */
+    /** The tooltip key of an empty slot of {@code slot} ({@code hammer, centre, stock}) here. */
     public String tip(String slot) {
         if (slot.equals("hammer"))
             return toolTip;
-        if (slot.equals("plan") && dishes())
-            return "seasoning";
-        // The prep table works food, so its centre and stock slots have their own words.
-        if (dishes() && (slot.equals("centre") || slot.equals("stock")))
-            return slot + "_dish";
-        return slot;
+        // The prep table works food, so its centre slot has its own words.
+        return dishes() && slot.equals("centre") ? "centre_dish" : slot;
     }
 
     /** Whether stock of {@code m} may be shaped here. */

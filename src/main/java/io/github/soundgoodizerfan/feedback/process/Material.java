@@ -349,13 +349,13 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         KNEADABLE,
         /** A baked sheet a dish is wrapped in (dish spec 2.1): what a wrap's container role takes. */
         WRAPPER,
-        /** Dough that bakes to a pie's shell and lid (modular foods spec, pies): what a pie's container and top roles take. */
+        /** Dough that bakes to a pie's shell and lid (modular foods spec, pies): what a pie's container takes, and what closes it when laid last. */
         PASTRY,
-        /** Worked into a dough to make it rich (egg, sugar, honey): what a bread's enrichment roles take, and what names a loaf enriched, not lean (foods spec 10). */
+        /** Worked into a dough to make it rich (egg, sugar, honey): a dish takes it though nobody eats it alone, and it names a loaf enriched, not lean (foods spec 10). */
         ENRICHING,
         /** A fat (butter, lard): what lets a dough be laminated. */
         FAT,
-        /** A pot serving (broth, stew) a soup is poured from: what a soup's base role takes. */
+        /** A pot serving (broth, stew): a liquid food, so only a container that holds liquid takes it. */
         BROTH,
         /** A tunnelling-active fluid not yet damped (ender spec 2): loose or over its boiling point it undergoes premature spatial transitions that hop whatever stands near (core/hazard/SpatialHop). */
         SPATIAL,

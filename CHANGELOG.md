@@ -4,6 +4,12 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-25
 
+- Dishes are put together in the world. Sneak-use a bowl, plate, skewer, flatbread or dough on a block to set it down, then use foods on it, one at a time. A knife takes the top piece off, an empty hand picks the dish up, and an empty hand while sneaking eats a helping (see Food, Dishes).
+- Any food goes in any container, up to its volume. Each food touches the one laid under it and the one laid on it. Soups are poured into a bowl like any other food.
+- Pastry laid last closes a pie; without it the pie stays open. Sneak-use a knife on a flatbread to roll it up or lay it flat.
+- The Prep Table cuts, kneads, shapes doughs and writes Recipe Cards. Its plate, Serve button, pouring game and Recipe tab are gone, and dish blueprints with them. Villagers sell Recipe Cards instead (see Prep Table).
+- A Recipe Card in the off hand says which foods the dish in front of you still needs.
+- Dish icons show their foods' colors.
 - Cutting food at the Prep Table makes Sliced Food: one to five cuts give two to six slices, each with its share of the food's hunger, saturation and the rest, and cutting slices again minces them (see Prep Table, Slices).
 
 ## 2026-12-24

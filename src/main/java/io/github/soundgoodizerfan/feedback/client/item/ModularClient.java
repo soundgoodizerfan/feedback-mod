@@ -7,6 +7,8 @@ import java.util.List;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.item.Canned;
 import io.github.soundgoodizerfan.feedback.item.Meal;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishItem;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
@@ -262,13 +264,7 @@ public final class ModularClient {
         return List.copyOf(type.sockets().keySet());
     }
 
-    /** The sockets of {@code type} bottom layer first, as their sprites stack (a dish's foods lie in this order). */
-    public static List<String> layered(GearType type) {
-        return type.sockets().keySet().stream().sorted(java.util.Comparator.<String>comparingInt(k -> layer(type.sockets().get(k)))
-                .thenComparing(k -> k)).toList();
-    }
-
-        /** The sprite layer a socket draws on; 9 for none. */
+    /** The sprite layer a socket draws on; 9 for none. */
     private static int layer(GearType.Socket socket) {
         var carry = socket.carry().filter(com.google.gson.JsonElement::isJsonObject).map(com.google.gson.JsonElement::getAsJsonObject);
         return carry.isPresent() && carry.get().has("layer") ? carry.get().get("layer").getAsInt() : 9;
@@ -351,6 +347,40 @@ public final class ModularClient {
         return sprite;
     }
 
+    /** The dish last tinted and its layers' colours: the game asks once for every quad of a sprite, many times running for one stack. */
+    private static GearBuild tintedDish;
+    private static java.util.Map<net.minecraft.resources.ResourceLocation, Material> tintedWith;
+    private static int[] dishColours = new int[0];
+
+    /**
+     * A dish's layers: its container, up to three foods with the most of it first, and the first seasoning over them. A pie shows two
+     * foods and then the pastry closing it. A layer with nothing to show is clear.
+     */
+    private static int dishTint(GearBuild dish, GearType type, int layer) {
+        var materials = ClientMaterials.known();
+        if (dish != tintedDish || materials != tintedWith) {
+            GearBuild.Fill container = dish.fill(type.primary());
+            List<GearBuild.Fill> foods = DishBake.leading(dish, GearData.known(), materials);
+            GearBuild.Fill lid = container == null ? null : DishBake.lid(container, DishBake.foods(dish), materials);
+            GearBuild.Fill pinch = DishBake.foods(dish).stream()
+                    .filter(f -> materials.containsKey(f.material()) && DishBake.pinch(materials.get(f.material()))).findFirst().orElse(null);
+            boolean pie = container != null && materials.containsKey(container.material())
+                    && materials.get(container.material()).traits().contains(Material.Trait.PASTRY);
+            dishColours = new int[] {colour(container), colour(at(foods, 0)), colour(at(foods, 1)), colour(pie ? lid : at(foods, 2)), colour(pinch)};
+            tintedDish = dish;
+            tintedWith = materials;
+        }
+        return layer < dishColours.length ? dishColours[layer] : 0xFFFFFFFF;
+    }
+
+    private static GearBuild.Fill at(List<GearBuild.Fill> foods, int i) {
+        return i < foods.size() ? foods.get(i) : null;
+    }
+
+    private static int colour(GearBuild.Fill f) {
+        return f == null ? 0x00FFFFFF : 0xFF000000 | MaterialColors.of(f);
+    }
+
     private static int tint(ItemStack stack, int layer) {
         // A relic's own sprite is painted whole: no material tints it.
         if (stack.is(FModular.curio("bracer")) && relicSprite(stack) > 0)
@@ -362,7 +392,9 @@ public final class ModularClient {
                 ? ModularStacks.build(stack) : null; // a blueprint carries a build and is paper, not parts
         GearType type = design == null ? null : GearData.known().any(design.type());
         if (type == null) // a dish nobody made (a quest's icon) is its empty vessel
-            return layer > 0 && stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.prep.DishItem ? 0x00FFFFFF : 0xFFFFFFFF;
+            return layer > 0 && stack.getItem() instanceof DishItem ? 0x00FFFFFF : 0xFFFFFFFF;
+        if (stack.getItem() instanceof DishItem)
+            return dishTint(design, type, layer);
         List<String> order = order(type);
         // An optional layer of a type that hides absent parts (a book with no clasp) is not seen at all.
         if (type.carried().has("hide_absent") && layer < order.size() && design.fill(order.get(layer)) == null)

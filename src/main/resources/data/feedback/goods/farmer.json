@@ -76,10 +76,24 @@
     },
     {
       "level": 3,
-      "item": "feedback:modular_blueprint",
+      "item": "feedback:dish_card",
       "price": 8,
       "stock": 1,
-      "blueprint": "feedback:wrap"
+      "card": {
+        "type": "feedback:wrap",
+        "kinds": [
+          "dough",
+          "animal",
+          "vegetable"
+        ],
+        "profile": {
+          "DISH_COOK": 1.0,
+          "SHARE_MEAT": 0.5,
+          "SHARE_PLANT": 0.5
+        },
+        "cuisine": "CUISINE_MEXICAN",
+        "title": "Farmhand's wrap"
+      }
     }
   ]
 }

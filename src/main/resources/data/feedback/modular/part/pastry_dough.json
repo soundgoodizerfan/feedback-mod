@@ -6,6 +6,9 @@
   "item": "feedback:pastry_dough",
   "cells": 1,
   "litres": 0.6,
+  "params": {
+    "liquid": 1
+  },
   "materials": {
     "main": {
       "takes": [

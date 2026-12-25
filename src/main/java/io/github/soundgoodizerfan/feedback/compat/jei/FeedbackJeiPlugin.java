@@ -522,6 +522,9 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FWeapons.MIXER_ITEM.get(), "mixer");
         // Stations, blueprints and the magazine (loaded by a code recipe with no fixed grid).
         info(registration, FModular.PREP_TABLE_ITEM.get(), "prep_table");
+        for (var dish : List.of(FModular.DISH, FModular.SKEWER, FModular.WRAP, FModular.PIE, FModular.BREAD))
+            info(registration, dish.get(), "dish");
+        info(registration, FModular.DISH_CARD.get(), "dish_card");
         info(registration, FModular.SMITHING_TABLE_ITEM.get(), "smithing_table");
         info(registration, FModular.ANVIL_ITEM.get(), "anvil");
         info(registration, FItems.CASTING_TABLE.get(), "casting_table");

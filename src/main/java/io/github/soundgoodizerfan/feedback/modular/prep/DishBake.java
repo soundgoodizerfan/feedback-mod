@@ -2,20 +2,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.prep;
 
-import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
-
-import io.github.soundgoodizerfan.feedback.core.FTuning;
-import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.process.Cooking;
-import io.github.soundgoodizerfan.feedback.process.DishFigures;
-import io.github.soundgoodizerfan.feedback.process.FoodCut;
-import io.github.soundgoodizerfan.feedback.process.FoodState;
-import io.github.soundgoodizerfan.feedback.process.Material;
+import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
+import io.github.soundgoodizerfan.feedback.item.Meal;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
@@ -23,20 +19,31 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.process.Cooking;
+import io.github.soundgoodizerfan.feedback.process.DishFigures;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
+import io.github.soundgoodizerfan.feedback.process.FoodKnead;
+import io.github.soundgoodizerfan.feedback.process.FoodState;
+import io.github.soundgoodizerfan.feedback.process.Material;
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ItemStack;
 
 /**
- * What a dish is, from its parts: a pure function of the
- * build and the material table, so it reads each fill's {@link FoodState} off {@link Fill#state} where the
- * Prep Table put it. A dish is as good as its worst part for hazards, and a bowl can only hold so much meal.
+ * What a dish is, from its container and the foods in it: a pure function of the build and the material table, so it reads each fill's
+ * {@link FoodState} off {@link Fill#state}, where {@link Plating} put it. A dish has two sockets: the container, and {@link #FOOD}, whose
+ * fills are the foods in the order they were laid. No food has a role: any food goes in any container, and the container decides physics
+ * only (its volume, whether a liquid stays in, how well it covers, whether it is baked whole).
  *
- * <p>The dish also leaves with a {@link FoodState} of its own (rot of the worst part, the rest blended by part
- * volume) that the lazy clock then ages. Wet parts wet the dry ones (migration, spec 2.3): the blend is conserved, a
- * dry part beside a wet one is soaked, and the container's seal scales how far the water travels.
+ * <p>A dish is as good as its worst part for hazards, and a bowl can only hold so much meal. It leaves with a {@link FoodState} of its own
+ * (rot of the worst part, the rest blended by volume) that the lazy clock then ages. Each food touches the one below it and the one above:
+ * water and warmth cross between them, a dry food beside a wet one is soaked, and the container's seal scales how far the water travels.
  */
 public final class DishBake {
 
@@ -55,18 +62,39 @@ public final class DishBake {
                        float fat, float fibre, float litres, Map<String, Float> compounds, FoodState state,
                        float overflow, float wetHunger, float wetSaturation, int seal, float cut) {}
 
+    /** The socket of every dish type its foods lie in, in laying order. */
+    public static final String FOOD = "food";
+
     /** The pot serving words, so a soup's name can say which one it was poured from. */
-    public static final java.util.List<String> SERVINGS = java.util.List.of("broth", "stew", "scorched");
+    public static final List<String> SERVINGS = List.of("broth", "stew", "scorched");
+
+    /** The part state that carries a food's state ({@link FoodState}), written when it is laid. */
+    private static final String COOK = "cook", MOISTURE = "moisture", PATHOGEN = "pathogen", TOXIN = "toxin",
+            CHARRED = "charred", ROT = "rot", SMOKE = "smoke", SALT = "salt", ENV = "env",
+            HUNGER = "hunger", SATURATION = "saturation", COMPOUND = "c:";
+    /** The dim a kneaded dough part carries: its {@link FoodKnead} grade. Absent is unkneaded. */
+    public static final String KNEAD = "knead";
+    /** The dim prefix of a serving's ingredient share: {@code ing:<material path>}. */
+    public static final String ING = "ing:";
+    /** The dim prefix of how a food was cooked ({@code FOOD_METHOD}): {@code by:<method>}, 1. */
+    public static final String METHOD = "by:";
+    /** The dim a serving part carries: which of {@link #SERVINGS} it is. A dish's name reads it. */
+    public static final String SERVING = "serving";
+    /** A food part's cut, level and grade; absent is whole. */
+    public static final String CUT = "cut", EVENNESS = "evenness";
+    /** How much of the whole food a part is ({@link FoodCut#share}): its volume and nutrition go by it. Absent is a whole food. */
+    public static final String SHARE = "share";
 
     /** A pot serving's figures as part state: its baked nutrition, load, fat and fibre, its compounds as {@code c:name}. */
-    public static Map<String, Float> servingState(net.minecraft.world.item.ItemStack stack) {
-        Map<String, Float> out = new HashMap<>();
+    public static Map<String, Float> servingState(ItemStack stack) {
+        // The words aging a dish writes are there from the start, so two ladles of one pot stay alike.
+        Map<String, Float> out = new HashMap<>(Map.of(PATHOGEN, 0f, TOXIN, 0f, ENV, ThermalTuning.AMBIENT_TU.value()));
         FoodProperties food = stack.has(DataComponents.FOOD) ? stack.get(DataComponents.FOOD) : stack.getItem().components().get(DataComponents.FOOD);
-        io.github.soundgoodizerfan.feedback.item.Meal meal = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MEAL.get());
+        Meal meal = stack.get(FDataComponents.MEAL.get());
         if (food != null) {
             out.put(HUNGER, (float) food.nutrition());
             out.put(SATURATION, food.saturation());
-            food.effects().stream().filter(e -> e.effect().getEffect().equals(net.minecraft.world.effect.MobEffects.POISON))
+            food.effects().stream().filter(e -> e.effect().getEffect().equals(MobEffects.POISON))
                     .findFirst().ifPresent(e -> out.put(TOXIN, e.probability()));
         }
         if (meal != null) {
@@ -79,17 +107,6 @@ public final class DishBake {
         }
         return out;
     }
-
-    /** The part state that carries a food's state ({@link FoodState}), written by the Prep Table. */
-    private static final String COOK = "cook", MOISTURE = "moisture", PATHOGEN = "pathogen", TOXIN = "toxin",
-            CHARRED = "charred", ROT = "rot", SMOKE = "smoke", SALT = "salt", ENV = "env",
-            HUNGER = "hunger", SATURATION = "saturation", COMPOUND = "c:";
-    /** The dim a kneaded dough part carries: its {@link io.github.soundgoodizerfan.feedback.process.FoodKnead} grade. Absent is unkneaded. */
-    public static final String KNEAD = "knead";
-    /** The dim prefix of a serving's ingredient share: {@code ing:<material path>}. */
-    public static final String ING = "ing:";
-    /** The dim a serving part carries: which of {@link #SERVINGS} it is. A dish's name reads it. */
-    public static final String SERVING = "serving";
 
     /** A food's state as state on its part: the one place the key names are spelled. */
     public static Map<String, Float> stateOf(FoodState s) {
@@ -112,26 +129,29 @@ public final class DishBake {
         return new FoodState(cooked ? 1f : 0f, food.moisture(), cooked ? 0f : food.pathogen(), food.toxin(), 0f, 0f, 0L, ThermalTuning.AMBIENT_TU.value(), 0f, 0f);
     }
 
-    /** A food part's cut (level, grade) and pour off its state; absent state is whole, and a finish nobody poured is the automation floor. */
-    private static final String CUT = "cut", EVENNESS = "evenness", POUR = "pour";
-    /** How much of the whole food a part is ({@link FoodCut#share}): its volume and nutrition go by it. Absent is a whole food. */
-    public static final String SHARE = "share";
-
     public static FoodState stateOf(Fill p, Material.Food food) {
         FoodState f = fresh(food, p.form());
         return new FoodState(p.state(COOK, f.cook()), p.state(MOISTURE, f.moisture()), p.state(PATHOGEN, f.pathogen()),
                 p.state(TOXIN, f.toxin()), p.state(CHARRED, f.charred()), p.state(ROT, f.rot()), 0L, p.state(ENV, f.tempTu()), p.state(SMOKE, 0f), p.state(SALT, 0f));
     }
 
-    /** How the knead scales a dough part, as {@link Cooking#apply} scales a loaf: its class, or the unskilled floor for dough nobody kneaded; 1 for anything else. */
-    private static float kneaded(Fill p, Material m) {
-        if (!m.traits().contains(Material.Trait.KNEADABLE))
-            return 1f;
-        float grade = p.state(KNEAD, -1f);
-        // a drawing is dough as a baker would knead it (a good one), not the floor of dough nobody has touched yet
-        if (grade < 0f && io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.drawing())
-            return new io.github.soundgoodizerfan.feedback.process.FoodKnead(io.github.soundgoodizerfan.feedback.process.FoodKnead.GOOD).scale();
-        return grade < 0f ? FTuning.KNEAD_UNKNEADED_SCALE : new io.github.soundgoodizerfan.feedback.process.FoodKnead(Math.round(grade)).scale();
+    // --- what a food is to a dish --------------------------------------------------------------------
+
+    /** Whether it runs: a pot serving or a finished soup or stew. Only a container that holds liquid takes it, and a knife cannot lift it out. */
+    public static boolean liquid(Material m) {
+        return m.traits().contains(Material.Trait.BROTH) || m.kind().orElse(null) == Material.Kind.DISH;
+    }
+
+    /** Whether it is a dry seasoning (salt, sugar, pepper): a pinch over the dish. It takes no room and lies between no two foods. */
+    public static boolean pinch(Material m) {
+        return (m.traits().contains(Material.Trait.SALINE) || m.traits().contains(Material.Trait.SEASONING)) && PrepWork.powder(m);
+    }
+
+    /** Whether a dish takes it at all: it is eaten raw or cooked, or it is a serving, a seasoning or an enrichment (sugar, butter). */
+    public static boolean edible(Material m) {
+        return m.traits().contains(Material.Trait.BROTH) || m.traits().contains(Material.Trait.SALINE) || m.get(MaterialFacets.FOOD).isPresent()
+                && (m.traits().contains(Material.Trait.SEASONING) || m.traits().contains(Material.Trait.ENRICHING)
+                        || eaten(m, "raw").isPresent() || eaten(m, "cooked").isPresent());
     }
 
     private static Optional<FoodProperties> eaten(Material m, String form) {
@@ -140,71 +160,63 @@ public final class DishBake {
                 : BuiltInRegistries.ITEM.getOptional(id).map(i -> i.components().get(DataComponents.FOOD));
     }
 
-    /**
-     * Water across each touching pair of food parts ({@link DishZones#exchange}): {@code k} of the gap moves from the wetter to the drier, so
-     * the sum is conserved. A part under the dry line beside one over the soggy line is soaked.
-     */
-    private static float[] migrate(float[] m, List<int[]> pairs, boolean[] soaked, float k) {
-        float[] out = DishZones.exchange(m, pairs, k);
-        if (k <= 0f)
-            return out;
-        for (int[] p : pairs) {
-            int lo = m[p[0]] < m[p[1]] ? p[0] : p[1], hi = p[0] + p[1] - lo;
-            if (m[lo] < ModularTuning.DISH_DRY_MOISTURE && m[hi] > ModularTuning.DISH_SOGGY_MOISTURE)
-                soaked[lo] = true;
-        }
-        return out;
+    /** How the knead scales a dough part, as {@link Cooking#apply} scales a loaf: its class, or the unskilled floor for dough nobody kneaded; 1 for anything else. */
+    private static float kneaded(Fill p, Material m) {
+        if (!m.traits().contains(Material.Trait.KNEADABLE))
+            return 1f;
+        float grade = p.state(KNEAD, -1f);
+        // a drawing is dough as a baker would knead it (a good one), not the floor of dough nobody has touched yet
+        if (grade < 0f && ModularBake.drawing())
+            return new FoodKnead(FoodKnead.GOOD).scale();
+        return grade < 0f ? FTuning.KNEAD_UNKNEADED_SCALE : new FoodKnead(Math.round(grade)).scale();
     }
 
-    /**
-     * Which food parts touch: with the plate's zones ({@link DishZones}, each part's {@link DishZones#ZONE} state) only the cells that touch
-     * (a dough container touches all, a rolled container folds every cell together); a build with no zone state keeps laying order, each
-     * part against the next.
-     */
-    private static List<int[]> touching(GearType type, Fill container, boolean shell, List<Fill> foods) {
-        DishZones zones = DishZones.of(type);
-        int n = foods.size();
-        boolean placed = zones.any() && foods.stream().anyMatch(f -> f.state(DishZones.ZONE, -1f) >= 0f);
-        List<int[]> out = new java.util.ArrayList<>();
-        if (!placed) {
-            for (int i = 0; i + 1 < n; i++)
-                out.add(new int[] {i, i + 1});
-            return out;
-        }
-        int[] zone = new int[n];
-        boolean[] box = new boolean[n];
-        for (int i = 0; i < n; i++) {
-            Fill f = foods.get(i);
-            zone[i] = Math.round(f.state(DishZones.ZONE, -1f));
-            box[i] = f == container && !shell;
-        }
-        return zones.pairs(zone, box, container != null && zones.rolledBy(container.variant()));
-    }
+    // --- the container -------------------------------------------------------------------------------
 
     /** The dish build on {@code stack}, or null for a stack that is no dish. */
-    public static GearBuild buildOf(net.minecraft.world.item.ItemStack stack) {
+    public static GearBuild buildOf(ItemStack stack) {
         GearBuild build = ModularStacks.build(stack);
         return build == null || GearData.known().dishes().get(build.type()) == null ? null : build;
     }
 
-    /** The word a dish's finish socket asks for: the seasoning a minigame pours on once the dish is made. */
-    public static final String FINISH = "dish_finish";
-
-    /** The socket of {@code type} its finish goes in, or null for a dish with none (a loaf). */
-    public static String finish(GearType type) {
-        return type.sockets().entrySet().stream().filter(e -> FINISH.equals(e.getValue().wants().word())).map(Map.Entry::getKey)
-                .findFirst().orElse(null);
+    /** The foods of a dish build, in the order they were laid; a fill's count is how many alike lie there. */
+    public static List<Fill> foods(GearBuild build) {
+        return build.sockets().getOrDefault(FOOD, List.of());
     }
 
-    /** Whether {@code f} in {@code socket} is a shaped container (a bowl, a skewer): no food, and named by its part. */
-    public static boolean shell(GearType type, String socket, Fill f, GearData data) {
+    /** How much of a dish the food {@code f} is, in whole foods: its share of one, times how many lie there. */
+    public static float amount(Fill f) {
+        return f.state(SHARE, 1f) * Math.max(1, f.count());
+    }
+
+    /** One fill for each different thing to eat in a dish, the most of it first (in laying order when level): no pinches, and not the pastry closing a pie. */
+    public static List<Fill> leading(GearBuild build, GearData data, Map<ResourceLocation, Material> materials) {
+        GearType type = data.dishes().get(build.type());
+        Fill container = type == null ? null : build.fill(type.primary());
+        Fill lid = container == null ? null : lid(container, foods(build), materials);
+        Map<ResourceLocation, Fill> first = new java.util.LinkedHashMap<>();
+        Map<ResourceLocation, Float> amounts = new HashMap<>();
+        for (Fill f : foods(build)) {
+            Material m = materials.get(f.material());
+            if (m == null || pinch(m) || f == lid)
+                continue;
+            first.putIfAbsent(f.material(), f);
+            amounts.merge(f.material(), amount(f), Float::sum);
+        }
+        List<Fill> out = new ArrayList<>(first.values());
+        out.sort(java.util.Comparator.comparingDouble(f -> -amounts.get(f.material())));
+        return out;
+    }
+
+    /** Whether the container {@code f} is a shaped one (a bowl, a skewer): no food, and named by its part. */
+    public static boolean shell(Fill f, GearData data) {
         GearPart part = data.parts().get(f.part());
-        return socket.equals(type.primary()) && part != null && part.stockFills().isEmpty();
+        return part != null && part.stockFills().isEmpty();
     }
 
     /** The word a container goes by: its part when shaped ({@code ceramic_bowl}), else its material ({@code dough}). */
-    public static String containerKind(GearType type, Fill f, GearData data) {
-        return shell(type, type.primary(), f, data) ? f.part().getPath() : f.material().getPath();
+    public static String containerKind(Fill f, GearData data) {
+        return shell(f, data) ? f.part().getPath() : f.material().getPath();
     }
 
     /** Whether the dish is baked after it is put together (a loaf, a pie): it leaves as raw as its rawest part. */
@@ -213,85 +225,157 @@ public final class DishBake {
         return c.has("bakes") && c.get("bakes").getAsBoolean();
     }
 
-    /** A number of the fill's part: its variant's own over the part's. */
-    private static float param(GearPart part, Fill f, String name, float fallback) {
-        Float own = part.variant(f.variant()).map(v -> v.params().get(name)).orElse(null);
+    /** A number of a part: its variant's own over the part's. */
+    private static float param(GearPart part, String variant, String name, float fallback) {
+        Float own = part.variant(variant).map(v -> v.params().get(name)).orElse(null);
         return own != null ? own : part.params().getOrDefault(name, fallback);
     }
 
-    /** The dish a build makes, or empty for a build of no dish type, with no container or no food, or a food part with no {@code food} block. */
+    /** What the container {@code f} holds before it is overfull, in litres. */
+    public static float litres(Fill f, GearData data) {
+        GearPart part = data.parts().get(f.part());
+        return part == null ? 0f : part.litres() * f.count() * param(part, f.variant(), "holds", 1f);
+    }
+
+    /** Whether a liquid stays in the container {@code f}. */
+    public static boolean holdsLiquid(Fill f, GearData data) {
+        GearPart part = data.parts().get(f.part());
+        return part != null && param(part, f.variant(), "liquid", 0f) > 0f;
+    }
+
+    /** The pastry closing a pie: the last food laid, when it and the container {@code container} are both pastry; null when the pie is open or it is no pie. */
+    public static Fill lid(Fill container, List<Fill> foods, Map<ResourceLocation, Material> materials) {
+        if (foods.isEmpty() || !pastry(container, materials))
+            return null;
+        Fill last = foods.get(foods.size() - 1);
+        return pastry(last, materials) ? last : null;
+    }
+
+    private static boolean pastry(Fill f, Map<ResourceLocation, Material> materials) {
+        Material m = materials.get(f.material());
+        return m != null && m.traits().contains(Material.Trait.PASTRY);
+    }
+
+    /**
+     * How well the container covers what is in it: 0 open, 1 covered, 2 sealed. Its shape says so (a crock has a lid, a rolled flatbread is
+     * shut), except that a pastry crust is as open as the piece laid over it: none is an open pie, a lattice lets the steam out.
+     */
+    private static int seal(GearPart part, Fill container, List<Fill> foods, Map<ResourceLocation, Material> materials) {
+        if (!pastry(container, materials))
+            return Math.round(param(part, container.variant(), "seal", 0f));
+        Fill lid = lid(container, foods, materials);
+        if (lid == null)
+            return 0;
+        String shape = lid.variant().isEmpty() && !part.variants().isEmpty() ? part.variants().get(0).name() : lid.variant();
+        return Math.round(param(part, shape, "seal", 0f));
+    }
+
+    // --- what touches what ---------------------------------------------------------------------------
+
+    /**
+     * One step of exchange across {@code pairs}: {@code k} of the gap moves from the larger to the smaller, so the sum is conserved (water and
+     * warmth share it). A part touching many shares its step, so the largest never overshoots.
+     */
+    private static float[] exchange(float[] values, List<int[]> pairs, float k) {
+        float[] out = values.clone();
+        if (k <= 0f)
+            return out;
+        int[] degree = new int[values.length];
+        for (int[] p : pairs) {
+            degree[p[0]]++;
+            degree[p[1]]++;
+        }
+        for (int[] p : pairs) {
+            float share = Math.max(1, Math.max(degree[p[0]], degree[p[1]]) - 1);
+            float t = k * (values[p[1]] - values[p[0]]) / (2f * share);
+            out[p[0]] += t;
+            out[p[1]] -= t;
+        }
+        return out;
+    }
+
+    /** One food unit of the dish: its fill, its material, and its place in the stack ({@code -1} for a pinch, which touches nothing). */
+    private record Piece(Fill fill, Material material, int at) {
+    }
+
+    /**
+     * The dish a build makes, or empty for a build of no dish type, with nothing to eat in it, with something no dish takes ({@link #edible}),
+     * or with a liquid in a container that lets it run out.
+     */
     public static Optional<Dish> of(GearBuild build, GearData data, Map<ResourceLocation, Material> materials) {
         GearType type = data.dishes().get(build.type());
         Fill container = type == null ? null : build.fill(type.primary());
         GearPart containerPart = container == null ? null : data.parts().get(container.part());
         if (containerPart == null)
             return Optional.empty();
-        // The container's shape moves what it holds (a crock holds more, a satay stick fewer pieces) and how well it covers (a crock has a lid).
-        // A hand-laid dough's crust does the same: a rolled one holds more filling, a flat or lattice one lets the heat and steam through.
-        float litres = containerPart.litres() * container.count() * param(containerPart, container, "holds", 1f);
-        int seal = Math.round(param(containerPart, container, "seal", 0f));
+        List<Fill> foods = foods(build);
+        float litres = litres(container, data);
+        int seal = seal(containerPart, container, foods, materials);
         // A shaped container (bowl, skewer) is no food; a dough one (a loaf, a flatbread) is both container and food.
-        boolean shell = containerPart.stockFills().isEmpty();
-        String finish = finish(type);
-        List<Map.Entry<String, Fill>> parts = new java.util.ArrayList<>();
-        // A drawing holds several of one food as one fill with a count; on the plate each is its own piece.
-        build.sockets().forEach((socket, fills) -> fills.forEach(f -> {
-            if (f == container || f.count() <= 1)
-                parts.add(Map.entry(socket, f));
-            else
-                for (int i = 0; i < f.count(); i++)
-                    parts.add(Map.entry(socket, f.withCount(1)));
-        }));
-        // Moisture migration: each food part's water in laying order, and where it ends up for its doneness and soaking.
-        java.util.IdentityHashMap<Fill, Integer> slot = new java.util.IdentityHashMap<>();
-        float[] water = new float[parts.size()];
-        float[] heat = new float[parts.size()];
-        List<Fill> foodFills = new java.util.ArrayList<>();
-        int foods = 0;
-        for (Map.Entry<String, Fill> e : parts) {
-            Fill p = e.getValue();
-            Material m = (p == container && shell) ? null : materials.get(p.material());
-            if (m == null)
+        boolean shell = shell(container, data);
+        boolean wet = holdsLiquid(container, data);
+        List<Fill> units = new ArrayList<>();
+        if (!shell)
+            units.add(container);
+        // Several alike are one fill with a count; in the dish each is its own piece.
+        for (Fill f : foods)
+            for (int i = 0; i < Math.max(1, f.count()); i++)
+                units.add(f.withCount(1));
+        List<Piece> pieces = new ArrayList<>();
+        float[] water = new float[units.size()], heat = new float[units.size()];
+        int n = 0;
+        for (Fill f : units) {
+            Material m = materials.get(f.material());
+            if (m == null || !edible(m) || liquid(m) && !wet)
+                return Optional.empty();
+            if (pinch(m)) {
+                pieces.add(new Piece(f, m, -1));
                 continue;
+            }
             if (m.traits().contains(Material.Trait.BROTH)) {
-                water[foods] = ModularTuning.SERVING_MOISTURE;
-                heat[foods] = p.state(ENV, ThermalTuning.AMBIENT_TU.value());
-            } else if (m.get(MaterialFacets.FOOD).isPresent()) {
-                FoodState own = stateOf(p, m.get(MaterialFacets.FOOD).get());
-                water[foods] = own.moisture();
-                heat[foods] = own.tempTu();
-            } else
-                continue;
-            foodFills.add(p);
-            slot.put(p, foods++);
+                water[n] = ModularTuning.SERVING_MOISTURE;
+                heat[n] = f.state(ENV, ThermalTuning.AMBIENT_TU.value());
+            } else {
+                FoodState own = stateOf(f, m.get(MaterialFacets.FOOD).get());
+                water[n] = own.moisture();
+                heat[n] = own.tempTu();
+            }
+            pieces.add(new Piece(f, m, n++));
         }
-        boolean[] soaked = new boolean[foods];
-        List<int[]> pairs = touching(type, container, shell, foodFills);
-        float exchangeK = ModularTuning.MIGRATION * DishFigures.sealScale(seal);
-        float[] migrated = migrate(water, pairs, soaked, exchangeK);
-        // Warmth walks the same touching pairs: a warm end warms what it touches, the sum kept. The dish leaves at the mean of its parts.
-        float[] warmed = DishZones.exchange(java.util.Arrays.copyOf(heat, foods), pairs, exchangeK);
+        // Each food touches the next one laid; a dough shut over its filling touches the last one too.
+        List<int[]> pairs = new ArrayList<>();
+        for (int i = 0; i + 1 < n; i++)
+            pairs.add(new int[] {i, i + 1});
+        if (!shell && seal > 0 && n > 2)
+            pairs.add(new int[] {0, n - 1});
+        float k = ModularTuning.MIGRATION * DishFigures.sealScale(seal);
+        float[] migrated = exchange(water, pairs, k);
+        boolean[] soaked = new boolean[units.size()];
+        if (k > 0f)
+            for (int[] p : pairs) {
+                int lo = water[p[0]] < water[p[1]] ? p[0] : p[1], hi = p[0] + p[1] - lo;
+                if (water[lo] < ModularTuning.DISH_DRY_MOISTURE && water[hi] > ModularTuning.DISH_SOGGY_MOISTURE)
+                    soaked[lo] = true;
+            }
+        // Warmth walks the same touching pairs, the sum kept, so the dish leaves at the mean of its parts.
         float warmth = 0f;
-        for (float w : warmed)
-            warmth += w;
-        warmth = foods == 0 ? ThermalTuning.AMBIENT_TU.value() : warmth / foods;
+        for (int i = 0; i < n; i++)
+            warmth += heat[i];
+        warmth = n == 0 ? ThermalTuning.AMBIENT_TU.value() : warmth / n;
+
         float fill = 0, wetMoisture = -1, wetHunger = 0, wetSaturation = 0;
         float hunger = 0, saturation = 0, pathogen = 0, toxinMass = 0, charred = 0, fatMass = 0, fibreMass = 0, volume = 0;
         int foodParts = 0;
         float cutSum = 0, moistureSum = 0, smokeSum = 0, saltSum = 0, salineMb = 0, rot = 0, rawest = 1f;
         Map<String, Float> compoundMass = new HashMap<>();
-        for (Map.Entry<String, Fill> e : parts) {
-            Fill p = e.getValue();
-            if (p == container && shell)
-                continue;
-            Material m = materials.get(p.material());
-            if (m == null)
-                return Optional.empty();
+        for (Piece piece : pieces) {
+            Fill p = piece.fill();
+            Material m = piece.material();
             // A pot serving is a food already baked: its nutrition counts once, and the pot's water is in it.
             if (m.traits().contains(Material.Trait.BROTH)) {
                 float v = FTuning.DISH_PART_MB;
                 // a drawing has no ladle to fill: its serving is read as a bowl of stew
-                boolean ladled = !io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.drawing() || p.state().containsKey(HUNGER);
+                boolean ladled = !ModularBake.drawing() || p.state().containsKey(HUNGER);
                 float servedHunger = ladled ? p.state(HUNGER, 0f) : ModularTuning.SERVING_REF_HUNGER;
                 float servedSaturation = ladled ? p.state(SATURATION, 0f) : ModularTuning.SERVING_REF_SATURATION;
                 hunger += servedHunger;
@@ -315,36 +399,33 @@ public final class DishBake {
                 continue;
             }
             // A salt is no food but a seasoning: it feeds nothing, and it raises what the dish tolerates.
-            if (m.get(MaterialFacets.FOOD).isEmpty()) {
-                if (!m.traits().contains(Material.Trait.SALINE))
-                    return Optional.empty();
+            if (m.traits().contains(Material.Trait.SALINE)) {
                 saltSum += FTuning.DISH_PART_MB;
                 salineMb += FTuning.DISH_PART_MB;
                 continue;
             }
             Material.Food food = m.get(MaterialFacets.FOOD).get();
             FoodState s = stateOf(p, food);
+            float share = p.state(SHARE, 1f), v = FTuning.DISH_PART_MB * share;
+            if (piece.at() < 0) {
+                // A pinch of a dry seasoning gives its compounds and nothing to eat.
+                food.actives().forEach((name, strength) -> compoundMass.merge(name, strength * v, Float::sum));
+                volume += v;
+                continue;
+            }
             rawest = Math.min(rawest, s.cook());
-            int at = slot.get(p);
-            boolean soak = soaked[at];
+            boolean soak = soaked[piece.at()];
             // The water that has crept in decides whether it still counts as dried out; the dish keeps its own blend.
-            FoodState wetted = new FoodState(s.cook(), migrated[at], s.pathogen(), s.toxin(), s.charred(), s.rot(), 0L, s.tempTu(), s.smoke(), s.salt());
+            FoodState wetted = new FoodState(s.cook(), migrated[piece.at()], s.pathogen(), s.toxin(), s.charred(), s.rot(), 0L, s.tempTu(), s.smoke(), s.salt());
             int cutLevel = Math.round(p.state(CUT, 0f));
             cutSum += cutLevel;
             foodParts++;
             boolean ragged = cutLevel > 0 && Math.round(p.state(EVENNESS, 0f)) == FoodCut.RAGGED;
-            float pour = e.getKey().equals(finish) ? p.state(POUR, ModularTuning.POUR_AUTOMATION) : 1f;
             // The same raw-to-done interpolation the pot makes, then the ladder's scale and what rot has taken.
-            FoodProperties held = eaten(m, p.form()).orElse(null);
-            FoodProperties done = eaten(m, "cooked").orElse(held);
-            if (held == null && done == null)
-                continue;
             // A raw form that is no food (an egg, a pumpkin) feeds nothing until it is cooked: interpolate from zero.
-            if (held == null)
-                held = new FoodProperties(0, 0f, false, done.eatSeconds(), Optional.empty(), java.util.List.of());
-            if (p.form().equals("cooked"))
-                done = held;
-            float share = p.state(SHARE, 1f);
+            FoodProperties none = new FoodProperties(0, 0f, false, 1.6f, Optional.empty(), List.of());
+            FoodProperties held = eaten(m, p.form()).orElse(none);
+            FoodProperties done = p.form().equals("cooked") ? held : eaten(m, "cooked").orElse(held);
             float scale = share * switch (Cooking.doneness(new Cooking.Entry(food, FTuning.FOOD_CHAR_TU, Optional.empty()), wetted)) {
                 case DRIED -> soak ? 1f : FTuning.FOOD_DRIED_SCALE;
                 case CHARRED -> FTuning.FOOD_CHARRED_SCALE;
@@ -364,7 +445,6 @@ public final class DishBake {
             if (ragged && s.cook() >= 1f)
                 pathogen = Math.max(pathogen, Math.min(food.pathogen(), FTuning.CUT_RAGGED_PATHOGEN_FLOOR));
             charred = Math.max(charred, s.charred());
-            float v = FTuning.DISH_PART_MB * share;
             // Rot is the worst part's, and takes its share off the whole dish when it is read; the rest blend by volume.
             rot = Math.max(rot, s.rot());
             moistureSum += s.moisture() * v;
@@ -374,12 +454,13 @@ public final class DishBake {
             fatMass += food.fat() * v;
             // Small pieces give up what is in them sooner: less fibre holding it back.
             fibreMass += food.fibre() * Math.max(0f, 1f - ModularTuning.CUT_FIBRE_LOSS_PER_LEVEL * cutLevel) * v;
-            food.actives().forEach((name, strength) -> compoundMass.merge(name, strength * pour * v, Float::sum));
+            food.actives().forEach((name, strength) -> compoundMass.merge(name, strength * v, Float::sum));
             volume += v;
             if (p != container)
                 fill += v;
         }
-        if (volume <= 0)
+        // Salt or sugar alone in a bowl is no meal.
+        if (volume <= 0 || n == 0)
             return Optional.empty();
         // A bowl cannot hold a feast: the cap falls on hunger and saturation together, so a small bowl is a small meal.
         float cap = litres * ModularTuning.DISH_HUNGER_PER_LITRE;
@@ -402,18 +483,62 @@ public final class DishBake {
     }
 
     /**
+     * What time has done to a dish since it was baked, put back on its foods, so it can be baked again with one more or one fewer: the rot and
+     * the load it has gained are added to each food, the water it has lost is taken from each, and a pie half through the oven has half-baked
+     * foods. {@code now} is the dish's own settled state.
+     */
+    public static List<Fill> aged(GearBuild build, FoodState now, GearData data, Map<ResourceLocation, Material> materials) {
+        List<Fill> foods = foods(build);
+        Dish baked = of(build, data, materials).orElse(null);
+        if (baked == null || now == null)
+            return foods;
+        FoodState was = baked.state();
+        float dry = Math.min(1f, now.moisture() / Math.max(0.01f, was.moisture()));
+        List<Fill> out = new ArrayList<>();
+        for (Fill f : foods)
+            out.add(aged(f, was, now, dry, materials));
+        return out;
+    }
+
+    /** As {@link #aged(GearBuild, FoodState, GearData, Map)} for the dough a dish is laid in; a shaped container does not age. */
+    public static Fill agedContainer(GearBuild build, Fill container, FoodState now, GearData data, Map<ResourceLocation, Material> materials) {
+        Dish baked = of(build, data, materials).orElse(null);
+        return baked == null || now == null || shell(container, data) ? container
+                : aged(container, baked.state(), now, Math.min(1f, now.moisture() / Math.max(0.01f, baked.state().moisture())), materials);
+    }
+
+    private static Fill aged(Fill f, FoodState was, FoodState now, float dry, Map<ResourceLocation, Material> materials) {
+        Material m = materials.get(f.material());
+        if (m == null || pinch(m))
+            return f;
+        Map<String, Float> state = new HashMap<>(f.state());
+        float load = Math.max(0f, now.pathogen() - was.pathogen()), poison = Math.max(0f, now.toxin() - was.toxin());
+        if (m.traits().contains(Material.Trait.BROTH)) {
+            state.put(PATHOGEN, f.state(PATHOGEN, 0f) + load);
+            state.put(TOXIN, f.state(TOXIN, 0f) + poison);
+            state.put(ENV, now.tempTu());
+            return f.withState(state);
+        }
+        FoodState s = stateOf(f, m.get(MaterialFacets.FOOD).get());
+        state.putAll(stateOf(new FoodState(Math.min(1f, s.cook() + Math.max(0f, now.cook() - was.cook())), s.moisture() * dry,
+                Math.min(1f, s.pathogen() + load), Math.min(1f, s.toxin() + poison), Math.min(1f, s.charred() + Math.max(0f, now.charred() - was.charred())),
+                Math.min(1f, s.rot() + Math.max(0f, now.rot() - was.rot())), 0L, now.tempTu(), Math.max(0f, s.smoke() + now.smoke() - was.smoke()), s.salt())));
+        return f.withState(state);
+    }
+
+    /**
      * A dish was carried (picked up or dropped): if it is overfull it loses a share of the wettest part, until it is down to what
      * its container holds. Server side; the baked hunger and saturation fall, the toxin and pathogen load do not (the water went,
      * the load stayed). A covered container spills less, a sealed one not at all.
      */
-    public static void carry(net.minecraft.world.item.ItemStack stack) {
-        DishFigures f = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.DISH_FIGURES.get());
+    public static void carry(ItemStack stack) {
+        DishFigures f = stack.get(FDataComponents.DISH_FIGURES.get());
         if (f == null || !f.spilling())
             return;
         float lost = Math.min(f.room(), f.spilled() + ModularTuning.SPILL_SHARE * f.room() * DishFigures.sealScale(f.seal()));
         if (lost <= f.spilled())
             return;
-        stack.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.DISH_FIGURES.get(),
+        stack.set(FDataComponents.DISH_FIGURES.get(),
                 new DishFigures(f.hunger(), f.saturation(), f.eatSeconds(), f.moisture(), lost, f.overflow(), f.seal()));
         ModularStacks.rebake(stack);
     }
