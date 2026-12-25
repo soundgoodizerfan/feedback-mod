@@ -12,7 +12,7 @@ A 4/16 slab of a diamagnetic material that a powered [Electromagnet](Electromagn
 feedback:levitation_plate
 ```
 
-Both plates are one diamagnetic material, and the Levitation Plate takes it. See [Materials](Materials.md#diamagnetism) for the diamagnetic materials.
+Two plates of one diamagnetic material, side by side, make the Levitation Plate in that material. See [Materials](Materials.md#diamagnetism) for the diamagnetic materials.
 
 ### Using it
 
@@ -34,7 +34,7 @@ A sleeve of diamagnetic material that cuts the drag of a [Shaft](Shaft.md), [Fly
 feedback:levitation_sleeve
 ```
 
-The plate and rod are one diamagnetic material, and the Levitation Sleeve takes it. See [Materials](Materials.md#diamagnetism) for the diamagnetic materials.
+A plate and a rod of one diamagnetic material, side by side in either order, make the Levitation Sleeve in that material. See [Materials](Materials.md#diamagnetism) for the diamagnetic materials.
 
 ### Using it
 

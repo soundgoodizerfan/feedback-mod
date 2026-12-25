@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-24
 
+- The Hammer Cam, Levitation Plate, Levitation Sleeve, Coupling Sleeve and Pyroelectric Plate can be crafted (see Mechanical Hammer, Levitation, Coupling Sleeve, Pyroelectric Plate).
 - The Solar Mirror throws sunlight at a block, up to 32 blocks, and heats it; several mirrors aimed at one block add up (see Solar Mirror).
 - The Crucible Lid shuts air out of a crucible: crucible steel, Bone Char and Bone Oil from bone, and ore reduced with carbon that pays more metal run under it, and reactive metals stop scaling in the melt (see Crucible Lid).
 - A Damper set in a coke oven or smeltery wall lets heat out while open. Logs held hotter than charcoal's band in a coke oven become Hard Charcoal, a fuel between charcoal and coke (see Damper, Coke Oven).

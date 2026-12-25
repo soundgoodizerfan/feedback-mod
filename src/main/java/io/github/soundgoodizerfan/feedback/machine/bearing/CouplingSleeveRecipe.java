@@ -12,13 +12,13 @@ import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
 /**
- * One plate and one rod of the same metal, anywhere in the grid: one coupling sleeve in that metal. Any material with a
- * yield strength counts.
+ * A plate over a rod of the same metal (the plate is wrapped round the rod): one coupling sleeve in that metal. Any material
+ * with a yield strength counts.
  */
 public class CouplingSleeveRecipe extends PlateAndRodRecipe {
 
     public CouplingSleeveRecipe(CraftingBookCategory category) {
-        super(category);
+        super(category, Layout.PLATE_OVER_ROD);
     }
 
     @Override

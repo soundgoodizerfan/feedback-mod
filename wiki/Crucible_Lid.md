@@ -4,7 +4,7 @@ A plate lid that fits on a placed [Crucible](Crucible.md). Shut, it keeps air ou
 
 ## Crafting
 
-One plate and one rod of the same material, anywhere in the crafting grid, make one lid of that material. Any solid with a service temperature works.
+One rod above one plate of the same material in the crafting grid make one lid of that material. Any solid with a service temperature works.
 
 ## Using it
 

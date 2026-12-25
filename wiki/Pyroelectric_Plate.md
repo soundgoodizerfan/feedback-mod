@@ -8,7 +8,7 @@ A thin crystal plate instrument that responds to changes in temperature. Mounted
 feedback:pyro_plate
 ```
 
-The plate carries its crystal's name (a *Tourmaline Pyroelectric Plate*). [Tourmaline](Crystal_Materials.md#gems) is the pyroelectric crystal.
+One crystal plate of a pyroelectric material and any two metal wires, anywhere in the grid, make the plate. It carries its crystal's name (a *Tourmaline Pyroelectric Plate*). [Tourmaline](Crystal_Materials.md#gems) is the pyroelectric crystal.
 
 ## Using it
 

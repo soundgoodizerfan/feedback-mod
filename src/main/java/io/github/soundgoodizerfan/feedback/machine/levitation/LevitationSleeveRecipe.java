@@ -12,13 +12,13 @@ import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
 /**
- * One plate and one rod of the same diamagnetic material, anywhere in the grid: one levitation sleeve in that material.
+ * A plate beside a rod of the same diamagnetic material: one levitation sleeve in that material.
  * Any material whose {@code separation.diamagnetism} is above zero counts.
  */
 public class LevitationSleeveRecipe extends PlateAndRodRecipe {
 
     public LevitationSleeveRecipe(CraftingBookCategory category) {
-        super(category);
+        super(category, Layout.SIDE_BY_SIDE);
     }
 
     @Override

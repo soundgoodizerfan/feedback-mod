@@ -12,13 +12,13 @@ import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
 /**
- * One plate (the lid) and one rod (its handle) of the same material, anywhere in the grid: one crucible lid in it. Any solid
+ * A rod (the handle) over a plate (the lid) of the same material: one crucible lid in it. Any solid
  * with a service temperature counts: the lid's limit is the material's.
  */
 public class CrucibleLidRecipe extends PlateAndRodRecipe {
 
     public CrucibleLidRecipe(CraftingBookCategory category) {
-        super(category);
+        super(category, Layout.ROD_OVER_PLATE);
     }
 
     @Override

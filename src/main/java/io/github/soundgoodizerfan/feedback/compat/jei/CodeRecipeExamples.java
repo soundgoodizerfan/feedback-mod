@@ -267,9 +267,9 @@ final class CodeRecipeExamples {
             }
         });
         if (!couplingPlates.isEmpty())
-            out.add(holder("coupling_sleeve", List.of(couplingPlates, couplingRods), 2, 1, couplings));
+            out.add(holder("coupling_sleeve", List.of(couplingPlates, couplingRods), 1, 2, couplings));
 
-        // Crucible lid: a plate and a rod of one material with a service temperature.
+        // Crucible lid: a rod over a plate of one material with a service temperature.
         List<ItemStack> lidPlates = new ArrayList<>(), lidRods = new ArrayList<>(), lids = new ArrayList<>();
         materials.forEach((id, m) -> {
             if (m.thermal().serviceTemperature().isPresent() && m.stack(id, "plate").isPresent() && m.stack(id, "rod").isPresent()) {
@@ -279,7 +279,7 @@ final class CodeRecipeExamples {
             }
         });
         if (!lidPlates.isEmpty())
-            out.add(holder("crucible_lid", List.of(lidPlates, lidRods), 2, 1, lids));
+            out.add(holder("crucible_lid", List.of(lidRods, lidPlates), 1, 2, lids));
 
         // Pyroelectric plate: one crystal plate of a pyroelectric material and two wires.
         List<ItemStack> pyroCrystals = new ArrayList<>(), pyroPlates = new ArrayList<>();

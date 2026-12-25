@@ -8,7 +8,7 @@ A sleeve that gears the piece a [Rotary Bearing](Rotary_Bearing.md) holds to its
 feedback:coupling_sleeve
 ```
 
-The sleeve takes the metal of its parts. Any material with a yield strength works; see [Metals](Metals.md#every-metal).
+One plate above one rod of the same material make the sleeve, in that metal. Any material with a yield strength works; see [Metals](Metals.md#every-metal).
 
 ## Using it
 
