@@ -267,10 +267,12 @@ A combo tells six **kinds of hit** apart: cut, pierce, blunt, fist, kick and sho
 | Walking Fire | 50 | Kick | Flurry works with a gun or bow in hand: three quick shots, each at the next target in front. Rounds, arrows and barrel heat are spent as usual. |
 | Quick Switch | 50 | Long Breath | While a combo runs, swapping to a weapon that strikes another way readies its swing at once; that rearms on a timer. Throw your weapon and the next weapon on the hotbar is in your hand, ready to swing. Hit the body the thrown weapon struck and it flies back. |
 | Chase | 60 | Second Nature | Cast: dash straight to the last body you hit, up to fourteen blocks away and in the air too, within five seconds of the hit. The combo holds on the way. Rearms on a landed blow. Costs 15 stamina. |
+| Dead to Rights | 60 | Mark and Fire | While [Mark and Fire](#mark-and-fire) is held, the use button queues a sure shot for one combo step. |
 | Passing Cut | 70 | Chase | Cast, with a melee weapon: run through the line ahead and strike two bodies you pass, once each. Each step of your combo is one more body, and only the steps you use are spent. The weapon takes two points of wear. Costs 25 stamina. |
 | Medley | 80 | Quick Switch | Cast: play back the last four different kinds of hit in your combo, once each, half a full blow apiece. A cut sweeps, a pierce reaches further, a blunt blow staggers, a fist lands twice, a kick shoves and a shot hits from range. The last strike staggers with the force of a full blow, and three kinds or more launch the body. It needs two kinds, forgets them, and keeps the count. Leaves staggered. Rearms on a timer. Costs 30 stamina. |
 | Frenzy | 80 | Passing Cut | Cast: spend the whole combo to swing eighty percent faster, one second for each step. With no combo it does nothing. Costs 30 stamina. |
 | No Breathing Room | 90 | Medley | At a combo of six or more your hits interrupt: a creature flinches out of its attack, a player loses their swing or charging cast. Once every four seconds on the same target. |
+| Mark and Fire | 90 | Walking Fire | Held cast, with a loaded gun: queue up to six shots at chosen body parts, then fire them all. Costs 10 stamina and more while held. See [Mark and Fire](#mark-and-fire). |
 
 | Attribute node | Needs | What it does |
 | --- | --- | --- |
@@ -282,6 +284,30 @@ A combo tells six **kinds of hit** apart: cut, pierce, blunt, fist, kick and sho
 | --- | --- | --- | --- |
 | Neighbors | Form | Chase | A cast readies the next cast along the wheel at once, so the order of your slots is your combo; the last slot readies none. Casts on a timer take half again as long to rearm. |
 | Drifter | Footing | Quick Switch | Your blows and shots land up to 25% harder at a full run, and 25% weaker standing still. |
+
+### Mark and Fire
+
+Hold the cast key with a loaded gun in your main hand. The sights snap to the creature nearest your crosshair, within 40 blocks and in sight. You walk at half speed while you hold it.
+
+| Control | What it does |
+| --- | --- |
+| Left and right arrows, or the mouse wheel | Move the sights to another creature |
+| Up and down arrows | Pick the head, chest, legs or feet |
+| Attack | Queue a shot at the picked part |
+| Use | Queue a sure shot (needs Dead to Rights) |
+
+The screen shows the chance of hitting each part. It is lower for a smaller part and a farther creature. One creature can take several shots. You can queue up to six, and no more than the rounds loaded. A combo holds while the cast is held.
+
+The shots fire when you let go of the key, fill the queue, run out of stamina or reach **6 seconds**. Your view turns to each mark in order, and the shots follow each other faster than the gun's own rate of fire. Each uses a round. A shot that misses goes wide of the body.
+
+| Part hit | Damage | Effect |
+| --- | --- | --- |
+| Head | 1.5 times | Blinds for 3 seconds |
+| Chest | Normal | None |
+| Legs | 0.75 times | Slows for 3 seconds |
+| Feet | 0.6 times | Staggers for 1.5 seconds |
+
+The cast costs 10 stamina to start and about 4 a second while held. A sure shot costs one combo step, cannot miss its part and does 1.5 times the damage on top of the part's own.
 
 ### Finisher
 

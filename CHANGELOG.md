@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-24
 
+- Mark and Fire, a Pressure skill, queues up to six gun shots at chosen body parts and fires them together; Dead to Rights adds sure shots (see Skills).
 - The Hammer Cam, Levitation Plate, Levitation Sleeve, Coupling Sleeve and Pyroelectric Plate can be crafted (see Mechanical Hammer, Levitation, Coupling Sleeve, Pyroelectric Plate).
 - The Solar Mirror throws sunlight at a block, up to 32 blocks, and heats it; several mirrors aimed at one block add up (see Solar Mirror).
 - The Crucible Lid shuts air out of a crucible: crucible steel, Bone Char and Bone Oil from bone, and ore reduced with carbon that pays more metal run under it, and reactive metals stop scaling in the melt (see Crucible Lid).
