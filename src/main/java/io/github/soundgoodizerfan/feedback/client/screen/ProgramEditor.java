@@ -44,7 +44,7 @@ public final class ProgramEditor {
     private final GuiSkin skin;
     private final Ui ui = new Ui(Minecraft.getInstance().font);
     private final ProgramTextPane pane = new ProgramTextPane(BAR + 4);
-    /** The block view of the same text (read only; todo id:block-view-editable): the text pane stays the source. */
+    /** The block view of the same text: an edit there prints back into the text pane, which stays the source. */
     private final BlockPane blocks;
     private boolean blockView;
     private int x, y, w, h;

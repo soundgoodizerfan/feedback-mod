@@ -12,9 +12,8 @@ import net.minecraft.network.codec.StreamCodec;
 /**
  * The one operation a recipe data stick holds: what was made and out of what class of stock.
  *
- * <p>{@code station} is the {@code modular/Station} id of the hand bench it was recorded at. Only the stonecutter records today; the
- * woodworking and smithing tables record the same way later, with their own station string and the same fields, so the format
- * is general and needs no change then. {@code result} is the item id the cut made and {@code resultForm} its form name when it has one
+ * <p>{@code station} is the {@code modular/Station} id of the hand bench it was recorded at: every bench with a cut
+ * list records (stone cuts and wood cuts), because those are what the Power Cutter can play. {@code result} is the item id the cut made and {@code resultForm} its form name when it has one
  * ({@code slab}), so a stick recorded on one stone's slab also cuts another stone's slab. {@code kind} and {@code form} are the input's
  * stock class: a stick only applies to stock of the class it was recorded on.
  */
