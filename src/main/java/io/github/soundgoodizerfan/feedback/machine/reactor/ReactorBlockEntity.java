@@ -470,12 +470,20 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
                 if (fluid.has(FDataComponents.CRUDE_GRADE.get()))
                     sulfur[0] += CrudeGrade.of(fluid).sulfur() * taking;
             });
+        ItemStack coated = ItemStack.EMPTY;
         if (!row.inputs().isEmpty()) {
             int[] used = ThermalProcessTable.match(row.inputs(), hopper);
-            if (used != null)
+            if (used != null) {
+                // A row that grows a coat hands the first input back wearing it (a head in the deposition gas).
+                if (row.fire().isPresent() && used.length > 0)
+                    coated = hopper.get(used[0]).copyWithCount(1);
                 for (int slot : used)
                     hopper.get(slot).shrink(1);
+            }
         }
+        if (!coated.isEmpty())
+            net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(),
+                    over ? coated : io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.fired(coated, row.fire().get()));
         if (!over && !row.result().isEmpty())
             net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(), row.result().copy());
         if (over && !row.spoiled().isEmpty())

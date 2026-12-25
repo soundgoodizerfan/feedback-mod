@@ -61,5 +61,6 @@
   "toxicity": 0.2,
   "attuning_elements": {
     "zephyr": -50
-  }
+  },
+  "carbon_solubility": 0.5
 }

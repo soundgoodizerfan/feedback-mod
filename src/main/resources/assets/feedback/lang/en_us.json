@@ -2952,6 +2952,7 @@
   "feedback.jei.dip.coat": "Hot-dip coat, %s Qu per dip",
   "feedback.jei.fire.title": "Fired %s coat",
   "feedback.jei.fire.output": "The part, coated %s Qu; a chipped coat is made whole",
+  "feedback.jei.fire.output.carbon": "The part, coated %s Qu of carbon; on iron, steel, cobalt or nickel, which take carbon into solution, a thinner coat grows. The coat burns off in hot air",
   "feedback.jei.dip.any": "any heat",
   "feedback.jei.dip.overrun": "Past %s Qu in all the part takes flaws, then dissolves",
   "feedback.jei.dip.imbue": "Imbuing",

@@ -62,11 +62,16 @@ public record Dip(SizedFluidIngredient fluid, Ingredient input, Tu minTemperatur
                    ItemStack result, FluidStack resultFluid, java.util.Optional<Imbue> imbue,
                    java.util.Optional<Coat> coat) {
 
-    /** @param metal the bath's metal; @param thickness Qu each dip lays on (a hot-dip coat grows per dip, {@link Plating}). */
-    public record Coat(net.minecraft.resources.ResourceLocation metal, float thickness) {
+    /** @param metal the bath's metal; @param thickness Qu each dip lays on (a hot-dip coat grows per dip, {@link Plating}); @param carbon the coat is carbon, which dissolves into a body that takes carbon ({@link MaterialFacets#CARBON_SOLUBILITY}). */
+    public record Coat(net.minecraft.resources.ResourceLocation metal, float thickness, boolean carbon) {
+        public Coat(net.minecraft.resources.ResourceLocation metal, float thickness) {
+            this(metal, thickness, false);
+        }
+
         public static final Codec<Coat> CODEC = RecordCodecBuilder.create(i -> i.group(
                 net.minecraft.resources.ResourceLocation.CODEC.fieldOf("metal").forGetter(Coat::metal),
-                Codec.floatRange(0.01f, 10f).fieldOf("thickness").forGetter(Coat::thickness)).apply(i, Coat::new));
+                Codec.floatRange(0.01f, 10f).fieldOf("thickness").forGetter(Coat::thickness),
+                Codec.BOOL.optionalFieldOf("carbon", false).forGetter(Coat::carbon)).apply(i, Coat::new));
     }
 
     /** @param hits blows the rider lasts, spent on use and never by waiting. */

@@ -34,5 +34,6 @@
     "block"
   ],
   "min_temperature": null,
-  "max_temperature": null
+  "max_temperature": null,
+  "carbon_solubility": 1
 }

@@ -98,5 +98,6 @@
     "boots": [
       "botania:manasteel_boots"
     ]
-  }
+  },
+  "carbon_solubility": 1
 }

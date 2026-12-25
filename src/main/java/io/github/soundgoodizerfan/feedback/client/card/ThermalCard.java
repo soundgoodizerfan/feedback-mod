@@ -299,7 +299,7 @@ public final class ThermalCard {
         flow.flow.moveTo(y);
         if (p.fire().isPresent())
             flow.add(CardChip.Glyph.DROP, Readout.number(p.fire().get().thickness()), "Qu",
-                    Component.translatable("feedback.jei.fire.output", Readout.number(p.fire().get().thickness())), "feedback.jei.unit.qu");
+                    Component.translatable(p.fire().get().carbon() ? "feedback.jei.fire.output.carbon" : "feedback.jei.fire.output", Readout.number(p.fire().get().thickness())), "feedback.jei.unit.qu");
         if (windowed && p.dip().isEmpty()) {
             if (p.hasHold()) {
                 int ticks = Math.round(shown == null ? p.requiredTpu() : p.requiredAt(shown.grain()));

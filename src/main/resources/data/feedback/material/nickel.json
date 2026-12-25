@@ -56,5 +56,6 @@
     "regeneration_temperature": 600,
     "sinter_temperature": 1500
   },
-  "toxicity": 0.55
+  "toxicity": 0.55,
+  "carbon_solubility": 0.5
 }

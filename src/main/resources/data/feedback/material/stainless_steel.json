@@ -44,5 +44,6 @@
   },
   "ampacity": 0.18,
   "corrosion_resistance": 1.0,
-  "toxicity": 0.05
+  "toxicity": 0.05,
+  "carbon_solubility": 1
 }

@@ -96,6 +96,14 @@ public final class ItemHeat {
         // What it cooked on its old stamp is counted before the stamp is overwritten.
         LooseCooking.bank(stack, level);
         stamp(stack, tu, level);
+        if (!level.isClientSide)
+            io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.coatBurn(stack, tu.value());
+    }
+
+    /** As {@link #set}, for a stack a vessel holds: it is still inside, so no air reaches its coat (the vessel's own tick answers an open one). */
+    public static void setHeld(ItemStack stack, Tu tu, Level level) {
+        LooseCooking.bank(stack, level);
+        stamp(stack, tu, level);
     }
 
     /** As {@link #set}, for a machine that runs the cooking itself while it holds the stack: nothing is counted loose over the same ticks. */

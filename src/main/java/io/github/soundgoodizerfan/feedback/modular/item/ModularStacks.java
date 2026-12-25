@@ -163,8 +163,14 @@ public final class ModularStacks {
         if (type == null)
             return false;
         int step = stepOf(stack);
-        // shortcut: the plating coat is not read by the new bake yet (GearBehaviours.base); add with its port.
-        Map<String, Float> stats = GearBehaviours.bake(build, data, materials, step, build.edge(), false);
+        // The coat is stack state: the bake reads it from this thread, for a cutting head's edge (GearBehaviours.base).
+        ModularBake.coat(stack.get(FDataComponents.PLATING.get()));
+        Map<String, Float> stats;
+        try {
+            stats = GearBehaviours.bake(build, data, materials, step, build.edge(), false);
+        } finally {
+            ModularBake.coat(null);
+        }
         if (stats.isEmpty())
             return false;
         // A swapped plug is a new one; the plug's wear stays while any other part is reworked.
@@ -636,7 +642,13 @@ public final class ModularStacks {
         if (!platable(part))
             return part;
         ItemStack out = part.copy();
-        out.set(FDataComponents.PLATING.get(), new Plating(coat.metal(), coat.thickness(), Plating.Quality.SOUND));
+        float thickness = coat.thickness();
+        // A carbon coat on a body that takes carbon into solution grows thin: what dissolves into the metal is not on its face.
+        Material body = coat.carbon() ? wearMaterial(part) : null;
+        if (body != null)
+            thickness *= 1f - ModularTuning.CVD_DISSOLVED_SHARE * ModularBake.carbonSolubility(body, MaterialTable.get().materials());
+        out.set(FDataComponents.PLATING.get(), new Plating(coat.metal(), thickness,
+                thickness < FTuning.PLATING_POROUS_BELOW_QU ? Plating.Quality.POROUS : Plating.Quality.SOUND));
         rebake(out);
         return out;
     }
@@ -654,6 +666,20 @@ public final class ModularStacks {
         if (strain <= limit)
             return;
         stack.set(FDataComponents.PLATING.get(), coat.withIntact(coat.intact() - ModularTuning.COAT_CHIP_SHARE * strain / limit));
+        rebake(stack);
+    }
+
+    /**
+     * A coat of a material that is not a metal (diamond, enamel) burns off a piece taken hot into the air: past its own oxidation temperature
+     * the coat is gone. A metal coat grows a protective oxide instead and stays; nothing happens in a sealed vessel (the callers say so).
+     */
+    public static void coatBurn(ItemStack stack, float tu) {
+        Plating coat = stack.get(FDataComponents.PLATING.get());
+        Material m = coat == null ? null : MaterialTable.get().materials().get(coat.metal());
+        if (m == null || m.kind().filter(k -> k == Material.Kind.METAL).isPresent()
+                || m.thermal().oxidationTemperature().filter(t -> tu >= t.value()).isEmpty())
+            return;
+        stack.remove(FDataComponents.PLATING.get());
         rebake(stack);
     }
 

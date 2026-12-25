@@ -594,6 +594,9 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             sync();
             return;
         }
+        // A coat that is not a metal burns off a piece in an open vessel past its oxidation temperature.
+        if (!airlessRun())
+            io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.coatBurn(input, temperature);
         // Grit stirred into a melt: stock of a material some melt row names as dispersed joins the ledger as a suspended solid, a piece at a time.
         if (alloy.amount() > 0 && level.getGameTime() % 10 == 0 && takesMelt()
                 && !io.github.soundgoodizerfan.feedback.process.MixtureTable.get().dispersed().isEmpty()) {
@@ -874,7 +877,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         if (stack.isEmpty())
             return;
         if (level != null)
-            ItemHeat.set(stack, new Tu(temperature), level);
+            ItemHeat.setHeld(stack, new Tu(temperature), level);
         place(stack);
     }
 

@@ -415,6 +415,8 @@ public final class ModularTuning {
     public static final int CONVERT_STUDS = 4;
     /** Share of its hardness (and wear) a plated armour plate takes from a sound coat: a skin, not a stud. */
     public static final float COAT_SURFACE_SHARE = 0.1f;
+    /** Placeholder. Share of a carbon coat (diamond by CVD) a body that takes carbon fully into solution (iron) swallows; scaled by its `carbon_solubility`. */
+    public static final float CVD_DISSOLVED_SHARE = 0.5f;
     /** What a coat grown burnt or mixed still does of what a sound one does. */
     public static final float COAT_FAULTY_HOLD = 0.5f;
     /** Share of a brittle coat one hit chips off per multiple of the strain its material takes; the strain of a blow is its damage. */

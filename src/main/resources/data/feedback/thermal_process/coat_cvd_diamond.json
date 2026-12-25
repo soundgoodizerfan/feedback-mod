@@ -1,0 +1,24 @@
+{
+  "exception": "a film grown on a cutting head in the deposition gas, not a reaction between groups: the head goes in, the same head comes out wearing a diamond coat",
+  "inputs": [
+    { "tag": "feedback:platable_parts" }
+  ],
+  "min_temperature": 780,
+  "optimal_temperature": 880,
+  "max_temperature": 950,
+  "required_tpu": 3000,
+  "fire": {
+    "metal": "feedback:diamond",
+    "thickness": 0.5,
+    "carbon": true
+  },
+  "reaction": {
+    "fluid_inputs": [
+      { "fluid": "feedback:methane", "mb": 8 },
+      { "fluid": "feedback:hydrogen", "mb": 72 }
+    ],
+    "fluid_outputs": [ { "fluid": "feedback:hydrogen", "mb": 64 } ],
+    "min_pu": 1.5,
+    "optimal_pu": 2
+  }
+}

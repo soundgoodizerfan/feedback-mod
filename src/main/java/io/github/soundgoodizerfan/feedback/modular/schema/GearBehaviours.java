@@ -104,10 +104,11 @@ public final class GearBehaviours {
             return null;
         Material body = front.body(table);
         Placed set = placed.stream().filter(p -> p.carry().has("set")).findFirst().orElse(null);
-        // shortcut: attunement flaw shift, file marks and a plated coat are stack state a GearBuild does not carry yet; add with the stack data.
+        // shortcut: attunement flaw shift and file marks are stack state a GearBuild does not carry yet; add with the stack data.
         ModularBake.Zone zone = ModularBake.section(ModularBake.mix(front.view().edgeZone(table), body, set == null ? null : set.body(table),
                         1f, ModularTuning.TIP_SHARE), front.view().section() * (set == null ? 1f : set.view().section()),
                 Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, front.view().fill().flaw())));
+        zone = ModularBake.coated(zone, body, ModularBake.coat(), table);
         f.put("corrosion", body.corrosionResistance().orElse(0f));
         f.put("durability", (float) Math.max(1, Math.round(ModularTuning.DURABILITY_K * zone.wear() * wearLitres(type))));
         f.put("hardness", zone.hardness());

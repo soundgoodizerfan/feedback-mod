@@ -100,6 +100,8 @@ public final class MaterialFacets {
             Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).optionalFieldOf("bears", Map.of()), Map.of());
     /** The ion-grid anion this mineral is the salt of with its {@code bears} metal (a sulfide ore: {@code feedback:sulfide}); {@link ChemistryRules#oreRoasting} reads it. */
     public static final MaterialFacet<Optional<ResourceLocation>> ANION = some("anion", ResourceLocation.CODEC);
+    /** How much carbon an iron-like metal takes into solution, 0 to 1: a carbon coat grown on it (diamond by CVD) dissolves into it ({@link io.github.soundgoodizerfan.feedback.modular.item.ModularStacks#fired}). An alloy states none and reads its composition's share. */
+    public static final MaterialFacet<Optional<Float>> CARBON_SOLUBILITY = floating("carbon_solubility", 0f, 1f);
     /** An alloy's constituent materials and their shares. */
     public static final MaterialFacet<Map<ResourceLocation, Float>> COMPOSITION = MaterialFacet.register("composition",
             Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).optionalFieldOf("composition", Map.of()), Map.of());

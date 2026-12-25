@@ -66,5 +66,6 @@
     "loop_width": 0.2,
     "lag": 10
   },
-  "toxicity": 0
+  "toxicity": 0,
+  "carbon_solubility": 1
 }

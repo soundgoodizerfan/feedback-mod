@@ -93,5 +93,6 @@
     "drop": 1.67,
     "electrode_potential": -0.44
   },
-  "ampacity": 0.204
+  "ampacity": 0.204,
+  "carbon_solubility": 1
 }

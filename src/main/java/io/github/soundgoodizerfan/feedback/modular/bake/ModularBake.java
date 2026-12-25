@@ -220,6 +220,47 @@ public final class ModularBake {
 
     private static final ThreadLocal<Boolean> DRAWING = ThreadLocal.withInitial(() -> false);
 
+    private static final ThreadLocal<Plating> COAT = new ThreadLocal<>();
+
+    /** The coat of the stack this thread is baking, or null: a plated cutting head's edge is the coat's skin over its body ({@link GearBehaviours#base}). */
+    public static Plating coat() {
+        return COAT.get();
+    }
+
+    /** Sets the coat of the stack this thread is baking; null for none. */
+    public static void coat(Plating coat) {
+        if (coat == null)
+            COAT.remove();
+        else
+            COAT.set(coat);
+    }
+
+    /**
+     * The zone with a plated coat's skin worked in: a coat harder than the zone lends {@link ModularTuning#COAT_SURFACE_SHARE} of its hardness and wear,
+     * by how well the coat holds ({@link #coatHold}). A coat of its own softer material changes nothing.
+     */
+    public static Zone coated(Zone zone, Material body, Plating coat, Map<ResourceLocation, Material> table) {
+        Material skin = coat == null ? null : table.get(coat.metal());
+        if (skin == null)
+            return zone;
+        float share = ModularTuning.COAT_SURFACE_SHARE * coatHold(coat);
+        return mix(zone, body, skin, share, share);
+    }
+
+    /** How much carbon the material takes into solution: its own figure, else its composition's share-weighted. */
+    public static float carbonSolubility(Material m, Map<ResourceLocation, Material> table) {
+        var own = m.get(MaterialFacets.CARBON_SOLUBILITY);
+        if (own.isPresent())
+            return own.get();
+        float sum = 0f;
+        for (var e : m.get(MaterialFacets.COMPOSITION).entrySet()) {
+            Material part = table.get(e.getKey());
+            if (part != null)
+                sum += e.getValue() * part.get(MaterialFacets.CARBON_SOLUBILITY).orElse(0f);
+        }
+        return sum;
+    }
+
     /** Whether this thread is baking a drawing, which holds no components, no kneaded dough and no ladled serving: the bake reads a reference for each. */
     public static boolean drawing() {
         return DRAWING.get();

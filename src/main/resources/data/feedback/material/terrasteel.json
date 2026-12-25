@@ -82,5 +82,6 @@
     "boots": [
       "botania:terrasteel_boots"
     ]
-  }
+  },
+  "carbon_solubility": 1
 }
