@@ -34,6 +34,7 @@ import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.process.Mixture;
 import io.github.soundgoodizerfan.feedback.process.ThermalProcessTable;
+import io.github.soundgoodizerfan.feedback.process.VillagerLoad;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -87,6 +88,8 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
      * shortcut: not saved, a reload forgets what was owed; save it if a melt's cooling ever has to survive an unload.
      */
     private float meltDebt;
+    /** Whether the run finishing now was a villager's load ({@link VillagerLoad}): set just before its product is placed. */
+    private boolean villagers;
     private float temperatureLastTick = Float.NaN;
     protected float currentTpu;
     /** Progress of each held stack's own one-input row (cooking, a single melt), alongside the whole contents' {@link #currentTpu}. */
@@ -768,6 +771,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             batch -= batch % takes;
         }
         int units = batch / takes;
+        villagers = fromVillager(slot, assignment);
         for (int held : assignment)
             contents.get(held).shrink(batch);
         cleanEmpties(contents);
@@ -837,6 +841,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             return;
         ItemStack first = assignment.length > 0 ? contents.get(assignment[0]).copy() : ItemStack.EMPTY;
         int batch = slot >= 0 && assignment.length == 1 ? Math.max(1, Math.min(first.getCount(), batchSize(process, first))) : 1;
+        villagers = fromVillager(slot, assignment);
         for (int held : assignment)
             contents.get(held).shrink(batch);
         cleanEmpties(contents);
@@ -844,6 +849,16 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         setTpu(slot, 0f);
         sync();
         io.github.soundgoodizerfan.feedback.core.Awards.near(level, worldPosition, "progress/joke/overdone");
+    }
+
+    /** Whether everything a run takes was loaded by a villager, so what it makes is theirs too, whichever slot it lands in. */
+    private boolean fromVillager(int slot, int[] assignment) {
+        if (slot >= 0)
+            return VillagerLoad.is(this, slot);
+        for (int held : assignment)
+            if (!VillagerLoad.is(this, held))
+                return false;
+        return assignment.length > 0;
     }
 
     /** {@code one} made {@code times} over, as many stacks' worth as the result's own stack size allows (the rest is lost, as a full vessel loses a melt). */
@@ -877,11 +892,17 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
                 // Held products read the vessel's heat and are stamped as they leave (see removeItem), so the stamp placeHot just put on is dropped here.
                 soakStart(slot, stack);
                 contents.set(slot, stack);
+                if (villagers)
+                    VillagerLoad.mark(this, slot);
+                else
+                    VillagerLoad.clear(this, slot);
                 return;
             }
             if (sameApartFromHeat(existing, stack)
                     && existing.getCount() + stack.getCount() <= existing.getMaxStackSize()) {
                 existing.grow(stack.getCount());
+                if (!villagers)
+                    VillagerLoad.clear(this, slot);
                 return;
             }
         }
