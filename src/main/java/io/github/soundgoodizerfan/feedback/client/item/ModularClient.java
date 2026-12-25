@@ -302,10 +302,13 @@ public final class ModularClient {
         if (type == null || layer >= order(type).size())
             return 0;
         GearBuild.Fill part = design.fill(order(type).get(layer));
-        if (part == null || part.variant().isEmpty())
+        if (part == null)
             return 0;
         GearPart shape = GearData.known().parts().get(part.part());
         List<GearPart.Variant> variants = shape == null ? List.of() : shape.variants();
+        // A dish's container that names no shape (a wooden bowl) is its part's first one: a bowl, not the plate the model falls back to.
+        if (part.variant().isEmpty())
+            return stack.getItem() instanceof DishItem && !variants.isEmpty() ? 1 : 0;
         for (int i = 0; i < variants.size(); i++)
             if (variants.get(i).name().equals(part.variant()))
                 return i + 1;

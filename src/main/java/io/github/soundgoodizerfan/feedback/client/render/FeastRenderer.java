@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import io.github.soundgoodizerfan.feedback.machine.feast.FeastBlock;
 import io.github.soundgoodizerfan.feedback.machine.feast.FeastBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -24,6 +25,8 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
         float size = 0.6f * feast.share() + 0.4f;
         pose.pushPose();
         pose.translate(0.5, 0.05, 0.5);
+        // The top of the picture points away from the front, so whoever set it down sees it upright.
+        pose.mulPose(com.mojang.math.Axis.YN.rotationDegrees(feast.getBlockState().getValue(FeastBlock.FACING).getOpposite().toYRot()));
         pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
         pose.scale(size, size, size);
         Minecraft.getInstance().getItemRenderer().renderStatic(feast.dish(), ItemDisplayContext.FIXED, light, overlay, pose, buffer,

@@ -236,16 +236,21 @@ public final class Cooking {
         return cut != null && cut.ragged();
     }
 
-    /** How much faster than whole this stack cooks and dries; a covered dish dries slower, a sealed one not at all. */
+    /** How much faster than whole this stack cooks. */
     public static float cutHeat(ItemStack stack, Entry entry) {
         return cutHeat(stack) / entry.food().mass();
     }
 
     /** As {@link #cutHeat(ItemStack, Entry)} without the food's own mass. */
     public static float cutHeat(ItemStack stack) {
-        DishFigures dish = stack.get(FDataComponents.DISH_FIGURES.get());
         // A slice has its share of the whole's mass to heat through; mincing opens the surface further.
-        return (FoodCut.levelOf(stack) == FoodCut.MINCED ? 1f + ProcessTuning.CUT_HEAT_MINCED : 1f) / FoodCut.share(stack) * (dish == null ? 1f : DishFigures.sealScale(dish.seal()));
+        return (FoodCut.levelOf(stack) == FoodCut.MINCED ? 1f + ProcessTuning.CUT_HEAT_MINCED : 1f) / FoodCut.share(stack);
+    }
+
+    /** How much faster than whole this stack dries: as it cooks, but a covered dish slower and a sealed one not at all. A lid holds water in, never heat out. */
+    public static float cutDry(ItemStack stack, Entry entry) {
+        DishFigures dish = stack.get(FDataComponents.DISH_FIGURES.get());
+        return cutHeat(stack, entry) * (dish == null ? 1f : DishFigures.sealScale(dish.seal()));
     }
 
     /** A fresh state of this food, stamped now (quantised so stacks stamped within a minute still merge). */
@@ -370,7 +375,7 @@ public final class Cooking {
         }
         float moisture = before.moisture();
         if (t > ProcessTuning.FOOD_EVAPORATION_TU.value())
-            moisture = Math.max(0f, moisture - (t - ProcessTuning.FOOD_EVAPORATION_TU.value()) * ProcessTuning.FOOD_DRYING_PER_TU_TICK * cutHeat);
+            moisture = Math.max(0f, moisture - (t - ProcessTuning.FOOD_EVAPORATION_TU.value()) * ProcessTuning.FOOD_DRYING_PER_TU_TICK * cutDry(stack, entry));
         float charred = before.charred();
         if (t > entry.charTemperature().value())
             charred = Math.min(1f, charred + (t - entry.charTemperature().value()) * FTuning.FOOD_CHAR_PER_TU_TICK);
@@ -422,7 +427,7 @@ public final class Cooking {
         }
         float moisture = before.moisture();
         if (t > ProcessTuning.FOOD_EVAPORATION_TU.value())
-            moisture = Math.max(0f, moisture - (t - ProcessTuning.FOOD_EVAPORATION_TU.value()) * ProcessTuning.FOOD_DRYING_PER_TU_TICK * cutHeat * ticks);
+            moisture = Math.max(0f, moisture - (t - ProcessTuning.FOOD_EVAPORATION_TU.value()) * ProcessTuning.FOOD_DRYING_PER_TU_TICK * cutDry(stack, entry) * ticks);
         float charred = before.charred();
         if (t > entry.charTemperature().value())
             charred = Math.min(1f, charred + (t - entry.charTemperature().value()) * FTuning.FOOD_CHAR_PER_TU_TICK * ticks);

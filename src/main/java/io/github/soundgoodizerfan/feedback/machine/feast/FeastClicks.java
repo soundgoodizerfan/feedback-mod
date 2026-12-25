@@ -4,7 +4,6 @@ package io.github.soundgoodizerfan.feedback.machine.feast;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
-import io.github.soundgoodizerfan.feedback.registry.FBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -52,7 +51,7 @@ public final class FeastClicks {
     }
 
     private static boolean place(Level level, BlockPos at, Player player, PlayerInteractEvent.RightClickBlock event, ItemStack held) {
-        BlockState feast = FBlocks.FEAST.get().defaultBlockState();
+        BlockState feast = FeastBlock.facing(player);
         if (!level.getBlockState(at).canBeReplaced() || !level.getFluidState(at).isEmpty() || !feast.canSurvive(level, at) || !level.mayInteract(player, at)
                 || !player.mayUseItemAt(at, event.getFace(), held))
             return false;

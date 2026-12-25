@@ -68,6 +68,16 @@ public class FeastBlockEntity extends BlockEntity {
         return left < of;
     }
 
+    /** Helpings left. */
+    public int left() {
+        return left;
+    }
+
+    /** Helpings the whole dish had. */
+    public int helpings() {
+        return of;
+    }
+
     /** How much of the dish is left, 1 for one nobody has eaten from. */
     public float share() {
         return of == 0 ? 1f : left / (float) of;
@@ -178,7 +188,6 @@ public class FeastBlockEntity extends BlockEntity {
         }
         sound(SoundEvents.WOOL_PLACE);
         set(rolled);
-        say(player, rolled.getHoverName());
     }
 
     /** The dish lifted into the empty main hand; an overfull one spills as any carried dish does. */

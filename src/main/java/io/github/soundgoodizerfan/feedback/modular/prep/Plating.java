@@ -195,7 +195,7 @@ public final class Plating {
         if (!pinch)
             warm(out, base, pieces(open), food, level);
         laced(out, food);
-        return new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull", out.getHoverName()) : out.getHoverName());
+        return new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull") : null);
     }
 
     /** A potion laced into {@code from} goes with it into {@code to}; the first one in stays, as when pouring a bottle. */

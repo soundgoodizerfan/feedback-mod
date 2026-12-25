@@ -116,5 +116,6 @@ public class FeedbackJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(DockComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(DataNodeComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(FineComponent.INSTANCE, Block.class);
+        registration.registerBlockComponent(FeastComponent.INSTANCE, io.github.soundgoodizerfan.feedback.machine.feast.FeastBlock.class);
     }
 }

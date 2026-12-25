@@ -38,7 +38,6 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -270,8 +269,8 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         return true;
     }
 
-    /** Ladle one serving into a meal, or empty if the pot is. */
-    public ItemStack ladle() {
+    /** Ladle one serving into {@code bowl} (left as it is; the caller spends it), or empty if the pot is. The bowl comes back once the meal is eaten. */
+    public ItemStack ladle(ItemStack bowl) {
         int n = servings();
         if (n == 0)
             return ItemStack.EMPTY;
@@ -304,7 +303,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
                 lacing = null;
         }
         meal.set(DataComponents.FOOD, new FoodProperties(Math.max(1, Math.round(nutrition)), saturation, false, 1.6f,
-                Optional.of(new ItemStack(Items.BOWL)), Cooking.hazards(pathogen, toxin, charred)));
+                Optional.of(io.github.soundgoodizerfan.feedback.modular.item.ModularConvert.convert(bowl.copyWithCount(1))), Cooking.hazards(pathogen, toxin, charred)));
         float keep = (n - 1f) / n;
         water *= keep;
         solid *= keep;

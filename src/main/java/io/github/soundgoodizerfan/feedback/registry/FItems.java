@@ -217,10 +217,10 @@ public class FItems {
             () -> new io.github.soundgoodizerfan.feedback.potion.PotionSaltItem(new net.minecraft.world.item.Item.Properties()));
     public static final DeferredItem<BlockItem> VACUUM_DRYER = ITEMS.registerSimpleBlockItem(FBlocks.VACUUM_DRYER);
     public static final DeferredItem<BlockItem> THRESHER = ITEMS.registerSimpleBlockItem(FBlocks.THRESHER);
-    /** A ladled serving; its figures and name are baked on the stack (food spec 5). */
+    /** A ladled serving; its figures, its name and the bowl it came in are baked on the stack (food spec 5). */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.MealItem> MEAL = ITEMS.register("meal",
             () -> new io.github.soundgoodizerfan.feedback.item.MealItem(new net.minecraft.world.item.Item.Properties().stacksTo(1)
-                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).usingConvertsTo(net.minecraft.world.item.Items.BOWL).build())));
+                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).build())));
     /** Left in a stockpot boiled dry by the sea; salts food (food spec 8). */
     /** One bucket for any fluid: copper, 1000 mB, contents in a component. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.CopperBucketItem> COPPER_BUCKET = ITEMS.register("copper_bucket",
