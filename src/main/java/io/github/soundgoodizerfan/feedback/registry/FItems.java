@@ -595,6 +595,10 @@ public class FItems {
     public static final DeferredItem<Item> THERMOMETER =
             ITEMS.registerItem("thermometer", ThermometerItem::new, new Item.Properties().stacksTo(1));
 
+    /** A thermometer whose column is a chosen liquid in a chosen glass; see {@code LiquidThermometerItem}. */
+    public static final DeferredItem<Item> LIQUID_THERMOMETER =
+            ITEMS.registerItem("liquid_thermometer", io.github.soundgoodizerfan.feedback.item.LiquidThermometerItem::new, new Item.Properties().stacksTo(1));
+
     /** A thermometer that reads at a distance through a lens; see {@code PyrometerItem}. */
     public static final DeferredItem<Item> PYROMETER =
             ITEMS.registerItem("pyrometer", io.github.soundgoodizerfan.feedback.item.PyrometerItem::new,

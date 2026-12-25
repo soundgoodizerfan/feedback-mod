@@ -96,7 +96,10 @@ public class ThermometerItem extends Item implements Mountable {
             Instrument self = Instruments.fitted(stack, this, level);
             if (!level.isClientSide) {
                 float rate = io.github.soundgoodizerfan.feedback.process.CropClimate.rate(level, pos, level.getBlockState(pos));
-                float shown = self.shown(Quantity.TEMPERATURE, io.github.soundgoodizerfan.feedback.process.CropClimate.weather(level, pos));
+                float weather = io.github.soundgoodizerfan.feedback.process.CropClimate.weather(level, pos);
+                if (beyond(player, self, weather))
+                    return InteractionResult.sidedSuccess(false);
+                float shown = self.shown(Quantity.TEMPERATURE, weather);
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.dial(player, pos, self, Component.translatable("feedback.readout.crop", Math.round(shown),
                         Component.translatable("feedback.readout.crop." + (rate <= 0f ? "halted" : rate < 0.5f ? "poor" : rate < 1f ? "fair" : "thriving"))),
                         Quantity.TEMPERATURE, shown);
@@ -106,11 +109,21 @@ public class ThermometerItem extends Item implements Mountable {
 
         if (!level.isClientSide) {
             Instrument self = Instruments.fitted(stack, this, level);
+            if (beyond(player, self, body.getTemperature().value()))
+                return InteractionResult.sidedSuccess(false);
             float shown = self.shown(Quantity.TEMPERATURE, body.getTemperature().value());
             io.github.soundgoodizerfan.feedback.net.AimPayloads.dial(player, context.getClickedPos(), self, Component.translatable("feedback.readout.tu", Math.round(shown)),
                     Quantity.TEMPERATURE, shown);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Says in words that the thing is past the ends of this instrument's column, and gives no number; false when it reads. */
+    private static boolean beyond(Player player, Instrument self, float truth) {
+        if (self.covers(Quantity.TEMPERATURE, truth))
+            return false;
+        player.displayClientMessage(Component.translatable("feedback.readout.column.beyond"), true);
+        return true;
     }
 
     // --- mounted --------------------------------------------------------------------------------

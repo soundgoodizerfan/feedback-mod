@@ -73,6 +73,13 @@ public final class ItemTuning {
      */
     public static final Tu THERMOMETER_RESOLUTION_TU = new Tu(25f);
 
+    /**
+     * A liquid thermometer's step is this over how much more the liquid expands than its glass (per Tu). Fixed so mercury in soda-lime glass
+     * (6e-5 against 9e-6) reads 5 Tu: a few times finer than the metal-foil thermometer, so a fine column is worth building, and still coarse
+     * enough that a window of 10 Tu is only two or three steps wide. Invented; the step is cut to the nearest half and never under a half.
+     */
+    public static final float LIQUID_THERMOMETER_K = 2.55e-4f;
+
     /** The cook probe's step, as a share (cook, char and water are fractions). Invented. */
     public static final float COOK_PROBE_RESOLUTION = 0.1f;
 

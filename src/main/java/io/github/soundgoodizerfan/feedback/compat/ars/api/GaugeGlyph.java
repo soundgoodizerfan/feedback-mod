@@ -84,7 +84,7 @@ public class GaugeGlyph extends AbstractEffect {
             // The receiver reads for the caster: whatever it is mounted against, behind the face that was struck.
             BlockPos behind = pos.relative(hit.getDirection().getOpposite());
             Float truth = temperatureAt(world, behind);
-            Instrument instrument = Instruments.best(player, Quantity.TEMPERATURE);
+            Instrument instrument = Instruments.best(player, Quantity.TEMPERATURE, truth == null ? Float.NaN : truth);
             receiver.writeGauge(truth == null || instrument == null ? 0f : instrument.shown(Quantity.TEMPERATURE, truth));
             return;
         }

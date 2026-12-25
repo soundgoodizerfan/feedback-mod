@@ -32,6 +32,15 @@ public final class Instruments {
      */
     @Nullable
     public static Instrument best(@Nullable Player player, Quantity quantity) {
+        return best(player, quantity, Float.NaN);
+    }
+
+    /**
+     * As {@link #best(Player, Quantity)} for a figure the caller holds: a device with a range that does not reach {@code truth} is passed over,
+     * so it never beats or hides one that does. Without a figure ({@code NaN}) a ranged device is passed over too.
+     */
+    @Nullable
+    public static Instrument best(@Nullable Player player, Quantity quantity, float truth) {
         if (player == null)
             return null;
 
@@ -42,9 +51,9 @@ public final class Instruments {
             // A bag's contents count as carried: the bag only changes where the kit is kept.
             if (stack.getItem() instanceof InstrumentBagItem) {
                 for (ItemStack inside : InstrumentBagItem.contents(stack))
-                    best = finer(best, inside, quantity);
+                    best = finer(best, inside, quantity, truth);
             } else {
-                best = finer(best, stack, quantity);
+                best = finer(best, stack, quantity, truth);
             }
         }
         float lens = lensFactor(inventory);
@@ -82,7 +91,13 @@ public final class Instruments {
      */
     @Nullable
     public static Instrument reading(@Nullable Player player, Quantity quantity) {
-        Instrument best = best(player, quantity);
+        return reading(player, quantity, Float.NaN);
+    }
+
+    /** As {@link #reading(Player, Quantity)} for a figure the caller holds; see {@link #best(Player, Quantity, float)}. */
+    @Nullable
+    public static Instrument reading(@Nullable Player player, Quantity quantity, float truth) {
+        Instrument best = best(player, quantity, truth);
         if (player != null && player.hasEffect(io.github.soundgoodizerfan.feedback.registry.FEffects.ASSAY)
                 && (best == null || best.resolution(quantity) > Instrument.TRUTH))
             return ASSAYED;
@@ -107,10 +122,12 @@ public final class Instruments {
     };
 
     @Nullable
-    private static Instrument finer(@Nullable Instrument best, ItemStack stack, Quantity quantity) {
+    private static Instrument finer(@Nullable Instrument best, ItemStack stack, Quantity quantity, float truth) {
         if (!(stack.getItem() instanceof Instrument item) || !item.canRead(quantity))
             return best;
         Instrument candidate = fitted(stack, item);
+        if (!candidate.covers(quantity, truth))
+            return best;
         return best == null || candidate.resolution(quantity) < best.resolution(quantity) ? candidate : best;
     }
 
@@ -124,7 +141,8 @@ public final class Instruments {
     }
 
     /** As above, with the fitted circuit read at the warmth its stack is at in {@code level} (a tubed one that is cold narrows the step less). */
-    public static Instrument fitted(ItemStack stack, Instrument item, net.minecraft.world.level.Level level) {
+    public static Instrument fitted(ItemStack stack, Instrument unbound, net.minecraft.world.level.Level level) {
+        Instrument item = unbound.bind(stack);
         if (Boolean.TRUE.equals(stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CALIBRATED.get())))
             return new Reference(item);
         Circuit circuit = level == null ? Circuit.of(stack) : Circuit.of(stack, level);
@@ -144,7 +162,7 @@ public final class Instruments {
 
     /** Whether a true figure is strong enough for {@code device} with {@code gain} to read: always for a device with no floor and for a true zero. */
     public static boolean readable(Instrument device, Quantity quantity, float truth, float gain) {
-        return truth == 0f || Math.abs(truth) >= faintest(device, quantity, gain);
+        return device.covers(quantity, truth) && (truth == 0f || Math.abs(truth) >= faintest(device, quantity, gain));
     }
 
     /** A reference standard: the same device, calibrated against the village surveyor's gauges, reading the exact figure. */
@@ -157,6 +175,11 @@ public final class Instruments {
         @Override
         public float resolution(Quantity quantity) {
             return Instrument.TRUTH;
+        }
+
+        @Override
+        public boolean covers(Quantity quantity, float truth) {
+            return base.covers(quantity, truth);
         }
 
         @Override
@@ -174,6 +197,11 @@ public final class Instruments {
         @Override
         public float resolution(Quantity quantity) {
             return base.resolution(quantity) * factor;
+        }
+
+        @Override
+        public boolean covers(Quantity quantity, float truth) {
+            return base.covers(quantity, truth);
         }
 
         @Override
@@ -195,6 +223,11 @@ public final class Instruments {
         }
 
         @Override
+        public boolean covers(Quantity quantity, float truth) {
+            return base.covers(quantity, truth);
+        }
+
+        @Override
         public Component label() {
             return base.label();
         }
@@ -202,7 +235,12 @@ public final class Instruments {
 
     /** Whether the player reads this quantity at the truth tier ({@link Instrument#TRUTH}). */
     public static boolean exact(@Nullable Player player, Quantity quantity) {
-        Instrument best = reading(player, quantity);
+        return exact(player, quantity, Float.NaN);
+    }
+
+    /** As {@link #exact(Player, Quantity)} for a figure the caller holds. */
+    public static boolean exact(@Nullable Player player, Quantity quantity, float truth) {
+        Instrument best = reading(player, quantity, truth);
         return best != null && best.resolution(quantity) <= Instrument.TRUTH;
     }
 

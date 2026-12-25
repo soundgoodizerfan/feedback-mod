@@ -46,6 +46,7 @@ final class CodeRecipeExamples {
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.breaker.BreakerRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.xp.XpWireRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.control.bimetallic.BimetallicStripRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
+        crafting.addExtension(io.github.soundgoodizerfan.feedback.item.LiquidThermometerRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.levitation.LevitationPlateRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.levitation.LevitationSleeveRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
@@ -201,6 +202,23 @@ final class CodeRecipeExamples {
         }
         if (!strips.isEmpty())
             out.add(holder("bimetallic_strip", List.of(coppers, coppers, others, others), 2, 2, strips));
+
+        // Liquid thermometer: a glass vessel, a bucket of the liquid, a plate. One example per buildable pair of liquid and glass.
+        List<ItemStack> vessels = new ArrayList<>(), buckets = new ArrayList<>(), scalePlates = new ArrayList<>(), thermometers = new ArrayList<>();
+        var plate = materials.containsKey(copperId) ? materials.get(copperId).stack(copperId, "plate") : java.util.Optional.<ItemStack>empty();
+        if (plate.isPresent())
+            for (var liquid : io.github.soundgoodizerfan.feedback.item.LiquidThermometerPairs.buckets(materials).entrySet())
+                for (var glass : io.github.soundgoodizerfan.feedback.item.LiquidThermometerPairs.vessels(materials).entrySet()) {
+                    var column = new io.github.soundgoodizerfan.feedback.item.LiquidThermometer(liquid.getKey(), glass.getKey());
+                    if (!column.buildable(materials))
+                        continue;
+                    vessels.add(glass.getValue());
+                    buckets.add(liquid.getValue());
+                    scalePlates.add(plate.get());
+                    thermometers.add(column.stack());
+                }
+        if (!thermometers.isEmpty())
+            out.add(holder("liquid_thermometer", List.of(vessels, buckets, scalePlates), 1, 3, thermometers));
 
         // Potion charm (Apotheosis): blaze powder over three bottles of one effect, a speed bottle as the example.
         var charm = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("apotheosis:potion_charm"));

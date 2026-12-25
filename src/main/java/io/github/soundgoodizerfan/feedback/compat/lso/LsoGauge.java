@@ -38,11 +38,11 @@ final class LsoGauge {
         if (player == null || mc.options.hideGui || player.isCreative() || player.isSpectator() || !Config.Baked.temperatureEnabled
                 || CuriosUtil.isThermometerEquipped)
             return;
-        Instrument best = Instruments.reading(player, Quantity.TEMPERATURE);
+        float body = AttachmentUtil.getTempAttachment(player).getTemperatureLevel();
+        Instrument best = Instruments.reading(player, Quantity.TEMPERATURE, body);
         if (best == null)
             return;
         float step = best.resolution(Quantity.TEMPERATURE) * LsoTuning.BODY_STEP_SHARE;
-        float body = AttachmentUtil.getTempAttachment(player).getTemperatureLevel();
         Component line = Component.translatable("hud.feedback.lso_body", Instruments.format(body, step));
         int x = g.guiWidth() / 2 - 91, y = g.guiHeight() - 59;
         glyph(g, x, y - 2, Mth.clamp(body / 40f, 0f, 1f));

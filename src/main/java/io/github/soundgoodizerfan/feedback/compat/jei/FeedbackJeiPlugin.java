@@ -588,6 +588,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.CONTROLLER.get().asItem(), "controller");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.PROGRAMMER.get().asItem(), "programmer");
         info(registration, FItems.THERMOMETER.get(), "thermometer");
+        info(registration, FItems.LIQUID_THERMOMETER.get(), "liquid_thermometer");
         info(registration, FItems.PYROMETER.get(), "pyrometer");
         info(registration, FItems.PRESSURE_GAUGE.get(), "pressure_gauge");
         info(registration, FItems.LIGHT_METER.get(), "light_meter");

@@ -63,6 +63,22 @@ public interface Instrument {
         };
     }
 
+    /**
+     * This device as the stack carries it: an instrument whose step or range is the stack's own (a liquid thermometer, by what it is built of)
+     * answers with one bound to it; every other instrument is the same for every stack.
+     */
+    default Instrument bind(net.minecraft.world.item.ItemStack stack) {
+        return this;
+    }
+
+    /**
+     * Whether the device gives a number for this true figure. Only a device with a range says no; a reading asked for without a figure
+     * ({@code NaN}) is one a ranged device cannot answer, so it never stands in for another.
+     */
+    default boolean covers(Quantity quantity, float truth) {
+        return true;
+    }
+
     /** What this device shows for a true figure: quantised to the step. */
     default float shown(Quantity quantity, float truth) {
         return Instruments.quantise(truth, resolution(quantity));

@@ -123,6 +123,11 @@ public class FRecipes {
             LEVITATION_PLATE = SERIALIZERS.register("levitation_plate",
                     () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.machine.levitation.LevitationPlateRecipe::new));
 
+    /** A glass vessel over a bucket of liquid over a metal plate -> a liquid thermometer of that liquid and glass. */
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.item.LiquidThermometerRecipe>>
+            LIQUID_THERMOMETER = SERIALIZERS.register("liquid_thermometer",
+                    () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.item.LiquidThermometerRecipe::new));
+
     /** Two foils of one metal over two of another -> a bimetallic strip of that pair. */
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.control.bimetallic.BimetallicStripRecipe>>
             BIMETALLIC_STRIP = SERIALIZERS.register("bimetallic_strip",

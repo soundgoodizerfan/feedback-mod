@@ -60,7 +60,7 @@ public final class CastState {
     /** The word, with the temperature after it when an instrument for it is carried. */
     public static Component reading(Phase phase, float tu) {
         Component word = phase.word();
-        return Readout.instrumented(Quantity.TEMPERATURE)
+        return Readout.instrumented(Quantity.TEMPERATURE, tu)
                 ? word.copy().append(" (").append(Readout.temperatureReading(new Tu(tu))).append(")") : word;
     }
 }

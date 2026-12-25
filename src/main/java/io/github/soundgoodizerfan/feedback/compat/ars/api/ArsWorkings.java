@@ -420,7 +420,7 @@ final class ArsWorkings {
             truth = ItemHeat.get(drop.getItem(), c.level()).value();
         double amp = c.stats().getAmpMultiplier();
         float mark = amp >= 0 ? 200f + 200f * (float) amp : Math.max(50f, 200f + 100f * (float) amp);
-        Instrument instrument = c.shooter() instanceof ServerPlayer player ? Instruments.best(player, Quantity.TEMPERATURE) : null;
+        Instrument instrument = c.shooter() instanceof ServerPlayer player ? Instruments.best(player, Quantity.TEMPERATURE, truth == null ? Float.NaN : truth) : null;
         boolean pass = false;
         if (truth != null && instrument != null) {
             // Sensitive halves the step by reading halfway between the instrument's figure and the truth.

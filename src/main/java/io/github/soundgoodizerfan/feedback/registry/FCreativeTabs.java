@@ -88,7 +88,7 @@ public class FCreativeTabs {
     /** Instruments by what they read: size and mass, heat and pressure, light and field, electricity, matter. */
     private static final List<DeferredItem<?>> INSTRUMENTS = of(FItems.INSTRUMENT_BAG, FModular.NOTE_BLOCK,
             FItems.CALIPERS, FItems.INTERFEROMETER, FItems.CLEANING_ROD, FItems.VIS_COIL, FModular.DRAW_GAUGE, FModular.BALANCE_SCALE, FModular.SPECTROMETER, FModular.RADIO_SET, FModular.HAMMER_CAM, FItems.COHERER_CLAPPER, FModular.CAMERA, FItems.SORT_GAUGE,
-            FItems.THERMOMETER, FItems.PYROMETER, FItems.PRESSURE_GAUGE, FItems.HYDROMETER, FItems.COOK_PROBE,
+            FItems.THERMOMETER, FItems.LIQUID_THERMOMETER, FItems.PYROMETER, FItems.PRESSURE_GAUGE, FItems.HYDROMETER, FItems.COOK_PROBE,
             FItems.LIGHT_METER, FItems.REACH_PROBE, FItems.XP_METER, FItems.FLUX_METER,
             FItems.ELECTROSCOPE, FItems.GALVANOMETER, FItems.COMPONENT_TESTER, FItems.OSCILLOSCOPE,
             FModular.SURVEY_METER, FModular.GEIGER_COUNTER, FModular.DOSIMETER, FModular.TEST_STRIP,
@@ -495,6 +495,14 @@ public class FCreativeTabs {
                     && pair.tripTu(io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow()).isPresent())
                 out.accept(pair.stack());
         });
+        // A thermometer for each buildable liquid in each glass (the plain item in the list above is the default pair).
+        var thermoMaterials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
+        for (var liquid : io.github.soundgoodizerfan.feedback.item.LiquidThermometerPairs.buckets(thermoMaterials).keySet())
+            for (var glass : io.github.soundgoodizerfan.feedback.item.LiquidThermometerPairs.vessels(thermoMaterials).keySet()) {
+                var column = new io.github.soundgoodizerfan.feedback.item.LiquidThermometer(liquid, glass);
+                if (column.buildable(thermoMaterials))
+                    out.accept(column.stack());
+            }
         forMaterials((id, m) -> {
             if (m.separation().diamagnetism() > 0f)
                 out.accept(io.github.soundgoodizerfan.feedback.machine.levitation.LevitationSleeveItem.of(id));

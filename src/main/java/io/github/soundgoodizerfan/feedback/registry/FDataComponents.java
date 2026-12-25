@@ -555,6 +555,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.control.bimetallic.Bimetal.STREAM_CODEC)
                     .build());
 
+    /** The liquid and the glass a liquid thermometer is built of. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.item.LiquidThermometer>> LIQUID_THERMOMETER =
+            COMPONENTS.register("liquid_thermometer", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.item.LiquidThermometer>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.item.LiquidThermometer.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.item.LiquidThermometer.STREAM_CODEC)
+                    .build());
+
     /** A recipe card's layout, target and cuisine -- see {@code modular/prep/DishCard}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.prep.DishCard>> DISH_CARD =
             COMPONENTS.register("dish_card", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.prep.DishCard>builder()

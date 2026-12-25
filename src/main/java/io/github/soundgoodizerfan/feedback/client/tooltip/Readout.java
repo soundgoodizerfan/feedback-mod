@@ -60,6 +60,11 @@ public final class Readout {
         return source(quantity) != null;
     }
 
+    /** As {@link #instrumented(Quantity)} for a figure in hand: a device with a range that does not reach it does not count. */
+    public static boolean instrumented(Quantity quantity, float value) {
+        return Instruments.reading(Minecraft.getInstance().player, quantity, value) != null;
+    }
+
     /**
      * Which instrument, if any, is answering for this quantity.
      *
@@ -91,7 +96,7 @@ public final class Readout {
      * this formats at the truth tier.
      */
     public static String figure(Quantity quantity, float value) {
-        Instrument instrument = Instruments.reading(Minecraft.getInstance().player, quantity);
+        Instrument instrument = Instruments.reading(Minecraft.getInstance().player, quantity, value);
         return instrument == null ? Instruments.format(value, Instrument.TRUTH)
                 : Instruments.format(value,instrument.resolution(quantity));
     }
@@ -194,11 +199,12 @@ public final class Readout {
      * a poor instrument costs reproducibility rather than success.
      */
     public static Component temperatureReading(Tu tu) {
-        if (!instrumented(Quantity.TEMPERATURE))
+        Instrument instrument = Instruments.reading(Minecraft.getInstance().player, Quantity.TEMPERATURE, tu.value());
+        if (instrument == null)
             return temperature(tu);
         // Unwrapped at the instrument seam, which is quantity-agnostic by design: quantise
         // answers for Wu as readily as Tu, so it cannot take a temperature.
-        return reading(Quantity.TEMPERATURE, "feedback.readout.tu", figure(Quantity.TEMPERATURE, tu.value()));
+        return Instruments.signed(instrument, Component.translatable("feedback.readout.tu", figure(Quantity.TEMPERATURE, tu.value())));
     }
 
     /**
