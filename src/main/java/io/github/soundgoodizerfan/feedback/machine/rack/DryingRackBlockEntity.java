@@ -9,6 +9,7 @@ import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -91,7 +92,8 @@ public class DryingRackBlockEntity extends BlockEntity {
                 if (Cooking.doneness(entry, now) == Cooking.Doneness.DRIED)
                     io.github.soundgoodizerfan.feedback.core.Awards.near(level, worldPosition, "progress/food/dried");
                 // Left on the rack past dried, a food whose file names a dried form is that thing now (rotten flesh goes to a leathery hide strip).
-                if (Cooking.overrun(entry, now))
+                // A slice is too small to be one.
+                if (FoodCut.of(stack) == null && Cooking.overrun(entry, now))
                     items.set(slot, new ItemStack(entry.dried().get(), stack.getCount()));
             });
         }

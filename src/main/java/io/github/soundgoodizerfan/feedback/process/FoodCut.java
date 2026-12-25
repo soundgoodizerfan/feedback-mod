@@ -78,6 +78,16 @@ public record FoodCut(Item food, int pieces, int level, int grade) {
         return cut == null ? stack : new ItemStack(cut.food());
     }
 
+    /** {@code stack} turned into {@code food}, with all it carries: a slice stays a slice, of that food, and a whole food becomes it. */
+    public static ItemStack become(ItemStack stack, Item food) {
+        FoodCut cut = of(stack);
+        if (cut == null)
+            return stack.transmuteCopy(food, stack.getCount());
+        ItemStack out = stack.copy();
+        out.set(FDataComponents.FOOD_CUT.get(), new FoodCut(food, cut.pieces(), cut.level(), cut.grade()));
+        return out;
+    }
+
     /** Whether the next cut minces the stack: it is a slice already, cut by hand or as it comes ({@link FTags#FOOD_SLICES}). */
     public static boolean minces(ItemStack stack) {
         return of(stack) != null || stack.is(FTags.FOOD_SLICES);

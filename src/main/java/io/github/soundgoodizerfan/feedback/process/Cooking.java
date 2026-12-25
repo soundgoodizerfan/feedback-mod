@@ -391,12 +391,7 @@ public final class Cooking {
         // Too hot or too long: the food is its overrun form now, with no food state left.
         if (FoodCut.of(stack) == null && overrun(entry, after))
             return new ItemStack(entry.dried().get(), stack.getCount());
-        ItemStack out = stack;
-        FoodCut cut = FoodCut.of(stack);
-        if (done && cut != null)
-            out.set(FDataComponents.FOOD_CUT.get(), new FoodCut(entry.cooked().get(), cut.pieces(), cut.level(), cut.grade()));
-        else if (done)
-            out = stack.transmuteCopy(entry.cooked().get(), stack.getCount());
+        ItemStack out = done ? FoodCut.become(stack, entry.cooked().get()) : stack;
         out.set(FDataComponents.FOOD_STATE.get(), after);
         if (!method.isEmpty() && t > FTuning.FOOD_COOK_TU.value() && before.cook() < 1f)
             out.set(FDataComponents.FOOD_METHOD.get(), method);
