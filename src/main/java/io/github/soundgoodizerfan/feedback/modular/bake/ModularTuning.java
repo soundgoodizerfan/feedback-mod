@@ -111,6 +111,19 @@ public final class ModularTuning {
     public static final float CORD_REACH = 1.5f;
     /** The share of damage a blow delivered the way the build cannot do at all keeps. */
     public static final float STRIKE_FLOOR = 0.5f;
+
+    /**
+     * How much a grip over its limit ({@code Wielding.strain}) lowers style {@code id}'s fit: fit over {@code 1 + weight * strain}.
+     * A wide arc levers the head furthest from the hand, a thrust the least.
+     */
+    public static float strainWeight(String id) {
+        return switch (id) {
+            case "sweep", "smash" -> 1f;
+            case "chop" -> 0.75f;
+            case "thrust" -> 0.25f;
+            default -> 0.5f; // slash, hook, pierce, strike
+        };
+    }
     /** Placeholder [OPEN]. The baked damage a digging head's tool needs before it counts as a weapon the stance wheel governs (a war pick, a scythe; a hoe or a stripped shovel does not). */
     public static final float STANCE_DAMAGE_MIN = 3f;
     /** Invented. What each test rig can distinguish: the Impact Pendulum's step in toughness, the Strike Post's in work and in damage. */

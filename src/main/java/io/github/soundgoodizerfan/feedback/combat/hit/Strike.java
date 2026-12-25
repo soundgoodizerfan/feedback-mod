@@ -83,16 +83,32 @@ public final class Strike {
 
     /** How the build itself would rather strike: the best fit among the styles Auto may pick; null when it offers none. */
     public static Offered preferred(ItemStack stack) {
-        return preferred(offered(stack));
+        return preferred(offered(stack), 0f);
     }
 
-    private static Offered preferred(List<Offered> all) {
+    /** {@code o}'s fit in a grip over its limit by {@code strain}: a style that levers the head further from the hand pays more. */
+    private static float strained(Offered o, float strain) {
+        return strain <= 0f ? o.fit() : o.fit() / (1f + ModularTuning.strainWeight(o.style().id()) * strain);
+    }
+
+    /** How far over its grip {@code who} holds {@code stack}: only a player's stance sets a grip, so anyone else strains none. */
+    private static float strain(LivingEntity who, ItemStack stack) {
+        return who instanceof Player p ? Wielding.strain(p, stack) : 0f;
+    }
+
+    private static Offered preferred(List<Offered> all, float strain) {
         Offered best = null, any = null;
+        float bestFit = 0f, anyFit = 0f;
         for (Offered o : all) {
-            if (o.style().auto() && (best == null || o.fit() > best.fit()))
+            float fit = strained(o, strain);
+            if (o.style().auto() && (best == null || fit > bestFit)) {
                 best = o;
-            if (o.style().use() != StrikeStyle.Use.THROW && (any == null || o.fit() > any.fit()))
+                bestFit = fit;
+            }
+            if (o.style().use() != StrikeStyle.Use.THROW && (any == null || fit > anyFit)) {
                 any = o;
+                anyFit = fit;
+            }
         }
         // a build whose melee styles are all forced-only (a sickle's hook) still strikes with its best one
         return best != null ? best : any;
@@ -100,7 +116,7 @@ public final class Strike {
 
     /**
      * How {@code who} strikes with {@code stack}: the style their stance names if the stack offers it, else Auto's pick; null when
-     * the stack offers none. A charge forces the thrust. The attack key never resolves to a throw: a thrown style attacks as Auto.
+     * the stack offers none (Auto weighs the fits as the wielder's grip strains them). A charge forces the thrust. The attack key never resolves to a throw: a thrown style attacks as Auto.
      */
     public static Offered of(LivingEntity who, ItemStack stack) {
         List<Offered> all = offered(stack);
@@ -112,8 +128,8 @@ public final class Strike {
         if (!chosen.isEmpty())
             for (Offered o : all)
                 if (o.style().id().equals(chosen))
-                    return o.style().use() == StrikeStyle.Use.THROW ? preferred(all) : o;
-        return preferred(all);
+                    return o.style().use() == StrikeStyle.Use.THROW ? preferred(all, strain(who, stack)) : o;
+        return preferred(all, strain(who, stack));
     }
 
     public static boolean stabs(LivingEntity who, ItemStack stack) {
@@ -121,17 +137,21 @@ public final class Strike {
         return chosen != null && chosen.style().delivery() == StrikeStyle.Delivery.LINE;
     }
 
-    /** The share of its damage a blow struck in {@code chosen} keeps: its fit over the best fit the build offers. */
-    public static float share(ItemStack stack, Offered chosen) {
-        return share(offered(stack), chosen);
+    /**
+     * The share of its damage a blow struck in {@code chosen} keeps: its fit, as {@code who}'s grip strains it, over the best
+     * unstrained fit the build offers. The reference stays unstrained so a grip over its limit costs damage; with no strain it is
+     * the plain fit over the best fit.
+     */
+    public static float share(LivingEntity who, ItemStack stack, Offered chosen) {
+        return share(offered(stack), chosen, strain(who, stack));
     }
 
-    private static float share(List<Offered> all, Offered chosen) {
+    private static float share(List<Offered> all, Offered chosen, float strain) {
         float best = 0f;
         for (Offered o : all)
             if (o.style().use() != StrikeStyle.Use.THROW)
                 best = Math.max(best, o.fit());
-        return chosen == null || best <= 0f ? 1f : Mth.lerp(Math.min(1f, chosen.fit() / best), ModularTuning.STRIKE_FLOOR, 1f);
+        return chosen == null || best <= 0f ? 1f : Mth.lerp(Math.min(1f, strained(chosen, strain) / best), ModularTuning.STRIKE_FLOOR, 1f);
     }
 
     /** Runs {@code blow} as a thrust whose damage is already worked out. */
@@ -153,7 +173,7 @@ public final class Strike {
         Offered chosen = of(attacker, weapon);
         if (chosen == null)
             return;
-        float share = share(all, chosen);
+        float share = share(all, chosen, strain(attacker, weapon));
         if (share < 1f)
             event.setAmount(event.getAmount() * share);
         StyleEffects.onSweep(event, attacker, weapon, chosen);
