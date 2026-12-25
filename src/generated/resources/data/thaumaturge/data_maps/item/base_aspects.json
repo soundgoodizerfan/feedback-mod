@@ -27398,6 +27398,12 @@
         "aspect": "thaumaturge:humanus"
       }
     ],
+    "feedback:hard_charcoal": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
     "feedback:hardened_high_speed_steel_birdshot": [
       {
         "amount": 1,

@@ -349,7 +349,8 @@ public class FItems {
     public static final DeferredItem<BlockItem> DEEPSLATE_EMERALD_ORE = ITEMS.registerSimpleBlockItem(FBlocks.DEEPSLATE_EMERALD_ORE);
     public static final DeferredItem<BlockItem> NETHER_GOLD_ORE = ITEMS.registerSimpleBlockItem(FBlocks.NETHER_GOLD_ORE);
     public static final DeferredItem<BlockItem> NETHER_QUARTZ_ORE = ITEMS.registerSimpleBlockItem(FBlocks.NETHER_QUARTZ_ORE);
-    public static final DeferredItem<BlockItem> DAMPER = ITEMS.registerSimpleBlockItem(FBlocks.DAMPER);
+    public static final DeferredItem<BlockItem> SOLAR_MIRROR = ITEMS.registerSimpleBlockItem(FBlocks.SOLAR_MIRROR);
+    public static final DeferredItem<BlockItem> DAMPER =ITEMS.registerSimpleBlockItem(FBlocks.DAMPER);
     public static final DeferredItem<BlockItem> VALVE = ITEMS.registerSimpleBlockItem(FBlocks.VALVE);
     public static final DeferredItem<BlockItem> THERMAL_VALVE = ITEMS.registerSimpleBlockItem(FBlocks.THERMAL_VALVE);
     public static final DeferredItem<BlockItem> REDSTONE_EMITTER = ITEMS.registerSimpleBlockItem(FBlocks.REDSTONE_EMITTER);

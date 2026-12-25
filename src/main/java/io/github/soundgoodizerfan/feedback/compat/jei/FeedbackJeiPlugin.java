@@ -671,6 +671,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.BIMETALLIC_STRIP.get().asItem(), "bimetallic_strip");
         info(registration, FModular.COMPRESSOR.get(), "compressor");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.DAMPER.get().asItem(), "damper");
+        info(registration, FItems.SOLAR_MIRROR.get(), "solar_mirror");
         info(registration, FModular.DYNAMOTOR.get(), "dynamotor");
         info(registration, FModular.CONVEYOR_BELT.get(), "conveyor_belt");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FLogistics.HEAD_ITEM.get(), "belt_head");

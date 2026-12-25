@@ -6794,6 +6794,20 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:solar_mirror": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:soldering_iron": [
       {
         "amount": 7,

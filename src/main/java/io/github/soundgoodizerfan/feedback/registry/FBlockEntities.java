@@ -553,6 +553,11 @@ public class FBlockEntities {
                     .of(ElectrostaticGeneratorBlockEntity::new, FBlocks.ELECTROSTATIC_GENERATOR.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.solar.SolarMirrorBlockEntity>> SOLAR_MIRROR =
+            BLOCK_ENTITIES.register("solar_mirror", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.solar.SolarMirrorBlockEntity::new, FBlocks.SOLAR_MIRROR.get())
+                    .build(null));
+
     /** The Bellows' opposite -- see {@code DamperBlockEntity}'s own doc. */
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DamperBlockEntity>> DAMPER =
             BLOCK_ENTITIES.register("damper", () -> BlockEntityType.Builder

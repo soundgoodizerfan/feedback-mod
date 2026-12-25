@@ -1107,6 +1107,14 @@ public class FBlocks {
                             .sound(SoundType.COPPER)
                             .noOcclusion()));
 
+    /** A swivel mount whose plate throws the sun at a block. See {@code SolarMirrorBlockEntity}. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.solar.SolarMirrorBlock> SOLAR_MIRROR = BLOCKS.register("solar_mirror",
+            () -> new io.github.soundgoodizerfan.feedback.machine.solar.SolarMirrorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()));
+
     /** The Bellows' opposite -- a vent, stacked against a crucible the same way insulation is. */
     public static final DeferredBlock<DamperBlock> DAMPER = BLOCKS.register("damper",
             () -> new DamperBlock(BlockBehaviour.Properties.of()

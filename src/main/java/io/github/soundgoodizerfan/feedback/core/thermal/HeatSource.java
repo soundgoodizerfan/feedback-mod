@@ -526,8 +526,11 @@ public interface HeatSource {
         // An element clamped onto this machine (a Coil Fitting) reaches it whole.
         if (voxel < 0 && level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.fitting.adapter.AdaptedBlockEntity fitted)
             best = Math.max(best, fitted.adapters().elementTu());
-        if (voxel < 0)
+        if (voxel < 0) {
             best = Math.max(best, GrantedFlame.tu(level.getBlockEntity(pos)));
+            // Sunlight thrown on the block by mirrors.
+            best = Math.max(best, ambient.value() + io.github.soundgoodizerfan.feedback.machine.solar.SunField.gain(level, pos));
+        }
         HeatTier tier = onFloor(voxel) ? HeatTier.below(level, pos) : null;
         if (tier != null)
             best = Math.max(best, tier.tu().value());

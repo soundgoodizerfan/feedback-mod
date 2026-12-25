@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-19T11:28:21.176285572	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-24T20:03:18.944988427	Tags for minecraft:item mod id feedback
 803f163a6f8dd15ae63f694358034fec873ad9ed data/c/tags/item/bayonet_dies/bronze.json
 bc53525f995332ff20de75cd6b9e6fbe466e190a data/c/tags/item/bayonet_dies/cermet.json
 7c73b5fb58d2c671dcb934a0b62efa40f29a30ed data/c/tags/item/bayonet_dies/chromium.json
@@ -4117,6 +4117,7 @@ aa73daea085c8f97c8263f93f5513ca868fc7dd4 data/c/tags/item/lumps/dolomite.json
 70e758e22249482d0c25d47e0c63a70e10eb8694 data/c/tags/item/lumps/garnet.json
 0ceb1381e6053b0d4374eb571e52a0a223d130de data/c/tags/item/lumps/gossan_rubble.json
 5de1a88e769d9f7514987294d80277f89bd8ef57 data/c/tags/item/lumps/graphite.json
+fc519d7c430d1cd68ebd4d60bb6e83c4de5416af data/c/tags/item/lumps/hard_charcoal.json
 207362962ad05e0cdd93e4b639c110e450aad343 data/c/tags/item/lumps/hematite.json
 df97070306eda1b8747cba93d25802fc7e00eee1 data/c/tags/item/lumps/ilmenite.json
 409b9b6052ddef103e48dcb2f278950f00fbecaa data/c/tags/item/lumps/jade.json

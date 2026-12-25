@@ -29,6 +29,10 @@
       "required": false
     },
     {
+      "id": "feedback:solar_mirror",
+      "required": false
+    },
+    {
       "id": "feedback:stoker",
       "required": false
     }

@@ -152,6 +152,7 @@
     "feedback:gas_turbine": [{"aspect":"thaumaturge:machina","amount":8},{"aspect":"thaumaturge:motus","amount":9},{"aspect":"thaumaturge:ignis","amount":4},{"aspect":"thaumaturge:aer","amount":4}],
     "feedback:valve": [{"aspect":"thaumaturge:machina","amount":3},{"aspect":"thaumaturge:vinculum","amount":3},{"aspect":"thaumaturge:aqua","amount":2}],
     "feedback:air_valve": [{"aspect":"thaumaturge:machina","amount":3},{"aspect":"thaumaturge:vinculum","amount":2},{"aspect":"thaumaturge:aer","amount":3}],
+    "feedback:solar_mirror": [{"aspect":"thaumaturge:machina","amount":3},{"aspect":"thaumaturge:lux","amount":4},{"aspect":"thaumaturge:metallum","amount":3}],
     "feedback:damper": [{"aspect":"thaumaturge:machina","amount":3},{"aspect":"thaumaturge:praemunio","amount":2},{"aspect":"thaumaturge:aer","amount":2}],
     "feedback:pressure_vessel": [{"aspect":"thaumaturge:vinculum","amount":5},{"aspect":"thaumaturge:metallum","amount":6},{"aspect":"thaumaturge:praemunio","amount":3},{"aspect":"thaumaturge:aer","amount":3}],
     "feedback:gas_tank": [{"aspect":"thaumaturge:vinculum","amount":4},{"aspect":"thaumaturge:aer","amount":5},{"aspect":"thaumaturge:metallum","amount":4}],
