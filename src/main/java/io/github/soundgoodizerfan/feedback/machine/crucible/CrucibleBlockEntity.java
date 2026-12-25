@@ -429,8 +429,8 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         if (lid.condition() <= VesselTuning.LID_BREAK) {
             upgrades.remove(lid);
             level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.ANVIL_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 0.4f, 0.8f);
+            sync();
         }
-        sync();
     }
 
     @Override

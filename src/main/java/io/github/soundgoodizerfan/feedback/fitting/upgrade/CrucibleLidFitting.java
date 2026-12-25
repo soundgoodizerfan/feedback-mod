@@ -7,6 +7,7 @@ import io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleLidItem;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -71,6 +72,9 @@ public class CrucibleLidFitting implements UpgradeFitting {
 
     @Override
     public ItemStack getPickItem() {
-        return CrucibleLidItem.of(material);
+        ItemStack lid = CrucibleLidItem.of(material);
+        if (condition < 1f)
+            lid.set(FDataComponents.TOOL_CONDITION.get(), condition);
+        return lid;
     }
 }

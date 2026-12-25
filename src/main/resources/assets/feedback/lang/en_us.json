@@ -6461,6 +6461,7 @@
   "feedback.jei.info.data_stick": "A stick that records one Stonecutter or Woodworking Table cut or Engineering Table assembly so a machine can repeat it. Hold it in your off hand while you make the cut or assembly, then seat it in a Power Cutter or Auto Engineer. Wiki: Recipe Data Stick",
   "item.feedback.arc_electrode": "Electrode",
   "tooltip.feedback.arc_electrode.tip": "Tipped with %1$s",
+  "tooltip.feedback.crucible_lid": "Condition %s%%",
   "tooltip.feedback.arc_electrode": "Arc holds to %1$s Tu, condition %2$s%%",
   "fluid.feedback.crude_oil": "Crude Oil",
   "material.feedback.crude_oil": "Crude Oil",

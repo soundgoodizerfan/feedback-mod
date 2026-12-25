@@ -567,9 +567,9 @@ public class FItems {
     public static final DeferredItem<BlockItem> COKE_OVEN_CONTROLLER = ITEMS.registerSimpleBlockItem(FBlocks.COKE_OVEN_CONTROLLER);
     public static final DeferredItem<BlockItem> COKE_OVEN_HATCH = ITEMS.registerSimpleBlockItem(FBlocks.COKE_OVEN_HATCH);
     public static final DeferredItem<BlockItem> COKE_OVEN_TAP = ITEMS.registerSimpleBlockItem(FBlocks.COKE_OVEN_TAP);
-    /** Logs charred past charcoal's band: a harder, denser charcoal that burns between charcoal and coke ({@code material/hard_charcoal.json}). */
     /** Bone charred with no air: a porous black carbon in bone mineral ({@code material/bone_char.json}). */
     public static final DeferredItem<net.minecraft.world.item.Item> BONE_CHAR = ITEMS.registerSimpleItem("bone_char");
+    /** Logs charred past charcoal's band: a harder, denser charcoal that burns between charcoal and coke ({@code material/hard_charcoal.json}). */
     public static final DeferredItem<net.minecraft.world.item.Item> HARD_CHARCOAL = ITEMS.registerSimpleItem("hard_charcoal");
     /** Baked coal: the coke oven's product, a hotter and longer fuel than coal and the carbon of later steel ({@code material/coke.json}). */
     public static final DeferredItem<net.minecraft.world.item.Item> COKE = ITEMS.registerSimpleItem("coke");

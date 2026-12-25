@@ -5,9 +5,7 @@
       "type": "feedback:material",
       "material": "feedback:bone",
       "forms": [
-        "bone",
-        "meal",
-        "block"
+        "bone"
       ]
     }
   ],

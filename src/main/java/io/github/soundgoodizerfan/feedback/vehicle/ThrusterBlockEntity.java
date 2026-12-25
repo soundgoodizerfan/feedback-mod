@@ -135,6 +135,12 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
         yaw = tag.getFloat("GimbalYaw");
     }
 
+    /** A block update arrives here, not at {@link #handleUpdateTag}, and would load the tag as a save. */
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection net, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
+        handleUpdateTag(packet.getTag(), registries);
+    }
+
     // A switch, never a dial (the jet is the throttled one): redstone, a Timer and a Controller's actuator card start and stop the burn.
     @Override
     public boolean isEngaged() {

@@ -10,10 +10,10 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
- * The arc hearth's fluid face: a look at the tank like {@link io.github.soundgoodizerfan.feedback.process.MoltenReadout}, and it
+ * The arc hearth's fluid face: a look at the tank, and it
  * takes the one thing a plain crucible cannot, the inert gas a sintering row names as its {@code atmosphere} (nitrogen, argon), held
  * in the tank under the arc head. Nothing drains: a melt is the mold's, the gas is spent by the batch that needs it.
- * A plain crucible keeps the read-only view.
+ * A plain crucible fills and drains through {@link io.github.soundgoodizerfan.feedback.machine.vessel.MeltFace}.
  */
 public record HearthFluidFace(CrucibleBlockEntity hearth) implements IFluidHandler {
 

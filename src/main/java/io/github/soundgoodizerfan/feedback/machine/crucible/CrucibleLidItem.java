@@ -5,8 +5,11 @@ package io.github.soundgoodizerfan.feedback.machine.crucible;
 import io.github.soundgoodizerfan.feedback.fitting.Fittable;
 import io.github.soundgoodizerfan.feedback.fitting.upgrade.CrucibleLidFitting;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
+
+import java.util.List;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -14,6 +17,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -40,6 +44,13 @@ public class CrucibleLidItem extends Item {
     }
 
     @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        Float condition = stack.get(FDataComponents.TOOL_CONDITION.get());
+        if (condition != null)
+            tooltip.add(Component.translatable("tooltip.feedback.crucible_lid", Math.round(condition * 100f)));
+    }
+
+    @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
         BlockEntity be = level.getBlockEntity(context.getClickedPos());
@@ -47,6 +58,7 @@ public class CrucibleLidItem extends Item {
         if (made == null || !(be instanceof Fittable fittable))
             return InteractionResult.PASS;
         CrucibleLidFitting fitting = new CrucibleLidFitting(made.material());
+        fitting.setCondition(stack.getOrDefault(FDataComponents.TOOL_CONDITION.get(), 1f));
         if (!fittable.canAdd(fitting))
             return InteractionResult.PASS;
         if (!level.isClientSide) {

@@ -51,9 +51,9 @@ public class MixtureTable extends DataTable<Mixture> {
     public static final float FUEL_DEMAND = 28f / 3f;
     /** The width either side of the balanced share of oxidiser that still burns as a powder. */
     private static final float OXIDISER_WIDTH = 0.1f;
-    /** The window of fuel any powder takes, as a share of the whole. */
     /** The least share of a nitro powder in a mix that still burns as it. */
     private static final float NITRO_MIN = 0.6f;
+    /** The window of fuel any powder takes, as a share of the whole. */
     private static final float FUEL_MIN = 0.05f, FUEL_MAX = 0.25f;
 
     private List<Mixture> derived = List.of();
