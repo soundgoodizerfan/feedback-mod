@@ -28,7 +28,7 @@ final class IronsEntities {
                     .build("irons_ghoul"));
 
     static void register(IEventBus modBus) {
-        ENTITIES.register(modBus);
+        io.github.soundgoodizerfan.feedback.compat.Interop.register(io.github.soundgoodizerfan.feedback.compat.Interop.IRONS_SPELLBOOKS, ENTITIES, modBus);
         modBus.addListener((EntityAttributeCreationEvent event) -> event.put(GHOUL.get(), Zombie.createAttributes().build()));
         if (FMLEnvironment.dist == Dist.CLIENT)
             IronsEntitiesClient.register(modBus);

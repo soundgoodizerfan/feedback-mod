@@ -8,11 +8,16 @@ import java.util.Map;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.registry.FluidBuckets;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -35,16 +40,16 @@ public final class Interop {
 
     private static Boolean energyMod;
 
-    /** Items registered only while the mod they are made for is loaded, by id. */
+    /** Items and entities registered only while the mod they are made for is loaded, by id. */
     private static final Map<ResourceLocation, String> OWNED = new HashMap<>();
 
     private Interop() {
     }
 
-    /** Registers {@code items}, all made for {@code mod} and only registered with it, so they carry its name in JEI and Jade. */
-    public static void register(String mod, DeferredRegister.Items items, IEventBus modBus) {
-        items.getEntries().forEach(entry -> OWNED.put(entry.getId(), mod));
-        items.register(modBus);
+    /** Registers {@code things} (items or entity types), all made for {@code mod} and only registered with it, so they carry its name in JEI and Jade. */
+    public static void register(String mod, DeferredRegister<?> things, IEventBus modBus) {
+        things.getEntries().forEach(entry -> OWNED.put(entry.getId(), mod));
+        things.register(modBus);
     }
 
     /** Whether {@code item} has nothing to work with in this pack. */
@@ -57,7 +62,25 @@ public final class Interop {
 
     /** The mod name JEI and Jade print for an item made for another mod ("Feedback: Goety"), or null for every other item. */
     public static String brand(Item item) {
-        String mod = modOf(item);
+        return name(modOf(item));
+    }
+
+    /** {@link #brand(Item)} for a placed block: its item's, or a placed fluid's bucket's. */
+    public static String brand(Block block) {
+        return block instanceof LiquidBlock liquid ? brand(liquid.fluid) : brand(block.asItem());
+    }
+
+    /** {@link #brand(Item)} for a fluid: its bucket's. */
+    public static String brand(Fluid fluid) {
+        return brand(FluidBuckets.filled(fluid).getItem());
+    }
+
+    /** {@link #brand(Item)} for a creature. */
+    public static String brand(EntityType<?> type) {
+        return name(OWNED.get(BuiltInRegistries.ENTITY_TYPE.getKey(type)));
+    }
+
+    private static String name(String mod) {
         if (mod == null)
             return null;
         return ModList.get().getModContainerById(mod).map(c -> "Feedback: " + c.getModInfo().getDisplayName()).orElse(null);
@@ -71,7 +94,8 @@ public final class Interop {
         String owner = OWNED.get(id);
         if (owner != null)
             return owner;
-        if (arsNouveau(item))
+        // Ars makes the glyph items itself, from the spell parts we register with it.
+        if (arsNouveau(item) || id.getPath().startsWith("glyph_"))
             return ARS_NOUVEAU;
         if (item == FItems.ORDER_READER.get())
             return "townstead";
@@ -107,7 +131,8 @@ public final class Interop {
 
     private static boolean thaumaturge(Item item) {
         return item == FItems.VIS_COIL.get() || item == FItems.VIS_TAP.get() || item == FItems.ESSENTIA_ADAPTER.get()
-                || item == FItems.ESSENTIA_VENT.get() || item == FItems.AURA_SENSOR.get() || item == FItems.TAINT_GLAZE.get();
+                || item == FItems.ESSENTIA_VENT.get() || item == FItems.AURA_SENSOR.get() || item == FItems.TAINT_GLAZE.get()
+                || item == FItems.SCRUBBING_BED.get();
     }
 
     /**
