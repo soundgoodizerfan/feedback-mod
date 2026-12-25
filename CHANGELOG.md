@@ -11,7 +11,7 @@ Newest first. Player-facing changes only.
 - A Recipe Card in the off hand says which foods the dish in front of you still needs.
 - Dish icons show their foods' colors.
 - Dishes are named by everything in them, and the closest name wins. New names: Bolognese, Carbonara, Spaghetti Marinara, Curry, Burger, Sandwich, Loaded Fries, Fish and Chips, Omelette, Steak and Potatoes, Roast Dinner, Fruit Salad, Surf and Turf, Fried Potato, and smoked, salted and cured fish. Sushi, Goulash, Fried Rice, Pierogi, Shepherd's Pie, Scrambled Eggs and Tartare can be made again (see Designations).
-- Cutting food at the Prep Table makes Sliced Food: one to five cuts give two to six slices, each with its share of the food's hunger, saturation and the rest, and cutting slices again minces them (see Prep Table, Slices).
+- Cutting food at the Prep Table makes Sliced Food: one to five cuts give two to six slices, each with its share of the food's hunger, saturation and the rest, and cutting slices again minces them (see Prep Table, Slices). A food that comes as a slice, like a Melon Slice, is minced by its first cut.
 
 ## 2026-12-24
 

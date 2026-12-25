@@ -42,6 +42,8 @@ public final class FTags {
     /** Lens parts (the telescope's glass, a spirit gauge's). */
     public static final TagKey<Item> LENSES = TagKey.create(Registries.ITEM, Feedback.id("lenses"));
     public static final TagKey<Item> BLUEPRINT_PAPER = TagKey.create(Registries.ITEM, Feedback.id("blueprint_paper"));
+    /** Foods that are a slice as they come (a melon slice): a knife minces them, as it does a food it has sliced. */
+    public static final TagKey<Item> FOOD_SLICES = TagKey.create(Registries.ITEM, Feedback.id("food_slices"));
     /** Held containers a stockpot can ladle a serving into. */
     public static final TagKey<Item> LADLE_CONTAINERS = TagKey.create(Registries.ITEM, Feedback.id("ladle_containers"));
     /** Held tools that flip a piece in a skillet and lift the pan off the fire. */

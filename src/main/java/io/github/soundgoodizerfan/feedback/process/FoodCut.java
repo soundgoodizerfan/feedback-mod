@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
+import io.github.soundgoodizerfan.feedback.registry.FTags;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -75,6 +76,19 @@ public record FoodCut(Item food, int pieces, int level, int grade) {
     public static ItemStack whole(ItemStack stack) {
         FoodCut cut = of(stack);
         return cut == null ? stack : new ItemStack(cut.food());
+    }
+
+    /** Whether the next cut minces the stack: it is a slice already, cut by hand or as it comes ({@link FTags#FOOD_SLICES}). */
+    public static boolean minces(ItemStack stack) {
+        return of(stack) != null || stack.is(FTags.FOOD_SLICES);
+    }
+
+    /** The whole of a stack that {@link #minces}, minced: the same pieces, finer. The caller restamps the figures. */
+    public static ItemStack mince(ItemStack stack, int grade) {
+        FoodCut cut = of(stack);
+        ItemStack out = cut == null ? slice(stack, stack.getCount(), 1, grade) : stack.copy();
+        out.set(FDataComponents.FOOD_CUT.get(), new FoodCut(food(stack), cut == null ? 1 : cut.pieces(), MINCED, grade));
+        return out;
     }
 
     /** {@code wholes} of the food in {@code stack} cut in {@code pieces} each: its state, method and salt go with every piece. The caller restamps the figures. */

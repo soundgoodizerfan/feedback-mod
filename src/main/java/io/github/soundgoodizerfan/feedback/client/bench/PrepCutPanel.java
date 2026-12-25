@@ -95,7 +95,7 @@ final class PrepCutPanel implements PiecePanel {
         count = 0;
         stroke = 0;
         ticks = 0;
-        mince = FoodCut.of(stack) != null;
+        mince = FoodCut.minces(stack);
         wordFor = -1;
         fx.clear();
         phase = Phase.PLAY;

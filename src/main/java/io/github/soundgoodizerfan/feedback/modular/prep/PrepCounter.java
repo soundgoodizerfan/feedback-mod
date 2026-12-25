@@ -370,15 +370,14 @@ public final class PrepCounter {
             Cooking.Entry entry = Cooking.find(level, stack).get();
             if (!PrepWork.valid(marks) || (long) marks.size() * ModularTuning.CUT_TICKS_PER_MARK > elapsed)
                 return false;
-            ItemStack done = stack.copy();
+            ItemStack done;
             int[] landed = marks.stream().mapToInt(m -> PrepWork.land(m, entry.food(), PrepWork.Edge.of(host.knife()))).toArray();
             if (landed.length == 0)
                 return true;
             int grade = PrepWork.cutGrade(landed, landed.length);
-            FoodCut was0 = FoodCut.of(stack);
             ItemStack rest = ItemStack.EMPTY;
-            if (was0 != null)
-                done.set(FDataComponents.FOOD_CUT.get(), new FoodCut(was0.food(), was0.pieces(), FoodCut.MINCED, grade));
+            if (FoodCut.minces(stack))
+                done = FoodCut.mince(stack, grade);
             else {
                 // As many of the stack as their slices still make one stack; the rest stays whole, and the cut is refused if it has nowhere to go.
                 int pieces = landed.length + 1, wholes = Math.min(stack.getCount(), stack.getMaxStackSize() == 1 ? 1 : 64 / pieces);

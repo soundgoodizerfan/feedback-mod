@@ -552,14 +552,15 @@ public class FCreativeTabs {
                 }));
     }
 
-    /** Each food material's first edible form cut in half, with half its figures: what the tab and JEI show of slices. */
+    /** Each food material's first edible form cut in half, with half its figures: what the tab and JEI show of slices. None of a food that is a slice as it comes. */
     public static List<ItemStack> foodSlices() {
         List<ItemStack> slices = new java.util.ArrayList<>();
         forMaterials((id, m) -> {
             if (m.get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).isEmpty())
                 return;
             m.forms().values().stream().map(net.minecraft.core.registries.BuiltInRegistries.ITEM::get)
-                    .filter(item -> item.components().has(net.minecraft.core.component.DataComponents.FOOD)).findFirst().ifPresent(item -> {
+                    .filter(item -> item.components().has(net.minecraft.core.component.DataComponents.FOOD)).findFirst()
+                    .filter(item -> !new ItemStack(item).is(FTags.FOOD_SLICES)).ifPresent(item -> {
                         var whole = item.components().get(net.minecraft.core.component.DataComponents.FOOD);
                         ItemStack slice = io.github.soundgoodizerfan.feedback.process.FoodCut.slice(new ItemStack(item), 1, 2,
                                 io.github.soundgoodizerfan.feedback.process.FoodCut.EVEN).copyWithCount(1);
