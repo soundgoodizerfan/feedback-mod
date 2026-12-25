@@ -247,7 +247,7 @@ public final class ModularClient {
     private static float variant(ItemStack stack, int layer) {
         GearBuild design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
                 ? ModularStacks.build(stack) : null;
-        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        GearType type = design == null ? null : GearData.known().any(design.type());
         if (type == null || layer >= order(type).size())
             return 0;
         GearBuild.Fill part = design.fill(order(type).get(layer));
@@ -312,7 +312,7 @@ public final class ModularClient {
             return 0xFFFFFFFF;
         GearBuild design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
                 ? ModularStacks.build(stack) : null; // a blueprint carries a build and is paper, not parts
-        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        GearType type = design == null ? null : GearData.known().any(design.type());
         if (type == null) // a dish nobody made (a quest's icon) is its empty vessel
             return layer > 0 && stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.prep.DishItem ? 0x00FFFFFF : 0xFFFFFFFF;
         List<String> order = order(type);
