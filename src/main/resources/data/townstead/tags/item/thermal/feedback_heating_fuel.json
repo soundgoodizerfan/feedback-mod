@@ -4,6 +4,7 @@
     "minecraft:coal",
     "minecraft:charcoal",
     "minecraft:coal_block",
+    "feedback:hard_charcoal",
     "feedback:coke"
   ]
 }

@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:charcoal",
+    "feedback:hard_charcoal",
     "feedback:coke"
   ]
 }

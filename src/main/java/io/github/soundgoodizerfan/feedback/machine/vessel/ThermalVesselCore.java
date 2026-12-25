@@ -758,6 +758,16 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         // A batch is one input converted piece for piece: a row that spends a gas or fires a coat stays a piece at a time.
         int batch = slot >= 0 && assignment.length == 1 && process.atmosphere().isEmpty() && process.fire().isEmpty()
                 ? Math.max(1, Math.min(first.getCount(), batchSize(process, first))) : 1;
+        // A row that takes several pieces for one result (two logs, one hard charcoal) takes whole sets: a vessel that works a piece at a time
+        // still takes a set, and an odd piece over stays in the slot, never deleted. Fewer than a set held: it waits.
+        int takes = process.takes();
+        if (takes > 1) {
+            batch = Math.min(first.getCount(), Math.max(batch, takes));
+            if (batch < takes)
+                return;
+            batch -= batch % takes;
+        }
+        int units = batch / takes;
         for (int held : assignment)
             contents.get(held).shrink(batch);
         cleanEmpties(contents);
@@ -798,7 +808,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             // spills its own mix in proportion to make room, so the metal that corrects the ratio always gets in.
             // A metal dust melting in air above its oxidation point loses a share to oxide.
             FluidStack result = meltPour(process, first);
-            result.setAmount(result.getAmount() * batch);
+            result.setAmount(result.getAmount() * units);
             int overflow = alloy.amount() + result.getAmount() - tank.getCapacity();
             if (overflow > 0 && alloy.top(freeFall()).isEmpty())
                 alloy.remove(Math.min(overflow, alloy.amount()));
@@ -808,11 +818,11 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
                 meltDebt += fusionWork(first, result.getAmount());
             refreshTank();
             // A melt may also leave a solid behind (the slag of smelting an ore): its item result is that byproduct.
-            placeHot(batched(process.result(), batch));
+            placeHot(batched(process.result(), units));
         } else if (process.fire().isPresent())
             placeHot(io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.fired(first, process.fire().get()));
         else
-            placeHot(batched(process.result(), batch));
+            placeHot(batched(process.result(), units));
 
         bankedXp = Math.min(VesselTuning.VESSEL_XP_BANK_MAX, bankedXp
                 + io.github.soundgoodizerfan.feedback.process.VanillaFallback.xpOf(process));

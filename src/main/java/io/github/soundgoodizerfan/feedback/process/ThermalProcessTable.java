@@ -298,7 +298,10 @@ public class ThermalProcessTable extends io.github.soundgoodizerfan.feedback.cor
             ThermalProcess row = index.rows.get(i);
             if (row.inputs().size() == 1 && !row.isReaction() && (airless || !row.airless()) && row.inputs().get(0).test(stack)) {
                 float suit = row.suitability(temperature);
-                if (best == null || suit > bestSuit) {
+                // On a tie (two bands of one input, both silent at this heat) the row whose band begins nearest below the heat rules,
+                // so a batch hotter than a lower row's band is held by the row above it, never spoiled by the one below.
+                if (best == null || suit > bestSuit || suit == bestSuit && row.minTemperature().value() <= temperature.value()
+                        && row.minTemperature().value() > best.minTemperature().value()) {
                     best = row;
                     bestSuit = suit;
                 }

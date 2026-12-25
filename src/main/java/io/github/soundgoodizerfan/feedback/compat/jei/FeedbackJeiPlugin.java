@@ -515,6 +515,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.COKE_OVEN_CONTROLLER.get(), "coke_oven_controller");
         info(registration, FItems.COKE_OVEN_HATCH.get(), "coke_oven_hatch");
         info(registration, FItems.COKE_OVEN_TAP.get(), "coke_oven_tap");
+        info(registration, FItems.HARD_CHARCOAL.get(), "hard_charcoal");
         info(registration, FItems.COKE.get(), "coke");
         info(registration, FItems.CLAY_BLANK.get(), "clay_blank");
         info(registration, FModular.WOODWORKING_TABLE_ITEM.get(), "woodworking_table");

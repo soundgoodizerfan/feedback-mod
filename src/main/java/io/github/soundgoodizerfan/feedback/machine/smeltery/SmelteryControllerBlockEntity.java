@@ -84,6 +84,8 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
     private float[] cellTu = new float[0];
     private BlockPos[] cellPos = new BlockPos[0];
     private float fireTu, contact;
+    /** Open dampers set in the wall, counted by the scan. */
+    private int openDampers;
 
     /** Condition of the limiting wall block (1 whole), and which block it is. */
     private float wall = 1f;
@@ -160,6 +162,7 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
             faces = box.faces();
             wallCells = box.walls().size();
             float sum = 0f, limit = Float.MAX_VALUE;
+            int open = 0;
             BlockPos weakest = null;
             cellPos = new BlockPos[wallCells];
             cellTu = new float[wallCells];
@@ -171,9 +174,12 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
                     limit = cell.wall().serviceTu();
                     weakest = cell.pos();
                 }
+                if (level.getBlockEntity(cell.pos()) instanceof io.github.soundgoodizerfan.feedback.machine.damper.DamperBlockEntity damper && damper.isEngaged())
+                    open++;
                 if (level.getBlockEntity(cell.pos()) instanceof SmelteryDrainBlockEntity drain)
                     drain.link(worldPosition);
             }
+            openDampers = open;
             meanConductivity = sum / Math.max(1, wallCells);
             limitTu = limit;
             limitPos = weakest;
@@ -240,7 +246,8 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
     public Conductance getLeak() {
         if (!formed)
             return ThermalTuning.VESSEL_LEAK;
-        return new Conductance(faces * SmelteryTuning.FACE_LEAK.workPerTickPerTu() * meanConductivity / SmelteryTuning.REFERENCE_CONDUCTIVITY.workPerTickPerTu());
+        return new Conductance(faces * SmelteryTuning.FACE_LEAK.workPerTickPerTu() * meanConductivity / SmelteryTuning.REFERENCE_CONDUCTIVITY.workPerTickPerTu()
+                + openDampers * VesselTuning.DAMPER_LEAK_BONUS.workPerTickPerTu());
     }
 
     // --- contents ---------------------------------------------------------------------------

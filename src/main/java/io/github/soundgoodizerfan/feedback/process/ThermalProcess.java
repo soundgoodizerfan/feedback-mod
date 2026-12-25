@@ -158,18 +158,25 @@ public record ThermalProcess(List<Ingredient> inputs,
      */
     public record Special(Optional<PhaseChange.Phase> phase, boolean quench, Optional<Dip> dip, Optional<Electrolysis> electrolysis,
                           Optional<Casting> freeze, Optional<Dip.Coat> fire, Optional<net.minecraft.resources.ResourceLocation> medium,
-                          boolean agnostic, Optional<Rabble> rabble) {
+                          boolean agnostic, Optional<Rabble> rabble, int takes) {
+        /** The row's working shape with a rabble and one piece taken per result: the arity every earlier caller uses. */
+        public Special(Optional<PhaseChange.Phase> phase, boolean quench, Optional<Dip> dip, Optional<Electrolysis> electrolysis,
+                       Optional<Casting> freeze, Optional<Dip.Coat> fire, Optional<net.minecraft.resources.ResourceLocation> medium, boolean agnostic,
+                       Optional<Rabble> rabble) {
+            this(phase, quench, dip, electrolysis, freeze, fire, medium, agnostic, rabble, 1);
+        }
+
         /** The row's working shape without a rabble: the arity every earlier caller uses. */
         public Special(Optional<PhaseChange.Phase> phase, boolean quench, Optional<Dip> dip, Optional<Electrolysis> electrolysis,
                        Optional<Casting> freeze, Optional<Dip.Coat> fire, Optional<net.minecraft.resources.ResourceLocation> medium, boolean agnostic) {
-            this(phase, quench, dip, electrolysis, freeze, fire, medium, agnostic, Optional.empty());
+            this(phase, quench, dip, electrolysis, freeze, fire, medium, agnostic, Optional.empty(), 1);
         }
 
         public static final Special NONE = new Special(Optional.empty(), false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), false);
 
         /** The same with the form-agnostic flag set: what goes over the wire, since an ingredient reaches the client as a plain list of stacks. */
         public Special withAgnostic(boolean value) {
-            return new Special(phase, quench, dip, electrolysis, freeze, fire, medium, value, rabble);
+            return new Special(phase, quench, dip, electrolysis, freeze, fire, medium, value, rabble, takes);
         }
 
         public static final com.mojang.serialization.MapCodec<Special> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -182,7 +189,9 @@ public record ThermalProcess(List<Ingredient> inputs,
                 net.minecraft.resources.ResourceLocation.CODEC.optionalFieldOf("medium").forGetter(Special::medium),
                 // Computed from the inputs on the server and set only for the wire; never authored.
                 Codec.BOOL.optionalFieldOf("agnostic", false).forGetter(Special::agnostic),
-                Rabble.CODEC.optionalFieldOf("rabble").forGetter(Special::rabble)
+                Rabble.CODEC.optionalFieldOf("rabble").forGetter(Special::rabble),
+                // Pieces of the single input one finished hold takes for one result (two logs make one hard charcoal).
+                Codec.intRange(1, 64).optionalFieldOf("takes", 1).forGetter(Special::takes)
         ).apply(i, Special::new));
     }
 
@@ -435,6 +444,11 @@ public record ThermalProcess(List<Ingredient> inputs,
                     ByteBufCodecs.fromCodecWithRegistries(Special.MAP_CODEC.codec()).encode(buffer, process.special().withAgnostic(process.agnostic()));
                 }
             };
+
+    /** Pieces of the single input one result takes; one for nearly every row. */
+    public int takes() {
+        return special.takes();
+    }
 
     public boolean inBand(Tu tu) {
         return tu.value() >= minTemperature.value() && tu.value() <= maxTemperature.value();

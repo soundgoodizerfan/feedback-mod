@@ -1,0 +1,21 @@
+{
+  "airless": true,
+  "inputs": [
+    {
+      "tag": "minecraft:logs_that_burn"
+    }
+  ],
+  "takes": 2,
+  "min_temperature": 500,
+  "optimal_temperature": 700,
+  "max_temperature": 900,
+  "required_tpu": 1800,
+  "result": {
+    "id": "feedback:hard_charcoal"
+  },
+  "spoil_temperature": 1100,
+  "result_fluid": {
+    "id": "feedback:wood_tar",
+    "amount": 40
+  }
+}

@@ -26,8 +26,12 @@ import net.minecraft.world.phys.BlockHitResult;
  * Crucible-only, same scope as {@code InsulationBlock} -- the Furnace/Smoker/Blast Furnace family
  * never grew a neighbour-scan for insulation either, and this follows that existing line rather
  * than drawing a new one.
+ * <p>
+ * Set in a smeltery's or coke oven's wall it stands in for a wall block (a {@code SmelteryWalls.Fitting}): shut it is wall, open it
+ * adds {@code VesselTuning.DAMPER_LEAK_BONUS} to the box's leak, read in the controller's periodic scan.
  */
-public class DamperBlock extends Block implements EntityBlock, io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.Routed {
+public class DamperBlock extends Block implements EntityBlock, io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.Routed,
+        io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryWalls.Fitting {
 
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
 

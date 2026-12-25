@@ -177,7 +177,10 @@ public final class ThermalCard {
             return;
         }
         for (Ingredient input : p.inputs())
-            in.item(input);
+            if (p.takes() > 1)
+                in.items(java.util.Arrays.stream(input.getItems()).map(stack -> stack.copyWithCount(p.takes())).toList());
+            else
+                in.item(input);
         var reaction = p.reaction();
         for (var a : reaction.map(ThermalProcess.Reaction::fluidInputs).orElse(List.of()))
             in.fluids(a.fluids(), a.mb());
