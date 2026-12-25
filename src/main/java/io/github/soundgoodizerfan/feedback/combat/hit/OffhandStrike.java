@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
@@ -112,10 +113,20 @@ public final class OffhandStrike {
         DamageSource source = StrikeSource.of(player.damageSources().playerAttack(player), hand);
         float base = (float) stat(weapon, Attributes.ATTACK_DAMAGE, 1);
         float bonus = EnchantmentHelper.modifyDamage(level, weapon, target, source, base) - base;
-        if (target.hurt(source, base * (0.2f + charge * charge * 0.8f) + bonus * charge)) {
+        // Vanilla's shield disable asks the attacker's main hand (LivingEntity.canDisableShield), so an off-hand chop answers here:
+        // whether the shield takes this blow is read before the hurt, which then returns false.
+        Player blocker = target instanceof Player p && StyleEffects.has(player, weapon, "chop") && p.isDamageSourceBlocked(source) ? p : null;
+        boolean landed = target.hurt(source, base * (0.2f + charge * charge * 0.8f) + bonus * charge);
+        if (blocker != null && blocker.isUsingItem()) { // not already brought down by a main-hand chop this tick
+            blocker.disableShield();
+            Feedback.LOGGER.debug("[style-fx] {} chop disables shield of {}", player.getScoreboardName(), blocker.getScoreboardName());
+        }
+        if (landed) {
             float yaw = player.getYRot() * Mth.DEG_TO_RAD;
             if (target instanceof LivingEntity living)
                 living.knockback(ModularTuning.SWEEP_KNOCKBACK * charge, Mth.sin(yaw), -Mth.cos(yaw));
+            if (target instanceof LivingEntity living && StyleEffects.has(player, weapon, "hook"))
+                StyleEffects.hook(living, player);
             if (!weapon.isEmpty()) {
                 weapon.hurtAndBreak(ModularStacks.cap(weapon, 1), player, EquipmentSlot.OFFHAND);
                 ModularStacks.wetUse(weapon, player);
