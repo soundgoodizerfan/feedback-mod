@@ -1,0 +1,8 @@
+{
+  "name": "chipotle",
+  "is": {
+    "smoked": "yes",
+    "doneness": "dried"
+  },
+  "food": "chile_pepper"
+}

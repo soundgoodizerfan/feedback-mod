@@ -1,0 +1,14 @@
+{
+  "name": "salad",
+  "is": {
+    "type": "dish",
+    "wet": "dry"
+  },
+  "has": [
+    "kind:vegetable|fungal"
+  ],
+  "lacks": [
+    "protein",
+    "starchy"
+  ]
+}

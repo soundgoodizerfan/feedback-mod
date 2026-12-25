@@ -1,0 +1,15 @@
+{
+  "name": "fried_rice",
+  "is": {
+    "type": "dish",
+    "wet": "dry"
+  },
+  "has": [
+    "meat|fish|soybean|vegetal",
+    "egg",
+    "rice"
+  ],
+  "args": [
+    0
+  ]
+}

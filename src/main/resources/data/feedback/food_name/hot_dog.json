@@ -1,0 +1,13 @@
+{
+  "name": "hot_dog",
+  "is": {
+    "type": "wrap",
+    "shape": "roll"
+  },
+  "has": [
+    "pork minced"
+  ],
+  "args": [
+    0
+  ]
+}

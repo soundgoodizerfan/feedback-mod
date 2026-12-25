@@ -1,0 +1,11 @@
+{
+  "name": "ramen",
+  "is": {
+    "cuisine": "east_asian",
+    "type": "dish",
+    "wet": "broth|stew"
+  },
+  "has": [
+    "noodle"
+  ]
+}

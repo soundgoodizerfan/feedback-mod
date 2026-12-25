@@ -1,0 +1,13 @@
+{
+  "name": "mushroom_soup",
+  "is": {
+    "type": "dish",
+    "wet": "broth|stew"
+  },
+  "has": [
+    "fungal"
+  ],
+  "lacks": [
+    "protein"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "hardtack",
+  "is": {
+    "doneness": "dried"
+  },
+  "food": "starchy",
+  "lacks": [
+    "tuber",
+    "noodle"
+  ]
+}

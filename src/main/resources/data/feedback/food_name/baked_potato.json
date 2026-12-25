@@ -1,0 +1,7 @@
+{
+  "name": "baked_potato",
+  "is": {
+    "doneness": "done"
+  },
+  "food": "tuber"
+}

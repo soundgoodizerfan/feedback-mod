@@ -1,0 +1,10 @@
+{
+  "name": "shepherds_pie",
+  "is": {
+    "type": "pie"
+  },
+  "has": [
+    "meat minced",
+    "tuber"
+  ]
+}

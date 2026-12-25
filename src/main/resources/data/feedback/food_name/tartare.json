@@ -1,0 +1,7 @@
+{
+  "name": "tartare",
+  "is": {
+    "doneness": "raw"
+  },
+  "food": "meat|fish minced"
+}

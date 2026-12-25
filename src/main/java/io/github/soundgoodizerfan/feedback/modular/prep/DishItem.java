@@ -59,7 +59,11 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
         for (GearBuild.Fill p : DishBake.foods(design))
             if (p.state(DishBake.SERVING, -1f) >= 0f)
                 return Component.translatable("item.feedback.soup_name", Component.translatable("item.feedback.meal." + DishBake.SERVINGS.get(Math.round(p.state(DishBake.SERVING, 0f)))));
-        List<Component> lead = DishBake.leading(design, data, ClientMaterials.known()).stream().limit(3).map(f -> (Component) Material.name(f.material())).toList();
+        List<GearBuild.Fill> foods = DishBake.leading(design, data, ClientMaterials.known());
+        List<Component> lead = foods.stream().limit(3).map(f -> (Component) Material.name(f.material())).toList();
+        // A finished soup alone in its bowl keeps its own name.
+        if (lead.size() == 1 && DishBake.liquid(ClientMaterials.known().get(foods.get(0).material())))
+            return Component.translatable("item.feedback.soup_name", lead.get(0));
         return switch (lead.size()) {
             case 0 -> container;
             case 1 -> Component.translatable("item.feedback.dish_name", lead.get(0), container);

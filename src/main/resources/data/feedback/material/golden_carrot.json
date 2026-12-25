@@ -2,7 +2,8 @@
   "color": "#e8b030",
   "kind": "vegetable",
   "traits": [
-    "vegetal"
+    "vegetal",
+    "root"
   ],
   "hardness": 1,
   "forms": {

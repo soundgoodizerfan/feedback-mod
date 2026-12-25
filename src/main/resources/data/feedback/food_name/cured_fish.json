@@ -1,0 +1,8 @@
+{
+  "name": "cured_fish",
+  "is": {
+    "salted": "yes",
+    "smoked": "yes"
+  },
+  "food": "fish"
+}

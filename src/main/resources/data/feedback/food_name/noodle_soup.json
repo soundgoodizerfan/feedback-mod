@@ -1,0 +1,10 @@
+{
+  "name": "noodle_soup",
+  "is": {
+    "type": "dish",
+    "wet": "broth|stew"
+  },
+  "has": [
+    "noodle"
+  ]
+}

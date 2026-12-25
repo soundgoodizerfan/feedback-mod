@@ -1,0 +1,11 @@
+{
+  "name": "bolognese",
+  "is": {
+    "type": "dish"
+  },
+  "has": [
+    "meat minced",
+    "tomato",
+    "noodle"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "croutons",
+  "is": {
+    "doneness": "dried|charred"
+  },
+  "food": "starchy cut",
+  "lacks": [
+    "tuber",
+    "noodle"
+  ]
+}

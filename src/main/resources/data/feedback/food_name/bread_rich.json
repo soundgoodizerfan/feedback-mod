@@ -1,0 +1,9 @@
+{
+  "name": "enriched_bread",
+  "is": {
+    "type": "bread"
+  },
+  "has": [
+    "enriching"
+  ]
+}

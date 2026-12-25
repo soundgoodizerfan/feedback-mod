@@ -1,0 +1,14 @@
+{
+  "name": "rice_bowl",
+  "is": {
+    "cuisine": "east_asian",
+    "type": "dish"
+  },
+  "has": [
+    "meat|fish|soybean",
+    "rice"
+  ],
+  "args": [
+    0
+  ]
+}

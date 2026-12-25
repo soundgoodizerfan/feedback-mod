@@ -1,0 +1,15 @@
+{
+  "name": "goulash",
+  "is": {
+    "type": "dish",
+    "wet": "broth|stew"
+  },
+  "has": [
+    "meat",
+    "onion",
+    "chile_pepper"
+  ],
+  "args": [
+    0
+  ]
+}

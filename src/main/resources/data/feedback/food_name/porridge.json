@@ -1,0 +1,13 @@
+{
+  "name": "porridge",
+  "is": {
+    "type": "dish"
+  },
+  "has": [
+    "starchy kind:grain minced"
+  ],
+  "lacks": [
+    "protein",
+    "vegetal"
+  ]
+}

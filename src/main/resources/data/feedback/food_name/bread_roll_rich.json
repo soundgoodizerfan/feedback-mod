@@ -1,0 +1,11 @@
+{
+  "name": "enriched_roll",
+  "is": {
+    "type": "bread",
+    "shape": "roll"
+  },
+  "has": [
+    "enriching"
+  ],
+  "model": 2
+}

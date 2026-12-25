@@ -1,0 +1,10 @@
+{
+  "name": "pizza",
+  "is": {
+    "type": "wrap",
+    "shape": "flat"
+  },
+  "has": [
+    "tomato"
+  ]
+}

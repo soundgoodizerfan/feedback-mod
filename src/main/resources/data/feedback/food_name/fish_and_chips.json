@@ -1,0 +1,11 @@
+{
+  "name": "fish_and_chips",
+  "is": {
+    "type": "dish",
+    "wet": "dry"
+  },
+  "has": [
+    "fish",
+    "tuber sliced"
+  ]
+}

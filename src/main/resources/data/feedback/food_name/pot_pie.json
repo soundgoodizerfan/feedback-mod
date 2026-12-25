@@ -1,0 +1,13 @@
+{
+  "name": "pot_pie",
+  "is": {
+    "type": "pie"
+  },
+  "has": [
+    "meat",
+    "root"
+  ],
+  "args": [
+    0
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "enriched_flatbread",
+  "is": {
+    "type": "bread",
+    "shape": "flat"
+  },
+  "has": [
+    "enriching"
+  ],
+  "model": 1
+}

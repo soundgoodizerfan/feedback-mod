@@ -1,0 +1,8 @@
+{
+  "name": "biltong",
+  "is": {
+    "doneness": "dried",
+    "salted": "yes"
+  },
+  "food": "protein"
+}

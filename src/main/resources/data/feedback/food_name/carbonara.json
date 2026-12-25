@@ -1,0 +1,11 @@
+{
+  "name": "carbonara",
+  "is": {
+    "type": "dish"
+  },
+  "has": [
+    "pork",
+    "egg",
+    "noodle"
+  ]
+}

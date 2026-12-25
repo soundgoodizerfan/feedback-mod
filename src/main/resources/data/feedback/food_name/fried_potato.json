@@ -1,0 +1,11 @@
+{
+  "name": "fried_potato",
+  "is": {
+    "doneness": "done",
+    "method": "fried"
+  },
+  "food": "tuber",
+  "lacks": [
+    "cut"
+  ]
+}

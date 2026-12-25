@@ -1,0 +1,15 @@
+{
+  "name": "root_stew",
+  "is": {
+    "cuisine": "eastern_european",
+    "type": "dish",
+    "wet": "broth|stew"
+  },
+  "has": [
+    "beetroot|turnip",
+    "meat"
+  ],
+  "args": [
+    0
+  ]
+}

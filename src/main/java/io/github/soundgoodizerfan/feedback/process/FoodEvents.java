@@ -261,7 +261,7 @@ public final class FoodEvents {
                         tried.add(dish);
                         book.set(FDataComponents.DISH_CODEX.get(), java.util.List.copyOf(tried));
                         player.displayClientMessage(net.minecraft.network.chat.Component.translatable("feedback.codex.recorded",
-                                net.minecraft.network.chat.Component.translatable("food.feedback.name." + dish)), true);
+                                net.minecraft.network.chat.Component.translatable("food.feedback.name." + dish, "…")), true);
                     }
                     break;
                 }

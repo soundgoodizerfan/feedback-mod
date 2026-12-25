@@ -1,0 +1,15 @@
+{
+  "name": "veg_skewer",
+  "is": {
+    "type": "skewer"
+  },
+  "has": [
+    "vegetal"
+  ],
+  "lacks": [
+    "protein"
+  ],
+  "args": [
+    0
+  ]
+}

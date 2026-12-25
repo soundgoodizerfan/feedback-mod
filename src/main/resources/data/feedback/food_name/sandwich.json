@@ -1,0 +1,15 @@
+{
+  "name": "sandwich",
+  "is": {
+    "type": "dish",
+    "container": "ceramic_plate",
+    "wet": "dry"
+  },
+  "has": [
+    "protein|vegetal|fat",
+    "bread|dough"
+  ],
+  "args": [
+    0
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "empanada",
+  "is": {
+    "type": "pie",
+    "shape": "closed",
+    "cuisine": "mexican"
+  },
+  "has": [
+    "protein"
+  ],
+  "args": [
+    0
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "pierogi",
+  "is": {
+    "cuisine": "eastern_european",
+    "type": "wrap",
+    "shape": "roll"
+  },
+  "has": [
+    "tuber"
+  ],
+  "args": [
+    0
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "burger",
+  "is": {
+    "type": "dish",
+    "wet": "dry"
+  },
+  "has": [
+    "meat minced",
+    "bread|dough|flatbread"
+  ]
+}

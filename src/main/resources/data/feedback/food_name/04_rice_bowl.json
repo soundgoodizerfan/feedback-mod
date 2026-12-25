@@ -1,1 +1,0 @@
-{"name": "rice_bowl", "is": {"container": "ceramic_bowl"}, "roles": {"main": ["protein"], "base": ["starchy"]}, "without": ["noodle"], "cuisine": "east_asian", "args": ["main"]}
