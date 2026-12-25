@@ -152,6 +152,11 @@ public class SkilletBlockEntity extends BlockEntity implements io.github.soundgo
 
     /** Lay one piece in the slot asked for, or any free one. Returns whether it went in. */
     public boolean lay(int slot, ItemStack piece) {
+        return lay(slot, piece, false);
+    }
+
+    /** As {@link #lay(int, ItemStack)}; {@code villager} says a village cook laid it, the only kind they take off again. */
+    public boolean lay(int slot, ItemStack piece, boolean villager) {
         if (level == null || count() >= SLOTS)
             return false;
         int at = pieces[slot].isEmpty() ? slot : free();
@@ -161,6 +166,10 @@ public class SkilletBlockEntity extends BlockEntity implements io.github.soundgo
         pieces[at] = piece;
         foodTu[at] = AmbientTable.at(level, worldPosition).value();
         otherChar[at] = 0f;
+        if (villager)
+            io.github.soundgoodizerfan.feedback.process.VillagerLoad.mark(this, at);
+        else
+            io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, at);
         setChanged();
         sync(true);
         return true;
@@ -182,6 +191,7 @@ public class SkilletBlockEntity extends BlockEntity implements io.github.soundgo
             return ItemStack.EMPTY;
         ItemStack out = pieces[at];
         pieces[at] = ItemStack.EMPTY;
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, at);
         var entry = Cooking.find(level, out);
         if (entry.isPresent()) {
             FoodState s = Cooking.state(out, entry.get());

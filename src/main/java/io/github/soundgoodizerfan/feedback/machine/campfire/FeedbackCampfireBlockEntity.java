@@ -107,6 +107,11 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
             ItemHeat.enter(held, level);
             placeFood(who, held, 0);
             CookCredit.hand(this, who instanceof Player player ? player : null);
+            // a villager's piece is the only kind a village cook takes off again
+            if (who != null && !(who instanceof Player))
+                io.github.soundgoodizerfan.feedback.process.VillagerLoad.mark(this, i);
+            else
+                io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, i);
             return true;
         }
         return false;
@@ -128,6 +133,7 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
             ItemHeat.set(stack, new Tu(tu[i]), level);
             tpu[i] = 0f;
             getItems().set(i, ItemStack.EMPTY);
+            io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, i);
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
             setChanged();
             return stack;

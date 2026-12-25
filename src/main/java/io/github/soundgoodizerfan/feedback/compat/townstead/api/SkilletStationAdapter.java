@@ -19,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.process.VillagerLoad;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -46,13 +47,25 @@ final class SkilletStationAdapter implements StationAdapters.Adapter {
         return level.getBlockEntity(anchor) instanceof SkilletBlockEntity pan ? pan : null;
     }
 
-    private static Piece classify(ServerLevel level, ItemStack stack) {
+    /** What quarter {@code i} holds; a piece a villager did not lay is foreign, whatever it is: a cook takes only their own. */
+    private static Piece classify(ServerLevel level, SkilletBlockEntity pan, int i) {
+        ItemStack stack = pan.piece(i);
         if (stack.isEmpty())
             return Piece.EMPTY;
+        if (!VillagerLoad.is(pan, i))
+            return Piece.FOREIGN;
         var entry = Cooking.findCookable(level, stack);
         if (entry.isPresent())
             return Cooking.doneness(entry.get(), Cooking.state(stack, entry.get())) == Cooking.Doneness.RAW ? Piece.RAW : Piece.DONE;
         return WorkRecipeRegistry.allOutputIds(level).contains(BuiltInRegistries.ITEM.getKey(stack.getItem())) ? Piece.DONE : Piece.FOREIGN;
+    }
+
+    /** A player's piece is on the pan: a villager never loads beside it. */
+    private static boolean foreign(SkilletBlockEntity pan) {
+        for (int i = 0; i < SkilletBlockEntity.SLOTS; i++)
+            if (!pan.piece(i).isEmpty() && !VillagerLoad.is(pan, i))
+                return true;
+        return false;
     }
 
     @Override
@@ -65,7 +78,7 @@ final class SkilletStationAdapter implements StationAdapters.Adapter {
     @Override
     public int capacity(ServerLevel level, BlockPos anchor, WorkstationDef def) {
         SkilletBlockEntity pan = pan(level, anchor);
-        return pan == null ? 0 : SkilletBlockEntity.SLOTS - pan.count();
+        return pan == null || foreign(pan) ? 0 : SkilletBlockEntity.SLOTS - pan.count();
     }
 
     @Override
@@ -76,7 +89,7 @@ final class SkilletStationAdapter implements StationAdapters.Adapter {
         boolean raw = false;
         boolean foreign = false;
         for (int i = 0; i < SkilletBlockEntity.SLOTS; i++) {
-            switch (classify(level, pan.piece(i))) {
+            switch (classify(level, pan, i)) {
                 case DONE -> {
                     return StationAdapters.StationPhase.READY;
                 }
@@ -120,7 +133,7 @@ final class SkilletStationAdapter implements StationAdapters.Adapter {
     @Override
     public boolean insert(ServerLevel level, VillagerEntityMCA villager, BlockPos anchor, WorkstationDef def, DiscoveredRecipe recipe) {
         SkilletBlockEntity pan = pan(level, anchor);
-        if (pan == null || recipe.inputs().isEmpty() || pan.count() >= SkilletBlockEntity.SLOTS)
+        if (pan == null || recipe.inputs().isEmpty() || pan.count() >= SkilletBlockEntity.SLOTS || foreign(pan))
             return false;
         // No conjured fire: a Feedback fire under the pan that is out is fed from the village, or the pan is skipped.
         if (!VesselFuel.stokeBelow(level, villager, anchor))
@@ -136,7 +149,7 @@ final class SkilletStationAdapter implements StationAdapters.Adapter {
             int free = 0;
             while (free < SkilletBlockEntity.SLOTS - 1 && !pan.piece(free).isEmpty())
                 free++;
-            if (Cooking.findCookable(level, one).isEmpty() || !pan.lay(free, one)) {
+            if (Cooking.findCookable(level, one).isEmpty() || !pan.lay(free, one, true)) {
                 VillagerHands.give(villager, one);
                 break;
             }
@@ -165,7 +178,7 @@ final class SkilletStationAdapter implements StationAdapters.Adapter {
             return false;
         boolean any = false;
         for (int i = 0; i < SkilletBlockEntity.SLOTS; i++) {
-            if (classify(level, pan.piece(i)) != Piece.DONE)
+            if (classify(level, pan, i) != Piece.DONE)
                 continue;
             VillagerHands.give(villager, pan.take(i));
             any = true;
@@ -192,7 +205,7 @@ final class SkilletStationAdapter implements StationAdapters.Adapter {
         if (pan == null || recipe.inputs().isEmpty())
             return false;
         for (int i = 0; i < SkilletBlockEntity.SLOTS; i++)
-            if (recipe.inputs().get(0).matches(pan.piece(i)) && classify(level, pan.piece(i)) == Piece.RAW)
+            if (recipe.inputs().get(0).matches(pan.piece(i)) && classify(level, pan, i) == Piece.RAW)
                 return true;
         return false;
     }

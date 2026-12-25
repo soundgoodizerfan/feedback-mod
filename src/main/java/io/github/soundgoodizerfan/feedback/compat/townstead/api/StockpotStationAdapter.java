@@ -28,6 +28,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import io.github.soundgoodizerfan.feedback.process.VillagerLoad;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -60,9 +61,14 @@ final class StockpotStationAdapter implements StationAdapters.Adapter {
         return level.getBlockEntity(anchor) instanceof StockpotBlockEntity pot ? pot : null;
     }
 
-    /** Whether the pot holds a stew: food in water, or food that boiled dry and burnt. shortcut: a player's stew is taken as a villager's; mark loads if players object. */
+    /** Whether the pot holds a stew: food in water, or food that boiled dry and burnt. */
     private static boolean stew(StockpotBlockEntity pot) {
         return pot.items() > 0 && (pot.water() > 0f || pot.charred() > 0f);
+    }
+
+    /** A stew a villager made: the only kind a cook ladles. A pot a player added to is the player's and is left alone. */
+    private static boolean mine(StockpotBlockEntity pot) {
+        return stew(pot) && VillagerLoad.is(pot, 0);
     }
 
     @Override
@@ -78,9 +84,10 @@ final class StockpotStationAdapter implements StationAdapters.Adapter {
             return StationAdapters.StationPhase.FOREIGN;
         if (pot.volume() <= 0f && pot.items() == 0) {
             VillagerHands.release(anchor);
+            VillagerLoad.clear(pot, 0);
             return StationAdapters.StationPhase.IDLE;
         }
-        if (!stew(pot))
+        if (!mine(pot))
             return StationAdapters.StationPhase.FOREIGN;
         if (pot.cook() >= DONE || pot.charred() >= BURNT)
             return StationAdapters.StationPhase.READY;
@@ -141,6 +148,7 @@ final class StockpotStationAdapter implements StationAdapters.Adapter {
             if (entry.isEmpty() || !pot.addFood(food, entry.get()))
                 VillagerHands.give(villager, food);
         }
+        VillagerLoad.mark(pot, 0);
         VillagerHands.tender(anchor, villager);
         TownsteadCompat.applied("villagers cook village stew");
         return true;
@@ -182,7 +190,7 @@ final class StockpotStationAdapter implements StationAdapters.Adapter {
     /** A meal into a bowl per serving until the pot is empty, then the spoon, the empty bucket and the spare bowls go back to storage. */
     private static boolean ladle(ServerLevel level, VillagerEntityMCA villager, BlockPos anchor) {
         StockpotBlockEntity pot = pot(level, anchor);
-        if (pot == null || !stew(pot) || pot.cook() < DONE && pot.charred() < BURNT)
+        if (pot == null || !mine(pot) || pot.cook() < DONE && pot.charred() < BURNT)
             return false;
         boolean any = false;
         while (pot.servings() > 0) {
@@ -213,7 +221,7 @@ final class StockpotStationAdapter implements StationAdapters.Adapter {
     @Override
     public boolean hasPendingInputs(ServerLevel level, BlockPos anchor, WorkstationDef def, DiscoveredRecipe recipe) {
         StockpotBlockEntity pot = pot(level, anchor);
-        return pot != null && stew(pot) && pot.cook() < DONE;
+        return pot != null && mine(pot) && pot.cook() < DONE;
     }
 
     @Override

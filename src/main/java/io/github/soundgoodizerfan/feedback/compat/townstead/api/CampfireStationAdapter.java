@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import io.github.soundgoodizerfan.feedback.process.VillagerLoad;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -49,9 +50,13 @@ final class CampfireStationAdapter implements StationAdapters.Adapter {
 
     private enum Piece { EMPTY, RAW, DONE, FOREIGN }
 
-    private static Piece classify(ServerLevel level, ItemStack stack) {
+    /** What spot {@code i} holds; a piece a villager did not lay is foreign, whatever it is: a cook takes only their own. */
+    private static Piece classify(ServerLevel level, FeedbackCampfireBlockEntity fire, int i) {
+        ItemStack stack = fire.getItems().get(i);
         if (stack.isEmpty())
             return Piece.EMPTY;
+        if (!VillagerLoad.is(fire, i))
+            return Piece.FOREIGN;
         var entry = Cooking.findCookable(level, stack);
         if (entry.isPresent())
             return Cooking.doneness(entry.get(), Cooking.state(stack, entry.get())) == Cooking.Doneness.RAW ? Piece.RAW : Piece.DONE;
@@ -86,9 +91,12 @@ final class CampfireStationAdapter implements StationAdapters.Adapter {
         if (!CampfireBlock.isLitCampfire(level.getBlockState(anchor)))
             return 0;
         int free = 0;
-        for (ItemStack stack : fire.getItems())
-            if (stack.isEmpty())
+        for (int i = 0; i < fire.getItems().size(); i++) {
+            if (classify(level, fire, i) == Piece.FOREIGN)
+                return 0; // a player's food is on the fire: never load beside it
+            if (fire.getItems().get(i).isEmpty())
                 free++;
+        }
         return free;
     }
 
@@ -98,8 +106,8 @@ final class CampfireStationAdapter implements StationAdapters.Adapter {
             return vanilla() == null ? StationAdapters.StationPhase.FOREIGN : vanilla().phase(level, anchor, def, recipe);
         boolean raw = false;
         boolean foreign = false;
-        for (ItemStack stack : fire.getItems()) {
-            switch (classify(level, stack)) {
+        for (int i = 0; i < fire.getItems().size(); i++) {
+            switch (classify(level, fire, i)) {
                 case DONE -> {
                     return StationAdapters.StationPhase.READY;
                 }
@@ -152,7 +160,7 @@ final class CampfireStationAdapter implements StationAdapters.Adapter {
             return vanilla() != null && (recipe == null ? vanilla().collectAvailable(level, villager, anchor, def) : vanilla().collect(level, villager, anchor, def, recipe));
         boolean any = false;
         for (int i = 0; i < fire.getItems().size(); i++) {
-            if (classify(level, fire.getItems().get(i)) != Piece.DONE)
+            if (classify(level, fire, i) != Piece.DONE)
                 continue;
             VillagerHands.give(villager, fire.take(i));
             any = true;
@@ -175,8 +183,8 @@ final class CampfireStationAdapter implements StationAdapters.Adapter {
         BlockEntity be = level.getBlockEntity(anchor);
         if (!(be instanceof FeedbackCampfireBlockEntity fire) || recipe.inputs().isEmpty())
             return false;
-        for (ItemStack stack : fire.getItems())
-            if (recipe.inputs().get(0).matches(stack) && classify(level, stack) == Piece.RAW)
+        for (int i = 0; i < fire.getItems().size(); i++)
+            if (recipe.inputs().get(0).matches(fire.getItems().get(i)) && classify(level, fire, i) == Piece.RAW)
                 return true;
         return false;
     }

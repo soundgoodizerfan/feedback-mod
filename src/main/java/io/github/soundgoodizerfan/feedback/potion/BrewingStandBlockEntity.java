@@ -165,6 +165,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         if (memory == null || replaying || water < PotionTuning.BOTTLE_MB || queue.isEmpty() || bottles() > 0 || !memory.heatMatches(temperature))
             return false;
         replaying = true;
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0); // the stand is the starter's; a village cook marks theirs after
         setChanged();
         return true;
     }
@@ -299,6 +300,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
 
     /** Tip the pot out: the water and everything in it is spent. */
     public void empty() {
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         water = 0;
         spendIngredients();
         reset();
@@ -490,6 +492,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
             return "feedback.stand.nothing";
         if (potency <= PotionTuning.LADLE_POTENCY)
             return "feedback.stand.weak";
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         float[] p = marker();
         float d = (float) Math.hypot(p[0], p[1]), k = d <= PotionTuning.LADLE_STEP ? 1f : PotionTuning.LADLE_STEP / d;
         ax -= p[0] * k;
@@ -510,6 +513,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
             return "feedback.stand.nothing";
         if (temperature < PotionTuning.COOK_TU)
             return "feedback.stand.cold";
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         if (player != null)
             stirrer = player.getUUID();
         float[] p = marker();

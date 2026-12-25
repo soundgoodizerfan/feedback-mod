@@ -25,6 +25,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import io.github.soundgoodizerfan.feedback.process.VillagerLoad;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -52,9 +53,14 @@ final class VesselStationAdapter implements StationAdapters.Adapter {
         return level.getBlockEntity(anchor) instanceof ThermalVesselBlockEntity v ? v : null;
     }
 
-    private static Slot classify(ServerLevel level, ItemStack stack, VesselKind kind) {
+    /** What slot {@code i} holds; a load a villager did not put there is foreign, whatever it is: a cook takes only their own. */
+    private static Slot classify(ServerLevel level, ThermalVesselBlockEntity v, int i) {
+        ItemStack stack = v.getItem(i);
+        VesselKind kind = v.getKind();
         if (stack.isEmpty())
             return Slot.EMPTY;
+        if (!VillagerLoad.is(v, i))
+            return Slot.FOREIGN;
         var food = Cooking.findCookable(level, stack);
         if (food.isPresent())
             return Cooking.doneness(food.get(), Cooking.state(stack, food.get())) == Cooking.Doneness.RAW ? Slot.WORKING : Slot.DONE;
@@ -80,9 +86,12 @@ final class VesselStationAdapter implements StationAdapters.Adapter {
         if (v == null)
             return 0;
         int free = 0;
-        for (int i = 0; i < ThermalVesselBlockEntity.SLOTS; i++)
+        for (int i = 0; i < ThermalVesselBlockEntity.SLOTS; i++) {
+            if (classify(level, v, i) == Slot.FOREIGN)
+                return 0; // a player's load is in the vessel: never load beside it
             if (v.getItem(i).isEmpty())
                 free++;
+        }
         return free;
     }
 
@@ -106,7 +115,7 @@ final class VesselStationAdapter implements StationAdapters.Adapter {
         float need = 0f;
         for (int i = 0; i < ThermalVesselBlockEntity.SLOTS; i++) {
             ItemStack stack = v.getItem(i);
-            switch (classify(level, stack, v.getKind())) {
+            switch (classify(level, v, i)) {
                 case DONE -> done = true;
                 case FOREIGN -> foreign = true;
                 case WORKING -> {
@@ -173,7 +182,7 @@ final class VesselStationAdapter implements StationAdapters.Adapter {
     public boolean insert(ServerLevel level, VillagerEntityMCA villager, BlockPos anchor, WorkstationDef def, DiscoveredRecipe recipe) {
         ThermalVesselBlockEntity v = vessel(level, anchor);
         RecipeIngredient wanted = input(recipe);
-        if (v == null || wanted == null || !v.getTank().isEmpty())
+        if (v == null || wanted == null || !v.getTank().isEmpty() || capacity(level, anchor, def) == 0)
             return false;
         int free = -1;
         for (int i = 0; i < ThermalVesselBlockEntity.SLOTS && free < 0; i++)
@@ -191,6 +200,7 @@ final class VesselStationAdapter implements StationAdapters.Adapter {
         }
         fuel(level, villager, v, def);
         v.setItem(free, one);
+        VillagerLoad.mark(v, free);
         VillagerHands.tender(anchor, villager);
         TownsteadCompat.applied("villagers load vessels");
         return true;
@@ -228,7 +238,7 @@ final class VesselStationAdapter implements StationAdapters.Adapter {
         boolean any = false;
         for (int i = 0; i < ThermalVesselBlockEntity.SLOTS; i++) {
             ItemStack stack = v.getItem(i);
-            if (classify(level, stack, v.getKind()) != Slot.DONE)
+            if (classify(level, v, i) != Slot.DONE)
                 continue;
             // The vessel stamps the heat the piece leaves with, as it does for a hand or a hopper.
             VillagerHands.give(villager, v.removeItem(i, stack.getCount()));
@@ -255,7 +265,7 @@ final class VesselStationAdapter implements StationAdapters.Adapter {
             return false;
         for (int i = 0; i < ThermalVesselBlockEntity.SLOTS; i++) {
             ItemStack stack = v.getItem(i);
-            if (wanted.matches(stack) && classify(level, stack, v.getKind()) == Slot.WORKING)
+            if (wanted.matches(stack) && classify(level, v, i) == Slot.WORKING)
                 return true;
         }
         return false;

@@ -439,12 +439,14 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
     @Override
     public ItemStack removeItem(int slot, int count) {
         resetSlotProgress(slot);
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, slot);
         return stampLeaving(slot, ContainerHelper.removeItem(items, slot, count));
     }
 
     @Override
     public ItemStack removeItemNoUpdate(int slot) {
         resetSlotProgress(slot);
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, slot);
         return stampLeaving(slot, ContainerHelper.takeItem(items, slot));
     }
 
@@ -467,6 +469,8 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
 
     @Override
     public void setItem(int slot, ItemStack stack) {
+        // whoever sets a slot but the village cook (who marks it after) makes it theirs
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, slot);
         if (!ItemStack.isSameItemSameComponents(items.get(slot), stack))
             resetSlotProgress(slot);
         if (slot < SLOTS && !ItemStack.isSameItemSameComponents(items.get(slot), stack))

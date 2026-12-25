@@ -22,6 +22,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.process.VillagerLoad;
 
 /**
  * A villager at a brewing stand repeats the last good brew a player made in it: a bucket of water in, each ingredient in the order it went in (the
@@ -73,8 +74,9 @@ final class BrewAdapter implements StationAdapters.Adapter {
             return StationPhase.FOREIGN;
         if (stand.replaying())
             return StationPhase.WORKING;
+        // bottles a villager's brew made are the only ones a cook takes; any others are a player's
         if (stand.bottles() > 0)
-            return StationPhase.READY;
+            return VillagerLoad.is(stand, 0) ? StationPhase.READY : StationPhase.FOREIGN;
         return stand.water() > 0 || !ingredientsEmpty(stand) ? StationPhase.FOREIGN : StationPhase.IDLE;
     }
 
@@ -122,6 +124,7 @@ final class BrewAdapter implements StationAdapters.Adapter {
             }
             return false;
         }
+        VillagerLoad.mark(stand, 0);
         TownsteadCompat.applied("brewing stand: a villager repeated a remembered brew");
         return true;
     }
@@ -141,7 +144,7 @@ final class BrewAdapter implements StationAdapters.Adapter {
     @Override
     public boolean collectAvailable(ServerLevel level, VillagerEntityMCA villager, BlockPos anchor, WorkstationDef def) {
         BrewingStandBlockEntity stand = stand(level, anchor);
-        if (stand == null)
+        if (stand == null || !VillagerLoad.is(stand, 0))
             return false;
         boolean any = false;
         for (int i = 0; i < PotionTuning.BOTTLES; i++) {
@@ -152,6 +155,8 @@ final class BrewAdapter implements StationAdapters.Adapter {
             StationProtocols.giveBack(villager, bottle);
             any = true;
         }
+        if (stand.bottles() == 0)
+            VillagerLoad.clear(stand, 0);
         return any;
     }
 

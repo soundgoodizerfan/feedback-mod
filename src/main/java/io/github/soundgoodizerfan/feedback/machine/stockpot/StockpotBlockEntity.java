@@ -186,6 +186,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     public boolean addWater(float mb) {
         if (water + mb > VesselTuning.POT_MAX_WATER_MB)
             return false;
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0); // a pot added to is the adder's; the village cook marks theirs after
         // Water is not food: it dilutes but leaves the cook progress alone.
         mix(mb, true);
         water += mb;
@@ -197,6 +198,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     public boolean addFood(ItemStack food, Cooking.Entry entry) {
         if (items() >= VesselTuning.POT_MAX_ITEMS)
             return false;
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         float vol = VesselTuning.POT_ITEM_MB;
         FoodProperties held = food.has(DataComponents.FOOD) ? food.get(DataComponents.FOOD) : food.getItem().components().get(DataComponents.FOOD);
         FoodProperties done = entry.cooked().map(i -> i.components().get(DataComponents.FOOD)).orElse(held);
@@ -236,6 +238,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     public boolean addPinch(Cooking.Entry entry) {
         if (volume() <= 0f)
             return false;
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         saltMass += VesselTuning.POT_ITEM_MB;
         entry.food().actives().forEach((name, strength) -> compoundMass.merge(name, strength * VesselTuning.POT_ITEM_MB, Float::sum));
         changed();
@@ -258,6 +261,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         var made = io.github.soundgoodizerfan.feedback.potion.Lacing.of(potion, level, servings());
         if (made.isEmpty())
             return false;
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         lacing = made.get();
         changed();
         return true;
@@ -360,6 +364,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     }
 
     public void empty() {
+        io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         uncredited = 0;
         water = solid = massSum = rawNutrition = cookedNutrition = rawSaturation = cookedSaturation = toxinMass = pathogenMass = saltMass = boiled = cook = charred = fatMass = fibreMass = mixed = scum = folded = 0f;
         compoundMass.clear();
