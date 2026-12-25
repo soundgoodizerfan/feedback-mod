@@ -78,7 +78,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * water -- the noble metal first, then whatever was waiting behind it, which plates onto the
  * cathode the player has not yet taken. Purity is judged on the whole deposit when it comes off
  * ({@link ElectricMachineTuning#ELECTROLYTIC_PURE_FRACTION}), so a few minutes too long turns a cathode of copper
- * into copper scrap. The faster, hotter supply is also the one that punishes a late hand.
+ * into scrap of the copper and of whatever plated with it, each in its own share. The faster, hotter supply is also the one that punishes a late hand.
  *
  * <h2>The water remembers (philosophy 9)</h2>
  * Metal that did not plate stays dissolved. A brass anode refined at low voltage leaves its zinc
@@ -468,7 +468,9 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
 
     /**
      * Strips every whole ingot's worth of deposit off the cathode. Ingots of the dominant metal if
-     * the deposit is pure enough, that metal's scrap if it is not; a part-ingot stays plated.
+     * the deposit is pure enough; if it is not, scrap of each metal in its own whole shares, the odd
+     * pieces left over (and the share of a metal with no scrap form) counted as the dominant's scrap,
+     * so the pieces never outnumber what the deposit holds. A part-ingot stays plated.
      */
     public List<ItemStack> takeCathode() {
         float total = 0f;
@@ -479,7 +481,8 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
                 dominant = e.getKey();
         }
         int whole = (int) Math.floor(total / FTuning.QU_PER_INGOT.value() + 1e-4f);
-        Material material = dominant == null ? null : MaterialTable.get().materials().get(dominant);
+        Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
+        Material material = dominant == null ? null : materials.get(dominant);
         if (whole <= 0 || material == null)
             return List.of();
         boolean pure = purity(deposit.get(dominant), total) >= ElectricMachineTuning.ELECTROLYTIC_PURE_FRACTION;
@@ -487,14 +490,30 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
         if (item.isEmpty())
             return List.of();
 
+        // piece count per item form; the dominant's entry takes whatever the others cannot
+        Map<Item, Integer> pieces = new java.util.LinkedHashMap<>();
+        int given = 0;
+        if (!pure)
+            for (Map.Entry<ResourceLocation, Float> e : deposit.entrySet()) {
+                Material m = materials.get(e.getKey());
+                Optional<Item> scrap = m == null || e.getKey().equals(dominant) ? Optional.empty() : m.item(e.getKey(), "scrap");
+                int n = scrap.isEmpty() ? 0 : Math.min(whole - given, (int) Math.floor(e.getValue() / FTuning.QU_PER_INGOT.value() + 1e-4f));
+                if (n > 0) {
+                    pieces.merge(scrap.get(), n, Integer::sum);
+                    given += n;
+                }
+            }
+        pieces.merge(item.get(), whole - given, Integer::sum);
+
         scale(deposit, 1f - whole * FTuning.QU_PER_INGOT.value() / total);
         setChanged();
         List<ItemStack> out = new ArrayList<>();
-        for (int left = whole; left > 0; ) {
-            ItemStack stack = new ItemStack(item.get(), Math.min(left, item.get().getDefaultMaxStackSize()));
-            left -= stack.getCount();
-            out.add(stack);
-        }
+        for (Map.Entry<Item, Integer> e : pieces.entrySet())
+            for (int left = e.getValue(); left > 0; ) {
+                ItemStack stack = new ItemStack(e.getKey(), Math.min(left, e.getKey().getDefaultMaxStackSize()));
+                left -= stack.getCount();
+                out.add(stack);
+            }
         return out;
     }
 

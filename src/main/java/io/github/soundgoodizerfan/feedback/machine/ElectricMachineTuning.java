@@ -231,7 +231,7 @@ public final class ElectricMachineTuning {
 
     /**
      * Placeholder. The share of the dominant metal a cathode needs to come off as ingots; below
-     * it the whole deposit is that metal's scrap. Spoil only (todo id:electrolytic-cathode-smelter).
+     * it the deposit comes off as scrap of each metal in its share, to be refined again.
      */
     public static final float ELECTROLYTIC_PURE_FRACTION = 0.95f;
 
