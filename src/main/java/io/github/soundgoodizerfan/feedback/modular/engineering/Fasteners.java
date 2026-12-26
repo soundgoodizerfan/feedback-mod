@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.engineering;
 
-import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
 import io.github.soundgoodizerfan.feedback.core.unit.St;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 import java.util.Set;
@@ -109,18 +109,16 @@ public final class Fasteners {
         return FORMS.contains(form);
     }
 
-    /** Invented. The holding strength (St) at which a fastener's material reaches grade 2, 3, 4 and 5, and the toughness (St) at which half its strength counts. */
-    private static final float[] GRADES = {3f, 5.5f, 10f, 20f};
-    private static final float TOUGHNESS_HALF = 20f;
+    /** Invented. The holding strength (St) at which a fastener's material reaches grade 2, 3, 4 and 5. */
+    private static final float[] GRADES = {2.5f, 5f, 8.5f, 17.5f};
 
     /**
      * The grade (1 to 5) of a fastener of {@code m}: how much it holds, its yield strength, less for a brittle one (its head snaps off as it is
      * driven) and up to half for one that corrodes (it seizes and thins in its hole).
      */
     public static int grade(Material m) {
-        float toughness = m.mechanical().toughness().map(St::value).orElse(0f);
         float holds = m.mechanical().yieldStrength().map(St::value).orElse(0f) * (0.5f + 0.5f * m.corrosionResistance().orElse(0f))
-                * GearTuning.saturate(toughness, TOUGHNESS_HALF);
+                * ModularBake.tough(m);
         int grade = 1;
         for (float step : GRADES)
             if (holds >= step)

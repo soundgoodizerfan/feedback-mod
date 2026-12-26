@@ -413,7 +413,7 @@ public final class GunTuning {
      * {@code VENT_OPEN_MIN}), and leaks {@code VENT_LEAK} of a shot, less the harder its seat.
      */
     public static final float FIT_HARD_MATCH = 8f, FIT_WEAR_WORST = 1f / 180f, FIT_WEAR_FLOOR = 2e-6f,
-            VENT_OPEN_AT_EQUAL = 0.9f, VENT_OPEN_MAX = 0.98f, VENT_OPEN_MIN = 0.3f, VENT_LEAK = 0.1f, VENT_SEAT_HARD_HALF = 6f;
+            VENT_OPEN_AT_EQUAL = 0.9f, VENT_OPEN_MAX = 0.98f, VENT_OPEN_MIN = 0.3f, VENT_LEAK = 0.1f;
 
     /**
      * Handling fittings ({@link HandlingPhysics}). A leg, a stock's core or a grip's frame holds by {@code ModularBake.strong}, a pad
@@ -422,7 +422,7 @@ public final class GunTuning {
      */
     public static final float BIPOD_MAX_KICK_CUT = 0.6f, BIPOD_MAX_SPREAD_CUT = 0.7f, STOCK_MAX_KICK_CUT = 0.17f, STOCK_MAX_SPREAD_CUT = 0.5f,
             FOREGRIP_MAX_KICK_CUT = 0.3f, FOREGRIP_MAX_SPREAD_CUT = 0.35f,
-            CW_KICK_GAIN = 0.4f, CW_CYCLE_GAIN = 0.5f, CW_BRITTLE_TOUGH_HALF = 40f, CW_SLAP_BRITTLE = 0.5f,
+            CW_KICK_GAIN = 0.4f, CW_CYCLE_GAIN = 0.5f, CW_SLAP_BRITTLE = 0.5f,
             FEED_REF_FRICTION = 0.6f, FEED_JAM_MAX = 0.2f, FEED_JAM_IMPULSE_HALF = 6f;
 
     /** A report below this is a quiet vibration, heard by sculk at a short range. */

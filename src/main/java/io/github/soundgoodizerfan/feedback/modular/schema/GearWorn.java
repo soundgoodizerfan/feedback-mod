@@ -158,10 +158,9 @@ public final class GearWorn {
         respire(f, placed, worn, table);
         f.put("fire_conduct", edge.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(0f) * pv.volume());
         f.put("armour", points * worn);
-        float matTough = ModularBake.toughness(edge);
         f.put("armour_toughness", Math.min(ModularTuning.TOUGHNESS_PIECE_MAX, ModularTuning.TOUGHNESS_MAX
                 * Math.max(0f, (share - ModularTuning.TOUGHNESS_FROM_SHARE) / (1 - ModularTuning.TOUGHNESS_FROM_SHARE))
-                * (matTough / (matTough + ModularTuning.TOUGHNESS_HALF)) + toughAdd));
+                * ModularBake.tough(edge) + toughAdd));
         // planted weight: the piece's real mass (its material's density over its covered volume), saturating, so a heavy broad plate holds its ground and a thin gold one does not
         f.put("knockback_resistance", net.minecraft.util.Mth.clamp(ModularTuning.KNOCKBACK_MAX * total / (total + ModularTuning.KNOCKBACK_HALF_MU) + groundGrip, 0f, 1f));
         f.put("slow", GearTuning.LOAD_SLOW_PER_MU * total);

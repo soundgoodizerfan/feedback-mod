@@ -106,6 +106,14 @@ public final class ModularBake {
         return GearTuning.saturate(toughness(m), GearTuning.TOUGHNESS_HALF);
     }
 
+    /**
+     * The one rule for how fast a material can move before its own weight tears it (a flywheel's rim, a rotor, a propeller's tip, a piston):
+     * the root of its strength over its density. Each part multiplies it by its own speed.
+     */
+    public static float spin(Material m) {
+        return (float) Math.sqrt(strength(m) / m.density().muPerMb());
+    }
+
     /** Toughness, else the strength it would have stood on. */
     public static float toughness(Material m) {
         return m.mechanical().toughness().map(t -> t.value()).orElse(strength(m));
@@ -552,9 +560,7 @@ public final class ModularBake {
         float torque = param(type, block, "torque", 1f)
                 * (ModularTuning.ENGINE_HEAD_TORQUE_LOW + ModularTuning.ENGINE_HEAD_TORQUE_PER_COMPRESSION * param(type, head, "compression", 1f));
         float rev = param(type, block, "rev", 1f) * param(type, crank, "rev", 1f);
-        float pSpec = (float) Math.sqrt(pm.mechanical().yieldStrength().get().value() / pm.density().muPerMb());
-        float cSpec = (float) Math.sqrt(cm.mechanical().yieldStrength().get().value() / cm.density().muPerMb());
-        rev *= Math.min(1f, cSpec / pSpec);
+        rev *= Math.min(1f, spin(cm) / spin(pm));
         float mass = io.github.soundgoodizerfan.feedback.vehicle.engine.EngineDesign.massMu(cylinders, bore, stroke,
                 meanDensity(build, data, materials, S_ENGINE_BLOCK, S_ENGINE_CRANK, S_ENGINE_HEAD), param(type, block, "mass", 1f));
         Material em = mat(plug, data, materials);

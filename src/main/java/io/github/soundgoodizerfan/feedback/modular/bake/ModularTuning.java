@@ -566,15 +566,13 @@ public final class ModularTuning {
     /** The grade a drawing assumes for a support it does not have: a middling one. */
     public static final float DRAWN_SUPPORT_GRADE = 0.5f;
     /**
-     * A plate's armour toughness is its material toughness (saturated at {@link #TOUGHNESS_HALF}) times its strength share (how far the plate's
+     * A plate's armour toughness is its material toughness ({@link ModularBake#tough}) times its strength share (how far the plate's
      * saturation is past {@link #TOUGHNESS_FROM_SHARE}), times {@link #TOUGHNESS_MAX}: a soft metal folds whatever its toughness (gold, copper), a brittle
      * gem is hard but shatters (diamond), steel and the tempered alloys are both strong and tough. A piece is capped at {@link #TOUGHNESS_PIECE_MAX}, so a
      * full set cannot pass the attribute's 20.
      */
     public static final float TOUGHNESS_FROM_SHARE = 0.7f;
-    public static final float TOUGHNESS_MAX = 6f;
-    /** Material toughness at which a plate holds half of what its toughness can give. */
-    public static final float TOUGHNESS_HALF = 20f;
+    public static final float TOUGHNESS_MAX = 7f;
     public static final float TOUGHNESS_PIECE_MAX = 5f;
     /** Density above 8 gives knockback resistance (mass is hard to push), to a cap. */
     /** Knockback resistance of a piece is {@code MAX x mass / (mass + HALF_MU)} (Mu of the whole piece) plus its grip: more worn mass, more ground held, and no density cliff. */
@@ -1122,8 +1120,8 @@ public final class ModularTuning {
     /** Crucible: heat mass of a two-slot, reference-wall brick crucible, the wall (mm) and volumetric heat (density times specific heat of brick) it is quoted at, and the tank each slot of a crucible holds. */
     public static final float CRUCIBLE_MASS = 25f, CRUCIBLE_REF_WALL_MM = 30f, CRUCIBLE_REF_VOLUMETRIC_HEAT = 1.9f * 0.84f;
     public static final float CRUCIBLE_TANK_MB_PER_SLOT = 648f;
-    /** Gas centrifuge: the rotor radius (cm) the machine's quoted minimum speed and load are for, and the rim speed constant shared with the flywheel's. */
-    public static final float CENTRIFUGE_REF_CM = 25f, ROTOR_RIM_CONSTANT = 44f;
+    /** Gas centrifuge: the rotor radius (cm) the machine's quoted minimum speed and load are for. */
+    public static final float CENTRIFUGE_REF_CM = 25f;
     /** Column tray: the hole (mm) and pitch (mm) the three decks' quoted efficiency, flow and fouling are for. A smaller hole holds back more and cokes faster; open area (hole over pitch, squared) sets the flow. */
     public static final float TRAY_REF_HOLE_MM = 15f, TRAY_REF_PITCH_MM = 40f;
     /** Heating coil: the wire gauge (percent) and turns a coil draws its quoted amps at, and the drop at which an element turns half its current to heat. */
@@ -1232,10 +1230,8 @@ public final class ModularTuning {
     public static final float TORQUE_STRIP = 0.12f;
     /** Torque minigame: ticks of holding to wind the gauge from empty to full (about two seconds). */
     public static final int TORQUE_WIND_TICKS = 42;
-    /** Ratchet (a screwdriver's pawl): the pawl material's strength at which it holds half of what a perfect one would (the saturating curve's half point). */
-    public static final float RATCHET_STRENGTH_HALF = 4f;
     /** Ratchet: the torque (share of the gauge) a pawl of no strength slips at, and what a perfect one adds; past it the pawl clicks over and the torque stops climbing. */
-    public static final float RATCHET_SLIP_BASE = 0.4f, RATCHET_SLIP_GAIN = 0.6f;
+    public static final float RATCHET_SLIP_BASE = 0.4f, RATCHET_SLIP_GAIN = 0.75f;
     /** Ratchet: the share of the band's drift between pulls a ratchet takes out (the steadier band), and the share of the last pull's torque it keeps for the next (no regrip). */
     public static final float RATCHET_STEADY = 0.6f, RATCHET_CARRY = 0.5f;
     /** Rivet (upset) minigame: the most strikes one assembly plays (one per rivet spent). */

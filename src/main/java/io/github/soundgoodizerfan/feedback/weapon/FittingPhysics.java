@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.weapon;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 /**
@@ -74,7 +75,7 @@ public record FittingPhysics(float ventYield, float bleed, float gasCut, float b
                     1f + GunTuning.SHROUD_MAX_GAIN * take * GearTuning.saturate(mu * option.param("fin_area", 1f), GunTuning.FIT_MU_HALF), 0f, 0f, 0f);
             case "relief_vent" -> {
                 float yield = m.mechanical().yieldStrength().map(y -> y.value()).orElse(0f);
-                float leak = GunTuning.VENT_LEAK * (1f - 0.7f * GearTuning.saturate(m.hardness().value(), GunTuning.VENT_SEAT_HARD_HALF));
+                float leak = GunTuning.VENT_LEAK * (1f - 0.7f * ModularBake.hard(m));
                 yield new FittingPhysics(yield, leak, 0f, 1f, 1f, 1f, 0f, 0f, wear * option.param("port_area", 1f), service, melt);
             }
             case "eddy_sleeve" -> base.with(0f, 0f, 1f, 1f, 1f, option.param("eddy", 0f) * m.get(MaterialFacets.AMPACITY).orElse(0f), 0f, 0f);

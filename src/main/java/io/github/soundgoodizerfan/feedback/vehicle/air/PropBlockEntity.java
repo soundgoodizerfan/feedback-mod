@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.vehicle.air;
 
 import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 import org.jetbrains.annotations.Nullable;
@@ -253,7 +254,7 @@ public class PropBlockEntity extends RotationNode implements BlockEntitySubLevel
         float limit = wet ? VehicleTuning.PROP_TIP_SPEED_WATER : VehicleTuning.PROP_TIP_SPEED_CAP;
         if (m != null && m.mechanical().yieldStrength().isPresent() && m.density().muPerMb() > 0f)
             limit = Math.min(limit, VehicleTuning.PROP_TIP_SPEED_PER_SQRT_SPECIFIC_YIELD
-                    * (float) Math.sqrt(m.mechanical().yieldStrength().get().value() / m.density().muPerMb()));
+                    * ModularBake.spin(m));
         tipLimit = limit;
         float n = Math.abs(turn) / 60f;
         float tip = (float) (Math.PI * d.diameter() * n);

@@ -126,9 +126,7 @@ public final class ToolAbilities {
         var material = part == null ? null : materials.get(part.material());
         if (material == null)
             return 0f;
-        return Math.max(0.01f, io.github.soundgoodizerfan.feedback.combat.gear.GearTuning.saturate(
-                io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.strength(material),
-                io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.RATCHET_STRENGTH_HALF));
+        return Math.max(0.01f, io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.strong(material));
     }
 
     /** The wear points a craft costs {@code driver}, from the base {@code wear}: a long shaft twists and tires. */

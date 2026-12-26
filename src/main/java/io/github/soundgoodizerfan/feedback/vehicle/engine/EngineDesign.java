@@ -8,6 +8,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.soundgoodizerfan.feedback.core.unit.Mu;
 import io.github.soundgoodizerfan.feedback.core.unit.Rpm;
 import io.github.soundgoodizerfan.feedback.core.unit.Su;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -144,11 +145,9 @@ public record EngineDesign(int cylinders, int boreMm, int strokeMm, ResourceLoca
      * the stand does not offer it.
      */
     public Rpm redline(Material m) {
-        var yield = m.mechanical().yieldStrength();
-        if (yield.isEmpty() || m.density().muPerMb() <= 0)
+        if (m.mechanical().yieldStrength().isEmpty() || m.density().muPerMb() <= 0)
             return new Rpm(0f);
-        float pistonSpeed = VehicleTuning.ENGINE_PISTON_SPEED_PER_SQRT_SPECIFIC_YIELD
-                * (float) Math.sqrt(yield.get().value() / m.density().muPerMb());
+        float pistonSpeed = VehicleTuning.ENGINE_PISTON_SPEED_PER_SQRT_SPECIFIC_YIELD * ModularBake.spin(m);
         return new Rpm(pistonSpeed / (2 * strokeMm / 1000f) * 60 * revMult);
     }
 

@@ -7,7 +7,6 @@ import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationTuning;
 import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.core.unit.St;
 import io.github.soundgoodizerfan.feedback.machine.Wearing;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -15,6 +14,7 @@ import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.modular.bake.FigureStore;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.core.unit.Drag;
 import io.github.soundgoodizerfan.feedback.core.unit.Inertia;
@@ -132,8 +132,7 @@ public class ShaftBlockEntity extends RotationNode implements Wearing, io.github
 
     /** The rim speed, RPM, a flywheel of cast iron holds without strain. */
     public static Rpm rimLimitRpm(Material metal) {
-        float yield = metal.mechanical().yieldStrength().map(St::value).orElse(1f);
-        return new Rpm(FTuning.FLYWHEEL_RIM_RPM_PER_ROOT * (float) Math.sqrt(yield / metal.density().muPerMb()));
+        return new Rpm(FTuning.FLYWHEEL_RIM_RPM_PER_ROOT * ModularBake.spin(metal));
     }
 
     @Override

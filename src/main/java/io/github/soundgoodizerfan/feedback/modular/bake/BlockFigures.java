@@ -213,7 +213,7 @@ float mass = ModularBake.param(type, part, "mass", 1f) * ModularTuning.STORE_MAS
                 float r = role.axis("radius") / ModularTuning.CENTRIFUGE_REF_CM;
                 out.putFloat("MinRpm", io.github.soundgoodizerfan.feedback.machine.MachineTuning.CENTRIFUGE_MIN_RPM / (float) Math.sqrt(r));
                 out.putFloat("Load", io.github.soundgoodizerfan.feedback.machine.MachineTuning.CENTRIFUGE_LOAD_SU.value() * r * r * (float) m.density().muPerMb() / 7.9f);
-                out.putFloat("TearRpm", ModularTuning.ROTOR_RIM_CONSTANT * (float) Math.sqrt(m.mechanical().yieldStrength().get().value() / m.density().muPerMb()) / (r * ModularTuning.CENTRIFUGE_REF_CM / 50f));
+                out.putFloat("TearRpm", FTuning.FLYWHEEL_RIM_RPM_PER_ROOT * ModularBake.spin(m) / (r * ModularTuning.CENTRIFUGE_REF_CM / 50f));
             }
             // A deck's three shapes are the old bubble-cap, sieve and packed trays; the hole and pitch drilled in it tune them: a finer hole holds back more
             // of the vapour and cokes faster, the open area (hole over pitch, squared) is how much it takes a tick.
@@ -380,7 +380,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
                 if (m.mechanical().yieldStrength().isPresent() && m.density().muPerMb() > 0)
                     out.putFloat("TipLimit", Math.min(io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning.PROP_TIP_SPEED_CAP,
                             io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning.PROP_TIP_SPEED_PER_SQRT_SPECIFIC_YIELD
-                                    * (float) Math.sqrt(m.mechanical().yieldStrength().get().value() / m.density().muPerMb())));
+                                    * ModularBake.spin(m)));
             }
             // Crank: a longer arm is more lever and a slower hand; a flywheel (an addon) carries it through the dead spot.
             case "hand_crank" -> {
@@ -467,7 +467,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
                 float yield = m.mechanical().yieldStrength().get().value();
                 GearBuild.Fill bands = design.fill("rim_band");
                 Material bm = bands == null ? null : mat(bands, data, materials);
-                float rim = 44f * (float) Math.sqrt(yield / m.density().muPerMb()) / r * ModularBake.interp(role.axis("rim_mass"), ModularTuning.FLYWHEEL_RIM_MASS_AT, ModularTuning.FLYWHEEL_RIM);
+                float rim = FTuning.FLYWHEEL_RIM_RPM_PER_ROOT * ModularBake.spin(m) / r * ModularBake.interp(role.axis("rim_mass"), ModularTuning.FLYWHEEL_RIM_MASS_AT, ModularTuning.FLYWHEEL_RIM);
                 if (bm != null && bm.mechanical().yieldStrength().isPresent())
                     rim *= 1f + 0.25f * bm.mechanical().yieldStrength().get().value() / (bm.mechanical().yieldStrength().get().value() + yield);
                 out.putFloat("Inertia", inertia);

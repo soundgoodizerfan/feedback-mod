@@ -127,7 +127,7 @@ final class MachineUses {
         float limit = VehicleTuning.PROP_TIP_SPEED_CAP;
         if (m != null && m.mechanical().yieldStrength().isPresent() && m.density().muPerMb() > 0f)
             limit = Math.min(limit, VehicleTuning.PROP_TIP_SPEED_PER_SQRT_SPECIFIC_YIELD
-                    * (float) Math.sqrt(m.mechanical().yieldStrength().get().value() / m.density().muPerMb()));
+                    * ModularBake.spin(m));
         float rpm = (float) (limit / (Math.PI * p.diameter()) * 60.0);
         out.add(plain("prop.rpm", rpm, fmt(rpm)));
         out.add(new Use("prop.servo", Component.translatable(ModularMeasures.langKey("prop.servo"),

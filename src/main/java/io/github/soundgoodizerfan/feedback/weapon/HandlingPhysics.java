@@ -71,8 +71,7 @@ public final class HandlingPhysics {
 
     /** Kick multiplier at full wear: the stroke is cut short and the mass slaps the receiver, worse the more brittle it is. */
     public static float counterSlap(Material m) {
-        float brittle = 1f - GearTuning.saturate(m.mechanical().toughness().map(t -> t.value()).orElse(0f), GunTuning.CW_BRITTLE_TOUGH_HALF);
-        return 1f + GunTuning.CW_SLAP_BRITTLE * (0.5f + brittle);
+        return 1f + GunTuning.CW_SLAP_BRITTLE * (1.5f - ModularBake.tough(m));
     }
 
     /** A belt's reload multiple: a rougher feed way drags the chain. */
