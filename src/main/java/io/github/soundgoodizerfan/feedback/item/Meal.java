@@ -16,9 +16,10 @@ import net.minecraft.network.codec.StreamCodec;
 /**
  * What a ladled serving is called, whether anything live is left in it, and what its buffs are
  * (food spec 7): compound strengths as concentrations, and the fat and fibre that slow them. {@code ingredients} is material path to share of the pot (0..1), for naming. Its
- * hunger, saturation and hazards are its {@code food} component, baked at the ladle. A sauce also carries its {@link Sauce} figures.
+ * hunger, saturation and hazards are its {@code food} component, baked at the ladle. A sauce also carries its {@link Sauce} figures, and a stew thick
+ * enough to lie on food the same figures as {@code thick}: it is still a stew, with chunks no bottle takes.
  */
-public record Meal(String dish, float pathogen, Map<String, Float> compounds, float fat, float fibre, Map<String, Float> ingredients, Optional<Sauce> sauce) {
+public record Meal(String dish, float pathogen, Map<String, Float> compounds, float fat, float fibre, Map<String, Float> ingredients, Optional<Sauce> sauce, Optional<Sauce> thick) {
 
     /**
      * What makes a serving a sauce: {@code water} is the share of it that is water (free and the foods' own, 0..1), {@code hold} how well it clings
@@ -53,6 +54,15 @@ public record Meal(String dish, float pathogen, Map<String, Float> compounds, fl
         this(dish, pathogen, compounds, fat, fibre, ingredients, Optional.empty());
     }
 
+    public Meal(String dish, float pathogen, Map<String, Float> compounds, float fat, float fibre, Map<String, Float> ingredients, Optional<Sauce> sauce) {
+        this(dish, pathogen, compounds, fat, fibre, ingredients, sauce, Optional.empty());
+    }
+
+    /** What it coats food with, a sauce or a thick stew; empty for a serving that runs off. */
+    public Optional<Sauce> coating() {
+        return sauce.or(() -> thick);
+    }
+
     public static final Codec<Meal> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("dish").forGetter(Meal::dish),
             Codec.FLOAT.fieldOf("pathogen").forGetter(Meal::pathogen),
@@ -60,7 +70,8 @@ public record Meal(String dish, float pathogen, Map<String, Float> compounds, fl
             Codec.FLOAT.optionalFieldOf("fat", 0f).forGetter(Meal::fat),
             Codec.FLOAT.optionalFieldOf("fibre", 0f).forGetter(Meal::fibre),
             Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("ingredients", Map.of()).forGetter(Meal::ingredients),
-            Sauce.CODEC.optionalFieldOf("sauce").forGetter(Meal::sauce)
+            Sauce.CODEC.optionalFieldOf("sauce").forGetter(Meal::sauce),
+            Sauce.CODEC.optionalFieldOf("thick").forGetter(Meal::thick)
     ).apply(instance, Meal::new));
 
     private static final StreamCodec<RegistryFriendlyByteBuf, Map<String, Float>> FLOATS = ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.FLOAT);
@@ -76,6 +87,7 @@ public record Meal(String dish, float pathogen, Map<String, Float> compounds, fl
                 buf.writeFloat(meal.fibre());
                 FLOATS.encode(buf, meal.ingredients());
                 SAUCE.encode(buf, meal.sauce());
+                SAUCE.encode(buf, meal.thick());
             },
-            buf -> new Meal(ByteBufCodecs.STRING_UTF8.decode(buf), buf.readFloat(), FLOATS.decode(buf), buf.readFloat(), buf.readFloat(), FLOATS.decode(buf), SAUCE.decode(buf)));
+            buf -> new Meal(ByteBufCodecs.STRING_UTF8.decode(buf), buf.readFloat(), FLOATS.decode(buf), buf.readFloat(), buf.readFloat(), FLOATS.decode(buf), SAUCE.decode(buf), SAUCE.decode(buf)));
 }

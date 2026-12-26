@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "crumb": "feedback:block/feast_crumb",
+    "slice": "feedback:block/feast_slice",
+    "slice_side": "feedback:block/feast_slice_side",
+    "particle": "feedback:block/feast_crumb"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        8,
+        2,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#slice_side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#crumb",
+          "tintindex": 1
+        },
+        "east": {
+          "texture": "#crumb",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#slice_side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#slice",
+          "tintindex": 1
+        },
+        "down": {
+          "texture": "#slice",
+          "tintindex": 1
+        }
+      }
+    }
+  ]
+}

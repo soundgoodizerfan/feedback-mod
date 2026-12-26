@@ -5,6 +5,9 @@ package io.github.soundgoodizerfan.feedback.robot;
 import com.mojang.authlib.GameProfile;
 
 import io.github.soundgoodizerfan.feedback.control.data.DataLinkManager;
+import io.github.soundgoodizerfan.feedback.item.SauceBottleItem;
+import io.github.soundgoodizerfan.feedback.machine.feast.FeastBlockEntity;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
 
 import java.util.List;
@@ -201,7 +204,11 @@ public final class RobotWorker {
         fake.setItemInHand(InteractionHand.MAIN_HAND, held);
         var hit = new BlockHitResult(at, face, pos, false);
         var result = server.getBlockState(pos).useItemOn(held, server, fake, InteractionHand.MAIN_HAND, hit);
-        if (!result.consumesAction())
+        // A bottle pours by a held use, which a robot has none of: each use is one tap of it.
+        if (held.getItem() instanceof SauceBottleItem && held.has(FDataComponents.SAUCE_BOTTLE.get())) {
+            if (server.getBlockEntity(pos) instanceof FeastBlockEntity feast)
+                SauceBottleItem.step(fake, held, feast);
+        } else if (!result.consumesAction())
             server.getBlockState(pos).useWithoutItem(server, fake, hit);
         ItemStack after = fake.getItemInHand(InteractionHand.MAIN_HAND);
         fake.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);

@@ -9,5 +9,6 @@
       "effect": "minecraft:slowness",
       "ticks": 200
     }
-  ]
+  ],
+  "opposes": "warming"
 }

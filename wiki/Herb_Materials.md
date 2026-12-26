@@ -16,6 +16,7 @@ Sorted by name. **Brewing family** is the family it belongs to in the [Brewing S
 | Hanging Roots | Minerals |
 | Large Fern | Volatile oils |
 | Lily Pad | Sedatives |
+| Mint | Volatile oils |
 | Moss Block | Sedatives |
 | Nether Sprouts | Stimulant |
 | Seagrass | Minerals |
@@ -27,3 +28,7 @@ Sorted by name. **Brewing family** is the family it belongs to in the [Brewing S
 | Vine | Toxins |
 | Warped Roots | Bitter alkaloids |
 | Weeping Vines | Resins |
+
+## Mint
+
+Mint is also a cooking herb. In food it has the strongest *Cooling* perk, a little *Settling* and volatile oil. See [Crops](Crops.md#mint) for growing it.

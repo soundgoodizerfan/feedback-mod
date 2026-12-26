@@ -21,10 +21,10 @@ A heat source under the soil (a lit [Firebox](Firebox.md) or lava under a plante
 
 ## Feedback's own crops
 
-Cabbage, onion, garlic, turnip, soybeans, tomato, corn, chile pepper, rice, ginger and black pepper grow from seeds on farmland through four stages. Breaking grass has a small chance to drop a seed. A grown plant drops its food (one or two) and a seed to replant.
+Cabbage, onion, garlic, turnip, soybeans, tomato, corn, chile pepper, rice, ginger, black pepper, cucumber and mint grow from seeds through four stages, on farmland (mint also on any dirt). Breaking grass has a small chance to drop a seed. A grown plant drops its food (one or two) and a seed to replant.
 
-- **Cool crops** (cabbage, onion, garlic, turnip, soybeans) like mild to cool weather and take a frost better than wheat.
-- **Warm crops** (tomato, corn, chile pepper, ginger, black pepper) want warm weather and halt in anything near freezing.
+- **Cool crops** (cabbage, onion, garlic, turnip, soybeans, mint) like mild to cool weather and take a frost better than wheat.
+- **Warm crops** (tomato, corn, chile pepper, ginger, black pepper, cucumber) want warm weather and halt in anything near freezing.
 - **Rice** wants the same warmth and standing water within two blocks: without water it grows at its slowest rate.
 
 ## Wild crops
@@ -41,5 +41,20 @@ Each of Feedback's own crops also grows wild, as fully grown patches of a few pl
 | Chile pepper | desert, badlands, savanna |
 | Rice | swamp, mangrove swamp, river |
 | Ginger, black pepper | jungle |
+| Cucumber | jungle, savanna |
+| Mint | river, swamp, forest, birch forest, taiga |
+
+## Mint
+
+Mint grows on any dirt or farmland without tilling, faster on farmland. Its leaves are picked by hand and the plant regrows.
+
+- A grown plant flowers lilac. Use it with an empty hand to pick 1 or 2 [mint](Herb_Materials.md) leaves; the plant drops back to its second stage and grows again.
+- A plant you sowed spreads by itself onto open dirt or farmland beside it, up to three blocks from the one sown, and does not replace a plant.
+- Wild mint does not spread. Plant its seeds for a bed.
+- Village farmers sell mint seeds but do not plant them.
+
+Cucumber shows yellow flowers on its third stage and hanging cucumbers when ripe.
+
+Farmers sell cucumber seeds (4 for 3 emeralds) and mint seeds (2 for 3 emeralds) from trade level 3.
 
 Click a plant with a [thermometer](Instruments.md#thermometer) to read the weather it stands in and how well it is growing there (halted, poorly, slowly, well).

@@ -285,7 +285,11 @@ public class FItems {
             new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).build()));
     public static final DeferredItem<net.minecraft.world.item.Item> PEPPER = ITEMS.registerSimpleItem("pepper",
             new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).build()));
-    public static final DeferredItem<net.minecraft.world.item.Item> TURNIP = ITEMS.registerSimpleItem("turnip",
+    public static final DeferredItem<net.minecraft.world.item.Item> CUCUMBER = ITEMS.registerSimpleItem("cucumber",
+            new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.2f).build()));
+    public static final DeferredItem<net.minecraft.world.item.Item> MINT = ITEMS.registerSimpleItem("mint",
+            new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).build()));
+    public static final DeferredItem<net.minecraft.world.item.Item> TURNIP =ITEMS.registerSimpleItem("turnip",
             new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).build()));
     /** An egg cooked through (modular foods spec): a vanilla egg is thrown, not eaten, so only its cooked form feeds. */
     public static final DeferredItem<net.minecraft.world.item.Item> ROASTED_PUMPKIN = ITEMS.registerSimpleItem("roasted_pumpkin",

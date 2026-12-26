@@ -10,6 +10,7 @@
     "cooked": "feedback:pastry_shell"
   },
   "food": {
+    "roasted": "#eed199",
     "moisture": 0.3,
     "fat": 0.15,
     "compounds": {

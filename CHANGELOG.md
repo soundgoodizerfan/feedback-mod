@@ -7,6 +7,7 @@ Newest first. Player-facing changes only.
 - Wet steam wears multistage turbine blades by how hard they are: diamond and other very hard blades last much longer, titanium and tungsten a little less, steel the same (see Multistage Turbine).
 - Armor toughness, fastener quality, ratchets, relief vents and counterweights read how hard, strong and tough a metal is on the same scale as other gear. Netherite, hardened steel and diamond plate give a little less armor toughness; other plate metals barely change.
 - Fasteners of nickel, invar, manganese steel and a few others are one quality level better; those of osmium, beryllium, boron and a few other brittle materials are one level worse. Steel is unchanged.
+- Cucumber and mint are crops with seeds, wild patches and farmer seed trades. Cucumber wets food laid beside it; mint spreads, is picked by hand and has the strongest Cooling. Cooling and Warming in one meal undo each other (see Crops, Mint).
 - A seated thread screw flexes by its metal's yield strength: weaker metals flex more (see Lathe, Vice).
 - Wire loss per block is copper's loss divided by the metal's electrical conductivity; plutonium, gravitite, mithril, gaia, manasteel, elementium, sodium and a few other metals lose a different amount (see Copper Cable, How much it carries).
 - Suspension spring stiffness follows the metal's yield strength and travel follows its ductility; every metal damps alike (see Spring Mount, Spring metals).

@@ -76,6 +76,12 @@ public final class Plating {
         return open(stack, GearData.on(level), ClientMaterials.on(level)).isPresent();
     }
 
+    /** The container foods are laid in, of a dish or of a bare container; null for anything else. */
+    public static Fill containerIn(ItemStack stack, Level level) {
+        GearData data = GearData.on(level);
+        return open(stack, data, ClientMaterials.on(level)).map(build -> containerOf(build, data)).orElse(null);
+    }
+
     /** Whether {@code stack} is something a dish takes ({@link DishBake#edible}), whatever the dish. */
     public static boolean food(Level level, ItemStack stack) {
         return !(stack.getItem() instanceof DishItem) && located(stack, level).filter(l -> DishBake.edible(l.material())).isPresent();
@@ -168,11 +174,11 @@ public final class Plating {
         Material.Located what = food(level, food) ? located(food, level).orElse(null) : null;
         if (open == null || what == null)
             return null;
-        // A whole ladled bowl of sauce is poured over the dish, not laid in it.
-        Meal meal = food.get(FDataComponents.MEAL.get());
-        if (meal != null && meal.sauce().isPresent())
-            return pour(base, food, 1f, level);
         Fill container = containerOf(open, data);
+        // A whole ladled bowl of sauce is poured over the dish, not laid in it, and so is a thick stew where there is no bowl to lie in.
+        Meal meal = food.get(FDataComponents.MEAL.get());
+        if (meal != null && (meal.sauce().isPresent() || meal.thick().isPresent() && !DishBake.holdsLiquid(container, data)))
+            return pour(base, food, 1f, level);
         if (rolled(base, level))
             return Laid.refused("rolled");
         if (DishBake.lid(container, DishBake.foods(open), materials) != null)
@@ -263,7 +269,7 @@ public final class Plating {
         Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
         GearBuild open = open(dish, data, materials).orElse(null);
         Meal meal = sauce.get(FDataComponents.MEAL.get());
-        Material.Located what = meal == null || meal.sauce().isEmpty() ? null : located(sauce, level).orElse(null);
+        Material.Located what = meal == null || meal.coating().isEmpty() ? null : located(sauce, level).orElse(null);
         if (open == null || what == null)
             return null;
         if (rolled(dish, level))
@@ -274,10 +280,14 @@ public final class Plating {
         if (add == null)
             return Laid.refused("no");
         // Oil films over a food instead of running off it.
-        boolean oil = meal.fat() > 0.5f && meal.sauce().get().water() < ModularTuning.SAUCE_OIL_WATER;
-        if (!oil && meal.sauce().get().hold() < VesselTuning.POT_SAUCE_HOLD && !DishBake.holdsLiquid(containerOf(open, data), data))
+        Meal.Sauce coating = meal.coating().get();
+        boolean oil = meal.fat() > 0.5f && coating.water() < ModularTuning.SAUCE_OIL_WATER;
+        if (!oil && coating.hold() < VesselTuning.POT_SAUCE_HOLD && !DishBake.holdsLiquid(containerOf(open, data), data))
             return Laid.refused("runs_out");
-        add = add.withState(DishBake.SHARE, share);
+        Map<String, Float> state = new HashMap<>(add.state());
+        state.putAll(DishBake.coating(coating));
+        state.put(DishBake.SHARE, share);
+        add = add.withState(state);
         open = aged(open, dish, data, materials);
         List<Fill> foods = new ArrayList<>(DishBake.foods(open));
         float coats = 0f;
@@ -518,6 +528,9 @@ public final class Plating {
         Fill top = foods.get(at);
         float have = DishBake.amount(top), take = Math.min(have, most);
         ItemStack sauce = DishBake.servingOf(top);
+        // A thick stew's chunks do not go up a bottle's neck.
+        if (sauce.get(FDataComponents.MEAL.get()).sauce().isEmpty())
+            return null;
         if (ItemHeat.tracked(dish, level))
             ItemHeat.set(sauce, ItemHeat.get(dish, level), level);
         Lacing dose = dish.get(FDataComponents.LACING.get());

@@ -1,0 +1,41 @@
+{
+  "color": "#4fa36c",
+  "kind": "herb",
+  "traits": [
+    "vegetal",
+    "seasoning"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "feedback:mint"
+  },
+  "food": {
+    "scale": 0.5,
+    "shape": "sheet",
+    "moisture": 0.8,
+    "fibre": 0.3,
+    "compounds": {
+      "vitamin": 0.02,
+      "volatile_oil": 0.05
+    },
+    "perks": {
+      "cooling": 0.1,
+      "settling": 0.04
+    }
+  },
+  "potion": {
+    "family": "volatile_oil",
+    "heading": 128,
+    "reach": 0.165,
+    "shape": {
+      "type": "wave",
+      "cycles": 1,
+      "amp": 0.2
+    }
+  },
+  "parent": "_kind_herb",
+  "attuning_elements": {
+    "ember": -50,
+    "zephyr": 50
+  }
+}

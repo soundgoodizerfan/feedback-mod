@@ -24,8 +24,10 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
+import io.github.soundgoodizerfan.feedback.process.FoodState;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -37,6 +39,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -51,7 +54,9 @@ import net.neoforged.neoforge.client.event.ModelEvent;
  * Draws a placed dish. A bowl, a crock, a plate and a skewer are their own models ({@code scripts/feast_models.py}) in their material's
  * colour, and each food laid is one too: whole, the shape its material names or its kind's; cut, the shape its slice is drawn as. A bowl and a
  * crock are filled with the food there is most of to a level that rises with each food laid and falls with each helping, the foods lying in
- * it. A sauce lies over each food it touches, following its model, and alone it fills the bowl. Any other dish is its item laid flat, smaller as helpings are eaten.
+ * it. A sauce lies over each food it touches, following its model, and alone it fills the bowl. A pie, a flatbread, a loaf and a sandwich are eaten
+ * with their container, so they are built of quarters and each helping takes one or more away. A pot's serving is its bowl, filled. Any other food is its item laid
+ * flat, smaller as helpings are eaten.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
@@ -60,7 +65,17 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
             CROCK = MovingParts.part("feast_crock"), PLATE = MovingParts.part("feast_plate"), SKEWER = MovingParts.part("feast_skewer"),
             WOODEN_SKEWER = MovingParts.part("feast_skewer_wood"), FILL = MovingParts.part("feast_fill"), PIECE = MovingParts.part("feast_piece"),
             CHUNK = MovingParts.part("feast_chunk"), PINCH = MovingParts.part("feast_pinch"), PINCH_PLATE = MovingParts.part("feast_pinch_plate"),
-            PINCH_SKEWER = MovingParts.part("feast_pinch_skewer");
+            PINCH_SKEWER = MovingParts.part("feast_pinch_skewer"), STEW = MovingParts.part("feast_stew"), PIE = MovingParts.part("feast_pie"),
+            PIE_FILL = MovingParts.part("feast_pie_fill"), PIE_BITS = MovingParts.part("feast_pie_bits"), PIE_CLOSED = MovingParts.part("feast_pie_closed"),
+            PIE_LATTICE = MovingParts.part("feast_pie_lattice"), FLATBREAD = MovingParts.part("feast_flatbread"), SLICE = MovingParts.part("feast_bread"),
+            LAYER_A = MovingParts.part("feast_layer_a"), LAYER_B = MovingParts.part("feast_layer_b"), LOAF = MovingParts.part("feast_loaf"),
+            LOAF_END = MovingParts.part("feast_loaf_end"), LOAF_BITS = MovingParts.part("feast_loaf_bits"), LOAF_BITS_B = MovingParts.part("feast_loaf_bits_b"), ROLL = MovingParts.part("feast_roll"),
+            ROLL_END = MovingParts.part("feast_roll_end");
+
+    /** The doughs' models before they are baked. */
+    private static final Map<ModelResourceLocation, ModelResourceLocation> RAW = Map.of(PIE, MovingParts.part("feast_pie_raw"), PIE_CLOSED, MovingParts.part("feast_pie_closed_raw"),
+            PIE_LATTICE, MovingParts.part("feast_pie_lattice_raw"), FLATBREAD, MovingParts.part("feast_flatbread_raw"), LOAF, MovingParts.part("feast_loaf_raw"),
+            LOAF_END, MovingParts.part("feast_loaf_end_raw"), ROLL, MovingParts.part("feast_roll_raw"), ROLL_END, MovingParts.part("feast_roll_end_raw"));
 
     /** The shapes a cut food lies in, and those a whole one may name ({@code Material.Food.shape}). */
     private static final Map<String, ModelResourceLocation> SLICES = parts("feast_slice_", "round", "meat", "fish", "wedge", "bread", "mince"),
@@ -83,7 +98,13 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
     private static final float LIFT = 0.032f;
     /** A slice of a fruit or a vegetable is modelled half as wide again as the whole one. */
     private static final float PLANT_SLICE = 2 / 3f;
-    private static final int ON_SKEWER = 4;
+    /** How many foods a skewer and a sandwich show: the last ones laid. */
+    private static final int ON_SKEWER = 4, LAYERS = 4;
+    /** Which quarter of a flatbread ({@link #quarter}) each spot is on, and the spot on the quarter eaten last. */
+    private static final int[] QUARTER_OF = {3, 1, 0, 2};
+    private static final int LAST_LEFT = 2;
+    /** What the inside of a bread leans to from its crust's colour, and the wood of a pot serving's bowl. */
+    private static final int PALE_CRUMB = 0xFFF2CE, OAK = 0xB8945F;
 
     private static final ResourceLocation SAUCE = Feedback.id("block/feast_sauce"), DRIP = Feedback.id("block/feast_sauce_drip");
     /** In sixteenths: how thick a sauce lies on a food, and one too thick to pour; how far it stands out from the sides, and how far down it runs. */
@@ -97,8 +118,17 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
     private record Sauce(int rgb, List<float[]> slabs) {
     }
 
-    /** What is drawn of one dish: worked out once for a stack, since a changed dish is a new one. {@code poured} is how many servings of sauce it holds. */
-    private record Look(Map<ResourceLocation, Material> materials, FeastBlockEntity.Vessel kind, ModelResourceLocation vessel, int clay, int lead, Piece[] foods, int pinch, float poured) {
+    /**
+     * What is drawn of one dish: worked out once for a stack, since a changed dish is a new one. {@code vessel} is null for one eaten with its
+     * container, {@code poured} is how many servings of sauce it holds and {@code lid} what closes it, or null.
+     * {@code raw} is a dough not half baked yet, which has none of the browned marks.
+     */
+    private record Look(Map<ResourceLocation, Material> materials, FeastBlockEntity.Vessel kind, ModelResourceLocation vessel, int clay, int lead, Piece[] foods, int pinch, float poured,
+                        ModelResourceLocation lid, boolean raw) {
+
+        ModelResourceLocation dough(ModelResourceLocation id) {
+            return raw ? RAW.getOrDefault(id, id) : id;
+        }
     }
 
     private static final Map<ItemStack, Look> LOOKS = new WeakHashMap<>();
@@ -117,8 +147,10 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
 
     @SubscribeEvent
     public static void register(ModelEvent.RegisterAdditional event) {
-        for (ModelResourceLocation id : List.of(BOWL, WOODEN_BOWL, CROCK, PLATE, SKEWER, WOODEN_SKEWER, FILL, PIECE, CHUNK, PINCH, PINCH_PLATE, PINCH_SKEWER))
+        for (ModelResourceLocation id : List.of(BOWL, WOODEN_BOWL, CROCK, PLATE, SKEWER, WOODEN_SKEWER, FILL, PIECE, CHUNK, PINCH, PINCH_PLATE, PINCH_SKEWER, STEW,
+                PIE, PIE_FILL, PIE_BITS, PIE_CLOSED, PIE_LATTICE, FLATBREAD, SLICE, LAYER_A, LAYER_B, LOAF, LOAF_END, LOAF_BITS, LOAF_BITS_B, ROLL, ROLL_END))
             event.register(id);
+        RAW.values().forEach(event::register);
         SLICES.values().forEach(event::register);
         WHOLE.values().forEach(event::register);
     }
@@ -153,7 +185,20 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
             LOOKS.put(feast.dish(), look);
         }
         MovingParts.face(pose, feast.getBlockState().getValue(FeastBlock.FACING));
+        if (look.vessel() == null) {
+            bread(look, feast.quarters(), pose, buffer, light, overlay);
+            return;
+        }
         MovingParts.draw(pose, buffer, look.vessel(), look.clay(), light, overlay);
+        if (look.kind() == FeastBlockEntity.Vessel.SERVING) {
+            float under = FLOOR + (BOWL_FULL - FLOOR) * feast.share() - 1;
+            part(pose, buffer, FILL, look.lead(), 0, under, 0, light, overlay);
+            for (Piece bits : look.foods()) {
+                pose.translate(0, under / 16f, 0);
+                draw(bits, pose, buffer, light, overlay);
+            }
+            return;
+        }
         int laid = look.foods().length, left = (int) Math.ceil(laid * feast.share());
         boolean deep = look.kind() == FeastBlockEntity.Vessel.BOWL || look.kind() == FeastBlockEntity.Vessel.CROCK;
         // Sauce alone fills a bowl as foods would.
@@ -161,7 +206,7 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
             return;
         switch (look.kind()) {
             case PLATE -> {
-                lay(look, left, 2 * ON_PLATE.length, ON_PLATE, FLOOR, 0, pose, buffer, light, overlay);
+                lay(look, left, 2 * ON_PLATE.length, ON_PLATE, FLOOR, 0, 4, pose, buffer, light, overlay);
                 pinch(look, PINCH_PLATE, 0, pose, buffer, light, overlay);
             }
             case SKEWER -> skewer(look, left, pose, buffer, light, overlay);
@@ -169,21 +214,103 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
                 float full = look.kind() == FeastBlockEntity.Vessel.CROCK ? CROCK_FULL : BOWL_FULL;
                 float top = FLOOR + (full - FLOOR) * (FIRST + (1 - FIRST) * Math.min(1f, (laid == 0 ? look.poured() : laid) / FULL_AT)) * feast.share();
                 part(pose, buffer, FILL, look.lead(), 0, top - 1, 0, light, overlay);
-                lay(look, left, IN_BOWL.length, IN_BOWL, top, SUNK, pose, buffer, light, overlay);
+                lay(look, left, IN_BOWL.length, IN_BOWL, top, SUNK, 4, pose, buffer, light, overlay);
                 pinch(look, PINCH, top - 0.5f, pose, buffer, light, overlay);
             }
         }
     }
 
-    /** The last {@code most} of the foods left, each in its spot, the first four on {@code floor}, sunk in it by their size, and the rest on them. */
-    private static void lay(Look look, int left, int most, float[][] spots, float floor, float sunk, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+    /** A dish eaten with its container, {@code left} quarters of it: a pie, a flatbread and a sandwich by its corners, a loaf and a roll by its length. */
+    private static void bread(Look look, int left, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+        Piece[] foods = look.foods();
+        int laid = foods.length, crust = look.clay(), crumb = blend(crust, PALE_CRUMB);
+        boolean filled = laid > 0 || look.poured() > 0;
+        float open = 0; // how high grains on it lie
+        for (int k = 0; k < left; k++) {
+            // Each place shows two of the foods in turn.
+            Piece one = laid == 0 ? null : foods[2 * k % laid], two = laid == 0 ? null : foods[(2 * k + 1) % laid];
+            switch (look.kind()) {
+                case PIE -> {
+                    quarter(look.dough(PIE), crust, crumb, k, 0, pose, buffer, light, overlay);
+                    if (filled)
+                        quarter(PIE_FILL, look.lead(), look.lead(), k, 0, pose, buffer, light, overlay);
+                    if (laid > 0 && look.lid() != PIE_CLOSED)
+                        quarter(PIE_BITS, one.inside(), two.inside(), k, 0, pose, buffer, light, overlay);
+                    if (look.lid() != null)
+                        quarter(look.dough(look.lid()), crust, crumb, k, 0, pose, buffer, light, overlay);
+                    open = 3;
+                }
+                case FLATBREAD -> {
+                    quarter(look.dough(FLATBREAD), crust, crumb, k, 0, pose, buffer, light, overlay);
+                    open = 1;
+                }
+                case SANDWICH -> {
+                    quarter(SLICE, crust, crumb, k, 0, pose, buffer, light, overlay);
+                    int first = Math.max(0, laid - LAYERS);
+                    for (int i = first; i < laid; i++)
+                        quarter((i - first) % 2 == 0 ? LAYER_A : LAYER_B, foods[i].inside(), foods[i].inside(), k, 2 + i - first, pose, buffer, light, overlay);
+                    if (look.lid() != null)
+                        quarter(look.lid(), crust, crumb, k, 2 + laid - first, pose, buffer, light, overlay);
+                    open = 2 + laid - first;
+                }
+                case LOAF -> {
+                    turned(look.dough(k % 3 == 0 ? LOAF_END : LOAF),crust, crumb, k > 1 ? 180 : 0, 0, pose, buffer, light, overlay);
+                    if (laid > 0)
+                        along(k % 2 == 0 ? LOAF_BITS : LOAF_BITS_B, one.inside(), two.inside(), 3 * k, pose, buffer, light, overlay);
+                }
+                default -> along(look.dough(k % 2 == 0 ? ROLL_END : ROLL), crust, look.lead(), k > 1 ? 6 : 0, pose, buffer, light, overlay);
+            }
+        }
+        if (look.kind() == FeastBlockEntity.Vessel.FLATBREAD)
+            lay(look, laid, 2 * ON_PLATE.length, ON_PLATE, 1, 0, left, pose, buffer, light, overlay);
+        if (open > 0 && look.lid() == null && left == 4)
+            pinch(look, PINCH, open, pose, buffer, light, overlay);
+    }
+
+    /** One corner of a dish, {@code k} from 0: the back west one, then round to the front west one, which is drawn as the model lies. */
+    private static void quarter(ModelResourceLocation id, int outside, int inside, int k, float y, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+        turned(id, outside, inside, 90 * (k + 1), y, pose, buffer, light, overlay);
+    }
+
+    /** A model turned about the middle of the block and lifted by sixteenths. */
+    private static void turned(ModelResourceLocation id, int outside, int inside, float degrees, float y, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+        pose.pushPose();
+        pose.translate(0.5f, y / 16f, 0.5f);
+        pose.mulPose(Axis.YP.rotationDegrees(degrees));
+        pose.translate(-0.5f, 0, -0.5f);
+        draw(id, outside, inside, pose, buffer, light, overlay);
+        pose.popPose();
+    }
+
+    /** A model moved east by sixteenths. */
+    private static void along(ModelResourceLocation id, int outside, int inside, float x, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+        pose.pushPose();
+        pose.translate(x / 16f, 0, 0);
+        draw(id, outside, inside, pose, buffer, light, overlay);
+        pose.popPose();
+    }
+
+    /** {@code rgb} four tenths of the way to {@code to}. */
+    private static int blend(int rgb, int to) {
+        return FastColor.ARGB32.lerp(0.4f, rgb, to);
+    }
+
+    /**
+     * The last {@code most} of the foods left, each in its spot, the first four on {@code floor}, sunk in it by their size, and the rest on them.
+     * Only those on the {@code quarters} of the dish that are left ({@link #quarter}) are drawn.
+     */
+    private static void lay(Look look, int left, int most, float[][] spots, float floor, float sunk, int quarters, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
         int first = Math.max(0, left - most);
+        boolean alone = look.foods().length == 1;
         for (int i = first; i < left; i++) {
             int at = i - first;
-            float[] spot = spots[at % spots.length];
+            // A food alone lies in the middle, and stays there as it is eaten, or on what is left of its bread.
+            int place = alone && quarters < 4 ? LAST_LEFT : at % spots.length;
+            if (QUARTER_OF[place] >= quarters)
+                continue;
+            float[] spot = spots[place];
             boolean upper = at >= spots.length;
-            // A food alone lies in the middle, and stays there as it is eaten.
-            float in = look.foods().length == 1 ? 0 : upper ? INWARD : 1;
+            float in = alone && quarters == 4 ? 0 : upper ? INWARD : 1;
             pose.pushPose();
             float size = look.foods()[i].size();
             pose.translate(0.5f + spot[0] * in / 16f, (floor - sunk * size + (upper ? UPPER : 0) + LIFT * (at + 1)) / 16f, 0.5f + spot[1] * in / 16f);
@@ -226,14 +353,18 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
 
     /** A food in its two colours: tint 0 its outside, 1 its inside, and a face with no tint (a leaf, a bone) its own. */
     private static void draw(Piece food, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
-        BakedModel model = Minecraft.getInstance().getModelManager().getModel(food.model());
+        draw(food.model(), food.outside(), food.inside(), pose, buffer, light, overlay);
+        sauce(food.sauce(), pose, buffer, light, overlay);
+    }
+
+    private static void draw(ModelResourceLocation id, int outside, int inside, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+        BakedModel model = Minecraft.getInstance().getModelManager().getModel(id);
         VertexConsumer out = buffer.getBuffer(RenderTypeHelper.getEntityRenderType(RenderType.solid(), false));
         for (Direction face : FACES)
             for (BakedQuad quad : model.getQuads(null, face, RANDOM)) {
-                int rgb = quad.getTintIndex() == 0 ? food.outside() : quad.getTintIndex() == 1 ? food.inside() : 0xFFFFFF;
+                int rgb = quad.getTintIndex() == 0 ? outside : quad.getTintIndex() == 1 ? inside : 0xFFFFFF;
                 out.putBulkData(pose.last(), quad, (rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, 1f, light, overlay);
             }
-        sauce(food.sauce(), pose, buffer, light, overlay);
     }
 
     /** A sauce over a food: a slab on each of its tops, its sides running down in drips. Each texel is looked up by where it lies, so slabs that meet match. */
@@ -298,17 +429,25 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
 
     private static Look look(FeastBlockEntity feast) {
         Map<ResourceLocation, Material> materials = ClientMaterials.known();
+        FeastBlockEntity.Vessel kind = feast.vessel();
+        if (kind == FeastBlockEntity.Vessel.SERVING) {
+            int[] in = ModularClient.servingColours(feast.dish());
+            Piece[] bits = in.length == 1 ? new Piece[0] : new Piece[] {new Piece(STEW, in[1], in[2], 1f, null)};
+            return new Look(materials, kind, WOODEN_BOWL, OAK, in[0], bits, -1, 0f, null, false);
+        }
         GearBuild.Fill container = feast.container();
         Material clay = materials.get(container.material());
         boolean wood = clay != null && clay.traits().contains(Material.Trait.WOODY);
-        FeastBlockEntity.Vessel kind = feast.vessel();
         ModelResourceLocation vessel = switch (kind) {
             case CROCK -> CROCK;
             case PLATE -> PLATE;
             case SKEWER -> wood ? WOODEN_SKEWER : SKEWER;
+            case PIE, FLATBREAD, ROLL, LOAF, SANDWICH -> null;
             default -> wood ? WOODEN_BOWL : BOWL;
         };
         GearBuild build = DishBake.buildOf(feast.dish());
+        GearBuild.Fill closing = build == null ? null : DishBake.lid(container, DishBake.foods(build), materials);
+        ModelResourceLocation lid = closing == null ? null : kind == FeastBlockEntity.Vessel.SANDWICH ? SLICE : closing.variant().equals("lattice") ? PIE_LATTICE : PIE_CLOSED;
         List<GearBuild.Fill> leading = build == null ? List.of() : DishBake.leading(build, GearData.known(), materials);
         int lead = leading.isEmpty() ? 0xFFFFFF : ModularClient.cutColour(leading.get(0));
         List<Piece> pieces = new ArrayList<>();
@@ -319,7 +458,7 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
         Map<Integer, GearBuild.Fill> dollops = new HashMap<>();
         for (GearBuild.Fill f : build == null ? List.<GearBuild.Fill>of() : DishBake.foods(build)) {
             Material m = materials.get(f.material());
-            if (m == null)
+            if (m == null || f == closing)
                 continue;
             if (DishBake.pinch(m)) {
                 pinch = MaterialColors.of(f);
@@ -329,7 +468,11 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
             if (DishBake.liquid(m)) {
                 if (!DishBake.coat(f, m))
                     lead = ModularClient.cutColour(f);
-                else {
+                else if (kind == FeastBlockEntity.Vessel.SANDWICH) {
+                    // Spread, it is one of the layers.
+                    int rgb = ModularClient.sauceColour(f);
+                    pieces.add(new Piece(LAYER_A, rgb, rgb, 1f, null));
+                } else {
                     poured += DishBake.amount(f);
                     if (f.state(DishBake.SAUCE_HOLD, 0f) <= VesselTuning.POT_DIP_HOLD)
                         over = f;
@@ -350,7 +493,19 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
                 pieces.set(i, new Piece(p.model(), p.outside(), p.inside(), p.size(),
                         new Sauce(ModularClient.sauceColour(on), slabs(p.model(), dollops.containsKey(i) ? DOLLOP : POURED))));
         }
-        return new Look(materials, kind, vessel, MaterialColors.of(container), lead, pieces.toArray(Piece[]::new), pinch, poured);
+        // A pie's filling is as its sauce made it.
+        if (over != null && kind == FeastBlockEntity.Vessel.PIE)
+            lead = ModularClient.sauceColour(over);
+        // A pie and a loaf brown as the dish bakes; any other dough is as it was laid.
+        FoodState state = feast.dish().get(FDataComponents.FOOD_STATE.get());
+        float cook = container.form().equals("cooked") ? 1f
+                : state != null && (kind == FeastBlockEntity.Vessel.PIE || kind == FeastBlockEntity.Vessel.LOAF) ? Math.clamp(state.cook(), 0f, 1f) : 0f;
+        int colour = MaterialColors.of(container);
+        if (vessel == null && clay != null) {
+            int laid = ModularClient.laidColour(container, clay, false);
+            colour = FastColor.ARGB32.lerp(cook, laid, clay.get(MaterialFacets.FOOD).flatMap(Material.Food::roasted).orElse(laid));
+        }
+        return new Look(materials, kind, vessel, colour, lead, pieces.toArray(Piece[]::new), pinch, poured, lid, cook < 0.5f);
     }
 
     /** How large a food is laid: a heap of mince and a sausage are the same of any food. */

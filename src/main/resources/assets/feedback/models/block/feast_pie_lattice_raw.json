@@ -1,0 +1,124 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "pie_side": "feedback:block/feast_pie_side_raw",
+    "pie_strip": "feedback:block/feast_pie_strip_raw",
+    "particle": "feedback:block/feast_pie_side_raw"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        4,
+        3
+      ],
+      "to": [
+        7,
+        5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#pie_strip",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        4,
+        5
+      ],
+      "to": [
+        5,
+        5,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#pie_strip",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        4,
+        5
+      ],
+      "to": [
+        8,
+        5,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#pie_strip",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#pie_side",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

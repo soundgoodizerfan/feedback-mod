@@ -152,7 +152,7 @@ A robot with a radio part shares work through a [Job Board](Job_Board.md). A pro
 
 ### Using the held item
 
-*Use held item ahead* lays food in a [Skillet](Skillet.md), flips it with a [Spatula](Hand_Tools.md#spatula), or does whatever a right-click with that item does on the block in front. A clumsy hand lands off the center of the face, so it may act on the wrong spot; a better brain lands closer to the center.
+*Use held item ahead* lays food in a [Skillet](Skillet.md), flips it with a [Spatula](Hand_Tools.md#spatula), or does whatever a right-click with that item does on the block in front. On a placed dish it lays one of the first carried food, pours a whole [sauce jar](Sauces.md#serving-and-storing) or pours one tap of a filled [Sauce Bottle](Sauce_Bottle.md), and the empty bowl or jar returns to the cargo. With empty cargo it picks the dish up. Hoppers and other item automation do nothing to a placed dish. A clumsy hand lands off the center of the face, so it may act on the wrong spot; a better brain lands closer to the center.
 
 ## How it works
 

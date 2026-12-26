@@ -115,9 +115,13 @@ public class SauceBottleItem extends Item {
      * would start a new one at once, and a bottle emptied into a bowl would draw it all up again.
      */
     public static void step(ServerPlayer player, ItemStack stack) {
+        step(player, stack, dish(player, player.level()));
+    }
+
+    /** One pour step onto {@code feast}, for a hand that does not aim by looking (a robot's). */
+    public static void step(ServerPlayer player, ItemStack stack, FeastBlockEntity feast) {
         SauceBottle bottle = stack.get(FDataComponents.SAUCE_BOTTLE.get());
-        FeastBlockEntity feast = bottle == null ? null : dish(player, player.level());
-        if (feast == null)
+        if (bottle == null || feast == null)
             return;
         float share = Math.min(ModularTuning.SAUCE_POUR_STEP, bottle.servings());
         // The last step pours what is left.

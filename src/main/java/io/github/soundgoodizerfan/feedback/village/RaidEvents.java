@@ -39,8 +39,10 @@ public final class RaidEvents {
         for (var seed : seeds)
             if (v.getInventory().hasAnyOf(java.util.Set.of(seed.get())))
                 return;
-        // Rice is a paddy crop and is left off the plantable tag, so a farmer is not given its seed.
-        var plantable = seeds.stream().filter(s -> !s.getId().getPath().startsWith("rice")).toList();
+        // Rice, a paddy crop, and mint, which would take over the plot, are left off the plantable tag, so a farmer is given neither.
+        var plantable = seeds.stream().filter(s -> s.get().getDefaultInstance().is(net.minecraft.tags.ItemTags.VILLAGER_PLANTABLE_SEEDS)).toList();
+        if (plantable.isEmpty())
+            return;
         v.getInventory().addItem(new ItemStack(plantable.get(Math.floorMod(v.getUUID().hashCode(), plantable.size())).get(), 8));
     }
 

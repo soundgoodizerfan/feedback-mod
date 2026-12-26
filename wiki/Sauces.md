@@ -23,7 +23,7 @@ An egg or minced garlic holds fat in the sauce: each part of egg or garlic holds
 
 ## Thickness
 
-A sauce's tooltip names how it pours. Hold Ctrl for the figure behind the word.
+A sauce's tooltip, and a thick stew's, names how it pours. Hold Ctrl for the figure behind the word.
 
 | Word | Meaning |
 | --- | --- |
@@ -50,6 +50,7 @@ A sauce poured over a placed dish coats the foods it touches. It takes none of t
 - A **coat** is half a serving. A dish takes up to four coats of sauce (two servings) and refuses more as *drenched*.
 - A sauce too thick to pour stays on the food it was put on.
 - A bowl holds any sauce. A plate holds a sauce that clings and also oil, which films over the food. A runny sauce poured on a plate is refused. A sauce over a bare plate is refused until there is something to coat.
+- A thick stew (see [Stockpot](Stockpot.md#sauce)) coats a dish the same way, by the same thickness.
 - The same sauce poured again adds to the first. A different sauce lies beside it.
 - On a hot dish an emulsion splits (see above); on a plate half of the split sauce runs off.
 

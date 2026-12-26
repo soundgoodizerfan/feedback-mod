@@ -9,5 +9,6 @@
       "effect": "minecraft:hunger",
       "ticks": 200
     }
-  ]
+  ],
+  "opposes": "cooling"
 }

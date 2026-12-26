@@ -1,0 +1,109 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "crumb": "feedback:block/feast_crumb",
+    "loaf_side": "feedback:block/feast_loaf_side",
+    "loaf_top": "feedback:block/feast_loaf_top",
+    "particle": "feedback:block/feast_crumb"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        4
+      ],
+      "to": [
+        5,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#loaf_top",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        5,
+        5
+      ],
+      "to": [
+        5,
+        6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#loaf_top",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.06,
+        1,
+        5
+      ],
+      "to": [
+        5.06,
+        5,
+        11
+      ],
+      "faces": {
+        "east": {
+          "texture": "#crumb",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#crumb",
+          "tintindex": 1
+        }
+      }
+    }
+  ]
+}

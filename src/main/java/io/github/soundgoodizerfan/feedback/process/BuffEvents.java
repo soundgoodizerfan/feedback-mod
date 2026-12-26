@@ -102,7 +102,7 @@ public final class BuffEvents {
         absorb = Math.max(0f, absorb * (1f + tune(player, compounds, "absorb")));
         float stretch = 1f + Math.max(0f, Math.min(1f, tune(player, compounds, "duration")));
         for (Map.Entry<String, Float> e : compounds.entrySet()) {
-            float strength = e.getValue() * scale;
+            float strength = FoodPerk.get().left(compounds, e.getKey()) * scale;
             if (strength < ProcessTuning.FOOD_BUFF_MIN_STRENGTH)
                 continue;
             int delay = Math.round(absorb * ProcessTuning.FOOD_BUFF_DELAY_TICKS);

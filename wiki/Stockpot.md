@@ -48,6 +48,8 @@ Stirring a pot hotter than the handle stands burns your hand; see [Spoon](Hand_T
 
 A pot is a sauce when at least half of its solids have broken down and it is thick enough to cling (a hold of 0.5). Solids break down when they are minced or powdered, or when they are pulpy (tomato, apple, onion, berries, melon) and the pot has cooked them. Starchy foods (wheat, rice, potato, corn, noodles) thicken the pot as they cook. Whole foods crowding the pot make a stew, not a sauce.
 
+A stew boiled down to a hold of 0.5 or more also clings. Its servings show the same thickness word as a sauce on the tooltip (a thin stew shows none), and a bowl of it can be poured over food on a plate, skewer or flatbread. It stays a stew: a Sauce Bottle, a sauce jar and beating do not take it. A scorched pot makes no such stew.
+
 A pot over a hold of 0.75 is too thick to pour: its servings are a dip that a [Sauce Bottle](Sauce_Bottle.md) will not take. Ladling a sauce into a bowl gives a serving named for what is in it; see [Sauces](Sauces.md). The status line and Jade say when fat is floating.
 
 ## Fat and oil

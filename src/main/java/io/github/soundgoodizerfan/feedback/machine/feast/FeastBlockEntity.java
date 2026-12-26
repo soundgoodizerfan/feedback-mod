@@ -17,14 +17,12 @@ import io.github.soundgoodizerfan.feedback.registry.FItems;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishCard;
 import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
-import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.net.HudReadoutPayload;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
-import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -35,7 +33,6 @@ import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -59,7 +56,6 @@ public class FeastBlockEntity extends BlockEntity {
 
     /** Most helpings a dish is eaten in; a smaller meal has as many as it has hunger points. */
     private static final int HELPINGS = 4;
-    private static final ResourceLocation BOWL = Feedback.id("ceramic_bowl"), PLATE = Feedback.id("ceramic_plate"), SKEWER = Feedback.id("wooden_skewer");
 
     private ItemStack dish = ItemStack.EMPTY;
     /** Helpings left, and how many the whole dish had when it was set down (0 for a bare container). */
@@ -73,22 +69,49 @@ public class FeastBlockEntity extends BlockEntity {
         return dish;
     }
 
-    /** The containers with a shape of their own; every other dish lies flat. */
+    /**
+     * What a dish stands as: a pie, a flatbread laid flat or rolled, a loaf and a sandwich are eaten away with their container, a serving is a
+     * pot's in its bowl. A food no dish is made in (a vanilla stew) is none, and lies flat.
+     */
     public enum Vessel {
-        NONE, BOWL, CROCK, PLATE, SKEWER
+        NONE, BOWL, CROCK, PLATE, SKEWER, PIE, FLATBREAD, ROLL, LOAF, SANDWICH, SERVING
     }
 
-    /** The shaped container it is in, bare or with food in it, or null. */
+    /** The container of {@link #dish}, worked out once for each: a bare one that is a plain item is looked up among the dish types. */
+    private GearBuild.Fill container;
+    private ItemStack containerOf;
+
+    /** The container it is in, bare or with food in it, or null. */
     public GearBuild.Fill container() {
-        GearBuild build = DishBake.buildOf(dish);
-        return build == null ? dish.get(FModular.FILL.get()) : build.fill(GearData.known().dishes().get(build.type()).primary());
+        if (containerOf != dish && level != null) {
+            container = dish.isEmpty() ? null : Plating.containerIn(dish, level);
+            containerOf = dish;
+        }
+        return container;
     }
 
     /** Which shape it stands as. */
     public Vessel vessel() {
+        if (dish.is(FItems.MEAL.get()))
+            return Vessel.SERVING;
         GearBuild.Fill container = container();
-        return container == null ? Vessel.NONE : container.part().equals(PLATE) ? Vessel.PLATE : container.part().equals(SKEWER) ? Vessel.SKEWER
-                : !container.part().equals(BOWL) ? Vessel.NONE : container.variant().equals("crock") ? Vessel.CROCK : Vessel.BOWL;
+        if (container == null || !container.part().getNamespace().equals(Feedback.MOD_ID))
+            return Vessel.NONE;
+        return switch (container.part().getPath()) {
+            case "ceramic_bowl" -> container.variant().equals("crock") ? Vessel.CROCK : Vessel.BOWL;
+            case "ceramic_plate" -> Vessel.PLATE;
+            case "wooden_skewer" -> Vessel.SKEWER;
+            case "pastry_dough" -> Vessel.PIE;
+            case "wrap_container", "flatbread_dough" -> container.variant().equals("roll") ? Vessel.ROLL : Vessel.FLATBREAD;
+            case "dough" -> Vessel.LOAF;
+            case "bread_slice" -> Vessel.SANDWICH;
+            default -> Vessel.NONE;
+        };
+    }
+
+    /** How many quarters of it are left, 4 for one nobody has eaten from: what a dish eaten with its container is drawn and touched by. */
+    public int quarters() {
+        return Math.clamp((int) Math.ceil(4 * share()), 1, 4);
     }
 
     /** Whether some of it is eaten. */

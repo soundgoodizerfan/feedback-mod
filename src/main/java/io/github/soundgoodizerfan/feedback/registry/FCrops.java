@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.registry;
 import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.crop.FeedbackCropBlock;
+import io.github.soundgoodizerfan.feedback.crop.MintBlock;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
@@ -23,7 +24,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class FCrops {
 
     public static final List<String> IDS = List.of("cabbage", "onion", "garlic", "turnip", "soybean",
-            "tomato", "corn", "chile_pepper", "rice", "ginger", "pepper");
+            "tomato", "corn", "chile_pepper", "rice", "ginger", "pepper", "cucumber", "mint");
 
     public static final List<DeferredItem<Item>> SEEDS = IDS.stream().map(FCrops::register).toList();
 
@@ -38,8 +39,10 @@ public final class FCrops {
     private static DeferredItem<Item> register(String id) {
         DeferredBlock<FeedbackCropBlock>[] block = new DeferredBlock[1];
         DeferredItem<Item> seed = FItems.ITEMS.register(id + "_seed", () -> new ItemNameBlockItem(block[0].get(), new Item.Properties()));
-        block[0] = FBlocks.BLOCKS.register(id + "_crop", () -> new FeedbackCropBlock(BlockBehaviour.Properties.of()
-                .noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY), seed));
+        block[0] = FBlocks.BLOCKS.register(id + "_crop", () -> {
+            var properties = BlockBehaviour.Properties.of().noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY);
+            return id.equals("mint") ? new MintBlock(properties, seed) : new FeedbackCropBlock(properties, seed);
+        });
         return seed;
     }
 }

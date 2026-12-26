@@ -56,6 +56,7 @@ import net.minecraft.world.entity.player.Player;
  *                     natural_regen, air, stamina_regen, knockback_ward, strike, frail, rest, absorb, duration, warm_regen;
  *                     modifiers of the perk's own timer: {@code warm_stretch} (share the window grows in an ultra-warm dimension),
  *                     {@code dazzle} (share every trait but {@code frail} is lost under an open daytime sky), {@code spend} (ticks one landed {@code strike} uses).
+ * @param opposes      the perk this one undoes in the same meal ({@link #left}); empty for none. Each of the two names the other.
  */
 public class FoodPerk extends SimpleJsonResourceReloadListener {
 
@@ -74,7 +75,7 @@ public class FoodPerk extends SimpleJsonResourceReloadListener {
     }
 
     public record Def(String kind, List<ResourceLocation> effects, int maxAmplifier, String target, float factor, int ticks,
-                      List<Give> grant, List<Give> drawbacks, Map<String, Float> traits) {
+                      List<Give> grant, List<Give> drawbacks, Map<String, Float> traits, String opposes) {
         static final Codec<Def> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.STRING.fieldOf("kind").forGetter(Def::kind),
                 ResourceLocation.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(Def::effects),
@@ -84,7 +85,8 @@ public class FoodPerk extends SimpleJsonResourceReloadListener {
                 Codec.intRange(0, 72000).optionalFieldOf("ticks", 0).forGetter(Def::ticks),
                 Give.CODEC.listOf().optionalFieldOf("grant", List.of()).forGetter(Def::grant),
                 Give.CODEC.listOf().optionalFieldOf("drawbacks", List.of()).forGetter(Def::drawbacks),
-                Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("traits", Map.of()).forGetter(Def::traits)
+                Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("traits", Map.of()).forGetter(Def::traits),
+                Codec.STRING.optionalFieldOf("opposes", "").forGetter(Def::opposes)
         ).apply(instance, Def::new));
 
         /** Whether a dose of it has anything to do when it comes due; the rest only shape other figures. */
@@ -286,6 +288,13 @@ public class FoodPerk extends SimpleJsonResourceReloadListener {
         float air = trait(player, "air");
         if (air > 0f && player.isUnderWater() && player.getAirSupply() < player.getMaxAirSupply())
             player.setAirSupply(Math.min(player.getMaxAirSupply(), player.getAirSupply() + Math.round(air * ProcessTuning.PERK_AIR_TICKS)));
+    }
+
+    /** The strength of {@code key} in a meal once the perk it opposes has undone its share: mint and chile in one dish leave only the stronger, by what it has over the other. */
+    public float left(Map<String, Float> actives, String key) {
+        float strength = actives.get(key);
+        Def def = key.startsWith(PREFIX) ? perks.get(key.substring(PREFIX.length())) : null;
+        return def == null || def.opposes().isEmpty() ? strength : Math.max(0f, strength - actives.getOrDefault(PREFIX + def.opposes(), 0f));
     }
 
     /** The named {@code tune} trait summed over the perks in a meal's active map, each at its blended strength. */

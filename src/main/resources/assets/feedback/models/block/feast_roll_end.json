@@ -1,0 +1,130 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "packed": "feedback:block/feast_packed",
+    "roll": "feedback:block/feast_roll",
+    "particle": "feedback:block/feast_packed"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        5
+      ],
+      "to": [
+        5,
+        4,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#roll",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        4,
+        5
+      ],
+      "to": [
+        5,
+        5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#roll",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        1.94,
+        1,
+        6
+      ],
+      "to": [
+        1.94,
+        3,
+        10
+      ],
+      "faces": {
+        "east": {
+          "texture": "#packed",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#packed",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "from": [
+        5.06,
+        1,
+        6
+      ],
+      "to": [
+        5.06,
+        3,
+        10
+      ],
+      "faces": {
+        "east": {
+          "texture": "#packed",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#packed",
+          "tintindex": 1
+        }
+      }
+    }
+  ]
+}

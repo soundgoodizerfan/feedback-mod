@@ -17,7 +17,7 @@ Generated plains, desert, savanna, snowy and taiga villages can contain:
 - **A plaza center:** a paved square with the bell, a [Market Cross](#market-cross) and a [Ledger Board](Ledger_Board.md).
 - **Guild halls:** toolsmith and mason halls where [guilds](#guilds) form (see [Guild halls](#guild-halls)).
 
-Villagers who are farmers plant and harvest the mod's [crops](Crops.md) (not rice) and carry starter seeds.
+Villagers who are farmers plant and harvest the mod's [crops](Crops.md) (not rice or mint) and carry starter seeds.
 
 A [Block Camera](Block_Camera.md) beside a road can report a player carrying Bad Omen, and the raid comes to the village center when a village is within 64 blocks.
 
