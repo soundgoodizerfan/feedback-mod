@@ -1,11 +1,13 @@
 {
   "parent": "minecraft:item/generated",
+  "loader": "neoforge:item_layers",
   "textures": {
     "layer0": "feedback:item/modular/dish/plate",
     "layer1": "feedback:item/modular/dish/plate_base",
     "layer2": "feedback:item/modular/dish/plate_main",
     "layer3": "feedback:item/modular/dish/plate_side",
-    "layer4": "feedback:item/modular/dish/plate_finish"
+    "layer4": "feedback:item/modular/dish/plate_finish",
+    "layer5": "feedback:item/modular/dish/plate_sauce"
   },
   "overrides": [
     {

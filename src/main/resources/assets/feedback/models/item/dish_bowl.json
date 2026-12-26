@@ -1,10 +1,12 @@
 {
   "parent": "minecraft:item/generated",
+  "loader": "neoforge:item_layers",
   "textures": {
     "layer0": "feedback:item/modular/dish/soup_bowl",
     "layer1": "feedback:item/modular/dish/bowl_base",
     "layer2": "feedback:item/modular/dish/bowl_main",
     "layer3": "feedback:item/modular/dish/bowl_side",
-    "layer4": "feedback:item/modular/dish/bowl_finish"
+    "layer4": "feedback:item/modular/dish/bowl_finish",
+    "layer5": "feedback:item/modular/dish/bowl_sauce"
   }
 }
