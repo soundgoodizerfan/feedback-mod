@@ -2,7 +2,8 @@
   "name": "steak_and_potatoes",
   "is": {
     "type": "dish",
-    "wet": "dry"
+    "wet": "dry",
+    "most": "other"
   },
   "has": [
     "beef",

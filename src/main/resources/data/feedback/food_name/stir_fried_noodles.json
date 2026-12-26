@@ -3,7 +3,8 @@
   "is": {
     "cuisine": "east_asian",
     "type": "dish",
-    "wet": "dry"
+    "wet": "dry",
+    "most": "grain|other"
   },
   "has": [
     "meat|fish|soybean",

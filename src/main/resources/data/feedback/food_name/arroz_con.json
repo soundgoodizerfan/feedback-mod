@@ -2,7 +2,8 @@
   "name": "arroz_con",
   "is": {
     "cuisine": "mexican",
-    "type": "dish"
+    "type": "dish",
+    "most": "grain|other"
   },
   "has": [
     "meat|fish|soybean",

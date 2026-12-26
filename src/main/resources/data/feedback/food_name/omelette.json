@@ -2,7 +2,8 @@
   "name": "omelette",
   "is": {
     "type": "dish",
-    "wet": "dry"
+    "wet": "dry",
+    "most": "other"
   },
   "has": [
     "egg",

@@ -2,7 +2,8 @@
   "name": "and_eggs",
   "is": {
     "type": "dish",
-    "wet": "dry"
+    "wet": "dry",
+    "most": "other"
   },
   "has": [
     "meat|fish",

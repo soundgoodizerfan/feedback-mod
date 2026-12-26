@@ -2,7 +2,8 @@
   "name": "surf_and_turf",
   "is": {
     "type": "dish",
-    "wet": "dry"
+    "wet": "dry",
+    "most": "other"
   },
   "has": [
     "meat",

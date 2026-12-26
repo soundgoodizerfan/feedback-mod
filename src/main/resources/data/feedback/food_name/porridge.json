@@ -1,7 +1,8 @@
 {
   "name": "porridge",
   "is": {
-    "type": "dish"
+    "type": "dish",
+    "most": "grain"
   },
   "has": [
     "starchy kind:grain minced"

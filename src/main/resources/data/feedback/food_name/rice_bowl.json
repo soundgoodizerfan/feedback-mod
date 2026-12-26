@@ -2,7 +2,8 @@
   "name": "rice_bowl",
   "is": {
     "cuisine": "east_asian",
-    "type": "dish"
+    "type": "dish",
+    "most": "grain|other"
   },
   "has": [
     "meat|fish|soybean",

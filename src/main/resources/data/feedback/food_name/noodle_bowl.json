@@ -1,0 +1,12 @@
+{
+  "name": "noodle_bowl",
+  "is": {
+    "type": "dish",
+    "wet": "dry",
+    "most": "grain",
+    "container": "ceramic_bowl"
+  },
+  "has": [
+    "noodle"
+  ]
+}

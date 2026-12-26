@@ -53,7 +53,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
      * @param name  lang key tail ({@code food.feedback.name.<name>}).
      * @param is    facts that must be one of the alternatives. A single food's: {@code doneness}, {@code method}, {@code salted}, {@code smoked}. A
      *              dish's: {@code type} (every dish rule has it), {@code container}, {@code shape}, {@code wet} (dry, broth, stew, scorched),
-     *              {@code cuisine} (absent on a tie).
+     *              {@code cuisine} (absent on a tie), {@code most} ({@link #most}).
      * @param food  words the single food has.
      * @param has   a dish's foods, each entry the words of one, no food counted twice.
      * @param lacks words the single food has not, or that none of the dish's other foods has.
@@ -287,6 +287,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         Map<String, String> all = new HashMap<>(facts);
         if (cuisine != null)
             all.put("cuisine", cuisine);
+        all.put("most", most(foods));
         for (Rule r : INSTANCE.dishes) {
             if (!r.facts(all))
                 continue;
@@ -310,6 +311,24 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             used.remove(used.size() - 1);
         }
         return false;
+    }
+
+    /** What more than half of the dish is, pinches aside: {@code grain} (with bread and noodles), {@code vegetal} (fruit and mushrooms too), else {@code other}. */
+    private static String most(List<Food> foods) {
+        float grain = 0f, vegetal = 0f, all = 0f;
+        for (Food f : foods) {
+            if (f.pinch)
+                continue;
+            all += f.amount;
+            // A soybean is a grain and a plant, and is eaten for its protein.
+            if (f.words.contains("protein"))
+                continue;
+            if (f.words.contains("kind:grain") || f.words.contains("kind:dough"))
+                grain += f.amount;
+            else if (f.words.contains("vegetal"))
+                vegetal += f.amount;
+        }
+        return grain * 2 > all ? "grain" : vegetal * 2 > all ? "vegetal" : "other";
     }
 
     /** The cuisine most of the foods share, one vote for each material; null when none leads. */
@@ -361,8 +380,8 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             for (Map<String, String> c : containers) {
                 Map<String, String> facts = new HashMap<>(c);
                 facts.put("wet", r.is.getOrDefault("wet", Set.of("dry")).iterator().next());
-                // The cuisine comes from the foods, never from here.
-                boolean fits = r.is.entrySet().stream().allMatch(e -> e.getKey().equals("cuisine") || e.getValue().contains(facts.getOrDefault(e.getKey(), "")));
+                // The cuisine and what the dish is mostly come from the foods, never from here.
+                boolean fits = r.is.entrySet().stream().allMatch(e -> e.getKey().equals("cuisine") || e.getKey().equals("most") ||e.getValue().contains(facts.getOrDefault(e.getKey(), "")));
                 if (fits && (met = earned(r, facts, facts.get("wet").equals("dry") ? foods : potted, new ArrayList<>(), materials, new int[] {AUDIT_TRIES})))
                     break;
             }
@@ -372,7 +391,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         return out;
     }
 
-    /** Whether some choice of foods for {@code r}, alone or with one more to settle the cuisine, is named by it. */
+    /** Whether some choice of foods for {@code r}, alone or with one more to settle the cuisine or what the dish mostly is, is named by it. */
     private static boolean earned(Rule r, Map<String, String> facts, List<Food> foods, List<Food> chosen, Map<ResourceLocation, Material> materials, int[] tries) {
         if (chosen.size() < r.has.size()) {
             for (Food f : foods)
@@ -389,14 +408,16 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         tries[0]--;
         if (match(facts, new ArrayList<>(chosen), materials).filter(m -> m.rule == r).isPresent())
             return true;
-        if (!r.is.containsKey("cuisine"))
+        boolean most = r.is.containsKey("most");
+        if (!most && !r.is.containsKey("cuisine"))
             return false;
         for (Food more : foods) {
-            if (chosen.contains(more) || CUISINES.stream().noneMatch(t -> more.words.contains(t.getSerializedName())))
+            if (chosen.contains(more) || !most && CUISINES.stream().noneMatch(t -> more.words.contains(t.getSerializedName())))
                 continue;
             tries[0]--;
             List<Food> with = new ArrayList<>(chosen);
-            with.add(more);
+            // Enough of it to be most of the dish.
+            with.add(most ? new Food(more.material, more.words, chosen.size() + 1f, more.pinch) : more);
             if (match(facts, with, materials).filter(m -> m.rule == r).isPresent())
                 return true;
         }

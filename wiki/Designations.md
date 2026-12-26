@@ -308,7 +308,7 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 
 A single food is named from its material, its cut, whether it is raw, cooked or dried, how it was cooked, and how salted or smoked it is. A dish is named from the foods in it, wherever they lie, from its container and from its cuisine. A dish's foods vote for a cuisine through their materials (tomato leans Italian and Mexican, soy and ginger East Asian, potato and cabbage Eastern European, noodles Italian and East Asian, rice East Asian and Mexican); a tie is no cuisine, and a name that asks for one does not apply. Of the names that fit, the one that asks for the most wins. A name in brackets is filled in with the name of that food ("Beef Kebab"); the [dish codex](Food.md#dish-codex) shows "…" there. Bread is named under [Bread](Food.md#bread). Stale, spoiled, burnt and chunky foods get a word in front; see [Food](Food.md#naming).
 
-In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** means no ladled broth or stew in it, and **soup** means a ladled broth or stew in it. **Sliced** and **minced** are the two cuts; **cut** is either. Both tables are sorted by name.
+In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** means no ladled broth or stew in it, and **soup** means a ladled broth or stew in it. **Sliced** and **minced** are the two cuts; **cut** is either. **Mostly grain** and **mostly vegetal** mean that grain foods (grains, bread, noodles) or vegetal foods (plants, fruit, mushrooms) fill more than half of the dish by amount; a slice counts as its share of the whole food, and a dry seasoning pinch does not count. Protein foods, soybean included, are neither. Both tables are sorted by name.
 
 ### Single foods
 
@@ -346,8 +346,8 @@ In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** mean
 
 | Name | What gives it |
 | --- | --- |
-| **(food) and Eggs** | bowl or plate, dry: a meat or fish and an egg |
-| **Arroz con (food)** | bowl or plate, Mexican cuisine: a meat, fish or soybean and rice |
+| **(food) and Eggs** | bowl or plate, dry: a meat or fish and an egg, not mostly grain or vegetal |
+| **Arroz con (food)** | bowl or plate, Mexican cuisine: a meat, fish or soybean and rice, not mostly vegetal |
 | **Bolognese** | bowl or plate: minced meat, tomato and noodles |
 | **(food) Borscht** | bowl or plate, Eastern European cuisine, soup: beetroot or turnip |
 | **Burger** | closed sandwich: minced meat |
@@ -362,6 +362,7 @@ In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** mean
 | **(food) Fried Rice** | bowl or plate, dry: a meat, fish, soybean or plant food, an egg and rice |
 | **Fruit Salad** | bowl or plate, dry: two different fruits, and no protein, starch, vegetable or mushroom |
 | **(food) Goulash** | bowl or plate, soup: a meat, onion and chile pepper |
+| **(grain) Bowl** | bowl, dry: mostly grain |
 | **(food) Gyro** | rolled wrap: minced meat |
 | **(food) Hot Dog** | rolled wrap: a sausage |
 | **(food) Kebab** | skewer: a protein |
@@ -369,16 +370,18 @@ In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** mean
 | **Mashed Potatoes** | bowl or plate, dry: minced tuber |
 | **Mushroom Soup** | bowl or plate, soup: a mushroom, no protein |
 | **Noodle Soup** | bowl or plate, soup: noodles |
-| **Noodles with (food)** | bowl or plate, dry: a protein or plant food, and noodles |
-| **Omelette** | bowl or plate, dry: an egg and a plant food or fat, no other protein, no starch |
+| **Noodle Bowl** | bowl, dry: mostly noodles |
+| **Noodles with (food)** | bowl or plate, dry: a protein or plant food, and noodles, not mostly vegetal |
+| **Omelette** | bowl or plate, dry: an egg and a plant food or fat, no other protein, no starch, not mostly grain or vegetal |
 | **(food) Pie** | pie: any food |
 | **(food) Pierogi** | rolled wrap, Eastern European cuisine: a tuber |
 | **Pizza** | flat wrap: tomato |
-| **Porridge** | bowl or plate: a minced grain, no protein, no other plant food |
+| **Porridge** | bowl or plate: a minced grain, no protein, no other plant food, mostly grain |
 | **(food) Pot Pie** | pie: a meat and a root |
+| **(protein) Salad** | bowl or plate, dry: a protein, mostly vegetal |
 | **Quiche** | open pie: an egg |
 | **Ramen** | bowl or plate, East Asian cuisine, soup: noodles |
-| **(food) Rice Bowl** | bowl or plate, East Asian cuisine: a meat, fish or soybean and rice |
+| **(food) Rice Bowl** | bowl or plate, East Asian cuisine: a meat, fish or soybean and rice, not mostly vegetal |
 | **Roast Dinner** | bowl or plate, dry: cooked meat, a tuber and a vegetable, no tomato |
 | **Salad** | bowl or plate, dry: a vegetable or mushroom, no protein, no starch |
 | **Salsa** | bowl or plate, dry: minced tomato, no protein, no starch |
@@ -387,11 +390,11 @@ In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** mean
 | **(food) Skewer** | skewer: a plant food, no protein |
 | **(food) Soup** | bowl or plate, soup: a plant food or protein |
 | **Spaghetti Marinara** | bowl or plate, dry: tomato, garlic and noodles, no protein |
-| **Steak and Potatoes** | bowl or plate, dry: beef and a tuber |
+| **Steak and Potatoes** | bowl or plate, dry: beef and a tuber, not mostly grain or vegetal |
 | **(food) Stew** | bowl or plate, stew: a protein |
 | **(food) Stew** | bowl or plate, Eastern European cuisine, soup: beetroot or turnip, and a meat |
-| **Stir-fried (food) Noodles** | bowl or plate, East Asian cuisine, dry: a meat, fish or soybean, and noodles |
-| **Surf and Turf** | bowl or plate, dry: a meat and a fish |
+| **Stir-fried (food) Noodles** | bowl or plate, East Asian cuisine, dry: a meat, fish or soybean, and noodles, not mostly vegetal |
+| **Surf and Turf** | bowl or plate, dry: a meat and a fish, not mostly grain or vegetal |
 | **(food) Sushi Roll** | bowl or plate, dry: a fish, rice and kelp |
 | **(food) Taco** | flat wrap, Mexican cuisine: a meat, fish or soybean, and tomato, chile pepper, corn or cabbage |
 | **(food) Wrap** | wrap: a protein |
