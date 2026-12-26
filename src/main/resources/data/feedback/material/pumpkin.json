@@ -1,7 +1,8 @@
 {
   "kind": "vegetable",
   "traits": [
-    "vegetal"
+    "vegetal",
+    "pulpy"
   ],
   "hardness": 1,
   "forms": {

@@ -357,6 +357,7 @@ public class FClientSetup {
         event.registerFluidType(waterTinted(0xFFD8E8A8), FFluidTypes.type("hydrochloric_acid").get());
         event.registerFluidType(waterTinted(0xFFE8D8A0), FFluidTypes.type("nitric_acid").get());
         event.registerFluidType(waterTinted(0xFF5FA85A), FFluidTypes.type("creeper_oil").get());
+        event.registerFluidType(waterTinted(0xFFE8D27A), FFluidTypes.type("soybean_oil").get());
         event.registerFluidType(waterTinted(0xFFC8B878), FFluidTypes.type("sulfuric_acid").get());
         event.registerFluidType(waterTinted(0x33FFE8C8), FFluidTypes.type("methane").get());
         event.registerFluidType(waterTinted(0xFFE8F0E8), FFluidTypes.type("chloroform").get());

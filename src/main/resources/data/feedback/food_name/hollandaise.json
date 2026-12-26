@@ -1,0 +1,11 @@
+{
+  "name": "hollandaise",
+  "proper": true,
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    "egg",
+    "butter"
+  ]
+}

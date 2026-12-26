@@ -294,6 +294,18 @@ public final class VesselTuning {
 
     public static final float POT_SKIM_AMOUNT = 0.25f;
 
+    /** Invented. Fat a spoon can lift: the share of a food's fat that ever floats free, how much one reference-spoon skim lifts (mass of fat; for a plant, mB of its oil), the least that counts as floating, and the share of an item's mass that makes one Tallow. */
+    public static final float POT_FAT_SKIMMABLE = 0.6f;
+
+    public static final float POT_FAT_SKIM_AMOUNT = 40f;
+
+    public static final float POT_FAT_LEAST = 1f;
+
+    public static final float POT_TALLOW_SHARE = 0.95f;
+
+    /** Invented. Saturation of one serving of pure oil drunk from the bottle. */
+    public static final float POT_OIL_SATURATION = 2f;
+
     public static final float POT_FOLD_PER_TICK = 0.02f;
 
     public static final float POT_SCUM_HAZARD = 0.4f;
@@ -305,6 +317,18 @@ public final class VesselTuning {
 
     /** Invented. Share of solids in the mixture under which a pot is a broth, not a stew. */
     public static final float POT_BROTH_SOLIDS = 0.2f;
+
+    /** Invented. How many times as thick as its own bulk a starch makes the pot once cooked. */
+    public static final float POT_STARCH_POWER = 3f;
+
+    /** Invented. Share of the mixture that must cling for a pot to be a sauce, not a broth or a stew. */
+    public static final float POT_SAUCE_HOLD = 0.5f;
+
+    /** Invented. Hold over which a sauce is too thick to pour and lands as a dollop. */
+    public static final float POT_DIP_HOLD = 0.75f;
+
+    /** Invented. Share of the solids that must have broken down for a thick pot to be a sauce and not a stew of chunks. */
+    public static final float POT_SAUCE_BROKEN = 0.5f;
 
     /** Invented. The figure a smoker has: how much smoke it lays down against a figure-1 vessel. The furnace and blast furnace have none. */
     public static final float SMOKER_SMOKE = 1f;

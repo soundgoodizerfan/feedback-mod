@@ -1,7 +1,8 @@
 {
   "kind": "fruit",
   "traits": [
-    "vegetal"
+    "vegetal",
+    "pulpy"
   ],
   "hardness": 1,
   "forms": {

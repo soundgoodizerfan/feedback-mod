@@ -27,6 +27,11 @@ public class WearingComponent implements IBlockComponentProvider {
             tooltip.add(Component.translatable(water <= 0f ? "feedback.readout.jet_water.dry" : water < 0.25f ? "feedback.readout.jet_water.low"
                     : "feedback.readout.jet_water.full").withStyle(water <= 0f ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.GRAY));
         }
+        if (accessor.getServerData().contains(WearingServerData.OIL)) {
+            float oil = accessor.getServerData().getFloat(WearingServerData.OIL);
+            tooltip.add(Component.translatable(oil <= 0f ? "feedback.readout.press_oil.empty" : oil >= 1f ? "feedback.readout.press_oil.full"
+                    : "feedback.readout.press_oil.some").withStyle(oil >= 1f ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.GRAY));
+        }
         if (accessor.getServerData().contains(WearingServerData.PLUG)) {
             Component plug = Readout.conditionReading(accessor.getServerData().getFloat(WearingServerData.PLUG));
             if (plug != null)

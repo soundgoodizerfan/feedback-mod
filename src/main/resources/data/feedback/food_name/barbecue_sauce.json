@@ -1,0 +1,13 @@
+{
+  "name": "barbecue_sauce",
+  "proper": true,
+  "is": {
+    "type": "sauce",
+    "cook": "cooked",
+    "smoked": "yes"
+  },
+  "has": [
+    "tomato",
+    "sugar"
+  ]
+}

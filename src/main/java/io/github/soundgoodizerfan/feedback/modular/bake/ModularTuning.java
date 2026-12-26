@@ -1374,6 +1374,50 @@ public final class ModularTuning {
 
     public static final float SOAK_SCALE = 0.85f;
 
+    /** Invented. How much of a serving one coat of sauce is. */
+    public static final float SAUCE_COAT = 0.5f;
+
+    /** Invented. The most sauce a dish takes before it is drenched, in servings (four coats). */
+    public static final float SAUCE_MAX_SHARE = 2f;
+
+    /** Invented. The water a sauce lays on each food it touches (coats times its water share, less what its fat keeps out, over the foods it touches): a dry food is rescued from this on, bread or dough goes soggy from {@link #SAUCE_SOGGY_WET}. */
+    public static final float SAUCE_RESCUE_WET = 0.15f, SAUCE_SOGGY_WET = 0.5f;
+
+    /** Invented. A food coated in fat passes only the rest of its water to the foods it touches; it still counts as soaked by a wet one only while it passes more than this share. */
+    public static final float SAUCE_SOAK_PASS = 0.5f;
+
+    /** Invented. A sauce splits on a dish warmer than {@link #SAUCE_SPLIT_TU} when more than this share of its hold is emulsion. */
+    public static final float SAUCE_SPLIT_BOUND = 0.5f;
+
+    /** Invented. A sauce with more than this share of its mix as fat nothing holds has split. */
+    public static final float SAUCE_SPLIT_LOOSE = 0.25f;
+
+    /** Invented. Shares of fat one share of an emulsifier can hold. */
+    public static final float SAUCE_BINDER_FAT = 2f;
+
+    /** Invented. Shares of the mix a beating at strength 1 takes into emulsion in a second. */
+    public static final float SAUCE_BEAT_PER_SECOND = 0.15f;
+
+    /** Invented. A coat with less water than this share is oil. */
+    public static final float SAUCE_OIL_WATER = 0.05f;
+
+    /** Invented. Hold a share of emulsified fat gives the mix. */
+    public static final float SAUCE_EMULSION_HOLD = 1.5f;
+
+    /** Invented. Servings a sauce bottle holds. */
+    public static final float SAUCE_BOTTLE_SERVINGS = 2f;
+
+    /** Invented. A held bottle pours a quarter coat every this many ticks, so a second pours one coat. */
+    public static final int SAUCE_POUR_TICKS = 5;
+
+    public static final float SAUCE_POUR_STEP = SAUCE_COAT / 4f;
+
+    /** Invented. Servings of sauce under which nothing is left to draw or pour. */
+    public static final float SAUCE_LEAST = 0.001f;
+
+    /** Invented. The heat in Tu over which an emulsion splits into fat and water. */
+    public static final Tu SAUCE_SPLIT_TU = new Tu(70f);
+
     public static final float SPILL_SHARE = 0.34f;
 
     public static final float CUT_FIBRE_LOSS_PER_LEVEL = 0.25f;

@@ -1,0 +1,15 @@
+{
+  "name": "mayo",
+  "is": {
+    "type": "sauce",
+    "emulsion": "yes"
+  },
+  "has": [
+    "egg",
+    "fat",
+    "vegetal|protein"
+  ],
+  "args": [
+    2
+  ]
+}

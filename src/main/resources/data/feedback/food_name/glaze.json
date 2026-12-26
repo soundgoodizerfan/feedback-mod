@@ -1,0 +1,11 @@
+{
+  "name": "glaze",
+  "is": {
+    "type": "sauce",
+    "cook": "cooked",
+    "lead": "sugar"
+  },
+  "has": [
+    "sugar"
+  ]
+}

@@ -344,6 +344,9 @@ public final class MachineTuning {
     // The Press has no St of its own: it lands the seated head's full ceiling each stroke. A slow squeeze through the whole stroke, so more torque than a hammer.
     public static final Su MECHANICAL_PRESS_LOAD_SU = new Su(110f);
 
+    /** Invented. What the Press's tank holds (mB) of the oil it squeezes out. */
+    public static final int MECHANICAL_PRESS_TANK_MB = 1000;
+
     /** Invented. Condition a machine-shop body loses per St it absorbs, and where it bottoms out --
      * the Hammer's own figures, shared by every {@code ShopMachineBlockEntity}, since the rule is
      * the same rule. */

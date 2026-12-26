@@ -9,7 +9,11 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
+import io.github.soundgoodizerfan.feedback.item.SauceBottleItem;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.process.Canning;
+import io.github.soundgoodizerfan.feedback.registry.FItems;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishCard;
 import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
@@ -139,7 +143,7 @@ public class FeastBlockEntity extends BlockEntity {
     }
 
     /** One of {@code held} laid on top. A refusal says why; the food stays in the hand either way. */
-    void lay(ServerPlayer player, ItemStack held) {
+    public void lay(ServerPlayer player, ItemStack held) {
         if (begun()) {
             say(player, Component.translatable("plating.feedback.begun"));
             return;
@@ -165,6 +169,105 @@ public class FeastBlockEntity extends BlockEntity {
             said = said == null ? missing : said.copy().append(" ").append(missing);
         if (said != null)
             say(player, said);
+    }
+
+    /**
+     * {@code share} of a serving of {@code sauce} poured over the dish. False when it was refused or there is nothing to pour on, and the player
+     * is told, once a second at most: a held bottle asks again every step.
+     */
+    public boolean pour(ServerPlayer player, ItemStack sauce, float share) {
+        if (begun()) {
+            refuse(player, Component.translatable("plating.feedback.begun"));
+            return false;
+        }
+        settle(dish);
+        ItemStack settled = sauce.copy();
+        settle(settled);
+        Plating.Laid laid = Plating.pour(dish, settled, share, level);
+        if (laid == null) {
+            refuse(player, Component.translatable("plating.feedback.no"));
+            return false;
+        }
+        if (laid.dish().isEmpty()) {
+            refuse(player, laid.said());
+            return false;
+        }
+        sound(SoundEvents.BOTTLE_EMPTY);
+        set(laid.dish());
+        if (laid.said() != null)
+            refuse(player, laid.said());
+        return true;
+    }
+
+    private long told;
+
+    private void refuse(ServerPlayer player, Component text) {
+        long now = level.getGameTime();
+        if (now - told < 20L)
+            return;
+        told = now;
+        say(player, text);
+    }
+
+    /** The sauce on a dish that holds nothing else drawn up into the empty bottle {@code held}, two servings at most; the rest stays. */
+    public void draw(ServerPlayer player, InteractionHand hand, ItemStack held) {
+        if (begun()) {
+            say(player, Component.translatable("plating.feedback.begun"));
+            return;
+        }
+        settle(dish);
+        Plating.Drawn drawn = Plating.draw(dish, ModularTuning.SAUCE_BOTTLE_SERVINGS, level);
+        if (drawn == null) {
+            say(player, Component.translatable("feedback.sauce_bottle.nothing"));
+            return;
+        }
+        if (SauceBottleItem.tooThick(drawn.sauce())) {
+            say(player, Component.translatable("feedback.sauce_bottle.thick"));
+            return;
+        }
+        sound(SoundEvents.BOTTLE_FILL);
+        // The same click, still held, would pour it straight back.
+        player.getCooldowns().addCooldown(held.getItem(), 10);
+        SauceBottleItem.give(player, hand, held, drawn.sauce(), drawn.servings());
+        set(drawn.dish());
+    }
+
+    /** A jar of sauce ({@link Canning#holdsSauce}) poured whole over the dish; the empty jar comes back. */
+    public void pourJar(ServerPlayer player, InteractionHand hand, ItemStack jar) {
+        if (pour(player, Canning.sauceIn(jar, level), 1f) && !player.hasInfiniteMaterials())
+            player.setItemInHand(hand, new ItemStack(FItems.JAR.get()));
+    }
+
+    /** Whether a spoon beating here means something: a bowl with foods in it that nobody has eaten from. */
+    public boolean beatable() {
+        return level != null && !begun() && Plating.beatable(dish, level);
+    }
+
+    /** How hot the dish is, in Tu: what a hand on a spoon over it feels. */
+    public float temperature() {
+        return ItemHeat.get(dish, level).value();
+    }
+
+    /** One second of beating at {@code strength}. A refusal is said only on the {@code first} second of a hold, so a long hold does not repeat it. */
+    public void beat(ServerPlayer player, float strength, boolean first) {
+        if (begun()) {
+            if (first)
+                say(player, Component.translatable("plating.feedback.begun"));
+            return;
+        }
+        settle(dish);
+        Plating.Laid laid = Plating.beat(dish, strength, level);
+        if (laid == null)
+            return;
+        if (laid.dish().isEmpty()) {
+            if (first)
+                say(player, laid.said());
+            return;
+        }
+        sound(SoundEvents.PLAYER_SWIM);
+        set(laid.dish());
+        if (laid.said() != null)
+            say(player, laid.said());
     }
 
     /** What the Recipe Card in the off hand still asks for, or null without one or with nothing missing. */

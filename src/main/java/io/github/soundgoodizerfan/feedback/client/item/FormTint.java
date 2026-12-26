@@ -184,7 +184,10 @@ public final class FormTint {
         for (FormItems.Generated g : FormItems.all())
             colors.put(g.item().get(), g.material());
         FormItems.materials().forEach((id, material) -> material.forms().forEach((form, item) -> {
-            if (SPRITE_FORMS.contains(form) && item.getNamespace().equals(Feedback.MOD_ID))
+            // A food's own item is painted in full colour, and a pot serving is tinted by what is in it (ModularClient): only a grey sprite is tinted here.
+            boolean painted = form.equals("raw") && (material.get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).isPresent()
+                    || material.kind().orElse(null) == io.github.soundgoodizerfan.feedback.process.Material.Kind.DISH);
+            if (!painted && SPRITE_FORMS.contains(form) && item.getNamespace().equals(Feedback.MOD_ID))
                 BuiltInRegistries.ITEM.getOptional(item)
                         .ifPresent(i -> colors.put(i, id));
         }));

@@ -2,6 +2,7 @@
   "kind": "vegetable",
   "traits": [
     "vegetal",
+    "pulpy",
     "acidic",
     "italian",
     "mexican"

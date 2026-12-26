@@ -1,0 +1,14 @@
+{
+  "name": "glaze_of",
+  "is": {
+    "type": "sauce",
+    "cook": "cooked",
+    "lead": "honey"
+  },
+  "has": [
+    "honey"
+  ],
+  "args": [
+    0
+  ]
+}

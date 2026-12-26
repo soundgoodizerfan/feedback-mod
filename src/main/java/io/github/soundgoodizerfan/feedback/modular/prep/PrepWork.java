@@ -104,8 +104,12 @@ public final class PrepWork {
      * in the cold.
      */
     public static boolean powder(Material material) {
-        boolean runs = material.molten().viscosity().isPresent()
+        return !runs(material) && !material.traits().contains(Material.Trait.VEGETAL);
+    }
+
+    /** Whether it flows at the fixed ambient, as honey does. */
+    public static boolean runs(Material material) {
+        return material.molten().viscosity().isPresent()
                 && material.thermal().meltingPoint().map(t -> t.value() <= ThermalTuning.AMBIENT_TU.value()).orElse(true);
-        return !runs && !material.traits().contains(Material.Trait.VEGETAL);
     }
 }

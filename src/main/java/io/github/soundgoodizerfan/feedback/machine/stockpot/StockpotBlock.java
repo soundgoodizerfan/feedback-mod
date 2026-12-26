@@ -85,6 +85,11 @@ public class StockpotBlock extends BaseEntityBlock {
         // A spoon stirs by a held use and skims by a tap (ModularSpoon); the block only steps aside.
         if (held.is(io.github.soundgoodizerfan.feedback.registry.FTags.SPOON))
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (held.getItem() instanceof io.github.soundgoodizerfan.feedback.item.SauceBottleItem) {
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp)
+                io.github.soundgoodizerfan.feedback.item.SauceBottleItem.fillFrom(sp, hand, held, pot);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!water && food.isEmpty() && !bowl && potion == null)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
@@ -144,7 +149,8 @@ public class StockpotBlock extends BaseEntityBlock {
             else {
                 String doneness = pot.charred() >= 0.5f ? "charred" : pot.cook() >= 1f ? "done" : "raw";
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.report(player, pos, Component.translatable("feedback.stockpot.status", pot.servings(),
-                        Component.translatable("tooltip.feedback.food." + doneness)));
+                        Component.translatable("tooltip.feedback.food." + doneness),
+                        pot.scum() <= 0f && pot.fatFloating() ? Component.translatable("feedback.stockpot.fat_floating") : Component.empty()));
             }
         }
         return InteractionResult.CONSUME;

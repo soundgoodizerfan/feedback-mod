@@ -1,0 +1,12 @@
+{
+  "name": "aioli",
+  "proper": true,
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    "egg",
+    "garlic",
+    "fat"
+  ]
+}

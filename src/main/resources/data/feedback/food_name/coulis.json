@@ -1,0 +1,21 @@
+{
+  "name": "coulis",
+  "is": {
+    "type": "sauce",
+    "cook": "raw",
+    "most": "vegetal"
+  },
+  "has": [
+    "kind:fruit"
+  ],
+  "lacks": [
+    "kind:vegetable",
+    "protein",
+    "starchy",
+    "fungal",
+    "fat"
+  ],
+  "args": [
+    0
+  ]
+}

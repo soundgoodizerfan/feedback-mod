@@ -7,6 +7,11 @@ Newest first. Player-facing changes only.
 - Every metal's fasteners fit a fastener slot. Their quality (1 to 5) follows the metal's strength, toughness and corrosion resistance (see Fasteners, Quality).
 - The Power Cutter's Waterjet Head takes gem or dust grit of 44 St hardness or more; harder grit wears the nozzle faster (see Power Cutter).
 - Slime and soul oil stiffen as a pump pushes them faster, up to 6 times at 20 mB per tick (see Pump, Notes).
+- Sauces. A stockpot ladles a sauce once at least half its solids have broken down and it is thick enough to cling. Hold use with a spoon over a placed bowl beats its food into one sauce, with egg or garlic holding fat in (see Sauces, Hand Tools).
+- A sauce poured over a placed dish coats the foods on it, and sauces carry proper names such as Ketchup, Marinara and Mayonnaise (see Sauces).
+- The Sauce Bottle takes sauce from a pot or a bowl and pours it over a dish by holding use (see Sauce Bottle).
+- Once the scum is off a boiling pot, a spoon tap lifts Tallow from meat, or Soybean Oil from minced soybeans into a bottle. The Mechanical Press squeezes soybeans into an oil tank (see Stockpot, Mechanical Press).
+- Garlic, chile and ginger can be cut at the Prep Table.
 
 ## 2026-12-25
 

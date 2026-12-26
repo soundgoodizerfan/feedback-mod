@@ -1,11 +1,13 @@
 {
   "parent": "minecraft:item/generated",
+  "loader": "neoforge:item_layers",
   "textures": {
     "layer0": "feedback:item/modular/grey/vanilla_stick",
     "layer1": "feedback:item/modular/dish/skewer_main",
     "layer2": "feedback:item/modular/dish/skewer_side",
     "layer3": "feedback:item/modular/dish/skewer_third",
-    "layer4": "feedback:item/modular/dish/skewer_finish"
+    "layer4": "feedback:item/modular/dish/skewer_finish",
+    "layer5": "feedback:item/modular/dish/skewer_sauce"
   },
   "overrides": [
     {

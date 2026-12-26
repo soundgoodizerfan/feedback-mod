@@ -6,6 +6,10 @@ Liquids and gases. Their **pH**, **toxicity** and **shear thickening** are expla
 
 Water, steam, [brine](Chemicals.md#brine), air and the gases separated from it ([air separation](Chemicals.md#air-separation)): [oxygen](Chemicals.md#oxygen), [nitrogen](Chemicals.md#nitrogen), [argon](Chemicals.md#argon) and [helium](Chemicals.md#helium).
 
+## Soybean Oil
+
+A pale, runny cooking oil that stays liquid when cold. It comes from minced soybeans boiled in a [Stockpot](Stockpot.md#fat-and-oil), into a [Sauce Bottle](Sauce_Bottle.md), or from the [Mechanical Press](Mechanical_Press.md#oil), which fills a bucket or a pipe as well. It burns.
+
 ## Chemicals
 
 [Hydrogen](Chemicals.md#hydrogen), [lye](Chemicals.md#lye), [chlorine](Chemicals.md#chlorine), [acids](Chemicals.md#acids), [sulfur dioxide](Chemicals.md#sulfur-dioxide), [carbon dioxide](Chemicals.md#carbon-dioxide), [ammonia](Chemicals.md#ammonia), [nitric acid](Chemicals.md#nitric-acid), [ethylene](Chemicals.md#ethylene), [ethanol and acetone](Chemicals.md#ethanol-and-acetone), [bleach](Chemicals.md#hypochlorite-bleach), the [polyester chain](Chemicals.md#polyester-chain), the [cryolite bath](Chemicals.md#cryolite-bath), [Battery Electrolyte](Chemicals.md#battery-electrolyte) and the [leach liquors](Chemicals.md#leach-liquors).

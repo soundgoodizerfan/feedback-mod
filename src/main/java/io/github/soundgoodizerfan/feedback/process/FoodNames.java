@@ -21,6 +21,7 @@ import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
@@ -53,14 +54,17 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
      * @param name  lang key tail ({@code food.feedback.name.<name>}).
      * @param is    facts that must be one of the alternatives. A single food's: {@code doneness}, {@code method}, {@code salted}, {@code smoked}. A
      *              dish's: {@code type} (every dish rule has it), {@code container}, {@code shape}, {@code wet} (dry, broth, stew, scorched),
-     *              {@code cuisine} (absent on a tie), {@code most} ({@link #most}).
+     *              {@code cuisine} (absent on a tie), {@code most} ({@link #most}), {@code lead} (the material there is most of). A sauce's:
+     *              {@code type} (sauce), {@code cook} (raw, cooked), {@code body} (runny, clings, thick), {@code emulsion}, {@code smoked},
+     *              {@code salted}, {@code most} and {@code lead}.
      * @param food  words the single food has.
      * @param has   a dish's foods, each entry the words of one, no food counted twice.
      * @param lacks words the single food has not, or that none of the dish's other foods has.
      * @param args  which of {@code has} fill the name, by place.
      * @param model a sprite of its own, 0 for none.
+     * @param proper a proper name (philosophy 21): these foods and no other, and it beats every rule that is not one.
      */
-    private record Rule(String name, Map<String, Set<String>> is, Want food, List<Want> has, List<Want> lacks, List<Integer> args, int model) {
+    private record Rule(String name, Map<String, Set<String>> is, Want food, List<Want> has, List<Want> lacks, List<Integer> args, int model, boolean proper) {
         private static final Codec<Set<String>> ANY = Codec.STRING.xmap(s -> Set.of(s.split("\\|")), s -> String.join("|", s));
         private static final Codec<Rule> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("name").forGetter(Rule::name),
@@ -69,7 +73,8 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
                 Want.CODEC.listOf().optionalFieldOf("has", List.of()).forGetter(Rule::has),
                 Want.CODEC.listOf().optionalFieldOf("lacks", List.of()).forGetter(Rule::lacks),
                 Codec.INT.listOf().optionalFieldOf("args", List.of()).forGetter(Rule::args),
-                Codec.INT.optionalFieldOf("model", 0).forGetter(Rule::model)).apply(i, Rule::new));
+                Codec.INT.optionalFieldOf("model", 0).forGetter(Rule::model),
+                Codec.BOOL.optionalFieldOf("proper", false).forGetter(Rule::proper)).apply(i, Rule::new));
 
         boolean dish() {
             return is.containsKey("type");
@@ -120,6 +125,12 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
     /** Least share of a pot an ingredient needs to count as a food of the dish its serving is in. */
     private static final float ING_SHARE = 0.15f;
 
+    /** Least share of a sauce a seasoning (garlic, chile, sugar) needs to count in its name: a little of one flavours all of it. */
+    private static final float SEASONING_SHARE = 0.04f;
+
+    /** Salt and smoke a sauce needs to answer to {@code salted} and {@code smoked}. */
+    private static final float SAUCE_SALTED = 0.1f, SAUCE_SMOKED = 0.25f;
+
     private static final List<Material.Trait> CUISINES = List.of(Material.Trait.ITALIAN, Material.Trait.EAST_ASIAN, Material.Trait.MEXICAN, Material.Trait.EASTERN_EUROPEAN);
 
     private static final FoodNames INSTANCE = new FoodNames();
@@ -146,8 +157,8 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
                         Feedback.LOGGER.error("Bad food name {}: args names a food that 'has' does not list", id);
                     return ok;
                 }).ifPresent(r -> loaded.put(id, r)));
-        // The sort is stable: rules alike in all three keep their file order.
-        List<Rule> sorted = loaded.values().stream().sorted(Comparator.comparingInt((Rule r) -> -r.weight()).thenComparingInt(r -> -r.lacks.size())
+        // The sort is stable: rules alike in all of these keep their file order.
+        List<Rule> sorted = loaded.values().stream().sorted(Comparator.comparing((Rule r) -> !r.proper).thenComparingInt(r -> -r.weight()).thenComparingInt(r -> -r.lacks.size())
                 .thenComparingInt(Rule::loose)).toList();
         dishes = sorted.stream().filter(Rule::dish).toList();
         singles = sorted.stream().filter(r -> !r.dish()).toList();
@@ -164,13 +175,16 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
                         cut != null && cut.grade() == FoodCut.EVEN ? "hand_cut" : null));
         if (named.isPresent()) {
             stack.set(DataComponents.ITEM_NAME, prefixed(named.get(), state));
-            stack.set(FDataComponents.FOOD_DISH.get(), named.get().rule.name);
-        } else {
+        } else
             stack.remove(DataComponents.ITEM_NAME);
+        // A default name (a dish in a sauce) is no dish of the codex.
+        Rule rule = named.map(Named::rule).orElse(null);
+        if (rule != null)
+            stack.set(FDataComponents.FOOD_DISH.get(), rule.name);
+        else
             stack.remove(FDataComponents.FOOD_DISH.get());
-        }
-        if (named.isPresent() && named.get().rule.model > 0)
-            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(named.get().rule.model));
+        if (rule != null && rule.model > 0)
+            stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(rule.model));
         else
             stack.remove(DataComponents.CUSTOM_MODEL_DATA);
     }
@@ -179,12 +193,12 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
     private static Component prefixed(Named named, FoodState state) {
         int spoilage = Cooking.spoilage(state);
         String word = spoilage == 2 ? "spoiled" : spoilage == 1 ? "stale" : state.charred() >= 1f ? "burnt"
-                : named.rule.dish() && state.cook() < 1f ? "unbaked" : named.ragged ? "chunky"
+                : (named.rule == null || named.rule.dish()) && state.cook() < 1f ? "unbaked" : named.ragged ? "chunky"
                 : named.knead == FoodKnead.GLOSSY ? "glossy" : named.knead == FoodKnead.CRUMBLY ? "crumbly" : named.knead == FoodKnead.TOUGH ? "tough" : named.grade;
         return word == null ? named.name : Component.translatable("food.feedback.prefix." + word, named.name);
     }
 
-    /** A rule that held, with the name it gives (its lang key filled from the dish's foods); {@code knead} is the container dough's grade, -1 for none; {@code grade} the word a clean hand-work class earns (hand_cut) or null. */
+    /** A rule that held (null for a default name no rule gives), with the name it gives (its lang key filled from the dish's foods); {@code knead} is the container dough's grade, -1 for none; {@code grade} the word a clean hand-work class earns (hand_cut) or null. */
     private record Named(Rule rule, Component name, boolean ragged, int knead, String grade) {
     }
 
@@ -243,6 +257,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         Map<String, Food> foods = new LinkedHashMap<>();
         String wet = "dry";
         boolean cut = false, ragged = false;
+        GearBuild.Fill sauce = null;
         for (GearBuild.Fill f : laid) {
             Material m = materials.get(f.material());
             if (m == null || f == lid)
@@ -250,6 +265,12 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             int level = Math.round(f.state(DishBake.CUT, 0f));
             cut |= level > 0;
             ragged |= level > 0 && Math.round(f.state(DishBake.EVENNESS, 0f)) == FoodCut.RAGGED;
+            // A sauce is on the foods, not in the pot: it makes no wet dish and no foods of its own here.
+            if (DishBake.coat(f, m)) {
+                if (sauce == null || DishBake.amount(f) > DishBake.amount(sauce))
+                    sauce = f;
+                continue;
+            }
             if (DishBake.liquid(m)) {
                 wet = DishBake.SERVINGS.get(Math.round(f.state(DishBake.SERVING, 0f)));
                 // What was in the pot is in the dish: the big shares are foods of their own.
@@ -268,12 +289,58 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         }
         Map<String, String> facts = new HashMap<>(Map.of("type", design.type().getPath(), "container", DishBake.containerKind(container, data), "wet", wet,
                 "shape", DishBake.closable(container, materials) ? lid == null ? "open" : lid.variant().isEmpty() ? "closed" : lid.variant() : container.variant()));
-        Match hit = match(facts, new ArrayList<>(foods.values()), materials).orElse(null);
-        if (hit == null)
+        List<Food> all = new ArrayList<>(foods.values());
+        // A bowl of nothing but sauce is that sauce.
+        if (sauce != null && all.isEmpty() && lid == null) {
+            ItemStack serving = DishBake.servingOf(sauce);
+            Match named = sauce(serving.get(FDataComponents.MEAL.get())).orElse(null);
+            return Optional.of(new Named(named == null ? null : named.rule, Component.translatable("item.feedback.soup_name", serving.getHoverName()), false, -1, null));
+        }
+        Match hit = match(facts, all, materials).orElse(null);
+        int knead = Math.round(container.state(DishBake.KNEAD, -1f));
+        String grade = cut && !ragged ? "hand_cut" : null;
+        if (hit != null)
+            return Optional.of(new Named(hit.rule, name(hit), ragged, knead, grade));
+        // No rule: a dish under a sauce reads as its foods in it. The match sorted them, the most first and the pinches last.
+        List<Component> lead = all.stream().filter(f -> !f.pinch).map(f -> f.material).distinct().limit(3).<Component>map(Material::name).toList();
+        if (sauce == null || lead.isEmpty() || !wet.equals("dry"))
             return Optional.empty();
-        return Optional.of(new Named(hit.rule, Component.translatable("food.feedback.name." + hit.rule.name,
-                hit.rule.args.stream().map(a -> Material.name(hit.foods.get(a).material)).toArray()), ragged, Math.round(container.state(DishBake.KNEAD, -1f)),
-                cut && !ragged ? "hand_cut" : null));
+        Component of = lead.size() == 1 ? lead.get(0) : Component.translatable("item.feedback.dish_name." + (lead.size() == 2 ? "pair" : "three"), lead.toArray());
+        return Optional.of(new Named(null, Component.translatable("item.feedback.dish_name.in_sauce", of, DishBake.servingOf(sauce).getHoverName()), ragged, knead, grade));
+    }
+
+    private static Component name(Match hit) {
+        return Component.translatable("food.feedback.name." + hit.rule.name, hit.rule.args.stream().map(a -> Material.name(hit.foods.get(a).material)).toArray());
+    }
+
+    /** Writes a sauce serving's own name on it; a serving that is no sauce, or one fat and nothing else, is left as it is. Server side: a client knows no rules. */
+    public static void sauce(ItemStack serving) {
+        sauce(serving.get(FDataComponents.MEAL.get())).ifPresent(hit -> serving.set(DataComponents.ITEM_NAME, name(hit)));
+    }
+
+    /** The rule a sauce answers to: what is in it by share, and its figures. A seasoning counts from a small share, and salt and pepper never do. */
+    private static Optional<Match> sauce(io.github.soundgoodizerfan.feedback.item.Meal meal) {
+        if (meal == null || meal.sauce().isEmpty())
+            return Optional.empty();
+        var s = meal.sauce().get();
+        Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
+        List<Food> foods = new ArrayList<>();
+        meal.ingredients().forEach((path, share) -> {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, path);
+            Material m = materials.get(id);
+            boolean flavour = m != null && m.traits().contains(Material.Trait.SEASONING);
+            if (m != null && share >= (flavour ? SEASONING_SHARE : ING_SHARE) && !(DishBake.pinch(m) && !m.traits().contains(Material.Trait.ENRICHING)))
+                foods.add(new Food(id, words(id, m, 0), share, false));
+        });
+        Map<String, String> facts = new HashMap<>(Map.of("type", "sauce", "cook", s.cook() >= 0.5f ? "cooked" : "raw",
+                "body", s.hold() > VesselTuning.POT_DIP_HOLD ? "thick" : s.hold() >= VesselTuning.POT_SAUCE_HOLD ? "clings" : "runny"));
+        if (s.bound() > 0.5f)
+            facts.put("emulsion", "yes");
+        if (s.smoke() >= SAUCE_SMOKED)
+            facts.put("smoked", "yes");
+        if (s.salt() >= SAUCE_SALTED)
+            facts.put("salted", "yes");
+        return match(facts, foods, materials);
     }
 
     private static void add(Map<String, Food> foods, Food food) {
@@ -288,6 +355,8 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         if (cuisine != null)
             all.put("cuisine", cuisine);
         all.put("most", most(foods));
+        if (!foods.isEmpty())
+            all.put("lead", foods.get(0).material.getPath());
         for (Rule r : INSTANCE.dishes) {
             if (!r.facts(all))
                 continue;
@@ -301,7 +370,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
     /** Finds a different food for each one {@code r} still asks for, trying another where a choice leaves none for the next, and nothing it rules out left over. */
     private static boolean fill(Rule r, List<Food> foods, List<Food> used) {
         if (used.size() == r.has.size())
-            return foods.stream().noneMatch(f -> !used.contains(f) && r.lacks.stream().anyMatch(w -> w.fits(f.words)));
+            return (!r.proper || used.size() == foods.size()) && foods.stream().noneMatch(f -> !used.contains(f) && r.lacks.stream().anyMatch(w -> w.fits(f.words)));
         for (Food f : foods) {
             if (used.contains(f) || !r.has.get(used.size()).fits(f.words))
                 continue;
@@ -377,6 +446,16 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         List<Map<String, String>> containers = containers(data, materials);
         for (Rule r : INSTANCE.dishes) {
             boolean met = false;
+            // A sauce lies in no container: its facts are its own, and it is made of what a pot or a beaten bowl takes.
+            if (r.is.get("type").contains("sauce")) {
+                Map<String, String> facts = new HashMap<>();
+                r.is.forEach((k, v) -> facts.put(k, v.iterator().next()));
+                facts.putIfAbsent("cook", "cooked");
+                facts.putIfAbsent("body", "clings");
+                if (!earned(r, facts, potted, new ArrayList<>(), materials, new int[] {AUDIT_TRIES}))
+                    out.add(r.name + " (" + r.is + ")");
+                continue;
+            }
             for (Map<String, String> c : containers) {
                 Map<String, String> facts = new HashMap<>(c);
                 facts.put("wet", r.is.getOrDefault("wet", Set.of("dry")).iterator().next());
