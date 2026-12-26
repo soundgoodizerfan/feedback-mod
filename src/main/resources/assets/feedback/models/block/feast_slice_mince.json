@@ -1,0 +1,379 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/feast_slice_mince",
+    "grain": "feedback:block/feast_slice_mince"
+  },
+  "elements": [
+    {
+      "from": [
+        6.0,
+        0,
+        5.5
+      ],
+      "to": [
+        10.0,
+        1,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            11,
+            5,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            11,
+            5,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            0,
+            11,
+            5,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            0,
+            11,
+            5,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            0,
+            5,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            0,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.0,
+        0,
+        6.5
+      ],
+      "to": [
+        6.0,
+        1,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            0,
+            11,
+            1,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            0,
+            11,
+            1,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            11,
+            4,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            11,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            0,
+            1,
+            1,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            0,
+            1,
+            1,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        0,
+        6.5
+      ],
+      "to": [
+        11.0,
+        1,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            5,
+            11,
+            6,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            5,
+            11,
+            6,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            11,
+            4,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            11,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            5,
+            1,
+            6,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            5,
+            1,
+            6,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        1,
+        6.5
+      ],
+      "to": [
+        9.0,
+        2,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            10,
+            4,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            10,
+            4,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            10,
+            4,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            10,
+            4,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.0,
+        2,
+        7.5
+      ],
+      "to": [
+        8.0,
+        3,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            2,
+            9,
+            3,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            2,
+            9,
+            3,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            2,
+            9,
+            3,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            2,
+            9,
+            3,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 1,
+          "uv": [
+            2,
+            2,
+            3,
+            3
+          ]
+        }
+      }
+    }
+  ]
+}

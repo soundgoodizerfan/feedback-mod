@@ -1,7 +1,11 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "feedback:item/skewer"
+    "layer0": "feedback:item/modular/grey/vanilla_stick",
+    "layer1": "feedback:item/modular/dish/skewer_main",
+    "layer2": "feedback:item/modular/dish/skewer_side",
+    "layer3": "feedback:item/modular/dish/skewer_third",
+    "layer4": "feedback:item/modular/dish/skewer_finish"
   },
   "overrides": [
     {

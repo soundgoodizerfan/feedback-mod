@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "bread_slice",
+    "housing"
+  ],
+  "item": "",
+  "litres": 0.5,
+  "params": {
+    "sliced": 1,
+    "seal": 1
+  },
+  "materials": {
+    "main": {
+      "takes": [
+        "raw"
+      ],
+      "needs": [
+        "loaf"
+      ],
+      "default_material": "feedback:bread"
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw"
+    ],
+    "count": 1
+  }
+}

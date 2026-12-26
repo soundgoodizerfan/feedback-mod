@@ -88,7 +88,7 @@ public final class LooseCooking {
         var food = Cooking.findCookable(level, stack);
         if (food.isPresent()) {
             if (at.value() >= FTuning.FOOD_COOK_TU.value() && food.get().cooked().isPresent())
-                out = new ItemStack(food.get().cooked().get(), stack.getCount());
+                out = cookedThrough(stack, food.get(), level);
         } else {
             ThermalProcess row = row(level, stack, at);
             if (row != null && (row.spoilsAt(at) || row.suitability(at) > 0f)) {
@@ -103,6 +103,20 @@ public final class LooseCooking {
         return out;
     }
 
+    /** {@code stack} as its cooked food, done in one go: a plain new item, or slices of it freshly done. */
+    private static ItemStack cookedThrough(ItemStack stack, Cooking.Entry entry, Level level) {
+        var cooked = entry.cooked().get();
+        if (FoodCut.of(stack) == null)
+            return new ItemStack(cooked, stack.getCount());
+        ItemStack out = FoodCut.become(stack, cooked);
+        FoodState fresh = Cooking.fresh(entry, level);
+        FoodState done = new FoodState(1f, fresh.moisture(), 0f, fresh.toxin(), 0f, 0f, fresh.stamp(), fresh.tempTu(), 0f, 0f);
+        out.set(FDataComponents.FOOD_STATE.get(), done);
+        out.remove(FDataComponents.LOOSE_COOK.get());
+        Cooking.apply(out, entry, done);
+        return out;
+    }
+
     /**
      * What an attentive worker gets from one of {@code stack} with a fire no hotter than {@code limit}: the product of a plain item row
      * whose temperature it can reach, or a food cooked. Nothing is spoiled, since the worker watches it. Empty when out of reach.
@@ -112,8 +126,8 @@ public final class LooseCooking {
             return ItemStack.EMPTY;
         var food = Cooking.findCookable(level, stack);
         if (food.isPresent())
-            return limit.value() >= FTuning.FOOD_COOK_TU.value() && food.get().cooked().isPresent() && !stack.is(food.get().cooked().get())
-                    ? new ItemStack(food.get().cooked().get()) : ItemStack.EMPTY;
+            return limit.value() >= FTuning.FOOD_COOK_TU.value() && food.get().cooked().isPresent() && FoodCut.food(stack) != food.get().cooked().get()
+                    ? cookedThrough(stack.copyWithCount(1), food.get(), level) : ItemStack.EMPTY;
         for (List<ThermalProcess> rows : List.of(ThermalProcessTable.get().entries(), VanillaFallback.rowsFor(level, stack)))
             for (ThermalProcess row : rows)
                 if (runsLoose(row) && row.inputs().get(0).test(stack) && row.minTemperature().value() <= limit.value())
@@ -154,7 +168,7 @@ public final class LooseCooking {
                 stack.set(FDataComponents.TEMPERATURE.get(), Heat.cooled(start, now - heatedAt, rate, ambient).value());
                 stack.set(FDataComponents.HEATED_AT.get(), now);
                 var cooked = food.get().cooked();
-                if (cooked.isPresent() && !stack.is(cooked.get()) && Cooking.state(stack, food.get()).cook() >= 1f)
+                if (cooked.isPresent() && FoodCut.food(stack) != cooked.get() && Cooking.state(stack, food.get()).cook() >= 1f)
                     stack.set(FDataComponents.LOOSE_COOK.get(), new LooseCook(1f, stamped, now, ""));
             }
             return;
@@ -245,11 +259,11 @@ public final class LooseCooking {
         if (food.isPresent()) {
             var cooked = food.get().cooked();
             var state = Cooking.state(stack, food.get());
-            if (state.cook() < 1f || cooked.isEmpty() || stack.is(cooked.get())) {
+            if (state.cook() < 1f || cooked.isEmpty() || FoodCut.food(stack) == cooked.get()) {
                 stack.remove(FDataComponents.LOOSE_COOK.get());
                 return same;
             }
-            ItemStack out = stack.transmuteCopy(cooked.get(), stack.getCount());
+            ItemStack out = FoodCut.become(stack, cooked.get());
             out.remove(FDataComponents.LOOSE_COOK.get());
             Cooking.apply(out, food.get(), state);
             return List.of(out);

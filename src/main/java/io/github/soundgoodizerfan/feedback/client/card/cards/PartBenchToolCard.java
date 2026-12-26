@@ -165,7 +165,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
         for (int i = 0; i < rows.size(); i++) {
             Row r = rows.get(i);
             builder.addInputSlot(colX(i), rowY(i)).setStandardSlotBackground()
-                    .addItemStacks(stacks(type, r.name(), r.high(), materials))
+                    .addItemStacks(stacks(type, r.name(), type.behaviour().equals("dish") ? 1 : r.high(), materials))
                     .addTooltip(Component.translatable("modular.feedback.role." + r.name()).withStyle(net.minecraft.ChatFormatting.GOLD))
                     .addTooltip(Component.translatable("feedback.jei.tool_table_tool.fits").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
@@ -182,8 +182,9 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
         return builder.slots();
     }
 
+    /** How many go in, or empty for one. A dish names no number: its container's volume is the limit. */
     private static String count(GearType type, Row r) {
-        return r.high() > 1 && (r.role().max() > r.role().min() || r.role().wants().word().isEmpty())
+        return !type.behaviour().equals("dish") && r.high() > 1 && (r.role().max() > r.role().min() || r.role().wants().word().isEmpty())
                 ? "x" + (r.low() == r.high() ? String.valueOf(r.high()) : r.low() + "-" + r.high()) : "";
     }
 

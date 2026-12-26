@@ -1,0 +1,12 @@
+{
+  "name": "wrap_sandwich",
+  "is": {
+    "type": "wrap"
+  },
+  "has": [
+    "protein"
+  ],
+  "args": [
+    0
+  ]
+}

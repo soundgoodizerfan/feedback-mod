@@ -18,6 +18,9 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.item.FormItem;
+import io.github.soundgoodizerfan.feedback.process.Cooking;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.WorkLedger;
 import io.github.soundgoodizerfan.feedback.process.MaterialNeeds;
@@ -29,9 +32,11 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import io.github.soundgoodizerfan.feedback.process.FormShape;
@@ -231,7 +236,8 @@ public final class PartBenchShaping {
                 && FormShape.fitsAny(option.stock(), what.form())
                 && option.admits(what.material())
                 && (option.main().kinds().isEmpty() || what.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(option.main().kinds()::contains).isPresent())
-                && holdsExperience(option, what);
+                && holdsExperience(option, what)
+                && (!(BuiltInRegistries.ITEM.get(option.item()) instanceof FormItem f) || what.material().item(what.id(), f.form()).isPresent());
     }
 
     /** A vial body of a material that holds no experience bakes into nothing, so the bench does not offer it. */
@@ -415,6 +421,28 @@ public final class PartBenchShaping {
                 && (slot.kinds().isEmpty() || l.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(slot.kinds()::contains).isPresent());
     }
 
+    /** The stock form minced raw meat counts as: a shape that packs it (a sausage) takes this and no whole piece. */
+    public static final String MINCED = "minced";
+
+    /** What a pile of stock is made of: {@link Material#find}, and raw food minced fine as its material in the form {@link #MINCED}. */
+    public static Optional<Material.Located> located(Map<ResourceLocation, Material> materials, ItemStack stack) {
+        return FoodCut.levelOf(stack) != FoodCut.MINCED ? Material.find(materials, stack)
+                : Material.find(materials, FoodCut.whole(stack)).filter(l -> l.form().equals("raw")).map(l -> new Material.Located(l.id(), l.material(), MINCED));
+    }
+
+    /** Millibuckets in {@code count} of {@code stack}, stock in {@code form}: a slice or a pinch of mince is its share of the whole. */
+    public static int mb(ItemStack stack, int count, String form) {
+        FoodCut cut = FoodCut.of(stack);
+        return count * FormItems.volume(form) / (cut == null ? 1 : cut.pieces());
+    }
+
+    /** How many of {@code stack}, stock in {@code form}, make up {@code mb} millibuckets. */
+    public static int items(ItemStack stack, int mb, String form) {
+        FoodCut cut = FoodCut.of(stack);
+        int volume = FormItems.volume(form);
+        return (mb * (cut == null ? 1 : cut.pieces()) + volume - 1) / volume;
+    }
+
     private static Optional<Stock> checkMain(Station station, Option option, List<ItemStack> contents, Map<ResourceLocation, Material> materials, Level level,
                                              boolean exact, int need) {
         if (option.forged() && !station.forges())
@@ -430,11 +458,11 @@ public final class PartBenchShaping {
             pieces += s.getCount();
             if (s.has(FModular.FILL.get()))
                 return Optional.empty();
-            Optional<Material.Located> l = Material.find(materials, s);
+            Optional<Material.Located> l = located(materials, s);
             if (l.isEmpty() || (what != null && (!what.id().equals(l.get().id()) || !what.form().equals(l.get().form()))))
                 return Optional.empty();
             what = l.get();
-            mb += s.getCount() * FormItems.volume(l.get().form());
+            mb += mb(s, s.getCount(), l.get().form());
             coldest = Math.min(coldest, ItemHeat.get(s, level).value());
         }
         if (what == null || !takes(station, option, what) || (exact ? mb != need : mb < need))
@@ -470,11 +498,11 @@ public final class PartBenchShaping {
         for (ItemStack s : contents) {
             if (s.isEmpty())
                 continue;
-            Optional<Material.Located> l = s.has(FModular.FILL.get()) ? Optional.empty() : Material.find(materials, s);
+            Optional<Material.Located> l = s.has(FModular.FILL.get()) ? Optional.empty() : located(materials, s);
             if (l.isEmpty() || (what != null && (!what.id().equals(l.get().id()) || !what.form().equals(l.get().form()))))
                 return "wrong_stock";
             what = l.get();
-            mb += s.getCount() * FormItems.volume(l.get().form());
+            mb += mb(s, s.getCount(), l.get().form());
             float heat = ItemHeat.get(s, level).value();
             coldest = Math.min(coldest, heat);
             hottest = Math.max(hottest, heat);
@@ -538,10 +566,13 @@ public final class PartBenchShaping {
      * (its {@code FoodState}, knead, heat) carry over -- dough rolled thin is the same dough, not a fresh one.
      */
     private static ItemStack food(Station station, Option option, List<ItemStack> contents, Map<ResourceLocation, Material> materials, Level level) {
-        if (check(station, option, contents, List.of(), materials, level, true, 1f).isEmpty())
+        Stock stock = check(station, option, contents, List.of(), materials, level, true, 1f).orElse(null);
+        if (stock == null)
             return ItemStack.EMPTY;
         // shortcut: the first piece's state stands for the pile; pieces of differing age would want the worst kept.
         ItemStack first = contents.stream().filter(s -> !s.isEmpty()).findFirst().orElseThrow();
+        if (BuiltInRegistries.ITEM.get(option.item()) instanceof FormItem form)
+            return packed(first, stock.what(), form.form(), stock.mb() / FormItems.volume(form.form()), level);
         int count = contents.stream().mapToInt(ItemStack::getCount).sum();
         ItemStack out = first.transmuteCopy(BuiltInRegistries.ITEM.get(option.item()), count);
         // A named shape (loaf, flat, roll) rides the dough as a choice, not as another item: the dish reads it as the fill's variant.
@@ -555,6 +586,20 @@ public final class PartBenchShaping {
             out.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(at + 1));
         else
             out.remove(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
+        return out;
+    }
+
+    /** Mince packed into {@code count} of its own material's {@code form} (a sausage): whole food again, as old, as salted and as warm as the mince was. */
+    private static ItemStack packed(ItemStack mince, Material.Located what, String form, int count, Level level) {
+        Item item = what.material().item(what.id(), form).orElse(null);
+        if (item == null || count <= 0)
+            return ItemStack.EMPTY;
+        ItemStack out = mince.transmuteCopy(item, count);
+        out.remove(FDataComponents.FOOD_CUT.get());
+        out.remove(DataComponents.FOOD);
+        out.remove(DataComponents.ITEM_NAME);
+        out.remove(DataComponents.CUSTOM_MODEL_DATA);
+        Cooking.find(level, out).ifPresent(entry -> Cooking.apply(out, entry, Cooking.state(out, entry)));
         return out;
     }
 

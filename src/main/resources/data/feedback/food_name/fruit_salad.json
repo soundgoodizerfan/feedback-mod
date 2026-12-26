@@ -1,0 +1,17 @@
+{
+  "name": "fruit_salad",
+  "is": {
+    "type": "dish",
+    "wet": "dry"
+  },
+  "has": [
+    "kind:fruit",
+    "kind:fruit"
+  ],
+  "lacks": [
+    "protein",
+    "starchy",
+    "kind:vegetable",
+    "fungal"
+  ]
+}

@@ -13,6 +13,7 @@
     "cooked": "feedback:cooked_noodles"
   },
   "food": {
+    "shape": "nest",
     "moisture": 0.35,
     "fibre": 0.2,
     "fat": 0.02,

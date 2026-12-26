@@ -1,0 +1,10 @@
+{
+  "name": "burger",
+  "is": {
+    "type": "sandwich",
+    "shape": "closed"
+  },
+  "has": [
+    "meat minced"
+  ]
+}

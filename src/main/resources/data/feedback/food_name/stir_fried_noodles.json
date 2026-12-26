@@ -1,0 +1,16 @@
+{
+  "name": "stir_fried_noodles",
+  "is": {
+    "cuisine": "east_asian",
+    "type": "dish",
+    "wet": "dry",
+    "most": "grain|other"
+  },
+  "has": [
+    "meat|fish|soybean",
+    "noodle"
+  ],
+  "args": [
+    0
+  ]
+}

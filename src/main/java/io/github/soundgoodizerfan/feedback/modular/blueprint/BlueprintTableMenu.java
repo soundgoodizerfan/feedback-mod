@@ -261,8 +261,8 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
             send(player, Component.translatable("message.feedback.blueprint_table.no_paper"));
             return false;
         }
-        // a dish's recipe is printed at the Prep Table, everything else here
-        var types = GearData.known().dishes().containsKey(design.type()) ? GearData.known().dishes() : GearData.known().types();
+        // a dish has no blueprint: its recipe is a card, written at the Prep Table
+        var types = GearData.known().types();
         var figures = ToolDesigns.predict(design, types, MaterialTable.get().materials());
         if (figures.isEmpty()) {
             send(player, Component.translatable("message.feedback.blueprint_table.cannot_print"));

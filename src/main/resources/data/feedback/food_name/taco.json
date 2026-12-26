@@ -1,0 +1,15 @@
+{
+  "name": "taco",
+  "is": {
+    "cuisine": "mexican",
+    "type": "wrap",
+    "shape": "flat"
+  },
+  "has": [
+    "meat|fish|soybean",
+    "tomato|chile_pepper|corn|cabbage"
+  ],
+  "args": [
+    0
+  ]
+}

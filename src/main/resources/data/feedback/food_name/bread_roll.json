@@ -1,0 +1,8 @@
+{
+  "name": "bread_roll",
+  "is": {
+    "type": "bread",
+    "shape": "roll"
+  },
+  "model": 2
+}

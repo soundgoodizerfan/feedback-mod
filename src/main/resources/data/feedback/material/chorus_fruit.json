@@ -8,6 +8,8 @@
     "raw": "minecraft:chorus_fruit"
   },
   "food": {
+    "shape": "chorus",
+    "flesh": "#ecdcf0",
     "moisture": 0.8,
     "fibre": 0.3,
     "compounds": {

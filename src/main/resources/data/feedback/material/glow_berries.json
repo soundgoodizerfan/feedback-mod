@@ -8,6 +8,9 @@
     "raw": "minecraft:glow_berries"
   },
   "food": {
+    "scale": 0.75,
+    "shape": "berries",
+    "flesh": "#ffd782",
     "moisture": 0.88,
     "fibre": 0.1,
     "compounds": {

@@ -1,0 +1,14 @@
+{
+  "name": "salad_with",
+  "is": {
+    "type": "dish",
+    "wet": "dry",
+    "most": "vegetal"
+  },
+  "has": [
+    "protein"
+  ],
+  "args": [
+    0
+  ]
+}

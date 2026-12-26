@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/feast_whole_bulb",
+    "grain": "feedback:block/feast_whole_bulb",
+    "bits": "feedback:block/feast_bits"
+  },
+  "elements": [
+    {
+      "from": [
+        6.0,
+        0,
+        6.0
+      ],
+      "to": [
+        10.0,
+        4,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.0,
+        4,
+        8.0
+      ],
+      "to": [
+        9.0,
+        6,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.0,
+        4,
+        7.0
+      ],
+      "to": [
+        8.0,
+        5,
+        9.0
+      ],
+      "faces": {
+        "east": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            4,
+            6,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            4,
+            6,
+            5
+          ]
+        }
+      }
+    }
+  ]
+}

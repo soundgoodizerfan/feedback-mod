@@ -1,0 +1,14 @@
+{
+  "name": "burrito",
+  "is": {
+    "cuisine": "mexican",
+    "type": "wrap",
+    "shape": "roll"
+  },
+  "has": [
+    "meat|fish|soybean"
+  ],
+  "args": [
+    0
+  ]
+}

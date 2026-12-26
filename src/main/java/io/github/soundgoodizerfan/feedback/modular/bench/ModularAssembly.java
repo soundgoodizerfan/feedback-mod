@@ -24,6 +24,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularFit;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.FormShape;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialNeeds;
@@ -36,8 +37,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Putting a tool together at the Engineering Table (and in the plain crafting table, which runs the same inference). The player never
- * says what is being made: <b>the parts imply the type</b>. The part benches no longer assemble; the Prep Table still puts a dish
- * together from its own {@link #DISH_SLOTS}.
+ * says what is being made: <b>the parts imply the type</b>. The part benches make parts only, and a dish is put together in the world
+ * ({@link io.github.soundgoodizerfan.feedback.modular.prep.Plating}), which reads a food as a fill by {@link #fillFor}.
  *
  * <h2>The inference</h2>
  * For each type, every non-empty slot is assigned a socket that takes its stack
@@ -61,21 +62,14 @@ public final class ModularAssembly {
     private ModularAssembly() {
     }
 
-    /** The Prep Table's slots for a dish's foods. All alike: any role may sit in any. */
-    public static final int DISH_SLOTS = 6;
     /** Slots the Engineering Table's crafting grid feeds {@link #infer}: the 3x3, the most any type's laid sockets may need. {@code infer} takes any count up to this. */
     public static final int GRID_SLOTS = 9;
     /** Largest stack any slot holds. An arbitrary ceiling, not a physical limit (a shaped part is one item whatever the slot). */
     public static final int CAPACITY = 8;
-    /** Which table makes a type: dishes at the Prep Table, everything else (guns included) at the Engineering Table, its parts at the part benches. */
+    /** Which table shapes a type's parts: a dish's doughs the Prep Table, everything else (guns included) the part benches. */
     public enum Kind { TOOL, DISH }
 
-    /** The table {@code stack} is made at: the Prep Table for a dish, else the Engineering Table. */
-    public static Kind kindOf(ItemStack stack) {
-        return DishBake.buildOf(stack) != null ? Kind.DISH : Kind.TOOL;
-    }
-
-    /** The types {@code kind}'s table makes: the dishes at the Prep Table, every other type at the Engineering Table. */
+    /** The types whose parts {@code kind}'s table shapes. */
     public static Map<ResourceLocation, GearType> ofKind(GearData data, Kind kind) {
         return kind == Kind.DISH ? data.dishes() : data.types();
     }
@@ -122,28 +116,16 @@ public final class ModularAssembly {
                                         Map<ResourceLocation, GearType> types, java.util.function.Predicate<GearType> may,
                                         ModularFit.Start start) {
         // Stacks of one stock merge first; if nothing is made, each slot is its own part (two sockets in the same material and form, like a boot's studs and spurs).
-        Optional<Match> made = infer(slots, plan, materials, types, may, start, true, false, null);
+        Optional<Match> made = infer(slots, plan, materials, types, may, start, true, false);
         if (made.isEmpty())
-            made = infer(slots, plan, materials, types, may, start, false, false, null);
+            made = infer(slots, plan, materials, types, may, start, false, false);
         // Last, a stack of shaped parts or components lends a socket the number it wants and keeps the rest.
-        return made.isPresent() ? made : infer(slots, plan, materials, types, may, start, false, true, null);
-    }
-
-    /**
-     * The dish the plate makes when each piece lies on a zone of the container: {@code slots} is the container first, then one slot per zone
-     * (empty ones included, so a slot's index is its zone's), and {@code zoneRoles.get(i)} is the roles (sockets) the zone of slot {@code i}
-     * takes, null for the container. A piece is only ever given a role its zone takes, and the food fill that results carries its zone
-     * ({@link io.github.soundgoodizerfan.feedback.modular.prep.DishZones#ZONE}). Stacks never merge: each zone is its own piece.
-     */
-    public static Optional<Match> inferOnZones(List<ItemStack> slots, Map<ResourceLocation, Material> materials, Map<ResourceLocation, GearType> types,
-                                               List<List<String>> zoneRoles) {
-        Optional<Match> made = infer(slots, ItemStack.EMPTY, materials, types, t -> true, null, false, false, zoneRoles);
-        return made.isPresent() ? made : infer(slots, ItemStack.EMPTY, materials, types, t -> true, null, false, true, zoneRoles);
+        return made.isPresent() ? made : infer(slots, plan, materials, types, may, start, false, true);
     }
 
     private static Optional<Match> infer(List<ItemStack> slots, ItemStack plan, Map<ResourceLocation, Material> materials,
                                          Map<ResourceLocation, GearType> types, java.util.function.Predicate<GearType> may,
-                                         ModularFit.Start start, boolean merge, boolean spare, List<List<String>> zoneRoles) {
+                                         ModularFit.Start start, boolean merge, boolean spare) {
         // Merge raw stock of one material and form into one entry, remembering which slots fed it.
         List<ItemStack> merged = new ArrayList<>();
         List<List<Integer>> origin = new ArrayList<>();
@@ -173,13 +155,6 @@ public final class ModularAssembly {
             used.add(i);
         used.sort(java.util.Comparator.comparing((Integer i) -> sortKey(merged.get(i))));
         GearData data = GearData.known();
-        // On the plate a food with one role claims it first, so one that could be a main or a side goes where it is still wanted.
-        if (zoneRoles != null)
-            used.sort(java.util.Comparator.comparingInt((Integer i) -> {
-                List<String> roles = zoneRoles.get(origin.get(i).get(0));
-                return roles == null ? 0 : (int) types.values().stream().flatMap(t -> roles.stream().map(t.sockets()::get))
-                        .filter(s -> s != null && fillFor(s, data, merged.get(i), what.get(i), true, false, new int[1]) != null).count();
-            }));
         List<GearBuild> sheets = ModularBlueprints.designs(plan);
         // By id, so the same parts always make the same type when two types take them (a flintlock's parts also make a gun).
         for (Map.Entry<ResourceLocation, GearType> e : types.entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()) {
@@ -190,13 +165,10 @@ public final class ModularAssembly {
             // A fine sheet of a type a cell hosts in the blueprint slot: a quarter of the stock (see FineHosts.fineCounts) builds the same design
             // as a fine build, placed only in finespace. Tried first; full counts still build the normal item.
             boolean fine = sheets.stream().anyMatch(d -> d.fine() && d.type().equals(e.getKey())) && io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.hostableType(e.getKey());
-            int[] slotOf = new int[used.size()];
-            for (int i = 0; i < used.size(); i++)
-                slotOf[i] = origin.get(used.get(i)).get(0);
             if (fine)
-                best = place(e.getKey(), type, data, merged, used, what, spare, true, zoneRoles, slotOf);
+                best = place(e.getKey(), type, data, merged, used, what, spare, true);
             if (best == null)
-                best = place(e.getKey(), type, data, merged, used, what, spare, false, zoneRoles, slotOf);
+                best = place(e.getKey(), type, data, merged, used, what, spare, false);
             if (best == null)
                 continue;
             GearBuild design = best.design;
@@ -331,19 +303,14 @@ public final class ModularAssembly {
 
     /** The first assignment of the used stacks (in order) to {@code type}'s sockets that fills every required socket, or null. */
     private static Best place(ResourceLocation id, GearType type, GearData data, List<ItemStack> merged, List<Integer> used,
-                              List<Material.Located> what, boolean spare, boolean fine, List<List<String>> zoneRoles, int[] slotOf) {
+                              List<Material.Located> what, boolean spare, boolean fine) {
         Best best = new Best();
         best.sockets = new String[used.size()];
         best.spent = new int[used.size()];
         GearBuild.Fill[] fills = new GearBuild.Fill[used.size()];
         List<String> names = new ArrayList<>(type.sockets().keySet());
-        if (!assign(type, data, merged, used, what, 0, names, new HashMap<>(), best.sockets, best.spent, fills, spare, fine, zoneRoles, slotOf))
+        if (!assign(type, data, merged, used, what, 0, names, new HashMap<>(), best.sockets, best.spent, fills, spare, fine))
             return null;
-        // A piece on the plate remembers its zone: what touches what is read from it when the dish is made.
-        if (zoneRoles != null)
-            for (int i = 0; i < fills.length; i++)
-                if (slotOf[i] >= 1 && zoneRoles.get(slotOf[i]) != null)
-                    fills[i] = fills[i].withState(io.github.soundgoodizerfan.feedback.modular.prep.DishZones.ZONE, slotOf[i] - 1);
         Map<String, List<GearBuild.Fill>> sockets = new LinkedHashMap<>();
         for (String name : names)
             for (int i = 0; i < used.size(); i++)
@@ -365,17 +332,12 @@ public final class ModularAssembly {
 
     private static boolean assign(GearType type, GearData data, List<ItemStack> merged, List<Integer> used, List<Material.Located> what, int i,
                                   List<String> names, Map<String, Integer> filled, String[] chosen, int[] spent, GearBuild.Fill[] fills,
-                                  boolean spare, boolean fine, List<List<String>> zoneRoles, int[] slotOf) {
+                                  boolean spare, boolean fine) {
         if (i == used.size())
             return complete(type, data, filled, chosen, fills);
         ItemStack stack = merged.get(used.get(i));
         Material.Located l = what.get(used.get(i));
-        List<String> zoned = zoneRoles == null || slotOf[i] >= zoneRoles.size() ? null : zoneRoles.get(slotOf[i]);
-        // On the plate an empty role is filled before a second food joins a filled one.
-        List<String> order = zoned == null ? names : names.stream().sorted(java.util.Comparator.comparing((String n) -> filled.getOrDefault(n, 0) > 0)).toList();
-        for (String name : order) {
-            if (zoned != null && !zoned.contains(name))
-                continue;
+        for (String name : names) {
             GearType.Socket socket = type.sockets().get(name);
             if (filled.getOrDefault(name, 0) >= socket.max())
                 continue;
@@ -389,7 +351,7 @@ public final class ModularAssembly {
             chosen[i] = name;
             fills[i] = fill;
             spent[i] = cost[0];
-            if (assign(type, data, merged, used, what, i + 1, names, filled, chosen, spent, fills, spare, fine, zoneRoles, slotOf))
+            if (assign(type, data, merged, used, what, i + 1, names, filled, chosen, spent, fills, spare, fine))
                 return true;
             filled.merge(name, -added, Integer::sum);
             chosen[i] = null;
@@ -418,11 +380,7 @@ public final class ModularAssembly {
                 continue;
             }
             boolean required = !s.optional() && s.min() > 0 && !(s.wants().held() && io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.drawing());
-            if (required && n == 0) {
-                GearType.StandIn instead = type.standIn(e.getKey());
-                if (instead == null || instead.missing(filled) > 0)
-                    return false;
-            } else if (n > 0 && n < s.min())
+            if (required && n == 0 || n > 0 && n < s.min())
                 return false;
             if (n > 0 && !s.on().isEmpty() && filled.getOrDefault(s.on(), 0) == 0)
                 return false;
@@ -504,7 +462,7 @@ public final class ModularAssembly {
     }
 
     /**
-     * The state a food brings into a dish, as the Prep Table left it; empty for anything that is no food. A pot serving is food already
+     * The state a food brings into a dish, as the kitchen left it; empty for anything that is no food. A pot serving is food already
      * baked: its figures come off the stack, not a material block.
      */
     private static Map<String, Float> dishState(ItemStack stack, Material.Located what) {
@@ -513,14 +471,18 @@ public final class ModularAssembly {
         return what.material().get(MaterialFacets.FOOD).isPresent() ? foodStateMap(stack, what) : Map.of();
     }
 
-    /** A food's state plus what the Prep Table did to it: its cut level and evenness grade. */
+    /** A food's state plus what the kitchen did to it: its cut level, its share of the whole and evenness grade, its knead and how it was cooked. */
     private static java.util.Map<String, Float> foodStateMap(ItemStack stack, Material.Located what) {
         java.util.Map<String, Float> state = DishBake.stateOf(foodState(stack, what));
-        io.github.soundgoodizerfan.feedback.process.FoodCut cut = stack.get(FDataComponents.FOOD_CUT.get());
+        FoodCut cut = FoodCut.of(stack);
         if (cut != null) {
-            state.put("cut", (float) cut.level());
-            state.put("evenness", (float) cut.grade());
+            state.put(DishBake.SHARE, FoodCut.share(stack));
+            state.put(DishBake.CUT, (float) cut.level());
+            state.put(DishBake.EVENNESS, (float) cut.grade());
         }
+        String method = stack.get(FDataComponents.FOOD_METHOD.get());
+        if (method != null)
+            state.put(DishBake.METHOD + method, 1f);
         io.github.soundgoodizerfan.feedback.process.FoodKnead knead = stack.get(FDataComponents.FOOD_KNEAD.get());
         if (knead != null)
             state.put(DishBake.KNEAD, (float) knead.grade());
@@ -533,132 +495,21 @@ public final class ModularAssembly {
         return stored != null ? stored : DishBake.fresh(what.material().get(MaterialFacets.FOOD).get(), what.form());
     }
 
-    // --- what the slots could still become ------------------------------------------------------
-
-    /**
-     * The dish types the non-empty slots could be on the way to (the Prep Table's fan reads this): every stack takes a distinct socket of the
-     * type, whatever the counts, and none takes the finish, which is poured on after. The screen names the sockets of these so the player can
-     * see what is missing.
-     */
-    public static List<ResourceLocation> candidates(List<ItemStack> slots, Map<ResourceLocation, Material> materials, GearData data,
-                                                    Map<ResourceLocation, GearType> types) {
-        List<ItemStack> stacks = new ArrayList<>();
-        List<Material.Located> what = new ArrayList<>();
-        for (ItemStack s : slots)
-            if (!s.isEmpty()) {
-                Optional<Material.Located> l = Material.find(materials, s);
-                if (l.isEmpty())
-                    return List.of();
-                stacks.add(s);
-                what.add(l.get());
-            }
-        if (stacks.isEmpty())
-            return List.of();
-        List<ResourceLocation> out = new ArrayList<>();
-        types.forEach((id, type) -> {
-            String finish = DishBake.finish(type);
-            List<String> open = new ArrayList<>();
-            type.sockets().forEach((name, socket) -> {
-                if (!name.equals(finish))
-                    for (int i = 0; i < socket.max(); i++)
-                        open.add(name);
-            });
-            if (reaches(type, open, data, stacks, what, null, 0))
-                out.add(id);
-        });
-        return out;
-    }
-
-    /**
-     * The sockets (by name) of the dish types that {@code dragged} could fill while the foods already in {@code slots} stay on their own sockets:
-     * the roles a dragged piece can go to. Built on the same search as {@link #candidates}: a type counts for a socket when a distinct socket
-     * can still be found for every other stack once the dragged piece has taken that one. Empty when the piece is not a food of the table or
-     * fits no type. The finish socket is never offered (it is poured on after). {@code zoneRoles.get(i)} is the roles the zone under slot
-     * {@code i} takes, as in {@link #inferOnZones} (null for any; the whole list null with no zones): a plated food only ever counts as one of those.
-     */
-    public static java.util.Set<String> rolesFor(List<ItemStack> slots, ItemStack dragged, Map<ResourceLocation, Material> materials, GearData data,
-                                                 Map<ResourceLocation, GearType> types, List<List<String>> zoneRoles) {
-        Optional<Material.Located> held = Material.find(materials, dragged);
-        if (dragged.isEmpty() || held.isEmpty())
-            return java.util.Set.of();
-        List<ItemStack> stacks = new ArrayList<>();
-        List<Material.Located> what = new ArrayList<>();
-        List<List<String>> zoned = new ArrayList<>();
-        for (int k = 0; k < slots.size(); k++) {
-            ItemStack s = slots.get(k);
-            if (s.isEmpty())
-                continue;
-            Optional<Material.Located> l = Material.find(materials, s);
-            if (l.isEmpty())
-                return java.util.Set.of();
-            stacks.add(s);
-            what.add(l.get());
-            zoned.add(zoneRoles == null ? null : zoneRoles.get(k));
-        }
-        java.util.Set<String> out = new java.util.LinkedHashSet<>();
-        types.forEach((id, type) -> {
-            String finish = DishBake.finish(type);
-            type.sockets().forEach((name, socket) -> {
-                if (name.equals(finish) || out.contains(name) || fillFor(socket, data, dragged, held.get(), true, false, new int[1]) == null)
-                    return;
-                List<String> open = new ArrayList<>();
-                boolean taken = false;
-                for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
-                    if (e.getKey().equals(finish))
-                        continue;
-                    for (int i = 0; i < e.getValue().max(); i++) {
-                        if (!taken && e.getKey().equals(name)) {
-                            taken = true;
-                            continue;
-                        }
-                        open.add(e.getKey());
-                    }
-                }
-                if (taken && reaches(type, open, data, stacks, what, zoned, 0))
-                    out.add(name);
-            });
-        });
-        return out;
-    }
-
-    /** Whether stacks {@code i} on each find a place of their own among the {@code open} sockets, keeping to the roles in {@code zoned} (null for any). */
-    private static boolean reaches(GearType type, List<String> open, GearData data, List<ItemStack> stacks, List<Material.Located> what,
-                                   List<List<String>> zoned, int i) {
-        if (i == stacks.size())
-            return true;
-        List<String> roles = zoned == null ? null : zoned.get(i);
-        // Places in one socket are alike, so each socket is tried once.
-        for (String name : new java.util.LinkedHashSet<>(open)) {
-            if (roles != null && !roles.contains(name)
-                    || fillFor(type.sockets().get(name), data, stacks.get(i), what.get(i), true, false, new int[1]) == null)
-                continue;
-            open.remove(name);
-            if (reaches(type, open, data, stacks, what, zoned, i + 1))
-                return true;
-            open.add(name);
-        }
-        return false;
-    }
-
-
     // --- the load-time check --------------------------------------------------------------------
 
     /**
-     * The types' check: any whose laid sockets need more than its table's slots (nine at the Engineering Table, six at the Prep Table), and what the Blueprint Table can draw
+     * The types' check: any whose laid sockets need more than the Engineering Table's nine slots, and what the Blueprint Table can draw
      * against what the table makes ({@link ToolDesigns#consistency}). Needs the materials, so it is run once both tables have loaded.
      * shortcut: the old pairwise check that two types never accept the same parts is not ported; two types that do are told apart by id order.
      */
     public static List<String> auditGear(GearData data, Map<ResourceLocation, Material> materials) {
         List<String> out = new ArrayList<>();
-        for (Kind kind : Kind.values()) {
-            int slots = kind == Kind.DISH ? DISH_SLOTS : GRID_SLOTS;
-            ofKind(data, kind).forEach((id, t) -> {
-                long laid = t.sockets().values().stream().filter(s -> !s.optional() && s.min() > 0).count();
-                if (laid > slots)
-                    out.add(id + " has " + laid + " required sockets, more than the " + slots + " slots of its table");
-            });
-        }
         Map<ResourceLocation, GearType> types = data.types();
+        types.forEach((id, t) -> {
+            long laid = t.sockets().values().stream().filter(s -> !s.optional() && s.min() > 0).count();
+            if (laid > GRID_SLOTS)
+                out.add(id + " has " + laid + " required sockets, more than the " + GRID_SLOTS + " slots of its table");
+        });
         out.addAll(ToolDesigns.consistency(types, materials));
         out.addAll(io.github.soundgoodizerfan.feedback.modular.item.RelicBuilds.audit(data, materials));
         return out;

@@ -1,0 +1,157 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/feast_whole_heap",
+    "grain": "feedback:block/feast_whole_heap"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        0,
+        5.5
+      ],
+      "to": [
+        10.5,
+        1,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            5,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        1,
+        6.5
+      ],
+      "to": [
+        9.5,
+        2,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            4,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            4,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            4,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            4,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            1,
+            4,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

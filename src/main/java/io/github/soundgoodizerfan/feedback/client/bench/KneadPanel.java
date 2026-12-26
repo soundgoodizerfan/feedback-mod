@@ -31,14 +31,14 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The Prep Table's knead, played in place over the counter's board and container zone on a board piece ({@code docs/specs/feedback_food_spec.md}
+ * The Prep Table's knead, played in place over the counter's board and shaping zone on a board piece ({@code docs/specs/feedback_food_spec.md}
  * 6, "pressure and rest"): the dough drawn big, a palm that follows the pointer. Hold the left button to press (lower is harder); pressing builds
  * gluten but tires the dough, and only rest lets it relax, so the game is when to push and when to wait. The dough's own figures set the feel
  * ({@link Kneading}, the server's own function): water makes it sticky (it lags the hand, oozes back, and gluten comes slowly), a drier dough
  * tears at a lower tension and bounces back quick, fibre tenses it faster and rests slower, fat slackens it. The picture is the only readout: the
  * dough smooths and glosses as gluten builds, reddens and shakes as it tenses, and cracks when it tears; there is no number. One packet of press
  * samples when Done is pressed, the time is up or the dough has been left alone ({@link ModularTuning#KNEAD_IDLE_TICKS}), then a short flourish:
- * no cloth, no music and no grade, because a piece on the board keeps its grade to itself until it goes back to the inventory or is served.
+ * no cloth, no music and no grade, because a piece on the board keeps its grade to itself until it goes back to the inventory.
  * Esc, or anything else that ends the play before Done, tells the server to let go of the piece.
  */
 final class KneadPanel implements PiecePanel {
@@ -258,7 +258,7 @@ final class KneadPanel implements PiecePanel {
         List<Integer> out = new ArrayList<>(count);
         for (int i = 0; i < count; i++)
             out.add(samples[i]);
-        PacketDistributor.sendToServer(new PrepareFinishPayload(host.menu().containerId, PrepCounter.KIND_KNEAD, out, 0));
+        PacketDistributor.sendToServer(new PrepareFinishPayload(host.menu().containerId, PrepCounter.KIND_KNEAD, out));
         Feedback.LOGGER.debug("prep counter: knead on cell {} finished with {} samples", piece, count);
         phase = Phase.REVEAL;
         flourish = FLOURISH;

@@ -23,13 +23,13 @@
     {
       "name": "shish_skewer",
       "params": {
-        "holds": 1.0
+        "holds": 3.0
       }
     },
     {
       "name": "satay_stick",
       "params": {
-        "holds": 0.5
+        "holds": 1.5
       },
       "carry": {
         "adjective": true

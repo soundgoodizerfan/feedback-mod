@@ -1,0 +1,13 @@
+{
+  "name": "gyro",
+  "is": {
+    "type": "wrap",
+    "shape": "roll"
+  },
+  "has": [
+    "meat minced"
+  ],
+  "args": [
+    0
+  ]
+}

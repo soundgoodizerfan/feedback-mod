@@ -41,7 +41,7 @@ public final class Contents {
     public static ThermalMass mass(net.minecraft.world.item.ItemStack stack) {
         if (stack.isEmpty())
             return new ThermalMass(0f);
-        var located = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(stack);
+        var located = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(io.github.soundgoodizerfan.feedback.process.FoodCut.whole(stack));
         float density = WATER_DENSITY, heat = WATER_SPECIFIC_HEAT;
         int mb = DEFAULT_ITEM_MB;
         if (located.isPresent()) {
@@ -51,7 +51,7 @@ public final class Contents {
             var type = io.github.soundgoodizerfan.feedback.registry.FormItems.types().get(located.get().form());
             mb = type == null ? mb : type.mb();
         }
-        return new ThermalMass(stack.getCount() * mb * density * heat * ThermalTuning.CONTENTS_WORK_PER_MB);
+        return new ThermalMass(stack.getCount() * io.github.soundgoodizerfan.feedback.process.FoodCut.share(stack) * mb * density * heat * ThermalTuning.CONTENTS_WORK_PER_MB);
     }
 
     public static final int DEFAULT_ITEM_MB = 144;

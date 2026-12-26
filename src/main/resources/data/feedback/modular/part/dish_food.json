@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "dish_food"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "raw",
+        "cooked",
+        "rod"
+      ],
+      "default_material": "feedback:beef"
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw",
+      "cooked",
+      "rod"
+    ],
+    "count": 1
+  },
+  "litres": 0.15
+}

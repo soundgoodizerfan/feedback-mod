@@ -1,0 +1,11 @@
+{
+  "from": "raw",
+  "to": "rod",
+  "operation": "roll",
+  "base": 4,
+  "slope": 0.5,
+  "kinds": [
+    "animal",
+    "seafood"
+  ]
+}

@@ -10,6 +10,8 @@
     "cooked": "feedback:flatbread"
   },
   "food": {
+    "scale": 1.5,
+    "shape": "disc",
     "moisture": 0.4,
     "fibre": 0.2,
     "compounds": {

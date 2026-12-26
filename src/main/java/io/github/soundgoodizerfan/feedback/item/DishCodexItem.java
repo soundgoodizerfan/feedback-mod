@@ -26,6 +26,6 @@ public class DishCodexItem extends Item {
         List<String> tried = stack.getOrDefault(FDataComponents.DISH_CODEX.get(), List.of());
         tooltip.add(Component.translatable("item.feedback.dish_codex.count", tried.size()));
         for (String dish : tried)
-            tooltip.add(Component.translatable("food.feedback.name." + dish));
+            tooltip.add(Component.translatable("food.feedback.name." + dish, "…"));
     }
 }

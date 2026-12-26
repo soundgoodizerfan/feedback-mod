@@ -1,0 +1,13 @@
+{
+  "name": "sandwich",
+  "is": {
+    "type": "sandwich",
+    "shape": "closed"
+  },
+  "has": [
+    "protein|vegetal|fat"
+  ],
+  "args": [
+    0
+  ]
+}

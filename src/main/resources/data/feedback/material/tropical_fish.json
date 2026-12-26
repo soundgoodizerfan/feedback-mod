@@ -8,6 +8,9 @@
     "raw": "minecraft:tropical_fish"
   },
   "food": {
+    "scale": 0.75,
+    "skin": "#e8762a",
+    "flesh": "#fbe3c8",
     "moisture": 0.75,
     "fat": 0.05,
     "compounds": {

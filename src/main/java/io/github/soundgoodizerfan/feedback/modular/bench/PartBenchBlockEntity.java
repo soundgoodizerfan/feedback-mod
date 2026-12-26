@@ -21,17 +21,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What a part-making bench holds: the hand tool it works with, the stock a part is shaped from in the centre slot, the stock beside
- * it, and at the Prep Table the slots a dish is put together from and the seasoning that finishes it. It is all kept when the screen
- * closes -- a table is a workbench, not a crafting grid -- and dropped when the block is broken.
+ * What a part-making bench holds: the hand tool it works with, the stock a part is shaped from in the centre slot and the stock
+ * beside it. It is all kept when the screen closes -- a table is a workbench, not a crafting grid -- and dropped when the block is broken.
  *
  * <p>The tool is the table's: nearly every act here costs it a point ({@link PartBenchMenu}),
  * which is the hand tool's accepted wear (CLAUDE.md), and no tool means no work.
  */
 public abstract class PartBenchBlockEntity extends BlockEntity implements Container, MenuProvider {
 
-    public static final int HAMMER = 0, ASSEMBLY = 1, STOCK = 1 + ModularAssembly.DISH_SLOTS, TOOL = STOCK + 9, PLAN = TOOL + 1, DIE = PLAN + 1,
-            SIZE = DIE + 1;
+    public static final int HAMMER = 0, STOCK = 1, TOOL = STOCK + 9, DIE = TOOL + 1, SIZE = DIE + 1;
     /** Cells of stock the table holds: a chestplate's plate is the most any shape takes (eight). */
     public static final int STOCK_SLOTS = 9;
 

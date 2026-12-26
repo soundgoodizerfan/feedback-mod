@@ -1,0 +1,13 @@
+{
+  "name": "soup_veg",
+  "is": {
+    "type": "dish",
+    "wet": "broth|stew"
+  },
+  "has": [
+    "vegetal|protein"
+  ],
+  "args": [
+    0
+  ]
+}

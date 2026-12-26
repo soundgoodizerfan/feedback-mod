@@ -111,7 +111,7 @@ public class StockpotBlock extends BaseEntityBlock {
                     held.shrink(1);
             }
         } else {
-            ItemStack meal = pot.ladle();
+            ItemStack meal = pot.ladle(held);
             if (meal.isEmpty() && pot.servings() > 0)
                 player.displayClientMessage(Component.translatable("feedback.stockpot.thin"), true);
             if (!meal.isEmpty()) {

@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/feast_whole_disc",
+    "grain": "feedback:block/feast_whole_disc"
+  },
+  "elements": [
+    {
+      "from": [
+        6.0,
+        0,
+        6.0
+      ],
+      "to": [
+        10.0,
+        1,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            4,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            4,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            4,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            4,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

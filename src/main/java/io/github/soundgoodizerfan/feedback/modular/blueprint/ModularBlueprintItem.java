@@ -36,12 +36,6 @@ public class ModularBlueprintItem extends Item {
         super(properties);
     }
 
-    /** A blueprint that holds food is a recipe, in every word the player reads. */
-    @Override
-    public Component getName(ItemStack stack) {
-        return io.github.soundgoodizerfan.feedback.modular.prep.DishBake.buildOf(stack) != null ? Component.translatable("item.feedback.recipe") : super.getName(stack);
-    }
-
     /** What the tooltip draws turning: the design, as it would look built. */
     public record Preview(GearBuild design) implements net.minecraft.world.inventory.tooltip.TooltipComponent {
     }

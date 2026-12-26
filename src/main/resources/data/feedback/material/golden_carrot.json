@@ -2,13 +2,15 @@
   "color": "#e8b030",
   "kind": "vegetable",
   "traits": [
-    "vegetal"
+    "vegetal",
+    "root"
   ],
   "hardness": 1,
   "forms": {
     "raw": "minecraft:golden_carrot"
   },
   "food": {
+    "shape": "root",
     "moisture": 0.8,
     "fibre": 0.2,
     "compounds": {

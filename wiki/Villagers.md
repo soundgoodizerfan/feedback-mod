@@ -24,10 +24,10 @@ Each day a villager holds **2 plus its trade level** commissions. The orders are
 | Weaponsmith | blade, axe, butcher's cleaver axe, hammer |
 | Armorer | helmet, boots, leggings, chestplate, shield |
 | Fletcher | bow, crossbow |
-| Farmer | hoe, sickle; plate, soup, skewer, wrap, pie |
-| Butcher | butcher's cleaver axe; plate, soup, skewer, wrap, pie |
-| Fisherman | plate, soup, skewer, wrap |
-| Shepherd | plate, soup, skewer, wrap |
+| Farmer | hoe, sickle; bowl or plate, skewer, wrap, pie |
+| Butcher | butcher's cleaver axe; bowl or plate, skewer, wrap, pie |
+| Fisherman | bowl or plate, skewer, wrap, pie |
+| Shepherd | bowl or plate, skewer, wrap, pie |
 | Mason | pickaxe, shovel |
 
 Higher-level villagers order more kinds of piece and pay more.
@@ -64,7 +64,7 @@ Delivering the same type of piece in the same kind of material again and again p
 
 ### Dish orders
 
-Farmers, butchers, fishermen and shepherds also order dishes made at the [Prep Table](Prep_Table.md). Plate, soup and skewer orders appear from low trade levels, wrap at level 3 and pie at level 4 (farmers only for pie).
+Farmers, butchers, fishermen and shepherds also order [dishes](Food.md#dishes). Bowl or plate orders appear at trade level 1, skewer at level 2, wrap at level 3 and pie at level 4.
 
 A dish order states terms on some of: heartiness, richness, chew, moisture, doneness, char, saltiness, smokiness, freshness, warmth, and the share of meat, fish, greens and grain. Put the dish in the delivery slot and press **Deliver**. The dish is judged as it arrives, so rot, cooling and drying count. It is graded **Rejected** to **Exceptional**, paid in emeralds, and the villager names the single worst quality in an adjective, such as "burnt".
 
@@ -160,8 +160,8 @@ Some professions sell a **blueprint** at a high price, one use per restock. A bl
 | Toolsmith | hammer | 6 | 2 |
 | Farmer | sickle | 6 | 2 |
 | Armorer | chestplate | 12 | 3 |
-| Farmer | wrap recipe card | 8 | 3 |
-| Butcher | skewer recipe card | 6 | 2 |
+
+Farmers and butchers sell a [Recipe Card](Prep_Table.md#recipe-cards), one use per restock: a wrap card from a farmer (8 emeralds, trade level 3) and a skewer card from a butcher (6 emeralds, level 2). A card tells the kinds of food, the dish type and the cuisine of a dish; its tooltip lists them.
 
 Six professions also sell **treatises**, one of each volume, at a high trade level; see [Treatise](Treatise.md#obtaining).
 
@@ -179,7 +179,7 @@ Six professions also sell **treatises**, one of each volume, at a high trade lev
 | Cleric | Chemical Treatise II: Heat and Compression | 40 | 5 |
 | Mason | Materials Treatise I: Machine-Shop Consumables | 32 | 4 |
 
-Blueprints for tools and armor carry the type's default design. Gun blueprints carry that gun's design. A recipe card carries a dish layout: open it to read the layout and the predicted figures.
+Blueprints for tools and armor carry the type's default design. Gun blueprints carry that gun's design.
 
 ### Wandering trader
 

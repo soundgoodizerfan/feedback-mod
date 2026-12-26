@@ -1,0 +1,8 @@
+{
+  "name": "fries",
+  "is": {
+    "doneness": "done"
+  },
+  "food": "tuber sliced",
+  "model": 1
+}

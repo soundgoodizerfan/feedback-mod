@@ -11,6 +11,7 @@
     "raw": "feedback:tomato"
   },
   "food": {
+    "shape": "tomato",
     "moisture": 0.9,
     "fibre": 0.2,
     "compounds": {

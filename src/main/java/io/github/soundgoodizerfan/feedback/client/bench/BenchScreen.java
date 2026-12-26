@@ -300,7 +300,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         List<ItemStack> all = new ArrayList<>();
         for (int i = 0; i < menu.slots.size(); i++)
             all.add(menu.getSlot(i).getItem());
-        int key = java.util.Objects.hash(menu.mode(), menu.picked(), menu.cutPicked(), menu.typePicked(level()), menu.tab(), PartBenchMenu.contentsHash(all),
+        int key = java.util.Objects.hash(menu.mode(), menu.picked(), menu.cutPicked(), menu.tab(), PartBenchMenu.contentsHash(all),
                 GearData.generation(), ClientMaterials.get().size(), search, menu.treatiseMask(level()));
         if (key == readKey)
             return;
@@ -875,8 +875,6 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         for (int i = 0; i < PartBenchMenu.MAX_EXTRA_SLOTS; i++)
             caption(g, Component.translatable("modular.feedback.slot." + menu.extraSlotName(minecraft.level, i)), PartBenchMenu.STOCK_X,
                     PartBenchMenu.STOCK_Y + i * (PartBenchMenu.STOCK1_Y - PartBenchMenu.STOCK_Y), menu.getSlot(PartBenchMenu.STOCK + i).isActive());
-        caption(g, Component.translatable("gui.feedback.tool_table.plan"), PartBenchMenu.PLAN_X, PartBenchMenu.PLAN_Y,
-                menu.getSlot(PartBenchMenu.PLAN).isActive());
         if (menu.trim()) {
             // Vanilla smithing, plainly: template, base and addition in a row, labelled; the result is the slot on the right.
             caption(g, Component.translatable("gui.feedback.bench.template"), PartBenchMenu.TRIM_X, PartBenchMenu.CENTRE_Y, true);
@@ -955,8 +953,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         }
         Slot s = hoveredSlot;
         if (s != null && s.isActive() && !s.hasItem() && s.index >= PartBenchMenu.HAMMER && s.index < menu.inv()) {
-            String key = s.index == PartBenchMenu.HAMMER ? st.tip("hammer") : s.index == PartBenchMenu.TOOL ? st.tip("centre") : s.index == PartBenchMenu.PLAN ? st.tip("plan")
-                    : st.tip("stock");
+            String key = s.index == PartBenchMenu.HAMMER ? st.tip("hammer") : s.index == PartBenchMenu.TOOL ? st.tip("centre") : st.tip("stock");
             g.renderTooltip(font, font.split(Component.translatable("gui.feedback.tool_table.tip." + key), 190), mouseX, mouseY);
             return;
         }

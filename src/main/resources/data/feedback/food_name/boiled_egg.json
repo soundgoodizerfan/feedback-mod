@@ -1,0 +1,8 @@
+{
+  "name": "boiled_egg",
+  "is": {
+    "doneness": "done",
+    "method": "boiled"
+  },
+  "food": "egg"
+}

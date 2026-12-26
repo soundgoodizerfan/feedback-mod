@@ -170,13 +170,26 @@ public final class FormItems {
     }
 
     private static Item.Properties edible(Item.Properties props, Material material, String form) {
-        ResourceLocation raw = material.get(MaterialFacets.FOOD).isPresent() ? material.forms().get("raw") : null;
-        FoodProperties base = raw == null ? null : BuiltInRegistries.ITEM.getOptional(raw).map(i -> i.components().get(DataComponents.FOOD)).orElse(null);
-        if (base == null)
-            return props;
+        return figures(material, form, "raw").map(props::food).orElse(props);
+    }
+
+    /** What {@code form} of a foodstuff feeds: its {@code as} item's ("raw", "cooked") figures, for as many of them as the form holds. */
+    private static java.util.Optional<FoodProperties> figures(Material material, String form, String as) {
+        ResourceLocation of = material.get(MaterialFacets.FOOD).isPresent() ? material.forms().get(as) : null;
         float units = volume(form) / (float) FormType.DEFAULT_MB;
-        return props.food(new FoodProperties(Math.round(base.nutrition() * units), base.saturation() * units, base.canAlwaysEat(),
-                Math.min(6f, base.eatSeconds() * units), base.usingConvertsTo(), base.effects()));
+        return java.util.Optional.ofNullable(of).flatMap(BuiltInRegistries.ITEM::getOptional).map(i -> i.components().get(DataComponents.FOOD))
+                .map(base -> new FoodProperties(Math.round(base.nutrition() * units), base.saturation() * units, base.canAlwaysEat(),
+                        Math.min(6f, base.eatSeconds() * units), base.usingConvertsTo(), base.effects()));
+    }
+
+    /** What a generated form of a foodstuff (a sausage, a block of beef) feeds once it is cooked through; empty for any other item, or a food with no cooked form. */
+    public static java.util.Optional<FoodProperties> cooked(Item item) {
+        ResourceLocation id = item instanceof FormItem f ? f.material() : item instanceof BlockItem b && b.getBlock() instanceof FormBlock f ? f.material() : null;
+        Material material = id == null ? null : materials.get(id);
+        if (material == null)
+            return java.util.Optional.empty();
+        String form = item instanceof FormItem f ? f.form() : ((FormBlock) ((BlockItem) item).getBlock()).form();
+        return figures(material, form, "cooked");
     }
 
     private static <T> Map<ResourceLocation, T> read(String directory, Codec<T> codec) {

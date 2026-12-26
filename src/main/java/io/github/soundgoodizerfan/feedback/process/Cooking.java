@@ -79,8 +79,8 @@ public final class Cooking {
             }
             index = serverIndex;
         }
-        Entry entry = index.get(stack.getItem());
-        return entry != null ? Optional.of(entry) : foreign(level, stack);
+        Entry entry = index.get(FoodCut.food(stack));
+        return entry != null ? Optional.of(entry) : foreign(level, FoodCut.whole(stack));
     }
 
     private static final Map<Item, Entry> FOREIGN = new java.util.concurrent.ConcurrentHashMap<>();
@@ -126,7 +126,8 @@ public final class Cooking {
                 for (FoodProperties.PossibleEffect effect : food.effects())
                     effect.effect().getEffect().unwrapKey().ifPresent(key -> FoodPerk.get().granting(key.location())
                             .forEach(perk -> perks.merge(perk, effect.probability() * FOREIGN_PERK, Float::sum)));
-            return new Entry(new Material.Food(moisture, 0f, 0f, Optional.empty(), fat, 0.2f, Map.copyOf(compounds), Map.copyOf(perks), 1f, 1f), FTuning.FOOD_CHAR_TU, cooked);
+            return new Entry(new Material.Food(moisture, 0f, 0f, Optional.empty(), fat, 0.2f, Map.copyOf(compounds), Map.copyOf(perks), 1f, 1f, Optional.empty(), Optional.empty(),
+                    Optional.empty(), Optional.empty(), 1f), FTuning.FOOD_CHAR_TU, cooked);
         }));
     }
 
@@ -194,7 +195,8 @@ public final class Cooking {
 
     /** The synthetic entry of a dish: no cooked form and nothing authored but the water it was baked at. */
     public static Entry dishEntry(DishFigures figures) {
-        return new Entry(new Material.Food(figures.moisture(), 0f, 0f, Optional.empty(), 0f, 0f, Map.of(), Map.of(), 1f, 1f), FTuning.FOOD_CHAR_TU, Optional.empty());
+        return new Entry(new Material.Food(figures.moisture(), 0f, 0f, Optional.empty(), 0f, 0f, Map.of(), Map.of(), 1f, 1f, Optional.empty(), Optional.empty(),
+                Optional.empty(), Optional.empty(), 1f), FTuning.FOOD_CHAR_TU, Optional.empty());
     }
 
     private static Map<Item, Entry> index(Map<ResourceLocation, Material> materials) {
@@ -231,21 +233,26 @@ public final class Cooking {
                 : new FoodState(0f, entry.food().moisture(), entry.food().pathogen(), entry.food().toxin(), 0f, 0f, 0L, ThermalTuning.AMBIENT_TU.value(), 0f, 0f);
     }
 
-    /** The stack's cut, or whole. */
-    private static FoodCut cutOf(ItemStack stack) {
-        FoodCut cut = stack.get(FDataComponents.FOOD_CUT.get());
-        return cut == null ? new FoodCut(0, FoodCut.EVEN) : cut;
+    private static boolean ragged(ItemStack stack) {
+        FoodCut cut = FoodCut.of(stack);
+        return cut != null && cut.ragged();
     }
 
-    /** How much faster than whole this stack cooks and dries; a covered dish dries slower, a sealed one not at all. */
+    /** How much faster than whole this stack cooks. */
     public static float cutHeat(ItemStack stack, Entry entry) {
         return cutHeat(stack) / entry.food().mass();
     }
 
     /** As {@link #cutHeat(ItemStack, Entry)} without the food's own mass. */
     public static float cutHeat(ItemStack stack) {
+        // A slice has its share of the whole's mass to heat through; mincing opens the surface further.
+        return (FoodCut.levelOf(stack) == FoodCut.MINCED ? 1f + ProcessTuning.CUT_HEAT_MINCED : 1f) / FoodCut.share(stack);
+    }
+
+    /** How much faster than whole this stack dries: as it cooks, but a covered dish slower and a sealed one not at all. A lid holds water in, never heat out. */
+    public static float cutDry(ItemStack stack, Entry entry) {
         DishFigures dish = stack.get(FDataComponents.DISH_FIGURES.get());
-        return (1f + ProcessTuning.CUT_HEAT_PER_LEVEL * cutOf(stack).level()) * (dish == null ? 1f : DishFigures.sealScale(dish.seal()));
+        return cutHeat(stack, entry) * (dish == null ? 1f : DishFigures.sealScale(dish.seal()));
     }
 
     /** A fresh state of this food, stamped now (quantised so stacks stamped within a minute still merge). */
@@ -272,7 +279,7 @@ public final class Cooking {
         float temp = Mth.clamp((s.tempTu() + tempNow) * 0.5f / ThermalTuning.AMBIENT_TU.value(), 0f, 1.5f);
         float wet = Mth.clamp(s.moisture() / Math.max(0.05f, entry.food().moisture()), 0f, 1f);
         // A cut food has more surface open to the air, so it spoils faster.
-        float cutRot = 1f + ProcessTuning.CUT_ROT_PER_LEVEL * cutOf(stack).level();
+        float cutRot = 1f + ProcessTuning.CUT_ROT_PER_LEVEL * FoodCut.levelOf(stack);
         // The smoke coat wears off across the gap, so its shield is the mean of then and now; salt stays.
         long gap = now - s.stamp();
         float smoke = Math.max(0f, s.smoke() - gap * ProcessTuning.SMOKE_DECAY_PER_TICK);
@@ -354,7 +361,6 @@ public final class Cooking {
         float t = temperature.value();
         float ambient = AmbientTable.at(level).value();
         FoodState before = current(stack, entry, level, ambient);
-        FoodCut cut = cutOf(stack);
         // Small pieces have less to heat through and more surface to dry from.
         float cutHeat = cutHeat(stack, entry);
         float cook = before.cook();
@@ -366,12 +372,12 @@ public final class Cooking {
                 cook = Math.min(1f, cook + speed * cutHeat / FTuning.FOOD_COOK_TICKS);
             pathogen *= 1f - speed * ProcessTuning.FOOD_KILL_PER_TICK;
             // A ragged cut's thick middle stays underdone, so some of what was live in it survives the heat.
-            if (cut.ragged())
+            if (ragged(stack))
                 pathogen = Math.max(pathogen, Math.min(entry.food().pathogen(), FTuning.CUT_RAGGED_PATHOGEN_FLOOR));
         }
         float moisture = before.moisture();
         if (t > ProcessTuning.FOOD_EVAPORATION_TU.value())
-            moisture = Math.max(0f, moisture - (t - ProcessTuning.FOOD_EVAPORATION_TU.value()) * ProcessTuning.FOOD_DRYING_PER_TU_TICK * cutHeat);
+            moisture = Math.max(0f, moisture - (t - ProcessTuning.FOOD_EVAPORATION_TU.value()) * ProcessTuning.FOOD_DRYING_PER_TU_TICK * cutDry(stack, entry));
         float charred = before.charred();
         if (t > entry.charTemperature().value())
             charred = Math.min(1f, charred + (t - entry.charTemperature().value()) * FTuning.FOOD_CHAR_PER_TU_TICK);
@@ -382,7 +388,7 @@ public final class Cooking {
             smoke = Math.min(1f, smoke + vesselSmoke * ProcessTuning.SMOKE_DEPOSIT_PER_TICK);
 
         FoodState after = new FoodState(cook, moisture, pathogen, before.toxin(), charred, before.rot(), FoodClock.now(level), ambient, smoke, before.salt());
-        boolean done = before.cook() < 1f && cook >= 1f && entry.cooked().isPresent() && stack.getItem() != entry.cooked().get();
+        boolean done = before.cook() < 1f && cook >= 1f && entry.cooked().isPresent() && FoodCut.food(stack) != entry.cooked().get();
         // A pie cooked through: baked again from its cooked parts, which writes its state and eating figures itself.
         if (before.cook() < 1f && cook >= 1f && stack.has(FDataComponents.DISH_FIGURES.get())) {
             stack.set(FDataComponents.FOOD_STATE.get(), after);
@@ -390,11 +396,9 @@ public final class Cooking {
             return stack;
         }
         // Too hot or too long: the food is its overrun form now, with no food state left.
-        if (overrun(entry, after))
+        if (FoodCut.of(stack) == null && overrun(entry, after))
             return new ItemStack(entry.dried().get(), stack.getCount());
-        ItemStack out = stack;
-        if (done)
-            out = stack.transmuteCopy(entry.cooked().get(), stack.getCount());
+        ItemStack out = done ? FoodCut.become(stack, entry.cooked().get()) : stack;
         out.set(FDataComponents.FOOD_STATE.get(), after);
         if (!method.isEmpty() && t > FTuning.FOOD_COOK_TU.value() && before.cook() < 1f)
             out.set(FDataComponents.FOOD_METHOD.get(), method);
@@ -420,12 +424,12 @@ public final class Cooking {
             if (cook < 1f)
                 cook = Math.min(1f, cook + speed * cutHeat * ticks / FTuning.FOOD_COOK_TICKS);
             pathogen *= (float) Math.pow(1f - speed * ProcessTuning.FOOD_KILL_PER_TICK, ticks);
-            if (cutOf(stack).ragged())
+            if (ragged(stack))
                 pathogen = Math.max(pathogen, Math.min(entry.food().pathogen(), FTuning.CUT_RAGGED_PATHOGEN_FLOOR));
         }
         float moisture = before.moisture();
         if (t > ProcessTuning.FOOD_EVAPORATION_TU.value())
-            moisture = Math.max(0f, moisture - (t - ProcessTuning.FOOD_EVAPORATION_TU.value()) * ProcessTuning.FOOD_DRYING_PER_TU_TICK * cutHeat * ticks);
+            moisture = Math.max(0f, moisture - (t - ProcessTuning.FOOD_EVAPORATION_TU.value()) * ProcessTuning.FOOD_DRYING_PER_TU_TICK * cutDry(stack, entry) * ticks);
         float charred = before.charred();
         if (t > entry.charTemperature().value())
             charred = Math.min(1f, charred + (t - entry.charTemperature().value()) * FTuning.FOOD_CHAR_PER_TU_TICK * ticks);
@@ -446,17 +450,27 @@ public final class Cooking {
             FoodNames.stamp(stack, entry, state);
             return;
         }
-        FoodProperties base = stack.getItem().components().get(DataComponents.FOOD);
+        FoodProperties base = FoodCut.food(stack).components().get(DataComponents.FOOD);
         if (base == null)
             return;
+        // A sausage or a block of meat stays the same item when it is done, so its cooked figures are looked up.
+        if (state.cook() >= 1f)
+            base = io.github.soundgoodizerfan.feedback.registry.FormItems.cooked(FoodCut.food(stack)).orElse(base);
+        float share = FoodCut.share(stack);
         float scale = switch (doneness(entry, state)) {
             case DRIED -> FTuning.FOOD_DRIED_SCALE;
             case CHARRED -> FTuning.FOOD_CHARRED_SCALE;
             default -> 1f;
-        } * (1f - state.rot() * ProcessTuning.FOOD_ROT_NUTRITION_LOSS) * kneaded(stack, entry);
-        stack.set(DataComponents.FOOD, new FoodProperties(Math.round(base.nutrition() * scale), base.saturation() * scale,
-                base.canAlwaysEat(), base.eatSeconds(), base.usingConvertsTo(), hazards(state.pathogen() / tolerance(state, entry, "pathogen"),
-                        state.toxin() / tolerance(state, entry, "toxin"), state.charred())));
+        } * (1f - state.rot() * ProcessTuning.FOOD_ROT_NUTRITION_LOSS) * kneaded(stack, entry) * share;
+        // Hunger is a whole number: a loose slice rounds down (the epsilon keeps a sixth of six a one), a dish adds up the exact shares.
+        int hunger = share < 1f ? (int) (base.nutrition() * scale + 1e-3f) : Math.round(base.nutrition() * scale);
+        List<FoodProperties.PossibleEffect> hazards = hazards(state.pathogen() / tolerance(state, entry, "pathogen"),
+                state.toxin() / tolerance(state, entry, "toxin"), state.charred());
+        // A slice holds its share of what is live in the whole, so its risk is that share too.
+        if (share < 1f)
+            hazards = hazards.stream().map(e -> new FoodProperties.PossibleEffect(e.effectSupplier(), e.probability() * share)).toList();
+        stack.set(DataComponents.FOOD, new FoodProperties(hunger, base.saturation() * scale, base.canAlwaysEat(),
+                Math.max(ProcessTuning.SLICE_EAT_SECONDS_MIN, base.eatSeconds() * share), base.usingConvertsTo(), hazards));
         FoodNames.stamp(stack, entry, state);
     }
 

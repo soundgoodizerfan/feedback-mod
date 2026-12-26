@@ -1,0 +1,12 @@
+{
+  "name": "steak_and_potatoes",
+  "is": {
+    "type": "dish",
+    "wet": "dry",
+    "most": "other"
+  },
+  "has": [
+    "beef",
+    "tuber"
+  ]
+}

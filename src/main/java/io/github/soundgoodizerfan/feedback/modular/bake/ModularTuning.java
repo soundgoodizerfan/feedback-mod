@@ -1369,12 +1369,12 @@ public final class ModularTuning {
 
     public static final float DISH_EAT_BASE_SECONDS = 0.6f;
 
-    public static final float DISH_EAT_SECONDS_PER_LITRE = 3f;
+    public static final float DISH_EAT_SECONDS_PER_LITRE = 1f;
 
     /** Invented. How much shorter a dish takes to eat per level of cut on its food parts (sliced 1, minced 2): small pieces go down quicker. */
     public static final float DISH_EAT_CUT_SCALE = 0.12f;
 
-    /** Invented. The water in a pot serving used as a soup's base (a ladle of broth or stew): wet, but not all water. */
+    /** Invented. The water in a pot serving poured into a dish (a ladle of broth or stew): wet, but not all water. */
     public static final float SERVING_MOISTURE = 0.9f;
     /** The bowl of stew a drawing's soup serving is read as (a ladled serving carries its own state, a drawing has none): hunger points and saturation, those of a bowl of mushroom stew. */
     public static final float SERVING_REF_HUNGER = 6f, SERVING_REF_SATURATION = 7.2f;
@@ -1405,50 +1405,12 @@ public final class ModularTuning {
     public static final float CUT_FAT_SLIDE = 60f;
 
     /** Invented. The most cut marks a knife pass can place on a piece. */
-    public static final int CUT_MAX_MARKS = 6;
-
-    /** Invented. The mark count a minced cut uses. */
-    public static final int CUT_MINCED_MARKS = 4;
+    public static final int CUT_MAX_MARKS = 5;
 
     /** Invented. Ticks a mark may be placed no faster than (the server refuses a result sent quicker than that), and the slack for the begin packet's travel. */
     public static final int CUT_TICKS_PER_MARK = 4;
 
     public static final int PREP_SLACK_TICKS = 10;
-
-    /**
-     * Invented. The pour: a vessel fills to 1000 units and the line sits at {@link #POUR_TARGET}; a food of viscosity 1 (or
-     * none given) pours {@link #POUR_FLOW} units a tick, and each decade of viscosity slows it by {@link #POUR_DRAG}
-     * of that (honey, 10000, runs a quarter of the speed). Strength is poured over the line, kept between the floor and
-     * ceiling; within {@link FTuning#POUR_CLEAN} of the line is clean, within {@link #POUR_SHAKY} shaky. A finish nobody poured
-     * by hand counts as {@link #POUR_AUTOMATION} (sloppy, never a refusal). The hold is capped at {@link #POUR_MAX_TICKS}.
-     */
-    public static final int POUR_FULL = 1000, POUR_TARGET = 600;
-
-    public static final float POUR_FLOW = 24f;
-
-    public static final float POUR_DRAG = 0.75f;
-
-    public static final float POUR_SHAKY = 0.30f;
-
-    public static final float POUR_MIN = 0.3f, POUR_MAX = 2.0f;
-
-    public static final float POUR_AUTOMATION = 0.8f;
-
-    public static final int POUR_MAX_TICKS = 400;
-
-    /**
-     * Invented. The other two finishes, graded into the same strength as a pour so everything downstream is shared. A dry
-     * powder is shaken: each stroke of the shaker (a mouse sweep back and forth) puts {@link #SHAKE_UNITS} units on the
-     * dish, at most {@link #SHAKE_MAX_STROKES}, no faster than one per {@link #SHAKE_TICKS_PER_STROKE} ticks. Pieces are
-     * placed one by one: {@link #PLACE_TARGET} pieces is the line, at most {@link #PLACE_MAX}; their spacing is graded as
-     * a cut's is, and uneven pieces count for {@link #PLACE_MIXED_SHARE} / {@link #PLACE_RAGGED_SHARE} of their number
-     * (the flavour comes in lumps).
-     */
-    public static final int SHAKE_UNITS = 40, SHAKE_MAX_STROKES = 40, SHAKE_TICKS_PER_STROKE = 2;
-
-    public static final int PLACE_TARGET = 5, PLACE_MAX = 10;
-
-    public static final float PLACE_MIXED_SHARE = 0.85f, PLACE_RAGGED_SHARE = 0.65f;
 
     /**
      * Invented. The knead ({@code docs/specs/feedback_food_spec.md} 6): one sample every {@link #KNEAD_STEP_TICKS} ticks of how hard

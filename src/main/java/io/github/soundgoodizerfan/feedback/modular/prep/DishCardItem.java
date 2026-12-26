@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /**
- * A recipe card ({@link DishCard}): a blueprint for food in kinds. Put in the Prep Table's card slot it narrows the fan and picks the dish
- * type; it is never consumed and never a lock.
+ * A recipe card ({@link DishCard}): a blueprint for food in kinds. In the Prep Table's card slot it lists its kinds and dims the foods it
+ * does not name; in the off hand it says what a placed dish still lacks. It is never consumed and never a lock.
  */
 public class DishCardItem extends Item {
 
@@ -34,9 +34,9 @@ public class DishCardItem extends Item {
         if (card == null)
             return;
         tooltip.add(Component.translatable("item." + card.type().getNamespace() + "." + card.type().getPath()).withStyle(ChatFormatting.WHITE));
-        for (DishCard.Slot s : card.slots())
+        for (var kind : card.kinds())
             tooltip.add(Component.translatable("tooltip.feedback.dish_card.slot",
-                    Component.translatable("feedback.jei.kind." + s.kind().getSerializedName())).withStyle(ChatFormatting.GRAY));
+                    Component.translatable("feedback.jei.kind." + kind.getSerializedName())).withStyle(ChatFormatting.GRAY));
         if (!card.cuisine().isEmpty())
             tooltip.add(Component.translatable("tooltip.feedback.dish_card.cuisine",
                     Component.translatable("village.feedback.noun." + card.cuisine().toLowerCase(java.util.Locale.ROOT))).withStyle(ChatFormatting.AQUA));

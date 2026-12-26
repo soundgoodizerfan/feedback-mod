@@ -1,0 +1,11 @@
+{
+  "name": "loaded_fries",
+  "is": {
+    "type": "dish",
+    "wet": "dry"
+  },
+  "has": [
+    "tuber sliced",
+    "meat|fat cut"
+  ]
+}

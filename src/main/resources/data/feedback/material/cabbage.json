@@ -10,6 +10,7 @@
     "raw": "feedback:cabbage"
   },
   "food": {
+    "shape": "cabbage",
     "moisture": 0.92,
     "fibre": 0.4,
     "compounds": {

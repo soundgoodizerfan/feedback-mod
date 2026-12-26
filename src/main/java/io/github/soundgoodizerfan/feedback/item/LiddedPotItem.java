@@ -6,7 +6,6 @@ import io.github.soundgoodizerfan.feedback.machine.feast.FeastBlockEntity;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.FoodClock;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
-import io.github.soundgoodizerfan.feedback.registry.FBlocks;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.core.BlockPos;
@@ -68,7 +67,7 @@ public class LiddedPotItem extends Item {
         if (held == null || context.getPlayer() == null)
             return InteractionResult.PASS;
         BlockPos at = level.getBlockState(context.getClickedPos()).canBeReplaced() ? context.getClickedPos() : context.getClickedPos().relative(context.getClickedFace());
-        BlockState feast = FBlocks.FEAST.get().defaultBlockState();
+        BlockState feast = io.github.soundgoodizerfan.feedback.machine.feast.FeastBlock.facing(context.getPlayer());
         if (!level.getBlockState(at).canBeReplaced() || !feast.canSurvive(level, at))
             return InteractionResult.FAIL;
         if (!level.isClientSide) {

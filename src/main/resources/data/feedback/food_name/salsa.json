@@ -1,0 +1,15 @@
+{
+  "name": "salsa",
+  "is": {
+    "type": "dish",
+    "wet": "dry"
+  },
+  "has": [
+    "tomato minced"
+  ],
+  "lacks": [
+    "protein",
+    "starchy"
+  ],
+  "model": 2
+}

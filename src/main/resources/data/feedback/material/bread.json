@@ -1,7 +1,8 @@
 {
   "kind": "dough",
   "traits": [
-    "starchy"
+    "starchy",
+    "loaf"
   ],
   "hardness": 1,
   "forms": {

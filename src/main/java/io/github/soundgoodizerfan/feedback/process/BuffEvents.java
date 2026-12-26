@@ -87,7 +87,7 @@ public final class BuffEvents {
                 return;
             // Dry food has no water to carry its compound, so it comes on later.
             float dry = 1f - Math.min(1f, state.moisture() / Math.max(0.05f, entry.food().moisture()));
-            dose(player, entry.food().actives(), entry.food().fat() + entry.food().fibre() + dry * 0.5f, 1f);
+            dose(player, entry.food().actives(), entry.food().fat() + entry.food().fibre() + dry * 0.5f, FoodCut.share(eaten));
         });
     }
 

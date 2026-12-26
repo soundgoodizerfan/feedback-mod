@@ -9,6 +9,8 @@
     "raw": "minecraft:pumpkin_pie"
   },
   "food": {
+    "scale": 1.5,
+    "shape": "cake",
     "moisture": 0.35,
     "fat": 0.15,
     "compounds": {

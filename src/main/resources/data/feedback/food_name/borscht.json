@@ -1,0 +1,14 @@
+{
+  "name": "borscht",
+  "is": {
+    "cuisine": "eastern_european",
+    "type": "dish",
+    "wet": "broth|stew"
+  },
+  "has": [
+    "beetroot|turnip"
+  ],
+  "args": [
+    0
+  ]
+}

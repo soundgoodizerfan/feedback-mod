@@ -1,0 +1,12 @@
+{
+  "name": "kebab",
+  "is": {
+    "type": "skewer"
+  },
+  "has": [
+    "protein"
+  ],
+  "args": [
+    0
+  ]
+}

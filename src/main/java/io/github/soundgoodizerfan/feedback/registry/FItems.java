@@ -217,10 +217,10 @@ public class FItems {
             () -> new io.github.soundgoodizerfan.feedback.potion.PotionSaltItem(new net.minecraft.world.item.Item.Properties()));
     public static final DeferredItem<BlockItem> VACUUM_DRYER = ITEMS.registerSimpleBlockItem(FBlocks.VACUUM_DRYER);
     public static final DeferredItem<BlockItem> THRESHER = ITEMS.registerSimpleBlockItem(FBlocks.THRESHER);
-    /** A ladled serving; its figures and name are baked on the stack (food spec 5). */
+    /** A ladled serving; its figures, its name and the bowl it came in are baked on the stack (food spec 5). */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.MealItem> MEAL = ITEMS.register("meal",
             () -> new io.github.soundgoodizerfan.feedback.item.MealItem(new net.minecraft.world.item.Item.Properties().stacksTo(1)
-                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).usingConvertsTo(net.minecraft.world.item.Items.BOWL).build())));
+                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).build())));
     /** Left in a stockpot boiled dry by the sea; salts food (food spec 8). */
     /** One bucket for any fluid: copper, 1000 mB, contents in a component. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.CopperBucketItem> COPPER_BUCKET = ITEMS.register("copper_bucket",
@@ -290,6 +290,9 @@ public class FItems {
             new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).build()));
     public static final DeferredItem<net.minecraft.world.item.Item> FRIED_EGG = ITEMS.registerSimpleItem("fried_egg",
             new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()));
+    /** A piece of any food, cut at the Prep Table; which food, and into how many, is its {@code food_cut} component. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.FoodSliceItem> FOOD_SLICE = ITEMS.register("food_slice",
+            () -> new io.github.soundgoodizerfan.feedback.item.FoodSliceItem(new Item.Properties()));
     /** An empty glass jar; filled with a food at the crafting table, sterilised in the Pressure Vessel (food spec 8). */
     public static final DeferredItem<net.minecraft.world.item.Item> JAR = ITEMS.registerSimpleItem("jar");
     /** A jar with one food in it; the food, and how far canning has taken it, are on the stack. */
@@ -615,7 +618,7 @@ public class FItems {
             ITEMS.registerItem("dish_codex", io.github.soundgoodizerfan.feedback.item.DishCodexItem::new,
                     new Item.Properties().stacksTo(1));
 
-    /** A waxed pot that seals one dish against spoilage and sets it down as a feast. See {@code LiddedPotItem}. */
+    /** A waxed pot that seals one dish against spoilage and sets it down as a placed dish. See {@code LiddedPotItem}. */
     public static final DeferredItem<Item> LIDDED_POT =
             ITEMS.registerItem("lidded_pot", io.github.soundgoodizerfan.feedback.item.LiddedPotItem::new,
                     new Item.Properties().stacksTo(1));

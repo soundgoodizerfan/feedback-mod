@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.prep;
 
-import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -18,25 +16,19 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import net.minecraft.util.Mth;
 
 /**
- * The Prep Table's two hand minigames, graded: pure functions of what the
- * player did, shared by the server (which decides) and the screens (which draw the same picture live, so they agree).
+ * The Prep Table's cut, graded: pure functions of what the
+ * player did, shared by the server (which decides) and the screen (which draws the same picture live, so they agree).
  */
 public final class PrepWork {
 
     /** Marks sit on a 0..{@value} line along the food. */
     public static final int LINE = 1000;
-    /** The pour's classes. */
-    public static final int CLEAN = 0, SHAKY = 1, HEAVY = 2, LIGHT = 3;
-    /** How long the judging music of each result runs, in ticks (its file's length): the pour's classes, and the cut's even, mixed, ragged (indices 0 to 2) share the table. */
-    public static final int[] JUDGE_TICKS = {120, 98, 108, 108};
 
     private PrepWork() {
     }
 
-    /** The cut {@code n} marks (in any order) make; level 0 is whole. A ragged cut is bad, never refused. */
-    public static FoodCut cut(int[] marks, int n) {
-        if (n <= 0)
-            return new FoodCut(0, FoodCut.EVEN);
+    /** How even the pieces {@code n} marks (in any order) make are: a {@link FoodCut} grade. A ragged cut is bad, never refused. */
+    public static int cutGrade(int[] marks, int n) {
         int[] at = Arrays.copyOf(marks, n);
         Arrays.sort(at);
         float mean = (float) LINE / (n + 1), spread = 0;
@@ -48,8 +40,7 @@ public final class PrepWork {
             last = to;
         }
         float cv = (float) Math.sqrt(spread / (n + 1)) / mean;
-        int level = n >= ModularTuning.CUT_MINCED_MARKS ? 2 : 1;
-        return new FoodCut(level, cv < ModularTuning.CUT_EVEN_CV ? FoodCut.EVEN : cv < ModularTuning.CUT_MIXED_CV ? FoodCut.MIXED : FoodCut.RAGGED);
+        return cv < ModularTuning.CUT_EVEN_CV ? FoodCut.EVEN : cv < ModularTuning.CUT_MIXED_CV ? FoodCut.MIXED : FoodCut.RAGGED;
     }
 
     /**
@@ -105,67 +96,16 @@ public final class PrepWork {
         return marks.size() <= ModularTuning.CUT_MAX_MARKS && marks.stream().allMatch(m -> m >= 0 && m <= LINE);
     }
 
-    /** Units a pour of this viscosity (water 1; none given reads as water) puts in the vessel each tick. */
-    public static float flow(Optional<Float> viscosity) {
-        float v = Math.max(1f, viscosity.orElse(1f));
-        return ModularTuning.POUR_FLOW / (1f + ModularTuning.POUR_DRAG * (float) Math.log10(v));
-    }
-
-    public static float flow(Material material) {
-        return flow(material.molten().viscosity());
-    }
-
-    /** Units in the vessel after {@code held} ticks of pouring. */
-    public static float poured(int held, float flow) {
-        return Math.min(held, ModularTuning.POUR_MAX_TICKS) * flow;
-    }
-
-    /** Poured over the line, kept inside the floor and ceiling: what multiplies the finish's compounds. */
-    public static float strength(float poured) {
-        return Mth.clamp(poured / ModularTuning.POUR_TARGET, ModularTuning.POUR_MIN, ModularTuning.POUR_MAX);
-    }
-
     /**
-     * How a finish goes on, by what it is: a liquid is poured, whole pieces (vegetal) are placed, dry powder is shaken. A viscosity alone does not
+     * Whether a seasoning is a dry powder, sprinkled a pinch at a time: not a liquid and not a whole piece of a plant. A viscosity alone does not
      * make a liquid: every material carries a molten viscosity (how it would flow once melted), so salt, sugar and pepper have one too. A
-     * seasoning pours when it has a viscosity and its melting point is at or below {@link ThermalTuning#AMBIENT_TU} (one with no melting point
-     * given still pours). The fixed ambient is used, not the biome's temperature, so the client and the server agree and honey does not change
-     * tools in the cold.
+     * seasoning runs when it has a viscosity and its melting point is at or below {@link ThermalTuning#AMBIENT_TU} (one with no melting point
+     * given still runs). The fixed ambient is used, not the biome's temperature, so the client and the server agree and honey does not change
+     * in the cold.
      */
-    public static final int POUR = 0, SHAKE = 1, PLACE = 2;
-
-    public static int mode(Material material) {
+    public static boolean powder(Material material) {
         boolean runs = material.molten().viscosity().isPresent()
                 && material.thermal().meltingPoint().map(t -> t.value() <= ThermalTuning.AMBIENT_TU.value()).orElse(true);
-        if (runs)
-            return POUR;
-        return material.traits().contains(Material.Trait.VEGETAL) ? PLACE : SHAKE;
-    }
-
-    /** The strength of a shake of {@code strokes} sweeps. */
-    public static float shaken(int strokes) {
-        return strength(Math.min(strokes, ModularTuning.SHAKE_MAX_STROKES) * (float) ModularTuning.SHAKE_UNITS);
-    }
-
-    /** Whether submitted placements are something the screen could have made. */
-    public static boolean validPlaced(List<Integer> marks) {
-        return marks.size() <= ModularTuning.PLACE_MAX && marks.stream().allMatch(m -> m >= 0 && m <= LINE);
-    }
-
-    /** The strength of pieces laid at {@code marks}: how many, discounted by how unevenly they lie. */
-    public static float placed(List<Integer> marks) {
-        int n = marks.size();
-        if (n == 0)
-            return 0f;
-        int[] at = marks.stream().mapToInt(Integer::intValue).toArray();
-        int grade = cut(at, n).grade();
-        float share = grade == FoodCut.EVEN ? 1f : grade == FoodCut.MIXED ? ModularTuning.PLACE_MIXED_SHARE : ModularTuning.PLACE_RAGGED_SHARE;
-        return Mth.clamp(n * share / ModularTuning.PLACE_TARGET, ModularTuning.POUR_MIN, ModularTuning.POUR_MAX);
-    }
-
-    /** The class a strength falls in: clean or shaky near the line, else heavy or light by which side. */
-    public static int pourClass(float strength) {
-        float off = Math.abs(strength - 1f);
-        return off <= FTuning.POUR_CLEAN ? CLEAN : off <= ModularTuning.POUR_SHAKY ? SHAKY : strength > 1f ? HEAVY : LIGHT;
+        return !runs && !material.traits().contains(Material.Trait.VEGETAL);
     }
 }

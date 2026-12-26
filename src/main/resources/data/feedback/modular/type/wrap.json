@@ -8,34 +8,15 @@
         "layer": 0
       }
     },
-    "main": {
-      "wants": "wrap_main",
+    "food": {
+      "wants": "dish_food",
       "on": "container",
       "count": [
         1,
-        3
+        64
       ],
       "carry": {
-        "layer": 2
-      }
-    },
-    "side": {
-      "wants": "dish_side",
-      "on": "container",
-      "count": [
-        0,
-        3
-      ],
-      "carry": {
-        "layer": 3
-      }
-    },
-    "finish": {
-      "wants": "dish_finish",
-      "on": "container",
-      "optional": true,
-      "carry": {
-        "layer": 4
+        "layer": 1
       }
     }
   },
@@ -72,81 +53,16 @@
           "litres",
           "dish.seal"
         ],
-        "main": [
+        "food": [
           "hunger",
           "saturation"
-        ],
-        "side": [
-          "hunger",
-          "saturation"
-        ],
-        "finish": [
-          "dish.buffs"
         ]
       }
     },
     "primary": "container",
     "defaults": {
       "container": "feedback:flatbread",
-      "main": "feedback:beef"
-    },
-    "zones": {
-      "cells": [
-        {
-          "name": "spread",
-          "x": 33,
-          "y": 1,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "main",
-            "side"
-          ]
-        },
-        {
-          "name": "middle",
-          "x": 33,
-          "y": 19,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "main",
-            "side"
-          ]
-        },
-        {
-          "name": "edge",
-          "x": 33,
-          "y": 37,
-          "w": 18,
-          "h": 18,
-          "roles": [
-            "main",
-            "side"
-          ]
-        }
-      ],
-      "adjacent": [
-        [
-          "spread",
-          "middle"
-        ],
-        [
-          "middle",
-          "edge"
-        ]
-      ],
-      "rolled": [
-        "roll"
-      ]
-    },
-    "stand_in": {
-      "main": {
-        "count": 3,
-        "sockets": [
-          "side"
-        ]
-      }
+      "food": "feedback:beef"
     }
   }
 }

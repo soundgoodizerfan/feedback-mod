@@ -9,6 +9,9 @@
     "raw": "minecraft:melon_slice"
   },
   "food": {
+    "scale": 1.5,
+    "shape": "wedge",
+    "skin": "#6e9628",
     "moisture": 0.92,
     "fibre": 0.1,
     "compounds": {

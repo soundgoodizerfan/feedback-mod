@@ -103,11 +103,6 @@ public final class BlueprintBoard {
         /** Whether a sample slot is wanted for the selected part (the table's), which it shows only while one is selected. */
         void sampleWanted(boolean wanted);
 
-        /** Whether the board offers only food: dish types (and every one of them), no treatise needed. The Prep Table's Blueprint tab says yes. */
-        default boolean foodOnly() {
-            return false;
-        }
-
         /** The schools whose treatise the player holds here, one bit each; the board offers only types it can draw. */
         default int schools() {
             net.minecraft.client.player.LocalPlayer player = net.minecraft.client.Minecraft.getInstance().player;
@@ -337,9 +332,9 @@ public final class BlueprintBoard {
     private final Map<String, Long> flashes = new HashMap<>();
     private long stampAt;
     private final List<Pin> pins = new ArrayList<>();
-    /** Where this board is kept between openings ({@link BlueprintDrafts}): this world's file, dishes apart from the rest. */
+    /** Where this board is kept between openings ({@link BlueprintDrafts}): this world's file, under one name. */
     private final java.nio.file.Path draftFile = BlueprintDrafts.here();
-    private final String bucket;
+    private static final String BUCKET = "general";
     /** A saved sheet whose type is not offered yet (the treatises held arrive after the screen opens); null once it is back or drawn over. */
     private CompoundTag pendingSheet;
 
@@ -371,11 +366,10 @@ public final class BlueprintBoard {
         cutTypes();
         arrange();
         selectType(0);
-        bucket = host.foodOnly() ? "food" : "general";
-        boolean fresh0 = BlueprintDrafts.get(draftFile, bucket).isEmpty();
+        boolean fresh0 = BlueprintDrafts.get(draftFile, BUCKET).isEmpty();
         recall();
         refresh();
-        if (fresh0 && !host.foodOnly())
+        if (fresh0)
             openPicker();
     }
 
@@ -383,7 +377,7 @@ public final class BlueprintBoard {
     private void cutTypes() {
         schoolsSeen = host.schools();
         shapeLists.clear();
-        types = host.foodOnly() ? ToolDesigns.drawable(GearData.known().dishes()) : ToolDesigns.drawable(GearData.known()).stream()
+        types = ToolDesigns.drawable(GearData.known()).stream()
                 .filter(id -> io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.draws(schoolsSeen, GearData.known().types().get(id))).toList();
         typeIcons.clear();
         for (ResourceLocation id : types)
@@ -2249,11 +2243,11 @@ public final class BlueprintBoard {
         board.put("pins", list);
         if (!lastPaper.isEmpty())
             board.put("paper", lastPaper.save(registries()));
-        BlueprintDrafts.put(draftFile, bucket, board);
+        BlueprintDrafts.put(draftFile, BUCKET, board);
     }
 
     private void recall() {
-        CompoundTag board = BlueprintDrafts.get(draftFile, bucket);
+        CompoundTag board = BlueprintDrafts.get(draftFile, BUCKET);
         if (board.isEmpty())
             return;
         for (Tag tag : board.getList("pins", Tag.TAG_COMPOUND)) {
@@ -2270,7 +2264,7 @@ public final class BlueprintBoard {
         CompoundTag sheet = board.getCompound("sheet");
         if (!sheet.isEmpty() && !applySheet(sheet))
             pendingSheet = sheet;
-        Feedback.LOGGER.debug("Blueprint board '{}' recalled: {} pins, sheet {} {}", bucket, pins.size(), sheet.getString("type"),
+        Feedback.LOGGER.debug("Blueprint board recalled: {} pins, sheet {} {}", pins.size(), sheet.getString("type"),
                 pendingSheet == null ? "restored" : "waiting for its type");
     }
 

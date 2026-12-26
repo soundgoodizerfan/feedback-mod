@@ -2,6 +2,21 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-25
+
+- Dishes are put together in the world. Sneak-use a bowl, plate, skewer, flatbread or dough on a block to set it down, then use foods on it, one at a time. A knife takes the top piece off, an empty hand picks the dish up, and an empty hand while sneaking eats a helping (see Food, Dishes).
+- Any food goes in any container, up to its volume. Each food touches the one laid under it and the one laid on it. Soups are poured into a bowl like any other food.
+- Pastry laid last closes a pie; without it the pie stays open. Hold use with an empty hand on a flatbread and sweep across it to roll it up or open it.
+- The Prep Table cuts, kneads, shapes doughs and writes Recipe Cards. Its plate, Serve button, pouring game and Recipe tab are gone, and dish blueprints with them. Villagers sell Recipe Cards instead (see Prep Table).
+- Sandwiches: sneak-use a slice of bread to set it down, lay foods on it, and close it with a second slice. Minced meat inside makes it a Burger (see Food, Dishes).
+- Minced raw meat or fish is packed into a Sausage at the Prep Table, and a Rolling Mill rolls one from raw meat. A sausage in a rolled flatbread is a Hot Dog; minced meat in one is a Gyro (see Food, Prep Table).
+- Noodles can be shaped at the Prep Table again.
+- A placed dish faces you, and Jade shows its name and the helpings left. A closed pie cooks through.
+- A Recipe Card in the off hand says which foods the dish in front of you still needs.
+- Dish icons show their foods' colors.
+- Dishes are named by everything in them, and the closest name wins. New names: Bolognese, Carbonara, Spaghetti Marinara, Curry, Burger, Sandwich, Loaded Fries, Fish and Chips, Omelette, Steak and Potatoes, Roast Dinner, Fruit Salad, Surf and Turf, Fried Potato, and smoked, salted and cured fish. Sushi, Goulash, Fried Rice, Pierogi, Shepherd's Pie, Scrambled Eggs and Tartare can be made again (see Designations).
+- Cutting food at the Prep Table makes Sliced Food: one to five cuts give two to six slices, each with its share of the food's hunger, saturation and the rest, and cutting slices again minces them (see Prep Table, Slices). A food that comes as a slice, like a Melon Slice, is minced by its first cut.
+
 ## 2026-12-24
 
 - Mark and Fire, a Pressure skill, queues up to six gun shots at chosen body parts and fires them together; Dead to Rights adds sure shots (see Skills).

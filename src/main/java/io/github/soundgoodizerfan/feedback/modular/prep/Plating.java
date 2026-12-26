@@ -1,0 +1,387 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.modular.prep;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
+import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
+import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.process.Cooking;
+import io.github.soundgoodizerfan.feedback.process.FoodClock;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
+import io.github.soundgoodizerfan.feedback.process.FoodKnead;
+import io.github.soundgoodizerfan.feedback.process.FoodState;
+import io.github.soundgoodizerfan.feedback.process.Material;
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FItems;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+/**
+ * Putting a dish together by hand, one food at a time: what the placed dish ({@code machine/feast}) does to its stack. Every step takes the
+ * dish as it stands (a bare container, or a dish) and gives the one it becomes, baked again by {@link DishBake}; the stack handed in is never
+ * changed. The foods lie in the order they are laid, and what time has done to the dish since its last bake goes back onto them first
+ * ({@link DishBake#aged}), so taking a food off and laying it again neither freshens nor spoils it.
+ */
+public final class Plating {
+
+    /** Different foods one dish holds; pieces alike laid one on another are one food with a number, so volume is what really limits a dish. */
+    public static final int MAX_FOODS = 8;
+    /** Pinches of one dry seasoning a dish takes. */
+    private static final int MAX_PINCHES = 4;
+    /** How far over its container's volume food can be heaped before no more stays on. */
+    private static final float HEAPED = 2f;
+
+    private Plating() {
+    }
+
+    /** What laying a food came to: the dish it makes ({@link ItemStack#EMPTY} when it was refused) and what to tell the player (null for nothing). */
+    public record Laid(ItemStack dish, Component said) {
+        private static Laid refused(String why) {
+            return new Laid(ItemStack.EMPTY, Component.translatable("plating.feedback." + why));
+        }
+    }
+
+    /** The dish left after a piece was lifted off, and the piece. */
+    public record Taken(ItemStack dish, ItemStack piece) {
+    }
+
+    /** Whether {@code stack} is something foods can be laid in: a dish already begun, or a container of some dish type (a bowl, a skewer, a flatbread, a crust, a dough). */
+    public static boolean container(Level level, ItemStack stack) {
+        return open(stack, GearData.on(level), ClientMaterials.on(level)).isPresent();
+    }
+
+    /** Whether {@code stack} is something a dish takes ({@link DishBake#edible}), whatever the dish. */
+    public static boolean food(Level level, ItemStack stack) {
+        return !(stack.getItem() instanceof DishItem) && located(stack, level).filter(l -> DishBake.edible(l.material())).isPresent();
+    }
+
+    /** What a food is made of: a slice is its whole food. */
+    private static Optional<Material.Located> located(ItemStack stack, Level level) {
+        return Material.find(ClientMaterials.on(level), FoodCut.whole(stack)).filter(l -> DishBake.laid(l.form()));
+    }
+
+    /**
+     * The build of a dish, or the empty one a bare container starts. A bare flatbread starts flat, whatever it was shaped to: it is rolled over
+     * its filling. A slice starts only a part that is one (its {@code sliced} figure: a sandwich's bread), and a whole food never does.
+     */
+    private static Optional<GearBuild> open(ItemStack stack, GearData data, Map<ResourceLocation, Material> materials) {
+        if (stack.isEmpty())
+            return Optional.empty();
+        GearBuild made = DishBake.buildOf(stack);
+        if (made != null)
+            return Optional.of(made);
+        int cut = FoodCut.levelOf(stack);
+        Optional<Material.Located> what = stack.getItem() instanceof DishItem ? Optional.empty() : Material.find(materials, FoodCut.whole(stack));
+        if (what.isEmpty() || cut > FoodCut.SLICED)
+            return Optional.empty();
+        for (Map.Entry<ResourceLocation, GearType> e : data.dishes().entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()) {
+            GearType.Socket socket = e.getValue().sockets().get(e.getValue().primary());
+            Fill fill = ModularAssembly.fillFor(socket, data, stack.copyWithCount(1), what.get(), true, false, new int[1]);
+            if (fill != null && data.parts().get(fill.part()).params().getOrDefault("sliced", 0f) == cut)
+                return Optional.of(new GearBuild(e.getKey(), Map.of(e.getValue().primary(), List.of(rolls(fill, data, materials) ? shaped(fill, "flat") : fill))));
+        }
+        return Optional.empty();
+    }
+
+    /** {@code f} in the shape {@code variant}. */
+    private static Fill shaped(Fill f, String variant) {
+        return new Fill(f.part(), variant, f.materials(), f.form(), f.count(), f.axes(), f.aimed(), f.work(), f.flaw(), f.attuned(), f.state(), f.dye(), f.held());
+    }
+
+    /** Whether a container is a sheet that rolls up over its filling. */
+    private static boolean rolls(Fill container, GearData data, Map<ResourceLocation, Material> materials) {
+        GearPart part = data.parts().get(container.part());
+        Material m = materials.get(container.material());
+        return part != null && m != null && m.traits().contains(Material.Trait.WRAPPER) && part.variant("roll").isPresent() && part.variant("flat").isPresent();
+    }
+
+    /** Whether {@code dish} is a sheet with food on it, rolled up or flat. */
+    public static boolean rolls(ItemStack dish, Level level) {
+        GearBuild build = DishBake.buildOf(dish);
+        GearData data = GearData.on(level);
+        return build != null && rolls(containerOf(build, data), data, ClientMaterials.on(level));
+    }
+
+    /** Whether {@code dish} is rolled up over its filling: nothing goes in or comes out until it is opened. */
+    public static boolean rolled(ItemStack dish, Level level) {
+        GearBuild build = DishBake.buildOf(dish);
+        GearData data = GearData.on(level);
+        return build != null && containerOf(build, data).variant().equals("roll") && rolls(containerOf(build, data), data, ClientMaterials.on(level));
+    }
+
+    private static Fill containerOf(GearBuild build, GearData data) {
+        return build.fill(data.dishes().get(build.type()).primary());
+    }
+
+    /** The dish {@code build} makes on the stack of {@code from}, or empty when it makes none; a dish keeps what it has spilled. */
+    private static ItemStack bake(GearBuild build, ItemStack from, GearData data, Map<ResourceLocation, Material> materials) {
+        if (DishBake.of(build, data, materials).isEmpty())
+            return ItemStack.EMPTY;
+        ItemStack out = DishBake.buildOf(from) != null ? from.copyWithCount(1) : ModularStacks.blank(build.type()).orElse(ItemStack.EMPTY);
+        // Its state is on its foods now: an old one left on the stack would be read as the worse of the two.
+        out.remove(FDataComponents.FOOD_STATE.get());
+        return !out.isEmpty() && ModularStacks.assemble(out, build, materials) ? out : ItemStack.EMPTY;
+    }
+
+    /** The build with what time has done to the dish put back on its foods and its dough. */
+    private static GearBuild aged(GearBuild build, ItemStack dish, GearData data, Map<ResourceLocation, Material> materials) {
+        FoodState now = dish.get(FDataComponents.FOOD_STATE.get());
+        String primary = data.dishes().get(build.type()).primary();
+        Fill container = DishBake.buildOf(dish) == null ? build.fill(primary) : DishBake.agedContainer(build, build.fill(primary), now, data, materials);
+        return build.with(DishBake.FOOD, DishBake.foods(build).isEmpty() ? List.of() : DishBake.aged(build, now, data, materials)).with(primary, List.of(container));
+    }
+
+    /**
+     * One of {@code food} laid on top of {@code base}. Null when {@code base} holds no food at all or {@code food} is none, so the click means
+     * something else. Server side; both stacks are settled by the caller.
+     */
+    public static Laid lay(ItemStack base, ItemStack food, Level level) {
+        GearData data = GearData.on(level);
+        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
+        GearBuild open = open(base, data, materials).orElse(null);
+        Material.Located what = food(level, food) ? located(food, level).orElse(null) : null;
+        if (open == null || what == null)
+            return null;
+        Fill container = containerOf(open, data);
+        if (rolled(base, level))
+            return Laid.refused("rolled");
+        if (DishBake.lid(container, DishBake.foods(open), materials) != null)
+            return Laid.refused("closed");
+        if (DishBake.liquid(what.material()) && !DishBake.holdsLiquid(container, data))
+            return Laid.refused("runs_out");
+        Fill add = ModularAssembly.fillFor(data.dishes().get(open.type()).sockets().get(DishBake.FOOD), data, food.copyWithCount(1), what, true, false, new int[1]);
+        if (add == null)
+            return Laid.refused("no");
+        String shape = food.getOrDefault(FDataComponents.FOOD_SHAPE.get(), "");
+        if (!shape.isEmpty())
+            add = shaped(add, shape);
+        boolean pinch = DishBake.pinch(what.material());
+        open = aged(open, base, data, materials);
+        List<Fill> foods = new ArrayList<>(DishBake.foods(open));
+        // A pinch joins the same seasoning wherever it was shaken on; a piece only what it lands on, since order is what touches what.
+        int into = -1;
+        for (int i = foods.size() - 1; i >= 0 && into < 0 && (pinch || i == foods.size() - 1); i--)
+            if (alike(foods.get(i), add))
+                into = i;
+        if (pinch && into >= 0 && foods.get(into).count() >= MAX_PINCHES)
+            return Laid.refused("seasoned");
+        if (into >= 0)
+            foods.set(into, merged(foods.get(into), add));
+        else if (foods.size() >= MAX_FOODS)
+            return Laid.refused("full");
+        else
+            foods.add(add);
+        GearBuild made = open.with(DishBake.FOOD, foods);
+        DishBake.Dish baked = DishBake.of(made, data, materials).orElse(null);
+        // Salt in an empty bowl is no dish: something to eat goes in first.
+        if (baked == null)
+            return Laid.refused(pinch ? "nothing_to_season" : "no");
+        if (!pinch && baked.overflow() > baked.litres() * 1000f * (HEAPED - 1f))
+            return Laid.refused("heaped");
+        ItemStack out = bake(made, base, data, materials);
+        if (out.isEmpty())
+            return Laid.refused("no");
+        if (!pinch)
+            warm(out, base, pieces(open), food, level);
+        laced(out, food);
+        return new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull") : null);
+    }
+
+    /** A potion laced into {@code from} goes with it into {@code to}; the first one in stays, as when pouring a bottle. */
+    private static void laced(ItemStack to, ItemStack from) {
+        var lacing = from.get(FDataComponents.LACING.get());
+        if (lacing != null && !to.has(FDataComponents.LACING.get()))
+            to.set(FDataComponents.LACING.get(), lacing);
+    }
+
+    private static int pieces(GearBuild build) {
+        return DishBake.foods(build).stream().mapToInt(Fill::count).sum();
+    }
+
+    /** A hot piece warms the dish it is laid on, a piece among as many as lie there. */
+    private static void warm(ItemStack out, ItemStack base, int pieces, ItemStack food, Level level) {
+        if (!ItemHeat.tracked(base, level) && !ItemHeat.tracked(food, level))
+            return;
+        ItemHeat.set(out, new Tu((ItemHeat.get(base, level).value() * pieces + ItemHeat.get(food, level).value()) / (pieces + 1)), level);
+    }
+
+    /** State words that must match exactly for two pieces to be the same food; the rest (its water, its cook) may differ a little. */
+    private static boolean exact(String key) {
+        return key.equals(DishBake.CUT) || key.equals(DishBake.EVENNESS) || key.equals(DishBake.SHARE) || key.equals(DishBake.KNEAD) || key.equals(DishBake.SERVING);
+    }
+
+    /** Whether two foods are alike enough to lie as one food with a number: the same thing cut and cooked the same way, within a twentieth. */
+    private static boolean alike(Fill a, Fill b) {
+        if (!a.part().equals(b.part()) || !a.variant().equals(b.variant()) || !a.materials().equals(b.materials()) || !a.form().equals(b.form())
+                || !a.state().keySet().equals(b.state().keySet()))
+            return false;
+        for (Map.Entry<String, Float> e : a.state().entrySet()) {
+            float gap = Math.abs(e.getValue() - b.state().get(e.getKey()));
+            if (gap > (exact(e.getKey()) ? 0f : e.getKey().equals("env") ? 5f : 0.05f))
+                return false;
+        }
+        return true;
+    }
+
+    /** {@code add} joined to the pieces of {@code to}: the mean of their states, the worst of what is dangerous. */
+    private static Fill merged(Fill to, Fill add) {
+        Map<String, Float> state = new HashMap<>();
+        to.state().forEach((key, v) -> {
+            float w = add.state().get(key);
+            state.put(key, key.equals("pathogen") || key.equals("toxin") || key.equals("rot") || key.equals("charred") ? Math.max(v, w) : (v * to.count() + w) / (to.count() + 1));
+        });
+        return to.withState(state).withCount(to.count() + 1);
+    }
+
+    /**
+     * The topmost piece a knife can lift, taken off {@code base}: a liquid and a seasoning stay where they are. Null when there is none. A dish
+     * with nothing left on it but seasoning is its bare container again. Server side.
+     */
+    public static Taken takeOff(ItemStack base, Level level) {
+        GearData data = GearData.on(level);
+        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
+        if (DishBake.buildOf(base) == null)
+            return null;
+        GearBuild build = aged(DishBake.buildOf(base), base, data, materials);
+        List<Fill> foods = new ArrayList<>(DishBake.foods(build));
+        for (int i = foods.size() - 1; i >= 0; i--) {
+            Fill f = foods.get(i);
+            ItemStack piece = piece(f, level, materials);
+            if (piece.isEmpty())
+                continue;
+            if (f.count() > 1)
+                foods.set(i, f.withCount(f.count() - 1));
+            else
+                foods.remove(i);
+            boolean any = foods.stream().anyMatch(p -> materials.containsKey(p.material()) && !DishBake.pinch(materials.get(p.material())));
+            GearBuild left = build.with(DishBake.FOOD, foods);
+            ItemStack rest = any ? bake(left, base, data, materials) : bare(left, level);
+            if (rest.isEmpty())
+                return null;
+            if (ItemHeat.tracked(base, level)) {
+                ItemHeat.set(piece, ItemHeat.get(base, level), level);
+                if (!any)
+                    ItemHeat.clear(rest);
+            }
+            if (!any)
+                laced(piece, base);
+            return new Taken(rest, piece);
+        }
+        return null;
+    }
+
+    /** One of a food fill as the item it was laid from, with its state, cut, knead and shape; empty for what cannot be lifted out (a liquid, a dry or poured seasoning). */
+    private static ItemStack piece(Fill f, Level level, Map<ResourceLocation, Material> materials) {
+        Material m = materials.get(f.material());
+        if (m == null || DishBake.liquid(m) || DishBake.pinch(m))
+            return ItemStack.EMPTY;
+        ItemStack out = item(f, m, level);
+        // Honey went in out of its bottle and the bottle was given back, so there is none to lift out.
+        return remainder(out).isEmpty() ? out : ItemStack.EMPTY;
+    }
+
+    private static ItemStack item(Fill f, Material m, Level level) {
+        var item = m.item(f.material(), f.form()).orElse(null);
+        if (item == null)
+            return ItemStack.EMPTY;
+        ItemStack out = new ItemStack(item);
+        float share = f.state(DishBake.SHARE, 1f);
+        if (f.state(DishBake.CUT, 0f) > 0f) {
+            out = new ItemStack(FItems.FOOD_SLICE.get());
+            out.set(FDataComponents.FOOD_CUT.get(), new FoodCut(item, Math.max(1, Math.round(1f / share)), Math.round(f.state(DishBake.CUT, 1f)), Math.round(f.state(DishBake.EVENNESS, 0f))));
+        }
+        if (f.state().containsKey(DishBake.KNEAD))
+            out.set(FDataComponents.FOOD_KNEAD.get(), new FoodKnead(Math.round(f.state(DishBake.KNEAD, 0f))));
+        if (!f.variant().isEmpty())
+            out.set(FDataComponents.FOOD_SHAPE.get(), f.variant());
+        for (String key : f.state().keySet())
+            if (key.startsWith(DishBake.METHOD))
+                out.set(FDataComponents.FOOD_METHOD.get(), key.substring(DishBake.METHOD.length()));
+        if (m.get(MaterialFacets.FOOD).isPresent()) {
+            FoodState s = DishBake.stateOf(f, m.get(MaterialFacets.FOOD).get());
+            // Stamped in the same buckets as a fresh food, so pieces taken off together stack.
+            FoodState stamped = new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(),
+                    FoodClock.now(level) / ProcessTuning.FOOD_STAMP_BUCKET * ProcessTuning.FOOD_STAMP_BUCKET, s.tempTu(), s.smoke(), s.salt());
+            out.set(FDataComponents.FOOD_STATE.get(), stamped);
+            ItemStack made = out;
+            Cooking.find(level, out).ifPresent(entry -> Cooking.apply(made, entry, stamped));
+        }
+        return out;
+    }
+
+    /** What is left in the hand once a food is out of what it came in: a stew's bowl, a honey bottle's glass. */
+    public static ItemStack remainder(ItemStack food) {
+        FoodProperties eaten = food.get(DataComponents.FOOD);
+        return eaten != null && eaten.usingConvertsTo().isPresent() ? eaten.usingConvertsTo().get().copy() : food.getCraftingRemainingItem();
+    }
+
+    /** The empty container of a dish build as the item it was: a bowl as its part, a dough as the dough. */
+    private static ItemStack bare(GearBuild build, Level level) {
+        GearData data = GearData.on(level);
+        Fill f = containerOf(build, data);
+        Material m = ClientMaterials.on(level).get(f.material());
+        if (!DishBake.shell(f, data)) {
+            // A dough in its part's first shape, or a sheet that rolls, is the plain item: it stacks with one nobody shaped.
+            boolean plain = rolls(f, data, ClientMaterials.on(level)) || f.variant().equals(data.parts().get(f.part()).variants().stream().findFirst().map(GearPart.Variant::name).orElse(""));
+            return m == null ? ItemStack.EMPTY : item(plain ? shaped(f, "") : f, m, level);
+        }
+        List<ItemStack> back = ToolDesigns.items(f, ClientMaterials.on(level), f.count());
+        return back.isEmpty() ? ItemStack.EMPTY : back.get(0);
+    }
+
+    /** The shaped container (bowl, plate, skewer) a dish was built on, which is left when it is eaten; empty for a dough one, which is eaten with it. */
+    public static ItemStack leftBehind(ItemStack dish, Level level) {
+        GearBuild build = DishBake.buildOf(dish);
+        return build == null || !DishBake.shell(containerOf(build, GearData.on(level)), GearData.on(level)) ? ItemStack.EMPTY : bare(build, level);
+    }
+
+    /** The flatbread of {@code dish} rolled up over its filling, or laid flat again; empty for a dish that does not roll or has nothing in it. Server side. */
+    public static ItemStack roll(ItemStack dish, Level level) {
+        GearData data = GearData.on(level);
+        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
+        GearBuild build = DishBake.buildOf(dish);
+        if (build == null || !rolls(containerOf(build, data), data, materials))
+            return ItemStack.EMPTY;
+        GearBuild now = aged(build, dish, data, materials);
+        Fill container = containerOf(now, data);
+        return bake(now.with(data.dishes().get(now.type()).primary(), List.of(shaped(container, container.variant().equals("roll") ? "flat" : "roll"))), dish, data, materials);
+    }
+
+    /** The kinds of food in a dish, one for each piece laid, its dough included: what a Recipe Card is checked against. */
+    public static List<Material.Kind> kinds(ItemStack dish, Level level) {
+        GearBuild build = DishBake.buildOf(dish);
+        List<Material.Kind> out = new ArrayList<>();
+        if (build == null)
+            return out;
+        GearData data = GearData.on(level);
+        for (Fill f : build.fills()) {
+            Material m = ClientMaterials.on(level).get(f.material());
+            if (m != null && m.kind().isPresent() && !(f.equals(containerOf(build, data)) && DishBake.shell(f, data)))
+                for (int i = 0; i < f.count(); i++)
+                    out.add(m.kind().get());
+        }
+        return out;
+    }
+}

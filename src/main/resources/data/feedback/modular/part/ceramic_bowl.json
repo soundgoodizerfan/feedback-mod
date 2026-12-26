@@ -7,6 +7,10 @@
   "item": "feedback:ceramic_bowl",
   "cells": 3,
   "litres": 0.2,
+  "params": {
+    "holds": 3.0,
+    "liquid": 1
+  },
   "materials": {
     "main": {
       "takes": [
@@ -28,7 +32,7 @@
       "name": "crock",
       "cells": 4,
       "params": {
-        "holds": 1.4,
+        "holds": 4.5,
         "seal": 1
       },
       "carry": {

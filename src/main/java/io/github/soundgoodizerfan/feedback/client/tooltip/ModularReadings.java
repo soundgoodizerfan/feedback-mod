@@ -68,7 +68,7 @@ public final class ModularReadings {
     /** The parts {@code fig} comes from on this item, or null when it is not down to any. */
     private static Component cause(ItemStack stack, ModularFigures.Fig fig) {
         GearBuild design = ModularStacks.build(stack);
-        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        GearType type = design == null ? null : GearData.known().any(design.type());
         if (type == null)
             return null;
         List<GearBuild.Fill> parts = ModularCause.of(fig, design, type, ClientMaterials.get());
@@ -125,7 +125,7 @@ public final class ModularReadings {
     private static void truthFigures(ItemStack stack, ModularFigures f, List<Component> out) {
         // The truth tier prints every baked figure; the ones the type's measures name come first, in its order.
         GearBuild design = ModularStacks.build(stack);
-        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        GearType type = design == null ? null : GearData.known().any(design.type());
         java.util.LinkedHashSet<ModularFigures.Fig> order = new java.util.LinkedHashSet<>(
                 io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures.figs(type, null, design, f));
         order.addAll(java.util.Arrays.asList(ModularFigures.Fig.values()));
@@ -163,7 +163,7 @@ public final class ModularReadings {
         List<ModularModifiers.Modifier> mods = ModularModifiers.of(stack);
         int step = ModularStacks.broken(stack) ? 0 : Math.min(f.step(), ModularTuning.WEAR_STEPS.length);
         GearBuild design = ModularStacks.build(stack);
-        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        GearType type = design == null ? null : GearData.known().any(design.type());
         if (mods.isEmpty() && step == 0 && type == null)
             return;
         if (!Readout.glossing()) {

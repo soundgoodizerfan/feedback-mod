@@ -1,0 +1,15 @@
+{
+  "name": "sushi",
+  "is": {
+    "type": "dish",
+    "wet": "dry"
+  },
+  "has": [
+    "fish",
+    "rice",
+    "kelp"
+  ],
+  "args": [
+    0
+  ]
+}

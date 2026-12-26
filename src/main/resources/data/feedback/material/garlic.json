@@ -10,6 +10,8 @@
     "raw": "feedback:garlic"
   },
   "food": {
+    "scale": 0.75,
+    "shape": "onion",
     "moisture": 0.6,
     "fibre": 0.2,
     "compounds": {

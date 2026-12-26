@@ -1,0 +1,10 @@
+{
+  "name": "quiche",
+  "is": {
+    "type": "pie",
+    "shape": "open"
+  },
+  "has": [
+    "egg"
+  ]
+}

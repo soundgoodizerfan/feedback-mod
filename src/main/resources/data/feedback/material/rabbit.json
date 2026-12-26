@@ -8,6 +8,7 @@
     "cooked": "minecraft:cooked_rabbit"
   },
   "food": {
+    "scale": 0.75,
     "moisture": 0.7,
     "pathogen": 0.03,
     "fat": 0.1,

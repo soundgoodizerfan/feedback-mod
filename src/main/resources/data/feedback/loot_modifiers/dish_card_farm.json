@@ -18,15 +18,9 @@
   "cards": [
     {
       "type": "feedback:dish",
-      "slots": [
-        {
-          "role": "B",
-          "kind": "grain"
-        },
-        {
-          "role": "S",
-          "kind": "vegetable"
-        }
+      "kinds": [
+        "grain",
+        "vegetable"
       ],
       "profile": {
         "DISH_COOK": 1.0,

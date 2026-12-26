@@ -1,0 +1,13 @@
+{
+  "name": "soup_stew",
+  "is": {
+    "type": "dish",
+    "wet": "stew"
+  },
+  "has": [
+    "protein"
+  ],
+  "args": [
+    0
+  ]
+}

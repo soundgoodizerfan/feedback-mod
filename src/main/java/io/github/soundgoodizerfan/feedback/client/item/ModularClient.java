@@ -7,8 +7,11 @@ import java.util.List;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.item.Canned;
 import io.github.soundgoodizerfan.feedback.item.Meal;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishItem;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
@@ -81,6 +84,70 @@ public final class ModularClient {
                 return 0xFFFFFFFF;
             return 0xFF000000 | (meal == null ? PLAIN[layer - 1] : serving(meal, layer));
         }, FItems.MEAL.get());
+        // Fries and chips are drawn in their own colours; every other slice is a grey shape in its food's colour, with a second layer for a fruit's cut face or a fish's skin.
+        event.register((stack, layer) -> {
+            if (stack.has(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA) || FoodCut.of(stack) == null)
+                return 0xFFFFFFFF;
+            ItemStack whole = FoodCut.whole(stack);
+            boolean inside = layer == (sliceShape(stack) == FISH ? 0 : 1) || FoodCut.levelOf(stack) == FoodCut.MINCED;
+            return 0xFF000000 | Material.find(ClientMaterials.known(), whole).map(at -> sliceColour(at, inside))
+                    .orElseGet(() -> flesh(MaterialColors.ofItem(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(whole.getItem()), STEW)));
+        }, FItems.FOOD_SLICE.get());
+    }
+
+    /** What a fruit's pale flesh leans to, nine parts of this to one of its skin's colour, and what cooking leans a fish's to, a third of the way. */
+    private static final int PALE_FLESH = 0xFFF2CE, BROWNED = 0xB87840;
+
+    /**
+     * A slice's colour. A fruit and a fish are one colour inside and another outside: as their food says ({@code Food.flesh}, {@code Food.skin}),
+     * else a fruit is pale inside, unless it names a skin, when its material's colour is its flesh.
+     */
+    private static int sliceColour(Material.Located at, boolean inside) {
+        return sliceColour(at, inside, flesh(MaterialColors.ofFood(at.id(), at.form())));
+    }
+
+    private static int sliceColour(Material.Located at, boolean inside, int own) {
+        Material.Food food = at.material().get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).orElse(null);
+        if (food == null)
+            return own;
+        java.util.Optional<Integer> said = inside ? food.flesh() : food.skin();
+        if (said.isPresent())
+            return at.form().equals("cooked") ? net.minecraft.util.FastColor.ARGB32.lerp(0.35f, said.get(), BROWNED) & 0xFFFFFF : said.get();
+        boolean pale = inside && at.material().kind().orElse(null) == Material.Kind.FRUIT && food.skin().isEmpty();
+        return pale ? net.minecraft.util.FastColor.ARGB32.lerp(0.9f, own, PALE_FLESH) & 0xFFFFFF : own;
+    }
+
+    /** The colour a food laid on a placed dish has outside or inside: a slice's, but for a cooked food that says how it looks roasted. */
+    public static int laidColour(GearBuild.Fill f, Material m, boolean inside) {
+        java.util.Optional<Integer> roasted = !f.form().equals("cooked") ? java.util.Optional.empty()
+                : m.get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).flatMap(Material.Food::roasted);
+        // A chosen colour has no outline averaged into it to make up for.
+        int own = MaterialColors.of(f);
+        return roasted.orElseGet(() -> sliceColour(new Material.Located(f.material(), m, f.form()), inside, m.color().isPresent() ? own : flesh(own)));
+    }
+
+    /** A food's sampled colour averages in its dark outline; its cut face is about this much lighter. */
+    private static final float FLESH = 1.4f;
+
+    private static int flesh(int rgb) {
+        return Math.min(255, (int) ((rgb >> 16 & 0xFF) * FLESH)) << 16 | Math.min(255, (int) ((rgb >> 8 & 0xFF) * FLESH)) << 8
+                | Math.min(255, (int) ((rgb & 0xFF) * FLESH));
+    }
+
+    private static final float FISH = 2 / 8f;
+
+    /** {@code feedback:slice}: which shape a slice is drawn as, in eighths. 0 a round, 1 meat, 2 fish, 3 a wedge of fruit, 4 bread, 5 mince. */
+    private static float sliceShape(ItemStack stack) {
+        if (FoodCut.levelOf(stack) == FoodCut.MINCED)
+            return 5 / 8f;
+        Material.Kind kind = Material.find(ClientMaterials.known(), FoodCut.whole(stack)).flatMap(at -> at.material().kind()).orElse(null);
+        return kind == null ? 0f : switch (kind) {
+            case ANIMAL -> 1 / 8f;
+            case SEAFOOD -> FISH;
+            case FRUIT -> 3 / 8f;
+            case DOUGH -> 4 / 8f;
+            default -> 0f;
+        };
     }
 
     private static final int BROTH = 0xF4BE4C, STEW = 0xA8683A;
@@ -162,6 +229,8 @@ public final class ModularClient {
             // The hafted tool is drawn as its front face's tool: 1 plus the place of the face's head kind in ModularFaces.KINDS.
             net.minecraft.client.renderer.item.ItemProperties.register(FModular.HAFTED_TOOL.get(), Feedback.id("face"),
                     (stack, level, entity, seed) -> face(stack));
+            net.minecraft.client.renderer.item.ItemProperties.register(FItems.FOOD_SLICE.get(), Feedback.id("slice"),
+                    (stack, level, entity, seed) -> sliceShape(stack));
             // The XP vial shows liquid in its glass once it holds any (1), an empty glass otherwise (0).
             net.minecraft.client.renderer.item.ItemProperties.register(FModular.XP_CONTAINER.get(), Feedback.id("xp_filled"),
                     (stack, level, entity, seed) -> {
@@ -214,13 +283,7 @@ public final class ModularClient {
         return List.copyOf(type.sockets().keySet());
     }
 
-    /** The sockets of {@code type} bottom layer first, as their sprites stack (a dish's foods lie in this order). */
-    public static List<String> layered(GearType type) {
-        return type.sockets().keySet().stream().sorted(java.util.Comparator.<String>comparingInt(k -> layer(type.sockets().get(k)))
-                .thenComparing(k -> k)).toList();
-    }
-
-        /** The sprite layer a socket draws on; 9 for none. */
+    /** The sprite layer a socket draws on; 9 for none. */
     private static int layer(GearType.Socket socket) {
         var carry = socket.carry().filter(com.google.gson.JsonElement::isJsonObject).map(com.google.gson.JsonElement::getAsJsonObject);
         return carry.isPresent() && carry.get().has("layer") ? carry.get().get("layer").getAsInt() : 9;
@@ -251,10 +314,13 @@ public final class ModularClient {
         if (type == null || layer >= order(type).size())
             return 0;
         GearBuild.Fill part = design.fill(order(type).get(layer));
-        if (part == null || part.variant().isEmpty())
+        if (part == null)
             return 0;
         GearPart shape = GearData.known().parts().get(part.part());
         List<GearPart.Variant> variants = shape == null ? List.of() : shape.variants();
+        // A dish's container that names no shape (a wooden bowl) is its part's first one: a bowl, not the plate the model falls back to.
+        if (part.variant().isEmpty())
+            return stack.getItem() instanceof DishItem && !variants.isEmpty() ? 1 : 0;
         for (int i = 0; i < variants.size(); i++)
             if (variants.get(i).name().equals(part.variant()))
                 return i + 1;
@@ -303,6 +369,50 @@ public final class ModularClient {
         return sprite;
     }
 
+    /** The dish last tinted and its layers' colours: the game asks once for every quad of a sprite, many times running for one stack. */
+    private static GearBuild tintedDish;
+    private static java.util.Map<net.minecraft.resources.ResourceLocation, Material> tintedWith;
+    private static int[] dishColours = new int[0];
+
+    /**
+     * A dish's layers: its container, up to three foods with the most of it first, and the first seasoning over them. A pie or
+     * a sandwich shows two foods and then what closes it. A layer with nothing to show is clear.
+     */
+    private static int dishTint(GearBuild dish, GearType type, int layer) {
+        var materials = ClientMaterials.known();
+        if (dish != tintedDish || materials != tintedWith) {
+            GearBuild.Fill container = dish.fill(type.primary());
+            List<GearBuild.Fill> foods = DishBake.leading(dish, GearData.known(), materials);
+            GearBuild.Fill lid = container == null ? null : DishBake.lid(container, DishBake.foods(dish), materials);
+            GearBuild.Fill pinch = DishBake.foods(dish).stream()
+                    .filter(f -> materials.containsKey(f.material()) && DishBake.pinch(materials.get(f.material()))).findFirst().orElse(null);
+            boolean closable = container != null && DishBake.closable(container, materials);
+            GearBuild.Fill third = closable ? lid : at(foods, 2);
+            boolean bread = closable && materials.get(container.material()).traits().contains(Material.Trait.LOAF);
+            dishColours = bread
+                    ? new int[] {cutColour(container), cutColour(at(foods, 0)), cutColour(at(foods, 1)), cutColour(third), colour(pinch)}
+                    : dish.type().equals(Feedback.id("skewer")) || container != null && container.variant().equals("crock") // both draw cut chunks
+                    ? new int[] {colour(container), cutColour(at(foods, 0)), cutColour(at(foods, 1)), cutColour(third), colour(pinch)}
+                    : new int[] {colour(container), colour(at(foods, 0)), colour(at(foods, 1)), colour(third), colour(pinch)};
+            tintedDish = dish;
+            tintedWith = materials;
+        }
+        return layer < dishColours.length ? dishColours[layer] : 0xFFFFFFFF;
+    }
+
+    private static GearBuild.Fill at(List<GearBuild.Fill> foods, int i) {
+        return i < foods.size() ? foods.get(i) : null;
+    }
+
+    private static int colour(GearBuild.Fill f) {
+        return f == null ? 0x00FFFFFF : 0xFF000000 | MaterialColors.of(f);
+    }
+
+    /** As {@link #colour}, as light as a slice of the food is drawn: what a sandwich, a skewer or a crock shows of its food is the cut side. */
+    public static int cutColour(GearBuild.Fill f) {
+        return f == null ? 0x00FFFFFF : 0xFF000000 | flesh(MaterialColors.of(f));
+    }
+
     private static int tint(ItemStack stack, int layer) {
         // A relic's own sprite is painted whole: no material tints it.
         if (stack.is(FModular.curio("bracer")) && relicSprite(stack) > 0)
@@ -314,7 +424,9 @@ public final class ModularClient {
                 ? ModularStacks.build(stack) : null; // a blueprint carries a build and is paper, not parts
         GearType type = design == null ? null : GearData.known().any(design.type());
         if (type == null) // a dish nobody made (a quest's icon) is its empty vessel
-            return layer > 0 && stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.prep.DishItem ? 0x00FFFFFF : 0xFFFFFFFF;
+            return layer > 0 && stack.getItem() instanceof DishItem ? 0x00FFFFFF : 0xFFFFFFFF;
+        if (stack.getItem() instanceof DishItem)
+            return dishTint(design, type, layer);
         List<String> order = order(type);
         // An optional layer of a type that hides absent parts (a book with no clasp) is not seen at all.
         if (type.carried().has("hide_absent") && layer < order.size() && design.fill(order.get(layer)) == null)

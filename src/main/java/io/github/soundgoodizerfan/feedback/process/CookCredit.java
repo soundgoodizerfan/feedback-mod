@@ -66,8 +66,11 @@ public final class CookCredit {
         ItemStack out = Cooking.tick(food, entry, temperature, smoke, station.getLevel(), method);
         if (raw) {
             FoodState now = out.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.FOOD_STATE.get());
-            if (now != null && now.cook() >= 1f)
-                done(station, out, out.getCount(), method);
+            if (now != null && now.cook() >= 1f) {
+                // Slices count for the whole foods they are; an odd slice left over earns its share as a chance.
+                float whole = out.getCount() * FoodCut.share(out);
+                done(station, out, (int) (whole + station.getLevel().random.nextFloat()), method);
+            }
         }
         return out;
     }

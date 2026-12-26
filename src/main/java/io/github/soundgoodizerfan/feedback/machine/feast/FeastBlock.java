@@ -4,30 +4,81 @@ package io.github.soundgoodizerfan.feedback.machine.feast;
 
 import com.mojang.serialization.MapCodec;
 
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
+import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity;
+import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
+import io.github.soundgoodizerfan.feedback.registry.FBlocks;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A dish set down on a block, eaten a helping at a time (use it); see {@link FeastBlockEntity}. Breaking it spills what is left whole. */
+/**
+ * A dish set down on a block ({@link FeastBlockEntity}; {@link FeastClicks} sets it there). Use a food on it to lay one, a knife to take the
+ * top piece off, an empty hand to pick it up, held and swept across to roll a flatbread, and an empty sneaking hand to eat a helping. It is drawn
+ * by its block entity alone. Breaking it drops the dish, or the container of one somebody has eaten from.
+ */
 public class FeastBlock extends BaseEntityBlock {
 
     public static final MapCodec<FeastBlock> CODEC = simpleCodec(FeastBlock::new);
-    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 4, 14);
+    /** The side the dish's front is on: toward whoever set it down. */
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 3, 14);
+    /** The containers' boxes, which mirror {@code scripts/feast_models.py}; a skewer's take in the food on it. */
+    private static final VoxelShape BOWL = FacingShapes.boxes(pot(6)), PLATE = FacingShapes.boxes(new int[][] {{4, 0, 4, 12, 1, 12}, {2, 1, 2, 14, 2, 14}});
+    private static final VoxelShape[] SKEWER = FacingShapes.horizontal(new int[][] {{0, 0, 6, 16, 3, 9}});
+    private static final VoxelShape[] CROCK = FacingShapes.horizontal(new int[][] {pot(10)[0], pot(10)[1], pot(10)[2], pot(10)[3], pot(10)[4],
+            {0, 6, 6, 2, 8, 10}, {14, 6, 6, 16, 8, 10}});
+
+    /** A pot {@code height} tall: a floor and four walls. */
+    private static int[][] pot(int height) {
+        return new int[][] {{2, 0, 2, 14, 2, 14}, {2, 2, 2, 14, height, 4}, {2, 2, 12, 14, height, 14}, {2, 2, 4, 4, height, 12}, {12, 2, 4, 14, height, 12}};
+    }
 
     public FeastBlock(Properties properties) {
         super(properties);
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+    }
+
+    /** The block as {@code player} sets it down, its front toward them. */
+    public static BlockState facing(Player player) {
+        return FBlocks.FEAST.get().defaultBlockState().setValue(FACING, player.getDirection().getOpposite());
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override
@@ -37,12 +88,18 @@ public class FeastBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return !(level.getBlockEntity(pos) instanceof FeastBlockEntity feast) ? SHAPE : switch (feast.vessel()) {
+            case NONE -> SHAPE;
+            case BOWL -> BOWL;
+            case PLATE -> PLATE;
+            case SKEWER -> SKEWER[state.getValue(FACING).get2DDataValue()];
+            case CROCK -> CROCK[state.getValue(FACING).get2DDataValue()];
+        };
     }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 
     @Override
@@ -59,17 +116,43 @@ public class FeastBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        boolean knife = PartBenchBlockEntity.isKnife(stack);
+        if (hand != InteractionHand.MAIN_HAND || !knife && !Plating.food(level, stack))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast) {
+            if (knife)
+                feast.takeOff(sp);
+            else
+                feast.lay(sp, stack);
+        }
+        // A refused food is still spent on the dish: passing it on would start the player eating it.
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast)
-            feast.serve(sp);
+        // Called with something in the hand too, when that thing had no use here.
+        if (!player.getMainHandItem().isEmpty())
+            return InteractionResult.PASS;
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast) {
+            if (player.isSecondaryUseActive())
+                feast.serve(sp);
+            else
+                feast.pickUp(sp);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        return level.getBlockEntity(pos) instanceof FeastBlockEntity feast ? feast.dish().copy() : ItemStack.EMPTY;
+    }
+
+    @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
-        if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof FeastBlockEntity feast
-                && !feast.dish().isEmpty() && feast.left() == FeastBlockEntity.BITES)
-            Block.popResource(level, pos, feast.dish());
+        if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof FeastBlockEntity feast)
+            Block.popResource(level, pos, feast.drop());
         super.onRemove(state, level, pos, newState, moved);
     }
 

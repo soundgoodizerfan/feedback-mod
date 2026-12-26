@@ -1,0 +1,15 @@
+{
+  "name": "and_eggs",
+  "is": {
+    "type": "dish",
+    "wet": "dry",
+    "most": "other"
+  },
+  "has": [
+    "meat|fish",
+    "egg"
+  ],
+  "args": [
+    0
+  ]
+}

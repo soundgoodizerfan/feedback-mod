@@ -99,7 +99,7 @@ public final class FoodEvents {
         ItemStack onto = event.getStackedOnItem();
         var level = event.getPlayer().level();
         if (carried.isEmpty() || onto.isEmpty() || carried.getItem() != onto.getItem() || onto.getCount() >= onto.getMaxStackSize()
-                || ItemStack.isSameItemSameComponents(carried, onto) || !event.getSlot().mayPlace(carried))
+                || !java.util.Objects.equals(FoodCut.of(carried), FoodCut.of(onto)) || ItemStack.isSameItemSameComponents(carried, onto) || !event.getSlot().mayPlace(carried))
             return;
         // One side may never have been stamped (loot, a chest): settle stamps it, so it merges like the rest.
         var entry = Cooking.findPerishable(level, onto);
@@ -261,7 +261,7 @@ public final class FoodEvents {
                         tried.add(dish);
                         book.set(FDataComponents.DISH_CODEX.get(), java.util.List.copyOf(tried));
                         player.displayClientMessage(net.minecraft.network.chat.Component.translatable("feedback.codex.recorded",
-                                net.minecraft.network.chat.Component.translatable("food.feedback.name." + dish)), true);
+                                net.minecraft.network.chat.Component.translatable("food.feedback.name." + dish, "…")), true);
                     }
                     break;
                 }

@@ -9,6 +9,8 @@
     "cooked": "feedback:roasted_pumpkin"
   },
   "food": {
+    "scale": 1.5,
+    "shape": "pumpkin",
     "moisture": 0.9,
     "fibre": 0.3,
     "compounds": {

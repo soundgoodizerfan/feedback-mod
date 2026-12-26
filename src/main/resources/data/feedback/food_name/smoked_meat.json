@@ -1,0 +1,7 @@
+{
+  "name": "smoked_meat",
+  "is": {
+    "smoked": "yes"
+  },
+  "food": "meat"
+}

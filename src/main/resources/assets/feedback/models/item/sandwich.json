@@ -1,0 +1,10 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/modular/dish/sandwich_base",
+    "layer1": "feedback:item/modular/dish/sandwich_main",
+    "layer2": "feedback:item/modular/dish/sandwich_side",
+    "layer3": "feedback:item/modular/dish/sandwich_top",
+    "layer4": "feedback:item/modular/dish/sandwich_finish"
+  }
+}

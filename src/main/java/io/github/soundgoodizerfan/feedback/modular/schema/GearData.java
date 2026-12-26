@@ -169,6 +169,8 @@ public class GearData extends SimpleJsonResourceReloadListener {
         var materials = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
         if (!materials.isEmpty())
             io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly.auditGear(this, materials).forEach(problem -> Feedback.LOGGER.error("Modular types: {}", problem));
+        if (!materials.isEmpty() && !net.neoforged.fml.loading.FMLEnvironment.production)
+            io.github.soundgoodizerfan.feedback.process.FoodNames.unreachable(this, materials).forEach(name -> Feedback.LOGGER.error("Food names: nothing can be called {}", name));
         // the Blueprint Table's part list shows this line on hover; a socket without one shows nothing
         // only a client's language holds the mod's lang file: a dedicated server's has vanilla's alone and would flag every socket
         var lang = net.minecraft.locale.Language.getInstance();

@@ -4,14 +4,14 @@ package io.github.soundgoodizerfan.feedback.modular.prep;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
 
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.DishFigures;
+import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularItem;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
@@ -42,7 +42,7 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
         super(properties);
     }
 
-    /** Named from structure, never an id: the main and base foods, then the container's class, then the finish. */
+    /** Named from structure, never an id: up to three foods, the most of it first, then the container's class. */
     @Override
     public Component getName(ItemStack stack) {
         // A dish rule's name (FoodNames#stamp, written on the server) replaces the structural one.
@@ -53,50 +53,27 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
         GearType type = design == null ? null : data.dishes().get(design.type());
         if (type == null)
             return super.getName(stack);
-        String finishSocket = DishBake.finish(type);
-        Component container = Component.translatable("modular.feedback.container.default");
-        Component main = null, base = null, other = null, finish = null, soup = null;
-        for (Map.Entry<String, List<GearBuild.Fill>> socket : design.sockets().entrySet())
-        for (GearBuild.Fill p : socket.getValue()) {
-            String role = socket.getKey().equals(type.primary()) ? "container" : socket.getKey().equals(finishSocket) ? "finish" : socket.getKey();
-            Component material = io.github.soundgoodizerfan.feedback.process.Material.name(p.material());
-            switch (role) {
-                case "container" -> container = Component.translatable("modular.feedback.container." + DishBake.containerKind(type, p, data));
-                case "finish" -> finish = material;
-                case "main" -> main = material;
-                case "base" -> {
-                    // A soup is its serving: named for the broth or stew poured in, not for a material.
-                    float serving = p.state(DishBake.SERVING, -1f);
-                    if (serving >= 0f)
-                        soup = Component.translatable("item.feedback.meal." + DishBake.SERVINGS.get(Math.round(serving)));
-                    base = material;
-                }
-                default -> other = material;
-            }
-        }
-        if (soup != null) {
-            Component bowl = Component.translatable("item.feedback.soup_name", soup);
-            return finish == null ? bowl : Component.translatable("item.feedback.dish_name.finish", bowl, finish);
-        }
-        Component dominant = main != null && base != null ? Component.translatable("item.feedback.dish_name.pair", main, base)
-                : main != null ? main : base != null ? base : other;
-        Component name = dominant == null ? container : Component.translatable("item.feedback.dish_name", dominant, container);
-        return finish == null ? name : Component.translatable("item.feedback.dish_name.finish", name, finish);
+        GearBuild.Fill holder = design.fill(type.primary());
+        Component container = Component.translatable("modular.feedback.container." + (holder == null ? "default" : DishBake.containerKind(holder, data)));
+        List<GearBuild.Fill> foods = DishBake.leading(design, data, ClientMaterials.known());
+        // A pot serving is named for the broth or stew it is, not for a material.
+        List<Component> lead = foods.stream().limit(3).map(f -> (Component) (f.state(DishBake.SERVING, -1f) < 0f ? Material.name(f.material())
+                : Component.translatable("item.feedback.meal." + DishBake.SERVINGS.get(Math.round(f.state(DishBake.SERVING, 0f)))))).toList();
+        // A soup alone in its bowl is a bowl of it.
+        if (lead.size() == 1 && DishBake.liquid(ClientMaterials.known().get(foods.get(0).material())))
+            return Component.translatable("item.feedback.soup_name", lead.get(0));
+        return switch (lead.size()) {
+            case 0 -> container;
+            case 1 -> Component.translatable("item.feedback.dish_name", lead.get(0), container);
+            case 2 -> Component.translatable("item.feedback.dish_name", Component.translatable("item.feedback.dish_name.pair", lead.toArray()), container);
+            default -> Component.translatable("item.feedback.dish_name", Component.translatable("item.feedback.dish_name.three", lead.toArray()), container);
+        };
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
-        // How the finish was poured; the spoilage and the live-organism lines are the food tooltip's.
-        GearBuild design = DishBake.buildOf(stack);
-        GearType type = design == null ? null : GearData.known().dishes().get(design.type());
-        String finishSocket = type == null ? null : DishBake.finish(type);
-        GearBuild.Fill finish = finishSocket == null ? null : design.fill(finishSocket);
-        if (finish != null)
-        {
-            io.github.soundgoodizerfan.feedback.process.Material what = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().get(finish.material());
-            tooltip.add(PartBenchMenu.finishName(what == null ? PrepWork.POUR : PrepWork.mode(what), finish.state("pour", ModularTuning.POUR_AUTOMATION)).withStyle(ChatFormatting.GRAY));
-        }
+        // The spoilage and the live-organism lines are the food tooltip's.
         DishFigures figures = stack.get(FDataComponents.DISH_FIGURES.get());
         if (figures == null)
             return;
@@ -108,25 +85,10 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
             tooltip.add(Component.translatable("modular.feedback.dish.spilled", Math.round(figures.spilled() * 100)).withStyle(ChatFormatting.GRAY));
     }
 
-    /**
-     * The shaped container (bowl, plate, skewer) the dish was built on, as the part item it was made from with its material and state, or empty
-     * for a dough container (a loaf is both container and food). The same stack the part bench makes ({@code ToolDesigns.items}).
-     */
-    private static ItemStack container(ItemStack stack, Level level) {
-        GearBuild design = DishBake.buildOf(stack);
-        GearData data = GearData.on(level);
-        GearType type = design == null ? null : data.dishes().get(design.type());
-        GearBuild.Fill fill = type == null ? null : design.fill(type.primary());
-        if (fill == null || !DishBake.shell(type, type.primary(), fill, data))
-            return ItemStack.EMPTY;
-        var back = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.items(fill, io.github.soundgoodizerfan.feedback.process.ClientMaterials.on(level), fill.count());
-        return back.isEmpty() ? ItemStack.EMPTY : back.get(0);
-    }
-
     /** Eaten whole, the dish leaves its container in the hand, or in the inventory (dropped if full), as a stew leaves its bowl. */
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        ItemStack container = level.isClientSide ? ItemStack.EMPTY : container(stack, level); // read before the dish is consumed
+        ItemStack container = level.isClientSide ? ItemStack.EMPTY : Plating.leftBehind(stack, level); // read before the dish is consumed
         ItemStack left = super.finishUsingItem(stack, level, entity);
         if (container.isEmpty() || entity instanceof Player p && p.getAbilities().instabuild)
             return left;

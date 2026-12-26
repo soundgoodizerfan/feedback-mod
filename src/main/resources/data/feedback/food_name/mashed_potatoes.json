@@ -1,0 +1,11 @@
+{
+  "name": "mashed_potatoes",
+  "is": {
+    "type": "dish",
+    "wet": "dry"
+  },
+  "has": [
+    "tuber minced"
+  ],
+  "model": 1
+}

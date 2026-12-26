@@ -1,0 +1,14 @@
+{
+  "name": "curry",
+  "is": {
+    "type": "dish"
+  },
+  "has": [
+    "meat|fish|soybean|vegetal",
+    "ginger",
+    "chile_pepper"
+  ],
+  "args": [
+    0
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "jerky",
+  "is": {
+    "doneness": "dried"
+  },
+  "food": "protein"
+}

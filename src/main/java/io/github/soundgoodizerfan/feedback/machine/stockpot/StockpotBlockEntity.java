@@ -15,6 +15,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.item.Meal;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
+import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -37,7 +38,6 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -199,22 +199,24 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         if (items() >= VesselTuning.POT_MAX_ITEMS)
             return false;
         io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
-        float vol = VesselTuning.POT_ITEM_MB;
-        FoodProperties held = food.has(DataComponents.FOOD) ? food.get(DataComponents.FOOD) : food.getItem().components().get(DataComponents.FOOD);
+        float share = FoodCut.share(food);
+        float vol = VesselTuning.POT_ITEM_MB * share;
+        // A slice's own hunger is rounded down for eating; the pot takes the whole food's figures and the slice's share of them.
+        FoodProperties held = share == 1f && food.has(DataComponents.FOOD) ? food.get(DataComponents.FOOD) : FoodCut.food(food).components().get(DataComponents.FOOD);
         FoodProperties done = entry.cooked().map(i -> i.components().get(DataComponents.FOOD)).orElse(held);
         if (held == null)
             return false;
-        if (done == null || food.getItem() == entry.cooked().orElse(null))
+        if (done == null || FoodCut.food(food) == entry.cooked().orElse(null))
             done = held;
         var state = Cooking.current(food, entry, level, AmbientTable.at(level, worldPosition).value());
         if (state.cook() < 1f)
             uncredited++;
         float total = volume();
         cook = total + vol <= 0f ? 0f : (cook * total + state.cook() * vol) / (total + vol);
-        rawNutrition += held.nutrition();
-        cookedNutrition += done.nutrition();
-        rawSaturation += held.saturation();
-        cookedSaturation += done.saturation();
+        rawNutrition += held.nutrition() * share;
+        cookedNutrition += done.nutrition() * share;
+        rawSaturation += held.saturation() * share;
+        cookedSaturation += done.saturation() * share;
         toxinMass += state.toxin() * vol;
         saltMass += state.salt() * vol;
         // The load a raw item carries; how cooked the blend is decides how much of it is left.
@@ -267,8 +269,8 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         return true;
     }
 
-    /** Ladle one serving into a meal, or empty if the pot is. */
-    public ItemStack ladle() {
+    /** Ladle one serving into {@code bowl} (left as it is; the caller spends it), or empty if the pot is. The bowl comes back once the meal is eaten. */
+    public ItemStack ladle(ItemStack bowl) {
         int n = servings();
         if (n == 0)
             return ItemStack.EMPTY;
@@ -301,7 +303,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
                 lacing = null;
         }
         meal.set(DataComponents.FOOD, new FoodProperties(Math.max(1, Math.round(nutrition)), saturation, false, 1.6f,
-                Optional.of(new ItemStack(Items.BOWL)), Cooking.hazards(pathogen, toxin, charred)));
+                Optional.of(io.github.soundgoodizerfan.feedback.modular.item.ModularConvert.convert(bowl.copyWithCount(1))), Cooking.hazards(pathogen, toxin, charred)));
         float keep = (n - 1f) / n;
         water *= keep;
         solid *= keep;

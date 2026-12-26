@@ -7,6 +7,9 @@
   "item": "feedback:ceramic_plate",
   "cells": 4,
   "litres": 0.2,
+  "params": {
+    "holds": 3.0
+  },
   "materials": {
     "main": {
       "takes": [

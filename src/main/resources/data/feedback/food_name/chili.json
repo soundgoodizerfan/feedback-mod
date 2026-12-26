@@ -1,0 +1,14 @@
+{
+  "name": "chili",
+  "is": {
+    "type": "dish"
+  },
+  "has": [
+    "meat",
+    "tomato",
+    "chile_pepper"
+  ],
+  "args": [
+    0
+  ]
+}

@@ -8,6 +8,8 @@
     "raw": "minecraft:cookie"
   },
   "food": {
+    "scale": 0.75,
+    "shape": "disc",
     "moisture": 0.1,
     "fat": 0.2,
     "compounds": {

@@ -14,6 +14,7 @@
     "cooked": "feedback:fried_egg"
   },
   "food": {
+    "shape": "egg",
     "moisture": 0.75,
     "pathogen": 0.015,
     "fat": 0.1,

@@ -200,7 +200,7 @@ final class StockpotStationAdapter implements StationAdapters.Adapter {
                 bowl = VillagerHands.takeOne(villager, s -> s.is(FTags.LADLE_CONTAINERS));
             if (bowl.isEmpty())
                 break;
-            ItemStack meal = pot.ladle();
+            ItemStack meal = pot.ladle(bowl);
             if (meal.isEmpty()) {
                 VillagerHands.give(villager, bowl);
                 break;
@@ -211,9 +211,10 @@ final class StockpotStationAdapter implements StationAdapters.Adapter {
         if (pot.volume() <= 0f && pot.items() == 0) {
             VillagerHands.release(anchor);
             VillagerHands.returnTool(level, villager, FTags.SPOON, anchor);
-            for (Item spare : new Item[] { Items.BUCKET, Items.BOWL })
-                for (int n = 0; n < 16; n++)
-                    VillagerHands.store(level, villager, VillagerHands.takeOne(villager, x -> x.is(spare)), anchor);
+            for (int n = 0; n < 16; n++) {
+                VillagerHands.store(level, villager, VillagerHands.takeOne(villager, x -> x.is(Items.BUCKET)), anchor);
+                VillagerHands.store(level, villager, VillagerHands.takeOne(villager, x -> x.is(FTags.LADLE_CONTAINERS)), anchor);
+            }
         }
         return any;
     }

@@ -1,0 +1,14 @@
+{
+  "name": "dumplings",
+  "is": {
+    "cuisine": "east_asian",
+    "type": "wrap",
+    "shape": "roll"
+  },
+  "has": [
+    "meat|fish|soybean"
+  ],
+  "args": [
+    0
+  ]
+}

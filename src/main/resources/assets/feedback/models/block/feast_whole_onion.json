@@ -1,0 +1,158 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/feast_whole_onion",
+    "grain": "feedback:block/feast_whole_onion",
+    "seared": "feedback:block/feast_seared"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        3,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            3,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            3,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            3,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            3,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        3,
+        7.5
+      ],
+      "to": [
+        8.5,
+        4,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#seared",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            2,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#seared",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            2,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#seared",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            2,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#seared",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            2,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#seared",
+          "tintindex": 0,
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#seared",
+          "tintindex": 0,
+          "uv": [
+            1,
+            1,
+            2,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}

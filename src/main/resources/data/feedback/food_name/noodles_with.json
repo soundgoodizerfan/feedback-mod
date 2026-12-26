@@ -1,0 +1,15 @@
+{
+  "name": "noodles_with",
+  "is": {
+    "type": "dish",
+    "wet": "dry",
+    "most": "grain|other"
+  },
+  "has": [
+    "protein|vegetal",
+    "noodle"
+  ],
+  "args": [
+    0
+  ]
+}

@@ -1,6 +1,10 @@
 {
-  "parent": "item/generated",
+  "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "feedback:item/skewer_satay"
+    "layer0": "feedback:item/modular/grey/vanilla_stick",
+    "layer1": "feedback:item/modular/dish/satay_main",
+    "layer2": "feedback:item/modular/dish/satay_side",
+    "layer3": "feedback:item/modular/dish/satay_third",
+    "layer4": "feedback:item/modular/dish/satay_finish"
   }
 }

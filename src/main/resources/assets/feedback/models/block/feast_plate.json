@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/feast_clay",
+    "grain": "feedback:block/feast_clay",
+    "plate": "feedback:block/feast_clay_plate"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#plate",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

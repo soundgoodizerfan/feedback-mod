@@ -8,6 +8,8 @@
     "cooked": "minecraft:cooked_cod"
   },
   "food": {
+    "skin": "#8c7a56",
+    "flesh": "#f2e6d2",
     "moisture": 0.75,
     "fat": 0.1,
     "compounds": {
