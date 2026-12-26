@@ -1298,7 +1298,7 @@
   "feedback.jei.modular.set": "set in",
   "feedback.jei.tool_table_tool": "Tools",
   "feedback.jei.tool_table_tool.fine": "Fine: drawn so on a blueprint in the Engineering Table's blueprint slot, it is made from a quarter of the parts (%s) and stands only in finespace.",
-  "feedback.jei.tool_table_tool.dish": "Plated by hand: sneak-use the container on a block, then use foods on it one at a time. Any food goes in any container. A knife lifts the top one off, and an empty hand picks the dish up.",
+  "feedback.jei.tool_table_tool.dish": "Plated by hand: sneak-use the container on a block, then use foods on it one at a time. Any food goes in any container. A knife lifts the top one off, and an empty hand picks the dish up. A stew, and another mod's sandwich, soup or plate, turns into a dish of its foods when you hold it.",
   "feedback.jei.tool_table_tool.slots": "The table: six slots, and the roles may sit in any of them. The parts decide what is made.",
   "feedback.jei.tool_table_part": "Tool parts",
   "feedback.jei.tool_table_part.forged": "Forged: played as a pattern at the table, with the stock hot if it needs to be.",

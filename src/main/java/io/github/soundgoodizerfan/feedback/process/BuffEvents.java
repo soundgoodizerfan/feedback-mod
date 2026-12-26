@@ -115,16 +115,41 @@ public final class BuffEvents {
         float left = host.left(DishBake.amounts(build));
         host.food().ifPresent(f -> f.effects().forEach(e -> {
             if (who.getRandom().nextFloat() < e.probability() * left)
-                who.addEffect(e.effect());
+                give(who, e.effect(), helping(eaten));
         }));
     }
 
     /** {@code effect} for as long as the meal was big. An effect already running longer, the dish's own, stays. */
     private static void fed(LivingEntity who, ItemStack eaten, ResourceLocation effect) {
+        DishFigures dish = eaten.get(FDataComponents.DISH_FIGURES.get());
         var food = eaten.get(net.minecraft.core.component.DataComponents.FOOD);
-        if (food != null)
-            BuiltInRegistries.MOB_EFFECT.getHolder(effect).ifPresent(e ->
-                    who.addEffect(new MobEffectInstance(e, food.nutrition() * ProcessTuning.MEAL_EFFECT_TICKS_PER_HUNGER)));
+        if (food == null)
+            return;
+        float hunger = dish == null ? food.nutrition() : dish.hunger();
+        BuiltInRegistries.MOB_EFFECT.getHolder(effect).ifPresent(e ->
+                give(who, new MobEffectInstance(e, Math.round(hunger * ProcessTuning.MEAL_EFFECT_TICKS_PER_HUNGER)), helping(eaten)));
+    }
+
+    /** How much of a whole dish was eaten, 0 to 1: a placed one is eaten in helpings, each with its part of the hunger. */
+    private static float helping(ItemStack eaten) {
+        DishFigures dish = eaten.get(FDataComponents.DISH_FIGURES.get());
+        var food = eaten.get(net.minecraft.core.component.DataComponents.FOOD);
+        return dish == null || food == null || dish.hunger() <= 0f ? 1f : Math.min(1f, food.nutrition() / dish.hunger());
+    }
+
+    /** {@code share} of {@code effect}: its time is added to what runs already, never past the whole, so four helpings do what one meal does. */
+    private static void give(LivingEntity who, MobEffectInstance effect, float share) {
+        if (share <= 0f)
+            return;
+        if (share >= 1f || effect.isInfiniteDuration() || effect.getEffect().value().isInstantenous()) {
+            if (share >= 1f || who.getRandom().nextFloat() < share)
+                who.addEffect(effect);
+            return;
+        }
+        MobEffectInstance now = who.getEffect(effect.getEffect());
+        int running = now != null && now.getAmplifier() == effect.getAmplifier() ? now.getDuration() : 0;
+        who.addEffect(new MobEffectInstance(effect.getEffect(), Math.min(effect.getDuration(), running + Math.round(effect.getDuration() * share)),
+                effect.getAmplifier(), effect.isAmbient(), effect.isVisible(), effect.showIcon()));
     }
 
     /** The food perks reshape a player's doses only; anyone else eats the plain figures. */

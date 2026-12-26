@@ -384,7 +384,7 @@ public final class ForeignDishes extends DataTable<ForeignDishes.Row> {
             for (RecipeHolder<?> holder : recipes.getOrDefault(s.getItem(), List.of())) {
                 List<Part> inner = new ArrayList<>();
                 for (Ingredient part : holder.value().getIngredients())
-                    inner.addAll(foodsOf(part, materials, through));
+                    inner.addAll(foodsOf(part, materials, new HashSet<>(through)));
                 if (!inner.isEmpty())
                     return inner;
             }

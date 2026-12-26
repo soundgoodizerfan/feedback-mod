@@ -97,7 +97,7 @@ public final class Cooking {
      * A food another mod added: any item with the food component, or tagged as a fruit, vegetable, raw meat or grain ({@code c:foods/*}), that is neither
      * ours nor vanilla's (both have materials) is a perishable, its figures taken from its nutrition; the tags give it a fruit's sugar and vitamins, a vegetable's
      * vitamins or a meat's protein. A heartier food (more nutrition) is denser and drier, a sweeter one (higher
-     * saturation modifier) carries more fat; it has no cooked form; an effect its component carries is read as the perks that grant that effect, at {@code FOREIGN_PERK} times its chance, so it keeps, spoils, feeds and does what its effects say. Cached
+     * saturation modifier) carries more fat; its cooked form is what its smoking, campfire or smelting recipe makes; an effect its component carries is read as the perks that grant that effect, at {@code FOREIGN_PERK} times its chance, so it keeps, spoils, feeds and does what its effects say. Cached
      * per item; read from the stack's component so the figures follow whatever that mod gave it. Taken from no mod's code.
      */
     private static Optional<Entry> foreign(Level level, ItemStack stack) {
