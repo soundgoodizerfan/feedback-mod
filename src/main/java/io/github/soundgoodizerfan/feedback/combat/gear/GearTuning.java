@@ -13,8 +13,11 @@ package io.github.soundgoodizerfan.feedback.combat.gear;
  */
 public final class GearTuning {
 
-    /** Half-point of the curves: the hardness, toughness and density at which a material is half-way. */
-    public static final float HARDNESS_HALF = 8f, TOUGHNESS_HALF = 30f, DENSITY_HALF = 8f;
+    /**
+     * Half-point of the curves: the hardness, yield strength, toughness and density at which a material is half-way. Read the first
+     * three through {@code ModularBake.hard}, {@code strong} and {@code tough}.
+     */
+    public static final float HARDNESS_HALF = 8f, STRENGTH_HALF = 8f, TOUGHNESS_HALF = 30f, DENSITY_HALF = 8f;
 
     /** Bracer: ticks of parry window a perfect shell adds, and the share of a blow it takes off the weapon's joint. */
     public static final float BRACER_WINDOW = 2f, BRACER_JOINT = 0.5f;

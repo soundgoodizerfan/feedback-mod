@@ -156,8 +156,8 @@ public final class GearBehaviours {
                 for (Placed p : placed) {
                     // A stiff rim keeps the face from dishing, a strong strap keeps it on the arm, a boss soaks the blows' centre.
                     switch (p.name()) {
-                        case "rim" -> held *= 1f + ModularTuning.RIM_STRENGTH_CAPACITY * GearTuning.saturate(ModularBake.strength(p.body(table)), ModularTuning.FITTING_STRENGTH_HALF);
-                        case "strap" -> held *= 1f + ModularTuning.STRAP_STRENGTH_CAPACITY * GearTuning.saturate(ModularBake.strength(p.body(table)), ModularTuning.FITTING_STRENGTH_HALF);
+                        case "rim" -> held *= 1f + ModularTuning.RIM_STRENGTH_CAPACITY * ModularBake.strong(p.body(table));
+                        case "strap" -> held *= 1f + ModularTuning.STRAP_STRENGTH_CAPACITY * ModularBake.strong(p.body(table));
                         case "boss" -> boss = held(ModularBake.competence(p.body(table)));
                         default -> { }
                     }
@@ -299,7 +299,7 @@ public final class GearBehaviours {
             if (p.name().equals("limbs") || p.name().equals("prod"))
                 limbMass += p.view().mass(p.socket(), table);
             switch (p.name()) {
-                case "binding" -> bind = GearTuning.saturate(ModularBake.strength(m), ModularTuning.FITTING_STRENGTH_HALF);
+                case "binding" -> bind = ModularBake.strong(m);
                 case "magazine" -> drag = m.mechanical().friction().orElse(0f);
                 case "string" -> string = ModularBake.strength(m);
                 // A laminated limb (a bone back on a wood core) is as stiff as its layers together, each by its share.
@@ -390,11 +390,11 @@ public final class GearBehaviours {
         if (pad != null)
             carry += ModularBake.strength(pad) * ModularTuning.PACK_PAD_CARRY * worn;
         if (buckle != null)
-            carry *= 1f - ModularTuning.PACK_BUCKLE_SPAN * (1f - GearTuning.saturate(ModularBake.strength(buckle), ModularTuning.FITTING_STRENGTH_HALF));
+            carry *= 1f - ModularTuning.PACK_BUCKLE_SPAN * (1f - ModularBake.strong(buckle));
         f.put("carry", carry);
         float dur = 1f;
         if (liner != null)
-            dur += ModularTuning.PACK_LINER_DURABILITY * GearTuning.saturate(ModularBake.toughness(liner), GearTuning.TOUGHNESS_HALF);
+            dur += ModularTuning.PACK_LINER_DURABILITY * ModularBake.tough(liner);
         if (bracket != null)
             dur -= ModularTuning.PACK_BRACKET_HEAT * GearTuning.saturate(conductivity(bracket), ModularTuning.FITTING_CONDUCTIVITY_HALF);
         if (bay != null)
@@ -421,7 +421,7 @@ public final class GearBehaviours {
         // A frame of low strength sags under the sleeper; a strong one makes the bed last more nights.
         float sag = 0f;
         if (frame != null) {
-            float strong = GearTuning.saturate(ModularBake.strength(frame.body(table)), ModularTuning.FITTING_STRENGTH_HALF);
+            float strong = ModularBake.strong(frame.body(table));
             sag = ModularTuning.BED_FRAME_SAG * (1f - strong);
             f.put("durability", (float) Math.max(1, Math.round(f.get("durability") * (1f + ModularTuning.BED_FRAME_LIFE * strong))));
         }
@@ -451,7 +451,7 @@ public final class GearBehaviours {
         // The metacarpal plate does it all; a bare glove has none. Hard and dense both hit harder: a light hard plate or a heavy soft one is half as good.
         if (plateOn != null) {
             Material plate = plateOn.body(table);
-            float hard = GearTuning.saturate(plate.hardness().value(), GearTuning.HARDNESS_HALF);
+            float hard = ModularBake.hard(plate);
             float cover = plateOn.view().variant().map(v -> v.params().get("armour")).orElse(1f);
             f.put("fist", GearTuning.GLOVE_FIST * worn * plateOn.view().strike() * (hard + GearTuning.saturate(plate.density().muPerMb(), GearTuning.DENSITY_HALF)) / 2f);
             f.put("armour", GearTuning.GLOVE_ARMOUR * worn * cover * held(ModularBake.competence(plate)));
@@ -467,7 +467,7 @@ public final class GearBehaviours {
         boolean fingers = false;
         for (Placed p : placed) {
             Material pm = p.body(table);
-            float hard = GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF);
+            float hard = ModularBake.hard(pm);
             switch (p.name()) {
                 case "lining" -> {
                     f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.GLOVE_LINING_ARMOUR_SHARE * held(ModularBake.competence(pm)) * worn, Float::sum);

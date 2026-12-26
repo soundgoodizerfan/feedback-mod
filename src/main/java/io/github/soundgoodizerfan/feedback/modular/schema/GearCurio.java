@@ -103,7 +103,7 @@ final class GearCurio {
         // Only a knotted sash has a tail to draw, so only it has the axis; the other bands sit at its middle and drag nothing.
         boolean tailed = band.shape().equals("knotted_sash");
         float tail = tailed ? band.share("tail") : 0.5f;
-        float tough = GearTuning.saturate(toughness(band.material()), GearTuning.TOUGHNESS_HALF);
+        float tough = ModularBake.tough(band.material());
         Made fastening = buckle == null ? band : buckle;
         float light = 1f - GearTuning.saturate(fastening.material().density().muPerMb(), GearTuning.DENSITY_HALF);
         f.put("roll_distance", GearTuning.SASH_DISTANCE * light * (1f - CurioTuning.BELT_WIDTH_SWING * 2f * width)
@@ -111,14 +111,14 @@ final class GearCurio {
         f.put("roll_recovery", GearTuning.SASH_RECOVERY * tough * (1f + CurioTuning.BELT_WIDTH_SWING * 2f * width)
                 * (1f - CurioTuning.BELT_TAIL_SHAVE + 2f * CurioTuning.BELT_TAIL_SHAVE * tail) * band.param("recovery", 1f) * worn);
         f.put("roll_dodge", buckle == null ? 0f : GearTuning.SASH_I_FRAMES * light
-                * 2f * GearTuning.saturate(buckle.material().hardness().value(), GearTuning.HARDNESS_HALF) * worn);
+                * 2f * ModularBake.hard(buckle.material()) * worn);
         f.put("sneak_slow", CurioTuning.BELT_TAIL_SNEAK * (tailed ? tail : 0f));
         return true;
     }
 
     private static void bracer(Map<String, Float> f, Made shell, float worn) {
-        float hard = GearTuning.saturate(shell.material().hardness().value(), GearTuning.HARDNESS_HALF);
-        float tough = GearTuning.saturate(toughness(shell.material()), GearTuning.TOUGHNESS_HALF);
+        float hard = ModularBake.hard(shell.material());
+        float tough = ModularBake.tough(shell.material());
         float length = shell.share("bracer_length");
         float flare = shell.share("flare");
         float reach = 1f - CurioTuning.BRACER_LENGTH_SWING + 2f * CurioTuning.BRACER_LENGTH_SWING * length;
@@ -158,10 +158,6 @@ final class GearCurio {
     private static float insulation(Material m) {
         float conducts = m.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(ModularTuning.LINING_REF_CONDUCTIVITY);
         return ModularTuning.LINING_REF_CONDUCTIVITY / (ModularTuning.LINING_REF_CONDUCTIVITY + conducts);
-    }
-
-    private static float toughness(Material m) {
-        return ModularBake.toughness(m);
     }
 
     /** One part as a curio reads it: its socket's name, its view and its material. */

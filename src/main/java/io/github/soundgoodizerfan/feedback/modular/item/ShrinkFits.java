@@ -16,6 +16,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
@@ -106,8 +107,7 @@ public final class ShrinkFits {
     public static float tightness(ShrinkFit fit, @Nullable Material ring) {
         if (ring == null)
             return 0f;
-        float yield = ring.mechanical().yieldStrength().map(y -> y.value()).orElse(0f);
-        return Math.min(1f, fit.strain() / ModularTuning.SHRINK_FULL_STRAIN) * yield / (yield + ModularTuning.SHRINK_HALF_YIELD);
+        return Math.min(1f, fit.strain() / ModularTuning.SHRINK_FULL_STRAIN) * ModularBake.strong(ring);
     }
 
     /** What a fit on {@code design} gives with the assembly at {@code tu}, 0 to 1. */

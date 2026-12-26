@@ -99,10 +99,10 @@ public final class GearWorn {
                 }
                 case "studs" -> pierce += ModularTuning.STUD_PIERCE * studCount;
                 case "battery_bay" -> points += armourMax * ModularTuning.BAY_ARMOUR_SHARE * held(ModularBake.competence(pm));
-                case "collar" -> pierce += ModularTuning.COLLAR_PIERCE * GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF);
-                case "pauldron" -> toughAdd += ModularTuning.PAULDRON_TOUGHNESS * GearTuning.saturate(ModularBake.toughness(pm), GearTuning.TOUGHNESS_HALF);
+                case "collar" -> pierce += ModularTuning.COLLAR_PIERCE * ModularBake.hard(pm);
+                case "pauldron" -> toughAdd += ModularTuning.PAULDRON_TOUGHNESS * ModularBake.tough(pm);
                 case "poleyn" -> durGain += ModularTuning.POLEYN_DURABILITY * held(ModularBake.competence(pm));
-                case "spurs" -> groundGrip += ModularTuning.SPUR_GRIP * GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF);
+                case "spurs" -> groundGrip += ModularTuning.SPUR_GRIP * ModularBake.hard(pm);
                 case "hobnails" -> groundGrip += ModularTuning.HOBNAIL_GRIP_PER_FRICTION * pm.mechanical().friction().orElse(0f);
                 default -> { }
             }
@@ -229,8 +229,8 @@ public final class GearWorn {
         f.put(prefix + "_arg", arg);
         if (name.equals("module_plating")) {
             // which damage it is best against comes from the material: hardness turns a shot, toughness soaks a blast
-            float hard = GearTuning.saturate(m.hardness().value(), GearTuning.HARDNESS_HALF);
-            float tough = GearTuning.saturate(ModularBake.toughness(m), GearTuning.TOUGHNESS_HALF);
+            float hard = ModularBake.hard(m);
+            float tough = ModularBake.tough(m);
             f.put("plate_bias", hard / Math.max(1e-3f, hard + tough));
             f.put("plate_mass", v.mass(p.socket(), table));
         }

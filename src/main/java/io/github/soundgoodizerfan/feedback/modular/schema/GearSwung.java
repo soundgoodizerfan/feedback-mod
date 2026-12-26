@@ -179,7 +179,7 @@ public final class GearSwung {
                 held += p.read("joint_rating", 0f, table);
         if (held <= 0)
             return;
-        float life = 1f + ModularTuning.BINDING_DURABILITY * GearTuning.saturate(held, ModularTuning.FITTING_STRENGTH_HALF);
+        float life = 1f + ModularTuning.BINDING_DURABILITY * GearTuning.saturate(held, GearTuning.STRENGTH_HALF);
         for (String fig : new String[] {"durability", "durability_b", "durability_c"})
             if (f.containsKey(fig))
                 f.put(fig, (float) Math.max(1, Math.round(f.get(fig) * life)));

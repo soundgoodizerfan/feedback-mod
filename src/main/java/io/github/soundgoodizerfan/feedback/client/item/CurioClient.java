@@ -9,8 +9,8 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
-import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -100,7 +100,7 @@ public final class CurioClient {
         if (dial == null)
             return;
         Material metal = ClientMaterials.get().get(GearBake.main(dial, data));
-        float fine = 1f - DIAL_GAIN * (metal == null ? 0f : GearTuning.saturate(metal.hardness().value(), GearTuning.HARDNESS_HALF));
+        float fine = 1f - DIAL_GAIN * (metal == null ? 0f : ModularBake.hard(metal));
         String shape = GearBake.variant(data.parts().get(dial.part()), dial.variant()).map(GearPart.Variant::name).orElse("");
         switch (shape) {
             case "compass_dial" -> {

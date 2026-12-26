@@ -23,8 +23,6 @@ public final class KickTuning {
 
     /** Boot: work the kick carries per Mu of the boot, far more than a Mu of body, since the foot is what moves. */
     public static final float WORK_PER_BOOT_MU = 6f;
-    /** Boot: the hardness (St) at which a boot turns half of its added work into damage. */
-    public static final float BOOT_HARDNESS_HALF = 8f;
     /** Foot: hardness (St) of a bare or spent-booted foot. */
     public static final float FOOT_HARDNESS = 0.5f;
     /** Foot: share of the kick's damage-equivalent work that hurts the kicker against something endlessly harder than the boot. */

@@ -128,7 +128,7 @@ public final class Kicking {
             breakGuard(target, floor ? KickTuning.DISABLE_MAX : Mth.clamp(Math.round(impact / mass * KickTuning.DISABLE_PER_SPECIFIC_IMPACT), KickTuning.DISABLE_MIN, KickTuning.DISABLE_MAX));
         // A hard, heavy boot cuts as well as shoves: its mass carries the work, its hardness lets it bite.
         float damage = (KickTuning.DAMAGE + boot.mass() * KickTuning.WORK_PER_BOOT_MU / ParryTuning.WORK_PER_DAMAGE
-                * GearTuning.saturate(boot.hardness(), KickTuning.BOOT_HARDNESS_HALF));
+                * GearTuning.saturate(boot.hardness(), GearTuning.HARDNESS_HALF));
         Feedback.LOGGER.info("[kick] hit target={} bootMass={} bootHardness={} struck={} impact={} damage={}",
                 target.getScoreboardName(), boot.mass(), boot.hardness(), hardness, impact, damage);
         target.hurt(player.damageSources().playerAttack(player), damage);

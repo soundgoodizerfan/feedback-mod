@@ -416,16 +416,14 @@ public final class GunTuning {
             VENT_OPEN_AT_EQUAL = 0.9f, VENT_OPEN_MAX = 0.98f, VENT_OPEN_MIN = 0.3f, VENT_LEAK = 0.1f, VENT_SEAT_HARD_HALF = 6f;
 
     /**
-     * Handling fittings ({@link HandlingPhysics}). A stiff part holds what it is set against: {@code HAND_YIELD_HALF} is the yield
-     * strength at which a leg, a stock's core or a grip's frame is half as rigid as it could be (steel 15, lead 0.5). A pad
-     * cushions by {@code ModularBake.soft} and a hand holds by {@code ModularBake.grip}, the rules every padding and grip share. The best cut of kick and spread a bipod, stock and foregrip give at full
+     * Handling fittings ({@link HandlingPhysics}). A leg, a stock's core or a grip's frame holds by {@code ModularBake.strong}, a pad
+     * cushions by {@code ModularBake.soft} and a hand holds by {@code ModularBake.grip}, the rules every part shares. The best cut of kick and spread a bipod, stock and foregrip give at full
      * stiffness and length, then the counterweight's recoil gain per share of the gun's mass it adds, and how much it slows the cycle.
      */
-    public static final float HAND_YIELD_HALF = 8f,
-            BIPOD_MAX_KICK_CUT = 0.6f, BIPOD_MAX_SPREAD_CUT = 0.7f, STOCK_MAX_KICK_CUT = 0.17f, STOCK_MAX_SPREAD_CUT = 0.5f,
+    public static final float BIPOD_MAX_KICK_CUT = 0.6f, BIPOD_MAX_SPREAD_CUT = 0.7f, STOCK_MAX_KICK_CUT = 0.17f, STOCK_MAX_SPREAD_CUT = 0.5f,
             FOREGRIP_MAX_KICK_CUT = 0.3f, FOREGRIP_MAX_SPREAD_CUT = 0.35f,
             CW_KICK_GAIN = 0.4f, CW_CYCLE_GAIN = 0.5f, CW_BRITTLE_TOUGH_HALF = 40f, CW_SLAP_BRITTLE = 0.5f,
-            FEED_REF_FRICTION = 0.6f, FEED_JAM_MAX = 0.2f, FEED_JAM_TOUGH_HALF = 30f, FEED_JAM_IMPULSE_HALF = 6f;
+            FEED_REF_FRICTION = 0.6f, FEED_JAM_MAX = 0.2f, FEED_JAM_IMPULSE_HALF = 6f;
 
     /** A report below this is a quiet vibration, heard by sculk at a short range. */
     public static final float GUN_QUIET_REPORT = 0.5f;

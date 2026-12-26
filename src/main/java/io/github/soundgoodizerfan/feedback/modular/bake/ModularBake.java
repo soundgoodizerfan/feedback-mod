@@ -88,7 +88,22 @@ public final class ModularBake {
 
     /** The one rule for padding (a bed, a glove's lining, a gun stock's pad): 1 for a material that gives under the body, falling to 0 as it hardens. */
     public static float soft(Material m) {
-        return 1f - GearTuning.saturate(m.hardness().value(), GearTuning.HARDNESS_HALF);
+        return 1f - hard(m);
+    }
+
+    /** The one rule for how hard a material is, 0 to 1. */
+    public static float hard(Material m) {
+        return GearTuning.saturate(m.hardness().value(), GearTuning.HARDNESS_HALF);
+    }
+
+    /** The one rule for how strong (and so how stiff) a material is, 0 to 1, on its {@link #strength}. */
+    public static float strong(Material m) {
+        return GearTuning.saturate(strength(m), GearTuning.STRENGTH_HALF);
+    }
+
+    /** The one rule for how tough a material is, 0 to 1, on its {@link #toughness}. */
+    public static float tough(Material m) {
+        return GearTuning.saturate(toughness(m), GearTuning.TOUGHNESS_HALF);
     }
 
     /** Toughness, else the strength it would have stood on. */

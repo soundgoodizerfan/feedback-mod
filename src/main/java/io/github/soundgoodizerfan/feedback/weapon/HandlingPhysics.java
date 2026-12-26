@@ -20,9 +20,9 @@ public final class HandlingPhysics {
     public record Brace(float kick, float spread) {
     }
 
-    /** How stiff {@code m} holds, 0 to 1: its yield strength against the half point. */
+    /** How stiff {@code m} holds, 0 to 1: {@link ModularBake#strong}, and nothing for a part that is not there. */
     public static float rigidity(Material m) {
-        return GearTuning.saturate(m == null ? 0f : m.mechanical().yieldStrength().map(y -> y.value()).orElse(0f), GunTuning.HAND_YIELD_HALF);
+        return m == null ? 0f : ModularBake.strong(m);
     }
 
     /** Share of the barrel's heat a thermal sleeve of {@code m} has taken up: a poor conductor lags the barrel, so it closes on it late. */
@@ -87,7 +87,6 @@ public final class HandlingPhysics {
     public static float jamChance(Material feed, float impulse) {
         if (feed == null)
             return 0f;
-        float tough = GearTuning.saturate(feed.mechanical().toughness().map(t -> t.value()).orElse(0f), GunTuning.FEED_JAM_TOUGH_HALF);
-        return GunTuning.FEED_JAM_MAX * (1f - tough) * GearTuning.saturate(impulse, GunTuning.FEED_JAM_IMPULSE_HALF);
+        return GunTuning.FEED_JAM_MAX * (1f - ModularBake.tough(feed)) * GearTuning.saturate(impulse, GunTuning.FEED_JAM_IMPULSE_HALF);
     }
 }

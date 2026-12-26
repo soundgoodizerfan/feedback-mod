@@ -582,8 +582,8 @@ public final class ModularTuning {
     public static final float KNOCKBACK_MAX = 0.25f;
 
     // --- fittings: the half-points of the curves a fitting's metal is read on (x / (x + half)); real figures sit on these scales ---
-    /** Yield strength (iron 7.5, steel 12), thermal conductivity (iron 0.02, copper 0.1) and ampacity (iron 0.31, copper 1). */
-    public static final float FITTING_STRENGTH_HALF = 8f, FITTING_CONDUCTIVITY_HALF = 0.05f, FITTING_AMPACITY_HALF = 0.5f;
+    /** Thermal conductivity (iron 0.02, copper 0.1) and ampacity (iron 0.31, copper 1). */
+    public static final float FITTING_CONDUCTIVITY_HALF = 0.05f, FITTING_AMPACITY_HALF = 0.5f;
     /** Boots: knockback resistance a spur's hardness (it bites the ground) and a hobnail's friction (it grips) plant the foot with. */
     public static final float SPUR_GRIP = 0.02f, HOBNAIL_GRIP_PER_FRICTION = 0.03f;
     /** Chest and helmet: pierce resistance a hard collar adds; armour toughness a tough pauldron adds; durability share a sound poleyn (knee) adds. */
@@ -1598,8 +1598,6 @@ public final class ModularTuning {
     public static final float SHRINK_MIN_STRAIN = 0.001f;
     /** Invented. The interference at which a fit is as tight as it gets: steel about 500 Tu above the room. */
     public static final float SHRINK_FULL_STRAIN = 0.006f;
-    /** Invented. A ring's yield strength at which its fit is halfway to what a very strong ring gives. */
-    public static final float SHRINK_HALF_YIELD = 8f;
     /** Invented. Share a full hoop adds to a barrel's chamber rating. */
     public static final float SHRINK_CHAMBER_GAIN = 0.4f;
     /** Invented. Share a full hoop adds to a pressure shell's danger and critical lines. */
