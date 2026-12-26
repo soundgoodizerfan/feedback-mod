@@ -17,7 +17,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
@@ -265,7 +264,8 @@ public final class ShieldRenderer extends BlockEntityWithoutLevelRenderer {
             float fit = SLOT_H / (float) tall;
             pose.scale(fit, fit, fit);
         }
-        VertexConsumer out = ItemRenderer.getFoilBufferDirect(buffers, RenderType.entityCutoutNoCull(TEXTURE), true, stack.hasFoil());
+        io.github.soundgoodizerfan.feedback.client.render.AttunedGlint.pass(buffers, stack.hasFoil(), source -> {
+        VertexConsumer out = source.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         PartTrace.frame(pose);
         PartTrace.part("face");
         draw(mesh.get("face"), pose.last(), out, light, faceColour);
@@ -283,6 +283,7 @@ public final class ShieldRenderer extends BlockEntityWithoutLevelRenderer {
             draw(mesh.get("strap"), pose.last(), out, light, colour(strap, faceColour));
         }
         PartTrace.part(null);
+        });
         pose.popPose();
     }
 

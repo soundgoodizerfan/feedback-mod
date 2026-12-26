@@ -341,9 +341,10 @@ public final class GunPreview {
                 io.github.soundgoodizerfan.feedback.client.item.PartTrace.frame(pose);
                 io.github.soundgoodizerfan.feedback.client.item.PartTrace.letters(socketLetters(design, type));
             }
-            var mesh = new GunMesh(pose, GunRenderer.outputs(g.bufferSource(), stack), 0xF000F0,
-                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
-            GunDraw.draw(mesh, view, GunMotion.Parts.REST);
+            GunView shown = view;
+            io.github.soundgoodizerfan.feedback.client.render.AttunedGlint.pass(g.bufferSource(), stack.hasFoil(),
+                    source -> GunDraw.draw(new GunMesh(pose, GunRenderer.outputs(source), 0xF000F0,
+                            net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY), shown, GunMotion.Parts.REST));
         } else {
             var mc = net.minecraft.client.Minecraft.getInstance();
             var model = mc.getItemRenderer().getModel(stack, mc.level, null, 0);

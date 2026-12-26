@@ -4,13 +4,16 @@ package io.github.soundgoodizerfan.feedback.client.render;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 
@@ -54,6 +57,24 @@ public final class AttunedGlint extends RenderType {
         }
         return kind;
     }
+
+    /**
+     * Draws a custom item renderer's model, then again into the glint. Never one {@code VertexMultiConsumer} over both: not every buffer
+     * source gives the glint its own buffer, and asking for the model's ends the glint's ("Not building!").
+     */
+    public static void pass(MultiBufferSource buffers, boolean foil, Consumer<MultiBufferSource> model) {
+        model.accept(buffers);
+        if (!foil)
+            return;
+        VertexConsumer glint = buffers.getBuffer(of(RenderType.glint(), false));
+        if (!loggedPass) {
+            loggedPass = true;
+            Feedback.LOGGER.info("Glint drawn as its own pass, buffer source {}", buffers.getClass().getName());
+        }
+        model.accept(kind -> glint);
+    }
+
+    private static boolean loggedPass;
 
     private static RenderType create(int rgb, boolean translucent) {
         float r = (rgb >> 16 & 255) / 255f, g = (rgb >> 8 & 255) / 255f, b = (rgb & 255) / 255f;

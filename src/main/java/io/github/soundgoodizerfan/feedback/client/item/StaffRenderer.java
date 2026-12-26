@@ -98,15 +98,19 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     /** Where the drawing goes: the vertices of one stack in one frame. */
-    private record Brush(PoseStack pose, MultiBufferSource buffers, int light, int overlay, boolean foil) {
+    private record Brush(PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
     }
 
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (io.github.soundgoodizerfan.feedback.client.combat.StaffSpin.hides(stack, context))
             return;
+        io.github.soundgoodizerfan.feedback.client.render.AttunedGlint.pass(buffers, stack.hasFoil(),
+                source -> draw(stack, context, new Brush(pose, source, light, overlay)));
+    }
+
+    private static void draw(ItemStack stack, ItemDisplayContext context, Brush brush) {
         ResourceLocation item = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        Brush brush = new Brush(pose, buffers, light, overlay, stack.hasFoil());
         GearBuild design = ModularStacks.build(stack);
         GearData data = GearData.known();
         for (var entry : data.types().entrySet()) {
@@ -383,7 +387,7 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     private static VertexConsumer vertices(Brush b, RenderType kind) {
-        return ItemRenderer.getFoilBufferDirect(b.buffers(), kind, true, b.foil());
+        return b.buffers().getBuffer(kind);
     }
 
     /** One face of a box: cut where it runs past the texture, and along a thin rim lit at the top and left, shaded at the bottom and right. */

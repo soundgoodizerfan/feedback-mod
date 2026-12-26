@@ -11,7 +11,6 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -86,9 +85,11 @@ public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
         // Where the nozzle is, for the stream that leaves it (StreamFx).
         pose.last().pose().transformPosition(0, view.muzzleY(), -(view.muzzle() + view.muzzleReach()), HELD_MUZZLE);
         heldMuzzleMs = now;
-        var mesh = new GunMesh(pose, outputs(buffers, stack), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
-        mesh.sighted = hand == GunMotion.hand(false) && io.github.soundgoodizerfan.feedback.client.gun.GunClient.aim() > 0.5f;
-        GunDraw.draw(mesh, view, parts);
+        io.github.soundgoodizerfan.feedback.client.render.AttunedGlint.pass(buffers, stack.hasFoil(), source -> {
+            var mesh = new GunMesh(pose, outputs(source), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+            mesh.sighted = hand == GunMotion.hand(false) && io.github.soundgoodizerfan.feedback.client.gun.GunClient.aim() > 0.5f;
+            GunDraw.draw(mesh, view, parts);
+        });
         if (io.github.soundgoodizerfan.feedback.weapon.GunItem.mechanismOf(stack) instanceof io.github.soundgoodizerfan.feedback.weapon.FirearmMechanism)
             GunFlash.draw(pose, buffers, view, hand, now);
         pose.popPose();
@@ -100,11 +101,9 @@ public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
      * turned toward each other in one plane z-fights. {@link GunMesh} winds each face to face out.
      */
     static java.util.function.Function<net.minecraft.resources.ResourceLocation, com.mojang.blaze3d.vertex.VertexConsumer> outputs(
-            MultiBufferSource buffers, ItemStack stack) {
-        boolean foil = stack.hasFoil();
+            MultiBufferSource buffers) {
         return image -> image == GunMesh.GLASS ? buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS))
-                : ItemRenderer.getFoilBufferDirect(buffers,
-                        RenderType.entityCutout(image == null ? InventoryMenu.BLOCK_ATLAS : image), true, foil);
+                : buffers.getBuffer(RenderType.entityCutout(image == null ? InventoryMenu.BLOCK_ATLAS : image));
     }
 
     /** The grip in third person: in the fist, a touch forward. */
@@ -167,8 +166,9 @@ public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
             }
             default -> fit(pose, view, context);
         }
-        var mesh = new GunMesh(pose, outputs(buffers, stack), light, overlay);
-        GunDraw.draw(mesh, view, GunMotion.parts(view, hand, now));
+        var moving = GunMotion.parts(view, hand, now);
+        io.github.soundgoodizerfan.feedback.client.render.AttunedGlint.pass(buffers, stack.hasFoil(),
+                source -> GunDraw.draw(new GunMesh(pose, outputs(source), light, overlay), view, moving));
         pose.popPose();
     }
 
