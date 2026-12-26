@@ -1,0 +1,119 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "packed": "feedback:block/feast_packed",
+    "particle": "feedback:block/feast_packed"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        6.06,
+        6
+      ],
+      "to": [
+        3,
+        6.06,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#packed",
+          "tintindex": 1
+        },
+        "down": {
+          "texture": "#packed",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        4,
+        3.94
+      ],
+      "to": [
+        4,
+        5,
+        3.94
+      ],
+      "faces": {
+        "north": {
+          "texture": "#packed",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#packed",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1,
+        12.06
+      ],
+      "to": [
+        4,
+        2,
+        12.06
+      ],
+      "faces": {
+        "north": {
+          "texture": "#packed",
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#packed",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "from": [
+        5.12,
+        2,
+        8
+      ],
+      "to": [
+        5.12,
+        3,
+        10
+      ],
+      "faces": {
+        "east": {
+          "texture": "#packed",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#packed",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.12,
+        3,
+        5
+      ],
+      "to": [
+        5.12,
+        4,
+        6
+      ],
+      "faces": {
+        "east": {
+          "texture": "#packed",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#packed",
+          "tintindex": 1
+        }
+      }
+    }
+  ]
+}

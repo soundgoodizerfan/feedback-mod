@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "packed": "feedback:block/feast_packed",
+    "particle": "feedback:block/feast_packed"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        8,
+        1,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#packed",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#packed",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#packed",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#packed",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#packed",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#packed",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

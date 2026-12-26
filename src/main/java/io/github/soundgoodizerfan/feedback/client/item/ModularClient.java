@@ -158,6 +158,13 @@ public final class ModularClient {
     /** Liquid, first and second pieces: of a stew nobody recorded, and of a scorched one. */
     private static final int[] PLAIN = { STEW, 0xE8842A, 0x8A4A30 }, SCORCHED = { 0x3A2A1E, 0x261C16, 0x4A382C };
 
+    /** What a pot serving looks like on a placed dish, RGB: its liquid, then the two foods there is most of in it, which a broth and a sauce do not show. */
+    public static int[] servingColours(ItemStack serving) {
+        Meal meal = serving.get(FDataComponents.MEAL.get());
+        return meal == null ? PLAIN : meal.sauce().isPresent() || meal.dish().equals("broth") ? new int[] {serving(meal, 1)}
+                : new int[] {serving(meal, 1), serving(meal, 2), serving(meal, 3)};
+    }
+
     /** The colour of the sauce in a sauce bottle, as RGB. */
     public static int sauceColour(ItemStack bottle) {
         var held = bottle.get(FDataComponents.SAUCE_BOTTLE.get());

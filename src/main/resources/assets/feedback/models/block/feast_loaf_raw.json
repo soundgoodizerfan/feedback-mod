@@ -1,0 +1,131 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "crumb": "feedback:block/feast_crumb",
+    "loaf_side": "feedback:block/feast_loaf_side_raw",
+    "loaf_top": "feedback:block/feast_loaf_top_raw",
+    "particle": "feedback:block/feast_crumb"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        4
+      ],
+      "to": [
+        8,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#loaf_top",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        5
+      ],
+      "to": [
+        8,
+        6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#loaf_top",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#loaf_side",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        4.94,
+        1,
+        5
+      ],
+      "to": [
+        4.94,
+        5,
+        11
+      ],
+      "faces": {
+        "east": {
+          "texture": "#crumb",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#crumb",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "from": [
+        8.06,
+        1,
+        5
+      ],
+      "to": [
+        8.06,
+        5,
+        11
+      ],
+      "faces": {
+        "east": {
+          "texture": "#crumb",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#crumb",
+          "tintindex": 1
+        }
+      }
+    }
+  ]
+}

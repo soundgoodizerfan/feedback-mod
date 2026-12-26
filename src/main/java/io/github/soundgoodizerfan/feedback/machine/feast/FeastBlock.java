@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.feast;
 
+import java.util.stream.Stream;
+
 import com.mojang.serialization.MapCodec;
 
 import io.github.soundgoodizerfan.feedback.core.FacingShapes;
@@ -54,6 +56,36 @@ public class FeastBlock extends BaseEntityBlock {
     private static final VoxelShape[] CROCK = FacingShapes.horizontal(new int[][] {pot(10)[0], pot(10)[1], pot(10)[2], pot(10)[3], pot(10)[4],
             {0, 6, 6, 2, 8, 10}, {14, 6, 6, 16, 8, 10}});
 
+    /** The dishes eaten with their container, by quarters left (from 1) and facing; a sandwich's is about three foods high. */
+    private static final VoxelShape[][] PIE = quarters(new int[][] {{2, 0, 2, 14, 4, 14}, {3, 4, 3, 13, 5, 13}}), FLATBREAD = quarters(new int[][] {{2, 0, 2, 14, 1, 14}}),
+            SANDWICH = quarters(new int[][] {{3, 0, 3, 13, 6, 13}}), LOAF = lengths(new int[][] {{2, 0, 4, 14, 5, 12}, {2, 5, 5, 14, 6, 11}}),
+            ROLL = lengths(new int[][] {{2, 0, 5, 14, 4, 11}, {2, 4, 5, 14, 5, 9}});
+
+    /** Eaten a quarter at a time from the front, the west one first. */
+    private static VoxelShape[][] quarters(int[][] boxes) {
+        int[][] back = within(boxes, 0, 8, 16), west = within(boxes, 0, 8, 8), east = within(boxes, 8, 0, 16);
+        int[][] three = Stream.of(back, east).flatMap(Stream::of).toArray(int[][]::new);
+        return new VoxelShape[][] {FacingShapes.horizontal(west), FacingShapes.horizontal(back), FacingShapes.horizontal(three), FacingShapes.horizontal(boxes)};
+    }
+
+    /** Eaten a quarter of its length at a time from the east end. */
+    private static VoxelShape[][] lengths(int[][] boxes) {
+        VoxelShape[][] out = new VoxelShape[4][];
+        for (int left = 1; left <= 4; left++)
+            out[left - 1] = FacingShapes.horizontal(within(boxes, 0, 0, 2 + 3 * left));
+        return out;
+    }
+
+    /** What of each box lies between {@code x0} and {@code x1}, and south of {@code z0}. */
+    private static int[][] within(int[][] boxes, int x0, int z0, int x1) {
+        int[][] out = new int[boxes.length][];
+        for (int i = 0; i < boxes.length; i++) {
+            int[] b = boxes[i];
+            out[i] = new int[] {Math.max(b[0], x0), b[1], Math.max(b[2], z0), Math.min(b[3], x1), b[4], b[5]};
+        }
+        return out;
+    }
+
     /** A pot {@code height} tall: a floor and four walls. */
     private static int[][] pot(int height) {
         return new int[][] {{2, 0, 2, 14, 2, 14}, {2, 2, 2, 14, height, 4}, {2, 2, 12, 14, height, 14}, {2, 2, 4, 4, height, 12}, {12, 2, 4, 14, height, 12}};
@@ -91,12 +123,20 @@ public class FeastBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return !(level.getBlockEntity(pos) instanceof FeastBlockEntity feast) ? SHAPE : switch (feast.vessel()) {
+        if (!(level.getBlockEntity(pos) instanceof FeastBlockEntity feast))
+            return SHAPE;
+        int facing = state.getValue(FACING).get2DDataValue(), left = feast.quarters() - 1;
+        return switch (feast.vessel()) {
             case NONE -> SHAPE;
-            case BOWL -> BOWL;
+            case BOWL, SERVING -> BOWL;
             case PLATE -> PLATE;
-            case SKEWER -> SKEWER[state.getValue(FACING).get2DDataValue()];
-            case CROCK -> CROCK[state.getValue(FACING).get2DDataValue()];
+            case SKEWER -> SKEWER[facing];
+            case CROCK -> CROCK[facing];
+            case PIE -> PIE[left][facing];
+            case FLATBREAD -> FLATBREAD[left][facing];
+            case SANDWICH -> SANDWICH[left][facing];
+            case LOAF -> LOAF[left][facing];
+            case ROLL -> ROLL[left][facing];
         };
     }
 

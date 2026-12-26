@@ -76,6 +76,12 @@ public final class Plating {
         return open(stack, GearData.on(level), ClientMaterials.on(level)).isPresent();
     }
 
+    /** The container foods are laid in, of a dish or of a bare container; null for anything else. */
+    public static Fill containerIn(ItemStack stack, Level level) {
+        GearData data = GearData.on(level);
+        return open(stack, data, ClientMaterials.on(level)).map(build -> containerOf(build, data)).orElse(null);
+    }
+
     /** Whether {@code stack} is something a dish takes ({@link DishBake#edible}), whatever the dish. */
     public static boolean food(Level level, ItemStack stack) {
         return !(stack.getItem() instanceof DishItem) && located(stack, level).filter(l -> DishBake.edible(l.material())).isPresent();

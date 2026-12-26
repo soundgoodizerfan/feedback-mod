@@ -10,6 +10,7 @@
     "cooked": "feedback:flatbread"
   },
   "food": {
+    "roasted": "#eed199",
     "scale": 1.5,
     "shape": "disc",
     "moisture": 0.4,

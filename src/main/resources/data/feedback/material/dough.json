@@ -11,6 +11,7 @@
     "cooked": "feedback:loaf"
   },
   "food": {
+    "roasted": "#d9ab4c",
     "moisture": 0.5,
     "fibre": 0.2,
     "fat": 0.03,

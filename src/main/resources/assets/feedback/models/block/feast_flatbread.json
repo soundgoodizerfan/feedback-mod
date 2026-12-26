@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "flatbread": "feedback:block/feast_flatbread",
+    "roll": "feedback:block/feast_roll",
+    "particle": "feedback:block/feast_flatbread"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        8,
+        1,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#flatbread",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#roll",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        3,
+        1,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#roll",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#flatbread",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#roll",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}
