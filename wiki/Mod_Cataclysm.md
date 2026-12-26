@@ -5,7 +5,7 @@
 | Metal | Hardness | Toughness | Yield strength | Density | Melts at (Tu) | Quality | Perk |
 |---|---|---|---|---|---|---|---|
 | **Black Steel** | 22 | 80 | 18 | 7.9 | 1450 | 3 | none |
-| **Ancient Metal** | 18 | 90 | 12 | 8.6 | 1100 | 3 | none |
+| **Ancient Metal** | 18 | 90 | 12 | 8.6 | 1100 | 4 | none |
 | **Cursium** | 70 | 30 | 35 | 3.0 | 2000 | 4 | Featherlight, Chill |
 | **Witherite** | 90 | 40 | 40 | 8.0 | 2400 | 4 | Radiant |
 | **Ignitium** | 110 | 35 | 60 | 6.5 | 3000 | 5 | Fire aspect |

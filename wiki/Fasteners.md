@@ -22,10 +22,10 @@ Quality is a figure from 1 to 5 worked out from the metal. Strong metals hold be
 
 | Quality | Metals |
 | --- | --- |
-| 1 | Cast iron, copper, zinc, tin, gold, silver, lead, nickel, chromium, aluminum, platinum, palladium, alnico, manganese, every solder |
-| 2 | Iron, brass, bronze, thaumium, beryllium, uranium, vanadium, void metal |
-| 3 | Wrought iron, steel, manganese steel, constantan, cupronickel, cobalt, iridium, invar, duralumin, rhenium, manasteel |
-| 4 | Stainless steel, titanium, tungsten, osmium, molybdenum, rose gold, high-speed steel, mithril, nichrome, stellite, terrasteel, elementium |
+| 1 | Cast iron, copper, zinc, tin, gold, silver, lead, chromium, aluminum, platinum, palladium, alnico, manganese, beryllium, void metal, every solder |
+| 2 | Iron, brass, bronze, nickel, thaumium, uranium, vanadium |
+| 3 | Wrought iron, steel, constantan, cupronickel, cobalt, iridium, osmium, duralumin, rhenium, manasteel |
+| 4 | Stainless steel, manganese steel, invar, titanium, tungsten, molybdenum, rose gold, high-speed steel, mithril, nichrome, stellite, terrasteel, elementium |
 | 5 | Netherite, beryllium copper, Ti-6Al-4V, hardened steel, tempered steel, hardened high-speed steel, tungsten carbide, cermet, ignitium, cursium, witherite |
 
 Metals not listed work out the same way from their strength, toughness and corrosion resistance.
