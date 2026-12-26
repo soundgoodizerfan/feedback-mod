@@ -1,0 +1,12 @@
+{
+  "name": "teriyaki",
+  "proper": true,
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    "soybean",
+    "sugar",
+    "ginger"
+  ]
+}

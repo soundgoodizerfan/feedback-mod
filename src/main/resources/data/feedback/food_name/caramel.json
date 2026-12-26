@@ -1,0 +1,12 @@
+{
+  "name": "caramel",
+  "proper": true,
+  "is": {
+    "type": "sauce",
+    "cook": "cooked"
+  },
+  "has": [
+    "sugar",
+    "butter"
+  ]
+}

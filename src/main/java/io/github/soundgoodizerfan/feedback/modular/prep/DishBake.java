@@ -73,6 +73,8 @@ public final class DishBake {
     public static final String SAUCE_WATER = "water", SAUCE_HOLD = "hold", SAUCE_BOUND = "bound";
     /** A sauce fill's fat nothing holds, and the fat its binder can still take, both shares of the whole. */
     public static final String SAUCE_LOOSE = "loose", SAUCE_BINDER = "binder";
+    /** How cooked what is in a sauce fill is, 0..1. */
+    public static final String SAUCE_COOK = "done";
 
     /** The part state that carries a food's state ({@link FoodState}), written when it is laid. */
     private static final String COOK = "cook", MOISTURE = "moisture", PATHOGEN = "pathogen", TOXIN = "toxin",
@@ -114,6 +116,8 @@ public final class DishBake {
                 out.put(SAUCE_BOUND, s.bound());
                 out.put(SAUCE_LOOSE, s.loose());
                 out.put(SAUCE_BINDER, s.binder());
+                out.put(SAUCE_COOK, s.cook());
+                out.put(SMOKE, s.smoke());
                 out.put(SALT, s.salt());
             });
             meal.compounds().forEach((name, strength) -> out.put(COMPOUND + name, strength));
@@ -133,12 +137,13 @@ public final class DishBake {
         });
         Optional<Meal.Sauce> sauce = sauce(f)
                 ? Optional.of(new Meal.Sauce(f.state(SAUCE_WATER, 0f), f.state(SAUCE_HOLD, 0f), f.state(SAUCE_BOUND, 0f), f.state(SALT, 0f),
-                f.state(SAUCE_LOOSE, 0f), f.state(SAUCE_BINDER, 0f))) : Optional.empty();
+                f.state(SAUCE_LOOSE, 0f), f.state(SAUCE_BINDER, 0f), f.state(SAUCE_COOK, 0f), f.state(SMOKE, 0f))) : Optional.empty();
         float pathogen = f.state(PATHOGEN, 0f);
         ItemStack out = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.MEAL.get());
         out.set(FDataComponents.MEAL.get(), new Meal(SERVINGS.get(Math.round(f.state(SERVING, 0f))), pathogen, compounds, f.state("fat", 0f), f.state("fibre", 0f), ingredients, sauce));
         out.set(DataComponents.FOOD, new FoodProperties(Math.round(f.state(HUNGER, 0f)), f.state(SATURATION, 0f), false, 1.6f, Optional.empty(),
                 Cooking.hazards(pathogen, f.state(TOXIN, 0f), 0f)));
+        io.github.soundgoodizerfan.feedback.process.FoodNames.sauce(out);
         return out;
     }
 
@@ -533,6 +538,7 @@ public final class DishBake {
                         compoundMass.merge(key.substring(COMPOUND.length()), strength * v, Float::sum);
                 });
                 moistureSum += sauceWater * v;
+                smokeSum += p.state(SMOKE, 0f) * v;
                 saltSum += p.state(SALT, 0f) * v;
                 volume += v;
                 continue;

@@ -1118,9 +1118,10 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return DishBake.buildOf(stack) != null;
     }
 
-    /** Whether {@code stack} is a seasoning (poured or sprinkled, not cut), by its material's trait. */
+    /** Whether {@code stack} is a seasoning that is poured or sprinkled, not cut, by its material's traits; one that is a plant (garlic, ginger, chile) is cut. */
     public static boolean isSeasoning(Level level, ItemStack stack) {
-        return Material.find(ClientMaterials.on(level), io.github.soundgoodizerfan.feedback.process.FoodCut.whole(stack)).filter(l -> l.material().traits().contains(Material.Trait.SEASONING)).isPresent();
+        return Material.find(ClientMaterials.on(level), io.github.soundgoodizerfan.feedback.process.FoodCut.whole(stack))
+                .filter(l -> l.material().traits().contains(Material.Trait.SEASONING) && !l.material().traits().contains(Material.Trait.VEGETAL)).isPresent();
     }
 
     /** Whether the cut (a food that is not a seasoning, and a knife) or the knead (a kneadable dough) can be played now on board cell {@code piece}. */

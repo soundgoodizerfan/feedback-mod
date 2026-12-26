@@ -1,0 +1,14 @@
+{
+  "name": "butter_of",
+  "is": {
+    "type": "sauce",
+    "lead": "butter"
+  },
+  "has": [
+    "butter",
+    "vegetal|seasoning"
+  ],
+  "args": [
+    1
+  ]
+}

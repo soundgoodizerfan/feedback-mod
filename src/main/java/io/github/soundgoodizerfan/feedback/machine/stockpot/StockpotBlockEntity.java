@@ -86,7 +86,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     private float toxinMass, pathogenMass, cook, charred, fatMass, fibreMass;
     private float mixed, scum, folded, stir;
     // Salt in the mixture (from salted food) as a mass; saltItems is the crust a sea-water boil-dry left, boiled the water gone since the last dry.
-    private float saltMass, saltItems, boiled;
+    private float saltMass, smokeMass, saltItems, boiled;
     private long stirTick, skimTick;
     // Raw foods added since the batch was last done: what its cook is credited with. Not saved; a reload mid-cook loses only the credit.
     private int uncredited;
@@ -325,6 +325,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         cookedSaturation += done.saturation() * share;
         toxinMass += state.toxin() * vol;
         saltMass += state.salt() * vol;
+        smokeMass += state.smoke() * vol;
         // The load a raw item carries; how cooked the blend is decides how much of it is left.
         pathogenMass += Math.max(entry.food().pathogen(), state.rot() * FTuning.FOOD_ROT_PATHOGEN) * vol;
         mix(vol, false);
@@ -362,7 +363,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     private void breakDown(Material m, int cut, float vol) {
         boolean starchy = m.traits().contains(Material.Trait.STARCHY);
         boolean granular = m.kind().orElse(null) == Material.Kind.GRANULAR && PrepWork.powder(m);
-        if (cut == FoodCut.MINCED || granular) {
+        if (cut == FoodCut.MINCED || granular || PrepWork.runs(m)) {
             pulp += vol;
             if (starchy)
                 starch += vol;
@@ -447,7 +448,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         float whole = seen;
         if (whole > 0f)
             ingredientMass.forEach((name, mass) -> shares.put(name, mass / whole));
-        Optional<Meal.Sauce> figures = sauce ? Optional.of(new Meal.Sauce(Mth.clamp((water + foodWater) / v, 0f, 1f), hold, 0f, Math.min(1f, saltMass / v))) : Optional.empty();
+        Optional<Meal.Sauce> figures = sauce ? Optional.of(new Meal.Sauce(Mth.clamp((water + foodWater) / v, 0f, 1f), hold, 0f, Math.min(1f, saltMass / v), 0f, 0f, cook, solid <= 0f ? 0f : Math.min(1f, smokeMass / solid))) : Optional.empty();
         meal.set(FDataComponents.MEAL.get(), new Meal(dish, pathogen, doses, fatMass / v, fibreMass / v, shares, figures));
         if (lacing != null) {
             meal.set(FDataComponents.LACING.get(), lacing);
@@ -456,6 +457,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         }
         meal.set(DataComponents.FOOD, new FoodProperties(Math.max(1, Math.round(nutrition)), saturation, false, 1.6f,
                 Optional.of(io.github.soundgoodizerfan.feedback.modular.item.ModularConvert.convert(bowl.copyWithCount(1))), Cooking.hazards(pathogen, toxin, charred)));
+        io.github.soundgoodizerfan.feedback.process.FoodNames.sauce(meal);
         if (!take)
             return meal;
         float keep = (n - 1f) / n;
@@ -473,6 +475,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         cookedSaturation *= 1f - share;
         toxinMass *= keep;
         saltMass *= keep;
+        smokeMass *= keep;
         pathogenMass *= keep;
         fatMass *= keep;
         fibreMass *= keep;
@@ -529,7 +532,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     public void empty() {
         io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         uncredited = 0;
-        water = solid = pulp = juicy = grain = starch = foodWater = massSum = rawNutrition = cookedNutrition = rawSaturation = cookedSaturation = toxinMass = pathogenMass = saltMass = boiled = cook = charred = fatMass = fibreMass = mixed = scum = folded = animalFat = 0f;
+        water = solid = pulp = juicy = grain = starch = foodWater = massSum = rawNutrition = cookedNutrition = rawSaturation = cookedSaturation = toxinMass = pathogenMass = saltMass = smokeMass = boiled = cook = charred = fatMass = fibreMass = mixed = scum = folded = animalFat = 0f;
         plantFat.clear();
         compoundMass.clear();
         ingredientMass.clear();
@@ -749,6 +752,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         tag.putFloat("CookedS", cookedSaturation);
         tag.putFloat("Toxin", toxinMass);
         tag.putFloat("SaltMass", saltMass);
+        tag.putFloat("SmokeMass", smokeMass);
         tag.putFloat("SaltItems", saltItems);
         tag.putFloat("Boiled", boiled);
         tag.putFloat("Pathogen", pathogenMass);
@@ -807,6 +811,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         cookedSaturation = tag.getFloat("CookedS");
         toxinMass = tag.getFloat("Toxin");
         saltMass = tag.getFloat("SaltMass");
+        smokeMass = tag.getFloat("SmokeMass");
         saltItems = tag.getFloat("SaltItems");
         boiled = tag.getFloat("Boiled");
         pathogenMass = tag.getFloat("Pathogen");

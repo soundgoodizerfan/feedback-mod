@@ -1,15 +1,16 @@
 {
   "name": "salsa",
   "is": {
-    "type": "dish",
-    "wet": "dry"
+    "type": "sauce",
+    "cook": "raw",
+    "most": "vegetal",
+    "lead": "tomato"
   },
   "has": [
-    "tomato minced"
+    "vegetal"
   ],
   "lacks": [
-    "protein",
-    "starchy"
+    "sugar|honey"
   ],
   "model": 2
 }

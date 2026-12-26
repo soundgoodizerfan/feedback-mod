@@ -1,0 +1,11 @@
+{
+  "name": "toum",
+  "proper": true,
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    "garlic",
+    "fat"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ketchup",
+  "proper": true,
+  "is": {
+    "type": "sauce",
+    "cook": "cooked"
+  },
+  "has": [
+    "tomato",
+    "sugar"
+  ]
+}

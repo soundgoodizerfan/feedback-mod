@@ -361,7 +361,7 @@ public final class Plating {
 
     /** Everything beaten into one sauce, as sums over the whole mix in servings: {@code amount} is its size, the rest are shares of it still to be divided. */
     private static final class Mix {
-        float amount, water, fat, solid, salt, loose, fresh, binder, emulsion;
+        float amount, water, fat, solid, salt, loose, fresh, binder, emulsion, cook, smoke;
         final Map<String, Float> ingredients = new HashMap<>(), pinches = new HashMap<>();
     }
 
@@ -401,6 +401,8 @@ public final class Plating {
                 mix.water += a * water;
                 mix.fat += a * fat;
                 mix.salt += a * f.state("salt", 0f);
+                mix.cook += a * f.state(DishBake.SAUCE_COOK, 0f);
+                mix.smoke += a * f.state("smoke", 0f);
                 mix.solid += a * hold * (1f - bound);
                 mix.binder += a * f.state(DishBake.SAUCE_BINDER, 0f);
                 mix.emulsion += a * hold * bound / ModularTuning.SAUCE_EMULSION_HOLD;
@@ -428,7 +430,7 @@ public final class Plating {
                 return null;
             FoodState s = DishBake.stateOf(f, food);
             boolean fat = m.traits().contains(Material.Trait.FAT), binder = m.traits().contains(Material.Trait.EMULSIFIER);
-            boolean fine = Math.round(f.state(DishBake.CUT, 0f)) >= FoodCut.MINCED || m.kind().orElse(null) == Material.Kind.GRANULAR
+            boolean fine = Math.round(f.state(DishBake.CUT, 0f)) >= FoodCut.MINCED || m.kind().orElse(null) == Material.Kind.GRANULAR || PrepWork.runs(m)
                     || m.traits().contains(Material.Trait.PULPY) && s.cook() >= 1f;
             // An egg is already soft; a fat melts in; the rest must be cut small first.
             if (!fat && !fine && !(binder && food.fibre() <= 0f)) {
@@ -439,6 +441,8 @@ public final class Plating {
             mix.water += a * s.moisture();
             mix.fat += a * food.fat();
             mix.salt += a * s.salt();
+            mix.cook += a * s.cook();
+            mix.smoke += a * s.smoke();
             if (fat)
                 mix.fresh += a * food.fat();
             if (binder)
@@ -474,7 +478,7 @@ public final class Plating {
         float pathogen = baked.state().pathogen();
         ItemStack mealStack = new ItemStack(FItems.MEAL.get());
         mealStack.set(FDataComponents.MEAL.get(), new Meal("sauce", pathogen, baked.compounds(), mix.fat / all, baked.fibre(), ingredients,
-                Optional.of(new Meal.Sauce(mix.water / all, hold, bound, Math.min(1f, mix.salt / all), loose / all, binder / all))));
+                Optional.of(new Meal.Sauce(mix.water / all, hold, bound, Math.min(1f, mix.salt / all), loose / all, binder / all, mix.cook / all, mix.smoke / all))));
         mealStack.set(DataComponents.FOOD, new FoodProperties(Math.round(baked.hunger() / all), baked.saturation() / all, false, 1.6f, Optional.empty(),
                 Cooking.hazards(pathogen, baked.state().toxin(), 0f)));
         Material.Located what = located(mealStack, level).orElse(null);

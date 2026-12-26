@@ -1,0 +1,11 @@
+{
+  "name": "mayonnaise",
+  "proper": true,
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    "egg",
+    "soybean_oil|tallow"
+  ]
+}

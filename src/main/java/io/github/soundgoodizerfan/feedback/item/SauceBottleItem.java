@@ -159,7 +159,7 @@ public class SauceBottleItem extends Item {
     public static ItemStack oilServing(String oil) {
         ItemStack meal = new ItemStack(FItems.MEAL.get());
         meal.set(FDataComponents.MEAL.get(), new Meal("sauce", 0f, java.util.Map.of(), 1f, 0f, java.util.Map.of(oil, 1f),
-                Optional.of(new Meal.Sauce(0f, 0f, 0f, 0f, 0f, 0f))));
+                Optional.of(new Meal.Sauce(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f))));
         meal.set(DataComponents.FOOD, new FoodProperties(1, VesselTuning.POT_OIL_SATURATION, false, 1.6f, Optional.empty(), java.util.List.of()));
         return meal;
     }

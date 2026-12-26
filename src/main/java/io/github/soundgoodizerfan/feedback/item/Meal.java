@@ -23,14 +23,10 @@ public record Meal(String dish, float pathogen, Map<String, Float> compounds, fl
     /**
      * What makes a serving a sauce: {@code water} is the share of it that is water (free and the foods' own, 0..1), {@code hold} how well it clings
      * (0 runny, 1 solid), {@code bound} the share of that hold only an egg or garlic emulsion gives (it splits when hot), {@code salt} how salted it is (0..1),
-     * {@code loose} the share of the whole that is fat nothing holds, and {@code binder} how much more fat, as a share of the whole, its egg or garlic could take up.
+     * {@code loose} the share of the whole that is fat nothing holds, {@code binder} how much more fat, as a share of the whole, its egg or garlic could take up,
+     * {@code cook} how cooked what is in it is and {@code smoke} how smoked (both 0..1).
      */
-    public record Sauce(float water, float hold, float bound, float salt, float loose, float binder) {
-
-        /** A sauce with no loose fat and nothing left to bind any. */
-        public Sauce(float water, float hold, float bound, float salt) {
-            this(water, hold, bound, salt, 0f, 0f);
-        }
+    public record Sauce(float water, float hold, float bound, float salt, float loose, float binder, float cook, float smoke) {
 
         public static final Codec<Sauce> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.FLOAT.fieldOf("water").forGetter(Sauce::water),
@@ -38,17 +34,18 @@ public record Meal(String dish, float pathogen, Map<String, Float> compounds, fl
                 Codec.FLOAT.optionalFieldOf("bound", 0f).forGetter(Sauce::bound),
                 Codec.FLOAT.optionalFieldOf("salt", 0f).forGetter(Sauce::salt),
                 Codec.FLOAT.optionalFieldOf("loose", 0f).forGetter(Sauce::loose),
-                Codec.FLOAT.optionalFieldOf("binder", 0f).forGetter(Sauce::binder)
+                Codec.FLOAT.optionalFieldOf("binder", 0f).forGetter(Sauce::binder),
+                Codec.FLOAT.optionalFieldOf("cook", 0f).forGetter(Sauce::cook),
+                Codec.FLOAT.optionalFieldOf("smoke", 0f).forGetter(Sauce::smoke)
         ).apply(instance, Sauce::new));
 
-        public static final StreamCodec<RegistryFriendlyByteBuf, Sauce> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.FLOAT, Sauce::water,
-                ByteBufCodecs.FLOAT, Sauce::hold,
-                ByteBufCodecs.FLOAT, Sauce::bound,
-                ByteBufCodecs.FLOAT, Sauce::salt,
-                ByteBufCodecs.FLOAT, Sauce::loose,
-                ByteBufCodecs.FLOAT, Sauce::binder,
-                Sauce::new);
+        // Hand-written: the composite helper stops at six fields.
+        public static final StreamCodec<RegistryFriendlyByteBuf, Sauce> STREAM_CODEC = StreamCodec.of(
+                (buf, s) -> {
+                    for (float v : new float[] {s.water, s.hold, s.bound, s.salt, s.loose, s.binder, s.cook, s.smoke})
+                        buf.writeFloat(v);
+                },
+                buf -> new Sauce(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat()));
     }
 
     /** A serving with no sauce figures. */
