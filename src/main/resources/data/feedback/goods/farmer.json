@@ -56,6 +56,18 @@
       "count": 4
     },
     {
+      "level": 3,
+      "item": "feedback:cucumber_seed",
+      "price": 3,
+      "count": 4
+    },
+    {
+      "level": 3,
+      "item": "feedback:mint_seed",
+      "price": 3,
+      "count": 2
+    },
+    {
       "level": 4,
       "item": "feedback:ginger_seed",
       "price": 4,

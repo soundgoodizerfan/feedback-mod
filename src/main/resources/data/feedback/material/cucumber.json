@@ -1,0 +1,38 @@
+{
+  "color": "#4f8a4a",
+  "kind": "vegetable",
+  "traits": [
+    "vegetal"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "feedback:cucumber"
+  },
+  "food": {
+    "shape": "sausage",
+    "flesh": "#cfe2a6",
+    "moisture": 0.96,
+    "fibre": 0.1,
+    "compounds": {
+      "vitamin": 0.02,
+      "mineral": 0.01
+    },
+    "perks": {
+      "cooling": 0.03
+    }
+  },
+  "potion": {
+    "family": "vitamin",
+    "heading": 46,
+    "reach": 0.09,
+    "shape": {
+      "type": "arc",
+      "bulge": -0.2
+    }
+  },
+  "parent": "_kind_vegetable",
+  "attuning_elements": {
+    "ember": -25,
+    "brine": 50
+  }
+}

@@ -128,7 +128,7 @@ public class FCreativeTabs {
 
     private static final List<DeferredItem<?>> CROPS = of(FItems.TURNIP, FItems.TOMATO, FItems.ONION, FItems.GARLIC,
             FItems.CABBAGE, FItems.CORN, FItems.SOYBEAN, FItems.CHILE_PEPPER, FItems.GINGER, FItems.PEPPER,
-            FItems.FERTILISER);
+            FItems.CUCUMBER, FItems.MINT, FItems.FERTILISER);
 
     // ---- Control & Vehicles ----
 

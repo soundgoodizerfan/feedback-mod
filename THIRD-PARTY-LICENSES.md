@@ -1369,6 +1369,12 @@ Same source and licence as the batch above (free for any use, attribution apprec
 | `block/pepper_crop_stage2.png` | `block/pepper_crop_stage2.png` |
 | `block/pepper_crop_stage3.png` | `block/pepper_crop_stage3.png` |
 | `item/pepper_seed.png` | `item/pepper_seed.png` |
+| `item/cucumber.png` | `item/cucumber.png` |
+| `item/cucumber_seed.png` | `item/cucumber_seed.png` |
+| `block/cucumber_crop_stage0.png` | `block/cucumber_crop_stage0.png` |
+| `block/cucumber_crop_stage1.png` | `block/cucumber_crop_stage1.png` |
+| `block/cucumber_crop_stage2.png` (modified: flowers drawn on) | `block/cucumber_crop_stage2.png` |
+| `block/cucumber_crop_stage3.png` (modified: fruit drawn on) | `block/cucumber_crop_stage3.png` |
 | `fried_egg.png` | `sunny_side_eggs.png` |
 
 Mob-effect icons (2026-10-30), all from `malcolmriley/unused-textures` (CC BY 4.0, Malcolm Riley) as placeholder art for the potion effects. The four marked "cropped" are single 18x18 icons cut from `gui/hud_potions.png`, otherwise unmodified.

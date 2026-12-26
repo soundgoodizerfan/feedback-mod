@@ -10,6 +10,8 @@
     "feedback:chile_pepper_crop",
     "feedback:rice_crop",
     "feedback:ginger_crop",
-    "feedback:pepper_crop"
+    "feedback:pepper_crop",
+    "feedback:cucumber_crop",
+    "feedback:mint_crop"
   ]
 }

@@ -12,6 +12,7 @@ Sorted by name. **Carries** lists the compounds a food gives when eaten; amounts
 | Cabbage | Vitamins | Sobering |  | Vitamins |
 | Carrot | Vitamins | Sobering, Night Sight |  | Vitamins |
 | Chile Pepper | Vitamins, Stimulant | Warming, Keen Edge |  | Stimulant |
+| Cucumber | Vitamins, Minerals | Cooling |  | Vitamins |
 | Garlic | Vitamins, Minerals, Volatile oils | Antitoxin, Antibiotic, Keen Edge |  | Volatile oils |
 | Ginger | Minerals, Volatile oils | Settling, Warming, Digestive |  | Volatile oils |
 | Golden Carrot | Vitamins, Quick sugar | Sobering, Night Sight |  |  |
@@ -22,3 +23,5 @@ Sorted by name. **Carries** lists the compounds a food gives when eaten; amounts
 | Pumpkin | Vitamins, Quick sugar |  |  | Vitamins |
 | Tomato | Vitamins, Quick sugar | Quickening |  | Quick sugar |
 | Turnip | Vitamins | Steadying |  | Vitamins |
+
+Cucumber is the wettest vegetable: laid beside a dry food it wets it, and beside bread it soaks it. It has mild Cooling and little hunger. Salted, it is named Pickles and keeps ([Food](Food.md#food-perks)).

@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-26
 
+- Cucumber and mint are crops with seeds, wild patches and farmer seed trades. Cucumber wets food laid beside it; mint spreads, is picked by hand and has the strongest Cooling. Cooling and Warming in one meal undo each other (see Crops, Mint).
 - A seated thread screw flexes by its metal's yield strength: weaker metals flex more (see Lathe, Vice).
 - Wire loss per block is copper's loss divided by the metal's electrical conductivity; plutonium, gravitite, mithril, gaia, manasteel, elementium, sodium and a few other metals lose a different amount (see Copper Cable, How much it carries).
 - Suspension spring stiffness follows the metal's yield strength and travel follows its ductility; every metal damps alike (see Spring Mount, Spring metals).
