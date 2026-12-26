@@ -43,7 +43,7 @@ Copper figures, per gauge:
 
 A [fine wire voxel](Finespace.md#fine-wire) carries like standard and loses **0.1** per voxel.
 
-Other metals scale these by their own ampacity and loss: a metal that carries half as much as copper has half the rating at every gauge.
+Other metals scale the rating by their own ampacity: a metal that carries half as much as copper has half the rating at every gauge. The loss per block follows electrical conductivity: copper's figure divided by the metal's conductivity, with copper as 1, so a metal that conducts half as well loses twice as much.
 
 Up to its rating a cable stays at room temperature and takes no wear. A standard copper cable's 4 A is four [Electromagnets](Electromagnet.md), or two [Heating Coils](Heating_Coil.md), but only a fraction of what a coarse [Dynamotor](Dynamotor.md) can deliver; heavy cable and bus bar are for that.
 

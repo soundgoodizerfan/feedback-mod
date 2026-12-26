@@ -40,8 +40,7 @@
     "density": 9.5
   },
   "electrical": {
-    "conductivity": 0.08,
-    "drop": 0.5
+    "conductivity": 0.08
   },
   "ampacity": 0.3,
   "attuning_elements": {

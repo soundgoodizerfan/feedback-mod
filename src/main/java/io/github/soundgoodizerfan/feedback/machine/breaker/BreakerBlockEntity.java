@@ -90,7 +90,7 @@ public class BreakerBlockEntity extends ElectricNode implements Switchable, Weld
         var plated = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(coat.metal());
         if (plated == null || plated.electrical().drop().isEmpty())
             return 1f;
-        float ratio = plated.electrical().drop().get() / ElectricMachineTuning.CONTACT_REFERENCE_DROP;
+        float ratio = plated.electrical().drop().get() / ElectricMachineTuning.COPPER_DROP;
         return Math.max(0.1f, 1f + (ratio - 1f) * coat.intact());
     }
 

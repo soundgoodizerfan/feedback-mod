@@ -83,7 +83,93 @@ public final class PanelAudit {
             } catch (RuntimeException | LinkageError e) {
                 out.add("FAIL " + id.getPath() + ": audit threw " + e);
             }
+            promises(id, type, data, mats, out);
         }
+        ClientMaterials.set(mats);
+        return out;
+    }
+
+    /** The material figures the promises are about, as paths into a material file. */
+    private static final List<String> PROMISED = List.of("hardness", "density", "corrosion_resistance", "mechanical.yield_strength", "mechanical.toughness",
+            "mechanical.ductility", "mechanical.friction", "thermal.conductivity", "electrical.conductivity");
+    private static final float RAISED = 1.5f;
+
+    /**
+     * {@code PROMISE <type> <socket> <property> <row> <before> <after>}: the starter build with one figure of one part's material raised by half,
+     * and each number it moved. {@code scripts/check_property_promises.py} holds what may move which way.
+     */
+    private static void promises(ResourceLocation id, GearType type, GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
+        GearBuild base = starter(id, type, data, mats).orElse(null);
+        if (base == null)
+            return;
+        for (Map.Entry<String, GearType.Socket> socket : type.sockets().entrySet()) {
+            GearBuild.Fill was = base.fill(socket.getKey());
+            if (was == null || socket.getValue().wants().held() || was.materials().isEmpty())
+                continue;
+            for (String property : PROMISED) {
+                Map<ResourceLocation, Material> table = new java.util.TreeMap<>(mats);
+                Map<String, ResourceLocation> swapped = new LinkedHashMap<>();
+                was.materials().forEach((slot, mat) -> raised(mats.get(mat), property).ifPresent(m -> {
+                    ResourceLocation probe = mat.withSuffix("_raised");
+                    table.put(probe, m);
+                    swapped.put(slot, probe);
+                }));
+                if (swapped.isEmpty())
+                    continue;
+                Map<String, ResourceLocation> all = new LinkedHashMap<>(was.materials());
+                all.putAll(swapped);
+                GearBuild.Fill fill = new GearBuild.Fill(was.part(), was.variant(), all, was.form(), was.count(), was.axes(), was.aimed(), was.work(),
+                        was.flaw(), was.attuned(), was.state(), was.dye(), was.held());
+                String where = "PROMISE " + id.getPath() + " " + socket.getKey() + " " + property + " ";
+                try {
+                    ClientMaterials.set(table);
+                    // both read from the same table, so only the figure differs
+                    Map<String, Float> before = numbers(type, base, data, table), after = numbers(type, base.with(socket.getKey(), List.of(fill)), data, table);
+                    if (after.isEmpty() && !before.isEmpty())
+                        out.add(where + "BAKE 1 0");
+                    else
+                        before.forEach((row, v) -> {
+                            float now = after.getOrDefault(row, 0f);
+                            if (Math.abs(now - v) > 1e-5f * Math.max(1f, Math.abs(v)))
+                                out.add(where + row + " " + v + " " + now);
+                        });
+                } catch (RuntimeException | LinkageError e) {
+                    out.add("WARN " + where + "threw " + e);
+                }
+            }
+        }
+    }
+
+    /** {@code m} with the figure at {@code property} raised, or empty when its file does not state it. */
+    private static Optional<Material> raised(Material m, String property) {
+        if (m == null)
+            return Optional.empty();
+        com.google.gson.JsonObject file = Material.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, m).getOrThrow().getAsJsonObject();
+        String[] path = property.split("\\.");
+        com.google.gson.JsonObject at = path.length == 1 ? file : file.getAsJsonObject(path[0]);
+        String key = path[path.length - 1];
+        if (at == null || !at.has(key))
+            return Optional.empty();
+        float more = at.get(key).getAsFloat() * RAISED;
+        if (property.equals("corrosion_resistance"))
+            more = Math.min(1f, more);
+        if (property.equals("mechanical.ductility"))
+            at.addProperty(key, Math.round(more));
+        else
+            at.addProperty(key, more);
+        return Optional.of(Material.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, file).getOrThrow());
+    }
+
+    /** Every row of the panel as a number. */
+    private static Map<String, Float> numbers(GearType type, GearBuild d, GearData data, Map<ResourceLocation, Material> mats) {
+        Map<String, Float> out = new java.util.TreeMap<>();
+        bake(d, data, mats).ifPresent(f -> {
+            for (ModularFigures.Fig g : ModularFigures.Fig.values())
+                if (f.get(g) != 0)
+                    out.put(ModularMeasures.id(g), f.get(g));
+        });
+        for (BenchUses.Use u : BenchUses.of(d, type))
+            out.put(u.id(), u.value());
         return out;
     }
 
@@ -93,15 +179,20 @@ public final class PanelAudit {
         final Set<String> listed = new LinkedHashSet<>(), moved = new LinkedHashSet<>(), tried = new LinkedHashSet<>(), shaped = new LinkedHashSet<>();
     }
 
-    // shortcut: the claim and idle checks need the old per-part measures lists and the pattern assemblies, which types no longer carry; add when types list rows per socket.
-    private static void audit(ResourceLocation id, GearType type, GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
+    /** The type's starter build, with one optional part when it needs one to work at all (a belt shuts with a buckle unless it is a knotted sash). */
+    private static Optional<GearBuild> starter(ResourceLocation id, GearType type, GearData data, Map<ResourceLocation, Material> mats) {
         Optional<GearBuild> start = draw(id, type, Map.of(), data, mats);
-        // some builds need one optional part to work at all (a belt shuts with a buckle unless it is a knotted sash)
         for (String extra : ToolDesigns.optionals(type)) {
             if (start.isPresent())
                 break;
             start = draw(id, type, ToolDesigns.counts(type, Set.of(extra)), data, mats);
         }
+        return start;
+    }
+
+    // shortcut: the claim and idle checks need the old per-part measures lists and the pattern assemblies, which types no longer carry; add when types list rows per socket.
+    private static void audit(ResourceLocation id, GearType type, GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
+        Optional<GearBuild> start = starter(id, type, data, mats);
         if (start.isEmpty()) {
             out.add("WARN " + id.getPath() + ": no drawing bakes, not audited");
             return;

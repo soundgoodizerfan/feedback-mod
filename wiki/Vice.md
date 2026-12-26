@@ -27,4 +27,4 @@ With a gun, pressure shell or tool clamped, right-click the vice with [tongs](Ha
 
 ## How the screw matters
 
-A piece held in the hand shifts and loses part of every stroke. A clamped piece loses only the play in the jaw screw. A **cut** thread has little play, a **rolled** thread more, and a softer metal more than a harder one.
+A piece held in the hand shifts and loses part of every stroke. A clamped piece loses only the play in the jaw screw. A **cut** thread has little play, a **rolled** thread more, and a weaker metal more than a stronger one.

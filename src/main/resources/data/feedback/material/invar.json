@@ -35,7 +35,6 @@
     "curie_temperature": 230
   },
   "electrical": {
-    "drop": 2.44,
     "electrode_potential": -0.3,
     "conductivity": 0.0205
   },

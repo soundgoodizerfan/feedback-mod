@@ -109,7 +109,6 @@
   },
   "electrical": {
     "conductivity": 0.1,
-    "drop": 0.5,
     "electrode_potential": 0.2
   },
   "ampacity": 0.3,

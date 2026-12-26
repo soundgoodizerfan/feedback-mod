@@ -407,14 +407,14 @@ public final class MachineTuning {
     /**
      * Invented. The off-measure share of a Lathe's cut with no screw seated: none, a bare carriage cuts as it always did. A seated screw feeds
      * more steadily ({@link #LATHE_SCREW_FEED_GAIN}) less its backlash, rolled once for each piece chucked: a cut screw has little, a rolled
-     * screw more. A harder screw metal flexes less
-     * ({@link #SCREW_REFERENCE_HARDNESS}, the scale clamped to {@link #SCREW_METAL_SCALE_MIN} to {@link #SCREW_METAL_SCALE_MAX}).
+     * screw more. A stronger screw metal flexes less
+     * ({@link #SCREW_REFERENCE_YIELD}, steel's, the scale clamped to {@link #SCREW_METAL_SCALE_MIN} to {@link #SCREW_METAL_SCALE_MAX}).
      */
     public static final float LATHE_BARE_FEED_ERROR = 0f;
     /** Invented. What a seated screw adds to the drive of every cut, before its backlash is taken off: a lead screw feeds more steadily than a carriage slid by hand. */
     public static final float LATHE_SCREW_FEED_GAIN = 0.04f;
     public static final float SCREW_CUT_LOOSENESS = 0.01f, SCREW_ROLLED_LOOSENESS = 0.035f;
-    public static final St SCREW_REFERENCE_HARDNESS = new St(15f);
+    public static final St SCREW_REFERENCE_YIELD = new St(12f);
     public static final float SCREW_METAL_SCALE_MIN = 0.5f, SCREW_METAL_SCALE_MAX = 2f;
 
     public static final Su GRINDING_WHEEL_LOAD_SU = new Su(30f);

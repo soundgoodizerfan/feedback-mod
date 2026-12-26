@@ -103,7 +103,6 @@
   },
   "electrical": {
     "conductivity": 3.0,
-    "drop": 0.0167,
     "electrode_potential": 0
   }
 }

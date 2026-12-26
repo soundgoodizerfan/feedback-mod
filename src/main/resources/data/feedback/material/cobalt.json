@@ -38,7 +38,6 @@
     "curie_temperature": 1115
   },
   "electrical": {
-    "drop": 0.185,
     "electrode_potential": -0.28,
     "secondary_cell": {
       "runaway_tu": 120,

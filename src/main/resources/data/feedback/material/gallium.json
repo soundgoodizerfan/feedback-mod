@@ -30,7 +30,6 @@
     "reflectivity": 0.75
   },
   "electrical": {
-    "drop": 0.806,
     "electrode_potential": -0.55,
     "conductivity": 0.062
   },

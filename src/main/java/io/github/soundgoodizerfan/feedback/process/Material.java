@@ -816,18 +816,14 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
 
     /**
      * How it carries and makes electricity. A conductor's current rating is the
-     * top-level {@code ampacity}; this holds the other figures. Resistance is not modelled, so
-     * {@code drop} is stated directly as the thing it would have been derived to be.
+     * top-level {@code ampacity}; this holds the other figures.
      *
-     * @param drop               Eu lost from each packet per block of a wire of it, before the
-     *                           gauge and {@code ElectricMachineTuning#CABLE_LOSS_EU_PER_DROP} (6.4). A
-     *                           path loses the sum over its blocks, whatever the current.
      * @param electrodePotential how noble a cell electrode of it is against a common reference (never
      *                           shown as volts). A galvanic cell's band follows the difference between
      *                           its two electrodes' figures, and an electrolytic bath plates the noblest
      *                           first, so no cell names a voltage.
-     * @param conductivity       how well a body of it passes current, copper 1. Read by {@code Exposure}
-     *                           (what a worn plate or a floor does to a shock); absent, the kind decides
+     * @param conductivity       how well a body of it passes current, copper 1. Sets a wire's loss ({@link #drop}) and what a
+     *                           worn plate or a floor does to a shock ({@code Exposure}); absent, the kind decides
      *                           there: a metal conducts, an organic insulates.
      * @param insulation         the highest voltage band a coat of it holds off when put on a wire
      *                           (6.4): above it the coat burns off. Absent, it is no insulator.
@@ -838,8 +834,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                           battery's lead). Absent, it is no battery plate.
      * @param coreLoss           the share, 0 to 1, of the power through a machine's core of it that is lost as heat in
      *                           the core (hysteresis and eddy currents). Absent, {@code FTuning.CORE_LOSS_DEFAULT}.
-     * @param quenchDrop         a superconductor's drop once it quenches (current past its ampacity). Absent, the
-     *                           conductor never quenches: it only heats when overloaded.
+     * @param quenchDrop         a superconductor's drop once it quenches (current past its ampacity); until then it has none. Absent,
+     *                           the conductor never quenches: it only heats when overloaded.
      * @param seebeck            microvolts a kelvin of difference across a junction of it drives, signed (real thermocouple tables:
      *                           copper +1.9, iron +19, constantan -35). A thermopile's return follows the gap between its two metals.
      *                           Absent, the seat estimates one from {@code electrodePotential} ({@code seebeckOrEstimate}).
@@ -847,13 +843,24 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                           tourmaline's (about 4 uC per square metre per kelvin, the strongest common crystal). A plate answers only to
      *                           change, never to a steady heat. Absent is none.
      */
-    public record Electrical(Optional<Float> drop, Optional<Float> electrodePotential, Optional<Float> conductivity,
+    public record Electrical(Optional<Float> electrodePotential, Optional<Float> conductivity,
                              Optional<VoltageBand> insulation,
                              Optional<Float> piezoCoupling, Optional<Float> rectifying,
                              Optional<SecondaryCell> secondaryCell, Optional<Float> coreLoss, Optional<Float> quenchDrop,
                              Optional<Float> seebeck, Optional<Float> pyroCoupling) {
-        static final Electrical NONE = new Electrical(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
+        static final Electrical NONE = new Electrical(Optional.empty(), Optional.empty(), Optional.empty(),
                 Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+
+        /**
+         * Eu lost from each packet per block of a wire of it, before the gauge and {@code ElectricMachineTuning#CABLE_LOSS_EU_PER_DROP} (6.4):
+         * copper's over its conductivity, and none in a superconductor. A path loses the sum over its blocks, whatever the current.
+         * Absent for a material that does not conduct.
+         */
+        public Optional<Float> drop() {
+            if (quenchDrop.isPresent())
+                return Optional.of(0f);
+            return conductivity.filter(c -> c > 0f).map(c -> io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning.COPPER_DROP / c);
+        }
 
         /** The Seebeck figure (µV/K): the file's own, else an estimate from the electrode potential, else 0. */
         public float seebeckOrEstimate() {
@@ -861,7 +868,6 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         }
 
         static final Codec<Electrical> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.FLOAT.optionalFieldOf("drop").forGetter(Electrical::drop),
                 Codec.FLOAT.optionalFieldOf("electrode_potential").forGetter(Electrical::electrodePotential),
                 Codec.FLOAT.optionalFieldOf("conductivity").forGetter(Electrical::conductivity),
                 VoltageBand.CODEC.optionalFieldOf("insulation").forGetter(Electrical::insulation),

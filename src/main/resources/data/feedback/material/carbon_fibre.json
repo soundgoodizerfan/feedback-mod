@@ -30,8 +30,7 @@
     "density": 1.44
   },
   "electrical": {
-    "conductivity": 0.001,
-    "drop": 50
+    "conductivity": 0.001
   },
   "attuning_elements": {
     "fulgur": 0

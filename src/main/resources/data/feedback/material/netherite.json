@@ -68,7 +68,6 @@
   "toxicity": 0.3,
   "electrical": {
     "conductivity": 0.03,
-    "drop": 1.67,
     "electrode_potential": 0
   },
   "accepts": {

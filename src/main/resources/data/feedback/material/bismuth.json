@@ -35,7 +35,6 @@
     "diamagnetism": 1.0
   },
   "electrical": {
-    "drop": 3.85,
     "electrode_potential": 0.31,
     "conductivity": 0.013,
     "seebeck": -72

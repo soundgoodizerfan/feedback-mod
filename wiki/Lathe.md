@@ -28,7 +28,7 @@ Cutting needs a bit.
 
 ### The carriage screw
 
-The carriage screw feeds the bit, and it sets how close to its measure each piece comes out. Without one, the carriage is slid by hand. A seated screw feeds the bit more steadily. A **cut** thread rod has almost no play, so the cut is strongest and diameters come out steadiest. A **rolled** thread rod feeds as well but has play, so the cut varies more. A softer metal flexes more than a harder one.
+The carriage screw feeds the bit, and it sets how close to its measure each piece comes out. Without one, the carriage is slid by hand. A seated screw feeds the bit more steadily. A **cut** thread rod has almost no play, so the cut is strongest and diameters come out steadiest. A **rolled** thread rod feeds as well but has play, so the cut varies more. A weaker metal flexes more than a stronger one.
 
 ## What it makes
 

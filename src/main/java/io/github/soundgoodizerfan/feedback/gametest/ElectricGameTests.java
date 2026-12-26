@@ -484,7 +484,7 @@ public class ElectricGameTests {
         ElectromagnetBlockEntity a = row(helper, near, 2);
         ElectromagnetBlockEntity b = row(helper, far, 8);
         helper.runAfterDelay(6, () -> {
-            float loss = 0.05f * ElectricMachineTuning.CABLE_LOSS_EU_PER_DROP;   // copper.json electrical.drop
+            float loss = ElectricMachineTuning.COPPER_DROP * ElectricMachineTuning.CABLE_LOSS_EU_PER_DROP;
             float packet = ElectricRules.packetEu(VoltageBand.LV);
             helper.assertTrue(Math.abs(a.getPacketEu() - (packet - 2 * loss)) < 1e-3f,
                     "2 cables: expected " + (packet - 2 * loss) + " Eu, saw " + a.getPacketEu());

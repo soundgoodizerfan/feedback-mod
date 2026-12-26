@@ -44,7 +44,6 @@
   },
   "electrical": {
     "conductivity": 0.1369,
-    "drop": 0.365,
     "core_loss": 0.06,
     "electrode_potential": -0.44
   },

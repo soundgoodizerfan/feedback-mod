@@ -30,8 +30,7 @@
     "density": 1.62
   },
   "electrical": {
-    "conductivity": 0.006,
-    "drop": 8
+    "conductivity": 0.006
   },
   "attuning_elements": {
     "ember": 0,

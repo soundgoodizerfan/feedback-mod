@@ -34,8 +34,7 @@
   "corrosion_resistance": 1.0,
   "toxicity": 0.7,
   "electrical": {
-    "conductivity": 1e-06,
-    "drop": 50000.0
+    "conductivity": 1e-06
   },
   "ampacity": 0.00139
 }
