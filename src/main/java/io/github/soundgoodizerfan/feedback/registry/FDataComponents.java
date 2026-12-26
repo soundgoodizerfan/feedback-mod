@@ -759,6 +759,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.item.Canned.STREAM_CODEC)
                     .build());
 
+    /** The sauce in a sauce bottle and how much is left -- see {@code item/SauceBottle}. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.item.SauceBottle>> SAUCE_BOTTLE =
+            COMPONENTS.register("sauce_bottle", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.item.SauceBottle>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.item.SauceBottle.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.item.SauceBottle.STREAM_CODEC)
+                    .build());
+
     private FDataComponents() {
     }
 

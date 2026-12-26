@@ -489,7 +489,7 @@ public final class Cooking {
                 false, dish.eatSeconds(), Optional.empty(), hazards(state.pathogen() / pathogenTol, state.toxin() / toxinTol, state.charred())));
         if (meal != null)
             stack.set(FDataComponents.MEAL.get(), new io.github.soundgoodizerfan.feedback.item.Meal(meal.dish(), state.pathogen() / pathogenTol,
-                    meal.compounds(), meal.fat(), meal.fibre(), meal.ingredients()));
+                    meal.compounds(), meal.fat(), meal.fibre(), meal.ingredients(), meal.sauce()));
     }
 
     /** How the knead scales a dough's loaf: its class, or the unskilled floor for dough nobody kneaded; 1 for food that is not kneaded. */

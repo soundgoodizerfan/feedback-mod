@@ -1,0 +1,13 @@
+{
+  "name": "dip",
+  "is": {
+    "type": "sauce",
+    "body": "thick"
+  },
+  "has": [
+    ""
+  ],
+  "args": [
+    0
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "sauce",
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    ""
+  ],
+  "args": [
+    0
+  ]
+}

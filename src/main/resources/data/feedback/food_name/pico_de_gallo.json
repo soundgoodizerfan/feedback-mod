@@ -1,0 +1,13 @@
+{
+  "name": "pico_de_gallo",
+  "proper": true,
+  "is": {
+    "type": "sauce",
+    "cook": "raw"
+  },
+  "has": [
+    "tomato",
+    "onion",
+    "chile_pepper"
+  ]
+}

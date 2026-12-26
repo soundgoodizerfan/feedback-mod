@@ -1,0 +1,11 @@
+{
+  "name": "skordalia",
+  "proper": true,
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    "garlic",
+    "potato"
+  ]
+}

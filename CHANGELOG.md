@@ -2,6 +2,14 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-26
+
+- Sauces. A stockpot ladles a sauce once at least half its solids have broken down and it is thick enough to cling. Hold use with a spoon over a placed bowl beats its food into one sauce, with egg or garlic holding fat in (see Sauces, Hand Tools).
+- A sauce poured over a placed dish coats the foods on it, and sauces carry proper names such as Ketchup, Marinara and Mayonnaise (see Sauces).
+- The Sauce Bottle takes sauce from a pot or a bowl and pours it over a dish by holding use (see Sauce Bottle).
+- Once the scum is off a boiling pot, a spoon tap lifts Tallow from meat, or Soybean Oil from minced soybeans into a bottle. The Mechanical Press squeezes soybeans into an oil tank (see Stockpot, Mechanical Press).
+- Garlic, chile and ginger can be cut at the Prep Table.
+
 ## 2026-12-25
 
 - Dishes are put together in the world. Sneak-use a bowl, plate, skewer, flatbread or dough on a block to set it down, then use foods on it, one at a time. A knife takes the top piece off, an empty hand picks the dish up, and an empty hand while sneaking eats a helping (see Food, Dishes).

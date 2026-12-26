@@ -1,0 +1,11 @@
+{
+  "name": "sweet_chili_sauce",
+  "proper": true,
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    "chile_pepper",
+    "sugar"
+  ]
+}

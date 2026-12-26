@@ -1,0 +1,11 @@
+{
+  "name": "applesauce",
+  "proper": true,
+  "is": {
+    "type": "sauce",
+    "cook": "cooked"
+  },
+  "has": [
+    "apple"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "gravy",
+  "is": {
+    "type": "sauce",
+    "cook": "cooked"
+  },
+  "has": [
+    "meat|fungal",
+    "starchy"
+  ],
+  "lacks": [
+    "tomato"
+  ],
+  "args": [
+    0
+  ]
+}

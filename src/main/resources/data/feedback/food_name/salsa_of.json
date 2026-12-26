@@ -1,0 +1,17 @@
+{
+  "name": "salsa_of",
+  "is": {
+    "type": "sauce",
+    "cook": "raw",
+    "most": "vegetal"
+  },
+  "has": [
+    "vegetal"
+  ],
+  "lacks": [
+    "sugar|honey"
+  ],
+  "args": [
+    0
+  ]
+}

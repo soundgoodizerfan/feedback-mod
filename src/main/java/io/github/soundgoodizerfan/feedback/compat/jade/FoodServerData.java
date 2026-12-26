@@ -64,7 +64,7 @@ public class FoodServerData implements IServerDataProvider<BlockAccessor> {
         if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotBlockEntity pot) {
             // Truth tier only: cook, scum, mixed, water, solids.
             var fig = new net.minecraft.nbt.ListTag();
-            for (float f : new float[] {pot.cook(), pot.scum(), pot.mixed(), pot.water(), pot.volume() - pot.water()})
+            for (float f : new float[] {pot.cook(), pot.scum(), pot.mixed(), pot.water(), pot.volume() - pot.water(), pot.fatFloating() && pot.scum() <= 0f ? 1f : 0f})
                 fig.add(net.minecraft.nbt.FloatTag.valueOf(f));
             data.put(POT_FIG, fig);
         }

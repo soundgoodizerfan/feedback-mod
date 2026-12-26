@@ -1,0 +1,10 @@
+{
+  "name": "hot_sauce",
+  "is": {
+    "type": "sauce",
+    "lead": "chile_pepper"
+  },
+  "has": [
+    "chile_pepper"
+  ]
+}

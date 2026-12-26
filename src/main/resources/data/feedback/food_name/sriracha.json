@@ -1,0 +1,12 @@
+{
+  "name": "sriracha",
+  "proper": true,
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    "chile_pepper",
+    "garlic",
+    "sugar"
+  ]
+}

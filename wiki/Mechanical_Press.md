@@ -25,6 +25,12 @@ It sits **directly on a shaft line**; connect it from any side. It presses once 
 - A stroke that achieves nothing (metal too cold, scrap already) wears the **head** (not the press); replace a spent head to reset it. **Ward** on the head slows that wear and **Edge** raises the stroke by 25% a level ([Enchanting Table](Enchanting_Table.md#on-a-machine)).
 - It's a **110 Su** load, one of the heaviest you can put on a shaft network.
 
+## Oil
+
+A whole or minced soybean put in as the workpiece is squeezed, one a stroke, and gives its oil: 50 mB from a whole bean, a share of that from a cut one. The bean is used up. The oil goes into the press's own tank of 1000 mB. A stroke with a full tank stops and wears nothing. A head too soft for the food wastes the stroke.
+
+Use a [Sauce Bottle](Sauce_Bottle.md) on the press to fill it from the tank, or a bucket on it to take [Soybean Oil](Fluid_Materials.md#soybean-oil) as a fluid. A [pipe](Pipe.md) can drain the tank and cannot push anything in.
+
 ## Pressing powder
 
 Cermet Powder, Tungsten Carbide Powder, alumina powder and the Osmium, Iridium and Rhenium Powders from the [Mixer](Mixer.md#mixing-powders-for-pressing) go in as the workpiece, and the press packs each one into a green compact ready for sintering: the [Kiln](Furnaces.md#sintering) takes cermet and carbide, alumina sinters in air to a [Sintered Alumina Tile](Ceramic_Materials.md#alumina), the [Arc Hearth](Arc_Furnace.md#sintering-under-gas) takes osmium, iridium and rhenium. Carbide is hard, so it needs a head strong enough for it.

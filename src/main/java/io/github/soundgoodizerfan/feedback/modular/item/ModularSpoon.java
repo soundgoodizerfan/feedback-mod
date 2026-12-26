@@ -10,9 +10,14 @@ import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.Grip;
 import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.item.SauceBottleItem;
+import io.github.soundgoodizerfan.feedback.machine.feast.FeastBlockEntity;
 import io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishProfile;
+import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
+
+import net.minecraft.server.level.ServerPlayer;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -40,6 +45,13 @@ public class ModularSpoon extends ModularItem {
         HitResult hit = player.pick(FTuning.SKILLET_LIFT_REACH, 0f, false);
         return hit instanceof BlockHitResult block && block.getType() == HitResult.Type.BLOCK
                 && level.getBlockEntity(block.getBlockPos()) instanceof StockpotBlockEntity pot ? pot : null;
+    }
+
+    /** The placed dish aimed at that a spoon can beat, or null. */
+    private static FeastBlockEntity feast(Player player, Level level) {
+        HitResult hit = player.pick(FTuning.SKILLET_LIFT_REACH, 0f, false);
+        return hit instanceof BlockHitResult block && block.getType() == HitResult.Type.BLOCK
+                && level.getBlockEntity(block.getBlockPos()) instanceof FeastBlockEntity feast && feast.beatable() ? feast : null;
     }
 
     /** The bowl against the reference spoon: 1 is the reference; a bigger bowl does proportionally more. */
@@ -106,7 +118,7 @@ public class ModularSpoon extends ModularItem {
         ItemStack dish = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
         if (DishProfile.is(dish))
             return taste(level, player, hand, stack, dish);
-        if (pot(player, level) == null)
+        if (pot(player, level) == null && feast(player, level) == null)
             return InteractionResultHolder.pass(stack);
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
@@ -160,15 +172,23 @@ public class ModularSpoon extends ModularItem {
         if (held <= ModularTuning.SPOON_TAP_TICKS)
             return;
         StockpotBlockEntity pot = pot(player, level);
-        if (pot == null)
+        // Only a pot wants every tick; finding out whether a dish can be beaten reads its whole build.
+        boolean due = held % 20 == 0 || held % ModularTuning.POT_STIR_WEAR_TICKS == 0;
+        FeastBlockEntity dish = pot == null && due ? feast(player, level) : null;
+        if (pot == null && dish == null)
             return;
-        pot.stir(stir(stack));
+        if (pot != null)
+            pot.stir(stir(stack));
         if (held % 20 == 0) {
             GearBuild design = ModularStacks.build(stack);
             var handle = design == null ? null : design.fill("handle");
             float stands = handle == null ? ThermalTuning.CONTACT_PAIN_TU.value() : holdsTo(level, handle.material(), shape(stack, "reach"));
-            if (pot.temperature() > stands)
-                HotContact.burn(player, new Tu(pot.temperature()));
+            float hot = pot != null ? pot.temperature() : dish.temperature();
+            if (hot > stands)
+                HotContact.burn(player, new Tu(hot));
+            // A dish is beaten a step for each full second held; a refusal is said on the first.
+            if (dish != null && player instanceof ServerPlayer sp)
+                dish.beat(sp, stir(stack), held == 20);
         }
         if (held % ModularTuning.POT_STIR_WEAR_TICKS == 0) {
             stack.hurtAndBreak(1, player, user.getUsedItemHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
@@ -183,7 +203,17 @@ public class ModularSpoon extends ModularItem {
         if (getUseDuration(stack, user) - remaining > ModularTuning.SPOON_TAP_TICKS)
             return;
         StockpotBlockEntity pot = pot(player, level);
-        if (pot != null && pot.skim(scoop(stack))) {
+        FeastBlockEntity dish = pot == null ? feast(player, level) : null;
+        // A tap over a bowl adds what the other hand holds, one piece or one dribble, so fat goes in between beatings.
+        if (dish != null && player instanceof ServerPlayer sp) {
+            ItemStack other = player.getItemInHand(user.getUsedItemHand() == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+            if (other.getItem() instanceof SauceBottleItem)
+                SauceBottleItem.step(sp, other);
+            else if (Plating.food(level, other))
+                dish.lay(sp, other);
+            return;
+        }
+        if (pot != null && pot.skim(scoop(stack), player, user.getUsedItemHand())) {
             stack.hurtAndBreak(1, player, user.getUsedItemHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             ModularStacks.wetUse(stack, player);
         }

@@ -331,6 +331,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         PASTE,
         /** What a dish's roles are told apart by (dish spec 2.1): a grain or tuber, meat or fish, a plant, a strong small addition. */
         STARCHY, PROTEIN, VEGETAL, SEASONING,
+        /** Breaks down to a pulp as it cooks (tomato, apple, onion): what lets a pot of it thicken into a sauce without being minced. */
+        PULPY,
         /** A root or tuber (modular foods spec 2): what names a cut potato fries and a mashed one mash. */
         TUBER,
         /** Sharp and wet (modular foods spec 2): what lets a minced vegetable in a bowl be a salsa. */
@@ -357,6 +359,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         ENRICHING,
         /** A fat (butter, lard): what lets a dough be laminated. */
         FAT,
+        /** Holds fat in water when beaten in (egg yolk, garlic): each share of it takes up fat into an emulsion. */
+        EMULSIFIER,
         /** A pot serving (broth, stew): a liquid food, so only a container that holds liquid takes it. */
         BROTH,
         /** A tunnelling-active fluid not yet damped (ender spec 2): loose or over its boiling point it undergoes premature spatial transitions that hop whatever stands near (core/hazard/SpatialHop). */
@@ -1014,10 +1018,27 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * @param roasted    its colour (24-bit RGB) cooked, on a placed dish, when its cooked item's own is not right. Looks only.
      * @param shape      the model it is whole on a placed dish ({@code models/block/feast_whole_<shape>.json}); absent, its kind's. Looks only.
      * @param scale      how large it is on a placed dish, whole or sliced, against its shape's own size (1). Looks only.
+     * @param press      what a press squeezes out of one whole item of it; absent, nothing.
      */
     public record Food(float moisture, float pathogen, float toxin, Optional<Tu> charTemperature,
                        float fat, float fibre, Map<String, Float> compounds, Map<String, Float> perks, float shelf, float mass, Optional<Integer> skin,
-                       Optional<Integer> flesh, Optional<Integer> roasted, Optional<String> shape, float scale) {
+                       Optional<Integer> flesh, Optional<Integer> roasted, Optional<String> shape, float scale, Optional<Press> press) {
+
+        /** The fluid a press gives from one whole food and how many mB of it. */
+        public record Press(ResourceLocation fluid, int mb) {
+            static final Codec<Press> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                    ResourceLocation.CODEC.fieldOf("fluid").forGetter(Press::fluid),
+                    Codec.intRange(1, 1000).fieldOf("mb").forGetter(Press::mb)
+            ).apply(instance, Press::new));
+        }
+
+        /** A food a press gives nothing from. */
+        public Food(float moisture, float pathogen, float toxin, Optional<Tu> charTemperature, float fat, float fibre, Map<String, Float> compounds,
+                    Map<String, Float> perks, float shelf, float mass, Optional<Integer> skin, Optional<Integer> flesh, Optional<Integer> roasted,
+                    Optional<String> shape, float scale) {
+            this(moisture, pathogen, toxin, charTemperature, fat, fibre, compounds, perks, shelf, mass, skin, flesh, roasted, shape, scale, Optional.empty());
+        }
+
         /**
          * An amount of an active in Qu on disk, a strength in memory: the one read site of
          * {@link ProcessTuning#FOOD_QU_PER_STRENGTH}. Over a full strength's worth is refused.
@@ -1036,7 +1057,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
             if (cp.isEmpty())
                 return this;
             float heft = Math.max(0.2f, Math.min(10f, mass * cp.get().workPerMuPerTu() / FTuning.FOOD_REFERENCE_SPECIFIC_HEAT));
-            return new Food(moisture, pathogen, toxin, charTemperature, fat, fibre, compounds, perks, shelf, heft, skin, flesh, roasted, shape, scale);
+            return new Food(moisture, pathogen, toxin, charTemperature, fat, fibre, compounds, perks, shelf, heft, skin, flesh, roasted, shape, scale, press);
         }
 
         /** A strength (the held figure) as the Qu it stands for, for display. */
@@ -1059,7 +1080,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 HEX.optionalFieldOf("flesh").forGetter(Food::flesh),
                 HEX.optionalFieldOf("roasted").forGetter(Food::roasted),
                 Codec.STRING.optionalFieldOf("shape").forGetter(Food::shape),
-                Codec.floatRange(0.5f, 2f).optionalFieldOf("scale", 1f).forGetter(Food::scale)
+                Codec.floatRange(0.5f, 2f).optionalFieldOf("scale", 1f).forGetter(Food::scale),
+                Press.CODEC.optionalFieldOf("press").forGetter(Food::press)
         ).apply(instance, Food::new));
 
         /** Compounds and perks as one map, perks under {@code perk:<id>}: the blends and the dose carry both the same way. */

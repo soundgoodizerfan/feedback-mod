@@ -51,6 +51,15 @@ public class MechanicalPressBlock extends Block implements EntityBlock, Rotatabl
         if (!(level.getBlockEntity(pos) instanceof MechanicalPressBlockEntity press))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
+        // A bottle or bucket takes the oil before anything is put on the press.
+        if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.item.SauceBottleItem) {
+            if (!level.isClientSide && !press.fillBottle(player, hand, stack) && player instanceof ServerPlayer sp)
+                HudReadoutPayload.send(sp, Component.translatable("message.feedback.press.no_oil"), 60);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (!level.isClientSide && net.neoforged.neoforge.fluids.FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection()))
+            return ItemInteractionResult.sidedSuccess(false);
+
         if (press.tryDie(player, stack))
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
 

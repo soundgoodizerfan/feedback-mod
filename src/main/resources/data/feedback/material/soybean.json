@@ -12,13 +12,17 @@
   "food": {
     "moisture": 0.12,
     "fibre": 0.3,
-    "fat": 0.1,
+    "fat": 0.2,
     "compounds": {
       "protein": 0.05,
       "mineral": 0.02
     },
     "perks": {
       "mending": 0.04
+    },
+    "press": {
+      "fluid": "feedback:soybean_oil",
+      "mb": 50
     }
   },
   "parent": "_kind_grain"

@@ -5,7 +5,10 @@ package io.github.soundgoodizerfan.feedback.machine.feast;
 import com.mojang.serialization.MapCodec;
 
 import io.github.soundgoodizerfan.feedback.core.FacingShapes;
+import io.github.soundgoodizerfan.feedback.item.SauceBottleItem;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity;
+import io.github.soundgoodizerfan.feedback.process.Canning;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
 import io.github.soundgoodizerfan.feedback.registry.FBlocks;
 
@@ -117,8 +120,29 @@ public class FeastBlock extends BaseEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        // A bottle with sauce in it pours by a held use (SauceBottleItem); an empty one draws sauce up; a jar of sauce is poured out whole.
+        if (hand == InteractionHand.MAIN_HAND && stack.getItem() instanceof SauceBottleItem) {
+            if (stack.has(FDataComponents.SAUCE_BOTTLE.get())) {
+                // The click that drew it up is still held: the game clicks again every few ticks, so the wait lasts until it is let go.
+                if (!level.isClientSide && player.getCooldowns().isOnCooldown(stack.getItem()))
+                    player.getCooldowns().addCooldown(stack.getItem(), 10);
+                return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            }
+            if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast)
+                feast.draw(sp, hand, stack);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (hand == InteractionHand.MAIN_HAND && Canning.holdsSauce(stack)) {
+            if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast)
+                feast.pourJar(sp, hand, stack);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        // A spoon beats by a held use (ModularSpoon); the other hand's food can still be laid while it is not mid-use.
+        if (stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.SPOON))
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         boolean knife = PartBenchBlockEntity.isKnife(stack);
-        if (hand != InteractionHand.MAIN_HAND || !knife && !Plating.food(level, stack))
+        boolean spooned = player.getMainHandItem().is(io.github.soundgoodizerfan.feedback.registry.FTags.SPOON);
+        if (hand != InteractionHand.MAIN_HAND && !(spooned && !knife) || !knife && !Plating.food(level, stack))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast) {
             if (knife)

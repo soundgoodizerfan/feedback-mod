@@ -887,6 +887,7 @@ Copied or derived from Minecraft 1.21.1's textures (Mojang AB assets, reused by 
 - `item/treatise_{aerospace_1..4,chemical_1..3,electrical_1..4,experience_1..3,materials_1..3,mechanical_1..2,nuclear_1,robotics_1..2,weapons_1..3}.png`: the vanilla book, its cover recoloured per research school with one brass pip drawn per volume (`art/treatise_covers.py`).
 - `item/form/lump.png`, `item/form/raw.png`: the vanilla raw iron sprite, recoloured (greyscale form sprites tinted at runtime).
 - `item/creeper_sac.png`: `items/mobdrop_venomsac.png` from malcolmriley/unused-textures (CC BY 4.0, Malcolm Riley), recoloured green-grey.
+- `item/tallow.png`: `items/material_blob_tallow_2.png` from malcolmriley/unused-textures (CC BY 4.0, Malcolm Riley), unmodified.
 - `item/material_sulfur.png`, `item/material_saltpetre.png`: `items/material_crystal_sulfur_fancy.png` and `items/material_crystal_salt.png` from malcolmriley/unused-textures (CC BY 4.0, Malcolm Riley), unmodified.
 - `block/creeper_pen_creeper_charged.png`: recolour of `block/creeper_pen_creeper.png` to blue-white.
 - `block/redstone_receiver_side.png`, `block/redstone_receiver_front.png`: darkened `block/housing_iron.png`, the front with a pxl-drawn window.

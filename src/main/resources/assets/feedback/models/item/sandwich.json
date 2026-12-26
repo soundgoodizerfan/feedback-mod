@@ -1,10 +1,12 @@
 {
   "parent": "item/generated",
+  "loader": "neoforge:item_layers",
   "textures": {
     "layer0": "feedback:item/modular/dish/sandwich_base",
     "layer1": "feedback:item/modular/dish/sandwich_main",
     "layer2": "feedback:item/modular/dish/sandwich_side",
     "layer3": "feedback:item/modular/dish/sandwich_top",
-    "layer4": "feedback:item/modular/dish/sandwich_finish"
+    "layer4": "feedback:item/modular/dish/sandwich_finish",
+    "layer5": "feedback:item/modular/dish/sandwich_sauce"
   }
 }

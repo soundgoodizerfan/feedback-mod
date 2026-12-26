@@ -1,0 +1,14 @@
+{
+  "name": "curry_sauce",
+  "is": {
+    "type": "sauce"
+  },
+  "has": [
+    "vegetal|protein|starchy",
+    "ginger",
+    "chile_pepper"
+  ],
+  "args": [
+    0
+  ]
+}

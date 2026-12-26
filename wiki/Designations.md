@@ -306,7 +306,7 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 
 ## Food
 
-A single food is named from its material, its cut, whether it is raw, cooked or dried, how it was cooked, and how salted or smoked it is. A dish is named from the foods in it, wherever they lie, from its container and from its cuisine. A dish's foods vote for a cuisine through their materials (tomato leans Italian and Mexican, soy and ginger East Asian, potato and cabbage Eastern European, noodles Italian and East Asian, rice East Asian and Mexican); a tie is no cuisine, and a name that asks for one does not apply. Of the names that fit, the one that asks for the most wins. A name in brackets is filled in with the name of that food ("Beef Kebab"); the [dish codex](Food.md#dish-codex) shows "…" there. Bread is named under [Bread](Food.md#bread). Stale, spoiled, burnt and chunky foods get a word in front; see [Food](Food.md#naming).
+A single food is named from its material, its cut, whether it is raw, cooked or dried, how it was cooked, and how salted or smoked it is. A dish is named from the foods in it, wherever they lie, from its container and from its cuisine. A dish's foods vote for a cuisine through their materials (tomato leans Italian and Mexican, soy and ginger East Asian, potato and cabbage Eastern European, noodles Italian and East Asian, rice East Asian and Mexican); a tie is no cuisine, and a name that asks for one does not apply. Of the names that fit, the one that asks for the most wins. A name in brackets is filled in with the name of that food ("Beef Kebab"); the [dish codex](Food.md#dish-codex) shows "…" there. Bread is named under [Bread](Food.md#bread). Sauces are named under [Sauces](Sauces.md#names). Stale, spoiled, burnt and chunky foods get a word in front; see [Food](Food.md#naming).
 
 In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** means no ladled broth or stew in it, and **soup** means a ladled broth or stew in it. **Sliced** and **minced** are the two cuts; **cut** is either. **Mostly grain** and **mostly vegetal** mean that grain foods (grains, bread, noodles) or vegetal foods (plants, fruit, mushrooms) fill more than half of the dish by amount; a slice counts as its share of the whole food, and a dry seasoning pinch does not count. Protein foods, soybean included, are neither. Both tables are sorted by name.
 
@@ -384,7 +384,6 @@ In the dish table, **bowl or plate** means a Ceramic Bowl or Plate, **dry** mean
 | **(food) Rice Bowl** | bowl or plate, East Asian cuisine: a meat, fish or soybean and rice, not mostly vegetal |
 | **Roast Dinner** | bowl or plate, dry: cooked meat, a tuber and a vegetable, no tomato |
 | **Salad** | bowl or plate, dry: a vegetable or mushroom, no protein, no starch |
-| **Salsa** | bowl or plate, dry: minced tomato, no protein, no starch |
 | **(food) Sandwich** | closed sandwich: a protein, plant food or fat |
 | **Shepherd's Pie** | pie: minced meat and a tuber |
 | **(food) Skewer** | skewer: a plant food, no protein |

@@ -80,6 +80,7 @@ public record FluidDef(String name, Kind kind, FluidPhase phase, int density, in
         plain("battery_carbonate", FluidPhase.LIQUID, 1280, 3000, 300),
         plain("nitric_acid", FluidPhase.LIQUID, 1510, 1100, 300),
         plain("creeper_oil", FluidPhase.LIQUID, 1050, 2200, 300),
+        plain("soybean_oil", FluidPhase.LIQUID, 920, 30000, 300),
         plain("hydrochloric_acid", FluidPhase.LIQUID, 1180, 1500, 300),
         plain("methane", FluidPhase.GAS, -3, 100, 300),
         plain("chloroform", FluidPhase.LIQUID, 1480, 600, 300),

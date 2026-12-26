@@ -73,12 +73,16 @@ public final class ModularClient {
                     .map(at -> MaterialColors.ofFood(at.id(), at.form()))
                     .orElseGet(() -> MaterialColors.ofItem(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(can.food().getItem()), STEW)));
         }, FItems.JARRED_FOOD.get());
+        // The sauce shows through the bottle; an empty bottle has no overlay.
+        event.register((stack, layer) -> layer != 1 ? 0xFFFFFFFF
+                : stack.has(FDataComponents.SAUCE_BOTTLE.get()) ? 0xFF000000 | sauceColour(stack) : 0x00FFFFFF, FItems.SAUCE_BOTTLE.get());
         event.register((stack, layer) -> {
             Meal meal = stack.get(FDataComponents.MEAL.get());
             if (layer == 0)
                 return 0xFFFFFFFF;
             boolean broth = meal != null && meal.dish().equals("broth");
-            if (layer > 1 && broth != (layer == 4))
+            // a sauce has no pieces and no glints
+            if (layer > 1 && (meal != null && meal.sauce().isPresent() || broth != (layer == 4)))
                 return 0x00FFFFFF; // a broth has no pieces, only the glints and herb of layer 4, painted in their own colours
             if (layer == 4)
                 return 0xFFFFFFFF;
@@ -154,10 +158,19 @@ public final class ModularClient {
     /** Liquid, first and second pieces: of a stew nobody recorded, and of a scorched one. */
     private static final int[] PLAIN = { STEW, 0xE8842A, 0x8A4A30 }, SCORCHED = { 0x3A2A1E, 0x261C16, 0x4A382C };
 
+    /** The colour of the sauce in a sauce bottle, as RGB. */
+    public static int sauceColour(ItemStack bottle) {
+        var held = bottle.get(FDataComponents.SAUCE_BOTTLE.get());
+        Meal meal = held == null ? null : held.sauce().get(FDataComponents.MEAL.get());
+        return meal == null ? STEW : serving(meal, 1);
+    }
+
     /** Layer 1 is the liquid, its own colour with its ingredients mixed in by share, a quarter in a broth and half in a stew; layers 2 and 3 are the largest and the next. */
     private static int serving(Meal meal, int layer) {
         if (meal.dish().equals("scorched"))
             return SCORCHED[layer - 1];
+        if (meal.sauce().isPresent())
+            return sauceColour(meal.ingredients(), meal.sauce().get().cook(), meal.sauce().get().bound());
         if (meal.ingredients().isEmpty())
             return meal.dish().equals("broth") ? BROTH : PLAIN[layer - 1];
         List<java.util.Map.Entry<String, Float>> most = new java.util.ArrayList<>(meal.ingredients().entrySet());
@@ -175,6 +188,46 @@ public final class ModularClient {
             b += (rgb & 0xFF) * e.getValue();
         }
         return Math.min(255, (int) (r / (own + 1))) << 16 | Math.min(255, (int) (g / (own + 1))) << 8 | Math.min(255, (int) (b / (own + 1)));
+    }
+
+    /** What sugar and honey turn when they cook, and the white the fine drops of an emulsion scatter. */
+    private static final int CARAMEL = 0xB06020, CREAMY = 0xFFF8E6;
+
+    /** A sauce's colour, RGB: what is in it by share, cooked or raw, and half way to white when all that holds it is an emulsion. */
+    private static int sauceColour(java.util.Map<String, Float> ingredients, float cook, float bound) {
+        var materials = ClientMaterials.known();
+        float r = 0f, g = 0f, b = 0f, all = 0f;
+        for (var e : ingredients.entrySet()) {
+            var id = Feedback.id(e.getKey());
+            Material m = materials.get(id);
+            if (m == null)
+                continue;
+            String form = cook >= 0.5f && m.forms().containsKey("cooked") ? "cooked" : "raw";
+            int own = MaterialColors.ofFood(id, form);
+            java.util.Optional<Integer> roasted = !form.equals("cooked") ? java.util.Optional.empty()
+                    : m.get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).flatMap(Material.Food::roasted);
+            boolean sweet = m.traits().contains(Material.Trait.SEASONING) && m.traits().contains(Material.Trait.ENRICHING);
+            int rgb = sweet && cook >= 0.5f ? CARAMEL
+                    : roasted.orElseGet(() -> sliceColour(new Material.Located(id, m, form), false, m.color().isPresent() ? own : flesh(own)));
+            r += (rgb >> 16 & 0xFF) * e.getValue();
+            g += (rgb >> 8 & 0xFF) * e.getValue();
+            b += (rgb & 0xFF) * e.getValue();
+            all += e.getValue();
+        }
+        if (all <= 0f)
+            return STEW;
+        int mixed = (int) (r / all) << 16 | (int) (g / all) << 8 | (int) (b / all);
+        return net.minecraft.util.FastColor.ARGB32.lerp(0.5f * Math.clamp(bound, 0f, 1f), mixed, CREAMY) & 0xFFFFFF;
+    }
+
+    /** As above for a sauce lying on a dish. */
+    public static int sauceColour(GearBuild.Fill sauce) {
+        java.util.Map<String, Float> ingredients = new java.util.HashMap<>();
+        sauce.state().forEach((key, share) -> {
+            if (key.startsWith(DishBake.ING))
+                ingredients.put(key.substring(DishBake.ING.length()), share);
+        });
+        return sauceColour(ingredients, sauce.state(DishBake.SAUCE_COOK, 0f), sauce.state(DishBake.SAUCE_BOUND, 0f));
     }
 
     private static int food(String material) {
@@ -375,7 +428,7 @@ public final class ModularClient {
     private static int[] dishColours = new int[0];
 
     /**
-     * A dish's layers: its container, up to three foods with the most of it first, and the first seasoning over them. A pie or
+     * A dish's layers: its container, up to three foods with the most of it first, the first seasoning over them, and the sauce there is most of. A pie or
      * a sandwich shows two foods and then what closes it. A layer with nothing to show is clear.
      */
     private static int dishTint(GearBuild dish, GearType type, int layer) {
@@ -389,11 +442,12 @@ public final class ModularClient {
             boolean closable = container != null && DishBake.closable(container, materials);
             GearBuild.Fill third = closable ? lid : at(foods, 2);
             boolean bread = closable && materials.get(container.material()).traits().contains(Material.Trait.LOAF);
+            int sauce = colour(DishBake.foods(dish).stream().filter(DishBake::sauce).max(java.util.Comparator.comparingDouble(DishBake::amount)).orElse(null));
             dishColours = bread
-                    ? new int[] {cutColour(container), cutColour(at(foods, 0)), cutColour(at(foods, 1)), cutColour(third), colour(pinch)}
+                    ? new int[] {cutColour(container), cutColour(at(foods, 0)), cutColour(at(foods, 1)), cutColour(third), colour(pinch), sauce}
                     : dish.type().equals(Feedback.id("skewer")) || container != null && container.variant().equals("crock") // both draw cut chunks
-                    ? new int[] {colour(container), cutColour(at(foods, 0)), cutColour(at(foods, 1)), cutColour(third), colour(pinch)}
-                    : new int[] {colour(container), colour(at(foods, 0)), colour(at(foods, 1)), colour(third), colour(pinch)};
+                    ? new int[] {colour(container), cutColour(at(foods, 0)), cutColour(at(foods, 1)), cutColour(third), colour(pinch), sauce}
+                    : new int[] {colour(container), colour(at(foods, 0)), colour(at(foods, 1)), colour(third), colour(pinch), sauce};
             tintedDish = dish;
             tintedWith = materials;
         }
@@ -405,12 +459,12 @@ public final class ModularClient {
     }
 
     private static int colour(GearBuild.Fill f) {
-        return f == null ? 0x00FFFFFF : 0xFF000000 | MaterialColors.of(f);
+        return f == null ? 0x00FFFFFF : 0xFF000000 | (DishBake.sauce(f) ? sauceColour(f) : MaterialColors.of(f));
     }
 
     /** As {@link #colour}, as light as a slice of the food is drawn: what a sandwich, a skewer or a crock shows of its food is the cut side. */
     public static int cutColour(GearBuild.Fill f) {
-        return f == null ? 0x00FFFFFF : 0xFF000000 | flesh(MaterialColors.of(f));
+        return f == null ? 0x00FFFFFF : 0xFF000000 | (DishBake.sauce(f) ? sauceColour(f) : flesh(MaterialColors.of(f)));
     }
 
     private static int tint(ItemStack stack, int layer) {

@@ -72,6 +72,8 @@ public class FoodComponent implements IBlockComponentProvider {
             if (fig.size() >= 5 && Instruments.exact(accessor.getPlayer(), Quantity.FIGURE))
                 tooltip.add(Component.translatable("feedback.jade.stockpot.figures", Math.round(fig.getFloat(0) * 100f), Math.round(fig.getFloat(1) * 100f),
                         Math.round(fig.getFloat(2) * 100f), Math.round(fig.getFloat(3)), Math.round(fig.getFloat(4))).withStyle(ChatFormatting.GRAY));
+            if (fig.size() >= 6 && fig.getFloat(5) > 0f)
+                tooltip.add(Component.translatable("feedback.jade.stockpot.fat").withStyle(ChatFormatting.GRAY));
         }
         if (data.contains(FoodServerData.ROOM)) {
             var room = data.getList(FoodServerData.ROOM, net.minecraft.nbt.Tag.TAG_FLOAT);
