@@ -3,11 +3,12 @@
 package io.github.soundgoodizerfan.feedback.weapon;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 /**
  * What the fittings that hold a gun steady do, from the metal of each: a bipod's leg or a stock's core is as stiff as its yield
- * strength lets it be, a stock's pad cushions by being soft and tough, a foregrip holds by friction over a stiff frame, and a
+ * strength lets it be, a stock's pad cushions by being soft, a foregrip holds by friction over a stiff frame, and a
  * counterweight runs against the bolt by its share of the gun's mass. Every method returns multipliers (1 changes nothing).
  */
 public final class HandlingPhysics {
@@ -22,14 +23,6 @@ public final class HandlingPhysics {
     /** How stiff {@code m} holds, 0 to 1: its yield strength against the half point. */
     public static float rigidity(Material m) {
         return GearTuning.saturate(m == null ? 0f : m.mechanical().yieldStrength().map(y -> y.value()).orElse(0f), GunTuning.HAND_YIELD_HALF);
-    }
-
-    /** How well {@code m} cushions a blow, 0 to 1: soft, and tough enough not to tear. */
-    public static float cushion(Material m) {
-        if (m == null)
-            return 0f;
-        float soft = 1f - GearTuning.saturate(m.hardness().value(), GunTuning.HAND_PAD_SOFT_HALF);
-        return soft * GearTuning.saturate(m.mechanical().toughness().map(t -> t.value()).orElse(0f), GunTuning.HAND_PAD_TOUGH_HALF);
     }
 
     /** Share of the barrel's heat a thermal sleeve of {@code m} has taken up: a poor conductor lags the barrel, so it closes on it late. */
@@ -52,12 +45,12 @@ public final class HandlingPhysics {
 
     /** A stock of {@code length} (1 fixed, less for a skeleton or a folding one): its pad takes the kick, its core holds the aim. */
     public static Brace stock(float length, Material core, Material pad) {
-        return new Brace(1f - GunTuning.STOCK_MAX_KICK_CUT * length * cushion(pad), 1f - GunTuning.STOCK_MAX_SPREAD_CUT * length * rigidity(core));
+        return new Brace(1f - GunTuning.STOCK_MAX_KICK_CUT * length * (pad == null ? 0f : ModularBake.soft(pad)), 1f - GunTuning.STOCK_MAX_SPREAD_CUT * length * rigidity(core));
     }
 
     /** A foregrip of {@code leverage} in {@code m}: the off hand grips it by friction, and a stiff frame keeps the muzzle down. */
     public static Brace foregrip(float leverage, Material m) {
-        float grip = GearTuning.saturate(m == null ? 0f : m.mechanical().friction().orElse(0f), GunTuning.HAND_FRICTION_HALF);
+        float grip = m == null ? 0f : ModularBake.grip(m);
         return new Brace(1f - GunTuning.FOREGRIP_MAX_KICK_CUT * leverage * grip, 1f - GunTuning.FOREGRIP_MAX_SPREAD_CUT * leverage * rigidity(m));
     }
 

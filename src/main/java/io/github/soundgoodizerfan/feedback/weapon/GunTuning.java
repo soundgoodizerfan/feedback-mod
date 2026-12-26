@@ -89,9 +89,6 @@ public final class GunTuning {
     /** Barrel bands, in metres (spec 3.3): short, medium, long. */
     public static final float GUN_BARREL_SHORT_M = 0.10f, GUN_BARREL_MEDIUM_M = 0.20f, GUN_BARREL_LONG_M = 0.40f;
 
-    /** Chamber wall bands, in mm: thin, standard, thick. */
-    public static final float GUN_WALL_THIN_MM = 1.5f, GUN_WALL_STANDARD_MM = 3f, GUN_WALL_THICK_MM = 5f;
-
     /**
      * The reference load's burn rate per metre of barrel (spec section 3.6): the fraction burned
      * by the muzzle is this times the barrel's length, capped at 1. The same figure as the
@@ -302,11 +299,8 @@ public final class GunTuning {
     public static final float GUN_STRAIN_LIMIT_DEG = 90f, GUN_STRAIN_DRAIN_DEG_PER_S = 90f, GUN_STRAIN_DAMAGE = 4f,
             GUN_STRAIN_DAMAGE_MAX = 12f, GUN_STRAIN_THROW_SPEED = 0.8f;
 
-    /** Plates a sight is built from at assembly: iron sights are cut in the slide, a reflex one, a scope two. */
-    public static final int GUN_SIGHT_PLATES_IRON = 0, GUN_SIGHT_PLATES_REFLEX = 1, GUN_SIGHT_PLATES_SCOPE = 2;
-
-    /** FOV multiplier aimed through each sight, and ms to come up to it. */
-    public static final float GUN_SIGHT_FOV_IRON = 0.85f, GUN_SIGHT_FOV_REFLEX = 0.8f, GUN_SIGHT_FOV_SCOPE = 0.4f;
+    /** FOV multiplier aimed through each sight (a scope's comes from its zoom), and ms to come up to it. */
+    public static final float GUN_SIGHT_FOV_IRON = 0.85f, GUN_SIGHT_FOV_REFLEX = 0.8f;
 
     public static final int GUN_SIGHT_MS_IRON = 120, GUN_SIGHT_MS_REFLEX = 150, GUN_SIGHT_MS_SCOPE = 300;
 
@@ -424,12 +418,11 @@ public final class GunTuning {
     /**
      * Handling fittings ({@link HandlingPhysics}). A stiff part holds what it is set against: {@code HAND_YIELD_HALF} is the yield
      * strength at which a leg, a stock's core or a grip's frame is half as rigid as it could be (steel 15, lead 0.5). A pad
-     * cushions by being soft and tough ({@code HAND_PAD_SOFT_HALF} hardness, {@code HAND_PAD_TOUGH_HALF} toughness). A hand's grip
-     * is its friction over {@code HAND_FRICTION_HALF}. The best cut of kick and spread a bipod, stock and foregrip give at full
+     * cushions by {@code ModularBake.soft} and a hand holds by {@code ModularBake.grip}, the rules every padding and grip share. The best cut of kick and spread a bipod, stock and foregrip give at full
      * stiffness and length, then the counterweight's recoil gain per share of the gun's mass it adds, and how much it slows the cycle.
      */
-    public static final float HAND_YIELD_HALF = 8f, HAND_PAD_SOFT_HALF = 2f, HAND_PAD_TOUGH_HALF = 15f, HAND_FRICTION_HALF = 0.5f,
-            BIPOD_MAX_KICK_CUT = 0.6f, BIPOD_MAX_SPREAD_CUT = 0.7f, STOCK_MAX_KICK_CUT = 0.45f, STOCK_MAX_SPREAD_CUT = 0.5f,
+    public static final float HAND_YIELD_HALF = 8f,
+            BIPOD_MAX_KICK_CUT = 0.6f, BIPOD_MAX_SPREAD_CUT = 0.7f, STOCK_MAX_KICK_CUT = 0.17f, STOCK_MAX_SPREAD_CUT = 0.5f,
             FOREGRIP_MAX_KICK_CUT = 0.3f, FOREGRIP_MAX_SPREAD_CUT = 0.35f,
             CW_KICK_GAIN = 0.4f, CW_CYCLE_GAIN = 0.5f, CW_BRITTLE_TOUGH_HALF = 40f, CW_SLAP_BRITTLE = 0.5f,
             FEED_REF_FRICTION = 0.6f, FEED_JAM_MAX = 0.2f, FEED_JAM_TOUGH_HALF = 30f, FEED_JAM_IMPULSE_HALF = 6f;
@@ -470,9 +463,11 @@ public final class GunTuning {
     /**
      * Kick is read against a reference gun: {@link #GUN_KICK_DEG_PER_IMPULSE} is what a gun this
      * heavy with a grip this grippy kicks per impulse (a steel 9 mm, medium barrel, standard wall
-     * weighs about 2.6 Mu; steel's friction is 0.6), and kick goes as reference over actual for both.
+     * weighs about 2.6 Mu; steel's friction is 0.6, put through the shared grip curve of {@code ModularBake.grip}), and kick
+     * goes as reference over actual for both.
      */
-    public static final float GUN_KICK_REFERENCE_MU = 2.6f, GUN_KICK_REFERENCE_FRICTION = 0.6f;
+    public static final float GUN_KICK_REFERENCE_MU = 2.6f,
+            GUN_KICK_REFERENCE_GRIP = io.github.soundgoodizerfan.feedback.combat.gear.GearTuning.saturate(0.6f, io.github.soundgoodizerfan.feedback.combat.gear.GearTuning.GRIP_FRICTION_HALF);
     /**
      * A flexing trigger group or receiver wanders the aim: spread grows by this share of how far each falls short of a stiff metal
      * ({@link HandlingPhysics#rigidity}); the action's moving mass, against the reference slide of iron, slows or quickens the cycle by this
@@ -581,15 +576,6 @@ public final class GunTuning {
     public static final int GUN_BLUDGEON_TICKS_MIN = 8, GUN_BLUDGEON_TICKS_MAX = 30;
 
     public static final float GUN_BLUDGEON_KNOCKBACK_BASE = 0.3f, GUN_BLUDGEON_KNOCKBACK_PER_MU = 0.08f, GUN_BLUDGEON_HEAVY_MU = 4f;
-
-    /**
-     * A bludgeon hit staggers when its impact ({@code damage x ParryTuning.WORK_PER_DAMAGE}) over the target's
-     * stand-in mass gives at least this many raw stagger ticks (the parry's formula, unclamped); the target is
-     * staggered for that many ticks, bounded as the parry's, and the gun then fires one free shot at it.
-     * A 3 Mu gun (4 damage, 40 J) on a zombie (about 84 Mu) gives 8 ticks, so it staggers; a 1 Mu gun
-     * (2 damage) gives 4 and does not. Placeholder.
-     */
-    public static final float GUN_BLUDGEON_STAGGER_MIN_TICKS = 6f;
 
     /** Half-width of the bludgeon's swing line, blocks: a gun is a narrow head. */
     public static final float GUN_BLUDGEON_HALF_WIDTH = 0.3f;

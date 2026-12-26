@@ -27,8 +27,6 @@ final class ShoveTuning {
     static final double MAX_IMPULSE = 2000;
     /** Stamina per work of work the push delivers (force times the distance the hand moves), capped per tick. */
     static final double STAMINA_PER_WORK = 0.01, MAX_STAMINA_PER_TICK = 1.5;
-    /** Work of work that pay Brute one point (decaying per body, see SkillTuning). */
-    static final double WORK_PER_POINT = 600;
 
     private ShoveTuning() {
     }

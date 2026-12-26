@@ -29,13 +29,6 @@ public final class ElectricTuning {
     public static final float EU_PER_SU_RPM = 20f;
 
     /**
-     * Placeholder. Air gap, in blocks, a bare conductor arcs across to another bare
-     * conductor in a straight line (6.4). Structural, not a dial: the neighbour walk asks about
-     * exactly one air block, so this stays 1 unless that walk is widened with it.
-     */
-    public static final int ARC_GAP_BLOCKS = 1;
-
-    /**
      * Placeholder, and [OPEN] (6.2): how far past its rated current a source can be drawn, as a
      * multiple of that rating, before it supplies no more. Never destroyed.
      */

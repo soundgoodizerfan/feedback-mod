@@ -56,8 +56,6 @@ public final class LogisticsTuning {
     public static final float GLOW_REFLECT_GAIN = 0.35f;
     /** Reflectivity a fouled (dirty) optical head loses to everything it reads. */
     public static final float DIRT_REFLECT_LOSS = 0.2f;
-    /** Fraction of its pull a permanent magnet keeps per 100 Tu of its own warmth over ambient (read as extra margin). */
-    public static final float MAGNET_WARM_MARGIN = 0.25f;
 
     // --- belts ---
     /** Belt travel in blocks per tick per RPM of the head roller. */
@@ -134,8 +132,6 @@ public final class LogisticsTuning {
     public static final float COOLER_FLOOR_TU = 60f;
     /** Tu a cooler strips from each unit passing. */
     public static final float COOLER_COOL_TU = 400f;
-    /** Ticks a module waits (e.g. gate hold re-check). */
-    public static final int MODULE_PULSE_TICKS = 10;
     /** Counter: ticks of passage history averaged for its rate reading. */
     public static final int COUNTER_WINDOW_TICKS = 200;
 }

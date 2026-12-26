@@ -25,8 +25,6 @@ public final class ProfileTuning {
     public static final float BARE_WORK = 10f, BARE_SWINGS = 3f, BARE_PRECISION = 0.3f, CLAW_PRECISION = 0.4f;
     /** Stealth: a plate this heavy (Mu) and the most stealth it takes off a hand. */
     public static final float PLATE_LOUD_MU = 1f, PLATE_LOUD_MAX = 0.6f;
-    /** Tempo share a weapon (or a bare hand) needs for the tempo skills (Rising tempo, Frenzy). */
-    public static final float TEMPO_MIN = 0.5f;
     /** The share from which an axis earns a word on a tooltip. */
     public static final float WORD = 0.6f;
 }

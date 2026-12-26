@@ -46,9 +46,6 @@ public final class VehicleTuning {
     /** Metal in an engine, as a multiple of its displacement: a 2 L engine is 40 L of metal. */
     public static final float ENGINE_METAL_PER_MB = 20f;
 
-    /** Ingots of the engine's material to build it from a blueprint. Cost is [OPEN] (spec section 6). */
-    public static final int ENGINE_INGOTS_PER_CYLINDER = 1;
-
 
     // --- driving ----------------------------------------------------------------------------
 
@@ -100,9 +97,6 @@ public final class VehicleTuning {
      * Grippier than this is capped, not penalised again: softness already charges slime.
      */
     public static final float ROLLING_SLICK = 0.5f;
-
-    /** Ground no material claims rolls like firm ground. */
-    public static final float ROLLING_UNKNOWN_GROUND = 0.01f;
 
     /**
      * Real. Half the density of air, in kpg per block^3 (1.225 kg/m^3 over 2, a block a cubic metre
@@ -188,9 +182,6 @@ public final class VehicleTuning {
      */
     public static final float SPRING_REFERENCE_YIELD = 3f;
 
-    /** Placeholder. A limited slip differential closes this share of the gap between its halves' speeds each physics step. */
-    public static final float LIMITED_SLIP_COUPLING = 0.15f;
-
     /**
      * Placeholder. Ticks (0.75 s) a slider spring held against a stop under overload must last before it snaps.
      * Time off the stop, or at the stop under yield, pays the count down twice as fast: a car resting
@@ -217,9 +208,6 @@ public final class VehicleTuning {
 
     /** Placeholder. The clutch pedal level (0 to 1) at which the transmission's link parts. */
     public static final float TRANSMISSION_CLUTCH_PRESSED = 0.5f;
-
-    /** Placeholder. Phosphor envelope: Tu below which pinching off seals nothing worth having, gas constant offset (Tu to absolute), full scale of a gauge in Pu per atmosphere. */
-    public static final float ENVELOPE_SEAL_MIN_TU = 150f;
 
 
     // --- the engine burns fuel (spec 9.1): invented ------------------------------------------------

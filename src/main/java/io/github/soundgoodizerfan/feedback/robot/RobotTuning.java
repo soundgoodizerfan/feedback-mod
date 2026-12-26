@@ -20,8 +20,8 @@ public final class RobotTuning {
     public static final float DIG_TICKS_PER_HARDNESS = 20f;
     /** The head's yield strength that digs at the base rate, and the strength per unit of hardness below which it cannot break a block at all. */
     public static final float HEAD_ST_REF = 250f, HEAD_ST_PER_HARDNESS = 6f;
-    /** Ticks a quarter turn, a place, a pick-up and a drop take. */
-    public static final int TURN_TICKS = 8, PLACE_TICKS = 6, HANDLE_TICKS = 6;
+    /** Ticks a quarter turn and a place take. */
+    public static final int TURN_TICKS = 8, PLACE_TICKS = 6;
     /** Blocks of position error a wheeled robot gathers per block rolled; an inertial unit keeps {@link #INERTIAL_DRIFT_SHARE} of it. */
     public static final float DRIFT_PER_BLOCK = 0.06f, INERTIAL_DRIFT_SHARE = 0.25f;
     /** Blocks within which a beacon corrects a robot's position; how far a rangefinder reaches. */

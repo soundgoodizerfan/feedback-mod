@@ -154,16 +154,16 @@ public final class ModularTuning {
     public static final int KNEAD_IDLE_TICKS = 100;
     /** The blade metal's hardness (copper, bronze, steel, obsidian) and what it does to the cut: a soft blade drags in the grain and skids on fat, a hard one holds its edge. Multiplies the length's figures. */
     public static final float[] KNIFE_HARDNESS = {4f, 10f, 15f, 60f}, KNIFE_HARDNESS_GRAIN = {1.4f, 1f, 0.85f, 0.6f}, KNIFE_HARDNESS_SLIDE = {1.3f, 1f, 0.9f, 0.7f};
-    /** The sliding friction a bearing's balls are read against (a bearing's drag scales by its balls' friction over this), and a grip's wrap likewise. */
-    public static final float BEARING_REF_FRICTION = 0.4f, GRIP_REF_FRICTION = 0.6f;
+    /** The sliding friction a bearing's balls are read against (a bearing's drag scales by its balls' friction over this). */
+    public static final float BEARING_REF_FRICTION = 0.4f;
     /** A tip thinner than the first draws as a needle, thicker than the second as a cap (the hafted sprites). */
     public static final float TIP_ART_NEEDLE_BELOW = 0.9f, TIP_ART_CAPPED_ABOVE = 1.15f;
     /** A flywheel disc's rim-mass axis (0 spoked, 1 solid, 2 rimmed) and the mass and rim strength it gives, read between these points. */
     public static final float[] FLYWHEEL_RIM_MASS_AT = {0f, 1f, 2f}, FLYWHEEL_MASS = {0.6f, 1f, 1.3f}, FLYWHEEL_RIM = {0.8f, 1f, 0.9f};
     /** What each unit of a shield rim's width beyond the first adds to the shield's capacity multiple (1.15 banded, 1.3 flanged). */
     public static final float RIM_CAPACITY_PER_WIDTH = 0.15f;
-    /** A servo's drive at a fully rated motor (what a heavy-dense copper winding gave of old), and the loss a motor short of full rating adds. */
-    public static final float SUIT_DRIVE_PER_MOTOR_GRADE = 88f, SUIT_LOSS_PER_GRADE_SHORT = 0.3f;
+    /** The loss a servo's motor short of full rating adds. */
+    public static final float SUIT_LOSS_PER_GRADE_SHORT = 0.3f;
     /** What each wrap beyond the first adds to a binding's joint multiple (1.3 at two wraps, 1.6 at three). */
     public static final float BINDING_JOINT_PER_WRAP = 0.3f;
     /** Share of its own strength a guard adds to a swung head's joint. */
@@ -524,11 +524,6 @@ public final class ModularTuning {
 
     // --- armour -------------------------------------------------------------------------------
 
-    /**
-     * A lining stops a share {@code s / (s + this)} of its best, s being its competence.
-     * Lining shares only; plate points use {@link #armourShare}.
-     */
-    public static final float ARMOUR_HALF_COMPETENCE = 1.4f;
     /** Placeholder [OPEN]. Plate points rise as thickness to this power (a thicker plate stops more, at the mass it costs). */
     public static final float ARMOUR_SECTION_EXPONENT = 0.3f;
     /** The share of the face an exo helm leaves bare with no view fitted: no armour or pierce there, and the helm cannot seal. */
@@ -555,10 +550,8 @@ public final class ModularTuning {
     /** Invented. Pierce resistance each set stud adds to armour: rivets deflect a point or a thrust. */
     public static final float STUD_PIERCE = 0.02f;
 
-    /** Suit servo: amps of drive per amp of the winding conductor's ampacity per cell of wire. */
-    public static final float SUIT_DRIVE_PER_AMPACITY = 11f;
-    /** Suit servo: waste share of the drain with a perfect conductor (friction in the joints), per unit of conductor drop per cell of wire, and the most it can reach. Invented. */
-    public static final float SUIT_LOSS_FLOOR = 0.12f, SUIT_LOSS_PER_DROP = 4f, SUIT_LOSS_MAX = 0.5f;
+    /** Suit servo: waste share of the drain with a perfect conductor (friction in the joints), and the most it can reach. Invented. */
+    public static final float SUIT_LOSS_FLOOR = 0.12f, SUIT_LOSS_MAX = 0.5f;
     /** The least and most an upgrade's material can make it work, as a share of full strength. */
     public static final float SUIT_POWER_MIN = 0.25f, SUIT_POWER_MAX = 1.5f;
     /** A module's draw multiplier runs from thin wire to heavy conductor: {@code WIRING_WORST} down to {@code WIRING_BEST}, the wiring's ampacity over cells half-saturating at {@code WIRING_HALF_AMPS}. */
@@ -595,8 +588,8 @@ public final class ModularTuning {
     public static final float COAT_GRIP_PER_FRICTION = 0.1f;
 
     // --- fittings: the half-points of the curves a fitting's metal is read on (x / (x + half)); real figures sit on these scales ---
-    /** Yield strength (iron 7.5, steel 12), thermal conductivity (iron 0.02, copper 0.1), ampacity (iron 0.31, copper 1) and service temperature (iron 450, steel 550). */
-    public static final float FITTING_STRENGTH_HALF = 8f, FITTING_CONDUCTIVITY_HALF = 0.05f, FITTING_AMPACITY_HALF = 0.5f, FITTING_SERVICE_HALF = 500f;
+    /** Yield strength (iron 7.5, steel 12), thermal conductivity (iron 0.02, copper 0.1) and ampacity (iron 0.31, copper 1). */
+    public static final float FITTING_STRENGTH_HALF = 8f, FITTING_CONDUCTIVITY_HALF = 0.05f, FITTING_AMPACITY_HALF = 0.5f;
     /** Boots: knockback resistance a spur's hardness (it bites the ground) and a hobnail's friction (it grips) plant the foot with. */
     public static final float SPUR_GRIP = 0.02f, HOBNAIL_GRIP_PER_FRICTION = 0.03f;
     /** Chest and helmet: pierce resistance a hard collar adds; armour toughness a tough pauldron adds; durability share a sound poleyn (knee) adds. */
@@ -631,8 +624,6 @@ public final class ModularTuning {
     // --- backpack ---
     /** {@code Mu} of carry rating per unit of the strap material's strength. Invented. */
     public static final float PACK_CARRY_PER_STRENGTH = 8f;
-    /** Slots of a shell shaped in no named variant (the satchel). */
-    public static final float PACK_DEFAULT_SLOTS = 18f;
     /** Share of base speed an overloaded wearer loses: a switch, not a dial. */
     public static final float PACK_OVERLOAD_SLOW = 0.3f;
     /** Wear points the strap takes each second spent over its rating. [OPEN] the rate. */
@@ -640,8 +631,8 @@ public final class ModularTuning {
     /** {@code Mu} of a stack item in the tag {@code feedback:pack_mass/light}, and in {@code heavy}, and of any other item no material explains. */
     public static final float PACK_MASS_LIGHT = 0.05f, PACK_MASS_HEAVY = 3f, PACK_MASS_DEFAULT = 0.5f;
 
-    /** Mounting points a shell with no named variant has, and a frame adds. Invented. */
-    public static final int PACK_DEFAULT_POINTS = 2, PACK_FRAME_POINTS = 2;
+    /** Mounting points a frame adds. Invented. */
+    public static final int PACK_FRAME_POINTS = 2;
     /** Mounting points each fitting takes (the crafting pad takes more); the frame takes none and gives {@link #PACK_FRAME_POINTS}. Invented. */
     public static final int PACK_FITTING_POINTS = 1, PACK_PAD_POINTS = 2;
     /** {@code Mu} of carry per unit of strength: a frame's rods (they never wear), a hip belt's band, a padded panel's softness times the strap's rating. Invented. */

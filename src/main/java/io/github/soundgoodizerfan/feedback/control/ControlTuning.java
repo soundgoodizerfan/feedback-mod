@@ -146,13 +146,6 @@ public final class ControlTuning {
     /** Invented. Amps an Electric Controller and a Computer want from the line. */
     public static final float CONTROLLER_ELECTRIC_AMPS = 0.3f, COMPUTER_AMPS = 0.6f;
 
-    /**
-     * Placeholder. How far from a frame block, in blocks, a vehicle part may stand and still be
-     * named as an offset from that frame by a card (vehicles spec section 5); farther, it is a
-     * plain position.
-     */
-    public static final int CARD_FRAME_REACH = 48;
-
     /** Invented. Data wire (control/data/DataWires): the blocks a link may span on poor (copper) and good (redstone-chromium) wire, the links an end may carry before good wire quenches, and the ticks a quenched line stays dark. */
     /** Links per end a wire carries per unit of its material's ampacity (the redstone filament's 1.74 gives about 3, the superconductor's 6.25 about 11). */
     public static final float WIRE_LINKS_PER_AMPACITY = 1.75f;

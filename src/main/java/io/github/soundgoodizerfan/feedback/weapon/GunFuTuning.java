@@ -21,9 +21,6 @@ public final class GunFuTuning {
     /** Braced Fire: the share of barrel heat bloom a braced shooter keeps. */
     public static final float BRACED_HEAT_KEEP = 0.4f;
 
-    /** Searing Strike: Tu the held item gives up on a landed blow. */
-    public static final float SEAR_COOL_TU = 60f;
-
     /** Coin Flip: ticks the coin is in the air, its strike radius (blocks), launch speed and gravity (blocks per tick, per tick squared). */
     public static final int COIN_TICKS = 14;
     public static final double COIN_RADIUS = 0.6, COIN_UP = 0.5, COIN_GRAVITY = 0.07;

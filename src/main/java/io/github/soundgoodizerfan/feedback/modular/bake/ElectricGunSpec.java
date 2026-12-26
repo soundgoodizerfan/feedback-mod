@@ -71,6 +71,7 @@ import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
  * @param leadLength blocks of line on the reel.
  * @param pileReturn the share of a shot's energy a thermopile returns at the barrel's limit (0 for no thermopile): its two metals' Seebeck gap, capped by tier.
  * @param sinkK      the sink's heat capacity against a kilogram of copper: how many returning shots it takes to fill.
+ * @param grip       how well the hand holds the grip: its {@code grip_strength}, as a powder gun reads it.
  * @param tetherLoss extra share of every shot's energy a tether lead costs drawing from the worn battery (0 with none fitted).
  * @param seatSize   the seat's own measure: a cylinder's chambers, a bank's pulse multiple, a flywheel's mass (1 is the reference wheel); 1 for another seat.
  */
@@ -80,7 +81,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                               boolean holdCharge, boolean pump, int beams, boolean fork, boolean zoom, boolean gauge, boolean sight, float sightFov, float scopeRaise, int bank, float limitTu, float serviceTu,
                               float sense, float zoomGain, float pumpGain, float pumpLever, float holdGain, float gaugeRes,
                               boolean coherence, float lining, boolean malefic, float shuntTicks, boolean lead, float leadAmp, float leadLength,
-                              float pileReturn, float sinkK, float gripFriction, float lensPass, float seatSize, float tetherLoss) {
+                              float pileReturn, float sinkK, float grip, float lensPass, float seatSize, float tetherLoss) {
 
     /** Whether a tether lead is fitted: the gun draws from a worn battery (a suit's bay or a pack's fitting) and has no cell of its own. */
     public boolean tethered() {
@@ -160,7 +161,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
         boolean coherence = false, malefic = false, lead = false;
         float seatSize = 1f, tetherLoss = 0f;
         float lining = 0f, shuntTicks = 0f, leadAmp = 0f, leadLength = 0f, pileGap = 0f, sinkK = 0f;
-        float limitTu = ModularTuning.EGUN_LIMIT_TU, serviceTu = ModularTuning.EGUN_LIMIT_TU, gripFriction = GunTuning.GUN_KICK_REFERENCE_FRICTION, lensPass = 1f;
+        float limitTu = ModularTuning.EGUN_LIMIT_TU, serviceTu = ModularTuning.EGUN_LIMIT_TU, grip = GunTuning.GUN_KICK_REFERENCE_GRIP, lensPass = 1f;
         for (MaterialPerks.Attunement a : attunements)
             if (a.kind().equals("pulse_bank"))
                 bank += a.level();
@@ -191,11 +192,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                     // a flexing trigger group wanders the aim
                     spreadMult *= 1f + ModularTuning.EGUN_LEVER_FLEX_SPREAD * (1f - io.github.soundgoodizerfan.feedback.weapon.HandlingPhysics.rigidity(m));
                 }
-                case "grip" -> {
-                    // the wrap is what the hand holds
-                    Material wrap = p.slot("wrap");
-                    gripFriction = (wrap == null ? m : wrap).mechanical().friction().orElse(GunTuning.GUN_KICK_REFERENCE_FRICTION);
-                }
+                case "grip" -> grip = p.quantity("grip_strength", 0f);
                 case SEAT -> {
                     seat = Seat.of(p.variant().orElse("cylinder"));
                     tier = Mth.clamp(Math.round(p.axis("tier")), 1, 3);
@@ -349,7 +346,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
         ElectricGunSpec spec = new ElectricGunSpec(seat, tier, bore, length, loss, seatAmp, seatDensity, dielectric, band, mass, maxCells,
                 heatMult, report, heatGain, shed, spreadMult, darkAt, darkCut, governor, hold, pump, beams, fork, zoom, gauge, sight, sightFov, scopeRaise, bank, limitTu, serviceTu, sense, zoomGain, pumpGain, pumpLever, holdGain, gaugeRes,
                 coherence, lining, malefic, shuntTicks, lead, leadAmp, leadLength,
-                seat == Seat.THERMOPILE ? Math.min(ModularTuning.EGUN_PILE_CAP * tier / 3f, pileGap * ModularTuning.EGUN_PILE_RETURN_PER_UV) : 0f, sinkK, gripFriction, lensPass, seatSize, tetherLoss);
+                seat == Seat.THERMOPILE ? Math.min(ModularTuning.EGUN_PILE_CAP * tier / 3f, pileGap * ModularTuning.EGUN_PILE_RETURN_PER_UV) : 0f, sinkK, grip, lensPass, seatSize, tetherLoss);
         return fault(parts.stream().map(x -> Map.entry(x.name(), x.variant().orElse(""))).toList()) == null ? Optional.of(spec) : Optional.empty();
     }
 
@@ -619,7 +616,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
         float impulse = impulse(work, hit);
         float spread = coneDeg(zoomShare) * spreadMult;
         float kick = GunTuning.GUN_KICK_DEG_PER_IMPULSE * impulse * (GunTuning.GUN_KICK_REFERENCE_MU / Math.max(0.05f, gunKg))
-                * (GunTuning.GUN_KICK_REFERENCE_FRICTION / Math.max(0.05f, gripFriction));
+                * (GunTuning.GUN_KICK_REFERENCE_GRIP / Math.max(0.05f, grip));
         return new GunFigures(new Pu(0f), new Pu(0f), 10f, energy, new Mu(0.001f), new Mu(gunKg), impulse, cycleTicks * 50, spread, kick,
                 report, heatGain * heatMult, shed);
     }

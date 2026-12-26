@@ -239,6 +239,11 @@ public final class GearBake {
             "edge_hardness", (v, t) -> v.edgeZone(t).hardness(),
             "edge_toughness", (v, t) -> v.edgeZone(t).toughness(),
             "tip_hardness", (v, t) -> v.body(t).hardness().value(),
+            // The hand holds the wrap where one is fitted, else the grip itself, and the grip's shape multiplies the hold.
+            "grip_hold", (v, t) -> {
+                ResourceLocation wrap = v.fill().materials().get("wrap");
+                return ModularBake.grip(wrap != null && t.containsKey(wrap) ? t.get(wrap) : v.body(t)) * v.param("friction_mult", 1f);
+            },
             // A binding holds by its share of its own strength, pinned (metal) or wrapped, times its wraps.
             "binding_joint", (v, t) -> {
                 Material m = v.body(t);

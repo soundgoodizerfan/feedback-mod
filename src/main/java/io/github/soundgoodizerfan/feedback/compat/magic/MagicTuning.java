@@ -17,7 +17,7 @@ public final class MagicTuning {
     public static final float DART_DOSE = 8f, SPRAY_DOSE = 14f, LANCE_DOSE = 90f, BOLT_DOSE = 60f, FLASH_DOSE = 120f, FLASH_SELF_DOSE = 25f,
             CLOUD_DOSE = 18f, POOL_DOSE = 10f, BOMB_DOSE = 220f, TRAIL_DOSE = 12f;
     public static final float FLASH_RADIUS = 5f, CLOUD_RADIUS = 3.5f, POOL_RADIUS = 2.5f, BOMB_RADIUS = 7f, TRAIL_RADIUS = 1.3f;
-    public static final int CLOUD_TICKS = 200, POOL_TICKS = 100, TRAIL_TICKS = 100, ZONE_STEP = 10;
+    public static final int CLOUD_TICKS = 200, TRAIL_TICKS = 100, ZONE_STEP = 10;
     /** A radiation dose turned into the sickness a body without a dose gets: ticks per Ru x s. */
     public static final float SICK_TICKS_PER_DOSE = 2f;
     public static final int NEUTRON_SICK_TICKS = 160;

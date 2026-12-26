@@ -77,6 +77,10 @@ public record Placed(String name, GearType.Socket socket, GearBake.View view) {
                 return view.param(name, fallback);
             }
 
+            public float quantity(String name, float fallback) {
+                return p.read(name, fallback, table);
+            }
+
             public float mass() {
                 return view.mass(p.socket(), table);
             }

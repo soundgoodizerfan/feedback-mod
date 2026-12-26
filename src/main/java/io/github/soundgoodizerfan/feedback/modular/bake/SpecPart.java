@@ -40,6 +40,9 @@ public interface SpecPart {
     /** An axis of that name, else the variant's param, else {@code fallback}. */
     float param(String name, float fallback);
 
+    /** The quantity {@code name} the part declares, else its socket's default, else {@code fallback}. */
+    float quantity(String name, float fallback);
+
     float mass();
 
     float volume();

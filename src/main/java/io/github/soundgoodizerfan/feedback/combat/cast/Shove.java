@@ -40,8 +40,6 @@ final class Shove {
 
     /** A held body is found again each tick by the contact point in its own plot space. */
     private static final Map<UUID, Vec3> GRIPS = new HashMap<>();
-    /** Work delivered since the last Brute point, per player. */
-    private static final Map<UUID, Double> WORK = new HashMap<>();
 
     static final Casts.Hold HOLD = new Casts.Hold(ShoveTuning.HOLD_DRAIN, Shove::tick, Shove::drop);
 
@@ -146,12 +144,10 @@ final class Shove {
 
     static void drop(ServerPlayer p) {
         GRIPS.remove(p.getUUID());
-        WORK.remove(p.getUUID());
     }
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         GRIPS.remove(event.getEntity().getUUID());
-        WORK.remove(event.getEntity().getUUID());
     }
 }

@@ -78,12 +78,15 @@ public final class ModularBake {
                 .orElse(ModularTuning.STRENGTH_FALLBACK);
     }
 
-    /** A material's hold on a hand, 0 to 1: its sliding friction (a file with none is taken as {@link GearTuning#GLOVE_GRIP_FRICTION_FALLBACK}). */
-    private static float gripOf(Material m) {
-        return GearTuning.saturate(m.mechanical().friction().orElse(GearTuning.GLOVE_GRIP_FRICTION_FALLBACK), GearTuning.GLOVE_GRIP_FRICTION_HALF);
+    /**
+     * The one rule for how well a material holds in a hand, 0 to 1, whatever it is part of (a glove, a gun's grip or wrap, a foregrip):
+     * its sliding friction (a file with none is taken as {@link GearTuning#GRIP_FRICTION_FALLBACK}).
+     */
+    public static float grip(Material m) {
+        return GearTuning.saturate(m.mechanical().friction().orElse(GearTuning.GRIP_FRICTION_FALLBACK), GearTuning.GRIP_FRICTION_HALF);
     }
 
-    /** 1 for a material that gives under the hand, falling to 0 as it hardens. */
+    /** The one rule for padding (a bed, a glove's lining, a gun stock's pad): 1 for a material that gives under the body, falling to 0 as it hardens. */
     public static float soft(Material m) {
         return 1f - GearTuning.saturate(m.hardness().value(), GearTuning.HARDNESS_HALF);
     }

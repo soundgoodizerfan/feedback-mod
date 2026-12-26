@@ -86,9 +86,6 @@ public final class VesselTuning {
     /** Invented. How many items a crucible holds. Two, because carburizing needs iron and carbon. */
     public static final int CRUCIBLE_SLOTS = 2;
 
-    /** Invented. How many items a large crucible holds: rows of three, room for a charge, its flux and a mould's worth of products. */
-    public static final int CRUCIBLE_LARGE_SLOTS = 6;
-
     /**
      * Invented. Capacity of the internal tank every crucible and thermal vessel gets once a
      * {@code ThermalProcess} can melt something into a fluid, in mB.

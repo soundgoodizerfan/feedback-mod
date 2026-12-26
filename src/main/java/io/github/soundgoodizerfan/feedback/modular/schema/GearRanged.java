@@ -198,7 +198,7 @@ final class GearRanged {
             fittings.put(option.get().id(), main(p));
         }
         GunSpec.Parts parts = new GunSpec.Parts(main(action), main(trigger), main(grip), main(receiver), Optional.ofNullable(feedPart).map(GearRanged::main),
-                other, grip.view().param("friction_mult", 1f) * wrapGrip(grip, table), answers(action, "slide"), GearMass.gun(placed, table));
+                other, grip.read("grip_strength", 0f, table), answers(action, "slide"), GearMass.gun(placed, table));
         return Optional.of(new GunSpec(main(barrel), geometry(barrel), sight, parts, new GunLayout(kind, act, feed), fittings,
                 traits(type, placed), hand(placed, table)));
     }
@@ -237,14 +237,6 @@ final class GearRanged {
         if (fore != null)
             leverage = fore.view().variant().map(v -> v.params().getOrDefault("leverage", 1f)).orElse(1f);
         return new GunSpec.Hand(length, core, pad, bipod == null ? null : bipod.body(table), leverage, fore == null ? null : fore.body(table));
-    }
-
-    /** What a grip's wrap does to the hold: its material's sliding friction against the reference. */
-    private static float wrapGrip(Placed grip, Map<ResourceLocation, Material> table) {
-        if (!grip.view().fill().materials().containsKey("wrap"))
-            return 1f;
-        Material wrap = table.get(grip.view().fill().materials().get("wrap"));
-        return wrap == null ? 1f : wrap.mechanical().friction().orElse(ModularTuning.GRIP_REF_FRICTION) / ModularTuning.GRIP_REF_FRICTION;
     }
 
     /** A reflex sight, or a scope whose zoom axis and lens give its field. */

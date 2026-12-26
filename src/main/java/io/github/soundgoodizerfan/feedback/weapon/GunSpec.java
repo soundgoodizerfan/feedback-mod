@@ -155,7 +155,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
      * @param second a double gun's other barrel, with its own metal and real shape: it weighs, and
      *               every other shot is fired down it ({@link #firing}).
      * @param slid   whether the action is a slide that carries the breech (a slide pistol); otherwise the receiver holds it.
-     * @param hold   the grip variant's multiplier on the friction the hand gets from the grip.
+     * @param hold   how well the hand holds the grip: its {@code grip_strength} quantity.
      * @param gear   every part but the barrels, each at its real mass and its lever from the grip ({@link GearMass#gun}): the
      *               stock, sight, foregrip, sleeves and buffer weigh as much as the receiver does.
      */
@@ -328,19 +328,10 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         GearBake.View gripView = GearBake.View.of(grip, data());
         Parts parts = new Parts(metal(action), metal(trigger), metal(grip), metal(receiver),
                 Optional.ofNullable(feedPart).map(GunSpec::metal), other,
-                (gripView == null ? 1f : gripView.param("friction_mult", 1f)) * wrapGrip(grip, materials),
+                gripView == null ? GunTuning.GUN_KICK_REFERENCE_GRIP : gripView.quantity("grip_strength", 0f, materials),
                 isSlide(action), GearMass.gun(placed, materials));
         return Optional.of(new GunSpec(metal(barrel), geometry(barrel), sight, parts,
                 new GunLayout(kind, act, feed), fittings, ModularTraits.allOf(design, type), hand(design, type, materials)));
-    }
-
-    /** What a grip's wrap does to the hold: its material's sliding friction against the reference (a leather wrap grips as a standard one). */
-    private static float wrapGrip(GearBuild.Fill grip, Map<ResourceLocation, Material> materials) {
-        if (!grip.materials().containsKey("wrap"))
-            return 1f;
-        Material wrap = slotMaterial(grip, "wrap", materials);
-        return wrap == null ? 1f : wrap.mechanical().friction().orElse(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.GRIP_REF_FRICTION)
-                / io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.GRIP_REF_FRICTION;
     }
 
     /** The sight a sight part is: a reflex, or a scope whose zoom axis and lens give its field. */
@@ -518,7 +509,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
      * The parts off the barrel: what they weigh, how well the grip holds the hand, and how hard the
      * fitted sleeves drag a bullet that couples to them ({@link #eddyOf}, summed).
      */
-    private record Frame(float mu, float gripFriction, float eddy, float breechRating, java.util.List<FittingPhysics> fits, float flex, float actionMass, float feedDrag) {
+    private record Frame(float mu, float eddy, float breechRating, java.util.List<FittingPhysics> fits, float flex, float actionMass, float feedDrag) {
     }
 
     /**
@@ -528,11 +519,6 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
     private float breechRating(Material holder, float perSt) {
         float area = (GunTuning.GUN_CHARGE_REF_BORE_MM / boreMmReal()) * (GunTuning.GUN_CHARGE_REF_BORE_MM / boreMmReal());
         return holder.mechanical().yieldStrength().map(y -> y.value() * perSt * area).orElse(Float.MAX_VALUE);
-    }
-
-    /** A grip's friction; one never measured holds like the reference. */
-    private static float gripFriction(Material grip) {
-        return grip.mechanical().friction().orElse(GunTuning.GUN_KICK_REFERENCE_FRICTION);
     }
 
     /** What the parts off the barrel weigh, each in its own metal -- the feed's part and a double's other barrel included. */
@@ -559,12 +545,12 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
             fits.add(fp);
             eddy += fp.eddy();
         }
-        return Optional.of(new Frame(mu, gripFriction(grip) * parts.hold(), eddy,
+        return Optional.of(new Frame(mu, eddy,
                 breechRating(parts.slid() ? slide : receiver, parts.slid() ? GunTuning.GUN_SLIDE_RATING_PER_ST : GunTuning.GUN_RECEIVER_RATING_PER_ST), fits,
                 (1f + GunTuning.GUN_TRIGGER_FLEX_SPREAD * (1f - HandlingPhysics.rigidity(trigger))) * (1f + GunTuning.GUN_FRAME_FLEX_SPREAD * (1f - HandlingPhysics.rigidity(receiver))),
                 slide.density().muPerMb() / GunTuning.GUN_ACTION_REF_DENSITY,
                 // rounds slide up the feed: a rough way drags the cycle, a smooth one frees it
-                feed.mechanical().friction().orElse(GunTuning.GUN_KICK_REFERENCE_FRICTION) - GunTuning.GUN_KICK_REFERENCE_FRICTION));
+                feed.mechanical().friction().orElse(GunTuning.FEED_REF_FRICTION) - GunTuning.FEED_REF_FRICTION));
     }
 
     /** What the fitted options do to the bake, folded: every figure the gun owns and an option reaches. */
@@ -715,10 +701,10 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
                 GunTuning.GUN_SPREAD_AT_MEDIUM_DEG * GunTuning.GUN_BARREL_MEDIUM_M / (float) barrelM)
                 + Math.max(0, loose) * GunTuning.GUN_BORE_SPREAD_DEG_PER_MM;
         spread *= frame.flex();
-        // Kick is recoil velocity, impulse over the gun's mass, and the grip's friction is how
-        // much of it the hand lets through: a heavy gun with a grippy grip kicks least.
+        // Kick is recoil velocity, impulse over the gun's mass, and how well the hand holds the grip is
+        // how much of it gets through: a heavy gun with a grippy grip kicks least.
         float kick = GunTuning.GUN_KICK_DEG_PER_IMPULSE * impulse * (GunTuning.GUN_KICK_REFERENCE_MU / gunMu)
-                * (GunTuning.GUN_KICK_REFERENCE_FRICTION / frame.gripFriction());
+                * (GunTuning.GUN_KICK_REFERENCE_GRIP / Math.max(0.05f, parts.hold()));
 
         // Blast is the gas's, and a muzzle device works on it; the crack is the round's speed, which no
         // fitting sets (guns spec 13.3), so a suppressed supersonic round is still loud. Only a sleeve that

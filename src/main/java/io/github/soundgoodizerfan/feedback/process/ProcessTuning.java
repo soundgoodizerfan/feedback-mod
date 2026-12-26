@@ -309,9 +309,7 @@ public final class ProcessTuning {
     public static final float PART_LIMIT_TUBE_TU = 280f, PART_LIMIT_CLOCK_TU = 320f, PART_LIMIT_RESONATOR_TU = 330f, PART_LIMIT_SWITCH_TU = 340f,
             PART_LIMIT_LATTICE_TU = 360f, PART_LIMIT_RELAY_TU = 380f, PART_LIMIT_COHERER_TU = 420f;
 
-    /** Placeholder (user's numbers). Hand soldering by drag: pad pitch on screen (px), fraction of the gap a pad closes on the iron each contact tick, ticks on a pad it needs to count as worked, lateral offset (in pitches) past which solder bridges, ticks a pad may be worked per sample, samples the server accepts, ticks leaving the screen with the button held counts as lingering, and noise a cold or bridged pad adds to a circuit. */
-    public static final int SOLDER_PAD_PITCH_PX = 26;
-
+    /** Placeholder (user's numbers). Hand soldering by drag: fraction of the gap a pad closes on the iron each contact tick, ticks on a pad it needs to count as worked, lateral offset (in pitches) past which solder bridges, ticks a pad may be worked per sample, samples the server accepts, ticks leaving the screen with the button held counts as lingering, and noise a cold or bridged pad adds to a circuit. */
     public static final float SOLDER_PAD_HEAT_FRACTION = 0.08f;
 
     public static final int SOLDER_PAD_MIN_DWELL_TICKS = 4;

@@ -13,7 +13,4 @@ public final class PyroTuning {
 
     /** Invented. The finest rate, in Tu per second, a plate of full pyroelectric coupling reads; a weaker material reads this divided by its coupling. */
     public static final float RESOLUTION_TU_PER_S = 0.5f;
-
-    /** Rate, in Tu per second, past which Jade says "fast". */
-    public static final float FAST_TU_PER_S = 10f;
 }

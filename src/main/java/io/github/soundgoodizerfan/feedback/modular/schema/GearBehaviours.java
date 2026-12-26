@@ -380,7 +380,7 @@ public final class GearBehaviours {
         float base = strap == null ? 0f : ModularBake.strength(strap) * ModularTuning.PACK_CARRY_PER_STRENGTH * worn;
         float carry = base;
         if (panel != null)
-            carry += base * ModularTuning.PACK_PANEL_GAIN * (1f - GearTuning.saturate(panel.hardness().value(), GearTuning.HARDNESS_HALF));
+            carry += base * ModularTuning.PACK_PANEL_GAIN * ModularBake.soft(panel);
         if (frame != null)
             carry += ModularBake.strength(frame.body(table)) * ModularTuning.PACK_FRAME_CARRY;
         if (belt != null)
@@ -490,10 +490,10 @@ public final class GearBehaviours {
         }
         // Grip is the body's friction, a lining's on top; plates over the fingers stiffen the hold.
         if (bodyOn != null) {
-            float grip = gripOf(bodyOn.body(table));
+            float grip = ModularBake.grip(bodyOn.body(table));
             for (Placed p : placed)
                 if (p.name().equals("lining"))
-                    grip = grip * (1f - GearTuning.GLOVE_LINING_GRIP_SHARE) + gripOf(p.body(table)) * GearTuning.GLOVE_LINING_GRIP_SHARE;
+                    grip = grip * (1f - GearTuning.GLOVE_LINING_GRIP_SHARE) + ModularBake.grip(p.body(table)) *GearTuning.GLOVE_LINING_GRIP_SHARE;
             if (fingers)
                 grip *= 1f - ModularTuning.FINGER_PLATES_GRIP_LOSS;
             f.put("grip", grip * worn);
@@ -508,11 +508,6 @@ public final class GearBehaviours {
             f.put("attune", plateOn.view().variant().map(v -> v.params().getOrDefault("attune", 1f)).orElse(1f));
         f.put("heat_leak", bodyOn == null ? 1f : bodyOn.view().variant().map(v -> v.params().getOrDefault("leak", 1f)).orElse(1f));
         return true;
-    }
-
-    /** A material's hold on a hand, 0 to 1: its sliding friction. */
-    private static float gripOf(Material m) {
-        return GearTuning.saturate(m.mechanical().friction().orElse(GearTuning.GLOVE_GRIP_FRICTION_FALLBACK), GearTuning.GLOVE_GRIP_FRICTION_HALF);
     }
 
     private static Material body(Placed p, Map<ResourceLocation, Material> table) {
