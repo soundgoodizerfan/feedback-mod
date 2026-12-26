@@ -1,6 +1,10 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "feedback:item/alchemy_pot_sealed"
+    "layer0": "feedback:item/modular/dish/crock_pot",
+    "layer1": "feedback:item/modular/dish/crock_main",
+    "layer2": "feedback:item/modular/dish/crock_side",
+    "layer3": "feedback:item/modular/dish/crock_third",
+    "layer4": "feedback:item/modular/dish/crock_finish"
   }
 }

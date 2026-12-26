@@ -379,6 +379,8 @@ public final class ModularClient {
             boolean bread = closable && materials.get(container.material()).traits().contains(Material.Trait.LOAF);
             dishColours = bread
                     ? new int[] {cutColour(container), cutColour(at(foods, 0)), cutColour(at(foods, 1)), cutColour(third), colour(pinch)}
+                    : dish.type().equals(Feedback.id("skewer")) || container != null && container.variant().equals("crock") // both draw cut chunks
+                    ? new int[] {colour(container), cutColour(at(foods, 0)), cutColour(at(foods, 1)), cutColour(third), colour(pinch)}
                     : new int[] {colour(container), colour(at(foods, 0)), colour(at(foods, 1)), colour(third), colour(pinch)};
             tintedDish = dish;
             tintedWith = materials;
@@ -394,7 +396,7 @@ public final class ModularClient {
         return f == null ? 0x00FFFFFF : 0xFF000000 | MaterialColors.of(f);
     }
 
-    /** As {@link #colour}, as light as a slice of the food is drawn: what a sandwich shows of its bread and its filling is their cut side. */
+    /** As {@link #colour}, as light as a slice of the food is drawn: what a sandwich, a skewer or a crock shows of its food is the cut side. */
     private static int cutColour(GearBuild.Fill f) {
         return f == null ? 0x00FFFFFF : 0xFF000000 | flesh(MaterialColors.of(f));
     }
