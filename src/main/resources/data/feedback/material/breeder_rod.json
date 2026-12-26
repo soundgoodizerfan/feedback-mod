@@ -46,8 +46,7 @@
     "toughness": 30,
     "abrasiveness": 0.436,
     "friction": 0.5,
-    "ductility": 3,
-    "work_hardening": 3
+    "ductility": 3
   },
   "corrosion_resistance": 0.9,
   "separation": {

@@ -11,8 +11,8 @@
   "food": {
     "shape": "cube",
     "moisture": 0.6,
+    "toxin": 0.04,
     "compounds": {
-      "toxin": 0.04,
       "sedative": 0.03
     }
   },

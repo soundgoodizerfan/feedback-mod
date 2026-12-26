@@ -129,7 +129,7 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
     private static final Map<Domain, List<String>> TEXT = Map.of(
             Domain.MECHANICAL, List.of("ductility", "permeability", "crush_energy", "hardenable"),
             Domain.THERMAL, List.of(),
-            Domain.CHEMICAL, List.of("toxicity", "attenuation", "corrosivity", "shear_thickening", "burn_ticks", "oxygen_fraction", "catalyst_activity",
+            Domain.CHEMICAL, List.of("toxicity", "attenuation", "shear_thickening", "burn_ticks", "oxygen_fraction", "catalyst_activity",
                     "xp_top_level", "xp_capacitance", "xp_conductance", "xp_leak", "moisture", "fat", "fibre", "pathogen", "toxin", "char", "shelf"),
             Domain.ELECTRICAL, List.of());
 
@@ -190,7 +190,6 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
             rows.add(new String[] {"hardenable", Component.translatable("feedback.jei.material.yes").getString()});
         txt(rows, "toxicity", m.get(MaterialFacets.TOXICITY));
         txt(rows, "attenuation", m.get(MaterialFacets.ATTENUATION));
-        txt(rows, "corrosivity", m.get(MaterialFacets.CORROSIVITY));
         txt(rows, "shear_thickening", m.molten().shearThickening());
         m.get(MaterialFacets.COMBUSTION).ifPresent(c -> {
             txt(rows, "burn_ticks", c.burnTicks());

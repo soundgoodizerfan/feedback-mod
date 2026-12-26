@@ -1,6 +1,6 @@
 # Fluid Materials
 
-Liquids and gases. Their **pH**, **corrosivity**, **toxicity** and **shear thickening** are explained under [heat and other figures](Materials.md#heat-and-other-figures). Gases are stored in a [Gas Tank](Gas_Tank.md) and fluids are carried by a [Pipe](Pipe.md).
+Liquids and gases. Their **pH**, **toxicity** and **shear thickening** are explained under [heat and other figures](Materials.md#heat-and-other-figures). Gases are stored in a [Gas Tank](Gas_Tank.md) and fluids are carried by a [Pipe](Pipe.md).
 
 ## Water and air
 

@@ -11,13 +11,13 @@ Sorted by name. **Carries** lists the compounds a food gives when eaten; amounts
 | Beef | Protein | Bracing |  |
 | Chicken | Protein |  | live germs when raw |
 | Egg | Protein, Minerals |  | live germs when raw |
-| Fermented Spider Eye | Toxins, Sedatives |  | toxin |
+| Fermented Spider Eye | Sedatives |  | toxin |
 | Mutton | Protein | Bracing |  |
 | Phantom Membrane | Protein, Sedatives |  |  |
 | Pork | Protein | Bracing | live germs when raw |
 | Rabbit | Protein |  | live germs when raw |
 | Rotten Flesh |  |  | live germs and toxin |
-| Spider Eye | Toxins |  | toxin |
+| Spider Eye |  |  | toxin |
 
 Meats also come as [blocks and rods](Food.md#meat-blocks-and-rods). The phantom membrane also has a weapon [perk](Material_Perks.md).
 

@@ -6,10 +6,7 @@
   "food": {
     "shape": "cube",
     "moisture": 0.7,
-    "toxin": 0.1,
-    "compounds": {
-      "toxin": 0.08
-    }
+    "toxin": 0.1
   },
   "exclude": [
     "block",

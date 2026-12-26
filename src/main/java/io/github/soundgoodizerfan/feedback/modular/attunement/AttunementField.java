@@ -446,7 +446,7 @@ public final class AttunementField {
                     - both(m.get(MaterialFacets.SOUL).orElse(0f), m.corrosionResistance().orElse(ModularTuning.ATTUNE_SOUL_KEPT));
             case MOROS -> emits(m) ? -thelema(m)
                     : both(Math.max(m.corrosionResistance().map(r -> 1f - r).orElse(0f),
-                                    ratio(m.get(MaterialFacets.CORROSIVITY), ModularTuning.ATTUNE_MOROS_CORROSIVE)),
+                                    share(MaterialFacets.corrosivity(m) / ModularTuning.ATTUNE_MOROS_CORROSIVE)),
                             share(ModularTuning.ATTUNE_MOROS_WEIGHTLESS + m.density().raw() / ModularTuning.ATTUNE_MOROS_HEAVY))
                     - thelema(m);
         };

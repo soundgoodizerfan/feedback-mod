@@ -12,7 +12,6 @@
     "moisture": 0.75,
     "toxin": 0.1,
     "compounds": {
-      "toxin": 0.09,
       "sedative": 0.02
     }
   },

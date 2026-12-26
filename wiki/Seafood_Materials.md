@@ -9,7 +9,7 @@ Sorted by name. **Carries** lists the compounds a food gives when eaten; amounts
 | Material | Carries | Perks | Hazard |
 | --- | --- | --- | --- |
 | Cod | Protein | Mending, Brine Tolerance, Breathing |  |
-| Pufferfish | Toxins, Sedatives |  | toxin |
+| Pufferfish | Sedatives |  | toxin |
 | Salmon | Protein | Mending, Breathing |  |
 | Tropical Fish | Protein | Brine Tolerance |  |
 

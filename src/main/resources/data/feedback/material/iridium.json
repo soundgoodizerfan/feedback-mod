@@ -22,8 +22,7 @@
     "elastic_modulus": 528, "loss_factor": 0.03, "yield_strength": 20,
     "friction": 0.6,
     "abrasiveness": 0.36,
-    "ductility": 2,
-    "work_hardening": 3
+    "ductility": 2
   },
   "separation": {
     "magnetism": 0,

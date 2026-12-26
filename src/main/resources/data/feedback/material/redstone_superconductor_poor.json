@@ -89,8 +89,7 @@
     "ductility": 4,
     "elastic_modulus": 40, "loss_factor": 0.08, "yield_strength": 2,
     "friction": 0.4,
-    "abrasiveness": 0.111,
-    "work_hardening": 1
+    "abrasiveness": 0.111
   },
   "separation": {
     "reflectivity": 0.5

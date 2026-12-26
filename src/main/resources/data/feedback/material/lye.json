@@ -20,7 +20,6 @@
     "shear_thickening": 0
   },
   "toxicity": 0.9,
-  "corrosivity": 7,
   "separation": {
     "reflectivity": 0.02
   },

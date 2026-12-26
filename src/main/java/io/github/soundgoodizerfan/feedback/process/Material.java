@@ -629,7 +629,6 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * @param toughness     one blow above this cracks it. Below the hardness floor means any blow
      *                      that could move it breaks it instead -- brittle.
      * @param ductility     cold deformation steps it survives before cracking.
-     * @param workHardening hardness gained per cold step, until annealed.
      * @param yieldStrength load a part of it takes before it bends (frames, shafts, engines).
      * @param friction      sliding coefficient, for brakes, clutches, bearings and tires.
      * @param abrasiveness  0 to 1: how fast cutting it spends a grinding wheel's grit.
@@ -640,8 +639,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * @param permeability  mB of gas a full 1000 mB cell wrapped in a skin of this passes each tick at rest, within its
      *                      stretch (absent or 0 is gas-tight). Read by {@code vehicle/air/Skin}.
      */
-    public record Mechanical(Optional<St> toughness, Optional<Integer> ductility, Optional<St> workHardening,
-                             Optional<St> yieldStrength, Optional<Float> friction, Optional<Float> abrasiveness,
+    public record Mechanical(Optional<St> toughness, Optional<Integer> ductility, Optional<St> yieldStrength,
+ Optional<Float> friction, Optional<Float> abrasiveness,
                              boolean hardenable, Optional<Damping> damping, Optional<Float> permeability,
                              Optional<Hydrogen> hydrogen, Optional<Float> crushEnergy,
                              Optional<Float> elasticModulus, Optional<Float> lossFactor) {
@@ -672,12 +671,11 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         }
 
         static final Mechanical NONE = new Mechanical(Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty(), Optional.empty(), false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+                Optional.empty(), Optional.empty(), false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
 
         static final Codec<Mechanical> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Units.codec(St::new).optionalFieldOf("toughness").forGetter(Mechanical::toughness),
                 Codec.INT.optionalFieldOf("ductility").forGetter(Mechanical::ductility),
-                Units.codec(St::new).optionalFieldOf("work_hardening").forGetter(Mechanical::workHardening),
                 Units.codec(St::new).optionalFieldOf("yield_strength").forGetter(Mechanical::yieldStrength),
                 Codec.FLOAT.optionalFieldOf("friction").forGetter(Mechanical::friction),
                 Codec.FLOAT.optionalFieldOf("abrasiveness").forGetter(Mechanical::abrasiveness),
@@ -1062,11 +1060,13 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Codec.floatRange(0.5f, 2f).optionalFieldOf("scale", 1f).forGetter(Food::scale)
         ).apply(instance, Food::new));
 
-        /** Compounds and perks as one map, perks under {@code perk:<id>}: the blends and the dose carry both the same way. */
+        /** Compounds and perks as one map, perks under {@code perk:<id>}: the blends and the dose carry both the same way. The toxin is in it as a compound, so what poisons also tastes of it. */
         public Map<String, Float> actives() {
-            if (perks.isEmpty())
+            if (perks.isEmpty() && toxin <= 0f)
                 return compounds;
             Map<String, Float> out = new java.util.HashMap<>(compounds);
+            if (toxin > 0f)
+                out.put("toxin", toxin);
             perks.forEach((id, potency) -> out.put(FoodPerk.PREFIX + id, potency));
             return out;
         }

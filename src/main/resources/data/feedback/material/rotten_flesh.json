@@ -9,8 +9,8 @@
   },
   "food": {
     "moisture": 0.6,
-    "pathogen": 1,
-    "toxin": 0.4
+    "pathogen": 0.1,
+    "toxin": 0.04
   },
   "hardness": 1,
   "parent": "_kind_animal",

@@ -12,12 +12,12 @@ Sorted by name. **Carries** lists the compounds a food gives when eaten; amounts
 | Cabbage | Vitamins | Sobering |  | Vitamins |
 | Carrot | Vitamins | Sobering, Night Sight |  | Vitamins |
 | Chile Pepper | Vitamins, Stimulant | Warming, Keen Edge |  | Stimulant |
-| Garlic | Vitamins, Minerals, Volatile oils, Toxins | Antitoxin, Antibiotic, Keen Edge | toxin | Volatile oils |
+| Garlic | Vitamins, Minerals, Volatile oils | Antitoxin, Antibiotic, Keen Edge |  | Volatile oils |
 | Ginger | Minerals, Volatile oils | Settling, Warming, Digestive |  | Volatile oils |
 | Golden Carrot | Vitamins, Quick sugar | Sobering, Night Sight |  |  |
 | Kelp | Minerals, Sedatives | Antivenin, Bitter Tonic, Brine Tolerance, Breathing |  | Sedatives |
 | Onion | Vitamins, Quick sugar | Antitoxin, Antibiotic |  | Volatile oils |
-| Poisonous Potato | Bitter alkaloids, Toxins |  | toxin | Toxins |
+| Poisonous Potato | Bitter alkaloids |  | toxin | Toxins |
 | Potato | Minerals | Slow Release, Steadying, Hearth |  | Minerals |
 | Pumpkin | Vitamins, Quick sugar |  |  | Vitamins |
 | Tomato | Vitamins, Quick sugar | Quickening |  | Quick sugar |

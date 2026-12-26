@@ -47,10 +47,14 @@ public final class MaterialFacets {
 
     /** How harmful it is swallowed: a log-compressed index of the real oral LD50; 0 harmless. */
     public static final MaterialFacet<Optional<Float>> TOXICITY = floating("toxicity", 0f, Float.MAX_VALUE);
-    /** How hard it eats flesh and metal on contact: the distance of a working solution's pH from neutral. */
-    public static final MaterialFacet<Optional<Float>> CORROSIVITY = floating("corrosivity", 0f, 14f);
-    /** The pH of a working aqueous solution, 0 to 14; absent for a fluid that is not a water solution. */
+    /** The pH of a working aqueous solution, 0 to 14; absent for a fluid that is not a water solution (a sealed battery tells its electrolyte by that). */
     public static final MaterialFacet<Optional<Float>> PH = floating("ph", 0f, 14f);
+
+    /** How hard {@code m} eats flesh and metal on contact: its pH's distance from neutral, 0 for one with no pH. */
+    public static float corrosivity(Material m) {
+        return m.get(PH).map(ph -> Math.abs(ph - 7f)).orElse(0f);
+    }
+
     /** The dose rate one ingot's volume of it gives at point blank, in Ru. */
     public static final MaterialFacet<Optional<Ru>> RADIOACTIVITY = some("radioactivity", Units.codec(Ru::new));
     /** How acidic an oxide is, 0 to 1 (silica 1): an acidic oxide melts with a basic one into slag ({@link ChemistryRules}); a metal oxide's basicity is read from its cation. */

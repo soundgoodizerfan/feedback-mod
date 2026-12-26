@@ -13,7 +13,6 @@
     "ductility": 0,
     "yield_strength": 90,
     "abrasiveness": 0.58,
-    "work_hardening": 0,
     "hardenable": null
   },
   "forms": {

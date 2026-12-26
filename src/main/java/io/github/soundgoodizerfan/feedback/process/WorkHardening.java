@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
  * {@link Material.Trait#TEXTURED} material counts each anneal taken at the limit as one cycle of {@code texture}: a piece annealed
  * early gains nothing, so the order and spacing of draws and anneals is the path.
  *
- * <p>Only metals that state a work-hardening figure, a ductility and an anneal temperature take part, and below a ductility of
+ * <p>Only metals that state a ductility and an anneal temperature take part, and below a ductility of
  * {@link #MIN_DUCTILITY} only a textured one does (tungsten, manganese: brittle metals that are not cold drawn). Only draws and
  * rolls count; a hot piece (at or over its anneal temperature) is worked without strain.
  */
@@ -36,7 +36,7 @@ public final class WorkHardening {
         if (m == null || m.kind().orElse(null) != Material.Kind.METAL)
             return false;
         var mech = m.mechanical();
-        if (mech.workHardening().isEmpty() || mech.ductility().isEmpty() || m.thermal().annealTemperature().isEmpty())
+        if (mech.ductility().isEmpty() || m.thermal().annealTemperature().isEmpty())
             return false;
         return mech.ductility().get() >= MIN_DUCTILITY || m.traits().contains(Material.Trait.TEXTURED);
     }

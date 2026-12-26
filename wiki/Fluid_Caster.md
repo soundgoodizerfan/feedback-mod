@@ -99,7 +99,7 @@ A denser fluid leaves slower at the same pressure. A wide bore empties the tank 
 
 ## What the stream does
 
-The fluid's temperature, flash point, thickness, toxicity, corrosivity and radioactivity set the effects. A fluid can do several things at once.
+The fluid's temperature, flash point, thickness, toxicity, pH and radioactivity set the effects. A fluid can do several things at once.
 
 - **Hot** fluid (over **55 Tu**) scalds what it hits; the hotter and heavier the flow, the more. At **250 Tu** or over (lava, molten metal) it also sets the target alight.
 - **Cold** fluid (**0 Tu** or under) chills what it hits, building frost faster the colder it is. Well under 0 Tu it freezes flesh outright.
@@ -107,7 +107,7 @@ The fluid's temperature, flash point, thickness, toxicity, corrosivity and radio
 - An **oxidizer** (oxygen, air, liquid oxygen, liquid air) does not burn itself and leaves no vapor a flame sets off. A flame in its path (the pilot flame, a fire, a burning wielder) makes the stream flare: bodies in it take fire damage and are set alight for longer, and bodies already alight flare too. The more oxygen the fluid carries, the stronger the flare; argon or other inert filler in it dilutes the flare.
 - **Water** puts out burning bodies and fires, douses lit blocks, waters farmland and fills a cauldron a level at a time. Creatures that hate water are hurt.
 - A **thick** fluid (viscosity 5 or more) clings to what it hits and slows it; the thicker, the slower.
-- An **acid or a base** burns flesh as chemical burn and bites the armor of what it hits. How hard depends on the fluid's **corrosivity**, its pH distance from neutral (see [Materials](Materials.md#heat-and-other-figures)). Hydrofluoric acid is a weaker acid than most but very toxic.
+- An **acid or a base** burns flesh as chemical burn and bites the armor of what it hits. How hard depends on the fluid's **pH**: the further from 7, the harder (see [Materials](Materials.md#heat-and-other-figures)). Hydrofluoric acid is a weaker acid than most but very toxic.
 - A **toxic** fluid (toxicity 0.8 or more) poisons what it hits, longer the more toxic.
 - A **radioactive** fluid (uranyl sulfate, thorium hydroxide) withers what it hits and outlines it with a glow.
 - A **spatially unstable** fluid hops whatever stands near it from place to place.

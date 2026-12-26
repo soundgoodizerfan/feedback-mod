@@ -26,7 +26,6 @@
   "mechanical": {
     "toughness": 10,
     "ductility": 1,
-    "work_hardening": 3.5,
     "elastic_modulus": 411, "loss_factor": 0.04, "yield_strength": 38,
     "friction": 0.5,
     "abrasiveness": 0.46

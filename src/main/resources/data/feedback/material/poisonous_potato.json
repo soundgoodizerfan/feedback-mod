@@ -11,8 +11,7 @@
     "moisture": 0.75,
     "toxin": 0.06,
     "compounds": {
-      "alkaloid": 0.04,
-      "toxin": 0.05
+      "alkaloid": 0.04
     }
   },
   "hardness": 1,

@@ -29,7 +29,6 @@
   },
   "toxicity": 1.3,
   "radioactivity": 0.4,
-  "corrosivity": 4,
   "separation": {
     "reflectivity": 0.02
   },

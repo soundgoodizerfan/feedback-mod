@@ -41,7 +41,6 @@ public final class MaterialDescription {
             row(out, 0, "density", num(m.density().muPerMb()) + " Mu/mB");
         row(out, 0, "hardness", num(m.hardness().value()));
         m.get(MaterialFacets.TOXICITY).ifPresent(v -> row(out, 0, "toxicity", num(v)));
-        m.get(MaterialFacets.CORROSIVITY).filter(v -> v > 0f).ifPresent(v -> row(out, 0, "corrosivity", num(v)));
         m.get(MaterialFacets.PH).ifPresent(v -> row(out, 0, "ph", num(v)));
         if (m.minTemperature().value() > 0)
             row(out, 0, "work_min", num(m.minTemperature().value()) + " Tu");
@@ -66,7 +65,6 @@ public final class MaterialDescription {
         Material.Mechanical k = m.mechanical();
         k.toughness().ifPresent(v -> row(out, 2, v.value() < m.hardness().value() ? "toughness_brittle" : "toughness", num(v.value())));
         k.ductility().ifPresent(v -> row(out, 2, "ductility", String.valueOf(v)));
-        k.workHardening().ifPresent(v -> row(out, 2, "work_hardening", num(v.value())));
         k.yieldStrength().ifPresent(v -> row(out, 2, "yield", num(v.value())));
         k.friction().ifPresent(v -> row(out, 2, "friction", num(v)));
         k.abrasiveness().ifPresent(v -> row(out, 2, "abrasiveness", percent(v)));

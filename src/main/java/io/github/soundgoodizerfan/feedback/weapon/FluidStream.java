@@ -279,7 +279,7 @@ public final class FluidStream {
             if (fume == 0 && tox >= CasterTuning.GAS_CLOUD_MIN_TOXICITY)
                 fume = Math.min(CasterTuning.GAS_CLOUD_MAX, Math.round(tox));
             return new Figures(tu, density, water, gas, c.map(FluidStream::isFuel).orElse(false), burn, flame, oxygen, m.molten().viscosity().orElse(0f), tox,
-                    m.get(MaterialFacets.CORROSIVITY).orElse(0f), m.get(MaterialFacets.RADIOACTIVITY).map(r -> r.value()).orElse(0f), m.traits().contains(Material.Trait.SPATIAL), fume);
+                    MaterialFacets.corrosivity(m), m.get(MaterialFacets.RADIOACTIVITY).map(r -> r.value()).orElse(0f), m.traits().contains(Material.Trait.SPATIAL), fume);
         }
     }
 
