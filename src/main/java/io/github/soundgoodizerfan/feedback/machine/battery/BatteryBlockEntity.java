@@ -526,7 +526,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         if (m == null || m.get(MaterialFacets.PH).isEmpty())
             return 0f;
         float ph = m.get(MaterialFacets.PH).get();
-        return io.github.soundgoodizerfan.feedback.core.hazard.Corrosion.wearPerSecond(plateResistance) * Math.abs(ph - 7f) / 7f
+        return io.github.soundgoodizerfan.feedback.core.hazard.Corrosion.wearPerSecond(plateResistance) * MaterialFacets.corrosivity(m) / 7f
                 * (ph > 7f ? ElectricMachineTuning.BATTERY_BASE_BITE : 1f);
     }
 

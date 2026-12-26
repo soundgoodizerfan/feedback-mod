@@ -162,6 +162,9 @@ public final class HazardTuning {
 
     public static final int FLUX_RUST_PERIOD_TICKS = 600, FLUX_RUST_RADIUS_CHUNKS = 3;
 
+    /** Invented. How far from neutral a liquid's pH must be to eat at what holds it: 4.5 and under, or 9.5 and over. */
+    public static final float CORROSIVE_FROM = 2.5f;
+
     /** Invented. The electrolyser's lining (glass and plate) resists a corrosive liquid to this degree; a vessel is bitten when its resistance is below {@link #CORROSIVE_BITE}, by {@code CORROSION_WEAR_PER_SECOND} of condition a second times the shortfall. */
     public static final float ELECTROLYSER_LINING = 0.95f, CORROSIVE_BITE = 0.9f, CORROSION_WEAR_PER_SECOND = 0.0005f;
 }

@@ -129,12 +129,18 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
     private boolean burning;
 
     private final FluidTank water = new FluidTank(ElectricMachineTuning.ELECTROLYTIC_CELL_TANK_MB,
-            stack -> stack.is(FluidTags.WATER) || Corrosion.corrosive(stack)) {
+            stack -> stack.is(FluidTags.WATER) || carriesIons(stack)) {
         @Override
         protected void onContentsChanged() {
             setChanged();
         }
     };
+
+    /** Whether {@code stack} is a water solution that carries ions, as an open battery's electrolyte is. */
+    private static boolean carriesIons(FluidStack stack) {
+        Material m = io.github.soundgoodizerfan.feedback.core.fluid.Fluids.material(stack);
+        return m != null && m.traits().contains(Material.Trait.ELECTROLYTE) && m.get(MaterialFacets.PH).isPresent();
+    }
 
     public ElectrolyticCellBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.ELECTROLYTIC_CELL.get(), pos, state);

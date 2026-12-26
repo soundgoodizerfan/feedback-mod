@@ -1,9 +1,7 @@
 {
   "color": "#d8dde0",
   "kind": "fluid",
-  "traits": [
-    "corrosive"
-  ],
+  "traits": [],
   "hardness": 1,
   "density": 1.7,
   "composition": {

@@ -1,4 +1,4 @@
 {
   "all": ["fibrous", "weight<=medium"],
-  "none": ["edible", "propellant", "corrosive", "fluid"]
+  "none": ["edible", "propellant", "fluid"]
 }

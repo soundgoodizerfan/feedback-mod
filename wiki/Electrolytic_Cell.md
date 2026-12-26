@@ -10,7 +10,7 @@ feedback:electrolytic_cell
 
 ## Setting it up
 
-1. **Fill it with water, dilute acid or lye.** Right-click it with a bucket (or pipe the liquid in). It holds 1000 mB and stops working below 100 mB. [Hydrochloric Acid, Sulfuric Acid](Chemicals.md#acids) or [Lye](Chemicals.md#lye) serve as the electrolyte as well as water.
+1. **Fill it with water or a water solution that carries ions** (an electrolyte with a pH), such as dilute acid, lye, brine, hypochlorite or alkaline water. Right-click it with a bucket (or pipe the liquid in). It holds 1000 mB and stops working below 100 mB. [Hydrochloric Acid, Sulfuric Acid](Chemicals.md#acids) or [Lye](Chemicals.md#lye) serve as the electrolyte as well as water.
 2. **Hang an anode:** right-click the **top** with a piece of metal, any form. This is what gets dissolved.
 3. **Connect power** with [cable](Copper_Cable.md). It asks for **8 A**.
 
@@ -22,7 +22,7 @@ feedback:electrolytic_cell
 
 ## Refining
 
-The anode dissolves into the water as the metals it's made of. With acid in the cell an **ore item** hung as the anode dissolves too, as the metals it bears. An ore dissolves as much as its stage pays on the [ladder](Ore_Processing.md#how-much-metal-each-stage-gives): a concentrate or roasted concentrate gives close to its leach yield, tailings the tailings leach yield. Dissolving ore uses the acid or lye up: every Qu of ore dissolved drains **4 mB** from the cell, so a long run needs the bath topped up to stay above 100 mB. Alloys dissolving in water cost no liquid. **Brass** dissolves as copper and zinc, **bronze** as copper and tin. The current then plates metal back out onto the cathode.
+The anode dissolves into the water as the metals it's made of. With a corrosive bath in the cell (pH 4.5 or lower, or 9.5 or higher: an acid or lye, but not zinc sulfate, silver chloride or brine) an **ore item** hung as the anode dissolves too, as the metals it bears. An ore dissolves as much as its stage pays on the [ladder](Ore_Processing.md#how-much-metal-each-stage-gives): a concentrate or roasted concentrate gives close to its leach yield, tailings the tailings leach yield. Dissolving ore uses the acid or lye up: every Qu of ore dissolved drains **4 mB** from the cell, so a long run needs the bath topped up to stay above 100 mB. Alloys dissolving in water cost no liquid. **Brass** dissolves as copper and zinc, **bronze** as copper and tin. The current then plates metal back out onto the cathode.
 
 ### Current is the speed
 

@@ -2,7 +2,6 @@
   "color": "#cfd6e0",
   "kind": "fluid",
   "traits": [
-    "corrosive",
     "electrolyte"
   ],
   "hardness": 1,

@@ -41,21 +41,21 @@ A use is a named bundle of properties that slots ask for.
 
 | Use | A material has it when |
 | --- | --- |
-| cushioning | it is yielding, light or medium in weight and a heat insulator; not food, explosive, corrosive or a fluid |
-| fabric | it is yielding, tough and light or medium in weight; not food, explosive, corrosive or a fluid |
+| cushioning | it is yielding, light or medium in weight and a heat insulator; not food, explosive or a fluid |
+| fabric | it is yielding, tough and light or medium in weight; not food, explosive or a fluid |
 | stuffing | it is cushioning, or a fibrous heat-insulating loose matter |
-| insulating | it is a heat insulator; not food, explosive, corrosive or a fluid |
-| cordage | it is tough; not food, explosive, corrosive or a fluid |
-| inert fill | it is medium weight or heavier; not food, explosive, corrosive or a fluid |
-| woven | it is fibrous and light or medium in weight; not food, propellant, corrosive or a fluid |
+| insulating | it is a heat insulator; not food, explosive or a fluid |
+| cordage | it is tough; not food, explosive or a fluid |
+| inert fill | it is medium weight or heavier; not food, explosive or a fluid |
+| woven | it is fibrous and light or medium in weight; not food, propellant or a fluid |
 | strap stock | it is cordage and fibrous |
-| trim | it is heavy or lighter; not food, propellant, corrosive or a fluid |
-| stone for setting | it is at least firm; not food, propellant, corrosive or a fluid |
-| structure | it is at least fair in strength and tough; not food, propellant, corrosive or a fluid |
-| load-bearing | it is at least strong, tough and of moderate heat limit or better; not food, propellant, corrosive or a fluid |
-| heat-bearing structure | it is at least fair in strength, tough and of high heat limit or better; not food, propellant, corrosive or a fluid |
+| trim | it is heavy or lighter; not food, propellant or a fluid |
+| stone for setting | it is at least firm; not food, propellant or a fluid |
+| structure | it is at least fair in strength and tough; not food, propellant or a fluid |
+| load-bearing | it is at least strong, tough and of moderate heat limit or better; not food, propellant or a fluid |
+| heat-bearing structure | it is at least fair in strength, tough and of high heat limit or better; not food, propellant or a fluid |
 | shell body | it is woven or structural |
-| hard edge | it is at least hard; not food, propellant, corrosive or a fluid |
+| hard edge | it is at least hard; not food, propellant or a fluid |
 
 Soft metals such as tin and lead fail cushioning: they are heavy and conduct heat. A [bed](Bed.md) pad takes moss, wool, down, grass, straw, chaff, shavings and leather.
 

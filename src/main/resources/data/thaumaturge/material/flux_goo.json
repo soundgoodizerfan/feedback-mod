@@ -4,9 +4,7 @@
   ],
   "color": "#8f4fa8",
   "kind": "fluid",
-  "traits": [
-    "corrosive"
-  ],
+  "traits": [],
   "hardness": 1,
   "density": 1.4,
   "thermal": {

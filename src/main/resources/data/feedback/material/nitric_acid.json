@@ -1,7 +1,6 @@
 {
   "kind": "fluid",
   "traits": [
-    "corrosive",
     "electrolyte"
   ],
   "hardness": 1,

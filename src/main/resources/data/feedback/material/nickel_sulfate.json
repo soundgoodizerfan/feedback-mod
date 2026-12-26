@@ -2,7 +2,6 @@
   "color": "#4fae6a",
   "kind": "fluid",
   "traits": [
-    "corrosive",
     "electrolyte"
   ],
   "perks": {

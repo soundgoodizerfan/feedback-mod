@@ -148,7 +148,7 @@ A stream 48 blocks or more away is drawn as a bare strip. A lower **Particles** 
 The caster is safe when the fluid and the pressure suit its parts. See [Hazards](Hazards.md).
 
 - **Overpressure.** Pressure over the wall rating makes the walls **weep**: a hiss, lost pressure and fluid, and wear. Well over it the tank **bursts**: the fluid is gone, the gun is badly worn and you are hurt (scalded as well if the fluid was hot). Pumping the air stroke past the rating is the usual way.
-- **Corrosive fluid** eats the tank, valve and nozzle, the weakest of them first, both in the tank and as it flows.
+- **A corrosive liquid** (pH 4.5 or lower, or 9.5 or higher) eats the tank, valve and nozzle, the weakest of them first, both in the tank and as it flows.
 - **Hot fluid.** A fluid hotter than the tank's metal can take wears the walls; one at the metal's melting point lets the tank go.
 - **Dry pump.** A pump stroked with an empty tank heats and wears. An electric pump held on with an empty tank wears the same way and spends no charge.
 - **Flashback.** A burning stream of a fluid that gives off vapor, through a bore of **6 mm** or more, with the flame near the muzzle (a lit pilot is such a flame, and runs back on average about once every 1.25 seconds of flow), runs back into the tank: the tank loses half its fluid and its pressure, the gun wears, and you take fire damage and are set alight. A narrower bore stays safe.

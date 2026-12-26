@@ -52,7 +52,7 @@ Natural rubber is sticky and has the highest grip of any polymer. It comes from 
 
 ## Phenolic resin and its plastics
 
-**Phenolic Resin** is a toxic, corrosive liquor. Bake coal in a sealed [Coke Oven](Coke_Oven.md#recipes) and each coal gives 25 mB of resin and a piece of Coke. Three plastics are made from it:
+**Phenolic Resin** is a toxic liquor that burns skin mildly. Bake coal in a sealed [Coke Oven](Coke_Oven.md#recipes) and each coal gives 25 mB of resin and a piece of Coke. Three plastics are made from it:
 
 | Product | Made from | Heat | Notes |
 | --- | --- | --- | --- |

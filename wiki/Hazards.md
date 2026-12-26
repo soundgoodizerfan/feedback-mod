@@ -145,7 +145,7 @@ A [Fluid Caster](Fluid_Caster.md#gases) throwing a toxic fluid hotter than its b
 
 Staying inside builds up exposure, and leaving lets it drain, twice as fast. First the eyes sting and the head swims (nausea); then the sight goes (blindness); then the lungs burn and you take slow damage. The damage stops with **one heart** left. A [Respirator](Respirator.md) worn in the Face slot cuts the poison from any fume to a fifth. A [scarf](Accessories.md#scarf) cuts a smaller share. A [sealed suit](Exosuit.md#sealing) cuts the dose to a twentieth and cannot be choked by smoke clouds. A sealed vessel with room in its tank keeps its gas in.
 
-A molten fluid is as toxic, corrosive and flammable as the material it is made of: molten lead poisons like lead.
+A molten fluid is as toxic and flammable as the material it is made of: molten lead poisons like lead.
 
 ### Leaking vessels
 

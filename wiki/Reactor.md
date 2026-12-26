@@ -135,7 +135,7 @@ The bed's activity is shown as a percentage. It falls three ways:
 
 ## Shell wear
 
-A reactor starts with a sound steel shell. While any of its tanks holds a corrosive fluid (an acid such as [sulfuric acid](Chemicals.md#acids), or a base such as [lye](Chemicals.md#lye)), the shell wears a little every second, down to about a third of its condition. It stops wearing when the tanks hold nothing corrosive. Condition shows in Jade as *Wearing*.
+A reactor starts with a sound steel shell. While any of its tanks holds a corrosive liquid (pH 4.5 or lower, or 9.5 or higher: an acid such as [sulfuric acid](Chemicals.md#acids), or a base such as [lye](Chemicals.md#lye)), the shell wears a little every second, down to about a third of its condition. It stops wearing when the tanks hold no corrosive liquid. A gas does not wear it. Condition shows in Jade as *Wearing*.
 
 A worn shell gives way at a lower pressure: the risk line and the burst line in [Pressure](#pressure) both come down as condition falls. A [Pipe](Pipe.md) carrying acid is eaten through ([Corrosion](Pipe.md#corrosion)).
 

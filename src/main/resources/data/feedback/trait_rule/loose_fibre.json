@@ -6,7 +6,6 @@
   "none": [
     "edible",
     "propellant",
-    "corrosive",
     "fluid"
   ]
 }
