@@ -172,7 +172,9 @@ public class ModularSpoon extends ModularItem {
         if (held <= ModularTuning.SPOON_TAP_TICKS)
             return;
         StockpotBlockEntity pot = pot(player, level);
-        FeastBlockEntity dish = pot == null ? feast(player, level) : null;
+        // Only a pot wants every tick; finding out whether a dish can be beaten reads its whole build.
+        boolean due = held % 20 == 0 || held % ModularTuning.POT_STIR_WEAR_TICKS == 0;
+        FeastBlockEntity dish = pot == null && due ? feast(player, level) : null;
         if (pot == null && dish == null)
             return;
         if (pot != null)

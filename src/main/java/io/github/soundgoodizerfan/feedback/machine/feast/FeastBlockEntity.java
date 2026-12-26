@@ -173,11 +173,11 @@ public class FeastBlockEntity extends BlockEntity {
 
     /**
      * {@code share} of a serving of {@code sauce} poured over the dish. False when it was refused or there is nothing to pour on, and the player
-     * is told.
+     * is told, once a second at most: a held bottle asks again every step.
      */
     public boolean pour(ServerPlayer player, ItemStack sauce, float share) {
         if (begun()) {
-            say(player, Component.translatable("plating.feedback.begun"));
+            refuse(player, Component.translatable("plating.feedback.begun"));
             return false;
         }
         settle(dish);
@@ -185,18 +185,28 @@ public class FeastBlockEntity extends BlockEntity {
         settle(settled);
         Plating.Laid laid = Plating.pour(dish, settled, share, level);
         if (laid == null) {
-            say(player, Component.translatable("plating.feedback.no"));
+            refuse(player, Component.translatable("plating.feedback.no"));
             return false;
         }
         if (laid.dish().isEmpty()) {
-            say(player, laid.said());
+            refuse(player, laid.said());
             return false;
         }
         sound(SoundEvents.BOTTLE_EMPTY);
         set(laid.dish());
         if (laid.said() != null)
-            say(player, laid.said());
+            refuse(player, laid.said());
         return true;
+    }
+
+    private long told;
+
+    private void refuse(ServerPlayer player, Component text) {
+        long now = level.getGameTime();
+        if (now - told < 20L)
+            return;
+        told = now;
+        say(player, text);
     }
 
     /** The sauce on a dish that holds nothing else drawn up into the empty bottle {@code held}, two servings at most; the rest stays. */

@@ -122,8 +122,12 @@ public class FeastBlock extends BaseEntityBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         // A bottle with sauce in it pours by a held use (SauceBottleItem); an empty one draws sauce up; a jar of sauce is poured out whole.
         if (hand == InteractionHand.MAIN_HAND && stack.getItem() instanceof SauceBottleItem) {
-            if (stack.has(FDataComponents.SAUCE_BOTTLE.get()))
+            if (stack.has(FDataComponents.SAUCE_BOTTLE.get())) {
+                // The click that drew it up is still held: the game clicks again every few ticks, so the wait lasts until it is let go.
+                if (!level.isClientSide && player.getCooldowns().isOnCooldown(stack.getItem()))
+                    player.getCooldowns().addCooldown(stack.getItem(), 10);
                 return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            }
             if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast)
                 feast.draw(sp, hand, stack);
             return ItemInteractionResult.sidedSuccess(level.isClientSide);

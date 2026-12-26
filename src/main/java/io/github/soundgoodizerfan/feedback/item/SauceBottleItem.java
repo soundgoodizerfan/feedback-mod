@@ -11,6 +11,7 @@ import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
 import io.github.soundgoodizerfan.feedback.net.HudReadoutPayload;
+import io.github.soundgoodizerfan.feedback.potion.Lacing;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
@@ -201,6 +202,19 @@ public class SauceBottleItem extends Item {
         return meal != null && meal.sauce().isPresent() && meal.sauce().get().hold() > VesselTuning.POT_DIP_HOLD;
     }
 
+    /** One new serving {@code one} over {@code servings} of {@code old}: the worse of the two for what is live in it, and a potion shared out over them all. */
+    private static void stirIn(ItemStack one, ItemStack old, float servings) {
+        Meal a = one.get(FDataComponents.MEAL.get()), b = old.get(FDataComponents.MEAL.get());
+        if (a != null && b != null && b.pathogen() > a.pathogen())
+            one.set(FDataComponents.MEAL.get(), new Meal(a.dish(), b.pathogen(), a.compounds(), a.fat(), a.fibre(), a.ingredients(), a.sauce()));
+        Lacing fresh = one.get(FDataComponents.LACING.get()), had = old.get(FDataComponents.LACING.get());
+        if (had != null) {
+            Lacing all = had.scaled(servings);
+            one.set(FDataComponents.LACING.get(), (fresh == null ? all : all.plus(fresh)).scaled(1f / (servings + 1f)));
+        } else if (fresh != null)
+            one.set(FDataComponents.LACING.get(), fresh.scaled(1f / (servings + 1f)));
+    }
+
     /**
      * Takes the sauce the pot would ladle into the bottle in {@code hand}, a serving at a time until it is full or the pot is empty; the same sauce
      * tops one up. Says why not when it cannot. Server side.
@@ -242,7 +256,10 @@ public class SauceBottleItem extends Item {
             FoodProperties food = one.get(DataComponents.FOOD), had = sauce.isEmpty() ? food : sauce.get(DataComponents.FOOD);
             if (food != null && had != null)
                 one.set(DataComponents.FOOD, new FoodProperties(Math.round((had.nutrition() * servings + food.nutrition()) / (servings + 1f)),
-                        (had.saturation() * servings + food.saturation()) / (servings + 1f), food.canAlwaysEat(), food.eatSeconds(), Optional.empty(), food.effects()));
+                        (had.saturation() * servings + food.saturation()) / (servings + 1f), food.canAlwaysEat(), food.eatSeconds(), Optional.empty(),
+                        food.effects().isEmpty() ? had.effects() : food.effects()));
+            if (!sauce.isEmpty())
+                stirIn(one, sauce, servings);
             sauce = one;
             servings += 1f;
             took = true;
