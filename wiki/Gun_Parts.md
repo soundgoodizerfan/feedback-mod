@@ -58,7 +58,7 @@ A fifth shape, the **Mount Grip**, is a lug with no hand in it. A [gun, electric
 
 A stock is made at a bench from a plate (any metal, polymer or organic material that comes as one) or from planks, in one of three shapes: **fixed**, **skeleton** or **folding**. It takes the kick into your shoulder while you are crouched and still, so the gun kicks less and groups tighter ([Guns](Guns.md#frames-barrels-traits-and-names)). It is optional, and fits any frame.
 
-A stock has a **core** and a **pad**, each a choice of material. The cut it makes shows on the Blueprint Table as **Braced kick** and **Braced spread**. The core holds by its yield strength: a stiffer core carries more of the kick. The pad cushions by being soft and tough. The shape sets the stock's length, and a longer stock cuts more. The pad shows on the gun as wrap bands round the stock, in the pad's material.
+A stock has a **core** and a **pad**, each a choice of material. The cut it makes shows on the Blueprint Table as **Braced kick** and **Braced spread**. The core holds by its yield strength: a stiffer core carries more of the kick. The pad cushions by softness alone: the softer it is, the more kick it cuts, up to 17% on a fixed stock (a leather pad about 15%, wool 16%, oak 13%, steel 6%). The shape sets the stock's length, and a longer stock cuts more, so a shorter one cuts less than these figures. The pad shows on the gun as wrap bands round the stock, in the pad's material.
 
 ## The barrel
 
@@ -117,7 +117,7 @@ Your hand holds the grip, so the grip's material sets how much friction it gets.
 | Wood, bamboo, brass | 0.4 |
 | Bronze | 0.3 |
 
-Kick scales with 0.6 ÷ friction, so a bronze grip kicks twice as hard as a steel one. The grip's shape multiplies the friction on top. A grip's wrap, where one is fitted, is the surface the hand holds, so its material sets the friction.
+Kick against a steel grip is the baseline: a 0.5 grip kicks about 9% harder, a 0.4 grip about 23% and a bronze grip about 45%. The grip's shape multiplies the hold on top. The surface the hand holds is the grip's wrap where one is fitted, otherwise the grip itself, so only that material counts. Powder guns and [pulse guns](Electric_Gun.md) read the grip the same way.
 
 The other parts read their metal too. A trigger group or receiver that flexes widens the spread, and a stiff metal keeps it tight. A heavier slide or bolt slows the cycle and a lighter one quickens it. A feed way's friction slows the cycle when it is high and frees it when it is low.
 
