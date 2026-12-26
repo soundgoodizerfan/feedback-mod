@@ -22,7 +22,6 @@
   "mechanical": {
     "toughness": 1,
     "friction": 0.6,
-    "abrasiveness": 0.533,
     "yield_strength": 2.5
   },
   "separation": {
@@ -38,8 +37,7 @@
   "toxicity": 0,
   "molten": {
     "viscosity": 100,
-    "density": 2.52,
-    "shear_thickening": 0
+    "density": 2.52
   },
   "attuning_elements": {
     "ember": -25,

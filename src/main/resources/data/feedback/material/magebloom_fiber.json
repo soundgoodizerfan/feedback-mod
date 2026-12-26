@@ -28,7 +28,6 @@
   "mechanical": {
     "yield_strength": 2,
     "friction": 0.5,
-    "abrasiveness": 0,
     "toughness": 7
   },
   "separation": {
@@ -59,8 +58,7 @@
   "toxicity": 0,
   "molten": {
     "viscosity": 100,
-    "density": 1.18,
-    "shear_thickening": 0
+    "density": 1.18
   },
   "accepts": {
     "helmet": [

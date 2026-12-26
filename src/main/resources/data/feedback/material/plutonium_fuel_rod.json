@@ -42,7 +42,6 @@
   "mechanical": {
     "elastic_modulus": 96, "loss_factor": 0.15, "yield_strength": 20,
     "toughness": 30,
-    "abrasiveness": 0.436,
     "friction": 0.5,
     "ductility": 3
   },
@@ -53,8 +52,7 @@
   "toxicity": 1.7,
   "molten": {
     "viscosity": 6,
-    "density": 9.0,
-    "shear_thickening": 0
+    "density": 9.0
   },
   "electrical": {
     "conductivity": 0.05,

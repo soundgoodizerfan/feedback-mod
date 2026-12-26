@@ -43,7 +43,7 @@ If there's nowhere for the fluid to go in front, it doesn't pump.
 ## Notes
 
 - Pumping **up** adds a lift load on top of the flat load: 6 Su with a standard impeller, more with an axial one, less with a screw. Level and downward cost nothing extra.
-- **Soul oil** thickens the faster it is pushed: a pump turned fast on it moves less than its speed says and labors, wearing as it does when it runs against a closed line. Turn it slowly. The material's *Shear thickening* figure ([Materials](Materials.md#heat-and-other-figures)) says how much.
+- **Slime** and **soul oil** are shear thickening: the faster they are pushed, the stiffer they get. At a flow of 20 mB per tick they are 6 times as stiff as at rest, and in between the stiffness rises in step with the flow. A pump turned fast on them moves less than its speed says and labors, wearing as it does when it runs against a closed line. Turn it slowly.
 - It has no switch. Put a [Clutch](Clutch.md) on its shaft.
 
 ## Attunements

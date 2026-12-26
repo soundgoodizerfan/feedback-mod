@@ -20,7 +20,6 @@
   },
   "mechanical": {
     "friction": 0.9,
-    "abrasiveness": 0.147,
     "yield_strength": 0.5,
     "toughness": 0.5
   },
@@ -46,8 +45,7 @@
   "toxicity": 0.3,
   "molten": {
     "viscosity": 100,
-    "density": 1.71,
-    "shear_thickening": 0
+    "density": 1.71
   },
   "attuning_elements": {
     "moros": 50

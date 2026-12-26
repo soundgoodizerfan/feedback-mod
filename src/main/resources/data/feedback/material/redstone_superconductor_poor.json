@@ -88,8 +88,7 @@
     "toughness": 30,
     "ductility": 4,
     "elastic_modulus": 40, "loss_factor": 0.08, "yield_strength": 2,
-    "friction": 0.4,
-    "abrasiveness": 0.111
+    "friction": 0.4
   },
   "separation": {
     "reflectivity": 0.5
@@ -105,7 +104,6 @@
   "toxicity": 1.2,
   "molten": {
     "viscosity": 5,
-    "density": 5.85,
-    "shear_thickening": 0
+    "density": 5.85
   }
 }

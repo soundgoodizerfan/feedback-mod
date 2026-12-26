@@ -1,5 +1,4 @@
 {
-  "fastener": 2,
   "color": "#d9b53f",
   "attuning_elements": {
     "zephyr": -25
@@ -27,13 +26,11 @@
     "toughness": 60,
     "ductility": 10,
     "elastic_modulus": 100, "loss_factor": 0.1, "yield_strength": 6,
-    "friction": 0.4,
-    "abrasiveness": 0.223
+    "friction": 0.4
   },
   "molten": {
     "viscosity": 3.5,
-    "density": 7.6,
-    "shear_thickening": 0
+    "density": 7.6
   },
   "separation": {
     "reflectivity": 0.75

@@ -133,7 +133,7 @@ public class PowerCutterBlockEntity extends ElectricNode implements Headed, Wear
     }
 
     /**
-     * Loads grit into a seated waterjet head: a piece of hard, abrasive stock (a gem or its dust, by what its material says, never an item id) is
+     * Loads grit into a seated waterjet head: a piece of hard stock (a gem or its dust, by what its material says, never an item id) is
      * ground into the jet and gives {@link MachineTuning#WATERJET_GRIT_PER_PIECE} cuts' worth. The head's grit abrasiveness becomes the average by amount.
      * Returns the stack left over, the same one if nothing was taken.
      */
@@ -143,7 +143,8 @@ public class PowerCutterBlockEntity extends ElectricNode implements Headed, Wear
         var found = Material.find(ClientMaterials.on(server), stack);
         if (found.isEmpty() || !(found.get().form().equals("gem") || found.get().form().equals("dust")))
             return stack;
-        float abrasive = found.get().material().mechanical().abrasiveness().orElse(0f);
+        float abrasive = net.minecraft.util.Mth.clamp(MachineTuning.WATERJET_GRIT_MIN_ABRASIVENESS + MachineTuning.GRIT_PER_FOLD
+                * (float) Math.log(Math.max(1e-3f, found.get().material().hardness().value()) / MachineTuning.GRIT_HARDNESS_HALF), 0f, 1f);
         int held = head.get().getOrDefault(io.github.soundgoodizerfan.feedback.registry.FWeapons.NOZZLE_GRIT.get(), 0);
         if (abrasive < MachineTuning.WATERJET_GRIT_MIN_ABRASIVENESS || held + MachineTuning.WATERJET_GRIT_PER_PIECE > MachineTuning.WATERJET_GRIT_MAX)
             return stack;

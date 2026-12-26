@@ -23,7 +23,6 @@
   },
   "mechanical": {
     "friction": 0.5,
-    "abrasiveness": 0,
     "yield_strength": 0.5,
     "toughness": 0.5
   },
@@ -37,8 +36,7 @@
   "toxicity": 0.3,
   "molten": {
     "viscosity": 100,
-    "density": 1.53,
-    "shear_thickening": 0
+    "density": 1.53
   },
   "color": "#f9c8ff",
   "attuning_elements": {

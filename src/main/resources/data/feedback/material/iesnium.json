@@ -5,7 +5,6 @@
       "modid": "occultism"
     }
   ],
-  "fastener": 3,
   "color": "#9aa7c9",
   "kind": "metal",
   "traits": [],
@@ -28,13 +27,11 @@
     "toughness": 80,
     "ductility": 5,
     "yield_strength": 18,
-    "friction": 0.6,
-    "abrasiveness": 0.36
+    "friction": 0.6
   },
   "molten": {
     "viscosity": 6,
-    "density": 7.11,
-    "shear_thickening": 0
+    "density": 7.11
   },
   "separation": {
     "reflectivity": 0.7,

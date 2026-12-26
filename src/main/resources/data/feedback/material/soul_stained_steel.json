@@ -5,7 +5,6 @@
       "modid": "malum"
     }
   ],
-  "fastener": 3,
   "color": "#6f6a86",
   "kind": "metal",
   "traits": [
@@ -30,13 +29,11 @@
     "toughness": 55,
     "ductility": 3,
     "yield_strength": 15,
-    "friction": 0.6,
-    "abrasiveness": 0.48
+    "friction": 0.6
   },
   "molten": {
     "viscosity": 6,
-    "density": 7.06,
-    "shear_thickening": 0
+    "density": 7.06
   },
   "separation": {
     "magnetism": 0.7,

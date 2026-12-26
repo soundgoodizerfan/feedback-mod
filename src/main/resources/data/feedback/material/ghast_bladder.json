@@ -13,7 +13,6 @@
   "mechanical": {
     "yield_strength": 2,
     "friction": 0.3,
-    "abrasiveness": 0,
     "permeability": 0
   },
   "separation": {

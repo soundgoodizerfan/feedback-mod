@@ -16,8 +16,7 @@
     "cooling_rate": 1
   },
   "molten": {
-    "viscosity": 0.018,
-    "shear_thickening": 0
+    "viscosity": 0.018
   },
   "toxicity": 0,
   "separation": {

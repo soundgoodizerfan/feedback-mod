@@ -1,5 +1,4 @@
 {
-  "fastener": 1,
   "color": "#55575c",
   "kind": "metal",
   "tag": "iron",
@@ -26,13 +25,11 @@
     "toughness": 3,
     "ductility": 0,
     "elastic_modulus": 110, "loss_factor": 0.25, "yield_strength": 14,
-    "friction": 0.5,
-    "abrasiveness": 0.37
+    "friction": 0.5
   },
   "molten": {
     "viscosity": 5,
-    "density": 6.9,
-    "shear_thickening": 0
+    "density": 6.9
   },
   "separation": {
     "magnetism": 0.75,

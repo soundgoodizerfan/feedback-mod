@@ -5,7 +5,6 @@
       "modid": "botania"
     }
   ],
-  "fastener": 3,
   "color": "#f46cc8",
   "kind": "metal",
   "traits": [
@@ -30,13 +29,11 @@
     "toughness": 55,
     "ductility": 5,
     "yield_strength": 17,
-    "friction": 0.6,
-    "abrasiveness": 0.36
+    "friction": 0.6
   },
   "molten": {
     "viscosity": 6,
-    "density": 7.11,
-    "shear_thickening": 0
+    "density": 7.11
   },
   "separation": {
     "magnetism": 0.0,

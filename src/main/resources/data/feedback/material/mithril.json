@@ -5,7 +5,6 @@
       "modid": "irons_spellbooks"
     }
   ],
-  "fastener": 5,
   "mana_capacity": 38,
   "mana_flow": 45,
   "color": "#8fd9e6",
@@ -30,7 +29,6 @@
     "ductility": 8,
     "yield_strength": 20,
     "friction": 0.5,
-    "abrasiveness": 0.324,
     "hydrogen": {
       "uptake": 400,
       "release_temperature": 450
@@ -38,8 +36,7 @@
   },
   "molten": {
     "viscosity": 5,
-    "density": 4.15,
-    "shear_thickening": 0
+    "density": 4.15
   },
   "separation": {
     "reflectivity": 0.6

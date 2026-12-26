@@ -19,8 +19,7 @@
     "toughness": 1,
     "ductility": 0,
     "yield_strength": 2.5,
-    "friction": 0.4,
-    "abrasiveness": 0.065
+    "friction": 0.4
   },
   "electrical": {
     "insulation": "hv"
@@ -32,8 +31,7 @@
   "toxicity": 0,
   "molten": {
     "viscosity": 10000.0,
-    "density": 1.22,
-    "shear_thickening": 0
+    "density": 1.22
   },
   "exclude": [
     "foam",

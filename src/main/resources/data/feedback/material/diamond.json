@@ -26,7 +26,6 @@
   "mechanical": {
     "toughness": 3,
     "friction": 0.1,
-    "abrasiveness": 1.0,
     "yield_strength": 100
   },
   "separation": {
@@ -66,8 +65,7 @@
   "toxicity": 0,
   "molten": {
     "viscosity": 100,
-    "density": 3.16,
-    "shear_thickening": 0
+    "density": 3.16
   },
   "electrical": {
     "insulation": "ehv"

@@ -10,8 +10,7 @@
   },
   "mechanical": {
     "toughness": 4.2,
-    "yield_strength": 2.8,
-    "abrasiveness": 0.13
+    "yield_strength": 2.8
   },
   "combustion": {
     "burn_ticks": 850

@@ -25,8 +25,7 @@
     "spread": 0.02
   },
   "molten": {
-    "viscosity": 1000,
-    "shear_thickening": 0
+    "viscosity": 1000
   },
   "toxicity": 0.4,
   "separation": {

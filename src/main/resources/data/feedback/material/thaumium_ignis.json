@@ -5,7 +5,6 @@
       "modid": "thaumaturge"
     }
   ],
-  "fastener": 3,
   "color": "#bd7857",
   "kind": "metal",
   "traits": [
@@ -34,13 +33,11 @@
     "elastic_modulus": 120,
     "loss_factor": 0.08,
     "yield_strength": 5.999,
-    "friction": 0.5745,
-    "abrasiveness": 0.2845
+    "friction": 0.5745
   },
   "molten": {
     "viscosity": 3.883,
-    "density": 6.3,
-    "shear_thickening": 0
+    "density": 6.3
   },
   "separation": {
     "magnetism": 0.8,

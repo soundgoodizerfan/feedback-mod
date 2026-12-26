@@ -30,6 +30,6 @@ Titanium is as hard as steel and stronger, at little more than half the weight, 
 
 - **Hydrogen storage.** A titanium ingot loads a [Hydride Bed](Hydride_Bed.md#how-it-works).
 - **Alloys.** Titanium 6Al-4V with aluminum and vanadium, aluminum foam with a little titanium, and titanium carbide, the grain of cermet ([Casting](Casting.md#alloys), [Metals](Metals.md#every-metal)).
-- **Fasteners.** Quality 5, the best ([Fasteners](Fasteners.md)).
+- **Fasteners.** Quality 4 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.

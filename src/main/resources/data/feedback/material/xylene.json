@@ -23,8 +23,7 @@
     "flash_point": 27
   },
   "molten": {
-    "viscosity": 0.65,
-    "shear_thickening": 0
+    "viscosity": 0.65
   },
   "toxicity": 0.4,
   "separation": {

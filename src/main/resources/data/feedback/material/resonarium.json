@@ -5,7 +5,6 @@
       "modid": "deeperdarker"
     }
   ],
-  "fastener": 2,
   "color": "#2fb5a8",
   "kind": "composite",
   "traits": [
@@ -28,13 +27,11 @@
   "mechanical": {
     "toughness": 20,
     "yield_strength": 12,
-    "friction": 0.5,
-    "abrasiveness": 0.4
+    "friction": 0.5
   },
   "molten": {
     "viscosity": 200,
-    "density": 3.1,
-    "shear_thickening": 0
+    "density": 3.1
   },
   "separation": {
     "reflectivity": 0.3

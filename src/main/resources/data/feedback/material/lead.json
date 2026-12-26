@@ -1,6 +1,5 @@
 {
   "null_elements": ["zephyr"],
-  "fastener": 1,
   "color": "#6a6f8a",
   "kind": "metal",
   "abundance": 9,
@@ -26,8 +25,7 @@
     "toughness": 100,
     "ductility": 25,
     "elastic_modulus": 16, "loss_factor": 0.6, "yield_strength": 0.5,
-    "friction": 0.6,
-    "abrasiveness": 0
+    "friction": 0.6
   },
   "molten": {
     "immiscible": [
@@ -39,8 +37,7 @@
       "feedback:steel"
     ],
     "viscosity": 2.6,
-    "density": 10.66,
-    "shear_thickening": 0
+    "density": 10.66
   },
   "separation": {
     "reflectivity": 0.6,

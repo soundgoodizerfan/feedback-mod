@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.card;
 
-import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -167,7 +165,7 @@ public final class CardTools {
         for (int quality = floor; quality <= 5; quality++) {
             q[0] = quality;
             ClientMaterials.get().forEach((id, material) -> {
-                if (material.get(MaterialFacets.FASTENER).filter(v -> v == q[0]).isEmpty())
+                if (Fasteners.grade(material) != q[0])
                     return;
                 for (String form : new java.util.TreeSet<>(Fasteners.FORMS))
                     if (forms.isEmpty() || forms.contains(form))

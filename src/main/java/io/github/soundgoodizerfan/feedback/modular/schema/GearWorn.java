@@ -87,7 +87,8 @@ public final class GearWorn {
                     // A foam gives under a blow and absorbs it: its crush energy pads as well as a harder lining's competence would.
                     float c = Math.max(ModularBake.competence(pm), pm.mechanical().crushEnergy().map(e -> e / ModularTuning.CRUSH_ENERGY_PER_COMPETENCE).orElse(0f));
                     // A shear-thickening lining (slime) stiffens against a fast blow.
-                    c += pm.molten().shearThickening().orElse(0f) * ModularTuning.SHEAR_LINING_COMPETENCE;
+                    if (pm.traits().contains(Material.Trait.SHEAR_THICKENING))
+                        c += ModularTuning.SHEAR_LINING_COMPETENCE;
                     var thick = p.view().axes().get("thickness");
                     float pad = thick == null ? 1f : (float) Math.pow(p.view().axis("thickness") / thick.def(), ModularTuning.LINING_THICKNESS_EXPONENT);
                     points += armourMax * ModularTuning.LINING_SHARE * pad * held(c);

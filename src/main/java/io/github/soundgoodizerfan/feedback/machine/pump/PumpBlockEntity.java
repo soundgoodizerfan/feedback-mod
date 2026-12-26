@@ -111,8 +111,8 @@ public class PumpBlockEntity extends RotationNode implements io.github.soundgood
     private static float stiffness(net.minecraft.world.level.material.Fluid fluid, int perTick) {
         var materials = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
         return io.github.soundgoodizerfan.feedback.process.Mixture.fluidMaterial(materials, fluid).map(materials::get)
-                .flatMap(m -> m.molten().shearThickening()).filter(s -> s > 0f)
-                .map(s -> 1f + s * perTick / io.github.soundgoodizerfan.feedback.core.FTuning.SHEAR_REFERENCE_MB_PER_TICK).orElse(1f);
+                .filter(m -> m.traits().contains(io.github.soundgoodizerfan.feedback.process.Material.Trait.SHEAR_THICKENING))
+                .map(m -> 1f + io.github.soundgoodizerfan.feedback.core.FTuning.SHEAR_GAIN * perTick / io.github.soundgoodizerfan.feedback.core.FTuning.SHEAR_REFERENCE_MB_PER_TICK).orElse(1f);
     }
 
     public void tickServer() {

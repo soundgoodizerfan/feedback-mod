@@ -28,6 +28,6 @@ Chromium is harder than steel and does not corrode, but its toughness of 3 is ve
 - **Stainless steel.** 16 to 20% of the melt ([Stainless Steel](Stainless_Steel.md)).
 - **Alloys.** Nichrome with nickel, stellite with cobalt and tungsten, high-speed steel and redstone-chromium, a drawn alloy of redstone whose fine wire carries data ([Data Connector](Data_Connector.md), [Casting](Casting.md#alloys)).
 - **Synthetic Pearl.** A Redstone Chromium ingot is one of its inputs ([Synthetic Pearl](Synthetic_Pearl.md)).
-- **Fasteners.** Quality 3 ([Fasteners](Fasteners.md)).
+- **Fasteners.** Quality 1 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.

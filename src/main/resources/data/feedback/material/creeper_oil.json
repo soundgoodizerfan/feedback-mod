@@ -28,8 +28,7 @@
     "oxygen_balance": 2
   },
   "molten": {
-    "viscosity": 2.2,
-    "shear_thickening": 0
+    "viscosity": 2.2
   },
   "toxicity": 0.6,
   "separation": {

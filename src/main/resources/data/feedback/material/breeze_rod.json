@@ -10,8 +10,7 @@
   "mechanical": {
     "toughness": 4,
     "yield_strength": 2,
-    "friction": 0.4,
-    "abrasiveness": 0.147
+    "friction": 0.4
   },
   "attuning_elements": {
     "zephyr": 100,
@@ -42,7 +41,6 @@
   "toxicity": 0.2,
   "molten": {
     "viscosity": 100,
-    "density": 0.72,
-    "shear_thickening": 0
+    "density": 0.72
   }
 }

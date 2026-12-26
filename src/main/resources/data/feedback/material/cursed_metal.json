@@ -5,7 +5,6 @@
       "modid": "goety"
     }
   ],
-  "fastener": 3,
   "color": "#4a3a5c",
   "kind": "metal",
   "traits": [
@@ -30,13 +29,11 @@
     "toughness": 28,
     "ductility": 3,
     "yield_strength": 24,
-    "friction": 0.6,
-    "abrasiveness": 0.48
+    "friction": 0.6
   },
   "molten": {
     "viscosity": 6,
-    "density": 6.66,
-    "shear_thickening": 0
+    "density": 6.66
   },
   "separation": {
     "magnetism": 0,

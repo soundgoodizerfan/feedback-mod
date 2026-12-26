@@ -2,6 +2,12 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-26
+
+- Every metal's fasteners fit a fastener slot. Their quality (1 to 5) follows the metal's strength, toughness and corrosion resistance (see Fasteners, Quality).
+- The Power Cutter's Waterjet Head takes gem or dust grit of 44 St hardness or more; harder grit wears the nozzle faster (see Power Cutter).
+- Slime and soul oil stiffen as a pump pushes them faster, up to 6 times at 20 mB per tick (see Pump, Notes).
+
 ## 2026-12-25
 
 - Dishes are put together in the world. Sneak-use a bowl, plate, skewer, flatbread or dough on a block to set it down, then use foods on it, one at a time. A knife takes the top piece off, an empty hand picks the dish up, and an empty hand while sneaking eats a helping (see Food, Dishes).

@@ -23,13 +23,11 @@
     "toughness": 30,
     "ductility": 6,
     "elastic_modulus": 300, "loss_factor": 0.08, "yield_strength": 15,
-    "friction": 0.5,
-    "abrasiveness": 0.436
+    "friction": 0.5
   },
   "molten": {
     "viscosity": 5,
-    "density": 4.14,
-    "shear_thickening": 0
+    "density": 4.14
   },
   "separation": {
     "reflectivity": 0.5

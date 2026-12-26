@@ -23,14 +23,12 @@
   },
   "mechanical": {
     "friction": 1.5,
-    "abrasiveness": 0,
     "yield_strength": 0.5,
     "toughness": 0.5
   },
   "molten": {
     "viscosity": 10000,
-    "density": 1.42,
-    "shear_thickening": 0
+    "density": 1.42
   },
   "separation": {
     "reflectivity": 0.2

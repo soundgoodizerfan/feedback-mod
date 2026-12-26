@@ -7,7 +7,8 @@
   "soul": 0.7,
   "kind": "fluid",
   "traits": [
-    "flammable"
+    "flammable",
+    "shear_thickening"
   ],
   "hardness": 1,
   "density": 0.93,
@@ -29,8 +30,7 @@
     "flash_point": 40
   },
   "molten": {
-    "viscosity": 15,
-    "shear_thickening": 6
+    "viscosity": 15
   },
   "toxicity": 0.5,
   "separation": {

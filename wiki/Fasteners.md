@@ -4,13 +4,13 @@ Screws, machine bolts, rivets, welding rods, solder wire and glue: the fixings t
 
 ## Obtaining
 
-Each form exists in every metal, named for it ("Steel Screw", "Iron Rivet"). Only the metals in the [quality list](#quality) fit a fastener slot.
+Each form exists in every metal, named for it ("Steel Screw", "Iron Rivet"), and every metal's fasteners fit a fastener slot.
 
 - **Rivet**: hammered from a **nugget** of the metal, by hand: hold a [Hammer](Hammer.md) in one hand and the nugget in the other, as for any hand-hammered piece. A metal the hammer cannot move cannot be hammered into a rivet by hand.
 - **Screw** and **Machine Bolt**: turned from a **rod** of the metal on a [Lathe](Lathe.md), or cut from it by hand with a [File](Hand_Tools.md#filing-a-rod). Hand filing takes about twice the work of the Lathe.
 - **Welding Rod**: a **rod** of any metal drawn thinner in a [Wire Drawer](Wire_Drawer.md#what-it-makes) fitted with a Welding Die.
 - **Solder Wire**: an **ingot** of any [solder](Metals.md#solders) drawn in the [Wire Drawer](Wire_Drawer.md#what-it-makes).
-- **Glue**: a form of an **adhesive**, a material that holds two others together by sticking to both. **Collagen Glue** is boiled from leather and bone with 250 mB of water at about 100 Tu in a vessel over heat; the batch gives 4 glue ([Adhesive Materials](Adhesive_Materials.md#collagen)). Anything sticky that has a quality, such as a slime ball, counts as glue without being made into one.
+- **Glue**: a form of an **adhesive**, a material that holds two others together by sticking to both. **Collagen Glue** is boiled from leather and bone with 250 mB of water at about 100 Tu in a vessel over heat; the batch gives 4 glue ([Adhesive Materials](Adhesive_Materials.md#collagen)). An adhesive, and sticky organic things such as a slime ball, honey or magma cream, count as glue without being made into one. Mud, rubber and coated cloth do not.
 
 A screw or machine bolt can also be turned from a **thread rod**, rolled or cut. See [Thread forms](#thread-forms).
 
@@ -18,17 +18,17 @@ Gun bolts are a different part; see [Gun Parts](Gun_Parts.md).
 
 ## Quality
 
-Quality is a figure from 1 to 5 read from the material; a screw, a bolt and a rivet of one metal share it (a rolled screw or bolt is one level above). A welding rod, solder wire and glue move it by their form: a welding rod gives 1 more than the metal, solder wire 1 less and glue 2 less, within the range 1 to 5. A weld holds best, solder less, glue least.
+Quality is a figure from 1 to 5 worked out from the metal. Strong metals hold best, brittle ones less, and ones that corrode lose up to half. A screw, a bolt and a rivet of one metal share it (a rolled screw or bolt is one level above). A welding rod, solder wire and glue move it by their form: a welding rod gives 1 more than the metal, solder wire 1 less and glue 2 less, within the range 1 to 5. A weld holds best, solder less, glue least.
 
 | Quality | Metals |
 | --- | --- |
-| 1 | Cast iron, copper, gold, lead, silver, tin, zinc |
-| 2 | Aluminum, brass, bronze, iron, wrought iron |
-| 3 | Chromium, manganese steel, nickel, steel |
-| 4 | Cobalt, osmium, tungsten |
-| 5 | Netherite, stainless steel, titanium |
+| 1 | Cast iron, copper, zinc, tin, gold, silver, lead, nickel, chromium, aluminum, platinum, palladium, alnico, manganese, every solder |
+| 2 | Iron, brass, bronze, thaumium, beryllium, uranium, vanadium, void metal |
+| 3 | Wrought iron, steel, manganese steel, constantan, cupronickel, cobalt, iridium, invar, duralumin, rhenium, manasteel |
+| 4 | Stainless steel, titanium, tungsten, osmium, molybdenum, rose gold, high-speed steel, mithril, nichrome, stellite, terrasteel, elementium |
+| 5 | Netherite, beryllium copper, Ti-6Al-4V, hardened steel, tempered steel, hardened high-speed steel, tungsten carbide, cermet, ignitium, cursium, witherite |
 
-The table lists metals. Among the sticky materials, collagen is 2 and slime is 1.
+Metals not listed work out the same way from their strength, toughness and corrosion resistance.
 
 ## Thread forms
 

@@ -91,8 +91,6 @@ public final class MaterialFacets {
 
     // --- making and working ---
 
-    /** Coarse quality, 1 to 5, of a screw, bolt or rivet made of it. */
-    public static final MaterialFacet<Optional<Integer>> FASTENER = some("fastener", Codec.intRange(1, 5));
     /** The temperature (Tu) at which a shape-memory metal returns to its set shape. */
     public static final MaterialFacet<Optional<Float>> TRANSITION = floating("transition", -273f, Float.MAX_VALUE);
     /** The metal body a converted vanilla tool or armour of this crystal is set in. */

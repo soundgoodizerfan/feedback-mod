@@ -317,6 +317,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         ALLOY, FLAMMABLE, FIREPROOF, TRANSPARENT, LUMINOUS,
         /** Gives off light when hot enough to glow (every metal does; other materials opt in). */
         INCANDESCENT, FIBROUS, POROUS, STICKY,
+        /** A liquid or gel that stiffens the faster it is pushed (cornstarch in water; slime, soul oil): a pump labours on it, a lining of it stiffens under a blow. */
+        SHEAR_THICKENING,
         /** Woven or spun fibre (wool, linen, canvas, a synthetic cloth): takes dye unless its file says {@code "dyeable": false} ({@link Material#dyes}). */
         CLOTH,
         /** Timber: grown wood a saw cuts across the grain (a form type's {@code traits} opens {@code shaving} to it; kerf falls as shavings). */
@@ -629,7 +631,6 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * @param ductility     cold deformation steps it survives before cracking.
      * @param yieldStrength load a part of it takes before it bends (frames, shafts, engines).
      * @param friction      sliding coefficient, for brakes, clutches, bearings and tires.
-     * @param abrasiveness  0 to 1: how fast cutting it spends a grinding wheel's grit.
      * @param hardenable    whether a quench hardens it rather than merely cooling it.
      * @param crushEnergy   Work one litre of it absorbs crushing at its plateau (a foam, a honeycomb); real figure in kJ per litre
      *                      (aluminium foam about 10). Absent means it only bends or breaks. Read by an armour lining
@@ -638,8 +639,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                      stretch (absent or 0 is gas-tight). Read by {@code vehicle/air/Skin}.
      */
     public record Mechanical(Optional<St> toughness, Optional<Integer> ductility, Optional<St> yieldStrength,
- Optional<Float> friction, Optional<Float> abrasiveness,
-                             boolean hardenable, Optional<Damping> damping, Optional<Float> permeability,
+                             Optional<Float> friction, boolean hardenable, Optional<Damping> damping, Optional<Float> permeability,
                              Optional<Hydrogen> hydrogen, Optional<Float> crushEnergy,
                              Optional<Float> elasticModulus, Optional<Float> lossFactor) {
         /**
@@ -669,14 +669,13 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         }
 
         static final Mechanical NONE = new Mechanical(Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty(), false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+                Optional.empty(), false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
 
         static final Codec<Mechanical> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Units.codec(St::new).optionalFieldOf("toughness").forGetter(Mechanical::toughness),
                 Codec.INT.optionalFieldOf("ductility").forGetter(Mechanical::ductility),
                 Units.codec(St::new).optionalFieldOf("yield_strength").forGetter(Mechanical::yieldStrength),
                 Codec.FLOAT.optionalFieldOf("friction").forGetter(Mechanical::friction),
-                Codec.FLOAT.optionalFieldOf("abrasiveness").forGetter(Mechanical::abrasiveness),
                 Codec.BOOL.optionalFieldOf("hardenable", false).forGetter(Mechanical::hardenable),
                 Damping.CODEC.optionalFieldOf("damping").forGetter(Mechanical::damping),
                 Codec.FLOAT.optionalFieldOf("permeability").forGetter(Mechanical::permeability),
@@ -694,19 +693,15 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * @param viscosity relative to water (1). §3 names viscosity as not yet earning its place; it is
      *                  recorded for a misrun in a mold, and stays unread until that is a decision.
      * @param density   liquid density -- slag floats off a heavier melt.
-     * @param shearThickening how much its viscosity multiplies by at the reference flow ({@code FTuning.SHEAR_REFERENCE_MB_PER_TICK}):
-     *                  0 is Newtonian (water), above 0 it stiffens the faster it is pushed (cornstarch in water; soul oil).
      * @param immiscible materials this one will not dissolve in as a liquid; either side naming the other is enough. An off-ratio mix
      *                  holding such a pair settles into layers ({@link AlloyMix#layers}).
      */
-    public record Molten(Optional<Float> viscosity, Optional<Density> density, Optional<Float> shearThickening,
-                         java.util.List<ResourceLocation> immiscible) {
-        static final Molten NONE = new Molten(Optional.empty(), Optional.empty(), Optional.empty(), java.util.List.of());
+    public record Molten(Optional<Float> viscosity, Optional<Density> density, java.util.List<ResourceLocation> immiscible) {
+        static final Molten NONE = new Molten(Optional.empty(), Optional.empty(), java.util.List.of());
 
         static final Codec<Molten> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.FLOAT.optionalFieldOf("viscosity").forGetter(Molten::viscosity),
                 Units.codec(Density::new).optionalFieldOf("density").forGetter(Molten::density),
-                Codec.floatRange(0f, Float.MAX_VALUE).optionalFieldOf("shear_thickening").forGetter(Molten::shearThickening),
                 ResourceLocation.CODEC.listOf().optionalFieldOf("immiscible", java.util.List.of()).forGetter(Molten::immiscible)
         ).apply(instance, Molten::new));
     }

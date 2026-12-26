@@ -29,6 +29,6 @@ Aluminum weighs about a third as much as iron and conducts current about six ten
 - **Gas cells.** Eight Aluminum Plates in a ring make two Gas Cell plates ([Gas Cell](Gas_Cell.md)), and a plate patches a hole in a cell.
 - **Reducing vanadinite.** Aluminum nuggets, scrap or swarf reduce vanadinite concentrate to vanadium ([Ore Processing](Ore_Processing.md#leaching-and-winning)).
 - **Alloys.** Duralumin, alnico, titanium 6Al-4V and aluminum foam ([Casting](Casting.md#alloys), [Metals](Metals.md#every-metal)).
-- **Fasteners.** Quality 2 ([Fasteners](Fasteners.md)).
+- **Fasteners.** Quality 1 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.

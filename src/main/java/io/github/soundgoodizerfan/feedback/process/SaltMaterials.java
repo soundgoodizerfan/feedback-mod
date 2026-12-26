@@ -122,7 +122,6 @@ public final class SaltMaterials {
         o.add("thermal", thermal);
         JsonObject mech = new JsonObject();
         mech.addProperty("friction", 0.5);
-        mech.addProperty("abrasiveness", 0.1);
         mech.addProperty("yield_strength", 0.5);
         mech.addProperty("toughness", 0.5);
         o.add("mechanical", mech);
@@ -134,7 +133,6 @@ public final class SaltMaterials {
         JsonObject molten = new JsonObject();
         molten.addProperty("viscosity", 100);
         molten.addProperty("density", round(density * 0.9f));
-        molten.addProperty("shear_thickening", 0);
         o.add("molten", molten);
         return o;
     }

@@ -15,8 +15,7 @@
   "mechanical": {
     "toughness": 4,
     "yield_strength": 1,
-    "friction": 0.3,
-    "abrasiveness": 0
+    "friction": 0.3
   },
   "separation": {
     "reflectivity": 0.85

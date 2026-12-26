@@ -31,7 +31,6 @@
   "mechanical": {
     "yield_strength": 1,
     "friction": 0.5,
-    "abrasiveness": 0,
     "toughness": 5
   },
   "separation": {
@@ -62,8 +61,7 @@
   "toxicity": 0,
   "molten": {
     "viscosity": 100,
-    "density": 1.18,
-    "shear_thickening": 0
+    "density": 1.18
   },
   "conduit": -0.7,
   "accepts": {

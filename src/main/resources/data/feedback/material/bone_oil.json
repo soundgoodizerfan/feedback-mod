@@ -24,8 +24,7 @@
     "spread": 0.2
   },
   "molten": {
-    "viscosity": 400,
-    "shear_thickening": 0
+    "viscosity": 400
   },
   "toxicity": 0.6,
   "ph": 7.2,

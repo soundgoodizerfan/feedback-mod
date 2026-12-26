@@ -18,8 +18,7 @@
   "mechanical": {
     "toughness": 35,
     "yield_strength": 30,
-    "friction": 0.3,
-    "abrasiveness": 0.147
+    "friction": 0.3
   },
   "separation": {
     "reflectivity": 0.05
@@ -28,8 +27,7 @@
   "toxicity": 0,
   "molten": {
     "viscosity": 100000,
-    "density": 1.44,
-    "shear_thickening": 0
+    "density": 1.44
   },
   "electrical": {
     "conductivity": 0.001,

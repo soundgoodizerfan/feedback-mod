@@ -101,8 +101,7 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
                     new Fig("toughness", m -> unit(m.mechanical().toughness()), false, false),
                     new Fig("yield", m -> unit(m.mechanical().yieldStrength()), false, false),
                     new Fig("density", m -> unit(m.density()), false, false),
-                    new Fig("friction", m -> number(m.mechanical().friction()), false, false),
-                    new Fig("abrasiveness", m -> number(m.mechanical().abrasiveness()), false, false)),
+                    new Fig("friction", m -> number(m.mechanical().friction()), false, false)),
             Domain.THERMAL, List.of(
                     new Fig("melting_point", m -> moot(m) ? null : unit(m.thermal().meltingPoint()), true, false),
                     new Fig("boiling_point", m -> moot(m) ? null : unit(m.thermal().boilingPoint()), true, false),
@@ -190,7 +189,8 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
             rows.add(new String[] {"hardenable", Component.translatable("feedback.jei.material.yes").getString()});
         txt(rows, "toxicity", m.get(MaterialFacets.TOXICITY));
         txt(rows, "attenuation", m.get(MaterialFacets.ATTENUATION));
-        txt(rows, "shear_thickening", m.molten().shearThickening());
+        if (m.traits().contains(Material.Trait.SHEAR_THICKENING))
+            rows.add(new String[] {"shear_thickening", Component.translatable("feedback.jei.material.yes").getString()});
         m.get(MaterialFacets.COMBUSTION).ifPresent(c -> {
             txt(rows, "burn_ticks", c.burnTicks());
             txt(rows, "oxygen_fraction", Optional.of(c.oxygenFraction()));

@@ -5,7 +5,6 @@
       "modid": "thaumicbases"
     }
   ],
-  "fastener": 3,
   "color": "#6f5fb8",
   "kind": "metal",
   "traits": [
@@ -30,13 +29,11 @@
     "toughness": 55,
     "ductility": 7,
     "elastic_modulus": 260, "loss_factor": 0.08, "yield_strength": 13,
-    "friction": 0.6,
-    "abrasiveness": 0.34
+    "friction": 0.6
   },
   "molten": {
     "viscosity": 6,
-    "density": 6.12,
-    "shear_thickening": 0
+    "density": 6.12
   },
   "separation": {
     "magnetism": 0.6,

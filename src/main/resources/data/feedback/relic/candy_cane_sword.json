@@ -25,7 +25,6 @@
   "mechanical": {
     "toughness": 1,
     "friction": 0.4,
-    "abrasiveness": 0.3,
     "yield_strength": 2
   },
   "separation": {
@@ -47,8 +46,7 @@
   "toxicity": 0,
   "molten": {
     "viscosity": 2000,
-    "density": 1.4,
-    "shear_thickening": 0
+    "density": 1.4
   },
   "relic": {
     "form": "blade",

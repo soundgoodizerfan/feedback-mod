@@ -23,8 +23,7 @@
     "latent_heat_vaporisation": 2200
   },
   "molten": {
-    "viscosity": 1.3,
-    "shear_thickening": 0
+    "viscosity": 1.3
   },
   "toxicity": 1.0,
   "radioactivity": 0.3,

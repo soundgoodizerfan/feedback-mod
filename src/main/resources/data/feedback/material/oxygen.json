@@ -16,8 +16,7 @@
     "oxygen_fraction": 1
   },
   "molten": {
-    "viscosity": 0.02,
-    "shear_thickening": 0
+    "viscosity": 0.02
   },
   "toxicity": 0,
   "separation": {

@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.engineering;
 
-import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
+import io.github.soundgoodizerfan.feedback.core.unit.St;
+import io.github.soundgoodizerfan.feedback.process.Material;
 
 import java.util.Set;
 
@@ -17,8 +19,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Screws, bolts and rivets: forms of any metal ({@code form_type/screw|rivet|machine_bolt}), whose quality is one coarse figure read
- * from the material ({@code fastener}, 1 to 5; absent means the stuff makes no fastener). The Engineering Table spends them per
+ * Screws, bolts and rivets: forms of any metal ({@code form_type/screw|rivet|machine_bolt}), whose quality is one coarse figure worked
+ * out from the material ({@link #grade}, 1 to 5). The Engineering Table spends them per
  * assembly; their quality above or below a recipe's floor moves the start condition ({@link io.github.soundgoodizerfan.feedback.modular.type.ModularFit.Start}).
  * The gun's {@code bolt} part is another form and not a fastener, so the fastener bolt is named {@code machine_bolt}.
  */
@@ -49,7 +51,7 @@ public final class Fasteners {
      * How a fixing's form moves the quality its material gives (the joint it makes): a weld is the strongest, a screw, bolt or rivet is what the
      * material is, solder is weaker and glue weakest. A rolled thread is worked, not cut away, so its screw or bolt is a level stronger; a cut thread
      * leaves the metal as it was and is exact (an assembly that cannot take play refuses the rolled form through {@code not_forms}).
-     * Added to the material's {@code fastener} level and held to 1..5.
+     * Added to the material's {@link #grade} and held to 1..5.
      */
     private static int bias(String form) {
         return switch (form) {
@@ -107,7 +109,26 @@ public final class Fasteners {
         return FORMS.contains(form);
     }
 
-    /** The quality (1 to 5) of {@code stack} as a fastener, or 0 when it is not one (not a fastener form, or its material makes none). */
+    /** Invented. The holding strength (St) at which a fastener's material reaches grade 2, 3, 4 and 5, and the toughness (St) at which half its strength counts. */
+    private static final float[] GRADES = {3f, 5.5f, 10f, 20f};
+    private static final float TOUGHNESS_HALF = 20f;
+
+    /**
+     * The grade (1 to 5) of a fastener of {@code m}: how much it holds, its yield strength, less for a brittle one (its head snaps off as it is
+     * driven) and up to half for one that corrodes (it seizes and thins in its hole).
+     */
+    public static int grade(Material m) {
+        float toughness = m.mechanical().toughness().map(St::value).orElse(0f);
+        float holds = m.mechanical().yieldStrength().map(St::value).orElse(0f) * (0.5f + 0.5f * m.corrosionResistance().orElse(0f))
+                * GearTuning.saturate(toughness, TOUGHNESS_HALF);
+        int grade = 1;
+        for (float step : GRADES)
+            if (holds >= step)
+                grade++;
+        return grade;
+    }
+
+    /** The quality (1 to 5) of {@code stack} as a fastener, or 0 when it is not one. */
     public static int quality(ItemStack stack) {
         return quality(stack, DEFAULT_ANY);
     }
@@ -121,18 +142,21 @@ public final class Fasteners {
         return MaterialIngredient.locate(stack.getItem())
                 .filter(l -> need.accepts(fixingForm(l)))
                 .filter(l -> isFastenerForm(fixingForm(l)))
-                .flatMap(l -> l.material().get(MaterialFacets.FASTENER).map(q -> Math.max(1, Math.min(5, q + bias(fixingForm(l))))))
+                .map(l -> Math.max(1, Math.min(5, grade(l.material()) + bias(fixingForm(l)))))
                 .orElse(0);
     }
 
     /**
      * The fixing a stack is: its form when that is a fastener form, else {@code glue} for anything sticky (a slime ball, a hide glue): by what it
-     * is, not what it is called.
+     * is, not what it is called. Mud, rubber and coated cloth cling but do not set between two parts, so they are no glue.
      */
-    private static String fixingForm(io.github.soundgoodizerfan.feedback.process.Material.Located l) {
+    private static String fixingForm(Material.Located l) {
         if (FORMS.contains(l.form()))
             return l.form();
-        return l.material().traits().contains(io.github.soundgoodizerfan.feedback.process.Material.Trait.STICKY) ? "glue" : l.form();
+        Material m = l.material();
+        Material.Kind kind = m.kind().orElse(null);
+        return m.traits().contains(Material.Trait.STICKY) && !m.traits().contains(Material.Trait.CLOTH)
+                && (kind == Material.Kind.ADHESIVE || kind == Material.Kind.ORGANIC) ? "glue" : l.form();
     }
 
     /** Whether {@code stack} can sit in a fastener slot. */

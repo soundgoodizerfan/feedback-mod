@@ -35,6 +35,6 @@ Stainless steel is harder, tougher and stronger than steel, and resists corrosio
 
 - **Fission plant.** Stainless Steel Plates go into the [Fission Reactor](Fission_Reactor.md) core, its fuel channels and coolant parts, and into every kind of fuel rod ([Nuclear Fuel](Nuclear_Fuel.md)).
 - **Instruments.** A Stainless Steel Plate goes into the Flux Meter ([Instruments](Instruments.md#flux-meter)).
-- **Fasteners.** Quality 5, the best ([Fasteners](Fasteners.md)).
+- **Fasteners.** Quality 4 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.

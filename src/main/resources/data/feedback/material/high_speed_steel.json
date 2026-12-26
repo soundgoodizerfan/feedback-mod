@@ -1,5 +1,4 @@
 {
-  "fastener": 4,
   "color": "#8d939c",
   "kind": "metal",
   "traits": [
@@ -25,13 +24,11 @@
     "ductility": 5,
     "elastic_modulus": 215, "loss_factor": 0.05, "yield_strength": 25,
     "friction": 0.5,
-    "abrasiveness": 0.404,
     "hardenable": true
   },
   "molten": {
     "viscosity": 6,
-    "density": 7.3,
-    "shear_thickening": 0
+    "density": 7.3
   },
   "separation": {
     "reflectivity": 0.6,

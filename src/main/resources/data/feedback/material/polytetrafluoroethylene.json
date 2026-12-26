@@ -19,8 +19,7 @@
     "toughness": 2,
     "ductility": 15,
     "yield_strength": 0.5,
-    "friction": 0.05,
-    "abrasiveness": 0
+    "friction": 0.05
   },
   "electrical": {
     "insulation": "trunk"
@@ -35,8 +34,7 @@
   "toxicity": 0.3,
   "molten": {
     "viscosity": 10000000.0,
-    "density": 1.98,
-    "shear_thickening": 0
+    "density": 1.98
   },
   "attuning_elements": {
     "brine": -100,

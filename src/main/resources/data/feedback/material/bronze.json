@@ -1,5 +1,4 @@
 {
-  "fastener": 2,
   "color": "#b8864b",
   "attuning_elements": {
     "loam": 50
@@ -28,13 +27,11 @@
     "toughness": 50,
     "ductility": 8,
     "elastic_modulus": 110, "loss_factor": 0.1, "yield_strength": 8,
-    "friction": 0.3,
-    "abrasiveness": 0.259
+    "friction": 0.3
   },
   "molten": {
     "viscosity": 4.0,
-    "density": 8,
-    "shear_thickening": 0
+    "density": 8
   },
   "separation": {
     "reflectivity": 0.6

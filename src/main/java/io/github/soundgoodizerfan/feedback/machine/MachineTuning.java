@@ -627,6 +627,8 @@ public final class MachineTuning {
     /** A waterjet head: cuts' worth of grit one piece of grit stock loads, the most a head holds, the least abrasiveness a grit needs, and nozzle wear units a cut spends per point of the grit's abrasiveness. */
     public static final int WATERJET_GRIT_PER_PIECE = 8, WATERJET_GRIT_MAX = 64;
     public static final float WATERJET_GRIT_MIN_ABRASIVENESS = 0.5f, WATERJET_NOZZLE_WEAR_PER_ABRASIVENESS = 0.6f;
+    /** Invented. Grit's abrasiveness (0 to 1) is read from its hardness: 0.5 at {@code GRIT_HARDNESS_HALF} St, and {@code GRIT_PER_FOLD} more for each e-fold harder (stone just cuts, diamond is 1). */
+    public static final float GRIT_HARDNESS_HALF = 44f, GRIT_PER_FOLD = 0.16f;
     /** The cutter's water tank (mB) and the water one waterjet cut drives through the nozzle (mB). Placeholder. */
     public static final int WATERJET_TANK_MB = 2000, WATERJET_WATER_PER_CUT = 25;
 

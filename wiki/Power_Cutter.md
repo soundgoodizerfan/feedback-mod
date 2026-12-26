@@ -22,7 +22,7 @@ feedback:plasma_head
 feedback:waterjet_head
 ```
 
-Right-click the cutter with a gem or dust of a hard, abrasive material (abrasiveness 0.5 or more; garnet is the natural one, ruby and diamond also work) to load the Waterjet Head. Each piece loads eight cuts' worth, up to sixty-four. Each cut spends one grit and some water. A head with no grit holds the cycle and keeps the input. The nozzle wears by how abrasive the grit is.
+Right-click the cutter with a gem or dust of a hard material (hardness 44 St or more; garnet is the natural one, ruby and diamond also work, and so do mana diamond and dragonstone gems; the dusts of hex ash and grim talc do not) to load the Waterjet Head. Each piece loads eight cuts' worth, up to sixty-four. Each cut spends one grit and some water. A head with no grit holds the cycle and keeps the input. The harder the grit, the faster the nozzle wears.
 
 The waterjet also needs water. The cutter has a small water tank: fill it by using a water bucket on the cutter, or pipe water into it. A head with no water in the tank holds the cycle and keeps the input, the same as a dry nozzle. Jade says whether the tank is dry, low or holds water.
 
@@ -60,7 +60,7 @@ A stick that covers the stock keeps the cutter to the recorded cut.
 
 ## Head wear
 
-A Waterjet Head's nozzle wears with each cut, more with more abrasive grit. A saw or plasma head wears only from misuse, and misuse wears all three:
+A Waterjet Head's nozzle wears with each cut, more with harder grit. A saw or plasma head wears only from misuse, and misuse wears all three:
 
 - stock harder than the head,
 - a full output (the cut waits and wears the head each time it retries),

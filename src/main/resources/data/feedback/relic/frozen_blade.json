@@ -76,7 +76,6 @@
       }
     }
   },
-  "fastener": 3,
   "color": "#5b86e6",
   "kind": "metal",
   "traits": [
@@ -101,13 +100,11 @@
     "toughness": 28,
     "ductility": 6,
     "yield_strength": 24,
-    "friction": 0.5,
-    "abrasiveness": 0.3
+    "friction": 0.5
   },
   "molten": {
     "viscosity": 6,
-    "density": 6.6,
-    "shear_thickening": 0
+    "density": 6.6
   },
   "separation": {
     "magnetic": false,

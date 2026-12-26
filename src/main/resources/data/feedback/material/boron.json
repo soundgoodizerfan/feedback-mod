@@ -22,13 +22,11 @@
     "toughness": 3,
     "ductility": 0.05,
     "yield_strength": 25,
-    "friction": 0.4,
-    "abrasiveness": 0.806
+    "friction": 0.4
   },
   "molten": {
     "viscosity": 5,
-    "density": 2.08,
-    "shear_thickening": 0
+    "density": 2.08
   },
   "separation": {
     "reflectivity": 0.3

@@ -19,7 +19,6 @@
   "mechanical": {
     "toughness": 1,
     "friction": 0.3,
-    "abrasiveness": 0.213,
     "yield_strength": 0.5
   },
   "electrical": {
@@ -41,8 +40,7 @@
   "toxicity": 1.0,
   "molten": {
     "viscosity": 100,
-    "density": 6.75,
-    "shear_thickening": 0
+    "density": 6.75
   },
   "perks": {"toxic": 1},
   "attuning_elements": {

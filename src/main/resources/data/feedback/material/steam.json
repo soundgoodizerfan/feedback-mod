@@ -13,8 +13,7 @@
     "latent_heat_vaporisation": 2257
   },
   "molten": {
-    "viscosity": 0.01,
-    "shear_thickening": 0
+    "viscosity": 0.01
   },
   "toxicity": 0,
   "separation": {

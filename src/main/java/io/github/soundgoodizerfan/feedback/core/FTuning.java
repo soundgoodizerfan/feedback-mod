@@ -289,10 +289,10 @@ public final class FTuning {
     public static final float BOIL_LATENT_SCALE = 0.0089f;
 
     /**
-     * Invented. The flow, in mB per tick through one pipe or pump, at which a fluid's {@code shear_thickening} figure is
-     * the multiplier its viscosity has reached (read by the pump; the pipe's own flow does not read it).
+     * Invented. A fluid with the {@code shear_thickening} trait is stiffer by {@code SHEAR_GAIN} times its rest viscosity at a flow of
+     * {@code SHEAR_REFERENCE_MB_PER_TICK} through one pump, in proportion below and above (the pipe's own flow does not read it).
      */
-    public static final float SHEAR_REFERENCE_MB_PER_TICK = 20f;
+    public static final float SHEAR_REFERENCE_MB_PER_TICK = 20f, SHEAR_GAIN = 5f;
 
     /** Invented. The stiffness (1 at rest) past which a pump labouring on a shear-thickening fluid counts as misused. */
     public static final float SHEAR_JAM_STIFFNESS = 3f;

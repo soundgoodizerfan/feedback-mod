@@ -1,7 +1,6 @@
 {
   "color": "#b8873f",
   "kind": "adhesive",
-  "fastener": 2,
   "traits": [
     "sticky",
     "flammable"
@@ -24,8 +23,7 @@
     "toughness": 1,
     "ductility": 5,
     "yield_strength": 2,
-    "friction": 0.5,
-    "abrasiveness": 0.02
+    "friction": 0.5
   },
   "electrical": {
     "insulation": "lv"
@@ -37,8 +35,7 @@
   "toxicity": 0,
   "molten": {
     "viscosity": 5000.0,
-    "density": 1.1,
-    "shear_thickening": 0
+    "density": 1.1
   },
   "exclude": [
     "block"
