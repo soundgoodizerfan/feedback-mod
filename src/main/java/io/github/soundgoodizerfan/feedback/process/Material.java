@@ -331,6 +331,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         PASTE,
         /** What a dish's roles are told apart by (dish spec 2.1): a grain or tuber, meat or fish, a plant, a strong small addition. */
         STARCHY, PROTEIN, VEGETAL, SEASONING,
+        /** Breaks down to a pulp as it cooks (tomato, apple, onion): what lets a pot of it thicken into a sauce without being minced. */
+        PULPY,
         /** A root or tuber (modular foods spec 2): what names a cut potato fries and a mashed one mash. */
         TUBER,
         /** Sharp and wet (modular foods spec 2): what lets a minced vegetable in a bowl be a salsa. */

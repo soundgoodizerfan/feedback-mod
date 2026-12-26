@@ -1,6 +1,8 @@
 {
   "kind": "grain",
-  "traits": [],
+  "traits": [
+    "starchy"
+  ],
   "hardness": 1,
   "forms": {
     "raw": "minecraft:wheat",

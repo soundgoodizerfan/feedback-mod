@@ -11,6 +11,7 @@ import java.util.Optional;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.item.Meal;
+import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -66,7 +67,10 @@ public final class DishBake {
     public static final String FOOD = "food";
 
     /** The pot serving words, so a soup's name can say which one it was poured from. */
-    public static final List<String> SERVINGS = List.of("broth", "stew", "scorched");
+    public static final List<String> SERVINGS = List.of("broth", "stew", "scorched", "sauce");
+
+    /** A sauce fill's figures as part state: the water it is, how well it holds, and the share of that hold only an emulsion gives. {@link #SHARE} is how much of a serving it is. */
+    public static final String SAUCE_WATER = "water", SAUCE_HOLD = "hold", SAUCE_BOUND = "bound";
 
     /** The part state that carries a food's state ({@link FoodState}), written when it is laid. */
     private static final String COOK = "cook", MOISTURE = "moisture", PATHOGEN = "pathogen", TOXIN = "toxin",
@@ -102,6 +106,12 @@ public final class DishBake {
             out.put("fat", meal.fat());
             out.put("fibre", meal.fibre());
             out.put(SERVING, (float) Math.max(0, SERVINGS.indexOf(meal.dish())));
+            meal.sauce().ifPresent(s -> {
+                out.put(SAUCE_WATER, s.water());
+                out.put(SAUCE_HOLD, s.hold());
+                out.put(SAUCE_BOUND, s.bound());
+                out.put(SALT, s.salt());
+            });
             meal.compounds().forEach((name, strength) -> out.put(COMPOUND + name, strength));
             meal.ingredients().forEach((name, share) -> out.put(ING + name, share));
         }
@@ -140,6 +150,21 @@ public final class DishBake {
     /** Whether it runs: a pot serving or a finished soup or stew. Only a container that holds liquid takes it, and a knife cannot lift it out. */
     public static boolean liquid(Material m) {
         return m.traits().contains(Material.Trait.BROTH) || m.kind().orElse(null) == Material.Kind.DISH;
+    }
+
+    /** Whether a serving fill is a sauce: thick enough to coat food, it lies on the foods and is none of the eight places. */
+    public static boolean sauce(Fill f) {
+        return f.state().containsKey(SERVING) && Math.round(f.state(SERVING, 0f)) == SERVINGS.indexOf("sauce");
+    }
+
+    /** Whether the fill {@code f} of {@code m} is a sauce coating foods (a serving of the sauce word). */
+    public static boolean coat(Fill f, Material m) {
+        return m.traits().contains(Material.Trait.BROTH) && sauce(f);
+    }
+
+    /** As {@link #liquid(Material)} for a laid fill: a sauce that holds stays on any container, and a knife still cannot lift it. */
+    public static boolean runs(Fill f, Material m) {
+        return liquid(m) && !(coat(f, m) && f.state(SAUCE_HOLD, 0f) >= VesselTuning.POT_SAUCE_HOLD);
     }
 
     /** Whether it is a dry seasoning (salt, sugar, pepper): a pinch over the dish. It takes no room and lies between no two foods. */
@@ -202,13 +227,21 @@ public final class DishBake {
         Fill lid = container == null ? null : lid(container, foods(build), materials);
         Map<ResourceLocation, Fill> first = new java.util.LinkedHashMap<>();
         Map<ResourceLocation, Float> amounts = new HashMap<>();
+        List<Fill> coats = new ArrayList<>();
         for (Fill f : foods(build)) {
             Material m = materials.get(f.material());
             if (m == null || pinch(m) || f == lid)
                 continue;
+            if (coat(f, m)) {
+                coats.add(f);
+                continue;
+            }
             first.putIfAbsent(f.material(), f);
             amounts.merge(f.material(), amount(f), Float::sum);
         }
+        // Sauce over nothing is a bowl of sauce, and leads it.
+        if (first.isEmpty())
+            return coats;
         List<Fill> out = new ArrayList<>(first.values());
         out.sort(java.util.Comparator.comparingDouble(f -> -amounts.get(f.material())));
         return out;
@@ -291,9 +324,10 @@ public final class DishBake {
 
     /**
      * One step of exchange across {@code pairs}: {@code k} of the gap moves from the larger to the smaller, so the sum is conserved (water and
-     * warmth share it). A part touching many shares its step, so the largest never overshoots.
+     * warmth share it). A part touching many shares its step, so the largest never overshoots. {@code pass} is how much of its water each part lets
+     * through (a fat coat keeps it in), or null when all of it.
      */
-    private static float[] exchange(float[] values, List<int[]> pairs, float k) {
+    private static float[] exchange(float[] values, List<int[]> pairs, float k, float[] pass) {
         float[] out = values.clone();
         if (k <= 0f)
             return out;
@@ -304,15 +338,49 @@ public final class DishBake {
         }
         for (int[] p : pairs) {
             float share = Math.max(1, Math.max(degree[p[0]], degree[p[1]]) - 1);
-            float t = k * (values[p[1]] - values[p[0]]) / (2f * share);
+            float t = k * (values[p[1]] - values[p[0]]) / (2f * share) * (pass == null ? 1f : pass[p[0]] * pass[p[1]]);
             out[p[0]] += t;
             out[p[1]] -= t;
         }
         return out;
     }
 
-    /** One food unit of the dish: its fill, its material, and its place in the stack ({@code -1} for a pinch, which touches nothing). */
-    private record Piece(Fill fill, Material material, int at) {
+    /** Places that are no food's: a pinch touches nothing, a sauce coats the foods (its {@code under} is the last food laid before it, {@code -1} for none). */
+    private static final int PINCH = -1, COAT = -2;
+
+    /** One food unit of the dish: its fill, its material, and its place in the stack ({@link #PINCH} or {@link #COAT} for what lies between none). */
+    private record Piece(Fill fill, Material material, int at, int under) {
+    }
+
+    /** What a sauce does to the dish: its share of a serving once what ran off is gone, and the foods it touches. */
+    private record Coat(float share, int[] touched) {
+    }
+
+    private static boolean dough(Material m) {
+        return m.traits().contains(Material.Trait.KNEADABLE) || m.traits().contains(Material.Trait.LOAF) || m.traits().contains(Material.Trait.PASTRY)
+                || m.traits().contains(Material.Trait.WRAPPER);
+    }
+
+    /** The foods a sauce touches: all of them while it pours, only the one laid just before it once it is too thick to. */
+    private static int[] touches(float hold, int under, int n) {
+        if (hold <= VesselTuning.POT_DIP_HOLD) {
+            int[] all = new int[n];
+            for (int i = 0; i < n; i++)
+                all[i] = i;
+            return all;
+        }
+        return under >= 0 ? new int[] {under} : new int[0];
+    }
+
+    /** Whether the dish, or a food a sauce touches, is hotter than an emulsion stands. */
+    private static boolean hot(float warmth, float[] heat, int[] touched) {
+        float limit = ModularTuning.SAUCE_SPLIT_TU.value();
+        if (warmth > limit)
+            return true;
+        for (int t : touched)
+            if (heat[t] > limit)
+                return true;
+        return false;
     }
 
     /**
@@ -340,15 +408,22 @@ public final class DishBake {
                 units.add(f.withCount(1));
         List<Piece> pieces = new ArrayList<>();
         float[] water = new float[units.size()], heat = new float[units.size()];
+        Material[] stuff = new Material[units.size()];
         int n = 0;
         for (Fill f : units) {
             Material m = materials.get(f.material());
-            if (m == null || !edible(m) || liquid(m) && !wet)
+            if (m == null || !edible(m) || runs(f, m) && !wet)
                 return Optional.empty();
             if (pinch(m)) {
-                pieces.add(new Piece(f, m, -1));
+                pieces.add(new Piece(f, m, PINCH, -1));
                 continue;
             }
+            // A sauce is no link in the laying chain: the foods either side of it still touch each other.
+            if (coat(f, m)) {
+                pieces.add(new Piece(f, m, COAT, n - 1));
+                continue;
+            }
+            stuff[n] = m;
             if (m.traits().contains(Material.Trait.BROTH)) {
                 water[n] = ModularTuning.SERVING_MOISTURE;
                 heat[n] = f.state(ENV, ThermalTuning.AMBIENT_TU.value());
@@ -357,7 +432,46 @@ public final class DishBake {
                 water[n] = own.moisture();
                 heat[n] = own.tempTu();
             }
-            pieces.add(new Piece(f, m, n++));
+            pieces.add(new Piece(f, m, n++, -1));
+        }
+        // Warmth walks the touching pairs, the sum kept, so the dish leaves at the mean of its parts.
+        float warmth = 0f;
+        for (int i = 0; i < n; i++)
+            warmth += heat[i];
+        // Sauce alone is as warm as it is itself.
+        if (n == 0)
+            for (Piece piece : pieces)
+                if (piece.at() == COAT)
+                    warmth = Math.max(warmth, piece.fill().state(ENV, ThermalTuning.AMBIENT_TU.value()));
+        warmth /= Math.max(1, n);
+        // What each sauce does: it wets the foods it touches (a dry one is rescued, dough goes soggy), and fat on a coated food keeps its water in.
+        float[] pass = new float[n], coatWater = new float[units.size()];
+        java.util.Arrays.fill(pass, 1f);
+        boolean[] lifted = new boolean[units.size()], soggy = new boolean[units.size()];
+        Map<Piece, Coat> coats = new java.util.IdentityHashMap<>();
+        List<int[]> wets = new ArrayList<>();
+        for (Piece piece : pieces) {
+            if (piece.at() != COAT)
+                continue;
+            Fill p = piece.fill();
+            float fat = p.state("fat", 0f), share = p.state(SHARE, 1f);
+            int[] touched = touches(p.state(SAUCE_HOLD, 0f), piece.under(), n);
+            // An emulsion that is too hot has split: it no longer holds or shields, and on a container that lets liquid out half of it runs off.
+            if (p.state(SAUCE_BOUND, 0f) > ModularTuning.SAUCE_SPLIT_BOUND && hot(warmth, heat, touched)) {
+                touched = touches(0f, piece.under(), n);
+                fat = 0f;
+                if (!wet)
+                    share *= 0.5f;
+            }
+            float wetness = share / ModularTuning.SAUCE_COAT * p.state(SAUCE_WATER, 0f) * (1f - fat) / Math.max(1, touched.length);
+            for (int t : touched) {
+                lifted[t] |= water[t] < ModularTuning.DISH_DRY_MOISTURE && wetness >= ModularTuning.SAUCE_RESCUE_WET;
+                soggy[t] |= stuff[t] != null && dough(stuff[t]) && wetness >= ModularTuning.SAUCE_SOGGY_WET;
+                pass[t] = Math.min(pass[t], 1f - fat);
+                wets.add(new int[] {t, n + coats.size()});
+            }
+            coatWater[coats.size()] = p.state(SAUCE_WATER, 0f);
+            coats.put(piece, new Coat(share, touched));
         }
         // Each food touches the next one laid; a dough shut over its filling touches the last one too.
         List<int[]> pairs = new ArrayList<>();
@@ -366,19 +480,20 @@ public final class DishBake {
         if (!shell && seal > 0 && n > 2)
             pairs.add(new int[] {0, n - 1});
         float k = ModularTuning.MIGRATION * DishFigures.sealScale(seal);
-        float[] migrated = exchange(water, pairs, k);
+        float[] migrated = exchange(water, pairs, k, pass);
         boolean[] soaked = new boolean[units.size()];
         if (k > 0f)
             for (int[] p : pairs) {
                 int lo = water[p[0]] < water[p[1]] ? p[0] : p[1], hi = p[0] + p[1] - lo;
-                if (water[lo] < ModularTuning.DISH_DRY_MOISTURE && water[hi] > ModularTuning.DISH_SOGGY_MOISTURE)
+                if (water[lo] < ModularTuning.DISH_DRY_MOISTURE && water[hi] > ModularTuning.DISH_SOGGY_MOISTURE && pass[lo] * pass[hi] > ModularTuning.SAUCE_SOAK_PASS)
                     soaked[lo] = true;
             }
-        // Warmth walks the same touching pairs, the sum kept, so the dish leaves at the mean of its parts.
-        float warmth = 0f;
-        for (int i = 0; i < n; i++)
-            warmth += heat[i];
-        warmth = n == 0 ? ThermalTuning.AMBIENT_TU.value() : warmth / n;
+        // A sauce trades water with each food it touches by the same step, so what it gives is what the food takes.
+        if (!coats.isEmpty()) {
+            float[] both = java.util.Arrays.copyOf(migrated, n + coats.size());
+            System.arraycopy(coatWater, 0, both, n, coats.size());
+            migrated = exchange(both, wets, ModularTuning.MIGRATION, null);
+        }
 
         float fill = 0, wetMoisture = -1, wetHunger = 0, wetSaturation = 0;
         float hunger = 0, saturation = 0, pathogen = 0, toxinMass = 0, charred = 0, fatMass = 0, fibreMass = 0, volume = 0;
@@ -388,6 +503,33 @@ public final class DishBake {
         for (Piece piece : pieces) {
             Fill p = piece.fill();
             Material m = piece.material();
+            // A sauce is a serving by its share: what runs off is gone, and it feeds and flavours as much of a serving as is left.
+            if (piece.at() == COAT) {
+                float part = coats.get(piece).share(), v = FTuning.DISH_PART_MB * part, sauceWater = p.state(SAUCE_WATER, 0f);
+                boolean ladled = !ModularBake.drawing() || p.state().containsKey(HUNGER);
+                float servedHunger = (ladled ? p.state(HUNGER, 0f) : ModularTuning.SERVING_REF_HUNGER) * part;
+                float servedSaturation = (ladled ? p.state(SATURATION, 0f) : ModularTuning.SERVING_REF_SATURATION) * part;
+                hunger += servedHunger;
+                saturation += servedSaturation;
+                if (sauceWater > wetMoisture) {
+                    wetMoisture = sauceWater;
+                    wetHunger = servedHunger;
+                    wetSaturation = servedSaturation;
+                }
+                fill += v;
+                pathogen = Math.max(pathogen, p.state(PATHOGEN, 0f));
+                toxinMass += p.state(TOXIN, 0f) * v;
+                fatMass += p.state("fat", 0f) * v;
+                fibreMass += p.state("fibre", 0f) * v;
+                p.state().forEach((key, strength) -> {
+                    if (key.startsWith(COMPOUND))
+                        compoundMass.merge(key.substring(COMPOUND.length()), strength * v, Float::sum);
+                });
+                moistureSum += sauceWater * v;
+                saltSum += p.state(SALT, 0f) * v;
+                volume += v;
+                continue;
+            }
             // A pot serving is a food already baked: its nutrition counts once, and the pot's water is in it.
             if (m.traits().contains(Material.Trait.BROTH)) {
                 float v = FTuning.DISH_PART_MB;
@@ -431,7 +573,8 @@ public final class DishBake {
                 continue;
             }
             rawest = Math.min(rawest, s.cook());
-            boolean soak = soaked[piece.at()];
+            // A food soaked by a wet one is revived and goes soft; a sauce revives a dry food without the soft, and soaks dough soft.
+            boolean soak = soaked[piece.at()], revived = soak || lifted[piece.at()], soft = soak || soggy[piece.at()];
             // The water that has crept in decides whether it still counts as dried out; the dish keeps its own blend.
             FoodState wetted = new FoodState(s.cook(), migrated[piece.at()], s.pathogen(), s.toxin(), s.charred(), s.rot(), 0L, s.tempTu(), s.smoke(), s.salt());
             int cutLevel = Math.round(p.state(CUT, 0f));
@@ -444,10 +587,10 @@ public final class DishBake {
             FoodProperties held = eaten(m, p.form()).orElse(none);
             FoodProperties done = p.form().equals("cooked") ? held : eaten(m, "cooked").orElse(held);
             float scale = share * switch (Cooking.doneness(new Cooking.Entry(food, FTuning.FOOD_CHAR_TU, Optional.empty()), wetted)) {
-                case DRIED -> soak ? 1f : FTuning.FOOD_DRIED_SCALE;
+                case DRIED -> revived ? 1f : FTuning.FOOD_DRIED_SCALE;
                 case CHARRED -> FTuning.FOOD_CHARRED_SCALE;
                 default -> 1f;
-            } * (soak ? ModularTuning.SOAK_SCALE : 1f) * kneaded(p, m);
+            } * (soft ? ModularTuning.SOAK_SCALE : 1f) * kneaded(p, m);
             float h = (held.nutrition() + (done.nutrition() - held.nutrition()) * s.cook()) * scale;
             float sat = (held.saturation() + (done.saturation() - held.saturation()) * s.cook()) * scale;
             hunger += h;
@@ -476,8 +619,8 @@ public final class DishBake {
             if (p != container)
                 fill += v;
         }
-        // Salt or sugar alone in a bowl is no meal.
-        if (volume <= 0 || n == 0)
+        // Salt or sugar alone in a bowl is no meal; sauce alone is one only where it cannot run off.
+        if (volume <= 0 || n == 0 && (coats.isEmpty() || !wet))
             return Optional.empty();
         // A bowl cannot hold a feast: the cap falls on hunger and saturation together, so a small bowl is a small meal.
         float cap = litres * ModularTuning.DISH_HUNGER_PER_LITRE;

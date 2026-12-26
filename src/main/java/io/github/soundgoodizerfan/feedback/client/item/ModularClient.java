@@ -78,7 +78,8 @@ public final class ModularClient {
             if (layer == 0)
                 return 0xFFFFFFFF;
             boolean broth = meal != null && meal.dish().equals("broth");
-            if (layer > 1 && broth != (layer == 4))
+            // a sauce has no pieces and no glints
+            if (layer > 1 && (meal != null && meal.sauce().isPresent() || broth != (layer == 4)))
                 return 0x00FFFFFF; // a broth has no pieces, only the glints and herb of layer 4, painted in their own colours
             if (layer == 4)
                 return 0xFFFFFFFF;

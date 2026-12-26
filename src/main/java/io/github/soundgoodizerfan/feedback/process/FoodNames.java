@@ -250,6 +250,9 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
             int level = Math.round(f.state(DishBake.CUT, 0f));
             cut |= level > 0;
             ragged |= level > 0 && Math.round(f.state(DishBake.EVENNESS, 0f)) == FoodCut.RAGGED;
+            // A sauce is on the foods, not in the pot: it makes no wet dish and no foods of its own here.
+            if (DishBake.coat(f, m))
+                continue;
             if (DishBake.liquid(m)) {
                 wet = DishBake.SERVINGS.get(Math.round(f.state(DishBake.SERVING, 0f)));
                 // What was in the pot is in the dish: the big shares are foods of their own.

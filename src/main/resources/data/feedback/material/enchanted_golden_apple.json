@@ -2,7 +2,8 @@
   "color": "#bd8c28",
   "kind": "fruit",
   "traits": [
-    "vegetal"
+    "vegetal",
+    "pulpy"
   ],
   "hardness": 1,
   "forms": {

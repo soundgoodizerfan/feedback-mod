@@ -309,6 +309,18 @@ public final class VesselTuning {
     /** Invented. Share of solids in the mixture under which a pot is a broth, not a stew. */
     public static final float POT_BROTH_SOLIDS = 0.2f;
 
+    /** Invented. How many times as thick as its own bulk a starch makes the pot once cooked. */
+    public static final float POT_STARCH_POWER = 3f;
+
+    /** Invented. Share of the mixture that must cling for a pot to be a sauce, not a broth or a stew. */
+    public static final float POT_SAUCE_HOLD = 0.5f;
+
+    /** Invented. Hold over which a sauce is too thick to pour and lands as a dollop. */
+    public static final float POT_DIP_HOLD = 0.75f;
+
+    /** Invented. Share of the solids that must have broken down for a thick pot to be a sauce and not a stew of chunks. */
+    public static final float POT_SAUCE_BROKEN = 0.5f;
+
     /** Invented. The figure a smoker has: how much smoke it lays down against a figure-1 vessel. The furnace and blast furnace have none. */
     public static final float SMOKER_SMOKE = 1f;
 

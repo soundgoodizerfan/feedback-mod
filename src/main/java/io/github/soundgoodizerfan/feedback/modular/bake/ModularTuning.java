@@ -1389,6 +1389,24 @@ public final class ModularTuning {
 
     public static final float SOAK_SCALE = 0.85f;
 
+    /** Invented. How much of a serving one coat of sauce is. */
+    public static final float SAUCE_COAT = 0.5f;
+
+    /** Invented. The most sauce a dish takes before it is drenched, in servings (four coats). */
+    public static final float SAUCE_MAX_SHARE = 2f;
+
+    /** Invented. The water a sauce lays on each food it touches (coats times its water share, less what its fat keeps out, over the foods it touches): a dry food is rescued from this on, bread or dough goes soggy from {@link #SAUCE_SOGGY_WET}. */
+    public static final float SAUCE_RESCUE_WET = 0.15f, SAUCE_SOGGY_WET = 0.5f;
+
+    /** Invented. A food coated in fat passes only the rest of its water to the foods it touches; it still counts as soaked by a wet one only while it passes more than this share. */
+    public static final float SAUCE_SOAK_PASS = 0.5f;
+
+    /** Invented. A sauce held only by egg or garlic splits when more than this share of its hold is theirs and the dish, or a food it touches, is warmer than {@link #SAUCE_SPLIT_TU}. */
+    public static final float SAUCE_SPLIT_BOUND = 0.5f;
+
+    /** Invented. The heat in Tu over which an emulsion splits into fat and water. */
+    public static final Tu SAUCE_SPLIT_TU = new Tu(70f);
+
     public static final float SPILL_SHARE = 0.34f;
 
     public static final float CUT_FIBRE_LOSS_PER_LEVEL = 0.25f;

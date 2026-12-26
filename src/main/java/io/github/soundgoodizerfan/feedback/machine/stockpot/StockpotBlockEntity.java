@@ -14,7 +14,11 @@ import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.item.Meal;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.modular.prep.PrepWork;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
+import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
@@ -62,13 +66,18 @@ import java.util.Optional;
  * <li><b>Servings follow volume.</b> Water carries no energy, so a thin pot has many weak servings.</li>
  * </ul>
  *
- * shortcut: nothing is caught up across an unloaded chunk (the pot just waits), and the dish name
- * is two classes (broth, stew) plus scorched; refine when a dish list is wanted.
+ * shortcut: nothing is caught up across an unloaded chunk (the pot just waits), and the dish word
+ * is one of three classes (broth, stew, sauce) plus scorched; refine when a dish list is wanted.
  */
 public class StockpotBlockEntity extends BlockEntity implements io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody {
 
+    /** What a food with no hunger of its own (sugar, a raw egg) brings into the pot. */
+    private static final FoodProperties NO_NUTRITION = new FoodProperties(0, 0f, false, 1.6f, Optional.empty(), java.util.List.of());
+
     private float temperature = ThermalTuning.AMBIENT_TU.value();
     private float water, solid;
+    // Solids that have broken down (minced, powdered), foods that break down as the batch cooks, small starchy grains that do likewise, the starchy part of what broke down, and the water the foods carry.
+    private float pulp, juicy, grain, starch, foodWater;
     // Sum of food mass x volume; over solid it is the mean mass of what is in, which sets how fast the batch cooks.
     private float massSum;
     private float rawNutrition, cookedNutrition, rawSaturation, cookedSaturation;
@@ -111,6 +120,17 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
 
     public float cook() {
         return cook;
+    }
+
+    /** The mB of solids that are broken down now: what was minced or powdered, and what the cook has softened. */
+    private float broken() {
+        return pulp + (juicy + grain) * cook;
+    }
+
+    /** How well the mixture clings, 0 runny to 1 solid: broken solids and starch against the whole volume. */
+    private float hold() {
+        float v = volume();
+        return v <= 0f ? 0f : Mth.clamp((broken() + VesselTuning.POT_STARCH_POWER * (starch + grain) * cook) / v, 0f, 1f);
     }
 
     public float charred() {
@@ -203,9 +223,14 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         float vol = VesselTuning.POT_ITEM_MB * share;
         // A slice's own hunger is rounded down for eating; the pot takes the whole food's figures and the slice's share of them.
         FoodProperties held = share == 1f && food.has(DataComponents.FOOD) ? food.get(DataComponents.FOOD) : FoodCut.food(food).components().get(DataComponents.FOOD);
+        Material what = Material.find(ClientMaterials.on(level), FoodCut.whole(food)).map(Material.Located::material).orElse(null);
+        // Sugar, flour or a raw egg feeds nothing by itself but a dish takes it: it joins the pot at no nutrition.
+        if (held == null) {
+            if (what == null || !DishBake.edible(what) && entry.cooked().isEmpty())
+                return false;
+            held = NO_NUTRITION;
+        }
         FoodProperties done = entry.cooked().map(i -> i.components().get(DataComponents.FOOD)).orElse(held);
-        if (held == null)
-            return false;
         if (done == null || FoodCut.food(food) == entry.cooked().orElse(null))
             done = held;
         var state = Cooking.current(food, entry, level, AmbientTable.at(level, worldPosition).value());
@@ -228,9 +253,29 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         if (!entry.material().isEmpty())
             ingredientMass.merge(entry.material(), vol, Float::sum);
         massSum += entry.food().mass() * vol;
+        foodWater += state.moisture() * vol;
+        if (what != null)
+            breakDown(what, FoodCut.levelOf(food), vol);
         solid += vol;
         changed();
         return true;
+    }
+
+    /**
+     * Sort a food's volume by how it breaks down: minced or powdered at once, a pulpy food and a small starchy grain as the batch cooks, anything
+     * else stays in chunks. A powder here is a granular stuff (sugar): by {@link PrepWork#powder} alone every raw meat would count.
+     */
+    private void breakDown(Material m, int cut, float vol) {
+        boolean starchy = m.traits().contains(Material.Trait.STARCHY);
+        boolean granular = m.kind().orElse(null) == Material.Kind.GRANULAR && PrepWork.powder(m);
+        if (cut == FoodCut.MINCED || granular) {
+            pulp += vol;
+            if (starchy)
+                starch += vol;
+        } else if (m.traits().contains(Material.Trait.PULPY))
+            juicy += vol;
+        else if (starchy && cut == 0 && m.kind().orElse(null) == Material.Kind.GRAIN)
+            grain += vol;
     }
 
     /**
@@ -280,14 +325,18 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         float share = n == 1 ? 1f : (1f - VesselTuning.POT_SETTLE * (1f - mixed)) / n;
         float nutrition = (rawNutrition + (cookedNutrition - rawNutrition) * cook) * VesselTuning.POT_STEW_BONUS * scale * share;
         float saturation = (rawSaturation + (cookedSaturation - rawSaturation) * cook) * VesselTuning.POT_STEW_BONUS * scale * share;
-        if (Math.round(nutrition) < 1 && saturation <= 0f)
+        float hold = hold();
+        // Thick from solids that broke down, not from whole foods crowding the pot: that is a stew.
+        boolean sauce = charred < 0.5f && solid > 0f && broken() >= solid * VesselTuning.POT_SAUCE_BROKEN && hold >= VesselTuning.POT_SAUCE_HOLD;
+        // A sauce of chile and sugar feeds nobody and is still worth having.
+        if (!sauce && Math.round(nutrition) < 1 && saturation <= 0f)
             return ItemStack.EMPTY;
         // A salted pot tolerates more of both, as a salted food does.
         java.util.Map<String, Float> doses = new java.util.HashMap<>();
         compoundMass.forEach((name, mass) -> doses.put(name, mass / v));
         float toxin = toxinMass / v / Cooking.tolerance(Math.min(1f, saltMass / v), doses, "toxin");
         float pathogen = (pathogenMass * (1f - cook) / v + (scum + folded) * VesselTuning.POT_SCUM_HAZARD) / Cooking.tolerance(Math.min(1f, saltMass / v), doses, "pathogen");
-        String dish = charred >= 0.5f ? "scorched" : solid / v < VesselTuning.POT_BROTH_SOLIDS ? "broth" : "stew";
+        String dish = charred >= 0.5f ? "scorched" : sauce ? "sauce" : solid / v < VesselTuning.POT_BROTH_SOLIDS ? "broth" : "stew";
         ItemStack meal = new ItemStack(FItems.MEAL.get());
         java.util.Map<String, Float> shares = new java.util.HashMap<>();
         float seen = 0f;
@@ -296,7 +345,8 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         float whole = seen;
         if (whole > 0f)
             ingredientMass.forEach((name, mass) -> shares.put(name, mass / whole));
-        meal.set(FDataComponents.MEAL.get(), new Meal(dish, pathogen, doses, fatMass / v, fibreMass / v, shares));
+        Optional<Meal.Sauce> figures = sauce ? Optional.of(new Meal.Sauce(Mth.clamp((water + foodWater) / v, 0f, 1f), hold, 0f, Math.min(1f, saltMass / v))) : Optional.empty();
+        meal.set(FDataComponents.MEAL.get(), new Meal(dish, pathogen, doses, fatMass / v, fibreMass / v, shares, figures));
         if (lacing != null) {
             meal.set(FDataComponents.LACING.get(), lacing);
             if (n == 1)
@@ -307,6 +357,11 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         float keep = (n - 1f) / n;
         water *= keep;
         solid *= keep;
+        pulp *= keep;
+        juicy *= keep;
+        grain *= keep;
+        starch *= keep;
+        foodWater *= keep;
         massSum *= keep;
         rawNutrition *= 1f - share;
         cookedNutrition *= 1f - share;
@@ -368,7 +423,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     public void empty() {
         io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         uncredited = 0;
-        water = solid = massSum = rawNutrition = cookedNutrition = rawSaturation = cookedSaturation = toxinMass = pathogenMass = saltMass = boiled = cook = charred = fatMass = fibreMass = mixed = scum = folded = 0f;
+        water = solid = pulp = juicy = grain = starch = foodWater = massSum = rawNutrition = cookedNutrition = rawSaturation = cookedSaturation = toxinMass = pathogenMass = saltMass = boiled = cook = charred = fatMass = fibreMass = mixed = scum = folded = 0f;
         compoundMass.clear();
         ingredientMass.clear();
         lacing = null;
@@ -575,6 +630,11 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         tag.putFloat("Temperature", temperature);
         tag.putFloat("Water", water);
         tag.putFloat("Solid", solid);
+        tag.putFloat("Pulp", pulp);
+        tag.putFloat("Juicy", juicy);
+        tag.putFloat("Grain", grain);
+        tag.putFloat("Starch", starch);
+        tag.putFloat("FoodWater", foodWater);
         tag.putFloat("MassSum", massSum);
         tag.putFloat("RawN", rawNutrition);
         tag.putFloat("CookedN", cookedNutrition);
@@ -623,6 +683,11 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         temperature = tag.contains("Temperature") ? tag.getFloat("Temperature") : ThermalTuning.AMBIENT_TU.value();
         water = tag.getFloat("Water");
         solid = tag.getFloat("Solid");
+        pulp = tag.getFloat("Pulp");
+        juicy = tag.getFloat("Juicy");
+        grain = tag.getFloat("Grain");
+        starch = tag.getFloat("Starch");
+        foodWater = tag.getFloat("FoodWater");
         massSum = tag.getFloat("MassSum");
         rawNutrition = tag.getFloat("RawN");
         cookedNutrition = tag.getFloat("CookedN");

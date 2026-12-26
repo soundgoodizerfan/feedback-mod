@@ -244,7 +244,8 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
             }
             // Poured in, it is what the rest lies in.
             if (DishBake.liquid(m)) {
-                lead = ModularClient.cutColour(f);
+                if (!DishBake.coat(f, m))
+                    lead = ModularClient.cutColour(f);
                 continue;
             }
             ModelResourceLocation model = kind == FeastBlockEntity.Vessel.SKEWER ? container.variant().equals("satay_stick") ? PIECE : CHUNK : shape(f, m);

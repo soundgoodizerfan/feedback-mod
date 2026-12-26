@@ -10,6 +10,9 @@ import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.item.Meal;
+import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -164,6 +167,10 @@ public final class Plating {
         Material.Located what = food(level, food) ? located(food, level).orElse(null) : null;
         if (open == null || what == null)
             return null;
+        // A whole ladled bowl of sauce is poured over the dish, not laid in it.
+        Meal meal = food.get(FDataComponents.MEAL.get());
+        if (meal != null && meal.sauce().isPresent())
+            return pour(base, food, 1f, level);
         Fill container = containerOf(open, data);
         if (rolled(base, level))
             return Laid.refused("rolled");
@@ -189,7 +196,7 @@ public final class Plating {
             return Laid.refused("seasoned");
         if (into >= 0)
             foods.set(into, merged(foods.get(into), add));
-        else if (foods.size() >= MAX_FOODS)
+        else if (places(foods, materials) >= MAX_FOODS)
             return Laid.refused("full");
         else
             foods.add(add);
@@ -204,8 +211,84 @@ public final class Plating {
         if (out.isEmpty())
             return Laid.refused("no");
         if (!pinch)
-            warm(out, base, pieces(open), food, level);
+            warm(out, base, pieces(open), food, 1f, level);
         laced(out, food);
+        return new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull") : null);
+    }
+
+    /** The different foods a dish holds: a sauce coats them and takes none of the {@link #MAX_FOODS} places. */
+    private static int places(List<Fill> foods, Map<ResourceLocation, Material> materials) {
+        return (int) foods.stream().filter(f -> !isCoat(f, materials)).count();
+    }
+
+    private static boolean isCoat(Fill f, Map<ResourceLocation, Material> materials) {
+        Material m = materials.get(f.material());
+        return m != null && DishBake.coat(f, m);
+    }
+
+    /** The same sauce, however much of it and however warm: what is on a hot dish has warmed to it. */
+    private static boolean sameSauce(Fill a, Fill b) {
+        return alike(a.withState(without(a.state())), b.withState(without(b.state())));
+    }
+
+    private static Map<String, Float> without(Map<String, Float> state) {
+        Map<String, Float> out = new HashMap<>(state);
+        out.remove(DishBake.SHARE);
+        out.remove("env");
+        return out;
+    }
+
+    /**
+     * {@code share} of a serving of the sauce in {@code sauce} poured over {@code dish}. The same sauce already on the dish, wherever it lies, only
+     * thickens; a different one lies on its own. A sauce too thick to pour lands as a dollop and is no refusal. Null when {@code dish} is no container
+     * or {@code sauce} no sauce. Server side; both stacks are settled by the caller.
+     */
+    public static Laid pour(ItemStack dish, ItemStack sauce, float share, Level level) {
+        GearData data = GearData.on(level);
+        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
+        GearBuild open = open(dish, data, materials).orElse(null);
+        Meal meal = sauce.get(FDataComponents.MEAL.get());
+        Material.Located what = meal == null || meal.sauce().isEmpty() ? null : located(sauce, level).orElse(null);
+        if (open == null || what == null)
+            return null;
+        if (rolled(dish, level))
+            return Laid.refused("rolled");
+        if (DishBake.lid(containerOf(open, data), DishBake.foods(open), materials) != null)
+            return Laid.refused("closed");
+        Fill add = ModularAssembly.fillFor(data.dishes().get(open.type()).sockets().get(DishBake.FOOD), data, sauce.copyWithCount(1), what, true, false, new int[1]);
+        if (add == null)
+            return Laid.refused("no");
+        if (meal.sauce().get().hold() < VesselTuning.POT_SAUCE_HOLD && !DishBake.holdsLiquid(containerOf(open, data), data))
+            return Laid.refused("runs_out");
+        add = add.withState(DishBake.SHARE, share);
+        open = aged(open, dish, data, materials);
+        List<Fill> foods = new ArrayList<>(DishBake.foods(open));
+        float coats = 0f;
+        int into = -1;
+        for (int i = 0; i < foods.size(); i++)
+            if (isCoat(foods.get(i), materials)) {
+                coats += DishBake.amount(foods.get(i));
+                if (sameSauce(foods.get(i), add))
+                    into = i;
+            }
+        if (coats + share > ModularTuning.SAUCE_MAX_SHARE)
+            return Laid.refused("drenched");
+        if (into >= 0)
+            foods.set(into, foods.get(into).withState(DishBake.SHARE, foods.get(into).state(DishBake.SHARE, 1f) + share));
+        else
+            foods.add(add);
+        GearBuild made = open.with(DishBake.FOOD, foods);
+        DishBake.Dish baked = DishBake.of(made, data, materials).orElse(null);
+        // A sauce over a bare plate is no dish: something to coat goes on first. A bowl holds it by itself.
+        if (baked == null)
+            return Laid.refused("nothing_to_season");
+        if (baked.overflow() > baked.litres() * 1000f * (HEAPED - 1f))
+            return Laid.refused("heaped");
+        ItemStack out = bake(made, dish, data, materials);
+        if (out.isEmpty())
+            return Laid.refused("no");
+        warm(out, dish, pieces(open), sauce, share, level);
+        laced(out, sauce);
         return new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull") : null);
     }
 
@@ -220,11 +303,11 @@ public final class Plating {
         return DishBake.foods(build).stream().mapToInt(Fill::count).sum();
     }
 
-    /** A hot piece warms the dish it is laid on, a piece among as many as lie there. */
-    private static void warm(ItemStack out, ItemStack base, int pieces, ItemStack food, Level level) {
+    /** A hot piece warms the dish it is laid on, a piece among as many as lie there; a sauce counts for its share of one. */
+    private static void warm(ItemStack out, ItemStack base, int pieces, ItemStack food, float weight, Level level) {
         if (!ItemHeat.tracked(base, level) && !ItemHeat.tracked(food, level))
             return;
-        ItemHeat.set(out, new Tu((ItemHeat.get(base, level).value() * pieces + ItemHeat.get(food, level).value()) / (pieces + 1)), level);
+        ItemHeat.set(out, new Tu((ItemHeat.get(base, level).value() * pieces + ItemHeat.get(food, level).value() * weight) / (pieces + weight)), level);
     }
 
     /** State words that must match exactly for two pieces to be the same food; the rest (its water, its cook) may differ a little. */
@@ -275,7 +358,9 @@ public final class Plating {
                 foods.set(i, f.withCount(f.count() - 1));
             else
                 foods.remove(i);
-            boolean any = foods.stream().anyMatch(p -> materials.containsKey(p.material()) && !DishBake.pinch(materials.get(p.material())));
+            // Sauce stays in a bowl; off a plate it goes with the last food it was on.
+            boolean bowl = DishBake.holdsLiquid(containerOf(build, data), data);
+            boolean any = foods.stream().anyMatch(p -> materials.containsKey(p.material()) && !DishBake.pinch(materials.get(p.material())) && (bowl || !isCoat(p, materials)));
             GearBuild left = build.with(DishBake.FOOD, foods);
             ItemStack rest = any ? bake(left, base, data, materials) : bare(left, level);
             if (rest.isEmpty())
