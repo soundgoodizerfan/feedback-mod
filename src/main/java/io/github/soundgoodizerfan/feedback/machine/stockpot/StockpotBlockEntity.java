@@ -448,8 +448,10 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         float whole = seen;
         if (whole > 0f)
             ingredientMass.forEach((name, mass) -> shares.put(name, mass / whole));
-        Optional<Meal.Sauce> figures = sauce ? Optional.of(new Meal.Sauce(Mth.clamp((water + foodWater) / v, 0f, 1f), hold, 0f, Math.min(1f, saltMass / v), 0f, 0f, cook, solid <= 0f ? 0f : Math.min(1f, smokeMass / solid))) : Optional.empty();
-        meal.set(FDataComponents.MEAL.get(), new Meal(dish, pathogen, doses, fatMass / v, fibreMass / v, shares, figures));
+        // A stew that clings as well as a sauce does lies on food too.
+        boolean thick = dish.equals("stew") && hold >= VesselTuning.POT_SAUCE_HOLD;
+        Optional<Meal.Sauce> figures = sauce || thick ? Optional.of(new Meal.Sauce(Mth.clamp((water + foodWater) / v, 0f, 1f), hold, 0f, Math.min(1f, saltMass / v), 0f, 0f, cook, solid <= 0f ? 0f : Math.min(1f, smokeMass / solid))) : Optional.empty();
+        meal.set(FDataComponents.MEAL.get(), new Meal(dish, pathogen, doses, fatMass / v, fibreMass / v, shares, thick ? Optional.empty() : figures, thick ? figures : Optional.empty()));
         if (lacing != null) {
             meal.set(FDataComponents.LACING.get(), lacing);
             if (take && n == 1)

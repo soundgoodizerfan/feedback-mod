@@ -110,20 +110,17 @@ public final class DishBake {
             out.put("fat", meal.fat());
             out.put("fibre", meal.fibre());
             out.put(SERVING, (float) Math.max(0, SERVINGS.indexOf(meal.dish())));
-            meal.sauce().ifPresent(s -> {
-                out.put(SAUCE_WATER, s.water());
-                out.put(SAUCE_HOLD, s.hold());
-                out.put(SAUCE_BOUND, s.bound());
-                out.put(SAUCE_LOOSE, s.loose());
-                out.put(SAUCE_BINDER, s.binder());
-                out.put(SAUCE_COOK, s.cook());
-                out.put(SMOKE, s.smoke());
-                out.put(SALT, s.salt());
-            });
+            meal.sauce().ifPresent(s -> out.putAll(coating(s)));
             meal.compounds().forEach((name, strength) -> out.put(COMPOUND + name, strength));
             meal.ingredients().forEach((name, share) -> out.put(ING + name, share));
         }
         return out;
+    }
+
+    /** What makes a serving fill a coat ({@link #sauce(Fill)}). A thick stew gets it only when it is poured over food: in a bowl it is what the rest lies in. */
+    static Map<String, Float> coating(Meal.Sauce s) {
+        return Map.of(SAUCE_WATER, s.water(), SAUCE_HOLD, s.hold(), SAUCE_BOUND, s.bound(), SAUCE_LOOSE, s.loose(), SAUCE_BINDER, s.binder(), SAUCE_COOK, s.cook(),
+                SMOKE, s.smoke(), SALT, s.salt());
     }
 
     /** The inverse of {@link #servingState}: the whole pot serving a serving fill is, as the meal stack it was laid from (its warmth is the caller's to set from {@link #ENV}). */
@@ -140,7 +137,9 @@ public final class DishBake {
                 f.state(SAUCE_LOOSE, 0f), f.state(SAUCE_BINDER, 0f), f.state(SAUCE_COOK, 0f), f.state(SMOKE, 0f))) : Optional.empty();
         float pathogen = f.state(PATHOGEN, 0f);
         ItemStack out = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.MEAL.get());
-        out.set(FDataComponents.MEAL.get(), new Meal(SERVINGS.get(Math.round(f.state(SERVING, 0f))), pathogen, compounds, f.state("fat", 0f), f.state("fibre", 0f), ingredients, sauce));
+        String word = SERVINGS.get(Math.round(f.state(SERVING, 0f)));
+        boolean stew = word.equals("stew");
+        out.set(FDataComponents.MEAL.get(), new Meal(word, pathogen, compounds, f.state("fat", 0f), f.state("fibre", 0f), ingredients, stew ? Optional.empty() : sauce, stew ? sauce : Optional.empty()));
         out.set(DataComponents.FOOD, new FoodProperties(Math.round(f.state(HUNGER, 0f)), f.state(SATURATION, 0f), false, 1.6f, Optional.empty(),
                 Cooking.hazards(pathogen, f.state(TOXIN, 0f), 0f)));
         io.github.soundgoodizerfan.feedback.process.FoodNames.sauce(out);
@@ -181,12 +180,12 @@ public final class DishBake {
         return m.traits().contains(Material.Trait.BROTH) || m.kind().orElse(null) == Material.Kind.DISH;
     }
 
-    /** Whether a serving fill is a sauce: thick enough to coat food, it lies on the foods and is none of the eight places. */
+    /** Whether a serving fill is a sauce, or a thick stew poured as one: it lies on the foods and is none of the eight places. */
     public static boolean sauce(Fill f) {
-        return f.state().containsKey(SERVING) && Math.round(f.state(SERVING, 0f)) == SERVINGS.indexOf("sauce");
+        return f.state().containsKey(SERVING) && (f.state().containsKey(SAUCE_HOLD) || Math.round(f.state(SERVING, 0f)) == SERVINGS.indexOf("sauce"));
     }
 
-    /** Whether the fill {@code f} of {@code m} is a sauce coating foods (a serving of the sauce word). */
+    /** Whether the fill {@code f} of {@code m} is a sauce coating foods. */
     public static boolean coat(Fill f, Material m) {
         return m.traits().contains(Material.Trait.BROTH) && sauce(f);
     }

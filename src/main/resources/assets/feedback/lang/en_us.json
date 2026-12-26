@@ -15243,7 +15243,7 @@
   "skill.feedback.tree.basics.desc": "What anyone can do. No points needed.",
   "plating.feedback.rolled": "It is rolled up. Hold use with an empty hand and sweep across it to open it.",
   "plating.feedback.closed": "It is closed. Lift the top off with a knife first.",
-  "plating.feedback.runs_out": "A liquid runs off that. Use a bowl.",
+  "plating.feedback.runs_out": "That runs off. Use a bowl, or boil it thicker.",
   "plating.feedback.no": "That does not go in a dish.",
   "plating.feedback.seasoned": "That is enough of that seasoning.",
   "plating.feedback.full": "No room for another kind of food.",
