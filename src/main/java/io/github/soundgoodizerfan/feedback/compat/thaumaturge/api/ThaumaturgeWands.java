@@ -88,7 +88,7 @@ public final class ThaumaturgeWands {
         }
         caps.register(modBus);
         rods.register(modBus);
-        items.register(modBus);
+        io.github.soundgoodizerfan.feedback.compat.Interop.register(io.github.soundgoodizerfan.feedback.compat.Interop.THAUMATURGE, items, modBus);
         // The parts stand in Feedback's parts tab beside the rest.
         modBus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == io.github.soundgoodizerfan.feedback.registry.FCreativeTabs.PARTS.getKey())

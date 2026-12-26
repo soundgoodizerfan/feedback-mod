@@ -35,7 +35,7 @@ final class IronsItems {
                             ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "nuclear_power")))));
 
     static void register(IEventBus modBus) {
-        ITEMS.register(modBus);
+        io.github.soundgoodizerfan.feedback.compat.Interop.register(io.github.soundgoodizerfan.feedback.compat.Interop.IRONS_SPELLBOOKS, ITEMS, modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTab() == FCreativeTabs.MATERIALS.get()) {
                 event.accept(NUCLEAR_RUNE.get());

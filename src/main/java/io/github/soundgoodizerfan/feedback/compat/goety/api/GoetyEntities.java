@@ -34,7 +34,7 @@ final class GoetyEntities {
                     .build("super_mutant"));
 
     static void register(IEventBus modBus) {
-        ENTITIES.register(modBus);
+        io.github.soundgoodizerfan.feedback.compat.Interop.register(io.github.soundgoodizerfan.feedback.compat.goety.GoetyLink.MOD, ENTITIES, modBus);
         modBus.addListener((EntityAttributeCreationEvent event) -> {
             event.put(GHOUL.get(), ZombieServant.setCustomAttributes().build());
             event.put(SUPER_MUTANT.get(), SuperMutant.attributes().build());

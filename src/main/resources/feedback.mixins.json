@@ -72,7 +72,9 @@
     "thaumaturge.LensReadoutMixin",
     "thaumaturge.RequirementIconMixin",
     "guide.NavigationTreeMixin",
-    "jei.ModNameMixin"
+    "jei.ModNameMixin",
+    "jei.FluidModNameMixin",
+    "jade.ModNameMixin"
   ],
   "injectors": {
     "defaultRequire": 1
