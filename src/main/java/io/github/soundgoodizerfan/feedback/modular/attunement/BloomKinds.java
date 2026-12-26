@@ -32,7 +32,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * undeath the other way round ({@link #touch}), and the part decides whose flesh it is. {@code grow} and {@code blight} (heads, and barrels as
  * {@code *_round}) are what a blow does, and what a swing at the ground does to the plants there; {@code quicken_attacker} and
  * {@code blight_attacker} (plates) act on a striker, and on boots on what is underfoot; {@code quicken_wielder} heals whoever holds or wears
- * it out of their food; {@code blight_wielder} drains them, and the undead take them for kin. {@code reap} (a proper name) harvests ripe crops and
+ * it out of their food; {@code blight_wielder} drains them, and the undead take them for kin. {@code reap} (a true name) harvests ripe crops and
  * replants them. No upkeep and no wear; a swing's cost is its cooldown.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)

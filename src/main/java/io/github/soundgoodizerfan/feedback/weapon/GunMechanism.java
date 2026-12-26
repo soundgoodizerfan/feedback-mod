@@ -114,6 +114,11 @@ public interface GunMechanism {
     default void aimChanged(ItemStack gun, boolean aiming, long gameTime) {
     }
 
+    /** Whether a pull that fires nothing still works the gun (a cocked spring let go on an empty chamber), so the client must send it. */
+    default boolean dryFires(ItemStack gun) {
+        return false;
+    }
+
     /** The sound of a pull that cannot fire. */
     default net.minecraft.sounds.SoundEvent dryClick() {
         return io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_DRY_CLICK.get();

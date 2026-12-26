@@ -54,8 +54,8 @@ public final class CurioTuning {
     /** The curio types whose attunements act passively while worn, at half a level (they carry the armour rows of a face piece or lining). */
     public static final java.util.Set<String> PASSIVE_JEWELS = java.util.Set.of("pendant", "circlet", "mask");
 
-    /** The most worn curios together may keep off heat and cold, shave off a fall, or cut of a fume. */
-    public static final float MAX_HEAT_KEPT = 0.5f, MAX_FALL_SOFTEN = 0.25f, MAX_FUME_CUT = 0.3f;
+    /** The most worn curios together may keep off heat and cold, or cut of a fume. */
+    public static final float MAX_HEAT_KEPT = 0.5f, MAX_FUME_CUT = 0.3f;
     /** A roll's recovery may be lengthened this much by snagging gear, no more. */
     public static final float MAX_RECOVERY_ADDED = 3f;
 

@@ -77,9 +77,15 @@ public final class HoldKinds {
             return;
         body.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(body.level(), body.getX(), body.getEyeY() - 0.3, body.getZ(), held);
-        drop.setPickUpDelay(20);
+        drop.setPickUpDelay(disarmTicks(body));
         body.level().addFreshEntity(drop);
         RecallKinds.comeBack(drop, body);
+    }
+
+    /** Ticks before a thing knocked out of {@code body}'s hand can be picked up: fewer the better the glove (and a powered hand) grips, none at a perfect grip. */
+    public static int disarmTicks(LivingEntity body) {
+        return Math.round(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.DISARM_PICKUP_TICKS
+                * (1f - io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.grip(body)));
     }
 
     private static void grab(LivingEntity body, int level) {

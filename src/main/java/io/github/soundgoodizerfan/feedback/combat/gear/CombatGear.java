@@ -165,6 +165,11 @@ public final class CombatGear {
         return 0f;
     }
 
+    /** How well {@code who}'s hand holds on, 0 bare to 1 perfect: the glove's grip plus a powered grip actuator's. */
+    public static float grip(LivingEntity who) {
+        return Math.min(1f, glove(who, Fig.GRIP) + io.github.soundgoodizerfan.feedback.suit.SuitServer.handGrip(who));
+    }
+
     private static List<ItemStack> worn(LivingEntity who) {
         List<ItemStack> out = new ArrayList<>(4);
         CuriosApi.getCuriosInventory(who).ifPresent(inv ->

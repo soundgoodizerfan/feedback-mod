@@ -580,12 +580,6 @@ public final class ModularTuning {
     /** Knockback resistance of a piece is {@code MAX x mass / (mass + HALF_MU)} (Mu of the whole piece) plus its grip: more worn mass, more ground held, and no density cliff. */
     public static final float KNOCKBACK_HALF_MU = 40f;
     public static final float KNOCKBACK_MAX = 0.25f;
-    /**
-     * Boots only: knockback resistance a sound coat adds per unit its friction is over the plate's own
-     * (a grippier skin plants the foot, a slicker one gives it up), times how closed the coat is.
-     * <b>[OPEN]</b> the size; metals sit at 0.5 to 0.6, so today the spread is small.
-     */
-    public static final float COAT_GRIP_PER_FRICTION = 0.1f;
 
     // --- fittings: the half-points of the curves a fitting's metal is read on (x / (x + half)); real figures sit on these scales ---
     /** Yield strength (iron 7.5, steel 12), thermal conductivity (iron 0.02, copper 0.1) and ampacity (iron 0.31, copper 1). */

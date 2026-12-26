@@ -571,10 +571,8 @@ public class GrappleHook extends Projectile {
      * the line still holds; the wearer is hurt, and told why.
      */
     private void handBurn(net.minecraft.server.level.ServerPlayer holder, float load) {
-        // a powered grip actuator closes the hand harder on the line
-        float grip = io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.glove(holder,
-                io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.GRIP) + io.github.soundgoodizerfan.feedback.suit.SuitServer.handGrip(holder);
-        float hold = ModularTuning.GRAPPLE_HAND_HOLD * (1f + ModularTuning.GRAPPLE_HAND_GRIP_GAIN * Math.min(1f, grip));
+        float hold = ModularTuning.GRAPPLE_HAND_HOLD * (1f + ModularTuning.GRAPPLE_HAND_GRIP_GAIN
+                * io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.grip(holder));
         if (load <= hold || tickCount % ModularTuning.GRAPPLE_HAND_BURN_TICKS != 0)
             return;
         holder.hurt(level().damageSources().generic(), Math.min(ModularTuning.GRAPPLE_HAND_BURN_MAX, (load / hold - 1f) * ModularTuning.GRAPPLE_HAND_BURN));

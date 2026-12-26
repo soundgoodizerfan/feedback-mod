@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.modular.attunement;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import net.minecraft.tags.EntityTypeTags;
 
-/** Bane of Arthropods, a proper name: {@code bane} on what strikes cuts deeper into them; at a machine see {@link MachineAura}. */
+/** Bane of Arthropods, a true name: {@code bane} on what strikes cuts deeper into them; at a machine see {@link MachineAura}. */
 public final class BaneKinds {
 
     private BaneKinds() {

@@ -550,7 +550,7 @@ final class ArsWorkings {
             ItemEntity drop = new ItemEntity(c.level(), body.getX(), body.getEyeY() - 0.3, body.getZ(), held.copy());
             Vec3 way = at.subtract(drop.position()).normalize().scale(repel ? -0.8 : 0.5);
             drop.setDeltaMovement(way.add(0, 0.2, 0));
-            drop.setPickUpDelay(30);
+            drop.setPickUpDelay(io.github.soundgoodizerfan.feedback.modular.attunement.HoldKinds.disarmTicks(body));
             body.setItemSlot(slot, ItemStack.EMPTY);
             c.level().addFreshEntity(drop);
         }

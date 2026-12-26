@@ -152,8 +152,14 @@ public final class LauncherMechanism implements GunMechanism {
     @Override
     public boolean trigger(ServerLevel level, Player shooter, ItemStack gun, float yaw, float pitch, long nowMs, boolean aimed, InteractionHand hand) {
         Prepared p = prepare(shooter, gun, level.getGameTime());
-        if (p == null)
+        if (p == null) {
+            if (dryFires(gun)) {
+                ModularLauncher.setCocked(gun, false);
+                GunCondition.misuse(gun, ModularTuning.GUN_WEAR_DRY_FIRE);
+                io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("Dry fire: spring let go on an empty chamber, wear now {}", GunCondition.wear(gun));
+            }
             return false;
+        }
         if (!GunShots.accept(shooter, p.figures(), nowMs, hand))
             return false;
         Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
@@ -167,6 +173,13 @@ public final class LauncherMechanism implements GunMechanism {
         io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launched();
         GunShots.bookShot(level, shooter, gun, figures, 0f, hand, aimed);
         return true;
+    }
+
+    /** A cocked spring with nothing in front of it: the piston slams home against no load, and the gun takes the work. */
+    @Override
+    public boolean dryFires(ItemStack gun) {
+        return ModularLauncher.cocked(gun) && !ModularStacks.broken(gun) && GunAmmo.next(gun).isEmpty()
+                && ModularLauncher.spec(gun).filter(s -> s.seat() == LauncherSpec.Seat.SPRING).isPresent();
     }
 
     /** The round's flight, its fuse replaced by the launcher's fuse control when one is fitted and switched to a mode ({@link SmartFuse}). */

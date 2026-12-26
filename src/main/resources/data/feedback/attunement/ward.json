@@ -1,7 +1,7 @@
 {
   "element": "loam",
   "stages": 1,
-  "reagent": "minecraft:resistance",
+  "reagent": "feedback:stoneskin",
   "target": 0.45,
   "band": 0.14,
   "contacts": {

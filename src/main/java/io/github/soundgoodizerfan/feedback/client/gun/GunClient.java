@@ -503,6 +503,8 @@ public final class GunClient {
                     mc.level.playLocalSound(player.getX(), player.getEyeY(), player.getZ(), mech != null ? mech.dryClick() : io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_DRY_CLICK.get(),
                             SoundSource.PLAYERS, 0.6f, 0.95f + player.getRandom().nextFloat() * 0.1f, false);
                     t.nextShotMs = now + 300;
+                    if (mech != null && mech.dryFires(gun))
+                        PacketDistributor.sendToServer(new GunFirePayload(player.getYRot(), player.getXRot(), aim > 0.5f, off));
                 }
             }
             t.burstLeft = 0;
