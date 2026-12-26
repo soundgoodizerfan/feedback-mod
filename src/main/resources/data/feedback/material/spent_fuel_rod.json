@@ -37,7 +37,7 @@
     "block"
   ],
   "mechanical": {
-    "elastic_modulus": 190, "loss_factor": 0.1, "yield_strength": 20,
+    "yield_strength": 20,
     "toughness": 30,
     "friction": 0.5,
     "ductility": 3

@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-26
 
+- Suspension spring stiffness follows the metal's yield strength and travel follows its ductility; every metal damps alike (see Spring Mount, Spring metals).
 - Every metal's fasteners fit a fastener slot. Their quality (1 to 5) follows the metal's strength, toughness and corrosion resistance (see Fasteners, Quality).
 - The Power Cutter's Waterjet Head takes gem or dust grit of 44 St hardness or more; harder grit wears the nozzle faster (see Power Cutter).
 - Slime and soul oil stiffen as a pump pushes them faster, up to 6 times at 20 mB per tick (see Pump, Notes).

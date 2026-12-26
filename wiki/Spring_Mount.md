@@ -27,32 +27,34 @@ The spring is at rest at the length it spans when you fit it. It pushes and pull
 
 ## Spring metals
 
-The metal sets how the spring behaves. The table is sorted by stiffness. **Stiffness** is compared with steel. **Damping** is how fast a bounce dies; higher dies sooner. **Travel** is how far the spring can stretch or squeeze, as a share of its fitted length, and still return. **Stretch limit** is the total permanent change in length the spring survives.
+The metal sets how the spring behaves. The table is sorted by stiffness. **Stiffness** is compared with steel and follows the metal's yield strength. **Travel** is how far the spring can stretch or squeeze, as a share of its fitted length, and still return; it follows the metal's ductility. **Stretch limit** is the total permanent change in length the spring survives. Every metal's bounce dies at the same rate.
 
-| Coil spring | Stiffness | Damping | Travel | Stretch limit |
-| --- | --- | --- | --- | --- |
-| Tungsten | 206% | 0.04 | 14% | Snaps |
-| Chromium | 140% | 0.05 | 32% | 12% |
-| High-Speed Steel | 107% | 0.05 | 60% | 20% |
-| Steel | 100% | 0.06 | 36% | 20% |
-| Pure Iron | 100% | 0.12 | 22% | 48% |
-| Nickel | 100% | 0.1 | 10% | 56% |
-| Stainless Steel | 96% | 0.07 | 44% | 28% |
-| Wrought Iron | 95% | 0.15 | 32% | 32% |
-| Beryllium Copper | 64% | 0.04 | 60% | 24% |
-| Copper | 60% | 0.18 | 18% | 48% |
-| Ti-6Al-4V | 57% | 0.04 | 60% | 40% |
-| Titanium | 55% | 0.05 | 60% | 32% |
-| Bronze | 55% | 0.1 | 55% | 32% |
-| Zinc | 54% | 0.2 | 28% | 12% |
-| Brass | 50% | 0.1 | 36% | 40% |
-| Silver | 41% | 0.18 | 22% | 56% |
-| Gold | 40% | 0.2 | 11% | 80% |
-| Aluminum | 34% | 0.1 | 17% | 80% |
-| Tin | 25% | 0.35 | 12% | 60% |
-| Lead | 8% | 0.6 | 19% | 100% |
+A strong metal carries more and rides harder; a ductile one gives further before it takes a set.
 
-Pushed past its travel, a spring takes a permanent set: its rest length moves. Past its stretch limit it breaks, and drops the metal's scrap. A brittle metal such as tungsten has a short travel and snaps as soon as it is pushed past it. Coil springs of other metals follow the same rules with their own figures.
+| Coil spring | Stiffness | Travel | Stretch limit |
+| --- | --- | --- | --- |
+| Beryllium Copper | 204% | 39% | 24% |
+| Ti-6Al-4V | 191% | 46% | 40% |
+| Tungsten | 178% | 13% | Snaps |
+| High-Speed Steel | 144% | 36% | 20% |
+| Titanium | 129% | 43% | 32% |
+| Chromium | 112% | 28% | 12% |
+| Stainless Steel | 108% | 41% | 28% |
+| Steel | 100% | 36% | 20% |
+| Wrought Iron | 100% | 43% | 32% |
+| Bronze | 82% | 43% | 32% |
+| Pure Iron | 79% | 49% | 48% |
+| Brass | 71% | 46% | 40% |
+| Zinc | 65% | 28% | 12% |
+| Copper | 54% | 49% | 48% |
+| Nickel | 54% | 51% | 56% |
+| Silver | 50% | 51% | 56% |
+| Aluminum | 41% | 54% | 80% |
+| Gold | 35% | 54% | 80% |
+| Tin | 29% | 51% | 60% |
+| Lead | 20% | 56% | 100% |
+
+Pushed past its travel, a spring takes a permanent set: its rest length moves. Past its stretch limit it breaks, and drops the metal's scrap. A brittle metal such as tungsten has a short travel and snaps as soon as it is pushed past it.
 
 ## See also
 

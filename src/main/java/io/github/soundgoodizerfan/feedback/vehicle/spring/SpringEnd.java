@@ -112,7 +112,7 @@ public final class SpringEnd {
         return worldAnchor(Joint.parentOf(level, host.pos()));
     }
 
-    private record Metal(float modulus, float loss, float yield, int ductility) {
+    private record Metal(float yield, int ductility) {
     }
 
     /** The metal {@code stack} is a coil spring of, if its file has the figures a spring needs; else null. */
@@ -132,9 +132,7 @@ public final class SpringEnd {
         if (material == null)
             return null;
         var m = material.mechanical();
-        if (m.elasticModulus().isEmpty() || m.yieldStrength().isEmpty())
-            return null;
-        return new Metal(m.elasticModulus().get(), m.lossFactor().orElse(0.1f), m.yieldStrength().get().value(), m.ductility().orElse(0));
+        return m.yieldStrength().map(y -> new Metal(y.value(), m.ductility().orElse(0))).orElse(null);
     }
 
     /** Hangs {@code coil} between this end and {@code far}, at rest at the length it spans now. */
@@ -188,7 +186,7 @@ public final class SpringEnd {
         if (metal == null)
             return;
         double length = worldAnchor(level).distance(far.worldAnchor(level));
-        double now = SpringRules.setRest(rest, length, SpringRules.travel(metal.yield, metal.modulus, metal.ductility));
+        double now = SpringRules.setRest(rest, length, SpringRules.travel(metal.ductility));
         if (now == rest)
             return;
         if (SpringRules.brittle(metal.ductility) || Math.abs(now - fitted) > fitted * SpringRules.SET_PER_DUCTILITY * metal.ductility) {
@@ -258,12 +256,12 @@ public final class SpringEnd {
         }
         double mb = b.getMassTracker().getMass(), ma = a == null ? 0 : a.getMassTracker().getMass();
         double mass = ma <= 0 ? mb : ma * mb / (ma + mb);
-        double k = SpringRules.stiffness(metal.modulus);
+        double k = SpringRules.stiffness(metal.yield);
         for (ConstraintJointAxis axis : ConstraintJointAxis.values()) {
             boolean coil = axis == ConstraintJointAxis.LINEAR_X;
             boolean linear = coil || axis == ConstraintJointAxis.LINEAR_Y || axis == ConstraintJointAxis.LINEAR_Z;
             double stiff = k * (coil ? 1 : linear ? SpringRules.SIDEWAYS_SHARE : SpringRules.BEND_SHARE);
-            double damp = 2 * (coil ? metal.loss : Math.max(metal.loss, 0.5f)) * Math.sqrt(stiff * mass);
+            double damp = 2 * (coil ? SpringRules.DAMPING : SpringRules.OFF_LINE_DAMPING) * Math.sqrt(stiff * mass);
             hold.setMotor(axis, coil ? rest : 0, stiff, damp, false, 0);
         }
     }

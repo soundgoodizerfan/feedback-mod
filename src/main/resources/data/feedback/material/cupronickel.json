@@ -22,7 +22,7 @@
   "mechanical": {
     "toughness": 80,
     "ductility": 35,
-    "elastic_modulus": 150, "loss_factor": 0.12, "yield_strength": 7,
+    "yield_strength": 7,
     "friction": 0.5
   },
   "molten": {

@@ -22,7 +22,7 @@
   "mechanical": {
     "toughness": 75,
     "ductility": 10,
-    "elastic_modulus": 114, "loss_factor": 0.04, "yield_strength": 44,
+    "yield_strength": 44,
     "friction": 0.5,
     "hydrogen": {
       "uptake": 300,

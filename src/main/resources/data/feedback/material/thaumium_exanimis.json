@@ -30,8 +30,6 @@
   "mechanical": {
     "toughness": 60.0,
     "ductility": 8,
-    "elastic_modulus": 145,
-    "loss_factor": 0.08,
     "yield_strength": 7.262,
     "friction": 0.4122
   },
