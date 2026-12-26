@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.machine.feast;
 
 import com.mojang.serialization.MapCodec;
 
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
 import io.github.soundgoodizerfan.feedback.registry.FBlocks;
@@ -44,6 +45,15 @@ public class FeastBlock extends BaseEntityBlock {
     /** The side the dish's front is on: toward whoever set it down. */
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 3, 14);
+    /** The bowl's and the crock's boxes, which mirror {@code scripts/feast_models.py}. */
+    private static final VoxelShape BOWL = FacingShapes.boxes(pot(6));
+    private static final VoxelShape[] CROCK = FacingShapes.horizontal(new int[][] {pot(10)[0], pot(10)[1], pot(10)[2], pot(10)[3], pot(10)[4],
+            {0, 6, 6, 2, 8, 10}, {14, 6, 6, 16, 8, 10}});
+
+    /** A pot {@code height} tall: a floor and four walls. */
+    private static int[][] pot(int height) {
+        return new int[][] {{2, 0, 2, 14, 2, 14}, {2, 2, 2, 14, height, 4}, {2, 2, 12, 14, height, 14}, {2, 2, 4, 4, height, 12}, {12, 2, 4, 14, height, 12}};
+    }
 
     public FeastBlock(Properties properties) {
         super(properties);
@@ -77,7 +87,11 @@ public class FeastBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return !(level.getBlockEntity(pos) instanceof FeastBlockEntity feast) ? SHAPE : switch (feast.vessel()) {
+            case NONE -> SHAPE;
+            case BOWL -> BOWL;
+            case CROCK -> CROCK[state.getValue(FACING).get2DDataValue()];
+        };
     }
 
     @Override

@@ -397,7 +397,7 @@ public final class ModularClient {
     }
 
     /** As {@link #colour}, as light as a slice of the food is drawn: what a sandwich, a skewer or a crock shows of its food is the cut side. */
-    private static int cutColour(GearBuild.Fill f) {
+    public static int cutColour(GearBuild.Fill f) {
         return f == null ? 0x00FFFFFF : 0xFF000000 | flesh(MaterialColors.of(f));
     }
 

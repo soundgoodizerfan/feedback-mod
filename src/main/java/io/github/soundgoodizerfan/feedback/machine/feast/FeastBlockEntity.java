@@ -5,18 +5,22 @@ package io.github.soundgoodizerfan.feedback.machine.feast;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishCard;
 import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.net.HudReadoutPayload;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -27,6 +31,7 @@ import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -50,6 +55,7 @@ public class FeastBlockEntity extends BlockEntity {
 
     /** Most helpings a dish is eaten in; a smaller meal has as many as it has hunger points. */
     private static final int HELPINGS = 4;
+    private static final ResourceLocation BOWL = Feedback.id("ceramic_bowl");
 
     private ItemStack dish = ItemStack.EMPTY;
     /** Helpings left, and how many the whole dish had when it was set down (0 for a bare container). */
@@ -61,6 +67,23 @@ public class FeastBlockEntity extends BlockEntity {
 
     public ItemStack dish() {
         return dish;
+    }
+
+    /** The containers with a shape of their own; every other dish lies flat. */
+    public enum Vessel {
+        NONE, BOWL, CROCK
+    }
+
+    /** The shaped container it is in, bare or with food in it, or null. */
+    public GearBuild.Fill container() {
+        GearBuild build = DishBake.buildOf(dish);
+        return build == null ? dish.get(FModular.FILL.get()) : build.fill(GearData.known().dishes().get(build.type()).primary());
+    }
+
+    /** Which shape it stands as. */
+    public Vessel vessel() {
+        GearBuild.Fill container = container();
+        return container == null || !container.part().equals(BOWL) ? Vessel.NONE : container.variant().equals("crock") ? Vessel.CROCK : Vessel.BOWL;
     }
 
     /** Whether some of it is eaten. */

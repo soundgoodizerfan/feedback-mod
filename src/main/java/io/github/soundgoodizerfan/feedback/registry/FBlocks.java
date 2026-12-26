@@ -1540,7 +1540,7 @@ public class FBlocks {
             () -> new io.github.soundgoodizerfan.feedback.combat.tether.SheaveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f, 4.0f).sound(SoundType.METAL).noOcclusion().noCollission()));
     /** A dish set down, to be plated by hand and eaten a helping at a time ({@code machine/feast}); no item, any dish container places it. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.feast.FeastBlock> FEAST = BLOCKS.register("feast", // machine-ok: placed by setting a dish down, never held as an item
-            () -> new io.github.soundgoodizerfan.feedback.machine.feast.FeastBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.3f).sound(SoundType.STONE).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+            () -> new io.github.soundgoodizerfan.feedback.machine.feast.FeastBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.3f).sound(SoundType.STONE).noOcclusion().dynamicShape().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     /** A spike driven into a block face; a grapple ties a fixed line between two ({@code combat/tether/FixedLines}). */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.combat.tether.PitonBlock> PITON = BLOCKS.register("piton",
             () -> new io.github.soundgoodizerfan.feedback.combat.tether.PitonBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f, 4.0f).sound(SoundType.METAL).noOcclusion().noCollission()));
