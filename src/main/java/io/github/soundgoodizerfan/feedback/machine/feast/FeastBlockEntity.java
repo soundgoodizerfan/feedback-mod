@@ -55,7 +55,7 @@ public class FeastBlockEntity extends BlockEntity {
 
     /** Most helpings a dish is eaten in; a smaller meal has as many as it has hunger points. */
     private static final int HELPINGS = 4;
-    private static final ResourceLocation BOWL = Feedback.id("ceramic_bowl");
+    private static final ResourceLocation BOWL = Feedback.id("ceramic_bowl"), PLATE = Feedback.id("ceramic_plate"), SKEWER = Feedback.id("wooden_skewer");
 
     private ItemStack dish = ItemStack.EMPTY;
     /** Helpings left, and how many the whole dish had when it was set down (0 for a bare container). */
@@ -71,7 +71,7 @@ public class FeastBlockEntity extends BlockEntity {
 
     /** The containers with a shape of their own; every other dish lies flat. */
     public enum Vessel {
-        NONE, BOWL, CROCK
+        NONE, BOWL, CROCK, PLATE, SKEWER
     }
 
     /** The shaped container it is in, bare or with food in it, or null. */
@@ -83,7 +83,8 @@ public class FeastBlockEntity extends BlockEntity {
     /** Which shape it stands as. */
     public Vessel vessel() {
         GearBuild.Fill container = container();
-        return container == null || !container.part().equals(BOWL) ? Vessel.NONE : container.variant().equals("crock") ? Vessel.CROCK : Vessel.BOWL;
+        return container == null ? Vessel.NONE : container.part().equals(PLATE) ? Vessel.PLATE : container.part().equals(SKEWER) ? Vessel.SKEWER
+                : !container.part().equals(BOWL) ? Vessel.NONE : container.variant().equals("crock") ? Vessel.CROCK : Vessel.BOWL;
     }
 
     /** Whether some of it is eaten. */

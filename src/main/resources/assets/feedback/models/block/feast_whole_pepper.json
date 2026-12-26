@@ -1,0 +1,226 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/feast_whole_pepper",
+    "grain": "feedback:block/feast_whole_pepper",
+    "bits": "feedback:block/feast_bits"
+  },
+  "elements": [
+    {
+      "from": [
+        6.0,
+        0,
+        7.0
+      ],
+      "to": [
+        10.0,
+        2,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            8,
+            5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            2,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            2,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            0,
+            5,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            1,
+            0,
+            5,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.0,
+        0,
+        7.0
+      ],
+      "to": [
+        6.0,
+        1,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            1,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            1,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            1,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            9,
+            1,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        1,
+        7.0
+      ],
+      "to": [
+        11.0,
+        2,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -10,6 +10,8 @@
     "raw": "feedback:ginger"
   },
   "food": {
+    "scale": 0.75,
+    "shape": "ginger",
     "moisture": 0.8,
     "fibre": 0.3,
     "compounds": {

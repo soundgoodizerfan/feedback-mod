@@ -10,6 +10,7 @@
     "cooked": "minecraft:baked_potato"
   },
   "food": {
+    "shape": "lump",
     "moisture": 0.75,
     "fibre": 0.4,
     "compounds": {

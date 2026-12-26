@@ -8,6 +8,8 @@
     "cooked": "minecraft:cooked_chicken"
   },
   "food": {
+    "shape": "bird",
+    "roasted": "#ae643d",
     "moisture": 0.7,
     "pathogen": 0.05,
     "fat": 0.15,

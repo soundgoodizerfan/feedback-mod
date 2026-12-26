@@ -45,8 +45,9 @@ public class FeastBlock extends BaseEntityBlock {
     /** The side the dish's front is on: toward whoever set it down. */
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 3, 14);
-    /** The bowl's and the crock's boxes, which mirror {@code scripts/feast_models.py}. */
-    private static final VoxelShape BOWL = FacingShapes.boxes(pot(6));
+    /** The containers' boxes, which mirror {@code scripts/feast_models.py}; a skewer's take in the food on it. */
+    private static final VoxelShape BOWL = FacingShapes.boxes(pot(6)), PLATE = FacingShapes.boxes(new int[][] {{4, 0, 4, 12, 1, 12}, {2, 1, 2, 14, 2, 14}});
+    private static final VoxelShape[] SKEWER = FacingShapes.horizontal(new int[][] {{0, 0, 6, 16, 3, 9}});
     private static final VoxelShape[] CROCK = FacingShapes.horizontal(new int[][] {pot(10)[0], pot(10)[1], pot(10)[2], pot(10)[3], pot(10)[4],
             {0, 6, 6, 2, 8, 10}, {14, 6, 6, 16, 8, 10}});
 
@@ -90,6 +91,8 @@ public class FeastBlock extends BaseEntityBlock {
         return !(level.getBlockEntity(pos) instanceof FeastBlockEntity feast) ? SHAPE : switch (feast.vessel()) {
             case NONE -> SHAPE;
             case BOWL -> BOWL;
+            case PLATE -> PLATE;
+            case SKEWER -> SKEWER[state.getValue(FACING).get2DDataValue()];
             case CROCK -> CROCK[state.getValue(FACING).get2DDataValue()];
         };
     }

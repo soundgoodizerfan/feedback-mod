@@ -9,6 +9,8 @@
     "raw": "minecraft:glistering_melon_slice"
   },
   "food": {
+    "scale": 1.5,
+    "shape": "wedge",
     "skin": "#e8c040",
     "moisture": 0.8,
     "compounds": {

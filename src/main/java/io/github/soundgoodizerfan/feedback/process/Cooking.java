@@ -126,7 +126,8 @@ public final class Cooking {
                 for (FoodProperties.PossibleEffect effect : food.effects())
                     effect.effect().getEffect().unwrapKey().ifPresent(key -> FoodPerk.get().granting(key.location())
                             .forEach(perk -> perks.merge(perk, effect.probability() * FOREIGN_PERK, Float::sum)));
-            return new Entry(new Material.Food(moisture, 0f, 0f, Optional.empty(), fat, 0.2f, Map.copyOf(compounds), Map.copyOf(perks), 1f, 1f, Optional.empty(), Optional.empty()), FTuning.FOOD_CHAR_TU, cooked);
+            return new Entry(new Material.Food(moisture, 0f, 0f, Optional.empty(), fat, 0.2f, Map.copyOf(compounds), Map.copyOf(perks), 1f, 1f, Optional.empty(), Optional.empty(),
+                    Optional.empty(), Optional.empty(), 1f), FTuning.FOOD_CHAR_TU, cooked);
         }));
     }
 
@@ -194,7 +195,8 @@ public final class Cooking {
 
     /** The synthetic entry of a dish: no cooked form and nothing authored but the water it was baked at. */
     public static Entry dishEntry(DishFigures figures) {
-        return new Entry(new Material.Food(figures.moisture(), 0f, 0f, Optional.empty(), 0f, 0f, Map.of(), Map.of(), 1f, 1f, Optional.empty(), Optional.empty()), FTuning.FOOD_CHAR_TU, Optional.empty());
+        return new Entry(new Material.Food(figures.moisture(), 0f, 0f, Optional.empty(), 0f, 0f, Map.of(), Map.of(), 1f, 1f, Optional.empty(), Optional.empty(),
+                Optional.empty(), Optional.empty(), 1f), FTuning.FOOD_CHAR_TU, Optional.empty());
     }
 
     private static Map<Item, Entry> index(Map<ResourceLocation, Material> materials) {

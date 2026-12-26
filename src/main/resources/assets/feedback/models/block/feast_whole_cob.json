@@ -1,0 +1,216 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/feast_whole_cob",
+    "grain": "feedback:block/feast_whole_cob",
+    "bits": "feedback:block/feast_bits"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        0,
+        7.0
+      ],
+      "to": [
+        11.5,
+        2,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            2,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            8,
+            2,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            5,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            5,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        0,
+        7.0
+      ],
+      "to": [
+        6.5,
+        1,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        -0.06,
+        6.94
+      ],
+      "to": [
+        8.5,
+        1,
+        6.94
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            1.06
+          ]
+        },
+        "south": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            1.06
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        -0.06,
+        9.06
+      ],
+      "to": [
+        8.5,
+        1,
+        9.06
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            1.06
+          ]
+        },
+        "south": {
+          "texture": "#bits",
+          "uv": [
+            4,
+            0,
+            6,
+            1.06
+          ]
+        }
+      }
+    }
+  ]
+}

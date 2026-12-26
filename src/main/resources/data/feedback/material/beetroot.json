@@ -10,6 +10,7 @@
     "raw": "minecraft:beetroot"
   },
   "food": {
+    "shape": "bulb",
     "moisture": 0.88,
     "fibre": 0.3,
     "compounds": {

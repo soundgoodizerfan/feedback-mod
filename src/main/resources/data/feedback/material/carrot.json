@@ -10,6 +10,7 @@
     "raw": "minecraft:carrot"
   },
   "food": {
+    "shape": "root",
     "moisture": 0.85,
     "fibre": 0.4,
     "compounds": {

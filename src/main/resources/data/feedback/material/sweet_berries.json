@@ -9,6 +9,8 @@
     "raw": "minecraft:sweet_berries"
   },
   "food": {
+    "scale": 0.75,
+    "shape": "berries",
     "flesh": "#f0968c",
     "moisture": 0.85,
     "fibre": 0.2,

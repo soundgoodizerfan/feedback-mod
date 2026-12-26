@@ -9,6 +9,7 @@
     "raw": "minecraft:fermented_spider_eye"
   },
   "food": {
+    "shape": "cube",
     "moisture": 0.6,
     "compounds": {
       "toxin": 0.04,

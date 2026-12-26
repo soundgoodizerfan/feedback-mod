@@ -4,6 +4,7 @@
     "raw": "minecraft:spider_eye"
   },
   "food": {
+    "shape": "cube",
     "moisture": 0.7,
     "toxin": 0.1,
     "compounds": {

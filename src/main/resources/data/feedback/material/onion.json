@@ -8,6 +8,7 @@
     "raw": "feedback:onion"
   },
   "food": {
+    "shape": "onion",
     "moisture": 0.88,
     "fibre": 0.3,
     "compounds": {

@@ -11,6 +11,8 @@
     "raw": "feedback:chile_pepper"
   },
   "food": {
+    "scale": 0.75,
+    "shape": "pepper",
     "moisture": 0.88,
     "fibre": 0.2,
     "compounds": {

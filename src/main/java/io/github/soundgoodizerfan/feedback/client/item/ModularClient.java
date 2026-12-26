@@ -103,7 +103,10 @@ public final class ModularClient {
      * else a fruit is pale inside, unless it names a skin, when its material's colour is its flesh.
      */
     private static int sliceColour(Material.Located at, boolean inside) {
-        int own = flesh(MaterialColors.ofFood(at.id(), at.form()));
+        return sliceColour(at, inside, flesh(MaterialColors.ofFood(at.id(), at.form())));
+    }
+
+    private static int sliceColour(Material.Located at, boolean inside, int own) {
         Material.Food food = at.material().get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).orElse(null);
         if (food == null)
             return own;
@@ -112,6 +115,15 @@ public final class ModularClient {
             return at.form().equals("cooked") ? net.minecraft.util.FastColor.ARGB32.lerp(0.35f, said.get(), BROWNED) & 0xFFFFFF : said.get();
         boolean pale = inside && at.material().kind().orElse(null) == Material.Kind.FRUIT && food.skin().isEmpty();
         return pale ? net.minecraft.util.FastColor.ARGB32.lerp(0.9f, own, PALE_FLESH) & 0xFFFFFF : own;
+    }
+
+    /** The colour a food laid on a placed dish has outside or inside: a slice's, but for a cooked food that says how it looks roasted. */
+    public static int laidColour(GearBuild.Fill f, Material m, boolean inside) {
+        java.util.Optional<Integer> roasted = !f.form().equals("cooked") ? java.util.Optional.empty()
+                : m.get(io.github.soundgoodizerfan.feedback.process.MaterialFacets.FOOD).flatMap(Material.Food::roasted);
+        // A chosen colour has no outline averaged into it to make up for.
+        int own = MaterialColors.of(f);
+        return roasted.orElseGet(() -> sliceColour(new Material.Located(f.material(), m, f.form()), inside, m.color().isPresent() ? own : flesh(own)));
     }
 
     /** A food's sampled colour averages in its dark outline; its cut face is about this much lighter. */

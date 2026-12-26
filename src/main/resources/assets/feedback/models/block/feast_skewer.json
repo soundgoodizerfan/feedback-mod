@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/feast_metal",
+    "grain": "feedback:block/feast_metal"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        1,
+        7
+      ],
+      "to": [
+        16,
+        2,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#grain",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#grain",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

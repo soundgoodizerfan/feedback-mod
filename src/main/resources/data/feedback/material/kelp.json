@@ -8,6 +8,7 @@
     "cooked": "minecraft:dried_kelp"
   },
   "food": {
+    "shape": "sheet",
     "moisture": 0.9,
     "fibre": 0.5,
     "compounds": {
