@@ -1401,8 +1401,23 @@ public final class ModularTuning {
     /** Invented. A food coated in fat passes only the rest of its water to the foods it touches; it still counts as soaked by a wet one only while it passes more than this share. */
     public static final float SAUCE_SOAK_PASS = 0.5f;
 
-    /** Invented. A sauce held only by egg or garlic splits when more than this share of its hold is theirs and the dish, or a food it touches, is warmer than {@link #SAUCE_SPLIT_TU}. */
+    /** Invented. A sauce splits on a dish warmer than {@link #SAUCE_SPLIT_TU} when more than this share of its hold is emulsion. */
     public static final float SAUCE_SPLIT_BOUND = 0.5f;
+
+    /** Invented. A sauce with more than this share of its mix as fat nothing holds has split. */
+    public static final float SAUCE_SPLIT_LOOSE = 0.25f;
+
+    /** Invented. Shares of fat one share of an emulsifier can hold. */
+    public static final float SAUCE_BINDER_FAT = 2f;
+
+    /** Invented. Shares of the mix a beating at strength 1 takes into emulsion in a second. */
+    public static final float SAUCE_BEAT_PER_SECOND = 0.15f;
+
+    /** Invented. A coat with less water than this share is oil. */
+    public static final float SAUCE_OIL_WATER = 0.05f;
+
+    /** Invented. Hold a share of emulsified fat gives the mix. */
+    public static final float SAUCE_EMULSION_HOLD = 1.5f;
 
     /** Invented. Servings a sauce bottle holds. */
     public static final float SAUCE_BOTTLE_SERVINGS = 2f;

@@ -1,0 +1,49 @@
+{
+  "color": "#e8d27a",
+  "kind": "fluid",
+  "traits": [
+    "flammable",
+    "fat",
+    "enriching"
+  ],
+  "hardness": 1,
+  "density": 0.92,
+  "thermal": {
+    "expansion": 7.0e-4,
+    "cooling_rate": 1,
+    "conductivity": 4.16e-05,
+    "oxidation_temperature": 445,
+    "melting_point": -12,
+    "boiling_point": 360,
+    "specific_heat": 1.97,
+    "latent_heat_fusion": 120,
+    "latent_heat_vaporisation": 300
+  },
+  "combustion": {
+    "flame_temperature": 1000,
+    "burn_ticks": 600,
+    "spread": 0.1,
+    "flash_point": 330
+  },
+  "molten": {
+    "viscosity": 50,
+    "shear_thickening": 0
+  },
+  "toxicity": 0,
+  "corrosivity": 0,
+  "separation": {
+    "reflectivity": 0.3
+  },
+  "corrosion_resistance": 1.0,
+  "food": {
+    "moisture": 0,
+    "fat": 1
+  },
+  "attuning_elements": {
+    "ember": 25,
+    "brine": -75,
+    "loam": -25,
+    "zephyr": 0,
+    "anima": 25
+  }
+}

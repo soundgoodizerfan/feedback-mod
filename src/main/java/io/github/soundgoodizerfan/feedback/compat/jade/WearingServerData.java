@@ -20,7 +20,7 @@ public class WearingServerData implements IServerDataProvider<BlockAccessor> {
 
     public static final WearingServerData INSTANCE = new WearingServerData();
 
-    static final String CONDITION = "WornCondition", JAMMED = "Jammed", PLUG = "PlugCondition", DAMAGE = "EngineDamage", SEIZED = "Seized", WATER = "JetWater";
+    static final String CONDITION = "WornCondition", JAMMED = "Jammed", PLUG = "PlugCondition", DAMAGE = "EngineDamage", SEIZED = "Seized", WATER = "JetWater", OIL = "PressOil";
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
@@ -31,6 +31,8 @@ public class WearingServerData implements IServerDataProvider<BlockAccessor> {
             data.putFloat(DAMAGE, engine.condition());
             data.putBoolean(SEIZED, engine.isSeized());
         }
+        if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.machine.press.MechanicalPressBlockEntity press)
+            data.putFloat(OIL, press.oil().getAmount() / (float) press.oilCapacity());
         if (accessor.getBlockEntity() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.PowerCutterBlockEntity cutter) {
             data.putBoolean(JAMMED, cutter.isJammed());
             if (cutter.getHead().get().getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem h

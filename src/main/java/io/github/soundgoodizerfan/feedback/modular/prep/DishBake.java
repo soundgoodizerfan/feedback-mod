@@ -71,6 +71,8 @@ public final class DishBake {
 
     /** A sauce fill's figures as part state: the water it is, how well it holds, and the share of that hold only an emulsion gives. {@link #SHARE} is how much of a serving it is. */
     public static final String SAUCE_WATER = "water", SAUCE_HOLD = "hold", SAUCE_BOUND = "bound";
+    /** A sauce fill's fat nothing holds, and the fat its binder can still take, both shares of the whole. */
+    public static final String SAUCE_LOOSE = "loose", SAUCE_BINDER = "binder";
 
     /** The part state that carries a food's state ({@link FoodState}), written when it is laid. */
     private static final String COOK = "cook", MOISTURE = "moisture", PATHOGEN = "pathogen", TOXIN = "toxin",
@@ -110,6 +112,8 @@ public final class DishBake {
                 out.put(SAUCE_WATER, s.water());
                 out.put(SAUCE_HOLD, s.hold());
                 out.put(SAUCE_BOUND, s.bound());
+                out.put(SAUCE_LOOSE, s.loose());
+                out.put(SAUCE_BINDER, s.binder());
                 out.put(SALT, s.salt());
             });
             meal.compounds().forEach((name, strength) -> out.put(COMPOUND + name, strength));
@@ -128,7 +132,8 @@ public final class DishBake {
                 ingredients.put(key.substring(ING.length()), v);
         });
         Optional<Meal.Sauce> sauce = sauce(f)
-                ? Optional.of(new Meal.Sauce(f.state(SAUCE_WATER, 0f), f.state(SAUCE_HOLD, 0f), f.state(SAUCE_BOUND, 0f), f.state(SALT, 0f))) : Optional.empty();
+                ? Optional.of(new Meal.Sauce(f.state(SAUCE_WATER, 0f), f.state(SAUCE_HOLD, 0f), f.state(SAUCE_BOUND, 0f), f.state(SALT, 0f),
+                f.state(SAUCE_LOOSE, 0f), f.state(SAUCE_BINDER, 0f))) : Optional.empty();
         float pathogen = f.state(PATHOGEN, 0f);
         ItemStack out = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.MEAL.get());
         out.set(FDataComponents.MEAL.get(), new Meal(SERVINGS.get(Math.round(f.state(SERVING, 0f))), pathogen, compounds, f.state("fat", 0f), f.state("fibre", 0f), ingredients, sauce));
@@ -181,9 +186,9 @@ public final class DishBake {
         return m.traits().contains(Material.Trait.BROTH) && sauce(f);
     }
 
-    /** As {@link #liquid(Material)} for a laid fill: a sauce that holds stays on any container, and a knife still cannot lift it. */
+    /** As {@link #liquid(Material)} for a laid fill: a sauce is a coat and stays where it lies, and a knife still cannot lift it. */
     public static boolean runs(Fill f, Material m) {
-        return liquid(m) && !(coat(f, m) && f.state(SAUCE_HOLD, 0f) >= VesselTuning.POT_SAUCE_HOLD);
+        return liquid(m) && !coat(f, m);
     }
 
     /** Whether it is a dry seasoning (salt, sugar, pepper): a pinch over the dish. It takes no room and lies between no two foods. */
@@ -391,17 +396,6 @@ public final class DishBake {
         return under >= 0 ? new int[] {under} : new int[0];
     }
 
-    /** Whether the dish, or a food a sauce touches, is hotter than an emulsion stands. */
-    private static boolean hot(float warmth, float[] heat, int[] touched) {
-        float limit = ModularTuning.SAUCE_SPLIT_TU.value();
-        if (warmth > limit)
-            return true;
-        for (int t : touched)
-            if (heat[t] > limit)
-                return true;
-        return false;
-    }
-
     /**
      * The dish a build makes, or empty for a build of no dish type, with nothing to eat in it, with something no dish takes ({@link #edible}),
      * or with a liquid in a container that lets it run out.
@@ -473,15 +467,9 @@ public final class DishBake {
             if (piece.at() != COAT)
                 continue;
             Fill p = piece.fill();
-            float fat = p.state("fat", 0f), share = p.state(SHARE, 1f);
+            // Only the fat that is held shields; loose fat floats off the food.
+            float fat = Math.max(0f, p.state("fat", 0f) - p.state(SAUCE_LOOSE, 0f)), share = p.state(SHARE, 1f);
             int[] touched = touches(p.state(SAUCE_HOLD, 0f), piece.under(), n);
-            // An emulsion that is too hot has split: it no longer holds or shields, and on a container that lets liquid out half of it runs off.
-            if (p.state(SAUCE_BOUND, 0f) > ModularTuning.SAUCE_SPLIT_BOUND && hot(warmth, heat, touched)) {
-                touched = touches(0f, piece.under(), n);
-                fat = 0f;
-                if (!wet)
-                    share *= 0.5f;
-            }
             float wetness = share / ModularTuning.SAUCE_COAT * p.state(SAUCE_WATER, 0f) * (1f - fat) / Math.max(1, touched.length);
             for (int t : touched) {
                 lifted[t] |= water[t] < ModularTuning.DISH_DRY_MOISTURE && wetness >= ModularTuning.SAUCE_RESCUE_WET;

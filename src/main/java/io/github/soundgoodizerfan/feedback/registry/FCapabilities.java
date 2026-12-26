@@ -74,6 +74,8 @@ public class FCapabilities {
                 (engineer, side) -> new io.github.soundgoodizerfan.feedback.machine.engineer.EngineerItemHandler(engineer));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.MECHANICAL_HAMMER.get(),
                 (hammer, side) -> new WorkpieceItemHandler(hammer));
+        // The press's tank: the oil it squeezed out, drain only.
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.MECHANICAL_PRESS.get(), (press, side) -> press.face());
         // The machine shop, for the same reason: a hopper is a second machine racing the first.
         for (var type : List.of(FBlockEntities.MECHANICAL_PRESS, FBlockEntities.ROLLING_MILL,
                 FBlockEntities.WIRE_DRAWER, FBlockEntities.LATHE, FBlockEntities.DRILL_PRESS, FBlockEntities.GEAR_CUTTER,

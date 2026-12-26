@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.client.tooltip;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.item.Meal;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.ChatFormatting;
@@ -31,8 +32,9 @@ public final class SauceTooltip {
         if (meal == null || meal.sauce().isEmpty())
             return;
         float hold = meal.sauce().get().hold();
-        String word = hold > VesselTuning.POT_DIP_HOLD ? "thick" : hold >= VesselTuning.POT_SAUCE_HOLD ? "clings" : "runny";
-        float edge = word.equals("thick") ? VesselTuning.POT_DIP_HOLD : VesselTuning.POT_SAUCE_HOLD;
+        boolean split = meal.sauce().get().loose() > ModularTuning.SAUCE_SPLIT_LOOSE;
+        String word = split ? "split" : hold > VesselTuning.POT_DIP_HOLD ? "thick" : hold >= VesselTuning.POT_SAUCE_HOLD ? "clings" : "runny";
+        float edge = split ? ModularTuning.SAUCE_SPLIT_LOOSE : word.equals("thick") ? VesselTuning.POT_DIP_HOLD : VesselTuning.POT_SAUCE_HOLD;
         event.getToolTip().add(Readout.gloss(Component.translatable("tooltip.feedback.sauce." + word), "feedback.gloss.sauce." + word,
                 io.github.soundgoodizerfan.feedback.instrument.Instruments.format(edge, io.github.soundgoodizerfan.feedback.instrument.Instrument.TRUTH))
                 .copy().withStyle(ChatFormatting.GRAY));

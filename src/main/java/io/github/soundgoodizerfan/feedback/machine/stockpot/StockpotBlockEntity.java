@@ -40,6 +40,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -91,6 +93,9 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     private final java.util.Map<String, Float> compoundMass = new java.util.HashMap<>();
     // Mass added per food material path, so a serving can be named from what went in.
     private final java.util.Map<String, Float> ingredientMass = new java.util.HashMap<>();
+    // The fat a spoon can still lift: an animal's as one mass, a minced plant's per oil (material path); tallowOwed is lifted animal fat not yet a whole Tallow.
+    private float animalFat, tallowOwed;
+    private final java.util.Map<String, Float> plantFat = new java.util.HashMap<>();
     // A potion poured in (spec 7): the dose each serving carries; null when none.
     private io.github.soundgoodizerfan.feedback.potion.Lacing lacing;
     // What the pot is made of (rides on the item as MadeOf); null counts as wrought iron.
@@ -164,16 +169,87 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         stirTick = level == null ? 0L : level.getGameTime();
     }
 
-    /** Lift scum off the surface, {@code scale} times the reference amount; a skim a moment after the last does nothing. Returns whether any scum came off. */
+    /** A skim with no hand to give to (a villager's): scum only. */
     public boolean skim(float scale) {
+        return skim(scale, null, null);
+    }
+
+    /**
+     * Lift scum off the surface, {@code scale} times the reference amount; once the scum is off the same tap lifts the fat that has floated up:
+     * an animal's as Tallow into {@code player}'s hand or inventory, a plant's straight into a sauce bottle in the hand that is not {@code spoon}.
+     * A skim a moment after the last does nothing. Returns whether anything came off.
+     */
+    public boolean skim(float scale, @Nullable Player player, @Nullable InteractionHand spoon) {
         long now = level == null ? 0L : level.getGameTime();
-        if (now - skimTick < 5L || scum <= 0f)
+        if (now - skimTick < 5L)
             return false;
+        if (scum <= 0f)
+            return player != null && spoon != null && skimFat(scale, player, spoon, now);
         skimTick = now;
         scum = Math.max(0f, scum - VesselTuning.POT_SKIM_AMOUNT * scale);
         level.playSound(null, worldPosition, SoundEvents.SLIME_BLOCK_STEP, SoundSource.BLOCKS, 0.6f, 1.2f);
         changed();
         return true;
+    }
+
+    /** Whether fat has floated up to be lifted: it floats as the batch cooks, and only over water. */
+    public boolean fatFloating() {
+        return water > 0f && floating() >= VesselTuning.POT_FAT_LEAST;
+    }
+
+    private float floating() {
+        float plant = 0f;
+        for (float m : plantFat.values())
+            plant += m;
+        return (animalFat + plant) * cook;
+    }
+
+    private boolean skimFat(float scale, Player player, InteractionHand spoon, long now) {
+        if (!fatFloating())
+            return false;
+        skimTick = now;
+        float budget = VesselTuning.POT_FAT_SKIM_AMOUNT * scale, took = 0f;
+        boolean gave = false, needsBottle = false;
+        float up = animalFat * cook;
+        if (up >= VesselTuning.POT_FAT_LEAST) {
+            took = Math.min(budget, up);
+            animalFat -= took;
+            fatMass = Math.max(0f, fatMass - took);
+            tallowOwed += took;
+            float whole = VesselTuning.POT_ITEM_MB * VesselTuning.POT_TALLOW_SHARE;
+            while (tallowOwed >= whole) {
+                tallowOwed -= whole;
+                net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(FItems.TALLOW.get()));
+                gave = true;
+            }
+        }
+        budget -= took;
+        InteractionHand other = spoon == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        ItemStack bottle = player.getItemInHand(other);
+        for (var oil : plantFat.entrySet()) {
+            float rising = oil.getValue() * cook;
+            if (budget <= 0f || rising < VesselTuning.POT_FAT_LEAST)
+                continue;
+            float room = bottle.getItem() instanceof io.github.soundgoodizerfan.feedback.item.SauceBottleItem ? io.github.soundgoodizerfan.feedback.item.SauceBottleItem.oilRoom(level, bottle, oil.getKey()) : 0f;
+            float lift = Math.min(Math.min(budget, rising), room * VesselTuning.POT_SERVING_MB);
+            if (lift <= 0f) {
+                needsBottle = true;
+                continue;
+            }
+            io.github.soundgoodizerfan.feedback.item.SauceBottleItem.pourOil(player, other, bottle, oil.getKey(), lift / VesselTuning.POT_SERVING_MB);
+            oil.setValue(oil.getValue() - lift);
+            fatMass = Math.max(0f, fatMass - lift);
+            gave = true;
+            break;
+        }
+        if (needsBottle && !gave && player instanceof net.minecraft.server.level.ServerPlayer sp)
+            io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(sp, net.minecraft.network.chat.Component.translatable("feedback.stockpot.oil_needs_bottle"),
+                    io.github.soundgoodizerfan.feedback.process.ProcessTuning.BITE_HUD_TICKS);
+        if (gave || took > 0f) {
+            level.playSound(null, worldPosition, SoundEvents.SLIME_BLOCK_STEP, SoundSource.BLOCKS, 0.6f, 1.2f);
+            changed();
+        }
+        return gave;
     }
 
     public boolean stirring() {
@@ -253,6 +329,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         pathogenMass += Math.max(entry.food().pathogen(), state.rot() * FTuning.FOOD_ROT_PATHOGEN) * vol;
         mix(vol, false);
         fatMass += entry.food().fat() * vol;
+        renderFat(what, entry.food(), FoodCut.levelOf(food), vol);
         fibreMass += entry.food().fibre() * vol;
         entry.food().actives().forEach((name, strength) -> compoundMass.merge(name, strength * vol, Float::sum));
         if (!entry.material().isEmpty())
@@ -264,6 +341,18 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         solid += vol;
         changed();
         return true;
+    }
+
+    /** Notes the fat of a food a spoon can lift: an animal's always, a plant's only once minced and only where a press would give its oil. Only {@link VesselTuning#POT_FAT_SKIMMABLE} of it ever comes off. */
+    private void renderFat(@Nullable Material m, Material.Food food, int cut, float vol) {
+        float lift = food.fat() * vol * VesselTuning.POT_FAT_SKIMMABLE;
+        if (m == null || lift <= 0f)
+            return;
+        // An egg is animal too, and has no fat to render.
+        if (m.kind().orElse(null) == Material.Kind.ANIMAL && !m.traits().contains(Material.Trait.ENRICHING))
+            animalFat += lift;
+        else if (cut == FoodCut.MINCED && food.press().isPresent())
+            plantFat.merge(food.press().get().fluid().getPath(), lift, Float::sum);
     }
 
     /**
@@ -389,6 +478,8 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         fibreMass *= keep;
         scum *= keep;
         folded *= keep;
+        animalFat *= keep;
+        plantFat.replaceAll((k, m) -> m * keep);
         compoundMass.replaceAll((k, m) -> m * keep);
         ingredientMass.replaceAll((k, m) -> m * keep);
         if (n == 1)
@@ -438,7 +529,8 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     public void empty() {
         io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
         uncredited = 0;
-        water = solid = pulp = juicy = grain = starch = foodWater = massSum = rawNutrition = cookedNutrition = rawSaturation = cookedSaturation = toxinMass = pathogenMass = saltMass = boiled = cook = charred = fatMass = fibreMass = mixed = scum = folded = 0f;
+        water = solid = pulp = juicy = grain = starch = foodWater = massSum = rawNutrition = cookedNutrition = rawSaturation = cookedSaturation = toxinMass = pathogenMass = saltMass = boiled = cook = charred = fatMass = fibreMass = mixed = scum = folded = animalFat = 0f;
+        plantFat.clear();
         compoundMass.clear();
         ingredientMass.clear();
         lacing = null;
@@ -667,6 +759,11 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         tag.putFloat("Folded", folded);
         tag.putFloat("Fat", fatMass);
         tag.putFloat("Fibre", fibreMass);
+        tag.putFloat("AnimalFat", animalFat);
+        tag.putFloat("TallowOwed", tallowOwed);
+        CompoundTag oils = new CompoundTag();
+        plantFat.forEach(oils::putFloat);
+        tag.put("PlantFat", oils);
         CompoundTag doses = new CompoundTag();
         compoundMass.forEach(doses::putFloat);
         tag.put("Compounds", doses);
@@ -720,6 +817,12 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         folded = tag.getFloat("Folded");
         fatMass = tag.getFloat("Fat");
         fibreMass = tag.getFloat("Fibre");
+        animalFat = tag.getFloat("AnimalFat");
+        tallowOwed = tag.getFloat("TallowOwed");
+        plantFat.clear();
+        CompoundTag oils = tag.getCompound("PlantFat");
+        for (String key : oils.getAllKeys())
+            plantFat.put(key, oils.getFloat(key));
         compoundMass.clear();
         CompoundTag doses = tag.getCompound("Compounds");
         for (String key : doses.getAllKeys())

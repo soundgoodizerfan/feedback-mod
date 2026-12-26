@@ -214,7 +214,7 @@ public final class Plating {
         if (!pinch)
             warm(out, base, pieces(open), food, 1f, level);
         laced(out, food);
-        return new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull") : null);
+        return heated(new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull") : null), level);
     }
 
     /** The different foods a dish holds: a sauce coats them and takes none of the {@link #MAX_FOODS} places. */
@@ -237,7 +237,7 @@ public final class Plating {
 
     private static Map<String, Float> without(Map<String, Float> state) {
         Map<String, Float> out = new HashMap<>(state);
-        out.keySet().removeAll(List.of(DishBake.SHARE, "env", "hunger", "saturation"));
+        out.keySet().removeAll(List.of(DishBake.SHARE, "env", "hunger", "saturation", DishBake.SAUCE_LOOSE, DishBake.SAUCE_BINDER));
         return out;
     }
 
@@ -245,7 +245,7 @@ public final class Plating {
     private static Fill thickened(Fill on, Fill add) {
         float have = on.state(DishBake.SHARE, 1f), more = add.state(DishBake.SHARE, 1f);
         Map<String, Float> state = new HashMap<>(on.state());
-        for (String key : List.of("hunger", "saturation"))
+        for (String key : List.of("hunger", "saturation", DishBake.SAUCE_LOOSE, DishBake.SAUCE_BINDER))
             state.put(key, (on.state(key, 0f) * have + add.state(key, 0f) * more) / (have + more));
         for (String key : List.of("pathogen", "toxin"))
             state.put(key, Math.max(on.state(key, 0f), add.state(key, 0f)));
@@ -273,7 +273,9 @@ public final class Plating {
         Fill add = ModularAssembly.fillFor(data.dishes().get(open.type()).sockets().get(DishBake.FOOD), data, sauce.copyWithCount(1), what, true, false, new int[1]);
         if (add == null)
             return Laid.refused("no");
-        if (meal.sauce().get().hold() < VesselTuning.POT_SAUCE_HOLD && !DishBake.holdsLiquid(containerOf(open, data), data))
+        // Oil films over a food instead of running off it.
+        boolean oil = meal.fat() > 0.5f && meal.sauce().get().water() < ModularTuning.SAUCE_OIL_WATER;
+        if (!oil && meal.sauce().get().hold() < VesselTuning.POT_SAUCE_HOLD && !DishBake.holdsLiquid(containerOf(open, data), data))
             return Laid.refused("runs_out");
         add = add.withState(DishBake.SHARE, share);
         open = aged(open, dish, data, materials);
@@ -286,7 +288,9 @@ public final class Plating {
                 if (sameSauce(foods.get(i), add))
                     into = i;
             }
-        if (coats + share > ModularTuning.SAUCE_MAX_SHARE)
+        // A bowl of nothing but sauce is limited by its volume alone: only sauce over foods can drench them.
+        boolean sauceOnly = DishBake.holdsLiquid(containerOf(open, data), data) && foods.stream().allMatch(f -> isCoat(f, materials));
+        if (!sauceOnly && coats + share > ModularTuning.SAUCE_MAX_SHARE)
             return Laid.refused("drenched");
         if (into >= 0)
             foods.set(into, thickened(foods.get(into), add));
@@ -307,7 +311,186 @@ public final class Plating {
         Lacing dose = sauce.get(FDataComponents.LACING.get()), there = out.get(FDataComponents.LACING.get());
         if (dose != null)
             out.set(FDataComponents.LACING.get(), there == null ? dose.scaled(share) : there.plus(dose.scaled(share)));
-        return new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull") : null);
+        return heated(new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull") : null), level);
+    }
+
+    /**
+     * An emulsion on a dish warmer than {@link ModularTuning#SAUCE_SPLIT_TU} splits once, as its fat comes loose; on a container that lets liquid
+     * out half of that sauce runs off. {@code laid} unchanged when nothing splits; nothing ticks, so it is checked where heat meets sauce.
+     */
+    private static Laid heated(Laid laid, Level level) {
+        if (laid.dish().isEmpty() || !ItemHeat.tracked(laid.dish(), level) || ItemHeat.get(laid.dish(), level).value() <= ModularTuning.SAUCE_SPLIT_TU.value())
+            return laid;
+        GearData data = GearData.on(level);
+        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
+        GearBuild build = DishBake.buildOf(laid.dish());
+        if (build == null)
+            return laid;
+        boolean wet = DishBake.holdsLiquid(containerOf(build, data), data);
+        List<Fill> foods = new ArrayList<>(DishBake.foods(build));
+        boolean split = false;
+        for (int i = 0; i < foods.size(); i++) {
+            Fill f = foods.get(i);
+            if (!isCoat(f, materials) || f.state(DishBake.SAUCE_BOUND, 0f) <= ModularTuning.SAUCE_SPLIT_BOUND)
+                continue;
+            float hold = f.state(DishBake.SAUCE_HOLD, 0f), bound = f.state(DishBake.SAUCE_BOUND, 0f);
+            Map<String, Float> state = new HashMap<>(f.state());
+            state.put(DishBake.SAUCE_LOOSE, f.state(DishBake.SAUCE_LOOSE, 0f) + hold * bound / ModularTuning.SAUCE_EMULSION_HOLD);
+            state.put(DishBake.SAUCE_HOLD, hold * (1f - bound));
+            state.put(DishBake.SAUCE_BOUND, 0f);
+            state.put(DishBake.SAUCE_BINDER, 0f);
+            if (!wet)
+                state.put(DishBake.SHARE, f.state(DishBake.SHARE, 1f) * 0.5f);
+            foods.set(i, f.withState(state));
+            split = true;
+        }
+        if (!split)
+            return laid;
+        ItemStack out = bake(build.with(DishBake.FOOD, foods), laid.dish(), data, materials);
+        if (out.isEmpty())
+            return laid;
+        ItemHeat.set(out, ItemHeat.get(laid.dish(), level), level);
+        return new Laid(out, Component.translatable("plating.feedback.split_hot"));
+    }
+
+    /** Whether {@code dish} is a bowl with something in it that a spoon can beat ({@link #beat} says what of it cannot). */
+    public static boolean beatable(ItemStack dish, Level level) {
+        GearBuild build = DishBake.buildOf(dish);
+        return build != null && !DishBake.foods(build).isEmpty() && DishBake.holdsLiquid(containerOf(build, GearData.on(level)), GearData.on(level)) && !rolled(dish, level);
+    }
+
+    /** Everything beaten into one sauce, as sums over the whole mix in servings: {@code amount} is its size, the rest are shares of it still to be divided. */
+    private static final class Mix {
+        float amount, water, fat, solid, salt, loose, fresh, binder, emulsion;
+        final Map<String, Float> ingredients = new HashMap<>(), pinches = new HashMap<>();
+    }
+
+    /** An ingredient share a pinch of salt or sugar adds to a name. */
+    private static final float PINCH_INGREDIENT = 0.05f;
+
+    private static Laid refusedWith(String why, Component arg) {
+        return new Laid(ItemStack.EMPTY, Component.translatable("plating.feedback." + why, arg));
+    }
+
+    /**
+     * One second of beating {@code dish} at {@code strength}: everything in the bowl becomes one sauce. Only what can break down goes in (a
+     * sauce, a pinch, a minced food, a powder, a pulpy food cooked through, a fat, an egg or garlic); fat added faster than it is beaten splits it,
+     * and heat does too. Null for a dish that is not a bowl holding something. Server side; the caller settles the dish.
+     */
+    public static Laid beat(ItemStack dish, float strength, Level level) {
+        GearData data = GearData.on(level);
+        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
+        GearBuild open = DishBake.buildOf(dish);
+        if (open == null || !DishBake.holdsLiquid(containerOf(open, data), data) || rolled(dish, level))
+            return null;
+        open = aged(open, dish, data, materials);
+        List<Fill> foods = DishBake.foods(open);
+        DishBake.Dish baked = foods.isEmpty() ? null : DishBake.of(open, data, materials).orElse(null);
+        if (baked == null)
+            return null;
+        Mix mix = new Mix();
+        for (Fill f : foods) {
+            Material m = materials.get(f.material());
+            if (m == null)
+                return null;
+            float a = DishBake.amount(f);
+            String name = f.material().getPath();
+            if (DishBake.coat(f, m)) {
+                float hold = f.state(DishBake.SAUCE_HOLD, 0f), bound = f.state(DishBake.SAUCE_BOUND, 0f), water = f.state(DishBake.SAUCE_WATER, 0f), fat = f.state("fat", 0f);
+                mix.amount += a;
+                mix.water += a * water;
+                mix.fat += a * fat;
+                mix.salt += a * f.state("salt", 0f);
+                mix.solid += a * hold * (1f - bound);
+                mix.binder += a * f.state(DishBake.SAUCE_BINDER, 0f);
+                mix.emulsion += a * hold * bound / ModularTuning.SAUCE_EMULSION_HOLD;
+                // Oil nobody has beaten yet is fat poured in on this step; the rest was loose already.
+                float was = f.state(DishBake.SAUCE_LOOSE, 0f);
+                mix.loose += a * was;
+                if (water < ModularTuning.SAUCE_OIL_WATER)
+                    mix.fresh += a * Math.max(0f, fat - was);
+                f.state().forEach((key, v) -> {
+                    if (key.startsWith(DishBake.ING))
+                        mix.ingredients.merge(key.substring(DishBake.ING.length()), v * a, Float::sum);
+                });
+                continue;
+            }
+            if (DishBake.liquid(m))
+                return refusedWith("soup", Component.translatable(m.item(f.material(), f.form()).map(i -> i.getDescriptionId()).orElse(name)));
+            if (DishBake.pinch(m)) {
+                if (m.traits().contains(Material.Trait.SALINE))
+                    mix.salt += f.count();
+                mix.pinches.merge(name, PINCH_INGREDIENT * f.count(), Float::sum);
+                continue;
+            }
+            Material.Food food = m.get(MaterialFacets.FOOD).orElse(null);
+            if (food == null)
+                return null;
+            FoodState s = DishBake.stateOf(f, food);
+            boolean fat = m.traits().contains(Material.Trait.FAT), binder = m.traits().contains(Material.Trait.EMULSIFIER);
+            boolean fine = Math.round(f.state(DishBake.CUT, 0f)) >= FoodCut.MINCED || m.kind().orElse(null) == Material.Kind.GRANULAR
+                    || m.traits().contains(Material.Trait.PULPY) && s.cook() >= 1f;
+            // An egg is already soft; a fat melts in; the rest must be cut small first.
+            if (!fat && !fine && !(binder && food.fibre() <= 0f)) {
+                ItemStack shown = item(f, m, level);
+                return refusedWith("chunks", shown.isEmpty() ? Component.literal(name) : shown.getHoverName());
+            }
+            mix.amount += a;
+            mix.water += a * s.moisture();
+            mix.fat += a * food.fat();
+            mix.salt += a * s.salt();
+            if (fat)
+                mix.fresh += a * food.fat();
+            if (binder)
+                mix.binder += ModularTuning.SAUCE_BINDER_FAT * a;
+            else if (!fat)
+                mix.solid += a * (1f - 0.5f * s.moisture());
+            mix.ingredients.merge(name, a, Float::sum);
+        }
+        if (mix.amount <= 0f)
+            return null;
+        float all = mix.amount;
+        float temp = ItemHeat.tracked(dish, level) ? ItemHeat.get(dish, level).value() : baked.state().tempTu();
+        boolean hot = temp > ModularTuning.SAUCE_SPLIT_TU.value();
+        float loose = mix.loose + mix.fresh, binder = mix.binder, emulsion = mix.emulsion;
+        boolean fatIn = mix.fresh > 0f, split = fatIn && loose / all > ModularTuning.SAUCE_SPLIT_LOOSE || hot;
+        Component said = null;
+        if (split) {
+            if (emulsion > 0f || fatIn)
+                said = Component.translatable(hot ? "plating.feedback.split_hot" : "plating.feedback.split_beaten");
+            loose += emulsion;
+            emulsion = 0f;
+            binder = 0f;
+        } else {
+            float taken = Math.min(Math.min(loose, binder), ModularTuning.SAUCE_BEAT_PER_SECOND * strength);
+            loose -= taken;
+            binder -= taken;
+            emulsion += taken;
+        }
+        float gives = ModularTuning.SAUCE_EMULSION_HOLD * emulsion / all;
+        float hold = Math.min(1f, mix.solid / all + gives), bound = hold > 0f ? Math.min(1f, gives / hold) : 0f;
+        Map<String, Float> ingredients = new HashMap<>(mix.pinches);
+        mix.ingredients.forEach((key, v) -> ingredients.merge(key, v / all, Float::sum));
+        float pathogen = baked.state().pathogen();
+        ItemStack mealStack = new ItemStack(FItems.MEAL.get());
+        mealStack.set(FDataComponents.MEAL.get(), new Meal("sauce", pathogen, baked.compounds(), mix.fat / all, baked.fibre(), ingredients,
+                Optional.of(new Meal.Sauce(mix.water / all, hold, bound, Math.min(1f, mix.salt / all), loose / all, binder / all))));
+        mealStack.set(DataComponents.FOOD, new FoodProperties(Math.round(baked.hunger() / all), baked.saturation() / all, false, 1.6f, Optional.empty(),
+                Cooking.hazards(pathogen, baked.state().toxin(), 0f)));
+        Material.Located what = located(mealStack, level).orElse(null);
+        Fill sauce = what == null ? null : ModularAssembly.fillFor(data.dishes().get(open.type()).sockets().get(DishBake.FOOD), data, mealStack, what, true, false, new int[1]);
+        if (sauce == null)
+            return Laid.refused("no");
+        Map<String, Float> state = new HashMap<>(sauce.state());
+        state.put(DishBake.SHARE, all);
+        state.put("env", temp);
+        GearBuild made = open.with(DishBake.FOOD, List.of(sauce.withState(state)));
+        ItemStack out = DishBake.of(made, data, materials).isPresent() ? bake(made, dish, data, materials) : ItemStack.EMPTY;
+        if (out.isEmpty())
+            return Laid.refused("no");
+        if (ItemHeat.tracked(dish, level))
+            ItemHeat.set(out, ItemHeat.get(dish, level), level);
+        return new Laid(out, said);
     }
 
     /** The dish left after sauce was drawn up, the sauce as a serving, and how much of a serving it is. */

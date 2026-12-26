@@ -511,6 +511,10 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.JAR.get(), "jar");
         info(registration, FItems.JARRED_FOOD.get(), "jarred_food");
         info(registration, FItems.SAUCE_BOTTLE.get(), "sauce_bottle");
+        info(registration, FItems.TALLOW.get(), "tallow");
+        info(registration, FItems.SOYBEAN.get(), "soybean");
+        registration.addIngredientInfo(new FluidStack(io.github.soundgoodizerfan.feedback.registry.FFluids.source("soybean_oil").get(), 1000),
+                mezz.jei.api.neoforge.NeoForgeTypes.FLUID_STACK, Component.translatable("feedback.jei.info.soybean_oil"));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FCreativeTabs.foodSlices(), mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
                 Component.translatable("feedback.jei.info.food_slice"));
         info(registration, FItems.SALT.get(), "salt");

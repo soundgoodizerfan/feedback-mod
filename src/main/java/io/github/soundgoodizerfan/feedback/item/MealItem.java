@@ -19,6 +19,11 @@ public class MealItem extends Item {
     @Override
     public Component getName(ItemStack stack) {
         Meal meal = stack.get(FDataComponents.MEAL.get());
-        return meal == null ? super.getName(stack) : Component.translatable("item.feedback.meal." + meal.dish());
+        if (meal == null)
+            return super.getName(stack);
+        // A serving of nothing but one fat (no water, no hold) is that fat: oil in a bottle reads as the oil.
+        if (meal.sauce().isPresent() && meal.sauce().get().water() <= 0f && meal.sauce().get().hold() <= 0f && meal.fat() >= 1f && meal.ingredients().size() == 1)
+            return Component.translatable("material.feedback." + meal.ingredients().keySet().iterator().next());
+        return Component.translatable("item.feedback.meal." + meal.dish());
     }
 }

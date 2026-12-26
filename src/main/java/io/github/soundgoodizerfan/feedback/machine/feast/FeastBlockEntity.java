@@ -143,7 +143,7 @@ public class FeastBlockEntity extends BlockEntity {
     }
 
     /** One of {@code held} laid on top. A refusal says why; the food stays in the hand either way. */
-    void lay(ServerPlayer player, ItemStack held) {
+    public void lay(ServerPlayer player, ItemStack held) {
         if (begun()) {
             say(player, Component.translatable("plating.feedback.begun"));
             return;
@@ -226,6 +226,38 @@ public class FeastBlockEntity extends BlockEntity {
     public void pourJar(ServerPlayer player, InteractionHand hand, ItemStack jar) {
         if (pour(player, Canning.sauceIn(jar, level), 1f) && !player.hasInfiniteMaterials())
             player.setItemInHand(hand, new ItemStack(FItems.JAR.get()));
+    }
+
+    /** Whether a spoon beating here means something: a bowl with foods in it that nobody has eaten from. */
+    public boolean beatable() {
+        return level != null && !begun() && Plating.beatable(dish, level);
+    }
+
+    /** How hot the dish is, in Tu: what a hand on a spoon over it feels. */
+    public float temperature() {
+        return ItemHeat.get(dish, level).value();
+    }
+
+    /** One second of beating at {@code strength}. A refusal is said only on the {@code first} second of a hold, so a long hold does not repeat it. */
+    public void beat(ServerPlayer player, float strength, boolean first) {
+        if (begun()) {
+            if (first)
+                say(player, Component.translatable("plating.feedback.begun"));
+            return;
+        }
+        settle(dish);
+        Plating.Laid laid = Plating.beat(dish, strength, level);
+        if (laid == null)
+            return;
+        if (laid.dish().isEmpty()) {
+            if (first)
+                say(player, laid.said());
+            return;
+        }
+        sound(SoundEvents.PLAYER_SWIM);
+        set(laid.dish());
+        if (laid.said() != null)
+            say(player, laid.said());
     }
 
     /** What the Recipe Card in the off hand still asks for, or null without one or with nothing missing. */

@@ -2,7 +2,9 @@
   "color": "#e8dfc8",
   "kind": "organic",
   "traits": [
-    "flammable"
+    "flammable",
+    "fat",
+    "enriching"
   ],
   "hardness": 0.2,
   "density": 0.92,
@@ -33,8 +35,13 @@
     "reflectivity": 0.6
   },
   "accepts": {
-    "tallow": ["#c:tallow", "#c:animal_fat"],
-    "block": ["#c:storage_blocks/tallow"]
+    "tallow": [
+      "#c:tallow",
+      "#c:animal_fat"
+    ],
+    "block": [
+      "#c:storage_blocks/tallow"
+    ]
   },
   "exclude": [
     "foregrip",
@@ -60,5 +67,12 @@
     "zephyr": 0,
     "anima": 25,
     "moros": 0
+  },
+  "forms": {
+    "raw": "feedback:tallow"
+  },
+  "food": {
+    "moisture": 0,
+    "fat": 0.95
   }
 }

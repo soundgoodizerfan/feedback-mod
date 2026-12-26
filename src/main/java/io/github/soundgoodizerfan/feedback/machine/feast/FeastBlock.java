@@ -133,8 +133,12 @@ public class FeastBlock extends BaseEntityBlock {
                 feast.pourJar(sp, hand, stack);
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
+        // A spoon beats by a held use (ModularSpoon); the other hand's food can still be laid while it is not mid-use.
+        if (stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.SPOON))
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         boolean knife = PartBenchBlockEntity.isKnife(stack);
-        if (hand != InteractionHand.MAIN_HAND || !knife && !Plating.food(level, stack))
+        boolean spooned = player.getMainHandItem().is(io.github.soundgoodizerfan.feedback.registry.FTags.SPOON);
+        if (hand != InteractionHand.MAIN_HAND && !(spooned && !knife) || !knife && !Plating.food(level, stack))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof FeastBlockEntity feast) {
             if (knife)

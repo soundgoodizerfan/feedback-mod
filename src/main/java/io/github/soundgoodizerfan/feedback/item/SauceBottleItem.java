@@ -11,8 +11,13 @@ import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
 import io.github.soundgoodizerfan.feedback.net.HudReadoutPayload;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.process.Material;
+import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FItems;
+import net.minecraft.resources.ResourceLocation;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -108,7 +113,7 @@ public class SauceBottleItem extends Item {
      * One pour step. The use is never stopped from here, even when the bottle runs dry or the dish refuses: with the button still down the game
      * would start a new one at once, and a bottle emptied into a bowl would draw it all up again.
      */
-    private static void step(ServerPlayer player, ItemStack stack) {
+    public static void step(ServerPlayer player, ItemStack stack) {
         SauceBottle bottle = stack.get(FDataComponents.SAUCE_BOTTLE.get());
         FeastBlockEntity feast = bottle == null ? null : dish(player, player.level());
         if (feast == null)
@@ -148,6 +153,42 @@ public class SauceBottleItem extends Item {
             held.shrink(1);
             ItemHandlerHelper.giveItemToPlayer(player, filled);
         }
+    }
+
+    /** One serving of the pure fat {@code oil} (a material path): no water, no hold, nothing but the fat, so a bottle of it names the oil. */
+    public static ItemStack oilServing(String oil) {
+        ItemStack meal = new ItemStack(FItems.MEAL.get());
+        meal.set(FDataComponents.MEAL.get(), new Meal("sauce", 0f, java.util.Map.of(), 1f, 0f, java.util.Map.of(oil, 1f),
+                Optional.of(new Meal.Sauce(0f, 0f, 0f, 0f, 0f, 0f))));
+        meal.set(DataComponents.FOOD, new FoodProperties(1, VesselTuning.POT_OIL_SATURATION, false, 1.6f, Optional.empty(), java.util.List.of()));
+        return meal;
+    }
+
+    /** The material path of {@code fluid} when a bottle takes it: a runny pure fat (no water in it, all fat). Null otherwise. */
+    public static String oilOf(Level level, net.neoforged.neoforge.fluids.FluidStack fluid) {
+        if (fluid.isEmpty())
+            return null;
+        ResourceLocation key = net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getFluid());
+        var material = ClientMaterials.on(level).get(key);
+        var food = material == null ? java.util.Optional.<Material.Food>empty() : material.get(MaterialFacets.FOOD);
+        return food.isPresent() && food.get().fat() >= 1f && food.get().moisture() <= 0f ? key.getPath() : null;
+    }
+
+    /** How many servings of {@code oil} the bottle in {@code held} has room for: a whole bottle when empty, what is left when it holds the same oil, none for another sauce. */
+    public static float oilRoom(Level level, ItemStack held, String oil) {
+        SauceBottle have = held.get(FDataComponents.SAUCE_BOTTLE.get());
+        if (have == null)
+            return ModularTuning.SAUCE_BOTTLE_SERVINGS;
+        return Plating.sameSauce(have.sauce(), oilServing(oil), level) ? Math.max(0f, ModularTuning.SAUCE_BOTTLE_SERVINGS - have.servings()) : 0f;
+    }
+
+    /** Puts {@code servings} of {@code oil} into the bottle in {@code hand}; the caller checked {@link #oilRoom}. */
+    public static void pourOil(Player player, InteractionHand hand, ItemStack held, String oil, float servings) {
+        SauceBottle have = held.get(FDataComponents.SAUCE_BOTTLE.get());
+        if (have == null)
+            give(player, hand, held, oilServing(oil), servings);
+        else
+            held.set(FDataComponents.SAUCE_BOTTLE.get(), new SauceBottle(have.sauce(), have.servings() + servings));
     }
 
     private static void say(ServerPlayer player, String key) {

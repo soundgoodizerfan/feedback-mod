@@ -117,7 +117,7 @@ public class FCreativeTabs {
 
     // ---- Food & Farming ----
 
-    private static final List<DeferredItem<?>> KITCHEN = of(FModular.PREP_TABLE_ITEM, FItems.DRYING_RACK, FItems.CHURN, FItems.BUTTER,
+    private static final List<DeferredItem<?>> KITCHEN = of(FModular.PREP_TABLE_ITEM, FItems.DRYING_RACK, FItems.CHURN, FItems.BUTTER, FItems.TALLOW,
             FItems.BREWING_STAND, FModular.SPATULA, FModular.SPOON, FItems.JAR, FItems.SAUCE_BOTTLE);
 
     /** Staples and dishes, raw to made. */
