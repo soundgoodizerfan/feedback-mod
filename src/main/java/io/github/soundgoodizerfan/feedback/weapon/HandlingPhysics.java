@@ -76,7 +76,7 @@ public final class HandlingPhysics {
 
     /** A belt's reload multiple: a rougher feed way drags the chain. */
     public static float beltReload(Material m) {
-        return 1f + m.mechanical().friction().orElse(GunTuning.FEED_REF_FRICTION) / GunTuning.FEED_REF_FRICTION;
+        return 1f + ModularBake.friction(m) / GunTuning.FEED_REF_FRICTION;
     }
 
     /**

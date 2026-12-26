@@ -550,7 +550,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
                 (1f + GunTuning.GUN_TRIGGER_FLEX_SPREAD * (1f - HandlingPhysics.rigidity(trigger))) * (1f + GunTuning.GUN_FRAME_FLEX_SPREAD * (1f - HandlingPhysics.rigidity(receiver))),
                 slide.density().muPerMb() / GunTuning.GUN_ACTION_REF_DENSITY,
                 // rounds slide up the feed: a rough way drags the cycle, a smooth one frees it
-                feed.mechanical().friction().orElse(GunTuning.FEED_REF_FRICTION) - GunTuning.FEED_REF_FRICTION));
+                io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.friction(feed) - GunTuning.FEED_REF_FRICTION));
     }
 
     /** What the fitted options do to the bake, folded: every figure the gun owns and an option reaches. */

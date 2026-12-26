@@ -175,24 +175,6 @@ public final class VehicleTuning {
     public static final float PAD_WEAR_SKID_PER_S = 0.05f, PAD_WEAR_STALL_PER_TICK = 0.0005f, PAD_CONDITION_FLOOR = 0.3f;
 
     /**
-     * Placeholder. A slider's travel scales with the yield strength of its strongest tube over
-     * {@code SPRING_REFERENCE_YIELD} (clamped to half to double); held against a stop under a load
-     * above {@code SPRING_YIELD_G} times that same share for {@code SPRING_SNAP_TICKS} ticks
-     * it snaps to a loose ball joint (see {@link #SPRING_SNAP_TICKS}).
-     */
-    public static final float SPRING_REFERENCE_YIELD = 3f;
-
-    /**
-     * Placeholder. Ticks (0.75 s) a slider spring held against a stop under overload must last before it snaps.
-     * Time off the stop, or at the stop under yield, pays the count down twice as fast: a car resting
-     * on its spring (1 g) never snaps it, only an overload does.
-     */
-    public static final int SPRING_SNAP_TICKS = 15;
-
-    /** Placeholder. The load, in g (1 g is the car resting on the spring), the reference material's spring yields at. */
-    public static final float SPRING_YIELD_G = 3f;
-
-    /**
      * The transmission (vehicles spec). Placeholders. A gear costs {@code TRANSMISSION_INGOTS_PER_GEAR}
      * ingots and {@code TRANSMISSION_METAL_PER_GEAR_MB} mB of metal in the block's mass (the one weight formula, {@code TransmissionDesign#massMu}). Shifting between
      * two gears above {@code TRANSMISSION_FREE_SHIFT_RPM} wears it by speed times

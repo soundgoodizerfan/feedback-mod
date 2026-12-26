@@ -40,6 +40,9 @@ public final class FTuning {
     }
     public static final int ROTARY_BEARING_MAX_BLOCKS = 1024;
 
+    /** Steel's yield strength: what "as strong as steel" means for every part rated against it (thread screws, suspension springs, coupling sleeves, rack shelves and frames). */
+    public static final St STEEL_YIELD = new St(12f);
+
     /**
      * Placeholder (user ruling, 2026-10-23). Rim speed limit of a flywheel is this times the root of its metal's yield
      * strength over density (cast iron comes to about 40 RPM, under the overspeed trip). Past it the rim strains:

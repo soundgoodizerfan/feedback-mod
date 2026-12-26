@@ -80,10 +80,15 @@ public final class ModularBake {
 
     /**
      * The one rule for how well a material holds in a hand, 0 to 1, whatever it is part of (a glove, a gun's grip or wrap, a foregrip):
-     * its sliding friction (a file with none is taken as {@link GearTuning#GRIP_FRICTION_FALLBACK}).
+     * its sliding {@link #friction}.
      */
     public static float grip(Material m) {
-        return GearTuning.saturate(m.mechanical().friction().orElse(GearTuning.GRIP_FRICTION_FALLBACK), GearTuning.GRIP_FRICTION_HALF);
+        return GearTuning.saturate(friction(m), GearTuning.GRIP_FRICTION_HALF);
+    }
+
+    /** Sliding friction, else the one guess for a material that states none. */
+    public static float friction(Material m) {
+        return m.mechanical().friction().orElse(GearTuning.FRICTION_FALLBACK);
     }
 
     /** The one rule for padding (a bed, a glove's lining, a gun stock's pad): 1 for a material that gives under the body, falling to 0 as it hardens. */
@@ -512,7 +517,7 @@ public final class ModularBake {
         // A cleat bites by its own metal's friction against the standard.
         Material cm = others.stream().map(p -> mat(p, data, materials)).filter(java.util.Objects::nonNull).findFirst().orElse(null);
         float cleatGrip = cm == null ? 1f : Math.max(ModularTuning.CLEAT_GRIP_MIN, Math.min(ModularTuning.CLEAT_GRIP_MAX,
-                cm.mechanical().friction().orElse(ModularTuning.CLEAT_REF_FRICTION) / ModularTuning.CLEAT_REF_FRICTION));
+                friction(cm) / ModularTuning.CLEAT_REF_FRICTION));
         float friction = m.mechanical().friction().get() * grip + (cleat ? io.github.soundgoodizerfan.feedback.logistics.LogisticsTuning.CLEAT_GRIP * cleatGrip : 0f);
         return Optional.of(new io.github.soundgoodizerfan.feedback.logistics.belt.BeltSpec(GearBake.main(band, data), friction, m.thermal().serviceTemperature().get().value() * heat, cleat));
     }
@@ -664,7 +669,7 @@ public final class ModularBake {
         float friction = bv == null ? 0f : bv.variant().map(v -> v.params().getOrDefault("friction", 0f)).orElse(0f);
         Material balls = bearing == null ? null : slotMaterial(S_MACHINE_BEARING, bearing, "balls", materials);
         if (balls != null && bearing.materials().containsKey("balls"))
-            friction *= balls.mechanical().friction().orElse(ModularTuning.BEARING_REF_FRICTION) / ModularTuning.BEARING_REF_FRICTION;
+            friction *= friction(balls) / ModularTuning.BEARING_REF_FRICTION;
         float amps = Math.min(su / suPerAmp, wm.get(MaterialFacets.AMPACITY).get() * wireCells * FTuning.WINDING_AMPS_PER_AMPACITY);
         float drop = wm.electrical().drop().orElse(0f) * wireCells * ModularTuning.WINDING_BLOCKS_PER_CELL;
         float leak = hm.thermal().conductivity().get().workPerTickPerTu() * area * ModularTuning.MACHINE_SHED_PER_CONDUCTIVITY;

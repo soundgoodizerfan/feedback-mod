@@ -1180,8 +1180,8 @@ public final class ModularTuning {
     public static final float CATHODE_GAIN = 0.25f, CATHODE_REF_GAP = 1.1f, CATHODE_GAP_CAP = 1.5f;
     /** Lamp ballast: the surge margin a ballast of the reference heat capacity (Work per Tu per mB) adds. */
     public static final float BALLAST_GAIN = 0.3f, BALLAST_REF_HEAT_CAPACITY = 4f;
-    /** Flywheel bearing: the drag left by a frictionless bearing, what each unit of sliding friction adds, and the friction assumed when a material states none. */
-    public static final float BEARING_DRAG_FLOOR = 0.4f, BEARING_DRAG_PER_FRICTION = 0.5f, BEARING_DEFAULT_FRICTION = 0.6f;
+    /** Flywheel bearing: the drag left by a frictionless bearing, and what each unit of sliding friction adds. */
+    public static final float BEARING_DRAG_FLOOR = 0.4f, BEARING_DRAG_PER_FRICTION = 0.5f;
     /** Pressure shell relief valve: the share of vent a valve seat of no corrosion resistance loses (it sticks and weeps). */
     public static final float VALVE_CORROSION_LOSS = 0.4f;
     /** Belt cleat: the friction a cleat grips with is judged against this (wood's 0.4 to iron's 0.6), within the lowest and highest share of the cleat's grip. */

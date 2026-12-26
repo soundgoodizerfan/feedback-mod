@@ -103,7 +103,7 @@ public final class GearWorn {
                 case "pauldron" -> toughAdd += ModularTuning.PAULDRON_TOUGHNESS * ModularBake.tough(pm);
                 case "poleyn" -> durGain += ModularTuning.POLEYN_DURABILITY * held(ModularBake.competence(pm));
                 case "spurs" -> groundGrip += ModularTuning.SPUR_GRIP * ModularBake.hard(pm);
-                case "hobnails" -> groundGrip += ModularTuning.HOBNAIL_GRIP_PER_FRICTION * pm.mechanical().friction().orElse(0f);
+                case "hobnails" -> groundGrip += ModularTuning.HOBNAIL_GRIP_PER_FRICTION * ModularBake.friction(pm);
                 default -> { }
             }
             if (p.name().equals("gauge"))
@@ -261,7 +261,7 @@ public final class GearWorn {
         else if (k.containsKey("stiff"))
             power = ModularBake.strength(m) / k.get("stiff");
         else if (k.containsKey("grip"))
-            power = m.mechanical().friction().orElse(0.5f) / k.get("grip");
+            power = ModularBake.friction(m) / k.get("grip");
         if (k.containsKey("bore_target") && v.part().axes().containsKey("bore")) {
             float want = k.get("bore_target"), cut = v.fill().axes().getOrDefault("bore", v.part().axes().get("bore").def());
             power *= ModularTuning.BORE_FLOOR + (1f - ModularTuning.BORE_FLOOR) * Math.max(0f, 1f - Math.abs(cut - want) / want);

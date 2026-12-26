@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.vehicle.spring;
 
+import io.github.soundgoodizerfan.feedback.core.FTuning;
+
 /**
  * What a metal makes of a suspension spring. Every coil is wound the same, so only the metal differs: stiffness follows
  * its yield strength, how far it moves and comes back, and what happens past that, its ductility. A strong metal
@@ -10,10 +12,10 @@ package io.github.soundgoodizerfan.feedback.vehicle.spring;
 public final class SpringRules {
 
     /**
-     * Force per block of stretch (kpg block/s2 per block) of a metal of the reference strength (St, steel's). It goes by the square root of
+     * Force per block of stretch (kpg block/s2 per block) of a metal as strong as steel. It goes by the square root of
      * strength, which spans a thousandfold from sodium to netherite: straight, the strongest would be rigid bars and the softest no spring at all.
      */
-    public static final float REFERENCE_STIFFNESS = 3000f, REFERENCE_YIELD = 12f;
+    public static final float REFERENCE_STIFFNESS = 3000f;
     /** How firmly the coil keeps its ends in line, as shares of its axial stiffness: sideways, and against bending. */
     public static final float SIDEWAYS_SHARE = 0.25f, BEND_SHARE = 0.1f;
     /** How fast a bounce dies, as a share of critical damping, the same for every metal: along the coil, and off its line. */
@@ -29,7 +31,7 @@ public final class SpringRules {
     }
 
     public static float stiffness(float yield) {
-        return REFERENCE_STIFFNESS * (float) Math.sqrt(yield / REFERENCE_YIELD);
+        return REFERENCE_STIFFNESS * (float) Math.sqrt(yield / FTuning.STEEL_YIELD.value());
     }
 
     public static boolean brittle(int ductility) {

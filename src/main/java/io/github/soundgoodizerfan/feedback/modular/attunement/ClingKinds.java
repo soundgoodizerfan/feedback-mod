@@ -25,8 +25,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class ClingKinds {
 
-    /** Friction assumed for a material that states none. [OPEN] until played */
-    private static final float DEFAULT_FRICTION = 0.5f;
     /** Slow: ticks per friction per level, cap, and the Slowness amplifier. [OPEN] until played */
     private static final int SLOW_TICKS = 60, SLOW_CAP = 200, SLOW_AMP = 1;
     /** Slick: knockback per level, times (SLICK_REF - friction), floored at zero. [OPEN] until played */
@@ -44,7 +42,7 @@ public final class ClingKinds {
     }
 
     private static float friction(io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.Attunement a) {
-        return a.material().mechanical().friction().orElse(DEFAULT_FRICTION);
+        return io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.friction(a.material());
     }
 
     public static void register() {

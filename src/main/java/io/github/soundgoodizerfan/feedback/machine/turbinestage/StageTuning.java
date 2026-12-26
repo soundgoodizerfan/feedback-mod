@@ -17,6 +17,6 @@ public final class StageTuning {
     /** Full capacity of one stage with new blades (Su). */
     public static final float STAGE_CAPACITY_SU = 48f;
 
-    /** Blade condition lost a tick in wet steam, the yield strength that halves it, and the condition below which blades do not wear. */
-    public static final float STAGE_WET_WEAR_PER_TICK = 0.0004f, STAGE_YIELD_REF = 50f, STAGE_BLADE_FLOOR = 0.2f;
+    /** Blade condition lost a tick in wet steam, the hardness that halves it, and the condition below which blades do not wear. */
+    public static final float STAGE_WET_WEAR_PER_TICK = 0.0004f, STAGE_HARDNESS_REF = 62.5f, STAGE_BLADE_FLOOR = 0.2f;
 }

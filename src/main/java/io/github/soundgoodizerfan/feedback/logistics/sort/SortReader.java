@@ -11,6 +11,7 @@ import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.logistics.LogisticsTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -71,7 +72,7 @@ public final class SortReader {
     public static Reading of(Material m) {
         float hardness = m.hardness().value();
         return new Reading(false, m.separation().magnetic(), m.separation().curieTemperature().map(t -> t.value()).orElse(Float.MAX_VALUE),
-                m.separation().reflectivity().orElse(0.5f), m.density().muPerMb(), hardness, m.mechanical().friction().orElse(0.5f), kindBand(m),
+                m.separation().reflectivity().orElse(0.5f), m.density().muPerMb(), hardness, ModularBake.friction(m), kindBand(m),
                 0f, 1f, 1f, false, m.traits().contains(Material.Trait.STICKY), tell(m));
     }
 
@@ -90,7 +91,7 @@ public final class SortReader {
         boolean brittle = m.mechanical().toughness().map(t -> t.value() < LogisticsTuning.FRAGILE_TOUGHNESS_SHARE * hardness).orElse(false);
         return new Fixed(false, m.separation().magnetic(), m.separation().curieTemperature().map(t -> t.value()).orElse(Float.MAX_VALUE),
                 m.separation().reflectivity().orElse(0.5f), m.density().muPerMb(), hardness,
-                m.mechanical().friction().orElse(0.5f), kindBand(m), mass, brittle, m.traits().contains(Material.Trait.STICKY), tell(m));
+                ModularBake.friction(m), kindBand(m), mass, brittle, m.traits().contains(Material.Trait.STICKY), tell(m));
     }
 
     /**

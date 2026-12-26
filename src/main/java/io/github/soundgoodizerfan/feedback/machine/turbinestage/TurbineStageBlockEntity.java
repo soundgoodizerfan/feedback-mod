@@ -89,8 +89,8 @@ public class TurbineStageBlockEntity extends SteamEngineBlockEntity implements P
             return;
         var made = blades.get(FModular.FILL.get());
         Material m = made == null ? null : MaterialTable.get().materials().get(made.material());
-        float yield = m == null ? 0f : m.mechanical().yieldStrength().map(st -> st.value()).orElse(0f);
-        float condition = Math.max(StageTuning.STAGE_BLADE_FLOOR, bladeCondition() - StageTuning.STAGE_WET_WEAR_PER_TICK / (1f + yield / StageTuning.STAGE_YIELD_REF));
+        float hardness = m == null ? 0f : m.hardness().value();
+        float condition = Math.max(StageTuning.STAGE_BLADE_FLOOR, bladeCondition() - StageTuning.STAGE_WET_WEAR_PER_TICK / (1f + hardness / StageTuning.STAGE_HARDNESS_REF));
         blades.set(FDataComponents.TOOL_CONDITION.get(), condition);
         setChanged();
         // The ledger re-reads capacity only when it steps, so tell it when the condition has moved a tenth.

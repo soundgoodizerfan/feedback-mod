@@ -300,7 +300,7 @@ public final class GearBehaviours {
                 limbMass += p.view().mass(p.socket(), table);
             switch (p.name()) {
                 case "binding" -> bind = ModularBake.strong(m);
-                case "magazine" -> drag = m.mechanical().friction().orElse(0f);
+                case "magazine" -> drag = ModularBake.friction(m);
                 case "string" -> string = ModularBake.strength(m);
                 // A laminated limb (a bone back on a wood core) is as stiff as its layers together, each by its share.
                 case "limbs", "prod" -> drive = blend(p, table);

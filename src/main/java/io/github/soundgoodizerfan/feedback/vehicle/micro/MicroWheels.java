@@ -95,7 +95,7 @@ public final class MicroWheels {
         if (tire == null)
             return;
         double hardness = tire.hardness().value();
-        double friction = tire.mechanical().friction().orElse(1f);
+        double friction = io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.friction(tire);
         sum[0] = Math.max(sum[0], radius);
         sum[1] += friction;
         sum[2] += deformation(hardness, friction);

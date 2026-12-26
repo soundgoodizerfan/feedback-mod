@@ -39,8 +39,10 @@ public final class GearTuning {
     public static final float GLOVE_FIST = 6f;
     /** Metacarpal plate: armour points a perfectly hard plate adds (a vanilla iron chestplate is 6). */
     public static final float GLOVE_ARMOUR = 2f;
-    /** Any hand's grip on any material: the sliding friction of half a perfect hold, and the friction taken for a material whose file states none. Invented. */
-    public static final float GRIP_FRICTION_HALF = 0.5f, GRIP_FRICTION_FALLBACK = 0.3f;
+    /** Any hand's grip on any material: the sliding friction of half a perfect hold. Invented. */
+    public static final float GRIP_FRICTION_HALF = 0.5f;
+    /** The friction taken for a material whose file states none, everywhere ({@code ModularBake.friction}): a middling one. */
+    public static final float FRICTION_FALLBACK = 0.5f;
     /** Glove grip: the share a lining gives (the body gives the rest). Invented. */
     public static final float GLOVE_LINING_GRIP_SHARE = 0.3f;
     /** Glove cuff: share of a plate's armour a forearm cuff of the same hardness adds per Mu. Invented. */

@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.fitting.upgrade;
 
+import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.unit.St;
 import io.github.soundgoodizerfan.feedback.fitting.UpgradeFitting;
-import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import io.github.soundgoodizerfan.feedback.machine.bearing.CouplingSleeveItem;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
@@ -34,11 +34,11 @@ public class CouplingSleeveFitting implements UpgradeFitting {
         return material;
     }
 
-    /** 0 to 1: the share of the bearing's torque cap the sleeve's metal carries, its yield strength over {@link MachineTuning#COUPLING_REFERENCE_YIELD}. */
+    /** 0 to 1: the share of the bearing's torque cap the sleeve's metal carries, its yield strength over steel's; a stronger metal carries the whole cap. */
     public float grip() {
         var metal = MaterialTable.get().materials().get(material);
         float yield = metal == null ? 0f : metal.mechanical().yieldStrength().map(St::value).orElse(0f);
-        return Math.min(1f, yield / MachineTuning.COUPLING_REFERENCE_YIELD);
+        return Math.min(1f, yield / FTuning.STEEL_YIELD.value());
     }
 
     @Override

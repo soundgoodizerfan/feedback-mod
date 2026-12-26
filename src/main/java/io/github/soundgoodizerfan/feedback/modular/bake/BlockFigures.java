@@ -133,8 +133,8 @@ public final class BlockFigures {
                 Material sm = shelf == null ? null : mat(shelf, data, materials);
                 if (sm == null || !suits(type, "rack_shelf", sm))
                     return Optional.empty();
-                float frame = m.mechanical().yieldStrength().get().value() / StoreTuning.REF_FRAME_YIELD;
-                float deck = sm.mechanical().yieldStrength().get().value() / StoreTuning.REF_SHELF_YIELD;
+                float frame = m.mechanical().yieldStrength().get().value() / FTuning.STEEL_YIELD.value();
+                float deck = sm.mechanical().yieldStrength().get().value() / FTuning.STEEL_YIELD.value();
                 out.putFloat("Rating", Math.max(StoreTuning.RATING_MIN, Math.min(StoreTuning.RATING_MAX, Math.min(frame, deck))));
                 out.putFloat("ServiceTu", serviceTu(sm));            }
             // Tubes carry heat as well as their metal conducts it, in proportion to the area they present. Copper at the
@@ -292,7 +292,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
                 // a smooth wall (low friction) turns more of the speed into flow
                 GearBuild.Fill vp = design.fill("volute");
                 Material vm = vp == null ? null : mat(vp, data, materials);
-                float volute = vm == null ? 1f : 1f + ModularTuning.VOLUTE_GAIN * (1f - share(vm.mechanical().friction().orElse(ModularTuning.VOLUTE_REF_FRICTION), ModularTuning.VOLUTE_REF_FRICTION));
+                float volute = vm == null ? 1f : 1f + ModularTuning.VOLUTE_GAIN * (1f - share(ModularBake.friction(vm), ModularTuning.VOLUTE_REF_FRICTION));
                 out.putFloat("MbPerRpm", 0.5f * d * d * flow * volute);
                 out.putFloat("Load", io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning.PUMP_LOAD_SU.value() * d * d * flow * volute);
                 out.putFloat("Lift", io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning.PUMP_LIFT_SU_PER_BLOCK.value() / ModularBake.param(type, part, "lift", 1f));
@@ -569,6 +569,6 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
         Material b = addon(design, data, materials, "flywheel_bearing");
         if (b == null)
             return 1f;
-        return Math.min(1f, ModularTuning.BEARING_DRAG_FLOOR + ModularTuning.BEARING_DRAG_PER_FRICTION * b.mechanical().friction().orElse(ModularTuning.BEARING_DEFAULT_FRICTION));
+        return Math.min(1f, ModularTuning.BEARING_DRAG_FLOOR + ModularTuning.BEARING_DRAG_PER_FRICTION * ModularBake.friction(b));
     }
 }

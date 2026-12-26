@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.machine;
 
 import java.util.Optional;
 
+import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
@@ -31,7 +32,7 @@ public final class ThreadScrew {
          */
         public float looseness() {
             float base = cut ? MachineTuning.SCREW_CUT_LOOSENESS : MachineTuning.SCREW_ROLLED_LOOSENESS;
-            float scale = MachineTuning.SCREW_REFERENCE_YIELD.value() / Math.max(0.01f, material.mechanical().yieldStrength().map(y -> y.value()).orElse(0f));
+            float scale = FTuning.STEEL_YIELD.value() / Math.max(0.01f, material.mechanical().yieldStrength().map(y -> y.value()).orElse(0f));
             return base * Math.max(MachineTuning.SCREW_METAL_SCALE_MIN, Math.min(MachineTuning.SCREW_METAL_SCALE_MAX, scale));
         }
     }

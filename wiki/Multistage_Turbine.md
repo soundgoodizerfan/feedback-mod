@@ -20,4 +20,4 @@ Place Turbine Stages touching end to end along the shaft, all facing the same ax
 
 ## Misuse
 
-Steam under **130 Tu** is wet: droplets pit the blades of the stage it reaches. A blade of a harder material (higher yield strength) wears more slowly. Worn blades give less power, down to a fifth of their condition at worst.
+Steam under **130 Tu** is wet: droplets pit the blades of the stage it reaches. A harder blade material wears more slowly. Worn blades give less power, down to a fifth of their condition at worst.

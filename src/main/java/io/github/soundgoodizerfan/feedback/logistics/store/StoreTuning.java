@@ -26,9 +26,7 @@ public final class StoreTuning {
     public static final int CLIMATE_SETTLE_TICKS = 100;
     public static final int DYNAMIC_REFRESH_TICKS = 200;
 
-    /** The shelf yield strength and frame yield strength that give a bay exactly the reference cap, and the span the share may take. */
-    public static final float REF_SHELF_YIELD = 12f;
-    public static final float REF_FRAME_YIELD = 12f;
+    /** The span a bay's share of the reference cap may take; a steel shelf on a steel frame gives exactly the reference. */
     public static final float RATING_MIN = 0.25f;
     public static final float RATING_MAX = 2f;
 
