@@ -18038,6 +18038,30 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:cucumber": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:gelum"
+      }
+    ],
+    "feedback:cucumber_seed": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      }
+    ],
     "feedback:culture_seed": [
       {
         "amount": 2,
@@ -37828,6 +37852,34 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:mint": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:gelum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:mint_seed": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      }
+    ],
     "feedback:mithril_birdshot": [
       {
         "amount": 1,
@@ -50294,6 +50346,34 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:rotten_flesh_block": [
+      {
+        "amount": 37,
+        "aspect": "thaumaturge:bestia"
+      },
+      {
+        "amount": 18,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:rotten_flesh_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:bestia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:ruby_calcine": [
       {
         "amount": 10,
@@ -50774,6 +50854,16 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:sandwich": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:herba"
       }
     ],
     "feedback:sash": [
@@ -54630,16 +54720,6 @@
         "aspect": "thaumaturge:herba"
       }
     ],
-    "feedback:soup": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:victus"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:herba"
-      }
-    ],
     "feedback:source_gem_crystal_plate": [
       {
         "amount": 3,
@@ -58050,6 +58130,16 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tallow": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:tank_shell": [
