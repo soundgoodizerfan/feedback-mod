@@ -19,6 +19,7 @@ import io.github.soundgoodizerfan.feedback.process.Dip;
 import io.github.soundgoodizerfan.feedback.process.Plating;
 import io.github.soundgoodizerfan.feedback.process.DishFigures;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
+import io.github.soundgoodizerfan.feedback.process.HostDish;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -444,10 +445,22 @@ public final class ModularStacks {
                 * (MaterialPerks.of(stack).containsKey(Material.Perk.FEATHERLIGHT) ? ModularTuning.DISH_FEATHER_EAT_SCALE : 1f);
         // Spilling is remembered across a rebake: what was lost from the wettest part stays lost, up to what the overflow allows.
         DishFigures old = stack.get(FDataComponents.DISH_FIGURES.get());
-        float room = Math.min(1f, d.overflow() / FTuning.DISH_PART_MB);
+        HostDish host = stack.get(FDataComponents.HOST_DISH.get());
+        Map<ResourceLocation, Float> foods = host == null ? Map.of() : DishBake.amounts(build(stack));
+        // Another mod's dish was made to be carried: it is overfull only once the player has changed it.
+        float overflow = host != null && host.intact(foods) ? 0f : d.overflow();
+        float room = Math.min(1f, overflow / FTuning.DISH_PART_MB);
         float spilled = old == null ? 0f : Math.min(old.spilled(), room);
-        DishFigures figures = new DishFigures(Math.max(0f, d.hunger() - d.wetHunger() * spilled), Math.max(0f, d.saturation() - d.wetSaturation() * spilled),
-                seconds, d.state().moisture(), spilled, d.overflow(), d.seal());
+        float hunger = d.hunger(), saturation = d.saturation();
+        // Another mod's dish feeds at least what that mod said, for as much of it as is left; a raw lid or a burnt food is the player's doing and counts as it is.
+        net.minecraft.world.food.FoodProperties given = host == null || d.state().cook() < 1f ? null : host.food().orElse(null);
+        if (given != null) {
+            float left = host.left(foods) * (d.charred() >= 1f ? FTuning.FOOD_CHARRED_SCALE : 1f);
+            hunger = Math.max(hunger, given.nutrition() * left);
+            saturation = Math.max(saturation, given.saturation() * left);
+        }
+        DishFigures figures = new DishFigures(Math.max(0f, hunger - d.wetHunger() * spilled), Math.max(0f, saturation - d.wetSaturation() * spilled),
+                seconds, d.state().moisture(), spilled, overflow, d.seal());
         FoodState s = d.state(), was = stack.get(FDataComponents.FOOD_STATE.get());
         if (was != null)
             s = new FoodState(Math.max(s.cook(), was.cook()), s.moisture(), Math.max(s.pathogen(), was.pathogen()), Math.max(s.toxin(), was.toxin()), s.charred(),

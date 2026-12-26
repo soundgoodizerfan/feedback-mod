@@ -322,6 +322,8 @@ public class FeastBlockEntity extends BlockEntity {
         ItemHandlerHelper.giveItemToPlayer(player, taken.piece());
         sound(SoundEvents.ITEM_FRAME_REMOVE_ITEM);
         set(taken.dish());
+        if (dish.isEmpty())
+            level.removeBlock(worldPosition, false);
     }
 
     /** Whether it is a flatbread with food on it that nobody has eaten from, rolled up or flat: a hand swept across it rolls or opens it. */

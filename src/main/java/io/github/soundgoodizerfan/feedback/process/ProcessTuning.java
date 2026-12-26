@@ -131,6 +131,15 @@ public final class ProcessTuning {
 
     public static final float FOOD_BUFF_CRASH_ABSORB = 0.3f;
 
+    /**
+     * Author 2026-12-26. Ticks of Farmer's Delight's Comfort (a warm soup or stew) and Nourishment (a varied meal) for each point of hunger eaten: 20 s, so a
+     * 12-hunger stew gives 4 minutes, inside that mod's own 3 to 5.
+     */
+    public static final int MEAL_EFFECT_TICKS_PER_HUNGER = 400;
+
+    /** Author 2026-12-26. Different foods, seasonings not counted, that make a meal varied enough to nourish. */
+    public static final int NOURISHING_FOODS = 3;
+
     /** Invented. Eating a warm dish (above the warm point) comforts: ticks of Regeneration, and the cold it carries is shed. */
     public static final int WARM_MEAL_REGEN_TICKS = 80;
 

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "kind": "dough",
+  "traits": [
+    "starchy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "farmersdelight:glow_berry_custard"
+  },
+  "food": {
+    "moisture": 0.7,
+    "fat": 0.2,
+    "compounds": {
+      "sugar": 0.05,
+      "protein": 0.02
+    }
+  },
+  "parent": "_kind_dough"
+}

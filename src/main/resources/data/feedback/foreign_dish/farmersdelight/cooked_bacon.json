@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "item": "farmersdelight:cooked_bacon",
+  "of": "minecraft:cooked_porkchop",
+  "servings": 2
+}

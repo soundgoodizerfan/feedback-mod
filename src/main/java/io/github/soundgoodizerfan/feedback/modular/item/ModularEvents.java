@@ -19,6 +19,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.prep.ForeignDishes;
+import java.util.List;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.LootModifier;
@@ -62,6 +64,8 @@ public final class ModularEvents {
             ItemStack stack = inv.getItem(i);
             if (ModularConvert.convertible(stack))
                 inv.setItem(i, ModularConvert.convert(stack, player.getUUID().hashCode() * 41L + i));
+            else
+                ForeignDishes.convert(inv, i);
         }
     }
 
@@ -73,6 +77,12 @@ public final class ModularEvents {
             ItemStack held = mob.getItemBySlot(slot);
             if (ModularConvert.convertible(held))
                 mob.setItemSlot(slot, ModularConvert.convert(held, mob.getUUID().hashCode() * 41L + slot.ordinal()));
+            else {
+                // A hand holds one stack: more than fits it stays what it was.
+                List<ItemStack> dishes = ForeignDishes.convert(held);
+                if (dishes.size() == 1 && dishes.get(0) != held)
+                    mob.setItemSlot(slot, dishes.get(0));
+            }
         }
     }
 
@@ -125,8 +135,9 @@ public final class ModularEvents {
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
-            loot.replaceAll(s -> ModularConvert.convert(s, context.getRandom().nextLong()));
-            return loot;
+            ObjectArrayList<ItemStack> out = new ObjectArrayList<>();
+            loot.forEach(s -> out.addAll(ForeignDishes.convert(ModularConvert.convert(s, context.getRandom().nextLong()))));
+            return out;
         }
 
         @Override

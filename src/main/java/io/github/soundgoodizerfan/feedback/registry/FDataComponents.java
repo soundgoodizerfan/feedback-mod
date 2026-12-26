@@ -731,6 +731,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.process.DishFigures.STREAM_CODEC)
                     .build());
 
+    /** The other mod's food a dish was made from -- see {@code process/HostDish}. Absent is a dish of our own. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.HostDish>> HOST_DISH =
+            COMPONENTS.register("host_dish", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.HostDish>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.process.HostDish.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.process.HostDish.STREAM_CODEC)
+                    .build());
+
     /** How a dough was kneaded at the Prep Table -- see {@code process/FoodKnead}. Absent is unkneaded. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.FoodKnead>> FOOD_KNEAD =
             COMPONENTS.register("food_knead", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.FoodKnead>builder()

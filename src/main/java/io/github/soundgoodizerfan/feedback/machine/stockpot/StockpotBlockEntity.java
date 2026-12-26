@@ -508,11 +508,12 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         if (entry.isEmpty() || !soakable())
             return false;
         FoodState s = Cooking.current(dish, entry.get(), level, io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level, worldPosition).value());
-        float level2 = (saltMass + s.salt() * VesselTuning.POT_ITEM_MB) / (volume() + VesselTuning.POT_ITEM_MB);
+        float mb = VesselTuning.POT_ITEM_MB * dish.getCount();
+        float level2 = (saltMass + s.salt() * mb) / (volume() + mb);
         float give = s.salt() - level2;
         if (give <= 0.001f)
             return false;
-        saltMass += give * VesselTuning.POT_ITEM_MB;
+        saltMass += give * mb;
         FoodState now = new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(), s.stamp(), s.tempTu(), s.smoke(), level2);
         dish.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.FOOD_STATE.get(), now);
         Cooking.apply(dish, entry.get(), now);

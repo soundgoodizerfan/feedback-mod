@@ -110,8 +110,13 @@ public final class ConvertedIngredients {
         io.github.soundgoodizerfan.feedback.potion.PotionState brewed = stack.get(FDataComponents.POTION_STATE.get());
         if (brewed != null)
             return brewedAccepts(wanted, brewed);
-        if (!stack.has(FModular.FILL.get()) && ModularStacks.build(stack) == null)
+        GearBuild design = ModularStacks.build(stack);
+        if (!stack.has(FModular.FILL.get()) && design == null)
             return false;
+        // A dish that was another mod's food still is that food while nothing is taken off it or added.
+        io.github.soundgoodizerfan.feedback.process.HostDish host = stack.get(FDataComponents.HOST_DISH.get());
+        if (host != null)
+            return host.intact(io.github.soundgoodizerfan.feedback.modular.prep.DishBake.amounts(design)) && host.host().map(ItemStack::new).filter(wanted).isPresent();
         String key = key(stack);
         if (key == null)
             return false;

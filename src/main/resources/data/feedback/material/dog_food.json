@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "kind": "animal",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "farmersdelight:dog_food"
+  },
+  "food": {
+    "moisture": 0.6,
+    "fat": 0.2,
+    "pathogen": 0.05,
+    "compounds": {
+      "protein": 0.04,
+      "mineral": 0.02
+    }
+  },
+  "parent": "_kind_animal"
+}

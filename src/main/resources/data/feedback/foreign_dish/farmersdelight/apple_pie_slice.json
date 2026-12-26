@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "item": "farmersdelight:apple_pie_slice",
+  "of": "farmersdelight:apple_pie",
+  "servings": 4,
+  "container": "pie"
+}

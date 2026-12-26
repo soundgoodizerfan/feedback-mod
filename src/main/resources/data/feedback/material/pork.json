@@ -20,5 +20,13 @@
     }
   },
   "hardness": 1,
-  "parent": "_kind_animal"
+  "parent": "_kind_animal",
+  "accepts": {
+    "raw": [
+      "farmersdelight:ham"
+    ],
+    "cooked": [
+      "farmersdelight:smoked_ham"
+    ]
+  }
 }

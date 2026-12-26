@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "kind": "fruit",
+  "traits": [
+    "vegetal"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "farmersdelight:hot_cocoa"
+  },
+  "food": {
+    "moisture": 0.85,
+    "fat": 0.15,
+    "compounds": {
+      "stimulant": 0.06,
+      "sugar": 0.05
+    }
+  },
+  "parent": "_kind_fruit"
+}

@@ -221,6 +221,7 @@ public class Feedback {
         event.addListener(io.github.soundgoodizerfan.feedback.process.CompoundTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.potion.PotionMap.get());
         event.addListener(io.github.soundgoodizerfan.feedback.process.FoodPerk.get());
+        event.addListener(io.github.soundgoodizerfan.feedback.modular.prep.ForeignDishes.get());
         event.addListener(io.github.soundgoodizerfan.feedback.process.FoodNames.get());
         event.addListener(io.github.soundgoodizerfan.feedback.process.CropClimate.get());
         event.addListener(FormTable.get());

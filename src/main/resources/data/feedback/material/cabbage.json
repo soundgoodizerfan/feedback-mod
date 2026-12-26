@@ -28,5 +28,10 @@
       "type": "line"
     }
   },
-  "parent": "_kind_vegetable"
+  "parent": "_kind_vegetable",
+  "accepts": {
+    "raw": [
+      "#c:crops/cabbage"
+    ]
+  }
 }

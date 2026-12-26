@@ -28,6 +28,7 @@ import io.github.soundgoodizerfan.feedback.process.FoodClock;
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.FoodKnead;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
+import io.github.soundgoodizerfan.feedback.process.HostDish;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
@@ -636,12 +637,14 @@ public final class Plating {
             boolean bowl = DishBake.holdsLiquid(containerOf(build, data), data);
             boolean any = foods.stream().anyMatch(p -> materials.containsKey(p.material()) && !DishBake.pinch(materials.get(p.material())) && (bowl || !isCoat(p, materials)));
             GearBuild left = build.with(DishBake.FOOD, foods);
-            ItemStack rest = any ? bake(left, base, data, materials) : bare(left, level);
-            if (rest.isEmpty())
+            HostDish host = base.get(FDataComponents.HOST_DISH.get());
+            boolean gone = !any && host != null && host.bare(); // it came on nothing, so nothing is left under it
+            ItemStack rest = any ? bake(left, base, data, materials) : gone ? ItemStack.EMPTY : bare(left, level);
+            if (rest.isEmpty() && !gone)
                 return null;
             if (ItemHeat.tracked(base, level)) {
                 ItemHeat.set(piece, ItemHeat.get(base, level), level);
-                if (!any)
+                if (!any && !gone)
                     ItemHeat.clear(rest);
             }
             if (!any)
@@ -713,7 +716,8 @@ public final class Plating {
     /** The shaped container (bowl, plate, skewer) a dish was built on, which is left when it is eaten; empty for a dough one, which is eaten with it. */
     public static ItemStack leftBehind(ItemStack dish, Level level) {
         GearBuild build = DishBake.buildOf(dish);
-        return build == null || !DishBake.shell(containerOf(build, GearData.on(level)), GearData.on(level)) ? ItemStack.EMPTY : bare(build, level);
+        HostDish host = dish.get(FDataComponents.HOST_DISH.get());
+        return build == null || host != null && host.bare() || !DishBake.shell(containerOf(build, GearData.on(level)), GearData.on(level)) ? ItemStack.EMPTY : bare(build, level);
     }
 
     /** The flatbread of {@code dish} rolled up over its filling, or laid flat again; empty for a dish that does not roll or has nothing in it. Server side. */

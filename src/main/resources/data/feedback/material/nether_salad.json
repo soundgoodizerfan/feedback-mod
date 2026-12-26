@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "kind": "fungus",
+  "traits": [
+    "vegetal",
+    "fungal"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "farmersdelight:nether_salad"
+  },
+  "food": {
+    "moisture": 0.85,
+    "fibre": 0.3,
+    "toxin": 0.02,
+    "compounds": {
+      "alkaloid": 0.05,
+      "mineral": 0.03
+    }
+  },
+  "parent": "_kind_fungus"
+}

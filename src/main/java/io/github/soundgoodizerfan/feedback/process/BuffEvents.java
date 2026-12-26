@@ -8,6 +8,8 @@ import java.util.Map;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.item.Meal;
+import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -72,8 +74,14 @@ public final class BuffEvents {
             if (rotten != null && Cooking.spoilage(rotten) == 2)
                 return;
             dose(player, meal.compounds(), meal.fat() + meal.fibre(), 1f);
+            hostEffects(player, eaten);
+            boolean warm = io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(eaten, player.level()).value() > ThermalTuning.WARM_TU.value();
+            if (warm && DishBake.soup(eaten))
+                fed(player, eaten, COMFORT);
+            if (DishBake.variety(eaten, GearData.get(), MaterialTable.get().materials()) >= ProcessTuning.NOURISHING_FOODS)
+                fed(player, eaten, NOURISHMENT);
             // A warm meal comforts: it shakes off the cold and settles you.
-            if (io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(eaten, player.level()).value() > ThermalTuning.WARM_TU.value()) {
+            if (warm) {
                 player.setTicksFrozen(0);
                 player.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION,
                         Math.round(ProcessTuning.WARM_MEAL_REGEN_TICKS * (1f + tune(player, meal.compounds(), "warm_regen")))));
@@ -89,6 +97,34 @@ public final class BuffEvents {
             float dry = 1f - Math.min(1f, state.moisture() / Math.max(0.05f, entry.food().moisture()));
             dose(player, entry.food().actives(), entry.food().fat() + entry.food().fibre() + dry * 0.5f, FoodCut.share(eaten));
         });
+    }
+
+    /** Farmer's Delight's own effects, by id: without that mod there is no such effect and nothing is given. */
+    private static final ResourceLocation COMFORT = ResourceLocation.fromNamespaceAndPath("farmersdelight", "comfort"),
+            NOURISHMENT = ResourceLocation.fromNamespaceAndPath("farmersdelight", "nourishment");
+
+    /**
+     * What another mod's dish did for its eater, by chance in proportion to how much of it is left. Given here and not written on the stack's food
+     * figures: an effect there never equals itself after a save, so two alike dishes would not stack.
+     */
+    private static void hostEffects(LivingEntity who, ItemStack eaten) {
+        HostDish host = eaten.get(FDataComponents.HOST_DISH.get());
+        var build = host == null ? null : DishBake.buildOf(eaten);
+        if (build == null)
+            return;
+        float left = host.left(DishBake.amounts(build));
+        host.food().ifPresent(f -> f.effects().forEach(e -> {
+            if (who.getRandom().nextFloat() < e.probability() * left)
+                who.addEffect(e.effect());
+        }));
+    }
+
+    /** {@code effect} for as long as the meal was big. An effect already running longer, the dish's own, stays. */
+    private static void fed(LivingEntity who, ItemStack eaten, ResourceLocation effect) {
+        var food = eaten.get(net.minecraft.core.component.DataComponents.FOOD);
+        if (food != null)
+            BuiltInRegistries.MOB_EFFECT.getHolder(effect).ifPresent(e ->
+                    who.addEffect(new MobEffectInstance(e, food.nutrition() * ProcessTuning.MEAL_EFFECT_TICKS_PER_HUNGER)));
     }
 
     /** The food perks reshape a player's doses only; anyone else eats the plain figures. */

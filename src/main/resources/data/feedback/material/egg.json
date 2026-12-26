@@ -28,5 +28,10 @@
   "attuning_elements": {
     "zephyr": 25,
     "anima": 75
+  },
+  "accepts": {
+    "cooked": [
+      "#c:foods/cooked_egg"
+    ]
   }
 }

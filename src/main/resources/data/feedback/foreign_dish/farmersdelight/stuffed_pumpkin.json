@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "item": "farmersdelight:stuffed_pumpkin",
+  "of": "farmersdelight:stuffed_pumpkin_block",
+  "servings": 4,
+  "splits": true,
+  "cooked": true
+}

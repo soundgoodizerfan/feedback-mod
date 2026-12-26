@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "kind": "dough",
+  "traits": [
+    "starchy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "farmersdelight:honey_cookie"
+  },
+  "food": {
+    "scale": 0.75,
+    "shape": "disc",
+    "moisture": 0.1,
+    "fat": 0.15,
+    "compounds": {
+      "sugar": 0.06
+    },
+    "perks": {
+      "antibiotic": 0.02
+    }
+  },
+  "parent": "_kind_dough"
+}

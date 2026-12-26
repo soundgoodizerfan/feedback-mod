@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.item.Meal;
@@ -25,6 +26,7 @@ import io.github.soundgoodizerfan.feedback.process.DishFigures;
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.FoodKnead;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
+import io.github.soundgoodizerfan.feedback.process.HostDish;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -200,11 +202,11 @@ public final class DishBake {
         return (m.traits().contains(Material.Trait.SALINE) || m.traits().contains(Material.Trait.SEASONING)) && PrepWork.powder(m);
     }
 
-    /** Whether a dish takes it at all: it is eaten raw or cooked, or it is a serving, a seasoning or an enrichment (sugar, butter). */
+    /** Whether a dish takes it at all: it is eaten raw or cooked, or it is a serving, a seasoning, an enrichment (sugar, butter) or an edible mushroom, which vanilla only lets a stew hold. */
     public static boolean edible(Material m) {
         return m.traits().contains(Material.Trait.BROTH) || m.get(MaterialFacets.FOOD).isPresent()
                 && (m.traits().contains(Material.Trait.SALINE) || m.traits().contains(Material.Trait.SEASONING) || m.traits().contains(Material.Trait.ENRICHING)
-                        || eaten(m, "raw").isPresent() || eaten(m, "cooked").isPresent());
+                        || m.traits().contains(Material.Trait.FUNGAL) || eaten(m, "raw").isPresent() || eaten(m, "cooked").isPresent());
     }
 
     /** Whether a food in {@code form} can be laid in a dish: as it comes, cooked, or packed into a sausage (a rod). */
@@ -246,6 +248,49 @@ public final class DishBake {
     /** How much of a dish the food {@code f} is, in whole foods: its share of one, times how many lie there. */
     public static float amount(Fill f) {
         return f.state(SHARE, 1f) * Math.max(1, f.count());
+    }
+
+    /** Everything laid in a dish, seasonings and lid too: material to how much of it, in whole foods. */
+    public static Map<ResourceLocation, Float> amounts(GearBuild build) {
+        Map<ResourceLocation, Float> out = new HashMap<>();
+        foods(build).forEach(f -> out.merge(f.material(), amount(f), Float::sum));
+        return out;
+    }
+
+    /** Whether a meal is a broth, a soup or a stew: one ladled from a pot, a bowl with one in it, or another mod's. Never a sauce. */
+    public static boolean soup(ItemStack stack) {
+        HostDish host = stack.get(FDataComponents.HOST_DISH.get());
+        if (host != null && host.soup())
+            return true;
+        Meal meal = stack.get(FDataComponents.MEAL.get());
+        GearBuild build = buildOf(stack);
+        if (build == null)
+            return meal != null && SOUPS.contains(meal.dish());
+        return foods(build).stream().anyMatch(f -> f.state().containsKey(SERVING) && !sauce(f) && SOUPS.contains(SERVINGS.get(Math.round(f.state(SERVING, 0f)))));
+    }
+
+    private static final List<String> SOUPS = List.of("broth", "stew");
+
+    /** How many different foods a meal is made of: what lies in it, what was in the pot it was ladled from, and the dough it lies in; no seasonings. */
+    public static int variety(ItemStack stack, GearData data, Map<ResourceLocation, Material> materials) {
+        java.util.Set<ResourceLocation> kinds = new java.util.HashSet<>();
+        GearBuild build = buildOf(stack);
+        if (build == null) {
+            Meal meal = stack.get(FDataComponents.MEAL.get());
+            if (meal != null)
+                meal.ingredients().keySet().forEach(name -> kinds.add(Feedback.id(name)));
+        } else {
+            for (Fill f : foods(build)) {
+                if (!f.state().containsKey(SERVING))
+                    kinds.add(f.material());
+                f.state().keySet().stream().filter(k -> k.startsWith(ING)).forEach(k -> kinds.add(Feedback.id(k.substring(ING.length()))));
+            }
+            Fill container = build.fill(data.dishes().get(build.type()).primary());
+            if (container != null && !shell(container, data))
+                kinds.add(container.material());
+        }
+        kinds.removeIf(id -> !materials.containsKey(id) || pinch(materials.get(id)));
+        return kinds.size();
     }
 
     /** One fill for each different thing to eat in a dish, the most of it first (in laying order when level): no pinches, and not the pastry closing a pie. */

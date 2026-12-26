@@ -155,24 +155,24 @@ public final class FModular {
 
     /** A meal of foods laid by hand in a bowl or on a plate, soup included: modular, baked at each food laid, eaten as vanilla food. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> DISH = ITEMS.register("dish",
-            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
+            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(io.github.soundgoodizerfan.feedback.modular.prep.ForeignDishes.MAX_STACK)));
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> SKEWER = ITEMS.register("skewer",
-            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
+            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(io.github.soundgoodizerfan.feedback.modular.prep.ForeignDishes.MAX_STACK)));
     /** A dish whose container is a baked flatbread, a food and not a shaped part. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> WRAP = ITEMS.register("wrap",
-            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
+            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(io.github.soundgoodizerfan.feedback.modular.prep.ForeignDishes.MAX_STACK)));
 
     /** A dish laid on a slice of bread, closed by a second one. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> SANDWICH = ITEMS.register("sandwich",
-            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
+            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(io.github.soundgoodizerfan.feedback.modular.prep.ForeignDishes.MAX_STACK)));
 
     /** A dish of a pastry crust, its filling and an optional pastry laid last to close it, baked whole. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> PIE = ITEMS.register("pie",
-            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
+            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(io.github.soundgoodizerfan.feedback.modular.prep.ForeignDishes.MAX_STACK)));
 
     /** A dish of a dough, whatever is worked into it and a shape, baked whole. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishItem> BREAD = ITEMS.register("bread",
-            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(1)));
+            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishItem(new Item.Properties().stacksTo(io.github.soundgoodizerfan.feedback.modular.prep.ForeignDishes.MAX_STACK)));
 
     /** Every tool held by a haft (pick, axe, shovel, hoe, sword, spear, maul, sickle, cleaver, hammer, knife, file, screwdriver): one item, whose faces decide what it does. Item id and type id are one. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.item.ModularHafted> HAFTED_TOOL = ITEMS.register("hafted_tool",

@@ -34,5 +34,10 @@
   "parent": "_kind_vegetable",
   "attuning_elements": {
     "ember": 25
+  },
+  "accepts": {
+    "raw": [
+      "#c:crops/onion"
+    ]
   }
 }

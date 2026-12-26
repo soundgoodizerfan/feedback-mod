@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "item": "farmersdelight:pumpkin_pie_slice",
+  "of": "minecraft:pumpkin_pie",
+  "servings": 4
+}

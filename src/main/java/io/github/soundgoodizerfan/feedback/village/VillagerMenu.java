@@ -63,7 +63,7 @@ public class VillagerMenu extends AbstractContainerMenu {
     }
 
     public void consume() {
-        delivery.setItem(0, ItemStack.EMPTY);
+        delivery.removeItem(0, 1);
     }
 
     /** The merchant, or null if it is gone. */

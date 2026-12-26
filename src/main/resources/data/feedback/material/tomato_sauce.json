@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "kind": "vegetable",
+  "traits": [
+    "vegetal",
+    "acidic",
+    "italian"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "farmersdelight:tomato_sauce"
+  },
+  "food": {
+    "moisture": 0.85,
+    "fibre": 0.15,
+    "compounds": {
+      "vitamin": 0.06,
+      "sugar": 0.015
+    }
+  },
+  "parent": "_kind_vegetable"
+}

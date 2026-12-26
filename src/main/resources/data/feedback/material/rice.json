@@ -23,5 +23,13 @@
       "slow_release": 0.04
     }
   },
-  "parent": "_kind_grain"
+  "parent": "_kind_grain",
+  "accepts": {
+    "raw": [
+      "#c:crops/rice"
+    ],
+    "cooked": [
+      "farmersdelight:cooked_rice"
+    ]
+  }
 }

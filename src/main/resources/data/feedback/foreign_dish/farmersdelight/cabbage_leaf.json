@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "item": "farmersdelight:cabbage_leaf",
+  "of": "farmersdelight:cabbage",
+  "servings": 2
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "kind": "fruit",
+  "traits": [
+    "vegetal"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "farmersdelight:apple_cider"
+  },
+  "food": {
+    "moisture": 0.9,
+    "compounds": {
+      "sugar": 0.08,
+      "vitamin": 0.02
+    }
+  },
+  "parent": "_kind_fruit"
+}

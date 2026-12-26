@@ -170,7 +170,12 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
     /** Name and sprite this stack from its facts, or restore the vanilla ones when no rule holds. Server side. */
     public static void stamp(ItemStack stack, Cooking.Entry entry, FoodState state) {
         FoodCut cut = FoodCut.of(stack);
-        Optional<Named> named = stack.has(FDataComponents.DISH_FIGURES.get()) ? dish(stack)
+        HostDish host = stack.get(FDataComponents.HOST_DISH.get());
+        GearBuild laid = host == null ? null : DishBake.buildOf(stack);
+        // Another mod's dish goes by its own name until something is added to it or taken off.
+        boolean hosted = laid != null && host.host().isPresent() && host.intact(DishBake.amounts(laid));
+        Optional<Named> named = hosted ? Optional.of(new Named(null, new ItemStack(host.host().get()).getHoverName(), false, -1, null))
+                : stack.has(FDataComponents.DISH_FIGURES.get()) ? dish(stack)
                 : single(stack, entry, state).map(r -> new Named(r, Component.translatable("food.feedback.name." + r.name), cut != null && cut.ragged(), -1,
                         cut != null && cut.grade() == FoodCut.EVEN ? "hand_cut" : null));
         if (named.isPresent()) {
