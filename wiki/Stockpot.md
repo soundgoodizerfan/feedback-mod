@@ -19,7 +19,8 @@ Set it on a lit [Firebox](Firebox.md) or an [Induction Stove](Induction.md#induc
 - **Salt:** shake a pinch into a pot that has something in it. It adds no volume and no food, only salt (as much as one salted food) and salt's own *Brine Tolerance* perk, so the servings tolerate more of what is live in them. A pot can only be so salty: salt added past a saturated brine has no effect.
 - **A salted dish** (a dish in hand, a pot holding only water): the salt moves from the dish into the water until both are the same strength. The dish stays in your hand and nothing is used up. A big pot of plain water leaches a dish nearly bare; a brine barely at all. A pot with food in it does not soak.
 - **A bowl:** ladle one serving.
-- **A [Spoon](Hand_Tools.md#spoon):** hold to stir, tap to skim (below).
+- **A [Sauce Bottle](Sauce_Bottle.md):** fill it from a pot that holds a sauce.
+- **A [Spoon](Hand_Tools.md#spoon):** hold to stir, tap to skim and to lift fat (below).
 - **Empty hand:** read the pot (how many servings, how far along). Sneak with an empty hand to tip it out; a hot pot burns the hand.
 
 The pot shows its contents. The water surface rises and falls with the water and shifts in color from broth to burnt. Pale blobs of scum float on top, swirl marks show while it is stirred, and food lies on the floor of the pot tinted raw, cooked or burnt. Stirring, skimming and simmering each make a sound. Jade shows the pot's temperature.
@@ -43,4 +44,19 @@ The pot goes on cooking while you work it.
 
 Stirring a pot hotter than the handle stands burns your hand; see [Spoon](Hand_Tools.md#spoon).
 
-A serving is a **Broth** (mostly water), a **Stew**, or a **Scorched Stew**. Eating it gives vanilla hunger and saturation and returns a vanilla bowl; anything live or toxic left in it gives Hunger or Poison as in raw food.
+## Sauce
+
+A pot is a sauce when at least half of its solids have broken down and it is thick enough to cling (a hold of 0.5). Solids break down when they are minced or powdered, or when they are pulpy (tomato, apple, onion, berries, melon) and the pot has cooked them. Starchy foods (wheat, rice, potato, corn, noodles) thicken the pot as they cook. Whole foods crowding the pot make a stew, not a sauce.
+
+A pot over a hold of 0.75 is too thick to pour: its servings are a dip that a [Sauce Bottle](Sauce_Bottle.md) will not take. Ladling a sauce into a bowl gives a serving named for what is in it; see [Sauces](Sauces.md). The status line and Jade say when fat is floating.
+
+## Fat and oil
+
+Fat floats up as the batch cooks, over water. Once the scum is off, a tap with the spoon lifts it:
+
+- **Tallow** from meat, into your inventory. Pork gives the most and chicken little. Eggs have none to give.
+- **Oil** from minced soybeans, into a [Sauce Bottle](Sauce_Bottle.md) in your other hand, empty or holding the same oil. Without one the screen says so. See [Soybean Oil](Fluid_Materials.md#soybean-oil).
+
+Only part of a food's fat ever floats free. Tallow cooks like butter in a dish and burns.
+
+A serving is a **Broth** (mostly water), a **Stew**, a **Sauce** or a **Scorched Stew**. Eating it gives vanilla hunger and saturation and returns a vanilla bowl; anything live or toxic left in it gives Hunger or Poison as in raw food.

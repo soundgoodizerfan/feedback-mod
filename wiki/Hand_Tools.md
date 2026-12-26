@@ -72,14 +72,14 @@ Right-click a piece in a skillet to flip it. The quarter under your crosshair is
 
 ## Spoon
 
-A modular hand tool for working a [Stockpot](Stockpot.md) and tasting a [dish](Food.md#dishes): hold it to stir, tap it to skim, use it against a dish in your other hand to taste.
+A modular hand tool for working a [Stockpot](Stockpot.md) and tasting a [dish](Food.md#dishes): hold it to stir, tap it to skim, use it against a dish in your other hand to taste, hold it over a placed bowl to beat a sauce.
 
 Shape a **Spoon Bowl** (from a plate, planks or bone; metal is shaped hot at the Smithing Table or Anvil) and put it with a handle (stick or bone) at the [Woodworking Table](Woodworking_Table.md), as for any modular tool. The handle's strength changes the tool's durability a little: a weaker handle than wood's shortens it, a stronger one lengthens it, and wood is normal.
 
 Aim at a stockpot with the spoon in hand.
 
 - **Hold use to stir.** The stir runs at full pace for as long as you hold. It keeps the bottom from scorching and mixes the pot.
-- **Tap use to skim.** A press shorter than about a third of a second lifts scum off the top. A skim straight after another does nothing.
+- **Tap use to skim.** A press shorter than about a third of a second lifts scum off the top. A skim straight after another does nothing. With the scum gone, the same tap lifts floating fat: tallow from meat, or oil from minced soybeans into a [Sauce Bottle](Sauce_Bottle.md) in the other hand ([Stockpot](Stockpot.md#fat-and-oil)).
 
 Skim before you stir: stirring while scum is on top folds it into the pot for good. [Stockpot](Stockpot.md#stirring-and-skimming) has what stirring and scum do to the food.
 
@@ -91,6 +91,10 @@ A bigger bowl stirs harder and skims more per stroke. The bowl comes in two shap
 The **depth** axis trades the two: a deep bowl skims more and a shallow one stirs better. A deeper bowl takes more stock.
 
 Stirring wears the spoon one point every 5 seconds; each skim that lifts scum wears it one point. A broken spoon does nothing. A pot hotter than the handle's material stands burns your hand once a second while you stir. See [Hazards](Hazards.md#hot-things).
+
+### Beating
+
+Aim at a placed bowl that has food in it and hold use. Each second held beats everything in the bowl into one [sauce](Sauces.md#making-one). Minced food, powders, honey, cooked pulpy foods, fats and eggs go in; other food is refused with a message to mince it first. A tap adds one piece of the food in your other hand, or a dribble from a [Sauce Bottle](Sauce_Bottle.md). Fat added too fast, or heat over 70 Tu, splits the sauce ([Emulsions](Sauces.md#emulsions)). Beating wears the spoon as stirring does, and a bowl hotter than the handle stands burns your hand.
 
 ### Tasting
 
