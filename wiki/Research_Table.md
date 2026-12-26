@@ -24,7 +24,7 @@ The **reagent** is an optional brewed potion.
 
 ### Elemental wards
 
-Ward's entry takes two kinds of offering. One that meets its toughness bar writes **Ward**. A material that holds **40** or more [capacity](Materials.md#attunement-capacity) on a side in the table below writes an [elemental ward](Armor.md#written-wards) rite. When an offering qualifies in more than one way, the one it is strongest in wins. The screen reads *"This offering writes ..."* with the name of the rite. Capacity further over 40 gives more ink, up to 4 extra. A potion of resistance with no qualifying offering writes Ward.
+Ward's entry takes two kinds of offering. One that meets its toughness bar writes **Ward**. A material that holds **40** or more [capacity](Materials.md#attunement-capacity) on a side in the table below writes an [elemental ward](Armor.md#written-wards) rite. When an offering qualifies in more than one way, the one it is strongest in wins. The screen reads *"This offering writes ..."* with the name of the rite. Capacity further over 40 gives more ink, up to 4 extra. A potion of Stoneskin with no qualifying offering writes Ward.
 
 | Material holds 40 or more of | Rite | Wards it can write |
 |---|---|---|

@@ -109,11 +109,9 @@ Each effect sits at a fixed place on the map, given as a direction from the cent
 | Quench | north-west | Hot machines within five blocks and hot workpieces in your pack lose heat four times as fast; frost builds a third faster in powder snow. See [Heat](Heat.md). |
 | Radiation ward | south-south-west | A little over half of the [radiation](Radiation.md) dose gets through; every heal lands at three fifths. |
 | Regeneration | east-north-east | Regeneration up to level II for about forty-five seconds. |
-| Resistance | south-east | Resistance up to level II for about three minutes. |
 | Second wind | north-north-east | Stamina refills faster and after a shorter pause; when it ends, stamina does not refill at all for a few seconds. |
 | Slipstream | east-north-east | Starting a sprint gives a two-second burst of speed (half as fast again per level) with a dust wake behind you; the burst comes back only after a rest of three seconds off the sprint. When it ends, slowness drags at you for five seconds per level. |
 | Smelter's blood | south | A bare hand holds a piece 150 Tu hotter before it hurts; swinging and digging run 15% slower. |
-| Speed | north-east | Speed up to level III for about three minutes. |
 | Springheel | north-east | Jumps carry further, and a landing from a fall springs you back up by a fifth of the fall speed while a third of the fall damage gets through; sneak to land dead. When it ends, slowness drags at your legs for a few seconds. |
 | Static ground | south-east | Only two fifths of electric shock damage gets through; metal held in either hand warms steadily. |
 | Steady hand | south | Halves a gun's spread and camera kick. |
