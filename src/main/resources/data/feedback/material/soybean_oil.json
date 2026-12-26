@@ -30,7 +30,7 @@
     "shear_thickening": 0
   },
   "toxicity": 0,
-  "corrosivity": 0,
+  "ph": 7,
   "separation": {
     "reflectivity": 0.3
   },
