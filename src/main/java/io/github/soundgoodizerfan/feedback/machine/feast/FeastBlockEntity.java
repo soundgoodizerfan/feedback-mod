@@ -9,7 +9,11 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
+import io.github.soundgoodizerfan.feedback.item.SauceBottleItem;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
+import io.github.soundgoodizerfan.feedback.process.Canning;
+import io.github.soundgoodizerfan.feedback.registry.FItems;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishCard;
 import io.github.soundgoodizerfan.feedback.modular.prep.Plating;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
@@ -165,6 +169,63 @@ public class FeastBlockEntity extends BlockEntity {
             said = said == null ? missing : said.copy().append(" ").append(missing);
         if (said != null)
             say(player, said);
+    }
+
+    /**
+     * {@code share} of a serving of {@code sauce} poured over the dish. False when it was refused or there is nothing to pour on, and the player
+     * is told.
+     */
+    public boolean pour(ServerPlayer player, ItemStack sauce, float share) {
+        if (begun()) {
+            say(player, Component.translatable("plating.feedback.begun"));
+            return false;
+        }
+        settle(dish);
+        ItemStack settled = sauce.copy();
+        settle(settled);
+        Plating.Laid laid = Plating.pour(dish, settled, share, level);
+        if (laid == null) {
+            say(player, Component.translatable("plating.feedback.no"));
+            return false;
+        }
+        if (laid.dish().isEmpty()) {
+            say(player, laid.said());
+            return false;
+        }
+        sound(SoundEvents.BOTTLE_EMPTY);
+        set(laid.dish());
+        if (laid.said() != null)
+            say(player, laid.said());
+        return true;
+    }
+
+    /** The sauce on a dish that holds nothing else drawn up into the empty bottle {@code held}, two servings at most; the rest stays. */
+    public void draw(ServerPlayer player, InteractionHand hand, ItemStack held) {
+        if (begun()) {
+            say(player, Component.translatable("plating.feedback.begun"));
+            return;
+        }
+        settle(dish);
+        Plating.Drawn drawn = Plating.draw(dish, ModularTuning.SAUCE_BOTTLE_SERVINGS, level);
+        if (drawn == null) {
+            say(player, Component.translatable("feedback.sauce_bottle.nothing"));
+            return;
+        }
+        if (SauceBottleItem.tooThick(drawn.sauce())) {
+            say(player, Component.translatable("feedback.sauce_bottle.thick"));
+            return;
+        }
+        sound(SoundEvents.BOTTLE_FILL);
+        // The same click, still held, would pour it straight back.
+        player.getCooldowns().addCooldown(held.getItem(), 10);
+        SauceBottleItem.give(player, hand, held, drawn.sauce(), drawn.servings());
+        set(drawn.dish());
+    }
+
+    /** A jar of sauce ({@link Canning#holdsSauce}) poured whole over the dish; the empty jar comes back. */
+    public void pourJar(ServerPlayer player, InteractionHand hand, ItemStack jar) {
+        if (pour(player, Canning.sauceIn(jar, level), 1f) && !player.hasInfiniteMaterials())
+            player.setItemInHand(hand, new ItemStack(FItems.JAR.get()));
     }
 
     /** What the Recipe Card in the off hand still asks for, or null without one or with nothing missing. */

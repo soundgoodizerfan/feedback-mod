@@ -85,6 +85,11 @@ public class StockpotBlock extends BaseEntityBlock {
         // A spoon stirs by a held use and skims by a tap (ModularSpoon); the block only steps aside.
         if (held.is(io.github.soundgoodizerfan.feedback.registry.FTags.SPOON))
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (held.getItem() instanceof io.github.soundgoodizerfan.feedback.item.SauceBottleItem) {
+            if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp)
+                io.github.soundgoodizerfan.feedback.item.SauceBottleItem.fillFrom(sp, hand, held, pot);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!water && food.isEmpty() && !bowl && potion == null)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)

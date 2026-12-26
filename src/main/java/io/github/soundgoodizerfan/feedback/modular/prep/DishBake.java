@@ -118,6 +118,25 @@ public final class DishBake {
         return out;
     }
 
+    /** The inverse of {@link #servingState}: the whole pot serving a serving fill is, as the meal stack it was laid from (its warmth is the caller's to set from {@link #ENV}). */
+    public static ItemStack servingOf(Fill f) {
+        Map<String, Float> compounds = new HashMap<>(), ingredients = new HashMap<>();
+        f.state().forEach((key, v) -> {
+            if (key.startsWith(COMPOUND))
+                compounds.put(key.substring(COMPOUND.length()), v);
+            else if (key.startsWith(ING))
+                ingredients.put(key.substring(ING.length()), v);
+        });
+        Optional<Meal.Sauce> sauce = sauce(f)
+                ? Optional.of(new Meal.Sauce(f.state(SAUCE_WATER, 0f), f.state(SAUCE_HOLD, 0f), f.state(SAUCE_BOUND, 0f), f.state(SALT, 0f))) : Optional.empty();
+        float pathogen = f.state(PATHOGEN, 0f);
+        ItemStack out = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.MEAL.get());
+        out.set(FDataComponents.MEAL.get(), new Meal(SERVINGS.get(Math.round(f.state(SERVING, 0f))), pathogen, compounds, f.state("fat", 0f), f.state("fibre", 0f), ingredients, sauce));
+        out.set(DataComponents.FOOD, new FoodProperties(Math.round(f.state(HUNGER, 0f)), f.state(SATURATION, 0f), false, 1.6f, Optional.empty(),
+                Cooking.hazards(pathogen, f.state(TOXIN, 0f), 0f)));
+        return out;
+    }
+
     /** A food's state as state on its part: the one place the key names are spelled. */
     public static Map<String, Float> stateOf(FoodState s) {
         Map<String, Float> out = new HashMap<>();

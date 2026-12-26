@@ -52,6 +52,16 @@ public record Lacing(ResourceLocation effect, int amplifier, int duration, List<
         return Optional.of(new Lacing(state.effect().get(), amplifier, Math.max(1, state.duration() / n), state.taste(), state.potencyNow(level) / n));
     }
 
+    /** {@code share} of this dose: what goes with that much of what it is in. */
+    public Lacing scaled(float share) {
+        return new Lacing(effect, amplifier, Math.round(duration * share), taste, strength * share);
+    }
+
+    /** This dose and {@code more} of the same potion together; a different potion is lost in the one that was there first. */
+    public Lacing plus(Lacing more) {
+        return !effect.equals(more.effect) || amplifier != more.amplifier ? this : new Lacing(effect, amplifier, duration + more.duration, taste, strength + more.strength);
+    }
+
     /** The food's own taste: the mean of its compounds' tastes weighted by concentration (zeros for a food with none). */
     public static float[] foodTaste(Meal meal) {
         float[] sum = new float[3];

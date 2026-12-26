@@ -52,6 +52,31 @@ public final class Canning {
                 base.canAlwaysEat(), base.eatSeconds(), java.util.Optional.of(new ItemStack(FItems.JAR.get())), base.effects()));
     }
 
+    /** Whether the jar holds a sauce. */
+    public static boolean holdsSauce(ItemStack jar) {
+        Canned can = jar.get(FDataComponents.CANNED.get());
+        Meal meal = can == null ? null : can.food().get(FDataComponents.MEAL.get());
+        return meal != null && meal.sauce().isPresent();
+    }
+
+    /** The sauce a jar holds as a serving of its own, settled and softened by mush as eating it would; empty for a jar of anything else. */
+    public static ItemStack sauceIn(ItemStack jar, Level level) {
+        Canned can = jar.get(FDataComponents.CANNED.get());
+        Meal meal = can == null ? null : can.food().get(FDataComponents.MEAL.get());
+        if (meal == null || meal.sauce().isEmpty())
+            return ItemStack.EMPTY;
+        ItemStack copy = jar.copy();
+        settle(copy, level);
+        ItemStack sauce = copy.get(FDataComponents.CANNED.get()).food().copy();
+        FoodProperties food = sauce.get(DataComponents.FOOD);
+        if (food != null) {
+            float scale = 1f - can.mush() * (1f - FTuning.FOOD_CHARRED_SCALE);
+            sauce.set(DataComponents.FOOD, new FoodProperties(Math.round(food.nutrition() * scale), food.saturation() * scale, food.canAlwaysEat(),
+                    food.eatSeconds(), java.util.Optional.empty(), food.effects()));
+        }
+        return sauce;
+    }
+
     /** Eating an unsealed jar: its food has been spoiling all along, so settle that first. */
     public static void settle(ItemStack jar, Level level) {
         Canned can = jar.get(FDataComponents.CANNED.get());

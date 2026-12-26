@@ -299,6 +299,9 @@ public class FItems {
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.JarredFoodItem> JARRED_FOOD = ITEMS.register("jarred_food",
             () -> new io.github.soundgoodizerfan.feedback.item.JarredFoodItem(new net.minecraft.world.item.Item.Properties().stacksTo(1)
                     .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).build())));
+    /** A glass bottle with a reed spout that holds sauce: filled from the pot or a bowl, poured by holding use over a placed dish. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.SauceBottleItem> SAUCE_BOTTLE = ITEMS.register("sauce_bottle",
+            () -> new io.github.soundgoodizerfan.feedback.item.SauceBottleItem(new net.minecraft.world.item.Item.Properties().stacksTo(16)));
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.skillet.SkilletItem> SKILLET = ITEMS.register("skillet",
             () -> new io.github.soundgoodizerfan.feedback.machine.skillet.SkilletItem(FBlocks.SKILLET.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> HEARTH = ITEMS.registerSimpleBlockItem(FBlocks.HEARTH);

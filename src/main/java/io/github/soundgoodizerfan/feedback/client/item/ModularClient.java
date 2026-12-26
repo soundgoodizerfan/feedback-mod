@@ -73,6 +73,9 @@ public final class ModularClient {
                     .map(at -> MaterialColors.ofFood(at.id(), at.form()))
                     .orElseGet(() -> MaterialColors.ofItem(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(can.food().getItem()), STEW)));
         }, FItems.JARRED_FOOD.get());
+        // The sauce shows through the bottle; an empty bottle has no overlay.
+        event.register((stack, layer) -> layer != 1 ? 0xFFFFFFFF
+                : stack.has(FDataComponents.SAUCE_BOTTLE.get()) ? 0xFF000000 | sauceColour(stack) : 0x00FFFFFF, FItems.SAUCE_BOTTLE.get());
         event.register((stack, layer) -> {
             Meal meal = stack.get(FDataComponents.MEAL.get());
             if (layer == 0)
@@ -154,6 +157,13 @@ public final class ModularClient {
     private static final int BROTH = 0xF4BE4C, STEW = 0xA8683A;
     /** Liquid, first and second pieces: of a stew nobody recorded, and of a scorched one. */
     private static final int[] PLAIN = { STEW, 0xE8842A, 0x8A4A30 }, SCORCHED = { 0x3A2A1E, 0x261C16, 0x4A382C };
+
+    /** The colour of the sauce in a sauce bottle, as RGB. */
+    public static int sauceColour(ItemStack bottle) {
+        var held = bottle.get(FDataComponents.SAUCE_BOTTLE.get());
+        Meal meal = held == null ? null : held.sauce().get(FDataComponents.MEAL.get());
+        return meal == null ? STEW : serving(meal, 1);
+    }
 
     /** Layer 1 is the liquid, its own colour with its ingredients mixed in by share, a quarter in a broth and half in a stew; layers 2 and 3 are the largest and the next. */
     private static int serving(Meal meal, int layer) {

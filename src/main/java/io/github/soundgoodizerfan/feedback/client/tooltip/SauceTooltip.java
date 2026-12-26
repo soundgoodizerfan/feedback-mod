@@ -23,7 +23,11 @@ public final class SauceTooltip {
 
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
-        Meal meal = event.getItemStack().get(FDataComponents.MEAL.get());
+        var stack = event.getItemStack();
+        // The sauce itself, or the one inside a bottle or a jar.
+        var bottle = stack.get(FDataComponents.SAUCE_BOTTLE.get());
+        var jar = stack.get(FDataComponents.CANNED.get());
+        Meal meal = (bottle != null ? bottle.sauce() : jar != null ? jar.food() : stack).get(FDataComponents.MEAL.get());
         if (meal == null || meal.sauce().isEmpty())
             return;
         float hold = meal.sauce().get().hold();

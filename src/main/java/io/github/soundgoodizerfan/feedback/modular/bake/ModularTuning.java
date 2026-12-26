@@ -1404,6 +1404,17 @@ public final class ModularTuning {
     /** Invented. A sauce held only by egg or garlic splits when more than this share of its hold is theirs and the dish, or a food it touches, is warmer than {@link #SAUCE_SPLIT_TU}. */
     public static final float SAUCE_SPLIT_BOUND = 0.5f;
 
+    /** Invented. Servings a sauce bottle holds. */
+    public static final float SAUCE_BOTTLE_SERVINGS = 2f;
+
+    /** Invented. A held bottle pours a quarter coat every this many ticks, so a second pours one coat. */
+    public static final int SAUCE_POUR_TICKS = 5;
+
+    public static final float SAUCE_POUR_STEP = SAUCE_COAT / 4f;
+
+    /** Invented. Servings of sauce under which nothing is left to draw or pour. */
+    public static final float SAUCE_LEAST = 0.001f;
+
     /** Invented. The heat in Tu over which an emulsion splits into fat and water. */
     public static final Tu SAUCE_SPLIT_TU = new Tu(70f);
 

@@ -21,6 +21,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.potion.Lacing;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.FoodClock;
@@ -226,16 +227,30 @@ public final class Plating {
         return m != null && DishBake.coat(f, m);
     }
 
-    /** The same sauce, however much of it and however warm: what is on a hot dish has warmed to it. */
+    /**
+     * The same sauce, however much of it, however warm (what is on a hot dish has warmed to it) and however filling: a settled pot ladles thin
+     * first and rich after, and it is one sauce.
+     */
     private static boolean sameSauce(Fill a, Fill b) {
         return alike(a.withState(without(a.state())), b.withState(without(b.state())));
     }
 
     private static Map<String, Float> without(Map<String, Float> state) {
         Map<String, Float> out = new HashMap<>(state);
-        out.remove(DishBake.SHARE);
-        out.remove("env");
+        out.keySet().removeAll(List.of(DishBake.SHARE, "env", "hunger", "saturation"));
         return out;
+    }
+
+    /** {@code add} run into the same sauce {@code on} a dish: more of it, as filling as the two together, with the worst of what is dangerous. */
+    private static Fill thickened(Fill on, Fill add) {
+        float have = on.state(DishBake.SHARE, 1f), more = add.state(DishBake.SHARE, 1f);
+        Map<String, Float> state = new HashMap<>(on.state());
+        for (String key : List.of("hunger", "saturation"))
+            state.put(key, (on.state(key, 0f) * have + add.state(key, 0f) * more) / (have + more));
+        for (String key : List.of("pathogen", "toxin"))
+            state.put(key, Math.max(on.state(key, 0f), add.state(key, 0f)));
+        state.put(DishBake.SHARE, have + more);
+        return on.withState(state);
     }
 
     /**
@@ -274,7 +289,7 @@ public final class Plating {
         if (coats + share > ModularTuning.SAUCE_MAX_SHARE)
             return Laid.refused("drenched");
         if (into >= 0)
-            foods.set(into, foods.get(into).withState(DishBake.SHARE, foods.get(into).state(DishBake.SHARE, 1f) + share));
+            foods.set(into, thickened(foods.get(into), add));
         else
             foods.add(add);
         GearBuild made = open.with(DishBake.FOOD, foods);
@@ -288,8 +303,67 @@ public final class Plating {
         if (out.isEmpty())
             return Laid.refused("no");
         warm(out, dish, pieces(open), sauce, share, level);
-        laced(out, sauce);
+        // Only as much of a potion as the sauce that was poured carries.
+        Lacing dose = sauce.get(FDataComponents.LACING.get()), there = out.get(FDataComponents.LACING.get());
+        if (dose != null)
+            out.set(FDataComponents.LACING.get(), there == null ? dose.scaled(share) : there.plus(dose.scaled(share)));
         return new Laid(out, baked.overflow() > 0f && baked.seal() < 2 ? Component.translatable("plating.feedback.overfull") : null);
+    }
+
+    /** The dish left after sauce was drawn up, the sauce as a serving, and how much of a serving it is. */
+    public record Drawn(ItemStack dish, ItemStack sauce, float servings) {
+    }
+
+    /**
+     * Up to {@code most} servings of the sauce on top of {@code dish} drawn off it, the rest left; the dish must hold sauce and nothing else. Null
+     * for any other dish. The bare container comes back when it is all drawn. Server side; the caller settles the dish.
+     */
+    public static Drawn draw(ItemStack dish, float most, Level level) {
+        GearData data = GearData.on(level);
+        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
+        if (DishBake.buildOf(dish) == null)
+            return null;
+        GearBuild build = aged(DishBake.buildOf(dish), dish, data, materials);
+        List<Fill> foods = new ArrayList<>(DishBake.foods(build));
+        if (foods.isEmpty() || !foods.stream().allMatch(f -> isCoat(f, materials)))
+            return null;
+        int at = foods.size() - 1;
+        Fill top = foods.get(at);
+        float have = DishBake.amount(top), take = Math.min(have, most);
+        ItemStack sauce = DishBake.servingOf(top);
+        if (ItemHeat.tracked(dish, level))
+            ItemHeat.set(sauce, ItemHeat.get(dish, level), level);
+        Lacing dose = dish.get(FDataComponents.LACING.get());
+        float all = (float) foods.stream().mapToDouble(DishBake::amount).sum();
+        if (dose != null)
+            sauce.set(FDataComponents.LACING.get(), dose.scaled(1f / all));
+        if (have - take > ModularTuning.SAUCE_LEAST)
+            foods.set(at, top.withCount(1).withState(DishBake.SHARE, have - take));
+        else
+            foods.remove(at);
+        GearBuild left = build.with(DishBake.FOOD, foods);
+        ItemStack rest = foods.isEmpty() ? bare(left, level) : bake(left, dish, data, materials);
+        if (rest.isEmpty())
+            return null;
+        if (dose != null && !foods.isEmpty())
+            rest.set(FDataComponents.LACING.get(), dose.scaled((all - take) / all));
+        if (!foods.isEmpty() && ItemHeat.tracked(dish, level))
+            ItemHeat.set(rest, ItemHeat.get(dish, level), level);
+        return new Drawn(rest, sauce, take);
+    }
+
+    /** The sauce {@code sauce} would lie as on a dish, or null when it is none or no dish takes it. */
+    private static Fill coatOf(ItemStack sauce, Level level) {
+        GearData data = GearData.on(level);
+        Material.Located what = sauce.has(FDataComponents.MEAL.get()) ? located(sauce, level).orElse(null) : null;
+        return what == null ? null : data.dishes().values().stream().map(t -> t.sockets().get(DishBake.FOOD)).filter(java.util.Objects::nonNull).findFirst()
+                .map(socket -> ModularAssembly.fillFor(socket, data, sauce.copyWithCount(1), what, true, false, new int[1])).orElse(null);
+    }
+
+    /** Whether two sauce servings are the same sauce, by the rule that merges coats on a dish. */
+    public static boolean sameSauce(ItemStack a, ItemStack b, Level level) {
+        Fill fa = coatOf(a, level), fb = coatOf(b, level);
+        return fa != null && fb != null && sameSauce(fa, fb);
     }
 
     /** A potion laced into {@code from} goes with it into {@code to}; the first one in stays, as when pouring a bottle. */

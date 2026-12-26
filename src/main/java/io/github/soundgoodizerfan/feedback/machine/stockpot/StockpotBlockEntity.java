@@ -127,8 +127,13 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         return pulp + (juicy + grain) * cook;
     }
 
+    /** Whether what the pot would ladle now is a sauce: thick from solids that broke down, not from whole foods crowding the pot (that is a stew). */
+    public boolean sauce() {
+        return charred < 0.5f && solid > 0f && broken() >= solid * VesselTuning.POT_SAUCE_BROKEN && hold() >= VesselTuning.POT_SAUCE_HOLD;
+    }
+
     /** How well the mixture clings, 0 runny to 1 solid: broken solids and starch against the whole volume. */
-    private float hold() {
+    public float hold() {
         float v = volume();
         return v <= 0f ? 0f : Mth.clamp((broken() + VesselTuning.POT_STARCH_POWER * (starch + grain) * cook) / v, 0f, 1f);
     }
@@ -316,6 +321,15 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
 
     /** Ladle one serving into {@code bowl} (left as it is; the caller spends it), or empty if the pot is. The bowl comes back once the meal is eaten. */
     public ItemStack ladle(ItemStack bowl) {
+        return serve(bowl, true);
+    }
+
+    /** The serving {@link #ladle} would give, with the pot left as it is: a bottle looks before it takes. */
+    public ItemStack peek(ItemStack bowl) {
+        return serve(bowl, false);
+    }
+
+    private ItemStack serve(ItemStack bowl, boolean take) {
         int n = servings();
         if (n == 0)
             return ItemStack.EMPTY;
@@ -326,8 +340,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         float nutrition = (rawNutrition + (cookedNutrition - rawNutrition) * cook) * VesselTuning.POT_STEW_BONUS * scale * share;
         float saturation = (rawSaturation + (cookedSaturation - rawSaturation) * cook) * VesselTuning.POT_STEW_BONUS * scale * share;
         float hold = hold();
-        // Thick from solids that broke down, not from whole foods crowding the pot: that is a stew.
-        boolean sauce = charred < 0.5f && solid > 0f && broken() >= solid * VesselTuning.POT_SAUCE_BROKEN && hold >= VesselTuning.POT_SAUCE_HOLD;
+        boolean sauce = sauce();
         // A sauce of chile and sugar feeds nobody and is still worth having.
         if (!sauce && Math.round(nutrition) < 1 && saturation <= 0f)
             return ItemStack.EMPTY;
@@ -349,11 +362,13 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         meal.set(FDataComponents.MEAL.get(), new Meal(dish, pathogen, doses, fatMass / v, fibreMass / v, shares, figures));
         if (lacing != null) {
             meal.set(FDataComponents.LACING.get(), lacing);
-            if (n == 1)
+            if (take && n == 1)
                 lacing = null;
         }
         meal.set(DataComponents.FOOD, new FoodProperties(Math.max(1, Math.round(nutrition)), saturation, false, 1.6f,
                 Optional.of(io.github.soundgoodizerfan.feedback.modular.item.ModularConvert.convert(bowl.copyWithCount(1))), Cooking.hazards(pathogen, toxin, charred)));
+        if (!take)
+            return meal;
         float keep = (n - 1f) / n;
         water *= keep;
         solid *= keep;
