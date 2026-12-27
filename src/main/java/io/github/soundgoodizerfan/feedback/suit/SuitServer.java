@@ -354,6 +354,9 @@ public final class SuitServer {
         int sig = ((powered ? 1 : 0) | on << 1) + 31 * rig.modSig();
         if (sig != r.fxSig || p.tickCount % 40 == 0) {
             effects(p, r, rig, powered, on);
+            if (sig != r.fxSig && m != null)
+                Feedback.LOGGER.debug("[suit] {} powered {}: grip actuator {}, blade {}, mount {}", p.getScoreboardName(), powered,
+                        m[SuitModules.GRIP_FN], m[SuitModules.BLADE_FN], m[SuitModules.MOUNT_FN]);
             r.fxSig = sig;
         }
         r.powered = powered;

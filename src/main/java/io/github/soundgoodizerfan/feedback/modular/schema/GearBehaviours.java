@@ -442,10 +442,12 @@ public final class GearBehaviours {
         // an exo frame says how many of its upgrade sockets work; a module past them is refused
         List<String> upgrades = type.sockets().keySet().stream().filter(n -> n.startsWith("upgrade")).toList();
         float frameSlots = plateOn == null ? 0f : plateOn.view().param("upgrades", upgrades.size());
-        for (Placed p : placed)
-            if (upgrades.indexOf(p.name()) + 1 > Math.round(frameSlots))
+        for (Placed p : placed) {
+            int slot = upgrades.indexOf(p.name());
+            if (slot + 1 > Math.round(frameSlots))
                 return false;
-        // shortcut: a held suit module's figures are not read until nested items are in a GearBuild (the stack data step).
+            GearWorn.module(f, p, slot);
+        }
         if (!upgrades.isEmpty() && frameSlots > 0f)
             f.put("suit_slots", Math.min((float) upgrades.size(), frameSlots));
         // The metacarpal plate does it all; a bare glove has none. Hard and dense both hit harder: a light hard plate or a heavy soft one is half as good.
