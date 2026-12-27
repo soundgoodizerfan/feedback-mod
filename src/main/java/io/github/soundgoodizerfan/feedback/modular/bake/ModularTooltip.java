@@ -148,8 +148,9 @@ public final class ModularTooltip {
                 out.append(", ");
             Component named = p.variant().isEmpty() ? Component.translatable("modular.feedback.role." + socket)
                     : Component.translatable("modular.feedback.variant." + p.variant());
-            if (p.flaw() > 0)
-                named = Component.translatable("modular.feedback.flaw." + p.flaw(), named);
+            int flaw = Math.min(io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm.MAX_FLAW, p.flawed());
+            if (flaw > 0)
+                named = Component.translatable("modular.feedback.flaw." + flaw, named);
             ResourceLocation material = p.material();
             out.append(Component.translatable("tooltip.feedback.modular.part",
                     io.github.soundgoodizerfan.feedback.process.Material.name(material), named));

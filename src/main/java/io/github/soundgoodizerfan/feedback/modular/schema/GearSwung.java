@@ -83,7 +83,7 @@ public final class GearSwung {
         float bestDamage = -1;
         for (int i = 0; i < heads.size(); i++) {
             Placed head = heads.get(i);
-            ModularBake.Zone z = i == 0 ? zone : ModularBake.section(head.view().edgeZone(table), head.view().section(), head.view().fill().flaw());
+            ModularBake.Zone z = i == 0 ? zone : ModularBake.section(head.view().edgeZone(table), head.view().section(), GearBehaviours.flaw(head));
             float mass = headMass.getOrDefault(head.name(), rodMass);
             float impact = 0.5f * (mass + ModularTuning.ROD_STRIKE_SHARE * rodMass) * tip * tip;
             float bite = ModularBake.bite(z.bite(), edge);

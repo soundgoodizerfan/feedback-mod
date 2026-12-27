@@ -115,10 +115,15 @@ public final class GearBehaviours {
     /** The wear zone of {@code front}: its edge with a {@code set} piece (a tip, or null) mixed in and the stack's coat over it, as thick and as flawed as forged. */
     static ModularBake.Zone edge(Placed front, Placed set, Map<ResourceLocation, Material> table) {
         Material body = front.body(table);
-        // shortcut: attunement flaw shift and file marks are not read yet.
+        // shortcut: attunement flaw shift is not read yet.
         ModularBake.Zone zone = ModularBake.mix(front.view().edgeZone(table), body, set == null ? null : set.body(table), 1f, ModularTuning.TIP_SHARE);
         return ModularBake.section(ModularBake.coated(zone, body, ModularBake.coat(), table),
-                front.view().section() * (set == null ? 1f : set.view().section()), Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, front.view().fill().flaw())));
+                front.view().section() * (set == null ? 1f : set.view().section()), flaw(front));
+    }
+
+    /** The flaws {@code p} bakes with. */
+    static int flaw(Placed p) {
+        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, p.view().fill().flawed()));
     }
 
     static float wearLitres(GearType type) {
