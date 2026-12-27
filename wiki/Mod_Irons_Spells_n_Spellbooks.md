@@ -79,6 +79,10 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 
 The **Alchemist Cauldron** boils its liquid only while [heat](Heat.md#fire-temperature) that boils water (**100 Tu**) reaches it.
 
+## Blood Cauldron
+
+The **Blood Cauldron** harms the creature inside it and collects its blood while [heat](Heat.md#fire-temperature) that boils water (**100 Tu**) reaches it, from any heat source. An ordinary cauldron turns into a Blood Cauldron under the same condition.
+
 ## Relic parts
 
 Eleven [relic](Relics.md) parts carry the abilities of Iron's gear. Parts that Iron's makes by crafting or smithing are made the same way here, with Weapon Parts where Iron's uses them:

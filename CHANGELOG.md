@@ -4,6 +4,9 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-27
 
+- Goety's zombie, skeleton, Maverick and Vindicator servants take modular weapons, and the Sword Focus throws a Feedback sword (see Goety Integration, Weapon servants).
+- Thaumaturge's infusion altar puts its tool infusion enchantments on Feedback tools (see Thaumaturge Integration, Infusion enchantments).
+- Iron's Blood Cauldron works over any heat that boils water (see Iron's Spells 'n Spellbooks Integration, Blood Cauldron).
 - A hand file cuts a plate into a screw and an ingot into a machine bolt, with no die (see Hand Tools, Filing stock).
 - Villager trades that pay emeralds for your items are on the Sell tab, under the day's wants. Put the items in the slot and one press sells as much of the stack as the trade takes (see Villagers, Sell).
 - Thermal vessels weigh what they hold: a loaded one heats and cools more slowly, and cold items laid into a hot one cool it at once (see Heat, Warming in a vessel).

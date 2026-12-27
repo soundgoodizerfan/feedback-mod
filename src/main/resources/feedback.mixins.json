@@ -49,6 +49,7 @@
     "mca.GuardEquipmentMixin",
     "mca.GuardDeathMixin",
     "irons.AlchemistCauldronHeatMixin",
+    "irons.BloodCauldronHeatMixin",
     "thaumaturge.CrucibleHeatMixin",
     "thaumaturge.ThaumatoriumHeatMixin",
     "goety.BrewCatalystMixin",
