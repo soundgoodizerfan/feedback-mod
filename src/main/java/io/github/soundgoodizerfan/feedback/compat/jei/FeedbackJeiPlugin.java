@@ -938,15 +938,30 @@ public class FeedbackJeiPlugin implements IModPlugin {
      */
     @Override
     public void registerExtraIngredients(mezz.jei.api.registration.IExtraIngredientRegistration registration) {
+        List<ItemStack> outs = bootstrapOutputs();
+        List<ItemStack> fresh = outs.stream().filter(s -> !s.isEmpty()
+                && !net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("minecraft")).toList();
+        Feedback.LOGGER.info("JEI bootstrap outputs: {} built, {} registered as extra ingredients ({})", outs.size(), fresh.size(), fresh);
+        registration.addExtraItemStacks(fresh);
+    }
+
+    private static List<ItemStack> bootstrapOutputs() {
         List<ItemStack> outs = new ArrayList<>();
         for (var layout : io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.tools())
             outs.add(io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.tool(layout));
         outs.add(io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.hammer());
         outs.add(io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.glove());
-        List<ItemStack> fresh = outs.stream().filter(s -> !s.isEmpty()
-                && !net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("minecraft")).toList();
-        Feedback.LOGGER.info("JEI bootstrap outputs: {} built, {} registered as extra ingredients ({})", outs.size(), fresh.size(), fresh);
-        registration.addExtraItemStacks(fresh);
+        return outs;
+    }
+
+    /** A pick is never named "pickaxe" (a Pick Axe has a pick head and an axe head), but players search the vanilla word, so it finds every listed pick. */
+    @Override
+    public void registerIngredientAliases(mezz.jei.api.registration.IIngredientAliasRegistration registration) {
+        List<ItemStack> tools = bootstrapOutputs();
+        tools.addAll(templateTools(io.github.soundgoodizerfan.feedback.process.ClientMaterials.get()));
+        registration.addAliases(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                tools.stream().filter(s -> io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities.face(s, "pickaxe_head") != null).toList(),
+                net.minecraft.client.resources.language.I18n.get("feedback.jei.alias.pickaxe"));
     }
 
     /**

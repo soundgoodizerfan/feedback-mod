@@ -8,6 +8,7 @@
 - Info pages on machines, stations, items and armor pieces that have no recipe card: a two-sentence summary ending in the wiki page to read.
 - Crafting cards for recipes that take any material, cycling through every material that fits.
 - Vanilla smelting, blasting and smoking cards, vanilla ores and the vanilla beds are hidden.
+- Searching `pickaxe` also finds the listed picks, such as the Wood Pick, Stone Pick and Wrought Iron Pick.
 
 ## Reading a card
 
