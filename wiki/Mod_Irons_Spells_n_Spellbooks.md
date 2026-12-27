@@ -70,9 +70,9 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 | Stasis | ice |
 | Loam | nature |
 | Fulgur | lightning |
-| Anima | holy |
+| Anima | holy, poison cloud |
 | Eidolon | blood, blood cauldron |
-| Moros | eldritch |
+| Moros | eldritch, dragon's breath pool |
 | Thelema | evocation, ender |
 
 ## Alchemist Cauldron
@@ -118,3 +118,7 @@ A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular swor
 ## Casts paid in mana
 
 A ring or bangle [cast](Accessories.md#ring-and-bangle-casts) can be paid in Iron's mana instead of the wearer's experience. The stone's own experience store pays first. For the rest the cast takes 10 mana per point of experience it would cost, when the pool holds that much; a wearer short of mana pays in experience. With Ars Nouveau installed as well, the mana comes from the pool [Ars 'n Spells](Mod_Ars_n_Spells.md) prefers. The server setting `useMana` in `feedback-jewels.toml` switches this on or off, and `manaPerExperience` sets the rate.
+
+## Creatures
+
+Iron's Spells creatures count as the body types that suit them, as vanilla mobs do. This sets their body heat in a [thermal view](Exosuit.md#thermal-view) and whether they breathe.

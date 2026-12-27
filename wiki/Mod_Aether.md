@@ -35,3 +35,30 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 | Zanite | 17/35 | 25/25 | 48/6 | 33/19 | 25/25 | 25/25 | 19/33 |
 | Ambrosium | 40/13 | 25/25 | 26/24 | 33/19 | 25/25 | 48/6 | 19/33 |
 | Gravitite | 23/27 | 25/25 | 23/28 | 48/6 | 40/13 | 25/25 | 19/33 |
+
+## Foods
+
+These keep, spoil and feed by the [Food](Food.md) rules. **Carries** lists the compounds a food gives when eaten, and **Perks** are [food perks](Food.md#food-perks).
+
+| Food | Carries | Perks | Hazard |
+| --- | --- | --- | --- |
+| Blue Berry | Sugar, Vitamins |  |  |
+| Enchanted Berry | Sugar, Vitamins |  |  |
+| White Apple | Minerals | Antitoxin |  |
+| Blue and Golden Gummy Swet | Sugar, Protein |  |  |
+| Candy Cane | Sugar, Volatile oils |  |  |
+| Gingerbread Man | Sugar, Volatile oils |  |  |
+| Healing Stone | Minerals | Regrowth |  |
+
+The Gummy Swets, Candy Cane and Healing Stone keep for a very long time.
+
+## Elemental protection
+
+Armor whose plate material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes 7.5% off Aether damage of that element or its mirror side, and a full set at most 30% (see [Elemental protection](Armor.md#elemental-protection)). Aether magic damage counts as magic, so the [deflector bracer shell](Accessories.md#deflector-shell) turns it.
+
+| Damage | Aether damage |
+|---|---|
+| Ember | fire crystals, incineration |
+| Stasis | ice crystals |
+| Zephyr | cloud crystals |
+| Fulgur | thunder crystals |

@@ -36,3 +36,22 @@ The nine crystals feed the [attunement elements](Enchanting_Table.md#elements-an
 - **Soulstone** and **Brilliance** [hold experience](Experience.md#materials-that-hold-experience). A Soulstone vial has a top level of **10** and holds **150** points; a Brilliance vial, **30** and **450**.
 - The **Sundering Anchor** and the soul-stained scythe convert to [relic](Relics.md) parts. The Sundering Anchor carries Ratchet and Soul Edge. Its blade is made by spirit infusion: a soul-stained steel knife infused with a Fused Consciousness, 8 nautilus shells, 8 Living Flesh and 4 Malignant Pewter Plating, with 32 each of sacred, wicked, arcane, aqueous and eldritch spirit.
 - Malum's codex carries entries on Soul Edge, cast iron, the Spirit Gauge and the furnaces.
+
+## Foods
+
+These keep, spoil and feed by the [Food](Food.md) rules. Both keep for a long time. **Carries** lists the compounds a food gives when eaten, and **Perks** are [food perks](Food.md#food-perks).
+
+| Food | Carries | Perks | Hazard |
+| --- | --- | --- | --- |
+| Runic Sap | Sugar | Mending, Regrowth |  |
+| Cursed Sap | Sugar | Vigour, Hardiness |  |
+
+## Elemental protection
+
+Armor whose plate material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes 7.5% off Malum damage of that element or its mirror side, and a full set at most 30% (see [Elemental protection](Armor.md#elemental-protection)).
+
+| Damage | Malum damage |
+|---|---|
+| Ember | nitrate |
+| Eidolon | voodoo |
+| Moros | rot, void |

@@ -93,14 +93,14 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 
 | Damage | Goety damage |
 |---|---|
-| Ember | magic fire and fireballs, hellfire, fire breath |
+| Ember | magic fire and fireballs, hellfire, fire breath, boiling |
 | Stasis | frost breath, ice spike, ice bouquet, freezing |
-| Brine | drench, bubble stream |
-| Zephyr | wind blast |
+| Brine | drench, bubble stream, acid |
+| Zephyr | wind blast, choke |
 | Fulgur | lightning, shock |
 | Anima | venom, swarm |
-| Eidolon | soul, soul leech, life leech |
-| Moros | void, rot, doom |
+| Eidolon | soul, soul leech, life leech, soul burn |
+| Moros | void, rot, doom, death |
 | Thelema | magic bolt |
 
 ## Combat
@@ -109,3 +109,18 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 - A blow from a modular heavy weapon grades with Goety's poise by the mass of its head, so a heavy head can stagger like a Goety hammer.
 - The Frozen Blade, Stormlander, Philosopher's Mace and Dark Scythe convert to [relic](Relics.md) parts. The Frozen Blade carries Chill, the Stormlander and the Dark Scythe Arc, the Philosopher's Mace Covet. Hammers and maces convert to hammer heads, and scythes to a sickle head on a long handle. Goety's spell damage counts as magic.
 - Goety's enchantments are attunements: Potency is **Charge**, Burning **Heat**, Velocity **Impulse**, Range **Spring**, Radius **Scatter**, Duration **Hold**, Absorb **Hunger**, Homing **Mark**, Magnet **Lode**, Fealty **Recall**, Soul Eater and Wanting **Yield**, and Hardy and Royalty **Ward**. A Goety enchanted book or enchant ritual makes a [rite](Enchanting_Table.md#rites). Yield on a weapon's head, blade or tip, or on a gun's barrel, also works as Soul Eater at the same level, so kills give more souls.
+
+## Foods
+
+These keep, spoil and feed by the [Food](Food.md) rules. **Carries** lists the compounds a food gives when eaten, and **Perks** are [food perks](Food.md#food-perks).
+
+| Food | Carries | Perks | Hazard |
+| --- | --- | --- | --- |
+| Bottle of Refuse |  |  | live germs and toxin |
+| Bottle of Void |  |  | toxin |
+| Henbane |  |  | toxin |
+| Nightshade |  |  | toxin |
+
+## Creatures
+
+Goety creatures count as the body types that suit them, as vanilla mobs do. This sets their body heat in a [thermal view](Exosuit.md#thermal-view) and whether they breathe.

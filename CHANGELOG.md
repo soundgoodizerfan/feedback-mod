@@ -4,6 +4,8 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-27
 
+- Foods of Thaumaturge, the Aether, Ars Nouveau, Occultism, Cataclysm, Deeper and Darker, Malum, Goety, Artifacts, Thaumic Bases and Botania keep, spoil and feed by their own figures, and many carry food perks (see Mod Compats, Other mods' foods, and Food, Food perks).
+- Creatures of the pack's mods count as the body types that suit them, and more of their magic is turned by null armor plates and the deflector bracer (see each mod's page).
 - A hand file cuts a plate into a screw and an ingot into a machine bolt, with no die (see Hand Tools, Filing stock).
 - Villager trades that pay emeralds for your items are on the Sell tab, under the day's wants. Put the items in the slot and one press sells as much of the stack as the trade takes (see Villagers, Sell).
 - Thermal vessels weigh what they hold: a loaded one heats and cools more slowly, and cold items laid into a hot one cool it at once (see Heat, Warming in a vessel).
