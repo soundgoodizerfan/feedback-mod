@@ -45,7 +45,9 @@ The mods Feedback works with, and what each one gives you. Each has its own page
 
 ## Other mods' foods
 
-Any food from another mod (an item that is edible and is not from Minecraft or Feedback) keeps, spoils and feeds through the [Food](Food.md) state model. Its keeping figures come from its nutrition: a heartier food is drier, and a sweeter food holds more fat. An item tagged as a fruit, vegetable, raw meat or grain also counts when it has no food value of its own: pots and skillets take it, a fruit carrying sugar and vitamins, a vegetable vitamins and a meat protein. Each potion effect on the food becomes every [perk](Food.md#food-perks) that grants that effect, so a foreign food with night vision shows the Night Sight perk and acts like it. It carries no other food compounds and has no cooked form.
+Any food from another mod (an item that is edible and is not from Minecraft or Feedback) keeps, spoils and feeds through the [Food](Food.md) state model. Its keeping figures come from its nutrition: a heartier food is drier, and a sweeter food holds more fat. An item tagged as a fruit, vegetable, raw meat or grain also counts when it has no food value of its own: pots and skillets take it, a fruit carrying sugar and vitamins, a vegetable vitamins and a meat protein. Each potion effect on the food becomes every [perk](Food.md#food-perks) that grants that effect, so a foreign food with night vision shows the Night Sight perk and acts like it. It carries no other food compounds. Its cooked form is what its smoking, campfire or smelting recipe makes, when that is a food.
+
+A food put together from two or more others, such as a sandwich or a stew, turns into a dish (see [Dishes from other recipes](Food.md#dishes-from-other-recipes)). Farmer's Delight's sweets, drinks and ingredients stay single foods with figures of their own.
 
 ## Materials from other mods
 

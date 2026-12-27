@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-26
 
+- Mushroom stew, beetroot soup, rabbit stew and other mods' sandwiches, stews and plates turn into dishes of their recipe's foods when you hold them. Dishes stack to 16. With Farmer's Delight, warm soups give Comfort and meals of three or more foods give Nourishment (see Food, Dishes from other recipes).
 - Wet steam wears multistage turbine blades by how hard they are: diamond and other very hard blades last much longer, titanium and tungsten a little less, steel the same (see Multistage Turbine).
 - Armor toughness, fastener quality, ratchets, relief vents and counterweights read how hard, strong and tough a metal is on the same scale as other gear. Netherite, hardened steel and diamond plate give a little less armor toughness; other plate metals barely change.
 - Fasteners of nickel, invar, manganese steel and a few others are one quality level better; those of osmium, beryllium, boron and a few other brittle materials are one level worse. Steel is unchanged.

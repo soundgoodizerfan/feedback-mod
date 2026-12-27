@@ -106,7 +106,7 @@ A **dish** is a container with foods laid on it, one at a time, in the order you
 - **Make a sandwich.** Set a slice of bread down, lay foods on it and lay a second slice last: that closes it. Nothing more is laid on a closed sandwich until a knife lifts the top slice off. An open slice has no special name. Whole bread and slices of other foods start no dish.
 - **Close a pie.** A pastry laid last closes a pie; without one it stays open. A pastry shaped as **Lattice** at the [Prep Table](Prep_Table.md#cut-knead-shape) lets the steam out; any other closes the pie shut. Nothing more is laid on a pie with a lid until a knife lifts the lid off.
 - **Pick it up.** Right-click with an empty main hand. The dish goes into your hand; a hot one burns it (see [Hazards](Hazards.md)), and an overfull one spills as it is lifted.
-- **Eat from it.** Sneak and right-click with an empty main hand to eat one helping. You need room in your hunger bar to eat. A dish is eaten in as many helpings as it has hunger points, at most four, each a share of its hunger and saturation with the dish's effects whole, so a risky dish is as risky in every helping. A dish that has been eaten from cannot be added to, taken from or picked up. The last helping leaves the bare container standing, and a dish whose container is dough leaves nothing. Breaking a dish nobody has eaten from drops it whole; breaking one that has been eaten from drops its container.
+- **Eat from it.** Sneak and right-click with an empty main hand to eat one helping. You need room in your hunger bar to eat. A dish is eaten in as many helpings as it has hunger points, at most four, each a share of its hunger and saturation with the dish's hazards whole, so a risky dish is as risky in every helping. A dish that has been eaten from cannot be added to, taken from or picked up. The last helping leaves the bare container standing, and a dish whose container is dough leaves nothing. Breaking a dish nobody has eaten from drops it whole; breaking one that has been eaten from drops its container.
 
 **How a placed dish looks.** A placed bowl, crock, plate or skewer is a vessel standing on the block, in its material's color: a wooden bowl shows wood grain, a clay one clay. Foods on it are models in their own shape and color, raw and cooked differing: a whole chicken with its legs, a fish with head and tail, a tomato with its leaves, a corn cob; sliced foods look like slices, minced ones like a heap, packed ones like a sausage. A food with no shape of its own looks like its kind (meat a slab, grain a heap, fruit or vegetable a cube). Foods differ in size: a melon, pumpkin or cake is larger, a garlic, chile, berry or cookie smaller. A plate shows the last eight foods laid, the second four lying on the first; a bowl or crock shows the last four lying in what fills it, which rises with each food laid (four fill it) and falls with each helping eaten; a skewer shows the last four as chunks (strips on a satay). Foods disappear from the top as helpings are eaten, and a dry seasoning shows as grains. The outline you aim at follows the vessel: a bowl is low, a crock taller with two handles, a plate flat, a skewer thin.
 
@@ -161,6 +161,8 @@ The recipe viewer's part card for each container shows the bench and tool for ea
 - **Buffs** work as in a stew: the foods' compounds are blended by amount, and fat and fiber delay and stretch them.
 - Eating it from the hand returns the container (bowl, plate, skewer) as the same part in the same material, ready to use again; a stew eaten from a Feedback wooden bowl gives that wooden bowl back. It goes to your hand if the stack empties, else to your inventory, else drops at your feet. A loaf of bread leaves nothing behind, and neither does a sandwich.
 
+**Stacking.** Dishes that are exactly alike stack to 16.
+
 **Dishes spoil.** A finished dish is as good as its worst food: it rots on the same clock as any food (warmer and wetter rots faster, in a chest or a pocket too), a rotten dish feeds less and can make you sick, and the [Ice Box](Ice_Box.md), a [Refrigeration Unit](Refrigeration_Unit.md) and a [Drying Rack](Drying_Rack.md) keep or dry it like any food. The clock starts when you first carry it or drop it. Taking a food off and laying it again neither freshens nor spoils it. A dish cannot be cooked again.
 
 **Wet and dry.** Water creeps only between foods lying against each other, the one under and the one on top: a dry food beside a soggy one is **soaked**, and foods that do not touch pass nothing. It takes on water (the dish as a whole holds the same), a dried-out food counts as merely done, and a soaked food feeds a little less. A covered container (a crock, a rolled wrap, a loaf or roll) halves the creeping, the drying and the spilling, and a sealed one (a closed pie) stops them. A bowl, plate or skewer is open; the tooltip says *Covered* or *Sealed*.
@@ -172,6 +174,20 @@ The recipe viewer's part card for each container shows the bench and tool for ea
 **Soup.** One serving ladled from a [Stockpot](Stockpot.md) (broth, stew or scorched stew) goes into a bowl or a pie crust like any food. It is counted once (the pot already watered it down), and the container still caps how much it feeds. A bowl holding only a soup or stew is named *Bowl of Stew*.
 
 **Honey on a skewer.** A skewer can be swung at a target. Material perks on a dish's foods apply to a struck target, so a skewer with honey on it slows what you hit, as honey does everywhere else. Other foods whose material has a perk do the same.
+
+**Mushrooms.** An edible fungus, a brown mushroom included, is laid on a dish like any food.
+
+**Comfort and Nourishment.** With Farmer's Delight installed, a warm soup, broth or stew gives its Comfort, and a meal of three or more different foods gives its Nourishment. Seasonings do not count as foods. Each lasts 20 seconds for each point of hunger the meal gives, and helpings from a placed dish add up to the same time.
+
+### Dishes from other recipes
+
+A vanilla mushroom stew, beetroot soup or rabbit stew turns into a dish when it is in your inventory, in a mob's hands or in loot. So does another mod's sandwich, stew, plate, wrap or pie: any food whose recipe has two or more different foods and that is not a single food of its own (see [Other mods' foods](Mod_Compats.md#other-mods-foods)). Suspicious stew stays as it is.
+
+- **What is in it.** The foods its recipe asks for. A mushroom stew holds brown mushroom.
+- **Hunger and saturation** are the larger of what its foods give and what the item gives in its own mod.
+- **Name and effects.** It keeps both while its foods are untouched, and other recipes take it as the original item. Take a food off and it loses that share of the original hunger, saturation and effects, and is named like any dish.
+- **What is left.** A food that comes in a bowl leaves a Wood Bowl. A sandwich, or a food that comes with no container, leaves nothing.
+- **Feasts.** A Farmer's Delight roast chicken, honey glazed ham, shepherd's pie, stuffed pumpkin or gleaming salad turns into four dishes. A rice roll medley is placed as its own feast, and each roll taken from it turns into a dish.
 
 ## Naming
 
