@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat;
 
+import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.unit.Mb;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 
@@ -10,6 +11,13 @@ public final class ForeignHeatTuning {
 
     private ForeignHeatTuning() {
     }
+
+    /**
+     * Placeholder (invented). A foreign cauldron runs at its own mod's speed over this fire (the campfire those mods ask for), and never faster
+     * than {@link #BOIL_RATE_MAX} times it: a creature struck again within half a second takes no second hit, so the Blood Cauldron has no more to give.
+     */
+    public static final Tu BOIL_REFERENCE_TU = FTuning.FIRE_TU_CAMPFIRE;
+    public static final float BOIL_RATE_MAX = 2f;
 
     /** Placeholder (invented). Air a Thaumaturge Arcane Bellows puts into a fire it faces, each of its two-tick beats. */
     public static final Mb ARCANE_BELLOWS_AIR = new Mb(1f);

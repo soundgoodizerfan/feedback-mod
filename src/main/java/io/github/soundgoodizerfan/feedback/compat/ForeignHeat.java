@@ -12,6 +12,7 @@ import io.github.soundgoodizerfan.feedback.machine.bellows.Blown;
 import io.github.soundgoodizerfan.feedback.process.LooseCooking;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CookingBookCategory;
@@ -33,6 +34,21 @@ public final class ForeignHeat {
     /** Whether the heat reaching {@code pos} boils water. */
     public static boolean boils(Level level, BlockPos pos) {
         return HeatSource.at(level, pos).value() >= FTuning.POT_BOIL_TU.value();
+    }
+
+    /**
+     * How fast a pot at {@code pos} boils: nothing at the boiling point of water, rising evenly with the temperature past it, 1 (the mod's own
+     * speed) at {@link ForeignHeatTuning#BOIL_REFERENCE_TU}.
+     */
+    public static float boilRate(Level level, BlockPos pos) {
+        float boil = FTuning.POT_BOIL_TU.value();
+        return Mth.clamp((HeatSource.at(level, pos).value() - boil) / (ForeignHeatTuning.BOIL_REFERENCE_TU.value() - boil),
+                0f, ForeignHeatTuning.BOIL_RATE_MAX);
+    }
+
+    /** How many whole steps fall on this count of {@code clock} for work that takes {@code rate} steps a count: spreads a rate evenly over counts. */
+    public static int beats(long clock, float rate) {
+        return (int) (Mth.lfloor(clock * (double) rate) - Mth.lfloor((clock - 1) * (double) rate));
     }
 
     /** Another mod's bellows blowing at {@code target}: whatever takes Feedback's air there gets it. */
