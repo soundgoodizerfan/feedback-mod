@@ -35,7 +35,6 @@ public abstract class BloodCauldronHeatMixin {
             target = "Lnet/minecraft/world/level/block/CampfireBlock;isLitCampfire(Lnet/minecraft/world/level/block/state/BlockState;)Z"), require = 0)
     private static boolean feedback$cooks(BlockState below, Operation<Boolean> original, BlockState state, Level level, BlockPos pos, Entity entity) {
         ForeignHeat.took("Iron's Blood Cauldron");
-        int asked = state.is(Blocks.CAULDRON) ? 20 : 10;
-        return ForeignHeat.beats(entity.tickCount / asked, ForeignHeat.boilRate(level, pos) / 2f) > 0;
+        return ForeignHeat.scalds(level, pos, entity, state.is(Blocks.CAULDRON) ? 20 : 10);
     }
 }

@@ -13,6 +13,7 @@ import io.github.soundgoodizerfan.feedback.process.LooseCooking;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CookingBookCategory;
@@ -49,6 +50,14 @@ public final class ForeignHeat {
     /** How many whole steps fall on this count of {@code clock} for work that takes {@code rate} steps a count: spreads a rate evenly over counts. */
     public static int beats(long clock, float rate) {
         return (int) (Mth.lfloor(clock * (double) rate) - Mth.lfloor((clock - 1) * (double) rate));
+    }
+
+    /**
+     * Whether a pot at {@code pos} hurts the creature in it this tick. Asked every {@code every} ticks, it takes half of them at a
+     * {@link #boilRate} of 1 and all of them at 2.
+     */
+    public static boolean scalds(Level level, BlockPos pos, Entity entity, int every) {
+        return entity.tickCount % every == 0 && beats(entity.tickCount / every, boilRate(level, pos) / 2f) > 0;
     }
 
     /** Another mod's bellows blowing at {@code target}: whatever takes Feedback's air there gets it. */
