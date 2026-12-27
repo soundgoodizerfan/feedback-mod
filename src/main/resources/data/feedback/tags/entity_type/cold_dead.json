@@ -69,6 +69,12 @@
     {
       "id": "occultism:possessed_zombie_piglin",
       "required": false
-    }
+    },
+    { "id": "goety:damned", "required": false },
+    { "id": "goety:ravaged", "required": false },
+    { "id": "irons_spellbooks:dead_king_corpse", "required": false },
+    { "id": "mca:grim_reaper", "required": false },
+    { "id": "mca:male_zombie_villager", "required": false },
+    { "id": "mca:female_zombie_villager", "required": false }
   ]
 }

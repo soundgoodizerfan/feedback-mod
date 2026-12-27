@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:creeper"
+    "minecraft:creeper",
+    { "id": "occultism:wild_horde_creeper", "required": false }
   ]
 }

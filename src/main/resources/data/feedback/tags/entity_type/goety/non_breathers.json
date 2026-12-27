@@ -52,6 +52,26 @@
     {
       "id": "goety:grave_golem",
       "required": false
-    }
+    },
+    { "id": "goety:beast_head", "required": false },
+    { "id": "goety:blastling_servant", "required": false },
+    { "id": "goety:breeze_servant", "required": false },
+    { "id": "goety:glacial_wall", "required": false },
+    { "id": "goety:haunted_armor_stand", "required": false },
+    { "id": "goety:hurricane", "required": false },
+    { "id": "goety:hurricane_servant", "required": false },
+    { "id": "goety:irk", "required": false },
+    { "id": "goety:irk_servant", "required": false },
+    { "id": "goety:poison_anemone", "required": false },
+    { "id": "goety:poison_quill_vine", "required": false },
+    { "id": "goety:quick_growing_kelp", "required": false },
+    { "id": "goety:quick_growing_vine", "required": false },
+    { "id": "goety:spider_egg", "required": false },
+    { "id": "goety:sprite", "required": false },
+    { "id": "goety:totemic_bomb", "required": false },
+    { "id": "goety:totemic_wall", "required": false },
+    { "id": "goety:vex_servant", "required": false },
+    { "id": "goety:vizier_clone", "required": false },
+    { "id": "goety:watchling_servant", "required": false }
   ]
 }

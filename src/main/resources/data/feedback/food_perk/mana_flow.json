@@ -1,0 +1,9 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "ars_nouveau:mana_regen",
+      "ticks": 1200
+    }
+  ]
+}

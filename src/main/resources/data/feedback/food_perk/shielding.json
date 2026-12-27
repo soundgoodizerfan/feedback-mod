@@ -1,0 +1,9 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "ars_nouveau:shielding",
+      "ticks": 1200
+    }
+  ]
+}

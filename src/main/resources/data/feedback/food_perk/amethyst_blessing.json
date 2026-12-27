@@ -1,0 +1,9 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "cataclysm:blessing_of_amethyst",
+      "ticks": 1800
+    }
+  ]
+}

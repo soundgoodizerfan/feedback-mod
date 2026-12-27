@@ -1,0 +1,9 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:regeneration",
+      "ticks": 600
+    }
+  ]
+}

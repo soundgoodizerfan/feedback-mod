@@ -30,5 +30,14 @@
     "zephyr": 0,
     "anima": -25,
     "moros": -25
+  },
+  "food": {
+    "scale": 0.5,
+    "moisture": 0.7,
+    "fibre": 0.3,
+    "pathogen": 0.02,
+    "perks": {
+      "third_eye": 0.02
+    }
   }
 }

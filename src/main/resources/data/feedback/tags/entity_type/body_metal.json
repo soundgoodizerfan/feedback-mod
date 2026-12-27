@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "minecraft:iron_golem"
+    "minecraft:iron_golem",
+    { "id": "cataclysm:netherite_ministrosity", "required": false },
+    { "id": "cataclysm:netherite_monstrosity", "required": false },
+    { "id": "cataclysm:the_harbinger", "required": false },
+    { "id": "cataclysm:the_prowler", "required": false },
+    { "id": "cataclysm:the_watcher", "required": false }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:luck",
+      "ticks": 6000,
+      "amplifier": 1
+    }
+  ]
+}

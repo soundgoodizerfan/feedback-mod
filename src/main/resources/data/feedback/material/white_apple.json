@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "color": "#e8e8e8",
+  "kind": "fruit",
+  "traits": [
+    "vegetal",
+    "pulpy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "aether:white_apple"
+  },
+  "food": {
+    "shape": "stemmed",
+    "flesh": "#f4f4f4",
+    "moisture": 0.85,
+    "fibre": 0.3,
+    "shelf": 3,
+    "compounds": {
+      "mineral": 0.03
+    },
+    "perks": {
+      "antitoxin": 0.1
+    }
+  },
+  "parent": "_kind_fruit"
+}

@@ -20,6 +20,9 @@
     {
       "id": "goety:indirect_shock",
       "required": false
-    }
+    },
+    { "id": "cataclysm:lightning", "required": false },
+    { "id": "cataclysm:storm_bringer", "required": false },
+    { "id": "aether:thunder_crystal", "required": false }
   ]
 }

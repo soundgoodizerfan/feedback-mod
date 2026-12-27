@@ -49,3 +49,13 @@ The Terra Blade, Thundercaller and Starcaller convert to modular swords with a [
 - **Arc** (Thundercaller): a blow jumps to creatures beside the target.
 
 Beam and Stars take mana from the wielder's mana items; with none they do nothing. The weapon does not wear. Botania's relic damage counts as magic. The lexicon carries entries on the three blocks, the rites, the seed, the relic blades and the armor.
+
+## Foods
+
+These keep, spoil and feed by the [Food](Food.md) rules. **Carries** lists the compounds a food gives when eaten, and **Perks** are [food perks](Food.md#food-perks).
+
+| Food | Carries | Perks | Hazard |
+| --- | --- | --- | --- |
+| Biscuit of Totality | Sugar, Minerals |  |  |
+
+It keeps for a very long time.

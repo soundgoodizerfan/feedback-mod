@@ -30,3 +30,27 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 | Cursium | 13/40 | 25/25 | 37/15 | 40/13 | 26/24 | 6/48 | 33/19 |
 | Witherite | 21/30 | 25/25 | 40/13 | 25/25 | 40/13 | 19/33 | 48/6 |
 | Ignitium | 48/6 | 15/37 | 40/13 | 25/25 | 25/25 | 19/33 | 25/25 |
+
+## Foods
+
+These keep, spoil and feed by the [Food](Food.md) rules. **Carries** lists the compounds a food gives when eaten, and **Perks** are [food perks](Food.md#food-perks).
+
+| Food | Carries | Perks | Hazard |
+| --- | --- | --- | --- |
+| Lionfish | Protein | Gills | live germs and toxin |
+| Amethyst Crab Meat | Protein, Minerals | Regrowth |  |
+| Blessed Amethyst Crab Meat | Protein, Minerals | Regrowth, Amethyst Blessing |  |
+
+## Elemental protection
+
+Armor whose plate material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes 7.5% off Cataclysm damage of that element or its mirror side, and a full set at most 30% (see [Elemental protection](Armor.md#elemental-protection)). Cataclysm magic damage counts as magic, so the [deflector bracer shell](Accessories.md#deflector-shell) turns it.
+
+| Damage | Cataclysm damage |
+|---|---|
+| Ember | flame strikes |
+| Fulgur | lightning, Storm Bringer |
+| Thelema | lasers, EMP, abyssal burn, Maledictio |
+
+## Creatures
+
+Cataclysm creatures count as the body types that suit them, as vanilla mobs do. This sets their body heat in a [thermal view](Exosuit.md#thermal-view) and whether they breathe.

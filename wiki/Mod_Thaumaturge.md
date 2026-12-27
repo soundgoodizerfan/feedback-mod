@@ -262,6 +262,16 @@ A Feedback [food](Food.md) carries Victus (life), with Herba (plant) for plant f
 | Antitoxin | Alkimia (alchemy) |
 | Mending | Victus (life) |
 
+Thaumaturge's foods keep, spoil and feed by the [Food](Food.md) rules. **Carries** lists the compounds a food gives when eaten, and **Perks** are [food perks](Food.md#food-perks).
+
+| Food | Carries | Perks | Hazard |
+| --- | --- | --- | --- |
+| Mana Bean | Protein, Minerals |  |  |
+| Zombie Brain | Protein |  | live germs and toxin |
+| Beef, Chicken, Fish, Mutton, Pork and Rabbit Nuggets | Protein |  |  |
+
+Mana Beans keep for a long time. The Triple Meat Treat is a [dish](Food.md#dishes-from-other-recipes).
+
 ## Machines and hardware
 
 Machines, devices and carried hardware carry aspects that match their function:
@@ -345,3 +355,17 @@ Crafting some Feedback items gives Thaumaturge warp, a few points each: the fuel
 Thaumaturge's Outer Lands dimension is cold and has the thin, oxygen-free air of the End, so [Heat](Heat.md) rules for cold and the sealed-suit rules of [Hazards](Hazards.md) apply there.
 
 Hot surfaces, plants that hurt on contact, Core Slag, Crude Pools, Tar Seeps and Soul Seeps count as unsafe landings for Thaumaturge's arrival pads.
+
+## Elemental protection
+
+Armor whose plate material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes 7.5% off Thaumaturge damage of that element or its mirror side, and a full set at most 30% (see [Elemental protection](Armor.md#elemental-protection)). Thaumaturge magic damage counts as magic, so the [deflector bracer shell](Accessories.md#deflector-shell) turns it.
+
+| Damage | Thaumaturge damage |
+|---|---|
+| Ember | fire foci |
+| Moros | eldritch spells, taint |
+| Thelema | dissolving |
+
+## Creatures
+
+Thaumaturge creatures count as the body types that suit them, as vanilla mobs do. This sets their body heat in a [thermal view](Exosuit.md#thermal-view) and whether they breathe.

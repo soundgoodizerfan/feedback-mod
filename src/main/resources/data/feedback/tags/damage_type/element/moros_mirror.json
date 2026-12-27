@@ -14,6 +14,33 @@
     {
       "id": "goety:magic_bolt",
       "required": false
-    }
+    },
+    { "id": "thaumaturge:dissolve", "required": false },
+    { "id": "cataclysm:abyssal_burn", "required": false },
+    { "id": "cataclysm:maledictio", "required": false },
+    { "id": "cataclysm:maledictio_anima", "required": false },
+    { "id": "cataclysm:maledictio_magicae", "required": false },
+    { "id": "cataclysm:maledictio_sagitta", "required": false },
+    { "id": "cataclysm:deathlaser", "required": false },
+    { "id": "cataclysm:laser", "required": false },
+    { "id": "cataclysm:emp", "required": false },
+    { "id": "goety:sword", "required": false },
+    { "id": "goety:spike", "required": false },
+    { "id": "goety:phobia", "required": false },
+    { "id": "goety:rage", "required": false },
+    { "id": "goety:dismissed", "required": false },
+    { "id": "malum:berserker_spirit_impact", "required": false },
+    { "id": "malum:desperate_need_cut", "required": false },
+    { "id": "malum:desperate_need_withdrawal", "required": false },
+    { "id": "malum:hidden_blade_magic_counter", "required": false },
+    { "id": "malum:inverted_heart_propagation", "required": false },
+    { "id": "malum:inverted_heart_retaliation", "required": false },
+    { "id": "malum:karmic", "required": false },
+    { "id": "malum:scythe_ascension", "required": false },
+    { "id": "malum:scythe_maelstrom", "required": false },
+    { "id": "malum:scythe_rebound", "required": false },
+    { "id": "malum:sundering_anchor_magic_combo", "required": false },
+    { "id": "malum:unmakers_disdain_combo", "required": false },
+    { "id": "malum:warlock_spirit_impact", "required": false }
   ]
 }

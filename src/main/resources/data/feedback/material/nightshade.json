@@ -31,5 +31,12 @@
     "zephyr": 0,
     "anima": 0,
     "moros": 50
+  },
+  "food": {
+    "scale": 0.5,
+    "shape": "berries",
+    "moisture": 0.75,
+    "fibre": 0.3,
+    "toxin": 0.08
   }
 }

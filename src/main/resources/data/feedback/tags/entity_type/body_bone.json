@@ -4,6 +4,7 @@
     "minecraft:skeleton",
     "minecraft:stray",
     "minecraft:wither_skeleton",
-    "minecraft:bogged"
+    "minecraft:bogged",
+    { "id": "mca:grim_reaper", "required": false }
   ]
 }

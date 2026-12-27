@@ -136,6 +136,37 @@
     {
       "id": "goety:crusher_servant",
       "required": false
-    }
+    },
+    { "id": "goety:armored_ravager", "required": false },
+    { "id": "goety:black_beast", "required": false },
+    { "id": "goety:blackguard_variant_servant", "required": false },
+    { "id": "goety:conquillager", "required": false },
+    { "id": "goety:cryologer", "required": false },
+    { "id": "goety:cryologer_servant", "required": false },
+    { "id": "goety:enchanter_servant", "required": false },
+    { "id": "goety:envioker", "required": false },
+    { "id": "goety:geomancer_servant", "required": false },
+    { "id": "goety:iceologer_servant", "required": false },
+    { "id": "goety:imperial_guard_servant", "required": false },
+    { "id": "goety:inquillager", "required": false },
+    { "id": "goety:minister", "required": false },
+    { "id": "goety:mountaineer_servant", "required": false },
+    { "id": "goety:neollager", "required": false },
+    { "id": "goety:piker", "required": false },
+    { "id": "goety:piker_servant", "required": false },
+    { "id": "goety:preacher", "required": false },
+    { "id": "goety:prisoner", "required": false },
+    { "id": "goety:royal_guard_servant", "required": false },
+    { "id": "goety:signaler_servant", "required": false },
+    { "id": "goety:sorcerer", "required": false },
+    { "id": "goety:storm_caster", "required": false },
+    { "id": "goety:storm_caster_servant", "required": false },
+    { "id": "goety:tormentor", "required": false },
+    { "id": "goety:vampire_bat", "required": false },
+    { "id": "goety:vindicator_chef_servant", "required": false },
+    { "id": "goety:vizier", "required": false },
+    { "id": "goety:warg", "required": false },
+    { "id": "goety:wind_caller_servant", "required": false },
+    { "id": "goety:ravager", "required": false }
   ]
 }

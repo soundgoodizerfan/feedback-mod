@@ -153,6 +153,24 @@
     {
       "id": "mca:female_villager",
       "required": false
-    }
+    },
+    { "id": "thaumaturge:cultist_cleric", "required": false },
+    { "id": "thaumaturge:cultist_knight", "required": false },
+    { "id": "thaumaturge:cultist_leader", "required": false },
+    { "id": "thaumaturge:cultist_ranger", "required": false },
+    { "id": "thaumaturge:cultist_ranger_captain", "required": false },
+    { "id": "thaumaturge:eldritch_hierophant", "required": false },
+    { "id": "thaumaturge:eldritch_warden", "required": false },
+    { "id": "thaumaturge:pech", "required": false },
+    { "id": "thaumaturge:spell_bat", "required": false },
+    { "id": "thaumaturge:taint_villager", "required": false },
+    { "id": "thaumaturge:taint_chicken", "required": false },
+    { "id": "thaumaturge:taint_cow", "required": false },
+    { "id": "thaumaturge:taint_pig", "required": false },
+    { "id": "thaumaturge:taint_sheep", "required": false },
+    { "id": "occultism:possessed_evoker", "required": false },
+    { "id": "occultism:possessed_warden", "required": false },
+    { "id": "mca:ancient_cultist", "required": false },
+    { "id": "irons_spellbooks:scapegoat", "required": false }
   ]
 }

@@ -8,6 +8,8 @@
     {
       "id": "ars_nouveau:windshear",
       "required": false
-    }
+    },
+    { "id": "aether:cloud_crystal", "required": false },
+    { "id": "goety:choke", "required": false }
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:water_breathing",
+      "ticks": 4800
+    }
+  ]
+}

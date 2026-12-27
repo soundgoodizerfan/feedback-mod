@@ -38,3 +38,19 @@ A smelter spirit cooks food, and works a [process](Heat.md#processes) that turns
 | Marid | 1900 |
 
 The spirit drops an item whose process is out of its reach. Its work does not spoil items. Processes that melt an item into a fluid, such as the smelting of some ores, are outside its work.
+
+## Foods
+
+These keep, spoil and feed by the [Food](Food.md) rules. **Carries** lists the compounds a food gives when eaten, and **Perks** are [food perks](Food.md#food-perks).
+
+| Food | Carries | Perks | Hazard |
+| --- | --- | --- | --- |
+| Otherworld Essence | Volatile oils | Third Eye, Fortune |  |
+| Datura |  | Third Eye | live germs |
+| Demon's Dream |  | Third Eye, Fortune | toxin |
+| Beaver Nugget | Protein, Sugar |  |  |
+| Demonic Meat | Protein, Minerals | Fireproof |  |
+| Cursed Honey | Sugar | Regrowth |  |
+| Sweet Honey Heart | Sugar, Protein | Great Heart |  |
+
+Cursed Honey and Sweet Honey Heart keep for a very long time.

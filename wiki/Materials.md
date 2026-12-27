@@ -19,6 +19,7 @@ An item's **material** decides how it behaves in machines, magnets and guns: how
 | [Adhesive](Adhesive_Materials.md) | collagen glue |
 | [Organic](Organic_Materials.md) | woods, bone, leather and cloth |
 | [Animal](Animal_Materials.md) | meat, eggs and hides |
+| Confection | hard and chewy sweets from [other mods](Mod_Compats.md#other-mods-foods), nearly dry, which keep for a very long time |
 | [Dairy](Dairy_Materials.md) | butter |
 | [Dish](Dish_Materials.md) | soups and stews |
 | [Dough](Dough_Materials.md) | dough and baked foods |

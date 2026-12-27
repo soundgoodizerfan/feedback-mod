@@ -1,6 +1,13 @@
 {
   "values": [
     "minecraft:iron_golem",
-    "minecraft:shulker"
+    "minecraft:shulker",
+    { "id": "cataclysm:netherite_ministrosity", "required": false },
+    { "id": "cataclysm:netherite_monstrosity", "required": false },
+    { "id": "cataclysm:ender_golem", "required": false },
+    { "id": "cataclysm:coral_golem", "required": false },
+    { "id": "cataclysm:coralssus", "required": false },
+    { "id": "occultism:possessed_shulker", "required": false },
+    { "id": "occultism:possessed_weak_shulker", "required": false }
   ]
 }

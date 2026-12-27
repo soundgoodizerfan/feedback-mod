@@ -89,6 +89,26 @@
     {
       "id": "#feedback:magic/malum",
       "required": false
-    }
+    },
+    { "id": "thaumaturge:eldritch_spell", "required": false },
+    { "id": "thaumaturge:focus_fire", "required": false },
+    { "id": "thaumaturge:taint", "required": false },
+    { "id": "thaumaturge:dissolve", "required": false },
+    { "id": "cataclysm:abyssal_burn", "required": false },
+    { "id": "cataclysm:maledictio", "required": false },
+    { "id": "cataclysm:maledictio_anima", "required": false },
+    { "id": "cataclysm:maledictio_magicae", "required": false },
+    { "id": "cataclysm:maledictio_sagitta", "required": false },
+    { "id": "cataclysm:flame_strike", "required": false },
+    { "id": "cataclysm:deathlaser", "required": false },
+    { "id": "cataclysm:laser", "required": false },
+    { "id": "cataclysm:lightning", "required": false },
+    { "id": "cataclysm:emp", "required": false },
+    { "id": "cataclysm:storm_bringer", "required": false },
+    { "id": "aether:fire_crystal", "required": false },
+    { "id": "aether:ice_crystal", "required": false },
+    { "id": "aether:thunder_crystal", "required": false },
+    { "id": "aether:cloud_crystal", "required": false },
+    { "id": "aether:incineration", "required": false }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "color": "#60907c",
+  "kind": "herb",
+  "traits": [
+    "vegetal"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "occultism:otherworld_essence"
+  },
+  "food": {
+    "scale": 0.5,
+    "moisture": 0.6,
+    "shelf": 10,
+    "compounds": {
+      "volatile_oil": 0.05
+    },
+    "perks": {
+      "third_eye": 0.1,
+      "fortune": 0.1
+    }
+  },
+  "parent": "_kind_herb"
+}

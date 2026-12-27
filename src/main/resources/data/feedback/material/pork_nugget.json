@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "color": "#a5684a",
+  "kind": "animal",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "thaumaturge:chunk_pork"
+  },
+  "food": {
+    "scale": 0.5,
+    "moisture": 0.55,
+    "fat": 0.25,
+    "mass": 0.5,
+    "compounds": {
+      "protein": 0.07
+    }
+  },
+  "parent": "_kind_animal",
+  "exclude": [
+    "block",
+    "rod"
+  ]
+}

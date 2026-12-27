@@ -1,0 +1,9 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:glowing",
+      "ticks": 100
+    }
+  ]
+}

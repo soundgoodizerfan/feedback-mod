@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "color": "#b090e8",
+  "kind": "seafood",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "cataclysm:blessed_amethyst_crab_meat"
+  },
+  "food": {
+    "moisture": 0.7,
+    "fat": 0.05,
+    "shelf": 20,
+    "compounds": {
+      "protein": 0.08,
+      "mineral": 0.05
+    },
+    "perks": {
+      "regrowth": 0.015,
+      "amethyst_blessing": 0.1
+    }
+  },
+  "parent": "_kind_seafood",
+  "exclude": [
+    "block",
+    "rod"
+  ]
+}

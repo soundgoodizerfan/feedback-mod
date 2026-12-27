@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "color": "#d0b080",
+  "kind": "seafood",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "thaumaturge:chunk_fish"
+  },
+  "food": {
+    "scale": 0.5,
+    "moisture": 0.6,
+    "fat": 0.05,
+    "mass": 0.5,
+    "compounds": {
+      "protein": 0.06
+    }
+  },
+  "parent": "_kind_seafood",
+  "exclude": [
+    "block",
+    "rod"
+  ]
+}

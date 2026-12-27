@@ -28,6 +28,8 @@
     {
       "id": "ars_nouveau:frost",
       "required": false
-    }
+    },
+    { "id": "aether:ice_crystal", "required": false },
+    { "id": "apothic_attributes:cold_damage", "required": false }
   ]
 }

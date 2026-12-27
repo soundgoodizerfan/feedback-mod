@@ -21,3 +21,13 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 ## Enchantments
 
 Thaumic Bases enchantments are attunements: Elder Knowledge is **Spill**, Eldritch Bane **Anchor** and Tainted **Blight**. A book of one makes a [rite](Enchanting_Table.md#rites) of that effect, and converted gear gets the effect on a part it acts on.
+
+## Foods
+
+These keep, spoil and feed by the [Food](Food.md) rules. **Carries** lists the compounds a food gives when eaten, and **Perks** are [food perks](Food.md#food-perks).
+
+| Food | Carries | Perks | Hazard |
+| --- | --- | --- | --- |
+| Rosehip Syrup | Sugar, Vitamins |  |  |
+
+It keeps for a very long time.

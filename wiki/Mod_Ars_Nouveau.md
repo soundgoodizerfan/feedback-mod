@@ -98,3 +98,17 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 ## Casts paid in mana
 
 A ring or bangle [cast](Accessories.md#ring-and-bangle-casts) can be paid in Ars Nouveau mana instead of the wearer's experience. The stone's own experience store pays first. For the rest the cast takes 10 mana per point of experience it would cost, when the pool holds that much; a wearer short of mana pays in experience. With Iron's Spells 'n Spellbooks installed as well, [Ars 'n Spells](Mod_Ars_n_Spells.md) decides the pool: in its Ars-primary mode the cast bills Ars Nouveau, in every other mode Iron's. The server setting `useMana` in `feedback-jewels.toml` switches this on or off, and `manaPerExperience` sets the rate.
+
+## Foods
+
+These keep, spoil and feed by the [Food](Food.md) rules. **Carries** lists the compounds a food gives when eaten, and **Perks** are [food perks](Food.md#food-perks).
+
+| Food | Carries | Perks | Hazard |
+| --- | --- | --- | --- |
+| Sourceberry | Sugar, Vitamins | Mana Flow |  |
+| Mendosteen | Sugar, Vitamins | Second Wind |  |
+| Bombegranate | Sugar, Vitamins | Blasting |  |
+| Bastion Fruit | Sugar, Vitamins | Shielding |  |
+| Frostaya | Sugar, Vitamins | Frostbite |  |
+
+Source Berry Pie and Source Berry Roll are [dishes](Food.md#dishes-from-other-recipes).
