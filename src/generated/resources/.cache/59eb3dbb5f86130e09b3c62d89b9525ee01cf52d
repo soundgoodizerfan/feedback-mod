@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-26T10:07:50.387009785	Loot Tables
+// 1.21.1	2026-12-26T19:48:29.139949857	Loot Tables
 3ec2d8235a145e9ecd4bc49404e31bff70407cfb data/feedback/loot_table/blocks/alnico_block.json
 c3147e5e6a14c6322e15c04660ca8dae1757d555 data/feedback/loot_table/blocks/alnico_machine_casing.json
 7ceaa2b8bfe1b647eb0a2c985f24c7b8138994b8 data/feedback/loot_table/blocks/alnico_pipe.json
@@ -139,6 +139,7 @@ a6c43ac776914353055707b2b08c0162504ca4ef data/feedback/loot_table/blocks/dark_al
 867b6a9202a19dd88b160d8c6e70a04dda476b9a data/feedback/loot_table/blocks/dark_metal_machine_casing.json
 3dc1507d5d6302ca0410f1bb6210af780097576d data/feedback/loot_table/blocks/dark_metal_pipe.json
 927dd2ccd3045d5d7b717efe14c7db66042c94cd data/feedback/loot_table/blocks/diamond_loose_rock.json
+445489d58bf9c603fa8249db4a3be94ceebd4fb8 data/feedback/loot_table/blocks/dog_food_block.json
 728720119835dbe7b59d388abe8068aec3c4cb2e data/feedback/loot_table/blocks/dolomite_deepslate_ore.json
 a348e8c7ad923e4cacac37156bb673a9a9c497f8 data/feedback/loot_table/blocks/dolomite_loose_rock.json
 a9ddf392b8569b19115df6e261fac1465a475380 data/feedback/loot_table/blocks/dolomite_ore.json
@@ -245,6 +246,7 @@ ca96eb36f11b6461e6bb8e7fb8623cc15f752394 data/feedback/loot_table/blocks/mercury
 eb65f258a5d8a8260e12985d870cee68c300ef37 data/feedback/loot_table/blocks/mercury_machine_casing.json
 b40d7a6b921978ea3afeeb688761e92a602e1f9c data/feedback/loot_table/blocks/mercury_pipe.json
 122caf6dcd64336ad3b8dc139ca5811c3338f505 data/feedback/loot_table/blocks/micarta_block.json
+d978cfd380dd9ab4341726c9066c735e14bcbbe8 data/feedback/loot_table/blocks/milk_bottle_block.json
 84c4bf051be4eac851663bb1db539b3137804f05 data/feedback/loot_table/blocks/mithril_block.json
 0394070daefb6b2a608ecc837468d27977a81046 data/feedback/loot_table/blocks/mithril_machine_casing.json
 6ca117d861a9cfccfa813e14148944dfb9b69f4f data/feedback/loot_table/blocks/mithril_pipe.json

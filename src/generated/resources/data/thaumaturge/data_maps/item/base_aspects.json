@@ -20540,6 +20540,26 @@
         "aspect": "thaumaturge:herba"
       }
     ],
+    "feedback:dog_food_block": [
+      {
+        "amount": 37,
+        "aspect": "thaumaturge:bestia"
+      },
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:victus"
+      }
+    ],
+    "feedback:dog_food_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:bestia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:victus"
+      }
+    ],
     "feedback:dolomite_calcine": [
       {
         "amount": 5,
@@ -37850,6 +37870,26 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:milk_bottle_block": [
+      {
+        "amount": 37,
+        "aspect": "thaumaturge:bestia"
+      },
+      {
+        "amount": 26,
+        "aspect": "thaumaturge:victus"
+      }
+    ],
+    "feedback:milk_bottle_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:bestia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:mint": [
