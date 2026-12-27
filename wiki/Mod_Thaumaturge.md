@@ -86,7 +86,9 @@ Feedback's version of a [replaced vanilla block](Mod_Compats.md#vanilla-blocks-i
 
 ## Heat and air
 
-- Thaumaturge's **Crucible** works over any [heat](Heat.md#fire-temperature) that reaches it and boils water (**100 Tu**). The **Thaumatorium** does the same with the heat that reaches its lower block.
+- Thaumaturge's **Crucible** and **Thaumatorium** work at a rate set by the [temperature](Heat.md#fire-temperature) that reaches them, from any heat source. The Thaumatorium takes the heat that reaches its lower block. At **100 Tu** (water boils) or below, nothing happens. Above that the rate rises evenly with the temperature. It is Thaumaturge's own speed at **760 Tu**, a [Campfire](Campfire.md), and the limit is twice that, reached at **1420 Tu**.
+- The Crucible's water takes 10 seconds to reach its hottest at a campfire's heat, about 13 seconds over a magma block, about 7 seconds over soul fire and 6 seconds over lava. It boils from three quarters of the way through that warm-up.
+- The Thaumatorium draws essentia and finishes its work by this rate. At a campfire's heat it takes one step, a point of essentia or a finished craft, each quarter second. A craft costs the same essentia and catalyst at any temperature. Essentia that tubes push into it arrives at the same speed at any temperature.
 - **Nitor**, in any color, counts as an open fire under a [vessel](Heat.md#fire-temperature).
 - An **Arcane Bellows** facing a Feedback fire, such as a [Firebox](Firebox.md) or [furnace](Furnaces.md), blows about **10 mB** of [air](Powered_Bellows.md#what-air-does) a second into it.
 
@@ -295,6 +297,20 @@ What the item does adds aspects too:
 The aspects also show on the item's tooltip, and right-clicking a tube filter with one sets the filter to its first aspect. Essentia cannot be drawn from the item.
 
 Scanning Feedback's entities with the Thaumometer also yields aspects: the robot, the steam cloud, the grenade, the thrown potion bottle, the grapple hook and the thrown weapon.
+
+## Infusion enchantments
+
+The infusion altar puts Thaumaturge's tool infusion enchantments on Feedback tools according to the digging the working heads do.
+
+| Infusion enchantment | Goes on |
+|---|---|
+| Burrowing | pick, axe |
+| Destructive, Lamplight | pick, axe, shovel |
+| Sounding, Refining | pick |
+| Collector | pick, axe, shovel, and any tool that deals attack damage |
+| Arcing, Essence | any tool that deals attack damage |
+
+These are Thaumaturge's own infusion enchantments, separate from [attunements](Enchanting_Table.md).
 
 ## Flux, scrubbing and rust
 
