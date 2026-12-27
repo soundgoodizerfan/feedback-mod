@@ -368,7 +368,10 @@ public final class ModularStacks {
         ModularFigures now = figures(stack);
         if (build == null || (now != null && now.step() == stepOf(stack)))
             return;
-        assemble(stack, build, MaterialTable.get().materials());
+        Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
+        boolean baked = assemble(stack, build, materials);
+        // The log line's thread says which side ran it.
+        Feedback.LOGGER.info("[refresh] {} to wear step {}: rebaked {}, {} materials", build.type(), stepOf(stack), baked, materials.size());
     }
 
     /** What {@link #refresh} last looked at on a stack: the step is a function of exactly these, so the same again needs no look. Server thread only. */
