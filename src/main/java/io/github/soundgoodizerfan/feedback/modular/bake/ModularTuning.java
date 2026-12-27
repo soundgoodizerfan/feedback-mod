@@ -584,6 +584,11 @@ public final class ModularTuning {
     public static final float FITTING_CONDUCTIVITY_HALF = 0.05f, FITTING_AMPACITY_HALF = 0.5f;
     /** Boots: knockback resistance a spur's hardness (it bites the ground) and a hobnail's friction (it grips) plant the foot with. */
     public static final float SPUR_GRIP = 0.02f, HOBNAIL_GRIP_PER_FRICTION = 0.03f;
+    /**
+     * Boots: knockback resistance a sound coat adds per unit its friction is over the plate's own (a grippier skin plants the foot, a slicker
+     * one gives it up), times how well the coat holds. <b>[OPEN]</b> the size; most metals sit at 0.4 to 0.6, so the spread is small.
+     */
+    public static final float COAT_GRIP_PER_FRICTION = 0.1f;
     /** Chest and helmet: pierce resistance a hard collar adds; armour toughness a tough pauldron adds; durability share a sound poleyn (knee) adds. */
     public static final float COLLAR_PIERCE = 0.1f, PAULDRON_TOUGHNESS = 0.5f, POLEYN_DURABILITY = 0.25f;
     /** Share of a piece's points a battery bay's plate adds, by its competence (as {@link #LINING_SHARE}). */
