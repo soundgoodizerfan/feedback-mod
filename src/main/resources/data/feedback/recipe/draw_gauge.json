@@ -8,6 +8,5 @@
   "pattern": [ " R ", "PKP", " R " ],
   "result": { "count": 1, "id": "feedback:draw_gauge" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
-  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
-  "school": "engines:1"
+  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] }
 }
