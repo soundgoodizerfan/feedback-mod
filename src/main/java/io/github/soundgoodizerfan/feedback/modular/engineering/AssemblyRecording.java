@@ -63,7 +63,8 @@ public final class AssemblyRecording {
      * a tool whose damage rose is a tool the work used, and the fasteners missing are the ones it spent.
      */
     public static void record(Player player, Level level, Snapshot before, EngineeringInput after, ItemStack result) {
-        if (level.isClientSide || result.isEmpty() || DataStickItem.offHandStick(player).isEmpty())
+        if (level.isClientSide || result.isEmpty() || io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(result)
+                || DataStickItem.offHandStick(player).isEmpty())
             return;
         Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
         List<String> grid = new ArrayList<>();

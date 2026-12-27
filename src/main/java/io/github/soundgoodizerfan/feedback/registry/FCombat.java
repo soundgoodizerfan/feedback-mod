@@ -18,6 +18,13 @@ public final class FCombat {
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Feedback.MOD_ID);
 
     /** Synced to tracking clients, no serializer: transient by construction. */
+    /** Placed prototypes, per chunk; saved and sent to everyone watching it. */
+    public static final Supplier<AttachmentType<io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeMarks>> PROTOTYPES =
+            ATTACHMENTS.register("prototypes", () -> AttachmentType.builder(() -> new io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeMarks())
+                    .serialize(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeMarks.CODEC, m -> !m.isEmpty())
+                    .sync(net.minecraft.network.codec.ByteBufCodecs.fromCodecWithRegistries(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeMarks.CODEC))
+                    .build());
+
     public static final Supplier<AttachmentType<CombatState>> STATE = ATTACHMENTS.register("combat_state",
             () -> AttachmentType.builder(() -> CombatState.IDLE).sync(CombatState.STREAM_CODEC).build());
 

@@ -228,7 +228,7 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
         }
         for (String gate : gates) {
             School.Need lacking = School.missing(held, gate);
-            if (lacking != null) {
+            if (lacking != null && !io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.allows(player.level(), held, design.type(), gate)) {
                 send(player, Component.translatable("message.feedback.blueprint_table.no_treatise", Component.translatable(lacking.school().itemKey(lacking.volume()))));
                 return;
             }

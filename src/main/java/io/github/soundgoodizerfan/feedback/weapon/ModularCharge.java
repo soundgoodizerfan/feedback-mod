@@ -38,6 +38,7 @@ public class ModularCharge extends ModularItem {
                 charge.pack(context.getItemInHand());
                 charge.aim(context.getClickedFace().getOpposite());
             }
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.place(level, at, context.getItemInHand());
             level.playSound(null, at, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1f, 0.9f);
             if (context.getPlayer() == null || !context.getPlayer().getAbilities().instabuild)
                 context.getItemInHand().shrink(1);

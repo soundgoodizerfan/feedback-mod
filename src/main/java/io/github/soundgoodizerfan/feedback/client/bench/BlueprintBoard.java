@@ -378,7 +378,8 @@ public final class BlueprintBoard {
         schoolsSeen = host.schools();
         shapeLists.clear();
         types = ToolDesigns.drawable(GearData.known()).stream()
-                .filter(id -> io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.draws(schoolsSeen, GearData.known().types().get(id))).toList();
+                .filter(id -> io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.allows(net.minecraft.client.Minecraft.getInstance().level, schoolsSeen, id,
+                        GearData.known().types().get(id).school())).toList();
         typeIcons.clear();
         for (ResourceLocation id : types)
             typeIcons.add(new ItemStack(BuiltInRegistries.ITEM.get(id)));

@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.weapon;
 
 import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.registry.FEntities;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
@@ -88,8 +89,10 @@ public class GrenadeEntity extends ThrowableItemProjectile {
             return;
         }
         var p = packed.get();
-        server.explode(this, getX(), getY(), getZ(), p.power(), p.fire(), Level.ExplosionInteraction.TNT);
-        Blast.scatter(server, this, getOwner(), position(), p.power(), p);
+        float strength = p.power() * Prototypes.output(getItem());
+        if (Prototypes.breaks(() -> server.explode(this, getX(), getY(), getZ(), strength, p.fire(), Level.ExplosionInteraction.TNT)))
+            Prototypes.prove(server, blockPosition(), getItem());
+        Blast.scatter(server, this, getOwner(), position(), strength, p);
     }
 
     @Override

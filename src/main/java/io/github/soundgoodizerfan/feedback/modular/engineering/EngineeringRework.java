@@ -15,6 +15,7 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
@@ -42,7 +43,8 @@ public final class EngineeringRework {
 
     /** The notes an action leaves for the screen ({@code gui.feedback.engineering.note.*}). */
     public static final int NONE = 0, NO_TOOL = 1, BROKEN_TOOL = 2, NOT_MODULAR = 3, NOTHING = 4, REPAIRED = 5, SWAPPED = 6, TAKEN_APART = 7,
-            FITTED = 8, DOES_NOT_FIT = 9, SCHOOL = 10, NO_SCHOOL = 11, NO_BLANK = 12, NO_SPECIMEN = 13, WRITTEN = 14, DISH = 15;
+            FITTED = 8, DOES_NOT_FIT = 9, SCHOOL = 10, NO_SCHOOL = 11, NO_BLANK = 12, NO_SPECIMEN = 13, WRITTEN = 14, DISH = 15,
+            PROTOTYPE = 16;
 
     /** The most stock pieces one action will try. */
     private static final int MAX_PIECES = 64;
@@ -314,6 +316,8 @@ public final class EngineeringRework {
         GearType type = typeOf(specimen, level);
         if (type == null)
             return -NO_SPECIMEN;
+        if (Prototypes.is(specimen))
+            return -PROTOTYPE;
         School taught = School.of(type.school());
         if (taught == null)
             return -NO_SCHOOL;
@@ -342,6 +346,8 @@ public final class EngineeringRework {
         GearType type = typeOf(specimen, level);
         if (type == null)
             return Outcome.of(NO_SPECIMEN);
+        if (Prototypes.is(specimen))
+            return Outcome.of(PROTOTYPE);
         if (paper)
             return measure(table, server, specimen, type);
         School school = School.of(type.school());

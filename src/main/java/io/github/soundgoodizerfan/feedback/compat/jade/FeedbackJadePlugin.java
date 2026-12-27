@@ -75,6 +75,15 @@ public class FeedbackJadePlugin implements IWailaPlugin {
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         // Items made for another mod print as "Feedback: <mod>"; null leaves Jade's own name. Blocks and creatures: mixin/jade/ModNameMixin.
+        // A prototype's figures are unknown: whatever the providers above said about it is dropped.
+        registration.addTooltipCollectedCallback((box, accessor) -> {
+            if (accessor instanceof snownee.jade.api.BlockAccessor block
+                    && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(block.getLevel(), block.getPosition())) {
+                box.getTooltip().clear();
+                box.getTooltip().add(block.getBlock().getName());
+                box.getTooltip().add(net.minecraft.network.chat.Component.translatable("feedback.prototype").withStyle(net.minecraft.ChatFormatting.GOLD));
+            }
+        });
         registration.addItemModNameCallback(stack -> io.github.soundgoodizerfan.feedback.compat.Interop.brand(stack.getItem()));
         // Registered against Block rather than each rotating block in turn: what makes a block
         // rotate is its block entity, not its class, and a list here would silently miss the next
