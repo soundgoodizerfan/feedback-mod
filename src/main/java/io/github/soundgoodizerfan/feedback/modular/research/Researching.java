@@ -12,7 +12,6 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -22,28 +21,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * What the Research Table can research and what a run asks of the researcher. Three kinds of thing: a treatise volume, an attunement written
- * onto a rite, and an app written onto a blank disk. A volume wants only a blank treatise and the earlier treatise of its school (and any its plan requires) in hand. Each kind plays its own game
+ * What the Research Table can research and what a run asks of the researcher. Two kinds of thing: an attunement written onto a rite, and
+ * an app written onto a blank disk. Each kind plays its own game
  * (the mode's game screen) over the plan authored for it ({@link ResearchPlan}).
  */
 public final class Researching {
 
     private Researching() {
-    }
-
-    /** The volumes that can be researched, school by school, volume by volume. */
-    public static List<int[]> volumes() {
-        List<int[]> out = new ArrayList<>();
-        for (School school : School.values())
-            for (int v = 1; v <= school.volumes(); v++)
-                out.add(new int[] {school.ordinal(), v});
-        return out;
-    }
-
-    /** The school and volume of the {@code index}-th thing in volume mode. */
-    public static int[] volume(int index) {
-        List<int[]> all = volumes();
-        return all.get(Math.floorMod(index, all.size()));
     }
 
     /** Every attunement, by id: any of them can be researched into a rite, again and again, for a better one. */
@@ -54,9 +38,9 @@ public final class Researching {
         return out;
     }
 
-    /** How many things there are to pick between in {@code mode} (0 volumes, 1 attunements, 2 apps). */
+    /** How many things there are to pick between in {@code mode} (1 attunements, 2 apps). */
     public static int count(int mode) {
-        return mode == 0 ? volumes().size() : mode == 1 ? effects().size() : ComputerApps.DISK_APPS.size();
+        return mode == 1 ? effects().size() : ComputerApps.DISK_APPS.size();
     }
 
     /** The app the {@code index}-th entry of app mode names. */
@@ -70,10 +54,7 @@ public final class Researching {
             var list = effects();
             return list.isEmpty() ? null : ResearchPlans.get().attunement(list.get(Math.floorMod(index, list.size())).id().getPath());
         }
-        if (mode == 2)
-            return ResearchPlans.get().app(app(index));
-        int[] v = volume(index);
-        return ResearchPlans.get().volume(School.values()[v[0]], v[1]);
+        return ResearchPlans.get().app(app(index));
     }
 
     /** The figure of the material property called {@code key} that {@code m} states, if it does. */
@@ -313,17 +294,6 @@ public final class Researching {
         return stack.is(io.github.soundgoodizerfan.feedback.registry.FItems.FLOPPY_DISK.get())
                 && !stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.APP.get())
                 && !stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get());
-    }
-
-    /** Whether the earlier volume a volume builds on is in hand and every volume its plan {@code requires} of other schools (a first volume and an attunement need no earlier one). */
-    public static boolean builtOn(Player player, net.minecraft.world.inventory.ContainerLevelAccess access, int mode, int index) {
-        if (mode >= 1)
-            return true;
-        int[] v = volume(index);
-        ResearchPlan plan = ResearchPlans.get().volume(School.values()[v[0]], v[1]);
-        if (plan != null && !School.met(io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.mask(player, access), String.join("+", plan.requires)))
-            return false;
-        return v[1] <= 1 || io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.has(player, access, School.values()[v[0]], v[1] - 1);
     }
 
     /** The ink a treatise's or an app's run starts with: the base, and the plan's eureka bonus (what the researcher has done with the subject). It sets the hands of {@link TreatiseHand} and the tries and brackets of {@link AppHack}. */
