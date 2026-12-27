@@ -170,8 +170,6 @@
     { "id": "thaumaturge:taint_sheep", "required": false },
     { "id": "occultism:possessed_evoker", "required": false },
     { "id": "occultism:possessed_warden", "required": false },
-    { "id": "deeperdarker:shattered", "required": false },
-    { "id": "deeperdarker:stalker", "required": false },
     { "id": "mca:ancient_cultist", "required": false },
     { "id": "irons_spellbooks:scapegoat", "required": false }
   ]

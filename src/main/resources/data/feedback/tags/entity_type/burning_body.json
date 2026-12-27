@@ -39,6 +39,9 @@
     { "id": "cataclysm:netherite_ministrosity", "required": false },
     { "id": "cataclysm:netherite_monstrosity", "required": false },
     { "id": "occultism:possessed_blaze", "required": false },
-    { "id": "occultism:possessed_ghast", "required": false }
+    { "id": "occultism:possessed_ghast", "required": false },
+    { "id": "cataclysm:the_harbinger", "required": false },
+    { "id": "cataclysm:ignited_revenant", "required": false },
+    { "id": "cataclysm:ignited_berserker", "required": false }
   ]
 }

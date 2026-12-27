@@ -261,7 +261,6 @@
     { "id": "cataclysm:coralssus", "required": false },
     { "id": "cataclysm:ender_golem", "required": false },
     { "id": "cataclysm:ender_guardian", "required": false },
-    { "id": "cataclysm:the_harbinger", "required": false },
     { "id": "cataclysm:the_prowler", "required": false },
     { "id": "cataclysm:the_watcher", "required": false },
     { "id": "occultism:demonic_husband", "required": false },
@@ -281,6 +280,15 @@
     { "id": "irons_spellbooks:sculk_tentacle", "required": false },
     { "id": "irons_spellbooks:spectral_hammer", "required": false },
     { "id": "irons_spellbooks:wisp", "required": false },
-    { "id": "artifacts:mimic", "required": false }
+    { "id": "artifacts:mimic", "required": false },
+    { "id": "deeperdarker:sculk_leech", "required": false },
+    { "id": "deeperdarker:sculk_snapper", "required": false },
+    { "id": "deeperdarker:sculk_centipede", "required": false },
+    { "id": "deeperdarker:shriek_worm", "required": false },
+    { "id": "deeperdarker:stalker", "required": false },
+    { "id": "deeperdarker:shattered", "required": false },
+    { "id": "cataclysm:maledictus", "required": false },
+    { "id": "cataclysm:ancient_remnant", "required": false },
+    { "id": "cataclysm:wadjet", "required": false }
   ]
 }
