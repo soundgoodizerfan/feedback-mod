@@ -1,8 +1,7 @@
 {
-  "from": "rod",
+  "from": "plate",
   "to": "screw",
   "operation": "file",
   "base": 2,
-  "slope": 1.0,
-  "die": "screw_die"
+  "slope": 1.0
 }

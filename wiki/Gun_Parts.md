@@ -27,7 +27,7 @@ Each part is made by one step on a machine, like any other [form](Metals.md#form
 | **Relief Vent** | Nugget | Drill Press | 4 + 0.5 × hardness | 12 |
 | **Barrel Shroud** | Drilled Plate | [Rolling Mill](Rolling_Mill.md) | 4 + 0.5 × hardness | 12 |
 
-A Bolt can also be filed from a rod by hand ([Filing a rod](Hand_Tools.md#filing-a-rod)).
+A Bolt can also be filed from a rod by hand ([Filing stock](Hand_Tools.md#filing-stock)).
 
 The cutting machines also have to be **harder than the metal**: the drill bit is 78, the lathe bit 150, the grinding wheel 196. So hardened steel (69) parts can be drilled, turned and ground, but netherite (130) is past the drill bit and tungsten carbide (157) past the lathe bit too, so only the grinding wheel cuts them, which rules out anything drilled.
 

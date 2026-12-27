@@ -16,12 +16,13 @@ The bit is a [machine head](Machine_Heads.md): draw it at the Blueprint Table an
 
 The lathe is a vertical lathe that sits **directly on a shaft line**; connect it from any side. The faster it turns, the faster it cuts. It's a **28 Su** load.
 
-It has two slots:
+It has slots for a bit, a carriage screw and a die:
 
 - **Right-click with a Lathe Bit** to seat it; the bit it replaces comes back.
 - **Right-click with a thread rod**, rolled or cut, to seat it as the carriage screw; the screw it replaces comes back.
+- **Right-click with a [die](Shaping_Dies.md)** to seat it; the die it replaces comes back.
 - **Right-click with anything else** to chuck a workpiece (or swap it). It lies on the chuck table, under the tail bearing.
-- **Right-click with an empty hand** to take the workpiece out, then the bit, then the screw.
+- **Right-click with an empty hand** to take the workpiece out, then the die, the bit and the screw, one per click.
 - **Sneak-right-click with an empty hand** switches between a **light** and a **heavy** cut.
 
 Cutting needs a bit.
@@ -33,6 +34,8 @@ The carriage screw feeds the bit, and it sets how close to its measure each piec
 ## What it makes
 
 **Rod → Turned Rod → Swarf**
+
+With a Screw or Machine Bolt die seated, a rod is turned to a **Screw** or **Machine Bolt** ([Fasteners](Fasteners.md)).
 
 A turned rod is also cut to a **Thread Cut** rod, a metal's rod with a thread on it. A cut thread rod is turned to a **Cut Screw** or **Cut Machine Bolt** ([Fasteners](Fasteners.md#thread-forms)).
 

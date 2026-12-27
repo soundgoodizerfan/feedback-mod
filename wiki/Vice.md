@@ -12,7 +12,7 @@ feedback:vice
 
 1. **Right-click with a thread rod**, rolled or cut ([Lathe](Lathe.md#what-it-makes), [Rolling Mill](Rolling_Mill.md)), to seat it as the jaw screw. The screw it replaces comes back. With no screw the jaws do not close.
 2. **Right-click with a piece** to close the jaws on it.
-3. Look at the vice and **hold right-click with a hand tool** (a [hammer, file or drill](Hand_Tools.md)). The tool works the clamped piece where it sits, one stroke about every third of a second, as when you [work a piece in your hands](Hand_Tools.md#filing-a-rod). Your off hand is free.
+3. Look at the vice and **hold right-click with a hand tool** (a [hammer, file or drill](Hand_Tools.md)). The tool works the clamped piece where it sits, one stroke about every third of a second, as when you [work a piece in your hands](Hand_Tools.md#filing-stock). Your off hand is free.
 4. **Right-click with an empty hand** to take the piece out, then the screw. A clamped die-stock ingot opens the die pick instead; sneak and right-click to take it out.
 
 Working stops when you let go, when the jaws open or empty, or when you walk away.

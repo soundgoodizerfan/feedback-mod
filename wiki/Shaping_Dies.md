@@ -27,7 +27,7 @@ Put the die in the **Die** slot of a [Smithing Table](Smithing_Table.md) or [Anv
 | Round Ball, Bullet, Pointed Bullet, Flat Nose Bullet, Hollow Point Bullet, Birdshot, Large Shot, Flechette | the matching shot or bullet | nugget | blows |
 | Belt Feed, Box Feed, Sight, Sculk Jacket | the matching part | plate | rolling |
 | Gun Stock, Lens | the matching part | plate | grinding |
-| Bayonet, Bipod, Machine Bolt, Screw | the matching part | rod | turning or filing |
+| Bayonet, Bipod, Machine Bolt, Screw | the matching part | rod | turning |
 | Fibre | fibre | rod | drawing |
 | Counterweight, Resonance Weight, Foam, Insulation, Receiver, Foregrip, Eddy Sleeve, Selector Switch, Green Compact, Swarf | the matching part | the stock that step takes | the step's own process |
 

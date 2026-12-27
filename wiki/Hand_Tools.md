@@ -3,7 +3,7 @@
 The hand tools are the ones you carry and use yourself: a hammer, a file and a drill for shaping metal in your hands, a screwdriver for the work at the [Engineering Table](Engineering_Table.md), a wrench for turning blocks, a pry bar for prying, the knife, spatula and spoon for food, and the saw for wood and stone. Most have a head or blade shaped at a bench and assembled with a handle; a few are hot-hammered from heated metal in a crafting grid.
 
 - [Hammer](Hammer.md): shapes plates and stock that need no heat, held in your other hand, and is the tool the others are hammered with. Made in a crafting grid from cobblestone and a stick, or a better head shaped at a bench and put on a haft. The hammer, the knife, the file, the drill and the screwdriver are all [hafted tools](Hafted_Tool.md): a haft with a face of that kind.
-- [File](#file) and [Screwdriver](#screwdriver): the tools of the Engineering Table's file and driver work. Each is a head on a handle. The file also cuts a rod in your hands.
+- [File](#file) and [Screwdriver](#screwdriver): the tools of the Engineering Table's file and driver work. Each is a head on a handle. The file also cuts stock in your hands.
 - [Hand Drill](#hand-drill): drills a plate held in your other hand.
 - [Hand Knife](Prep_Table.md): cuts food and dough on the Prep Table, and at a [placed dish](Food.md#putting-one-together) lifts the top food off and rolls a wrap. Its blade is one piece with a length, a width and a thickness; a harder edge can be set in its edge slot. A knife is a short blade (25 cm or less works in full, and one of 60 cm or more is no knife; a long haft makes it a poorer one). The blade can be forged at the Anvil as a skinning, utility, tanto or bowie blade ([what each does](Tools_and_Weapons.md#blade-shapes)). Made by shaping its blade hot at the [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), then putting it together with a handle in a crafting grid.
 - [Mortar](Brewing_Stand.md#mortar): an ingredient of the [Brewing Stand](Brewing_Stand.md), whose bowl crushes plants. Made from a stick and stone in a crafting grid.
@@ -26,9 +26,15 @@ The head comes in three **cuts**. A **bastard cut** takes two grains a stroke, a
 
 A file also works parts at a bench: carried in your inventory, it takes a grain off an axis of a made part at the [Smithing Table](Smithing_Table.md#filing) and every other part bench. Put a file in a tool slot of the [Engineering Table](Engineering_Table.md). Recipes that ask for a file (the [Calipers](Instruments.md#calipers), the [Scratch File Set](Instruments.md#scratch-file-set), a [Saw Head or Plasma Head](Power_Cutter.md)) wear it a point.
 
-### Filing a rod
+### Filing stock
 
-Hold a hafted file in one hand and **one rod** in the other, then **hold right-click**. The file takes the rod and lands a stroke about every third of a second, wearing the file a point and making you a little hungrier each time. The file goes on until you let go, swap to another item, or no stroke can cut; letting go hands the rod back as it is. Stroke by stroke the rod is cut into a **Screw** or **Machine Bolt** ([Fasteners](Fasteners.md)) or a gun **Bolt** ([Gun Parts](Gun_Parts.md)), the same pieces the [Lathe](Lathe.md) and [Grinding Wheel](Grinding_Wheel.md) make, at about twice their work. A coarser cut takes more per stroke. Only metal softer than the file's edge can be filed.
+Hold a hafted file in one hand and the stock in the other, then **hold right-click**. The file lands a stroke about every third of a second, wearing the file a point and making you a little hungrier each time. It goes on until you let go, swap to another item, or no stroke can cut; letting go hands the stock back as it is. What you hold decides the piece:
+
+- **One plate** is cut into one **Screw** ([Fasteners](Fasteners.md)).
+- **One ingot** is cut into one **Machine Bolt**.
+- **One rod** is cut into one gun **Bolt** ([Gun Parts](Gun_Parts.md)).
+
+Filing takes about twice the work of making the same piece on the [Lathe](Lathe.md) or [Grinding Wheel](Grinding_Wheel.md). A coarser cut takes more per stroke. Only metal softer than the file's edge can be filed.
 
 A piece clamped in a [Vice](Vice.md) is worked the same way with the tool in one hand and the off hand free.
 

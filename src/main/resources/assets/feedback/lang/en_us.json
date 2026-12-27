@@ -5808,7 +5808,7 @@
   "feedback.jei.engineering.ability.saw": "Saw",
   "feedback.jei.engineering.ability.file": "File",
   "feedback.jei.engineering.ability.driver": "Screwdriver",
-  "feedback.jei.info.file": "A hand tool that files parts down and cuts a rod into a screw or bolt. Put it in an Engineering Table tool slot, or hold it with a rod in the other hand and hold right-click. Wiki: Hand Tools (File)",
+  "feedback.jei.info.file": "A hand tool that files parts down and cuts a plate into a screw, an ingot into a machine bolt and a rod into a gun bolt. Put it in an Engineering Table tool slot, or hold it with the stock in the other hand and hold right-click. Wiki: Hand Tools (File)",
   "feedback.jei.info.screwdriver": "A hand tool for the Engineering Table's tool slots that drives fasteners. Its tip shape decides what it suits: a cross tip for screws, a hex tip for machine bolts. Wiki: Hand Tools (Screwdriver)",
   "feedback.jei.info.fastener": "A fastener for the Engineering Table's fastener slots. Its material sets its quality: above what a recipe asks, the finished item starts better fitted; below it, worse. Wiki: Fasteners",
   "item.feedback.sawblade": "Sawblade",
