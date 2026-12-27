@@ -4,14 +4,16 @@
     "particle": "feedback:block/block_metal_hepatizon",
     "metal": "feedback:block/block_metal_hepatizon",
     "plate": "feedback:block/housing_iron",
-    "vent": "feedback:block/space-plating-vent"
+    "vent": "feedback:block/space-plating-vent",
+    "sleeve": "feedback:block/tungsten_plate",
+    "baked": "feedback:block/thruster_gimbal_faces"
   },
   "elements": [
     {
       "name": "chamber",
       "from": [
         4,
-        6,
+        8,
         4
       ],
       "to": [
@@ -41,35 +43,71 @@
       }
     },
     {
-      "name": "jacket",
+      "name": "swivel_ring",
       "from": [
-        3,
-        8,
-        3
+        2,
+        6,
+        2
       ],
       "to": [
-        13,
-        10,
-        13
+        14,
+        8,
+        14
       ],
       "faces": {
         "north": {
-          "texture": "#plate"
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            1.8823529411764706
+          ]
         },
         "south": {
-          "texture": "#plate"
+          "texture": "#baked",
+          "uv": [
+            1.625,
+            0.0,
+            3.125,
+            1.8823529411764706
+          ]
         },
         "east": {
-          "texture": "#plate"
+          "texture": "#baked",
+          "uv": [
+            3.25,
+            0.0,
+            4.75,
+            1.8823529411764706
+          ]
         },
         "west": {
-          "texture": "#plate"
+          "texture": "#baked",
+          "uv": [
+            4.875,
+            0.0,
+            6.375,
+            1.8823529411764706
+          ]
         },
         "up": {
-          "texture": "#plate"
+          "texture": "#baked",
+          "uv": [
+            6.5,
+            0.0,
+            8.0,
+            11.294117647058824
+          ]
         },
         "down": {
-          "texture": "#plate"
+          "texture": "#baked",
+          "uv": [
+            8.125,
+            0.0,
+            9.625,
+            11.294117647058824
+          ]
         }
       }
     },
@@ -103,6 +141,144 @@
         },
         "down": {
           "texture": "#vent"
+        }
+      }
+    },
+    {
+      "name": "yaw_sleeve",
+      "from": [
+        12,
+        8,
+        6
+      ],
+      "to": [
+        16,
+        13,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            9.75,
+            0.0,
+            10.25,
+            4.705882352941177
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            10.375,
+            0.0,
+            10.875,
+            4.705882352941177
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            11.0,
+            0.0,
+            11.5,
+            4.705882352941177
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            11.625,
+            0.0,
+            12.125,
+            4.705882352941177
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            12.25,
+            0.0,
+            12.75,
+            3.764705882352941
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            12.875,
+            0.0,
+            13.375,
+            3.764705882352941
+          ]
+        }
+      }
+    },
+    {
+      "name": "pitch_sleeve",
+      "from": [
+        6,
+        8,
+        0
+      ],
+      "to": [
+        10,
+        13,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            13.5,
+            0.0,
+            14.0,
+            4.705882352941177
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            14.125,
+            0.0,
+            14.625,
+            4.705882352941177
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            14.75,
+            0.0,
+            15.25,
+            4.705882352941177
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            15.375,
+            0.0,
+            15.875,
+            4.705882352941177
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            12.235294117647058,
+            0.5,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            0.625,
+            12.235294117647058,
+            1.125,
+            16.0
+          ]
         }
       }
     }

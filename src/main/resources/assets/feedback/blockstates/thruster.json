@@ -9,6 +9,9 @@
     "facing=up,nozzle=throat": {
       "model": "feedback:block/thruster_throat"
     },
+    "facing=up,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal"
+    },
     "facing=down,nozzle=bell": {
       "model": "feedback:block/thruster",
       "x": 180
@@ -19,6 +22,10 @@
     },
     "facing=down,nozzle=throat": {
       "model": "feedback:block/thruster_throat",
+      "x": 180
+    },
+    "facing=down,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal",
       "x": 180
     },
     "facing=north,nozzle=bell": {
@@ -33,6 +40,10 @@
       "model": "feedback:block/thruster_throat",
       "x": 90
     },
+    "facing=north,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal",
+      "x": 90
+    },
     "facing=south,nozzle=bell": {
       "model": "feedback:block/thruster",
       "x": 90,
@@ -45,6 +56,11 @@
     },
     "facing=south,nozzle=throat": {
       "model": "feedback:block/thruster_throat",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal",
       "x": 90,
       "y": 180
     },
@@ -63,6 +79,11 @@
       "x": 90,
       "y": 270
     },
+    "facing=west,nozzle=gimbal": {
+      "model": "feedback:block/thruster_gimbal",
+      "x": 90,
+      "y": 270
+    },
     "facing=east,nozzle=bell": {
       "model": "feedback:block/thruster",
       "x": 90,
@@ -77,27 +98,6 @@
       "model": "feedback:block/thruster_throat",
       "x": 90,
       "y": 90
-    },
-    "facing=up,nozzle=gimbal": {
-      "model": "feedback:block/thruster_gimbal"
-    },
-    "facing=down,nozzle=gimbal": {
-      "model": "feedback:block/thruster_gimbal",
-      "x": 180
-    },
-    "facing=north,nozzle=gimbal": {
-      "model": "feedback:block/thruster_gimbal",
-      "x": 90
-    },
-    "facing=south,nozzle=gimbal": {
-      "model": "feedback:block/thruster_gimbal",
-      "x": 90,
-      "y": 180
-    },
-    "facing=west,nozzle=gimbal": {
-      "model": "feedback:block/thruster_gimbal",
-      "x": 90,
-      "y": 270
     },
     "facing=east,nozzle=gimbal": {
       "model": "feedback:block/thruster_gimbal",

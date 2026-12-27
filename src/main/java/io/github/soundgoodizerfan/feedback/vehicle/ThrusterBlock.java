@@ -65,7 +65,9 @@ public class ThrusterBlock extends Block implements EntityBlock {
             {{6, 4, 6, 10, 6, 10}, {3, 2, 3, 13, 4, 13}, {2, 0, 2, 14, 2, 14}},
             {{5, 4, 5, 11, 6, 11}, {4, 2, 4, 12, 4, 12}, {3, 0, 3, 13, 2, 13}},
             {{5, 3, 5, 11, 6, 11}, {6, 0, 6, 10, 3, 10}},
-            {{6, 4, 6, 10, 6, 10}, {3, 2, 3, 13, 4, 13}, {2, 0, 2, 14, 2, 14}}}; // the gimbal's shape is the bell's, centred
+            {{6, 4, 6, 10, 7, 10}, {3, 2, 3, 13, 4, 13}, {2, 0, 2, 14, 2, 14}, {12, 1, 6, 15, 3, 10}, {13, 3, 7, 15, 10, 9}, {6, 1, 1, 10, 3, 4}, {7, 3, 1, 9, 10, 3}}}; // the gimbal's, centred, with its two rods
+    /** The gimbal's own fixed half: chamber, swivel ring, inlet, then the two rod sleeves. */
+    private static final int[][] GIMBAL_CHAMBER = {{4, 8, 4, 12, 14, 12}, {2, 6, 2, 14, 8, 14}, {6, 14, 6, 10, 16, 10}, {12, 8, 6, 16, 13, 10}, {6, 8, 0, 10, 13, 4}};
     private static final net.minecraft.world.phys.shapes.VoxelShape[][] SHAPES = shapes();
 
     /** The blockstate's turn of a model drawn thrusting up, as degrees about x then y (the order the state applies them). */
@@ -87,7 +89,7 @@ public class ThrusterBlock extends Block implements EntityBlock {
             int x = turnDegrees(facing)[0], y = turnDegrees(facing)[1];
             for (Nozzle n : Nozzle.values()) {
                 net.minecraft.world.phys.shapes.VoxelShape shape = net.minecraft.world.phys.shapes.Shapes.empty();
-                for (int[][] set : new int[][][] {CHAMBER, NOZZLE_BOXES[n.ordinal()]})
+                for (int[][] set : new int[][][] {n == Nozzle.GIMBAL ? GIMBAL_CHAMBER : CHAMBER, NOZZLE_BOXES[n.ordinal()]})
                     for (int[] b : set) {
                         double[] p = turn(b[0], b[1], b[2], x, y), q = turn(b[3], b[4], b[5], x, y);
                         shape = net.minecraft.world.phys.shapes.Shapes.or(shape, Block.box(Math.min(p[0], q[0]), Math.min(p[1], q[1]),

@@ -4,7 +4,8 @@
     "particle": "feedback:block/block_metal_hepatizon",
     "metal": "feedback:block/block_metal_hepatizon",
     "plate": "feedback:block/housing_iron",
-    "vent": "feedback:block/space-plating-vent"
+    "vent": "feedback:block/space-plating-vent",
+    "baked": "feedback:block/thruster_gimbal_nozzle_faces"
   },
   "elements": [
     {
@@ -16,7 +17,7 @@
       ],
       "to": [
         10,
-        6,
+        7,
         10
       ],
       "faces": {
@@ -103,6 +104,210 @@
         },
         "down": {
           "texture": "#metal"
+        }
+      }
+    },
+    {
+      "name": "yaw_lug",
+      "from": [
+        12,
+        1,
+        6
+      ],
+      "to": [
+        15,
+        3,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "down": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "name": "yaw_rod",
+      "from": [
+        13,
+        3,
+        7
+      ],
+      "to": [
+        15,
+        10,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            0.0,
+            0.25,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            0.375,
+            0.0,
+            0.625,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            0.75,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            1.125,
+            0.0,
+            1.375,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            1.5,
+            0.0,
+            1.75,
+            4.571428571428571
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            1.875,
+            0.0,
+            2.125,
+            4.571428571428571
+          ]
+        }
+      }
+    },
+    {
+      "name": "pitch_lug",
+      "from": [
+        6,
+        1,
+        1
+      ],
+      "to": [
+        10,
+        3,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#metal"
+        },
+        "down": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "name": "pitch_rod",
+      "from": [
+        7,
+        3,
+        1
+      ],
+      "to": [
+        9,
+        10,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            2.25,
+            0.0,
+            2.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            2.625,
+            0.0,
+            2.875,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            3.0,
+            0.0,
+            3.25,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            3.375,
+            0.0,
+            3.625,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            3.75,
+            0.0,
+            4.0,
+            4.571428571428571
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            4.125,
+            0.0,
+            4.375,
+            4.571428571428571
+          ]
         }
       }
     }
