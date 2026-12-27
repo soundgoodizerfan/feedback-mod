@@ -26,15 +26,12 @@
         "layer": 2
       }
     },
-    "seat": {
+    "launcher_seat": {
       "wants": "stored_seat",
       "on": "receiver",
       "count": [1, 6],
       "carry": {
         "layer": 3
-      },
-      "reads": {
-        "shot_energy": 0
       }
     },
     "fuse_control": {
@@ -86,7 +83,7 @@
       "roles": {
         "barrel": ["velocity", "spring.damage", "mass"],
         "receiver": ["joint", "mass"],
-        "seat": ["spring_energy", "draw", "joint"],
+        "launcher_seat": ["spring_energy", "draw", "joint"],
         "piston": ["velocity", "mass"],
         "grip": ["mass"]
       }
@@ -98,7 +95,7 @@
       "barrel": "feedback:wrought_iron",
       "receiver": "feedback:oak",
       "piston": "feedback:wrought_iron",
-      "seat": "feedback:steel"
+      "launcher_seat": "feedback:steel"
     },
     "gun_kind": "launcher",
     "hot": ["barrel", "piston"],
@@ -106,7 +103,7 @@
       "B": "barrel",
       "S": "receiver",
       "P": "piston",
-      "W": "seat",
+      "W": "launcher_seat",
       "F": "fuse_control",
       "x": "spell_core",
       "G": "grip"

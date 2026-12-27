@@ -346,11 +346,5 @@
       "step": 10,
       "variants": ["flywheel"]
     }
-  },
-  "quantities": {
-    "shot_energy": {
-      "curve": "fn",
-      "fn": "pulse_seat_energy"
-    }
   }
 }

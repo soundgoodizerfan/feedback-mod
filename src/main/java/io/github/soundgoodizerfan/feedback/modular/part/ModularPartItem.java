@@ -90,12 +90,12 @@ public class ModularPartItem extends Item {
     }
 
     /**
-     * The flaw a lone part shows: what its making left, plus what its attunements add to it (overload past its capacity, and each
+     * The flaw a lone part shows: what its making and coarse filing left, plus what its attunements add to it (overload past its capacity, and each
      * behaviour's own in a socket it could fill). The stamp keeps only the former.
      */
     private int flaw(GearBuild.Fill made) {
         if (made.attuned().isEmpty())
-            return made.flaw();
+            return Math.min(ForgeRhythm.MAX_FLAW, made.flawed());
         var materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
         var part = AttunementField.single(made.attuned(), materials.get(made.material()), materials);
         io.github.soundgoodizerfan.feedback.modular.schema.GearPart gp = GearData.known().parts().get(made.part());
@@ -103,8 +103,8 @@ public class ModularPartItem extends Item {
             for (var type : GearData.known().types().values())
                 for (var socket : type.sockets().entrySet())
                     if (socket.getValue().wants().answeredBy(gp))
-                        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + part.flaw(socket.getKey(), socket.getValue().wants().word())));
-        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + part.overload()));
+                        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flawed() + part.flaw(socket.getKey(), socket.getValue().wants().word())));
+        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flawed() + part.overload()));
     }
 
     /** The attunement lines of a lone part (shaped, a cutter head, or raw stock the enchanting table stamped), at their acting levels. */

@@ -37,7 +37,7 @@ public final class ModularCause {
     public static List<GearBuild.Fill> of(Fig fig, GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
         List<GearBuild.Fill> out = new ArrayList<>();
         boolean bow = type.behaviour().equals("bow") || type.behaviour().equals("crossbow");
-        boolean air = type.sockets().containsKey("seat");
+        boolean air = type.sockets().containsKey(LauncherSpec.SPRING);
         boolean glove = type.behaviour().equals("glove");
         String wear = type.wearing();
         GearBuild.Fill heavy = null, weak = null;

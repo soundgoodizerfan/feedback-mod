@@ -68,11 +68,5 @@
         ]
       }
     }
-  ],
-  "quantities": {
-    "brace": {
-      "curve": "fn",
-      "fn": "foregrip_brace"
-    }
-  }
+  ]
 }

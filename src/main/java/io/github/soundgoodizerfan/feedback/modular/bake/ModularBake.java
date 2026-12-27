@@ -253,7 +253,7 @@ public final class ModularBake {
 
     private static final ThreadLocal<Plating> COAT = new ThreadLocal<>();
 
-    /** The coat of the stack this thread is baking, or null: a plated cutting head's edge is the coat's skin over its body ({@link GearBehaviours#base}). */
+    /** The coat of the stack this thread is baking, or null: a plated edge or plate wears the coat's skin over its body ({@link #coated}). */
     public static Plating coat() {
         return COAT.get();
     }
@@ -276,6 +276,14 @@ public final class ModularBake {
             return zone;
         float share = ModularTuning.COAT_SURFACE_SHARE * coatHold(coat);
         return mix(zone, body, skin, share, share);
+    }
+
+    /** How well {@code body} resists water and acid under the coat of the stack this thread is baking: what the coat lets past meets the body. */
+    public static float corrosion(Material body, Map<ResourceLocation, Material> table) {
+        float own = body.corrosionResistance().orElse(0f);
+        Plating coat = coat();
+        Material skin = coat == null ? null : table.get(coat.metal());
+        return skin == null ? own : 1f - (1f - own) * (1f - coatHold(coat) * skin.corrosionResistance().orElse(0f));
     }
 
     /** How much carbon the material takes into solution: its own figure, else its composition's share-weighted. */

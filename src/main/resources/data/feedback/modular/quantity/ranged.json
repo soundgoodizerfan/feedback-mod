@@ -8,13 +8,7 @@
   "grip_strength": {
     "unit": "share"
   },
-  "brace": {
-    "unit": "share"
-  },
   "zoom": {
     "unit": "x"
-  },
-  "shot_energy": {
-    "unit": "work"
   }
 }

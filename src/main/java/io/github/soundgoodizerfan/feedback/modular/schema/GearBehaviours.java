@@ -67,17 +67,17 @@ public final class GearBehaviours {
                     yield GearRanged.bake(type, placed, table);
                 Map<String, Float> f = new LinkedHashMap<>();
                 Base b = base(type, placed, table, step, f);
-                yield b != null && GearRanged.spec(type, placed, b.worn(), table, f) ? f : Map.of();
+                yield b != null && GearRanged.spec(build, type, placed, b.worn(), table, f) ? f : Map.of();
             }
             case "charge" -> {
                 List<Placed> placed = Placed.all(build, type, data, table);
-                yield placed == null ? Map.of() : charge(placed, table);
+                yield placed == null ? Map.of() : charge(build, placed, table);
             }
             default -> {
                 List<Placed> placed = Placed.all(build, type, data, table);
                 Map<String, Float> f = new LinkedHashMap<>();
                 Base b = placed == null ? null : base(type, placed, table, step, f);
-                if (b == null || !small(type, placed, b, table, f, drawing))
+                if (b == null || !runs(type, build, data, table) || !small(type, placed, b, table, f, drawing))
                     yield Map.of();
                 yield f;
             }
@@ -104,16 +104,25 @@ public final class GearBehaviours {
             return null;
         Material body = front.body(table);
         Placed set = placed.stream().filter(p -> p.carry().has("set")).findFirst().orElse(null);
-        // shortcut: attunement flaw shift and file marks are stack state a GearBuild does not carry yet; add with the stack data.
-        ModularBake.Zone zone = ModularBake.section(ModularBake.mix(front.view().edgeZone(table), body, set == null ? null : set.body(table),
-                        1f, ModularTuning.TIP_SHARE), front.view().section() * (set == null ? 1f : set.view().section()),
-                Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, front.view().fill().flaw())));
-        zone = ModularBake.coated(zone, body, ModularBake.coat(), table);
-        f.put("corrosion", body.corrosionResistance().orElse(0f));
+        ModularBake.Zone zone = edge(front, set, table);
+        f.put("corrosion", ModularBake.corrosion(body, table));
         f.put("durability", (float) Math.max(1, Math.round(ModularTuning.DURABILITY_K * zone.wear() * wearLitres(type))));
         f.put("hardness", zone.hardness());
         f.put("edge_toughness", zone.toughness());
         return new Base(front, zone, ModularTuning.WEAR_FACTOR[Math.min(step, ModularTuning.WEAR_FACTOR.length - 1)]);
+    }
+
+    /** The wear zone of {@code front}: its edge with a {@code set} piece (a tip, or null) mixed in and the stack's coat over it, as thick and as flawed as forged. */
+    static ModularBake.Zone edge(Placed front, Placed set, Map<ResourceLocation, Material> table) {
+        Material body = front.body(table);
+        ModularBake.Zone zone = ModularBake.mix(front.view().edgeZone(table), body, set == null ? null : set.body(table), 1f, ModularTuning.TIP_SHARE);
+        return ModularBake.section(ModularBake.coated(zone, body, ModularBake.coat(), table),
+                front.view().section() * (set == null ? 1f : set.view().section()), flaw(front));
+    }
+
+    /** The flaws {@code p} bakes with: its own and what its attunements add or buy back. */
+    static int flaw(Placed p) {
+        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, p.view().fill().flawed() + p.flawShift()));
     }
 
     static float wearLitres(GearType type) {
@@ -139,6 +148,24 @@ public final class GearBehaviours {
     /** The first part that answers to {@code word}, or null. */
     private static Placed answering(List<Placed> placed, String word) {
         return placed.stream().filter(p -> p.view().part().answers().contains(word)).findFirst().orElse(null);
+    }
+
+    /** Whether what the build becomes would work once placed: a machine whose own design refuses the parts is no build. True for a behaviour with no such design. */
+    private static boolean runs(GearType type, GearBuild build, GearData data, Map<ResourceLocation, Material> table) {
+        return switch (type.behaviour()) {
+            case "cell" -> ModularBake.cell(build, data, table).isPresent();
+            case "machine" -> ModularBake.machine(build, data, table).isPresent();
+            case "block" -> io.github.soundgoodizerfan.feedback.modular.bake.BlockFigures.of(build, data, table).isPresent();
+            case "pressure" -> ModularBake.tank(build, data, table).isPresent();
+            case "element" -> io.github.soundgoodizerfan.feedback.modular.bake.ElementDesign.of(build, data, table).isPresent();
+            case "tube" -> io.github.soundgoodizerfan.feedback.modular.bake.TubeDesign.of(build, data, table).isPresent();
+            case "belt" -> ModularBake.belt(build, data, table).isPresent();
+            case "vessel" -> ModularBake.xpStore(build, data, table, null).isPresent();
+            case "engine" -> ModularBake.engine(build, data, table).isPresent();
+            case "gearbox" -> ModularBake.gearbox(build, data, table).isPresent();
+            case "propeller" -> ModularBake.propeller(build, data, table).isPresent();
+            default -> true;
+        };
     }
 
     /** The behaviours with no more than a few lines of physics each. False when the build is refused. */
@@ -214,29 +241,21 @@ public final class GearBehaviours {
                 f.put("strike_st", ModularTuning.HEAD_ST_PER_MU_COMPETENCE * total * b.zone().wear() * strike(type) * v.strike() * axisShare);
             }
             // An engine, gearbox or propeller weighs what its design weighs, one formula each, so the bar and the vehicle carry the same number.
-            // shortcut: these and the other machine behaviours (cell, machine, block, pressure, element, tube, belt, vessel) do not refuse a
-            // build their runtime design would; the bench step ports those refusals.
             case "engine" -> {
                 Placed block = at(placed, "engine_block"), pistons = at(placed, "pistons"), crank = at(placed, "crankshaft"),
                         head = at(placed, "cylinder_head");
-                if (block == null || pistons == null || crank == null || head == null)
-                    return false;
                 f.put("mass", io.github.soundgoodizerfan.feedback.vehicle.engine.EngineDesign.massMu(Math.round(pistons.view().param("cylinders", 4f)),
                         Math.round(pistons.view().axis("bore")), Math.round(crank.view().axis("stroke")),
                         meanDensity(table, block, crank, head), block.view().param("mass", 1f)));
             }
             case "propeller" -> {
                 Placed hub = at(placed, "prop_hub"), blades = at(placed, "prop_blades");
-                if (hub == null || blades == null)
-                    return false;
                 int count = Math.round(hub.view().param("blades", 3f));
                 f.put("mass", io.github.soundgoodizerfan.feedback.vehicle.air.PropDesign.massMu(count, Math.round(blades.view().axis("diameter")),
                         meanDensity(table, hub, blades), 1f + ModularTuning.PROP_HUB_MASS_PER_BLADE * (count - ModularTuning.PROP_HUB_MASS_REF_BLADES)));
             }
             case "gearbox" -> {
                 Placed gears = at(placed, "gear_set"), synchro = at(placed, "synchro"), box = at(placed, "gearbox_case");
-                if (gears == null || synchro == null || box == null)
-                    return false;
                 f.put("mass", io.github.soundgoodizerfan.feedback.vehicle.transmission.TransmissionDesign.massMu(Math.round(gears.view().param("gears", 4f)),
                         meanDensity(table, gears, synchro, box), synchro.view().param("mass", 1f) * box.view().param("mass", 1f)));
             }
@@ -248,9 +267,8 @@ public final class GearBehaviours {
     /**
      * A charge: its filler a blend of propellants by count, its casing holding the gas, read by {@link io.github.soundgoodizerfan.feedback.weapon.Blast}.
      * Empty when the filler is no propellant or more than a charge holds, so the bench refuses a charge of sugar.
-     * shortcut: attunements on the casing (arc, hold, shove) are stack state a GearBuild does not carry yet; add with the stack data.
      */
-    private static Map<String, Float> charge(List<Placed> placed, Map<ResourceLocation, Material> table) {
+    private static Map<String, Float> charge(GearBuild build, List<Placed> placed, Map<ResourceLocation, Material> table) {
         List<io.github.soundgoodizerfan.feedback.weapon.Blast.Piece> pieces = new java.util.ArrayList<>();
         List<io.github.soundgoodizerfan.feedback.weapon.Cartridge.Charge> filler = new java.util.ArrayList<>();
         float mass = 0;
@@ -269,7 +287,8 @@ public final class GearBehaviours {
                 filler.add(new io.github.soundgoodizerfan.feedback.weapon.Cartridge.Charge(material, v.fill().count()));
             mass += v.mass(p.socket(), table);
         }
-        var read = io.github.soundgoodizerfan.feedback.weapon.Blast.read(pieces, List.of(), table);
+        var read = io.github.soundgoodizerfan.feedback.weapon.Blast.read(pieces,
+                io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(build), table);
         var blend = io.github.soundgoodizerfan.feedback.weapon.Cartridge.Blend.of(table, filler);
         if (read.isEmpty() || blend.isEmpty() || blend.get().total() > io.github.soundgoodizerfan.feedback.weapon.GunTuning.DEMO_FILLER_MAX)
             return Map.of();
@@ -442,10 +461,12 @@ public final class GearBehaviours {
         // an exo frame says how many of its upgrade sockets work; a module past them is refused
         List<String> upgrades = type.sockets().keySet().stream().filter(n -> n.startsWith("upgrade")).toList();
         float frameSlots = plateOn == null ? 0f : plateOn.view().param("upgrades", upgrades.size());
-        for (Placed p : placed)
-            if (upgrades.indexOf(p.name()) + 1 > Math.round(frameSlots))
+        for (Placed p : placed) {
+            int slot = upgrades.indexOf(p.name());
+            if (slot + 1 > Math.round(frameSlots))
                 return false;
-        // shortcut: a held suit module's figures are not read until nested items are in a GearBuild (the stack data step).
+            GearWorn.module(f, p, slot);
+        }
         if (!upgrades.isEmpty() && frameSlots > 0f)
             f.put("suit_slots", Math.min((float) upgrades.size(), frameSlots));
         // The metacarpal plate does it all; a bare glove has none. Hard and dense both hit harder: a light hard plate or a heavy soft one is half as good.
@@ -459,7 +480,8 @@ public final class GearBehaviours {
             if (bodyOn != null) {
                 float shell = bodyOn.view().volume(), set = plateOn.view().volume();
                 if (shell + set > 0)
-                    f.put("corrosion", (f.getOrDefault("corrosion", 0f) * shell + plate.corrosionResistance().orElse(0f) * set) / (shell + set));
+                    f.put("corrosion", (f.getOrDefault("corrosion", 0f) * shell
+                            + (plateOn.socket().wears() ? ModularBake.corrosion(plate, table) : plate.corrosionResistance().orElse(0f)) * set) / (shell + set));
             }
         }
         // A lining pads the blow by its competence (as armour's underlayer does); a forearm cuff is armour and weight beside the plate.

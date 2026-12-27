@@ -37,11 +37,5 @@
         "draw": [["model", "launcher_seat_steam_seat_0", 0, 0, 0, "-", ["y", "y"]]]
       }
     }
-  ],
-  "quantities": {
-    "shot_energy": {
-      "curve": "fn",
-      "fn": "stored_seat_energy"
-    }
-  }
+  ]
 }

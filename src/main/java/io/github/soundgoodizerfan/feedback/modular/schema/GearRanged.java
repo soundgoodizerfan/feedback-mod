@@ -14,6 +14,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.Pu;
 import io.github.soundgoodizerfan.feedback.modular.bake.CasterSpec;
 import io.github.soundgoodizerfan.feedback.modular.bake.ElectricGunSpec;
 import io.github.soundgoodizerfan.feedback.modular.bake.LauncherSpec;
+import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.SpecPart;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
@@ -71,9 +72,8 @@ final class GearRanged {
     /**
      * A ranged build with a seat or a tank: a launcher (a seat and a piston), an electric gun (a seat) or a caster (a tank), each read into its
      * spec and baked at a reference shot. False when the spec refuses the parts.
-     * shortcut: attunements on the parts (store, release, pulse bank) are stack state a GearBuild does not carry yet; add with the stack data.
      */
-    static boolean spec(GearType type, List<Placed> placed, float worn, Map<ResourceLocation, Material> table, Map<String, Float> f) {
+    static boolean spec(GearBuild build, GearType type, List<Placed> placed, float worn, Map<ResourceLocation, Material> table, Map<String, Float> f) {
         boolean launcher = io.github.soundgoodizerfan.feedback.weapon.GunKind.LAUNCHER.is(type);
         List<SpecPart> parts = new ArrayList<>();
         float total = 0;
@@ -83,7 +83,7 @@ final class GearRanged {
         }
         f.put("mass", total);
         if (launcher) {
-            Optional<LauncherSpec> spec = LauncherSpec.of(parts, List.of());
+            Optional<LauncherSpec> spec = LauncherSpec.of(parts, MaterialPerks.attunements(build));
             if (spec.isEmpty())
                 return false;
             LauncherSpec air = spec.get();
@@ -119,7 +119,7 @@ final class GearRanged {
             f.put("mass", caster.massKg());
             return true;
         }
-        Optional<ElectricGunSpec> spec = ElectricGunSpec.of(parts, List.of());
+        Optional<ElectricGunSpec> spec = ElectricGunSpec.of(parts, MaterialPerks.attunements(build));
         if (spec.isEmpty())
             return false;
         ElectricGunSpec egun = spec.get();

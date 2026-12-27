@@ -16,6 +16,18 @@ An optional **primer** changes how the filler burns. A **Booster** burns the fil
 
 The **Shaped Casing** is a cone-lined casing. Placed against a block, the charge bores a narrow line into that block. See [The blast](#the-blast) for what it cuts.
 
+## Attunements
+
+The casing takes [attunements](Enchanting_Table.md#on-a-vial-or-charge-casing). The charge's figures and drawing include them.
+
+| Attunement | Blast |
+|---|---|
+| Hold | Stronger |
+| Free | Weaker |
+| Impulse | Throws what it reaches away |
+| Pull | Draws what it reaches in |
+| Charge | Shocks everything it reaches |
+
 ## Fuse
 
 A charge may carry a **fuse** part, shaped from a bit of raw stock, leather or a nugget. Its **delay** is a stepper on the drawing, from about 1.5 to 6 seconds from lighting to blast. A charge with no fuse part burns the standard wick, about 3 seconds. The **Striker** is a fuse of its own kind: a thrown charge goes off on the first thing it hits, and a placed charge is lit by hand on the standard wick.

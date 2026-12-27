@@ -128,4 +128,4 @@ A wither skeleton sometimes carries a weak pulse pistol (a cylinder seat at the 
 
 ## Attunements
 
-The seat takes Charge, which holds a bigger pulse; see [the gun table](Enchanting_Table.md#on-a-gun).
+The seat takes Charge, which holds a bigger pulse, and its mirror Drain, which holds a smaller one; see [the gun table](Enchanting_Table.md#on-a-gun).

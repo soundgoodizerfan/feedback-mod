@@ -110,12 +110,6 @@
       }
     }
   ],
-  "quantities": {
-    "brace": {
-      "curve": "fn",
-      "fn": "stock_brace"
-    }
-  },
   "carry": {
     "macros": {
       "wrap_bands": [

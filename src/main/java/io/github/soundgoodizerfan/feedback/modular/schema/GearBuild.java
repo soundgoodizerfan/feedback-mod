@@ -141,6 +141,12 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
             return axes.getOrDefault(name, fallback);
         }
 
+        /** The flaws the part reads with: what forging left, and one more for coarse file marks nobody burnished away (they are stress risers). */
+        public int flawed() {
+            return flaw + (state(io.github.soundgoodizerfan.feedback.modular.bench.Filing.MARKS, 0f)
+                    >= io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.FILE_MARKS_FLAW_AT ? 1 : 0);
+        }
+
         public float state(String name, float fallback) {
             return state.getOrDefault(name, fallback);
         }

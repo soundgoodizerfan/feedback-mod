@@ -318,7 +318,7 @@ A module in an upgrade slot shows on the worn suit in the color of its casing. A
 | Mask | chest | emitter studs, lit while Thermal mask is on |
 | Dispenser | chest | vial housing on the left chest |
 | Winch | chest | drum on the right hip front and a fairlead on the right shoulder |
-| Gun Mount | chest, legs | hardware by kind with the mounted gun drawn on it: back rails, right forearm hardpoint, right shoulder turret, chest aperture lens, right hip holster; a palm mount's gun is drawn along the left hand |
+| Gun Mount | chest, legs, Exo Gloves | hardware by kind with the mounted gun drawn on it: back rails, right forearm hardpoint, right shoulder turret, chest aperture lens, right hip holster; a palm mount's gun is drawn along the left hand |
 
 ### Parts of the pieces
 

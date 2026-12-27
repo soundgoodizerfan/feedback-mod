@@ -74,10 +74,7 @@
     "second_barrel": {
       "kind": "mend"
     },
-    "slide": {
-      "kind": "mend"
-    },
-    "bolt": {
+    "action": {
       "kind": "mend"
     },
     "trigger": {
@@ -86,13 +83,7 @@
     "cylinder": {
       "kind": "mend"
     },
-    "tube": {
-      "kind": "mend"
-    },
-    "belt": {
-      "kind": "mend"
-    },
-    "box_feed": {
+    "feed": {
       "kind": "mend"
     },
     "sight": {
@@ -604,10 +595,7 @@
     "second_barrel": {
       "kind": "tithe"
     },
-    "slide": {
-      "kind": "tithe"
-    },
-    "bolt": {
+    "action": {
       "kind": "tithe"
     },
     "trigger": {
@@ -616,13 +604,7 @@
     "cylinder": {
       "kind": "tithe"
     },
-    "tube": {
-      "kind": "tithe"
-    },
-    "belt": {
-      "kind": "tithe"
-    },
-    "box_feed": {
+    "feed": {
       "kind": "tithe"
     },
     "sight": {

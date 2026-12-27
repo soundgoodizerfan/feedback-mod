@@ -14,7 +14,6 @@ import io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
-import io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 import net.minecraft.resources.ResourceLocation;
@@ -53,15 +52,11 @@ public final class GearSwung {
         float wearLitres = GearBake.number(frontFace != null ? frontFace : typeCarry, "wear_litres", 0.375f);
         float worn = ModularTuning.WEAR_FACTOR[Math.min(step, ModularTuning.WEAR_FACTOR.length - 1)];
 
-        // The wear zone: the front head's edge, a harder tip set into it, as thick and as flawed as forged.
+        // The wear zone: the front head's edge, a harder tip set into it and any coat over it, as thick and as flawed as forged.
         Material body = front.view().body(table);
         Placed set = placed.stream().filter(p -> p.carry().has("set") && front.name().equals(p.socket().on())).findFirst().orElse(null);
-        // shortcut: attunement flaw shift and file marks are stack state not carried by a GearBuild yet; add them with the stack data.
-        ModularBake.Zone zone = ModularBake.section(ModularBake.mix(front.view().edgeZone(table), body, set == null ? null : set.view().body(table),
-                        1f, ModularTuning.TIP_SHARE), front.view().section() * (set == null ? 1f : set.view().section()),
-                Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, front.view().fill().flaw())));
-        // shortcut: a plated coat is stack state too; the bake reads none until the stack data moves.
-        f.put("corrosion", body.corrosionResistance().orElse(0f));
+        ModularBake.Zone zone = GearBehaviours.edge(front, set, table);
+        f.put("corrosion", ModularBake.corrosion(body, table));
         f.put("durability", (float) Math.max(1, Math.round(ModularTuning.DURABILITY_K * zone.wear() * wearLitres)));
         f.put("hardness", zone.hardness());
         f.put("edge_toughness", zone.toughness());
@@ -88,7 +83,7 @@ public final class GearSwung {
         float bestDamage = -1;
         for (int i = 0; i < heads.size(); i++) {
             Placed head = heads.get(i);
-            ModularBake.Zone z = i == 0 ? zone : ModularBake.section(head.view().edgeZone(table), head.view().section(), head.view().fill().flaw());
+            ModularBake.Zone z = i == 0 ? zone : ModularBake.section(head.view().edgeZone(table), head.view().section(), GearBehaviours.flaw(head));
             float mass = headMass.getOrDefault(head.name(), rodMass);
             float impact = 0.5f * (mass + ModularTuning.ROD_STRIKE_SHARE * rodMass) * tip * tip;
             float bite = ModularBake.bite(z.bite(), edge);

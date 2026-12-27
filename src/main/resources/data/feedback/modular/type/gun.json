@@ -234,9 +234,6 @@
       "carry": {
         "layer": 4,
         "at": -0.25
-      },
-      "reads": {
-        "brace": 0
       }
     },
     "foregrip": {
@@ -247,9 +244,6 @@
         "layer": 12,
         "at": 0.1,
         "ahead": 0.6
-      },
-      "reads": {
-        "brace": 0
       }
     },
     "thermal_fitting": {

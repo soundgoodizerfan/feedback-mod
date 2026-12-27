@@ -63,9 +63,6 @@
       "carry": {
         "layer": 4,
         "at": -0.25
-      },
-      "reads": {
-        "brace": 0
       }
     },
     "spell_core": {

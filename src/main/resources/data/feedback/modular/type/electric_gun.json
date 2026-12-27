@@ -60,9 +60,6 @@
       "carry": {
         "layer": 4,
         "at": -0.25
-      },
-      "reads": {
-        "brace": 0
       }
     },
     "sight": {
@@ -217,9 +214,6 @@
       "carry": {
         "layer": 2,
         "at": 0.05
-      },
-      "reads": {
-        "shot_energy": 0
       }
     },
     "heat_gauge": {
