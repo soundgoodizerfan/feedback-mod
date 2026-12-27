@@ -38,6 +38,8 @@ public class MaterialTable extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
         generation++;
+        // A copy synced by a server played before must not stand in for this load while the new server is not up yet.
+        ClientMaterials.set(Map.of());
         TreeMap<ResourceLocation, Material> loaded = new TreeMap<>();
         Map<ResourceLocation, JsonElement> all = new TreeMap<>(json);
         SaltMaterials.addTo(all, SaltMaterials.read(resources));
@@ -177,8 +179,13 @@ public class MaterialTable extends SimpleJsonResourceReloadListener {
      * The loaded table, sorted by id, read-only, and the same instance until the next reload. Callers memoise on its identity
      * ({@link MaterialIngredient#locate}): a fresh copy per call once emptied that cache on every lookup, and a vessel's tick spent
      * most of the server's time re-walking every material.
+     *
+     * <p>A JVM with no server running is a client on someone else's: it gets the synced {@link ClientMaterials}, not an empty table or one left
+     * over from a world it played before.
      */
     public Map<ResourceLocation, Material> materials() {
+        if (net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer() == null && !ClientMaterials.get().isEmpty())
+            return ClientMaterials.get();
         return materials;
     }
 }
