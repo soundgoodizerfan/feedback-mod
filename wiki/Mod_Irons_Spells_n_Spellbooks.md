@@ -77,11 +77,20 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 
 ## Alchemist Cauldron
 
-The **Alchemist Cauldron** boils its liquid only while [heat](Heat.md#fire-temperature) that boils water (**100 Tu**) reaches it.
+The **Alchemist Cauldron** and the [Blood Cauldron](#blood-cauldron) work at a rate set by the [temperature](Heat.md#fire-temperature) that reaches them, from any heat source:
+
+- At **100 Tu** (water boils) or below, nothing happens.
+- Above 100 Tu the rate rises evenly with the temperature.
+- At **760 Tu**, a [Campfire](Campfire.md), it is Iron's own speed.
+- The limit is twice that speed, reached at **1420 Tu**.
+
+The Alchemist Cauldron boils its liquid and brews by this rate. An item takes 5 seconds at a campfire's heat, about 6.6 seconds over a magma block and about 3 seconds over lava.
 
 ## Blood Cauldron
 
-The **Blood Cauldron** harms the creature inside it and collects its blood while [heat](Heat.md#fire-temperature) that boils water (**100 Tu**) reaches it, from any heat source. An ordinary cauldron turns into a Blood Cauldron under the same condition.
+The **Blood Cauldron** harms the creature inside it and collects its blood. The temperature sets how often, by the same rule as the [Alchemist Cauldron](#alchemist-cauldron): once a second at a campfire's heat. More hits give blood in proportion, and each hit does the same damage.
+
+An ordinary cauldron with a creature in it turns into a Blood Cauldron by the same rule, at half that pace.
 
 ## Relic parts
 

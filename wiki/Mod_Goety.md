@@ -29,7 +29,8 @@ Goety's forge, magic and geoturgy rituals count Feedback's [furnaces](Furnaces.m
 
 ## Heat
 
-- A **Witch's Cauldron** works over any [heat](Heat.md#fire-temperature) that reaches it and boils water (**100 Tu**).
+- A **Witch's Cauldron** works at a rate set by the [temperature](Heat.md#fire-temperature) that reaches it, from any heat source. At **100 Tu** (water boils) or below, nothing happens. Above that the rate rises evenly with the temperature. It is Goety's own speed at **760 Tu**, a [Campfire](Campfire.md), and the limit is twice that, reached at **1420 Tu**.
+- The rate governs the cauldron's warm-up and how fast it draws souls from the candles. The warm-up takes 5 seconds at a campfire's heat, about 6.6 seconds over a magma block and about 3 seconds over lava. A brew costs the same number of souls at any temperature.
 - A **Burrowing** spell with Burning (the **Heat** attunement) puts **900 Tu** on what it digs, and the drops come out hot. A drop that cooks or smelts into an item at that heat comes out as the product, and one whose [process](Heat.md#processes) is ruined by that heat comes out [ruined](Heat.md#failed-batches). Other drops keep their form, including ores that smelt into a molten metal.
 
 ## Weapon servants
