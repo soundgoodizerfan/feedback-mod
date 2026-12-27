@@ -32,6 +32,17 @@ Goety's forge, magic and geoturgy rituals count Feedback's [furnaces](Furnaces.m
 - A **Witch's Cauldron** works over any [heat](Heat.md#fire-temperature) that reaches it and boils water (**100 Tu**).
 - A **Burrowing** spell with Burning (the **Heat** attunement) puts **900 Tu** on what it digs, and the drops come out hot. A drop that cooks or smelts into an item at that heat comes out as the product, and one whose [process](Heat.md#processes) is ruined by that heat comes out [ruined](Heat.md#failed-batches). Other drops keep their form, including ores that smelt into a molten metal.
 
+## Weapon servants
+
+Goety's servants take modular weapons according to what the working heads do. Use the weapon on your own servant with no wand in your off hand. A broken weapon is refused.
+
+| Servant | Takes |
+|---|---|
+| Zombie servant | a weapon that sweeps as a sword or chops as an axe |
+| Skeleton servant | a sword |
+| Maverick servant | a sword |
+| Vindicator servant | a weapon that chops as an axe |
+
 ## Cooking servants
 
 The Crusher Servant and the Vindicator Chef work at a [Campfire](Campfire.md), soul campfire, Occultism's [Spirit Campfire](Mod_Occultism.md#spirit-campfire), [Firebox](Firebox.md) or [Hearth](Hearth.md). Vanilla and Feedback furnaces are outside their work.
@@ -108,4 +119,5 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 - A caster in the stagger state loses the cast they were making or starting. A caster under a [Quell](Enchanting_Table.md#effects) effect casts no Goety spell. A creature that becomes a lich keeps half of its stamina bar.
 - A blow from a modular heavy weapon grades with Goety's poise by the mass of its head, so a heavy head can stagger like a Goety hammer.
 - The Frozen Blade, Stormlander, Philosopher's Mace and Dark Scythe convert to [relic](Relics.md) parts. The Frozen Blade carries Chill, the Stormlander and the Dark Scythe Arc, the Philosopher's Mace Covet. Hammers and maces convert to hammer heads, and scythes to a sickle head on a long handle. Goety's spell damage counts as magic.
+- The Sword Focus throws a Feedback sword held in either hand. The thrown sword hits for the sword's attack damage less 1 (the bare hand's share), and each cast costs the sword 10 durability.
 - Goety's enchantments are attunements: Potency is **Charge**, Burning **Heat**, Velocity **Impulse**, Range **Spring**, Radius **Scatter**, Duration **Hold**, Absorb **Hunger**, Homing **Mark**, Magnet **Lode**, Fealty **Recall**, Soul Eater and Wanting **Yield**, and Hardy and Royalty **Ward**. A Goety enchanted book or enchant ritual makes a [rite](Enchanting_Table.md#rites). Yield on a weapon's head, blade or tip, or on a gun's barrel, also works as Soul Eater at the same level, so kills give more souls.
