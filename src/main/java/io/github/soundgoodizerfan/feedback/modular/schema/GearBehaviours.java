@@ -77,7 +77,7 @@ public final class GearBehaviours {
                 List<Placed> placed = Placed.all(build, type, data, table);
                 Map<String, Float> f = new LinkedHashMap<>();
                 Base b = placed == null ? null : base(type, placed, table, step, f);
-                if (b == null || !small(type, placed, b, table, f, drawing))
+                if (b == null || !runs(type, build, data, table) || !small(type, placed, b, table, f, drawing))
                     yield Map.of();
                 yield f;
             }
@@ -148,6 +148,24 @@ public final class GearBehaviours {
     /** The first part that answers to {@code word}, or null. */
     private static Placed answering(List<Placed> placed, String word) {
         return placed.stream().filter(p -> p.view().part().answers().contains(word)).findFirst().orElse(null);
+    }
+
+    /** Whether what the build becomes would work once placed: a machine whose own design refuses the parts is no build. True for a behaviour with no such design. */
+    private static boolean runs(GearType type, GearBuild build, GearData data, Map<ResourceLocation, Material> table) {
+        return switch (type.behaviour()) {
+            case "cell" -> ModularBake.cell(build, data, table).isPresent();
+            case "machine" -> ModularBake.machine(build, data, table).isPresent();
+            case "block" -> io.github.soundgoodizerfan.feedback.modular.bake.BlockFigures.of(build, data, table).isPresent();
+            case "pressure" -> ModularBake.tank(build, data, table).isPresent();
+            case "element" -> io.github.soundgoodizerfan.feedback.modular.bake.ElementDesign.of(build, data, table).isPresent();
+            case "tube" -> io.github.soundgoodizerfan.feedback.modular.bake.TubeDesign.of(build, data, table).isPresent();
+            case "belt" -> ModularBake.belt(build, data, table).isPresent();
+            case "vessel" -> ModularBake.xpStore(build, data, table, null).isPresent();
+            case "engine" -> ModularBake.engine(build, data, table).isPresent();
+            case "gearbox" -> ModularBake.gearbox(build, data, table).isPresent();
+            case "propeller" -> ModularBake.propeller(build, data, table).isPresent();
+            default -> true;
+        };
     }
 
     /** The behaviours with no more than a few lines of physics each. False when the build is refused. */
@@ -223,29 +241,21 @@ public final class GearBehaviours {
                 f.put("strike_st", ModularTuning.HEAD_ST_PER_MU_COMPETENCE * total * b.zone().wear() * strike(type) * v.strike() * axisShare);
             }
             // An engine, gearbox or propeller weighs what its design weighs, one formula each, so the bar and the vehicle carry the same number.
-            // shortcut: these and the other machine behaviours (cell, machine, block, pressure, element, tube, belt, vessel) do not refuse a
-            // build their runtime design would; the bench step ports those refusals.
             case "engine" -> {
                 Placed block = at(placed, "engine_block"), pistons = at(placed, "pistons"), crank = at(placed, "crankshaft"),
                         head = at(placed, "cylinder_head");
-                if (block == null || pistons == null || crank == null || head == null)
-                    return false;
                 f.put("mass", io.github.soundgoodizerfan.feedback.vehicle.engine.EngineDesign.massMu(Math.round(pistons.view().param("cylinders", 4f)),
                         Math.round(pistons.view().axis("bore")), Math.round(crank.view().axis("stroke")),
                         meanDensity(table, block, crank, head), block.view().param("mass", 1f)));
             }
             case "propeller" -> {
                 Placed hub = at(placed, "prop_hub"), blades = at(placed, "prop_blades");
-                if (hub == null || blades == null)
-                    return false;
                 int count = Math.round(hub.view().param("blades", 3f));
                 f.put("mass", io.github.soundgoodizerfan.feedback.vehicle.air.PropDesign.massMu(count, Math.round(blades.view().axis("diameter")),
                         meanDensity(table, hub, blades), 1f + ModularTuning.PROP_HUB_MASS_PER_BLADE * (count - ModularTuning.PROP_HUB_MASS_REF_BLADES)));
             }
             case "gearbox" -> {
                 Placed gears = at(placed, "gear_set"), synchro = at(placed, "synchro"), box = at(placed, "gearbox_case");
-                if (gears == null || synchro == null || box == null)
-                    return false;
                 f.put("mass", io.github.soundgoodizerfan.feedback.vehicle.transmission.TransmissionDesign.massMu(Math.round(gears.view().param("gears", 4f)),
                         meanDensity(table, gears, synchro, box), synchro.view().param("mass", 1f) * box.view().param("mass", 1f)));
             }
