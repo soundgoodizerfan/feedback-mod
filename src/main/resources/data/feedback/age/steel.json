@@ -6,11 +6,10 @@
     "feedback:manganese_steel"
   ],
   "volumes": [
-    "mechanical:2",
-    "aerospace:2",
-    "chemical:2",
-    "chemical:3",
-    "materials:2",
-    "materials:3"
+    "engines:2",
+    "rockets:1",
+    "chemistry:2",
+    "explosives:1",
+    "machine_shop:2"
   ]
 }

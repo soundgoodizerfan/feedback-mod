@@ -116,7 +116,7 @@ public final class HandWork {
     }
 
     /**
-     * Whether the vice's piece may be worked by {@code player}: a piece marked for hand-cutting a die needs Materials Treatise III held (the
+     * Whether the vice's piece may be worked by {@code player}: a piece marked for hand-cutting a die needs Machine Shop Treatise I or II held (the
      * message says so); anything else is free.
      */
     private static boolean lettered(Player player, Level level, ViceBlockEntity vice) {
@@ -249,8 +249,12 @@ public final class HandWork {
         }
         HandTool handTool = (HandTool) tool.getItem();
         if (vice != null) {
-            if (!ItemStack.isSameItem(next, piece))
+            if (!ItemStack.isSameItem(next, piece)) {
                 vice.wearDie();
+                if (!io.github.soundgoodizerfan.feedback.process.DieCutting.marked(piece).isEmpty()
+                        && level instanceof net.minecraft.server.level.ServerLevel server)
+                    io.github.soundgoodizerfan.feedback.process.DieCutting.proven(server, vicePos);
+            }
             vice.setWorkpiece(next);
         }
         else if (tongs != null)

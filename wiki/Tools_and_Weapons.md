@@ -40,7 +40,7 @@ The Crafting Table assembles the tools below except the crossbow. The Engineerin
 
 | Item | Parts |
 | --- | --- |
-| **Hafted tool** (pickaxe, axe, shovel, hoe, knife, sword, spear, sickle, hammer, mace, file, hand drill, screwdriver) | one to three faces on a haft of one to four sticks: see [Hafted Tool](Hafted_Tool.md). A mace, war hammer, butcher or bardiche head needs Weapons Treatise I ([Treatise](Treatise.md)) |
+| **Hafted tool** (pickaxe, axe, shovel, hoe, knife, sword, spear, sickle, hammer, mace, file, hand drill, screwdriver) | one to three faces on a haft of one to four sticks: see [Hafted Tool](Hafted_Tool.md) |
 | **Bow** | three limbs, three lengths of string (three string in one grid slot fill it) |
 | **Crossbow** | a prod (two cells), string, three stock (three sticks in one grid slot fill it), a lock: a mechanism, put together at the Engineering Table only (below) |
 | **Shield** | six faces, a rim part (a grip makes it five faces) |
@@ -68,7 +68,7 @@ Fuel, breeder, spent, plutonium, thorium and enriched fuel rods cannot be made i
 
 ### Crossbow
 
-The crossbow is the one tool with a mechanism. It is a complex type: it takes Weapons Treatise II ([Treatise](Treatise.md)), is assembled only at the [Engineering Table](Engineering_Table.md) and spends [fasteners](Fasteners.md). A [blueprint](Blueprint_Table.md) of a crossbow in the blueprint slot judges the fit of its parts; without one the parts are hand-fitted.
+The crossbow is the one tool with a mechanism. It is a complex type: it is assembled only at the [Engineering Table](Engineering_Table.md) and spends [fasteners](Fasteners.md). A [blueprint](Blueprint_Table.md) of a crossbow in the blueprint slot judges the fit of its parts; without one the parts are hand-fitted.
 
 The lock's metal and the prod's metal each set half of a crossbow's durability.
 

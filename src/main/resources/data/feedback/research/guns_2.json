@@ -1,0 +1,114 @@
+{
+  "school": "guns",
+  "volume": 2,
+  "title": "Lightning on a leash",
+  "requires": [
+    "electricity:1"
+  ],
+  "concepts": {
+    "powder": {
+      "label": "Powder",
+      "traits": [
+        "chem",
+        "burst"
+      ]
+    },
+    "chemical_energy": {
+      "label": "Chemical energy",
+      "traits": [
+        "chem",
+        "store"
+      ]
+    },
+    "charge": {
+      "label": "Charge",
+      "traits": [
+        "store",
+        "electric"
+      ]
+    },
+    "current": {
+      "label": "Current",
+      "traits": [
+        "electric",
+        "flow"
+      ]
+    },
+    "wire": {
+      "label": "A wire",
+      "traits": [
+        "flow",
+        "metal"
+      ]
+    },
+    "coil": {
+      "label": "A coil",
+      "traits": [
+        "metal",
+        "field"
+      ]
+    },
+    "field": {
+      "label": "A field",
+      "traits": [
+        "field",
+        "iron"
+      ]
+    },
+    "magnet": {
+      "label": "A magnet",
+      "traits": [
+        "field",
+        "iron"
+      ]
+    },
+    "capacitor": {
+      "label": "A capacitor",
+      "traits": [
+        "store",
+        "burst"
+      ]
+    },
+    "release": {
+      "label": "Release",
+      "traits": [
+        "burst",
+        "store"
+      ]
+    },
+    "pulse": {
+      "label": "A pulse",
+      "traits": [
+        "burst",
+        "field"
+      ]
+    },
+    "heat": {
+      "label": "Heat",
+      "traits": [
+        "chem",
+        "flow"
+      ]
+    }
+  },
+  "start": "powder",
+  "goal": "pulse",
+  "replay": [
+    "A cell stores what powder stores, but gives it back as a push through a wire instead of a gas.",
+    "Let it pool in a capacitor and let go at once: a blow with nothing solid in it.",
+    "The shot is current; the gun only has to survive its own heat."
+  ],
+  "question": "What does a pulse gun throw?",
+  "options": [
+    "A tiny bullet",
+    "Stored charge, released all at once",
+    "Burning powder"
+  ],
+  "answer": 1,
+  "eureka": {
+    "kind": "used",
+    "item": "feedback:gun",
+    "threshold": 30,
+    "ink": 2
+  }
+}

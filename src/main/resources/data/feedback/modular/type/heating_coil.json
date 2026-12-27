@@ -1,6 +1,6 @@
 {
   "behaviour": "block",
-  "school": "electrical:2",
+  "school": "electricity:2",
   "sockets": {
     "coil_element": {
       "wants": "coil_element",

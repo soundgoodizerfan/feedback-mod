@@ -66,6 +66,13 @@ public final class FModular {
                     .build());
 
     /** The quality of a treatise's notes, 0 to 1, from how well its specimen was read; it adds start levels to what is assembled with the volume held. */
+    /** A thing built without its volume ({@code modular/treatise/Prototypes}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.treatise.Prototype>> PROTOTYPE =
+            COMPONENTS.register("prototype", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.treatise.Prototype>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.modular.treatise.Prototype.CODEC)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.fromCodec(io.github.soundgoodizerfan.feedback.modular.treatise.Prototype.CODEC))
+                    .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> NOTES =
             COMPONENTS.register("treatise_notes", () -> DataComponentType.<Float>builder()
                     .persistent(com.mojang.serialization.Codec.floatRange(0f, 1f)).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.FLOAT).build());

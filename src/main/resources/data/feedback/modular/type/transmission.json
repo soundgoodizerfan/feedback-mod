@@ -1,6 +1,6 @@
 {
   "behaviour": "gearbox",
-  "school": "mechanical:2",
+  "school": "engines:2",
   "sockets": {
     "gear_set": {
       "wants": "gear_set",

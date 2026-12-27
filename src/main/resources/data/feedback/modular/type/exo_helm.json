@@ -1,7 +1,7 @@
 {
   "behaviour": "armour",
   "equip": "head",
-  "school": "robotics:1",
+  "school": "exosuits:1",
   "sockets": {
     "frame": {
       "wants": "exo_helm_frame",
@@ -24,13 +24,13 @@
       "wants": "camo_netting",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "gauge": {
       "wants": "gauge",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 6
       }
@@ -41,7 +41,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 9
       }
@@ -58,7 +58,7 @@
       "wants": "module_plating",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 14
       }
@@ -69,7 +69,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 32
       }
@@ -80,7 +80,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 33
       }
@@ -91,7 +91,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 34
       }
@@ -100,7 +100,7 @@
       "wants": "filter_cartridge",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 6
       }
@@ -109,7 +109,7 @@
       "wants": "air_cylinder",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 6
       }
@@ -118,7 +118,7 @@
       "wants": "exo_view",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 2
       }
@@ -127,79 +127,79 @@
       "wants": "visor_frame",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "ear_pods": {
       "wants": "ear_pods",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "chin_guard": {
       "wants": "chin_guard",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "crown_vents": {
       "wants": "crown_vents",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "glare_brim": {
       "wants": "glare_brim",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "antenna": {
       "wants": "antenna",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "roll_cage": {
       "wants": "roll_cage",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "cheek_plates": {
       "wants": "cheek_plates",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "exo_faceplate": {
       "wants": "exo_faceplate",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "brow_band": {
       "wants": "brow_band",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "side_lamp": {
       "wants": "side_lamp",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "grille": {
       "wants": "grille",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "exo_crest": {
       "wants": "exo_crest",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     }
   },
   "carry": {

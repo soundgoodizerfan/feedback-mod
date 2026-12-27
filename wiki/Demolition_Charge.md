@@ -4,7 +4,7 @@ A casing packed with powder that blasts when its fuse runs out. It is placed as 
 
 ## Making one
 
-Shape the **casing** (a plate of a metal) at a [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), then put it with one or two **fillers** (powders), up to 16 in all, in a crafting grid; the [Engineering Table](Engineering_Table.md) assembles it too. You can design one first at the [Blueprint Table](Blueprint_Table.md) (under Technology); drawing it, and assembling it at the Engineering Table, take Chemical Treatise III, see [Treatise](Treatise.md). The casing, parts and fillers decide the blast.
+Shape the **casing** (a plate of a metal) at a [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), then put it with one or two **fillers** (powders), up to 16 in all, at the [Engineering Table](Engineering_Table.md). You can design one first at the [Blueprint Table](Blueprint_Table.md) (under Technology); drawing and assembling it take the Explosives Treatise; without it the Engineering Table builds a [prototype](Treatise.md#prototypes). The casing, parts and fillers decide the blast.
 
 ## Casing, primer and payload
 

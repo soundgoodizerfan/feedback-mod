@@ -183,6 +183,7 @@ public final class ShockLead {
     private static void discharge(ServerLevel level, Player player, ItemStack gun, LivingEntity target, float work) {
         if (work <= 0f)
             return;
+        work *= io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(gun);
         ElectricGunSpec spec = ModularElectricGun.specOf(gun);
         var cell = spec == null ? ItemStack.EMPTY : ModularElectricGun.source(player, gun, spec).battery();
         var band = cell.isEmpty() ? ModularTuning.EGUN_REF_BAND : BatteryStack.caseBand(BatteryStack.state(cell));

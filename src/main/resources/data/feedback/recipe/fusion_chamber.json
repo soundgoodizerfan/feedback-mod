@@ -17,5 +17,5 @@
     { "ability": "feedback:driver", "wear": 1 }
   ],
   "fasteners": { "count": 4, "floor": 2, "forms": ["machine_bolt"] },
-  "school": "nuclear:1"
+  "school": "nuclear:2"
 }

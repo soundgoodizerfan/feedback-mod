@@ -1,6 +1,6 @@
 {
   "behaviour": "block",
-  "school": "electrical:1",
+  "school": "electricity:1",
   "sockets": {
     "jar_glass": {
       "wants": "jar_glass",

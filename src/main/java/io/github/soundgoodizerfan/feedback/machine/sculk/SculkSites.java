@@ -96,7 +96,7 @@ public final class SculkSites {
                 continue;
             if (level.getBlockEntity(p) instanceof CatalystTapBlockEntity tap && tap.network() != null
                     && io.github.soundgoodizerfan.feedback.machine.xp.XpTapBlock.drawing(level, p, tap.getBlockState()))
-                left -= tap.network().inject(left);
+                left -= tap.capture(left);
         }
         return points - left;
     }
@@ -120,7 +120,7 @@ public final class SculkSites {
                 continue;
             if (level.getBlockEntity(p) instanceof CatalystTapBlockEntity tap && tap.network() != null
                     && io.github.soundgoodizerfan.feedback.machine.xp.XpTapBlock.drawing(level, p, tap.getBlockState()))
-                left -= tap.network().inject(left);
+                left -= tap.capture(left);
         }
         event.setDroppedExperience(left);
     }

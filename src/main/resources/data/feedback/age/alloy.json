@@ -17,9 +17,10 @@
     "feedback:osmiridium"
   ],
   "volumes": [
-    "aerospace:3",
-    "aerospace:4",
-    "robotics:2",
-    "nuclear:1"
+    "rockets:2",
+    "wandering_lights:1",
+    "robots:1",
+    "nuclear:1",
+    "nuclear:2"
   ]
 }

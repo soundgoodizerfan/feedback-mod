@@ -189,6 +189,9 @@ public class GunMountBlockEntity extends BlockEntity implements Switchable, Data
 
     private void shoot(ServerLevel server, GunMechanism mech, net.neoforged.neoforge.common.util.FakePlayer fake, Vec3 origin, float yaw, float pitch, Vec3 aim,
                        ServerSubLevel body) {
+        // a prototype is worked by hand only, and a mount is not a hand
+        if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(gun))
+            return;
         fake.moveTo(origin.x, origin.y - fake.getEyeHeight(), origin.z, yaw, pitch);
         boolean fired;
         GunShots.muzzle(origin);

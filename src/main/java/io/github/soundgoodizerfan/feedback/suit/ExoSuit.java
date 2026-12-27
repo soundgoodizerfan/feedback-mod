@@ -119,7 +119,8 @@ public final class ExoSuit {
         ItemStack[] pieces = {head, chest, legs, feet, SuitMounts.glove(player)};
         float[] loss = new float[5];
         for (int k = 0; k < 5; k++) {
-            float g = fig(pieces[k], Fig.SUIT_GAUGE);
+            // a prototype's gauge reads nothing
+            float g = io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(pieces[k]) ? 0f : fig(pieces[k], Fig.SUIT_GAUGE);
             if (g > 0f) {
                 gauge = Math.min(gauge, g);
                 anyGauge = true;
@@ -141,7 +142,7 @@ public final class ExoSuit {
                     continue;
                 if (mod == null)
                     mod = new float[SuitModules.SLOTS];
-                SuitModules.add(mod, f, fig(s, Fig.pow(i)), fig(s, Fig.arg(i)), Math.round(fig(s, Fig.sup(i))), fig(s, Fig.xtr(i)));
+                SuitModules.add(mod, f, fig(s, Fig.pow(i)) * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(s),fig(s, Fig.arg(i)), Math.round(fig(s, Fig.sup(i))), fig(s, Fig.xtr(i)));
                 wiringSum += fig(s, Fig.wir(i));
                 held++;
             }

@@ -1,0 +1,108 @@
+{
+  "school": "exosuits",
+  "volume": 1,
+  "title": "A motor that listens",
+  "requires": [
+    "electricity:2"
+  ],
+  "concepts": {
+    "dynamo": {
+      "label": "A dynamo",
+      "traits": [
+        "turn",
+        "current"
+      ]
+    },
+    "current": {
+      "label": "Current",
+      "traits": [
+        "current",
+        "signal"
+      ]
+    },
+    "motor": {
+      "label": "A motor",
+      "traits": [
+        "field",
+        "magnet",
+        "torque"
+      ]
+    },
+    "coil": {
+      "label": "A coil",
+      "traits": [
+        "current",
+        "field"
+      ]
+    },
+    "field": {
+      "label": "A field",
+      "traits": [
+        "field",
+        "magnet"
+      ]
+    },
+    "torque": {
+      "label": "Torque",
+      "traits": [
+        "torque",
+        "turn"
+      ]
+    },
+    "sensor": {
+      "label": "A sensor",
+      "traits": [
+        "sense",
+        "signal"
+      ]
+    },
+    "feedback": {
+      "label": "Feedback",
+      "traits": [
+        "signal",
+        "control"
+      ]
+    },
+    "controller": {
+      "label": "A controller",
+      "traits": [
+        "control",
+        "signal"
+      ]
+    },
+    "position": {
+      "label": "Position",
+      "traits": [
+        "turn",
+        "sense"
+      ]
+    },
+    "servo": {
+      "label": "A servo",
+      "traits": [
+        "turn",
+        "control"
+      ]
+    }
+  },
+  "start": "dynamo",
+  "goal": "servo",
+  "replay": [
+    "Run a dynamo backwards and it is a motor: a coil and a field, pushing round.",
+    "A motor turns; it does not know where it is. Tell it, and let it correct.",
+    "The controller compares where it is to where it should be, and the motor listens."
+  ],
+  "question": "What makes a servo different from a plain motor?",
+  "options": [
+    "It is faster",
+    "It measures its position and corrects",
+    "It is stronger"
+  ],
+  "answer": 1,
+  "eureka": {
+    "kind": "crafted",
+    "item": "feedback:dynamotor",
+    "threshold": 3,
+    "ink": 2
+  }
+}

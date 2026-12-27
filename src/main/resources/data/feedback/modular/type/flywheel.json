@@ -1,6 +1,6 @@
 {
   "behaviour": "block",
-  "school": "mechanical:1",
+  "school": "engines:1",
   "sockets": {
     "flywheel_disc": {
       "wants": "flywheel_disc",

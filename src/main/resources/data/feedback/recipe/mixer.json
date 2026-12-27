@@ -31,5 +31,5 @@
     "floor": 1,
     "forms": ["machine_bolt"]
   },
-  "school": "chemical:1"
+  "school": "chemistry:1"
 }

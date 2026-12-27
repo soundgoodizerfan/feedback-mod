@@ -10,6 +10,5 @@
   "pattern": [ "PHP", "GCR", "PCP" ],
   "result": { "count": 1, "id": "feedback:warehouse_dock" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
-  "fasteners": { "count": 4, "floor": 2, "forms": [ "screw" ] },
-  "school": "mechanical:1"
+  "fasteners": { "count": 4, "floor": 2, "forms": [ "screw" ] }
 }

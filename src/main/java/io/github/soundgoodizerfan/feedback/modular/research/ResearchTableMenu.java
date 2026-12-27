@@ -9,11 +9,8 @@ import io.github.soundgoodizerfan.feedback.control.computer.ComputerApps;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Rites;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringAssembly;
-import io.github.soundgoodizerfan.feedback.modular.engineering.TreatiseGame;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.treatise.School;
-import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
 import io.github.soundgoodizerfan.feedback.net.HudReadoutPayload;
 import io.github.soundgoodizerfan.feedback.net.ResearchOpenPayload;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
@@ -36,18 +33,16 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The Research Table: the tabs choose between researching a treatise volume onto a Blank Treatise, an attunement written onto a
- * rite and an app written onto a blank disk (a Floppy Disk with nothing on it and the thing the app is about), a click on a listed entry picks it, {@link #BTN_RESEARCH} opens the research board. A volume needs only the blank
- * and the experience, and wants the earlier treatise of its school (and any its plan requires) in hand; no specimen is used.
- * The experience is spent whatever the score; the blank becomes the
- * volume with the score as its notes' quality, or the attunement is learned.
+ * The Research Table: the tabs choose between an attunement written onto a rite and an app written onto a blank disk (a Floppy Disk with
+ * nothing on it and the thing the app is about), a click on a listed entry picks it, {@link #BTN_RESEARCH} opens the research board. The
+ * experience is spent whatever the score. Treatises are not researched here: they are proven by building (see {@code Prototypes}).
  */
 public class ResearchTableMenu extends AbstractContainerMenu {
 
-    /** {@code BTN_TREATISES} and {@code BTN_ATTUNEMENTS} choose what is listed, {@code BTN_PICK + i} picks the i-th entry, {@code BTN_RESEARCH} opens the board. */
-    public static final int BTN_TREATISES = 1, BTN_ATTUNEMENTS = 2, BTN_RESEARCH = 3, BTN_APPS = 4, BTN_PICK = 100;
-    public static final int NOTE_NONE = 0, NOTE_NO_BLANK = 1, NOTE_NO_XP = 3, NOTE_NOTHING = 4, NOTE_WRITTEN = 5, NOTE_LEARNED = 6,
-            NOTE_NO_EARLIER = 7, NOTE_NO_PLAN = 8, NOTE_NO_OFFERING = 9, NOTE_NO_DISK = 10, NOTE_NO_SUBJECT = 11, NOTE_APP_WRITTEN = 12, NOTE_APP_FAILED = 13;
+    /** {@code BTN_APPS} and {@code BTN_ATTUNEMENTS} choose what is listed, {@code BTN_PICK + i} picks the i-th entry, {@code BTN_RESEARCH} opens the board. */
+    public static final int BTN_ATTUNEMENTS = 2, BTN_RESEARCH = 3, BTN_APPS = 4, BTN_PICK = 100;
+    public static final int NOTE_NONE = 0, NOTE_NO_BLANK = 1, NOTE_NO_XP = 3, NOTE_NOTHING = 4, NOTE_LEARNED = 6,
+            NOTE_NO_PLAN = 8, NOTE_NO_OFFERING = 9, NOTE_NO_DISK = 10, NOTE_NO_SUBJECT = 11, NOTE_APP_WRITTEN = 12, NOTE_APP_FAILED = 13;
 
     public static final int W = 304, H = 298, PAGE_X = 156, BLANK_X = 160, SECOND_X = 214, RITE_X = 268, SLOT_Y = 170, INV_X = 71, INV_Y = 212;
 
@@ -61,8 +56,6 @@ public class ResearchTableMenu extends AbstractContainerMenu {
     private ResearchPlan sentPlan;
     /** The figures of the rite game in play (rite mode); the client is only ever told these, and the replay runs over them. */
     private RitePurify.Params sentRite;
-    /** The jokers the treatise game in play was opened with (the replay runs over the same ones). */
-    private java.util.List<TreatiseHand.Joker> sentJokers = java.util.List.of();
 
     public ResearchTableMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
         this(id, inventory, new SimpleContainer(ResearchTableBlockEntity.SIZE), buf.readBlockPos());
@@ -77,22 +70,6 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         this.table = table;
         this.player = inventory.player;
         this.pos = pos;
-        addSlot(new Slot(table, ResearchTableBlockEntity.BLANK, BLANK_X, SLOT_Y) {
-            @Override
-            public boolean isActive() {
-                return mode.get() == 0;
-            }
-
-            @Override
-            public boolean mayPlace(ItemStack s) {
-                return s.is(FModular.BLANK_TREATISE.get());
-            }
-
-            @Override
-            public int getMaxStackSize() {
-                return 1;
-            }
-        });
         addSlot(new Slot(table, ResearchTableBlockEntity.OFFERING, BLANK_X, SLOT_Y) {
             @Override
             public boolean isActive() {
@@ -164,6 +141,7 @@ public class ResearchTableMenu extends AbstractContainerMenu {
                 addSlot(new Slot(inventory, column + row * 9 + 9, INV_X + column * 18, INV_Y + row * 18));
         for (int column = 0; column < 9; column++)
             addSlot(new Slot(inventory, column, INV_X + column * 18, INV_Y + 58));
+        mode.set(1);
         addDataSlot(mode);
         addDataSlot(index);
         addDataSlot(note);
@@ -200,16 +178,12 @@ public class ResearchTableMenu extends AbstractContainerMenu {
     private int ready(ServerPlayer server) {
         if (Researching.count(mode.get()) == 0)
             return NOTE_NOTHING;
-        if (mode.get() == 0 && !table.getItem(ResearchTableBlockEntity.BLANK).is(FModular.BLANK_TREATISE.get()))
-            return NOTE_NO_BLANK;
         if (mode.get() == 1 && !table.getItem(ResearchTableBlockEntity.BLANK_RITE).is(FModular.BLANK_RITE.get()))
             return NOTE_NO_BLANK;
         if (mode.get() == 2 && !Researching.blankDisk(table.getItem(ResearchTableBlockEntity.BLANK_DISK)))
             return NOTE_NO_DISK;
         if (Researching.plan(mode.get(), index.get()) == null)
             return NOTE_NO_PLAN;
-        if (!Researching.builtOn(server, access(), mode.get(), index.get()))
-            return NOTE_NO_EARLIER;
         if (mode.get() == 2 && !Researching.subjectFits(Researching.plan(2, index.get()), table.getItem(ResearchTableBlockEntity.SUBJECT)))
             return NOTE_NO_SUBJECT;
         if (mode.get() == 1 && Researching.attunementInk(effect(server), table.getItem(ResearchTableBlockEntity.OFFERING),
@@ -224,8 +198,8 @@ public class ResearchTableMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player p, int id) {
         if (!(p instanceof ServerPlayer server))
             return false;
-        if (id == BTN_TREATISES || id == BTN_ATTUNEMENTS || id == BTN_APPS) {
-            mode.set(id == BTN_APPS ? 2 : id == BTN_ATTUNEMENTS ? 1 : 0);
+        if (id == BTN_ATTUNEMENTS || id == BTN_APPS) {
+            mode.set(id == BTN_APPS ? 2 : 1);
             index.set(0);
             note.set(0);
             return true;
@@ -253,19 +227,13 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         sentMode = mode.get();
         sentIndex = index.get();
         sentPlan = plan;
-        sentInk = mode.get() == 2 ? Researching.ink(server, plan) : mode.get() == 1 ? Researching.attunementInk(effect(server), table.getItem(ResearchTableBlockEntity.OFFERING),
-                table.getItem(ResearchTableBlockEntity.REAGENT), server.level())
-                : Researching.ink(server, plan);
+        sentInk = mode.get() == 2 ? Researching.ink(server, plan) : Researching.attunementInk(effect(server),
+                table.getItem(ResearchTableBlockEntity.OFFERING), table.getItem(ResearchTableBlockEntity.REAGENT), server.level());
         sentSeed = (int) (now ^ containerId * 31L);
         sentRite = mode.get() == 1 ? Researching.riteParams(effect(server), table.getItem(ResearchTableBlockEntity.OFFERING),
                 table.getItem(ResearchTableBlockEntity.REAGENT), sentInk, server.level()) : null;
-        if (mode.get() == 0) {
-            int[] v = Researching.volume(sentIndex);
-            sentJokers = ResearchPlans.get().jokers(Treatises.mask(server, access()), School.values()[v[0]], v[1]);
-        } else
-            sentJokers = java.util.List.of();
         PacketDistributor.sendToPlayer(server, new ResearchOpenPayload(containerId, sentRite != null ? sentRite.encode() : plan.json(), sentInk, sentSeed,
-                mode.get(), mode.get() == 0 ? Researching.volume(sentIndex)[1] : 1, TreatiseHand.encode(sentJokers)));
+                mode.get(), 1, ""));
         return true;
     }
 
@@ -290,15 +258,9 @@ public class ResearchTableMenu extends AbstractContainerMenu {
             broadcastChanges();
             return;
         }
-        float quality;
-        if (mode.get() == 1) {
-            if (sentRite == null)
-                return;
-            quality = elapsed < ModularTuning.RESEARCH_MIN_TICKS ? 0f : RitePurify.replay(sentRite, sentSeed, moves).quality();
-        } else {
-            TreatiseHand hand = TreatiseHand.replay(sentPlan, sentSeed, sentInk, Researching.volume(sentIndex)[1], sentJokers, moves);
-            quality = elapsed < ModularTuning.RESEARCH_MIN_TICKS ? 0f : hand.quality(hand.reached && answer == sentPlan.answer);
-        }
+        if (sentRite == null)
+            return;
+        float quality = elapsed < ModularTuning.RESEARCH_MIN_TICKS ? 0f : RitePurify.replay(sentRite, sentSeed, moves).quality();
         int why = ready(server);
         if (why != 0) {
             note.set(why);
@@ -307,24 +269,14 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         if (!server.getAbilities().instabuild)
             server.giveExperiencePoints(-ModularTuning.RESEARCH_XP);
         ItemStack offered = table.getItem(ResearchTableBlockEntity.OFFERING).copy();
-        if (mode.get() == 1) {
-            table.getItem(ResearchTableBlockEntity.OFFERING).shrink(1);
-            table.setItem(ResearchTableBlockEntity.REAGENT, ItemStack.EMPTY);
-        }
-        if (mode.get() == 0) {
-            int[] v = Researching.volume(sentIndex);
-            School school = School.values()[v[0]];
-            table.setItem(ResearchTableBlockEntity.BLANK, TreatiseGame.onLearn(server, school, v[1], ItemStack.EMPTY, quality));
-            HudReadoutPayload.send(server, Component.translatable("message.feedback.treatise.written", Component.translatable(school.itemKey(v[1]))), 60);
-            note.set(NOTE_WRITTEN);
-        } else {
-            List<io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.Effect> list = Researching.effects();
-            var effect = Researching.variant(list.get(Math.floorMod(sentIndex, list.size())), offered);
-            Feedback.LOGGER.debug("research: offering {} writes {}", offered.getItem(), effect.id());
-            table.setItem(ResearchTableBlockEntity.BLANK_RITE, Rites.of(effect.id(), quality));
-            HudReadoutPayload.send(server, Component.translatable("message.feedback.research.learned", Component.translatable("attunement.feedback." + effect.id().getPath())), 60);
-            note.set(NOTE_LEARNED);
-        }
+        table.getItem(ResearchTableBlockEntity.OFFERING).shrink(1);
+        table.setItem(ResearchTableBlockEntity.REAGENT, ItemStack.EMPTY);
+        List<io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.Effect> list = Researching.effects();
+        var effect = Researching.variant(list.get(Math.floorMod(sentIndex, list.size())), offered);
+        Feedback.LOGGER.debug("research: offering {} writes {}", offered.getItem(), effect.id());
+        table.setItem(ResearchTableBlockEntity.BLANK_RITE, Rites.of(effect.id(), quality));
+        HudReadoutPayload.send(server, Component.translatable("message.feedback.research.learned", Component.translatable("attunement.feedback." + effect.id().getPath())), 60);
+        note.set(NOTE_LEARNED);
         table.setChanged();
         broadcastChanges();
     }

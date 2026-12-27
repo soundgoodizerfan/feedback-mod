@@ -1,6 +1,6 @@
 {
   "behaviour": "pressure",
-  "school": "chemical:1",
+  "school": "chemistry:1",
   "sockets": {
     "vessel_shell": {
       "wants": "vessel_shell",

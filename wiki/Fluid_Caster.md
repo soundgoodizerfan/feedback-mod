@@ -4,7 +4,7 @@ The fluid caster is a hand-held gun that throws a stream of whatever its tank ho
 
 ## Parts
 
-Shaped at the bench that suits the stock ([Smithing Table](Smithing_Table.md) for metal, [Woodworking Table](Woodworking_Table.md) for wood) and assembled at the [Engineering Table](Engineering_Table.md). A **Blueprint** (draw one at the [Blueprint Table](Blueprint_Table.md), under Weapons) is optional; drawing it and assembling it take Weapons Treatise II, see [Treatise](Treatise.md). The parts:
+Shaped at the bench that suits the stock ([Smithing Table](Smithing_Table.md) for metal, [Woodworking Table](Woodworking_Table.md) for wood) and assembled at the [Engineering Table](Engineering_Table.md). A **Blueprint** (draw one at the [Blueprint Table](Blueprint_Table.md), under Weapons) is optional; drawing it and assembling it take Guns Treatise I, see [Treatise](Treatise.md). The parts:
 
 | Part | Takes | Does |
 | --- | --- | --- |

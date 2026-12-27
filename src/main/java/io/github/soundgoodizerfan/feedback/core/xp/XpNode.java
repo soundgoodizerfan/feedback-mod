@@ -22,6 +22,10 @@ public interface XpNode {
     default void xpSet(XpStore store) {
     }
 
+    /** The run this node is on moved {@code points}: into it, out of it, or between its containers. */
+    default void moved(int points) {
+    }
+
     /** Points per tick this node moves per level of difference; a node that is not a wire does not limit the run. */
     default float conductance() {
         return Float.MAX_VALUE;

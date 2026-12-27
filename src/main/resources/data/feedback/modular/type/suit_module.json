@@ -1,6 +1,6 @@
 {
   "behaviour": "held_module",
-  "school": "robotics:1",
+  "school": "exosuits:1",
   "sockets": {
     "module_casing": {
       "wants": "module_casing",

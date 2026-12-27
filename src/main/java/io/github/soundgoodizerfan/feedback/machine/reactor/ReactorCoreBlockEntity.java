@@ -396,7 +396,20 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
         }
         step(server, now, false);
         setChanged();
+        if (isRemoved())
+            return;
+        // a prototype: a chain that holds itself proves it, and one worn out breaches like any core
+        sustained = meanK >= ReactorTuning.REACTOR_K_CRITICAL && power > 0.05f ? sustained + 1 : 0;
+        if (now % 20 == 0 && power > 0f) {
+            if (sustained >= 200)
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
+                breach(server);
+        }
     }
+
+    /** Ticks the chain has held itself; transient. */
+    private int sustained;
 
     /**
      * A core back from an unloaded chunk. One that was running is simulated tick by tick for up to {@code REACTOR_OFFLINE_MAX_TICKS}
@@ -465,7 +478,8 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
         }
 
         float cells = f + (f == 0 && starSeated ? ReactorTuning.REACTOR_STAR_IDLE_CELLS : 0f);
-        float work = power * cells * ReactorTuning.REACTOR_CELL_WORK;
+        float work = power * cells * ReactorTuning.REACTOR_CELL_WORK
+                * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(server, worldPosition);
         decayWork = Math.max(decayWork * (1f - 1f / ReactorTuning.REACTOR_DECAY_TAU_TICKS), ReactorTuning.REACTOR_DECAY_SHARE * work);
         Heat.warm(this, work + decayWork);
         coolant();

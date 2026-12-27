@@ -72,8 +72,8 @@ public final class Sighting {
     }
 
     /**
-     * Server: the client says it sighted {@code id}; check it. The first sighting of anything gives the study (the advancement, Aerospace
-     * Treatise IV and a sky notebook); every planet not yet resolved is written into the person's notes (what the notebook lists).
+     * Server: the client says it sighted {@code id}; check it. The first sighting of anything gives the study (the advancement, The Wandering
+     * Lights treatise and a sky notebook); every planet not yet resolved is written into the person's notes (what the notebook lists).
      */
     public static void claim(ServerPlayer player, String id) {
         SkyBodies.Body body = SkyBodies.byId(id);
@@ -94,7 +94,7 @@ public final class Sighting {
         }
         player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1f);
         if (first) {
-            player.getInventory().placeItemBackInInventory(Treatises.of(School.AEROSPACE, 4));
+            player.getInventory().placeItemBackInInventory(Treatises.of(School.WANDERING_LIGHTS, 1));
             player.getInventory().placeItemBackInInventory(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.SKY_NOTEBOOK.get()));
             Awards.give(player, EVENT);
         } else {

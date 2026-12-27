@@ -162,7 +162,8 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
     @Override
     public float sourceAmps() {
         // A slow shaft has less power to give: the packets a tick fall with the speed under the rated one.
-        return shaftRpm > 0 ? ratedAmps * condition * Math.min(1f, shaftRpm / ratedRpm) : 0;
+        return shaftRpm > 0 ? ratedAmps * condition * Math.min(1f, shaftRpm / ratedRpm)
+                * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition) : 0;
     }
 
     /** The speed the packet it sees would carry a motor to with no load at all: the rated speed at the rated packet, more for a bigger one. */
@@ -217,7 +218,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
 
     /** The torque the current delivered last tick puts on the shaft as a motor, in Su, as much as the winding's condition lets through. */
     public Su getShaftTorque() {
-        return new Su(getAmps() * getSuPerAmp() * condition);
+        return new Su(getAmps() * getSuPerAmp() * condition * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition));
     }
 
     public void tickServer() {
@@ -225,6 +226,11 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
         shaftRpm = shaft == null ? 0 : Math.abs(shaft.getRpm().value());
         if (shaft == null || shaft.getNetwork() == null)
             return;
+        if (getAmps() > 0 && shaftRpm > 0 && level instanceof net.minecraft.server.level.ServerLevel server && server.getGameTime() % 20 == 0) {
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
+                return;
+        }
         if (generator()) {
             if (getAmps() > 0)
                 shaft.getNetwork().carry(Referral.torque(getShaftLoad(), shaft.getRatio()));

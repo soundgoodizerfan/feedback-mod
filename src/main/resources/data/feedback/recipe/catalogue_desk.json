@@ -11,6 +11,6 @@
   "result": { "count": 1, "id": "feedback:catalogue_desk" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 4, "floor": 2, "forms": [ "screw" ] },
-  "school": "electrical:2",
+  "school": "electricity:2",
   "carries_circuit": true
 }

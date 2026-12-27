@@ -42,12 +42,9 @@ public record ResearchCard(School school, int volume, ResourceLocation effect, S
     private static final int WIDTH = 168, HEIGHT = 96;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
-    /** Every volume with the types it takes, then every attunement (each is researched into a rite, again for a better one). */
+    /** Every attunement (each is researched into a rite, again for a better one). */
     public static List<ResearchCard> cards(List<ResearchPlans.Subject> first, Map<ResourceLocation, Attunements.Effect> effects) {
         List<ResearchCard> out = new ArrayList<>();
-        for (School school : School.values())
-            for (int v = 1; v <= school.volumes(); v++)
-                out.add(new ResearchCard(school, v, null, "", "", false, null, ""));
         for (var e : effects.values()) {
             String grade = e.target() < 0.35f ? "modest" : e.target() < 0.65f ? "good" : e.target() < 0.85f ? "fine" : "exceptional";
             out.add(new ResearchCard(null, 0, e.id(), grade, e.offering().orElse("hardness"), e.reagent().isPresent(), null, ""));

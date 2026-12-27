@@ -1,0 +1,111 @@
+{
+  "school": "guns",
+  "volume": 1,
+  "title": "A flash in a tube",
+  "concepts": {
+    "spring": {
+      "label": "A spring",
+      "traits": [
+        "stored",
+        "push"
+      ]
+    },
+    "stored_energy": {
+      "label": "Stored energy",
+      "traits": [
+        "stored",
+        "release"
+      ]
+    },
+    "release": {
+      "label": "Release",
+      "traits": [
+        "release",
+        "fast"
+      ]
+    },
+    "bolt": {
+      "label": "A bolt",
+      "traits": [
+        "push",
+        "fast"
+      ]
+    },
+    "powder": {
+      "label": "Powder",
+      "traits": [
+        "stored",
+        "heat"
+      ]
+    },
+    "flash": {
+      "label": "A flash",
+      "traits": [
+        "fast",
+        "heat"
+      ]
+    },
+    "heat": {
+      "label": "Heat",
+      "traits": [
+        "heat",
+        "gas"
+      ]
+    },
+    "gas": {
+      "label": "Hot gas",
+      "traits": [
+        "gas",
+        "pressure"
+      ]
+    },
+    "pressure": {
+      "label": "Pressure",
+      "traits": [
+        "pressure",
+        "confined"
+      ]
+    },
+    "tube": {
+      "label": "A tube",
+      "traits": [
+        "confined",
+        "push"
+      ]
+    },
+    "plug": {
+      "label": "A plug",
+      "traits": [
+        "confined",
+        "heat"
+      ]
+    },
+    "gas_push": {
+      "label": "Gas pushes",
+      "traits": [
+        "gas",
+        "push"
+      ]
+    }
+  },
+  "start": "spring",
+  "goal": "gas_push",
+  "replay": [
+    "You pack powder behind a plug and light it. The flash that only startled you outdoors now has nowhere to go.",
+    "The tube creaks. The bolt leaves it faster than any spring has thrown it.",
+    "It was never the flash that moved the bolt."
+  ],
+  "question": "What pushed the bolt out of the tube?",
+  "options": [
+    "The spring in the plug",
+    "Hot gas from the burning powder, with nowhere else to go",
+    "The flash of light itself"
+  ],
+  "answer": 1,
+  "eureka": {
+    "kind": "used",
+    "item": "minecraft:crossbow",
+    "threshold": 50,
+    "ink": 2
+  }
+}

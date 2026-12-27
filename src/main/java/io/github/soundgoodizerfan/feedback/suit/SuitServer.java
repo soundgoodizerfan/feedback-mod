@@ -12,6 +12,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.machine.battery.BatteryStack;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
 import io.github.soundgoodizerfan.feedback.net.SuitPayload;
 import io.github.soundgoodizerfan.feedback.net.SuitSyncPayload;
@@ -63,6 +64,8 @@ public final class SuitServer {
         float handForce = 1f, handSpeed = 1f, handGrip;
         /** Ticks the seated star has burned since the chestplate was last written. */
         int starTicks;
+        /** Where the wearer was a second ago, and the ground a prototype suit has carried them over toward its proof. */
+        double lastX, lastZ, carried;
         boolean cut, dash, hopped, powered, striding, nv, asked, jet, cloak, reel, blade;
         /** Ticks left before each cast may fire again, by {@link SuitCast} ordinal; how many of its pooled charges are spent; the game time of the last spend. */
         final int[] cool = new int[SuitCast.values().length], used = new int[SuitCast.values().length];
@@ -211,7 +214,8 @@ public final class SuitServer {
             r = run(p, rig);
         r.pas = rig.pas();
         SuitMounts.tick(p);
-        if (rig.mod() != null && rig.mod()[SuitModules.PROGRAM_FN] > 0f)
+        // a prototype suit runs no program: it is worked by hand only
+        if (rig.mod() != null && rig.mod()[SuitModules.PROGRAM_FN] > 0f && !prototype(p))
             SuitPrograms.tick(p, rig.mod());
         else
             SuitPrograms.forget(p);
@@ -315,6 +319,8 @@ public final class SuitServer {
             if (r.blade)
                 stopBlade(p, r);
         }
+        if (p.tickCount % 20 == 0)
+            prototypeSecond(p, r, chest, powered ? m : null);
         r.cloak = powered && m != null && m[SuitModules.CLOAK] > 0f;
         r.pending += drawn;
         r.draw = drawn;
@@ -370,6 +376,40 @@ public final class SuitServer {
             r.sinceWrite = 0;
         }
         sync(p, r, rig, chest, bt, left, limit);
+    }
+
+    // --- prototypes -----------------------------------------------------------------------------------
+
+    private static final EquipmentSlot[] WORN = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+    private static boolean prototype(ServerPlayer p) {
+        for (EquipmentSlot slot : WORN)
+            if (Prototypes.is(p.getItemBySlot(slot)))
+                return true;
+        return false;
+    }
+
+    /** A second of a prototype suit: its powered pieces spend it, and ground covered under its drive is what proves it. */
+    private static void prototypeSecond(ServerPlayer p, Run r, ItemStack chest, float[] m) {
+        double step = Math.hypot(p.getX() - r.lastX, p.getZ() - r.lastZ);
+        r.lastX = p.getX();
+        r.lastZ = p.getZ();
+        if (m == null || !prototype(p))
+            return;
+        boolean drive = m[SuitModules.STRENGTH] > 0f || m[SuitModules.STRIDE] > 0f || r.dash || m[SuitModules.JET] + m[SuitModules.PACK] > 0f;
+        // further than a suit goes in a second is a teleport, not carrying
+        if (drive && !p.isPassenger() && !p.getAbilities().flying && !p.isFallFlying() && step < SuitTuning.PROTOTYPE_CARRY_STEP) {
+            r.carried += step;
+            if (r.carried >= SuitTuning.PROTOTYPE_CARRY_BLOCKS) {
+                r.carried = 0;
+                for (EquipmentSlot slot : WORN)
+                    Prototypes.prove(p.serverLevel(), p.blockPosition(), p.getItemBySlot(slot));
+            }
+        }
+        ItemStack battery = ExoSuit.battery(chest).copy();
+        for (EquipmentSlot slot : WORN)
+            if (Prototypes.work(p.serverLevel(), p.blockPosition(), p.getItemBySlot(slot), 20) && slot == EquipmentSlot.CHEST && !battery.isEmpty())
+                p.getInventory().placeItemBackInInventory(battery);
     }
 
     // --- casts ----------------------------------------------------------------------------------------

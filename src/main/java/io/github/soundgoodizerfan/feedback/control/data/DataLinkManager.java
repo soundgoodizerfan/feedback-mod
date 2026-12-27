@@ -60,6 +60,12 @@ public final class DataLinkManager {
         }
         UUID id = player.getUUID();
         Level level = node.getNodeLevel();
+        // A prototype cannot be read or driven by wire; a prototype controller may still switch other things.
+        if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(level, node.getNodePos())
+                && !(node.getNodeOwner() instanceof io.github.soundgoodizerfan.feedback.control.controller.ControllerHost)) {
+            player.displayClientMessage(Component.translatable("message.feedback.prototype.unknown"), true);
+            return;
+        }
         DataNodeRef previous = Optional.ofNullable(pending.remove(id))
                 .filter(p -> p.dimension() == level.dimension()).map(Pending::ref).orElse(null);
 

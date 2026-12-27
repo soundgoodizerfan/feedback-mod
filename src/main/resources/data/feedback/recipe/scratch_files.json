@@ -10,5 +10,5 @@
   "result": { "count": 1, "id": "feedback:scratch_files" },
   "tool": [ { "ability": "feedback:file", "wear": 1 } ],
   "fasteners": { "count": 0, "floor": 1 },
-  "school": "materials:1"
+  "school": "machine_shop:1"
 }

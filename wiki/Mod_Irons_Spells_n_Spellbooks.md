@@ -104,7 +104,7 @@ Eleven [relic](Relics.md) parts carry the abilities of Iron's gear. Parts that I
 - **Hellrazor** sickle head: smithed from a Decrepit Scythe with a Pyrium Ingot and a Timeless Slurry template.
 - **Legionnaire Flamberge** blade: smithed from a Keeper's Flamberge with a Pyrium Ingot and a Timeless Slurry template.
 
-Four have no Iron's recipe and are made at the [Engineering Table](Engineering_Table.md) with a hammer and a file in the hand tool slots and the Weapons [treatise](Treatise.md) held. A hard plate is any plate of hardness 10 or more.
+Four have no Iron's recipe and are made at the [Engineering Table](Engineering_Table.md) with a hammer and a file in the hand tool slots. A hard plate is any plate of hardness 10 or more.
 
 - **Misery** blade: a steel plate, an Arcane Ingot and a wither skeleton skull in a column from top to bottom.
 - **Magehunter** blade: a Mithril Ingot at the top, a Mithril Ingot on each side of a hard plate in the middle row, and Weapon Parts at the bottom.

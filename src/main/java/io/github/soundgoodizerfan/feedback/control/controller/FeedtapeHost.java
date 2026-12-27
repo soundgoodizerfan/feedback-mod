@@ -220,8 +220,15 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
             }
         }
         if (c.node().writeSignal(0, on) != 0)
-            core.events.accept(on ? "switch_on" : "switch_off", device);
+            switched(on, device);
         return null;
+    }
+
+    /** Something changed state on this circuit's word. */
+    private void switched(boolean on, String device) {
+        core.events.accept(on ? "switch_on" : "switch_off", device);
+        if (core.host instanceof ElectricControllerBlockEntity c && c.getLevel() instanceof net.minecraft.server.level.ServerLevel server)
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, c.getBlockPos());
     }
 
     // --- Host ---------------------------------------------------------------------------------
@@ -305,7 +312,7 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
                 boolean on = method.equals("on") || (method.equals("set") && bool(args, 0, true));
                 int changed = node.writeSignal(0, on);
                 if (changed != 0)
-                    core.events.accept(on ? "switch_on" : "switch_off", device.name());
+                    switched(on, device.name());
             }
             case "engaged" -> out.value(node instanceof Switchable sw && sw.isEngaged());
             case "level" -> {

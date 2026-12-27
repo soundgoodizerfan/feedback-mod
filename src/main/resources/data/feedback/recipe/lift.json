@@ -10,6 +10,5 @@
   "pattern": ["PPP", "BTB", "PSG"],
   "result": {"count": 1, "id": "feedback:lift"},
   "tool": [{"ability": "feedback:hammer", "wear": 1}],
-  "fasteners": {"count": 4, "floor": 1, "forms": ["machine_bolt"]},
-  "school": "mechanical:1"
+  "fasteners": {"count": 4, "floor": 1, "forms": ["machine_bolt"]}
 }

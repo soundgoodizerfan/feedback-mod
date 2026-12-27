@@ -4,7 +4,7 @@ A path from wrought iron to a working [Warehouse](Warehouse.md): one aisle that 
 
 ## What you need
 
-- A [Warehouse Dock](Warehouse_Dock.md) and a [Shuttle Head](Warehouse.md#shuttle-head), made at the [Engineering Table](Engineering_Table.md) with Mechanical [Treatise](Treatise.md) I.
+- A [Warehouse Dock](Warehouse_Dock.md) and a [Shuttle Head](Warehouse.md#shuttle-head), made at the [Engineering Table](Engineering_Table.md).
 - [Warehouse Rail](Warehouse.md#warehouse-rail).
 - [Pallet Racks](Pallet_Rack.md), drawn at the [Blueprint Table](Blueprint_Table.md). The frame and shelf materials set [how much a bay bears](Pallet_Rack.md#bay-strength).
 - A [shaft](Shaft.md) with power on it ([Rotation](Rotation.md)).
@@ -78,7 +78,7 @@ Failure points:
 
 ## Catalog Desk
 
-1. Place a [Catalog Desk](Catalog_Desk.md), which takes Electrical [Treatise](Treatise.md) II to make.
+1. Place a [Catalog Desk](Catalog_Desk.md), which takes Electricity [Treatise](Treatise.md) II to make.
 2. Wire it for power.
 3. With the [Data Connector](Data_Connector.md#linking-nodes), right-click the desk and then a dock. Repeat for each dock.
 4. Search and order from the desk. The goods come out of the docks that hold them ([Orders](Catalog_Desk.md#orders)).

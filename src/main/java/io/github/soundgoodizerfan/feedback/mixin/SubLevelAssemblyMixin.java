@@ -25,4 +25,11 @@ public abstract class SubLevelAssemblyMixin {
             moves.put(pos.immutable(), transform.apply(pos));
         io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.moved(level, transform.getLevel(), moves, transform.getRotation());
     }
+
+    /** Prototype marks live in the chunk, and the chunks of a new body exist only once the blocks are in it. */
+    @Inject(method = "moveBlocks", at = @At("RETURN"))
+    private static void feedback$movePrototypes(ServerLevel level, SubLevelAssemblyHelper.AssemblyTransform transform,
+            Iterable<BlockPos> blocks, CallbackInfo callback) {
+        io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.moved(level, transform.getLevel(), blocks, transform::apply);
+    }
 }

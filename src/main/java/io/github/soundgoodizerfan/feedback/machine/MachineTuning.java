@@ -727,4 +727,7 @@ public final class MachineTuning {
 
     /** Placeholder [OPEN]. A control surface's full deflection, in radians (about 29 degrees); the arm's force limit is the driver's (STEER_ARM_SU). */
     public static final float SURFACE_MAX_ANGLE = 0.5f;
+
+    /** The life a prototype hammer spends on a stroke at a piece. */
+    public static final int PROTOTYPE_STROKE_TICKS = 20;
 }

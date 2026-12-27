@@ -1,0 +1,107 @@
+{
+  "school": "explosives",
+  "volume": 1,
+  "title": "The shaped blast",
+  "concepts": {
+    "compressor": {
+      "label": "A compressor",
+      "traits": [
+        "dense",
+        "gas"
+      ]
+    },
+    "gas": {
+      "label": "Gas",
+      "traits": [
+        "gas",
+        "mix",
+        "dense"
+      ]
+    },
+    "fuel": {
+      "label": "Fuel",
+      "traits": [
+        "fuel",
+        "mix"
+      ]
+    },
+    "oxidiser": {
+      "label": "An oxidiser",
+      "traits": [
+        "mix",
+        "dense"
+      ]
+    },
+    "mix": {
+      "label": "A mix",
+      "traits": [
+        "mix",
+        "burn",
+        "spark"
+      ]
+    },
+    "spark": {
+      "label": "A spark",
+      "traits": [
+        "spark",
+        "burn"
+      ]
+    },
+    "burn": {
+      "label": "Burning",
+      "traits": [
+        "burn",
+        "expand",
+        "fuel"
+      ]
+    },
+    "confine": {
+      "label": "Confinement",
+      "traits": [
+        "expand",
+        "confined"
+      ]
+    },
+    "casing": {
+      "label": "A casing",
+      "traits": [
+        "confined",
+        "hard"
+      ]
+    },
+    "fragment": {
+      "label": "Fragments",
+      "traits": [
+        "hard",
+        "shatter"
+      ]
+    },
+    "blast": {
+      "label": "A blast",
+      "traits": [
+        "expand",
+        "shatter"
+      ]
+    }
+  },
+  "start": "compressor",
+  "goal": "blast",
+  "replay": [
+    "Burn a mix in the open and it flares. Burn it shut in and it does not flare.",
+    "The casing is the difference between a fire and a charge.",
+    "Score the casing and the fragments are part of the blast."
+  ],
+  "question": "What turns a burning mix into a blast?",
+  "options": [
+    "More fuel alone",
+    "Confinement",
+    "A hotter spark"
+  ],
+  "answer": 1,
+  "eureka": {
+    "kind": "used",
+    "item": "minecraft:flint_and_steel",
+    "threshold": 30,
+    "ink": 2
+  }
+}

@@ -1,11 +1,10 @@
 {
   "volumes": [
-    "weapons:3",
-    "robotics:1",
-    "materials:1",
-    "electrical:3",
-    "electrical:4",
-    "experience:3",
-    "aerospace:1"
+    "guns:2",
+    "exosuits:1",
+    "machine_shop:1",
+    "electricity:3",
+    "electricity:4",
+    "propellers:1"
   ]
 }

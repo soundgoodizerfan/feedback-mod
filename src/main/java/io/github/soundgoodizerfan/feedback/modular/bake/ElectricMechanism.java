@@ -231,19 +231,20 @@ public final class ElectricMechanism implements GunMechanism {
         GunFigures figures = p.figures();
         if (shooter instanceof Player player)
             figures = figures.withSpread(GunStance.of(player, aimed));
+        float work = p.work() * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(gun);
         int pumps = spec.pump() ? ModularElectricGun.pumps(gun) : 0;
         boolean blasted = pumps >= ModularTuning.EGUN_PUMP_MAX;
         // The third pump drives the lever hardest: a weak lever bends, which wears the gun.
         if (blasted && spec.pumpLever() < 1f)
             GunCondition.misuse(gun, ModularTuning.EGUN_PUMP_LEVER_WEAR * (1f - spec.pumpLever()));
         if (blasted)
-            pumpBlast(level, shooter, ModularTuning.EGUN_PUMP_BLAST_MULT * spec.damage(spec.delivered(p.work())));
+            pumpBlast(level, shooter, ModularTuning.EGUN_PUMP_BLAST_MULT * spec.damage(spec.delivered(work)));
         else if (spec.seat() == Seat.CORE_BREECH) {
             // The one seat whose shot is a slow gout of heat, not a beam: pellets with a splitter, else one big one.
             float widen = 1f + ModularTuning.EGUN_PUMP_SPREAD * pumps;
             int beams = spec.beams() > 0 ? spec.beams() + Math.round(spec.beams() * ModularTuning.EGUN_PUMP_BEAMS * pumps) : 1;
             float cone = beams > 1 ? ModularTuning.EGUN_SPLIT_DEG_PER_BEAM * beams * widen : figures.spreadDeg() * widen;
-            HeatPellets.launch(level, shooter, spec.delivered(p.work()), spec.cutoff(p.zoomShare()) * ModularTuning.EGUN_CORE_RANGE, beams, cone, yaw, pitch, ModularElectricGun.colourOf(gun), spec.malefic() ? band : null);
+            HeatPellets.launch(level, shooter, spec.delivered(work), spec.cutoff(p.zoomShare()) * ModularTuning.EGUN_CORE_RANGE, beams, cone, yaw, pitch, ModularElectricGun.colourOf(gun), spec.malefic() ? band : null);
         } else {
             // Each pump widens the spread; a splitter also throws more beams, the way buckshot throws more pellets.
             float widen = 1f + ModularTuning.EGUN_PUMP_SPREAD * pumps;
@@ -253,7 +254,7 @@ public final class ElectricMechanism implements GunMechanism {
             var barrel = build == null ? null : build.fill("barrel");
             if (barrel != null)
                 io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launching(shooter, gun, barrel.material());
-            PulseShot.fire(level, shooter, gun, new PulseShot.Plan(spec.delivered(p.work()), spec.cutoff(p.zoomShare()), spec.pierce(p.holdShare()),
+            PulseShot.fire(level, shooter, gun, new PulseShot.Plan(spec.delivered(work), spec.cutoff(p.zoomShare()), spec.pierce(p.holdShare()),
                     ModularElectricGun.colourOf(gun), beams, spec.fork(), spec.seat() == Seat.CYLINDER, band, figures.spreadDeg() * widen, widen, spec.style(),
                     spec.bounces(p.holdShare()), spec.coherence(), spec.malefic()), yaw, pitch);
             io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launched();

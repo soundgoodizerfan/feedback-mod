@@ -1,6 +1,6 @@
 {
   "behaviour": "element",
-  "school": "electrical:3",
+  "school": "electricity:3",
   "sockets": {
     "resonator_crystal": {
       "wants": "resonator_crystal",

@@ -82,7 +82,6 @@
       "features": [
         "butcher"
       ],
-      "school": "weapons:1",
       "params": {
         "animal_mult": 1.5,
         "extra_chance": 0.5,
@@ -103,7 +102,6 @@
       "features": [
         "line_cut"
       ],
-      "school": "weapons:1",
       "params": {
         "line_mult": 0.7,
         "main_mult": 0.9,

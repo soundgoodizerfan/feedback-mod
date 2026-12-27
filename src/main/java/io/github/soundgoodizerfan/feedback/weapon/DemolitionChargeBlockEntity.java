@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.weapon;
 
 import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
@@ -170,6 +171,8 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
 
     /** "12 packed, steel casing" -- free to read, the figures of the charge are what is in it. */
     public Component describe() {
+        if (level != null && Prototypes.is(level, worldPosition))
+            return Component.translatable("message.feedback.prototype.unknown");
         Component case_ = casing == null ? Component.translatable("message.feedback.demolition.bare")
                 : Component.translatable("message.feedback.demolition.casing", Material.name(casing));
         return Component.translatable("message.feedback.demolition.contents", packed(), GunTuning.DEMO_FILLER_MAX, case_,
@@ -225,6 +228,8 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
         // What did not burn goes up as fire: a fuel-rich charge is a firebomb, a weak one.
         boolean fire = made != null ? made.fire() : blend.map(Blast::fire).orElse(false);
         Blast.Packed shrapnel = made;
+        var prototype = Prototypes.at(server, at);
+        Prototypes.clear(server, at);
         server.removeBlockEntity(at);
         server.removeBlock(at, false);
         if (power < FTuning.DEMO_POWER_MIN || Blast.damp(server, net.minecraft.world.phys.Vec3.atCenterOf(at), cased)) {
@@ -232,21 +237,28 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
             server.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1f, 0.8f);
             return;
         }
-        if (made != null && made.shaped() && bore != null) {
-            // A shaped charge mines: a narrow bore in the wall it sits on, only what the power can break, and a blast that breaks nothing.
-            shapedBore(server, at, power);
-            server.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, power * GunTuning.SHAPED_SPILL, false, Level.ExplosionInteraction.NONE);
-        } else
-            server.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, power, fire, Level.ExplosionInteraction.TNT);
+        float strength = prototype == null ? power : power * Prototypes.OUTPUT;
+        boolean[] bored = {false};
+        boolean broke = Prototypes.breaks(() -> {
+            if (made != null && made.shaped() && bore != null) {
+                // A shaped charge mines: a narrow bore in the wall it sits on, only what the power can break, and a blast that breaks nothing.
+                bored[0] = shapedBore(server, at, strength);
+                server.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, strength * GunTuning.SHAPED_SPILL, false, Level.ExplosionInteraction.NONE);
+            } else
+                server.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, strength, fire, Level.ExplosionInteraction.TNT);
+        });
+        if (prototype != null && (broke || bored[0]))
+            Prototypes.prove(server, at, prototype);
         if (shrapnel != null)
             Blast.scatter(server, null, lighter == null ? null : server.getServer().getPlayerList().getPlayer(lighter),
-                    net.minecraft.world.phys.Vec3.atCenterOf(at), power, shrapnel);
+                    net.minecraft.world.phys.Vec3.atCenterOf(at), strength, shrapnel);
     }
 
     /** Breaks the blocks along {@link #bore} from the charge, as far as {@code power} carries, none harder than it can cut; stops at the first it cannot. */
-    private void shapedBore(ServerLevel server, BlockPos from, float power) {
+    private boolean shapedBore(ServerLevel server, BlockPos from, float power) {
         int reach = (int) (power * GunTuning.SHAPED_BORE_PER_POWER);
         float cut = power * GunTuning.SHAPED_HARDNESS_PER_POWER;
+        boolean broke = false;
         for (int i = 1; i <= reach; i++) {
             BlockPos p = from.relative(bore, i);
             var state = server.getBlockState(p);
@@ -254,9 +266,10 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
                 continue;
             float hardness = state.getDestroySpeed(server, p);
             if (hardness < 0f || hardness > cut)
-                return;
-            server.destroyBlock(p, true);
+                break;
+            broke |= server.destroyBlock(p, true);
         }
+        return broke;
     }
 
     @Override

@@ -22,5 +22,5 @@
     "floor": 2,
     "forms": ["machine_bolt"]
   },
-  "school": "mechanical:2"
+  "school": "engines:2"
 }

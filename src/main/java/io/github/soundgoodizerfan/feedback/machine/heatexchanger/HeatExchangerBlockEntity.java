@@ -189,6 +189,11 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
             condition = Math.max(CONDITION_FLOOR, condition - SHOCK_WEAR_PER_TICK * Math.min(2f, gap / SHOCK_TU - 1f) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(this));
             setChanged();
         }
-        Heat.exchange(a.host(), b.host(), new Conductance(figures.get("Conductance", FTuning.HEAT_EXCHANGER_CONDUCTANCE.workPerTickPerTu()) * condition * length));
+        Heat.exchange(a.host(), b.host(), new Conductance(figures.get("Conductance", FTuning.HEAT_EXCHANGER_CONDUCTANCE.workPerTickPerTu()) * condition * length
+                * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition)));
+        if (gap > 1f && level.getGameTime() % 20 == 0 && level instanceof net.minecraft.server.level.ServerLevel server) {
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20);
+        }
     }
 }

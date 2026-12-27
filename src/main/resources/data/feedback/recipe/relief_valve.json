@@ -8,6 +8,5 @@
   "pattern": [ " V ", "SKS", "SSS" ],
   "result": { "count": 1, "id": "feedback:relief_valve" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
-  "fasteners": { "count": 3, "floor": 1, "forms": [ "screw" ] },
-  "school": "mechanical:1"
+  "fasteners": { "count": 3, "floor": 1, "forms": [ "screw" ] }
 }

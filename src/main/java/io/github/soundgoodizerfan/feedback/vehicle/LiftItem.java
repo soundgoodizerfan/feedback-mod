@@ -3,6 +3,11 @@
 package io.github.soundgoodizerfan.feedback.vehicle;
 
 
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototype;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
 import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.companion.SableCompanion;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
@@ -132,6 +137,17 @@ public class LiftItem extends BlockItem {
         if (seat == null)
             return null;
 
+        ListTag prototypes = new ListTag();
+        for (BlockPos p : BlockPos.betweenClosed(min, min.offset(size).offset(-1, -1, -1))) {
+            Prototype mark = Prototypes.at(level, p);
+            if (mark == null)
+                continue;
+            CompoundTag entry = new CompoundTag();
+            entry.putLong("Pos", p.subtract(min).asLong());
+            entry.put("Mark", Prototype.CODEC.encodeStart(NbtOps.INSTANCE, mark).getOrThrow());
+            prototypes.add(entry);
+            Prototypes.clear(level, p);
+        }
         LiftBlockEntity.forget(level, body.getUniqueId());
         for (BlockPos p : BlockPos.betweenClosed(min, min.offset(size).offset(-1, -1, -1))) {
             Clearable.tryClear(level.getBlockEntity(p));
@@ -144,6 +160,7 @@ public class LiftItem extends BlockItem {
         CompoundTag tag = template.save(new CompoundTag());
         tag.put("Seat", NbtUtils.writeBlockPos(seat));
         tag.putInt("Count", count);
+        tag.put("Prototypes", prototypes);
         return tag;
     }
 
@@ -177,6 +194,11 @@ public class LiftItem extends BlockItem {
                 return "no_room";
         level.setBlock(lift, FVehicles.LIFT.get().defaultBlockState(), Block.UPDATE_ALL);
         template.placeInWorld(level, origin, origin, settings, level.random, FLAGS);
+        for (Tag t : creation.getList("Prototypes", Tag.TAG_COMPOUND)) {
+            CompoundTag entry = (CompoundTag) t;
+            Prototype.CODEC.parse(NbtOps.INSTANCE, entry.get("Mark")).result()
+                    .ifPresent(mark -> Prototypes.place(level, origin.offset(BlockPos.of(entry.getLong("Pos"))), mark));
+        }
         return level.getBlockEntity(lift) instanceof LiftBlockEntity be ? be.lift(level) : "empty";
     }
 

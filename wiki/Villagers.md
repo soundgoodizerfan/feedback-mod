@@ -171,21 +171,20 @@ Some professions sell a **blueprint** at a high price, one use per restock. A bl
 
 Farmers and butchers sell a [Recipe Card](Prep_Table.md#recipe-cards), one use per restock: a wrap card from a farmer (8 emeralds, trade level 3) and a skewer card from a butcher (6 emeralds, level 2). A card tells the kinds of food, the dish type and the cuisine of a dish; its tooltip lists them.
 
-Six professions also sell **treatises**, one of each volume, at a high trade level; see [Treatise](Treatise.md#obtaining).
+Six professions also sell **treatises** at a high trade level; see [Treatise](Treatise.md#obtaining).
 
 | Profession | Treatise | Price (emeralds) | Level |
 | --- | --- | --- | --- |
-| Weaponsmith | Weapons Treatise I: Blades and Heads | 32 | 4 |
-| Weaponsmith | Weapons Treatise II: Firearms | 40 | 5 |
-| Weaponsmith | Weapons Treatise III: Electric Guns | 48 | 5 |
-| Toolsmith | Mechanical Treatise I: Engines, Flywheels and Dynamotors | 32 | 4 |
-| Toolsmith | Mechanical Treatise II: Transmission | 40 | 5 |
-| Cartographer | Aerospace Treatise I: Propellers | 40 | 5 |
-| Cartographer | Aerospace Treatise II: Thrusters | 40 | 5 |
-| Librarian | Robotics Treatise I: Suit Modules | 40 | 5 |
-| Cleric | Chemical Treatise I: Pressure Vessels | 32 | 4 |
-| Cleric | Chemical Treatise II: Heat and Compression | 40 | 5 |
-| Mason | Materials Treatise I: Machine-Shop Consumables | 32 | 4 |
+| Weaponsmith | Guns Treatise I | 40 | 5 |
+| Weaponsmith | Guns Treatise II: Pulse Guns | 48 | 5 |
+| Toolsmith | Engines Treatise I | 32 | 4 |
+| Toolsmith | Engines Treatise II: Transmissions | 40 | 5 |
+| Cartographer | Propellers Treatise | 40 | 5 |
+| Cartographer | Rockets Treatise I: Thrusters | 40 | 5 |
+| Librarian | Exosuits Treatise | 40 | 5 |
+| Cleric | Chemistry Treatise I: Pressure | 32 | 4 |
+| Cleric | Chemistry Treatise II: Heat and Reactions | 40 | 5 |
+| Mason | Machine Shop Treatise I | 32 | 4 |
 
 Blueprints for tools and armor carry the type's default design. Gun blueprints carry that gun's design.
 

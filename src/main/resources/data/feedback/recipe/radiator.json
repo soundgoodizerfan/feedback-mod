@@ -9,5 +9,5 @@
   "result": { "count": 1, "id": "feedback:radiator" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 4, "floor": 1, "forms": [ "rivet" ] },
-  "school": "mechanical:1"
+  "school": "engines:1"
 }

@@ -266,6 +266,8 @@ public final class SuitMounts {
                 pitch += (p.getRandom().nextFloat() - 0.5f) * 2f * err;
             }
         }
+        if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(gun))
+            return false; // a prototype fires from a hand only
         Tu before = ItemHeat.get(gun, p.level());
         boolean fired;
         io.github.soundgoodizerfan.feedback.weapon.GunShots.muzzle(origin);

@@ -5,5 +5,5 @@
   "result": { "count": 1, "id": "feedback:usb_port" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 2, "floor": 1, "forms": ["machine_bolt"] },
-  "school": "electrical:3"
+  "school": "electricity:3"
 }

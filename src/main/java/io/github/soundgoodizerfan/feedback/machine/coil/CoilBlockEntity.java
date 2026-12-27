@@ -122,7 +122,8 @@ public class CoilBlockEntity extends ElectricNode implements ThermalBody, HeatSo
             setChanged();
         }
         if (powered)
-            Heat.warm(this, eu * amps * figures.get("Work", ElectricMachineTuning.COIL_WORK_PER_EU) * condition);
+            Heat.warm(this, eu * amps * figures.get("Work", ElectricMachineTuning.COIL_WORK_PER_EU) * condition
+                    * (level == null ? 1f : io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition)));
         if (host != null)
             tickServer();
     }
@@ -153,6 +154,12 @@ public class CoilBlockEntity extends ElectricNode implements ThermalBody, HeatSo
             Heat.warm(this, -ThermalTuning.FIRE_CONDUCTANCE.workPerTickPerTu()
                     * (temperature - above.getTemperature().value()));
         Heat.tick(this, ambient, ambient, false);
+        if (powered && above != null && temperature > above.getTemperature().value()
+                && level instanceof net.minecraft.server.level.ServerLevel server && server.getGameTime() % 20 == 0) {
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
+                return;
+        }
 
         float excess = temperature - serviceTemperature().value();
         if (excess > 0f) {

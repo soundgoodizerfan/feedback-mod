@@ -10,5 +10,5 @@
   "result": { "count": 1, "id": "feedback:rub_generator" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 3, "floor": 1, "forms": [ "screw" ] },
-  "school": "electrical:1"
+  "school": "electricity:1"
 }

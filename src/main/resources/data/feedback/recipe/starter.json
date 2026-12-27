@@ -10,5 +10,5 @@
   "result": { "count": 1, "id": "feedback:starter" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 3, "floor": 1, "forms": [ "machine_bolt" ] },
-  "school": "electrical:2"
+  "school": "engines:1"
 }

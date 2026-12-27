@@ -12,6 +12,7 @@ import dev.ryanhcode.sable.companion.SableCompanion;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.FigureStore;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -63,7 +64,7 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
 
     @Override
     public void setLevel(int channel, float level) {
-        if (gimbal() <= 0f)
+        if (gimbal() <= 0f || getNodeLevel() != null && Prototypes.is(getNodeLevel(), worldPosition))
             return;
         if (channel == 1)
             yawLevel = Math.clamp(level, -1f, 1f);
@@ -149,7 +150,8 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
 
     @Override
     public void setEngaged(boolean engaged) {
-        if (level != null && !level.isClientSide)
+        // a prototype is worked by hand only
+        if (level != null && !level.isClientSide && !Prototypes.is(level, worldPosition))
             setRunning(engaged);
     }
 
@@ -179,6 +181,8 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
     private float owed;
     /** Share of a reference fuel's thrust this tick; read by the physics step, written by the server tick. */
     private volatile float power;
+    /** Set by the physics step once the body moves the way it is pushed; what proves a prototype. */
+    private volatile boolean moved;
     /** The nozzle it was built with; a thruster placed with no figures runs on the fixed constants. */
     private final FigureStore figures = new FigureStore();
     /** The nozzle's weight on the vehicle: the bench's mass figure, carried. */
@@ -230,7 +234,7 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
      * switch is on, since the gauge is read before a flight.
      */
     public float potentialThrust() {
-        return fuel.isEmpty() ? 0f : force() * fuel.flame() / FTuning.ENGINE_REFERENCE_FLAME_TU;
+        return fuel.isEmpty() ? 0f : force() * fuel.flame() / FTuning.ENGINE_REFERENCE_FLAME_TU * Prototypes.output(level, worldPosition);
     }
 
     public float power() {
@@ -258,7 +262,15 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
         // Without air, what the fuel carries is the whole supply, so thrust is cut to it.
         float oxidised = hasAir(server) ? 1f : Math.min(1f, fuel.oxygen());
         float factor = flame / FTuning.ENGINE_REFERENCE_FLAME_TU;
-        power = factor * oxidised;
+        power = factor * oxidised * Prototypes.output(server, worldPosition);
+        if (Prototypes.is(server, worldPosition)) {
+            if (Prototypes.work(server, worldPosition, 1))
+                return;
+            if (moved && server.getGameTime() % 20 == 0) {
+                moved = false;
+                Prototypes.prove(server, worldPosition);
+            }
+        }
         owed += figures.get("Burn", FTuning.THRUSTER_FUEL_MB_PER_TICK) / factor;
         int drawn = (int) owed;
         owed -= drawn;
@@ -291,6 +303,12 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
         ForceLedger.record(subLevel, ForceLedger.Cause.PROPULSION, at.x, at.y, at.z, impulse.x, impulse.y, impulse.z);
 
         handle.applyForcesAndReset(one);
+
+        if (!moved) {
+            Vector3d along = thrustDirection();
+            subLevel.logicalPose().transformNormal(along);
+            moved = handle.getLinearVelocity(new Vector3d()).dot(along) >= VehicleTuning.PROTOTYPE_MOVE_SPEED;
+        }
     }
 
     @Override

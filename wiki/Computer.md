@@ -136,13 +136,29 @@ The four arcade discs (Arcade, Cabinet, Puzzle Hall and Card Table) each add the
 - **Cabinet**: Pong and Breakout. In Pong you play a machine paddle: drag or click, or use arrows or WASD, to move your paddle, and space serves. The score is the longest rally. In Breakout, drag the mouse or use the arrows to move the paddle and clear all 40 bricks. The best rally and the most bricks cleared are kept on the block.
 - **Puzzle Hall**: 2048 and Crates. In 2048, slide the tiles with the arrows, WASD or a swipe. In Crates, push crates onto their targets through 5 rooms; **U** undoes a move and space restarts the room. The best scores are kept on the block.
 - **Card Table**: Solitaire and Blackjack. Solitaire is Klondike drawing one card: click the stock to draw, click a card and then a column to move it, and right-click a top card to send it to its foundation. In Blackjack you start with 100 chips and bet 10 a hand; the dealer stands on 17 and a blackjack pays 3:2. **H** hits, **S** stands and space deals. The best result for each is kept on the block: cards placed on foundations, and the most chips held.
-- **Edutainment**: the treatise card game and the rite of purging from the [Research Table](Research_Table.md), played for fun. Each button opens the game's own screen over the Computer's; nothing is researched, spent or earned. Closing the game returns to the desktop.
+- **Edutainment**: the [treatise cards](#treatise-cards) and the [rite of purging](Research_Table.md#purifying-a-rite), played for fun. Each button opens the game's own screen over the Computer's; nothing is spent or earned. Closing the game returns to the desktop.
 - **Blueprint**: the [Blueprint Table](Blueprint_Table.md)'s drafting board in a window, in the desktop's colors: draw designs from the types, pick parts, materials and shapes, read the predicted figures, compare and pin up to three drafts. The type selector, edge selector and search stay with the window, and the board takes the window's size, showing more types when the window is wide. It cannot print onto paper and has no sample slot. The window scrolls with Ctrl plus the wheel, or by dragging the strip down its right edge.
 - **Network**: the Computer's [Endernet Upgrade](Endernet_Upgrade.md) and its [channel and address](Endernet_Upgrade.md#channel-and-address). It needs the Network Blob Disk in a bay and a fitted upgrade; without an upgrade the window says so. It has four tabs.
   - **Pair**: the pair (a short tail of its id), its state (*carrying*, *far end away* or *not powered*), the far end's distance and compass side, and the count of channels the Computer's circuit can separate ([Resonator](Resonator.md)). Below, a list of what is linked to the far [Data Port](Data_Port.md), each row with its kind (machine, computer, robot or port) and, for something that switches, its state (on or off) and a **Flip** button that toggles it. The list refreshes about once a second and scrolls. Flip works only while the pair is carrying.
   - **Tune**: **-** and **+** step the channel (1 up to the count the circuit separates) and the address (none, then 1 to 99).
   - **Send**: the addressed Computers on your channel, each with its address and distance. Pick one, then **Send message** with the text you typed, or **Send file** with the bay (A to D) the button shows. See [Sending between Computers](Endernet_Upgrade.md#sending-between-computers) for costs and losses.
   - **Inbox**: the mail that arrived, with how many of the 16 places are used. Messages for you read *From*; ones you overheard read *Heard*, and files show the program's node count. **Clear** empties it.
+
+### Treatise cards
+
+The notebook page shows a goal, the hands and discards left, and your score against the **target score**. Below lies a hand of 5 concept cards, each showing its **traits** under its name, such as force, thin, hard or pressure. Two concepts link when they share a trait.
+
+Click cards to lay a row of 1 to 5, then press **Play row**. The page shows what the row is worth as you build it, as chips times a multiplier, and the row is judged as a set:
+
+- A card that shares a trait with another card of the row scores. A lone card is safe and scores as a single.
+- The most cards sharing one trait name the **combo**: single, pair, triple, quad or five. A bigger combo has more base chips and a bigger multiplier.
+- Each scoring card adds chips.
+- A row of 3 or more cards that links card to card in the order laid adds a **chain** bonus to chips and multiplier, so the order of the row matters.
+- A scoring card that carries a trait of the goal adds to the multiplier. A green pip marks it.
+
+Reaching the target score ends the run. The page then replays what was found, asks one closing question, and a stamp grades the notes.
+
+A card that shares nothing with the rest of a row of 2 or more **burns** and scores nothing. Burned, played and discarded cards come back on the next reshuffle. A run has 4 hands and 2 discards. A discard throws chosen cards back for fresh ones and costs no hand.
 
 ## Internal disk
 

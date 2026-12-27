@@ -218,6 +218,7 @@ public class Feedback {
         event.addListener(io.github.soundgoodizerfan.feedback.suit.MobHeat.get());
         event.addListener(MaterialTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.process.Ages.get());
+        event.addListener(io.github.soundgoodizerfan.feedback.modular.treatise.ProofTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.process.CompoundTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.potion.PotionMap.get());
         event.addListener(io.github.soundgoodizerfan.feedback.process.FoodPerk.get());

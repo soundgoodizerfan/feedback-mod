@@ -1,6 +1,6 @@
 {
   "behaviour": "block",
-  "school": "chemical:1",
+  "school": "chemistry:1",
   "sockets": {
     "boiler_shell": {
       "wants": "boiler_shell",

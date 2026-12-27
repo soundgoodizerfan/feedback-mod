@@ -1,0 +1,104 @@
+{
+  "school": "machine_shop",
+  "volume": 1,
+  "title": "What a blow does to metal",
+  "concepts": {
+    "hammer": {
+      "label": "A hammer",
+      "traits": [
+        "strike",
+        "hard"
+      ]
+    },
+    "blow": {
+      "label": "A blow",
+      "traits": [
+        "strike",
+        "deform"
+      ]
+    },
+    "hardness": {
+      "label": "Hardness",
+      "traits": [
+        "hard",
+        "ordered"
+      ]
+    },
+    "grain": {
+      "label": "Grain",
+      "traits": [
+        "deform",
+        "crystal"
+      ]
+    },
+    "hot": {
+      "label": "Heat",
+      "traits": [
+        "heat",
+        "soft"
+      ]
+    },
+    "anneal": {
+      "label": "Annealing",
+      "traits": [
+        "relax",
+        "soft"
+      ]
+    },
+    "quench": {
+      "label": "Quenching",
+      "traits": [
+        "heat",
+        "hard"
+      ]
+    },
+    "temper": {
+      "label": "Tempering",
+      "traits": [
+        "relax",
+        "tough"
+      ]
+    },
+    "brittle": {
+      "label": "Brittleness",
+      "traits": [
+        "hard",
+        "crystal"
+      ]
+    },
+    "tough": {
+      "label": "Toughness",
+      "traits": [
+        "tough",
+        "deform"
+      ]
+    },
+    "crystal": {
+      "label": "Crystal",
+      "traits": [
+        "crystal",
+        "ordered"
+      ]
+    }
+  },
+  "start": "hammer",
+  "goal": "temper",
+  "replay": [
+    "Hammer cold metal and it gets harder, then it cracks.",
+    "Heat takes the hardness back. Quench it and the hardness locks in, with brittleness.",
+    "Temper what you quenched and you trade a little of one for the other."
+  ],
+  "question": "Why temper a quenched piece?",
+  "options": [
+    "To make it softer",
+    "To give back toughness at a little cost in hardness",
+    "To change its colour"
+  ],
+  "answer": 1,
+  "eureka": {
+    "kind": "used",
+    "item": "feedback:hafted_tool",
+    "threshold": 20,
+    "ink": 2
+  }
+}

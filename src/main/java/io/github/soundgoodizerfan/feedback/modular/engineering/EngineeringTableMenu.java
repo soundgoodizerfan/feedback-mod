@@ -11,6 +11,7 @@ import io.github.soundgoodizerfan.feedback.modular.blueprint.ShelfBlueprints;
 import io.github.soundgoodizerfan.feedback.modular.bench.MenuTabs;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
@@ -91,6 +92,8 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     private final DataSlot status = DataSlot.standalone();
     /** The school volume the Crafting tab lacks: {@code (School ordinal + 1) * 8 + volume}, 0 for none (synced). */
     private final DataSlot school = DataSlot.standalone();
+    /** The volume the offered output is a prototype without, coded as {@link #school}; 0 for an ordinary craft (synced). */
+    private final DataSlot prototype = DataSlot.standalone();
     /** What the last Fit, Repair or Treatise action said: an {@link EngineeringRework} note (synced), cleared by choosing a tab. */
     private final DataSlot note = DataSlot.standalone();
     /** The school volume a {@link EngineeringRework#SCHOOL} note names, as {@link #school} codes it (synced). */
@@ -178,6 +181,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         addDataSlot(drawer);
         addDataSlot(status);
         addDataSlot(school);
+        addDataSlot(prototype);
         addDataSlot(note);
         addDataSlot(noteVolume);
         shelf.register(this::addSlot, this::addDataSlot);
@@ -281,6 +285,11 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         return volumeKey(school.get());
     }
 
+    /** Whether the offered output is a prototype. */
+    public boolean offersPrototype() {
+        return prototype.get() != 0;
+    }
+
     /** What the last Fit, Repair or Treatise action said ({@link EngineeringRework} notes; 0 for nothing). */
     public int note() {
         return note.get();
@@ -331,7 +340,11 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
             }
         }
         School.Need lacking = School.missing(io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.mask(in.binder()) | in.known(), field);
-        return lacking == null ? 0 : (lacking.school().ordinal() + 1) * 8 + lacking.volume();
+        return lacking == null ? 0 : code(lacking);
+    }
+
+    private static int code(School.Need need) {
+        return (need.school().ordinal() + 1) * 8 + need.volume();
     }
 
     public BlockPos pos() {
@@ -361,6 +374,10 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         } else {
             plan = EngineeringAssembly.plan(level, input(), blueprint());
         }
+        var offer = plan.status() == EngineeringAssembly.SCHOOL ? Prototypes.offer(level, input(), blueprint()) : null;
+        if (offer != null)
+            plan = offer.plan();
+        prototype.set(offer == null ? 0 : code(offer.lacking()));
         status.set(plan.status());
         school.set(plan.status() == EngineeringAssembly.SCHOOL ? missingSchool(level) : 0);
         output.setItem(0, plan.ok() ? plan.result().copy() : ItemStack.EMPTY);

@@ -174,7 +174,8 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
             plasmaTu = MachineTuning.FUSION_IGNITION_TU.value();
         lit = plasmaTu >= MachineTuning.FUSION_IGNITION_TU.value();
 
-        float target = held && hasFuel && lit ? MachineTuning.FUSION_PLASMA_TU.value() : ambient;
+        float target = held && hasFuel && lit
+                ? MachineTuning.FUSION_PLASMA_TU.value() * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition) : ambient;
         plasmaTu += (target - plasmaTu) / MachineTuning.FUSION_PLASMA_MASS;
         if (plasmaTu < ambient)
             plasmaTu = ambient;
@@ -185,6 +186,13 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
             touchWall(level);
         else if (!lit && condition < 1f)
             setChanged();
+        // a prototype: lighting proves it, and one worn out goes up
+        if (burning && level.getGameTime() % 20 == 0 && level instanceof net.minecraft.server.level.ServerLevel server) {
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
+                level.explode(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
+                        MachineTuning.FUSION_BURST_POWER, Level.ExplosionInteraction.BLOCK);
+        }
     }
 
     /** Fuses fuel to ash: helium out for every mB of hydrogen in, leaving no solid waste. */

@@ -251,7 +251,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
 
     @Override
     public float sourceAmps() {
-        return supplying && !runaway && ready() && charge > 0f ? Math.min(amps(ElectricMachineTuning.BATTERY_DISCHARGE_TICKS) * cliff(), charge / ElectricRules.packetEu(caseBand)) : 0f;
+        return supplying && !runaway && ready() && charge > 0f ? Math.min(amps(ElectricMachineTuning.BATTERY_DISCHARGE_TICKS) * cliff(), charge / ElectricRules.packetEu(caseBand)) * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition) : 0f;
     }
 
     /** Charges while its band or a higher one is fed to it; a full cell asks only a trickle, and only when the band is over its own (gassing). */
@@ -349,6 +349,12 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         if (level == null)
             return;
         long now = level.getGameTime();
+        if (now % 20 == 0 && getAmps() != 0f && level instanceof net.minecraft.server.level.ServerLevel server) {
+            if (supplying && io.github.soundgoodizerfan.feedback.machine.cell.GalvanicCellBlockEntity.drivesMachine(getRun()))
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
+                return;
+        }
         if (lastTime < 0)
             lastTime = now;
         if (now - lastTime >= 200) {

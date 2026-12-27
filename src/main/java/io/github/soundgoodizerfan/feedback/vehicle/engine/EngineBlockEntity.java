@@ -195,7 +195,8 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
     @Override
     public Su getCapacitySu() {
         Material m = material();
-        return running && power > 0f && missTicks == 0 && m != null ? new Su(design.torqueAt(new Rpm(Math.abs(getRpm().value())), m).value() * opening() * power * condition * heatFactor()) : NO_SU;
+        return running && power > 0f && missTicks == 0 && m != null ? new Su(design.torqueAt(new Rpm(Math.abs(getRpm().value())), m).value() * opening() * power * condition * heatFactor()
+                * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition)) : NO_SU;
     }
 
     // --- heat ---------------------------------------------------------------------------------
@@ -390,11 +391,29 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
     // --- the tick -----------------------------------------------------------------------------
 
     static void serverTick(Level level, BlockPos pos, BlockState state, EngineBlockEntity be) {
+        if (be.running && be.power > 0f && level instanceof net.minecraft.server.level.ServerLevel server && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(level, pos)) {
+            if (level.getGameTime() % 20 == 0 && be.drivesWork(level))
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, pos);
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, pos, 1))
+                return;
+        }
         be.burn(level, pos);
         be.heat(level, pos);
         be.wearPlug(level);
         be.followTorqueCurve();
         be.carryMass(level, pos);
+    }
+
+    /** Whether the run is turning a machine that asks work of it; a machine with a workpiece slot counts only with a piece in it. */
+    private boolean drivesWork(Level level) {
+        var run = getNetwork();
+        if (run == null || run.isOverstressed() || !isTurning())
+            return false;
+        for (var port : run.members())
+            if (port.getLoadSu().value() > 0f && !(level.getBlockEntity(port.getBlockPos())
+                    instanceof io.github.soundgoodizerfan.feedback.machine.WorkpieceHolder holder && holder.getWorkpiece().isEmpty()))
+                return true;
+        return false;
     }
 
     /** Draws fuel for this tick, works out what it gives, and wears the engine if it knocks. */

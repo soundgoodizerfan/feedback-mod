@@ -92,7 +92,7 @@ Get the bore to within a few tenths of a millimeter of your cartridges.
 
 ## Assembling
 
-Lay the gun's parts in the grid of the [Engineering Table](Engineering_Table.md), in any slots, with two [fasteners](Fasteners.md) in the fastener slots: the parts decide the gun. Assembling a gun takes Weapons Treatise II ([Treatise](Treatise.md)). A blueprint in the blueprint slot is optional; it judges the fit of the parts against the drawing, skips the torque game and is kept. The parts a gun is made of:
+Lay the gun's parts in the grid of the [Engineering Table](Engineering_Table.md), in any slots, with two [fasteners](Fasteners.md) in the fastener slots: the parts decide the gun. Assembling a gun takes Guns Treatise I ([Treatise](Treatise.md)). A blueprint in the blueprint slot is optional; it judges the fit of the parts against the drawing, skips the torque game and is kept. The parts a gun is made of:
 
 | Part | Role |
 | --- | --- |

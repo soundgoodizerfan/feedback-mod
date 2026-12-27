@@ -4,7 +4,7 @@ A zinc–copper battery. It supplies [electricity](Electricity.md) steadily, **1
 
 ## Building it
 
-Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Galvanic Cell* in the type row); the size is set there, along with the anode shape and addon. It needs Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)). Shape a **Cell Anode** from a lump, a long piece or a sheet of metal at the [Smithing Table](Smithing_Table.md), then assemble it at the [Engineering Table](Engineering_Table.md) with two [fasteners](Fasteners.md); the Galvanic Cell Blueprint in the blueprint slot judges the fit against your drawing. The cell comes out with the design of the anode, and the blueprint is kept.
+Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Galvanic Cell* in the type row); the size is set there, along with the anode shape and addon. It needs Electricity Treatise I: Cells ([Treatise](Treatise.md)). Shape a **Cell Anode** from a lump, a long piece or a sheet of metal at the [Smithing Table](Smithing_Table.md), then assemble it at the [Engineering Table](Engineering_Table.md) with two [fasteners](Fasteners.md); the Galvanic Cell Blueprint in the blueprint slot judges the fit against your drawing. The cell comes out with the design of the anode, and the blueprint is kept.
 
 ```recipe
 feedback:galvanic_cell

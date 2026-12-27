@@ -159,6 +159,7 @@ public class MechanicalHammerBlockEntity extends BlockEntity implements Reciproc
             return;
         ItemStack made = pending;
         pending = ItemStack.EMPTY;
+        io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
         var who = pendingFor == null ? null : server.getServer().getPlayerList().getPlayer(pendingFor);
         if (who != null && who.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5) < 24 * 24) {
             who.getInventory().placeItemBackInInventory(made);
@@ -248,7 +249,10 @@ public class MechanicalHammerBlockEntity extends BlockEntity implements Reciproc
         // discarded -- it is absorbed. Gearing past what the head can take now makes the head
         // worse at taking it, so the limit is discoverable by watching the machine instead of by
         // reading the source.
-        float raw = getStrength(installed).value() * gearAdvantage;
+        if (!workpiece.isEmpty() && level instanceof net.minecraft.server.level.ServerLevel server
+                && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, MachineTuning.PROTOTYPE_STROKE_TICKS))
+            return;
+        float raw = getStrength(installed).value() * gearAdvantage * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition);
         float ceiling = getMaxStrength().value();
         float strength = Math.min(raw, ceiling);
         if (raw > ceiling)
@@ -283,6 +287,8 @@ public class MechanicalHammerBlockEntity extends BlockEntity implements Reciproc
             return;
         }
 
+        if (!ItemStack.isSameItem(blow.result(), workpiece) && level instanceof net.minecraft.server.level.ServerLevel server)
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
         workpiece = blow.result();
         // What the blow drove out of the piece (slag out of a bloom) falls clear of the hammer.
         if (!blow.byproduct().isEmpty())

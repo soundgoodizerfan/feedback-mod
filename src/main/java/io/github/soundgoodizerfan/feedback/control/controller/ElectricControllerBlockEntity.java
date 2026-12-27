@@ -85,6 +85,14 @@ public class ElectricControllerBlockEntity extends ElectricNode implements Contr
     @Override
     public void tickServer() {
         io.github.soundgoodizerfan.feedback.control.endernet.Endernet.sync(this);
+        if (level instanceof net.minecraft.server.level.ServerLevel server
+                && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(server, worldPosition)) {
+            if (server.getGameTime() % 2 != 0)
+                return; // a prototype thinks at half speed
+            if (server.getGameTime() % 20 == 0 && powered() && core().running() && !core().succeeded()
+                    && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
+                return;
+        }
         ControllerHost.super.tickServer();
     }
 

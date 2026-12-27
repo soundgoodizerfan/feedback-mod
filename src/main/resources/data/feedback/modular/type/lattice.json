@@ -1,6 +1,6 @@
 {
   "behaviour": "element",
-  "school": "electrical:3",
+  "school": "electricity:3",
   "sockets": {
     "lattice_body": {
       "wants": "lattice_body",

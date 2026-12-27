@@ -590,4 +590,7 @@ public final class GunTuning {
 
     /** Invented. Grit one capsule yields. */
     public static final int SHOCK_GRIT = 4;
+
+    /** Invented. Ticks of a prototype's life one shot of a gun, or one round seated by a press, spends: sixty of each. */
+    public static final int PROTOTYPE_SHOT_TICKS = 200;
 }

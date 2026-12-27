@@ -1,6 +1,6 @@
 {
   "behaviour": "block",
-  "school": "chemical:2",
+  "school": "chemistry:2",
   "sockets": {
     "exchanger_core": {
       "wants": "exchanger_core",

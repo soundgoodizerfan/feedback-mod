@@ -23,8 +23,14 @@ public final class Awards {
     /** Machines have no owner: award every player within a screen's reach of {@code pos}. */
     public static void near(Level level, BlockPos pos, String path) {
         if (level instanceof ServerLevel server)
-            for (ServerPlayer p : server.players())
-                if (p.blockPosition().distSqr(pos) <= NEAR * NEAR)
-                    give(p, path);
+            playersNear(server, pos).forEach(p -> give(p, path));
+    }
+
+    /** Every player within a screen's reach of {@code pos}. */
+    public static java.util.List<ServerPlayer> playersNear(ServerLevel level, BlockPos pos) {
+        // a block aboard a body has plot coordinates, far from anyone
+        BlockPos at = BlockPos.containing(dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.projectOutOfSubLevel(level,
+                net.minecraft.world.phys.Vec3.atCenterOf(pos)));
+        return level.getPlayers(p -> p.blockPosition().distSqr(at) <= NEAR * NEAR);
     }
 }

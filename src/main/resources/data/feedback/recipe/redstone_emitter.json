@@ -10,5 +10,5 @@
   "result": { "count": 1, "id": "feedback:redstone_emitter" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
-  "school": "electrical:2"
+  "school": "electricity:2"
 }

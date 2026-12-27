@@ -6,7 +6,7 @@ A block that turns power from a Feedback [electrical](Electricity.md) line into 
 
 The Energy Fitting appears in JEI and the creative tabs, and can be made, only when another installed mod has items that store FE.
 
-It is an [Engineering Table](Engineering_Table.md) recipe in Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)), worked with a screwdriver and 2 screws. The grid takes 2 Copper Wire, 1 [Rectifier](Rectifier.md) and 3 Copper Plates.
+It is an [Engineering Table](Engineering_Table.md) recipe in Electricity Treatise I: Cells ([Treatise](Treatise.md)), worked with a screwdriver and 2 screws. The grid takes 2 Copper Wire, 1 [Rectifier](Rectifier.md) and 3 Copper Plates.
 
 ## Using it
 

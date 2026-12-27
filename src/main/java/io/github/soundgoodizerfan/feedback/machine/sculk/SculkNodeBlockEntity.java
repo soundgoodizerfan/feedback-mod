@@ -5,10 +5,13 @@ package io.github.soundgoodizerfan.feedback.machine.sculk;
 import io.github.soundgoodizerfan.feedback.core.xp.XpNetwork;
 import io.github.soundgoodizerfan.feedback.core.xp.XpNetworks;
 import io.github.soundgoodizerfan.feedback.core.xp.XpNode;
+import io.github.soundgoodizerfan.feedback.core.xp.XpTuning;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,6 +36,20 @@ public abstract class SculkNodeBlockEntity extends BlockEntity implements XpNode
     @Override
     public void network(@Nullable XpNetwork network) {
         this.network = network;
+    }
+
+    /**
+     * Puts experience drawn from the world into the run and returns how much went in. A prototype takes half of what is offered at a time
+     * (the rest drops as usual), wears by what it takes and proves its volume.
+     */
+    public int capture(int points) {
+        if (network == null || points <= 0)
+            return 0;
+        boolean prototype = Prototypes.is(level, worldPosition);
+        int took = network.inject(prototype ? (points + 1) / 2 : points);
+        if (prototype && took > 0 && level instanceof ServerLevel server)
+            Prototypes.later(server, worldPosition, took * XpTuning.PROTOTYPE_TICKS_PER_POINT);
+        return took;
     }
 
     /** Called on the server after the node has joined the world. */

@@ -141,6 +141,9 @@ public final class SuitTuning {
     public static final int RIPPLE_GAP = 4;
     /** Eu a mount's folding motor draws to present the gun, per shot. */
     public static final float MOUNT_FIRE_COST = 0.5f;
+
+    /** Invented. Blocks a prototype suit must carry its wearer under power to prove itself, and the most a second's step counts as carrying. */
+    public static final int PROTOTYPE_CARRY_BLOCKS = 100, PROTOTYPE_CARRY_STEP = 30;
     /** Share of a mounted barrel's heat that goes into the suit's heat. */
     public static final float MOUNT_HEAT_SHARE = 1f;
     /** Blocks a circuit's gain adds to a mount's acquisition range, as {@code gain/(gain+1)} of this. */

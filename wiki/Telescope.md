@@ -49,7 +49,7 @@ Look through the telescope on a clear night (no rain or thunder) with open sky o
 | Crystal world | 12x | optical glass or better |
 | Frozen moon | 16x | ruby, diamond or a lens of index 1.77 or more |
 
-Your first resolved sighting plays a chime, earns the **A Light That Wanders** advancement ([Ages](Ages.md)) and gives you a finished Aerospace Treatise IV: The Wandering Lights ([Treatise](Treatise.md)) and a Sky Notebook.
+Your first resolved sighting plays a chime, earns the **A Light That Wanders** advancement ([Ages](Ages.md)) and gives you a finished copy of The Wandering Lights ([Treatise](Treatise.md)) and a Sky Notebook.
 
 ### Sky Notebook
 

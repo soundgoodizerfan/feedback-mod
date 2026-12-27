@@ -31,5 +31,5 @@
     "floor": 2,
     "forms": ["machine_bolt"]
   },
-  "school": "electrical:2+robotics:1"
+  "school": "exosuits:1"
 }

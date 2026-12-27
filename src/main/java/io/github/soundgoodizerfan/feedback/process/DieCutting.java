@@ -5,12 +5,15 @@ package io.github.soundgoodizerfan.feedback.process;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototype;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
@@ -20,15 +23,15 @@ import net.minecraft.world.level.Level;
  * Hand-cutting the first die of a family: a die-stock ingot clamped in the vice is marked with the family the player picks
  * ({@link FDataComponents#DIE_CUT}, the family-pick screen), and a hard enough file then cuts it into that family's die in the ingot's metal,
  * through the form steps {@code form/ingot_to_<family>_die_cut.json} (operation {@code file}, die {@code cut_<family>}), the same removal as any
- * file work: the tool must out-harden the stock, each stroke is {@code St} over hardness. Knowing how is Materials Treatise III
+ * file work: the tool must out-harden the stock, each stroke is {@code St} over hardness. Knowing how is Machine Shop Treatise I, which makes the first cut and so proves II; II is
  * ({@link #TREATISE}), held as {@link Treatises} counts it; later dies of a family are sunk from a master at the Engineering Table
  * ({@code EngineeringRecipe.sinksDie}), which the same volume opens.
  */
 public final class DieCutting {
 
     /** The treatise volume that opens hand-cutting and die sinking. */
-    public static final School SCHOOL = School.MATERIALS;
-    public static final int VOLUME = 3;
+    public static final School SCHOOL = School.MACHINE_SHOP;
+    public static final int VOLUME = 2;
 
     /** The die string of a cutting step ({@code cut_bullet}); no die family ever has this prefix, so a seated die never selects one. */
     public static final String PREFIX = "cut_";
@@ -71,9 +74,18 @@ public final class DieCutting {
         return family.isEmpty() ? "" : PREFIX + family;
     }
 
-    /** Whether the player holds Materials III (in the inventory, a binder, or a shelf touching the vice at {@code pos}). */
+    /**
+     * Whether the player holds Machine Shop II, or I: cutting the first die by hand is how II is proven. Held in the inventory, a binder, or
+     * a shelf touching the vice at {@code pos}.
+     */
     public static boolean known(Player player, Level level, BlockPos pos) {
-        return Treatises.has(player, ContainerLevelAccess.create(level, pos), SCHOOL, VOLUME);
+        ContainerLevelAccess access = ContainerLevelAccess.create(level, pos);
+        return Treatises.has(player, access, SCHOOL, VOLUME) || Treatises.has(player, access, SCHOOL, VOLUME - 1);
+    }
+
+    /** A first die has been cut by hand at {@code pos}: writes Machine Shop II for those near who lack it. */
+    public static void proven(ServerLevel level, BlockPos pos) {
+        Prototypes.prove(level, pos, new Prototype(SCHOOL.id() + ":" + VOLUME, Prototypes.LIFE, 0f));
     }
 
     /** The ingot of {@code stack}'s metal as the die of {@code family} it would be cut into, or empty. */

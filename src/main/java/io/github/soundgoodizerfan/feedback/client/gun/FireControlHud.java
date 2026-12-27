@@ -93,7 +93,8 @@ public final class FireControlHud {
     private static void read(Minecraft mc, ItemStack gun) {
         var level = mc.level;
         Circuit c = FireControl.held(gun, FireControl.FIRE_CONTROL, level);
-        fireControl = c.live();
+        // a firing solution would print a prototype's figures
+        fireControl = c.live() && !io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(gun);
         fuse = SmartFuse.fitted(gun, level) ? SmartFuse.mode(gun) : null;
         solution = FireControl.Solution.NONE;
         if (!fireControl)

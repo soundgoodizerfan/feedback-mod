@@ -1,0 +1,92 @@
+{
+  "school": "nuclear",
+  "volume": 2,
+  "title": "A star in a bottle",
+  "concepts": {
+    "fuel": {
+      "label": "A light nucleus",
+      "traits": [
+        "fuel",
+        "dense"
+      ]
+    },
+    "fusion": {
+      "label": "A fusion",
+      "traits": [
+        "release",
+        "reaction"
+      ]
+    },
+    "heat": {
+      "label": "Great heat",
+      "traits": [
+        "heat",
+        "release"
+      ]
+    },
+    "plasma": {
+      "label": "A plasma",
+      "traits": [
+        "heat",
+        "flow"
+      ]
+    },
+    "field": {
+      "label": "A magnetic field",
+      "traits": [
+        "control",
+        "flow"
+      ]
+    },
+    "coil": {
+      "label": "A field coil",
+      "traits": [
+        "control",
+        "heat"
+      ]
+    },
+    "press": {
+      "label": "Squeezing",
+      "traits": [
+        "dense",
+        "heat"
+      ]
+    },
+    "star": {
+      "label": "The sun",
+      "traits": [
+        "reaction",
+        "heat",
+        "fuel"
+      ]
+    },
+    "ignition": {
+      "label": "Ignition",
+      "traits": [
+        "reaction",
+        "release"
+      ]
+    },
+    "chamber": {
+      "label": "A chamber",
+      "traits": [
+        "control",
+        "release"
+      ]
+    }
+  },
+  "start": "fuel",
+  "goal": "chamber",
+  "replay": [
+    "Light nuclei pushed hard enough together join, and give off far more heat than it took to push them.",
+    "Nothing solid can hold something that hot, so a magnetic field holds the plasma away from the walls.",
+    "A star holds itself together by its own weight. A chamber has to do it with coils."
+  ],
+  "question": "What keeps the plasma off the walls of a fusion chamber?",
+  "options": [
+    "A thicker wall",
+    "A magnetic field",
+    "A coolant"
+  ],
+  "answer": 1
+}

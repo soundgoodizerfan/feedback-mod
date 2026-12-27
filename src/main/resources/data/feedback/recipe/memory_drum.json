@@ -10,5 +10,5 @@
   "result": { "count": 1, "id": "feedback:memory_drum" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 0, "floor": 1 },
-  "school": "electrical:3"
+  "school": "electricity:3"
 }

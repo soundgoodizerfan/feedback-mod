@@ -16,7 +16,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 
-/** The research plans the server has loaded ({@code data/feedback/research}), by path: {@code weapons_2}, {@code attunement/bane}, {@code app/scope}. */
+/** The research plans the server has loaded ({@code data/feedback/research}), by path: {@code guns_2}, {@code attunement/bane}, {@code app/scope}. */
 public final class ResearchPlans extends io.github.soundgoodizerfan.feedback.core.DataTable<ResearchPlans.Row> {
 
     /** One file as loaded: its path under {@code research/} and its body, which {@link ResearchPlan#parse} reads by hand. */

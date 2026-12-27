@@ -10,6 +10,6 @@
   "result": { "count": 1, "id": "feedback:gun_mount" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 4, "floor": 2, "forms": [ "machine_bolt" ] },
-  "school": "weapons:3",
+  "school": "guns:1",
   "carries_circuit": true
 }

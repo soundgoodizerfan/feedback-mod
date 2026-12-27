@@ -1,6 +1,6 @@
 {
   "behaviour": "block",
-  "school": "electrical:2",
+  "school": "electricity:2",
   "sockets": {
     "motor_winding": {
       "wants": "motor_winding",

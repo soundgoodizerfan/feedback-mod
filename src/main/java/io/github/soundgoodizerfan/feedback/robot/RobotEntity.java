@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.control.controller.ControllerCore;
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.item.DataConnectorItem;
 import io.github.soundgoodizerfan.feedback.machine.battery.BatteryStack;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.registry.FBlocks;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
@@ -480,6 +481,19 @@ public class RobotEntity extends Entity implements ControllerCore.Locals, RobotW
             waitedTicks = 0;
             slow = 1;
         }
+        // a prototype: finishing a program it did something in proves it, and it wears while it works
+        if (stepTick && powered() && Prototypes.is(design()) && level() instanceof net.minecraft.server.level.ServerLevel server) {
+            if (acted && core.succeeded())
+                Prototypes.prove(server, blockPosition(), design());
+            if ((core.running() && !core.succeeded() || doing != null)&& Prototypes.work(server, blockPosition(), design(), RobotTuning.STEP_TICKS)) {
+                spawnAtLocation(battery);
+                spawnAtLocation(core.getItem(0));
+                for (int i = 0; i < cargo.getContainerSize(); i++)
+                    spawnAtLocation(cargo.getItem(i));
+                discard();
+                return;
+            }
+        }
         if (stepTick) {
             holdChunk(powered());
             syncLeash();
@@ -505,6 +519,7 @@ public class RobotEntity extends Entity implements ControllerCore.Locals, RobotW
                     RobotClaims.release(level(), doingPos, owner());
                 doing = null;
             } else if (--doingTicks <= 0) {
+                acted = true;
                 finish(doing);
                 doing = null;
             }
@@ -541,8 +556,13 @@ public class RobotEntity extends Entity implements ControllerCore.Locals, RobotW
             setDeltaMovement(walking ? heading.getStepX() * spec.speed() : 0, onGround() ? 0 : Math.max(-1.0, getDeltaMovement().y - 0.08),
                     walking ? heading.getStepZ() * spec.speed() : 0);
         }
-        move(MoverType.SELF, getDeltaMovement());
+        if (walking)
+            acted = true;
+        move(MoverType.SELF, getDeltaMovement().scale(Prototypes.output(design())));
     }
+
+    /** Whether it has done anything in the world since it was set down; transient. */
+    private boolean acted;
 
     /** Starts the first action the program holds on and the robot can afford. */
     private void begin() {
@@ -556,7 +576,7 @@ public class RobotEntity extends Entity implements ControllerCore.Locals, RobotW
             if (ticks < 0)
                 continue;
             doing = c;
-            doingTicks = ticks;
+            doingTicks = (int) (ticks / Prototypes.output(design()));
             doingPos = ahead;
             return;
         }

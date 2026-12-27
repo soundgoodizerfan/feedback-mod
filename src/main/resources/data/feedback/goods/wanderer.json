@@ -189,12 +189,12 @@
       "material": "feedback:steel"
     },
     {
-      "item": "feedback:treatise_mechanical_1",
+      "item": "feedback:treatise_engines_1",
       "price": 12,
       "stock": 1
     },
     {
-      "item": "feedback:treatise_mechanical_2",
+      "item": "feedback:treatise_engines_2",
       "price": 18,
       "stock": 1
     },

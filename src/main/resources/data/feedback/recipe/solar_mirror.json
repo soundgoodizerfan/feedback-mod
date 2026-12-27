@@ -10,5 +10,5 @@
   "result": { "count": 1, "id": "feedback:solar_mirror" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
-  "school": "mechanical:1"
+  "school": "engines:1"
 }

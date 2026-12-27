@@ -1,0 +1,105 @@
+{
+  "school": "rockets",
+  "volume": 1,
+  "title": "No air needed",
+  "concepts": {
+    "propeller": {
+      "label": "A propeller",
+      "traits": [
+        "air",
+        "spin"
+      ]
+    },
+    "air": {
+      "label": "Air",
+      "traits": [
+        "air",
+        "gas"
+      ]
+    },
+    "momentum": {
+      "label": "Momentum",
+      "traits": [
+        "push",
+        "reaction"
+      ]
+    },
+    "exhaust": {
+      "label": "Exhaust",
+      "traits": [
+        "gas",
+        "jet"
+      ]
+    },
+    "fuel": {
+      "label": "Fuel",
+      "traits": [
+        "burn",
+        "gas"
+      ]
+    },
+    "burn": {
+      "label": "Burning",
+      "traits": [
+        "burn",
+        "heat"
+      ]
+    },
+    "nozzle": {
+      "label": "A nozzle",
+      "traits": [
+        "pressure",
+        "jet"
+      ]
+    },
+    "pressure": {
+      "label": "Pressure",
+      "traits": [
+        "gas",
+        "pressure",
+        "heat"
+      ]
+    },
+    "reaction": {
+      "label": "Reaction",
+      "traits": [
+        "reaction",
+        "jet"
+      ]
+    },
+    "thruster": {
+      "label": "A thruster",
+      "traits": [
+        "jet",
+        "pressure"
+      ]
+    },
+    "blade": {
+      "label": "A blade",
+      "traits": [
+        "spin",
+        "push"
+      ]
+    }
+  },
+  "start": "propeller",
+  "goal": "thruster",
+  "replay": [
+    "A propeller pushes on air. Take the air away and it has nothing to push.",
+    "What it needs is only something thrown backward; carry that something with you.",
+    "Burn the fuel, throw it out of the nozzle, and the vessel moves the other way."
+  ],
+  "question": "What does a thruster push against?",
+  "options": [
+    "The air",
+    "The ground",
+    "Its own exhaust"
+  ],
+  "answer": 2,
+  "eureka": {
+    "kind": "used",
+    "item": "feedback:propeller",
+    "threshold": 5,
+    "ink": 2
+  }
+}

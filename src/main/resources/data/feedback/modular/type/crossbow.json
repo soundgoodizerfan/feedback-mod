@@ -1,6 +1,5 @@
 {
   "behaviour": "crossbow",
-  "school": "weapons:2",
   "sockets": {
     "prod": {
       "wants": "crossbow_prod",

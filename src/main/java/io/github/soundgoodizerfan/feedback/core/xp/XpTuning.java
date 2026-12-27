@@ -50,4 +50,7 @@ public final class XpTuning {
 
     /** Invented. Share of an attunement's session cost that stripping it at the Disenchanting Stone gives back. */
     public static final float UNATTUNE_REFUND = 0.5f;
+
+    /** The life a prototype spends per point of experience it handles. */
+    public static final int PROTOTYPE_TICKS_PER_POINT = 20;
 }
