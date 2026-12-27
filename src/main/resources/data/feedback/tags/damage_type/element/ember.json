@@ -42,6 +42,14 @@
     {
       "id": "ars_nouveau:flare",
       "required": false
-    }
+    },
+    { "id": "thaumaturge:focus_fire", "required": false },
+    { "id": "cataclysm:flame_strike", "required": false },
+    { "id": "aether:fire_crystal", "required": false },
+    { "id": "aether:incineration", "required": false },
+    { "id": "apothic_attributes:fire_damage", "required": false },
+    { "id": "goety:boiling", "required": false },
+    { "id": "malum:nitrate", "required": false },
+    { "id": "malum:nitrate_playerless", "required": false }
   ]
 }

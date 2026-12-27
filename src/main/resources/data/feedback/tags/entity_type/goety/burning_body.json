@@ -28,6 +28,10 @@
     {
       "id": "goety:malghast",
       "required": false
-    }
+    },
+    { "id": "goety:cerberus", "required": false },
+    { "id": "goety:ghast_servant", "required": false },
+    { "id": "goety:mini_ghast", "required": false },
+    { "id": "goety:volcano", "required": false }
   ]
 }

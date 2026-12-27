@@ -15,6 +15,7 @@
     {
       "id": "goety:bubble_stream",
       "required": false
-    }
+    },
+    { "id": "goety:acid", "required": false }
   ]
 }

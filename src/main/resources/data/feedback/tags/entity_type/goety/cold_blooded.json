@@ -36,6 +36,13 @@
     {
       "id": "goety:brood_mother_servant",
       "required": false
-    }
+    },
+    { "id": "goety:elder_guardian_servant", "required": false },
+    { "id": "goety:guardian_servant", "required": false },
+    { "id": "goety:gnasher", "required": false },
+    { "id": "goety:gulf_tentacle", "required": false },
+    { "id": "goety:insect_swarm", "required": false },
+    { "id": "goety:snapper", "required": false },
+    { "id": "goety:wartling", "required": false }
   ]
 }

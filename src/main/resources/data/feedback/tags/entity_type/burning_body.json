@@ -33,6 +33,12 @@
     {
       "id": "botania:pink_wither",
       "required": false
-    }
+    },
+    { "id": "thaumaturge:firebat", "required": false },
+    { "id": "cataclysm:ignis", "required": false },
+    { "id": "cataclysm:netherite_ministrosity", "required": false },
+    { "id": "cataclysm:netherite_monstrosity", "required": false },
+    { "id": "occultism:possessed_blaze", "required": false },
+    { "id": "occultism:possessed_ghast", "required": false }
   ]
 }

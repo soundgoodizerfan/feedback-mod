@@ -18,6 +18,12 @@
     {
       "id": "goety:doom",
       "required": false
-    }
+    },
+    { "id": "thaumaturge:eldritch_spell", "required": false },
+    { "id": "thaumaturge:taint", "required": false },
+    { "id": "irons_spellbooks:dragon_breath_pool", "required": false },
+    { "id": "goety:death", "required": false },
+    { "id": "malum:rot", "required": false },
+    { "id": "malum:void", "required": false }
   ]
 }

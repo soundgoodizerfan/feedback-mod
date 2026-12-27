@@ -23,6 +23,9 @@
     {
       "id": "goety:life_leech",
       "required": false
-    }
+    },
+    { "id": "goety:soul_burn", "required": false },
+    { "id": "malum:voodoo", "required": false },
+    { "id": "malum:voodoo_playerless", "required": false }
   ]
 }
