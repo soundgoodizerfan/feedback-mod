@@ -19,6 +19,7 @@
     "thaumaturge.AspectResolveMixin",
     "thaumaturge.BlueprintBlockMixin",
     "thaumaturge.BlueprintStateMixin",
+    "thaumaturge.InfusionToolMixin",
     "thaumaturge.ItemMatchMixin",
     "thaumaturge.ResearchRequirementMixin",
     "thaumaturge.ScanGenericMixin",

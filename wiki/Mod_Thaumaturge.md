@@ -296,6 +296,20 @@ The aspects also show on the item's tooltip, and right-clicking a tube filter wi
 
 Scanning Feedback's entities with the Thaumometer also yields aspects: the robot, the steam cloud, the grenade, the thrown potion bottle, the grapple hook and the thrown weapon.
 
+## Infusion enchantments
+
+The infusion altar puts Thaumaturge's tool infusion enchantments on Feedback tools according to the digging the working heads do.
+
+| Infusion enchantment | Goes on |
+|---|---|
+| Burrowing | pick, axe |
+| Destructive, Lamplight | pick, axe, shovel |
+| Sounding, Refining | pick |
+| Collector | pick, axe, shovel, and any tool that deals attack damage |
+| Arcing, Essence | any tool that deals attack damage |
+
+These are Thaumaturge's own infusion enchantments, separate from [attunements](Enchanting_Table.md).
+
 ## Flux, scrubbing and rust
 
 Thaumaturge tracks **flux** in each chunk. Five Feedback blocks and one item deal with it.
