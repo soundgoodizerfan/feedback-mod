@@ -11,6 +11,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Everything the villager screen shows, worded for the client: the orders as bands and never as
@@ -34,7 +35,7 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
                            List<net.minecraft.network.chat.Component> hint) {
 
     public static final int NO_HEARTS = Integer.MIN_VALUE;
-    public static final int NONE = -1, WRONG = -2, SOLD = -3, POOR_PURSE = -4, NOT_WANTED = -5, FULL = -6, SALE = -7;
+    public static final int NONE = -1, WRONG = -2, SOLD = -3, POOR_PURSE = -4, NOT_WANTED = -5, FULL = -6, SALE = -7, SHORT = -8;
 
     /** One term as the client words it. */
     public record TermView(Fig fig, int band, boolean must, boolean above) {
@@ -50,6 +51,14 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
 
     /** One vanilla offer: @param stack what is sold; @param cost first payment as the player pays it; @param costB optional second payment (empty for none); @param left uses before it restocks; @param id index in the merchant's offers, which the server checks a purchase against */
     public record GoodView(ItemStack stack, ItemStack cost, ItemStack costB, int left, int id) {
+        /** The merchant is the one buying (emeralds for the player's items), so the offer belongs on the Sell tab. */
+        public boolean buysFromPlayer() {
+            return buysFromPlayer(stack, cost);
+        }
+
+        static boolean buysFromPlayer(ItemStack result, ItemStack cost) {
+            return result.is(Items.EMERALD) && !cost.is(Items.EMERALD);
+        }
     }
 
     /** @param food any food is bought, drawn as an apple; @param left how many more are wanted today; @param id index in the buys table */

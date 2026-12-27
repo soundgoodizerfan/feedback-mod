@@ -98,12 +98,21 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             }
         }, leftPos + DETAIL_X + DETAIL_W - 46, topPos + TOP + 70 - 18, 42, 14, null));
         sell = addRenderableWidget(GuiStyle.primary(skin, Component.translatable("gui.feedback.villager.sell_button"),
-                b -> PacketDistributor.sendToServer(new VillagerActionPayload(menu.containerId, VillagerActionPayload.SELL, want,
-                        want < menu.view().wants().size() ? menu.view().wants().get(want).id() : -1)),
+                b -> {
+                    GoodView trade = trade(menu.view());
+                    if (trade != null)
+                        PacketDistributor.sendToServer(new VillagerActionPayload(menu.containerId, VillagerActionPayload.TRADE, trade.id(), trade.id()));
+                    else if (want < menu.view().wants().size())
+                        PacketDistributor.sendToServer(new VillagerActionPayload(menu.containerId, VillagerActionPayload.SELL, want,
+                                menu.view().wants().get(want).id()));
+                },
                 leftPos + DETAIL_X + 56, topPos + VillagerMenu.SLOT_Y - 1, 72, 18, null));
         buy = addRenderableWidget(GuiStyle.primary(skin, Component.translatable("gui.feedback.villager.buy"),
-                b -> PacketDistributor.sendToServer(new VillagerActionPayload(menu.containerId, VillagerActionPayload.BUY, good,
-                        good < menu.view().goods().size() ? menu.view().goods().get(good).id() : -1)),
+                b -> {
+                    List<GoodView> shop = offers(menu.view(), false);
+                    if (good < shop.size())
+                        PacketDistributor.sendToServer(new VillagerActionPayload(menu.containerId, VillagerActionPayload.BUY, shop.get(good).id(), shop.get(good).id()));
+                },
                 leftPos + SHOP_DETAIL_X + 6, topPos + VillagerMenu.SLOT_Y - 1, 96, 18, null));
     }
 
@@ -112,7 +121,7 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
         coins.tick(0.22f);
         VillagerView v = menu.view();
         if (v != seen) {
-            if (v.grade() != VillagerView.NONE && v.grade() >= -7) {
+            if (v.grade() != VillagerView.NONE && v.grade() >= VillagerView.SHORT) {
                 stampedAt = System.currentTimeMillis();
                 int g = v.grade();
                 if (g == CommissionJudge.Grade.REJECTED.ordinal() || g < 0)
@@ -129,8 +138,8 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             if (v.hint().isEmpty())
                 hintOpen = false;
             order = Mth.clamp(order, 0, Math.max(0, v.orders().size() - 1));
-            good = Mth.clamp(good, 0, Math.max(0, v.goods().size() - 1));
-            want = Mth.clamp(want, 0, Math.max(0, v.wants().size() - 1));
+            good = Mth.clamp(good, 0, Math.max(0, offers(v, false).size() - 1));
+            want = Mth.clamp(want, 0, Math.max(0, v.wants().size() + offers(v, true).size() - 1));
         }
         menu.slotLive(tabKind() == ORDERS || tabKind() == SELL);
         VillagerView view = menu.view();
@@ -142,9 +151,22 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             hintOpen = false;
         deliver.active = orders && order < view.orders().size() && (view.doneMask() & (1 << order)) == 0 && !menu.delivered().isEmpty();
         sell.visible = tabKind() == SELL;
-        sell.active = sell.visible && want < view.wants().size() && !menu.delivered().isEmpty();
+        sell.active = sell.visible && want < view.wants().size() + offers(view, true).size() && !menu.delivered().isEmpty();
         buy.visible = tabKind() == GOODS;
-        buy.active = good < view.goods().size() && view.goods().get(good).left() > 0;
+        List<GoodView> shop = offers(view, false);
+        buy.active = good < shop.size() && shop.get(good).left() > 0;
+    }
+
+    /** The merchant's offers for one tab: those that pay emeralds for the player's items (Sell), or the rest (Goods). */
+    private static List<GoodView> offers(VillagerView v, boolean buysFromPlayer) {
+        return v.goods().stream().filter(o -> o.buysFromPlayer() == buysFromPlayer).toList();
+    }
+
+    /** The picked Sell row when it is an offer (they follow the day's wants), else null. */
+    private GoodView trade(VillagerView v) {
+        List<GoodView> trades = offers(v, true);
+        int i = want - v.wants().size();
+        return i >= 0 && i < trades.size() ? trades.get(i) : null;
     }
 
     // --- drawing ---
@@ -224,12 +246,13 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
     private void goods(GuiGraphics g, VillagerView v, int x, int y, int mx, int my) {
         skin.inset(g, x + PAD, y + TOP, SHOP_W, ROW * ROWS + 2);
         GuiStyle.RowList list = goodList;
-        list.size(v.goods().size());
+        List<GoodView> shop = offers(v, false);
+        list.size(shop.size());
         list.update(skin);
         list.begin(g, x + PAD + 1, y + TOP + 1, SHOP_W - 2);
         for (int i = 0; i < list.drawn(); i++) {
             int idx = list.first() + i;
-            GoodView gv = v.goods().get(idx);
+            GoodView gv = shop.get(idx);
             int ry = y + TOP + 1 + i * ROW - list.offset();
             skin.row(g, x + PAD + 1, ry, SHOP_W - 2, ROW, idx == good, over(mx, my, x + PAD, ry, SHOP_W, ROW));
             boolean off = gv.left() == 0;
@@ -249,10 +272,10 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
         list.end(g);
         list.bar(g, skin, leftPos + PAD + SHOP_W + 2, topPos + TOP + 1, ROW * ROWS);
         skin.inset(g, x + SHOP_DETAIL_X, y + TOP, SHOP_DETAIL_W, 70);
-        if (v.goods().isEmpty())
+        if (shop.isEmpty())
             g.drawString(font, Component.translatable("gui.feedback.villager.no_goods"), x + SHOP_DETAIL_X + 6, y + TOP + 6, skin.dim(), false);
-        else if (good < v.goods().size()) {
-            GoodView gv = v.goods().get(good);
+        else if (good < shop.size()) {
+            GoodView gv = shop.get(good);
             g.drawString(font, Component.translatable("gui.feedback.villager.cost_line", gv.cost().getCount(), gv.cost().getHoverName()), x + SHOP_DETAIL_X + 6, y + TOP + 6, skin.ink(), false);
             int dy = 17;
             if (!gv.costB().isEmpty()) {
@@ -266,14 +289,24 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
     private void sell(GuiGraphics g, VillagerView v, int x, int y, int mx, int my) {
         skin.inset(g, x + PAD, y + TOP, LIST_W, ROW * ROWS + 2);
         GuiStyle.RowList list = wantList;
-        list.size(v.wants().size());
+        List<GoodView> trades = offers(v, true);
+        int wants = v.wants().size();
+        list.size(wants + trades.size());
         list.update(skin);
         list.begin(g, x + PAD + 1, y + TOP + 1, LIST_W - 2);
         for (int i = 0; i < list.drawn(); i++) {
             int idx = list.first() + i;
-            VillagerView.WantView w = v.wants().get(idx);
             int ry = y + TOP + 1 + i * ROW - list.offset();
             skin.row(g, x + PAD + 1, ry, LIST_W - 2, ROW, idx == want, over(mx, my, x + PAD, ry, LIST_W, ROW));
+            if (idx >= wants) {
+                GoodView t = trades.get(idx - wants);
+                g.renderItem(t.cost(), x + PAD + 3, ry + 2);
+                g.renderItemDecorations(font, t.cost(), x + PAD + 3, ry + 2);
+                g.drawString(font, fit(t.cost().getHoverName(), LIST_W - 28), x + PAD + 22, ry + 2, t.left() == 0 ? skin.dim() : skin.ink(), false);
+                g.drawString(font, Component.translatable("gui.feedback.villager.trade_line", t.stack().getCount(), t.left()), x + PAD + 22, ry + 11, skin.dim(), false);
+                continue;
+            }
+            VillagerView.WantView w = v.wants().get(idx);
             g.renderItem(w.icon(), x + PAD + 3, ry + 2);
             Component name = w.food() ? Component.translatable("village.feedback.want.food") : w.icon().getHoverName();
             g.drawString(font, fit(name, LIST_W - 28), x + PAD + 22, ry + 2, w.left() == 0 ? skin.dim() : skin.ink(), false);
@@ -282,8 +315,19 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
         list.end(g);
         list.bar(g, skin, leftPos + PAD + LIST_W + 2, topPos + TOP + 1, ROW * ROWS);
         skin.inset(g, x + DETAIL_X, y + TOP, DETAIL_W, 70);
-        g.drawString(font, Component.translatable(v.wants().isEmpty() ? "gui.feedback.villager.no_wants" : "gui.feedback.villager.sell_hint"),
+        g.drawString(font, Component.translatable(wants + trades.size() == 0 ? "gui.feedback.villager.no_wants" : "gui.feedback.villager.sell_hint"),
                 x + DETAIL_X + 6, y + TOP + 6, skin.dim(), false);
+        GoodView t = trade(v);
+        if (t != null) {
+            int ty = y + TOP + 17;
+            for (ItemStack cost : List.of(t.cost(), t.costB()))
+                if (!cost.isEmpty()) {
+                    g.drawString(font, fit(Component.translatable("gui.feedback.villager.give_line", cost.getCount(), cost.getHoverName()), DETAIL_W - 12), x + DETAIL_X + 6, ty, skin.ink(), false);
+                    ty += 11;
+                }
+            g.drawString(font, Component.translatable("gui.feedback.villager.pay", t.stack().getCount()), x + DETAIL_X + 6, ty, skin.ink(), false);
+            g.drawString(font, Component.translatable("gui.feedback.villager.left", t.left()), x + DETAIL_X + 6, ty + 11, skin.dim(), false);
+        }
         skin.slot(g, x + VillagerMenu.SLOT_X, y + VillagerMenu.SLOT_Y);
     }
 
@@ -364,7 +408,7 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
         {
             int gi = goodList.rowAt(my, topPos + TOP + 1);
             if (gi >= 0 && mx >= leftPos + PAD && mx < leftPos + PAD + SHOP_W)
-                g.renderTooltip(font, v.goods().get(gi).stack(), mx, my);
+                g.renderTooltip(font, offers(v, false).get(gi).stack(), mx, my);
         }
     }
 
@@ -406,6 +450,8 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             return Component.translatable("village.feedback.speech.not_wanted");
         if (grade == VillagerView.FULL)
             return Component.translatable("village.feedback.speech.full");
+        if (grade == VillagerView.SHORT)
+            return Component.translatable("village.feedback.speech.short");
         if (grade == VillagerView.SALE)
             return Component.translatable("village.feedback.speech.sale", v.paid());
         if (grade == VillagerView.POOR_PURSE)

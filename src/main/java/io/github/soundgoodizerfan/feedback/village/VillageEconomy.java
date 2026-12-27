@@ -593,6 +593,44 @@ public final class VillageEconomy {
         send(p, menu, view(p, m).withResult(VillagerView.SALE, -1, false, pay));
     }
 
+    /** Sells the delivery slot's stack into a merchant's emerald-paying offer, as many times as the stack, the uses left and any second cost (taken from the inventory) allow. */
+    public static void trade(ServerPlayer p, VillagerMenu menu, int slot) {
+        AbstractVillager m = menu.merchant();
+        if (m == null || !menu.stillValid(p))
+            return;
+        var offers = m.getOffers();
+        if (slot < 0 || slot >= offers.size() || !GoodView.buysFromPlayer(offers.get(slot).getResult(), offers.get(slot).getCostA()))
+            return;
+        MerchantOffer o = offers.get(slot);
+        ItemStack held = menu.delivered();
+        float fresh = freshness(held, m.level());
+        if (!o.getItemCostA().test(held) || fresh <= 0f) {
+            send(p, menu, view(p, m).withResult(VillagerView.NOT_WANTED, -1, false, 0));
+            return;
+        }
+        if (o.isOutOfStock()) {
+            send(p, menu, view(p, m).withResult(VillagerView.FULL, -1, false, 0));
+            return;
+        }
+        int each = cost(o, p).getCount(), n = 0;
+        ItemStack b = o.getCostB();
+        while (held.getCount() >= each && !o.isOutOfStock() && has(p, b)) {
+            held.shrink(each);
+            take(p, b);
+            m.notifyTrade(o);
+            n++;
+        }
+        if (n == 0) {
+            send(p, menu, view(p, m).withResult(VillagerView.SHORT, -1, false, 0));
+            return;
+        }
+        int pay = Math.max(1, Math.round(n * o.getResult().getCount() * fresh));
+        p.getInventory().placeItemBackInInventory(o.getResult().copyWithCount(pay));
+        p.level().playSound(null, m.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 1f);
+        io.github.soundgoodizerfan.feedback.core.Awards.give(p, "progress/survival/fair_trade");
+        send(p, menu, view(p, m).withResult(VillagerView.SALE, -1, false, pay));
+    }
+
     /** Takes {@code n} emeralds from the inventory, or nothing if it holds fewer. */
     static boolean takeEmeralds(net.minecraft.world.entity.player.Player p, int n) {
         int have = 0;

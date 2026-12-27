@@ -76,7 +76,7 @@ The Standing tab shows how the villager regards you. Good and Exceptional work r
 
 ## Sell
 
-Each day a villager wants four to six things. They come from a pool every villager shares plus a pool for its profession. Each line has a price per item and a daily cap.
+The Sell tab lists the day's wants, then the [trade offers](#trade-offers-that-buy) that pay emeralds for your items. Each day a villager wants four to six things. They come from a pool every villager shares plus a pool for its profession. Each line has a price per item and a daily cap.
 
 The shared pool:
 
@@ -107,9 +107,17 @@ Professions add their own lines:
 
 To sell, put the items in the delivery slot, pick the line you want and press **Sell**. The villager pays emeralds per item up to the line's daily cap; items beyond the cap stay with you. A villager says so when it is not buying that item or has enough of it. Selling gives the villager a little experience toward its next level.
 
+### Trade offers that buy
+
+Offers that pay emeralds for your items, such as 20 wheat for 1 emerald, are listed below the wants. They come from vanilla and other mods, for villagers and wandering traders. Each row shows the item with its count, the emeralds paid and the uses left.
+
+Put the items in the slot, pick the line and press **Sell**. One press repeats the trade as many times as the stack and the uses left allow, and the remainder stays in the slot. A second cost, if the offer has one, is taken from your inventory. Rotten food is refused and food going off pays half.
+
+The uses refill when the villager works at its job block, as in vanilla. The daily cap applies to the wants only. [Standing](#standing), demand, gossip and the Rapport perk move these prices as they do on [Goods](#goods).
+
 ## Goods
 
-The Goods tab lists the villager's trade offers: the ones vanilla and other mods give its profession, and Feedback's lines added at each trade level. Each offer shows its result, one or two costs and the uses left. Select an offer and press **Buy**.
+The Goods tab lists the offers you buy from: those vanilla and other mods give the villager's profession, and Feedback's lines added at each trade level. Offers that pay emeralds for your items are on the [Sell](#trade-offers-that-buy) tab. Each offer shows its result, one or two costs and the uses left. Select an offer and press **Buy**.
 
 Offers follow vanilla's rules. Each offer has a limited number of uses that refill when the villager works at its job block. Trading earns the villager experience toward its next level, and a level-up adds that level's offers. Demand, [standing](#standing) and gossip move prices as in vanilla, and the Rapport perk cuts the first price.
 
