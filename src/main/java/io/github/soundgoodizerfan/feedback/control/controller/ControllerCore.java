@@ -744,7 +744,7 @@ public class ControllerCore implements Container, Fittable {
     /** The data nodes this host reaches by links, as the resolver sees them; rebuilt when any link changes or every {@link #REBIND_TICKS}. */
     private List<DataRequest.Candidate> bound = List.of();
     private int boundEpoch = -1;
-    private long boundAt = Long.MIN_VALUE;
+    private long boundAt = Long.MIN_VALUE / 2;
 
     private static final int REBIND_TICKS = 40;
 

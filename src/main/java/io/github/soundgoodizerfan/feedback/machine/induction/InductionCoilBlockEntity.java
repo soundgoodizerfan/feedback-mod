@@ -39,7 +39,7 @@ public class InductionCoilBlockEntity extends ElectricNode implements HeatSource
     private float fieldTu = ThermalTuning.AMBIENT_TU.value();
     private float power;
     private boolean charged;
-    private long checkedAt = Long.MIN_VALUE;
+    private long checkedAt = Long.MIN_VALUE / 2;
 
     public InductionCoilBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.INDUCTION_COIL.get(), pos, state);

@@ -68,7 +68,7 @@ Right-click it to read whether the square counts and how many days until the nex
 
 ### How it works
 
-The cross is active when it stands on a paved, open square: at least 25 open road tiles under open sky, including a 3 by 3 block of them around the cross. Path, gravel, cobblestone, stone bricks, bricks and planks count as paving.
+The cross is active when it stands on a paved, open square: at least 25 road tiles under open sky, with at least 9 tiles that have paving on all eight sides. The cross's own space does not count as paving; a paved 7 by 7 square with the cross in the middle is enough. Path, gravel, cobblestone, stone bricks, bricks and planks count as paving.
 
 Every 8th day is **market day**. On market day:
 

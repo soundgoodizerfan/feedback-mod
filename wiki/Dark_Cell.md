@@ -4,7 +4,7 @@ A mob farm that is a sealed dark room. Hostile mobs gather in it as a count and 
 
 ## Building it
 
-Enclose a room, put a Dark Cell controller in its wall, and keep the inside dark: no block light, no daylight. A room with an opening, or any light inside, does nothing. Right-click the controller with an empty hand to read the room's volume, how many mobs are in it, its shield and how many kill methods it has. The controller is a wrought-iron casing with a galena crystal window and copper wiring.
+Enclose a room, put a Dark Cell controller in its wall, and keep the inside dark: no block light, no daylight. The room holds 8 to 2,500 blocks of open space. A room with an opening, or any light inside, does nothing. The space outside the wall is not part of it, so the controller's outer face can stay open. Right-click the controller with an empty hand to read the room's volume, how many mobs are in it, its shield and how many kill methods it has. The controller is a wrought-iron casing with a galena crystal window and copper wiring.
 
 ## Crafting
 

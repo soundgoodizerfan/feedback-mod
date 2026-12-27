@@ -96,7 +96,7 @@ public class CounterBlockEntity extends BlockEntity {
     // runtime only
     private final Map<UUID, Long> pulled = new HashMap<>();
     private RoadReach road = RoadReach.NONE;
-    private long roadAt = Long.MIN_VALUE;
+    private long roadAt = Long.MIN_VALUE / 2;
     private long statsDay = -1;
     private int inReach, wanting, errandsPending, sealed, tooDear, walkInSales, handSales, stalled, fairSales, walkInCount;
     private boolean near;
@@ -413,7 +413,7 @@ public class CounterBlockEntity extends BlockEntity {
         inReach = wanting = errandsPending = sealed = 0;
         if (!stocked()) {
             road = RoadReach.NONE;
-            roadAt = Long.MIN_VALUE;
+            roadAt = Long.MIN_VALUE / 2;
             return;
         }
         if (t - roadAt >= VillageTuning.ROAD_RESCAN_TICKS) {

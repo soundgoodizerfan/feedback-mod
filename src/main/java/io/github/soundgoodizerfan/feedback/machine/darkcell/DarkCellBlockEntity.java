@@ -89,7 +89,7 @@ public class DarkCellBlockEntity extends BlockEntity {
     private float wallHardness;
     private final List<BlockPos> interior = new ArrayList<>();
     private final List<BlockPos> methods = new ArrayList<>();
-    private long scannedAt = Long.MIN_VALUE;
+    private long scannedAt = Long.MIN_VALUE / 2;
 
     public DarkCellBlockEntity(BlockPos pos, BlockState state) {
         super(FAutomation.DARK_CELL_ENTITY.get(), pos, state);
@@ -114,24 +114,29 @@ public class DarkCellBlockEntity extends BlockEntity {
         interior.clear();
         methods.clear();
         wallHardness = 0f;
-        dark = true;
-        List<BlockPos> starts = new ArrayList<>();
-        for (Direction d : Direction.values())
-            starts.add(worldPosition.relative(d));
-        var room = RoomAssembler.<BlockState>scan(sl, starts, ElectricMachineTuning.DARKCELL_MAX_VOLUME, (l, p, st) -> st,
-                p -> false, DarkCellBlockEntity::open);
-        interior.addAll(room.air());
-        valid = !interior.isEmpty() && interior.size() <= ElectricMachineTuning.DARKCELL_MAX_VOLUME;
-        for (BlockPos cur : interior)
-            if (sl.getBrightness(LightLayer.BLOCK, cur) > 0 || sl.getBrightness(LightLayer.SKY, cur) > 0) {
-                dark = false;
-                break;
-            }
-        if (!valid || interior.size() < 8) {
-            valid = false;
+        dark = false;
+        // Each side of the controller is its own room, so the space outside the wall never joins the cell. A dark room wins over a lit one.
+        RoomAssembler.Result<BlockState> room = null;
+        Set<BlockPos> seen = new HashSet<>();
+        for (Direction d : Direction.values()) {
+            BlockPos start = worldPosition.relative(d);
+            if (dark || seen.contains(start))
+                continue;
+            var found = RoomAssembler.<BlockState>scan(sl, List.of(start), ElectricMachineTuning.DARKCELL_MAX_VOLUME, (l, p, st) -> st,
+                    p -> false, DarkCellBlockEntity::open);
+            seen.addAll(found.air());
+            if (found.air().size() < 8 || found.air().size() > ElectricMachineTuning.DARKCELL_MAX_VOLUME)
+                continue;
+            dark = found.air().stream().allMatch(p -> sl.getBrightness(LightLayer.BLOCK, p) == 0 && sl.getBrightness(LightLayer.SKY, p) == 0);
+            if (dark || room == null)
+                room = found;
+        }
+        valid = room != null;
+        if (!valid) {
             volume = 0;
             return;
         }
+        interior.addAll(room.air());
         volume = interior.size();
         for (var wl : room.walls()) {
             BlockPos w = wl.pos();

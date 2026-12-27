@@ -20,7 +20,7 @@ public class MarketCrossBlockEntity extends BlockEntity {
     public static final BlockIndex<MarketCrossBlockEntity> INDEX = new BlockIndex<>();
 
     private boolean active;
-    private long checkedAt = Long.MIN_VALUE;
+    private long checkedAt = Long.MIN_VALUE / 2;
 
     public MarketCrossBlockEntity(BlockPos pos, BlockState state) {
         super(FAutomation.CROSS_ENTITY.get(), pos, state);

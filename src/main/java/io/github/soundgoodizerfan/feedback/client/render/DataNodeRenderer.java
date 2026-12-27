@@ -48,7 +48,7 @@ public final class DataNodeRenderer {
 
     private static final List<DataNode> nodes = new ArrayList<>();
     private static final Set<DataNodeRef> scanned = new java.util.HashSet<>();
-    private static long scannedAt = Long.MIN_VALUE;
+    private static long scannedAt = Long.MIN_VALUE / 2;
     private static int scannedEpoch = -1;
 
     private DataNodeRenderer() {
@@ -63,7 +63,7 @@ public final class DataNodeRenderer {
     static void queue(Minecraft mc, float partial) {
         if (mc.player == null || mc.level == null || !holding(mc.player)) {
             nodes.clear();
-            // now - Long.MIN_VALUE overflows negative, so only the epoch can force the rescan on the next hold.
+            // The next hold rescans at once, however lately the last scan ran.
             scannedEpoch = -1;
             return;
         }

@@ -7,6 +7,11 @@ Newest first. Player-facing changes only.
 - Villager trades that pay emeralds for your items are on the Sell tab, under the day's wants. Put the items in the slot and one press sells as much of the stack as the trade takes (see Villagers, Sell).
 - Thermal vessels weigh what they hold: a loaded one heats and cools more slowly, and cold items laid into a hot one cool it at once (see Heat, Warming in a vessel).
 - Melting takes far less heat from the vessel, for every metal (see Crucible, Melting).
+- The Induction Coil draws power and heats a crucible that holds metal (see Induction).
+- The Thermoelectric Generator gives current from a hot side and a cold side (see Thermoelectric Generator).
+- The Dark Cell reads its room and gathers mobs in it (see Dark Cell).
+- A Market Cross on a big enough plaza becomes active (see Villages).
+- Road tiles carry a Counter's reach along the street (see Counter).
 
 ## 2026-12-26
 

@@ -40,7 +40,7 @@ public class ThermoelectricGeneratorBlockEntity extends ElectricNode implements 
     private static final float WATER_TU = 10f, ICE_TU = 0f;
 
     private final FigureStore figures = new FigureStore();
-    private long readAt = Long.MIN_VALUE;
+    private long readAt = Long.MIN_VALUE / 2;
     private float amps;
 
     public ThermoelectricGeneratorBlockEntity(BlockPos pos, BlockState state) {

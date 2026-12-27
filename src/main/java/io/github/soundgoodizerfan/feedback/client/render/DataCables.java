@@ -53,7 +53,7 @@ public final class DataCables {
     }
 
     private static final List<Cable> CABLES = new ArrayList<>();
-    private static long scannedAt = Long.MIN_VALUE;
+    private static long scannedAt = Long.MIN_VALUE / 2;
     private static long scannedEpoch = -1;
 
     private DataCables() {
