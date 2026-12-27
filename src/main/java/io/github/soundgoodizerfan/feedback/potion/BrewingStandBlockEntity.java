@@ -81,7 +81,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
     private final float[] done = new float[6];
     private int water, consumed;
     private float progress, ax, ay, potency = 1f;
-    private long stirTick, packetTick;
+    private long stirTick, packetTick, ladleTick;
     private float stir;
     private UUID stirrer;
     private String last = "";
@@ -484,12 +484,14 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
     }
 
     /**
-     * Pour water over the brew: the marker goes a fixed step straight toward the centre (home, if nearer), whatever the path was, and the brew
-     * loses a fixed slice of potency. The only erase there is. Returns the message key, or null if it did.
+     * One drip of a held pour over the brew: the marker goes a small step straight toward the centre (home, if nearer), whatever the path was, and
+     * the brew loses a small slice of potency. The only erase there is. Returns the message key, or null if it did.
      */
     public String ladle(ServerPlayer player) {
-        if (water <= 0 || ingredientCount() == 0)
+        if (water <= 0 || ingredientCount() == 0 && consumed == 0)
             return "feedback.stand.nothing";
+        if (level.getGameTime() - ladleTick < PotionTuning.LADLE_TICKS)
+            return null;
         if (potency <= PotionTuning.LADLE_POTENCY)
             return "feedback.stand.weak";
         io.github.soundgoodizerfan.feedback.process.VillagerLoad.clear(this, 0);
@@ -499,9 +501,23 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         ay -= p[1] * k;
         potency -= PotionTuning.LADLE_POTENCY;
         ladled = true;
-        level.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6f, 1.2f);
+        // One splash as a pour starts, not one a drip.
+        if (level.getGameTime() - ladleTick > 10L)
+            level.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6f, 1.2f);
+        ladleTick = level.getGameTime();
         setChanged();
         return null;
+    }
+
+    /** Where the brew would land if cooked now: the marker, tightened by the stabilisers in what was stirred; null off every node. */
+    private PotionBrew.Landing landing() {
+        float[] p = marker(), given = given(), at = PotionBrew.pull(map(), p[0], p[1], given[4], given[5]);
+        return PotionBrew.land(map(), at[0], at[1]);
+    }
+
+    /** The bellows: cook if the marker sits in a node, else only fan the coals and spend nothing. */
+    public String bellows(ServerPlayer player) {
+        return temperature >= PotionTuning.COOK_TU && landing() == null ? null : brew(player);
     }
 
     /**
@@ -517,11 +533,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         if (player != null)
             stirrer = player.getUUID();
         float[] p = marker();
-        // The stabilisers in what was stirred tighten a near miss.
-        float[] given = given();
-        float pullX = given[4], pullY = given[5];
-        float[] at = PotionBrew.pull(map(), p[0], p[1], pullX, pullY);
-        return finish(player, at[0], at[1], PotionBrew.land(map(), at[0], at[1]));
+        return finish(player, p[0], p[1], landing());
     }
 
     /** Spend the brew. {@code landing} null is a dud; {@code player} null is a failure with no one to tell. */
@@ -665,7 +677,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
                     // The faint line from the origin to every node, through fog, so a fogged one can be found by following it.
                     // The line ends in an icon: a made node as its effect (always known), an unmade one as a bare silhouette. Only the position shows.
                     boolean made = known.discovered().contains(e.getKey().toString());
-                    marks.add(new StandStatePayload.Mark(6, f.x(), f.y(), f.radius(), made ? 1f : 0f, 0f, ""));
+                    marks.add(new StandStatePayload.Mark(6, f.x(), f.y(), f.radius(), made ? 1f : 0f, f.effect().get().maxAmplifier(), ""));
                     if (made)
                         marks.add(new StandStatePayload.Mark(3, f.x(), f.y(), f.radius(), 0f, 0f, f.effect().get().effect().toString()));
                 }
@@ -694,7 +706,8 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
             x += v[0];
             y += v[1];
         }
-        return new StandStatePayload(worldPosition, p[0], p[1], potency, temperature, water, consumed + queue.size(), consumed, rotDeg, PotionMap.get().boundary(BASE), last, path, marks, known.bits());
+        PotionBrew.Landing on = water > 0 && consumed + queue.size() > 0 ? landing() : null;
+        return new StandStatePayload(worldPosition, p[0], p[1], on == null ? -1 : PotionBrew.amplifier(on), potency, temperature, water, consumed + queue.size(), consumed, rotDeg, PotionMap.get().boundary(BASE), last, path, marks, known.bits());
     }
 
     private void changed() {
@@ -717,7 +730,8 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         tag.putFloat("Ax", ax);
         tag.putFloat("Ay", ay);
         tag.putFloat("Potency", potency);
-        tag.put("Slots", slots.createTag(registries));
+        // Not createTag: it drops empty slots, so a reload would pack the ingredients down into the water slot.
+        net.minecraft.world.ContainerHelper.saveAllItems(tag, slots.getItems(), registries);
         var ops = registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
         if (memory != null)
             BrewMemory.CODEC.encodeStart(ops, memory).result().ifPresent(t -> tag.put("Memory", t));
@@ -738,6 +752,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
             PotionBrew.Segment g = ing.seg();
             t.putFloat("Heading", g.heading());
             t.putFloat("Reach", g.reach());
+            t.putFloat("Extent", g.extent());
             t.putFloat("Dx", g.dx());
             t.putFloat("Dy", g.dy());
             t.putInt("Shape", g.shape().type().ordinal());
@@ -768,7 +783,9 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
         ax = tag.getFloat("Ax");
         ay = tag.getFloat("Ay");
         potency = tag.contains("Potency") ? tag.getFloat("Potency") : 1f;
-        slots.fromTag(tag.getList("Slots", Tag.TAG_COMPOUND), registries);
+        // The list itself, not clearContent: that tells the listener, which would forget the path just loaded.
+        slots.getItems().clear();
+        net.minecraft.world.ContainerHelper.loadAllItems(tag, slots.getItems(), registries);
         var ops = registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
         memory = tag.contains("Memory") ? BrewMemory.CODEC.parse(ops, tag.get("Memory")).result().orElse(null) : null;
         trail.clear();
@@ -784,7 +801,7 @@ public class BrewingStandBlockEntity extends BlockEntity implements io.github.so
                 meta[slot] = new Ingredient(t.getString("Family"), t.getFloat("PullX"), t.getFloat("PullY"), t.getFloat("Rot"), t.getFloat("Surface"), t.getLong("Added"),
                         slots.getItem(FIRST_INGREDIENT + slot).copy(), t.getFloat("Ext"),
                         new PotionBrew.Segment(t.getFloat("Heading"), t.getFloat("Reach"), new PotionShape(PotionShape.Type.values()[Math.floorMod(t.getInt("Shape"), PotionShape.Type.values().length)],
-                                t.getFloat("P1"), t.getFloat("P2")), t.getFloat("Dx"), t.getFloat("Dy")));
+                                t.getFloat("P1"), t.getFloat("P2")), t.getFloat("Extent"), t.getFloat("Dx"), t.getFloat("Dy")));
         }
     }
 }

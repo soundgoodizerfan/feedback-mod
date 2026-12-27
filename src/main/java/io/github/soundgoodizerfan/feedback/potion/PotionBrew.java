@@ -32,17 +32,18 @@ public final class PotionBrew {
     }
 
     /**
-     * One plant's piece of the path (potions spec 15): a curve of {@code shape} turned to {@code heading} and scaled to {@code reach}, plus
-     * rot's drift ({@code dx, dy}, spread over the walk). Walked by arc fraction {@code s} (0..1), so a stir of a given distance covers that much
+     * One plant's piece of the path (potions spec 15): the first {@code extent} (0..1 of the arc) of a curve of {@code shape} turned to
+     * {@code heading} and scaled to {@code reach}, plus rot's drift ({@code dx, dy}, spread over the walk). Grinding walks further along the same
+     * curve and never bends it elsewhere. Walked by fraction {@code s} (0..1) of that extent, so a stir of a given distance covers that much
      * curve however it twists. Fixed when the plant goes in. The stand and the screen both draw and walk this one record.
      *
      * shortcut: the length ignores the drift's small addition, so a rotten plant is walked a touch faster than its true arc; fine until the drift is large.
      */
-    public record Segment(float heading, float reach, PotionShape shape, float dx, float dy) {
+    public record Segment(float heading, float reach, PotionShape shape, float extent, float dx, float dy) {
 
-        /** The offset from the segment's start after walking arc fraction {@code s}, written into {@code out} (x, y). */
+        /** The offset from the segment's start after walking fraction {@code s}, written into {@code out} (x, y). */
         public void at(float s, float[] out) {
-            shape.atArc(s, out);
+            shape.atArc(s * extent, out);
             float a = heading * Mth.DEG_TO_RAD, c = Mth.cos(a), n = Mth.sin(a), u = out[0], v = out[1];
             out[0] = reach * (u * c - v * n) + s * dx;
             out[1] = reach * (u * n + v * c) + s * dy;
@@ -50,7 +51,7 @@ public final class PotionBrew {
 
         /** How far the whole segment walks, in map units. */
         public float arcLength() {
-            return reach * shape.length();
+            return reach * extent * shape.length();
         }
 
         /** Where the segment ends, relative to where it starts. */
@@ -62,12 +63,12 @@ public final class PotionBrew {
     }
 
     /**
-     * The segment a plant adds: its reach less what rot took, times how far it has come out, along its shape. Rot adds a drift toward
-     * {@code rotDegrees}, the nearest hazard from the centre, of {@link PotionTuning#ROT_PULL} of the reach it would have had.
+     * The segment a plant adds: its shape at its reach less what rot took, walked as far as it has come out. Rot adds a drift toward
+     * {@code rotDegrees}, the nearest hazard from the centre, of {@link PotionTuning#ROT_PULL} of the distance it would have gone.
      */
     public static Segment segment(Material.Potion plant, float rot, float extraction, float rotDegrees) {
-        float reach = plant.reach() * extraction, a = rotDegrees * Mth.DEG_TO_RAD, drift = rot * PotionTuning.ROT_PULL * reach;
-        return new Segment(plant.heading(), reach * (1f - PotionTuning.ROT_LOSS * rot), plant.shape(), Mth.cos(a) * drift, Mth.sin(a) * drift);
+        float a = rotDegrees * Mth.DEG_TO_RAD, drift = rot * PotionTuning.ROT_PULL * plant.reach() * extraction;
+        return new Segment(plant.heading(), plant.reach() * (1f - PotionTuning.ROT_LOSS * rot), plant.shape(), extraction, Mth.cos(a) * drift, Mth.sin(a) * drift);
     }
 
     /** The effect node the point is inside, nearest centre first, or null. */

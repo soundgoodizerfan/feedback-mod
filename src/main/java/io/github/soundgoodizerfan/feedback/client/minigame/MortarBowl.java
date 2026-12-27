@@ -25,15 +25,15 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The brewing stand's grinding bowl (the Potion Craft mortar): plants float loose in a stone bowl with a little gravity and a pestle the player
  * grabs. Pounding the pestle down smashes (a hard fall onto a plant; hard stuff needs a harder blow), rubbing it side to side over a plant
- * grinds (hard stuff resists it). Each plant carries a crush fraction 0..1, shown as its icon shrinking, dust and a small arc.
+ * grinds (hard stuff resists it). A plant let go anywhere else on the map or bench falls and lies there, on the bench top, the pot or the bowl's lip. Each plant carries a crush fraction 0..1, shown as its icon shrinking, dust and a small arc.
  * <p>
  * All of it is client side and allocation free: parallel arrays, indices 0..N-1 are the bowl's places (they mirror the menu's mortar slots, which
  * the server owns) and index N is the pestle, a body like the rest. Physics runs in fixed 1/120 s substeps once per frame with the frame time
  * clamped. The server hears only {@link MortarPutPayload} (a plant goes in) and {@link MortarTakePayload} (a plant comes out, with its fraction,
  * which the server clamps and quantises; a cheated fraction costs nothing important and is accepted).
  * What drives the play: the plant's material hardness (log-scaled to 0..1, crystals and minerals at least 0.7) sets the blow it takes to break
- * (impact speed threshold), how much a blow does, how far rubbing alone can go and how fast, and the sound's pitch. The bowl is the subject of
- * the screen, so it draws in its own stone colours rather than the skin's.
+ * (impact speed threshold), how much a blow does, how far rubbing alone can go and how fast, and the sound's pitch. The bowl and
+ * pestle are pictures ({@link BrewBench.Art}); the grains are drawn a pixel each.
  */
 final class MortarBowl {
 
@@ -41,8 +41,8 @@ final class MortarBowl {
     /** Heavy things: gravity, the little bounce left, floor drag per second (plants, tall flowers), air drag, and the fastest a plant may leave the hand. Sizes are the drawn icon in px: a plant is about the pestle's size, a tall flower much bigger, and collision radii follow. */
     private static final float G = 1000f, STEP = 1f / 120f, REST = 0.12f, REST_TALL = 0f, FLOOR = 12f, FLOOR_TALL = 26f, AIR = 1.6f, THROW = 220f, ICON = 36f, ICON_TALL = 60f, RAD_K = 0.42f,
             MASS = 0.5f, MASS_TALL = 0.15f, R_HEAD = 11f, CORNER = 20f, WALL = 8f, LIP = 12, FLOOR_THICK = 14;
-    private static final int STONE_DARK = 0xFF565149, STONE = 0xFF77716B, STONE_LIGHT = 0xFFA39C94, CAVITY = 0xFF2A2623, CAVITY_LOW = 0xFF3A342F, DUST = 0xFFE2D5B0, PEST = 0xFF4A4642, PEST_LIGHT = 0xFF6A645E, PEST_DARK = 0xFF2E2B28, SKIN = 0xFFE8C9A0,
-            WOOD_DARK = 0xFF6B4E32, WOOD = 0xFF9A7448, HEAD = 0xFF8D867E, HEAD_LIGHT = 0xFFB9B2A8;
+    private static final int DUST = 0xFFE2D5B0, SKIN = 0xFFE8C9A0;
+    private static final BrewBench.Art MORTAR_ART = new BrewBench.Art("mortar", 80, 84), PESTLE_ART = new BrewBench.Art("pestle", 22, 34);
 
     /** The pestle rests on the sand; only a blow harder than this (px/s, down or sideways) displaces grains, sinking in by the excess times SINK px per px/s. */
     private static final float SOFT = 380f, SINK = 0.03f, PLOW_TIME = 0.15f;
@@ -68,6 +68,10 @@ final class MortarBowl {
     private final float[] size = new float[N], rest = new float[N + 1], floorDrag = new float[N + 1], progress = new float[N], hard = new float[N], cool = new float[N], pending = new float[N];
     /** Each plant's own colours (its sprite's); its fragments are drawn from them, relative to the plant, so the heap travels with it. */
     private final int[][] palette = new int[N][];
+    /** Which plants are in the bowl; the others lie loose on the bench. A plant ground to nothing is only grains in the bowl, and a small heap out of it. */
+    private final boolean[] home = new boolean[N];
+    /** The plant that just fell onto the pot, or -1; and the panel's corner. */
+    private int landed = -1, panelX, panelY;
     /** The crushed matter: a falling-sand grid over the bowl, one cell per pixel. A cell holds a colour index (+1, 0 empty) and the slot of the plant that made it. */
     private final byte[] cell = new byte[GW * GH], owner = new byte[GW * GH], solid = new byte[GW * GH];
     private final int[] given = new int[N], grainCount = new int[N];
@@ -84,7 +88,7 @@ final class MortarBowl {
     private final Specks specks = new Specks(48);
     private int bx, by, held = -1, accent = 0x80FFFFFF;
     private boolean pestleHeld;
-    private float grabX, grabY, mouseX, mouseY, dropX, dropT, shakeStart = -100f, grindSound;
+    private float grabX, grabY, mouseX, mouseY, dropX, dropY, dropT, shakeStart = -100f, grindSound;
     private long lastNanos;
     private boolean haveMouse;
 
@@ -115,6 +119,8 @@ final class MortarBowl {
         boolean moved = nx != bx || ny != by;
         bx = nx;
         by = ny;
+        panelX = left;
+        panelY = top;
         if (moved) {
             // The sand grid is anchored to the panel: a resize starts it over (the plants make their grains again).
             java.util.Arrays.fill(cell, (byte) 0);
@@ -152,6 +158,95 @@ final class MortarBowl {
 
     boolean inside(double mx, double my) {
         return mx >= bx && mx < bx + BrewingStandMenu.BOWL_W && my >= by && my < by + BrewingStandMenu.BOWL_H;
+    }
+
+    /** Whether a plant may be let go here: the map and the bench under it. */
+    boolean area(double mx, double my) {
+        return mx >= panelX + 8 && mx < panelX + 264 && my >= panelY + 8 && my < panelY + BrewBench.FLOOR + 6;
+    }
+
+    /** Whether plant {@code i} is something to touch: not one that is only grains in the bowl. */
+    private boolean whole(int i) {
+        return on[i] && !(home[i] && progress[i] >= 1f);
+    }
+
+    /** Settle whether plant {@code i} is in the bowl from where it is; its grains stay in the bowl only while it does. */
+    private void place(int i) {
+        home[i] = inside(x[i], y[i]) && y[i] > top();
+        if (!home[i])
+            clearGrains(i);
+    }
+
+    /** Keep a loose plant on the bench: the floor, the sides, the pot and the bowl's stone hold it up, and it falls in at the bowl's open top. The speed it hit with. */
+    private float bench(int i) {
+        float r = rad[i], floor = panelY + BrewBench.FLOOR, hit = 0f;
+        if (x[i] < panelX + 8 + r || x[i] > panelX + 264 - r) {
+            x[i] = Mth.clamp(x[i], panelX + 8 + r, panelX + 264 - r);
+            vx[i] = -vx[i] * rest[i];
+        }
+        y[i] = Math.max(y[i], panelY + 8 + r);
+        if (y[i] > floor - r) {
+            y[i] = floor - r;
+            hit = Math.max(0f, vy[i]);
+            vy[i] = hit < 25f ? 0f : -hit * rest[i];
+            vx[i] *= 1f - Math.min(1f, floorDrag[i] * STEP);
+        }
+        float pot = panelX + BrewBench.POT_X, onPot = solid(i, pot - BrewBench.POT_HALF, panelY + BrewBench.RIM_Y, pot + BrewBench.POT_HALF, floor);
+        if (onPot > 60f && y[i] < panelY + BrewBench.RIM_Y && Math.abs(x[i] - pot) < BrewBench.POT_HALF - 4)
+            landed = i;
+        hit = Math.max(hit, Math.max(onPot, Math.max(solid(i, bx, by + LIP - 3, left(), floor), solid(i, right(), by + LIP - 3, right() + WALL, floor))));
+        if (x[i] > left() && x[i] < right() && y[i] >= top() + r)
+            home[i] = true;
+        return hit;
+    }
+
+    /** Push plant {@code i} out of a box it touches, bouncing it; the speed it hit with. */
+    private float solid(int i, float x0, float y0, float x1, float y1) {
+        float cx = Mth.clamp(x[i], x0, x1), cy = Mth.clamp(y[i], y0, y1), dx = x[i] - cx, dy = y[i] - cy, d = Mth.sqrt(dx * dx + dy * dy);
+        if (d >= rad[i])
+            return 0f;
+        if (d < 0.01f) {
+            // Let go inside it: it comes to rest on top.
+            y[i] = y0 - rad[i];
+            vx[i] = vy[i] = 0f;
+            return 0f;
+        }
+        float nx = dx / d, ny = dy / d, vn = vx[i] * nx + vy[i] * ny;
+        x[i] = cx + nx * rad[i];
+        y[i] = cy + ny * rad[i];
+        if (vn < 0f) {
+            float push = vn < -25f ? (1f + rest[i]) * vn : vn;
+            vx[i] -= push * nx;
+            vy[i] -= push * ny;
+        }
+        if (ny < -0.7f)
+            vx[i] *= 1f - Math.min(1f, floorDrag[i] * STEP);
+        return Math.max(0f, -vn);
+    }
+
+    /** The plant that fell onto the pot since last asked, or -1. */
+    int landed() {
+        int i = landed;
+        landed = -1;
+        return i >= 0 && on[i] && i != held ? i : -1;
+    }
+
+    float x(int i) {
+        return x[i];
+    }
+
+    float y(int i) {
+        return y[i];
+    }
+
+    /** Plant {@code i} goes into the pot. */
+    void pot(int i) {
+        take(i, false, true);
+    }
+
+    /** Whether plant {@code i} should show its path: one in the bowl always, a loose one while the mouse is on it. */
+    boolean charted(int i, double mx, double my) {
+        return on[i] && (home[i] || hovered(mx, my) == i);
     }
 
     /** Keep body {@code i} inside the cavity (flat floor, rounded lower corners, straight walls), bouncing it; the speed it hit with, for sound. */
@@ -236,16 +331,11 @@ final class MortarBowl {
         return stackAt(i);
     }
 
-    /** Whether place {@code i} holds a plant the screen is showing as an object. */
-    boolean present(int i) {
-        return on[i];
-    }
-
     float fraction(int i) {
         return progress[i];
     }
 
-    /** Whether a click on the bowl with this stack may put it in: a plant, and room. */
+    /** Whether this stack may be let go on the bench or in the bowl: a plant, and room. */
     boolean accepts(ItemStack stack) {
         var level = Minecraft.getInstance().level;
         if (stack.isEmpty() || level == null || BrewingStandBlockEntity.potionOf(level, stack).isEmpty())
@@ -256,14 +346,21 @@ final class MortarBowl {
         return false;
     }
 
+    /** One plant from an inventory slot, dropped into the bowl. */
     void put(int menuSlot) {
+        put(menuSlot, bx + BrewingStandMenu.BOWL_W / 2f + (rng.nextFloat() - 0.5f) * 20f, by);
+    }
+
+    /** One plant from a menu slot (or the cursor if -1), to fall from a point. */
+    void put(int menuSlot, double fromX, double fromY) {
         PacketDistributor.sendToServer(new MortarPutPayload(menu.containerId, menuSlot));
-        dropX = mouseX;
+        dropX = (float) fromX;
+        dropY = (float) fromY;
         dropT = 1.5f;
     }
 
-    private void take(int i, boolean sound) {
-        PacketDistributor.sendToServer(new MortarTakePayload(menu.containerId, i, Math.round(progress[i] * 20f)));
+    private void take(int i, boolean sound, boolean pot) {
+        PacketDistributor.sendToServer(new MortarTakePayload(menu.containerId, i, Math.round(progress[i] * 20f), pot));
         on[i] = false;
         clearGrains(i);
         touch[i] = false;
@@ -274,17 +371,22 @@ final class MortarBowl {
             GuiSkin.play(SoundEvents.ITEM_PICKUP, 0.9f, 0.4f);
     }
 
-    /** Closing the screen: everything still in the bowl goes back at the fraction it has. */
+    /** Closing the screen: everything still out goes back at the fraction it has. */
     void close() {
         for (int i = 0; i < N; i++)
             if (on[i])
-                take(i, false);
+                take(i, false, false);
+    }
+
+    /** The plant in the hand, or -1. */
+    int held() {
+        return held;
     }
 
     /** The plant whose icon is under the point, or -1. */
     private int iconAt(double mx, double my) {
         for (int i = N - 1; i >= 0; i--)
-            if (on[i] && progress[i] < 1f && Math.hypot(mx - x[i], my - y[i]) <= rad[i] + 3)
+            if (whole(i) && Math.hypot(mx - x[i], my - y[i]) <= rad[i] + 3)
                 return i;
         return -1;
     }
@@ -293,10 +395,8 @@ final class MortarBowl {
     int hovered(double mx, double my) {
         if (held >= 0)
             return held;
-        for (int i = N - 1; i >= 0; i--)
-            if (on[i] && progress[i] < 1f && Math.hypot(mx - x[i], my - y[i]) <= rad[i] + 3)
-                return i;
-        return grainAt(mx, my);
+        int i = iconAt(mx, my);
+        return i >= 0 ? i : grainAt(mx, my);
     }
 
     private boolean onPestle(double mx, double my) {
@@ -307,18 +407,10 @@ final class MortarBowl {
 
     // ---- input ---------------------------------------------------------------------------------------------------------------------------------------
 
-    /** A press on the bowl: drop the cursor's plant in, grab the pestle, or grab a plant. Returns whether the bowl used it. */
+    /** A press with an empty hand: grab the pestle, or a plant wherever it lies. Returns whether it was used. */
     boolean click(double mx, double my, int button) {
-        if (!inside(mx, my))
-            return false;
-        ItemStack carried = menu.getCarried();
-        if (!carried.isEmpty()) {
-            if (accepts(carried))
-                put(-1);
-            return true;
-        }
-        if (button != 0)
-            return true;
+        if (!menu.getCarried().isEmpty() || button != 0)
+            return inside(mx, my);
         if (onPestle(mx, my)) {
             pestleHeld = true;
             grabX = x[PESTLE] - (float) mx;
@@ -342,10 +434,11 @@ final class MortarBowl {
             vx[i] = vy[i] = 0f;
             touch[i] = false;
         }
-        return true;
+        return i >= 0 || inside(mx, my);
     }
 
-    void release() {
+    /** The button came up; {@code pot} if a held plant is over the pot and the pot will take it. Off the map and bench, it goes back to the inventory. */
+    void release(boolean pot) {
         if (pestleHeld) {
             pestleHeld = false;
             // It keeps the speed of the hand, so letting go onto a plant is itself a blow.
@@ -355,12 +448,13 @@ final class MortarBowl {
         if (held >= 0) {
             int i = held;
             held = -1;
-            if (inside(mouseX, mouseY)) {
+            if (!pot && area(mouseX, mouseY)) {
                 vx[i] = Mth.clamp(vx[i], -THROW, THROW) * (size[i] == ICON_TALL ? 0f : 1f);
                 vy[i] = Mth.clamp(vy[i], -THROW, THROW) * (size[i] == ICON_TALL ? 0f : 1f);
+                place(i);
             } else {
                 specks.burst(mouseX, mouseY, 6, 1.2f, 1.5f, DUST, 14, 1);
-                take(i, true);
+                take(i, !pot, pot);
             }
         }
     }
@@ -404,15 +498,15 @@ final class MortarBowl {
                 inverseMass[i] = tall ? MASS_TALL : MASS;
                 rest[i] = tall ? REST_TALL : REST;
                 floorDrag[i] = tall ? FLOOR_TALL : FLOOR;
-                float cx = dropT > 0f ? Mth.clamp(dropX, left() + rad[i], right() - rad[i]) : left() + rad[i] + rng.nextFloat() * (right() - left() - 2 * rad[i]);
-                x[i] = cx;
-                y[i] = top() + rad[i];
-                vx[i] = (rng.nextFloat() - 0.5f) * 40f;
+                x[i] = dropT > 0f ? dropX : left() + rad[i] + rng.nextFloat() * (right() - left() - 2 * rad[i]);
+                y[i] = dropT > 0f ? dropY : by;
+                vx[i] = (rng.nextFloat() - 0.5f) * 20f;
                 vy[i] = 0f;
                 progress[i] = stack.getOrDefault(FDataComponents.CRUSHED_FRACTION.get(), 0f);
                 hard[i] = hardnessOf(stack);
                 palette[i] = CrushPalette.of(stack);
                 clearGrains(i);
+                place(i);
                 cool[i] = 0f;
                 touch[i] = false;
             } else if (on[i] && stack.isEmpty()) {
@@ -427,7 +521,7 @@ final class MortarBowl {
     private void substep(float tx, float ty) {
         for (int i = 0; i < N; i++) {
             cool[i] = Math.max(0f, cool[i] - STEP);
-            if (!on[i] || i == held || progress[i] >= 1f)
+            if (!whole(i) || i == held)
                 continue;
             vy[i] += G * STEP;
             vx[i] *= 1f - AIR * STEP;
@@ -457,10 +551,10 @@ final class MortarBowl {
             y[PESTLE] += vy[PESTLE] * STEP;
         }
         for (int i = 0; i < N; i++)
-            if (on[i] && i != held && progress[i] < 1f) {
-                float hit = contain(i);
+            if (whole(i) && i != held) {
+                float hit = home[i] ? contain(i) : bench(i);
                 if (hit > 160f)
-                    GuiSkin.play(SoundEvents.STONE_HIT, 1.2f + rng.nextFloat() * 0.3f, Math.min(0.3f, hit / 1500f));
+                    GuiSkin.play(home[i] ? SoundEvents.STONE_HIT : SoundEvents.GRASS_HIT, 1.2f + rng.nextFloat() * 0.3f, Math.min(0.3f, hit / 1500f));
             }
         if (!pestleHeld) {
             sandSupport(vy[PESTLE], vx[PESTLE]);
@@ -472,15 +566,19 @@ final class MortarBowl {
             vx[PESTLE] *= 1f - (onSand ? SAND_GRIP : 0.8f) * STEP;
         }
         for (int i = 0; i < N; i++)
-            if (on[i] && i != held && progress[i] < 1f)
+            if (whole(i) && home[i] && i != held)
                 pestlePair(i);
         for (int i = 0; i < N; i++)
             for (int j = i + 1; j < N; j++)
-                if (on[i] && on[j] && i != held && j != held && progress[i] < 1f && progress[j] < 1f)
+                if (whole(i) && whole(j) && i != held && j != held)
                     pair(i, j, 0.3f);
-        for (int i = 0; i <= N; i++)
-            if (on[i] && i != held && (i == N || progress[i] < 1f))
-                contain(i);
+        contain(PESTLE);
+        for (int i = 0; i < N; i++)
+            if (whole(i) && i != held)
+                if (home[i])
+                    contain(i);
+                else
+                    bench(i);
     }
 
     /** Two plants: equal masses, pushed apart and their closing speed mostly cancelled. */
@@ -520,8 +618,8 @@ final class MortarBowl {
             return;
         }
         float nx = d < 0.0001f ? 0f : dx / d, ny = d < 0.0001f ? 1f : dy / d;
-        // Closing speed along the line between them: how hard the head came at the plant.
-        float closing = (vx[PESTLE] - vx[o]) * nx + (vy[PESTLE] - vy[o]) * ny;
+        // How hard the head came at the plant, along the line between them: a plant that falls on a still pestle is not struck.
+        float closing = vx[PESTLE] * nx + vy[PESTLE] * ny;
         if (!touch[o]) {
             touch[o] = true;
             if (closing > 20f)
@@ -714,7 +812,7 @@ final class MortarBowl {
 
     /** Crush progress makes grains in the plant's colours around its lower half, thrown out a little sideways; they fall into the bowl. */
     private void grow(int i) {
-        if (i == held)
+        if (i == held || !home[i])
             return;
         int target = (int) (progress[i] * grainsFor(i));
         while (given[i] < target) {
@@ -826,66 +924,24 @@ final class MortarBowl {
 
     // ---- drawing -------------------------------------------------------------------------------------------------------------------------------------
 
-    /** The row's half extent of a round-bottomed bowl: full width above the corners, the corner circle's chord below. */
-    private static float chord(float yc, float bottom, float corner, float half) {
-        float cy = bottom - corner;
-        if (yc <= cy)
-            return half;
-        float dy = Math.min(corner, yc - cy);
-        return half - corner + Mth.sqrt(Math.max(0f, corner * corner - dy * dy));
-    }
-
     void render(GuiGraphics g, GuiSkin skin, int mx, int my) {
         accent = skin.accent();
         int w = BrewingStandMenu.BOWL_W, h = BrewingStandMenu.BOWL_H, shake = GuiStyle.shake(shakeStart, 2);
-        skin.inset(g, bx, by, w, h);
-        // Backdrop: the dim wall behind, a shelf board and the shapes of bottles on it, all faint.
-        g.fill(bx + 1, by + 1, bx + w - 1, by + h - 1, 0x60180E06);
-        g.fill(bx + 1, by + 6, bx + w - 1, by + 7, 0x90785A38);
-        g.fill(bx + 1, by + 7, bx + w - 1, by + 8, 0x60301E10);
-        bottle(g, bx + 6, by + 6, 7, 3, 0x503A5A70);
-        bottle(g, bx + 66, by + 6, 7, 3, 0x505A7038);
-        bottle(g, bx + 17, by + 6, 5, 2, 0x4070503A);
-        float mid = bx + w / 2f;
-        // The stone basin: a thick flared lip, sides sloping in to a base on a foot, speckled; the cavity is the physics region.
-        float lipTop = by + LIP - 3, bodyBottom = by + h - 10;
-        for (int row = (int) lipTop; row < by + h - 1; row++) {
-            float yc = row + 0.5f, outer, inner = 0f;
-            int shade;
-            if (row >= by + h - 4) {
-                outer = w / 2f - 1;
-                shade = 0xFF6A5236;
-            } else if (row >= bodyBottom) {
-                outer = 30f;
-                shade = STONE_DARK;
-            } else {
-                float t = (yc - lipTop) / (bodyBottom - lipTop);
-                outer = row < lipTop + 6 ? w / 2f - 1 : chord(yc, bodyBottom, 12f, w / 2f - 4f - 3f * t);
-                shade = row < lipTop + 2 ? STONE_LIGHT : row < lipTop + 6 ? STONE : t > 0.8f ? STONE_DARK : STONE;
-            }
-            if (row >= top() && row < bottom())
-                inner = chord(yc - by, bottom() - by, CORNER, w / 2f - WALL);
-            int ol = Math.round(mid - outer) + shake, or = Math.round(mid + outer) + shake;
-            g.fill(ol, row, or, row + 1, shade);
-            // Speckles on the stone, in the same places every frame: lighter and darker grey, only on the wall.
-            int hsh = row * 0x9E3779B1;
-            hsh ^= hsh >>> 15;
-            int wall = Math.max(2, Math.round(outer - inner));
-            g.fill(ol + Math.floorMod(hsh, wall), row, ol + Math.floorMod(hsh, wall) + 1, row + 1, (hsh >>> 5 & 1) == 0 ? STONE_LIGHT : STONE_DARK);
-            g.fill(or - 1 - Math.floorMod(hsh >>> 9, wall), row, or - Math.floorMod(hsh >>> 9, wall), row + 1, (hsh >>> 14 & 1) == 0 ? STONE_DARK : STONE_LIGHT);
-            if (inner > 0f)
-                g.fill(Math.round(mid - inner) + shake, row, Math.round(mid + inner) + shake, row + 1, row > bottom() - 14 ? CAVITY_LOW : CAVITY);
-        }
+        // The hollow in the picture is the physics region.
+        MORTAR_ART.draw(g, bx + shake, by);
         g.enableScissor(bx, by, bx + w, by + h);
         g.pose().pushPose();
         g.pose().translate(shake, 0, 0);
         grains(g);
         for (int i = 0; i < N; i++)
-            if (on[i] && i != held)
+            if (on[i] && i != held && home[i])
                 plant(g, i, mx, my);
         pestle(g, mx, my);
         g.pose().popPose();
         g.disableScissor();
+        for (int i = 0; i < N; i++)
+            if (on[i] && i != held && !home[i])
+                plant(g, i, mx, my);
         // A plant carried by the mouse is drawn over everything, even outside the bowl.
         if (held >= 0) {
             g.pose().pushPose();
@@ -896,19 +952,14 @@ final class MortarBowl {
         specks.draw(g, 0f);
     }
 
-    /** A bottle's silhouette standing on the shelf: body {@code bw} wide and {@code bh} high, a neck and a stopper. */
-    private static void bottle(GuiGraphics g, int x, int base, int bw, int bh, int colour) {
-        g.fill(x, base - bh, x + bw, base, colour);
-        g.fill(x + bw / 2 - 1, base - bh - 3, x + bw / 2 + 1, base - bh, colour);
-        g.fill(x + bw / 2 - 1, base - bh - 4, x + bw / 2 + 1, base - bh - 3, 0x50705030);
-    }
-
     private void plant(GuiGraphics g, int i, int mx, int my) {
         int cx = Math.round(x[i]), cy = Math.round(y[i]);
         if (progress[i] >= 1f) {
             // Fully crushed: no icon, only the matter. Carried, it is a small heap under the cursor; settled, it is the grains and a label over them.
             if (i == held)
                 carried(g, i, cx, cy, 30);
+            else if (!home[i])
+                carried(g, i, cx, cy + 7, 60);
             else if (labelN[i] > 0)
                 label(g, i, Math.round(labelX[i] / labelN[i]), Math.round(labelY[i]) + 4);
             return;
@@ -931,7 +982,8 @@ final class MortarBowl {
                 g.fill(ax, ay, ax + 1, ay + 1, 0xFFFFE08A);
             }
         }
-        label(g, i, cx, cy + Math.round(rad[i] * 0.3f));
+        if (home[i] || progress[i] > 0f)
+            label(g, i, cx, cy + Math.round(rad[i] * 0.3f));
         if (held < 0 && !pestleHeld && Math.hypot(mx - x[i], my - y[i]) <= rad[i] + 3)
             GuiStyle.ring(g, cx, cy, Math.round(rad[i]) + 2, 1, accent);
     }
@@ -991,21 +1043,10 @@ final class MortarBowl {
             }
     }
 
-    /** The pestle: a short, stout, upright block of stone, uniform width, flat top and foot, shaded and flecked; its foot is the physics circle as wide as the block. */
+    /** The pestle; its foot is the physics circle, as wide as the picture. */
     private void pestle(GuiGraphics g, int mx, int my) {
-        int cx = Math.round(x[PESTLE]), foot = Math.round(y[PESTLE]) + 11, l = cx - 11, r = cx + 11, t = foot - PESTLE_H;
-        g.fill(l, t, r, foot, STONE);
-        g.fill(l + 1, t, r - 1, t + 1, STONE_LIGHT);
-        g.fill(l, t + 1, l + 2, foot - 1, STONE_LIGHT);
-        g.fill(r - 2, t + 1, r, foot, STONE_DARK);
-        g.fill(l + 1, foot - 2, r, foot, STONE_DARK);
-        // Grain flecks, fixed in place.
-        for (int k = 0; k < 9; k++) {
-            int hsh = (k + 5) * 0x9E3779B1;
-            hsh ^= hsh >>> 15;
-            int fx = l + 3 + Math.floorMod(hsh, 16), fy = t + 3 + Math.floorMod(hsh >>> 8, 27);
-            g.fill(fx, fy, fx + 1, fy + 1, (hsh >>> 20 & 1) == 0 ? STONE_LIGHT : STONE_DARK);
-        }
+        int cx = Math.round(x[PESTLE]), t = Math.round(y[PESTLE]) + 11 - PESTLE_H;
+        PESTLE_ART.draw(g, cx - 11, t, pestleHeld || held < 0 && onPestle(mx, my));
         if (pestleHeld) {
             // A small hand gripping the upper half of the block.
             int hx = cx, hy = t + 10;

@@ -25,13 +25,13 @@ import net.minecraft.world.item.ItemStack;
 public class BrewingStandMenu extends AbstractContainerMenu {
 
     /** Layout relative to the panel; the screen draws sockets and labels at the same places. */
-    public static final int W = 346, H = 272, WATER_X = 282, WATER_Y = 30, ING_X = 280, ING_Y = 62, BOT_X = 280, BOT_Y = 132, INV_X = 92, INV_Y = 188;
+    public static final int W = 442, H = 260, WATER_X = 416, WATER_Y = 32, ING_X = 273, ING_Y = 32, BOT_X = 273, BOT_Y = 66, INV_X = 273, INV_Y = 174;
 
-    /** The grinding bowl's well, relative to the panel (bottom left, under the Tip out and Pour buttons, left of the inventory). */
-    public static final int BOWL_X = 8, BOWL_Y = 180, BOWL_W = 80, BOWL_H = 84;
+    /** The grinding bowl, relative to the panel: the right end of the bench, beside the pot. */
+    public static final int BOWL_X = 184, BOWL_Y = 162, BOWL_W = 80, BOWL_H = 84;
 
-    /** Plants the bowl holds at once. */
-    public static final int MORTAR_SLOTS = 4;
+    /** Plants out of the inventory at once, in the bowl or lying loose on the bench: the server knows only that they are out, the screen knows where. */
+    public static final int MORTAR_SLOTS = 8;
 
     /** Menu slot ranges: the player's inventory, then the bowl (its slots are inactive: the screen draws them as loose objects, never as sockets). */
     public static final int INV_START = BrewingStandBlockEntity.SLOTS, INV_END = INV_START + 36, MORTAR_START = INV_END;
@@ -88,7 +88,7 @@ public class BrewingStandMenu extends AbstractContainerMenu {
         });
         for (int i = 0; i < BrewingStandBlockEntity.INGREDIENTS; i++) {
             int n = i;
-            addSlot(new Slot(container, BrewingStandBlockEntity.FIRST_INGREDIENT + i, ING_X + (i % 2) * 18, ING_Y + (i / 2) * 18) {
+            addSlot(new Slot(container, BrewingStandBlockEntity.FIRST_INGREDIENT + i, ING_X + i * 18, ING_Y) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return !locked(n) && data.get(0) > 0 && steers(stack);
@@ -161,9 +161,10 @@ public class BrewingStandMenu extends AbstractContainerMenu {
     /**
      * The player took bowl place {@code place} out, crushed {@code steps} twentieths of the way. The grinding is client physics the server cannot replay,
      * so the claim is bounded by time: from what the plant already carried when it went in, at most one twentieth a tick (a whole plant takes a second at
-     * the very least). A cheated fraction within that skips only some grinding.
+     * the very least). A cheated fraction within that skips only some grinding. It goes to the first ingredient slot that will take it if
+     * {@code pot}, else to the inventory.
      */
-    public void mortarTake(int place, int steps) {
+    public void mortarTake(int place, int steps, boolean pot) {
         if (place < 0 || place >= MORTAR_SLOTS || mortar.getItem(place).isEmpty())
             return;
         ItemStack out = mortar.removeItemNoUpdate(place);
@@ -172,8 +173,20 @@ public class BrewingStandMenu extends AbstractContainerMenu {
         float fraction = Math.max(0, Math.min(allowed, steps)) / 20f;
         if (fraction > 0f)
             out.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CRUSHED_FRACTION.get(), fraction);
-        player.getInventory().placeItemBackInInventory(out);
+        int slot = pot ? freeIngredient(out) : -1;
+        if (slot >= 0)
+            slots.get(slot).setByPlayer(out);
+        else
+            player.getInventory().placeItemBackInInventory(out);
         broadcastChanges();
+    }
+
+    /** The first empty ingredient slot that would take this stack, or -1: where a plant dropped in the pot goes. */
+    public int freeIngredient(ItemStack stack) {
+        for (int i = BrewingStandBlockEntity.FIRST_INGREDIENT; i < BrewingStandBlockEntity.FIRST_BOTTLE; i++)
+            if (!slots.get(i).hasItem() && slots.get(i).mayPlace(stack))
+                return i;
+        return -1;
     }
 
     /** Closing returns whatever is left in the bowl, as it was (the client sends each plant's fraction first, with a take). */
