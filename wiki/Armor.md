@@ -207,6 +207,6 @@ A set of armor with a battery bay and modules fitted is an [Exosuit](Exosuit.md)
 
 Armor wears like any [tool](Tools_and_Weapons.md#when-it-breaks-mending-and-swapping-parts): it stops one point short of gone and gives nothing until it's repaired on the Repair tab of the [Engineering Table](Engineering_Table.md#repair-tab) with stock of the plate's material. Old vanilla armor you find is converted; diamond armor becomes [steel with four diamond studs](Tools_and_Weapons.md#old-vanilla-tools).
 
-Armor can be [plated](Tools_and_Weapons.md#plating) in an [Electrolytic Cell](Electrolytic_Cell.md#electroplating), by [hot dipping](Casting.md#hot-dipping), or with a clad plate from the [Rolling Mill](Rolling_Mill.md#cladding). A sound coat of a harder metal is a skin over the whole plate and adds about a tenth of its hardness.
+Armor can be [plated](Tools_and_Weapons.md#plating) in an [Electrolytic Cell](Electrolytic_Cell.md#electroplating), by [hot dipping](Casting.md#hot-dipping), or with a clad plate from the [Rolling Mill](Rolling_Mill.md#cladding). A sound coat of a harder metal is a skin over the whole plate and adds about a tenth of its hardness. On boots, a coat with more friction than the metal under it adds a little knockback resistance and a slicker coat takes a little away, less so when the coat is patchy or burnt.
 
 [Guns](Guns.md#hardness-glass-glancing-armor) read the plate's hardness to decide what a bullet goes through.
