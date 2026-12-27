@@ -19,7 +19,7 @@ A plain armor piece has one upgrade slot. Exosuit frames carry one to four; the 
 
 ## Exosuit frames
 
-Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. Each frame is a **profile** that sets the body's shape, weight, armor and upgrade slots (in brackets below); [addons](#suit-addons) dress it. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; strength and a battery remove that. Pieces mix freely. The piece takes its name from its frame variant, such as Full Exo Helm, or from a set name (see [Set names](#set-names)).
+Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold the Exosuits Treatise ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. Each frame is a **profile** that sets the body's shape, weight, armor and upgrade slots (in brackets below); [addons](#suit-addons) dress it. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; strength and a battery remove that. Pieces mix freely. The piece takes its name from its frame variant, such as Full Exo Helm, or from a set name (see [Set names](#set-names)).
 
 | Slot | Frame variants (upgrade slots) | Sealed variants |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ The crest's height band (low, mid, tall) picks the crest's look; a taller crest 
 
 ### Exo Gloves
 
-**Exo Gloves** are the suit's hands, worn in the Curios hands slot and assembled at the [Engineering Table](Engineering_Table.md) (Robotics Treatise I, see [Treatise](Treatise.md)). They hit, armor and share attunements like a plated [glove](Accessories.md#glove), and their upgrade slots hold [suit modules](#upgrade-modules); a plain glove has no upgrade slots.
+**Exo Gloves** are the suit's hands, worn in the Curios hands slot and assembled at the [Engineering Table](Engineering_Table.md) (Exosuits Treatise, see [Treatise](Treatise.md)). They hit, armor and share attunements like a plated [glove](Accessories.md#glove), and their upgrade slots hold [suit modules](#upgrade-modules); a plain glove has no upgrade slots.
 
 ```recipe
 feedback:exo_gloves
@@ -340,7 +340,7 @@ A drawing with a Dynamotor, controller or cell predicts power as if a middling o
 
 ### Learning a module
 
-A module is drawn at the [Blueprint Table](Blueprint_Table.md), and assembled at the Engineering Table, only while you hold Robotics Treatise I: Suit Modules ([Treatise](Treatise.md)). A blueprint is optional at assembly; it judges the fit against the drawing, and a [Blueprint Book](Blueprint_Table.md#blueprint-book) in the blueprint slot offers every sheet inside it.
+A module is drawn at the [Blueprint Table](Blueprint_Table.md), and assembled at the Engineering Table, only while you hold the Exosuits Treatise ([Treatise](Treatise.md)). A blueprint is optional at assembly; it judges the fit against the drawing, and a [Blueprint Book](Blueprint_Table.md#blueprint-book) in the blueprint slot offers every sheet inside it.
 
 Blueprints come from:
 

@@ -10,7 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  *
  * @param volume the volume it was built without, as a school field ({@code "explosives:1"}).
  * @param life   ticks of real work left before it breaks.
- * @param proven the best notes quality it has proven its volume at, 0 for not yet.
+ * @param proven the notes quality it proved its volume at, 0 for not yet.
  */
 public record Prototype(String volume, int life, float proven) {
 

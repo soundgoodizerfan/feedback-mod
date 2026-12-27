@@ -9,8 +9,8 @@ The **Hammer Head** takes six cells of stock at its standard shape. Its **head s
 | Shape | How it is made | What it is |
 | --- | --- | --- |
 | Standard | six cells | the plain face |
-| **War hammer** | forged at the [Anvil](Anvil.md#forging) | light, with a small face that goes through armor; needs Weapons Treatise I |
-| **Mace** | nine cells | a round block; needs Weapons Treatise I |
+| **War hammer** | forged at the [Anvil](Anvil.md#forging) | light, with a small face that goes through armor |
+| **Mace** | nine cells | a round block |
 | **Broad face** | eight cells | heavy; lets a soft material carry more of a hand blow |
 | **Narrow face** | three cells | small; concentrates the blow |
 

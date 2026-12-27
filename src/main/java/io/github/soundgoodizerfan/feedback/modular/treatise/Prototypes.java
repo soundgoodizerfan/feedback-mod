@@ -303,11 +303,15 @@ public final class Prototypes {
 
     /**
      * Writes the mark's volume into the inventory of every player near {@code pos} who does not hold it, with notes as good as the life the
-     * prototype has left. For a caller whose block or item is already gone; others use the two above.
+     * prototype has left. A mark gives once: a treatise put away does not bring another. For a caller whose block or item is already gone;
+     * others use the two above.
      *
-     * @return that notes quality.
+     * @return the notes quality the mark has proven at, 0 while nobody has been given one.
      */
     public static float prove(ServerLevel level, BlockPos pos, Prototype mark) {
+        if (mark.proven() > 0f)
+            return mark.proven();
+        boolean given = false;
         float quality = Math.max(0f, Math.min(1f, mark.life() / (float) LIFE));
         for (School.Need need : School.needs(mark.volume()))
             for (ServerPlayer player : Awards.playersNear(level, pos)) {
@@ -316,9 +320,10 @@ public final class Prototypes {
                 ItemStack treatise = Treatises.of(need.school(), need.volume());
                 treatise.set(FModular.NOTES.get(), quality);
                 player.getInventory().placeItemBackInInventory(treatise);
+                given = true;
                 player.displayClientMessage(Component.translatable("message.feedback.prototype.proven", title(mark.volume())), false);
             }
-        return quality;
+        return given ? quality : 0f;
     }
 
     /** Whether the blast now running broke a block, while {@link #breaks} is listening. */

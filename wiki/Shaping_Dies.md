@@ -4,7 +4,7 @@ A die holds the shape of one small part. Seated in a bench's die slot, it lets a
 
 ## Crafting
 
-A die is sunk at the [Engineering Table](Engineering_Table.md). Put one **ingot** of a die-stock metal and one **piece of the form to copy** (the master) in the grid, with a [file](Hand_Tools.md#file) as the tool. The result is that piece's die in the ingot's metal. It needs Materials Treatise III ([Treatise](Treatise.md)).
+A die is sunk at the [Engineering Table](Engineering_Table.md). Put one **ingot** of a die-stock metal and one **piece of the form to copy** (the master) in the grid, with a [file](Hand_Tools.md#file) as the tool. The result is that piece's die in the ingot's metal. It needs Machine Shop Treatise II ([Treatise](Treatise.md)).
 
 ```recipe
 feedback:steel_bullet_die
@@ -14,7 +14,7 @@ The first die of a family has no master piece to copy; [cut it by hand](#cutting
 
 ## Cutting the first die
 
-Clamp a die-stock ingot in a [Vice](Vice.md) and right-click the vice with an empty hand. A screen lists every die family; picking one marks the ingot, and its tooltip reads *To be cut into: <die>*. Sneak and right-click the vice with an empty hand to take the ingot out. Hold right-click on the vice with a hafted tool whose head is a [file](Hand_Tools.md#file) harder than the ingot to cut it into that family's die, made of the ingot's metal. Without Materials Treatise III in your inventory, in a binder or on a shelf touching the vice, the vice refuses with a message in the action bar.
+Clamp a die-stock ingot in a [Vice](Vice.md) and right-click the vice with an empty hand. A screen lists every die family; picking one marks the ingot, and its tooltip reads *To be cut into: <die>*. Sneak and right-click the vice with an empty hand to take the ingot out. Hold right-click on the vice with a hafted tool whose head is a [file](Hand_Tools.md#file) harder than the ingot to cut it into that family's die, made of the ingot's metal. Without Machine Shop Treatise I or II in your inventory, in a binder or on a shelf touching the vice, the vice refuses with a message in the action bar. Cutting a die while you hold only Treatise I writes Treatise II for you and every player within 24 blocks who lacks it.
 
 A part pressed from that die serves as the master for sinking more dies of the family at the Engineering Table.
 

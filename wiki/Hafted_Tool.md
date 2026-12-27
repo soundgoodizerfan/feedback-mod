@@ -41,10 +41,6 @@ A hafted tool is named after its head, that head's size and shape, and the haft:
 
 A hafted tool carries the [Suits line](Tools_and_Weapons.md#the-suits-line) of its front face,.
 
-## Treatises
-
-A **mace**, **war hammer**, **butcher** or **bardiche** head needs Weapons Treatise I ([Treatise](Treatise.md)). A tool with one of them is assembled at the Engineering Table, which checks the volume; the plain crafting table refuses it. Other heads, a spear's blade included, need no treatise.
-
 ## Wearing it out
 
 A worn face can be filed back at a bench ([Filing](Smithing_Table.md#filing)). A tool whose faces are all spent is broken and is repaired on the Repair tab of the Engineering Table.

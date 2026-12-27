@@ -4,6 +4,8 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-27
 
+- Treatises are grouped as engines, machine shop, guns, propellers, rockets, chemistry, explosives, electricity, exosuits, robots, nuclear and experience; many simple parts, blades, the crossbow, furnaces and basic instruments need none (see Treatise, Volumes).
+- The Engineering Table builds a prototype without the volume: half strength, about 10 minutes of work, and getting it to do its job writes the treatise. The Research Table writes rites and blobs only (see Treatise, Prototypes).
 - A hand file cuts a plate into a screw and an ingot into a machine bolt, with no die (see Hand Tools, Filing stock).
 - Villager trades that pay emeralds for your items are on the Sell tab, under the day's wants. Put the items in the slot and one press sells as much of the stack as the trade takes (see Villagers, Sell).
 - Thermal vessels weigh what they hold: a loaded one heats and cools more slowly, and cold items laid into a hot one cool it at once (see Heat, Warming in a vessel).

@@ -4,72 +4,99 @@ A treatise is a numbered book on one **school** of engineering. Holding a volume
 
 ## Volumes
 
-Each school has one item per volume. Every volume is separate and opens only its own list: holding Weapons Treatise II does not give you Weapons Treatise I. A volume opens **types** (drawn at the [Blueprint Table](Blueprint_Table.md) and assembled at the [Engineering Table](Engineering_Table.md)) and **machines and parts** (crafted at the Engineering Table).
+Each volume is a separate item and opens only its own list. A volume opens **types** (drawn at the [Blueprint Table](Blueprint_Table.md) and assembled at the [Engineering Table](Engineering_Table.md)) and **machines and parts** (crafted at the Engineering Table).
 
 | Treatise | Types it opens | Machines and parts it opens |
 | --- | --- | --- |
-| Weapons Treatise I: Blades and Heads | the mace, war hammer, butcher and bardiche head shapes | [Knuckleblaster](Special_Loot.md#knuckleblaster), [Whiplash](Special_Loot.md#whiplash), the Aether and Ars Nouveau [relic blades](Relics.md) |
-| Weapons Treatise II: Firearms | gun, launcher, crossbow, [fluid caster](Fluid_Caster.md) | [Magazines](Magazine.md), ammo belt, [Reloading Press](Reloading_Press.md) |
-| Weapons Treatise III: Electric Guns | electric gun | |
-| Mechanical Treatise I: Engines, Flywheels and Dynamotors | engine, flywheel, [dynamotor](Dynamotor.md) | [Steam Engine](Steam_Engine.md), [Steam Turbine](Steam_Turbine.md), [Mechanical Hammer](Mechanical_Hammer.md), [Mechanical Press](Mechanical_Press.md), [Lift](Vehicles.md#the-lift), [Stoker](Firebox.md#stoker), [Dispenser](Dropper_and_Dispenser.md), [Shuttle Head](Warehouse.md#shuttle-head), [Warehouse Dock](Warehouse_Dock.md), [Grapple Winch](Grapple.md), [Timer](Timer.md), [Valve](Valve.md), [Scrubbing Bed](Scrubbing_Bed.md), [Air Valve](Air_Valve.md), [Vent Valve](Vent_Valve.md), [Clutch](Clutch.md), [Bearing](Bearing.md), [Rotary Bearing](Rotary_Bearing.md), [Ball Joint](Joints.md#ball-joint), [Locked Joint](Joints.md#locked-joint), [Piston Joint](Joints.md#piston-joint), [Slider Joint](Joints.md#slider-joint), [Tire Hub](Tire.md#tire-hub), [Joint Link](Joints.md#joint-link), [Mote](Finespace.md#motes), [Damper](Damper.md), [Crush Head](Dark_Cell.md), [Belt Gate, Splitter, Counter and Fan](Belt_Modules.md) |
-| Mechanical Treatise II: Transmission | transmission | [Gearbox](Cogs.md#gearbox), [Freewheel](Clutch.md#freewheel), [Pivot Mast](Pivot_Mast.md), [Differential](Differential.md), Derrick Base, [Controller](Controller.md) |
-| Aerospace Treatise I: Propellers | propeller | |
-| Aerospace Treatise II: Thrusters | thruster | |
-| Aerospace Treatise III: Jets | [jet](Jet.md) | |
-| Aerospace Treatise IV: The Wandering Lights | | |
-| Robotics Treatise I: Suit Modules | suit module, and the gauge, battery bay and upgrade fittings of armor ([Exosuit](Exosuit.md)) | |
-| Robotics Treatise II: Robots | [robot](Robots.md) | [Robot Arm](Robots.md#robot-arm), [Robot Beacon](Robots.md#robot-beacon), [Robot Dock](Robots.md#robot-dock), [Job Board](Job_Board.md), [Radio Mast](Radio_Mast.md), [Tether Reel](Tether_Reel.md), Tether Cable, [Auto Engineer](Auto_Engineer.md) |
-| Chemical Treatise I: Pressure Vessels | pressure vessel, boiler, gas tank | [Mixer](Mixer.md), [Vacuum Pump](Pneumatic_Tube.md#vacuum-pump), [Flare Stack](Flare_Stack.md) |
-| Chemical Treatise II: Heat and Compression | heat exchanger, gas compressor | [Cryocooler](Cryocooler.md), [Refrigeration Unit](Refrigeration_Unit.md), [Vacuum Dryer](Potion_Salts.md#vacuum-dryer) |
-| Chemical Treatise III: Explosives | demolition charge | |
-| Electrical Treatise I: Cells and Static Charge | [battery](Battery.md), [galvanic cell](Galvanic_Cell.md), [Leyden jar](Leyden_Jar.md) | [Electrostatic Generator](Electrostatic_Generator.md), [Rub Generator](Rub_Generator.md), [Charger](Charger.md), [Coil Fitting](Coil_Fitting.md), [Motor Fitting](Motor_Fitting.md), [Energy Fitting](Energy_Fitting.md), [Dosimeter](Instruments.md#dosimeter), [Geiger Counter](Instruments.md#geiger-counter), [Survey Meter](Instruments.md#survey-meter), [Pyrometer](Optics.md#pyrometer), [Component Tester](Instruments.md#component-tester), [Coherer Clapper](Redstone_Coherer.md#coherer-clapper) |
-| Electrical Treatise II: Coils and Magnets | [heating coil](Heating_Coil.md), [linear motor](Pneumatic_Tube.md#linear-motor-ring), [electromagnet](Electromagnet.md) | [Relay](Relay.md), [Rectifier](Rectifier.md), [Redstone Coherer](Redstone_Coherer.md), [Camera](Camera.md), [Photocell](Light_Meter.md#photocell), [Redstone Emitter](Redstone_Bridges.md#redstone-emitter), [Redstone Receiver](Redstone_Bridges.md#redstone-receiver), [Data Sensor](Sculk.md#data-sensor), [Floppy Disk](Programming.md#media), [Breaker](Breaker.md), [Linear Motor Coil and Belt Electromagnet](Belt_Modules.md), [Catalog Desk](Catalog_Desk.md) |
-| Electrical Treatise III: Circuits | [vacuum tube](Vacuum_Tube.md), [resonator](Resonator.md), [lattice](Lattice.md) | Memory Board, [USB Port](Computer.md#usb-port), [Phosphor Display](Phosphor_Display.md), [Evacuated Tube](Pneumatic_Tube.md), [USB Drive](Programming.md#media), [Recipe Data Stick](Data_Stick.md), [Programmed Junction](Pneumatic_Tube.md#tube-junction), [Analog Adapter](Redstone_Bridges.md#analog-adapter), [Dark Cell](Dark_Cell.md), [Oscilloscope](Instruments.md#oscilloscope), [Sorting Station](Tube_Station.md#sorting-station), [Computer](Computer.md), [Electric Controller and Electric Programmer](Electric_Controller.md), Memory Drum, [Fine Gauge](Finespace.md#fine-gauge), [Control Rod Assembly](Control_Rod.md), [Feedbacker](Special_Loot.md#feedbacker), [Solid-State Converter and Converter Tap](Converter.md), [Sensors](Sensors.md#crafting), [Belt Optical Reader, Weigher and Heat Reader](Belt_Modules.md), [Induction Coil, Induction Stove and Preheat Coil](Induction.md), [Power Cutter](Power_Cutter.md), [Radio Set](Radio_Set.md), [Arc Head](Arc_Furnace.md#the-arc-head) |
-| Electrical Treatise IV: Lasers | | [Laser](Laser.md), [Interferometer](Interferometer.md) |
-| Experience Treatise I: Orbs and Vessels | | [Orb Absorber](Experience.md#taps), [XP Meter](Instruments.md#xp-meter), [Crystal Holder](Experience.md#crystal-holder) |
-| Experience Treatise II: Taps | | [Ore Tap, Trade Tap and Smelter Tap](Experience.md#taps) with their [parts](Experience.md#tap-parts), [Catalyst Tap](Sculk.md#catalyst-tap), [Sculk Relay](Sculk.md#sculk-relay), [Crystal Bank](Experience.md#crystal-bank), [Sculk Grower](Sculk.md#sculk-grower) |
-| Experience Treatise III: Spending It | | [Disenchanting Stone](Experience.md#disenchanting-stone), [Converter Tap](Converter.md) |
-| Materials Treatise I: Machine-Shop Consumables | roll, wire die, welding die, lathe bit, drill bit, abrasive wheel ([Machine Heads](Machine_Heads.md)) | [Saw Head and Plasma Head](Power_Cutter.md), [Calipers](Instruments.md#calipers), [Scratch File Set](Instruments.md#scratch-file-set) |
-| Materials Treatise II: Metallurgy and Heat Treatment | | [Improved Blast Furnace, Improved Furnace, Annealing Furnace](Furnaces.md#the-eight-furnaces), [Puddling Furnace](Puddling_Furnace.md) |
-| Materials Treatise III: Cutting Dies | | [Die sinking](Shaping_Dies.md#crafting) from a master piece, [hand-cutting a die](Shaping_Dies.md#cutting-the-first-die) |
-| Nuclear Treatise I: Reactors and Fuel | [gas centrifuge](Gas_Centrifuge.md) | [Reactor](Reactor.md), [Reactor Core](Fission_Reactor.md), [fuel rods and Breeder Rod](Nuclear_Fuel.md), [Radiation Source](Dark_Cell.md), [Flux Meter](Instruments.md#flux-meter), Coolant Port ([Reactor Core](Fission_Reactor.md)) |
+| Engines Treatise I | engine, flywheel | [Steam Engine](Steam_Engine.md), [Steam Turbine](Steam_Turbine.md), [Stoker](Firebox.md#stoker), [Engine Starter](Engine.md#engine-starter), Engine Radiator ([Engine](Engine.md)), [Dispenser Actuator](Dropper_and_Dispenser.md#dispenser-actuator), [Scrubbing Bed](Scrubbing_Bed.md), [Solar Mirror](Solar_Mirror.md), [Crush Head](Dark_Cell.md) |
+| Engines Treatise II: Transmissions | transmission | [Gearbox](Cogs.md#gearbox), [Freewheel](Clutch.md#freewheel), [Pivot Mast](Pivot_Mast.md), [Differential](Differential.md), Derrick Base, [Controller](Controller.md) |
+| Machine Shop Treatise I | roll, wire die, welding die, lathe bit, drill bit, abrasive wheel ([Machine Heads](Machine_Heads.md)) | [Lathe](Lathe.md), [Drill Press](Drill_Press.md), [Rolling Mill](Rolling_Mill.md), [Wire Drawer](Wire_Drawer.md), [Gear Cutter](Gear_Cutter.md), [Mechanical Hammer](Mechanical_Hammer.md), [Mechanical Press](Mechanical_Press.md), [Saw Head, Plasma Head and Waterjet Head](Power_Cutter.md), [Scratch File Set](Instruments.md#scratch-file-set), [hand-cutting a die](Shaping_Dies.md#cutting-the-first-die) |
+| Machine Shop Treatise II: Cutting Dies | | [Die sinking](Shaping_Dies.md#crafting) from a master piece, [hand-cutting a die](Shaping_Dies.md#cutting-the-first-die) |
+| Guns Treatise I | gun, launcher, [fluid caster](Fluid_Caster.md) | [Magazines](Magazine.md), ammo belt, [Reloading Press](Reloading_Press.md), [Gun Mount](Gun_Mount.md), [Source Tuner](Source_Tuner.md), [Mystic Field Manipulator](Mystic_Field_Manipulator.md) |
+| Guns Treatise II: Pulse Guns | [electric gun](Electric_Gun.md) | |
+| Propellers Treatise | [propeller](Propeller.md) | Flight Sensor |
+| Rockets Treatise I: Thrusters | [thruster](Thruster.md) | |
+| Rockets Treatise II: Jets | [jet](Jet.md) | |
+| Chemistry Treatise I: Pressure | pressure vessel, boiler, gas tank | [Mixer](Mixer.md), [Vacuum Pump](Pneumatic_Tube.md#vacuum-pump), [Flare Stack](Flare_Stack.md), [Source Hearth](Source_Hearth.md), [Radiant](Radiant_Sourcelink.md), [Resonant](Resonant_Sourcelink.md) and [Thermal Sourcelink](Thermal_Sourcelink.md) |
+| Chemistry Treatise II: Heat and Reactions | heat exchanger, gas compressor | [Reactor](Reactor.md), [Cryocooler](Cryocooler.md), [Refrigeration Unit](Refrigeration_Unit.md), [Vacuum Dryer](Potion_Salts.md#vacuum-dryer) |
+| Explosives Treatise | [demolition charge](Demolition_Charge.md) | |
+| Electricity Treatise I: Cells | [battery](Battery.md), [galvanic cell](Galvanic_Cell.md), [Leyden jar](Leyden_Jar.md) | [Electrostatic Generator](Electrostatic_Generator.md), [Rub Generator](Rub_Generator.md), [Charger](Charger.md), [Coil Fitting](Coil_Fitting.md), [Motor Fitting](Motor_Fitting.md), [Energy Fitting](Energy_Fitting.md), [Electrolyser](Electrolyser.md), [Electrolytic Cell](Electrolytic_Cell.md), Spectrometer, [Survey Meter](Instruments.md#survey-meter), [Pyrometer](Optics.md#pyrometer), [Component Tester](Instruments.md#component-tester), [Coherer Clapper](Redstone_Coherer.md#coherer-clapper) |
+| Electricity Treatise II: Coils and Motors | [dynamotor](Dynamotor.md), [heating coil](Heating_Coil.md), [linear motor](Pneumatic_Tube.md#linear-motor-ring), [electromagnet](Electromagnet.md), [thermocouple probe](Thermocouple_Probe.md), [thermoelectric generator](Thermoelectric_Generator.md) | [Relay](Relay.md), [Rectifier](Rectifier.md), [Redstone Coherer](Redstone_Coherer.md), [Camera](Camera.md), [Photocell](Light_Meter.md#photocell), [Redstone Emitter](Redstone_Bridges.md#redstone-emitter), [Redstone Receiver](Redstone_Bridges.md#redstone-receiver), [Data Sensor](Sculk.md#data-sensor), [Floppy Disk](Programming.md#media), [Breaker](Breaker.md), [Linear Motor Coil and Belt Electromagnet](Belt_Modules.md), [Catalog Desk](Catalog_Desk.md), [Arc Hearth](Arc_Furnace.md#the-arc-hearth), [Induction Coil, Induction Stove and Preheat Coil](Induction.md), [Power Cutter](Power_Cutter.md) |
+| Electricity Treatise III: Circuits | [vacuum tube](Vacuum_Tube.md), [resonator](Resonator.md), [lattice](Lattice.md) | Memory Board, [USB Port](Computer.md#usb-port), [Phosphor Display](Phosphor_Display.md), [Evacuated Tube](Pneumatic_Tube.md), [USB Drive](Programming.md#media), [Recipe Data Stick](Data_Stick.md), [Programmed Junction](Pneumatic_Tube.md#tube-junction), [Analog Adapter](Redstone_Bridges.md#analog-adapter), [Dark Cell](Dark_Cell.md), [Oscilloscope](Instruments.md#oscilloscope), [Sorting Station](Tube_Station.md#sorting-station), [Computer](Computer.md), [Electric Controller and Electric Programmer](Electric_Controller.md), Memory Drum, [Fine Gauge](Finespace.md#fine-gauge), [Control Rod Assembly](Control_Rod.md), [Feedbacker](Special_Loot.md#feedbacker), [Solid-State Converter and Converter Tap](Converter.md), [Sensors](Sensors.md#crafting), [Belt Optical Reader, Weigher and Heat Reader](Belt_Modules.md), [Radio Set](Radio_Set.md), [Arc Head](Arc_Furnace.md#the-arc-head), [Reflow Oven](Reflow_Oven.md) |
+| Electricity Treatise IV: Lasers | | [Laser](Laser.md), [Interferometer](Interferometer.md), Photomultiplier, Scintillation Counter, Strobe Tachometer |
+| Exosuits Treatise | suit module, exo frames, and the gauge, battery bay and upgrade fittings of armor ([Exosuit](Exosuit.md)) | [Charging Gantry](Charger.md#charging-gantry) |
+| Robots Treatise | [robot](Robots.md) | [Robot Arm](Robots.md#robot-arm), [Robot Beacon](Robots.md#robot-beacon), [Robot Dock](Robots.md#robot-dock), [Job Board](Job_Board.md), [Radio Mast](Radio_Mast.md), [Tether Reel](Tether_Reel.md), Tether Cable, [Auto Engineer](Auto_Engineer.md) |
+| Nuclear Treatise I: Fission | [gas centrifuge](Gas_Centrifuge.md) | [Reactor Core](Fission_Reactor.md), [fuel rods and Breeder Rod](Nuclear_Fuel.md), Extraction Feed and Stage ([Extraction Column](Extraction_Column.md)), [Radiation Source](Dark_Cell.md), [Fission Device](Fission_Device.md), [Dosimeter](Instruments.md#dosimeter), [Geiger Counter](Instruments.md#geiger-counter), [Flux Meter](Instruments.md#flux-meter), Coolant Port ([Reactor Core](Fission_Reactor.md)) |
+| Nuclear Treatise II: Fusion | | [Fusion Chamber](Fusion_Chamber.md), Field Coil, [Star Burner](Star_Burner.md) |
+| Experience Treatise I: Storing and Drawing | | [Orb Absorber, Ore Tap, Trade Tap and Smelter Tap](Experience.md#taps) with their [parts](Experience.md#tap-parts), Vessel Port, Token Reader, [Crystal Holder](Experience.md#crystal-holder), [Crystal Bank](Experience.md#crystal-bank), [Disenchanting Stone](Experience.md#disenchanting-stone) |
+| Experience Treatise II: Living Sculk | | [Catalyst Tap](Sculk.md#catalyst-tap), [Sculk Relay](Sculk.md#sculk-relay), [Sculk Grower](Sculk.md#sculk-grower), Sculk Charge Cell |
+| The Wandering Lights | | |
 
-### Machines that need two volumes
+The [turbine casing and stage](Multistage_Turbine.md) need both Engines Treatise II and Chemistry Treatise I held. Taking one apart teaches Engines II.
 
-A machine can name several volumes; it needs all of them held. Taking it apart teaches the first one named.
+Types outside every volume (tools, weapons, the crossbow, armor, water wheel, thermal store, pump, fluid burner, lamp, belt and the rest), furnaces and calipers need no treatise.
 
-| Machine | Volumes |
+## Prototypes
+
+The [Engineering Table](Engineering_Table.md) builds some things from a volume you do not hold, as a **prototype**. Getting a prototype to do its job writes the volume.
+
+The things that can be built this way are those in the second column of [Proving a volume](#proving-a-volume). Two conditions apply:
+
+- A volume II, III or IV needs the volume under it held.
+- Some volumes need volumes of other schools held:
+
+| Prototype for | Also needs |
 | --- | --- |
-| [Lathe](Lathe.md), [Drill Press](Drill_Press.md), [Rolling Mill](Rolling_Mill.md), [Wire Drawer](Wire_Drawer.md) | Mechanical I and Materials I |
-| [Electrolyser](Electrolyser.md), [Electrolytic Cell](Electrolytic_Cell.md) | Chemical I and Electrical I |
-| [Charging Gantry](Charger.md#charging-gantry) | Electrical II and Robotics I |
-| [Arc Hearth](Arc_Furnace.md#the-arc-hearth) | Electrical II and Materials II |
-| [Reflow Oven](Reflow_Oven.md) | Electrical III and Materials I |
-| [Converter Tap](Converter.md) | Experience III and Electrical III |
+| Guns II | Electricity I |
+| Exosuits | Electricity II |
+| Robots | Engines II and Electricity II |
+| Nuclear I | Chemistry II and Electricity II |
 
-### Study prerequisites
+The table's status line reads *Prototype: half, breaks*. A prototype:
 
-Some volumes can be researched at the [Research Table](Research_Table.md) only while volumes of other schools are held:
+- delivers **half** its figures, and a modular one has the loosest fit;
+- has about **10 minutes** of real work in it. Then a block breaks with nothing dropped, an item is used up, and a message says which volume it was built without. A prototype boiler or pressure vessel bursts, a reactor breaches and a fusion chamber explodes. A robot drops its battery, disk and cargo, and a suit returns its battery;
+- shows only its name and *Prototype* on its tooltip, and no instrument reads it;
+- is no ingredient: no recipe takes one;
+- cannot be recorded on a [Recipe Data Stick](Data_Stick.md), taken apart at the Treatise tab, or run by a card program a [Gun Mount](Gun_Mount.md) or a suit mount. A data cable links only to a prototype controller.
 
-| Volume | Also needs |
-| --- | --- |
-| Aerospace II | Mechanical II |
-| Robotics I | Mechanical I and Electrical II |
-| Robotics II | Mechanical II and Electrical III |
-| Nuclear I | Chemical II and Electrical II |
-| Experience I | Electrical II and Chemical I |
-| Experience III | Electrical III |
-| Weapons III | Electrical IV |
+When it does its job, every player within 24 blocks who lacks the volume gets the treatise in their inventory, once per prototype. Its **notes** are better the more life the prototype has left.
 
-Types outside every volume (tools, armor, water wheel, thermal store, pump, fluid burner, lamp, belt and the rest) need no treatise.
+### Proving a volume
+
+| Volume | Prototype | What it has to do |
+| --- | --- | --- |
+| Engines I | engine | turn a machine that is doing work |
+| Engines II | transmission | shift from one gear to another while driving a load |
+| Machine Shop I | Mechanical Hammer | finish a piece |
+| Guns I | gun or launcher | kill while you hold it |
+| Guns II | electric gun | kill while you hold it |
+| Propellers | propeller | lift a craft, then hold its height for about 5 seconds |
+| Rockets I | thruster | move a craft the way it pushes |
+| Rockets II | jet | move through the air |
+| Chemistry I | boiler or pressure vessel | hold close to its relief pressure for about 10 seconds |
+| Chemistry II | heat exchanger or gas compressor | pass heat, or pump gas |
+| Explosives | demolition charge | break a block with its blast |
+| Electricity I | galvanic cell or battery | power a machine (a store does not count) |
+| Electricity II | dynamotor or heating coil | carry current with its shaft turning, or heat what is above it |
+| Electricity III | Electric Controller | switch something on or off |
+| Electricity IV | laser | rest its beam on something |
+| Exosuits | exo chest or suit module | carry you 100 blocks on the ground on its strength, stride, dash or jet |
+| Robots | robot | finish a program in which it did something |
+| Nuclear I | Reactor Core | hold a chain reaction for about 10 seconds |
+| Nuclear II | Fusion Chamber | light |
+| Experience I | Ore Tap or Crystal Holder | take in experience |
+| Experience II | Catalyst Tap or Sculk Relay | take in experience, or move it between joined relays |
+
+Machine Shop Treatise II has its own route: [hand-cut the first die](Shaping_Dies.md#cutting-the-first-die) while you hold Machine Shop Treatise I, and II is written for everyone near.
 
 ## Obtaining
 
 - **Write one.** Craft a **Blank Treatise**, put it in the blank slot on the Treatise tab of the Engineering Table, put an item of that volume's types, or a machine that names it first, in the specimen slot and press **Take apart**, which opens the learning game: calipers measure each part of the specimen (hold to open the jaws, let go when they just touch the part; too tight crushes the reading, too loose is a guess). The size the jaws have to find is the part's own: its largest measured dimension, or the size of its stock if it has none, with your own reading error on top of it and the readings are inked onto a notebook page. Beside the readings the notebook sketches the whole specimen in pencil, exploded: each part measured so far is a bar on its own row, placed along the item where the part's role sits, longer for roles that run longer and tinted with the part's material. How well you read it is the quality of the **notes** the treatise keeps (guessed, rough, fair, clean, exact); you always get the volume. The item is taken apart and the Blank Treatise becomes that volume. See [Specimens](#specimens) for where to get one.
-- **Research one.** A Blank Treatise can be written at the [Research Table](Research_Table.md) for 40 experience points with the volume before it held, and the [study prerequisites](#study-prerequisites) held, by playing rows of concept cards for a target score on the notebook page; other volumes you hold boost the score (see [Treatise research](Research_Table.md#treatise-research)).
+- **Prove one.** Build a [prototype](#prototypes) and get it to do its job.
 - **Find one.** A treatise of a random school and volume turns up, rarely, in dungeon, mineshaft, desert temple, stronghold and bastion chests.
-- **Sight a planet.** Aerospace Treatise IV comes with your first resolved [telescope sighting](Telescope.md#sighting-a-planet), together with a [Sky Notebook](Telescope.md#sky-notebook).
-- **Buy one.** Weaponsmiths, toolsmiths, cartographers, librarians, clerics and masons sell volume I of their school at a high trade level, and the later volumes at higher levels; clerics sell Chemical I and II, and weaponsmiths all three Weapons volumes. See [Villagers](Villagers.md#blueprints).
+- **Sight a planet.** The Wandering Lights comes with your first resolved [telescope sighting](Telescope.md#sighting-a-planet), together with a [Sky Notebook](Telescope.md#sky-notebook).
+- **Buy one.** Weaponsmiths, toolsmiths, cartographers, librarians, clerics and masons sell treatises at a high trade level, and the [wandering trader](Villagers.md#wandering-trader) may offer the Engines volumes. See [Villagers](Villagers.md#blueprints).
 
 ### Blank Treatise
 

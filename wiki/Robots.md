@@ -10,7 +10,7 @@ A **Robot** is made from three parts ([Composed Parts](Composed_Parts.md)), each
 feedback:robot@feedback:tool_table_tool
 ```
 
-A robot takes Robotics Treatise II: Robots ([Treatise](Treatise.md)) held, to draw it and to assemble it.
+A robot takes the Robots Treatise ([Treatise](Treatise.md)) held, to draw it and to assemble it.
 
 - **Robot Chassis**: the frame. It carries the drive, the battery and the program, and sets how much the robot weighs.
 - **Robot Drive**: what moves it. A lighter robot on the same drive moves faster. It comes in four kinds, see [Drives](#drives).

@@ -4,7 +4,7 @@ A modular air-breathing engine that pushes a [vehicle](Vehicles.md) along its fa
 
 ## Building it
 
-Draw the jet at the [Blueprint Table](Blueprint_Table.md) (pick *Jet* in the type row) and assemble it at the [Engineering Table](Engineering_Table.md). Drawing and assembling it take Aerospace Treatise III: Jets ([Treatise](Treatise.md)).
+Draw the jet at the [Blueprint Table](Blueprint_Table.md) (pick *Jet* in the type row) and assemble it at the [Engineering Table](Engineering_Table.md). Drawing and assembling it take Rockets Treatise II: Jets ([Treatise](Treatise.md)).
 
 | Part | What it sets |
 | --- | --- |

@@ -13,7 +13,7 @@ The four Aether blades are made at the Engineering Table. A hard plate below is 
 - **Lightning Sword** blade: a zanite gemstone at the top, a copper plate on each side of a hard plate in the middle row, and a hard plate at the bottom. It needs a hammer and a file.
 - **Candy Cane Sword** blade: two candy canes above a skyroot stick in a column. It needs a file.
 
-The Aether blades need the Weapons [treatise](Treatise.md) held. The Enchanter's Sword blade is made at an Ars Nouveau enchanting apparatus: a diamond sword on the apparatus with a diamond, two blocks of gold and two blocks of Source on the pedestals. The Aether blades' perks are described in [Material Perks](Material_Perks.md).
+The Enchanter's Sword blade is made at an Ars Nouveau enchanting apparatus: a diamond sword on the apparatus with a diamond, two blocks of gold and two blocks of Source on the pedestals. The Aether blades' perks are described in [Material Perks](Material_Perks.md).
 
 | Relic | Bench | Perk |
 |---|---|---|

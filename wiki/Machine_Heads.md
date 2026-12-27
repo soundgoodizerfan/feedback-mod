@@ -4,7 +4,7 @@ The part of a shop machine that does the work and wears: a **Roll** for the [Rol
 
 ## Making one
 
-A head is a modular item. Draw it at the [Blueprint Table](Blueprint_Table.md) while you hold Materials Treatise I ([Treatise](Treatise.md)), shape its part at a part bench ([Smithing Table](Smithing_Table.md)), and put the parts together in a crafting grid. Pick the material, the axis and the variant at the Blueprint Table; the bars there show the **ceiling** (*Driven up to*) and, for a bit, wheel or die, the **edge hardness**.
+A head is a modular item. Draw it at the [Blueprint Table](Blueprint_Table.md) while you hold Machine Shop Treatise I ([Treatise](Treatise.md)), shape its part at a part bench ([Smithing Table](Smithing_Table.md)), and put the parts together in a crafting grid. Pick the material, the axis and the variant at the Blueprint Table; the bars there show the **ceiling** (*Driven up to*) and, for a bit, wheel or die, the **edge hardness**.
 
 Each head has an **edge** slot as well as a body: the edge material is what the cut is made with, so a head with a harder edge cuts harder stock.
 

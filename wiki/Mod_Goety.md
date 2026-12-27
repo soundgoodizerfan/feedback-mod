@@ -67,7 +67,7 @@ Six [relic](Relics.md) parts are made by the Goety ritual that makes the weapon 
 - **Frozen Blade** blade (Engineering Table): blue ice at the top, a cursed metal plate on each side of a hard plate in the middle row, and a hard plate at the bottom. A hard plate is any plate of hardness 10 or more.
 - **Stormlander** hammer head (Engineering Table): three copper plates across the top over two rows of pale steel plates.
 
-The Engineering Table parts need a hammer and a file in the hand tool slots and the Weapons [treatise](Treatise.md) held.
+The Engineering Table parts need a hammer and a file in the hand tool slots.
 
 A found Blade of Ender converts to a modular sword with the relic blade, a Death Scythe to a scythe with the relic sickle head, and a Great Hammer or Bonehead Hammer to a weapon with the relic hammer head. Each relic part holds 43/10 Moros and 25/25 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side. Each converted weapon is one fixed build with its shape, parts, materials and dyes set: the hammers have broad block heads, and the Death Scythe is a long-edged sickle head on a long bone handle.
 
