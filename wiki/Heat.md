@@ -50,14 +50,14 @@ A [Firebox](Firebox.md), [Fluid Burner](Fluid_Burner.md), [Heating Coil](Heating
 
 How fast something heats up and cools down depends on how heavy it is. A vessel's weight is its walls **plus what it holds**: a full crucible heats slower than an empty one, and metal (heavy, but easy to warm) and water (slow to warm) weigh in by how much heat they soak up per Mu ([specific heat](Materials.md#heat-and-other-figures)).
 
-- A **light** vessel (a two-slot crucible with a thin wall) moves fast: it closes most of the gap to its fire in about **2 seconds**. It responds quickly, but it's twitchy and overshoots.
+- A **light** vessel (an empty two-slot crucible with a thin wall) moves fast: it closes most of the gap to its fire in about **2 seconds**. It responds quickly, but it's twitchy and overshoots.
 - A **heavy** vessel (a many-slot crucible with a thick wall) takes about **20 seconds** for the same. It's hard to get going and hard to stop, but it holds a temperature almost by itself. A [Refractory Lining](Refractory_Lining.md) doubles a light crucible's sluggishness. Heavy pieces in a crucible take longer to heat.
 
 Cookware has heat mass too: a [Skillet](Skillet.md), [Stockpot](Stockpot.md), [Pressure Vessel](Pressure_Vessel.md), [Brewing Stand](Brewing_Stand.md), [Ice Box](Ice_Box.md), [Casting Basin](Casting.md#casting-basin) and [Induction Coil](Induction.md#induction-coil) heat by the mass of their material and how well it conducts. A copper pan heats faster than an iron one and a stone one slower. Cookware settles a little under the fire's temperature. The [Thermometer](Instruments.md#thermometer), [Pyrometer](Optics.md#pyrometer) and thermal vision read it.
 
 Melting and boiling take heat out of the vessel by its real mass. Boilers, condensers, reboilers and reactors are cooled by what is in them: a large cold feed pulls the temperature down.
 
-Some processes care how **fast** the temperature is changing as well as what it is (JEI shows this as *Max rate*). Steel allows 5 Tu a tick. A light crucible on a full blown fire is still climbing at about 9 Tu a tick inside steel's band, so it cannot make steel at full blast; a heavy one climbs at under 1 Tu a tick.
+Some processes care how **fast** the temperature is changing as well as what it is (JEI shows this as *Max rate*). Steel allows 5 Tu a tick. A light crucible on a full blown fire can climb faster than that inside steel's band; a heavy one climbs at under 1 Tu a tick.
 
 ## Cooling of hot items
 
@@ -98,6 +98,8 @@ It happens to an item that is heated, to a gun warmed by its own shots, and to a
 ### Warming in a vessel
 
 An item laid in a furnace, [Crucible](Crucible.md) or [Arc Hearth](Arc_Furnace.md#the-arc-hearth) starts at its own temperature and moves toward the vessel's over several seconds.
+
+Laying it in also shifts the vessel's temperature at once, in proportion to the item's weight against the vessel's. Cold items cool a hot vessel, and items hotter than the vessel warm it. Preheated stock takes a little less heat out of the vessel.
 
 With the vessel's screen open, each item in a working slot shows its own temperature as it changes. Hover over a warm item for the color word, or a figure with a [Thermometer](Instruments.md#thermometer). Hot metal is tinted on its icon, and its slot glows and throws sparks to match. The fuel slot is not a working slot.
 

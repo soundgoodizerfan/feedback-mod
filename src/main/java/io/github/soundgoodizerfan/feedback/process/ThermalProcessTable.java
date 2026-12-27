@@ -279,14 +279,12 @@ public class ThermalProcessTable extends io.github.soundgoodizerfan.feedback.cor
 
     /**
      * The hold of a derived melt of one piece of {@code form}: {@link ProcessTuning#MELT_HOLD_TPU} for an ingot's volume, in proportion to the
-     * piece's volume, shortened by the form's grain exactly as any form-agnostic row is ({@link FormType#holdFactor}): a block
-     * takes nine ingots' time, a dust a fraction of one. At least one TPu, so a melt always takes a tick in the band.
+     * piece's volume: a block takes nine ingots' time. The form's grain is not counted here: these rows name a material, so
+     * {@link ThermalProcess#requiredFor} shortens the hold of a finer form as it does for any form-agnostic row. At least one TPu before that.
      */
     static float meltHold(String form) {
-        var type = io.github.soundgoodizerfan.feedback.registry.FormItems.types().get(form);
-        float grain = type == null ? 1f : type.grain();
         float volume = io.github.soundgoodizerfan.feedback.registry.FormItems.volume(form) / (float) FormType.DEFAULT_MB;
-        return Math.max(1f, ProcessTuning.MELT_HOLD_TPU * volume * FormType.holdFactor(grain));
+        return Math.max(1f, ProcessTuning.MELT_HOLD_TPU * volume);
     }
 
     /** What the client's recipe browser is sent: the rows of {@link #entries()} and the phase rows. */

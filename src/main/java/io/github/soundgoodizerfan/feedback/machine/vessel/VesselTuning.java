@@ -159,6 +159,13 @@ public final class VesselTuning {
     /** Invented. How far above its melting point a vessel is held while a melt takes its latent heat (the plateau); under it the melt waits. */
     public static final float MELT_PLATEAU_TU = 0.01f;
 
+    /**
+     * Invented. Share of a material's real {@code latent_heat_fusion} its melt takes out of the vessel: the one number that sets the pace of
+     * melting for every metal, as {@code FTuning.BOIL_LATENT_SCALE} does for boiling. Aimed at four ingots of bronze in a two-slot brick
+     * crucible taking about a minute over an unblown charcoal fire.
+     */
+    public static final float FUSION_LATENT_SCALE = 0.11f;
+
     /** Invented. A melt with no hold owes its latent heat at once: it leaves the vessel a share of what is owed per tick (half gone in about 35 ticks), never less than the minimum per tick so the tail ends. */
     public static final float MELT_DRAW_SHARE = 0.02f, MELT_DRAW_MIN_TU = 0.02f;
 

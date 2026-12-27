@@ -2,6 +2,11 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-27
+
+- Thermal vessels weigh what they hold: a loaded one heats and cools more slowly, and cold items laid into a hot one cool it at once (see Heat, Warming in a vessel).
+- Melting takes far less heat from the vessel, for every metal (see Crucible, Melting).
+
 ## 2026-12-26
 
 - Mushroom stew, beetroot soup, rabbit stew and other mods' sandwiches, stews and plates turn into dishes of their recipe's foods when you hold them. Dishes stack to 16. With Farmer's Delight, warm soups give Comfort and meals of three or more foods give Nourishment (see Food, Dishes from other recipes).

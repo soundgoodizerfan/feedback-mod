@@ -173,32 +173,26 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
     }
 
     private float chargeLoad;
-    private long chargeLoadAt = Long.MIN_VALUE;
+    /** Game time {@link #chargeLoad} was worked out at; -1 for never (not {@code Long.MIN_VALUE}: taking that from the time overflows). */
+    private long chargeLoadAt = -1L;
 
     /**
-     * Work to warm everything the vessel holds by one Tu: each held stack and each fluid in the tank, by its mass (material density
-     * over the volume of its form) and its material's specific heat. Added to the body's own thermal mass, so a full crucible is slower to
-     * heat than an empty one. Recomputed every {@code CHARGE_LOAD_INTERVAL} ticks.
+     * Work to warm everything the vessel holds by one Tu: each held stack and each fluid in the tank, as {@link Contents#mass} weighs it.
+     * Added to the body's own thermal mass, so a full crucible is slower to heat than an empty one. Recomputed every
+     * {@code CHARGE_LOAD_INTERVAL} ticks.
      */
     protected final float chargeWorkPerTu() {
         long now = level == null ? 0 : level.getGameTime();
-        if (now - chargeLoadAt < CHARGE_LOAD_INTERVAL && now >= chargeLoadAt)
+        if (chargeLoadAt >= 0L && now >= chargeLoadAt && now - chargeLoadAt < CHARGE_LOAD_INTERVAL)
             return chargeLoad;
         float total = 0f;
-        for (ItemStack stack : processSlots()) {
-            if (stack.isEmpty())
-                continue;
-            var located = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(stack);
-            if (located.isPresent())
-                total += stack.getCount() * io.github.soundgoodizerfan.feedback.registry.FormItems.volume(located.get().form())
-                        * located.get().material().density().muPerMb() * heatPerMu(located.get().material());
-        }
-        var materials = MaterialTable.get().materials();
+        for (ItemStack stack : processSlots())
+            total += Contents.mass(stack).workPerTu();
         if (alloy.amount() > 0) {
             for (var part : alloy.content().entrySet())
-                total += fluidLoad(materials, part.getKey(), part.getValue());
-        } else if (!tank.getFluid().isEmpty())
-            total += fluidLoad(materials, tank.getFluid().getFluid(), tank.getFluid().getAmount());
+                total += Contents.mass(new FluidStack(part.getKey(), part.getValue())).workPerTu();
+        } else
+            total += Contents.mass(tank.getFluid()).workPerTu();
         chargeLoad = total;
         chargeLoadAt = now;
         return total;
@@ -206,21 +200,43 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
 
     private static final int CHARGE_LOAD_INTERVAL = 10;
 
-    private static float heatPerMu(Material m) {
-        return m.thermal().specificHeat().map(h -> h.workPerMuPerTu()).orElse(0f);
+    /** What each slot's stack weighed thermally when the last run ended: anything over it was loaded from outside since. Not saved: a reload starts even. */
+    private float[] slotLoad = new float[0];
+
+    /**
+     * What was laid in since the last run takes its heat from the vessel (or gives it, if hotter): they meet at their mean by thermal mass.
+     * A new stack comes at the heat {@link #soakStart} read off it; pieces added to a stack already here carry no stamp, so they come at the room's.
+     */
+    private void admitCharge(List<ItemStack> contents) {
+        if (level == null || slotLoad.length != contents.size())
+            return;
+        float work = 0f;
+        for (int slot = 0; slot < slotLoad.length; slot++) {
+            float added = Contents.mass(contents.get(slot)).workPerTu() - slotLoad[slot];
+            if (added > 0f)
+                work += added * ((slotLoad[slot] <= 0f && slot < soakFrom.length ? soakFrom[slot] : AmbientTable.at(level).value()) - temperature);
+        }
+        if (work == 0f)
+            return;
+        // The new pieces count in the mass they settle against, so it is weighed afresh.
+        chargeLoadAt = -1L;
+        float before = temperature;
+        temperature += work / Math.max(1f, getThermalMass().workPerTu());
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("Charge laid in vessel at {}: {} to {} Tu", worldPosition, before, temperature);
     }
 
-    private static float fluidLoad(java.util.Map<net.minecraft.resources.ResourceLocation, Material> materials,
-            net.minecraft.world.level.material.Fluid fluid, int mB) {
-        return io.github.soundgoodizerfan.feedback.process.Mixture.fluidMaterial(materials, fluid).map(materials::get).map(m ->
-                mB * m.molten().density().orElse(m.density()).muPerMb() * heatPerMu(m)).orElse(0f);
+    private void noteLoads(List<ItemStack> contents) {
+        if (slotLoad.length != contents.size())
+            slotLoad = new float[contents.size()];
+        for (int slot = 0; slot < slotLoad.length; slot++)
+            slotLoad[slot] = Contents.mass(contents.get(slot)).workPerTu();
     }
 
-    /** What melting {@code mB} of {@code first}'s material takes out of the vessel, in Tu: its latent heat of fusion over the vessel's thermal mass. */
+    /** What melting {@code mB} of {@code first}'s material takes out of the vessel, in Work: its latent heat of fusion at {@link VesselTuning#FUSION_LATENT_SCALE}. */
     private float fusionWork(ItemStack first, int mB) {
         return io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(first).map(l ->
                 l.material().thermal().latentHeatFusion().map(h -> h.workPerMu()).orElse(0f)
-                        * mB * l.material().density().muPerMb()).orElse(0f);
+                        * mB * l.material().density().muPerMb() * VesselTuning.FUSION_LATENT_SCALE).orElse(0f);
     }
 
     /** What melting {@code mB} of {@code first} takes out of the vessel, in Tu of this vessel. */
@@ -285,9 +301,16 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
     protected final void soakStart(int slot, ItemStack stack) {
         if (level == null || slot < 0 || stack.isEmpty())
             return;
+        // A click that adds to a stack hands back the same stack, grown: what was here already keeps its heat, admitCharge warms the rest.
+        List<ItemStack> held = processSlots();
+        if (slot < held.size() && held.get(slot) == stack)
+            return;
         soakSized(slot + 1);
         soakFrom[slot] = ItemHeat.get(stack, level).value();
         soakAt[slot] = level.getGameTime();
+        // All of it is new to the vessel, whatever the slot held before.
+        if (slot < slotLoad.length)
+            slotLoad[slot] = 0f;
         ItemHeat.enter(stack, level);
     }
 
@@ -528,11 +551,13 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             slotTpu = new float[contents.size()];
         states = new ProcessState[contents.size()];
         claims.clear();
+        admitCharge(contents);
         // An empty vessel has nothing to match and nothing to run; most vessels in the world sit empty, and each would otherwise search every row every tick.
         if (contents.stream().allMatch(ItemStack::isEmpty)) {
             currentTpu = 0f;
             currentProcess = null;
             java.util.Arrays.fill(slotTpu, 0f);
+            noteLoads(contents);
             return Optional.empty();
         }
         Optional<ThermalProcess> maybe = ThermalProcessTable.get().find(contents, airlessRun());
@@ -546,7 +571,12 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
                 currentTpu = 0f;
             currentProcess = process;
             used = ThermalProcessTable.match(process.inputs(), contents);
-            advance(process, contents, -1);
+            // A row of one input is its slot's own work, on the slot's own timer: which slot the match lands on changes as others empty.
+            if (used != null && used.length == 1) {
+                currentTpu = 0f;
+                advance(process, contents.subList(used[0], used[0] + 1), used[0]);
+            } else
+                advance(process, contents, -1);
         }
         for (int slot = 0; slot < contents.size() && level != null; slot++) {
             boolean taken = false;
@@ -557,6 +587,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
                 runSlot(contents, slot);
         }
         settleClaims();
+        noteLoads(contents);
         return maybe;
     }
 
@@ -714,10 +745,12 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         mark(process, slot, state);
         float required = process.requiredFor(contents);
         // A melting piece takes its latent heat from the vessel as its hold climbs: it asks here and is paid in settleClaims.
-        if (suitability > 0f && required > 0f && process.hasFluidResult()) {
-            float wanted = meltCostTu(process, contents) * suitability / required;
+        // It asks for no more than the hold has left, so a piece pays its latent heat once.
+        float step = Math.min(suitability, required - tpuOf(slot));
+        if (step > 0f && process.hasFluidResult()) {
+            float wanted = meltCostTu(process, contents) * step / required;
             if (wanted > 0f) {
-                claims.add(new Claim(process, contents, slot, suitability, wanted));
+                claims.add(new Claim(process, contents, slot, step, wanted));
                 return;
             }
         }
