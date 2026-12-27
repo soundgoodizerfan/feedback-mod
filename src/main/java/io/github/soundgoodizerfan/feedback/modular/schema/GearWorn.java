@@ -50,13 +50,14 @@ public final class GearWorn {
                 .mapToDouble(p -> p.view().fill().count() * p.view().cells() * p.view().volumeScale()).sum()));
         float studShare = Math.min(ModularTuning.STUD_MAX, studCount * ModularTuning.STUD_SHARE);
         Material studMat = studs.isEmpty() ? null : studs.getFirst().body(table);
-        // shortcut: attunement flaw shift, file marks and a plated coat are stack state a GearBuild does not carry yet; add with the stack data.
-        ModularBake.Zone mixed = ModularBake.mix(pv.edgeZone(table), edge, studMat, studShare, studShare);
+        // shortcut: attunement flaw shift and file marks are not read yet.
+        // a coat is a skin of its metal over the whole plate, studs and all
+        ModularBake.Zone mixed = ModularBake.coated(ModularBake.mix(pv.edgeZone(table), edge, studMat, studShare, studShare), edge, ModularBake.coat(), table);
         float thickness = pv.section() * (studs.isEmpty() ? 1f : studs.getFirst().view().section());
         ModularBake.Zone zone = ModularBake.section(mixed, thickness, Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, pv.fill().flaw())));
         // plate is not a bite: how well it turns a blow is its competence, and thickness adds to it (below), never takes from it
         float comp = mixed.bite();
-        f.put("corrosion", edge.corrosionResistance().orElse(0f));
+        f.put("corrosion", ModularBake.corrosion(edge, table));
         f.put("hardness", zone.hardness());
         f.put("edge_toughness", zone.toughness());
 

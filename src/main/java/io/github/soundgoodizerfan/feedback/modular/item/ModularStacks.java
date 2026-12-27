@@ -164,7 +164,7 @@ public final class ModularStacks {
         if (type == null)
             return false;
         int step = stepOf(stack);
-        // The coat is stack state: the bake reads it from this thread, for a cutting head's edge (GearBehaviours.base).
+        // The coat is stack state: the bake reads it from this thread, for the wearing part's skin (ModularBake.coated, corrosion).
         ModularBake.coat(stack.get(FDataComponents.PLATING.get()));
         Map<String, Float> stats;
         try {

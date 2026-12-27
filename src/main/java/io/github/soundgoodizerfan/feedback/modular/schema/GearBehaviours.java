@@ -104,16 +104,21 @@ public final class GearBehaviours {
             return null;
         Material body = front.body(table);
         Placed set = placed.stream().filter(p -> p.carry().has("set")).findFirst().orElse(null);
-        // shortcut: attunement flaw shift and file marks are stack state a GearBuild does not carry yet; add with the stack data.
-        ModularBake.Zone zone = ModularBake.section(ModularBake.mix(front.view().edgeZone(table), body, set == null ? null : set.body(table),
-                        1f, ModularTuning.TIP_SHARE), front.view().section() * (set == null ? 1f : set.view().section()),
-                Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, front.view().fill().flaw())));
-        zone = ModularBake.coated(zone, body, ModularBake.coat(), table);
-        f.put("corrosion", body.corrosionResistance().orElse(0f));
+        ModularBake.Zone zone = edge(front, set, table);
+        f.put("corrosion", ModularBake.corrosion(body, table));
         f.put("durability", (float) Math.max(1, Math.round(ModularTuning.DURABILITY_K * zone.wear() * wearLitres(type))));
         f.put("hardness", zone.hardness());
         f.put("edge_toughness", zone.toughness());
         return new Base(front, zone, ModularTuning.WEAR_FACTOR[Math.min(step, ModularTuning.WEAR_FACTOR.length - 1)]);
+    }
+
+    /** The wear zone of {@code front}: its edge with a {@code set} piece (a tip, or null) mixed in and the stack's coat over it, as thick and as flawed as forged. */
+    static ModularBake.Zone edge(Placed front, Placed set, Map<ResourceLocation, Material> table) {
+        Material body = front.body(table);
+        // shortcut: attunement flaw shift and file marks are not read yet.
+        ModularBake.Zone zone = ModularBake.mix(front.view().edgeZone(table), body, set == null ? null : set.body(table), 1f, ModularTuning.TIP_SHARE);
+        return ModularBake.section(ModularBake.coated(zone, body, ModularBake.coat(), table),
+                front.view().section() * (set == null ? 1f : set.view().section()), Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, front.view().fill().flaw())));
     }
 
     static float wearLitres(GearType type) {
@@ -461,7 +466,8 @@ public final class GearBehaviours {
             if (bodyOn != null) {
                 float shell = bodyOn.view().volume(), set = plateOn.view().volume();
                 if (shell + set > 0)
-                    f.put("corrosion", (f.getOrDefault("corrosion", 0f) * shell + plate.corrosionResistance().orElse(0f) * set) / (shell + set));
+                    f.put("corrosion", (f.getOrDefault("corrosion", 0f) * shell
+                            + (plateOn.socket().wears() ? ModularBake.corrosion(plate, table) : plate.corrosionResistance().orElse(0f)) * set) / (shell + set));
             }
         }
         // A lining pads the blow by its competence (as armour's underlayer does); a forearm cuff is armour and weight beside the plate.
