@@ -49,7 +49,6 @@ public final class GearWorn {
                 .mapToDouble(p -> p.view().fill().count() * p.view().cells() * p.view().volumeScale()).sum()));
         float studShare = Math.min(ModularTuning.STUD_MAX, studCount * ModularTuning.STUD_SHARE);
         Material studMat = studs.isEmpty() ? null : studs.getFirst().body(table);
-        // shortcut: attunement flaw shift is not read yet.
         // a coat is a skin of its metal over the whole plate, studs and all
         ModularBake.Zone mixed = ModularBake.coated(ModularBake.mix(pv.edgeZone(table), edge, studMat, studShare, studShare), edge, ModularBake.coat(), table);
         float thickness = pv.section() * (studs.isEmpty() ? 1f : studs.getFirst().view().section());

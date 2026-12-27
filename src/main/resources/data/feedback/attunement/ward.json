@@ -53,10 +53,7 @@
     "receiver": {
       "kind": "soak"
     },
-    "slide": {
-      "kind": "soak"
-    },
-    "bolt": {
+    "action": {
       "kind": "soak"
     },
     "trigger": {
@@ -65,13 +62,7 @@
     "cylinder": {
       "kind": "soak"
     },
-    "tube": {
-      "kind": "soak"
-    },
-    "belt": {
-      "kind": "soak"
-    },
-    "box_feed": {
+    "feed": {
       "kind": "soak"
     },
     "sight": {
@@ -600,10 +591,7 @@
     "receiver": {
       "kind": "give"
     },
-    "slide": {
-      "kind": "give"
-    },
-    "bolt": {
+    "action": {
       "kind": "give"
     },
     "trigger": {
@@ -612,13 +600,7 @@
     "cylinder": {
       "kind": "give"
     },
-    "tube": {
-      "kind": "give"
-    },
-    "belt": {
-      "kind": "give"
-    },
-    "box_feed": {
+    "feed": {
       "kind": "give"
     },
     "sight": {

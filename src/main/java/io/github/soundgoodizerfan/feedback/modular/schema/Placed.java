@@ -8,22 +8,27 @@ import java.util.Map;
 
 import com.google.gson.JsonObject;
 
+import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 import net.minecraft.resources.ResourceLocation;
 
-/** One filled place of a build, as a behaviour reads it: the socket's name and definition and the part in it. */
-public record Placed(String name, GearType.Socket socket, GearBake.View view) {
+/**
+ * One filled place of a build, as a behaviour reads it: the socket's name and definition and the part in it.
+ *
+ * @param flawShift flaws the attunements acting on the part add to it, or take off ({@link Attunements#flawShift}).
+ */
+public record Placed(String name, GearType.Socket socket, GearBake.View view, int flawShift) {
 
     /** Every filled place of {@code build}, in the type's socket order; null when a part or its first material is unknown. */
     public static List<Placed> all(GearBuild build, GearType type, GearData data, Map<ResourceLocation, Material> table) {
         List<Placed> placed = new ArrayList<>();
         for (Map.Entry<String, GearType.Socket> s : type.sockets().entrySet())
-            for (GearBuild.Fill fill : build.sockets().getOrDefault(s.getKey(), List.of())) {
-                GearBake.View v = GearBake.View.of(fill, data);
+            for (int i = 0; i < build.sockets().getOrDefault(s.getKey(), List.of()).size(); i++) {
+                GearBake.View v = GearBake.View.of(build.sockets().get(s.getKey()).get(i), data);
                 if (v == null || v.body(table) == null)
                     return null;
-                placed.add(new Placed(s.getKey(), s.getValue(), v));
+                placed.add(new Placed(s.getKey(), s.getValue(), v, Attunements.flawShift(build, s.getKey(), i, Attunements.classOf(v.part()))));
             }
         return placed;
     }

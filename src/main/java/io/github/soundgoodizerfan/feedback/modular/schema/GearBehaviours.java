@@ -67,11 +67,11 @@ public final class GearBehaviours {
                     yield GearRanged.bake(type, placed, table);
                 Map<String, Float> f = new LinkedHashMap<>();
                 Base b = base(type, placed, table, step, f);
-                yield b != null && GearRanged.spec(type, placed, b.worn(), table, f) ? f : Map.of();
+                yield b != null && GearRanged.spec(build, type, placed, b.worn(), table, f) ? f : Map.of();
             }
             case "charge" -> {
                 List<Placed> placed = Placed.all(build, type, data, table);
-                yield placed == null ? Map.of() : charge(placed, table);
+                yield placed == null ? Map.of() : charge(build, placed, table);
             }
             default -> {
                 List<Placed> placed = Placed.all(build, type, data, table);
@@ -115,15 +115,14 @@ public final class GearBehaviours {
     /** The wear zone of {@code front}: its edge with a {@code set} piece (a tip, or null) mixed in and the stack's coat over it, as thick and as flawed as forged. */
     static ModularBake.Zone edge(Placed front, Placed set, Map<ResourceLocation, Material> table) {
         Material body = front.body(table);
-        // shortcut: attunement flaw shift is not read yet.
         ModularBake.Zone zone = ModularBake.mix(front.view().edgeZone(table), body, set == null ? null : set.body(table), 1f, ModularTuning.TIP_SHARE);
         return ModularBake.section(ModularBake.coated(zone, body, ModularBake.coat(), table),
                 front.view().section() * (set == null ? 1f : set.view().section()), flaw(front));
     }
 
-    /** The flaws {@code p} bakes with. */
+    /** The flaws {@code p} bakes with: its own and what its attunements add or buy back. */
     static int flaw(Placed p) {
-        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, p.view().fill().flawed()));
+        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, p.view().fill().flawed() + p.flawShift()));
     }
 
     static float wearLitres(GearType type) {
@@ -258,9 +257,8 @@ public final class GearBehaviours {
     /**
      * A charge: its filler a blend of propellants by count, its casing holding the gas, read by {@link io.github.soundgoodizerfan.feedback.weapon.Blast}.
      * Empty when the filler is no propellant or more than a charge holds, so the bench refuses a charge of sugar.
-     * shortcut: attunements on the casing (arc, hold, shove) are stack state a GearBuild does not carry yet; add with the stack data.
      */
-    private static Map<String, Float> charge(List<Placed> placed, Map<ResourceLocation, Material> table) {
+    private static Map<String, Float> charge(GearBuild build, List<Placed> placed, Map<ResourceLocation, Material> table) {
         List<io.github.soundgoodizerfan.feedback.weapon.Blast.Piece> pieces = new java.util.ArrayList<>();
         List<io.github.soundgoodizerfan.feedback.weapon.Cartridge.Charge> filler = new java.util.ArrayList<>();
         float mass = 0;
@@ -279,7 +277,8 @@ public final class GearBehaviours {
                 filler.add(new io.github.soundgoodizerfan.feedback.weapon.Cartridge.Charge(material, v.fill().count()));
             mass += v.mass(p.socket(), table);
         }
-        var read = io.github.soundgoodizerfan.feedback.weapon.Blast.read(pieces, List.of(), table);
+        var read = io.github.soundgoodizerfan.feedback.weapon.Blast.read(pieces,
+                io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(build), table);
         var blend = io.github.soundgoodizerfan.feedback.weapon.Cartridge.Blend.of(table, filler);
         if (read.isEmpty() || blend.isEmpty() || blend.get().total() > io.github.soundgoodizerfan.feedback.weapon.GunTuning.DEMO_FILLER_MAX)
             return Map.of();
