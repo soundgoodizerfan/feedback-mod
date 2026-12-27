@@ -348,6 +348,7 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 |---|---|
 | Ember | fire foci |
 | Moros | eldritch spells, taint |
+| Thelema | dissolving |
 
 ## Creatures
 

@@ -49,8 +49,7 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 |---|---|
 | Ember | flame strikes |
 | Fulgur | lightning, Storm Bringer |
-
-Cataclysm's other magic, such as its lasers, has no element: null plates leave it at full strength, and the deflector turns it as Thelema.
+| Thelema | lasers, EMP, abyssal burn, Maledictio |
 
 ## Creatures
 

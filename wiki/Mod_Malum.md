@@ -55,3 +55,4 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 | Ember | nitrate |
 | Eidolon | voodoo |
 | Moros | rot, void |
+| Thelema | Malum's other magic, such as spirit impacts and scythe spells |

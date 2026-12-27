@@ -101,7 +101,7 @@ Armor whose plate material is [null](Materials.md#null-materials) for an [attune
 | Anima | venom, swarm |
 | Eidolon | soul, soul leech, life leech, soul burn |
 | Moros | void, rot, doom, death |
-| Thelema | magic bolt |
+| Thelema | magic bolt, conjured swords and spikes, phobia, rage, dismissal |
 
 ## Combat
 
