@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "color": "#f0a810",
+  "kind": "confection",
+  "traits": [
+    "seasoning"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "occultism:sweet_honey_heart"
+  },
+  "food": {
+    "moisture": 0.2,
+    "shelf": 200,
+    "compounds": {
+      "sugar": 0.1,
+      "protein": 0.03
+    },
+    "perks": {
+      "great_heart": 0.1
+    }
+  },
+  "parent": "_kind_confection"
+}

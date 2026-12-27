@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "color": "#c8c8c0",
+  "kind": "mineral",
+  "traits": [],
+  "hardness": 30,
+  "forms": {
+    "raw": "aether:healing_stone"
+  },
+  "food": {
+    "moisture": 0.0,
+    "shelf": 1000,
+    "compounds": {
+      "mineral": 0.1
+    },
+    "perks": {
+      "regrowth": 0.1
+    }
+  },
+  "density": 2.5,
+  "exclude": [
+    "dust",
+    "ingot",
+    "grip"
+  ],
+  "thermal": {
+    "expansion": 1e-05,
+    "melting_point": 1200,
+    "boiling_point": 2500,
+    "specific_heat": 0.84,
+    "latent_heat_fusion": 300,
+    "latent_heat_vaporisation": 5000,
+    "oxidation_temperature": 1200,
+    "service_temperature": 720,
+    "conductivity": 0.0005,
+    "cooling_rate": 2.0
+  },
+  "mechanical": {
+    "yield_strength": 2,
+    "toughness": 1,
+    "friction": 0.6
+  },
+  "corrosion_resistance": 0.6,
+  "separation": {
+    "reflectivity": 0.1
+  },
+  "molten": {
+    "viscosity": 100,
+    "density": 0.9
+  },
+  "toxicity": 0.3
+}

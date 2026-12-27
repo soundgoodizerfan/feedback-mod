@@ -1,0 +1,19 @@
+{
+  "template": true,
+  "kind": "confection",
+  "hardness": 2,
+  "density": 1.4,
+  "toxicity": 0,
+  "thermal": {
+    "specific_heat": 1.5,
+    "conductivity": 5e-05,
+    "latent_heat_vaporisation": 800,
+    "oxidation_temperature": 190,
+    "cooling_rate": 1.6
+  },
+  "attuning_elements": {
+    "ember": 25,
+    "zephyr": 25,
+    "anima": 25
+  }
+}

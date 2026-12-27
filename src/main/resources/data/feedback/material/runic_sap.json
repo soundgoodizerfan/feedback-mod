@@ -71,5 +71,16 @@
     "zephyr": -50,
     "fulgur": 0,
     "anima": 50
+  },
+  "food": {
+    "moisture": 0.35,
+    "shelf": 50,
+    "compounds": {
+      "sugar": 0.08
+    },
+    "perks": {
+      "mending": 0.05,
+      "regrowth": 0.035
+    }
   }
 }

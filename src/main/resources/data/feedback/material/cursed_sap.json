@@ -72,5 +72,16 @@
     "fulgur": 0,
     "anima": 25,
     "moros": 25
+  },
+  "food": {
+    "moisture": 0.35,
+    "shelf": 50,
+    "compounds": {
+      "sugar": 0.08
+    },
+    "perks": {
+      "vigour": 0.1,
+      "hardiness": 0.1
+    }
   }
 }

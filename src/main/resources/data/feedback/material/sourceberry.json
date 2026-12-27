@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "color": "#8f5fc0",
+  "kind": "fruit",
+  "traits": [
+    "vegetal",
+    "pulpy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "ars_nouveau:sourceberry_bush"
+  },
+  "food": {
+    "scale": 0.75,
+    "shape": "berries",
+    "moisture": 0.8,
+    "fibre": 0.2,
+    "compounds": {
+      "sugar": 0.04,
+      "vitamin": 0.02
+    },
+    "perks": {
+      "mana_flow": 0.01
+    }
+  },
+  "parent": "_kind_fruit"
+}

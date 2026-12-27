@@ -1,0 +1,10 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "occultism:third_eye",
+      "ticks": 1200,
+      "amplifier": 1
+    }
+  ]
+}

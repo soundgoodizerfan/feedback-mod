@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumicbases"
+    }
+  ],
+  "color": "#b02828",
+  "kind": "confection",
+  "traits": [
+    "seasoning"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "thaumicbases:rosehipsyrup"
+  },
+  "food": {
+    "moisture": 0.35,
+    "shelf": 100,
+    "compounds": {
+      "sugar": 0.08,
+      "vitamin": 0.1
+    }
+  },
+  "parent": "_kind_confection"
+}

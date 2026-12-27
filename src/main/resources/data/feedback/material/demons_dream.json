@@ -30,5 +30,15 @@
     "zephyr": 0,
     "anima": -50,
     "moros": -50
+  },
+  "food": {
+    "scale": 0.5,
+    "moisture": 0.6,
+    "shelf": 5,
+    "toxin": 0.03,
+    "perks": {
+      "third_eye": 0.1,
+      "fortune": 0.02
+    }
   }
 }

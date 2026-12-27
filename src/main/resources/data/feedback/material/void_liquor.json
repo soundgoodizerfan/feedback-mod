@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "color": "#2c1048",
+  "kind": "organic",
+  "hardness": 0.5,
+  "density": 1.0,
+  "forms": {
+    "raw": "goety:void_bottle"
+  },
+  "food": {
+    "moisture": 0.9,
+    "toxin": 0.08
+  },
+  "exclude": [
+    "grip",
+    "paper_case",
+    "gun_grip",
+    "gun_stock",
+    "foregrip"
+  ],
+  "thermal": {
+    "expansion": 3e-05,
+    "cooling_rate": 1.04,
+    "conductivity": 0.000125,
+    "melting_point": -5,
+    "boiling_point": 105,
+    "specific_heat": 3.5,
+    "latent_heat_fusion": 250,
+    "latent_heat_vaporisation": 2000,
+    "oxidation_temperature": 250,
+    "service_temperature": -3
+  },
+  "mechanical": {
+    "friction": 0.5,
+    "yield_strength": 0.5,
+    "toughness": 0.5
+  },
+  "molten": {
+    "viscosity": 10,
+    "density": 1.0
+  },
+  "separation": {
+    "reflectivity": 0.2
+  },
+  "corrosion_resistance": 0.5,
+  "toxicity": 2.0
+}

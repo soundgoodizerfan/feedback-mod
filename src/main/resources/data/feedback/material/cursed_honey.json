@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "color": "#f0c818",
+  "kind": "confection",
+  "traits": [
+    "seasoning"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "occultism:cursed_honey"
+  },
+  "food": {
+    "moisture": 0.18,
+    "shelf": 500,
+    "compounds": {
+      "sugar": 0.1
+    },
+    "perks": {
+      "regrowth": 0.03
+    }
+  },
+  "parent": "_kind_confection"
+}

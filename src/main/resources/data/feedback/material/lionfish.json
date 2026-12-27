@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "color": "#b0e0e8",
+  "kind": "seafood",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "cataclysm:lionfish"
+  },
+  "food": {
+    "moisture": 0.75,
+    "fat": 0.05,
+    "pathogen": 0.02,
+    "toxin": 0.03,
+    "compounds": {
+      "protein": 0.03
+    },
+    "perks": {
+      "gills": 0.1
+    }
+  },
+  "parent": "_kind_seafood",
+  "exclude": [
+    "block",
+    "rod"
+  ]
+}

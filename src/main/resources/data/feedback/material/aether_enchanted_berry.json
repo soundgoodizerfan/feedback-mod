@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "color": "#a09a40",
+  "kind": "fruit",
+  "traits": [
+    "vegetal",
+    "pulpy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "aether:enchanted_berry"
+  },
+  "food": {
+    "scale": 0.75,
+    "shape": "berries",
+    "moisture": 0.8,
+    "fibre": 0.2,
+    "shelf": 3,
+    "compounds": {
+      "sugar": 0.08,
+      "vitamin": 0.05
+    }
+  },
+  "parent": "_kind_fruit"
+}

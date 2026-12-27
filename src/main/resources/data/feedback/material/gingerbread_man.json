@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "color": "#b07050",
+  "kind": "dough",
+  "traits": [
+    "starchy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "aether:gingerbread_man"
+  },
+  "food": {
+    "moisture": 0.1,
+    "fat": 0.1,
+    "shelf": 20,
+    "compounds": {
+      "sugar": 0.06,
+      "volatile_oil": 0.02
+    }
+  },
+  "parent": "_kind_dough"
+}

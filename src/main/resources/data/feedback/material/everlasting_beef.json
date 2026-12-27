@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "artifacts"
+    }
+  ],
+  "color": "#a83830",
+  "kind": "animal",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "artifacts:everlasting_beef",
+    "cooked": "artifacts:eternal_steak"
+  },
+  "food": {
+    "moisture": 0.65,
+    "fat": 0.15,
+    "shelf": 1000,
+    "compounds": {
+      "protein": 0.08
+    }
+  },
+  "parent": "_kind_animal",
+  "exclude": [
+    "block",
+    "rod"
+  ]
+}

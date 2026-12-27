@@ -1,0 +1,10 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:fire_resistance",
+      "ticks": 3600,
+      "amplifier": 1
+    }
+  ]
+}

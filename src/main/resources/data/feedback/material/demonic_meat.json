@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "color": "#e86868",
+  "kind": "animal",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "occultism:demonic_meat"
+  },
+  "food": {
+    "moisture": 0.6,
+    "fat": 0.2,
+    "shelf": 20,
+    "compounds": {
+      "protein": 0.1,
+      "mineral": 0.03
+    },
+    "perks": {
+      "fireproof": 0.1
+    }
+  },
+  "parent": "_kind_animal",
+  "exclude": [
+    "block",
+    "rod"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:resistance",
+      "ticks": 400
+    }
+  ]
+}

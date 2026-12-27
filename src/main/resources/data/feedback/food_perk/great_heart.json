@@ -1,0 +1,10 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:absorption",
+      "ticks": 72000,
+      "amplifier": 4
+    }
+  ]
+}
