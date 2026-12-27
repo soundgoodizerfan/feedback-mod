@@ -19,11 +19,12 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * The server tells the client how the brewing stand is: where the marker is, the path ahead, and the marks this
  * player may see. Hazards and vortices always; effect nodes only once this player has made them; a residue mark only as a direction.
  *
+ * @param level  the level the brew would come out at if cooked now (0 is I), -1 off every node.
  * @param path   the curves ahead, in order: each ingredient not yet stirred (or part way) as its start, segment and how much of it is walked.
  * @param marks  what is on the map.
  * @param fog    the cells this player has uncovered, a bit each.
  */
-public record StandStatePayload(BlockPos pos, float x, float y, float potency, float temperature, int water, int ingredients,
+public record StandStatePayload(BlockPos pos, float x, float y, int level, float potency, float temperature, int water, int ingredients,
                                 int stirred, float rotDegrees, float boundary, String last, List<Seg> path, List<Mark> marks, long[] fog) implements CustomPacketPayload {
 
     /** One segment of the path ahead: where it starts, its curve, and the arc fraction already walked (0 if unstarted). */
@@ -37,7 +38,7 @@ public record StandStatePayload(BlockPos pos, float x, float y, float potency, f
         }
     }
 
-    /** A thing on the map. kind: 0 precipitate zone, 1 scorch zone (a is the temperature it starts at), 2 vortex (a, b the landing, NaN until used), 3 a node made (label is its effect), 4 a residue (label is the compound class the nearest unmade node leans on), 6 the faint line from the origin to a node at (x, y), ending in its icon (a is 1 if the node is made, else a bare silhouette), 7 a landmark. */
+    /** A thing on the map. kind: 0 precipitate zone, 1 scorch zone (a is the temperature it starts at), 2 vortex (a, b the landing, NaN until used), 3 a node made (label is its effect), 4 a residue (label is the compound class the nearest unmade node leans on), 6 the faint line from the origin to a node at (x, y), ending in its icon (a is 1 if the node is made, else a bare silhouette; b is the highest level it gives, 0 is I), 7 a landmark. */
     public record Mark(int kind, float x, float y, float radius, float a, float b, String label) {}
 
     public static final Type<StandStatePayload> TYPE = new Type<>(Feedback.id("stand_state"));
@@ -48,6 +49,7 @@ public record StandStatePayload(BlockPos pos, float x, float y, float potency, f
                 buf.writeBlockPos(p.pos);
                 buf.writeFloat(p.x);
                 buf.writeFloat(p.y);
+                buf.writeByte(p.level);
                 buf.writeFloat(p.potency);
                 buf.writeFloat(p.temperature);
                 buf.writeVarInt(p.water);
@@ -67,6 +69,7 @@ public record StandStatePayload(BlockPos pos, float x, float y, float potency, f
                     buf.writeFloat(q.from);
                     buf.writeFloat(g.heading());
                     buf.writeFloat(g.reach());
+                    buf.writeFloat(g.extent());
                     buf.writeFloat(g.dx());
                     buf.writeFloat(g.dy());
                     buf.writeByte(g.shape().type().ordinal());
@@ -86,7 +89,9 @@ public record StandStatePayload(BlockPos pos, float x, float y, float potency, f
             },
             buf -> {
                 BlockPos pos = buf.readBlockPos();
-                float x = buf.readFloat(), y = buf.readFloat(), potency = buf.readFloat(), temperature = buf.readFloat();
+                float x = buf.readFloat(), y = buf.readFloat();
+                int level = buf.readByte();
+                float potency = buf.readFloat(), temperature = buf.readFloat();
                 int water = buf.readVarInt(), ingredients = buf.readVarInt(), stirred = buf.readVarInt();
                 float rot = buf.readFloat(), boundary = buf.readFloat();
                 long[] fog = new long[Math.min(buf.readVarInt(), 64)];
@@ -96,15 +101,15 @@ public record StandStatePayload(BlockPos pos, float x, float y, float potency, f
                 int n = Math.min(buf.readVarInt(), 16);
                 List<Seg> path = new ArrayList<>(n);
                 for (int i = 0; i < n; i++) {
-                    float sx = buf.readFloat(), sy = buf.readFloat(), from = buf.readFloat(), heading = buf.readFloat(), reach = buf.readFloat(), dx = buf.readFloat(), dy = buf.readFloat();
+                    float sx = buf.readFloat(), sy = buf.readFloat(), from = buf.readFloat(), heading = buf.readFloat(), reach = buf.readFloat(), extent = buf.readFloat(), dx = buf.readFloat(), dy = buf.readFloat();
                     PotionShape.Type type = PotionShape.Type.values()[Math.floorMod(buf.readByte(), PotionShape.Type.values().length)];
-                    path.add(new Seg(sx, sy, new PotionBrew.Segment(heading, reach, new PotionShape(type, buf.readFloat(), buf.readFloat()), dx, dy), from));
+                    path.add(new Seg(sx, sy, new PotionBrew.Segment(heading, reach, new PotionShape(type, buf.readFloat(), buf.readFloat()), extent, dx, dy), from));
                 }
                 int m = Math.min(buf.readVarInt(), 128);
                 List<Mark> marks = new ArrayList<>(m);
                 for (int i = 0; i < m; i++)
                     marks.add(new Mark(buf.readByte(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readUtf(64)));
-                return new StandStatePayload(pos, x, y, potency, temperature, water, ingredients, stirred, rot, boundary, last, path, marks, fog);
+                return new StandStatePayload(pos, x, y, level, potency, temperature, water, ingredients, stirred, rot, boundary, last, path, marks, fog);
             });
 
     @Override

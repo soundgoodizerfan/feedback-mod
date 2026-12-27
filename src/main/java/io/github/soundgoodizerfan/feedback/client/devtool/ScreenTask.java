@@ -278,6 +278,7 @@ final class ScreenTask implements DevTask {
                 // A leg takes four ticks; the pointer moves in two events a tick.
                 double f = (at % 8) < 4 ? (at % 4) / 3.0 : 1.0 - (at % 4) / 3.0;
                 double x = x0 + (x1 - x0) * f;
+                point(mc, x, y);
                 mc.screen.mouseMoved(x, y);
                 mc.screen.mouseDragged(x, y, 0, 0, 0);
             }
@@ -302,6 +303,20 @@ final class ScreenTask implements DevTask {
         }
     }
 
+    /** Puts the game's own pointer at a GUI pixel: a screen that reads the mouse itself (the brewing bench) sees no event. */
+    private static void point(Minecraft mc, double x, double y) {
+        var w = mc.getWindow();
+        try {
+            for (String axis : new String[] {"xpos", "ypos"}) {
+                var field = net.minecraft.client.MouseHandler.class.getDeclaredField(axis);
+                field.setAccessible(true);
+                field.setDouble(mc.mouseHandler, axis.equals("xpos") ? x * w.getScreenWidth() / w.getGuiScaledWidth() : y * w.getScreenHeight() / w.getGuiScaledHeight());
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     /**
      * Drags, from {@code drags=x:y>x:y[@button]} (GUI pixels from the window's top-left, comma separated): press, move in steps, release. {@code hold=} is the same
      * without the release, so the picture is taken with the pointer held.
@@ -315,12 +330,14 @@ final class ScreenTask implements DevTask {
             String[] a = ends[0].split(":"), z = ends[1].split(":");
             double x0 = Double.parseDouble(a[0]), y0 = Double.parseDouble(a[1]), x1 = Double.parseDouble(z[0]), y1 = Double.parseDouble(z[1]);
             actions.add(() -> {
+                point(mc, x0, y0);
                 if (mc.screen != null)
                     mc.screen.mouseClicked(x0, y0, button);
             });
             for (int i = 1; i <= 3; i++) {
                 double f = i / 3.0, x = x0 + (x1 - x0) * f, y = y0 + (y1 - y0) * f;
                 actions.add(() -> {
+                    point(mc, x, y);
                     if (mc.screen != null)
                         mc.screen.mouseDragged(x, y, button, x1 - x0, y1 - y0);
                 });

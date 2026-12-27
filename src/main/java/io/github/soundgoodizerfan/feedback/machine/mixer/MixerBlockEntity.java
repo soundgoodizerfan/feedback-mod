@@ -569,7 +569,8 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
             fluidList.add(e);
         });
         tag.put("Fluids", fluidList);
-        tag.put("Slots", slots.createTag(registries));
+        // Not createTag: it drops empty slots, so a reload would pack the output down into an input.
+        net.minecraft.world.ContainerHelper.saveAllItems(tag, slots.getItems(), registries);
         tag.put("Product", product.saveOptional(registries));
         tag.putInt("Water", water);
         tag.putFloat("Turns", turns);
@@ -596,7 +597,8 @@ public class MixerBlockEntity extends RotationNode implements MenuProvider, Ther
             CompoundTag e = (CompoundTag) t;
             fluids.put(ResourceLocation.parse(e.getString("material")), e.getInt("mb"));
         }
-        slots.fromTag(tag.getList("Slots", Tag.TAG_COMPOUND), registries);
+        slots.getItems().clear();
+        net.minecraft.world.ContainerHelper.loadAllItems(tag, slots.getItems(), registries);
         product = FluidStack.parseOptional(registries, tag.getCompound("Product"));
         water = tag.getInt("Water");
         turns = tag.getFloat("Turns");

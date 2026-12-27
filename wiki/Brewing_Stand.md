@@ -20,12 +20,14 @@ The stand is a pot of water over a heat source: a [Firebox](Firebox.md), a [Camp
 
 ### Making a potion
 
-Right-clicking the stand with anything, or nothing, opens its screen: a parchment map in the middle, a status panel on the left, and on the right a water slot, six ingredient slots, three bottle slots and the Cook button. Your inventory is below. Everything moves in and out through the screen's slots.
+Right-clicking the stand with anything, or nothing, opens its screen. The map is a parchment scroll at the top left. Under it is a bench: bellows, a ladle on a stand, the pot over its coals with a spoon in it, and the grinding bowl of the [Mortar](#mortar) at the right end. The page on the right has the six ingredient slots and the water slot in one row, three bottle slots with the **Tip out** and **Bottle** buttons beside them, a plaque, and your inventory. The plaque names the effect and level the flask is on, or the first reason the brew is not a potion yet. Hovering the pot shows its temperature and how much is stirred in; hovering the flask shows its potency. The coals glow as hot as the pot is, with steam above them and bubbles once the pot is at cooking heat. Everything moves in and out through the screen's slots.
 
 1. **Fill it.** A water bucket in the water slot fills the pot with three bottles' worth, 250 mB a bottle, and leaves the empty bucket.
-2. **Add plants.** Put up to six in the ingredient slots. Only plants go in: a flower, herb, fern, berry, fruit, vegetable, root, mushroom, kelp or nether wart. Some materials besides plants steer as well: **Amber** behaves as a resin (an arc heading 70 degrees, reach 0.25) and **Mercury** as a toxin (a zigzag heading 250 degrees, reach 0.3). Other foods, such as a steak, a loaf, salt or honey, are refused, and so is anything cooked. Each plant adds a **curve** to the end of the path, in the order you added them, and you can add more at any time, even while stirring. A plant carries a **heading** (the way its curve goes overall), a **reach** (how far it takes the flask from end to end) and a **shape** (how it gets there: straight, bowed, waving, zigzag, looping, spiraling or hooked). A plant's material decides what it does. Each also belongs to a **family** of compounds, which colors a Dud Draft and sets its taste. Plants are crushed in the bowl of the [Mortar](#mortar), a speckled stone basin with a tall stone pestle, and every plant in it shows its crushed percent. The crushed percentage sets how much surface the water gets: more crushed means a faster compound and a longer curve. A whole plant gives about a third of that, so its curve is shorter. Crushing changes how far the curve goes; its shape stays the same. A rotten plant reaches less and drifts the brew toward a hazard. Hovering a plant, in your inventory, in a slot or in the JEI item list, draws a ghost curve on the map from the end of the path to where adding it would take the flask, with the same crushing and the pot's heat at that moment. A whole plant's curve is dashed and a crushed one's is solid. Every plant in the grinding bowl is always drawn this way, from the end of the path, and its curve lengthens as it is ground; taking the plant out removes its curve. The curves and what carries each are listed in JEI under Potion Shapes, one card per shape with a dot tracing it.
-3. **Stir.** Moving the mouse in circles over the map walks the marker along the curve. The white flask starts at the center. Each plant is a curve from where the marker stands: the crushing and the pot's heat at the moment it goes in set its reach, and from then the curve is fixed. Below about 30 Tu nothing comes out at all. The flask moves only when you stir, pour, hit the wall or ride a vortex, and when stirring it follows the drawn curve exactly, by the distance it walks, so a zigzag takes more stirring than a straight line of the same reach and a spiral the most. Zones and vortices are met along the curve, so it can graze one its two ends clear and swing round one a straight line would cross. The curve the flask has walked stays behind it. You can stop short of the end; a plant you do not reach is spent and adds nothing. When the flask has walked a whole curve, that plant is in the water and its slot empties, free for another. Only the plant being stirred in is dimmed and cannot be taken back; any other can be taken out, and its curve leaves the path.
-4. **Cook.** The Cook button ends the brew where the flask is. The pot must be at least 70 Tu. A flask inside an effect node makes that potion, and a flask anywhere else makes a **Dud Draft**. Either way the water and every ingredient are spent. Tip out empties the pot and spends what is in it.
+2. **Add plants.** Put up to six in the ingredient slots, or drop a carried water bucket over the pot, or let go of a plant over the pot or drag one out of the grinding bowl onto it. A plant that falls onto the pot goes in if there is water and a free place. Only plants go in: a flower, herb, fern, berry, fruit, vegetable, root, mushroom, kelp or nether wart. Some materials besides plants steer as well: **Amber** behaves as a resin (an arc heading 70 degrees, reach 0.25) and **Mercury** as a toxin (a zigzag heading 250 degrees, reach 0.3). Other foods, such as a steak, a loaf, salt or honey, are refused, and so is anything cooked. Each plant adds a **curve** to the end of the path, in the order you added them, and you can add more at any time, even while stirring. A plant carries a **heading** (the way its curve goes overall), a **reach** (how far it takes the flask from end to end) and a **shape** (how it gets there: straight, bowed, waving, zigzag, looping, spiraling or hooked). A plant's material decides what it does, and its curve is always the same curve. Each also belongs to a **family** of compounds, which colors a Dud Draft and sets its taste. How finely a plant is ground and how hot the pot is when it goes in decide how much of the curve, from its start, the path covers: a whole plant in a hot pot covers the first 30%, and a fully ground one all of it. Grinding extends the path along the same curve. A rotten plant reaches less and drifts the brew toward a hazard. The curves and what carries each are listed in JEI under Potion Shapes, one card per shape with a dot tracing it.
+
+   **Preview.** Hovering or carrying a plant, or having one in the grinding bowl, draws solid dashes from the end of the path to a cross (the plant as it stands), then hollow dashes on to a mortar mark (what grinding would add) or a flame mark (the pot is too cool for it to add more). Pale lines are a preview; dark lines are what is in the pot. Taking a plant out of the bowl removes its preview.
+3. **Stir.** Grab the spoon and move it from side to side to walk the marker along the curve; faster stirring walks it faster. The spoon stirs only while its end is in the pot. It can be lifted out, carried and laid on the bench or across the mortar; let it go over the pot to put it back. The white flask starts at the center. Each plant is a curve from where the marker stands: the grinding and the pot's heat at the moment it goes in set how far it reaches, and from then the curve is fixed. Below about 30 Tu nothing comes out at all. The flask moves only when you stir, pour, hit the wall or ride a vortex, and when stirring it follows the drawn curve exactly, by the distance it walks, so a zigzag takes more stirring than a straight line of the same reach and a spiral the most. Zones and vortices are met along the curve, so it can graze one its two ends clear and swing round one a straight line would cross. The curve the flask has walked stays behind it. You can stop short of the end; a plant you do not reach is spent and adds nothing. When the flask has walked a whole curve, that plant is in the water and its slot empties, free for another. Only the plant being stirred in is dimmed and cannot be taken back; any other can be taken out, and its curve leaves the path.
+4. **Finish.** Squeeze the bellows to flare the coals. On an effect, in a pot of at least 70 Tu, that finishes the potion; off an effect it costs nothing. The bellows add no heat: the fire under the stand is the only heat. Or press **Bottle** to bottle the brew wherever the flask is: on an effect that makes the potion, anywhere else a **Dud Draft**. Either way the water and every ingredient are spent. **Tip out** empties the pot and loses the plants.
 5. **Take the bottles.** The finished bottles appear in the three bottle slots.
 
 ### The map
@@ -34,21 +36,21 @@ The map is a plane. Plants belong to families of compounds, and a plant's headin
 
 Landing inside a node makes its effect: the flask's center must be inside the node's ring. The further you are from the node's center **across** the map, the weaker the potion; the further **up or down**, the shorter it lasts. A node's strongest potions sit past rarer or opposed compounds.
 
-**Fog.** The map is covered in fog. The flask uncovers a small area as it passes, and that stays uncovered for you. Hazards, vortices and nodes you have not made show only where the fog is gone. A faint dashed line runs from the center to every node, through the fog, so a hidden one can be found by following its line. Each line ends in the node's icon: a bottle silhouette with a question mark for a node you have not made (the same shape as the flask, so you can match them), the effect's own icon for one you have. A few fixed outcrop marks show through the fog to steer by. Each player uncovers their own map.
+**Fog.** The map is covered in fog. The flask uncovers a small area as it passes, and that stays uncovered for you. Hazards and vortices show only where the fog is gone; the outline of every effect, made or not, shows through it. Every effect is a pear-shaped flask outline the same size as your flask. One you have never made is an ink drawing with a question mark that darkens as the flask, or the end of a previewed path, comes near. One you have made is corked, filled with the effect's color, and shows its icon. A few fixed outcrop marks show through the fog to steer by. Each player uncovers their own map.
 
 **The family key.** A plant's family colors the Dud Draft and sets its taste. A plant's curve on the map and its heading in JEI show where it goes.
-
-**The ghost line.** Hovering a plant in your inventory or in a slot draws the curve it would add from the end of the path, so you can see where adding it would take the flask.
 
 **The flask has a size.** It touches a zone or a vortex when its edge does, not only its center, and it is drawn that size on the map, growing and shrinking as you zoom. A node needs the flask's center inside its ring.
 
 **The wall.** The edge of the map pushes the flask back at no cost, so a flask driven into it slides along it.
 
-**View.** The mouse wheel over the map zooms about the cursor, and dragging with the right or middle button pans it, stopping at the wall. R puts the view back on the whole map. Stirring is the same at any zoom, since it is read from how fast the cursor circles the middle of the view.
+**View.** The map follows the flask. Dragging with the right or middle button pans it and stops following; R, stirring or pouring returns to it, and R also resets the zoom. The mouse wheel over the map zooms in five steps, about the flask while the map follows it, and about the cursor once you have panned away. Panning stops at the wall.
 
 **Stir pace.** How fast you stir matters near a hazard. A slow stir moves the flask in fine steps and spends little path in a zone; a fast stir covers ground but loses more potency for each bit of path it crosses there.
 
-**Pour.** The Pour button ladles water over the brew and sends the flask a fixed step straight toward the center, at the price of a slice of the brew's potency. It is the only way to undo an overshoot.
+**Pour.** Raise the ladle's handle to pour: raised a little it drips, raised high it streams, and only the rate changes. While it is held, the ladle moves the flask steadily straight toward the center, a little each moment, and each step costs 1% of the brew's potency. It works after everything is stirred in too. Hovering the ladle draws an arrow the way the flask would go. It is the way to undo an overshoot.
+
+**The flask.** Your own flask is pear-shaped with no cork and a gold lip. Its liquid level and color are the potency left. A numeral on it (I, II) is the level the brew would come out at if finished here. It shakes while a hazard drains it.
 
 ### Hazards
 
@@ -124,7 +126,7 @@ Each effect sits at a fixed place on the map, given as a direction from the cent
 
 ## Mortar
 
-The Mortar is the bowl and pestle built into the stand, where plants are crushed before they go into the water. A crushed plant gives the water more surface than a whole one, so its compound comes out faster and its path runs longer.
+The Mortar is the bowl and pestle built into the stand, where plants are crushed before they go into the water. A crushed plant gives the water more surface than a whole one, so more of its curve reaches the path.
 
 ### Crafting
 
@@ -136,21 +138,21 @@ The Mortar item is an ingredient of the Brewing Stand. Crushing happens in the s
 
 ### Using it
 
-Open a Brewing Stand. The bowl sits at the bottom left, under the **Tip out** and **Pour** buttons.
+Open a Brewing Stand. The grinding bowl sits at the right end of the bench.
 
-1. **Put plants in.** Click the bowl with a plant on the cursor. Left or right click puts in one at a time. Or Ctrl-click a plant in your inventory. The bowl holds up to 4 plants. Anything that is not a plant is ignored.
+1. **Put plants in.** Click the bowl with a plant on the cursor. Left or right click puts in one at a time. Or Ctrl-click a plant in your inventory. Up to 8 plants can be out at once, in the bowl or loose on the bench. Anything that is not a plant is ignored.
 2. **Watch them fall.** Plants drop into the bowl and bounce about under a little gravity.
-3. **Carry a plant.** Left-click and hold on a plant to carry it. Release to drop it or throw it. Tall flowers fall straight down from where you let go.
-4. **Smash.** Grab the pestle anywhere on it. It is one solid stone block and heavy. Pound it down fast onto a plant to smash it. A hard fall when you let go over a plant also counts.
+3. **Carry a plant.** Left-click and hold on a plant to carry it. Release to drop it or throw it. A plant can be let go anywhere on the left side, map or bench. It falls and lies on the bench top, the pot's rim or the bowl's lip, or drops into the bowl. Tall flowers fall straight down from where you let go.
+4. **Smash.** Grab the pestle anywhere on it. It is one solid stone block and heavy. Pound it down fast onto a plant to smash it. A hard fall when you let go over a plant also counts. Only the pestle's own movement crushes a plant: one that falls on a resting pestle is not crushed.
 5. **Grind.** While the pestle is pressed on a plant, rub it side to side to grind. Gentle rubbing gives a finer, more precise crush.
 6. **Read the progress.** Each plant shows its crushed percentage at its foot, beside a shrinking icon with a gold arc.
-7. **Take plants out.** Release a plant outside the bowl, over the inventory or anywhere else, to take it out at its current crushed percentage. Closing the screen returns everything, each plant with its percentage. A crushed plant can be put back in and ground further. The percentage a plant leaves with is limited by how long it sat in the bowl: it gains at most 5% a tick (a whole plant takes at least a second).
+7. **Take plants out.** Drag a plant onto the inventory side to take it out at its current crushed percentage. Closing the screen returns everything, each plant with its percentage. A crushed plant can be put back in and ground further. The percentage a plant leaves with is limited by how long it sat in the bowl: it gains at most 5% a tick (a whole plant takes at least a second).
 
 Crushed percentages move in 5% steps. Stacks with different percentages do not merge. Anything that has been ground shows **Ground N%** in its tooltip, wherever it is.
 
 Plants are drawn at their real size in the bowl. A flower is about as big as the pestle, and a tall flower (sunflower, lilac, rose bush, peony) stands taller than it. Tall flowers are the heaviest of them.
 
-Every plant in the bowl shows its path on the [map](#the-map), as if you were hovering it. Each path lengthens as you grind its plant, and it disappears when you take the plant out.
+Every plant in the bowl shows its path on the [map](#the-map), as a preview, and a loose plant shows its path while the mouse is on it. Each path lengthens as you grind its plant, and it disappears when you take the plant out.
 
 #### The heap
 
@@ -162,4 +164,8 @@ Hard materials, such as crystals and minerals, barely respond to rubbing and nee
 
 ### How it works
 
-The crushed percentage sets how fast a compound comes out in the brew and how long its path runs. More crushed means more surface, a faster and longer path. A whole plant gives about a third of that. See [The map](#the-map) for the path itself.
+The crushed percentage and the pot's heat when the plant goes in decide how much of the plant's curve the path covers. A whole plant in a hot pot covers the first 30%; a fully ground one covers all of it. See [The map](#the-map) for the path itself.
+
+## Trivia
+
+The brewing stand is a homage to *Potion Craft: Alchemist Simulator* by niceplay games. The map, the path each plant draws, and the bench of tools all take after it. The art and code are Feedback's own.

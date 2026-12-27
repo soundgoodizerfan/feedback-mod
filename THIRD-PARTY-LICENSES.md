@@ -1533,6 +1533,10 @@ Aether freezer, incubator and icestone on the thermal model (2026-12-15, `mixin/
 
 `Fuzss/sword-blocking-mechanics` (`1.21.1`, `1751444`), MPL-2.0; no Exhibit B incompatibility notice is attached to any source file, so it is read as adaptable into GPL-3.0 code. Taken: the first-person blocking pose values (from snapshot 15w33b), the vanilla attack transform layered on top so a blow can be struck while blocking, holding equip progress at zero while blocking so use start does not dip the item, and the third-person arm offsets (36 degrees up, 30 degrees inward), in `client/combat/SpearClient` and `CombatPose`. Rejected: the "can block" item tag gate (ours is the item's use animation and the `blocking` trait), the PuzzlesLib event layer and mixin stack, the 1.7 third-person item chain, the config toggles, assets.
 
+## Potion Craft: Alchemist Simulator (the brewing stand, 2026-12-26)
+
+By niceplay games; a commercial game, all rights reserved. The brewing stand is a homage to it. No code, art, sound or text was copied or read out of its files: the design was learned by playing it. Taken, as ideas: a map the brew's flask travels, a path per plant, a mortar that lengthens the path, and a bench of hand-worked tools under the map (spoon, ladle, bellows), in `client/minigame/StandScreen`, `BrewBench` and `MortarBowl`. Rejected: its art, its map and recipes, its shop, and the bellows as the source of heat (ours is the fire under the block). Every picture on the screen is drawn in Feedback's own code.
+
 ## One Kick (kick, 2026-11-29)
 
 `LostPatrol/OneKick` (`1.21.1`, `0edd38e`), MIT (Copyright (c) 2026 吹泡泡). No code or assets copied. Taken: drawing the player's own leg in first person from the hand render event, and a three-tick strike with a longer eased return, in `client/combat/FirstPersonKick` and `player_animations/kick.json`. Rejected: the leg-only third-person pose, the player model replacement, hiding the right hand, the enchantments and block destruction.

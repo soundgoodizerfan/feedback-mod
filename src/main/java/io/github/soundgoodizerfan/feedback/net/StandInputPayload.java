@@ -23,8 +23,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  */
 public record StandInputPayload(BlockPos pos, int stir, int action) implements CustomPacketPayload {
 
-    /** What the player chose besides stirring: 0 nothing, cook where the marker is, tip the pot out, pour a ladle over it. */
-    public static final int COOK = 1, TIP = 2, LADLE = 3;
+    /** What the player chose besides stirring: 0 nothing, work the bellows (cooks only on an effect), tip the pot out, pour a ladle over it, bottle whatever it is (a dud off an effect). */
+    public static final int COOK = 1, TIP = 2, LADLE = 3, BOTTLE = 4;
 
     public static final Type<StandInputPayload> TYPE = new Type<>(Feedback.id("stand_input"));
 
@@ -45,17 +45,18 @@ public record StandInputPayload(BlockPos pos, int stir, int action) implements C
                     || !menu.pos().equals(payload.pos()) || !(player.level().getBlockEntity(payload.pos()) instanceof BrewingStandBlockEntity stand))
                 return;
             stand.stir(player, Math.max(0, Math.min(100, payload.stir())) / 100f);
-            if (payload.action() == COOK) {
-                String message = stand.brew(player);
-                if (message != null)
-                    player.displayClientMessage(Component.translatable(message), true);
-            } else if (payload.action() == TIP)
-                stand.empty();
-            else if (payload.action() == LADLE) {
-                String message = stand.ladle(player);
-                if (message != null)
-                    player.displayClientMessage(Component.translatable(message), true);
-            }
+            String message = switch (payload.action()) {
+                case COOK -> stand.bellows(player);
+                case BOTTLE -> stand.brew(player);
+                case LADLE -> stand.ladle(player);
+                case TIP -> {
+                    stand.empty();
+                    yield null;
+                }
+                default -> null;
+            };
+            if (message != null)
+                AimPayloads.screen(player, Component.translatable(message));
             PacketDistributor.sendToPlayer(player, stand.state(player));
         });
     }
