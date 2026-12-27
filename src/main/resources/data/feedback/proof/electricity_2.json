@@ -1,0 +1,4 @@
+{
+  "volume": "electricity:2",
+  "parts": ["feedback:dynamotor", "feedback:heating_coil"]
+}

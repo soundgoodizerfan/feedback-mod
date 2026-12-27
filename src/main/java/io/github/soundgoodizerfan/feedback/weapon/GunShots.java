@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.weapon;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -335,7 +336,26 @@ public final class GunShots {
         // a gun built for a mount is fired by the mount, never by hand
         if (io.github.soundgoodizerfan.feedback.suit.SuitMounts.gripped(gun))
             return false;
-        return mechanism != null && mechanism.trigger(level, shooter, gun, yaw, pitch, nowMs, aimed, hand);
+        if (mechanism == null || !mechanism.trigger(level, shooter, gun, yaw, pitch, nowMs, aimed, hand))
+            return false;
+        Prototypes.work(level, shooter.blockPosition(), gun, GunTuning.PROTOTYPE_SHOT_TICKS);
+        return true;
+    }
+
+    /** A prototype gun's proof: a kill by its round, pulse or shell while it is in the shooter's hand. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void onKill(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        var source = event.getSource();
+        if (!(source.getDirectEntity() instanceof net.minecraft.server.level.ServerPlayer player) || player == event.getEntity()
+                || !inBullet && !source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION))
+            return;
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack held = player.getItemInHand(hand);
+            if (held.getItem() instanceof GunItem && Prototypes.is(held)) {
+                Prototypes.prove(player.serverLevel(), player.blockPosition(), held);
+                return;
+            }
+        }
     }
 
     /** A firearm's pull ({@link FirearmMechanism}): see {@link #trigger}. */
@@ -372,7 +392,8 @@ public final class GunShots {
 
     /** As above, along {@code yaw}/{@code pitch}: the goal's aim, which it corrects for drop. */
     public static boolean triggerMob(ServerLevel level, LivingEntity mob, ItemStack gun, long nowGameTick, float yaw, float pitch) {
-        GunMechanism mechanism = GunItem.mechanismOf(gun);
+        // a prototype is worked by hand only
+        GunMechanism mechanism = Prototypes.is(gun) ? null : GunItem.mechanismOf(gun);
         return mechanism != null && mechanism.triggerMob(level, mob, gun, nowGameTick, yaw, pitch);
     }
 
@@ -902,10 +923,10 @@ public final class GunShots {
             float aimYaw = yaw + r * Mth.cos(theta);
             Vec3 dir = Vec3.directionFromRotation(aimPitch, aimYaw);
             Shot shot = new Shot(shooter, origin.add(dir.scale(0.4)), dir.scale(each.muzzleSpeed() * speedMult), each);
-            shot.damageMult = damageMult;
+            shot.damageMult = damageMult * Prototypes.output(gun);
             shot.tracer = tracer;
             shot.incendiary = incendiary;
-            shot.blast = blast;
+            shot.blast = blast * Prototypes.output(gun);
             shot.rubber = rubber;
             shot.hardness = hardness;
             shot.gun = gun.copyWithCount(1);

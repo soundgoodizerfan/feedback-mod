@@ -461,6 +461,11 @@ public class ControllerCore implements Container, Fittable {
         return runtime == null ? Map.of() : runtime.globals();
     }
 
+    /** Whether the slot's program has run to its end with nothing stopping it. */
+    public boolean succeeded() {
+        return runtime != null && runtime.finished() && !runtime.stopped();
+    }
+
     /** The program's messages: its {@code print} lines and why code stopped; the first compile error when it cannot run. */
     public List<Runtime.Line> lines() {
         if (runtime != null)

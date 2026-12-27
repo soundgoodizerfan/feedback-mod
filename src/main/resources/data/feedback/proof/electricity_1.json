@@ -1,0 +1,4 @@
+{
+  "volume": "electricity:1",
+  "parts": ["feedback:galvanic_cell", "feedback:battery"]
+}

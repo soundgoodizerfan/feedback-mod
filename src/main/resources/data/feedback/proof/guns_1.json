@@ -1,0 +1,4 @@
+{
+  "volume": "guns:1",
+  "parts": ["feedback:gun", "feedback:launcher", "feedback:reloading_press"]
+}

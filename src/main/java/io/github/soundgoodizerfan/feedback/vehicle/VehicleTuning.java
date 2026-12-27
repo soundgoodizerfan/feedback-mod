@@ -292,6 +292,15 @@ public final class VehicleTuning {
     /** Invented. Air thinner than this share of the overworld's gives an air-breathing thruster nothing to burn. */
     public static final float THRUSTER_MIN_AIR_DENSITY = 0.05f;
 
+    /** Invented. The speed (blocks a second, along its thrust) at which a prototype thruster or jet has moved a body. */
+    public static final float PROTOTYPE_MOVE_SPEED = 1f;
+
+    /** Invented. A prototype propeller has held height when the craft has risen this far and then stays within this drift (blocks a second) this long. */
+    public static final float PROTOTYPE_HOVER_RISE = 2f, PROTOTYPE_HOVER_DRIFT = 0.5f;
+    public static final int PROTOTYPE_HOVER_TICKS = 100;
+    /** Invented. How much of a prototype propeller's thrust must point up for it to be what holds the craft. */
+    public static final float PROTOTYPE_HOVER_UP = 0.5f;
+
     /** Placeholder. Extra sink (blocks per tick) a gliding wing takes in air of no density at all, scaled by the missing share of the suit's reference density. */
     public static final float ELYTRA_THIN_AIR_SINK = 0.06f;
     /**

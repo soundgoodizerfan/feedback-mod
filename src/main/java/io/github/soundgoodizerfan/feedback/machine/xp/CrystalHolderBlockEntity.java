@@ -71,6 +71,10 @@ public class CrystalHolderBlockEntity extends BlockEntity implements XpNode {
 
     @Override
     public void xpSet(XpStore store) {
+        XpStore held = xpStore();
+        int gained = held == null ? 0 : store.points() - held.points();
+        if (gained > 0 && level instanceof net.minecraft.server.level.ServerLevel server && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(level, worldPosition))
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.later(server, worldPosition, gained * io.github.soundgoodizerfan.feedback.core.xp.XpTuning.PROTOTYPE_TICKS_PER_POINT);
         XpItems.set(seated, store);
         setChanged();
     }

@@ -283,6 +283,8 @@ public final class SuitMounts {
                 * (m.kind == 6 && palmBoss(m.piece) ? SuitTuning.PALM_BOSS_HEAT : 1f));
         ItemHeat.set(gun, before, p.level());
         SuitServer.draw(p, SuitTuning.MOUNT_FIRE_COST);
+        io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(p.serverLevel(), p.blockPosition(), gun,
+                io.github.soundgoodizerfan.feedback.weapon.GunTuning.PROTOTYPE_SHOT_TICKS);
         writeBack(m, gun);
         return true;
     }

@@ -61,7 +61,8 @@ public final class FineHosts {
             BlockState mote = MoteItem.state(stack);
             return mote != null && mote.getBlock() instanceof MicroRotation part && part.hosted() && mote.getBlock() instanceof EntityBlock;
         }
-        if (!(stack.getItem() instanceof BlockItem item) || !(stack.getItem() instanceof Modular))
+        // a cell keeps no prototype mark, so a prototype stays coarse
+        if (!(stack.getItem() instanceof BlockItem item) || !(stack.getItem() instanceof Modular) || io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(stack))
             return false;
         var block = item.getBlock();
         return block instanceof EntityBlock && !(block instanceof MicroRotation) && !(block instanceof JointPart) && !(block instanceof TireHubBlock)

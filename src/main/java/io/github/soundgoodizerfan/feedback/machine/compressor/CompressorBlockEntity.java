@@ -130,7 +130,8 @@ public class CompressorBlockEntity extends RotationNode implements Fittable, io.
     public void tickServer() {
         if (level == null)
             return;
-        owed += Math.abs(getRpm().value()) * figures.get("MbPerRpm", PetrochemTuning.COMPRESSOR_MB_PER_RPM) * condition;
+        owed += Math.abs(getRpm().value()) * figures.get("MbPerRpm", PetrochemTuning.COMPRESSOR_MB_PER_RPM) * condition
+                * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition);
         int amount = (int) owed;
         if (amount <= 0)
             return;
@@ -180,8 +181,15 @@ public class CompressorBlockEntity extends RotationNode implements Fittable, io.
         if (fits <= 0) {
             condition = Math.max(PetrochemTuning.COMPRESSOR_CONDITION_FLOOR, condition - PetrochemTuning.COMPRESSOR_SURGE_WEAR_PER_TICK * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(this));
             setChanged();
+        } else if (++pumped >= 20 && level instanceof net.minecraft.server.level.ServerLevel server) {
+            pumped = 0;
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20);
         }
     }
+
+    /** Ticks it has moved gas since a prototype was last charged for them; transient. */
+    private int pumped;
 
     private boolean hasIntake() {
         return upgrades.stream().anyMatch(AirIntakeFitting.class::isInstance);

@@ -266,8 +266,11 @@ public final class RobotWorker {
                 continue;
             var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
             var context = new BlockPlaceContext(server, actor(b, server), InteractionHand.MAIN_HAND, s, hit);
-            if (context.canPlace() && block.place(context).consumesAction())
+            var mark = io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.of(s); // read first: placing may empty the stack
+            if (context.canPlace() && block.place(context).consumesAction()) {
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.place(server, context.getClickedPos(), mark);
                 return;
+            }
         }
     }
 

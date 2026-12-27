@@ -1,0 +1,4 @@
+{
+  "volume": "exosuits:1",
+  "parts": ["feedback:exo_chest", "feedback:suit_module"]
+}

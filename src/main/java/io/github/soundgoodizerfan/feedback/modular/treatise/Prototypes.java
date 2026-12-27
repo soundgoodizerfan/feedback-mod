@@ -24,6 +24,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -183,7 +184,12 @@ public final class Prototypes {
 
     /** Carries {@code from}'s mark, or its lack of one, to the block now at {@code pos}. Server side. */
     public static void place(Level level, BlockPos pos, ItemStack from) {
-        set(level, pos, level.getBlockState(pos).getBlock(), of(from));
+        place(level, pos, of(from));
+    }
+
+    /** As {@link #place(Level, BlockPos, ItemStack)} for a mark already read off. */
+    public static void place(Level level, BlockPos pos, Prototype mark) {
+        set(level, pos, level.getBlockState(pos).getBlock(), mark);
     }
 
     private static void set(Level level, BlockPos pos, Block block, Prototype mark) {
@@ -198,6 +204,25 @@ public final class Prototypes {
 
     public static void clear(Level level, BlockPos pos) {
         set(level, pos, null, null);
+    }
+
+    /** Takes the marks of blocks just moved (a body assembled or put back) to where {@code to} says each went in {@code into}. */
+    public static void moved(ServerLevel from, ServerLevel into, Iterable<BlockPos> blocks, java.util.function.UnaryOperator<BlockPos> to) {
+        // lift every mark before setting any down: a turned body can move into its own places
+        List<BlockPos> at = new ArrayList<>();
+        List<PrototypeMarks.Placed> marks = new ArrayList<>();
+        for (BlockPos pos : blocks) {
+            LevelChunk chunk = from.getChunkAt(pos);
+            PrototypeMarks.Placed p = chunk.hasData(FCombat.PROTOTYPES) ? chunk.getData(FCombat.PROTOTYPES).at.get(pos.asLong()) : null;
+            // the block has already left, so the mark is matched against where it arrived
+            if (p == null || !into.getBlockState(to.apply(pos)).is(p.block))
+                continue;
+            at.add(pos.immutable());
+            marks.add(p);
+        }
+        at.forEach(pos -> clear(from, pos));
+        for (int i = 0; i < at.size(); i++)
+            set(into, to.apply(at.get(i)), marks.get(i).block, marks.get(i).mark());
     }
 
     // --- working and proving ------------------------------------------------------------------------
@@ -253,6 +278,17 @@ public final class Prototypes {
             return;
         p.proven = Math.max(p.proven, prove(level, pos, p.mark()));
         level.getChunkAt(pos).setUnsaved(true);
+    }
+
+    /**
+     * Proves and works the placed prototype at {@code pos} on the server's next task, for a caller walking a list its breaking would change.
+     */
+    public static void later(ServerLevel level, BlockPos pos, int ticks) {
+        var server = level.getServer();
+        server.tell(new TickTask(server.getTickCount(), () -> {
+            prove(level, pos);
+            work(level, pos, ticks);
+        }));
     }
 
     /** The item has done its job at {@code pos}. */

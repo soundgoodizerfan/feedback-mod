@@ -196,14 +196,14 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
         float weakest = Float.MAX_VALUE;
         for (PressureVesselBlockEntity m : members())
             weakest = Math.min(weakest, m.danger * m.lines());
-        return weakest;
+        return weakest * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition);
     }
 
     private float critical() {
         float weakest = Float.MAX_VALUE;
         for (PressureVesselBlockEntity m : members())
             weakest = Math.min(weakest, m.critical * m.lines());
-        return weakest;
+        return weakest * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition);
     }
 
     private float relief() {
@@ -229,6 +229,9 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
     }
 
     private final io.github.soundgoodizerfan.feedback.core.thermal.Catchup offline = new io.github.soundgoodizerfan.feedback.core.thermal.Catchup();
+
+    /** Ticks it has held near its relief line; transient. */
+    private int heldTicks;
 
     public void tickServer() {
         if (level != null)
@@ -265,6 +268,17 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
                 getPressure().value(), danger(), critical());
         if (after != before)
             setCondition(after);
+
+        // a prototype: holding near its relief line proves it, and one worn out goes up
+        heldTicks = getPressure().value() >= 0.9f * danger() * PetrochemTuning.RELIEF_OPENS_AT ? heldTicks + 1 : 0;
+        if (level.getGameTime() % 20 == 0 && amount > 0 && level instanceof net.minecraft.server.level.ServerLevel server) {
+            if (heldTicks >= 200)
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20)) {
+                level.explode(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 2.0f, Level.ExplosionInteraction.BLOCK);
+                return;
+            }
+        }
 
         // Read from PneumaticCraft: Repressurized's MachineAirHandler#addAir (GPL-3.0) -- risk
         // climbs linearly across the danger-to-critical band, and critical itself is certain

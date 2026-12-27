@@ -54,6 +54,8 @@ public class ReloadingPressBlockEntity extends BlockEntity implements Container,
 
     private final NonNullList<ItemStack> slots = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private int boreMm = 9;
+    /** A prototype press's last pull did not seat. */
+    private boolean missed;
 
     public ReloadingPressBlockEntity(BlockPos pos, BlockState state) {
         super(FWeapons.PRESS_ENTITY.get(), pos, state);
@@ -217,6 +219,12 @@ public class ReloadingPressBlockEntity extends BlockEntity implements Container,
             io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("message.feedback.press.no_blend"));
             return;
         }
+        // A prototype press seats on every other pull: half a press. The missed pull spends nothing.
+        boolean prototype = level != null && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(level, worldPosition);
+        if (prototype && (missed = !missed)) {
+            io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("message.feedback.press.prototype_missed"));
+            return;
+        }
         ItemStack round = new ItemStack(FWeapons.CARTRIDGE_ITEM.get());
         round.set(FWeapons.CARTRIDGE.get(), cartridge);
         slots.get(CASE).shrink(1);
@@ -233,6 +241,8 @@ public class ReloadingPressBlockEntity extends BlockEntity implements Container,
             level.playSound(null, worldPosition, io.github.soundgoodizerfan.feedback.registry.FSounds.GUN_PRESS_SEAT.get(), net.minecraft.sounds.SoundSource.BLOCKS, 0.9f, 0.6f);
         }
         io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("message.feedback.press.seated"));
+        if (prototype && level instanceof net.minecraft.server.level.ServerLevel server)
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, GunTuning.PROTOTYPE_SHOT_TICKS);
     }
 
     // --- Container -----------------------------------------------------------------------------

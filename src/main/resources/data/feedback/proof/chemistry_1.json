@@ -1,0 +1,4 @@
+{
+  "volume": "chemistry:1",
+  "parts": ["feedback:boiler", "feedback:pressure_vessel"]
+}

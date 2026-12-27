@@ -1,0 +1,4 @@
+{
+  "volume": "nuclear:2",
+  "parts": ["feedback:fusion_chamber", "feedback:field_coil"]
+}

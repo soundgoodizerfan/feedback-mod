@@ -200,12 +200,20 @@ public class LaserBlockEntity extends ElectricNode implements Switchable, Channe
             resetTarget();
             return;
         }
+        // a beam resting on something is measuring it
+        if (server.getGameTime() % 20 == 0) {
+            if (reach > 0)
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
+                return;
+        }
         // ranging reads every few ticks, firing every tick
         if (!fire && (server.getGameTime() + worldPosition.hashCode()) % 4 != 0)
             return;
         Direction face = getBlockState().getValue(LaserBlock.FACING);
         Vec3 from = Vec3.atCenterOf(worldPosition).relative(face, 0.6);
-        Vec3 to = Vec3.atCenterOf(worldPosition).relative(face, MachineTuning.LASER_RANGE + 0.5);
+        Vec3 to = Vec3.atCenterOf(worldPosition).relative(face,
+                MachineTuning.LASER_RANGE * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(server, worldPosition) + 0.5);
         BlockHitResult hit = server.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
         Vec3 end = hit.getType() == HitResult.Type.MISS ? to : hit.getLocation();
         int blocks = hit.getType() == HitResult.Type.MISS ? 0 : (int) Math.round(from.distanceTo(end) + 0.6);

@@ -93,8 +93,10 @@ public final class XpNetwork {
             low.xpSet(s.with(s.points() + put));
             left -= put;
         }
-        if (left < points)
+        if (left < points) {
             wake();
+            moved(points - left);
+        }
         return points - left;
     }
 
@@ -120,9 +122,16 @@ public final class XpNetwork {
             high.xpSet(s.with(s.points() - took));
             left -= took;
         }
-        if (left < points)
+        if (left < points) {
             wake();
+            moved(points - left);
+        }
         return points - left;
+    }
+
+    private void moved(int points) {
+        for (XpNode n : members)
+            n.moved(points);
     }
 
     /** Whether the run holds at least {@code points} and stands at {@code minLevel} or higher. */
@@ -184,6 +193,7 @@ public final class XpNetwork {
             XpStore s = held.get(i).xpStore();
             held.get(i).xpSet(s.with(s.points() + delta[i]));
         }
+        moved(flow);
     }
 
     private static int cap(float conductance, float spread) {

@@ -20,6 +20,7 @@ import io.github.soundgoodizerfan.feedback.control.data.DataNodeRef;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import io.github.soundgoodizerfan.feedback.modular.bake.FigureStore;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FVehicles;
@@ -73,6 +74,8 @@ public class JetBlockEntity extends RotationNode implements BlockEntitySubLevelA
 
     /** Written by the server tick, read by the physics thread. */
     private volatile float power, rhoKgM3, reheat;
+    /** The share of its thrust the engine delivers: less than 1 for a prototype. */
+    private volatile float output = 1f;
     /** Written by the physics step, read by the server tick (a windmill start). */
     private volatile float airspeed;
 
@@ -135,6 +138,9 @@ public class JetBlockEntity extends RotationNode implements BlockEntitySubLevelA
 
     @Override
     public void setLevel(int channel, float level) {
+        // a prototype is worked by hand only (the field "level" is shadowed by the card's)
+        if (getNodeLevel() != null && Prototypes.is(getNodeLevel(), worldPosition))
+            return;
         if (channel == 1)
             reheatCard = Math.clamp(level, 0f, 1f);
         else
@@ -226,6 +232,13 @@ public class JetBlockEntity extends RotationNode implements BlockEntitySubLevelA
             if (drawn > 0)
                 fuel.burn(drawn);
             wear(flame, ab);
+            output = Prototypes.output(server, worldPosition);
+            if (output < 1f) {
+                if (Prototypes.work(server, worldPosition, 1))
+                    return;
+                if (airspeed >= VehicleTuning.PROTOTYPE_MOVE_SPEED && server.getGameTime() % 20 == 0)
+                    Prototypes.prove(server, worldPosition);
+            }
             if (server.getGameTime() % 2 == 0) {
                 Direction out = getBlockState().getValue(JetBlock.FACING).getOpposite();
                 server.sendParticles(ab > 0f ? ParticleTypes.LARGE_SMOKE : ParticleTypes.FLAME, worldPosition.getX() + 0.5 + out.getStepX() * 0.8,
@@ -278,7 +291,7 @@ public class JetBlockEntity extends RotationNode implements BlockEntitySubLevelA
         double nozzle = figures.get("Divergent", 0f) > 0f ? Math.min(1.3, VehicleTuning.JET_CD_REST + 0.45 * v / VehicleTuning.JET_CD_SPEED) : 1.0;
         double exhaust = VehicleTuning.JET_EXHAUST_SPEED * Math.sqrt(p / s) * (1 + VehicleTuning.JET_STAGE_EXHAUST * stages)
                 * (1 + ab * VehicleTuning.JET_AB_BOOST) * nozzle * s;
-        double thrustKpg = Math.max(0, mdot * (exhaust - v)) / 1000.0 * condition;
+        double thrustKpg = Math.max(0, mdot * (exhaust - v)) / 1000.0 * condition * output;
         if (thrustKpg <= 0)
             return;
         centre.set(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5);

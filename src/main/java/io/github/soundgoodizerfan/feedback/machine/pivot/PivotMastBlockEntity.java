@@ -349,6 +349,7 @@ public class PivotMastBlockEntity extends RotationNode implements io.github.soun
         if (!state.canSurvive(sl, c))
             return;
         sl.setBlock(c, state, 3);
+        io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.place(sl, c, stack);
         stack.shrink(1);
         setChanged();
     }

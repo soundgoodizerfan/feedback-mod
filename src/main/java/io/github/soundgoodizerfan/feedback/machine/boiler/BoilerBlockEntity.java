@@ -368,7 +368,8 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     @Override
     protected int boilAmount(PhaseChange cut, float wanted) {
         int affordable = (int) ((temperature - cut.boil().value()) * wall() * size() / cut.latent());
-        return Math.min(VesselTuning.BOILER_STEAM_PER_TICK_MB * footprint(), affordable);
+        return (int) (Math.min(VesselTuning.BOILER_STEAM_PER_TICK_MB * footprint(), affordable)
+                * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition));
     }
 
     @Override
@@ -426,6 +427,8 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     private static final long BACK_OFF_TICKS = 600;
     /** Game time its seams last wept, or -1; transient. */
     private long weptAt = -1;
+    /** Ticks it has held at its relief line; transient. */
+    private int heldTicks;
 
     private void holdPressure() {
         Pu pressure = getPressure();
@@ -474,6 +477,15 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
                 if (m != this)
                     level.removeBlock(m.worldPosition, false);
             PressureBurst.burst(level, worldPosition, MachineTuning.BOILER_BURST_POWER * (float) Math.cbrt(all.size()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.blastShare(figures.design()));
+            return;
+        }
+        // a prototype: holding pressure at the relief line proves it, and one worn out lets go like any boiler
+        heldTicks = pressure.value() >= 0.9f * FTuning.BOILER_RELIEF_PU.value() * shellScale() ? heldTicks + 1 : 0;
+        if (level.getGameTime() % 20 == 0 && pressure.value() > 0f && level instanceof net.minecraft.server.level.ServerLevel server) {
+            if (heldTicks >= 200)
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
+                PressureBurst.burst(level, worldPosition, MachineTuning.BOILER_BURST_POWER);
         }
     }
 

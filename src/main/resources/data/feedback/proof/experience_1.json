@@ -1,0 +1,4 @@
+{
+  "volume": "experience:1",
+  "parts": ["feedback:ore_tap", "feedback:ore_pickup", "feedback:crystal_holder"]
+}

@@ -29,6 +29,13 @@ public class SculkRelayBlockEntity extends SculkNodeBlockEntity {
         return out;
     }
 
+    /** A prototype relay wears by what its run moves while another relay joins it, and that is its proof. */
+    @Override
+    public void moved(int points) {
+        if (level instanceof net.minecraft.server.level.ServerLevel server && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(level, worldPosition) && !bridges().isEmpty())
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.later(server, worldPosition, points * io.github.soundgoodizerfan.feedback.core.xp.XpTuning.PROTOTYPE_TICKS_PER_POINT);
+    }
+
     @Override
     protected void joined() {
         SculkSites.addRelay(level, worldPosition);

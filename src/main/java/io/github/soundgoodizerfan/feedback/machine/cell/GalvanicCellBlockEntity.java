@@ -179,7 +179,8 @@ public class GalvanicCellBlockEntity extends ElectricNode implements Joinable, i
             float sum = 0f, amps = Float.MAX_VALUE;
             for (GalvanicCellBlockEntity c : stack) {
                 sum += c.reversed() ? -c.ownGap() : c.ownGap();
-                amps = Math.min(amps, c.anode <= 0f ? 0f : c.figures.get("Supply", ElectricMachineTuning.GALVANIC_CELL_AMPS));
+                amps = Math.min(amps, c.anode <= 0f ? 0f : c.figures.get("Supply", ElectricMachineTuning.GALVANIC_CELL_AMPS)
+                        * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, c.worldPosition));
             }
             out.add(new Column(stack, sum, amps));
         }
@@ -243,7 +244,19 @@ public class GalvanicCellBlockEntity extends ElectricNode implements Joinable, i
 
     /** Mismatched strings in a bank run a current between them with no load: each string over the bank's mean wears its anodes in proportion to how far over. */
     public void tickServer() {
-        if (level == null || level.getGameTime() % 20 != 0 || !leads() || joined() == null)
+        if (level == null || level.getGameTime() % 20 != 0 || !leads())
+            return;
+        if (getAmps() > 0f && level instanceof net.minecraft.server.level.ServerLevel server) {
+            boolean drives = drivesMachine(getRun()), gone = false;
+            for (GalvanicCellBlockEntity c : cells()) {
+                if (drives)
+                    io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, c.worldPosition);
+                gone |= io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, c.worldPosition, 20);
+            }
+            if (gone)
+                return;
+        }
+        if (joined() == null)
             return;
         float mean = bankGap();
         var cols = columns();
@@ -253,6 +266,22 @@ public class GalvanicCellBlockEntity extends ElectricNode implements Joinable, i
             if (c.live() && c.gap() > mean + 1e-4f)
                 for (GalvanicCellBlockEntity cell : c.cells())
                     cell.wear((c.gap() - mean) * ElectricMachineTuning.GALVANIC_CIRCULATION_PER_TICK * 20f);
+    }
+
+    /** Whether something on {@code run} other than a store is drawing: what "running a machine" means. */
+    public static boolean drivesMachine(io.github.soundgoodizerfan.feedback.core.electric.ElectricRun run) {
+        if (run == null)
+            return false;
+        for (int i = 0; i < run.size(); i++) {
+            var m = run.member(i);
+            if (m.role() != Role.SINK || m.wantedAmps() <= 0f)
+                continue;
+            Object host = m instanceof io.github.soundgoodizerfan.feedback.core.electric.ElectricPort p ? p.host() : m;
+            if (!(host instanceof io.github.soundgoodizerfan.feedback.machine.battery.BatteryBlockEntity
+                    || host instanceof io.github.soundgoodizerfan.feedback.machine.capacitor.LeydenJarBlockEntity))
+                return true;
+        }
+        return false;
     }
 
     /** How much of the anode is left, 0 to 1. */

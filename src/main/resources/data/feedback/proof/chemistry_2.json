@@ -1,0 +1,4 @@
+{
+  "volume": "chemistry:2",
+  "parts": ["feedback:heat_exchanger", "feedback:compressor"]
+}

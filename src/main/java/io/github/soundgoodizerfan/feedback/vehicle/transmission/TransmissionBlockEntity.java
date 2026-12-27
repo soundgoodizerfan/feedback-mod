@@ -143,9 +143,20 @@ public class TransmissionBlockEntity extends BlockEntity implements Analog, Data
             if (level != null)
                 level.playSound(null, worldPosition, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.3f, 0.5f);
         }
+        boolean underLoad = position != 0 && next != 0 && rpm > 0f && drivesLoad();
         position = next;
         setChanged();
         publish();
+        if (underLoad && level instanceof net.minecraft.server.level.ServerLevel server)
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+    }
+
+    /** Whether the run ahead has anything asking work of it. */
+    private boolean drivesLoad() {
+        if (level == null)
+            return false;
+        var ahead = RotationPorts.at(level, worldPosition.relative(getBlockState().getValue(TransmissionBlock.FACING)));
+        return ahead != null && ahead.getNetwork() != null && ahead.getNetwork().getStaticLoadSu().value() > 0f;
     }
 
     // --- the link -------------------------------------------------------------------------------
@@ -186,6 +197,9 @@ public class TransmissionBlockEntity extends BlockEntity implements Analog, Data
     }
 
     static void serverTick(Level level, BlockPos pos, BlockState state, TransmissionBlockEntity be) {
+        if (be.position != 0 && level instanceof net.minecraft.server.level.ServerLevel server && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(level, pos)
+                && be.inputRpm() > 0f && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, pos, 1))
+            return;
         if (be.design != null)
             be.carried.tick(be, be.design.mass());
         if (be.ratio() != be.published)

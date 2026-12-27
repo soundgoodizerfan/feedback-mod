@@ -3,6 +3,9 @@
 package io.github.soundgoodizerfan.feedback.vehicle.air;
 
 import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
+import net.minecraft.server.level.ServerLevel;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
@@ -59,6 +62,12 @@ public class PropBlockEntity extends RotationNode implements BlockEntitySubLevel
     /** The propeller's weight on the vehicle: its design's mass (the bench's mass figure), carried. */
     private final io.github.soundgoodizerfan.feedback.vehicle.CarriedMass carried = new io.github.soundgoodizerfan.feedback.vehicle.CarriedMass();
     private volatile float condition = 1f;
+    /** The share of its thrust the disc delivers: less than 1 for a prototype. */
+    private volatile float output = 1f;
+    /** Set by the physics step while this disc pulls mostly upward; with the three below, a prototype's proof. */
+    private volatile boolean lifting;
+    private double lastY, baseY = Double.MAX_VALUE;
+    private int hoverTicks;
     /** Written by the server tick, read by the physics thread. */
     private volatile float rpm;
     private volatile float rhoKgM3;
@@ -122,6 +131,9 @@ public class PropBlockEntity extends RotationNode implements BlockEntitySubLevel
 
     @Override
     public void setLevel(int channel, float level) {
+        // a prototype takes no card (the field "level" is shadowed by the card's)
+        if (getNodeLevel() != null && Prototypes.is(getNodeLevel(), worldPosition))
+            return;
         pitchLevel = Math.clamp(level, 0f, 1f);
     }
 
@@ -246,6 +258,12 @@ public class PropBlockEntity extends RotationNode implements BlockEntitySubLevel
         if (SableCompanion.INSTANCE.getContaining(this) instanceof ServerSubLevel body)
             at = body.logicalPose().transformPosition(at);
         double y = at.y;
+        output = Prototypes.output(level, worldPosition);
+        if (output < 1f && Math.abs(turn) >= 1f && level instanceof ServerLevel server) {
+            if (Prototypes.work(server, worldPosition, 1))
+                return;
+            hover(server, y);
+        }
         boolean wet = level.getFluidState(BlockPos.containing(at)).is(FluidTags.WATER);
         float rho = wet ? 1.225f * VehicleTuning.WATER_OVER_AIR_DENSITY
                 : 2 * VehicleTuning.AIR_HALF_DENSITY_KPG_PER_BLOCK3 * 1000f * AirDensityTable.at(level, y);
@@ -278,6 +296,18 @@ public class PropBlockEntity extends RotationNode implements BlockEntitySubLevel
             RotationPropagator.rebuildFrom(level, worldPosition);
     }
 
+    /** A prototype's proof: the craft has risen on it and then holds its height. */
+    private void hover(ServerLevel server, double y) {
+        double drift = Math.abs(y - lastY) * FTuning.TICKS_PER_SECOND;
+        lastY = y;
+        baseY = lifting ? Math.min(baseY, y) : Double.MAX_VALUE;
+        hoverTicks = y - baseY >= VehicleTuning.PROTOTYPE_HOVER_RISE && drift <= VehicleTuning.PROTOTYPE_HOVER_DRIFT ? hoverTicks + 1 : 0;
+        if (hoverTicks >= VehicleTuning.PROTOTYPE_HOVER_TICKS) {
+            hoverTicks = 0;
+            Prototypes.prove(server, worldPosition);
+        }
+    }
+
     // --- the physics step -------------------------------------------------------------------------
 
     @Override
@@ -299,6 +329,7 @@ public class PropBlockEntity extends RotationNode implements BlockEntitySubLevel
         wind(d, lin.dot(worldDir), turn, rho);
         if (Math.abs(turn) < 1f) {
             status = 0;
+            lifting = false;
             return;
         }
         // A reversed shaft pushes the other way and is measured against motion along its own thrust direction.
@@ -318,6 +349,8 @@ public class PropBlockEntity extends RotationNode implements BlockEntitySubLevel
         double thrustKpg = ct * rho * n * n * Math.pow(diameter, 4) / 1000.0 * condition; // N -> kpg blocks / s^2
         if (sense < 0)
             thrustKpg *= VehicleTuning.PROP_REVERSE_EFFICIENCY;
+        thrustKpg *= output;
+        lifting = status == 1 && worldDir.y * sense >= VehicleTuning.PROTOTYPE_HOVER_UP;
         centre.set(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5);
         pushed.set(dir).mul(sense * thrustKpg * dt);
         force.applyImpulseAtPoint(subLevel.getMassTracker(), centre, pushed);

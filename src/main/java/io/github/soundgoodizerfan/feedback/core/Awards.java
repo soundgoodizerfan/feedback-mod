@@ -28,6 +28,9 @@ public final class Awards {
 
     /** Every player within a screen's reach of {@code pos}. */
     public static java.util.List<ServerPlayer> playersNear(ServerLevel level, BlockPos pos) {
-        return level.getPlayers(p -> p.blockPosition().distSqr(pos) <= NEAR * NEAR);
+        // a block aboard a body has plot coordinates, far from anyone
+        BlockPos at = BlockPos.containing(dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.projectOutOfSubLevel(level,
+                net.minecraft.world.phys.Vec3.atCenterOf(pos)));
+        return level.getPlayers(p -> p.blockPosition().distSqr(at) <= NEAR * NEAR);
     }
 }
