@@ -34,5 +34,5 @@
     "floor": 1,
     "forms": ["machine_bolt"]
   },
-  "school": "mechanical:1+materials:1"
+  "school": "machine_shop:1"
 }

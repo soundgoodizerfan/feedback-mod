@@ -74,7 +74,7 @@ public final class Treatises {
         return best;
     }
 
-    /** The key a school's volume has among the notes: {@code weapons:2}. */
+    /** The key a school's volume has among the notes: {@code guns:2}. */
     public static String key(School school, int volume) {
         return school.name().toLowerCase(java.util.Locale.ROOT) + ":" + volume;
     }

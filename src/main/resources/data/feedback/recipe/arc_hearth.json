@@ -28,5 +28,5 @@
     "floor": 1,
     "forms": ["rivet"]
   },
-  "school": "electrical:2+materials:2"
+  "school": "electricity:2"
 }

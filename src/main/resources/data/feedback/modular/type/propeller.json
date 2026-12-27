@@ -1,6 +1,6 @@
 {
   "behaviour": "propeller",
-  "school": "aerospace:1",
+  "school": "propellers:1",
   "sockets": {
     "prop_hub": {
       "wants": "prop_hub",

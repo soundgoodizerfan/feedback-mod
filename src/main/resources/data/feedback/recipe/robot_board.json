@@ -13,6 +13,6 @@
   "result": { "count": 1, "id": "feedback:robot_board" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
-  "school": "robotics:2",
+  "school": "robots:1",
   "carries_circuit": true
 }

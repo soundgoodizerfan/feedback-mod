@@ -116,7 +116,7 @@ public final class HandWork {
     }
 
     /**
-     * Whether the vice's piece may be worked by {@code player}: a piece marked for hand-cutting a die needs Materials Treatise III held (the
+     * Whether the vice's piece may be worked by {@code player}: a piece marked for hand-cutting a die needs Machine Shop Treatise II held (the
      * message says so); anything else is free.
      */
     private static boolean lettered(Player player, Level level, ViceBlockEntity vice) {

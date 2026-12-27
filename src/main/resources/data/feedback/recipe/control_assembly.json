@@ -31,5 +31,5 @@
     "floor": 2,
     "forms": ["screw"]
   },
-  "school": "electrical:3"
+  "school": "electricity:3"
 }

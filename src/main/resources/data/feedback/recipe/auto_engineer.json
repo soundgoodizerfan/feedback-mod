@@ -11,6 +11,6 @@
   "result": { "count": 1, "id": "feedback:auto_engineer" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 6, "floor": 2, "forms": [ "machine_bolt" ] },
-  "school": "robotics:2",
+  "school": "robots:1",
   "carries_circuit": true
 }

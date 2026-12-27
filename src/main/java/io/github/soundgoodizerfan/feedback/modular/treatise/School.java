@@ -6,32 +6,40 @@ import java.util.Locale;
 
 /**
  * A school of science or engineering, the width of a thing a person could have majored in. A type names its school in its data
- * ({@code "school": "mechanical"}, or {@code "mechanical:2"} for the second volume, or several joined by {@code +}: {@code "electrical:3+materials:2"}
+ * ({@code "school": "engines"}, or {@code "engines:2"} for the second volume, or several joined by {@code +}: {@code "engines:2+chemistry:1"}
  * wants both, and taking one apart teaches the first); to draw a blueprint of such a type at the Blueprint
  * Table you must hold that volume of the school's treatise ({@link Treatises}). Types with no school are free to draw. A school is not a
- * tier: a school is a subject, and knowing one tells nothing of the others. Within a school the treatise is numbered volumes ("Weapons
- * Treatise II: Firearms"), each its own subject: holding II does not give I. The enum is the list of subjects and how many volumes each
+ * tier: a school is a subject, and knowing one tells nothing of the others. Within a school the treatise is numbered volumes ("Engines
+ * Treatise II: Transmissions"), each its own subject: holding II does not give I. The enum is the list of subjects and how many volumes each
  * has (every volume has an item); which types belong to which is the types' own data.
  */
 public enum School {
-    /** Guns, crossbows and the like. */
-    WEAPONS(3),
-    /** Engines, gearboxes and the machinery that turns fuel into work. */
-    MECHANICAL(2),
-    /** Propellers and what flies. */
-    AEROSPACE(4),
-    /** Powered armour and its modules, then whole robots. */
-    ROBOTICS(2),
-    /** Pressure vessels, exchangers, boilers and the plant that holds and moves a process (chemical engineering). */
-    CHEMICAL(3),
-    /** Machine heads, then smelting, annealing and the heat a metal is worked and treated by, then cutting dies (materials engineering). */
-    MATERIALS(3),
-    /** Cells and static charge, coils, magnets and motors, then circuits: what makes, moves, holds and decides on charge (electrical engineering). */
-    ELECTRICAL(4),
-    /** Fission: the reactor, its fuel and what keeps it from running away (nuclear engineering). */
-    NUCLEAR(1),
-    /** Experience: carrying and holding it, drawing it from the world, then converting it to Work and spending it. */
-    EXPERIENCE(3);
+    /** Engines and what turns fuel into work, then transmissions. */
+    ENGINES(2),
+    /** Machine heads and the machines that shape with them, then cutting dies. */
+    MACHINE_SHOP(2),
+    /** Guns and launchers, then pulse guns. */
+    GUNS(2),
+    /** Propellers and holding height. */
+    PROPELLERS(1),
+    /** Thrusters, then jets. */
+    ROCKETS(2),
+    /** Pressure vessels, then heat and reactions. */
+    CHEMISTRY(2),
+    /** Charges that break blocks. */
+    EXPLOSIVES(1),
+    /** Cells, coils and motors, circuits, then lasers. */
+    ELECTRICITY(4),
+    /** Powered suits and their modules. */
+    EXOSUITS(1),
+    /** Robots. */
+    ROBOTS(1),
+    /** Fission, then fusion. */
+    NUCLEAR(2),
+    /** Storing and drawing experience, then living sculk. */
+    EXPERIENCE(2),
+    /** The telescope keepsake; it gates nothing. */
+    WANDERING_LIGHTS(1);
 
     private final int volumes;
 
@@ -42,6 +50,20 @@ public enum School {
     /** How many volumes the school's treatise has. */
     public int volumes() {
         return volumes;
+    }
+
+    /**
+     * The volumes of other subjects that volume {@code volume} also needs, as a school field (see {@link #needs}), or empty. The volume
+     * under it in the same school is not listed.
+     */
+    public String alsoNeeds(int volume) {
+        return switch (itemId(volume)) {
+            case "treatise_guns_2" -> "electricity:1";
+            case "treatise_exosuits_1" -> "electricity:2";
+            case "treatise_robots_1" -> "engines:2+electricity:2";
+            case "treatise_nuclear_1" -> "chemistry:2+electricity:2";
+            default -> "";
+        };
     }
 
     /** The bit of this school's volume {@code volume} (from 1) in a {@link Treatises#mask}: schools laid end to end. */
@@ -65,7 +87,7 @@ public enum School {
         return "treatise_" + id() + "_" + volume;
     }
 
-    /** The volume a type's school field names ({@code "weapons:2"} is 2; no number is 1). */
+    /** The volume a type's school field names ({@code "guns:2"} is 2; no number is 1). */
     public static int volumeOf(String field) {
         if (field != null && field.indexOf('+') >= 0)
             field = field.substring(0, field.indexOf('+'));
@@ -84,7 +106,7 @@ public enum School {
     }
 
     /**
-     * Every volume a field names. A field is one or more entries joined by {@code +} ({@code "electrical:2+materials:2"}): to meet it you
+     * Every volume a field names. A field is one or more entries joined by {@code +} ({@code "engines:2+chemistry:1"}): to meet it you
      * hold all of them. Entries naming no known school are left out. The first entry is the field's own volume (what taking it apart teaches).
      */
     public static java.util.List<Need> needs(String field) {
@@ -125,7 +147,7 @@ public enum School {
         return name().toLowerCase(Locale.ROOT);
     }
 
-    /** The school a type's school field names ({@code "weapons"} or {@code "weapons:2"}), or null (none, or one this build does not know). */
+    /** The school a type's school field names ({@code "guns"} or {@code "guns:2"}), or null (none, or one this build does not know). */
     public static School of(String id) {
         if (id != null && id.indexOf('+') >= 0)
             id = id.substring(0, id.indexOf('+'));

@@ -23,7 +23,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The vice's family pick: what the die-stock ingot in the jaws is to be hand-cut into. The list is every die family (a searchable
  * {@link SkinPopup}, each row the die it would make in this ingot's metal); a pick marks the ingot ({@link DieCutPickPayload}) and the screen
- * says so. Filing it with a hard enough file, with Materials Treatise III in reach, then cuts that die.
+ * says so. Filing it with a hard enough file, with Machine Shop Treatise II in reach, then cuts that die.
  */
 public class DieCutScreen extends Screen {
 

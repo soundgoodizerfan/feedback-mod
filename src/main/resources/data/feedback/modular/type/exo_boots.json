@@ -1,7 +1,7 @@
 {
   "behaviour": "armour",
   "equip": "feet",
-  "school": "robotics:1",
+  "school": "exosuits:1",
   "sockets": {
     "frame": {
       "wants": "exo_boots_frame",
@@ -24,13 +24,13 @@
       "wants": "camo_netting",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "gauge": {
       "wants": "gauge",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 6
       }
@@ -41,7 +41,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 9
       }
@@ -58,7 +58,7 @@
       "wants": "module_plating",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 14
       }
@@ -67,7 +67,7 @@
       "wants": "module_spring",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 12
       }
@@ -76,7 +76,7 @@
       "wants": "module_tread",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 13
       }
@@ -87,7 +87,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 32
       }
@@ -98,7 +98,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 33
       }
@@ -109,7 +109,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 34
       }
@@ -118,55 +118,55 @@
       "wants": "exo_toe_cap",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "sole_plate": {
       "wants": "sole_plate",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "instep_plate": {
       "wants": "instep_plate",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "talons": {
       "wants": "talons",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "toe_studs": {
       "wants": "toe_studs",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "insulated_sole": {
       "wants": "insulated_sole",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "snow_plates": {
       "wants": "snow_plates",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "skate_blades": {
       "wants": "skate_blades",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "ankle_strap": {
       "wants": "ankle_strap",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     }
   },
   "carry": {

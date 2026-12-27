@@ -1,6 +1,6 @@
 {
   "behaviour": "tube",
-  "school": "electrical:3",
+  "school": "electricity:3",
   "sockets": {
     "tube_envelope": {
       "wants": "tube_envelope",

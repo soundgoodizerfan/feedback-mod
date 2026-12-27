@@ -3,8 +3,8 @@
   "volume": 1,
   "title": "A chain that holds",
   "requires": [
-    "chemical:2",
-    "electrical:2"
+    "chemistry:2",
+    "electricity:2"
   ],
   "concepts": {
     "fuel": {

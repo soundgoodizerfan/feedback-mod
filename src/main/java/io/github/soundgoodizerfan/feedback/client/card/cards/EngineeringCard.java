@@ -294,7 +294,7 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
         return Component.translatableWithFallback("feedback.jei.engineering.ability." + path, path).getString();
     }
 
-    /** The treatise a school field names ({@code "weapons:2"}), or "none". */
+    /** The treatise a school field names ({@code "guns:2"}), or "none". */
     private static Component schoolName(String field) {
         var needs = School.needs(field);
         if (needs.isEmpty())

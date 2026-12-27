@@ -18,6 +18,6 @@
     { "ability": "feedback:driver", "wear": 1 }
   ],
   "fasteners": { "count": 2, "floor": 1, "forms": ["machine_bolt"] },
-  "school": "electrical:2",
+  "school": "electricity:2",
   "made_of": true
 }

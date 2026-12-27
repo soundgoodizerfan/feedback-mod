@@ -1,0 +1,97 @@
+{
+  "school": "chemistry",
+  "volume": 2,
+  "title": "Squeezing the air",
+  "concepts": {
+    "vessel": {
+      "label": "A vessel",
+      "traits": [
+        "pressure",
+        "heat"
+      ]
+    },
+    "pressure": {
+      "label": "Pressure",
+      "traits": [
+        "pressure",
+        "gas"
+      ]
+    },
+    "gas": {
+      "label": "Gas",
+      "traits": [
+        "gas",
+        "volume"
+      ]
+    },
+    "volume": {
+      "label": "Volume",
+      "traits": [
+        "volume",
+        "sweep"
+      ]
+    },
+    "piston": {
+      "label": "A piston",
+      "traits": [
+        "sweep",
+        "stroke"
+      ]
+    },
+    "stroke": {
+      "label": "A stroke",
+      "traits": [
+        "stroke",
+        "cycle"
+      ]
+    },
+    "valve": {
+      "label": "A valve",
+      "traits": [
+        "cycle",
+        "oneway"
+      ]
+    },
+    "heat": {
+      "label": "Heat",
+      "traits": [
+        "gas",
+        "heat"
+      ]
+    },
+    "cooling": {
+      "label": "Cooling",
+      "traits": [
+        "heat",
+        "cycle"
+      ]
+    },
+    "compressor": {
+      "label": "A compressor",
+      "traits": [
+        "stroke",
+        "oneway"
+      ]
+    }
+  },
+  "start": "vessel",
+  "goal": "compressor",
+  "replay": [
+    "Push the gas into less room and it pushes back harder, and it gets hot.",
+    "A valve lets it in one way and traps it behind.",
+    "Stroke after stroke, a vessel fills with a pressure no fire could make."
+  ],
+  "question": "What happens to a gas squeezed into less room?",
+  "options": [
+    "It cools",
+    "Its pressure and its heat rise",
+    "Nothing"
+  ],
+  "answer": 1,
+  "eureka": {
+    "kind": "used",
+    "item": "feedback:gas_tank",
+    "threshold": 5,
+    "ink": 2
+  }
+}

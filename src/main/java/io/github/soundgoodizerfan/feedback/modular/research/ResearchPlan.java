@@ -33,7 +33,7 @@ public final class ResearchPlan {
     /** Each concept's traits, in the order authored. */
     public final Map<String, Set<String>> traits = new LinkedHashMap<>();
     public final List<String> replay = new ArrayList<>(), options = new ArrayList<>();
-    /** Volumes of other schools that must be held before this one can be studied ({@code "mechanical:2"}); empty for none. */
+    /** Volumes of other schools that must be held before this one can be studied ({@code "engines:2"}); empty for none. */
     public final List<String> requires = new ArrayList<>();
     /** An app's plan only: every word of the dump (the {@code goal} is one of them), uppercase and of the goal's length; empty for every other plan. */
     public final List<String> words = new ArrayList<>();

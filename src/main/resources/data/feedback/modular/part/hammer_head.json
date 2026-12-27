@@ -36,7 +36,6 @@
     },
     {
       "name": "war_hammer",
-      "school": "weapons:1",
       "params": {
         "face": 0.25
       },
@@ -91,7 +90,6 @@
     {
       "name": "mace",
       "cells": 9,
-      "school": "weapons:1",
       "params": {
         "face": 1.3
       },

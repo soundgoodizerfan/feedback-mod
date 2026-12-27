@@ -23,6 +23,5 @@
     "count": 3,
     "floor": 1,
     "forms": ["rivet", "machine_bolt"]
-  },
-  "school": "materials:2"
+  }
 }

@@ -36,7 +36,7 @@
       "wants": "gauge",
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 6
       }
@@ -45,7 +45,7 @@
       "wants": "battery_bay",
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 8
       }
@@ -56,7 +56,7 @@
       },
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 9
       }
@@ -91,7 +91,7 @@
       "wants": "module_plating",
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 14
       }
@@ -100,7 +100,7 @@
       "wants": "module_thermal",
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 15
       }

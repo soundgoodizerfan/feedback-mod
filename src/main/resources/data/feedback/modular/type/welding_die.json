@@ -1,6 +1,6 @@
 {
   "behaviour": "head",
-  "school": "materials:1",
+  "school": "machine_shop:1",
   "sockets": {
     "die": {
       "wants": "welding_die_blank",

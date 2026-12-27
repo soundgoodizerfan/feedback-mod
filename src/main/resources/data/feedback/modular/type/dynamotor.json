@@ -1,6 +1,6 @@
 {
   "behaviour": "machine",
-  "school": "mechanical:1",
+  "school": "electricity:2",
   "sockets": {
     "frame": {
       "wants": "machine_frame",

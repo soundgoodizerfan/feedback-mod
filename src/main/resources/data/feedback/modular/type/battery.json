@@ -1,6 +1,6 @@
 {
   "behaviour": "cell",
-  "school": "electrical:1",
+  "school": "electricity:1",
   "sockets": {
     "plates": {
       "wants": "battery_plates",

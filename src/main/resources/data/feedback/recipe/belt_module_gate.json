@@ -8,6 +8,5 @@
   "pattern": [ "PP", "BR" ],
   "result": { "count": 1, "id": "feedback:belt_module_gate" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
-  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
-  "school": "mechanical:1"
+  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] }
 }

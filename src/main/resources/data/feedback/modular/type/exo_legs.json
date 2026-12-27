@@ -1,7 +1,7 @@
 {
   "behaviour": "armour",
   "equip": "legs",
-  "school": "robotics:1",
+  "school": "exosuits:1",
   "sockets": {
     "frame": {
       "wants": "exo_legs_frame",
@@ -24,13 +24,13 @@
       "wants": "camo_netting",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "gauge": {
       "wants": "gauge",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 6
       }
@@ -41,7 +41,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 9
       }
@@ -58,7 +58,7 @@
       "wants": "module_plating",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 14
       }
@@ -67,7 +67,7 @@
       "wants": "module_thermal",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 15
       }
@@ -78,7 +78,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 32
       }
@@ -89,7 +89,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 33
       }
@@ -100,7 +100,7 @@
       },
       "on": "frame",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 34
       }
@@ -109,37 +109,37 @@
       "wants": "knee_servo",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "greaves": {
       "wants": "greaves",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "hip_skirt": {
       "wants": "hip_skirt",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "shin_guard": {
       "wants": "shin_guard",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "conduit": {
       "wants": "conduit",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     },
     "exo_belt": {
       "wants": "exo_belt",
       "on": "frame",
       "optional": true,
-      "school": "robotics:1"
+      "school": "exosuits:1"
     }
   },
   "carry": {

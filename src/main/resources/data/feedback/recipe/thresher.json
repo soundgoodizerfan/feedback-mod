@@ -14,6 +14,5 @@
   ],
   "result": { "count": 1, "id": "feedback:thresher" },
   "tool": [ { "ability": "feedback:hammer", "wear": 1 } ],
-  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw", "machine_bolt" ] },
-  "school": "mechanical:1"
+  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw", "machine_bolt" ] }
 }

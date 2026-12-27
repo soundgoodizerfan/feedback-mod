@@ -1,6 +1,6 @@
 {
   "behaviour": "block",
-  "school": "aerospace:2",
+  "school": "rockets:1",
   "sockets": {
     "thruster_nozzle": {
       "wants": "thruster_nozzle",

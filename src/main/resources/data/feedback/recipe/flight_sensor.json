@@ -10,5 +10,5 @@
   "result": { "count": 1, "id": "feedback:flight_sensor" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 3, "floor": 2, "forms": [ "screw" ] },
-  "school": "aerospace:1"
+  "school": "propellers:1"
 }

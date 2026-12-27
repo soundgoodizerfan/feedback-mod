@@ -149,7 +149,7 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
         return need;
     }
 
-    /** The school field ({@code "weapons:2"}), empty for none. */
+    /** The school field ({@code "guns:2"}), empty for none. */
     public String school() {
         return school;
     }

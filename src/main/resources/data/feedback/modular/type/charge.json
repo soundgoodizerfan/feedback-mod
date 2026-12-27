@@ -1,6 +1,6 @@
 {
   "behaviour": "charge",
-  "school": "chemical:3",
+  "school": "explosives:1",
   "sockets": {
     "casing": {
       "wants": "charge_casing",

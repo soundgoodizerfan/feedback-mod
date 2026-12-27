@@ -21,5 +21,5 @@
     "floor": 1,
     "forms": ["screw", "machine_bolt"]
   },
-  "school": "mechanical:1"
+  "school": "engines:1"
 }

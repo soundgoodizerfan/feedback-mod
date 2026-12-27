@@ -12,5 +12,5 @@
   },
   "tool": [ { "ability": "feedback:hammer", "wear": 1 } ],
   "fasteners": { "count": 4, "floor": 2, "forms": [ "rivet" ] },
-  "school": "weapons:2"
+  "school": "guns:1"
 }

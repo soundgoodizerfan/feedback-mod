@@ -69,14 +69,14 @@
     },
     {
       "level": 5,
-      "item": "feedback:treatise_aerospace_1",
+      "item": "feedback:treatise_propellers_1",
       "price": 40,
       "count": 1,
       "stock": 1
     },
     {
       "level": 5,
-      "item": "feedback:treatise_aerospace_2",
+      "item": "feedback:treatise_rockets_1",
       "price": 40,
       "count": 1,
       "stock": 1

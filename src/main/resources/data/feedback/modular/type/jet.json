@@ -1,6 +1,6 @@
 {
   "behaviour": "block",
-  "school": "aerospace:3",
+  "school": "rockets:2",
   "sockets": {
     "jet_compressor": {
       "wants": "jet_compressor",

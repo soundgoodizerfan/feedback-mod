@@ -1,6 +1,6 @@
 {
   "behaviour": "robot",
-  "school": "robotics:2",
+  "school": "robots:1",
   "sockets": {
     "robot_chassis": {
       "wants": "robot_chassis",

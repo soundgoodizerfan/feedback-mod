@@ -2,10 +2,6 @@
   "school": "experience",
   "volume": 1,
   "title": "What an orb holds",
-  "requires": [
-    "electrical:2",
-    "chemical:1"
-  ],
   "concepts": {
     "orb": {
       "label": "A loose orb",

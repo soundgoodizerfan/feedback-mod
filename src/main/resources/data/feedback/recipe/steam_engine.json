@@ -11,5 +11,5 @@
   "result": { "count": 1, "id": "feedback:steam_engine" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
   "fasteners": { "count": 4, "floor": 2, "forms": [ "rivet" ] },
-  "school": "mechanical:1"
+  "school": "engines:1"
 }

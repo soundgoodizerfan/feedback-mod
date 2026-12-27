@@ -9,6 +9,5 @@
   "pattern": [ "PCP", "KSK", "PPP" ],
   "result": { "count": 1, "id": "feedback:shuttle_head" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
-  "fasteners": { "count": 4, "floor": 2, "forms": [ "screw" ] },
-  "school": "mechanical:1"
+  "fasteners": { "count": 4, "floor": 2, "forms": [ "screw" ] }
 }

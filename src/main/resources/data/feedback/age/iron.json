@@ -6,10 +6,10 @@
     "feedback:iron_bloom"
   ],
   "volumes": [
-    "weapons:2",
-    "mechanical:1",
-    "electrical:1",
-    "electrical:2",
+    "guns:1",
+    "engines:1",
+    "electricity:1",
+    "electricity:2",
     "experience:1",
     "experience:2"
   ]

@@ -36,7 +36,7 @@
       "wants": "gauge",
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 6
       }
@@ -47,7 +47,7 @@
       },
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 9
       }
@@ -82,7 +82,7 @@
       "wants": "module_plating",
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 14
       }
@@ -91,7 +91,7 @@
       "wants": "module_spring",
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 12
       }
@@ -100,7 +100,7 @@
       "wants": "module_tread",
       "on": "plate",
       "optional": true,
-      "school": "robotics:1",
+      "school": "exosuits:1",
       "carry": {
         "layer": 13
       }

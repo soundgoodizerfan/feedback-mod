@@ -8,5 +8,5 @@
   "result": { "count": 1, "id": "apotheosis:gem_dust" },
   "tool": [ { "ability": "feedback:hammer", "wear": 1 } ],
   "fasteners": { "count": 0, "floor": 1 },
-  "school": "mechanical:1"
+  "school": "engines:1"
 }

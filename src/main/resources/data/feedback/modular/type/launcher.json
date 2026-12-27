@@ -1,6 +1,6 @@
 {
   "behaviour": "ranged",
-  "school": "weapons:2",
+  "school": "guns:1",
   "sockets": {
     "barrel": {
       "wants": "light_barrel",

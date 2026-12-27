@@ -1,6 +1,6 @@
 {
   "behaviour": "block",
-  "school": "chemical:2",
+  "school": "chemistry:2",
   "sockets": {
     "compressor_rotor": {
       "wants": "compressor_rotor",

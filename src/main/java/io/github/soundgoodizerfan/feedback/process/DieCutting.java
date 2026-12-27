@@ -20,15 +20,15 @@ import net.minecraft.world.level.Level;
  * Hand-cutting the first die of a family: a die-stock ingot clamped in the vice is marked with the family the player picks
  * ({@link FDataComponents#DIE_CUT}, the family-pick screen), and a hard enough file then cuts it into that family's die in the ingot's metal,
  * through the form steps {@code form/ingot_to_<family>_die_cut.json} (operation {@code file}, die {@code cut_<family>}), the same removal as any
- * file work: the tool must out-harden the stock, each stroke is {@code St} over hardness. Knowing how is Materials Treatise III
+ * file work: the tool must out-harden the stock, each stroke is {@code St} over hardness. Knowing how is Machine Shop Treatise II
  * ({@link #TREATISE}), held as {@link Treatises} counts it; later dies of a family are sunk from a master at the Engineering Table
  * ({@code EngineeringRecipe.sinksDie}), which the same volume opens.
  */
 public final class DieCutting {
 
     /** The treatise volume that opens hand-cutting and die sinking. */
-    public static final School SCHOOL = School.MATERIALS;
-    public static final int VOLUME = 3;
+    public static final School SCHOOL = School.MACHINE_SHOP;
+    public static final int VOLUME = 2;
 
     /** The die string of a cutting step ({@code cut_bullet}); no die family ever has this prefix, so a seated die never selects one. */
     public static final String PREFIX = "cut_";
@@ -71,7 +71,7 @@ public final class DieCutting {
         return family.isEmpty() ? "" : PREFIX + family;
     }
 
-    /** Whether the player holds Materials III (in the inventory, a binder, or a shelf touching the vice at {@code pos}). */
+    /** Whether the player holds Machine Shop II (in the inventory, a binder, or a shelf touching the vice at {@code pos}). */
     public static boolean known(Player player, Level level, BlockPos pos) {
         return Treatises.has(player, ContainerLevelAccess.create(level, pos), SCHOOL, VOLUME);
     }

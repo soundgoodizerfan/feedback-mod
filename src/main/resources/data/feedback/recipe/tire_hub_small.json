@@ -7,6 +7,5 @@
   "pattern": [ " P ", "PSP", " P " ],
   "result": { "count": 1, "id": "feedback:tire_hub_small" },
   "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
-  "fasteners": { "count": 4, "floor": 1, "forms": ["machine_bolt"] },
-  "school": "mechanical:1"
+  "fasteners": { "count": 4, "floor": 1, "forms": ["machine_bolt"] }
 }

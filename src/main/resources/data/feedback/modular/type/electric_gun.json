@@ -1,6 +1,6 @@
 {
   "behaviour": "ranged",
-  "school": "weapons:3",
+  "school": "guns:2",
   "sockets": {
     "receiver": {
       "wants": "receiver",

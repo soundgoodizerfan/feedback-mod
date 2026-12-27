@@ -1,6 +1,6 @@
 {
   "behaviour": "engine",
-  "school": "mechanical:1",
+  "school": "engines:1",
   "sockets": {
     "engine_block": {
       "wants": "engine_block",
