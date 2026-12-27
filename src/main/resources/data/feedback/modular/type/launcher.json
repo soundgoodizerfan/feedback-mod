@@ -32,9 +32,6 @@
       "count": [1, 6],
       "carry": {
         "layer": 3
-      },
-      "reads": {
-        "shot_energy": 0
       }
     },
     "fuse_control": {
