@@ -1,3 +1,11 @@
 {
-  "parent": "feedback:block/boiler"
+  "parent": "feedback:block/boiler",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/boiler_prototype"
+    }
+  ]
 }
