@@ -1,6 +1,18 @@
 {
   "variants": {
-    "reversed=false": { "model": "feedback:block/galvanic_cell" },
-    "reversed=true": { "model": "feedback:block/galvanic_cell", "x": 180 }
+    "reversed=false,prototype=false": {
+      "model": "feedback:block/galvanic_cell"
+    },
+    "reversed=false,prototype=true": {
+      "model": "feedback:block/galvanic_cell_prototype"
+    },
+    "reversed=true,prototype=false": {
+      "model": "feedback:block/galvanic_cell",
+      "x": 180
+    },
+    "reversed=true,prototype=true": {
+      "model": "feedback:block/galvanic_cell_prototype",
+      "x": 180
+    }
   }
 }

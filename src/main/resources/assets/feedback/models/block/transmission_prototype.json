@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "feedback:block/transmission_prototype_open",
+    "north": "feedback:block/transmission_prototype_open",
+    "south": "feedback:block/transmission_prototype_open",
+    "east": "feedback:block/transmission_prototype_shut",
+    "west": "feedback:block/transmission_prototype_shut",
+    "up": "feedback:block/transmission_prototype_end",
+    "down": "feedback:block/transmission_prototype_end"
+  }
+}

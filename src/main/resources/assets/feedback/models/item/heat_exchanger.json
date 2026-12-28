@@ -1,1 +1,11 @@
-{ "parent": "feedback:block/heat_exchanger" }
+{
+  "parent": "feedback:block/heat_exchanger",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/heat_exchanger_prototype"
+    }
+  ]
+}

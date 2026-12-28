@@ -1,5 +1,10 @@
 {
   "variants": {
-    "": { "model": "feedback:block/pressure_vessel" }
+    "prototype=false": {
+      "model": "feedback:block/pressure_vessel"
+    },
+    "prototype=true": {
+      "model": "feedback:block/pressure_vessel_prototype"
+    }
   }
 }

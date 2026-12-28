@@ -1,1 +1,11 @@
-{ "parent": "feedback:block/transmission" }
+{
+  "parent": "feedback:block/transmission",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/transmission_prototype"
+    }
+  ]
+}

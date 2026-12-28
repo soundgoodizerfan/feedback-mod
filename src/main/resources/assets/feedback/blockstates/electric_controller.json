@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,prototype=false": {
       "model": "feedback:block/electric_controller"
     },
-    "facing=east": {
+    "facing=north,prototype=true": {
+      "model": "feedback:block/electric_controller_prototype"
+    },
+    "facing=east,prototype=false": {
       "model": "feedback:block/electric_controller",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,prototype=true": {
+      "model": "feedback:block/electric_controller_prototype",
+      "y": 90
+    },
+    "facing=south,prototype=false": {
       "model": "feedback:block/electric_controller",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,prototype=true": {
+      "model": "feedback:block/electric_controller_prototype",
+      "y": 180
+    },
+    "facing=west,prototype=false": {
       "model": "feedback:block/electric_controller",
+      "y": 270
+    },
+    "facing=west,prototype=true": {
+      "model": "feedback:block/electric_controller_prototype",
       "y": 270
     }
   }

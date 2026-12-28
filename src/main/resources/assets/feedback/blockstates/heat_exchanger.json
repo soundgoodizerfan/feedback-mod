@@ -1,8 +1,34 @@
 {
   "variants": {
-    "facing=north": { "model": "feedback:block/heat_exchanger" },
-    "facing=east": { "model": "feedback:block/heat_exchanger", "y": 90 },
-    "facing=south": { "model": "feedback:block/heat_exchanger", "y": 180 },
-    "facing=west": { "model": "feedback:block/heat_exchanger", "y": 270 }
+    "facing=north,prototype=false": {
+      "model": "feedback:block/heat_exchanger"
+    },
+    "facing=north,prototype=true": {
+      "model": "feedback:block/heat_exchanger_prototype"
+    },
+    "facing=east,prototype=false": {
+      "model": "feedback:block/heat_exchanger",
+      "y": 90
+    },
+    "facing=east,prototype=true": {
+      "model": "feedback:block/heat_exchanger_prototype",
+      "y": 90
+    },
+    "facing=south,prototype=false": {
+      "model": "feedback:block/heat_exchanger",
+      "y": 180
+    },
+    "facing=south,prototype=true": {
+      "model": "feedback:block/heat_exchanger_prototype",
+      "y": 180
+    },
+    "facing=west,prototype=false": {
+      "model": "feedback:block/heat_exchanger",
+      "y": 270
+    },
+    "facing=west,prototype=true": {
+      "model": "feedback:block/heat_exchanger_prototype",
+      "y": 270
+    }
   }
 }

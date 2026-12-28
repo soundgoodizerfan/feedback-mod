@@ -1,1 +1,11 @@
-{ "parent": "feedback:block/galvanic_cell" }
+{
+  "parent": "feedback:block/galvanic_cell",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/galvanic_cell_prototype"
+    }
+  ]
+}

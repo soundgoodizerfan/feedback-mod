@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "feedback:block/pressure_vessel_prototype_front",
+    "north": "feedback:block/pressure_vessel_prototype_front",
+    "south": "feedback:block/pressure_vessel_prototype_front",
+    "east": "feedback:block/pressure_vessel_prototype_side",
+    "west": "feedback:block/pressure_vessel_prototype_side",
+    "up": "feedback:block/pressure_vessel_prototype_end",
+    "down": "feedback:block/pressure_vessel_prototype_end"
+  }
+}

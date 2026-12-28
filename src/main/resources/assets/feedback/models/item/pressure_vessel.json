@@ -1,1 +1,11 @@
-{ "parent": "feedback:block/pressure_vessel" }
+{
+  "parent": "feedback:block/pressure_vessel",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/pressure_vessel_prototype"
+    }
+  ]
+}
