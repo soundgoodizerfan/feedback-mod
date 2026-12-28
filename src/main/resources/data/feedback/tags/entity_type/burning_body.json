@@ -42,6 +42,10 @@
     { "id": "occultism:possessed_ghast", "required": false },
     { "id": "cataclysm:the_harbinger", "required": false },
     { "id": "cataclysm:ignited_revenant", "required": false },
-    { "id": "cataclysm:ignited_berserker", "required": false }
+    { "id": "cataclysm:ignited_berserker", "required": false },
+    { "id": "twilightforest:fire_beetle", "required": false },
+    { "id": "twilightforest:carminite_ghastguard", "required": false },
+    { "id": "twilightforest:carminite_ghastling", "required": false },
+    { "id": "twilightforest:ur_ghast", "required": false }
   ]
 }

@@ -75,6 +75,13 @@
     { "id": "irons_spellbooks:dead_king_corpse", "required": false },
     { "id": "mca:grim_reaper", "required": false },
     { "id": "mca:male_zombie_villager", "required": false },
-    { "id": "mca:female_zombie_villager", "required": false }
+    { "id": "mca:female_zombie_villager", "required": false },
+    { "id": "twilightforest:lich", "required": false },
+    { "id": "twilightforest:lich_minion", "required": false },
+    { "id": "twilightforest:loyal_zombie", "required": false },
+    { "id": "twilightforest:rising_zombie", "required": false },
+    { "id": "twilightforest:knight_phantom", "required": false },
+    { "id": "twilightforest:skeleton_druid", "required": false },
+    { "id": "twilightforest:wraith", "required": false }
   ]
 }

@@ -109,6 +109,18 @@
     { "id": "aether:ice_crystal", "required": false },
     { "id": "aether:thunder_crystal", "required": false },
     { "id": "aether:cloud_crystal", "required": false },
-    { "id": "aether:incineration", "required": false }
+    { "id": "aether:incineration", "required": false },
+    { "id": "twilightforest:lich_bolt", "required": false },
+    { "id": "twilightforest:lich_bomb", "required": false },
+    { "id": "twilightforest:chilling_breath", "required": false },
+    { "id": "twilightforest:reactor", "required": false },
+    { "id": "twilightforest:haunt", "required": false },
+    { "id": "twilightforest:frozen", "required": false },
+    { "id": "twilightforest:leaf_brain", "required": false },
+    { "id": "twilightforest:lost_words", "required": false },
+    { "id": "twilightforest:schooled", "required": false },
+    { "id": "twilightforest:twilight_scepter", "required": false },
+    { "id": "twilightforest:lifedrain", "required": false },
+    { "id": "twilightforest:ominous_fire", "required": false }
   ]
 }

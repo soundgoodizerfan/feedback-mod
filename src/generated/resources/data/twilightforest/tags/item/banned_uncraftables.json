@@ -1,0 +1,4948 @@
+{
+  "values": [
+    {
+      "id": "feedback:abrasive_wheel",
+      "required": false
+    },
+    {
+      "id": "feedback:acetic_acid_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:acetone_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:air_cylinder",
+      "required": false
+    },
+    {
+      "id": "feedback:air_intake",
+      "required": false
+    },
+    {
+      "id": "feedback:air_valve",
+      "required": false
+    },
+    {
+      "id": "feedback:alkaline_water_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:alumina",
+      "required": false
+    },
+    {
+      "id": "feedback:alumina_green_compact",
+      "required": false
+    },
+    {
+      "id": "feedback:alumina_tile",
+      "required": false
+    },
+    {
+      "id": "feedback:ammo_crate",
+      "required": false
+    },
+    {
+      "id": "feedback:amperellia",
+      "required": false
+    },
+    {
+      "id": "feedback:amperellia_collector",
+      "required": false
+    },
+    {
+      "id": "feedback:analog_adapter",
+      "required": false
+    },
+    {
+      "id": "feedback:analytical_balance",
+      "required": false
+    },
+    {
+      "id": "feedback:annealing_furnace",
+      "required": false
+    },
+    {
+      "id": "feedback:antenna",
+      "required": false
+    },
+    {
+      "id": "feedback:antenna_whip",
+      "required": false
+    },
+    {
+      "id": "feedback:anvil",
+      "required": false
+    },
+    {
+      "id": "feedback:arc_electrode",
+      "required": false
+    },
+    {
+      "id": "feedback:arc_head",
+      "required": false
+    },
+    {
+      "id": "feedback:arc_hearth",
+      "required": false
+    },
+    {
+      "id": "feedback:arc_welder",
+      "required": false
+    },
+    {
+      "id": "feedback:armour_lining",
+      "required": false
+    },
+    {
+      "id": "feedback:armour_studs",
+      "required": false
+    },
+    {
+      "id": "feedback:armour_trim",
+      "required": false
+    },
+    {
+      "id": "feedback:aura_sensor",
+      "required": false
+    },
+    {
+      "id": "feedback:auto_engineer",
+      "required": false
+    },
+    {
+      "id": "feedback:axe_delegate",
+      "required": false
+    },
+    {
+      "id": "feedback:axe_head",
+      "required": false
+    },
+    {
+      "id": "feedback:back_ornament",
+      "required": false
+    },
+    {
+      "id": "feedback:back_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:backpack",
+      "required": false
+    },
+    {
+      "id": "feedback:backpack_shell",
+      "required": false
+    },
+    {
+      "id": "feedback:backplate_slab",
+      "required": false
+    },
+    {
+      "id": "feedback:balance_scale",
+      "required": false
+    },
+    {
+      "id": "feedback:ball_joint",
+      "required": false
+    },
+    {
+      "id": "feedback:ballast_tank",
+      "required": false
+    },
+    {
+      "id": "feedback:bangle",
+      "required": false
+    },
+    {
+      "id": "feedback:bangle_band",
+      "required": false
+    },
+    {
+      "id": "feedback:barrel_shroud",
+      "required": false
+    },
+    {
+      "id": "feedback:battery",
+      "required": false
+    },
+    {
+      "id": "feedback:battery_carbonate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:battery_plates",
+      "required": false
+    },
+    {
+      "id": "feedback:bayonet",
+      "required": false
+    },
+    {
+      "id": "feedback:bead_strand",
+      "required": false
+    },
+    {
+      "id": "feedback:beam_lens",
+      "required": false
+    },
+    {
+      "id": "feedback:bearing",
+      "required": false
+    },
+    {
+      "id": "feedback:bearing_sensor",
+      "required": false
+    },
+    {
+      "id": "feedback:bed",
+      "required": false
+    },
+    {
+      "id": "feedback:bed_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:bed_mattress",
+      "required": false
+    },
+    {
+      "id": "feedback:bellows",
+      "required": false
+    },
+    {
+      "id": "feedback:belt",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_band",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_buckle",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_feed",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_head",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_air_jet",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_chute",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_cooler",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_counter",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_diverter",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_drag",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_electromagnet",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_fan",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_funnel_in",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_funnel_out",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_gate",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_hood",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_linear",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_magnet",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_optical",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_scratch",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_screen",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_spark",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_splitter",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_thermo",
+      "required": false
+    },
+    {
+      "id": "feedback:belt_module_weigher",
+      "required": false
+    },
+    {
+      "id": "feedback:bimetallic_strip",
+      "required": false
+    },
+    {
+      "id": "feedback:binding_brazier",
+      "required": false
+    },
+    {
+      "id": "feedback:bipod",
+      "required": false
+    },
+    {
+      "id": "feedback:black_sand",
+      "required": false
+    },
+    {
+      "id": "feedback:bladder_campion",
+      "required": false
+    },
+    {
+      "id": "feedback:blade",
+      "required": false
+    },
+    {
+      "id": "feedback:blank_rite",
+      "required": false
+    },
+    {
+      "id": "feedback:blank_treatise",
+      "required": false
+    },
+    {
+      "id": "feedback:blast_furnace",
+      "required": false
+    },
+    {
+      "id": "feedback:bleached_rock",
+      "required": false
+    },
+    {
+      "id": "feedback:bleached_soil",
+      "required": false
+    },
+    {
+      "id": "feedback:block_camera",
+      "required": false
+    },
+    {
+      "id": "feedback:bloomery_slag",
+      "required": false
+    },
+    {
+      "id": "feedback:blueprint_book",
+      "required": false
+    },
+    {
+      "id": "feedback:blueprint_table",
+      "required": false
+    },
+    {
+      "id": "feedback:boiler",
+      "required": false
+    },
+    {
+      "id": "feedback:boiler_shell",
+      "required": false
+    },
+    {
+      "id": "feedback:bolt",
+      "required": false
+    },
+    {
+      "id": "feedback:bone_char",
+      "required": false
+    },
+    {
+      "id": "feedback:bone_oil_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:boots",
+      "required": false
+    },
+    {
+      "id": "feedback:boots_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:bourdon_standard",
+      "required": false
+    },
+    {
+      "id": "feedback:bow",
+      "required": false
+    },
+    {
+      "id": "feedback:bow_limbs",
+      "required": false
+    },
+    {
+      "id": "feedback:box_feed",
+      "required": false
+    },
+    {
+      "id": "feedback:bracer",
+      "required": false
+    },
+    {
+      "id": "feedback:bracer_shell",
+      "required": false
+    },
+    {
+      "id": "feedback:brass_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:bread",
+      "required": false
+    },
+    {
+      "id": "feedback:breaker",
+      "required": false
+    },
+    {
+      "id": "feedback:breeder_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:brewing_stand",
+      "required": false
+    },
+    {
+      "id": "feedback:brick_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:brine_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:bronze_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:burner",
+      "required": false
+    },
+    {
+      "id": "feedback:burner_nozzle",
+      "required": false
+    },
+    {
+      "id": "feedback:burnt_iron",
+      "required": false
+    },
+    {
+      "id": "feedback:butter",
+      "required": false
+    },
+    {
+      "id": "feedback:cabbage",
+      "required": false
+    },
+    {
+      "id": "feedback:cabbage_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:cable",
+      "required": false
+    },
+    {
+      "id": "feedback:calcined_blend",
+      "required": false
+    },
+    {
+      "id": "feedback:calipers",
+      "required": false
+    },
+    {
+      "id": "feedback:camera",
+      "required": false
+    },
+    {
+      "id": "feedback:camera_pole",
+      "required": false
+    },
+    {
+      "id": "feedback:campfire",
+      "required": false
+    },
+    {
+      "id": "feedback:carbon_dioxide_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:card_rack",
+      "required": false
+    },
+    {
+      "id": "feedback:carrier",
+      "required": false
+    },
+    {
+      "id": "feedback:cartridge",
+      "required": false
+    },
+    {
+      "id": "feedback:cast_netherite_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:caster",
+      "required": false
+    },
+    {
+      "id": "feedback:caster_nozzle",
+      "required": false
+    },
+    {
+      "id": "feedback:caster_pilot",
+      "required": false
+    },
+    {
+      "id": "feedback:caster_pump",
+      "required": false
+    },
+    {
+      "id": "feedback:caster_receiver",
+      "required": false
+    },
+    {
+      "id": "feedback:caster_tank",
+      "required": false
+    },
+    {
+      "id": "feedback:caster_valve",
+      "required": false
+    },
+    {
+      "id": "feedback:casting_basin",
+      "required": false
+    },
+    {
+      "id": "feedback:casting_table",
+      "required": false
+    },
+    {
+      "id": "feedback:catalogue_desk",
+      "required": false
+    },
+    {
+      "id": "feedback:catalyst_tap",
+      "required": false
+    },
+    {
+      "id": "feedback:cell_anode",
+      "required": false
+    },
+    {
+      "id": "feedback:centrifuge_rotor",
+      "required": false
+    },
+    {
+      "id": "feedback:ceramic",
+      "required": false
+    },
+    {
+      "id": "feedback:ceramic_bowl",
+      "required": false
+    },
+    {
+      "id": "feedback:ceramic_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:cermet_green_compact",
+      "required": false
+    },
+    {
+      "id": "feedback:cermet_powder",
+      "required": false
+    },
+    {
+      "id": "feedback:chaff",
+      "required": false
+    },
+    {
+      "id": "feedback:charge",
+      "required": false
+    },
+    {
+      "id": "feedback:charge_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:charge_cell",
+      "required": false
+    },
+    {
+      "id": "feedback:charge_fuse",
+      "required": false
+    },
+    {
+      "id": "feedback:charge_primer",
+      "required": false
+    },
+    {
+      "id": "feedback:charger",
+      "required": false
+    },
+    {
+      "id": "feedback:charging_gantry",
+      "required": false
+    },
+    {
+      "id": "feedback:charm",
+      "required": false
+    },
+    {
+      "id": "feedback:charm_body",
+      "required": false
+    },
+    {
+      "id": "feedback:charred_remains",
+      "required": false
+    },
+    {
+      "id": "feedback:chestplate",
+      "required": false
+    },
+    {
+      "id": "feedback:chestplate_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:chile_pepper",
+      "required": false
+    },
+    {
+      "id": "feedback:chile_pepper_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:chloroform_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:churn",
+      "required": false
+    },
+    {
+      "id": "feedback:circlet",
+      "required": false
+    },
+    {
+      "id": "feedback:circlet_band",
+      "required": false
+    },
+    {
+      "id": "feedback:clay_blank",
+      "required": false
+    },
+    {
+      "id": "feedback:cleaning_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:cloak",
+      "required": false
+    },
+    {
+      "id": "feedback:cloak_cloth",
+      "required": false
+    },
+    {
+      "id": "feedback:clutch",
+      "required": false
+    },
+    {
+      "id": "feedback:coal_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:cobalt_sulfate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:coherer",
+      "required": false
+    },
+    {
+      "id": "feedback:coherer_clapper",
+      "required": false
+    },
+    {
+      "id": "feedback:coil_element",
+      "required": false
+    },
+    {
+      "id": "feedback:coil_fitting",
+      "required": false
+    },
+    {
+      "id": "feedback:coke",
+      "required": false
+    },
+    {
+      "id": "feedback:coke_oven_controller",
+      "required": false
+    },
+    {
+      "id": "feedback:coke_oven_hatch",
+      "required": false
+    },
+    {
+      "id": "feedback:coke_oven_tap",
+      "required": false
+    },
+    {
+      "id": "feedback:colour_screen",
+      "required": false
+    },
+    {
+      "id": "feedback:component_tester",
+      "required": false
+    },
+    {
+      "id": "feedback:compressor",
+      "required": false
+    },
+    {
+      "id": "feedback:compressor_rotor",
+      "required": false
+    },
+    {
+      "id": "feedback:computer",
+      "required": false
+    },
+    {
+      "id": "feedback:condenser",
+      "required": false
+    },
+    {
+      "id": "feedback:control_assembly",
+      "required": false
+    },
+    {
+      "id": "feedback:controller",
+      "required": false
+    },
+    {
+      "id": "feedback:converter",
+      "required": false
+    },
+    {
+      "id": "feedback:converter_tap",
+      "required": false
+    },
+    {
+      "id": "feedback:conveyor_belt",
+      "required": false
+    },
+    {
+      "id": "feedback:cook_probe",
+      "required": false
+    },
+    {
+      "id": "feedback:cooked_noodles",
+      "required": false
+    },
+    {
+      "id": "feedback:coolant_channel",
+      "required": false
+    },
+    {
+      "id": "feedback:coolant_port",
+      "required": false
+    },
+    {
+      "id": "feedback:cooling_tower",
+      "required": false
+    },
+    {
+      "id": "feedback:copper_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:copper_flower",
+      "required": false
+    },
+    {
+      "id": "feedback:copper_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:copper_sulfate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:copper_tubing",
+      "required": false
+    },
+    {
+      "id": "feedback:core_slag",
+      "required": false
+    },
+    {
+      "id": "feedback:corn",
+      "required": false
+    },
+    {
+      "id": "feedback:corn_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:counter",
+      "required": false
+    },
+    {
+      "id": "feedback:counterweight",
+      "required": false
+    },
+    {
+      "id": "feedback:coupling_sleeve",
+      "required": false
+    },
+    {
+      "id": "feedback:cowl",
+      "required": false
+    },
+    {
+      "id": "feedback:cowl_cloth",
+      "required": false
+    },
+    {
+      "id": "feedback:cracked_ceramic",
+      "required": false
+    },
+    {
+      "id": "feedback:crank_arm",
+      "required": false
+    },
+    {
+      "id": "feedback:crank_linkage",
+      "required": false
+    },
+    {
+      "id": "feedback:crankshaft",
+      "required": false
+    },
+    {
+      "id": "feedback:creative_air",
+      "required": false
+    },
+    {
+      "id": "feedback:creative_controller",
+      "required": false
+    },
+    {
+      "id": "feedback:creative_electric",
+      "required": false
+    },
+    {
+      "id": "feedback:creative_fluid",
+      "required": false
+    },
+    {
+      "id": "feedback:creative_heat",
+      "required": false
+    },
+    {
+      "id": "feedback:creative_rotation",
+      "required": false
+    },
+    {
+      "id": "feedback:creative_tool_table",
+      "required": false
+    },
+    {
+      "id": "feedback:creative_treatise",
+      "required": false
+    },
+    {
+      "id": "feedback:creative_xp",
+      "required": false
+    },
+    {
+      "id": "feedback:creel",
+      "required": false
+    },
+    {
+      "id": "feedback:creeper_charge",
+      "required": false
+    },
+    {
+      "id": "feedback:creeper_oil_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:creeper_pen",
+      "required": false
+    },
+    {
+      "id": "feedback:creeper_sac",
+      "required": false
+    },
+    {
+      "id": "feedback:crossbow",
+      "required": false
+    },
+    {
+      "id": "feedback:crossbow_prod",
+      "required": false
+    },
+    {
+      "id": "feedback:crucible",
+      "required": false
+    },
+    {
+      "id": "feedback:crucible_lid",
+      "required": false
+    },
+    {
+      "id": "feedback:crucible_shell",
+      "required": false
+    },
+    {
+      "id": "feedback:crude_oil_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:crush_head",
+      "required": false
+    },
+    {
+      "id": "feedback:cryocooler",
+      "required": false
+    },
+    {
+      "id": "feedback:cryolite_bath_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:crystal_bank",
+      "required": false
+    },
+    {
+      "id": "feedback:crystal_holder",
+      "required": false
+    },
+    {
+      "id": "feedback:crystal_rock",
+      "required": false
+    },
+    {
+      "id": "feedback:cucumber",
+      "required": false
+    },
+    {
+      "id": "feedback:cucumber_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:culture_dish",
+      "required": false
+    },
+    {
+      "id": "feedback:culture_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:cylinder",
+      "required": false
+    },
+    {
+      "id": "feedback:cylinder_head",
+      "required": false
+    },
+    {
+      "id": "feedback:dam_intake",
+      "required": false
+    },
+    {
+      "id": "feedback:damped_spatial_solvent_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:damper",
+      "required": false
+    },
+    {
+      "id": "feedback:dark_cell",
+      "required": false
+    },
+    {
+      "id": "feedback:data_connector",
+      "required": false
+    },
+    {
+      "id": "feedback:data_port",
+      "required": false
+    },
+    {
+      "id": "feedback:data_sensor",
+      "required": false
+    },
+    {
+      "id": "feedback:data_stick",
+      "required": false
+    },
+    {
+      "id": "feedback:debug_helmet",
+      "required": false
+    },
+    {
+      "id": "feedback:debug_shelf",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_coal_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_copper_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_diamond_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_emerald_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_gold_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_graphite_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_iron_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_lapis_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_lead_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_redstone_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_saltpetre_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_tin_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:deepslate_zinc_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:demolition_charge",
+      "required": false
+    },
+    {
+      "id": "feedback:demon_core",
+      "required": false
+    },
+    {
+      "id": "feedback:depot",
+      "required": false
+    },
+    {
+      "id": "feedback:depot_link_card",
+      "required": false
+    },
+    {
+      "id": "feedback:derrick_base",
+      "required": false
+    },
+    {
+      "id": "feedback:derrick_bit",
+      "required": false
+    },
+    {
+      "id": "feedback:derrick_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:diamond_grit",
+      "required": false
+    },
+    {
+      "id": "feedback:diamond_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:diamond_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:die_blank",
+      "required": false
+    },
+    {
+      "id": "feedback:diesel_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:differential",
+      "required": false
+    },
+    {
+      "id": "feedback:disenchant_stone",
+      "required": false
+    },
+    {
+      "id": "feedback:dish",
+      "required": false
+    },
+    {
+      "id": "feedback:dish_card",
+      "required": false
+    },
+    {
+      "id": "feedback:dish_codex",
+      "required": false
+    },
+    {
+      "id": "feedback:dispenser",
+      "required": false
+    },
+    {
+      "id": "feedback:dispenser_actuator",
+      "required": false
+    },
+    {
+      "id": "feedback:dosimeter",
+      "required": false
+    },
+    {
+      "id": "feedback:dough",
+      "required": false
+    },
+    {
+      "id": "feedback:draw_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:drill_bit",
+      "required": false
+    },
+    {
+      "id": "feedback:drill_blank",
+      "required": false
+    },
+    {
+      "id": "feedback:drill_press",
+      "required": false
+    },
+    {
+      "id": "feedback:drill_tip",
+      "required": false
+    },
+    {
+      "id": "feedback:drive_joint",
+      "required": false
+    },
+    {
+      "id": "feedback:driver_bit",
+      "required": false
+    },
+    {
+      "id": "feedback:driver_seat",
+      "required": false
+    },
+    {
+      "id": "feedback:dropper",
+      "required": false
+    },
+    {
+      "id": "feedback:drying_rack",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_black_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_blue_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_brown_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_cyan_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_gray_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_green_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_light_blue_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_light_gray_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_lime_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_magenta_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_orange_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_pink_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_purple_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_red_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_white_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dye_yellow_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:dynamotor",
+      "required": false
+    },
+    {
+      "id": "feedback:echo_crude_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:echo_seep",
+      "required": false
+    },
+    {
+      "id": "feedback:eddy_sleeve",
+      "required": false
+    },
+    {
+      "id": "feedback:electric_controller",
+      "required": false
+    },
+    {
+      "id": "feedback:electric_gun",
+      "required": false
+    },
+    {
+      "id": "feedback:electric_programmer",
+      "required": false
+    },
+    {
+      "id": "feedback:electrolyser",
+      "required": false
+    },
+    {
+      "id": "feedback:electrolytic_cell",
+      "required": false
+    },
+    {
+      "id": "feedback:electromagnet",
+      "required": false
+    },
+    {
+      "id": "feedback:electronic_circuit",
+      "required": false
+    },
+    {
+      "id": "feedback:electroscope",
+      "required": false
+    },
+    {
+      "id": "feedback:electrostatic_generator",
+      "required": false
+    },
+    {
+      "id": "feedback:emerald_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:enchanting_table",
+      "required": false
+    },
+    {
+      "id": "feedback:ender_anchor",
+      "required": false
+    },
+    {
+      "id": "feedback:ender_port",
+      "required": false
+    },
+    {
+      "id": "feedback:endernet_upgrade",
+      "required": false
+    },
+    {
+      "id": "feedback:energy_fitting",
+      "required": false
+    },
+    {
+      "id": "feedback:engine",
+      "required": false
+    },
+    {
+      "id": "feedback:engine_block",
+      "required": false
+    },
+    {
+      "id": "feedback:engineering_table",
+      "required": false
+    },
+    {
+      "id": "feedback:enriched_fuel_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:enriched_water_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:escapement",
+      "required": false
+    },
+    {
+      "id": "feedback:essentia_adapter",
+      "required": false
+    },
+    {
+      "id": "feedback:essentia_vent",
+      "required": false
+    },
+    {
+      "id": "feedback:ester_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:ethanol_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:ethylene_glycol_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:evacuated_tube",
+      "required": false
+    },
+    {
+      "id": "feedback:exchanger_core",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_belt",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_boots",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_boots_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_bracer",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_chest",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_chest_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_crest",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_faceplate",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_gloves",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_gloves_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_helm",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_helm_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_legs",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_legs_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_pauldron",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_toe_cap",
+      "required": false
+    },
+    {
+      "id": "feedback:exo_view",
+      "required": false
+    },
+    {
+      "id": "feedback:extraction_feed",
+      "required": false
+    },
+    {
+      "id": "feedback:extraction_stage",
+      "required": false
+    },
+    {
+      "id": "feedback:eyepiece_lens",
+      "required": false
+    },
+    {
+      "id": "feedback:fall_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:fence",
+      "required": false
+    },
+    {
+      "id": "feedback:fertiliser",
+      "required": false
+    },
+    {
+      "id": "feedback:field_coil",
+      "required": false
+    },
+    {
+      "id": "feedback:field_manipulator",
+      "required": false
+    },
+    {
+      "id": "feedback:file_head",
+      "required": false
+    },
+    {
+      "id": "feedback:fill_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:filter_cartridge",
+      "required": false
+    },
+    {
+      "id": "feedback:fire_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:firebox",
+      "required": false
+    },
+    {
+      "id": "feedback:firebrick",
+      "required": false
+    },
+    {
+      "id": "feedback:fish_wheel",
+      "required": false
+    },
+    {
+      "id": "feedback:fission_device",
+      "required": false
+    },
+    {
+      "id": "feedback:flare",
+      "required": false
+    },
+    {
+      "id": "feedback:flatbread",
+      "required": false
+    },
+    {
+      "id": "feedback:flatbread_dough",
+      "required": false
+    },
+    {
+      "id": "feedback:flight_sensor",
+      "required": false
+    },
+    {
+      "id": "feedback:flintlock",
+      "required": false
+    },
+    {
+      "id": "feedback:floppy_disk",
+      "required": false
+    },
+    {
+      "id": "feedback:flux_meter",
+      "required": false
+    },
+    {
+      "id": "feedback:flyball_tachometer",
+      "required": false
+    },
+    {
+      "id": "feedback:flywheel",
+      "required": false
+    },
+    {
+      "id": "feedback:flywheel_disc",
+      "required": false
+    },
+    {
+      "id": "feedback:food_slice",
+      "required": false
+    },
+    {
+      "id": "feedback:foregrip",
+      "required": false
+    },
+    {
+      "id": "feedback:freewheel",
+      "required": false
+    },
+    {
+      "id": "feedback:fried_egg",
+      "required": false
+    },
+    {
+      "id": "feedback:fuel_channel",
+      "required": false
+    },
+    {
+      "id": "feedback:fuel_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:fume_port",
+      "required": false
+    },
+    {
+      "id": "feedback:function_card",
+      "required": false
+    },
+    {
+      "id": "feedback:furnace",
+      "required": false
+    },
+    {
+      "id": "feedback:furnace_bosh",
+      "required": false
+    },
+    {
+      "id": "feedback:furnace_hearth",
+      "required": false
+    },
+    {
+      "id": "feedback:furnace_shaft",
+      "required": false
+    },
+    {
+      "id": "feedback:fuse",
+      "required": false
+    },
+    {
+      "id": "feedback:fusion_chamber",
+      "required": false
+    },
+    {
+      "id": "feedback:galena",
+      "required": false
+    },
+    {
+      "id": "feedback:galena_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:galvanic_cell",
+      "required": false
+    },
+    {
+      "id": "feedback:galvanometer",
+      "required": false
+    },
+    {
+      "id": "feedback:garlic",
+      "required": false
+    },
+    {
+      "id": "feedback:garlic_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:gas_cell_bladder",
+      "required": false
+    },
+    {
+      "id": "feedback:gas_cell_cloth",
+      "required": false
+    },
+    {
+      "id": "feedback:gas_cell_membrane",
+      "required": false
+    },
+    {
+      "id": "feedback:gas_cell_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:gas_cell_rubber",
+      "required": false
+    },
+    {
+      "id": "feedback:gas_centrifuge",
+      "required": false
+    },
+    {
+      "id": "feedback:gas_tank",
+      "required": false
+    },
+    {
+      "id": "feedback:gas_turbine",
+      "required": false
+    },
+    {
+      "id": "feedback:gear_cutter",
+      "required": false
+    },
+    {
+      "id": "feedback:gear_set",
+      "required": false
+    },
+    {
+      "id": "feedback:gearbox",
+      "required": false
+    },
+    {
+      "id": "feedback:gearbox_case",
+      "required": false
+    },
+    {
+      "id": "feedback:geiger_counter",
+      "required": false
+    },
+    {
+      "id": "feedback:ghast_bladder",
+      "required": false
+    },
+    {
+      "id": "feedback:ginger",
+      "required": false
+    },
+    {
+      "id": "feedback:ginger_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:glass_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:glass_tubing",
+      "required": false
+    },
+    {
+      "id": "feedback:glazed_ceramic",
+      "required": false
+    },
+    {
+      "id": "feedback:glove",
+      "required": false
+    },
+    {
+      "id": "feedback:glove_body",
+      "required": false
+    },
+    {
+      "id": "feedback:glycerol_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:gold_amalgam",
+      "required": false
+    },
+    {
+      "id": "feedback:gold_chloride_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:gold_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:gossan_rubble",
+      "required": false
+    },
+    {
+      "id": "feedback:graphite",
+      "required": false
+    },
+    {
+      "id": "feedback:graphite_moderator",
+      "required": false
+    },
+    {
+      "id": "feedback:graphite_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:grapple",
+      "required": false
+    },
+    {
+      "id": "feedback:grapple_winch",
+      "required": false
+    },
+    {
+      "id": "feedback:grinding_wheel",
+      "required": false
+    },
+    {
+      "id": "feedback:ground_hardened_steel",
+      "required": false
+    },
+    {
+      "id": "feedback:gun",
+      "required": false
+    },
+    {
+      "id": "feedback:gun_barrel",
+      "required": false
+    },
+    {
+      "id": "feedback:gun_grip",
+      "required": false
+    },
+    {
+      "id": "feedback:gun_mount",
+      "required": false
+    },
+    {
+      "id": "feedback:gun_stock",
+      "required": false
+    },
+    {
+      "id": "feedback:hafted_tool",
+      "required": false
+    },
+    {
+      "id": "feedback:hammer_cam",
+      "required": false
+    },
+    {
+      "id": "feedback:hammer_head",
+      "required": false
+    },
+    {
+      "id": "feedback:hand_bellows",
+      "required": false
+    },
+    {
+      "id": "feedback:hand_crank",
+      "required": false
+    },
+    {
+      "id": "feedback:hard_charcoal",
+      "required": false
+    },
+    {
+      "id": "feedback:hardened_steel",
+      "required": false
+    },
+    {
+      "id": "feedback:head_ornament",
+      "required": false
+    },
+    {
+      "id": "feedback:hearth",
+      "required": false
+    },
+    {
+      "id": "feedback:heat_exchanger",
+      "required": false
+    },
+    {
+      "id": "feedback:heat_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:heat_governor",
+      "required": false
+    },
+    {
+      "id": "feedback:heat_probe",
+      "required": false
+    },
+    {
+      "id": "feedback:heat_sink",
+      "required": false
+    },
+    {
+      "id": "feedback:heating_coil",
+      "required": false
+    },
+    {
+      "id": "feedback:heatsink",
+      "required": false
+    },
+    {
+      "id": "feedback:heavy_oil_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:heavy_water_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:helmet",
+      "required": false
+    },
+    {
+      "id": "feedback:helmet_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:hide_strip",
+      "required": false
+    },
+    {
+      "id": "feedback:hoe_delegate",
+      "required": false
+    },
+    {
+      "id": "feedback:hoe_head",
+      "required": false
+    },
+    {
+      "id": "feedback:hold_trigger",
+      "required": false
+    },
+    {
+      "id": "feedback:hopper",
+      "required": false
+    },
+    {
+      "id": "feedback:husk_sand",
+      "required": false
+    },
+    {
+      "id": "feedback:hydraulic_buffer",
+      "required": false
+    },
+    {
+      "id": "feedback:hydride_bed",
+      "required": false
+    },
+    {
+      "id": "feedback:hydrochloric_acid_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:hydrofluoric_acid_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:hydrometer",
+      "required": false
+    },
+    {
+      "id": "feedback:hypochlorite_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:ice_box",
+      "required": false
+    },
+    {
+      "id": "feedback:impact_pendulum",
+      "required": false
+    },
+    {
+      "id": "feedback:improved_blast_furnace",
+      "required": false
+    },
+    {
+      "id": "feedback:improved_furnace",
+      "required": false
+    },
+    {
+      "id": "feedback:indenter",
+      "required": false
+    },
+    {
+      "id": "feedback:induction_coil",
+      "required": false
+    },
+    {
+      "id": "feedback:induction_stove",
+      "required": false
+    },
+    {
+      "id": "feedback:inert_blaze_dust",
+      "required": false
+    },
+    {
+      "id": "feedback:instrument",
+      "required": false
+    },
+    {
+      "id": "feedback:instrument_bag",
+      "required": false
+    },
+    {
+      "id": "feedback:instrument_case",
+      "required": false
+    },
+    {
+      "id": "feedback:instrument_dial",
+      "required": false
+    },
+    {
+      "id": "feedback:insulation",
+      "required": false
+    },
+    {
+      "id": "feedback:interferometer",
+      "required": false
+    },
+    {
+      "id": "feedback:iridium_green_compact",
+      "required": false
+    },
+    {
+      "id": "feedback:iridium_powder",
+      "required": false
+    },
+    {
+      "id": "feedback:iridium_residue",
+      "required": false
+    },
+    {
+      "id": "feedback:iridium_sponge",
+      "required": false
+    },
+    {
+      "id": "feedback:iron_bloom",
+      "required": false
+    },
+    {
+      "id": "feedback:iron_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:iron_sulfate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:jar",
+      "required": false
+    },
+    {
+      "id": "feedback:jar_baton",
+      "required": false
+    },
+    {
+      "id": "feedback:jar_glass",
+      "required": false
+    },
+    {
+      "id": "feedback:jarred_food",
+      "required": false
+    },
+    {
+      "id": "feedback:jet",
+      "required": false
+    },
+    {
+      "id": "feedback:jet_compressor",
+      "required": false
+    },
+    {
+      "id": "feedback:jet_nozzle",
+      "required": false
+    },
+    {
+      "id": "feedback:joint_link",
+      "required": false
+    },
+    {
+      "id": "feedback:kaolinite",
+      "required": false
+    },
+    {
+      "id": "feedback:kaolinite_deposit",
+      "required": false
+    },
+    {
+      "id": "feedback:kerosene_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:kiln",
+      "required": false
+    },
+    {
+      "id": "feedback:kiln_zone",
+      "required": false
+    },
+    {
+      "id": "feedback:lamp",
+      "required": false
+    },
+    {
+      "id": "feedback:lamp_filament",
+      "required": false
+    },
+    {
+      "id": "feedback:lapis_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:large_cog",
+      "required": false
+    },
+    {
+      "id": "feedback:large_pulley",
+      "required": false
+    },
+    {
+      "id": "feedback:large_ring_gear",
+      "required": false
+    },
+    {
+      "id": "feedback:laser",
+      "required": false
+    },
+    {
+      "id": "feedback:lathe",
+      "required": false
+    },
+    {
+      "id": "feedback:lathe_bit",
+      "required": false
+    },
+    {
+      "id": "feedback:lathe_blank",
+      "required": false
+    },
+    {
+      "id": "feedback:lattice",
+      "required": false
+    },
+    {
+      "id": "feedback:lattice_body",
+      "required": false
+    },
+    {
+      "id": "feedback:lattice_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:launcher",
+      "required": false
+    },
+    {
+      "id": "feedback:launcher_seat",
+      "required": false
+    },
+    {
+      "id": "feedback:lead_chest",
+      "required": false
+    },
+    {
+      "id": "feedback:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:lead_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:leaf_detector",
+      "required": false
+    },
+    {
+      "id": "feedback:leather_strip",
+      "required": false
+    },
+    {
+      "id": "feedback:ledger_board",
+      "required": false
+    },
+    {
+      "id": "feedback:leggings",
+      "required": false
+    },
+    {
+      "id": "feedback:leggings_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:levitation_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:levitation_sleeve",
+      "required": false
+    },
+    {
+      "id": "feedback:leyden_jar",
+      "required": false
+    },
+    {
+      "id": "feedback:library_rack",
+      "required": false
+    },
+    {
+      "id": "feedback:lidded_pot",
+      "required": false
+    },
+    {
+      "id": "feedback:lift",
+      "required": false
+    },
+    {
+      "id": "feedback:light_meter",
+      "required": false
+    },
+    {
+      "id": "feedback:linear_motor",
+      "required": false
+    },
+    {
+      "id": "feedback:lined_tube",
+      "required": false
+    },
+    {
+      "id": "feedback:liquid_air_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:liquid_oxygen_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:liquid_thermometer",
+      "required": false
+    },
+    {
+      "id": "feedback:liquid_wisp_gas_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:lit_reticle",
+      "required": false
+    },
+    {
+      "id": "feedback:loaf",
+      "required": false
+    },
+    {
+      "id": "feedback:locked_joint",
+      "required": false
+    },
+    {
+      "id": "feedback:loudspeaker",
+      "required": false
+    },
+    {
+      "id": "feedback:lye_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:machine_bearing",
+      "required": false
+    },
+    {
+      "id": "feedback:machine_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:machine_housing",
+      "required": false
+    },
+    {
+      "id": "feedback:machine_winding",
+      "required": false
+    },
+    {
+      "id": "feedback:magazine",
+      "required": false
+    },
+    {
+      "id": "feedback:magazine_tube",
+      "required": false
+    },
+    {
+      "id": "feedback:magma_head",
+      "required": false
+    },
+    {
+      "id": "feedback:magma_melt_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:magma_melt_rich_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:magnet_core",
+      "required": false
+    },
+    {
+      "id": "feedback:magnetic_carrier",
+      "required": false
+    },
+    {
+      "id": "feedback:magnetic_sear",
+      "required": false
+    },
+    {
+      "id": "feedback:mana_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:manometer",
+      "required": false
+    },
+    {
+      "id": "feedback:market_cross",
+      "required": false
+    },
+    {
+      "id": "feedback:mask",
+      "required": false
+    },
+    {
+      "id": "feedback:mask_shell",
+      "required": false
+    },
+    {
+      "id": "feedback:mass_probe",
+      "required": false
+    },
+    {
+      "id": "feedback:material_probe",
+      "required": false
+    },
+    {
+      "id": "feedback:matrix_tally",
+      "required": false
+    },
+    {
+      "id": "feedback:meal",
+      "required": false
+    },
+    {
+      "id": "feedback:mechanical_hammer",
+      "required": false
+    },
+    {
+      "id": "feedback:mechanical_press",
+      "required": false
+    },
+    {
+      "id": "feedback:membrane_sensor",
+      "required": false
+    },
+    {
+      "id": "feedback:memory_board",
+      "required": false
+    },
+    {
+      "id": "feedback:memory_drum",
+      "required": false
+    },
+    {
+      "id": "feedback:metacarpal_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:metal_mold",
+      "required": false
+    },
+    {
+      "id": "feedback:micro_core",
+      "required": false
+    },
+    {
+      "id": "feedback:micro_wedge",
+      "required": false
+    },
+    {
+      "id": "feedback:mint",
+      "required": false
+    },
+    {
+      "id": "feedback:mint_crystal",
+      "required": false
+    },
+    {
+      "id": "feedback:mint_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "feedback:mint_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:mixer",
+      "required": false
+    },
+    {
+      "id": "feedback:mixture",
+      "required": false
+    },
+    {
+      "id": "feedback:modular_blueprint",
+      "required": false
+    },
+    {
+      "id": "feedback:module_actuator",
+      "required": false
+    },
+    {
+      "id": "feedback:module_blade",
+      "required": false
+    },
+    {
+      "id": "feedback:module_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:module_coil",
+      "required": false
+    },
+    {
+      "id": "feedback:module_dispenser",
+      "required": false
+    },
+    {
+      "id": "feedback:module_heatpump",
+      "required": false
+    },
+    {
+      "id": "feedback:module_mask",
+      "required": false
+    },
+    {
+      "id": "feedback:module_mount",
+      "required": false
+    },
+    {
+      "id": "feedback:module_optic",
+      "required": false
+    },
+    {
+      "id": "feedback:module_plating",
+      "required": false
+    },
+    {
+      "id": "feedback:module_program",
+      "required": false
+    },
+    {
+      "id": "feedback:module_spring",
+      "required": false
+    },
+    {
+      "id": "feedback:module_thermal",
+      "required": false
+    },
+    {
+      "id": "feedback:module_thruster",
+      "required": false
+    },
+    {
+      "id": "feedback:module_tread",
+      "required": false
+    },
+    {
+      "id": "feedback:module_winch",
+      "required": false
+    },
+    {
+      "id": "feedback:module_wiring",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_alnico_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_aluminium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_aluminium_foam_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_aluminium_lead_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_amethyst_bronze_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_antimony_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_babbitt_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_bell_metal_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_beryllium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_beryllium_copper_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_bismuth_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_borosilicate_glass_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_brass_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_bronze_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_cadmium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_cast_iron_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_cast_netherite_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_cermet_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_chromium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_cobalt_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_constantan_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_copper_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_cupronickel_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_duralumin_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_electrum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_aer_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_alienis_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_alkimia_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_aqua_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_auram_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_aversio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_bestia_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_cognitio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_desiderium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_exanimis_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_fabrico_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_gelum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_herba_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_humanus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_ignis_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_instrumentum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_lux_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_machina_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_metallum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_mortuus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_motus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_ordo_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_perditio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_permutatio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_potentia_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_praecantatio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_praemunio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_sensus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_spiritus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_tenebrae_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_terra_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_vacuos_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_victus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_vinculum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_vitium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_vitreus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_essentia_volatus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_galinstan_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_gallium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_garnet_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_glass_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_gold_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_high_speed_steel_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_indium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_invar_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_iron_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_jade_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_lead_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_lithium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_lumen_glass_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_magnesium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_manganese_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_manganese_steel_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_mercury_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_molybdenum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_nichrome_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_nickel_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_optical_glass_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_palladium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_pewter_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_platinum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_quartz_glass_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_redstone_chromium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_rose_gold_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_ruby_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_shakudo_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_silica_glass_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_silicon_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_silicon_crude_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_silver_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_slag_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_sodium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_solder_free_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_solder_leaded_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_stainless_steel_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_steel_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_stellite_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_aer_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_alienis_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_alkimia_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_aqua_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_auram_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_aversio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_bestia_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_cognitio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_desiderium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_exanimis_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_fabrico_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_gelum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_herba_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_humanus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_ignis_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_instrumentum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_lux_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_machina_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_metallum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_mortuus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_motus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_ordo_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_perditio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_permutatio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_potentia_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_praecantatio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_praemunio_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_sensus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_spiritus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_tenebrae_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_terra_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_vacuos_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_victus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_vinculum_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_vitium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_vitreus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thaumium_volatus_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thorium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_thorium_tungsten_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_tin_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_titanium_6al_4v_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_titanium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_titanium_carbide_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_tourmaline_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_tungsten_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_tungsten_carbide_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_uranium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_uranium_glass_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_vanadium_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_woods_metal_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_wrought_iron_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_zinc_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molybdenum_calcine",
+      "required": false
+    },
+    {
+      "id": "feedback:mortar",
+      "required": false
+    },
+    {
+      "id": "feedback:mote",
+      "required": false
+    },
+    {
+      "id": "feedback:motor_fitting",
+      "required": false
+    },
+    {
+      "id": "feedback:motor_winding",
+      "required": false
+    },
+    {
+      "id": "feedback:multimeter",
+      "required": false
+    },
+    {
+      "id": "feedback:muzzle_brake",
+      "required": false
+    },
+    {
+      "id": "feedback:naphtha_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:nether_gold_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:nether_quartz_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:netherite_green_compact",
+      "required": false
+    },
+    {
+      "id": "feedback:netherite_powder",
+      "required": false
+    },
+    {
+      "id": "feedback:neutron_reflector",
+      "required": false
+    },
+    {
+      "id": "feedback:nickel_sulfate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:nitric_acid_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:nitrogen_ice",
+      "required": false
+    },
+    {
+      "id": "feedback:nitrogen_seep",
+      "required": false
+    },
+    {
+      "id": "feedback:nitroglycerin_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:noisemaker",
+      "required": false
+    },
+    {
+      "id": "feedback:noodles",
+      "required": false
+    },
+    {
+      "id": "feedback:note_block",
+      "required": false
+    },
+    {
+      "id": "feedback:note_body",
+      "required": false
+    },
+    {
+      "id": "feedback:objective_lens",
+      "required": false
+    },
+    {
+      "id": "feedback:observer",
+      "required": false
+    },
+    {
+      "id": "feedback:obturator",
+      "required": false
+    },
+    {
+      "id": "feedback:onion",
+      "required": false
+    },
+    {
+      "id": "feedback:onion_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:optical_terminal",
+      "required": false
+    },
+    {
+      "id": "feedback:orb_absorber",
+      "required": false
+    },
+    {
+      "id": "feedback:order_reader",
+      "required": false
+    },
+    {
+      "id": "feedback:ore_pickup",
+      "required": false
+    },
+    {
+      "id": "feedback:ore_tap",
+      "required": false
+    },
+    {
+      "id": "feedback:ornament_crest",
+      "required": false
+    },
+    {
+      "id": "feedback:ornament_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:oscilloscope",
+      "required": false
+    },
+    {
+      "id": "feedback:osmium_green_compact",
+      "required": false
+    },
+    {
+      "id": "feedback:osmium_powder",
+      "required": false
+    },
+    {
+      "id": "feedback:osmium_sponge",
+      "required": false
+    },
+    {
+      "id": "feedback:overgarment",
+      "required": false
+    },
+    {
+      "id": "feedback:overgarment_cloth",
+      "required": false
+    },
+    {
+      "id": "feedback:overspeed_trip",
+      "required": false
+    },
+    {
+      "id": "feedback:pallet_rack",
+      "required": false
+    },
+    {
+      "id": "feedback:pastry_dough",
+      "required": false
+    },
+    {
+      "id": "feedback:pastry_shell",
+      "required": false
+    },
+    {
+      "id": "feedback:pendant",
+      "required": false
+    },
+    {
+      "id": "feedback:pendant_setting",
+      "required": false
+    },
+    {
+      "id": "feedback:penstock",
+      "required": false
+    },
+    {
+      "id": "feedback:pepper",
+      "required": false
+    },
+    {
+      "id": "feedback:pepper_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:phenolic_resin_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:phosphor_display",
+      "required": false
+    },
+    {
+      "id": "feedback:photocell",
+      "required": false
+    },
+    {
+      "id": "feedback:photograph",
+      "required": false
+    },
+    {
+      "id": "feedback:photomultiplier",
+      "required": false
+    },
+    {
+      "id": "feedback:physics_wand",
+      "required": false
+    },
+    {
+      "id": "feedback:pickaxe_head",
+      "required": false
+    },
+    {
+      "id": "feedback:pie",
+      "required": false
+    },
+    {
+      "id": "feedback:piston",
+      "required": false
+    },
+    {
+      "id": "feedback:piston_cylinder",
+      "required": false
+    },
+    {
+      "id": "feedback:piston_joint",
+      "required": false
+    },
+    {
+      "id": "feedback:piston_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:piston_set",
+      "required": false
+    },
+    {
+      "id": "feedback:piton",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_arm_long",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_arm_medium",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_arm_short",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_mast",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_tip_break",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_tip_collect",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_tip_cut",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_tip_feed",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_tip_plant",
+      "required": false
+    },
+    {
+      "id": "feedback:pivot_tip_strike",
+      "required": false
+    },
+    {
+      "id": "feedback:plasma_head",
+      "required": false
+    },
+    {
+      "id": "feedback:plutonium_fuel_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:pod",
+      "required": false
+    },
+    {
+      "id": "feedback:polyester_melt_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:polyethylene_melt_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:porous_aggregate",
+      "required": false
+    },
+    {
+      "id": "feedback:porous_sinter",
+      "required": false
+    },
+    {
+      "id": "feedback:potion",
+      "required": false
+    },
+    {
+      "id": "feedback:potion_salts",
+      "required": false
+    },
+    {
+      "id": "feedback:power_cutter",
+      "required": false
+    },
+    {
+      "id": "feedback:preheat_coil",
+      "required": false
+    },
+    {
+      "id": "feedback:prep_table",
+      "required": false
+    },
+    {
+      "id": "feedback:presence_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:pressed_mold",
+      "required": false
+    },
+    {
+      "id": "feedback:pressure_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:pressure_vessel",
+      "required": false
+    },
+    {
+      "id": "feedback:programmed_junction",
+      "required": false
+    },
+    {
+      "id": "feedback:programmer",
+      "required": false
+    },
+    {
+      "id": "feedback:prop_blades",
+      "required": false
+    },
+    {
+      "id": "feedback:prop_hub",
+      "required": false
+    },
+    {
+      "id": "feedback:propeller",
+      "required": false
+    },
+    {
+      "id": "feedback:pry_head",
+      "required": false
+    },
+    {
+      "id": "feedback:ptfe_powder",
+      "required": false
+    },
+    {
+      "id": "feedback:puddling_furnace",
+      "required": false
+    },
+    {
+      "id": "feedback:pulse_seat",
+      "required": false
+    },
+    {
+      "id": "feedback:pump",
+      "required": false
+    },
+    {
+      "id": "feedback:pump_charge",
+      "required": false
+    },
+    {
+      "id": "feedback:pump_impeller",
+      "required": false
+    },
+    {
+      "id": "feedback:punch_card",
+      "required": false
+    },
+    {
+      "id": "feedback:purified_redstone",
+      "required": false
+    },
+    {
+      "id": "feedback:pyrite",
+      "required": false
+    },
+    {
+      "id": "feedback:pyrite_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:pyro_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:pyrometer",
+      "required": false
+    },
+    {
+      "id": "feedback:quartz_glass_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:quiver",
+      "required": false
+    },
+    {
+      "id": "feedback:quiver_case",
+      "required": false
+    },
+    {
+      "id": "feedback:rack_fitting_bin",
+      "required": false
+    },
+    {
+      "id": "feedback:rack_fitting_cabinet",
+      "required": false
+    },
+    {
+      "id": "feedback:rack_fitting_cold_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:rack_fitting_hopper",
+      "required": false
+    },
+    {
+      "id": "feedback:rack_fitting_liner",
+      "required": false
+    },
+    {
+      "id": "feedback:rack_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:rack_shelf",
+      "required": false
+    },
+    {
+      "id": "feedback:radiation_lined_cloth",
+      "required": false
+    },
+    {
+      "id": "feedback:radiation_source",
+      "required": false
+    },
+    {
+      "id": "feedback:radiator",
+      "required": false
+    },
+    {
+      "id": "feedback:radiator_panel",
+      "required": false
+    },
+    {
+      "id": "feedback:radio_set",
+      "required": false
+    },
+    {
+      "id": "feedback:rare_earth_magnet_blank",
+      "required": false
+    },
+    {
+      "id": "feedback:rare_earth_magnet_green_compact",
+      "required": false
+    },
+    {
+      "id": "feedback:rare_earth_magnet_powder",
+      "required": false
+    },
+    {
+      "id": "feedback:rare_earth_residue",
+      "required": false
+    },
+    {
+      "id": "feedback:raven_enchanting_table",
+      "required": false
+    },
+    {
+      "id": "feedback:raw_lead",
+      "required": false
+    },
+    {
+      "id": "feedback:raw_spatial_slurry_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:raw_tin",
+      "required": false
+    },
+    {
+      "id": "feedback:raw_zinc",
+      "required": false
+    },
+    {
+      "id": "feedback:reach_probe",
+      "required": false
+    },
+    {
+      "id": "feedback:reactor",
+      "required": false
+    },
+    {
+      "id": "feedback:reactor_core",
+      "required": false
+    },
+    {
+      "id": "feedback:reboiler",
+      "required": false
+    },
+    {
+      "id": "feedback:receiver",
+      "required": false
+    },
+    {
+      "id": "feedback:rectifier",
+      "required": false
+    },
+    {
+      "id": "feedback:red_mud",
+      "required": false
+    },
+    {
+      "id": "feedback:redstone_emitter",
+      "required": false
+    },
+    {
+      "id": "feedback:redstone_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:redstone_receiver",
+      "required": false
+    },
+    {
+      "id": "feedback:reflow_oven",
+      "required": false
+    },
+    {
+      "id": "feedback:refractory_lining",
+      "required": false
+    },
+    {
+      "id": "feedback:refrigeration_unit",
+      "required": false
+    },
+    {
+      "id": "feedback:regolith",
+      "required": false
+    },
+    {
+      "id": "feedback:relay",
+      "required": false
+    },
+    {
+      "id": "feedback:relay_organ",
+      "required": false
+    },
+    {
+      "id": "feedback:relief_valve",
+      "required": false
+    },
+    {
+      "id": "feedback:relief_vent",
+      "required": false
+    },
+    {
+      "id": "feedback:reloading_press",
+      "required": false
+    },
+    {
+      "id": "feedback:research_table",
+      "required": false
+    },
+    {
+      "id": "feedback:resonance_weight",
+      "required": false
+    },
+    {
+      "id": "feedback:resonator",
+      "required": false
+    },
+    {
+      "id": "feedback:resonator_crystal",
+      "required": false
+    },
+    {
+      "id": "feedback:resonator_electrode",
+      "required": false
+    },
+    {
+      "id": "feedback:respirator",
+      "required": false
+    },
+    {
+      "id": "feedback:respirator_face",
+      "required": false
+    },
+    {
+      "id": "feedback:rhenium_green_compact",
+      "required": false
+    },
+    {
+      "id": "feedback:rhenium_oxide",
+      "required": false
+    },
+    {
+      "id": "feedback:rhenium_powder",
+      "required": false
+    },
+    {
+      "id": "feedback:rhenium_sponge",
+      "required": false
+    },
+    {
+      "id": "feedback:rice",
+      "required": false
+    },
+    {
+      "id": "feedback:rice_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:ring",
+      "required": false
+    },
+    {
+      "id": "feedback:ring_band",
+      "required": false
+    },
+    {
+      "id": "feedback:ring_gear",
+      "required": false
+    },
+    {
+      "id": "feedback:ripeness_probe",
+      "required": false
+    },
+    {
+      "id": "feedback:rite",
+      "required": false
+    },
+    {
+      "id": "feedback:roasted_pumpkin",
+      "required": false
+    },
+    {
+      "id": "feedback:robot",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_arm",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_beacon",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_board",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_chassis",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_dock",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_drive",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_head",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_loader",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_mast",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_radio",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_reel",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_sensor",
+      "required": false
+    },
+    {
+      "id": "feedback:robot_tether",
+      "required": false
+    },
+    {
+      "id": "feedback:roll",
+      "required": false
+    },
+    {
+      "id": "feedback:roll_body",
+      "required": false
+    },
+    {
+      "id": "feedback:rolling_mill",
+      "required": false
+    },
+    {
+      "id": "feedback:rose_crystal",
+      "required": false
+    },
+    {
+      "id": "feedback:rose_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "feedback:rotary_bearing",
+      "required": false
+    },
+    {
+      "id": "feedback:rotation_adapter",
+      "required": false
+    },
+    {
+      "id": "feedback:rub_generator",
+      "required": false
+    },
+    {
+      "id": "feedback:rust_stained_rock",
+      "required": false
+    },
+    {
+      "id": "feedback:rusty_soil",
+      "required": false
+    },
+    {
+      "id": "feedback:salt",
+      "required": false
+    },
+    {
+      "id": "feedback:salt_deposit",
+      "required": false
+    },
+    {
+      "id": "feedback:saltpetre",
+      "required": false
+    },
+    {
+      "id": "feedback:saltpetre_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:sandwich",
+      "required": false
+    },
+    {
+      "id": "feedback:sauce_bottle",
+      "required": false
+    },
+    {
+      "id": "feedback:saw_blade",
+      "required": false
+    },
+    {
+      "id": "feedback:saw_head",
+      "required": false
+    },
+    {
+      "id": "feedback:sawblade",
+      "required": false
+    },
+    {
+      "id": "feedback:scarf",
+      "required": false
+    },
+    {
+      "id": "feedback:scarf_cloth",
+      "required": false
+    },
+    {
+      "id": "feedback:scintillation_counter",
+      "required": false
+    },
+    {
+      "id": "feedback:scram_trip",
+      "required": false
+    },
+    {
+      "id": "feedback:scrap_metal",
+      "required": false
+    },
+    {
+      "id": "feedback:scratch_files",
+      "required": false
+    },
+    {
+      "id": "feedback:scrubbing_bed",
+      "required": false
+    },
+    {
+      "id": "feedback:sculk_grower",
+      "required": false
+    },
+    {
+      "id": "feedback:sculk_relay",
+      "required": false
+    },
+    {
+      "id": "feedback:second_noisemaker",
+      "required": false
+    },
+    {
+      "id": "feedback:seep",
+      "required": false
+    },
+    {
+      "id": "feedback:selector_switch",
+      "required": false
+    },
+    {
+      "id": "feedback:shaft",
+      "required": false
+    },
+    {
+      "id": "feedback:shears",
+      "required": false
+    },
+    {
+      "id": "feedback:shears_blade",
+      "required": false
+    },
+    {
+      "id": "feedback:sheathed_billet",
+      "required": false
+    },
+    {
+      "id": "feedback:sheave",
+      "required": false
+    },
+    {
+      "id": "feedback:shield",
+      "required": false
+    },
+    {
+      "id": "feedback:shield_face",
+      "required": false
+    },
+    {
+      "id": "feedback:shield_rim",
+      "required": false
+    },
+    {
+      "id": "feedback:shock_capsule",
+      "required": false
+    },
+    {
+      "id": "feedback:shock_lead",
+      "required": false
+    },
+    {
+      "id": "feedback:shock_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:shovel_delegate",
+      "required": false
+    },
+    {
+      "id": "feedback:shovel_head",
+      "required": false
+    },
+    {
+      "id": "feedback:shuttle_head",
+      "required": false
+    },
+    {
+      "id": "feedback:sickle_head",
+      "required": false
+    },
+    {
+      "id": "feedback:sight",
+      "required": false
+    },
+    {
+      "id": "feedback:silicate_slag",
+      "required": false
+    },
+    {
+      "id": "feedback:silver_chloride_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:skewer",
+      "required": false
+    },
+    {
+      "id": "feedback:skillet",
+      "required": false
+    },
+    {
+      "id": "feedback:sky_notebook",
+      "required": false
+    },
+    {
+      "id": "feedback:slag_block",
+      "required": false
+    },
+    {
+      "id": "feedback:slide",
+      "required": false
+    },
+    {
+      "id": "feedback:slider_joint",
+      "required": false
+    },
+    {
+      "id": "feedback:small_cog",
+      "required": false
+    },
+    {
+      "id": "feedback:small_pulley",
+      "required": false
+    },
+    {
+      "id": "feedback:smelter_tap",
+      "required": false
+    },
+    {
+      "id": "feedback:smeltery_brick",
+      "required": false
+    },
+    {
+      "id": "feedback:smeltery_bricks",
+      "required": false
+    },
+    {
+      "id": "feedback:smeltery_controller",
+      "required": false
+    },
+    {
+      "id": "feedback:smeltery_drain",
+      "required": false
+    },
+    {
+      "id": "feedback:smeltery_faucet",
+      "required": false
+    },
+    {
+      "id": "feedback:smithing_table",
+      "required": false
+    },
+    {
+      "id": "feedback:smoker",
+      "required": false
+    },
+    {
+      "id": "feedback:soap",
+      "required": false
+    },
+    {
+      "id": "feedback:sodium_aluminate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:sodium_tungstate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:solar_mirror",
+      "required": false
+    },
+    {
+      "id": "feedback:soldering_iron",
+      "required": false
+    },
+    {
+      "id": "feedback:solution_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:soot",
+      "required": false
+    },
+    {
+      "id": "feedback:sooty_soil",
+      "required": false
+    },
+    {
+      "id": "feedback:sort_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:sorting_station",
+      "required": false
+    },
+    {
+      "id": "feedback:soul_campfire",
+      "required": false
+    },
+    {
+      "id": "feedback:soul_channeler",
+      "required": false
+    },
+    {
+      "id": "feedback:soul_coil",
+      "required": false
+    },
+    {
+      "id": "feedback:soul_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:soul_oil_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:soul_resin_melt_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:soul_seep",
+      "required": false
+    },
+    {
+      "id": "feedback:soul_trigger",
+      "required": false
+    },
+    {
+      "id": "feedback:source_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:source_hearth",
+      "required": false
+    },
+    {
+      "id": "feedback:source_tuner",
+      "required": false
+    },
+    {
+      "id": "feedback:soybean",
+      "required": false
+    },
+    {
+      "id": "feedback:soybean_oil_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:soybean_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:spark_plug",
+      "required": false
+    },
+    {
+      "id": "feedback:spatula",
+      "required": false
+    },
+    {
+      "id": "feedback:spatula_blade",
+      "required": false
+    },
+    {
+      "id": "feedback:spectacle_frame",
+      "required": false
+    },
+    {
+      "id": "feedback:spectacles",
+      "required": false
+    },
+    {
+      "id": "feedback:spectrometer",
+      "required": false
+    },
+    {
+      "id": "feedback:spell_receiver",
+      "required": false
+    },
+    {
+      "id": "feedback:spellbook",
+      "required": false
+    },
+    {
+      "id": "feedback:spellbook_clasp",
+      "required": false
+    },
+    {
+      "id": "feedback:spellbook_cover",
+      "required": false
+    },
+    {
+      "id": "feedback:spellbook_inlay",
+      "required": false
+    },
+    {
+      "id": "feedback:spellbook_pages",
+      "required": false
+    },
+    {
+      "id": "feedback:spellbook_ribbons",
+      "required": false
+    },
+    {
+      "id": "feedback:spent_blaze_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:spent_fuel_pool",
+      "required": false
+    },
+    {
+      "id": "feedback:spent_fuel_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:spirit_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:spoon",
+      "required": false
+    },
+    {
+      "id": "feedback:spoon_bowl",
+      "required": false
+    },
+    {
+      "id": "feedback:spring_gun_barrel",
+      "required": false
+    },
+    {
+      "id": "feedback:spring_gun_receiver",
+      "required": false
+    },
+    {
+      "id": "feedback:spring_mount",
+      "required": false
+    },
+    {
+      "id": "feedback:staff",
+      "required": false
+    },
+    {
+      "id": "feedback:staff_butt",
+      "required": false
+    },
+    {
+      "id": "feedback:staff_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:staff_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:star_burner",
+      "required": false
+    },
+    {
+      "id": "feedback:star_seat",
+      "required": false
+    },
+    {
+      "id": "feedback:starter",
+      "required": false
+    },
+    {
+      "id": "feedback:steam_engine",
+      "required": false
+    },
+    {
+      "id": "feedback:steam_turbine",
+      "required": false
+    },
+    {
+      "id": "feedback:steamed_rice",
+      "required": false
+    },
+    {
+      "id": "feedback:stearic_acid_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:steel_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:stockpot",
+      "required": false
+    },
+    {
+      "id": "feedback:stoker",
+      "required": false
+    },
+    {
+      "id": "feedback:stonecutter",
+      "required": false
+    },
+    {
+      "id": "feedback:store_core",
+      "required": false
+    },
+    {
+      "id": "feedback:strand_clasp",
+      "required": false
+    },
+    {
+      "id": "feedback:straw",
+      "required": false
+    },
+    {
+      "id": "feedback:strike_post",
+      "required": false
+    },
+    {
+      "id": "feedback:strobe_tachometer",
+      "required": false
+    },
+    {
+      "id": "feedback:suit_module",
+      "required": false
+    },
+    {
+      "id": "feedback:sulfur",
+      "required": false
+    },
+    {
+      "id": "feedback:sulfur_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:sulfuric_acid_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:superconductor_blend",
+      "required": false
+    },
+    {
+      "id": "feedback:suppressor",
+      "required": false
+    },
+    {
+      "id": "feedback:survey_meter",
+      "required": false
+    },
+    {
+      "id": "feedback:sword_guard",
+      "required": false
+    },
+    {
+      "id": "feedback:synchro_ring",
+      "required": false
+    },
+    {
+      "id": "feedback:synthetic_pearl",
+      "required": false
+    },
+    {
+      "id": "feedback:taint_glaze",
+      "required": false
+    },
+    {
+      "id": "feedback:tallow",
+      "required": false
+    },
+    {
+      "id": "feedback:tank_shell",
+      "required": false
+    },
+    {
+      "id": "feedback:tarnished_soil",
+      "required": false
+    },
+    {
+      "id": "feedback:teleportant_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:telescope",
+      "required": false
+    },
+    {
+      "id": "feedback:telescope_tube",
+      "required": false
+    },
+    {
+      "id": "feedback:tempered_steel",
+      "required": false
+    },
+    {
+      "id": "feedback:tension_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:terephthalic_acid_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:test_strip",
+      "required": false
+    },
+    {
+      "id": "feedback:tether_lead",
+      "required": false
+    },
+    {
+      "id": "feedback:thermal_sleeve",
+      "required": false
+    },
+    {
+      "id": "feedback:thermal_store",
+      "required": false
+    },
+    {
+      "id": "feedback:thermal_valve",
+      "required": false
+    },
+    {
+      "id": "feedback:thermo_leg",
+      "required": false
+    },
+    {
+      "id": "feedback:thermo_wire",
+      "required": false
+    },
+    {
+      "id": "feedback:thermocouple_probe",
+      "required": false
+    },
+    {
+      "id": "feedback:thermoelectric_generator",
+      "required": false
+    },
+    {
+      "id": "feedback:thermometer",
+      "required": false
+    },
+    {
+      "id": "feedback:thorium_fuel_rod",
+      "required": false
+    },
+    {
+      "id": "feedback:thorium_hydroxide_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:thresher",
+      "required": false
+    },
+    {
+      "id": "feedback:thruster",
+      "required": false
+    },
+    {
+      "id": "feedback:thruster_nozzle",
+      "required": false
+    },
+    {
+      "id": "feedback:tilt_hammer",
+      "required": false
+    },
+    {
+      "id": "feedback:timer",
+      "required": false
+    },
+    {
+      "id": "feedback:tin_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:tin_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:tire_hub_large",
+      "required": false
+    },
+    {
+      "id": "feedback:tire_hub_medium",
+      "required": false
+    },
+    {
+      "id": "feedback:tire_hub_small",
+      "required": false
+    },
+    {
+      "id": "feedback:tire_rubber",
+      "required": false
+    },
+    {
+      "id": "feedback:titanium_tetrachloride_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:titanyl_sulfate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:token_reader",
+      "required": false
+    },
+    {
+      "id": "feedback:tomato",
+      "required": false
+    },
+    {
+      "id": "feedback:tomato_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:tongs",
+      "required": false
+    },
+    {
+      "id": "feedback:tool_binding",
+      "required": false
+    },
+    {
+      "id": "feedback:tool_pommel",
+      "required": false
+    },
+    {
+      "id": "feedback:tool_tip",
+      "required": false
+    },
+    {
+      "id": "feedback:torque_arm",
+      "required": false
+    },
+    {
+      "id": "feedback:trace_board",
+      "required": false
+    },
+    {
+      "id": "feedback:trade_tap",
+      "required": false
+    },
+    {
+      "id": "feedback:transmission",
+      "required": false
+    },
+    {
+      "id": "feedback:tray",
+      "required": false
+    },
+    {
+      "id": "feedback:tray_deck",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_binder",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_chemistry_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_chemistry_2",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_electricity_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_electricity_2",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_electricity_3",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_electricity_4",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_engines_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_engines_2",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_exosuits_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_experience_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_experience_2",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_explosives_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_guns_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_guns_2",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_machine_shop_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_machine_shop_2",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_nuclear_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_nuclear_2",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_propellers_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_robots_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_rockets_1",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_rockets_2",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_shelf",
+      "required": false
+    },
+    {
+      "id": "feedback:treatise_wandering_lights_1",
+      "required": false
+    },
+    {
+      "id": "feedback:trigger_group",
+      "required": false
+    },
+    {
+      "id": "feedback:tube",
+      "required": false
+    },
+    {
+      "id": "feedback:tube_cathode",
+      "required": false
+    },
+    {
+      "id": "feedback:tube_envelope",
+      "required": false
+    },
+    {
+      "id": "feedback:tube_grid",
+      "required": false
+    },
+    {
+      "id": "feedback:tube_junction",
+      "required": false
+    },
+    {
+      "id": "feedback:tube_plate",
+      "required": false
+    },
+    {
+      "id": "feedback:tube_station",
+      "required": false
+    },
+    {
+      "id": "feedback:tuned_eye",
+      "required": false
+    },
+    {
+      "id": "feedback:tungsten_carbide_green_compact",
+      "required": false
+    },
+    {
+      "id": "feedback:tungsten_carbide_powder",
+      "required": false
+    },
+    {
+      "id": "feedback:turbine_house",
+      "required": false
+    },
+    {
+      "id": "feedback:turbine_stage",
+      "required": false
+    },
+    {
+      "id": "feedback:turnip",
+      "required": false
+    },
+    {
+      "id": "feedback:turnip_seed",
+      "required": false
+    },
+    {
+      "id": "feedback:tuyere",
+      "required": false
+    },
+    {
+      "id": "feedback:unified_theory",
+      "required": false
+    },
+    {
+      "id": "feedback:unlearning_token",
+      "required": false
+    },
+    {
+      "id": "feedback:unstable_spatial_solvent_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:uranyl_sulfate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:usb_drive",
+      "required": false
+    },
+    {
+      "id": "feedback:usb_port",
+      "required": false
+    },
+    {
+      "id": "feedback:vacuum_dryer",
+      "required": false
+    },
+    {
+      "id": "feedback:vacuum_pump",
+      "required": false
+    },
+    {
+      "id": "feedback:vacuum_tube",
+      "required": false
+    },
+    {
+      "id": "feedback:valve",
+      "required": false
+    },
+    {
+      "id": "feedback:vent_valve",
+      "required": false
+    },
+    {
+      "id": "feedback:vessel_port",
+      "required": false
+    },
+    {
+      "id": "feedback:vessel_shell",
+      "required": false
+    },
+    {
+      "id": "feedback:vial_body",
+      "required": false
+    },
+    {
+      "id": "feedback:vice",
+      "required": false
+    },
+    {
+      "id": "feedback:vis_coil",
+      "required": false
+    },
+    {
+      "id": "feedback:vis_tap",
+      "required": false
+    },
+    {
+      "id": "feedback:voxel_case",
+      "required": false
+    },
+    {
+      "id": "feedback:waist_band",
+      "required": false
+    },
+    {
+      "id": "feedback:waist_belt",
+      "required": false
+    },
+    {
+      "id": "feedback:ward_gauge",
+      "required": false
+    },
+    {
+      "id": "feedback:warehouse_dock",
+      "required": false
+    },
+    {
+      "id": "feedback:warehouse_rail",
+      "required": false
+    },
+    {
+      "id": "feedback:water_wheel",
+      "required": false
+    },
+    {
+      "id": "feedback:waterjet_head",
+      "required": false
+    },
+    {
+      "id": "feedback:weld_tool",
+      "required": false
+    },
+    {
+      "id": "feedback:welding_die",
+      "required": false
+    },
+    {
+      "id": "feedback:welding_die_blank",
+      "required": false
+    },
+    {
+      "id": "feedback:wellhead",
+      "required": false
+    },
+    {
+      "id": "feedback:wheel_blank",
+      "required": false
+    },
+    {
+      "id": "feedback:wheel_rim",
+      "required": false
+    },
+    {
+      "id": "feedback:whisker",
+      "required": false
+    },
+    {
+      "id": "feedback:wick",
+      "required": false
+    },
+    {
+      "id": "feedback:wide_tube",
+      "required": false
+    },
+    {
+      "id": "feedback:winch",
+      "required": false
+    },
+    {
+      "id": "feedback:wire_die",
+      "required": false
+    },
+    {
+      "id": "feedback:wire_drawer",
+      "required": false
+    },
+    {
+      "id": "feedback:wood_tar_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:wooden_skewer",
+      "required": false
+    },
+    {
+      "id": "feedback:woodworking_table",
+      "required": false
+    },
+    {
+      "id": "feedback:worn_netherite_bits",
+      "required": false
+    },
+    {
+      "id": "feedback:wrap",
+      "required": false
+    },
+    {
+      "id": "feedback:wrench",
+      "required": false
+    },
+    {
+      "id": "feedback:xp_container",
+      "required": false
+    },
+    {
+      "id": "feedback:xp_meter",
+      "required": false
+    },
+    {
+      "id": "feedback:xp_wire",
+      "required": false
+    },
+    {
+      "id": "feedback:xylene_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:zinc_ingot",
+      "required": false
+    },
+    {
+      "id": "feedback:zinc_ore",
+      "required": false
+    },
+    {
+      "id": "feedback:zinc_sulfate_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:zinc_violet",
+      "required": false
+    },
+    {
+      "id": "feedback:zoom_coil",
+      "required": false
+    },
+    {
+      "id": "feedback:nuclear_rune",
+      "required": false
+    },
+    {
+      "id": "feedback:nuclear_upgrade_orb",
+      "required": false
+    }
+  ]
+}

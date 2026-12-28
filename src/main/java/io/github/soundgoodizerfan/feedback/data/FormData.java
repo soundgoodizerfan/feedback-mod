@@ -259,6 +259,17 @@ public final class FormData {
                     formTag(new Material.Located(g.material(), FormItems.materials().get(g.material()), g.form())))),
                     net.minecraft.core.registries.BuiltInRegistries.ITEM, g.item().get()));
             listed((located, id) -> tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, formTag(located))).addOptional(id));
+            // Twilight Forest's uncrafting table finds a recipe by its result's item id alone and lets the player pick any member of an
+            // ingredient tag, so it would hand back metals a modular part or a machine was never made of. A material's own forms name their metal.
+            var uncraftable = tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                    ResourceLocation.fromNamespaceAndPath("twilightforest", "banned_uncraftables")));
+            Set<ResourceLocation> forms = FormItems.all().stream().map(g -> g.item().getId()).collect(java.util.stream.Collectors.toSet());
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet().stream()
+                    .filter(id -> id.getNamespace().equals(Feedback.MOD_ID) && !forms.contains(id))
+                    .sorted(java.util.Comparator.comparing(ResourceLocation::toString))
+                    .forEach(uncraftable::addOptional);
+            // Registered only with Iron's Spells, so datagen cannot see them.
+            uncraftable.addOptional(Feedback.id("nuclear_rune")).addOptional(Feedback.id("nuclear_upgrade_orb"));
         }
     }
 
@@ -298,6 +309,8 @@ public final class FormData {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(Feedback.id("thermal_sourcelink"));
             tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(Feedback.id("radiant_sourcelink"));
             tag(BlockTags.MINEABLE_WITH_PICKAXE).addOptional(Feedback.id("resonant_sourcelink"));
+            tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("twilightforest", "time_core_excluded")))
+                    .addOptional(Feedback.id("thermal_sourcelink")).addOptional(Feedback.id("radiant_sourcelink")).addOptional(Feedback.id("resonant_sourcelink"));
             tag(io.github.soundgoodizerfan.feedback.registry.FTags.INSTRUMENT_CARRIERS)
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.CONTROLLER.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.ELECTRIC_CONTROLLER.get())
@@ -328,6 +341,10 @@ public final class FormData {
                     .filter(e -> e.getKey().location().getNamespace().equals(Feedback.MOD_ID))
                     .forEach(e -> {
                         Block b = e.getValue();
+                        // Twilight Forest's time tree gives nearby block entities extra ticks: a machine would run faster for no Work (interop tag).
+                        if (b instanceof net.minecraft.world.level.block.EntityBlock)
+                            tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                                    ResourceLocation.fromNamespaceAndPath("twilightforest", "time_core_excluded"))).addOptional(e.getKey().location());
                         var st = b.defaultBlockState();
                         if (b instanceof net.minecraft.world.level.block.LiquidBlock
                                 || st.getDestroySpeed(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,

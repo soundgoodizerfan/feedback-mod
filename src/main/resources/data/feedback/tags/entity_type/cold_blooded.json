@@ -73,6 +73,17 @@
     { "id": "deeperdarker:angler_fish", "required": false },
     { "id": "irons_spellbooks:firefly_swarm", "required": false },
     { "id": "irons_spellbooks:ice_spider", "required": false },
-    { "id": "cataclysm:urchinkin", "required": false }
+    { "id": "cataclysm:urchinkin", "required": false },
+    { "id": "twilightforest:hedge_spider", "required": false },
+    { "id": "twilightforest:king_spider", "required": false },
+    { "id": "twilightforest:swarm_spider", "required": false },
+    { "id": "twilightforest:carminite_broodling", "required": false },
+    { "id": "twilightforest:slime_beetle", "required": false },
+    { "id": "twilightforest:pinch_beetle", "required": false },
+    { "id": "twilightforest:towerwood_borer", "required": false },
+    { "id": "twilightforest:naga", "required": false },
+    { "id": "twilightforest:hydra", "required": false },
+    { "id": "twilightforest:helmet_crab", "required": false },
+    { "id": "twilightforest:mosquito_swarm", "required": false }
   ]
 }

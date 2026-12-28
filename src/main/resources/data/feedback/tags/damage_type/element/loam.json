@@ -7,6 +7,7 @@
     {
       "id": "ars_nouveau:crush",
       "required": false
-    }
+    },
+    { "id": "twilightforest:leaf_brain", "required": false }
   ]
 }

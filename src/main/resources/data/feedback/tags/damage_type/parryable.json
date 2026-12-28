@@ -8,6 +8,12 @@
     {
       "id": "#feedback:parryable/goety",
       "required": false
-    }
+    },
+    { "id": "twilightforest:thrown_axe", "required": false },
+    { "id": "twilightforest:thrown_pickaxe", "required": false },
+    { "id": "twilightforest:thrown_block", "required": false },
+    { "id": "twilightforest:falling_ice", "required": false },
+    { "id": "twilightforest:snowball_fight", "required": false },
+    { "id": "twilightforest:schooled", "required": false }
   ]
 }
