@@ -25,5 +25,10 @@
   "parent": "_kind_seafood",
   "attuning_elements": {
     "moros": -25
+  },
+  "accepts": {
+    "dried": [
+      "twilightforest:salmon_jerky"
+    ]
   }
 }

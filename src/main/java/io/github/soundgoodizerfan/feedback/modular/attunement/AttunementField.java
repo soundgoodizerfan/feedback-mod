@@ -572,7 +572,7 @@ public final class AttunementField {
             return true;
         Material.Kind kind = m.kind().orElse(null);
         return kind != null && switch (kind) {
-            case ORGANIC, GRAIN, VEGETABLE, FRUIT, FUNGUS, HERB, FLOWER, ANIMAL, SEAFOOD, DAIRY, DOUGH, DISH -> true;
+            case ORGANIC, GRAIN, VEGETABLE, FRUIT, FUNGUS, HERB, FLOWER, ANIMAL, SEAFOOD, DAIRY, CONFECTION, DOUGH, DISH -> true;
             default -> false;
         };
     }

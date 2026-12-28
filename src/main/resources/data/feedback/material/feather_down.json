@@ -40,5 +40,10 @@
     "brine": -50,
     "zephyr": 75,
     "anima": 25
+  },
+  "accepts": {
+    "feather": [
+      "twilightforest:raven_feather"
+    ]
   }
 }

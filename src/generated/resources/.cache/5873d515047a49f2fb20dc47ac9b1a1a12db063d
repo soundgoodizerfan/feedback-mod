@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T12:54:01.137667877	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-28T13:14:54.608194049	Tags for minecraft:item mod id feedback
 803f163a6f8dd15ae63f694358034fec873ad9ed data/c/tags/item/bayonet_dies/bronze.json
 bc53525f995332ff20de75cd6b9e6fbe466e190a data/c/tags/item/bayonet_dies/cermet.json
 7c73b5fb58d2c671dcb934a0b62efa40f29a30ed data/c/tags/item/bayonet_dies/chromium.json
@@ -99,6 +99,7 @@ e677a60699002246771073369b3caee94a235f80 data/c/tags/item/birdshots/duralumin.js
 8479de48bd7b833be923e429933292a75dde53c6 data/c/tags/item/birdshots/electrum.json
 913243e19371361c85db21dc3cd14c1505c2297b data/c/tags/item/birdshots/elementium.json
 a900a1463242b87d89f8e994119e78350fc090ff data/c/tags/item/birdshots/enriched_fuel_rod.json
+d9824620d055c946b40a35d0a34a5b3c65d7c66b data/c/tags/item/birdshots/fiery.json
 eb286b09371c4aa91fbecb28e56fb2d19aa3cdcd data/c/tags/item/birdshots/fuel_rod.json
 8cef4da500f1fc9a4f77785dd292d7667eb98410 data/c/tags/item/birdshots/gaia.json
 3fcea004c07919a7e472cf55b1e8aa12ba91eeec data/c/tags/item/birdshots/galinstan.json
@@ -116,6 +117,7 @@ ec510895e3fba12163ccc38c45aa13a4bb6a3672 data/c/tags/item/birdshots/ignitium.jso
 d428a5a2b1d7b7a4b3901bce1c4b12cce13ec1bf data/c/tags/item/birdshots/iridium.json
 0d8ba6f4336a16c0f31920c896e0bb2c118d8403 data/c/tags/item/birdshots/iron.json
 f78d941933832c10ed1fb9fc9fbc2ee3f0b79f22 data/c/tags/item/birdshots/iron_bloom.json
+002a2af5c8968e63b2db293abed39333a0cb9602 data/c/tags/item/birdshots/knightmetal.json
 fb8187f23a68d2e72818b810fb99f11dc7f4054b data/c/tags/item/birdshots/lead.json
 58e82d2352deff4e611869bade57bac0759fafb8 data/c/tags/item/birdshots/lithium.json
 a3b84b0b6d4d35d37fa23eaa271183415b50470c data/c/tags/item/birdshots/magnesium.json
@@ -291,6 +293,7 @@ a04bf24f61769caefb6238a1c832c14e2f0426d0 data/c/tags/item/bullets/cursium.json
 a8dcf38693150be60c88705c7e9a85710a866eac data/c/tags/item/bullets/electrum.json
 93edfb3ae04856dc949924bbf45da07482117a06 data/c/tags/item/bullets/elementium.json
 fef7349b8334d62d1ab24da64124240379a34b36 data/c/tags/item/bullets/enriched_fuel_rod.json
+6b28caa1dfe36f12a7ed22c2928ae8946b727316 data/c/tags/item/bullets/fiery.json
 df34470795c4094406ea29937a4b93f49e169d3f data/c/tags/item/bullets/fuel_rod.json
 8b462f9740410242a9f8b993f62ee0eefee9148b data/c/tags/item/bullets/gaia.json
 f7912b612eb465032a26057f8c12378ce7278179 data/c/tags/item/bullets/galinstan.json
@@ -306,6 +309,7 @@ c6bb8833d64781b8667918b9602afc0dd9479304 data/c/tags/item/bullets/hardened_high_
 f1d48bef4a2abd3646a4abf7702bd208b2efe942 data/c/tags/item/bullets/indium.json
 4faceb8a30779b15c1029e06e80fc6046e090db6 data/c/tags/item/bullets/invar.json
 ce3ca322c52d4f580381604294e2b36b6094703d data/c/tags/item/bullets/iron.json
+be43d6b0af9e070f189d514506a17cbb25a0542a data/c/tags/item/bullets/knightmetal.json
 afab08f778dd326158f86a27bacdaa0234282de2 data/c/tags/item/bullets/lead.json
 ad89c4bfcb3c9fcdd36342af612022b66614dfcd data/c/tags/item/bullets/lithium.json
 0f2f5699d5170b3b19233faed613bc6b2f8aa3e4 data/c/tags/item/bullets/magnesium.json
@@ -483,6 +487,7 @@ cbb041b34248025a40ef99c5b1437586d12e399c data/c/tags/item/cases/dark_alloy.json
 c2139fa1a88a534e1265e1e5dbc4336d5aa232a8 data/c/tags/item/cases/electrum.json
 f903507173afea8494e205c7391efa89a296949b data/c/tags/item/cases/elementium.json
 c1c5894c57adae350718564f1ab4a3a190d358d7 data/c/tags/item/cases/enriched_fuel_rod.json
+b5a203ec863c1fc7fb20ff91c755449e539ccf4d data/c/tags/item/cases/fiery.json
 494a3520cba48df8ce4cbdab579996a8787887de data/c/tags/item/cases/fuel_rod.json
 f2c263a28c3e54e1b23b256b3b990e30d3832048 data/c/tags/item/cases/gaia.json
 f4c0e5ac456541d20f76c440df51da4f0eae2fa8 data/c/tags/item/cases/galinstan.json
@@ -498,6 +503,7 @@ c998dd665e0dc60afb13bdf8c189d6af113fe97d data/c/tags/item/cases/iesnium.json
 a7e716fc3bcc9c5fd1616f3136b6ff0b856f4aa0 data/c/tags/item/cases/indium.json
 e006a959f2385a9d001e627b50aecf4b33c73cea data/c/tags/item/cases/invar.json
 44b277d4b8c4aadbefc54cfca25d015ebe91e5dd data/c/tags/item/cases/iron.json
+c3ba41380c674e527842212227873a87bcd691e6 data/c/tags/item/cases/knightmetal.json
 f2107e23362184a68812b26f4ce85d2a6274b3ba data/c/tags/item/cases/lead.json
 c7dfb42d21f3a0c400df6e3ddf9727da068df6db data/c/tags/item/cases/lithium.json
 9f462a27eed20b60bacfadd2ec608169aec09c73 data/c/tags/item/cases/magnesium.json
@@ -623,6 +629,7 @@ e181076a167ebab77f12f7ffde4f477b78defacf data/c/tags/item/coil_springs/cursium.j
 d60907c0acac4464f0d2eed6a2c32ff4e74908ac data/c/tags/item/coil_springs/electrum.json
 46e2e778ea137baba6926b2199823d4450c1f8d8 data/c/tags/item/coil_springs/elementium.json
 e5e01b18e03e11a806009eb95946edc85ba84ce9 data/c/tags/item/coil_springs/enriched_fuel_rod.json
+c570795a02a15a7fb6483653970be3b371d7e667 data/c/tags/item/coil_springs/fiery.json
 2c4a9fb43f3667d8d6c52e8277ed94af16959681 data/c/tags/item/coil_springs/fuel_rod.json
 9239b30d15c32d918e0ea706a9013d7f8a8ba128 data/c/tags/item/coil_springs/gaia.json
 26765be5f0cd54447795f6f1b6dedc9c074c130d data/c/tags/item/coil_springs/galinstan.json
@@ -640,6 +647,7 @@ c78dd3402645028802c35d9bdc0348107d80b284 data/c/tags/item/coil_springs/hardened_
 5634f1f0e2e1f5cd26459a598fe756e2a435146d data/c/tags/item/coil_springs/iridium.json
 89fddccde56be7ac4ea476ef1a1dac5552e86ef4 data/c/tags/item/coil_springs/iron.json
 bf8fa0c3f5e90c9567814d595ee12518a19886a7 data/c/tags/item/coil_springs/iron_bloom.json
+acb06a34eb86386ed114fa92b46bd54d3eac36cb data/c/tags/item/coil_springs/knightmetal.json
 66a1d8ab740ef26c7b5e0a2c5e5a5334542c24d1 data/c/tags/item/coil_springs/lead.json
 d7471c07676fbe2a5201636f463dec7bd665b643 data/c/tags/item/coil_springs/lithium.json
 aa6b2aaae163575e8f57af6d75eb9930af59d580 data/c/tags/item/coil_springs/magnesium.json
@@ -773,6 +781,7 @@ ffa4770a4de89d4ffb57542e0697648c241cdc87 data/c/tags/item/coins/dark_alloy.json
 da32aa4c613bab867f7aa68c605fd9e384f80c52 data/c/tags/item/coins/electrum.json
 fecc384f77efcccb1f18ea36914207c9d7cb3b41 data/c/tags/item/coins/elementium.json
 c9e8cf4466e9ee481e4802b2bbf168be293cab96 data/c/tags/item/coins/enriched_fuel_rod.json
+48c6be969217e81c0b752a076497d1722de64562 data/c/tags/item/coins/fiery.json
 152c01ce779581c3d41c70524b290c1af85b4b38 data/c/tags/item/coins/fuel_rod.json
 d893f5a557cff441b14ea3f77fca386a196806b4 data/c/tags/item/coins/gaia.json
 024090dccbfeab0d9a5e05f5d0beb5e2d8e33104 data/c/tags/item/coins/galinstan.json
@@ -788,6 +797,7 @@ abf5e8dfda34e0a62aa22f32d1c46ad03e68c543 data/c/tags/item/coins/hardened_high_sp
 5d1effe9b8b39a12d2b5933d2d5dd3085e6da89e data/c/tags/item/coins/indium.json
 5aea95b0f0ffbf6a2da005c98c899afd279fe857 data/c/tags/item/coins/invar.json
 31d1918f74095ad8d4d614a05bfbcd8ee51c8156 data/c/tags/item/coins/iron.json
+ee1471c1dbe04bb0a5b193e318eeace451a5edb8 data/c/tags/item/coins/knightmetal.json
 4ef43a90f0e7b42d4681b28e80c56bd21c9d8021 data/c/tags/item/coins/lead.json
 29020504bedb5ee56c419c133aef84c755a7abaf data/c/tags/item/coins/lithium.json
 ca0b47892ea1a8211335cca5dc54adc7af74fd11 data/c/tags/item/coins/magnesium.json
@@ -989,6 +999,7 @@ db5f713fb61178f00ea1a4fb2068b32d96e5e250 data/c/tags/item/crystal_plates/arcane_
 0c04a3e455707d80c1d4aa4b286e4aa51d54d32f data/c/tags/item/crystal_plates/beryl.json
 843e8685ffdeff853643f4d3d15e2ac278359ec2 data/c/tags/item/crystal_plates/blazing_quartz.json
 9c4d89880b950a912d90849179119cb17e8e980b data/c/tags/item/crystal_plates/brilliance.json
+4deed4a4b71ce10e38fd957add48a3be1768b619 data/c/tags/item/crystal_plates/carminite.json
 5e20097d753f0efc055e0055cd3d9916deecce65 data/c/tags/item/crystal_plates/certus_quartz.json
 6c6c8e47521f045b9c4533faf69224cc4f705cfa data/c/tags/item/crystal_plates/cuprite.json
 398152163a386107d40f2753a2f42ed6d0ff76ce data/c/tags/item/crystal_plates/diamond.json
@@ -1092,6 +1103,7 @@ a6b01d3db9d97c4670fc167de4481b76f60fd4da data/c/tags/item/cut_machine_bolts/dura
 0d880c3f1d9d45f92f2319ce0e600c8dd1401a74 data/c/tags/item/cut_machine_bolts/electrum.json
 34035aa66ccb218e1f42c5084658d412a2b1bc86 data/c/tags/item/cut_machine_bolts/elementium.json
 f313e45ff4de406a6667012c842a9e3e0791c6dd data/c/tags/item/cut_machine_bolts/enriched_fuel_rod.json
+950f00710b04c8fe0af450a3b64c3ead3b3a7392 data/c/tags/item/cut_machine_bolts/fiery.json
 ba45c72d7c39c5ac332aa77611460bc85901199e data/c/tags/item/cut_machine_bolts/fuel_rod.json
 c8b63186d24ee160e877fa9e1258013b9ff306fa data/c/tags/item/cut_machine_bolts/gaia.json
 7a322c12bf83dbb62d3a2342c64ff09f3ecafa44 data/c/tags/item/cut_machine_bolts/galinstan.json
@@ -1110,6 +1122,7 @@ ff3820b9410f1734f98680dd200aef5652af5cc0 data/c/tags/item/cut_machine_bolts/indi
 586fba6f211d70d700f3c4dfa85ab0bf15206cc3 data/c/tags/item/cut_machine_bolts/iridium.json
 cd7271f14d5af6d6a5115721b06da9c9f551a51b data/c/tags/item/cut_machine_bolts/iron.json
 430105aa4ec26e50122b27cdaf792f86b03ee92a data/c/tags/item/cut_machine_bolts/iron_bloom.json
+a5e726aa35d46d7a42d628c64ef80ee575a073de data/c/tags/item/cut_machine_bolts/knightmetal.json
 79c6b9e9d749ef50dbef7baeefea16055292ddb4 data/c/tags/item/cut_machine_bolts/lead.json
 a6a8d6685d902d9eb12a1e190e97d1697f16f1e9 data/c/tags/item/cut_machine_bolts/lithium.json
 ed160829296e9bb947e038e055a8c14646178946 data/c/tags/item/cut_machine_bolts/magnesium.json
@@ -1244,6 +1257,7 @@ d25dad8525f6a641c666700783f8c8e2ca34329f data/c/tags/item/cut_screws/dark_metal.
 e0005a4fda86028a982f2a71a9a5efdd188e73fd data/c/tags/item/cut_screws/electrum.json
 d1337cb7b157264b434647362b882aaa6b380cbb data/c/tags/item/cut_screws/elementium.json
 e0cc6689cb42dd03f8cdc2e202e005ae6ff1e629 data/c/tags/item/cut_screws/enriched_fuel_rod.json
+19082d9d4c7d1671c23c0b25c906b960f0bf557a data/c/tags/item/cut_screws/fiery.json
 701acd18d2dd238bb48e21c49c080e3132efa745 data/c/tags/item/cut_screws/fuel_rod.json
 73639689085db307c01707529756f8f44c574f0b data/c/tags/item/cut_screws/gaia.json
 006e1607286b41e6ddbabe54cbb31d50b7d492b9 data/c/tags/item/cut_screws/galinstan.json
@@ -1262,6 +1276,7 @@ e97bc5154d0913d36fc43ef32b4640392f42ec48 data/c/tags/item/cut_screws/invar.json
 cde14dc522bd6d9310c6ff29f7ed9b92f0a296ab data/c/tags/item/cut_screws/iridium.json
 cf15758c0b7ffb8221b994fb2ef05db225c158bf data/c/tags/item/cut_screws/iron.json
 f92686c7f5aebd70be8649b7250f117df9ffe4db data/c/tags/item/cut_screws/iron_bloom.json
+1fed254e6776d98e2324bed255efabf41c2a87ff data/c/tags/item/cut_screws/knightmetal.json
 56b440f7e4ce8951f554b882629a304f4ef01551 data/c/tags/item/cut_screws/lead.json
 3da5626b6d6aaea10c39d82c1bee51cfa94072db data/c/tags/item/cut_screws/lithium.json
 9948ee62edbe1c1cc23693341f7d8631efeb0cc5 data/c/tags/item/cut_screws/magnesium.json
@@ -1396,6 +1411,7 @@ be2dd11e50a5dcd9becec46ffa1c15473db574e3 data/c/tags/item/cut_thread_rods/dark_m
 8feeff043b8141b46ed448d39675d1511b0cb134 data/c/tags/item/cut_thread_rods/electrum.json
 8d26257bcae464809bb4f273f69977810bbfc55d data/c/tags/item/cut_thread_rods/elementium.json
 41730fbb86a4934122335889131bf920e90a3900 data/c/tags/item/cut_thread_rods/enriched_fuel_rod.json
+c505a5d2417b611b3fbd7bf0dcef2114e4bfc3da data/c/tags/item/cut_thread_rods/fiery.json
 64e22f1512bb5a886eae8c5c28e9214e8c36882c data/c/tags/item/cut_thread_rods/fuel_rod.json
 8252651e2c9160b52abab89ef3d50804c830b675 data/c/tags/item/cut_thread_rods/gaia.json
 fa5c2766ea1e4f590bc93fa6ad65561822ab9797 data/c/tags/item/cut_thread_rods/galinstan.json
@@ -1414,6 +1430,7 @@ d74fce873ef23018a4ee51fd7c683082268abc57 data/c/tags/item/cut_thread_rods/invar.
 0fe601c5e644cf78d20967014d29079ddb43e293 data/c/tags/item/cut_thread_rods/iridium.json
 f7ffa039e9a91d20a6d61209958656c254b776b0 data/c/tags/item/cut_thread_rods/iron.json
 6af2a5791a7675ccc71dcc4eeb6dcfe1d5da7199 data/c/tags/item/cut_thread_rods/iron_bloom.json
+81451d3c7b5fa92e93afecaf204d847c7706cb73 data/c/tags/item/cut_thread_rods/knightmetal.json
 e58dafeed5a4cf7df1dcc9ef221e184401612fc1 data/c/tags/item/cut_thread_rods/lead.json
 2618b71286b0fb35c4d16996fd645e0457349d61 data/c/tags/item/cut_thread_rods/lithium.json
 65f4acbf93a964f7812dd00e07feb35c1c4606f5 data/c/tags/item/cut_thread_rods/magnesium.json
@@ -1600,6 +1617,7 @@ dc51c1d026e4eec0a238962cdf10f3171d648e9a data/c/tags/item/draw_plates/cthonic_go
 6d3f09a7e9d7f405a0b9a35ace52833186a6acd1 data/c/tags/item/draw_plates/electrum.json
 55bde389ef5dbd90d1ccc642bdeee01f5402e0c2 data/c/tags/item/draw_plates/elementium.json
 d903585c14d921cb3df4d1f4f51fd9cee59b5cbc data/c/tags/item/draw_plates/enriched_fuel_rod.json
+f6c02199879e7b8d6560a2d69410c0b3302b3f40 data/c/tags/item/draw_plates/fiery.json
 19e10ad8a67dcbe70959ef683d3f09e65a0502b2 data/c/tags/item/draw_plates/fuel_rod.json
 1dbabcc69ca7354e4f60c17adaf83eb3cf8759de data/c/tags/item/draw_plates/gaia.json
 32eedb92fefa6be27ff379dfea2ffc64912a74f5 data/c/tags/item/draw_plates/galinstan.json
@@ -1618,6 +1636,7 @@ fdf3886941ac4f7bb879c8f0e1ec5587bbe334e3 data/c/tags/item/draw_plates/invar.json
 c358dc58bc1caa7380ab8ca8dd770fecf35a20a5 data/c/tags/item/draw_plates/iridium.json
 bc9b2d95055cffe493f5e4ad94611413a72476b4 data/c/tags/item/draw_plates/iron.json
 4f0043b55ece42d609d1ba2749f03d11c30d1db4 data/c/tags/item/draw_plates/iron_bloom.json
+400d70de928e106ba8972ad5d0a57da4f357258e data/c/tags/item/draw_plates/knightmetal.json
 cdd72e93fc28647c15658d79bd7450dac40d5fc4 data/c/tags/item/draw_plates/lead.json
 080551fa41167245fc03c5deb99623ea032c7be5 data/c/tags/item/draw_plates/lithium.json
 2f1cdf65a92a968b7dede27d36aa468807ff1a09 data/c/tags/item/draw_plates/magnesium.json
@@ -1749,6 +1768,7 @@ a0d91a96aebba0d71c857bea6ef002ca43ac7b8a data/c/tags/item/drilled_plates/dark_me
 708af53d9e9a8c839cffa9de925daa62d51cb12d data/c/tags/item/drilled_plates/duralumin.json
 ee08ab01730e6890334115795f537e345acdfe36 data/c/tags/item/drilled_plates/electrum.json
 758dcc57b1cf63d5a10785dc26cf401458c0388e data/c/tags/item/drilled_plates/elementium.json
+140213c4e7ad290cbf108223003486aa1ab1b9be data/c/tags/item/drilled_plates/fiery.json
 e595d8543eb9d1e005fd127ba502aa5903157c5a data/c/tags/item/drilled_plates/gaia.json
 b0ed7f010424e786b54fd10631c1fc7f98c06d18 data/c/tags/item/drilled_plates/galinstan.json
 6dc8aba5e68f36086347b2879bdd324640ef3360 data/c/tags/item/drilled_plates/gallium.json
@@ -1760,6 +1780,7 @@ b0ed7f010424e786b54fd10631c1fc7f98c06d18 data/c/tags/item/drilled_plates/galinst
 98a4e0a495e2ce3b8a2357312f8ebb57ca26e7b0 data/c/tags/item/drilled_plates/ignitium.json
 1e7a84a36efc8d59c1f6f3e30e90332cec60608e data/c/tags/item/drilled_plates/indium.json
 24d9700545c08b34d2694e3c99bf637a2a8db605 data/c/tags/item/drilled_plates/invar.json
+cefa14ea5421b788d0e903fc2eaa36fabb53b361 data/c/tags/item/drilled_plates/knightmetal.json
 682ed356984ae09a742a3179228e810161b86cea data/c/tags/item/drilled_plates/lead.json
 d47692a10961678db81a1d5e79d5276ec5012084 data/c/tags/item/drilled_plates/lithium.json
 53c756e3830dabfca1247810bb2eb7fbf67a6f22 data/c/tags/item/drilled_plates/magnesium.json
@@ -1912,6 +1933,7 @@ b42bbb1bb3d7b7892bbfbf9f8641f8b6dd45b731 data/c/tags/item/dusts/calcium_hydroxid
 cb364435b205fdd17a52c8114d8063c61e61965f data/c/tags/item/dusts/calcium_phosphate_salt.json
 6e63f68f0354781ff7afc235324b167e89ce92da data/c/tags/item/dusts/calcium_sulfate_salt.json
 c0975513b94f7b6d783b6a7647a0bf61ae7969fd data/c/tags/item/dusts/calcium_sulfide_salt.json
+f86a27e73cdb485d49c1e865facc0952c1323c7a data/c/tags/item/dusts/carminite.json
 123a488a1566707c1fd5f0da262ee6a2e53e2e31 data/c/tags/item/dusts/cast_netherite.json
 5830caca44eeeddb400d8f7dcfaa8946c2abbaa3 data/c/tags/item/dusts/ceramic.json
 fc8f9d81b6b7c93b7cc809c2d4d221627eedab50 data/c/tags/item/dusts/cermet.json
@@ -1969,6 +1991,7 @@ be8c1ba692834cc7f3e7a0044360e1f987fa9b74 data/c/tags/item/dusts/dolomite.json
 76dd992c35010bcb80bdb83dbf6aa95a7d08eab3 data/c/tags/item/dusts/emerald.json
 104cf6624643eb05388d18fca8b57a0bde32ad65 data/c/tags/item/dusts/end_stone.json
 e107a22d1bc8cf75f63ef507f1904ac785ddaf98 data/c/tags/item/dusts/fertiliser.json
+590cb5e11ea7fb0686fcd00c13e53bc2a4953740 data/c/tags/item/dusts/fiery.json
 41a18d3d74d86083670f6a32b292aae11104463f data/c/tags/item/dusts/fluix.json
 94bdf7dc8bf86372496e12d69dd375cc21a19a2d data/c/tags/item/dusts/gaia.json
 7600f999cb9c72bae70da11c091c7bdd0199c32e data/c/tags/item/dusts/galena.json
@@ -2029,6 +2052,7 @@ b685ca8346232e4dc46a74791b7a6f7310b8049a data/c/tags/item/dusts/iron_phosphate_s
 dd25eadcf35814c96dce63c33a047aaf24f5db3c data/c/tags/item/dusts/iron_sulfate_salt.json
 f21f2b84b888858425520054511413f4b9f9c3d9 data/c/tags/item/dusts/iron_sulfide_salt.json
 aa89a7d25f699c29c019f20c8adcff5ed88911d6 data/c/tags/item/dusts/jade.json
+a7ad878b3f93a4ebb53cd0f6f4744559ee906e97 data/c/tags/item/dusts/knightmetal.json
 a54c55c624278c53d300c8b78d7c7521287c755f data/c/tags/item/dusts/lapis.json
 36cdc2e2bc4e0c81b5e66256a8d8fa0acb9d413c data/c/tags/item/dusts/lead.json
 1c0c49c80927a804b974ea202f1883e947ae3f02 data/c/tags/item/dusts/lead_carbonate_salt.json
@@ -2338,6 +2362,7 @@ ee4752f993dd6f323bc6d73c531c4dd9e8c868b3 data/c/tags/item/fine_wires/dark_metal.
 08e325ff9a6dd9d32dc4c75b78e0239f33313ca5 data/c/tags/item/fine_wires/duralumin.json
 c26c22935f71760213c1040de6357d6f2f98dcb8 data/c/tags/item/fine_wires/electrum.json
 e9d4435e4b2553a15d0b408086c1ad2304e8aabd data/c/tags/item/fine_wires/elementium.json
+f5d595020b708b29229ccdd85a5342305b6af804 data/c/tags/item/fine_wires/fiery.json
 67fe5547e510d813326ad825655a706e351265af data/c/tags/item/fine_wires/gaia.json
 39dd28d4a3861876c09462ed40e7ed1da8c63b60 data/c/tags/item/fine_wires/galinstan.json
 b46af245fbe4032719256da84ed2159b4ae655fc data/c/tags/item/fine_wires/gallium.json
@@ -2349,6 +2374,7 @@ a728439aad5b84ab2a8055d34a0966cbc9c3f665 data/c/tags/item/fine_wires/high_speed_
 a2e7e4104dc6eb13bcf749e1257fa9013970b2df data/c/tags/item/fine_wires/ignitium.json
 c9e728376549a53144721bcd7ab869b21f55176e data/c/tags/item/fine_wires/indium.json
 dbed0b94e9dcf0e4c0b1946dc4fe67e2e5a403bc data/c/tags/item/fine_wires/invar.json
+df975f000b6a71a3122a079146784cf903190b5d data/c/tags/item/fine_wires/knightmetal.json
 3e217ce5fd7c53a817c9125b73a93995afa38781 data/c/tags/item/fine_wires/lead.json
 6eb0faf1274f186c23fbd687c4740806a324f770 data/c/tags/item/fine_wires/lithium.json
 46293c182277d302c340ec42b48047b8d6bbd479 data/c/tags/item/fine_wires/magnesium.json
@@ -2487,6 +2513,7 @@ d722f3df0e815a80e07ca8062ff77a9ccfff9ab4 data/c/tags/item/flat_nose_bullets/dark
 e6fc5567efe50099543af96d3c0c05a0790736e2 data/c/tags/item/flat_nose_bullets/electrum.json
 18cad378c0be7f8013de1891bba40f628d386119 data/c/tags/item/flat_nose_bullets/elementium.json
 8e719208419ef3a0688cbdd852632fa34197b3d5 data/c/tags/item/flat_nose_bullets/enriched_fuel_rod.json
+5a33b08ef6812b5b8b2833f661b8a172f1fef5ee data/c/tags/item/flat_nose_bullets/fiery.json
 3f33bf5f0c55682867fdf69f8c998c7e2e491e5b data/c/tags/item/flat_nose_bullets/fuel_rod.json
 694ce509b93f03a4b0f0058144ec55f851daae2b data/c/tags/item/flat_nose_bullets/gaia.json
 bb76b35b0f1457ce3b5e506b0ae6585ad570e507 data/c/tags/item/flat_nose_bullets/galinstan.json
@@ -2504,6 +2531,7 @@ e6014012aedd0a6c48b7b4fbaf1e8a819f082639 data/c/tags/item/flat_nose_bullets/indi
 60c3b481e0e55607f9645f7a19a8981edf8d096a data/c/tags/item/flat_nose_bullets/iridium.json
 d4228cbb2afd20a358c60eef9384d5b2d768dfcd data/c/tags/item/flat_nose_bullets/iron.json
 f1e6ec7405f0d69be200a16588100f870683b54b data/c/tags/item/flat_nose_bullets/iron_bloom.json
+f33d598d9e03c96307c8b22dbf9da9def40df568 data/c/tags/item/flat_nose_bullets/knightmetal.json
 8c3232c084919321206831cef2edb4cca8bb7c6d data/c/tags/item/flat_nose_bullets/lead.json
 23e9915ede85abdd0395f92045f6b260d7b689ea data/c/tags/item/flat_nose_bullets/lithium.json
 851060386f7a25676e467e171444e60b8b85189f data/c/tags/item/flat_nose_bullets/magnesium.json
@@ -2663,6 +2691,7 @@ e9db68bfc8340e4582216caf13255934fd6fed57 data/c/tags/item/flechettes/duralumin.j
 137efcd44994314b4ade4094d3aa3ebf5da81de0 data/c/tags/item/flechettes/electrum.json
 852f1effdf59a867585417d6663ea52cd8d52092 data/c/tags/item/flechettes/elementium.json
 c9478415914febb8bd9ff676119a0cb9cfb7db73 data/c/tags/item/flechettes/enriched_fuel_rod.json
+ff02efadf172722c43418413051bd5e3b8484ae4 data/c/tags/item/flechettes/fiery.json
 75b0fb2439161c46dd6f3ce093a80edb7d7f3cb7 data/c/tags/item/flechettes/fuel_rod.json
 9438a016821a085ff9c7fbcb1c96a04a11048fd0 data/c/tags/item/flechettes/gaia.json
 65da3ad86542a2c530e2b150f83f2efdc031f741 data/c/tags/item/flechettes/galinstan.json
@@ -2680,6 +2709,7 @@ ffc47eb386afbe347c0ded2ce01cf68fb8934403 data/c/tags/item/flechettes/invar.json
 6837ab6c6ca8dbdb1bb53bdf3edc1c6390b35e42 data/c/tags/item/flechettes/iridium.json
 427665b6dfd3a19831338b119651929de6eaf067 data/c/tags/item/flechettes/iron.json
 602c3165a3b393b4caad255e1c03c3d28475b052 data/c/tags/item/flechettes/iron_bloom.json
+1411c32bf6a0ea47cb9bde65cb5f065bfc0eabc0 data/c/tags/item/flechettes/knightmetal.json
 ebc96822e401fca1404c367e5fa3b4feefd2403f data/c/tags/item/flechettes/lead.json
 9a2bbff592fb34b7cb14ed60c6896b755f9cf58e data/c/tags/item/flechettes/lithium.json
 487ae6f51e6d872d670d29b4f0a1c61380258e15 data/c/tags/item/flechettes/magnesium.json
@@ -2837,6 +2867,7 @@ f58a8d98a55136bfa71273002c35cd693898a104 data/c/tags/item/foils/cupronickel.json
 e57ade9f4fd288bfd796360bf1b832c1637a724c data/c/tags/item/foils/duralumin.json
 7815092b877dc7968803920dddeeb4088bb7bde7 data/c/tags/item/foils/electrum.json
 11fec23f7320d7eab243beb6dcd10dda71b8dd30 data/c/tags/item/foils/elementium.json
+b5b3dbb2430cdf2273efeb8384dc0d48363f5af7 data/c/tags/item/foils/fiery.json
 5865b76efb13ff66049815efbf1412ce139cd56f data/c/tags/item/foils/gaia.json
 42c4ce7cc7bf485816095782e67e5c45f422555e data/c/tags/item/foils/galinstan.json
 0242c96824d3ed69916124ca45349bf01f8a1c38 data/c/tags/item/foils/gallium.json
@@ -2848,6 +2879,7 @@ f8d9c4e67d669349e437e8934cc444b8cda09f75 data/c/tags/item/foils/iesnium.json
 6325f99b12df293b792c10cbcf8e70c34e1f8039 data/c/tags/item/foils/ignitium.json
 d896f271587716e70b8dc7533503fede3f06a80f data/c/tags/item/foils/indium.json
 8eac6d77389ee48d7ec0b5c88fa59d167034ec8e data/c/tags/item/foils/invar.json
+5cf873116c719b6710a4ea7ebfd5dcfd354908e4 data/c/tags/item/foils/knightmetal.json
 3bc05218a8c2c1a351a34fdc2433295bce9a35ff data/c/tags/item/foils/lead.json
 a0140e4eac495f3868d8fb5f55cf679588b12ce4 data/c/tags/item/foils/lithium.json
 73b0da3fc3585dbbecddd26eb5a4b24c9d82e59b data/c/tags/item/foils/magnesium.json
@@ -2951,6 +2983,7 @@ b8671934ffb1d62b1acc0804034cc10bc62318d0 data/c/tags/item/gems/amethyst.json
 82a7d56733b74a8dc36b4026d8bca59570a1f608 data/c/tags/item/gems/beryl.json
 126202e2f7dc888273414c4a9b980462e1180041 data/c/tags/item/gems/blazing_quartz.json
 5b249484514df2302379943759bda9bbf581ff4d data/c/tags/item/gems/brilliance.json
+88b4c971e664224ff0851e820afdb641dff78a6b data/c/tags/item/gems/carminite.json
 89d7df11cfcd0b9991ca2454ec30fab295f83731 data/c/tags/item/gems/diamond.json
 8d5dd8ba1365b754b762976e7ff688b4df8f07e7 data/c/tags/item/gems/dragonstone.json
 e99538836b754e91f7f16b0ab0dfaf6ee15cb467 data/c/tags/item/gems/emerald.json
@@ -3025,12 +3058,14 @@ dc06d7ef3630dbc480a48837277a72fc80b0be7f data/c/tags/item/grips/chromium.json
 cb1f0617e912f9d6991985185c0903942c33ef53 data/c/tags/item/grips/dark_alloy.json
 d58be8f559a9d98f0add5103294bfb7cf72e044e data/c/tags/item/grips/dark_metal.json
 3ed4714e4297ee58b4899d193a2596c5204e95c6 data/c/tags/item/grips/dark_oak.json
+4570c35259f5367d0a6d196f6e8b96f029bd631d data/c/tags/item/grips/darkwood.json
 032609ee0f34c629dadf9f919ee30bb24075a036 data/c/tags/item/grips/dreamwood.json
 fd7ede4af37756366b3369cac7279fd170bf24d9 data/c/tags/item/grips/duralumin.json
 7b843c118354f5637ae706d6c4adb22a1e56f1e5 data/c/tags/item/grips/edified.json
 533b10f10c0710760e2eaa13854255410e234ce1 data/c/tags/item/grips/electrum.json
 88eb4433fdeada8fc94331a0ea410b730787ccd8 data/c/tags/item/grips/elementium.json
 790a02ab9a4263ebf3fdd3f8a17e64e0ec9be967 data/c/tags/item/grips/enriched_fuel_rod.json
+7c37d6d037912903bf09a3ebb7faf6d47fb0826f data/c/tags/item/grips/fiery.json
 c6463866fb3e5cbbdfb6143f7163e30d90923fc0 data/c/tags/item/grips/fuel_rod.json
 d12d6a606210d28cdaf3508fa2dc1ed42dc89447 data/c/tags/item/grips/gaia.json
 62832c19334cde044cf3c7a342f539a1ebc22795 data/c/tags/item/grips/galinstan.json
@@ -3048,6 +3083,7 @@ ee72c705e2cc5843aeb8bd2d695ec55ce0469cf7 data/c/tags/item/grips/indium.json
 7483925d3a96294315b2698741ee77dc83d95c7f data/c/tags/item/grips/invar.json
 347dec879cce40740bcd433375cd02127fd774c6 data/c/tags/item/grips/iron.json
 41dfca6442d5e0d646762286cb380985b080fdcc data/c/tags/item/grips/jungle.json
+722bf8cb08b17877d2218c093231c99262a48697 data/c/tags/item/grips/knightmetal.json
 1ca58e9bb7e01beada887cd61f1d14967cc38847 data/c/tags/item/grips/lead.json
 7b84dad75631673eaa897f86bb930ae4f73f631e data/c/tags/item/grips/lithium.json
 39c57d1301ad898598b2e9b375defa968a5d2022 data/c/tags/item/grips/livingwood.json
@@ -3060,6 +3096,7 @@ cdb852a41d03c8ec21f8700a838c270ddb7da404 data/c/tags/item/grips/mangrove.json
 dbc52b15a701a46b0f6a1714e8cda90ec1955b75 data/c/tags/item/grips/mercury.json
 d930f10e25aedeea3630ee6c9e36d4429e84b963 data/c/tags/item/grips/mithril.json
 1bfb3af918f792cf7cb4da283a82d22b70925373 data/c/tags/item/grips/molybdenum.json
+7c249a8439a075a83b66c8b6d2f5c67803fdea58 data/c/tags/item/grips/naga_scale.json
 1e54a57a4506300d566f11df8beeb849f6cb1a93 data/c/tags/item/grips/natural_rubber.json
 5da779ba9389e377e20151e5af4fa4843e67e6be data/c/tags/item/grips/netherite.json
 d30483086ceaaad481e984594675519e17f4b72e data/c/tags/item/grips/netherite_blend.json
@@ -3143,6 +3180,7 @@ a52bb8b30b49dd848bf14e180743a5e99cfd7b19 data/c/tags/item/grips/tin.json
 f66e06bf54a56a48c3fa6cd7dd39c42c2759c554 data/c/tags/item/grips/titanium.json
 c529d19abae517b10865e54a0acb3ca12baf4cb3 data/c/tags/item/grips/titanium_6al_4v.json
 b4de429948b35541bd300af708fbaffd116b080a data/c/tags/item/grips/titanium_carbide.json
+16feb4f30f1130f49990ac32f92444b4d6146d66 data/c/tags/item/grips/towerwood.json
 96309f35527c0a9d126b426ec0dbc8b4cded946f data/c/tags/item/grips/tungsten.json
 60959bd638e6bd4f645da65317e27b8a29ba45d2 data/c/tags/item/grips/tungsten_carbide.json
 765f6d94f7d666c31a62008ee272779d21d0b6ef data/c/tags/item/grips/uranium.json
@@ -3191,6 +3229,7 @@ a8ddb257d82edbcfb422bef8a835fcfb73cbc1a8 data/c/tags/item/ground_ingots/cursium.
 bb9709790ec80a25d94f57dee67aaaa34e571338 data/c/tags/item/ground_ingots/electrum.json
 0735b93ee895c74c6f982511f1283c86165f6510 data/c/tags/item/ground_ingots/elementium.json
 c7b101d2636b327c8b3b9ad76ff53dcf889dcb15 data/c/tags/item/ground_ingots/enriched_fuel_rod.json
+6c19966e1e2248568c51705f20efe218192ffacd data/c/tags/item/ground_ingots/fiery.json
 34c59ca174b73a9c2f73ee4face961ceb335cb3e data/c/tags/item/ground_ingots/fuel_rod.json
 f5fdecd36ca940572955e56dea6b6658a798a98b data/c/tags/item/ground_ingots/gaia.json
 cdebb34c16118592be69e71af91d3489f23ac69b data/c/tags/item/ground_ingots/galinstan.json
@@ -3206,6 +3245,7 @@ dc1d17cdf23d26709e654f29f46f33cfc07e5122 data/c/tags/item/ground_ingots/iesnium.
 fed645871f264c035e34020b072f8ef2a06cc37f data/c/tags/item/ground_ingots/indium.json
 600d49c5b2f1531f2940a33ab36a05d4f6537091 data/c/tags/item/ground_ingots/invar.json
 5bef5ebe1143cadca310b060e7ec43fe6ec511d8 data/c/tags/item/ground_ingots/iron.json
+9f18e5a22d4e69360e66b8537f4ba9c1d9b4f3af data/c/tags/item/ground_ingots/knightmetal.json
 059b0a082f3c2209b6c920cd38791fa38a1090b0 data/c/tags/item/ground_ingots/lead.json
 bf6c91ca232cb4c3d8392fcba7399b6d5264a441 data/c/tags/item/ground_ingots/lithium.json
 aa0a56cd6949e81d6734e65984fbecabab179edd data/c/tags/item/ground_ingots/magnesium.json
@@ -3366,6 +3406,7 @@ ad307209943f0bb5b15cd308fe26dd2f5e1e7c0a data/c/tags/item/hollow_point_bullets/d
 d75aacfeaef3a412a0432b8bb69875e48f70281c data/c/tags/item/hollow_point_bullets/electrum.json
 af4c8bb4da32d61c753fd28f908f70e9398dfdf8 data/c/tags/item/hollow_point_bullets/elementium.json
 d087c256904b250d544edc54cff7be4cedcd44f1 data/c/tags/item/hollow_point_bullets/enriched_fuel_rod.json
+aa6e698f7d72e253ec8cfe4d0743a45bb7992425 data/c/tags/item/hollow_point_bullets/fiery.json
 585b4978455eaf9a2a4042c5f062c796d8a30f1a data/c/tags/item/hollow_point_bullets/fuel_rod.json
 af953c0cb59c207ed45e961a39a9d7ffff51f7af data/c/tags/item/hollow_point_bullets/gaia.json
 4d4360b19230ba8dc8e3997bfd2b50a7ebe02371 data/c/tags/item/hollow_point_bullets/galinstan.json
@@ -3383,6 +3424,7 @@ fb92cbe6d2c5b360a2a9ef476c15e3bcfafaa339 data/c/tags/item/hollow_point_bullets/h
 a58261c0f90a2202b5b008b68dc5fc95cd52e924 data/c/tags/item/hollow_point_bullets/iridium.json
 216442eb628ba85b03fcd48f7805e8105617bdd3 data/c/tags/item/hollow_point_bullets/iron.json
 35bb314fb642981c97ab27b1a17a35b8ef977c20 data/c/tags/item/hollow_point_bullets/iron_bloom.json
+8ee46fd17e35e177fc8e51bf108792eb309dd9e4 data/c/tags/item/hollow_point_bullets/knightmetal.json
 26e60ba72a5dc8ee8ce72d6cf9c907c28b51875a data/c/tags/item/hollow_point_bullets/lead.json
 2a514560f8b05c80cbe2001fd0c17d3ff32c8785 data/c/tags/item/hollow_point_bullets/lithium.json
 1f3bf94b174211694b459ef3675fa576950abd97 data/c/tags/item/hollow_point_bullets/magnesium.json
@@ -3522,6 +3564,7 @@ ecbad1a97aa982a5c1b0ed51e180067fad5b074f data/c/tags/item/hoops/duralumin.json
 20740a9467d8f0bf511b94628377a601e8f2c791 data/c/tags/item/hoops/electrum.json
 a0368576d9d9c3b01554561865c2c83e037d5188 data/c/tags/item/hoops/elementium.json
 0dc62fb7503db9402308d71f4d718be09bad70ca data/c/tags/item/hoops/enriched_fuel_rod.json
+1af7845b4c4ca7809389c65efcd4128e17024fb0 data/c/tags/item/hoops/fiery.json
 eb6a1bc561fae30a0e167eb93bffc3fb1082a392 data/c/tags/item/hoops/fuel_rod.json
 3596c83c0acc2db78a00a313b7da1dac7a187cbc data/c/tags/item/hoops/gaia.json
 9db3e8e7138bbe13d3100d763804ba90bbd22543 data/c/tags/item/hoops/galinstan.json
@@ -3537,6 +3580,7 @@ d09cfc218bf5ac5ec356552d57ed4a557676d69b data/c/tags/item/hoops/iesnium.json
 5908e0d047e4f624572644255f7aec7c404d08c7 data/c/tags/item/hoops/indium.json
 8df7e0205df0c346346900028351e2aace59cd93 data/c/tags/item/hoops/invar.json
 2935ef90212bea2a117021cfb8007bdf0516edce data/c/tags/item/hoops/iron.json
+e50cd0a42875d4ae8a7d0564f63179202141c26a data/c/tags/item/hoops/knightmetal.json
 3ae881fe7277b6df7fe9501349900e6caa3b0f88 data/c/tags/item/hoops/lead.json
 880301cd8d64e7f36d0514b0c49dc0ca38b7c551 data/c/tags/item/hoops/lithium.json
 054083eda2ba0892eadd7acbc79363acbe2f70d0 data/c/tags/item/hoops/magnesium.json
@@ -3676,6 +3720,7 @@ e207a32d56ea2b1db950f78e42a9ddb9d87d1513 data/c/tags/item/ingots/dark_metal.json
 06d33d5e9d50ef1903e62737266b7d5cb8be39c3 data/c/tags/item/ingots/elementium.json
 2905383d2d8d3954cffd2c933c6b00bdf132bcf8 data/c/tags/item/ingots/enriched_fuel_rod.json
 323215fec1d65a5cb4777983cbe1dc9f4eb90744 data/c/tags/item/ingots/fibreglass.json
+5ad1f3e3d7153084628a7db1a1d7b5325c39aca5 data/c/tags/item/ingots/fiery.json
 19acfa02b51ca2887fa7c91c20b7f62bc9c70b2e data/c/tags/item/ingots/fuel_rod.json
 c40ca4035fb306cbcf3b83289d8506c8163d8015 data/c/tags/item/ingots/gaia.json
 d0e8632fdbf408b5977228d3a478b85b8194f438 data/c/tags/item/ingots/galinstan.json
@@ -3692,6 +3737,8 @@ ddd006a7d2106b661ecb69256722dc3150d6cbe1 data/c/tags/item/ingots/ignitium.json
 2e97dba131c0a190f142359a9d9e7129abf2e23f data/c/tags/item/ingots/indium.json
 5d17320922b8b6826120f0e541e90ab4d6d55217 data/c/tags/item/ingots/invar.json
 8775b17928f81a4c18002e5442609c2c0bde5b29 data/c/tags/item/ingots/iron.json
+42506fc511eda17acf8d364ca311218fdb73b1c8 data/c/tags/item/ingots/ironwood.json
+44404f34ba1200bf7a7e3a9a6572d33ca84491dc data/c/tags/item/ingots/knightmetal.json
 a4011869b1c43a30c3c350d822ef6764b690ffef data/c/tags/item/ingots/lead.json
 365698a75e05dbb356419fe89a539a41513432a0 data/c/tags/item/ingots/lithium.json
 0a4aa94801b441255df1e48014e847ef8a8dd8f4 data/c/tags/item/ingots/lumen_glass.json
@@ -3747,6 +3794,7 @@ f1ec6c5df93b57103120fb397e4be919368813d7 data/c/tags/item/ingots/silver.json
 8f49386f2a88d52704e93214f1da31385f68f537 data/c/tags/item/ingots/spent_fuel_rod.json
 0b827c9a88a45a607dc5ac09e1ddf081fff6bbb1 data/c/tags/item/ingots/stainless_steel.json
 51b32f35eb6934eb6009498a7405698ac1e21dd8 data/c/tags/item/ingots/steel.json
+b315b732596f58477bdf54d7984a44b13d1aadc2 data/c/tags/item/ingots/steeleaf.json
 9b13198d1f84a73f08dcd38203348c3a4d832967 data/c/tags/item/ingots/stellite.json
 f34285474e2bd418a4fafaf6e0447494c03afa21 data/c/tags/item/ingots/stone.json
 55389fdf757d38f4bb166e929763d5d0e0f9ba39 data/c/tags/item/ingots/synthetic_rubber.json
@@ -3894,6 +3942,7 @@ d439510d3a03e6379873c44bab29811038b8edb5 data/c/tags/item/large_shots/copper.jso
 87ae7d027e6944ec10cdca3f5756b1db4ece2846 data/c/tags/item/large_shots/electrum.json
 9deae248499a05da58946a291b146f0c9db18d02 data/c/tags/item/large_shots/elementium.json
 e9a43cddd881a71658211c11dab7b2cb196a74f6 data/c/tags/item/large_shots/enriched_fuel_rod.json
+1b27bd5c996347712186e1140ffeb46ff34348c2 data/c/tags/item/large_shots/fiery.json
 21960c14935897eb4e459febfe565ffabe068f7b data/c/tags/item/large_shots/fuel_rod.json
 6c1b720c713d1b86703dfcec9f94b119821308f9 data/c/tags/item/large_shots/gaia.json
 9874b18eaf0795dea9ede7473a121b17ea825ab6 data/c/tags/item/large_shots/galinstan.json
@@ -3911,6 +3960,7 @@ e3edd17d44b0dcefda2b7cf5e98d195e855998e6 data/c/tags/item/large_shots/indium.jso
 f4bd704594f1933261fc15ab365d6955e2c208bd data/c/tags/item/large_shots/iridium.json
 ef942bc5538c9b29dc86cd1d68d630f9d1b8eb25 data/c/tags/item/large_shots/iron.json
 98200e5880faf0a3fa95daf6eafb215c423a5aaa data/c/tags/item/large_shots/iron_bloom.json
+ae25b6b4b5f7d716a2dacaa52a1e19cc503ec167 data/c/tags/item/large_shots/knightmetal.json
 3d23a1ebbbcecacc9341dfb8cc01260926667bc4 data/c/tags/item/large_shots/lead.json
 743fd2c0ffe745cce434bdc11ae55998c90d6f42 data/c/tags/item/large_shots/lithium.json
 9f2ea058194f3510df2db1c0335e7b8fe84570c8 data/c/tags/item/large_shots/magnesium.json
@@ -4199,6 +4249,7 @@ bdf837a5dbcfd2c37a7fde884d76d4ee14622c81 data/c/tags/item/machine_bolts/dark_met
 6487526cede4b3b47e2cbcbce8fd90a3da89bfad data/c/tags/item/machine_bolts/electrum.json
 b5fa3aa4422a1f3f54412438ef88d65ecf4b2c2d data/c/tags/item/machine_bolts/elementium.json
 96620a32e8a33913fe71636d994e2f2155cf054d data/c/tags/item/machine_bolts/enriched_fuel_rod.json
+f41cac3a8c71119188744026303b24ea238bd3d7 data/c/tags/item/machine_bolts/fiery.json
 e5dc8a8d009b85f3b9af95c143c360a1e015f330 data/c/tags/item/machine_bolts/fuel_rod.json
 8377dd2189ee89dfdb8328fb8742e2671e730c73 data/c/tags/item/machine_bolts/gaia.json
 5182e243af81e6a96e3018c04e8f301b192a2b2e data/c/tags/item/machine_bolts/galinstan.json
@@ -4216,6 +4267,7 @@ bd6d50bf5e5ccbd43d840b8c2b9035933809bbae data/c/tags/item/machine_bolts/indium.j
 d5d270f2bad81e277d63485320229be34731cdd0 data/c/tags/item/machine_bolts/iridium.json
 0c779ef8e2fad77f2d8f2516978373334e2e5a3e data/c/tags/item/machine_bolts/iron.json
 6631397ed74b5be168dde6a921bc3e5a22656020 data/c/tags/item/machine_bolts/iron_bloom.json
+7f3cfdfd414c4f7aeda017b900729e5582e226f0 data/c/tags/item/machine_bolts/knightmetal.json
 cea455bbb56e5db0dce3a6454fd97b111ac1ac1d data/c/tags/item/machine_bolts/lead.json
 677f87dc6db6f3c812de2668ec3ebb071404f2fe data/c/tags/item/machine_bolts/lithium.json
 e48bbd93d188a0a872262b00286db9fc1f87c36e data/c/tags/item/machine_bolts/magnesium.json
@@ -4347,6 +4399,7 @@ e9099a8685f6a644038db96ad135e69bb2c9ef3d data/c/tags/item/machine_casings/dark_m
 6927ec1fd213c7d6a763555832e46920af760db3 data/c/tags/item/machine_casings/duralumin.json
 3f26e1c22d229c3615c4a624c193dfc4f764270e data/c/tags/item/machine_casings/electrum.json
 1f72dbf5283903ea4319e47a3f3e9cf5d57ac896 data/c/tags/item/machine_casings/elementium.json
+c54406e4bc00eeb08badf28db6f99a65c493b9cc data/c/tags/item/machine_casings/fiery.json
 b70696fa0147247ab21b434551c3e7655e21afce data/c/tags/item/machine_casings/gaia.json
 50dd3f151ee189c3e77afa855676e4188676d9c4 data/c/tags/item/machine_casings/galinstan.json
 00dd835d82305abadf3dd19ee839e3d3939c1453 data/c/tags/item/machine_casings/gallium.json
@@ -4358,6 +4411,7 @@ b09cb73952fb434805e5cbb275e2e7e46bf41644 data/c/tags/item/machine_casings/high_s
 ed8cc7a90329271231f05575c66c016b885395a5 data/c/tags/item/machine_casings/ignitium.json
 074031a7005eed578d2e54f2ec8f01817b5856e7 data/c/tags/item/machine_casings/indium.json
 ab44b8a6a7fdf4b9f266d6853e846674a1374bd1 data/c/tags/item/machine_casings/invar.json
+3c7da24d22331910e2a6322d8f82d633c47f52f9 data/c/tags/item/machine_casings/knightmetal.json
 7058d30939f83024b4d8f6eb496c402685e545a6 data/c/tags/item/machine_casings/lead.json
 f7e080c400f287c919c422fa85f72336fb17e425 data/c/tags/item/machine_casings/lithium.json
 f78d5c3fb020b0e809b0b761bb3f4b8ab7f76e7d data/c/tags/item/machine_casings/magnesium.json
@@ -4485,6 +4539,7 @@ ee4a16d11b5cdb47d62cea4cb9eae1458cc19429 data/c/tags/item/nuggets/dark_alloy.jso
 c7eba2059f2850ec691791e7afc6d557a6dd6bd5 data/c/tags/item/nuggets/duralumin.json
 9a5c181f87583d5bf51935984e83a63ffb4b694c data/c/tags/item/nuggets/electrum.json
 227adbc325e2678fd9213142b614d205e2d9ceef data/c/tags/item/nuggets/elementium.json
+5c13e987fa7b14df5280e86d753b7674d603502f data/c/tags/item/nuggets/fiery.json
 b698fa7b172eba9b10230b2e2e265d635f9fba96 data/c/tags/item/nuggets/gaia.json
 5ce2f50257251f2bbf1fc5329cf1c256719a2150 data/c/tags/item/nuggets/galinstan.json
 ab890c444887323daf1744567b87bb1788544e2e data/c/tags/item/nuggets/gallium.json
@@ -4497,6 +4552,7 @@ c5f4cf511751e7258bfc2c08d40ea79dbabd80d7 data/c/tags/item/nuggets/ignitium.json
 73cd98837bf3b44db34548cd77fcc151c9a08ef0 data/c/tags/item/nuggets/indium.json
 67d5a0d04b8bd446f2b68b95339ff858db17256d data/c/tags/item/nuggets/invar.json
 14ce48a9f72491e118b44e75ec88e8a71a9f222b data/c/tags/item/nuggets/iron.json
+b678573935c69c6a104b5fa9131d5add68ab4e57 data/c/tags/item/nuggets/knightmetal.json
 232fb2b2f43f01823a0bc4dce793937f7e91e088 data/c/tags/item/nuggets/lead.json
 13b829180c58837b38405ea23284b8e0d4ec4ae9 data/c/tags/item/nuggets/lithium.json
 730269de318f479b4bbc4db7f82193cee50df116 data/c/tags/item/nuggets/magnesium.json
@@ -4686,6 +4742,7 @@ a244be88f78300a5a36fe6ffce691cbf2d6a905a data/c/tags/item/pipes/dark_metal.json
 76ac3591a63097ff9f5e45e649dcb1530c8617b5 data/c/tags/item/pipes/electrum.json
 cf8ef549e3575d11a2f70b5ab88d32b737f7ac3a data/c/tags/item/pipes/elementium.json
 ff623052353f3b70731562c7fd44cc8c49dd0374 data/c/tags/item/pipes/enriched_fuel_rod.json
+216cb6c4286c9e59f2147143e66f192569a7abd0 data/c/tags/item/pipes/fiery.json
 8badcbb58cb2c2620ba48ae9511692f0530839ba data/c/tags/item/pipes/fuel_rod.json
 ed7f2cf851f8591606e4215f334711fd27400377 data/c/tags/item/pipes/gaia.json
 6780e95627fca4401783750dce14a880b3af9fec data/c/tags/item/pipes/galinstan.json
@@ -4701,6 +4758,7 @@ bd936711394356c4dd64a3882b00de5d27d65b8f data/c/tags/item/pipes/ignitium.json
 833b74a7f4cd71e3291a09a5b9c71674ddd2ac20 data/c/tags/item/pipes/indium.json
 97f7fb8d3878ed989aa2a3b1c330123ac3591884 data/c/tags/item/pipes/invar.json
 e6edcb0399d041f0c33735f7f4e23b519c4e4589 data/c/tags/item/pipes/iron.json
+00f5cd57c916eb12f04320a297504d2f6dbd7c7c data/c/tags/item/pipes/knightmetal.json
 ca9e2532941ffd0461599597363755669fbd4df0 data/c/tags/item/pipes/lead.json
 957650e22b5a687489c23e95ed3cd5d934990052 data/c/tags/item/pipes/lithium.json
 c775d7e694280de612d9a55c46355f9061a95467 data/c/tags/item/pipes/magnesium.json
@@ -4841,6 +4899,7 @@ c36cf9d912c8176b36accdd97c613e1af47bc40a data/c/tags/item/plates/cthonic_gold.js
 dc952d5e3f43f3943427e2f22a1f29f6804fbc66 data/c/tags/item/plates/electrum.json
 3874749c34ebcf502a7045630cdb00aa2115e256 data/c/tags/item/plates/elementium.json
 4a46c1f21bde146f387de6086476ba1738da3109 data/c/tags/item/plates/fibreglass.json
+f8a3f77c0155f2d06f0b19f49f666883d59fb1d4 data/c/tags/item/plates/fiery.json
 18bb1ae2e24c53210367b57445a79f2949baff99 data/c/tags/item/plates/gaia.json
 8d789a94095095577e12fb6ca71bad7747906c4c data/c/tags/item/plates/galinstan.json
 51012a1ea1bc3f7ae8612e195bad458af937ff28 data/c/tags/item/plates/gallium.json
@@ -4853,6 +4912,8 @@ cd8ed2b8891054256a2e29c32e26a446d3f5ea32 data/c/tags/item/plates/hallowed_gold.j
 bf250d0d1265f430660aff3ef16c15b770bbf462 data/c/tags/item/plates/ignitium.json
 0a8bcf4e2afa6fec9d75fa663ac24229aa09127b data/c/tags/item/plates/indium.json
 11deb5436aa653dafa63599e3c0d695dc522a16e data/c/tags/item/plates/invar.json
+da139f2599cbd2a1a1b4db4a3c30cdd667d109a1 data/c/tags/item/plates/ironwood.json
+050b216b97c2385250de1b5f2e6b1056b08128da data/c/tags/item/plates/knightmetal.json
 b0b3f2da2bf37f71a1eb9845f485e07d596f590e data/c/tags/item/plates/lead.json
 e39715b3eb2c3fd200d2929a1442f5850a15dc29 data/c/tags/item/plates/lithium.json
 52f7d573e1c0eaa6862236b348e6f000169a9b07 data/c/tags/item/plates/magnesium.json
@@ -4894,6 +4955,7 @@ b0d3c2951adad94ec7d6e4ea08689127fe0144ef data/c/tags/item/plates/sodium.json
 40f4d4c383a18f9e30dc95e8f90a50af1bb4d378 data/c/tags/item/plates/soul_stained_steel.json
 e4699352e9d332d618a5634004179b31bbd1882d data/c/tags/item/plates/stainless_steel.json
 e7e5b0257fa52fbe2284329a5c6c94aa048794f8 data/c/tags/item/plates/steel.json
+3fdd5e30278fea05bf508c2e1624c3118895f9b2 data/c/tags/item/plates/steeleaf.json
 e04274ed722fcf6e1d36f7f9b0c3fa062e5bb018 data/c/tags/item/plates/stellite.json
 3dbc24644963990a8b3d69e9031261eb185113a0 data/c/tags/item/plates/tempered_steel.json
 c71ad9d906f1101f0e17e4211ddcafd28a23ae6f data/c/tags/item/plates/terrasteel.json
@@ -5008,6 +5070,7 @@ a59b468eb03b37ddb6ba6b8d6194a8ceaa1837d0 data/c/tags/item/pointed_bullets/duralu
 ed58b9414d31c69697f499398fbd7a3473c43705 data/c/tags/item/pointed_bullets/electrum.json
 ff396040d669112c45a3ed5bad80a8209ef773cc data/c/tags/item/pointed_bullets/elementium.json
 69170818b70d7378bbd95e0d19e9a45c3754ca31 data/c/tags/item/pointed_bullets/enriched_fuel_rod.json
+17865645bcc307c1532394e078fcb6db274addeb data/c/tags/item/pointed_bullets/fiery.json
 979939ceb65d814e280dee04dd7a1dd21ff73cc3 data/c/tags/item/pointed_bullets/fuel_rod.json
 176f933345de367e65097a26a22e6c36e3e45a20 data/c/tags/item/pointed_bullets/gaia.json
 e04b11704693327d9b2d9fb1624f1c723bf13869 data/c/tags/item/pointed_bullets/galinstan.json
@@ -5025,6 +5088,7 @@ d2c23e456f7919435d4816e5741b31a4d238ee89 data/c/tags/item/pointed_bullets/harden
 2decec4663c8f0c3f8dcd0c9699ae5342dddc4d1 data/c/tags/item/pointed_bullets/iridium.json
 e0dc4ae6e10e9cd0ab18acb096a1872dce4da474 data/c/tags/item/pointed_bullets/iron.json
 a5ccc9910348fa5e01c130f059f142d19717ef3b data/c/tags/item/pointed_bullets/iron_bloom.json
+8766a2251c3b1ae7f6b862fe60690ead37f9a889 data/c/tags/item/pointed_bullets/knightmetal.json
 1d78711f7e1ee7c3cddd76b8d2ae587013d48376 data/c/tags/item/pointed_bullets/lead.json
 f307902d08c608f12f0d86e3d84b17144d19ec69 data/c/tags/item/pointed_bullets/lithium.json
 d788a8230e11994a371553985549b607624d9d73 data/c/tags/item/pointed_bullets/magnesium.json
@@ -5194,6 +5258,7 @@ afe9ee8f71c0fbe2ca67af6eff197512e122022c data/c/tags/item/rivets/duralumin.json
 59ad070f2f7b88c1ba4c08ea646d6962e511924d data/c/tags/item/rivets/electrum.json
 e8a0414ef27310bc1f177cea6cfdfec883bd089d data/c/tags/item/rivets/elementium.json
 3366542cc8bdf278faae0b70a03c0027accbf008 data/c/tags/item/rivets/enriched_fuel_rod.json
+bc57494484c8b8517e0816a570f08f184ad7783a data/c/tags/item/rivets/fiery.json
 0ed24a724a4e0444ad93cd89550e8f0ae2d6b04d data/c/tags/item/rivets/fuel_rod.json
 8dfe24f06225e827fc1d92f47db1772e51d2a99e data/c/tags/item/rivets/gaia.json
 7da2f70ce38241b11ee9e0c28014e894ec203f2a data/c/tags/item/rivets/galinstan.json
@@ -5211,6 +5276,7 @@ b42f3d09b0daa035624fd51dbe799504fe0ba6b2 data/c/tags/item/rivets/invar.json
 4619e4a6736433442646dc966e60b00a287e18a5 data/c/tags/item/rivets/iridium.json
 f3c0798702f26284eeb35a660f43c8f43e59ebed data/c/tags/item/rivets/iron.json
 c3b6037bc49151020ef0cfb69752369cb306851a data/c/tags/item/rivets/iron_bloom.json
+156e0b12d6a5ce984b8bcdc1a8f3e656f2dcd1da data/c/tags/item/rivets/knightmetal.json
 4c61e3230668be91a6227b470eaaceb768c2ed15 data/c/tags/item/rivets/lead.json
 0ab053f6ca0d4fcc95a5c3280492941b26e8f717 data/c/tags/item/rivets/lithium.json
 4dcb1011a198f8a95346ea9fcdfd6e4f603cb857 data/c/tags/item/rivets/magnesium.json
@@ -5357,6 +5423,7 @@ f0436e8d00230757ab84503e6af683767761be1f data/c/tags/item/rods/electrum.json
 b5ae8a2992f945cd551d5b68dfc0e685f32fb3e2 data/c/tags/item/rods/elementium.json
 82bc9079089bb5aaeccedae9b75467a0ae800c00 data/c/tags/item/rods/feather_down.json
 d82246d178b513a6834655642f77d562547a8d30 data/c/tags/item/rods/fibreglass.json
+46f6c788b2f4ef8d314ed5e9caf327f7146df36f data/c/tags/item/rods/fiery.json
 d539143513b696334fc899c90f00dbf816d32bf9 data/c/tags/item/rods/gaia.json
 7dcf34415195b8de9f9f73527899e246ae7519e8 data/c/tags/item/rods/galinstan.json
 2d6bab6558c4cf6c97d4cea7be70a56786e497da data/c/tags/item/rods/gallium.json
@@ -5368,6 +5435,8 @@ df7aa0fcf0d31094dc82a824a622b4784da4653b data/c/tags/item/rods/high_speed_steel.
 321c3634efa74618949dc4aea70feb473226038f data/c/tags/item/rods/ignitium.json
 6857be20d8479b22ff9d327ccf3a6cd5e2f2eb4b data/c/tags/item/rods/indium.json
 393e1f4c53e01181cb313a8ee6bc987f1a715eb8 data/c/tags/item/rods/invar.json
+f3c634fff550d3e59e34c073e74751ca24c79301 data/c/tags/item/rods/ironwood.json
+a3849ddf5d6573dd75ed744e4bf0e151d1bd29f6 data/c/tags/item/rods/knightmetal.json
 7b0d7acad71706841c3a333026dfa9b6ad8c2f8d data/c/tags/item/rods/lead.json
 e784daa29338f81f802e8bb81f929a982cd5575d data/c/tags/item/rods/lithium.json
 6db313c2b08714aaa78fbbd94d4440c9f7ef4335 data/c/tags/item/rods/magnesium.json
@@ -5375,6 +5444,7 @@ e784daa29338f81f802e8bb81f929a982cd5575d data/c/tags/item/rods/lithium.json
 41a6ea86f61d9850281024a6512cfa77cfabf5e6 data/c/tags/item/rods/manasteel.json
 079210a120229c9b7818a68d158a8172a3a0c300 data/c/tags/item/rods/manganese.json
 5bd77ab7f283d1eb208ec85b675c2b995d24a962 data/c/tags/item/rods/manganese_steel.json
+5124e06030674d539c62df584d74cd339b8ae14d data/c/tags/item/rods/meef.json
 337f8de7d817133f8fe67c79338a0d938e84e5cf data/c/tags/item/rods/mercury.json
 3b134370d015e1f671068911f71b7727b0b07e3b data/c/tags/item/rods/micarta.json
 ae8db95099dd8a19d883505a258d89f4dccf0c63 data/c/tags/item/rods/milk_bottle.json
@@ -5416,6 +5486,7 @@ f18fd8dee9aab0943fbafaf897465b7f21e19b7e data/c/tags/item/rods/sodium.json
 89ba09d53e8b33e992e20d0b75971742794cc54d data/c/tags/item/rods/spent_blaze.json
 486ba25a638cf12fb1ea69fdf56dc9c2c81175c7 data/c/tags/item/rods/stainless_steel.json
 e740dc4d5d3056a8294254c00a66cfea2e8ad53b data/c/tags/item/rods/steel.json
+3658e25796bd265eef8cd3896139148a31828902 data/c/tags/item/rods/steeleaf.json
 3f80ea8a2b04b821776e15912ec73cc9064a673d data/c/tags/item/rods/stellite.json
 bacb060e99e46c7b5972a47a2855fcc50c590124 data/c/tags/item/rods/tempered_steel.json
 1e59d72a0631bf9c4085995917f489aef0c2e9fd data/c/tags/item/rods/terrasteel.json
@@ -5471,6 +5542,7 @@ acf40025ef0d052ec4c82cb58ac26ff21b673f23 data/c/tags/item/rods/uranium.json
 40693c34cc6e31ab84bde239adb14846528d868d data/c/tags/item/rods/uranium_depleted.json
 a38276c5c8ef6ec3e091f184f881e0db892e2863 data/c/tags/item/rods/uranium_enriched.json
 8e370cf76a8f19df50773389d8900e4b2c66edf0 data/c/tags/item/rods/vanadium.json
+f9493f621cca10d56544be0cd64fc54d3a3084a4 data/c/tags/item/rods/venison.json
 73847b85a614d0cb88448d6d76eefde56324346d data/c/tags/item/rods/witherite.json
 8f04051f4465aa35ea67762aede93c4337f29ba3 data/c/tags/item/rods/woods_metal.json
 0b6159b9853eacfc3abd2b454516a3f95ec5fbf3 data/c/tags/item/rods/wrought_iron.json
@@ -5510,6 +5582,7 @@ b8b6ad97b3949f5af3b55f37a05d418dc8eda496 data/c/tags/item/rolled_machine_bolts/d
 eef57a092a037bdb2610ad99a1fd245b99332a96 data/c/tags/item/rolled_machine_bolts/electrum.json
 dbe35666ddb3c2217ed1847574d151c20739a60e data/c/tags/item/rolled_machine_bolts/elementium.json
 14fa21443acf5d14b891b31b4487d8813d4342ee data/c/tags/item/rolled_machine_bolts/enriched_fuel_rod.json
+8a07a43bac094e2c506f034c81bbf0f53f96bdae data/c/tags/item/rolled_machine_bolts/fiery.json
 3f348499d7f438b27517a479e09e48672810bbed data/c/tags/item/rolled_machine_bolts/fuel_rod.json
 907bb42e44d35490b3cf15a97e3240f89be96467 data/c/tags/item/rolled_machine_bolts/gaia.json
 e8ac3a94d6450442ee06b1d133444c820f634dbd data/c/tags/item/rolled_machine_bolts/galinstan.json
@@ -5528,6 +5601,7 @@ ddcadccad9a92f7e810ac929b593c6c990fa7764 data/c/tags/item/rolled_machine_bolts/i
 e7c6ca3ea7f8e879b8bfccc7c5f3b3b73e598577 data/c/tags/item/rolled_machine_bolts/iridium.json
 a3f353889d49fecb9236739df08340bdbc7ffad4 data/c/tags/item/rolled_machine_bolts/iron.json
 2709cff45ab7a2a7e7a3c37538fd72b91ecca303 data/c/tags/item/rolled_machine_bolts/iron_bloom.json
+f1b5d7dbd554b662b4a661438c54ac3fe0c5a0ad data/c/tags/item/rolled_machine_bolts/knightmetal.json
 61e3ebdc0993fa2b248c99b9bd0f616f11268da0 data/c/tags/item/rolled_machine_bolts/lead.json
 e81a03e000782599fea37498f29e898eb7f5b39c data/c/tags/item/rolled_machine_bolts/lithium.json
 b92326715c090c398dfe31da48cadf7d143333fa data/c/tags/item/rolled_machine_bolts/magnesium.json
@@ -5662,6 +5736,7 @@ a874c0296aa33cbc4194de4655a82cc92d563520 data/c/tags/item/rolled_screws/duralumi
 7c0e3a421fb7a5b565150b75a44127c13f941d0b data/c/tags/item/rolled_screws/electrum.json
 9f6490b0a18bf41add98fbcfe5f273a9aea23540 data/c/tags/item/rolled_screws/elementium.json
 2a679d86a334e55f846df7085169577001a51143 data/c/tags/item/rolled_screws/enriched_fuel_rod.json
+0a6034d8b650124994f0fd88a30455f62d60a377 data/c/tags/item/rolled_screws/fiery.json
 7d282e3d295cf2de1a345ed52aeef85fa49b0372 data/c/tags/item/rolled_screws/fuel_rod.json
 f3bf317b3b1b47528f9c9e2029ec71e8e510f08b data/c/tags/item/rolled_screws/gaia.json
 b7c886e7f16ad3ed84a0828e6ca95ab4d1585881 data/c/tags/item/rolled_screws/galinstan.json
@@ -5680,6 +5755,7 @@ dea589b974bf5ae2b4b2adda0de284440a96ead0 data/c/tags/item/rolled_screws/iesnium.
 2618e2d3d75742c6e671a5bc334c3d58b8787203 data/c/tags/item/rolled_screws/iridium.json
 c5dea5b3b4bb8c9c526b920de25bca383e8d2ab2 data/c/tags/item/rolled_screws/iron.json
 e7411310c687b2163a06c2fe9427bd557634e782 data/c/tags/item/rolled_screws/iron_bloom.json
+715186a95656fbfd823bbb0a939cf04398d8b689 data/c/tags/item/rolled_screws/knightmetal.json
 560e1e7e2b272543dcf39ae518c0305c0e4040b1 data/c/tags/item/rolled_screws/lead.json
 0f90cd265f005c3a2eeaac40d18edd4fa9143b14 data/c/tags/item/rolled_screws/lithium.json
 ea1a1ab5d807a8e4ff25b07404d2bbdcd5b7d60a data/c/tags/item/rolled_screws/magnesium.json
@@ -5814,6 +5890,7 @@ de65c01ea18fd6f4f94e02f96712368ea92bced2 data/c/tags/item/rolled_thread_rods/dur
 aaf1021980b5fe469c48090b9756f718e6062e7c data/c/tags/item/rolled_thread_rods/electrum.json
 4a57fde9e8bb4ffc19b00fbdcbe67f10a8281a66 data/c/tags/item/rolled_thread_rods/elementium.json
 c78d002d557b718e516353b2ad8585335cc4f5e0 data/c/tags/item/rolled_thread_rods/enriched_fuel_rod.json
+d9e2d560b20d71ee918fec2a928bca5a7398638b data/c/tags/item/rolled_thread_rods/fiery.json
 03a69f1d5c11e7282b9381a35c6f73be73b0b85b data/c/tags/item/rolled_thread_rods/fuel_rod.json
 2435ef0a7600a3b764b04f95831ed41392d1a709 data/c/tags/item/rolled_thread_rods/gaia.json
 9117281851c49c01a6827576d9ccf2cf315fa067 data/c/tags/item/rolled_thread_rods/galinstan.json
@@ -5832,6 +5909,7 @@ f9f4b495ec05b8a99b67ff1ab96b5f162a0d8d4c data/c/tags/item/rolled_thread_rods/ign
 c52b1070e405cd0ce8ce974508f90b86299ce6ec data/c/tags/item/rolled_thread_rods/iridium.json
 8a33ee255a0188bcc7c6f14543d0dd625d03fdb5 data/c/tags/item/rolled_thread_rods/iron.json
 e99884e047a4cdb90f9efda5ed201cba1b72bfbf data/c/tags/item/rolled_thread_rods/iron_bloom.json
+55ca76b7b1d2e676e5378e680d4c88b46adf5a40 data/c/tags/item/rolled_thread_rods/knightmetal.json
 085ef95f2cccfeae56a174ac573054a49c337d16 data/c/tags/item/rolled_thread_rods/lead.json
 7700a1112a0541ab63770248826feaf4d5a5a61b data/c/tags/item/rolled_thread_rods/lithium.json
 11567af362d542225e441923ad951a52b758c21f data/c/tags/item/rolled_thread_rods/magnesium.json
@@ -5986,6 +6064,7 @@ d37f708c80169457c208a3bf87f7c9beaadef3a9 data/c/tags/item/round_balls/duralumin.
 10a6bd5877d8ea4140ba1b56c1ea933e5e75b5df data/c/tags/item/round_balls/electrum.json
 a76e786e734b8fb94d292a1ca4633967d3223d6a data/c/tags/item/round_balls/elementium.json
 89915399f666048d7eed39aad17280d5cf735c74 data/c/tags/item/round_balls/enriched_fuel_rod.json
+84b1bf0d20bc6a2a91c4bd6ee01d31a03a4d5df6 data/c/tags/item/round_balls/fiery.json
 3fe3d5193074061e147ce96eed2c7c4a30d9116b data/c/tags/item/round_balls/fuel_rod.json
 2832d0e14c94ff17e14ea61968dbdf7228c1a4d6 data/c/tags/item/round_balls/gaia.json
 38e4e164b9d8e9cb4eba1d040a618e25f482bd61 data/c/tags/item/round_balls/galinstan.json
@@ -6003,6 +6082,7 @@ b3c521ac7f529fc96550a4390762511568f164ae data/c/tags/item/round_balls/invar.json
 7877b101e6b68b5400c9300a9f94d92c82b9bb24 data/c/tags/item/round_balls/iridium.json
 6c012accb5fc1f0974fbafced74446f923236fc4 data/c/tags/item/round_balls/iron.json
 a4baab6df5ecd51f9ce3b4610c6f1864201bdcd5 data/c/tags/item/round_balls/iron_bloom.json
+c172f20cfaf09e9e579f6ab2aea7a8ca57d0103b data/c/tags/item/round_balls/knightmetal.json
 29bcc23d347ce934ad48f46db7bb2f1905197be7 data/c/tags/item/round_balls/lead.json
 32326120428af6a038dd21d769ab306978c00280 data/c/tags/item/round_balls/lithium.json
 c85d00fcf351b91f2aa0a73b3347f37648fbabec data/c/tags/item/round_balls/magnesium.json
@@ -6139,6 +6219,7 @@ efacd478906e8ca0e5bd124763a17f0aacd171ac data/c/tags/item/scraps/cursium.json
 66dc1c5e756b29aa0b7fd85bf521d90af0d41dd4 data/c/tags/item/scraps/duralumin.json
 db592ca498cdae654b36b9f6bd206f9d810f8dd1 data/c/tags/item/scraps/electrum.json
 521057c0299f6fbdebdd62a7802dc28b118f1df2 data/c/tags/item/scraps/elementium.json
+9103a6b12d293a3705da6ef4d37c73e49f1bf949 data/c/tags/item/scraps/fiery.json
 28ec2f998795a332598008e6339221a8c09b6fd9 data/c/tags/item/scraps/gaia.json
 b61666d425276b4fcfa3b3504aa62270e7e184fb data/c/tags/item/scraps/galinstan.json
 f687d5321d8a2e97807327be6289418f117be345 data/c/tags/item/scraps/gallium.json
@@ -6150,6 +6231,7 @@ a0306d0c92be145d20b7bcdf7e3dd6f49d20c21d data/c/tags/item/scraps/hallowed_gold.j
 6f38198855f8a3dc0ce03260c6fea3c56b8da38f data/c/tags/item/scraps/ignitium.json
 5776a2e54da245a0b9c24ac6967dd4fcf9dd673a data/c/tags/item/scraps/indium.json
 fc1ef46aa8f0680eec47a06eb42dedd61658d413 data/c/tags/item/scraps/invar.json
+7e041028f592683d95d9c9272a1021d0b74b8a06 data/c/tags/item/scraps/knightmetal.json
 1f7db70d8a0e7500b7db722a3382f62e983717fe data/c/tags/item/scraps/lead.json
 731e0353bfb273b9650ad9596fdc845906fe0080 data/c/tags/item/scraps/lithium.json
 ebfd6da342cd48d58cb5ca71fb4428719fd81d6b data/c/tags/item/scraps/magnesium.json
@@ -6285,6 +6367,7 @@ c43792f6879694746cf11dd33e4616d285bca5c0 data/c/tags/item/screws/duralumin.json
 4dc84c87672d165a14c360ec2526228d272bdd48 data/c/tags/item/screws/electrum.json
 aef39f02344d90482d05d934bd75bb76dd491830 data/c/tags/item/screws/elementium.json
 a7d738d660170bec8e96b891d712d529d854bd53 data/c/tags/item/screws/enriched_fuel_rod.json
+8b69b1963ac305ca89c3ffaa1ce0521b09425737 data/c/tags/item/screws/fiery.json
 f3e0d9bf35864c331c4fb8b8f5019ef0aee4018d data/c/tags/item/screws/fuel_rod.json
 6e3bc146a8328e718c6487038fc1f379da93fc94 data/c/tags/item/screws/gaia.json
 4f13cec316de933679565661d5bfe3a002fec765 data/c/tags/item/screws/galinstan.json
@@ -6302,6 +6385,7 @@ ae09f7a91b5755e5fa2b57e1333999fae5d883db data/c/tags/item/screws/ignitium.json
 b03421ca4497373d53263fc5c77bf1f7b0f76d6b data/c/tags/item/screws/iridium.json
 df7dbd5dfc60d4cf65927f8d93d2af8b11080ef7 data/c/tags/item/screws/iron.json
 aefd323070dd8abbde007265ce6aa9e93a968ddc data/c/tags/item/screws/iron_bloom.json
+66ce7153b95744dcd2085bf45d3af20bea25d056 data/c/tags/item/screws/knightmetal.json
 373655648e487ddd22b20e6873fef44de8297ecb data/c/tags/item/screws/lead.json
 bdb02bab23f21f174a32efab602ef9ea63bb7916 data/c/tags/item/screws/lithium.json
 bd0cb4d7e3472d6d059381a3293dbe0bdc21787d data/c/tags/item/screws/magnesium.json
@@ -6455,6 +6539,7 @@ d71af9cbad2db32be3a23b510a598eacb2999441 data/c/tags/item/shavings/acacia.json
 9f3875665339a0f4dd2a97a3c08bd9700425051d data/c/tags/item/shavings/birch.json
 313b790cf986e768e2f5dcd4103c83fcfef6a94c data/c/tags/item/shavings/cherry.json
 adba77a5c00dbb6e033751da5ce5c8c2b3978912 data/c/tags/item/shavings/dark_oak.json
+48fa79be26ea4f907e47b8617978d114cb1aa27d data/c/tags/item/shavings/darkwood.json
 7352ba5cdd057a17836daaadeedefa14e844c19a data/c/tags/item/shavings/dreamwood.json
 16bdb13fe61cd2031cb7467ff5d97d7ba301d9ab data/c/tags/item/shavings/edified.json
 ee37b4ff2be91c5cf21201a5cca9706b88bec700 data/c/tags/item/shavings/greatwood.json
@@ -6467,6 +6552,7 @@ ecba0b62ce360e8f777cc0ea8e8049567898da64 data/c/tags/item/shavings/runewood.json
 0900fb7ec25adb45f986ac164651774de95b587b data/c/tags/item/shavings/silverwood.json
 5ff0a9d43fad8cc6b8d4db795540ee8a044705de data/c/tags/item/shavings/soulwood.json
 eb489029d549d3bc5317a3ad21562037bd8a5973 data/c/tags/item/shavings/spruce.json
+377846595ab6bc7586dd12b766eb0b57f2ec507c data/c/tags/item/shavings/towerwood.json
 8114229471de593e3f730182b45018fc8a483804 data/c/tags/item/shavings/wood.json
 58782c2a799d956b0644acbf6b53b5ffeedf4ae0 data/c/tags/item/sight_dies/bronze.json
 f4e9a05b860df5114e264de1e145210677437f82 data/c/tags/item/sight_dies/cermet.json
@@ -6503,6 +6589,7 @@ d76f26922e0e1d1d9b8ee14d2c377166563dd752 data/c/tags/item/storage_blocks/ancient
 3312887ce179e85ccf64439f8e87c9b2811910ec data/c/tags/item/storage_blocks/antimony.json
 4a5c07442ee1edd17d69b3af30a52fecfa80feb4 data/c/tags/item/storage_blocks/aramid.json
 6524ac0ce0de3ad56a9f91d1688cbd17be9460b3 data/c/tags/item/storage_blocks/arcane_metal.json
+3a01d3593197451389d56c3bfaa20162814eccce data/c/tags/item/storage_blocks/arctic_fur.json
 2b54528151810c7d840e8e2217e9bef99235d14a data/c/tags/item/storage_blocks/babbitt.json
 c8a20e42cf75059a4222148fffd48487b970fc75 data/c/tags/item/storage_blocks/bakelite.json
 49c2d42c0fafa3570301c02035d293d81f43f0a0 data/c/tags/item/storage_blocks/bamboo.json
@@ -6532,6 +6619,7 @@ f5c0e15f51e6fc0658ba760deb01250ee8dd6506 data/c/tags/item/storage_blocks/cadmium
 f2142b251301087f8fc46135439e630fadf43018 data/c/tags/item/storage_blocks/carbon_carbon.json
 8f511767f76d768d7796505e044cda708379df7f data/c/tags/item/storage_blocks/carbon_carbon_porous.json
 9f8b4374fc1a261a5e36dbfb4064228530b0d44e data/c/tags/item/storage_blocks/carbon_fibre.json
+5ea21fc7a8fd0f083fa65c464ee4d6e41ec8eefe data/c/tags/item/storage_blocks/carminite.json
 c715cff39eea1ea11d0bdceb5aac6623ef0a294b data/c/tags/item/storage_blocks/ceramic_steel_armour.json
 59c2516d3288e39509c2c4d5cf080359bb3bf46d data/c/tags/item/storage_blocks/cermet.json
 e38f624eaffb0b8494ad00b84f32b0dd8b07e6c8 data/c/tags/item/storage_blocks/chicken.json
@@ -6563,6 +6651,7 @@ e2389de8e80e20b720fb96c734dc634a3ba9282a data/c/tags/item/storage_blocks/emerald
 746434ac419c2477fa4a64f52ab2d1b839c9eba8 data/c/tags/item/storage_blocks/end_stone.json
 c483162fdc621af6c26a16f72166dae7f83c159d data/c/tags/item/storage_blocks/feather_down.json
 1709b24c8186053c73e6d434adab70e0e771449a data/c/tags/item/storage_blocks/fibreglass.json
+ae7a4898f468d84e7ed8329b14484f53b545c643 data/c/tags/item/storage_blocks/fiery.json
 0cd0b285c14a47f177cef81d117bd4d7284f1cb3 data/c/tags/item/storage_blocks/gaia.json
 8e0e3b7f4e9c418de8ec41de94622c6e18f1bdc9 data/c/tags/item/storage_blocks/galinstan.json
 3fd05fc9e3eab69e73dfff9d5afb509ef5fe1580 data/c/tags/item/storage_blocks/gallium.json
@@ -6584,6 +6673,8 @@ a5d4a05f68f7aacf6d9bdf8883fe6c0474ee2e03 data/c/tags/item/storage_blocks/grim_ta
 f24939ce189418f599bcb589d34a013466e62906 data/c/tags/item/storage_blocks/indium.json
 e70e35d02ca4d1c7605273c0318bce42614e35ff data/c/tags/item/storage_blocks/invar.json
 bc25e94ac1db7f5244adecf6ac0ff2275cbcd915 data/c/tags/item/storage_blocks/iron.json
+a9b12dd0ef8007925b52329990abc0449c37aaa0 data/c/tags/item/storage_blocks/ironwood.json
+99cc332a4d97c8b19cf3c84e8993c4db85ced276 data/c/tags/item/storage_blocks/knightmetal.json
 b970d60e1a54880be41ea0e8e714917f2baadcd8 data/c/tags/item/storage_blocks/lapis.json
 e6b37ef122e81df2302b135a6ef129b21bb85d21 data/c/tags/item/storage_blocks/lead.json
 edd97b27ef06c2c267961a9614b3da79159b5c05 data/c/tags/item/storage_blocks/lithium.json
@@ -6595,6 +6686,7 @@ ee938572a88cba94a8021bb65c5e8ea1e762cd13 data/c/tags/item/storage_blocks/mana_di
 1502b48cb9d696a3d394d05bece2b375bb417a25 data/c/tags/item/storage_blocks/manasteel.json
 55e6d4db2fae41b1fee2203ba9418539adc00a12 data/c/tags/item/storage_blocks/manganese.json
 455f551aa6906f34929e28af104fc007d1fda334 data/c/tags/item/storage_blocks/manganese_steel.json
+49d8aec9a097d4e4dbf1c273e17e9d0745f798d3 data/c/tags/item/storage_blocks/meef.json
 f4eb4bb999e5c00947bffcd2458efc485e30d047 data/c/tags/item/storage_blocks/mercury.json
 3fd469e849377793bfa2cd98bcc5c3081b0547e8 data/c/tags/item/storage_blocks/micarta.json
 a58ccd9b2db39daccca8375ba04eb3bd9f9c50b7 data/c/tags/item/storage_blocks/milk_bottle.json
@@ -6663,6 +6755,7 @@ ae4c75618a07b97ca06b6cd992d22ae3e836f9b6 data/c/tags/item/storage_blocks/source_
 03ff3390be22b441f8f75bb05d67233696f71de3 data/c/tags/item/storage_blocks/sourcestone.json
 c92e134372fc31a6a701e4dc6dbaace3095048d5 data/c/tags/item/storage_blocks/stainless_steel.json
 3d85f849a62886210bfdc829276f6a3c7649d17c data/c/tags/item/storage_blocks/steel.json
+7278d196d05ec24ee439d7a448dc7f8ffd845608 data/c/tags/item/storage_blocks/steeleaf.json
 02245b6ab44489872ba726fc7c43836a4d44b68b data/c/tags/item/storage_blocks/stellite.json
 c067fbd265c54d3d011baf08c7010069a500e126 data/c/tags/item/storage_blocks/stone.json
 4c06813d634808c298b5a4d7d1f2cfc3f27b304d data/c/tags/item/storage_blocks/synthetic_rubber.json
@@ -6723,6 +6816,7 @@ e8a30157cfeb5c155cf9a174c8ba0c432fd91d90 data/c/tags/item/storage_blocks/uranium
 716e1995c7caa7fafb4b139b11a884a1b5a7603f data/c/tags/item/storage_blocks/uranium_enriched.json
 51eeb8198ee32b82b699bfa66509363126268a44 data/c/tags/item/storage_blocks/uranium_glass.json
 f0e6e7fd112e766051ef90ca812d1f29e8e55368 data/c/tags/item/storage_blocks/vanadium.json
+934996aab913a8f3f1ef85d20d140fd6144055d7 data/c/tags/item/storage_blocks/venison.json
 ffcca44642f456f3e6f9535ad08e673534afa467 data/c/tags/item/storage_blocks/void_metal.json
 e68b8115434c4fac38622b6b744b32254efabbc0 data/c/tags/item/storage_blocks/witherite.json
 350c36a1d855833cea93ab644457a37e66f2641b data/c/tags/item/storage_blocks/woods_metal.json
@@ -6806,12 +6900,14 @@ b012cc4e44eca4622359d1ca3c85097498f30221 data/c/tags/item/swage_blocks/cursium.j
 6cc636d981639a0a94479c27829767e1f3163d80 data/c/tags/item/swage_blocks/dark_alloy.json
 5fb7ac7387ec38dab4a0d95138305942cba4b2dc data/c/tags/item/swage_blocks/dark_metal.json
 3a655471dbfaa8b684a388c274b0408ccc591929 data/c/tags/item/swage_blocks/dark_oak.json
+1d791778ec7c8f24fbf807ff1e990bcd0bd790ec data/c/tags/item/swage_blocks/darkwood.json
 dbc8e268ad418f495c7bb85e3247f3658d58802b data/c/tags/item/swage_blocks/dreamwood.json
 cc223bf6ae909c988b2fcc5129208292227b6139 data/c/tags/item/swage_blocks/duralumin.json
 cc0ed9d5628400407bb80460e061da61d797a7c8 data/c/tags/item/swage_blocks/edified.json
 10fb6bcf1f6d86c6e6180ff5a97425c1c96f4c5d data/c/tags/item/swage_blocks/electrum.json
 3689433b53e70182abc059f3b8f6e8902105e62a data/c/tags/item/swage_blocks/elementium.json
 82d491d117d8dadb9d050bcabf2ca3e6ea94d2f1 data/c/tags/item/swage_blocks/enriched_fuel_rod.json
+4584c4e4ad732055db6d4ce5347b970791a1ae6e data/c/tags/item/swage_blocks/fiery.json
 24f49ec12732f5154ba701a92d8836a62854cab7 data/c/tags/item/swage_blocks/fuel_rod.json
 43fe2976c9adfcb0aba1792498f2f29cf50b5a48 data/c/tags/item/swage_blocks/gaia.json
 486667d6118f0b93fd40c774d9e71ffc13b81551 data/c/tags/item/swage_blocks/galinstan.json
@@ -6832,6 +6928,7 @@ a3790c68d95aa166b4f03e0954f8e18753d5667e data/c/tags/item/swage_blocks/invar.jso
 7b66da99fc9d77c8617709d83e9ee84913889907 data/c/tags/item/swage_blocks/iron.json
 216229da247366ed441ecaa6454bf6b442588c63 data/c/tags/item/swage_blocks/iron_bloom.json
 cdc819ec39410a3159ad3d16391b3a35b5d49bd4 data/c/tags/item/swage_blocks/jungle.json
+127a47b68ab84ea5ea7d755ed8e016faf1938722 data/c/tags/item/swage_blocks/knightmetal.json
 e0f5e61678340c8e1e2c1f212185c6abf14d0ebb data/c/tags/item/swage_blocks/lead.json
 525898ec95baaba4e72ba635bcb4bfbfe75a7f44 data/c/tags/item/swage_blocks/lithium.json
 a5d2da3a3618850eca212b1a41644dca141e01ec data/c/tags/item/swage_blocks/livingwood.json
@@ -6928,6 +7025,7 @@ c0ddcf2fa2892315a6b27e40c69f2b67687b41a2 data/c/tags/item/swage_blocks/tin.json
 1a1ea8d66ca1202edbf2f6ea6882187d63c1144c data/c/tags/item/swage_blocks/titanium.json
 6e5830b734d5aaf876959ed6f6c68357d84a1517 data/c/tags/item/swage_blocks/titanium_6al_4v.json
 cf6513176476ce62bcf2c9fe84cb11e7c2bda664 data/c/tags/item/swage_blocks/titanium_carbide.json
+6b11f828b90b2e8b40ef9f5cf4c7fbd5308ff3ac data/c/tags/item/swage_blocks/towerwood.json
 db6f74c733fc3656e071dd1ef1ff626ae7030702 data/c/tags/item/swage_blocks/tungsten.json
 efe6812ee26a2b27c10db8515d807f7230d19d6a data/c/tags/item/swage_blocks/tungsten_carbide.json
 dd0bfe9dffbf0233a1bd80c07c5e04b120aac5e6 data/c/tags/item/swage_blocks/uranium.json
@@ -6990,6 +7088,7 @@ b75f47a99889f4b3672d57b4d0503bc778b19ca1 data/c/tags/item/swarfs/dark_metal.json
 8d63545f619c739cdf8276dddc757d7bd13e2fac data/c/tags/item/swarfs/electrum.json
 58e1c0872412e8773c3c396d4539719974f3d24f data/c/tags/item/swarfs/elementium.json
 ce77e2812f8ae2055caf1ab3a4219931770ed8cb data/c/tags/item/swarfs/enriched_fuel_rod.json
+52500e339a997015c41463e426058ecbcf389da9 data/c/tags/item/swarfs/fiery.json
 a927c03a3a1748af10e3383b5cd374bd2f15dfcc data/c/tags/item/swarfs/fuel_rod.json
 e86bbb3c1b2586abfcc0b7a9f6e70de805fc99b2 data/c/tags/item/swarfs/gaia.json
 6cc8cd6549fd7d5548766388f5c4727c927efb66 data/c/tags/item/swarfs/galinstan.json
@@ -7005,6 +7104,7 @@ d19050cf8ff811cbe590341c27ce0f87e960f248 data/c/tags/item/swarfs/hardened_steel.
 61e264d3ede51641e86ca67c1448a08041ec3ead data/c/tags/item/swarfs/indium.json
 e055c11788613d0db536c6933ec014439d89cfc8 data/c/tags/item/swarfs/invar.json
 ab35e3779d164a69bdeb11b4d56ea17161167f86 data/c/tags/item/swarfs/iron.json
+bfb0513e61629e0f33bf58660ba5bd564b9fcad9 data/c/tags/item/swarfs/knightmetal.json
 5c4ac74772070612a4b8070143b17431fcefd81a data/c/tags/item/swarfs/lead.json
 6881044d05c46d2f07ac8f5bde2f191fcc2a4a7e data/c/tags/item/swarfs/lithium.json
 4f4c8fec6a5e1dd7c891a2dd78a91e4a8c25ebe6 data/c/tags/item/swarfs/magnesium.json
@@ -7171,6 +7271,7 @@ d82aa3f902bc2babc291edd6622a04a018754844 data/c/tags/item/turned_rods/dark_metal
 7773e5804dadcfa3b1b5d806e143983691148c44 data/c/tags/item/turned_rods/duralumin.json
 c2bf3097ec66a50934d2f4b328bdf41ff13c9b74 data/c/tags/item/turned_rods/electrum.json
 902533d0d96735215c399c3867c433793a696e4d data/c/tags/item/turned_rods/elementium.json
+a1994d999cf8a9ca577f9705cb07a4d27023d2b0 data/c/tags/item/turned_rods/fiery.json
 0dcd3f269f7de150bdfb21c08ffda5fb35e5fa5f data/c/tags/item/turned_rods/gaia.json
 a2df952793236d0b73c8d0aa0e0a591a94a6bb54 data/c/tags/item/turned_rods/galinstan.json
 1ada91695d85f30eaddd23146daa6082cdf3f615 data/c/tags/item/turned_rods/gallium.json
@@ -7182,6 +7283,7 @@ d5b6efb1fc377e97d45baf3866b097ba5b4dd038 data/c/tags/item/turned_rods/high_speed
 b7d9f86f99ead84aa398b0d35258dbf51e2d99fc data/c/tags/item/turned_rods/ignitium.json
 de8d647bd3bbc05a1e1acb724f4824d62b128612 data/c/tags/item/turned_rods/indium.json
 d84b74cf9a076945f0b0d52b9ae9056f625ac046 data/c/tags/item/turned_rods/invar.json
+62b1e156dd972533c68706d5c3feda0cbacfd24b data/c/tags/item/turned_rods/knightmetal.json
 b0ee835ec29b0bae0a7673c21480245d4ac4050a data/c/tags/item/turned_rods/lead.json
 64f9055f7d60d017f425b509efe17e287932efd3 data/c/tags/item/turned_rods/lithium.json
 b9c4e17cbce726abb581724c5dc58b4486af968d data/c/tags/item/turned_rods/magnesium.json
@@ -7303,6 +7405,7 @@ f8f98e67505c56b563c699c12e6512c4372b9ef3 data/c/tags/item/welding_rods/copper.js
 d661fd546d9457ed6c46f88e6567f347dcef4a9f data/c/tags/item/welding_rods/electrum.json
 1950c81502eae8484879f2c395e50750a9dd94be data/c/tags/item/welding_rods/elementium.json
 c4eacf7d92ae6e3a2a9c80287f97c3fc704099da data/c/tags/item/welding_rods/enriched_fuel_rod.json
+6a1a60c929ba56e09a5bc7b2c2cc885a5bcbab74 data/c/tags/item/welding_rods/fiery.json
 75c3bf94c05c7893299c2e2f02672e858c3abf74 data/c/tags/item/welding_rods/fuel_rod.json
 021eab1e5e8b633be5f32fdbfe93c2b3b31f352c data/c/tags/item/welding_rods/gaia.json
 aee5e2761444c654ed76bad0562604531895fa0f data/c/tags/item/welding_rods/galinstan.json
@@ -7320,6 +7423,7 @@ f517a75acc2ffd6d7ecce028f3415bcbc51870c2 data/c/tags/item/welding_rods/ignitium.
 c19f8014b39781912ec8a191a304dc2772e4a254 data/c/tags/item/welding_rods/iridium.json
 3338a8f927b2a1478f097d4adfc3f0ea455efe4d data/c/tags/item/welding_rods/iron.json
 0f4410bfc7f6042895800afbedd5863cf3fdad40 data/c/tags/item/welding_rods/iron_bloom.json
+4398431bf89aad51a8db93f199b3a403140958f9 data/c/tags/item/welding_rods/knightmetal.json
 e0bba68d802bd8a5c74a4556da422ec341491f3f data/c/tags/item/welding_rods/lead.json
 7df864c9571ac67343b59c638467aaae24a401f2 data/c/tags/item/welding_rods/lithium.json
 7de1e03f14c2dea93ffd0ec8c5db55cc499b4750 data/c/tags/item/welding_rods/magnesium.json
@@ -7450,6 +7554,7 @@ a0f1c62f87705e5295e93dae509e83e12c206b23 data/c/tags/item/wires/dark_metal.json
 8b1e3c6dd17d412511c97959b72e1c35ea9832ef data/c/tags/item/wires/duralumin.json
 58007edbe2173d6a8a982dc8970ae8888260bacf data/c/tags/item/wires/electrum.json
 6b729292ddaa2025012651d836da59bfccfdac8e data/c/tags/item/wires/elementium.json
+2ba244ea970bd4f6b4c4e14b617291abe7dc44c3 data/c/tags/item/wires/fiery.json
 8d643dcfbc8445e39b4f0ad056b2a7119e05f5b6 data/c/tags/item/wires/gaia.json
 a85106000a9762a8dad10bca8970c0e139e0ab05 data/c/tags/item/wires/galinstan.json
 a6407689839de9daa0ee4ede71166faeb5e61848 data/c/tags/item/wires/gallium.json
@@ -7461,6 +7566,7 @@ eab240896861bb77268bdccf35dafbcb7b941abc data/c/tags/item/wires/gravitite.json
 7f32d833f8175e17c54263d9c8340cb3d2e57924 data/c/tags/item/wires/ignitium.json
 32689d0d84b157dd40ab91482fc13dad859096e9 data/c/tags/item/wires/indium.json
 4ec7fe80325ee40016694e80b8cd5bf602bd263e data/c/tags/item/wires/invar.json
+7b95e16c7a72bf275a413dccbb1c2f2755d32aa9 data/c/tags/item/wires/knightmetal.json
 99ed0674b46c64230ab794955d975ea198635db3 data/c/tags/item/wires/lead.json
 80fb705ab02b520102ec16e778057efbb5563e4d data/c/tags/item/wires/lithium.json
 4dee0745bc0f72c225eee110cdd6bffa839c5b4a data/c/tags/item/wires/magnesium.json
@@ -7548,4 +7654,4 @@ cc0b7ddf7973f14c3e062b22d699af55b089d59a data/c/tags/item/wires/witherite.json
 735258e52297b80aee59b27667ba8058ee494be8 data/c/tags/item/wires/woods_metal.json
 fd65f229374100ec0541c65826db9db5b2d93cb7 data/c/tags/item/wires/wrought_iron.json
 a8028ffcf06b85621be895b500f902610e341a28 data/c/tags/item/wires/zinc.json
-e3dc5067439115e60536ff9161fc78ccbc942f0d data/twilightforest/tags/item/banned_uncraftables.json
+f04e8ab8f45b9f23c0b44e8a178e62f7a5bd6510 data/twilightforest/tags/item/banned_uncraftables.json

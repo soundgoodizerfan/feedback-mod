@@ -1,0 +1,76 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#c9d8ea",
+  "kind": "organic",
+  "traits": [
+    "flammable",
+    "fibrous",
+    "cloth"
+  ],
+  "hardness": 0.5,
+  "density": 0.3,
+  "thermal": {
+    "expansion": 5e-05,
+    "melting_point": 250,
+    "boiling_point": 500,
+    "cooling_rate": 0.3,
+    "conductivity": 2.1e-06,
+    "oxidation_temperature": 570,
+    "service_temperature": 150,
+    "specific_heat": 1.36,
+    "latent_heat_fusion": 100,
+    "latent_heat_vaporisation": 800
+  },
+  "mechanical": {
+    "toughness": 15,
+    "yield_strength": 1.5,
+    "friction": 0.5
+  },
+  "separation": {
+    "reflectivity": 0.7
+  },
+  "combustion": {
+    "flame_temperature": 650,
+    "burn_ticks": 150,
+    "spread": 0.15
+  },
+  "exclude": [
+    "grip",
+    "paper_case"
+  ],
+  "electrical": {
+    "insulation": "lv"
+  },
+  "corrosion_resistance": 0.4,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100,
+    "density": 0.27
+  },
+  "attuning_elements": {
+    "ember": -100,
+    "anima": 25
+  },
+  "forms": {
+    "fur": "twilightforest:alpha_yeti_fur"
+  },
+  "accepts": {
+    "helmet": [
+      "twilightforest:yeti_helmet"
+    ],
+    "chestplate": [
+      "twilightforest:yeti_chestplate"
+    ],
+    "leggings": [
+      "twilightforest:yeti_leggings"
+    ],
+    "boots": [
+      "twilightforest:yeti_boots"
+    ]
+  }
+}

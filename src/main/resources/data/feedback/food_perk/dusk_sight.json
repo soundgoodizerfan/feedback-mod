@@ -1,0 +1,15 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:night_vision",
+      "ticks": 300
+    }
+  ],
+  "drawbacks": [
+    {
+      "effect": "minecraft:blindness",
+      "ticks": 45
+    }
+  ]
+}

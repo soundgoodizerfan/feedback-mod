@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#86c440",
+  "kind": "fruit",
+  "traits": [
+    "vegetal",
+    "pulpy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:stingberry"
+  },
+  "food": {
+    "scale": 0.75,
+    "shape": "berries",
+    "moisture": 0.85,
+    "fibre": 0.2,
+    "compounds": {
+      "sugar": 0.02,
+      "vitamin": 0.03
+    },
+    "perks": {
+      "sting_vigour": 0.1
+    }
+  },
+  "parent": "_kind_fruit"
+}

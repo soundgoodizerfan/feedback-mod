@@ -1,0 +1,75 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#c4d6ae",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 20,
+  "density": 8.2,
+  "thermal": {
+    "expansion": 1.1e-05,
+    "melting_point": 1450,
+    "boiling_point": 2900,
+    "cooling_rate": 1.55,
+    "conductivity": 0.0062,
+    "oxidation_temperature": 900,
+    "anneal_temperature": 800,
+    "service_temperature": 650,
+    "specific_heat": 0.46,
+    "latent_heat_fusion": 250,
+    "latent_heat_vaporisation": 6100
+  },
+  "mechanical": {
+    "toughness": 60,
+    "ductility": 5,
+    "yield_strength": 20,
+    "friction": 0.5
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 7.4
+  },
+  "separation": {
+    "magnetism": 0.7,
+    "curie_temperature": 700,
+    "reflectivity": 0.5
+  },
+  "electrical": {
+    "conductivity": 0.03,
+    "electrode_potential": -0.2
+  },
+  "ampacity": 0.2,
+  "corrosion_resistance": 0.95,
+  "toxicity": 0.05,
+  "composition": {
+    "feedback:steel": 0.72,
+    "feedback:chromium": 0.14,
+    "feedback:tungsten": 0.11,
+    "feedback:nickel": 0.03
+  },
+  "forms": {
+    "ingot": "twilightforest:knightmetal_ingot",
+    "block": "twilightforest:knightmetal_block"
+  },
+  "accepts": {
+    "helmet": [
+      "twilightforest:knightmetal_helmet"
+    ],
+    "chestplate": [
+      "twilightforest:knightmetal_chestplate"
+    ],
+    "leggings": [
+      "twilightforest:knightmetal_leggings"
+    ],
+    "boots": [
+      "twilightforest:knightmetal_boots"
+    ]
+  },
+  "carbon_solubility": 1
+}

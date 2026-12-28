@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#8c3a34",
+  "kind": "animal",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:raw_venison",
+    "cooked": "twilightforest:cooked_venison"
+  },
+  "food": {
+    "moisture": 0.72,
+    "mass": 1.5,
+    "fat": 0.08,
+    "compounds": {
+      "protein": 0.06
+    },
+    "perks": {
+      "bracing": 0.04
+    }
+  },
+  "parent": "_kind_animal",
+  "accepts": {
+    "dried": [
+      "twilightforest:venison_jerky"
+    ]
+  }
+}

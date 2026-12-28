@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "parts": {
+    "feedback:steel": {
+      "min": 0.68,
+      "max": 0.76
+    },
+    "feedback:chromium": {
+      "min": 0.12,
+      "max": 0.16
+    },
+    "feedback:tungsten": {
+      "min": 0.08,
+      "max": 0.12
+    },
+    "feedback:nickel": {
+      "min": 0.02,
+      "max": 0.04
+    }
+  },
+  "result_fluid": {
+    "id": "feedback:molten_knightmetal",
+    "amount": 144
+  }
+}

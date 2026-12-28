@@ -69,6 +69,10 @@
     ],
     "boots": [
       "malum:soul_hunter_boots"
+    ],
+    "leather": [
+      "twilightforest:tanned_leather",
+      "twilightforest:treated_leather"
     ]
   }
 }

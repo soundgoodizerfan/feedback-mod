@@ -1,0 +1,62 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "item": "twilightforest:meef_stroganoff",
+  "build": {
+    "type": "feedback:dish",
+    "sockets": {
+      "container": [
+        {
+          "part": "feedback:ceramic_bowl",
+          "materials": {
+            "body": "feedback:wood"
+          },
+          "form": "ceramic_bowl",
+          "count": 3
+        }
+      ],
+      "food": [
+        {
+          "part": "feedback:dish_food",
+          "materials": {
+            "main": "feedback:meef"
+          },
+          "form": "cooked",
+          "count": 2,
+          "state": {
+            "cook": 1,
+            "pathogen": 0
+          }
+        },
+        {
+          "part": "feedback:dish_food",
+          "materials": {
+            "main": "feedback:brown_mushroom"
+          },
+          "form": "raw",
+          "count": 1,
+          "state": {
+            "cook": 1,
+            "pathogen": 0
+          }
+        },
+        {
+          "part": "feedback:dish_food",
+          "materials": {
+            "main": "feedback:butter"
+          },
+          "form": "raw",
+          "count": 1,
+          "state": {
+            "cook": 1,
+            "pathogen": 0
+          }
+        }
+      ]
+    }
+  }
+}

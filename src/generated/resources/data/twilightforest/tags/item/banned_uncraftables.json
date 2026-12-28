@@ -2701,6 +2701,10 @@
       "required": false
     },
     {
+      "id": "feedback:molten_fiery_bucket",
+      "required": false
+    },
+    {
       "id": "feedback:molten_galinstan_bucket",
       "required": false
     },
@@ -2738,6 +2742,10 @@
     },
     {
       "id": "feedback:molten_jade_bucket",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_knightmetal_bucket",
       "required": false
     },
     {

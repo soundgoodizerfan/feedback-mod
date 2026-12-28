@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#9a4038",
+  "kind": "animal",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:raw_meef",
+    "cooked": "twilightforest:cooked_meef"
+  },
+  "food": {
+    "moisture": 0.68,
+    "mass": 1.6,
+    "fat": 0.3,
+    "compounds": {
+      "protein": 0.06
+    },
+    "perks": {
+      "vigour": 0.05,
+      "fireproof": 0.05
+    }
+  },
+  "parent": "_kind_animal",
+  "accepts": {
+    "dried": [
+      "twilightforest:meef_jerky"
+    ]
+  }
+}

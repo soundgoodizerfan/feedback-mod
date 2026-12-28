@@ -229,6 +229,14 @@
     "feedback:enriched_fuel_rod_pipe",
     "feedback:feather_down_block",
     "feedback:fibreglass_block",
+    {
+      "id": "feedback:fiery_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:fiery_pipe",
+      "required": false
+    },
     "feedback:fuel_rod_pipe",
     {
       "id": "feedback:gaia_block",
@@ -321,6 +329,14 @@
     "feedback:jade_deepslate_ore",
     "feedback:jade_loose_rock",
     "feedback:jade_ore",
+    {
+      "id": "feedback:knightmetal_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:knightmetal_pipe",
+      "required": false
+    },
     "feedback:lapis_loose_rock",
     "feedback:lead_block",
     "feedback:lead_loose_rock",
@@ -1443,6 +1459,14 @@
     "feedback:fence",
     "feedback:fibreglass_block",
     "feedback:field_coil",
+    {
+      "id": "feedback:fiery_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:fiery_pipe",
+      "required": false
+    },
     "feedback:fire_plate",
     "feedback:firebox",
     "feedback:fish_wheel",
@@ -1587,6 +1611,14 @@
     "feedback:kaolinite_deposit",
     "feedback:kiln",
     "feedback:kiln_zone",
+    {
+      "id": "feedback:knightmetal_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:knightmetal_pipe",
+      "required": false
+    },
     "feedback:lamp",
     "feedback:lapis_loose_rock",
     "feedback:lapis_ore",

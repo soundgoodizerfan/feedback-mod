@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-26T19:48:29.139949857	Loot Tables
+// 1.21.1	2026-12-28T13:14:54.601188653	Loot Tables
 3ec2d8235a145e9ecd4bc49404e31bff70407cfb data/feedback/loot_table/blocks/alnico_block.json
 c3147e5e6a14c6322e15c04660ca8dae1757d555 data/feedback/loot_table/blocks/alnico_machine_casing.json
 7ceaa2b8bfe1b647eb0a2c985f24c7b8138994b8 data/feedback/loot_table/blocks/alnico_pipe.json
@@ -158,6 +158,8 @@ a47da41e9aed2d9cc6c0ebc6f04d1a1904a817a1 data/feedback/loot_table/blocks/element
 092f18339499742fbc65e1e5a9ca8d0556e6b287 data/feedback/loot_table/blocks/enriched_fuel_rod_pipe.json
 b6ed00db62c90d5674e60d7e9991aa8006b5b338 data/feedback/loot_table/blocks/feather_down_block.json
 1cbfdfa0cec7f1d54a5d7dece83a636bf51c5822 data/feedback/loot_table/blocks/fibreglass_block.json
+1bd526e71454f8e2d84bbe6f3baf1602ded0865e data/feedback/loot_table/blocks/fiery_machine_casing.json
+1cf172f1b20b84b2147ba6821172c03ae226deaf data/feedback/loot_table/blocks/fiery_pipe.json
 260c068783b7806ec36673bdeaec126e1e055b9d data/feedback/loot_table/blocks/fuel_rod_pipe.json
 5b35fd0cdca39eb77ef524e7bc3a4bf73911d0f6 data/feedback/loot_table/blocks/gaia_block.json
 51778289756f993937773588c54b7fd04d3fad43 data/feedback/loot_table/blocks/gaia_machine_casing.json
@@ -211,6 +213,8 @@ e2cdc6aa8621a0b5c280a17ad09ccfbcc00b6ca2 data/feedback/loot_table/blocks/iron_ma
 f9d19331b89201f9fa2aa8997f4818057de2d37c data/feedback/loot_table/blocks/jade_deepslate_ore.json
 90d36ec499f95dfdc00c0c1fa486ccb1c616088b data/feedback/loot_table/blocks/jade_loose_rock.json
 de9eb96303479c47d21b33aa809ea1aa4310559b data/feedback/loot_table/blocks/jade_ore.json
+49b3d8a5f5b0ee2765fd1ca780cd429e2ec88499 data/feedback/loot_table/blocks/knightmetal_machine_casing.json
+042d4ac03bc6d7bf4ca12537156e160ed07c65d4 data/feedback/loot_table/blocks/knightmetal_pipe.json
 d7d6d92ce7ceef89f6348c3c7dcd95896c5fc199 data/feedback/loot_table/blocks/lapis_loose_rock.json
 66ac0b5b1da4859eda20da262897430a942501d7 data/feedback/loot_table/blocks/lead_block.json
 b236331cd9823b79adf8056df289f475e862f67d data/feedback/loot_table/blocks/lead_loose_rock.json
@@ -242,6 +246,7 @@ e5ad45f7d6b4b0111f84af9845b9cf69fc0a59d1 data/feedback/loot_table/blocks/mangane
 652d8cbc44d2faaba4d947132654d647ee9a91e3 data/feedback/loot_table/blocks/manganese_steel_block.json
 4a535659339e6cde26e979e947a72e033fc63356 data/feedback/loot_table/blocks/manganese_steel_machine_casing.json
 5a508f99efc5cd5c21b22da41a910fbed88a9034 data/feedback/loot_table/blocks/manganese_steel_pipe.json
+f2564b4d0e5f33180200a5cd25831f11ee81f7a9 data/feedback/loot_table/blocks/meef_block.json
 ca96eb36f11b6461e6bb8e7fb8623cc15f752394 data/feedback/loot_table/blocks/mercury_block.json
 eb65f258a5d8a8260e12985d870cee68c300ef37 data/feedback/loot_table/blocks/mercury_machine_casing.json
 b40d7a6b921978ea3afeeb688761e92a602e1f9c data/feedback/loot_table/blocks/mercury_pipe.json
@@ -550,6 +555,7 @@ c5eead2bbc2ac8c84b588fae808b2c2e97d41326 data/feedback/loot_table/blocks/vanadin
 0b15a23ca4ac149e4c0143dd047b2f3c44bedd0c data/feedback/loot_table/blocks/vanadium_block.json
 1edf4dbab6a7f6d7c44ac9b8588c7ac298e6e824 data/feedback/loot_table/blocks/vanadium_machine_casing.json
 c17df56c7f5d0f4d03663d4800cfc80c7f9867e1 data/feedback/loot_table/blocks/vanadium_pipe.json
+0bf2fa31cb3fa0089b3835051c1c0a3f3dd1021c data/feedback/loot_table/blocks/venison_block.json
 7217a6da2735257bcdabaafb512e09864fafc018 data/feedback/loot_table/blocks/witherite_machine_casing.json
 1de97c88c89b73ffd681f428aef46a07573ddb4b data/feedback/loot_table/blocks/witherite_pipe.json
 ddae798d12a949903024415c36f536b95fa4f0d5 data/feedback/loot_table/blocks/wolframite_deepslate_ore.json

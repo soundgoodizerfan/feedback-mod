@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "feedback:molten_fiery",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_fiery_flowing",
+      "required": false
+    }
+  ]
+}

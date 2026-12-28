@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#5f7a34",
+  "kind": "dish",
+  "traits": [
+    "vegetal"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:moss_soup"
+  },
+  "food": {
+    "moisture": 0.88,
+    "fibre": 0.2,
+    "compounds": {
+      "mineral": 0.02,
+      "vitamin": 0.02
+    }
+  },
+  "parent": "_kind_dish"
+}

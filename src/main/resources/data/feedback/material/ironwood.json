@@ -1,0 +1,91 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#7c7658",
+  "kind": "composite",
+  "hardness": 9,
+  "density": 4,
+  "thermal": {
+    "expansion": 1e-05,
+    "melting_point": 350,
+    "boiling_point": 2000,
+    "cooling_rate": 1.6,
+    "conductivity": 0.003,
+    "oxidation_temperature": 350,
+    "service_temperature": 250,
+    "specific_heat": 0.8,
+    "latent_heat_fusion": 150,
+    "latent_heat_vaporisation": 2500
+  },
+  "mechanical": {
+    "toughness": 40,
+    "yield_strength": 10,
+    "friction": 0.5
+  },
+  "separation": {
+    "magnetism": 0,
+    "reflectivity": 0.35
+  },
+  "corrosion_resistance": 0.6,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100000,
+    "density": 3.6
+  },
+  "combustion": {
+    "flame_temperature": 760,
+    "burn_ticks": 300,
+    "spread": 0.05
+  },
+  "attuning_elements": {
+    "loam": 50,
+    "anima": 75
+  },
+  "attuning": {
+    "temperature": 300,
+    "lock": 210,
+    "coercive": 0.8,
+    "loop_width": 0.6,
+    "lag": 12
+  },
+  "exclude": [
+    "fibre"
+  ],
+  "forms": {
+    "ingot": "twilightforest:ironwood_ingot",
+    "block": "twilightforest:ironwood_block"
+  },
+  "accepts": {
+    "helmet": [
+      "twilightforest:ironwood_helmet"
+    ],
+    "chestplate": [
+      "twilightforest:ironwood_chestplate"
+    ],
+    "leggings": [
+      "twilightforest:ironwood_leggings"
+    ],
+    "boots": [
+      "twilightforest:ironwood_boots"
+    ],
+    "sword": [
+      "twilightforest:ironwood_sword"
+    ],
+    "pickaxe": [
+      "twilightforest:ironwood_pickaxe"
+    ],
+    "axe": [
+      "twilightforest:ironwood_axe"
+    ],
+    "shovel": [
+      "twilightforest:ironwood_shovel"
+    ],
+    "hoe": [
+      "twilightforest:ironwood_hoe"
+    ]
+  }
+}

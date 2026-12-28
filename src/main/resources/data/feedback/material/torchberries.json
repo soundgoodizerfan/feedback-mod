@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#e8c040",
+  "kind": "fruit",
+  "traits": [
+    "vegetal",
+    "pulpy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:torchberries"
+  },
+  "food": {
+    "scale": 0.75,
+    "shape": "berries",
+    "moisture": 0.85,
+    "fibre": 0.15,
+    "compounds": {
+      "sugar": 0.03,
+      "luminous_mineral": 0.06
+    },
+    "perks": {
+      "luminous": 0.1
+    }
+  },
+  "parent": "_kind_fruit"
+}

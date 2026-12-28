@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#7a4a2a",
+  "kind": "dough",
+  "traits": [
+    "starchy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:experiment_115"
+  },
+  "food": {
+    "scale": 1.5,
+    "shape": "cake",
+    "moisture": 0.3,
+    "fat": 0.2,
+    "compounds": {
+      "sugar": 0.06
+    }
+  },
+  "parent": "_kind_dough"
+}

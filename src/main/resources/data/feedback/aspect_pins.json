@@ -1,5 +1,9 @@
 {
   "food_perks": {
+    "blight_bloom": [{"aspect": "thaumaturge:victus", "amount": 2}, {"aspect": "thaumaturge:mortuus", "amount": 2}],
+    "dusk_sight": [{"aspect": "thaumaturge:sensus", "amount": 2}, {"aspect": "thaumaturge:tenebrae", "amount": 2}],
+    "sky_leap": [{"aspect": "thaumaturge:volatus", "amount": 2}],
+    "sting_vigour": [{"aspect": "thaumaturge:potentia", "amount": 2}],
     "mana_flow": [{"aspect":"thaumaturge:praecantatio","amount":2}],
     "third_eye": [{"aspect":"thaumaturge:sensus","amount":2},{"aspect":"thaumaturge:spiritus","amount":2}],
     "fortune": [{"aspect":"thaumaturge:desiderium","amount":2}],

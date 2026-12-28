@@ -27,6 +27,9 @@
     ],
     "cooked": [
       "farmersdelight:smoked_ham"
+    ],
+    "dried": [
+      "twilightforest:pork_jerky"
     ]
   }
 }

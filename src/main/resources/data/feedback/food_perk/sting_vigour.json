@@ -1,0 +1,15 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:strength",
+      "ticks": 200
+    }
+  ],
+  "drawbacks": [
+    {
+      "effect": "minecraft:mining_fatigue",
+      "ticks": 150
+    }
+  ]
+}

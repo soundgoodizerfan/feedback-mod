@@ -289,6 +289,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH,
         /** What an animal gives without dying: milk and what is made of it (butter). Its fat is the useful part. */
         DAIRY,
+        /** Sugar set or thickened into a sweet: candy, jelly, syrup. */
+        CONFECTION,
         /** Plants that carry a path for the brewing stand (potions spec 15): a flower, and a herb or fern. */
         FLOWER, HERB,
         /** A solid made of one cation and one anion (copper sulfate, sodium carbonate): generated from the ion files ({@code SaltMaterials}). */
@@ -550,7 +552,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      */
     public Optional<Tu> failureTemperature() {
         boolean burns = get(MaterialFacets.COMBUSTION).isPresent() || kind.map(k -> switch (k) {
-            case ORGANIC, POLYMER, FLOWER, HERB, GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH, DAIRY -> true;
+            case ORGANIC, POLYMER, FLOWER, HERB, GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH, DAIRY, CONFECTION -> true;
             default -> false;
         }).orElse(false);
         return burns ? thermal.oxidationTemperature().or(thermal::meltingPoint) : thermal.meltingPoint().or(thermal::oxidationTemperature);

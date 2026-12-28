@@ -20,5 +20,10 @@
       "brine_tolerance": 0.02
     }
   },
-  "parent": "_kind_seafood"
+  "parent": "_kind_seafood",
+  "accepts": {
+    "dried": [
+      "twilightforest:tropical_fish_jerky"
+    ]
+  }
 }

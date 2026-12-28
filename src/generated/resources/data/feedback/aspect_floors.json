@@ -2922,6 +2922,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:fiery_machine_casing": [
+      {
+        "amount": 40,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 80,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 16,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:fire_plate": [
       {
         "amount": 6,
@@ -3942,6 +3956,20 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:knightmetal_machine_casing": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 56,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 28,
+        "aspect": "thaumaturge:motus"
       }
     ],
     "feedback:large_cog": [

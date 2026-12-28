@@ -577,6 +577,10 @@
       "required": false
     },
     {
+      "id": "feedback:fiery_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:firebox",
       "required": false
     },
@@ -794,6 +798,10 @@
     },
     {
       "id": "feedback:kiln_zone",
+      "required": false
+    },
+    {
+      "id": "feedback:knightmetal_pipe",
       "required": false
     },
     {

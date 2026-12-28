@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#2e1f3a",
+  "kind": "fruit",
+  "traits": [
+    "vegetal",
+    "pulpy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:blackberry"
+  },
+  "food": {
+    "scale": 0.75,
+    "shape": "berries",
+    "moisture": 0.85,
+    "fibre": 0.2,
+    "compounds": {
+      "sugar": 0.05,
+      "vitamin": 0.03
+    }
+  },
+  "parent": "_kind_fruit"
+}
